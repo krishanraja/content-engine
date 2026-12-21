@@ -19,8 +19,8 @@ Three stages, every number a row in `config/story-score.json` (`rubric_version` 
 3. **The council**, on close calls only (a slot's top two within `close.margin`, or the fun-against-weight fork).
 
 Rulings behind it: his taste is a floor only, never a score, and the judge wall stays (Krish, 2026-11-26); the
-signature format is the 5 Whys, with nothing that suggests predictions, calls, dates, odds or scores (Krish,
-2026-11-24); and the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders
+signature format is the 5 Whys, with an optional independently checkable forecast (Krish,
+2026-12-17); and the curation mix (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders
 broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage; `references/beat.md`),
 which replaced the beat of 24 Nov (AI in media, entertainment, arts, music, sports and creator tech) and its bans.
 
@@ -45,7 +45,7 @@ words are rows in `config/story-score.json` (`wildcard`, `types.wildcard`), neve
    spark whose story sits in a bucket above 0 in the mix in force (`references/beat.md`).
 2. **Then research it like any option.** A real, dated story with a primary source, its fact checked against the
    source the same day; the same floor, whys probe (step 4), angles, humour reads, judges, refute pass and reviewer as
-   every option. Strangeness never excuses an unsourced claim, a prediction, odds or a dated call. No spark survives,
+   every option. Strangeness never excuses an unsourced claim, odds or an untestable prediction. No spark survives,
    or exit 2: find the strangest true story in the pool yourself and research it the same way.
 3. **Mark it.** On the option: `"wildcard": {"kind": "divergent|strange|obscure|unexpected", "why_unexpected": "<one
    line: what makes it far from the obvious takes>"}`, plus `"divergent": {"run_id", "spark"}` inside it when it came
@@ -244,7 +244,7 @@ Sources: <the option's source links, one per line>
    paraphrase, never a detail the story does not give.
 2. Funny is welcome when it is true: the joke is in the facts, never at a named person's expense, and it never needs
    explaining.
-3. No predictions, odds, calls or dates for what will happen, and no advice.
+3. No odds, advice or predictions without a measurable outcome, a deadline, independent evidence and a falsifier.
 4. Reply with only JSON: {"<story key>": [{"lens": "<lens id>", "text": "...", "rests_on": "..."}]}
 
 Use British spelling. No em dashes and no exclamation marks.
@@ -281,7 +281,7 @@ How the check counts, so the brief can be honest about it:
 - A rung with one verbatim quote, or verbatim quotes on one site only, counts as **inferred**. A paraphrase is
   downgraded; nothing is ever upgraded.
 - A rung none of whose quotes is in its page does not count.
-- The landing is ok only when it says what this shows and ends on an open question, with no forecast, odds, confidence
+- The landing is ok only when it says what this shows and ends on an open question, with no unsupported forecast, odds, confidence
   or lesson (`landingVetoes` in `packages/contracts/src/whys.ts`).
 
 ### The whys-prober brief (paste as the subagent's prompt)
@@ -317,8 +317,9 @@ Sources: <the option's source links, one per line>
    ("evidence_exhausted", "out_of_scope", "motive_not_mechanism") are worth more than five padded ones. Never climb past
    an open Why.
 5. Land on what the ladder shows and one open question handed to the reader, ending with "?".
-6. Never predict, forecast, give odds or chances, make a call, put a date on what will happen, say how confident you
-   are, or tell anyone what they should do. Describe what the sources show, and nothing that has not happened.
+6. Compare two plausible futures when each follows from a different assumption. Name the observable signal that
+   separates them. An optional forecast uses the checkable form in docs/FIVE-WHYS.md. Verify that the independent
+   source actually covers the metric and geography before using it. Keep assumptions separate from facts.
 7. Write the ladder to docs/plans/<Monday>-week/probe/<option_id>.whys.json in this shape and nothing else:
 
 {

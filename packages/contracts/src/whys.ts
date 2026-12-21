@@ -12,12 +12,33 @@
 // Pure and dependency free: the control plane imports this file by its relative path (as it does call.ts), so it must
 // stay clear of zod and the rest of the contracts.
 
+// Ruling, Krish, 2026-12-17. No required forecasts or automatic approval.
+export const FORECAST_RULE = 'A forecast is optional. Use one concrete, time-bound outcome and a named independent public record. Form: I predict [subject] will [measurable change with a number] by 31 December 2027. Check [named independent public record]. I am wrong if [specific falsifier with a number]. Replace the example date. Verify the source and premise, label inference and keep the open question. No odds, confidence scores or unqualified predictions.'
+
+// Remove only the validated passage for the forecast lint. All other checks still see the full text.
+export function withoutTestableForecast(text: string, today = new Date().toISOString().slice(0, 10)) {
+  const pattern = /\bI predict ([^.!?\n]{12,180}) by (\d{1,2}) ([A-Za-z]+) (20\d\d)\. Check ([^.!?\n]{8,140})\. I am wrong if ([^.!?\n]{10,160})\./i
+  return text.replace(pattern, (full, claim: string, d: string, m: string, y: string, source: string, wrong: string) => {
+    const month = 'january february march april may june july august september october november december'.split(' ').indexOf(m.toLowerCase()) + 1
+    const day = y + '-' + String(month).padStart(2, '0') + '-' + d.padStart(2, '0')
+    const date = new Date(day + 'T00:00:00Z')
+    if (!Number.isFinite(date.getTime()) || day <= today || date.toISOString().slice(0, 10) !== day) return full
+    if (!/^.{3,100}\bwill\b.{2,}\d/i.test(claim) || !/\d/.test(wrong) ||
+        !/\b(?:[A-Z]{2,}|[A-Z][a-z]+ [A-Z][a-z]+)\b/.test(source) ||
+        !/\b(?:report|index|release|statistics|register|dataset|data|survey|bulletin|series|figures|filings|table|records)\b/i.test(source) ||
+        /\b(?:ours?|internal|private|rumou?r|company|self.reported|unknown|TBD)\b/i.test(source)) return full
+    return ''
+  })
+}
+
 export const WHY_LADDER_SCHEMA = 'why-ladder/1'
 
 export type WhyStrength = 'documented' | 'inferred' | 'open'
 export type WhyStop = 'evidence_exhausted' | 'motive_not_mechanism' | 'restatement' | 'abstraction_drift' | 'out_of_scope' | 'cap'
 
-export interface WhyEvidence { url: string; domain: string; date: string; quote: string; tier?: string }
+/** One source for a Why. producer is who made the claim or the number (the company that filed it, the lab that ran the
+ *  test), never the outlet that repeated it: two items with one producer are one source, whatever their domains. */
+export interface WhyEvidence { url: string; domain: string; date: string; quote: string; tier?: string; producer?: string }
 export interface WhyBranch { join: 'AND' | 'OR'; answers: { answer: string; evidence: WhyEvidence[] }[]; followed: number }
 export interface WhyRung {
   n: number
@@ -104,7 +125,11 @@ function evidenceOf(raw: unknown, where: string, problems: string[]): WhyEvidenc
     }
     const url = str(e.url)
     const tier = str(e.tier)
-    out.push({ url, domain: str(e.domain).toLowerCase().replace(/^www\./, '') || domainOf(url), date: str(e.date), quote: str(e.quote), ...(tier ? { tier } : {}) })
+    const producer = str(e.producer)
+    out.push({
+      url, domain: str(e.domain).toLowerCase().replace(/^www\./, '') || domainOf(url), date: str(e.date), quote: str(e.quote),
+      ...(tier ? { tier } : {}), ...(producer ? { producer } : {}),
+    })
   })
   return out
 }
@@ -217,7 +242,7 @@ export function loopTarget(rung: Pick<WhyRung, 'answer'>): number | null {
 // stated confidence, never the bare nouns: "consumer confidence fell" and "the likelihood of a recall" are facts a
 // landing may carry.
 export const WHY_LANDING_VETO: ReadonlyArray<{ kind: string; pattern: RegExp }> = [
-  { kind: 'a forecast', pattern: /\b(?:predict(?:s|ed|ion|ions)?|forecast(?:s|ed|ing)?|(?:is|are) (?:going|set|poised|likely|expected|bound) to|will (?:soon|likely|probably|eventually|inevitably|definitely|certainly|replace|kill|win|lose|collapse|dominate|disappear|overtake|become)|by (?:the end of )?(?:19|20)\d\d\b|in the (?:next|coming) (?:few )?(?:\d+ )?(?:days|weeks|months|years|decades?))/i },
+  { kind: 'a forecast', pattern: /\b(?:predict(?:s|ed|ion|ions)?|will\b[^.?!]{0,130}\bby \d{1,2} [A-Za-z]+ 20\d\d|forecast(?:s|ed|ing)?|(?:is|are) (?:going|set|poised|likely|expected|bound) to|will (?:soon|likely|probably|eventually|inevitably|definitely|certainly|replace|kill|win|lose|collapse|dominate|disappear|overtake|become)|by (?:the end of )?(?:19|20)\d\d\b|in the (?:next|coming) (?:few )?(?:\d+ )?(?:days|weeks|months|years|decades?))/i },
   { kind: 'odds', pattern: /\b(?:(?:the )?odds (?:are|favou?rs?)|long shot|sure thing|chances are|(?:high|low|good|slim|strong|real|even) (?:probability|likelihood|chance) (?:of|that))\b|\d{1,3}(?:\.\d+)?\s?(?:%|per ?cent)\s*(?:chance|likely|likelihood|probability)/i },
   { kind: 'a confidence number', pattern: /\b(?:how sure|how confident|confidence (?:level|score|rating|number|interval)|(?:with|at) (?:high|low|medium|moderate|full) confidence|(?:we|i)(?:'re|'m| are| am) (?:sure|certain|confident))\b|\d{1,3}(?:\.\d+)?\s?(?:%|per ?cent)\s*(?:sure|confident|certain)/i },
   { kind: 'a verdict or a lesson', pattern: /\b(?:lessons? for (?:leaders|executives|ceos|founders|boards|managers|business(?:es)?)|the real question for leaders|(?:the|our) verdict|our call|the call is|the (?:key )?takeaway (?:is|here)|takeaway:|the bottom line is|bottom line:)/i },
@@ -234,7 +259,7 @@ export function landingVetoes(landing: WhyLanding): Array<{ kind: string; said: 
   const text = `${shows}\n${question}`
   const out: Array<{ kind: string; said: string }> = []
   for (const v of WHY_LANDING_VETO) {
-    const m = v.pattern.exec(text)
+    const m = v.pattern.exec(v.kind === 'a forecast' ? withoutTestableForecast(shows) + '\n' + question : text)
     if (m) out.push({ kind: v.kind, said: m[0].trim() })
   }
   if (!out.some(v => v.kind === 'a verdict or a lesson')) {
@@ -256,19 +281,39 @@ function sourceProblems(evidence: WhyEvidence[], where: string): string[] {
   return out
 }
 
-/** Why an answer is not yet backed: fewer than two sources, or two on one domain. [] when it is. */
+/** A producer's name made comparable: "Nvidia", "NVIDIA " and "nvidia." are one producer. '' when none is given. */
+export function producerKey(producer: string | undefined): string {
+  return String(producer || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/^the /, '')
+}
+
+/** How many independent sources a list of evidence holds. Two items are one source when they name the same producer
+ *  (even on different domains), or when either names no producer and both sit on one site (the domain rule, kept for
+ *  evidence that does not say who made it). */
+export function independentSources(evidence: WhyEvidence[]): number {
+  const items = evidence.map(e => ({ producer: producerKey(e.producer), site: siteOf(e.domain || domainOf(e.url)) }))
+  const parent = items.map((_x, k) => k)
+  const root = (k: number): number => (parent[k] === k ? k : (parent[k] = root(parent[k]!)))
+  items.forEach((a, i) => items.forEach((b, j) => {
+    if (j <= i) return
+    const same = a.producer && b.producer ? a.producer === b.producer : a.site === b.site
+    if (same) parent[root(j)] = root(i)
+  }))
+  return new Set(items.map((_x, k) => root(k))).size
+}
+
+/** Why an answer is not yet backed: fewer than two sources, two on one domain, or two from one producer. [] when it is. */
 function backingProblems(n: number, evidence: WhyEvidence[], what: string): string[] {
   const linked = evidence.filter(e => domainOf(e.url) || e.domain)
   if (linked.length === 0) return [`Why ${n} needs two sources${what}`]
   if (linked.length === 1) return [`Why ${n} needs a second source${what}`]
-  const sites = new Set(linked.map(e => siteOf(e.domain || domainOf(e.url))))
-  if (sites.size < 2) return [`Why ${n} needs a second source on a different domain${what}`]
-  return []
+  if (independentSources(linked) >= 2) return []
+  if (linked.some(e => producerKey(e.producer))) return [`Why ${n} needs a second source from a different producer${what}`]
+  return [`Why ${n} needs a second source on a different domain${what}`]
 }
 
 /** Where a ladder falls short, rung by rung (rung null for the ladder as a whole). [] when it stands: 3 to 7 Whys (fewer
- *  than 3 only when the last says why it stopped), every Why that is not open backed by at least two sources on two
- *  domains with its strongest counter-evidence or "none found" and the scope searched, an answer of 60 words or fewer,
+ *  than 3 only when the last says why it stopped), every Why that is not open backed by at least two independent sources
+ *  (two producers where the evidence names them, else two domains) with its strongest counter-evidence or "none found" and the scope searched, an answer of 60 words or fewer,
  *  never climbing past an open Why or a stop, and a landing with no forecast, odds, confidence or preaching. */
 export function checkWhyLadder(l: WhyLadder): { rung: number | null; problem: string }[] {
   const out: { rung: number | null; problem: string }[] = []

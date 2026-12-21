@@ -854,3 +854,19 @@ saved. Save it into the post's folder on Drive as `<part>/working <date>/` (for 
 `3 Video/working 17 Oct/`). Every pass of `recordings-upload.ps1` runs `working.py publish`, which sends those
 folders to the library at the same path, with a `working-files.json` list. A cloud session gets them back with
 `python3 scripts/post-pack/working.py fetch "<post folder>"`, sha256 checked, without the Drive connector.
+
+### Private engineering evidence
+
+Use a local JSON array exported from Control Center. Each record needs a known repo, its dated mission id,
+verified status, blocked set to false and evidence references. This stage trusts the exporter for verification.
+Check each private reference before use. The questions are prompts, never proof of commercial impact.
+
+    python3 scripts/post-pack/board_feed.py gather YYYY-MM-DD --missions /private/receipts.json
+
+Review mission_research alongside the other sources. A question needs an independent producer and evidence
+of creative economics before it enters plan-week. Existing live format mandates, gates and approvals apply.
+No item becomes must_cover. The option is omitted by default. To work offline and prepare the separate
+advisory interviews, use a private output directory outside both checkouts.
+
+    python3 scripts/post-pack/mission_research.py /private/receipts.json > /private/research.json
+    node ../mindmake/scripts/qa/advisory-research.mjs /private/research.json

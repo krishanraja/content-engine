@@ -229,7 +229,7 @@ he ticks: `references/inspiration-piece.md`.
    next week. Never relay Wider piece, Future trend, Reject or an off-day
    press to the idea queue: queuing those would offer again an idea he
    rejected or set aside. The Inspiration House cue run reads every press
-   from the board itself (inspirationhouse's `src/collect/feedbackCues.ts`, documents Krish
+   from the board itself (taste-engine's `src/collect/feedbackCues.ts`, documents Krish
    wrote) and files it as a cue; Growth reads the off-day ones.
    Copy his Combine taps the same way: `python3 scripts/post-pack/board_feed.py taps <last Monday>`
    prints a synthesize body for every `queue/combine-<n>` doc Krish wrote
@@ -422,7 +422,7 @@ he ticks: `references/inspiration-piece.md`.
    `{"week_start": "<Monday>", "series": "<slug>", "options": [{"id": "<uuid>", "rank": 1, "pitch": "two or three plain sentences", "why_now": "the dated event, with its date", "recommended": true, "covers": ["<must_cover id>"]}]}`.
    `covers` is the board idea's own `covers` list, unchanged: the engine keeps it on the piece (`meta.covers`, never
    cleared), so once he picks it the Inspiration card the piece became is known for good
-   (`inspiration_card_pieces`; krishanraja/inspirationhouse `docs/TWO_WAY.md`, step 3).
+   (`inspiration_card_pieces`; krishanraja/taste-engine `docs/TWO_WAY.md`, step 3).
    A piece already scheduled for its day (a pick carried over) needs no options: write it into ideas.json
    `locked`, `{"mon": {"piece_id", "so_what", "why"}}`, and give that day none. The board shows it as Already
    picked; `board_feed.py cover` and the build refuse options on a scheduled day (Krish, 2026-11-02: "Monday's piece

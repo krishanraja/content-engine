@@ -1,0 +1,122 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Nvidia post how to say its own name?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Nvidia post how to say its own name?",
+      "answer": "Because senators kept saying it wrong on camera. In early December at least four of them, Elizabeth Warren among them, said \"nuh-VID-ee-uh\" while questioning Jensen Huang at a Senate Banking Committee hearing. On 14 December Nvidia's X account posted a tick beside en-VID-ee-uh and a cross beside nuh-VID-ee-uh.",
+      "evidence": [
+        {
+          "url": "https://longbridge.com/news/308783323",
+          "domain": "longbridge.com",
+          "date": "2026-12-15",
+          "quote": "The latest reminder comes after several senators mispronounced the company’s name while questioning Huang during a Senate Banking Committee hearing earlier this month."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators",
+          "domain": "www.digitaltoday.co.kr",
+          "date": "2026-12-16",
+          "quote": "At a hearing in the U.S. Congress related to Huang earlier this month, at least four senators, including Senator Elizabeth Warren, were reported to have mispronounced Nvidia on air."
+        },
+        {
+          "url": "https://x.com/nvidia/status/2132616627472732374",
+          "domain": "x.com",
+          "date": "2026-12-14",
+          "quote": "✅ en-VID-ee-uh"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The senators were not the only trigger. Digital Today names comedian John Mulaney's slip on air in late November, and blue News says President Trump has repeatedly mispronounced it. The post names no one, so linking it to the hearing is the reporters' reading."
+      },
+      "mechanism_type": "trigger",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why were senators saying Nvidia's name in a hearing at all?",
+      "answer": "Because Huang was under scrutiny. He resigned in mid-November after affairs came to light, one with a manager at Megaspeed, an Nvidia customer suspected of smuggling Nvidia chips into China, then returned 11 days later. Investigations into the national security risk and the smuggling were still running, so the name was said far more than usual.",
+      "evidence": [
+        {
+          "url": "https://www.bluewin.ch/en/news/nvidia-clarifies-the-correct-pronunciation-of-its-company-name-li.3711769",
+          "domain": "www.bluewin.ch",
+          "date": "2026-12-15",
+          "quote": "Thanks to the scandals involving Nvidia CEO Jensen Huang, the name of the U.S. chipmaker has been on everyone's lips for weeks."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators",
+          "domain": "www.digitaltoday.co.kr",
+          "date": "2026-12-16",
+          "quote": "While covering a national security controversy involving CEO Jensen Huang, he read the first syllable of the company name closer to “nuh.”"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None of the sources reports what the hearing itself was about in its own words; blue News ties the attention to the scandal and the chip shipments, and PC Gamer mentions only a closed-door interview transcript and a public hearing. The hearing's formal subject stays unread."
+      },
+      "mechanism_type": "attention",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do people keep getting the name wrong?",
+      "answer": "The sources point to the spelling. The name comes from the Latin \"invidia\", envy, built on the letters NV, so it opens on a consonant with no vowel written in front. Readers fill the gap with \"nuh\". The sources give the origin but none says outright that the spelling causes the slip.",
+      "evidence": [
+        {
+          "url": "https://www.bluewin.ch/en/news/nvidia-clarifies-the-correct-pronunciation-of-its-company-name-li.3711769",
+          "domain": "www.bluewin.ch",
+          "date": "2026-12-15",
+          "quote": "According to company lore, the co-founders led by Huang chose the name “Nvidia” in 1993, inspired by the Latin word “invidia” (envy)"
+        },
+        {
+          "url": "https://longbridge.com/news/308783323",
+          "domain": "longbridge.com",
+          "date": "2026-12-15",
+          "quote": "Huang reportedly drew inspiration from the Latin word \"invidia,\" meaning envy."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators",
+          "domain": "www.digitaltoday.co.kr",
+          "date": "2026-12-16",
+          "quote": "He meant the company name started from the English word “envy,” which means jealousy."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The error may be habit rather than spelling: blue News says the problem has plagued Nvidia for a long time and occasional reminders have failed, which fits a mispronunciation that spreads by hearing others say it. Searched only the four sources and the X post."
+      },
+      "mechanism_type": "naming",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would a company under investigation spend a post on pronunciation?",
+      "answer": "The sources guess at feeling, not mechanism. blue News says someone behind the account lost patience; Digital Today calls it correcting the brand identity, and says the standard is old, only restated. Nothing read shows a business reason, so the ladder stops here.",
+      "evidence": [
+        {
+          "url": "https://www.bluewin.ch/en/news/nvidia-clarifies-the-correct-pronunciation-of-its-company-name-li.3711769",
+          "domain": "www.bluewin.ch",
+          "date": "2026-12-15",
+          "quote": "Someone behind the Nvidia account on the online platform X has now lost patience and stated in a post that only the “En-vidia” variant is correct."
+        },
+        {
+          "url": "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators",
+          "domain": "www.digitaltoday.co.kr",
+          "date": "2026-12-16",
+          "quote": "Nvidia has not newly set an official pronunciation. The company has previously provided guidance on the correct pronunciation through its official website and corporate presentations."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "A light post may simply be a social media team joining a joke already running: PC Gamer notes the GeForce account answered the \"Ti\" question the next day with both ways ticked. Searched only the four sources and the X post."
+      },
+      "mechanism_type": "motive",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The correction is old; the attention is new. Nvidia restated a pronunciation it already published because a scandal and a chip-smuggling inquiry put its name in senators' mouths more than ever. Two futures: if the slip is spelling, it keeps returning whenever Nvidia is in the news, and the signal is senators still saying nuh-VID-ee-uh at the next hearing. If it is habit that a reminder can fix, the signal is the next hearing getting it right. Which holds is an assumption until then.",
+    "open_question": "When a company's name is suddenly everywhere for the wrong reasons, does correcting how people say it change what they remember about it?"
+  }
+}

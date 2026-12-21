@@ -1,0 +1,30 @@
+{
+ "week_start": "2026-12-28",
+ "series": "mind_the_gap",
+ "options": [
+  {
+   "id": "7c05c4d2-77f4-4947-bcb7-0287126e1ba6",
+   "rank": 1,
+   "pitch": "Why can the same company honestly say AI uses almost no power and quite a lot of it? OpenAI's study of 9 December says the median ChatGPT query uses 0.33 watt-hours of electricity, about 15 seconds of TV, but the average uses 2.9, because a few long, demanding jobs pull it up. For any business budgeting for AI, the cost sits in the heavy jobs your teams run, not the quick questions.",
+   "why_now": "OpenAI published the figures on 9 December 2026; coverage and criticism followed through 14 December.",
+   "recommended": true,
+   "covers": []
+  },
+  {
+   "id": "7560346c-eebb-4fe4-ab6b-9b576dfc0e90",
+   "rank": 2,
+   "pitch": "Wildcard: What are you really buying when you pay to survey people who are not actually there? MIT Technology Review reported on 14 December that Brox pays oncologists around $3,000 each to train AI clones of themselves and charges drug companies, Pfizer among them, up to $2 million a year to question them. For any business that buys market research, the panel may now be a simulation, and the question is how close it is to the people.",
+   "why_now": "MIT Technology Review published the story on 14 December 2026.",
+   "recommended": false,
+   "covers": []
+  },
+  {
+   "id": "c3122759-c1c8-4eea-9760-07649948c4dd",
+   "rank": 3,
+   "pitch": "When someone builds software without writing code, who is actually doing the work, and what skill are they using? Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
+   "why_now": "Dexerto reported the build on 11 December 2026; the streams continued past 15 December.",
+   "recommended": false,
+   "covers": []
+  }
+ ]
+}

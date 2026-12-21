@@ -1,0 +1,565 @@
+Telekom integriert KI für Live-Übersetzungen direkt ins Mobilfunknetz
+Zum Inhalt springen
+ Trending 
+ Alle Trends und Prognosen 2025 
+ Retail Media: News und Know-How 
+ Amazon: Wichtige Tipps für Seller 
+ KI: Künstliche Intelligenz im Handel 
+Aktuelles
+Top-Themen
+Amazon
+China und Asien
+Digitalwirtschaft
+E-Commerce
+Künstliche Intelligenz (KI)
+Logistik
+Marktplätze
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Re-Commerce
+Retail Media
+Social Media
+Textilhandel
+Wirtschaft
+Daten
+Geschäftsberichte
+Inflation
+Insolvenzen
+Konsumklima
+Studien
+Übernahmen
+Know-how
+Amazon Seller-Tipps
+Cybersecurity
+E-Commerce
+Datenschutz
+Gen Z
+Kommentare
+Retail Media
+Trends 2025
+Verbraucherschutz
+Events
+Aktuelles
+Top-Themen
+Amazon
+China und Asien
+Digitalwirtschaft
+E-Commerce
+Künstliche Intelligenz (KI)
+Logistik
+Marktplätze
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Re-Commerce
+Retail Media
+Social Media
+Textilhandel
+Wirtschaft
+Daten
+Geschäftsberichte
+Inflation
+Insolvenzen
+Konsumklima
+Studien
+Übernahmen
+Know-how
+Amazon Seller-Tipps
+Cybersecurity
+E-Commerce
+Datenschutz
+Gen Z
+Kommentare
+Retail Media
+Trends 2025
+Verbraucherschutz
+Events
+ Jetzt folgen 
+ Icon-linkedin
+ Icon Von X
+ Icon-xing
+ Icon-facebook-2
+ Icon-instagram-1
+ Telegram
+ Mastodon
+ Icon-rss
+ Icon-rss
+ Icon-linkedin
+ Icon Von X
+ Icon-xing
+ Icon-facebook-2
+ Icon-instagram-1
+ Telegram
+ Mastodon
+ Redaktionskonzept |
+Kontakt |
+Für Endverbraucher 
+ANZEIGE 
+ ANZEIGE 
+Aktuelles
+Top-Themen
+Amazon
+China und Asien
+Digitalwirtschaft
+E-Commerce
+Künstliche Intelligenz (KI)
+Logistik
+Marktplätze
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Re-Commerce
+Retail Media
+Social Media
+Textilhandel
+Wirtschaft
+Daten
+Geschäftsberichte
+Inflation
+Insolvenzen
+Konsumklima
+Studien
+Übernahmen
+Know-how
+Amazon Seller-Tipps
+Cybersecurity
+E-Commerce
+Datenschutz
+Gen Z
+Kommentare
+Retail Media
+Trends 2025
+Verbraucherschutz
+Events
+Aktuelles
+Top-Themen
+Amazon
+China und Asien
+Digitalwirtschaft
+E-Commerce
+Künstliche Intelligenz (KI)
+Logistik
+Marktplätze
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Re-Commerce
+Retail Media
+Social Media
+Textilhandel
+Wirtschaft
+Daten
+Geschäftsberichte
+Inflation
+Insolvenzen
+Konsumklima
+Studien
+Übernahmen
+Know-how
+Amazon Seller-Tipps
+Cybersecurity
+E-Commerce
+Datenschutz
+Gen Z
+Kommentare
+Retail Media
+Trends 2025
+Verbraucherschutz
+Events
+TRENDS 2025
+Amazon
+Apotheken
+Arbeitsmarkt
+B2B
+Baumarkt
+Beauty
+Black Friday
+Börse
+Buchhandel
+China und Asien
+Cloud Computing
+Consumer Electronics
+Cybersecurity
+Datenschutz
+Digitalwirtschaft
+E-Commerce
+Europa
+Gaming
+Geschäftsberichte
+Gen Z
+Immobilien
+Inflation
+Insolvenzen
+International
+Konsumklima
+Künstliche Intelligenz (KI)
+LEH
+Live-Shopping
+Logistik
+Luxusgüterindustrie
+Marketing
+Markplätze
+Mobile Commerce
+Mobility
+Möbelmarkt
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Recht
+Re-Commerce
+Retail Media
+Social Media
+Sport
+Stationärhandel
+Studien
+Technologie
+Textilhandel
+TV & Streaming
+Übernahmen
+USA
+Wirtschaft
+Verbraucher
+Weihnachten
+ Aktuelles 
+ Know-How 
+ Podcast 
+ Events 
+ ANZEIGE 
+ Datenabfluss bei mydealz nach Zugriff über Software eines Drittanbieters 
+ Nachrichten 
+Telekom integriert KI für Live-Übersetzungen direkt ins Mobilfunknetz 
+ 15. Dezember 2026 
+ von
+ SHIFT Redaktion 
+ Foto: Deutsche Telekom
+ Key takeaways 
+ ➟ Der Magenta AI Assistant übersetzt Mobilfunkgespräche in 17 Sprachen, beantwortet Fragen und erstellt Zusammenfassungen. Die Beta läuft bis Ende Juni 2027 kostenlos. Danach bietet die Telekom drei Pässe an. 
+ Lesezeit ca. 2 Minuten 
+Ab heute können Kunden der Deutschen Telekom in Deutschland einen KI-Assistenten in Mobilfunkgesprächen testen. Der Magenta AI Assistant übersetzt laut Mitteilung der Telekom in Echtzeit zwischen 17 Sprachen, fasst Gespräche zusammen und beantwortet Fragen während des Anrufs. Die Telekom hat die Technik direkt in ihr Mobilfunknetz integriert. Die Beta läuft bis Ende Juni 2027 kostenlos.
+Live-Übersetzung in 17 Sprachen
+Der Assistent unterstützt Deutsch, Englisch, Französisch, Italienisch, Spanisch, Schwedisch, Dänisch, Finnisch, Kroatisch, Norwegisch, Polnisch, Tschechisch, Griechisch, Türkisch, Russisch, Ukrainisch und Arabisch. Für die Übersetzung setzt die Telekom ein Sprachmodell von OpenAI ein. Das Modell kann laut Telekom gleichzeitig Sprache verarbeiten und die Übersetzung ausgeben.
+Für Antworten auf Fragen während des Telefonats und für Gesprächszusammenfassungen nutzt die Telekom die Plattform ElevenAgents von ElevenLabs. Der Assistent kann während des Anrufs aktuelle Informationen abrufen und die Antwort vorlesen. Die Zusammenfassung lässt sich anschließend in der MeinMagenta-App nachlesen und an den Gesprächspartner weiterleiten.
+ Anzeige
+Gewinnen in der Plattform-Ökonomie
+ von Alexander Graf – der Leitfaden für Handelsentscheider
+ ★★★★☆ 4,4 / 5 Sterne
+ Jetzt bei Amazon entdecken
+Gesprächspartner müssen der KI-Nutzung zustimmen
+Nach der Buchung in der MeinMagenta-App lässt sich die gewünschte Funktion im Gespräch mit „Hey Magenta“ und dem Namen der Funktion oder per Tastenkombination aufrufen. Eine Ansage informiert den Gesprächspartner über den Einsatz der KI. Er kann mündlich oder per Tastendruck zustimmen, ablehnen oder die Funktion während des Telefonats jederzeit beenden.
+Nach Angaben der Telekom zeichnet der Dienst die Anrufe nicht auf und nutzt sie nicht für das KI-Training. Die Gesprächsinhalte werden für die jeweils aktivierte Funktion in Echtzeit verarbeitet und laut Telekom nicht gespeichert. Dafür nutzt der Konzern eigene Infrastruktur und genehmigte Partnerumgebungen. OpenAI und ElevenLabs verarbeiten die Daten laut Telekom innerhalb der EU. Die Kundendaten verbleiben dem Unternehmen zufolge bei der Telekom.
+Telekom integriert den Assistenten ins Kernnetz
+Den Assistenten hat die Telekom selbst entwickelt. Der Umbau des Kernnetzes auf eine Cloud-Infrastruktur und die Automatisierung technischer Abläufe ermöglichten dem Unternehmen zufolge die Integration. Der Netzwerkausrüster Mavenir unterstützte die Einbindung ins Netz mit seiner Software.
+Nach der kostenlosen Beta kostet der Monatspass 6,95 Euro
+Für die Nutzung ist ein 4G- oder 5G-fähiges Mobiltelefon mit MagentaMobil-Vertrag erforderlich. Auch Kunden mit MagentaMobil PlusKarte oder MagentaMobil Young können den Dienst buchen. Die Buchung erfolgt in der MeinMagenta-App, im Telefonat selbst ist keine zusätzliche App nötig.
+Nach dem Ende der Testphase verlangt die Telekom 1,95 Euro für den Tagespass, 2,95 Euro für den Wochenpass und 6,95 Euro für den Monatspass. Parallel zum deutschen Start führt der Konzern den Assistenten in Griechenland ein. Weitere Länder, in denen die Telekom aktiv ist, sollen 2027 folgen.
+ Tags: 
+ Digitale Infrastruktur, Künstliche Intelligenz, Telekommunikation 
+ Redaktionelles Leitbild |
+LinkedIn-Community 
+ Veröffentlicht am
+ 15. Dezember 2026 
+ ANZEIGE 
+Neueste Beiträge 
+ Spielwaren und Hobbys: Kaufkraft reicht von 79 bis 165 Euro pro Kopf 
+ 19. Dezember 2026 
+ Bundesrat stimmt Spritpreisdeckel zu: Erste Höchstpreise ab 6. Januar 
+ 19. Dezember 2026 
+ OpenAI bringt Marketing-Plugin für Kampagnenplanung in ChatGPT 
+ 19. Dezember 2026 
+ eBay muss Meldewege und Händlerangaben auf seinem Marktplatz verbessern 
+ 19. Dezember 2026 
+ Birkenstock warnt Onlinekunden nach Cyberangriff auf Dienstleister 
+ 19. Dezember 2026 
+ Must-read 
+ ANZEIGE 
+ JANGER E-Commerce 
+Drei Faktoren: Was zeichnet (wirklich) einen erfolgreichen Online-Shop aus? 
+ Wer als Shop-Betreiber, E-Commerce Manager oder Gründer einer E-Commerce-Marke erfolgreich werden möchte, muss drei grundsätzliche Faktoren, Verkaufspsychologie, Außendarstellung und Design sowie Nutzererlebnis, verinnerlichen. 
+ Top-News 
+ Stationärer Möbelhandel 
+IKEA plant bis zu 300 kompakte Filialen in den kommenden zwei Jahren 
+ Physical AI Training 
+NEURA Robotics startet mit Bosch Robotertraining für Handel und Logistik 
+ Digital Services Act 
+EU verhängt Rekord-Bußgeld gegen TikTok und fordert Umbau der Plattform 
+ Sponsored 
+ANZEIGEN 
+ Retail Media Services – Beratung und Expertise für Mediavermarktung 
+ Retouren direkt an Käufer: Startup toern revolutioniert Retourenhandling 
+ Effiziente Buchhaltung und Auftragsabwicklung für Reseller mit Anifora 
+ Letzte Meile und Retouren: Neue Studie zeigt Verbraucherpräferenzen 
+ Studie: Zahlungsbetrug im Einzelhandel in 2023 stark gestiegen 
+ Aktuelles 
+ Bundesbank erwartet für 2027 mehr Wachstum und eine höhere Inflation 
+ 19. Dezember 2026 
+ Bundestag beschließt dreimonatige Speicherpflicht für IP-Adressen 
+ 18. Dezember 2026 
+ EU-Sanktionen: Schröder zieht sich aus Hyperglobus-Aufsichtsrat zurück 
+ 18. Dezember 2026 
+ Grünes Licht für gemeinsame Mediathek-Technik von ARD, ZDF und Deutschlandradio 
+ 18. Dezember 2026 
+ Verbraucherstimmung in Deutschland sinkt zum Jahresauftakt erneut 
+ 18. Dezember 2026 
+ Deutsche Post erhöht das Porto: Standardbrief kostet ab 2027 1,15 Euro 
+ 18. Dezember 2026 
+ Sponsored 
+ANZEIGEN 
+ Neue Shopify Editions mit über 100 Verbesserungen und KI-Tools 
+Partner 
+ swyytr – der digitale Hub für die Food Economy. Jede Menge Information und Inspiration rund um die Lebensmittelbranche. 
+ digital zentral – Das Magazin zu digitaler Transformation, E-Commerce, KI, Technologie, Krypto und vieles mehr 
+Navigation 
+Nachrichten
+Marktdaten
+Know-how
+Kommentare
+Podcast
+Events
+Die besten E-Commerce Podcasts
+Tipps und Updates für Amazon Seller
+Retail Media: News und Wissenswertes
+Sitemap (Übersicht)
+Nachrichten
+Marktdaten
+Know-how
+Kommentare
+Podcast
+Events
+Die besten E-Commerce Podcasts
+Tipps und Updates für Amazon Seller
+Retail Media: News und Wissenswertes
+Sitemap (Übersicht)
+Alle Themen 
+TRENDS 2025
+Amazon
+Apotheken
+Arbeitsmarkt
+B2B
+Baumarkt
+Beauty
+Black Friday
+Börse
+Buchhandel
+China und Asien
+Cloud Computing
+Consumer Electronics
+Cybersecurity
+Datenschutz
+Digitalwirtschaft
+E-Commerce
+Europa
+Gaming
+Geschäftsberichte
+Gen Z
+Immobilien
+Inflation
+Insolvenzen
+International
+Konsumklima
+Künstliche Intelligenz (KI)
+LEH
+Live-Shopping
+Logistik
+Luxusgüterindustrie
+Marketing
+Markplätze
+Mobile Commerce
+Mobility
+Möbelmarkt
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Recht
+Re-Commerce
+Retail Media
+Social Media
+Sport
+Stationärhandel
+Studien
+Technologie
+Textilhandel
+TV & Streaming
+Übernahmen
+USA
+Wirtschaft
+Verbraucher
+Weihnachten
+TRENDS 2025
+Amazon
+Apotheken
+Arbeitsmarkt
+B2B
+Baumarkt
+Beauty
+Black Friday
+Börse
+Buchhandel
+China und Asien
+Cloud Computing
+Consumer Electronics
+Cybersecurity
+Datenschutz
+Digitalwirtschaft
+E-Commerce
+Europa
+Gaming
+Geschäftsberichte
+Gen Z
+Immobilien
+Inflation
+Insolvenzen
+International
+Konsumklima
+Künstliche Intelligenz (KI)
+LEH
+Live-Shopping
+Logistik
+Luxusgüterindustrie
+Marketing
+Markplätze
+Mobile Commerce
+Mobility
+Möbelmarkt
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Recht
+Re-Commerce
+Retail Media
+Social Media
+Sport
+Stationärhandel
+Studien
+Technologie
+Textilhandel
+TV & Streaming
+Übernahmen
+USA
+Wirtschaft
+Verbraucher
+Weihnachten
+Retail-News folgen 
+Newsletter
+LinkedIn
+X (Twitter)
+Threads
+Xing
+Bluesky
+Facebook
+Instagram
+Telegram
+Mastadon
+Google News
+RSS
+Newsletter
+LinkedIn
+X (Twitter)
+Threads
+Xing
+Bluesky
+Facebook
+Instagram
+Telegram
+Mastadon
+Google News
+RSS
+About 
+Kontakt
+Redaktionelles Leitbild
+Kontakt
+Redaktionelles Leitbild
+Rechtliches 
+Datenschutz
+Cookie-Richtlinie
+Impressum
+Datenschutz
+Cookie-Richtlinie
+Impressum
+ © Retail-News Deutschland. Alle Rechte vorbehalten. 
+SHIFT / NAVIGATION
+INDEX2026
+Aktuelles
+Top-Themen
+Amazon
+China und Asien
+Digitalwirtschaft
+E-Commerce
+Künstliche Intelligenz (KI)
+Logistik
+Marktplätze
+Nachhaltigkeit
+Online Marketing
+Payment
+Politik
+Quick Commerce
+Re-Commerce
+Retail Media
+Social Media
+Textilhandel
+Wirtschaft
+Daten
+Geschäftsberichte
+Inflation
+Insolvenzen
+Konsumklima
+Studien
+Übernahmen
+Know-how
+Amazon Seller-Tipps
+Cybersecurity
+E-Commerce
+Datenschutz
+Gen Z
+Kommentare
+Retail Media
+Trends 2025
+Verbraucherschutz
+Events 
+ Suchen
+Independent business journalism.
+Privatsphäre-Informationen
+Um ein optimales Erlebnis zu bieten, verwenden wir Technologien wie Cookies, um Geräteinformationen zu speichern und/oder darauf zuzugreifen. Wenn du diesen Technologien zustimmst, können wir Daten wie das Surfverhalten oder eindeutige IDs auf dieser Website verarbeiten. Wenn du deine Zustimmung nicht erteilst oder zurückziehst, können bestimmte Merkmale und Funktionen beeinträchtigt werden.
+Wir weisen darauf hin, dass nach der Rechtsprechung des Europäischen Gerichtshofs die USA derzeit kein mit der EU vergleichbares Datenschutzniveau haben und das Risiko der unbemerkten Datenverarbeitung durch staatliche Stellen besteht.
+Diese Zustimmung kann jederzeit in den Cookie-Einstellungen, in denen weitere Details zu unseren Cookies beschrieben sind, widerrufen oder abstufen. Nähere Informationen zu Cookies finden Sie in unserer Datenschutzerklärung.
+ Funktional
+ Funktional
+ Immer aktiv 
+ Die technische Speicherung oder der Zugang ist unbedingt erforderlich für den rechtmäßigen Zweck, die Nutzung eines bestimmten Dienstes zu ermöglichen, der vom Teilnehmer oder Nutzer ausdrücklich gewünscht wird, oder für den alleinigen Zweck, die Übertragung einer Nachricht über ein elektronisches Kommunikationsnetz durchzuführen.
+ Vorlieben
+ Vorlieben
+ Die technische Speicherung oder der Zugriff ist für den rechtmäßigen Zweck der Speicherung von Präferenzen erforderlich, die nicht vom Abonnenten oder Benutzer angefordert wurden.
+ Statistiken
+ Statistiken
+ Die technische Speicherung oder der Zugriff, der ausschließlich zu statistischen Zwecken erfolgt.
+ Die technische Speicherung oder der Zugriff, der ausschließlich zu anonymen statistischen Zwecken verwendet wird. Ohne eine Vorladung, die freiwillige Zustimmung deines Internetdienstanbieters oder zusätzliche Aufzeichnungen von Dritten können die zu diesem Zweck gespeicherten oder abgerufenen Informationen allein in der Regel nicht dazu verwendet werden, dich zu identifizieren.
+ Marketing
+ Marketing
+ Die technische Speicherung oder der Zugriff ist erforderlich, um Nutzerprofile zu erstellen, um Werbung zu versenden oder um den Nutzer auf einer Website oder über mehrere Websites hinweg zu ähnlichen Marketingzwecken zu verfolgen.
+Optionen verwalten
+Dienste verwalten
+Verwalten von {vendor_count}-Lieferanten
+Lese mehr über diese Zwecke
+ Akzeptieren
+ Ablehnen
+ Einstellungen
+ Einstellungen speichern
+ Einstellungen
+{title}
+{title}
+{title}
+Zustimmung verwalten

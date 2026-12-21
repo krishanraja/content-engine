@@ -1,0 +1,171 @@
+Amazon Says Bedrock Now Mostly Runs On Trainium — TradingView News
+
+ Search
+
+ Products
+
+ Community
+
+ Markets
+
+ Brokers
+
+ More
+
+ EN
+
+Get started
+
+News
+/GuruFocus
+/Amazon Says Bedrock Now Mostly Runs On Trainium
+
+Amazon Says Bedrock Now Mostly Runs On Trainium
+Less than 1 min read
+
+AMZN
+
+Amazon AMZN says more than half of its Bedrock AI service now runs on its own custom chips, marking a major shift toward in-house infrastructure at AWS.
+AWS Chief Marketing Officer Julia White told The Information's TITV that BedrockAmazon's cloud service for hosting and training AI modelsrelies primarily on its Trainium processors, with Nvidia (NVDA) GPUs still used alongside them. It's the first time Amazon has disclosed how widely Trainium is deployed inside Bedrock, signaling a meaningful step toward reducing reliance on Nvidia's hardware.
+Bedrock hosts models from partners like Anthropic, and until now, it was unclear how much of the service ran on Amazon's own chips. White's comments suggest that using Trainium helps AWS cut costs and boost margins, since the chips are purpose-built for AI training and inference, not general graphics work. AWS also offers Trainium-based servers at a lower price than GPU-powered ones, adding competitive leverage as AI cloud demand surges.
+Building around Trainium could help Amazon control hardware supply, pricing, and performance as hyperscalers look to curb their dependence on Nvidia. Microsoft (MSFT) has also said it plans to rely more on its own custom silicon in future data centers.
+Investors will watch for how far AWS extends Trainium adoption and whether cost savings show up in upcoming quarters.
+GuruFocus
+Read more from GuruFocus
+
+AMZN chart 
+
+Analyze on Supercharts
+
+Latest news 
+
+More news from GuruFocus 
+
+Made by humans
+
+English
+Select market data provided by ICE Data Services. Select reference data provided by FactSet. Copyright © 2026 FactSet Research Systems Inc.Copyright © 2026, American Bankers Association. CUSIP Database provided by FactSet Research Systems Inc. All rights reserved. SEC filings and other documents provided by Quartr.© 2026 TradingView, Inc. 
+SOC 2 Compliant
+
+More than a product
+Supercharts
+Screeners
+Stocks
+ETFs
+Bonds
+Crypto coins
+CEX pairs
+DEX pairs
+Pine
+Heatmaps
+Stocks
+ETFs
+Crypto coins
+Calendars
+Economic
+Earnings
+Dividends
+IPOs
+More products
+News Flow
+Portfolios
+Fundamental Graphs
+Yield Curves
+Options
+Macro Maps
+Pine Script®
+MCP Server
+Apps
+Mobile
+Desktop
+Community
+Social network
+Wall of Love
+Refer a friend
+Creator program
+House Rules
+Moderators
+Ideas
+Trading
+Education
+Editors' picks
+Pine Script
+Indicators & strategies
+Wizards
+Freelancers
+Marketplace
+
+Tools & subscriptions
+Features
+Pricing
+Market data
+Gift plans
+Trading
+Overview
+Brokers
+Brokers comparison
+The Leap
+Special offers
+CME Group futures
+Eurex futures
+US stocks bundle
+About company
+Who we are
+Space mission
+Blog
+Help Center
+Careers
+Media kit
+Merch
+Tarot cards for traders
+The C63 TradeTime
+Policies & security
+Terms of Use
+Disclaimer
+Privacy Policy
+Cookies Policy
+Accessibility Statement
+Trust Center
+Security tips
+Bug Bounty program
+Status page
+Business solutions
+Widgets
+Charting libraries
+Lightweight Charts™
+Advanced Charts
+Trading Platform
+Growth opportunities
+Advertising
+Brokerage integration
+Partner program
+Education program
+
+Community
+Social network
+Wall of Love
+Refer a friend
+Creator program
+House Rules
+Moderators
+Ideas
+Trading
+Education
+Editors' picks
+Pine Script
+Indicators & strategies
+Wizards
+Freelancers
+Marketplace
+
+Business solutions
+Widgets
+Charting libraries
+Lightweight Charts™
+Advanced Charts
+Trading Platform
+Growth opportunities
+Advertising
+Brokerage integration
+Partner program
+Education program

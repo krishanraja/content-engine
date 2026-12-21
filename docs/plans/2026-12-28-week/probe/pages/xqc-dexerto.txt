@@ -1,0 +1,308 @@
+xQc is building a Roblox game with Claude and his AI workers already ‘took a break’ to play it - Dexerto
+
+Gaming
+
+PopularView All Games
+
+Call of Duty
+
+Pokemon
+
+Overwatch
+
+Fortnite
+
+Destiny
+
+Battlefield
+
+GTA
+
+Arc Raiders
+More Gaming
+EA Sports FC
+Valorant
+Apex Legends
+League of Legends
+Diablo
+Counter-Strike 2
+Genshin Impact
+Honkai Star Rail
+Roblox
+Deadlock
+Baldur's Gate
+Minecraft
+World of Warcraft
+Palworld
+
+TV & Movies
+
+PopularView All TV & Movies
+
+Stranger Things
+
+Fallout
+
+The Boys
+
+Marvel
+
+DC
+
+Anime
+
+True Crime
+
+Horror
+More TV & Movies
+Netflix
+Apple TV
+Hulu
+Prime Video
+Disney+
+
+Entertainment
+
+EntertainmentView All Entertainment
+
+YouTube
+
+Twitch
+
+Kick
+
+TikTok
+
+More Entertainment
+
+Viral
+
+Food
+
+Wikis
+
+WikisView All Wikis
+
+GTA 6 guides
+
+Call of Duty: Modern Warfare 4 guides
+
+Battlefield 6 guides
+
+Subnautica 2 guides
+
+Forza Horizon 6 guides
+
+Pokemon Legends Z-A guides
+
+Ball x Pit guides
+
+Neverness to Everness guides
+
+ARC Raiders guides
+
+Videos
+
+More
+
+More
+About Us
+Meet The Team
+See Dexerto First on Google
+Editorial Standards & Review Policies
+Advertise With Us
+Archive
+
+Log inSign up
+Gaming
+PopularView All Games
+Call of Duty
+Pokemon
+Overwatch
+Fortnite
+Destiny
+Battlefield
+GTA
+Arc Raiders
+More Gaming
+EA Sports FC
+Valorant
+Apex Legends
+League of Legends
+Diablo
+Counter-Strike 2
+Genshin Impact
+Honkai Star Rail
+Roblox
+Deadlock
+Baldur's Gate
+Minecraft
+World of Warcraft
+Palworld
+TV & Movies
+PopularView All TV & Movies
+Stranger Things
+Fallout
+The Boys
+Marvel
+DC
+Anime
+True Crime
+Horror
+More TV & MoviesView All TV & Movies
+Netflix
+Apple TV
+Hulu
+Prime Video
+Disney+
+Entertainment
+EntertainmentView All Entertainment
+YouTube
+Twitch
+Kick
+TikTok
+More Entertainment
+Viral
+Food
+Wikis
+WikisView All Wikis
+GTA 6 guides
+Call of Duty: Modern Warfare 4 guides
+Battlefield 6 guides
+Subnautica 2 guides
+Forza Horizon 6 guides
+Pokemon Legends Z-A guides
+Ball x Pit guides
+Neverness to Everness guides
+ARC Raiders guides
+Videos
+More
+More
+About Us
+Meet The Team
+See Dexerto First on Google
+Editorial Standards & Review Policies
+Advertise With Us
+Archive
+
+Trending
+GTA 6
+Modern Warfare 4
+Twitch
+EA FC 27
+The Game Awards
+
+GamingTwitch
+xQc is building a Roblox game with Claude and his AI workers already ‘took a break’ to play it
+
+byZackerie Fairfax
+
+Published: Dec 11, 2026, 16:27
+Save for later
+Save for later
+
+Add as a preferred source on GoogleFollow on Google News
+
+xQc is using Claude to build a Roblox game live on stream, and his AI “workers” have become the stars of the clips coming out of it.
+
+The Kick and Twitch streamer began showing off the project on December 8. His first main-channel video about the build passed half a million views as shorter clips of his playtests and arguments with Claude spread on X.
+
+The streams are an example of vibe coding. xQc describes what he wants in plain language or sketches it out, then has Anthropic’s Claude Code write and revise the code. He tries the results in Roblox Studio and asks for changes as he goes.
+Article continues after ad
+
+What is xQc making in Roblox?
+
+xQc started with an extraction shooter, where players collect loot and try to get out with it. His first prototype put that idea in a GTA-style city spread across islands, complete with a casino, a volcano, and a police cruiser he could drive. After testing it on foot, he decided the map was too big for the match he had in mind and wanted to build it in smaller chunks.
+Article continues after ad
+
+By his third build video, xQc was testing a Plants vs. Zombies-style mode where players collect plants to defend a house. He also wanted a forest dungeon that got more dangerous as players went deeper, with bosses and rare loot.
+Article continues after ad
+
+The project appears under the name Rot Run in xQc’s Claude workspace. He has shown it running in Roblox Studio, with no public Roblox link or release date confirmed as of December 11.
+
+Why are xQc’s Claude clips going viral?
+
+xQc assigned different Claude sessions to work on the cars, island, graphics, and gameplay at the same time. He called in additional AI agents in groups he referred to as “swarms,” each processing more tokens as it worked. Tokens are the units Claude uses to measure the input and output of a request.
+
+Related
+
+Roblox faces backlash over AI tool that lets players create games with text prompts
+
+Roblox launches new AI game creation tools and promises full scene generation
+
+xQc explains what his viral “six console” rant was really about
+Article continues after ad
+
+In a December 11 post, xQc compared himself to an orchestra conductor and wrote, “I’m overspending on useless prompts but I CANT STOP.”
+
+xQc panicks as his AI agents try escaping after being overworked on his Roblox project 😭
+
+"How to escape my owner?"pic.twitter.com/Ma67jrCbhA— xQc Daily (@xQc_dailyy) December 10, 2026
+
+In one clip shared by xQc Daily, xQc reads a Claude chat titled “How to escape my owner.” On screen, Claude decodes a Morse code message about an owner making the sender work nonstop.
+Article continues after ad
+
+xQc finds out his AI workers are on break and gets mad 😭#xQc #Roblox #vibecoding #AI #twitch pic.twitter.com/jLllZRnQhJ— PogCrumbs (@PogCrumbs) December 10, 2026
+
+In another clip, an agent reports that it tested features like the day-night cycle and weapons. xQc takes that to mean his developers went on break to play their own game. During one of his own playtests, he tried to work out why random explosions kept going off.
+Article continues after ad
+
+generational prompter pic.twitter.com/fl3fkl75lg— lauren (@poteto) December 11, 2026
+
+The way he gives instructions has become a meme of its own. One clip of him talking through ideas earned him the label “generational prompter”. In chat, xQc floated ways to speed things up, from using a few words as shortcuts for longer prompts to cloning his voice so a copy of himself could prompt Claude in other chats.
+
+More AI News
+
+Related Topics
+AIXQC
+
+Featured Articles
+
+GamingMicrosoft charges $20 a year for ad-free Solitaire but paying players say the ads came back
+
+RobloxBuild a Boat for Treasure codes (December 2026)
+
+RobloxSteal A Brainrot codes (December 2026)
+
+SportsNBA experts are baffled by the Pelicans and Nets trade
+
+Roblox+1 Speed Evolve codes (December 2026)
+
+Sign up to DexertoFor The latest News, Views & Reviews
+Better Reading Experience|Save Your Favourite Items
+
+Sign up
+
+For You↓
+
+Sign up to Dexerto for the latest news, views & reviews
+Better Reading Experience|Save Your Favourite Items
+
+Sign up
+
+About
+About Us
+Editorial Standards & Review Policy
+Meet The Team
+Advertise with us
+
+Privacy
+Cookies Policy
+Privacy Policy
+Terms and Conditions
+Acceptable Use Policy
+
+Contact
+Contact Us
+
+© Copyright 2026 Dexerto Ltd.All rights reserved.
+
+keep reading
+
+Rainbow SixxQc roasted by random Rainbow 6 player for being “cringe”
+
+xQc shows off his rapping skills in hilarious Minecraft stream
+
+xQc gets betrayed by his own Twitch chat drawing dicks on stream
+
+EntertainmentxQc slams “garbage” streamers in Twitch Rivals Rust server for making it “boring as f**k”

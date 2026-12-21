@@ -1,3 +1,4 @@
+import { FORECAST_RULE } from '../../../../packages/contracts/src/whys.js'
 import type { ModelItem, WeekModel } from './_weekModel.js'
 import type { ViewMaterial } from './_writeBack.js'
 
@@ -120,7 +121,7 @@ export function whysResearchPrompt(c: WhysPromptInput): string {
       + 'and its source, mark every estimate as one, and say plainly where sources disagree. Look for the concrete, human '
       + 'examples a viewer would remember.',
     'The landing, where the ladder ends: what this shows (the root insight, one or two sentences) and one open question handed '
-      + 'to the viewer. Never a verdict, a forecast, odds, how sure anyone is, or a lesson for leaders.',
+      + 'to the viewer. For an industry development, explain the mechanism or compare two plausible scenarios, the assumption separating them and a public signal that distinguishes them. Drop the headline if neither reveals anything new. ' + FORECAST_RULE,
     'How to answer: one Markdown document. Its first line is exactly:\n'
       + `piece_id: ${c.pieceId}\n`
       + `Right after it, a fenced code block opened with ${fence}why-ladder and closed with ${fence}, holding the ladder as JSON in `

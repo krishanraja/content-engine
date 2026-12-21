@@ -368,8 +368,10 @@ def hub_source(wk, read, today=None):
     return {'read_from': read_from, 'items': items, 'trends': trends, 'skipped': skipped}
 
 
-def gather(week, call=None, out_dir=None, read=None, ai=None):
+def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     """(path written, summary lines). call: (method, path, body) -> (status, text), the engine key by default."""
+    import mission_research
+    research = mission_research.load(missions) if missions else None
     call = call or making._engine_call
     wk = monday(week).isoformat()
     if read is None:
@@ -407,6 +409,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None):
         'series': [dict(s, mandate=next((x.get('mandate') for x in options.get('series') or [] if x.get('slug') == s.get('slug')), None))
                    for s in sources.get('series') or []],
         'unassigned': sources.get('unassigned') or [],
+        **({'mission_research': research} if research is not None else {}),
         'his_relayed': relayed,
         'inspiration': inspo,
         'must_cover': must_cover,
@@ -448,6 +451,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None):
         # What his audience did with each piece of the eight weeks before (F2, 2026-11-29): GA4 sign-ups and visits on its
         # posts' own utm_content, counts only, null with the reason where unknown, never zero (options.ts readAudience).
         # None when the route predates it.
+        'story_feedback': sources.get('story_feedback') if isinstance(sources.get('story_feedback'), dict) else {},
         'audience': sources.get('audience') if isinstance(sources.get('audience'), dict) else None,
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
@@ -497,6 +501,8 @@ def gather(week, call=None, out_dir=None, read=None, ai=None):
     lines += [f'  must cover: {m.get("what")}' for m in must_cover]
     lines += [f'  {s.get("slug")}: {len(s.get("pool") or [])} in the pool' for s in out['series']]
     lines += [f'  empty: {e.get("source")}: {e.get("why")}' for e in out['empty']]
+    if research is not None:
+        lines.append(f"  private research: {len(research['leads'])} questions, {research['held']} held. Never cite a mission as a source.")
     return path, lines
 
 
@@ -1505,7 +1511,23 @@ def self_test():
         return (200, json.dumps(answers[path])) if path in answers else (404, 'no')
     problems = []
     with tempfile.TemporaryDirectory() as tmp:
+        # A mission can seed a private question only. Reject blocked and unverified claims.
+        receipt = {'id': 'full-time:2026-10-20:qa', 'repo': 'full-time', 'status': 'verified',
+                   'blocked': False, 'evidence': ['private-fixture'], 'learning': 'private-fixture'}
+        receipts = Path(tmp) / 'receipts.json'
+        receipts.write_text(json.dumps([receipt, dict(receipt, blocked=True), dict(receipt, status='planned'),
+                                        dict(receipt, evidence=[]), dict(receipt, id='other:2026-10-20')]))
+        path, lines = gather('2026-10-26', call, tmp, read=lambda p: {}, missions=receipts)
+        receipt_calls = calls.copy()
+        calls.clear()
+        research = json.loads(path.read_text())['mission_research']
+        if research['held'] != 4 or len(research['leads']) != 1 or 'private-fixture' in path.read_text():
+            problems.append('the private research handoff included an unverified source or receipt text')
         path, lines = gather('2026-10-26', call, tmp, read=lambda p: {})
+        if calls != receipt_calls:
+            problems.append('a private receipt changed the gather network calls')
+        if 'mission_research' in json.loads(path.read_text()):
+            problems.append('a later gather retained old receipt questions')
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         if {m for m, _ in calls} != {'GET'} or len(calls) != 8:
             problems.append(f'gather must only read, its two sources, three past boards, this week\'s board and the curation mix ({len(calls)} reads)')
@@ -1677,6 +1699,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd')
     g = sub.add_parser('gather', help='read every source and the queue into docs/plans/<Monday>-week/sources.json')
     g.add_argument('week', help='the Monday the week starts on, YYYY-MM-DD')
+    g.add_argument('--missions', help='private Control Center JSON receipts for research questions only')
     g.add_argument('--out-dir', help='write sources.json here instead (a test)')
     t = sub.add_parser('taps', help='his Combine taps on a week\'s board, as synthesize bodies (only those Krish wrote)')
     t.add_argument('week', help='the Monday of the board the taps are on, YYYY-MM-DD')
@@ -1797,8 +1820,8 @@ def main(argv=None):
         ap.print_help()
         return 2
     try:
-        path, lines = gather(args.week, out_dir=args.out_dir)
-    except (FeedError, making.MakingError) as error:
+        path, lines = gather(args.week, out_dir=args.out_dir, missions=args.missions)
+    except (FeedError, making.MakingError, OSError, ValueError) as error:
         print(f'board_feed gather: {error}', file=sys.stderr)
         return 1
     print('\n'.join(lines))

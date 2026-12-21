@@ -31,6 +31,30 @@ Counts only: never a name, an address or a message.
   to a judge.
 - Say the count of measured pieces in your reply, and its line in `empty` when there is one.
 
+### How audience evidence affects selection (Krish, 17 December 2026)
+
+Give equal priority to real experiments with measurable stakes and workplace stories that reveal surprising
+behaviour. Search the existing pool for dated, attributable demand for both. Check the original report and look for
+independent coverage. Record the audience measure, channel, time window, denominator and source in the pitch when
+available. Repeated coverage alone shows news interest. Never convert a mention into a reader, visitor or subscriber.
+A bare industry announcement stays out of the lead. Ask why until the evidence runs out, or show two plausible
+scenarios with distinct triggers and consequences. Spell out the interesting question and who is affected.
+
+Read story_feedback by idea ID and audience.pieces by publication ID. article_visits counts GA4 landing sessions on
+the exact published path in the first seven days. Keep that separate from sign-ups on tagged links. Compare within
+one series. Use the measured adjustment only once, in order. The blind panel, his own instructions, hard floors,
+approved pieces and the publishing gate remain independent. Show the strongest contrasting example, the sample size
+and what would change the recommendation. A small sample is a reason to test, never a permanent rule.
+
+For each story, distributed_on lists channels with a recorded live URL. A distribution link alone proves no click.
+Read channels for the publication counter's matched subscription clicks and accepted forms by channel. Read posts
+for GA4 tagged sessions and sign-up sessions. They can overlap. Never add these two sets of conversions.
+Read returns for first arrivals and subsequent page sessions from the original tag over the next seven days.
+A return visit is a session. It cannot establish that a particular subscriber returned. Shared bios remain unassigned.
+Compare at least three similar stories and three alternatives in one series. When each has at least 20 first arrivals,
+use return visits per 100 new readers. Otherwise use comparable accepted forms per 100 clicks, then sign-up sessions,
+then article visits. Keep evidence gaps explicit and use the engine adjustment only once.
+
 ## The curation mix in force (`curation_mix`)
 
 The gather reads the mix in force once and writes it here: its `version`, `shares` per bucket, the `sectors` he

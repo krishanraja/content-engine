@@ -926,6 +926,24 @@ class SaturdayTest(unittest.TestCase):
     def test_earlier_boards_keep_their_shape(self):
         self.assertEqual(ic.saturday_findings(dict(sat(sat_option(kind='meme')), week_start='2026-11-23'), '2026-11-23', FLOWS, [], None), [])
 
+    def test_an_unverified_post_in_the_sheet_is_not_a_carousel_to_model_on(self):
+        # 16 Dec: "Post (image/carousel unverified)" counted as a carousel because its type held the word (lookalike.py
+        # is_carousel); a Saturday option modelled on one is refused, and one modelled on a real carousel passes.
+        unverified = 'https://www.instagram.com/p/unverified1/'
+        posts = [{'url': CAROUSEL_POST, 'type': 'Carousel', 'pages': 5, 'reliance': 'full_media'},
+                 {'url': unverified, 'type': 'Post (image/carousel unverified)', 'pages': None, 'reliance': 'caption_and_time'}]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / '2026-11-30-week'
+            folder.mkdir()
+            (folder / 'lookalike-input.json').write_text(json.dumps({'posts': posts, 'warnings': []}))
+            (folder / 'lookalike.json').write_text(json.dumps({'patterns': [{'id': 'p1', 'card_flow': FLOW}]}))
+            flows, feed, carousels = board_feed.saturday_inputs('2026-11-30', plans=tmp)
+        self.assertEqual(carousels, [CAROUSEL_POST])
+        got = ic.saturday_findings(sat(sat_option(lookalike={'pattern': 'p1', 'beats': unverified})), '2026-11-30', flows, feed, carousels)
+        self.assertEqual(len(got), 1, got)
+        self.assertIn('does not hold as a carousel', got[0]['line'])
+        self.assertEqual(ic.saturday_findings(sat(sat_option()), '2026-11-30', flows, feed, carousels), [])
+
 
 CLIP_PAGE = 'https://www.reddit.com/r/MemeTemplatesOfficial/comments/abc{n}/x/'
 

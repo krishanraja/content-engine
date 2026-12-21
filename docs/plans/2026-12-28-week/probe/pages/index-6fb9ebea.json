@@ -1,0 +1,29 @@
+{
+  "https://www.goodfire.com/blog/our-series-c": {
+    "file": "goodfire-series-c.txt"
+  },
+  "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability": {
+    "file": "tnw-goodfire.txt"
+  },
+  "https://www.unite.ai/goodfire-raises-200m-series-c-to-solve-ai-interpretability/": {
+    "file": "unite-goodfire.txt"
+  },
+  "https://fourweekmba.com/ai-goodfire-raises-200m-at-2-1b-up-68-since-february/": {
+    "unreadable": "HTTP 403, access refused"
+  },
+  "https://www.newsquawk.com/headlines/goodfire-will-soon-spend-at-least-usd-10mln-to-fully-reverse-engineer-an-open-weight-model-from-alibabas-baba-qwen-semafor-reports": {
+    "file": "newsquawk-goodfire-qwen.txt"
+  },
+  "https://www.goodfire.com/blog/our-series-b": {
+    "file": "goodfire-series-b.txt"
+  },
+  "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai": {
+    "file": "goodfire-openai-collab.txt"
+  },
+  "https://www.goodfire.com/blog/accelerating-interpretability": {
+    "file": "goodfire-accelerating-interp.txt"
+  },
+  "https://www.goodfire.com/research/kimi-k3-1-monitors": {
+    "file": "goodfire-kimi-monitors.txt"
+  }
+}

@@ -1,0 +1,294 @@
+Nous Research launches Hermes Mobile app for iOS and Android
+Skip to content
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+System
+Light
+Dark
+Log in
+Create account
+Fear & Greed
+12
+Extreme Fear
+Crypto market
+$1.80T
++4%
+24h breadth
+222 up
+25 down
+Bitcoin
+$47,339
++5.1%
+Ethereum
+$1,564
++5.4%
+Solana
+$60
++7.6%
+XRP
+$0.798
++4.7%
+BNB
+$456
++3.8%
+Top gainers
+VELO
+$0.0019
++25.1%
+GNO
+$82
++23.2%
+KNTQ
+$0.220
++23.2%
+Top losers
+GALA
+$0.00100
+−10.5%
+DGAI
+$0.744
+−5.5%
+PI
+$0.052
+−4.5%
+Stocks
+NVDA
+$141
++2.5%
+TSLA
+$393
++4.6%
+AAPL
+$338
++2.7%
+MSFT
+$452
++2.9%
+COIN
+$94
++0.9%
+Fear & Greed
+12
+Extreme Fear
+Crypto market
+$1.80T
++4%
+24h breadth
+222 up
+25 down
+Bitcoin
+$47,339
++5.1%
+Ethereum
+$1,564
++5.4%
+Solana
+$60
++7.6%
+XRP
+$0.798
++4.7%
+BNB
+$456
++3.8%
+Top gainers
+VELO
+$0.0019
++25.1%
+GNO
+$82
++23.2%
+KNTQ
+$0.220
++23.2%
+Top losers
+GALA
+$0.00100
+−10.5%
+DGAI
+$0.744
+−5.5%
+PI
+$0.052
+−4.5%
+Stocks
+NVDA
+$141
++2.5%
+TSLA
+$393
++4.6%
+AAPL
+$338
++2.7%
+MSFT
+$452
++2.9%
+COIN
+$94
++0.9%
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Menu
+Search Crypto Briefing
+Crypto
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+Crypto sections
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Create account
+Log in
+Appearance
+System
+System
+Light
+Dark
+Español
+Nous Research launches Hermes Mobile app for iOS and Android
+Photo: Tima Miroshnichenko / Pexels
+The Hermes agent app brings chat, routines, connections, provider switching and machine access to phones.
+by
+Diego Almada Lopez
+Wed 16 Dec 2026 · 12:11 EST
+·
+3 min read
+In
+AI
+Share
+this.removeAttribute('data-copied'), 2000);"
+class="w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors"
+aria-label="Copy link"
+>
+Follow on Google
+Nous Research has put its Hermes agent on the phone. The company has launched Hermes Mobile, an app for iOS and Android that lets users run their AI agents when they’re away from a desk.
+According to
+hermesagent.com
+, the app includes chat, routines, connections, provider switching and machine access. The agent you set up on a computer can now come with you on the train.
+Crypto Briefing News API
+Get this story, and everything we publish, as JSON tagged by asset. Built for apps, bots and AI agents.
+Get a free API key →
+What the app actually does
+The feature list reads like a remote control for a personal AI setup. Chat is the obvious piece. You talk to your agent the same way you would on desktop.
+Routines are the more interesting addition. Users tell Hermes what they need and when, and the agent handles recurring tasks on a schedule. It works like a calendar reminder that does the chore instead of reminding you to do it.
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Provider switching lets users change which model provider powers the agent. Machine access lets the phone reach the computer the agent runs on.
+The app also has one-click access to Nous Portal, which connects agents to LLMs, image and video models, and tools.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+We respect your privacy. Unsubscribe anytime.
+Hermes Mobile also supports iPadOS. It connects to the user’s own Hermes gateway, which can be self-hosted or cloud-based. So the phone is a window into infrastructure the user already controls, rather than a separate product with its own walls.
+From beta to app stores
+The release follows a limited beta that began at NousCon 2026 in late October. Testers got early builds through TestFlight and Firebase App Distribution, the usual side doors for apps that are not yet public.
+Listing the app in the official stores ends that invite-only phase. Alongside the mobile launch, Nous Research also redesigned Hermes Desktop and introduced a new Webapp.
+The Hermes Agent is built on an open-source foundation. Nous Research has been expanding paid cloud offerings while keeping free options for people who self-host.
+What this means
+The gateway setup is the design choice that matters most here. Because the app talks to a gateway the user runs, self-hosters keep control of their setup and still get a mobile interface. Cloud users get the same app without managing a server.
+That split matches how the company makes money. Free self-hosting earns goodwill with open-source users. Paid cloud hosting brings in revenue from users who would rather not maintain their own machines.
+Provider switching also says something about strategy. If users can swap model providers from a phone, Nous is placing Hermes as a layer above any single model instead of tying users to one vendor.
+Advertisement
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Disclosure:
+This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our
+Editorial Policy
+.
+Next in AI
+Michael Burry bets against Corebridge Financial over AI data center exposure
+Crypto Briefing
+Pro
+Follow the news about what you own.
+Add your holdings to find related stories in Pro.
+Create a free account
+Crypto and stocks news, every morning.
+Sections
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Predictions
+AI
+Tech
+Data
+Newsletter
+Company
+About us
+Team
+Contact
+Advertising
+News API
+Follow
+X
+Facebook
+Telegram
+LinkedIn
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our
+Disclaimer & risk disclosure
+.
+© Decentral Media and Crypto Briefing® 2026.
+Editorial policy
+Disclaimer
+Press release disclaimer
+Privacy policy
+RSS
+Español
+System
+Light
+Dark
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+×
+Free daily briefing
+Email address
+Join
+×
+Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+Create account
+Not now
+Privacy policy

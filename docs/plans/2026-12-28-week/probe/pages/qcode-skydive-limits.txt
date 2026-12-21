@@ -1,0 +1,153 @@
+# Skydive Usage Limits: Hours per Week by Plan and the Shared ChatGPT + Codex Allowance (December 2026)
+
+_Updated 2026-12-16 · QCode_
+
+**As of 2026-12-15, Skydive is available in the ChatGPT desktop app for macOS to Pro users outside the European Economic Area, the United Kingdom and Switzerland, and to Business Premium users globally — and every action it takes or time it spends listening is charged against your existing ChatGPT and Codex usage limits.** OpenAI's own hours table, published with the launch on 2026-12-14, says that spending the entire weekly allowance on Skydive buys 5 hours/week on Pro 100, 10 hours/week on Pro 200, 25 hours/week on Pro 500 at Default speed and 2.7 hours/week at Fastest speed, and 5 hours/week on Business Premium. Free, Go and Plus are not listed, Windows is not available yet, and OpenAI has announced no API.
+
+> QCode is an independent third-party API service, not affiliated with OpenAI or Anthropic; facts checked on 2026-12-15 against the official pages linked below.
+
+## Key facts
+
+- OpenAI announced Skydive on 2026-12-14 as a computer-use interface in the ChatGPT desktop app for macOS that turns spoken or typed words into actions; OpenAI says it is over 10× faster than ChatGPT's existing computer use, with a response time 17× faster on the Default tier (OpenAI's own measurement).
+- Availability from 2026-12-14: all Pro users outside the European Economic Area (EEA), the United Kingdom and Switzerland, and all Business Premium users globally. Free, Go and Plus are not named.
+- Skydive "will pull from your existing ChatGPT and Codex usage limits when taking an action or while it's listening," per the official announcement (2026-12-14).
+- Whole allowance spent on Skydive, per OpenAI's table (2026-12-14): Pro 100 5 hours/week · Pro 200 10 hours/week · Pro 500 (Default) 25 hours/week · Pro 500 (Fastest) 2.7 hours/week · Business Premium 5 hours/week.
+- OpenAI's Chat and Work page dated 2026-12-14 says ChatGPT and Codex now share one usage allowance on Plus, Pro and Business, with the change rolling out; text replies on Instant do not count toward it, but a step to higher reasoning or an image generation does, even if the chat started on Instant.
+- Settings → Usage shows how much allowance is left and when it resets; you can keep chatting on Instant after you reach the limit.
+- A Codex CLI or Claude Code session billed through an API key is charged per token and does not draw on the ChatGPT and Codex allowance; QCode serves GPT on `https://api.qcode.cc/openai` and Claude on `https://api.qcode.cc/api` (2026-12-15).
+
+## What Skydive is and what OpenAI claims
+
+Skydive is OpenAI's new interface for your computer that turns words into actions: you speak or type, and it sees the screen and clicks, types and navigates apps in real time. OpenAI announced it on 2026-12-14 in the [ChatGPT desktop app for macOS](https://openai.com/index/meet-skydive/). On first use you click the new icon in the bottom-left corner of the app, to the right of your profile; after that you start a session from the Skydive icon in ChatGPT, the icon in your dock, or a keyboard shortcut; stop with the on-screen stop button, Escape twice or the shortcut. You can mix typing and voice, adjust mouse speed, and take control anytime by moving your mouse; OpenAI says Skydive pauses before actions such as sending a message or permanently deleting files. It can also overlay graphics, text and annotations on your screen.
+
+OpenAI's speed figures are its own measurements. The announcement says Skydive is over 10× faster than ChatGPT's existing computer use and that its response time is 17× faster on the Default tier, or 26× faster on the Fastest tier, than the same model with existing ChatGPT computer use. On the OSWorld 2.1 desktop benchmark, OpenAI reports around 2 minutes per task with similar accuracy, against 11 minutes before, and a reported median human time of 1.6 hours per task. The page also states that screen images, video and microphone audio are never stored or retained, though it may keep a transcript, a text-based screen summary, and an action record if a safety check flags a concern. The stated limitation is that Skydive still has to wait for apps and websites to respond.
+
+## Availability and hours by plan
+
+As of 2026-12-15, Skydive is limited to ChatGPT Pro outside the EEA, UK and Switzerland and to Business Premium globally; Free, Go and Plus are not on the list. The hours below are OpenAI's conversion of your whole ChatGPT and Codex allowance into Skydive time, not an extra Skydive quota.
+
+| Plan | Skydive access (from 2026-12-14) | Hours per week if the whole allowance goes to Skydive |
+|---|---|---|
+| Pro 100 | Yes, outside EEA, UK and Switzerland | 5 hours/week |
+| Pro 200 | Yes, outside EEA, UK and Switzerland | 10 hours/week |
+| Pro 500, Default speed | Yes, outside EEA, UK and Switzerland | 25 hours/week |
+| Pro 500, Fastest speed | Yes; Pro 500 also gets Fastest, described by OpenAI as even faster speeds at more cost | 2.7 hours/week |
+| Business Premium | Yes, globally | 5 hours/week |
+| Plus, Go, Free | Not named in the announcement; no access listed | — |
+| Pro in EEA, UK, Switzerland | Not at launch; OpenAI says it is working to bring it to Pro users in these areas soon | — |
+| Windows | Not at launch; OpenAI says it is working to bring it to Windows soon | — |
+
+All users with access get Default model speed at launch, and OpenAI says Pro 500 users also gain access to Fastest. Business Premium is the plan that includes users in the EEA, UK and Switzerland at launch, and OpenAI says to update the ChatGPT desktop app for Mac to use Skydive.
+
+## How Skydive shares the ChatGPT and Codex allowance
+
+Skydive has no separate pool: OpenAI says it pulls from your existing ChatGPT and Codex usage limits when taking an action or while listening. That matters because on the same day, 2026-12-14, OpenAI also changed ChatGPT so that [Chat and Work are now in one place](https://learn.chatgpt.com/docs/whats-new/chat-and-work): Work-tab tools are now in any ChatGPT conversation, Codex remains separate in the desktop app, and on Plus, Pro and Business, ChatGPT and Codex now share a usage allowance.
+
+The official Chat and Work page spells out what counts toward that shared allowance:
+
+| Activity (as of 2026-12-15) | Counts toward the shared ChatGPT and Codex allowance? |
+|---|---|
+| Text replies on Instant | No; OpenAI says they don't count, and you can keep chatting on Instant after reaching the limit |
+| ChatGPT switching to higher reasoning, or a higher reasoning step chosen with the slider | Yes; that step counts even if you started on Instant |
+| Generating an image | Yes, even if you started on Instant |
+| Codex work | Yes; Codex shares the allowance on Plus, Pro and Business |
+| Skydive taking an action or listening | Yes; it pulls from the existing ChatGPT and Codex usage limits |
+
+At Medium or higher, ChatGPT can create and edit files in the cloud and use its built-in browser to act on the web, per OpenAI. Settings → Usage shows how much you have left and when the allowance resets. The Chat and Work change is rolling out to Plus, Pro and Business; on Enterprise it starts in beta and admins choose which roles get access, and that page does not mention Skydive.
+
+## Budgeting Skydive time from OpenAI's hours
+
+Because the figures are the whole allowance, you can read them directly as trade-offs between desktop actions and coding work. On Pro 200, 10 hours of Skydive is the entire week's allowance; on Pro 100 and Business Premium, 5 hours is the entire allowance; on Pro 500 at Default speed it is 25 hours, and switching to Fastest cuts the same allowance to 2.7 hours (OpenAI says Fastest comes at more cost). None of these numbers is a separate Skydive bucket, so time spent on Skydive is time that Codex, ChatGPT higher-reasoning steps and image generation no longer have that week. Some developers on X discussing the launch on 2026-12-15 made the same point: an hour the computer-use session takes is an hour Codex cannot use.
+
+Two details make the arithmetic easy to underestimate. OpenAI says the draw happens not only when Skydive takes an action but also "while it's listening," so close a session you are not using with the stop button, Escape twice or the shortcut. And because the allowance is shared across ChatGPT and Codex, a week that mixes a long Skydive session with heavy Codex use can hit the limit earlier. OpenAI publishes no token conversion, so treat the hours as a planning guide; Settings → Usage shows what is actually left and when it resets.
+
+## Moving coding off the shared allowance
+
+A code agent pointed at a separately billed API key is charged per token and does not touch the ChatGPT and Codex allowance, which keeps Skydive time separate from coding time. The same `cr_` QCode key can run Codex CLI on the OpenAI protocol and Claude Code on the Anthropic protocol; QCode bills Anthropic and OpenAI models at the official API price ×1.0 (2026-12-15). QCode is an API service and does not offer Skydive or any computer-use product; this setup is for the coding agents, not for desktop control.
+
+For Codex CLI, use the provider block below in `~/.codex/config.toml`, which is the same shape as our [GPT-6.3 Astra Codex CLI setup](https://qcode.cc/en/gpt-6-3-astra-codex-cli-setup) with the recommended default model:
+
+```toml
+# ~/.codex/config.toml
+model_provider = "qcode"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "high"
+
+[model_providers.qcode]
+name = "QCode"
+base_url = "https://api.qcode.cc/openai"
+wire_api = "responses"
+env_key = "QCODE_API_KEY"
+```
+
+Export the key in the environment Codex runs in, then start it:
+
+```bash
+export QCODE_API_KEY="cr_your_key"
+codex
+```
+
+The details that matter:
+
+- `model_provider` must match the table name exactly; use a name such as `qcode`.
+- `base_url` is `https://api.qcode.cc/openai`, without `/v1` and without a trailing slash; Codex adds the Responses path itself.
+- `env_key` names the environment variable Codex reads, not the key itself.
+- To use another listed model, change the `model` line; `/models` on QCode shows the live list.
+
+For Claude Code, the same key works over the Anthropic protocol:
+
+```bash
+export ANTHROPIC_BASE_URL=https://api.qcode.cc/api
+export ANTHROPIC_AUTH_TOKEN=cr_your_key
+claude
+```
+
+Keep the protocols apart: GPT model IDs are served only on QCode's OpenAI-compatible path, and Claude model IDs only on the Anthropic path, so do not put a Claude model in the Codex provider block or a GPT model in the Claude Code environment.
+
+## FAQ
+
+### Does Skydive count against my Codex usage limit?
+
+Yes. OpenAI's announcement says Skydive pulls from your existing ChatGPT and Codex usage limits when taking an action or while it's listening. Its hours table is what you get if you spent the entire allowance on Skydive: 5 hours/week on Pro 100, 10 hours/week on Pro 200, 25 hours/week on Pro 500 at Default speed and 2.7 hours/week at Fastest speed.
+
+### Is Skydive available on Windows?
+
+No, not as of 2026-12-15. Skydive is available through the ChatGPT desktop app for macOS, and OpenAI says it is working to bring it to Windows soon, without giving a date.
+
+### Can I use Skydive in the EU, UK or Switzerland?
+
+Pro users in the European Economic Area, the United Kingdom and Switzerland are not included at launch; OpenAI says it is working to bring it to Pro users in these areas soon. Business Premium access is global, so Business Premium users in those regions are covered from 2026-12-14.
+
+### Is Skydive available on Plus, Go or Free?
+
+No. OpenAI's announcement names only Pro users outside the EEA, UK and Switzerland and Business Premium users globally, and does not list Plus, Go or Free.
+
+### Is there a Skydive API?
+
+No API access to Skydive is announced on OpenAI's announcement page as of 2026-12-15. Skydive is described only as a feature of the ChatGPT desktop app for macOS, and QCode does not offer Skydive or any computer-use product.
+
+### Which model powers Skydive?
+
+OpenAI's announcement compares Skydive's speed with the same model in existing ChatGPT computer use — GPT-6.1 Terra on the Fast tier — and points to a Skydive appendix in the GPT-6.1 Terra system card. It does not offer Skydive as an API model. The page attributes the speed gains to recent advancements in the GPT-6 model family's computer use.
+
+### How do I check how much of the shared allowance is left?
+
+On Plus, Pro and Business, go to Settings → Usage to see how much you have left and when the allowance resets, per OpenAI's Chat and Work page dated 2026-12-14. Text replies on Instant don't count, and you can keep chatting on Instant after you reach the limit.
+
+## Pay-as-you-go: a separate key for your coding agents
+
+Skydive spends the same allowance as Codex and ChatGPT higher-reasoning steps, so a coding week is easier to plan when coding runs on its own per-token billing. QCode's [pay-as-you-go packs](https://qcode.cc/en/pay-as-you-go) start at $4, are valid for 7 days, and bill Anthropic and OpenAI models at the official API price ×1.0; monthly plans start at $9 with a daily quota. One `cr_` key covers Codex CLI on `https://api.qcode.cc/openai` and Claude Code on `https://api.qcode.cc/api`, and its usage does not touch your ChatGPT allowance.
+
+## Related reading
+
+- [ChatGPT Plus Refund: Am I Eligible? 7-Day Rule (Dec 2026)](https://qcode.cc/en/chatgpt-plus-refund-how-to)
+- [Codex Computer Use Desktop Guide (2026)](https://qcode.cc/en/codex-computer-use-guide)
+- [ChatGPT and Codex shared usage limit (December)](https://qcode.cc/en/chatgpt-codex-shared-usage-limits)
+- [ChatGPT Pro vs Plus Codex limits: what actually differs](https://qcode.cc/en/chatgpt-plus-vs-pro-codex-limits)
+- [Codex weekly limit burned? Official ways out](https://qcode.cc/en/codex-weekly-limit-burned)
+- [GPT-6.3 Astra Codex CLI Setup: config.toml & SDK (2026)](https://qcode.cc/en/gpt-6-3-astra-codex-cli-setup)
+- [DeepSeek Computer Use (Dec 2026): 3 Setups & Limits](https://qcode.cc/en/deepseek-computer-use-1214)
+
+---
+
+> Canonical HTML: https://qcode.cc/en/openai-skydive-usage-limits | Site LLM Index: https://qcode.cc/llms.txt | Docs LLM Index: https://docs.qcode.cc/en/llms.txt

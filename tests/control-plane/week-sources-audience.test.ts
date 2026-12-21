@@ -73,7 +73,7 @@ describe('the audience block, for the Sunday run', () => {
     expect(r.empty).toBeNull()
     expect(r.block.since).toBe('2026-10-05')
     expect(r.block.pieces[0]).toMatchObject({ id: A, sign_ups: 3, sessions: 3 })
-    expect(tables).toEqual(['content_ideas', 'web_analytics_daily', 'web_analytics_daily', 'web_analytics_daily'])
+    expect(tables).toEqual(['content_ideas', 'web_analytics_daily', 'web_analytics_daily', 'web_analytics_daily', 'mym_site_counts', 'web_analytics_daily'])
 
     const failing = { from: () => { const self: any = { select: () => self, not: () => self, is: () => self, gte: () => self, lt: () => self, order: () => self,
       limit: async () => ({ data: null, error: { message: 'down' } }) }; return self } }

@@ -1,0 +1,171 @@
+Deutsche Telekom's Magenta AI Assistant revolutionises phone calls, The AI-Native Telco | TelecomTV
+ News
+ Videos
+ ANTA
+ Vanguard
+ Events
+ Reports
+ Webinars
+ Ecosystem
+ Newsletters
+ Directory
+ Topics
+ AI-Native Telco
+ Intelligent RAN
+ Cloud-Native Telco
+ Network APIs
+ Unthinkable
+ Digital Platforms & Services
+ The Green Network
+ Asia
+ Next-Gen Telco Infra
+ Telcos and Public Cloud
+ 5G Evolution
+ Telcos & Autos
+ Access Evolution
+ Network Automation
+ Defining 6G Networks
+ Private Networks
+ Security
+ More Topics
+ Events
+ Reports
+ Webinars
+ Ecosystem
+ Directory
+ Newsletters
+ |
+ About
+ |
+ Contact
+ |
+ Connect with us
+ AI-Native Telco
+ Intelligent RAN
+ Cloud-Native Telco
+ Network APIs
+ Unthinkable
+ Digital Platforms & Services
+ The Green Network
+ Asia
+ Next-Gen Telco Infra
+ Telcos and Public Cloud
+ 5G Evolution
+ Telcos & Autos
+ Access Evolution
+ Network Automation
+ 6G Research and Innovation
+ Private Networks
+ Security
+ Connect with TelecomTV
+ About
+ Privacy
+ Help
+ Contact
+ Sign In
+ Register
+ Subscribe
+Subscribe
+Sign In
+Register
+ Search
+ Search
+ Search
+The AI-Native Telco
+The AI-Native Telco
+Deutsche Telekom's Magenta AI Assistant revolutionises phone calls
+ Via Deutsche Telekom
+Dec 15, 2026
+A world first: from December 15, 2026, Deutsche Telekom customers will be able to make phone calls supported by artificial intelligence. That is when the Magenta AI Assistant launches. This unique service enhances mobile calls with live translations, summaries and answers to all kinds of questions. All in real time, with no additional apps and on all mobile devices. And free of charge during the beta phase.
+“The Magenta AI Assistant is a global innovation. We are the only provider to offer our customers phone calls with live translation, summaries and answers to questions. All powered by AI and exclusive to Telekom. This helps people overcome language barriers, capture important information and get answers in the moment. Secure, compliant with data protection requirements and easy to use,” says Axel Orbach, Director Private Customers rat Telekom Deutschland. “In true Valley fashion, our customers invite you to the beta test.”
+AI support in everyday situations
+Your car breaks down abroad. What now? The AI Assistant makes this stressful situation easier to handle. Live translation enables smooth communication in 17 languages.* These include languages spoken in popular holiday destinations in the south and north of Europe, such as Spanish, French, Italian, Greek, Croatian, Swedish, Danish and Norwegian.
+Renovation work is coming up, along with plenty of calls with tradespeople. When did the window installer say they could start, and how much were the wooden windows going to cost? The most important details from each call can be found in the corresponding summaries in the MeinMagenta app. They can also be forwarded to the other person on the call.
+Chatting with a friend about the new film starring …? What was that actor’s name again? The Magenta AI Assistant responds to voice prompts with answers to all kinds of questions. Whether you want to know an actor’s name or when a new film is being released. Or, when discussing a new coffee machine, the advantages of filter machines over capsule machines. And much more … Saying “I can’t remember right now …” is a thing of the past. With “Hey Magenta, quick question,” the Assistant answers all kinds of questions – right during the call.
+The functions can be activated as needed during a call and comply with data protection requirements.
+Data protection, transparency and consent
+Trust, transparency and user consent are central to Telekom. The AI Assistant is available once booked in the MeinMagenta app. Users can then choose during a call whether to use a service and which one.
+Activation during the call is transparent. The caller either says “Hey Magenta” or presses the key combination *9. The other person on the call is informed by an announcement about the intended use of AI. They can give their consent either verbally or by pressing a key. Of course, they can also decline. Or stop using the service at any time during the call. The call then continues as a conventional phone conversation.
+Calls are not recorded. Call content is processed in real time solely for the activated function and is not stored. Depending on the function, processing takes place within infrastructure controlled by Telekom or within approved partner environments that meet Telekom’s contractual, technical and regulatory requirements. Customer always data remains with Telekom and is not passed on to the partners.
+The activation word is detected using a voice pattern. The AI therefore does not listen continuously in order to be activated. Calls are not used to train AI.
+Developed in-house in collaboration with OpenAI and ElevenLabs
+The Magenta AI Assistant was developed by Telekom.
+With the Assistant, Telekom has integrated artificial intelligence directly into its core network for the first time. This was made possible by the transition to a modern, flexible cloud infrastructure and the automation of technical processes. Telekom has thus laid the groundwork for integrating new functions into its network more quickly and easily.
+"For the first time, AI agents are embedded directly into a call. This makes AI immediately tangible for our customers: as support directly in conversation - exactly when it is needed. Together with our AI partners OpenAI and ElevenLabs, we are making this new form of interaction possible. This is innovation made in Germany," says Alexander Jenbar, CTO of Telekom Deutschland.
+Network partner Mavenir has played a significant role in the network integration with its cloud-native solutions.
+OpenAI provides the state-of-the-art frontier AI model behind the Magenta AI Assistant’s live translation, with native full-duplex speech technology that can listen and translate aloud simultaneously to help conversations flow naturally.
+“For more than a century, the telephone has helped people overcome distance. Now it can help them overcome language barriers, too. By combining OpenAI’s speech technology with Telekom’s network and engineering expertise, we’re making live translation part of an ordinary phone call. For customers that means being able to speak with their families, colleagues or friends abroad, each in the language they’re most comfortable using. This partnership brings together Germany’s engineering strength and frontier AI to create new possibilities for an essential everyday service. It reflects our ambition to help businesses across Germany and Europe turn advances in AI into a competitive advantage - building trust with customers and competing in new markets,” explains Arjan van Staveren, Head of Sales, Central Europe, OpenAI.
+ElevenLabs powers the in-call assistant and the call summaries. The Magenta AI Assistant is built on ElevenAgents, the company’s conversational agent platform, and draws on live information to answer questions in a natural voice. ElevenLabs' dedicated telecommunications team builds AI products for operators, from network integrations to customer-facing services, that help drive efficiency, productivity gains and new revenue.
+"We're proud to have worked with Deutsche Telekom across several AI products, most recently bringing agents directly into phone calls. Our goal is to build the interaction layer for AI, with models and agents that make it easier for people to access digital services", said Alex Holt, Field CTO, ElevenLabs.
+Both partners process data within the EU. This reflects European data protection standards and Telekom’s commitment to responsible AI.
+Flexible booking and launch details
+Neither an additional app nor a special smartphone is needed to use the AI Assistant. All that is required is a 4G- or 5G-capable mobile phone and a MagentaMobil contract. Also available for MagentaMobile Plus Karten and for MagentaMobil Young.
+During the test phase the AI Assistant is free until the end of June 2027. After that, it can be booked in the MeinMagenta app as a day pass for EUR 1.95, a week pass for EUR 2.95 or a month pass for EUR 6.95.
+The AI Assistant is parallel launching in Greece and will be introduced in further Telekom countries next year.
+* English, French, Italian, Spanish, Swedish, Danish, Finnish, Croatian, Norwegian, Polish, Czech, Greek, Turkish, Russian, Ukrainian, Arabic and German
+ Related Topics
+ AI & ML, 
+ Deutsche Telekom, 
+ Digital Platforms and Services, 
+ Europe, 
+ Mavenir, 
+ Telco & CSP, 
+ Telecoms Vendors & OEMs, 
+ The AI-Native Telco, 
+ Tracker 
+ More Like This
+The AI-Native Telco
+What’s up with… Telco AI, Telecom Italia, RETN
+Dec 18, 2026
+The Great Telco Debate
+Telefónica’s Lopez on verifying data sovereignty
+Dec 18, 2026
+The AI-Native Telco
+The 2027 Tech Forecast: AT&T on what’s next, and what’s possible
+Dec 18, 2026
+The Future of RAN
+What’s up with… Nokia, Optimum, Telefónica
+Dec 17, 2026
+The AI-Native Telco
+AI at scale starts with a high-capacity, flexible network
+Dec 17, 2026
+ This content extract was originally sourced from an external website
+ (Deutsche Telekom)
+ and is the copyright of the external website owner. TelecomTV is not responsible for the content of external websites. Legal Notices
+Email Newsletters
+Sign up to receive TelecomTV's top news and videos, plus exclusive subscriber-only content direct to your inbox.
+ Subscribe
+Latest Videos
+ 5:34
+The Great Telco Debate
+How telcos can finally make AI voice pay
+ 1:3:23
+The Great Telco Debate
+Telefónica’s Lopez on verifying data sovereignty
+ 6:19
+The Great Telco Debate
+Colt exec talks sovereignty and quantum-safe comms
+ 3:15
+The Great Telco Debate
+Telenor’s CTO on neoclouds and sovereignty
+ Company
+About Us
+Media Kit
+Careers
+Contact Us
+ Our Brands
+Great Telco Debate
+TelecomTV Events
+The AI-Native Telco Accelerator (ANTA)
+Vanguard
+ Get In Touch
+ [email protected]
+ +44 (0) 207 448 1070
+ Connect With Us
+Privacy
+Cookies
+Terms of Use
+Legal Notices
+Help
+TelecomTV is produced by the team at Decisive Media.
+© Decisive Media Limited 2026. All rights reserved. All brands and products are the trademarks of their respective holder(s).

@@ -136,7 +136,7 @@ describe('the second look at what the sweep caught', () => {
     const soon = left('Soon everyone will route by default.')
     const out = resolveLeftovers([soon], [{ i: 0, claims: [], reason: 'forecast' }])
     assert.equal(out.claims.length, 0)
-    assert.match(out.setAside[0].reason, /reads as a forecast, and a piece makes no prediction/)
+    assert.match(out.setAside[0].reason, /reads as a forecast, verify the premise, deadline, independent source and disproof/)
     assert.doesNotMatch(resolveLeftovers([ice], [{ i: 0, claims: [], reason: 'analogy' }]).setAside[0].reason, /forecast/)
   })
   test('a labelled scenario or guess with a number is set aside, and flagged', () => {
@@ -146,7 +146,7 @@ describe('the second look at what the sweep caught', () => {
     const out = resolveLeftovers([scenario, guess], [{ i: 0, claims: [], reason: 'scenario' }, { i: 1, claims: [], reason: 'labelled_inference' }])
     assert.equal(out.claims.length, 0)
     assert.deepEqual(out.setAside.map(a => a.sentence), [scenario.sentence, guess.sentence])
-    for (const a of out.setAside) assert.match(a.reason, /reads as a forecast, and a piece makes no prediction/)
+    for (const a of out.setAside) assert.match(a.reason, /reads as a forecast, verify the premise, deadline, independent source and disproof/)
   })
   test('a numbered scenario labelled only by its section heading is set aside too, and only under such a heading', () => {
     const line = left('Half of firms switch, and the vendor loses 40% of its revenue.')
@@ -159,7 +159,7 @@ GPT-5 became the default.
 ${line.sentence}`
     const out = resolveLeftovers([line], [{ i: 0, claims: [], reason: 'scenario' }], body)
     assert.equal(out.claims.length, 0)
-    assert.match(out.setAside[0].reason, /labelled, with a number in it, and a piece makes no prediction/)
+    assert.match(out.setAside[0].reason, /labelled, with a number in it, verify the premise, deadline, independent source and disproof/)
     const plain = resolveLeftovers([line], [{ i: 0, claims: [], reason: 'scenario' }], `## WHAT IT IS NOW
 
 ${line.sentence}`)
@@ -373,7 +373,7 @@ describe('no confidence line is special any more', () => {
   test('neither prompt treats the piece\'s own prediction as a set-aside', () => {
     for (const prompt of [EXTRACT_SYSTEM, SECOND_LOOK_SYSTEM]) {
       assert.doesNotMatch(prompt, /own prediction or bet/)
-      assert.match(prompt, /The piece makes no prediction/)
+      assert.match(prompt, /named independent public record/)
       assert.match(prompt, /so it is flagged/)
     }
     assert.doesNotMatch(EXTRACT_SYSTEM, /\(prediction, scenario/)

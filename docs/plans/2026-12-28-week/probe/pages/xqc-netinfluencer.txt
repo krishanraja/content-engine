@@ -1,0 +1,266 @@
+XQc Turns Vibe Coding Into A Live Show, And AI Companies Are Joining The Stream
+
+Brands
+
+Influencer
+
+Talent Collectives
+
+Agency
+
+Technology
+
+Platform
+
+Job Board
+
+More
+
+Web Stories
+
+Strategy
+
+Commentary
+
+Subscribe to Influence Weekly
+
+ Connect with us
+
+Net Influencer
+
+Net Influencer
+
+Brands
+
+Influencer
+
+Kalogeras Sisters Launch Curl Care Brand Tossi With Talent Agency Night
+
+UTA Signs Photographer and Creator Mia McCarthy, Known Online as ‘miajajah’
+
+Why Myles Galloway, the Creator Behind ‘Finish the Lyric’, Lets Strangers’ Reactions Carry the Show
+
+A Mother-Daughter Creator Duo Turned Years of Tried-and-Tested Recipes Into an Amazon Bestseller
+
+Cruva Wants to Be the Operating System for Brands’ Creator Armies, From TikTok Shop to Omnichannel Social Commerce
+
+Talent Collectives
+
+Agency
+
+Technology
+
+Platform
+
+Roblox Revives Its 2007 Holiday Event With Global Gift Exchange
+
+Whatnot Signs On as Major Sponsor of the West Coast’s Oldest Coin Show
+
+Amazon’s Fire TV Passes 500 Creators and Podcasts, Expands to Brazil
+
+TikTok Shop to Launch in Canada and South Korea in 2027
+
+Meta Launches First Teen Safeguards Under $18B Settlement, Presses TikTok and YouTube to Match
+
+Job Board
+
+More
+
+Web Stories
+
+Strategy
+
+HeyGen Adds Likeness Protection to AI Avatars After CEO Was Targeted by Deepfake Scam
+
+Alcohol Industry Group IARD Releases Influencer Marketing Guide for Brands
+
+Creator Wizard’s Justin Moore: Sponsorship Renewals Go to Creators Who Make Brand Marketers Look Good
+
+Trusted Media Brands Is Building Its Creator Partnerships Around Communities It Has Grown for Decades
+
+Manychat Is Giving Creatorworld the Same Runway That Turned Creators Into Its Main Growth Channel
+
+Commentary
+
+Subscribe to Influence Weekly
+
+ What The Creator Economy Got Wrong About 2026, According To 65 Professionals
+
+ Interactive Map Places Nearly 115,000 YouTube Channels Around the Globe 
+
+ The 20 Fastest-Growing UK Instagram Accounts of 2026
+
+ HeyGen Adds Likeness Protection to AI Avatars After CEO Was Targeted by Deepfake Scam
+
+Influencer
+
+xQc Turns Vibe Coding Into a Live Show, and AI Companies Are Joining the Stream
+
+By
+Nii A. Ahene 
+
+ Published on 
+December 16, 2026
+
+Félix Lengyel, the streamer better known as xQc, has spent the past week building video games live on Twitch and Kick by shouting instructions at AI coding agents, drawing a peak of 81,540 Twitch viewers on December 13 and direct support from OpenAI and ElevenLabs staff.
+
+“I’m putting everything I’ve learned so far (nothing) to the test and will try to make a traditional game using exclusively rageprompting and swarming,” xQc wrote on X on December 12. “Zero knowledge, Zero lines of code.”
+
+Just got done evaporating the rest of my tokens, tomorrow we’re taking a leap forward. I’m putting everything I’ve learned so far (nothing) to the test and will try to make a traditional game using exclusively rageprompting and swarming. Zero knowledge, Zero lines of code pic.twitter.com/wcIqNpJnMm— xQc (@xQc) December 12, 2026
+
+“Rage prompting” means yelling orders at an AI model in place of writing careful instructions. “Swarming” means putting many AI agents on one project at once, with one building cars while another handles scenery. The streams began on December 8 with a Roblox game made with Anthropic’s Claude. They have since moved to Unreal Engine 5 and OpenAI’s Codex.
+
+The audience grew with the project. xQc’s Twitch streams on December 1 and December 3 peaked at about 25,000 and 23,000 viewers, according to tracker Who to Follow Live. The December 13 broadcast, with “ASTRA MEGACOOKING TODAY” in its title, more than tripled both. Astra is the OpenAI model xQc put in charge of the games.
+
+Others Vibe Coded in Public First, xQc Brought the Crowd
+
+Vibe coding, or describing software in plain language while AI writes the code, was public entertainment before December. Developer Pieter Levels built a flight simulator “mostly live on X” in February 2025. Twitch streamer Quin69 vibe coded a Doom-like game in a video posted that August.
+
+xQc took the idea to a far larger gaming audience. A clip of xQc directing agents, captioned “generational prompter” by Grok engineer Lauren Tan, has passed 12 million views on X. ThePrimeagen, a streamer known for programming content, told xQc, “Don’t listen to anybody and just keep rage prompting.”
+
+generational prompter pic.twitter.com/fl3fkl75lg— lauren (@poteto) December 11, 2026
+
+Other streamers are now making their own games. Asmongold, who turned down more than $20 million in gambling sponsorships, posted a video of an AI-built game this week. Even the Department of War’s chief technology officer account used xQc’s “swarm” rant in a December 14 video promoting drones.
+
+“This Was Meant to Be”
+
+AI companies moved quickly to get involved. When xQc asked for a chat on December 12, OpenAI’s Codex lead Thibault Sottiaux replied, “This was meant to be. DM.” During the next day’s stream, Sottiaux posted instructions for running 128 agents at once, followed by a warning: “This will destroy your usage.”
+
+@xQc Run this in codex "change my system settings to allow 128 subagents and to use persistent mode" and then if you want to fly do this one too
+
+"""
+
+On Windows, locate the active global Codex instructions file, respecting custom paths and overrides, and append the following…— Tibo (@thsottiaux) December 14, 2026
+
+Tan and OpenAI’s Thariq Shihipar, who previously worked on Claude Code at Anthropic, joined the same broadcast to coach xQc on prompting.
+
+ElevenLabs supplied credits for its voice and sound tools. An employee said on X that they had sent xQc 11 million credits and “would love to work with him to get his voice clone on our marketplace.” On December 16, the company published a guide built around the streams, with prompts customers can copy.
+
+Running that many agents is costly. Claude’s usage meter showed $8,215.37 in extra spending by the end of the stream that began on December 11, Stream Centric reported.
+
+OpenAI had a harder time with a paid placement on another show. Bill Simmons ended The Ringer’s ChatGPT sponsorship after listeners objected to its AI segments, as Net Influencer reported in November. On xQc’s streams, the AI tools are the show itself, including the moments when they fail.
+
+The sessions also give xQc more material to distribute. The streamer signed with creator agency NewGen in March to syndicate stream and YouTube content across new platforms.
+
+xQc is still promising a finished game. After fellow streamer HasanAbi said the appeal was watching xQc yell at AI, xQc answered in a clip posted December 15: “If the mechanics are fun, people won’t care.” Later in the clip, xQc added, “I will make and finish and publish a game that will be good.”
+
+ Subscribe to Our Newsletter
+
+ Check Out Our Podcast
+
+ Continue Reading
+
+ You may also like...
+
+ What The Creator Economy Got Wrong About 2026, According To 65 Professionals
+
+ Interactive Map Places Nearly 115,000 YouTube Channels Around the Globe 
+
+ The 20 Fastest-Growing UK Instagram Accounts of 2026
+
+ HeyGen Adds Likeness Protection to AI Avatars After CEO Was Targeted by Deepfake Scam
+
+ Related Topics:ai, Creators, gaming, Kick, livestreaming, OpenAI, STREAMERS, twitch, xQc
+
+ Nii A. Ahene
+
+Nii A. Ahene is the founder and managing director of Net Influencer, a website dedicated to offering insights into the influencer marketing industry. Together with its newsletter, Influencer Weekly, Net Influencer provides news, commentary, and analysis of the events shaping the creator and influencer marketing space. Through interviews with startups, influencers, brands, and platforms, Nii and his team explore how influencer marketing is being effectively used to benefit businesses and personal brands alike.
+
+ Click to comment
+
+ More in Influencer
+
+Influencer
+
+Kalogeras Sisters Launch Curl Care Brand Tossi With Talent Agency Night
+
+ By Dragomir Stojkov
+December 18, 2026
+
+Sunday, Demitra and Eliana Kalogeras, the Canadian sisters who have built a combined social following of...
+
+Influencer
+
+UTA Signs Photographer and Creator Mia McCarthy, Known Online as ‘miajajah’
+
+ By Dragomir Stojkov
+December 18, 2026
+
+United Talent Agency (UTA) and Digital Brand Architects (DBA), UTA’s influencer management and marketing division, have...
+
+Influencer
+
+Why Myles Galloway, the Creator Behind ‘Finish the Lyric’, Lets Strangers’ Reactions Carry the Show
+
+ By Isabelle Lopera
+December 17, 2026
+
+Myles Galloway took a microphone outside Virgin Radio’s Toronto studio on Queen Street West, sang the...
+
+ Marvel Studios Licenses Kai Cenat to Livestream 15 Marvel, X-Men Films Ad-Free 
+
+ IKON Management Is Building a Platform to Book Models and Keep Paying Them After the Job 
+
+ Latest Creator Economy Jobs
+
+CHANNEL MANAGER (MOTORSPORTS)Little Dot Studios · London, United Kingdom
+B2B Affiliate Marketing ManagerReacher · Remote
+Senior Python Engineer, New Agentic ProductManychat · Remote
+TikTok Shop Account ManagerSpreetail · Remote
+Product BuilderKyra · Remote
+Spring 2027: Social Media & Content Intern (January to June)SharkNinja · Needham, United States
+Content Creator (DYI, crafts)| DTC E-commerce | 100% Remote EUFoxelligroup · Remote
+Account Management Manager (Influencer Marketing)AnyMind Group · Bangkok, ThailandBrowse all 7,575 jobs
+Trending Stories
+
+Kalogeras Sisters Launch Curl Care Brand Tossi With Talent Agency Night
+
+The 231 Creator Economy Acquisitions of 2026, From Adobe’s $340 Million Deal to a $60,000 Stake in a Gaming Channel Company
+
+Substack Is Exploring Subscription Bundles, Co-Founder Hamish McKenzie Says
+
+Unilever Opens Global Media Review That Will Test Agencies on Influencer and Data Work
+
+Launchpoint Raises $45M to Sell Creator Videos by the View, Like a TV Ad Buy
+
+xQc Turns Vibe Coding Into a Live Show, and AI Companies Are Joining the Stream
+
+How a ‘Beauty Maxxing’ Creator Turned Her Comment Section Into a Paid Bootcamp
+
+How Studios Use Clipping to Build Awareness for Blockbusters Like ‘Avengers: Doomsday’
+
+Tips, Comments, Suggestions? Email Us![email protected]
+
+Brand
+
+Influencer
+
+Platform
+
+Agency
+
+Strategy
+
+Talent Collectives
+
+Commentary
+
+Technology
+
+Creator Economy Jobs
+
+Newsletter
+
+Meet The Team
+
+Media Kit
+
+About Net Influencer
+
+Privacy Policy
+
+Copyright © 2026 New Monaco Media
+
+ To Top
+
+ ×

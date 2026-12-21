@@ -1,0 +1,398 @@
+AI debt now demands more than a big-name tenant | NewsGhana
+
+Skip to content
+
+ Saturday, 19 December 2026
+
+About Us
+
+Ghana Guide
+Documents
+
+Our Services
+
+Advertise
+
+Send a Story
+
+Live Radio
+
+Live TV
+
+Movies
+
+Get the App
+
+Contact Us
+
+ FacebookXInstagramYouTube 
+
+NewsGhana ServicesWebsites, PR and crisis managementWeb design & hosting · Programming & databases · News coverage & public relationsSee what we do →
+
+News
+
+Business
+
+Sports
+
+Entertainment
+
+Health
+
+Science & Environment
+
+Environmental news
+
+Technology
+
+World
+
+Developed Economies
+
+Emerging Markets
+
+Inside Africa
+
+China
+
+Nigeria
+
+Travel
+
+Auto
+
+Real Estate
+
+Editors’ Pick
+
+Opinion
+
+Featured Articles
+
+Press Releases
+
+Profile
+
+Rumor Mill
+
+Marital Issues
+
+Special Reports
+
+Lifestyle
+
+Multimedia
+
+Live TV
+
+Videos
+
+Live Radio
+
+Add your station
+
+News Photos
+
+Get the app
+
+More
+
+Headlines
+
+Breaking News
+
+Rumor Mill
+
+BusinessWire
+
+Documents 
+
+ Search NewsGhana
+
+ Search
+
+ Breaking
+
+Minority Chief Whip Annoh-Dompreh called to Sierra Leone Bar
+
+Idris Elba in Accra as Ablakwa eyes youth projects for Mahama’s AU year
+
+Gomoa economic zone cleared to operate as a free zones developer
+
+Mahama puts DCEs on notice as NDC delegates pick new leaders
+
+Russia says Ukrainian drones hit Crimea bridge again, trains briefly halted
+
+Ban social media for all under-18s, not just under-16s, says Child Rights International
+
+Two terms count the same, consecutive or not, Avoka says at NDC congress
+
+Gold-to-Silver Ratio Explained: What It Tells Precious Metals Investors
+
+Ghanaians among survivors as migrant dinghy sinks off Lampedusa
+
+Financial Afrik ranks Ato Forson among Africa’s five best finance ministers
+
+Minority Chief Whip Annoh-Dompreh called to Sierra Leone Bar
+
+Idris Elba in Accra as Ablakwa eyes youth projects for Mahama’s AU year
+
+Gomoa economic zone cleared to operate as a free zones developer
+
+Mahama puts DCEs on notice as NDC delegates pick new leaders
+
+Russia says Ukrainian drones hit Crimea bridge again, trains briefly halted
+
+Ban social media for all under-18s, not just under-16s, says Child Rights International
+
+Two terms count the same, consecutive or not, Avoka says at NDC congress
+
+Gold-to-Silver Ratio Explained: What It Tells Precious Metals Investors
+
+Ghanaians among survivors as migrant dinghy sinks off Lampedusa
+
+Financial Afrik ranks Ato Forson among Africa’s five best finance ministers
+
+ Home
+ / World News / Developed Economies 
+
+AI debt now demands more than a big-name tenant
+
+TeraWulf's US$5.25bn bond sale shows AI debt getting dearer, with its tenant Anthropic agreeing to carry part of the annual interest bill
+
+ By Roger A. Agana
+ 17 December 2026
+
+ Wall street sign against classical architecture
+
+Listen to this story4 min1x
+
+Anthropic has agreed to pay part of the interest on its data centre landlord’s US$5.25 billion bond, as lenders raise the price of AI debt and attach tighter conditions to it.
+
+TeraWulf priced the five-year bonds on 16 December 2026 to help build a Kentucky campus. Of the 10.25 per cent annual coupon, Anthropic takes 1.6875 percentage points and TeraWulf 8.5625, according to the company’s securities filing. The artificial intelligence (AI) company’s share comes to about US$89 million a year.
+
+Investors bought the bonds below face value, lifting their return to about 10.9 per cent.
+
+The sale matters because borrowing is becoming central to the AI build-out. CNBC reported on 17 December that Morgan Stanley expects credit markets to fund more than half of roughly US$3.8 trillion in projected spending by the largest cloud companies, known as hyperscalers, between 2026 and 2028.
+
+Price of money rises
+
+The Bank for International Settlements (BIS) has measured the shift. The median cost of insuring hyperscaler debt against default rose by about 36 basis points between 1 June and 21 October, against eight for technology firms outside AI. A basis point is one hundredth of a percentage point. Other AI firms saw a jump of about 64 points.
+
+Data centre securities tell a similar story. Five-year, single-A asset-backed debt averaged 257 basis points above United States Treasuries in the three months to early December, up from 195 in the first quarter, according to the Commercial Real Estate Finance Council.
+
+Official rates are adding pressure. The Federal Reserve raised its benchmark range to between 4.00 and 4.25 per cent on 9 December, and its officials’ median projection puts the rate at 4.6 per cent by the end of 2027.
+
+S&P Global Ratings analyst Naveen Sarma told CNBC that deals were harder and costlier, but “we haven’t reached the point where transactions are unable to move forward”.
+
+Deals delayed and trimmed
+
+Some borrowers have pulled back. QTS, a data centre operator backed by Blackstone, cut a planned private debt sale in November to US$300 million from US$800 million rather than pay the yields investors wanted. Nscale, an AI cloud company, has reportedly delayed its planned stock market listing.
+
+Others are finding ways to postpone the bill. Oracle said in a filing on 14 December that it expected to defer about US$110 billion in upfront spending through customer prepayments, customer-supplied hardware and vendor financing.
+
+Nvidia has offered Amazon up to 364 days to pay for advanced chips worth tens of billions of dollars. Anthropic, for its part, has been discussing about US$17 billion of new debt for Nvidia chips.
+
+Money held back
+
+Lenders are still writing large cheques when the protection satisfies them. CoreWeave priced a US$4.3 billion loan to buy chips for a Georgia data centre serving Meta, at three percentage points above the Secured Overnight Financing Rate, a US borrowing benchmark.
+
+The money sits in escrow until conditions on chip installation and site readiness are met, according to ratings firm Morningstar DBRS.
+
+Applied Digital raised US$1.49 billion in bonds, carrying an 8.5 per cent coupon, for a Louisiana campus leased to a Meta subsidiary. Its filing showed that US$989 million would stay in escrow until the state approved the project’s power supply agreement.
+
+A strong tenant, then, no longer settles the matter. Investors are checking electricity supply, construction costs, customer concentration and whether leases will be renewed.
+
+Who holds the risk
+
+The exposure reaches well beyond Silicon Valley. In a bulletin dated 16 December, BIS economists estimated that banks and private credit funds held 30 per cent of AI debt at the end of 2025, insurers about 18 per cent and investment funds 16 per cent.
+
+Concern over the financing has been building for months, including questions over SpaceX’s plan to borrow for Nvidia chips and Nvidia’s investment in Meta, one of its own customers. Developers had already raised at least US$1.3 trillion in debt by early October, according to credit data platform Atrium.
+
+The Fed’s own projections point to dearer money in 2027, when many of these projects will still be under construction.
+
+Roger A. Agana Founder, CEO and Editor-in-Chief
+Roger A. Agana is the founder, CEO and Editor-in-Chief of NewsGhana, and President of the Institute of Financial and Economic Journalists (IFEJ), Ghana. A digital journalist, web developer and SEO specialist, he co-founded ModernGhana.com in 2005 and served as its News Editor and General Manager before founding… Read full profile
+More stories by Roger A. Agana → 
+
+AI debtAnthropicbond marketsdata centresFederal ReserveTeraWulf
+
+Share this story
+
+Follow NewsGhana on Google
+
+Get NewsGhana stories in Google News, and see more of our reporting at the top of your Google search results.
+
+ Follow on Google News
+ Prefer NewsGhana on Google
+
+Got a story?
+
+Send news tips, press releases, photos and videos to the NewsGhana newsroom.
+
+ Send your story
+ [email protected]
+
+Comments (0)
+
+ Cancel reply
+ Your name
+
+ Your comment
+
+ Be respectful. Comments with links or abusive words are held for review.
+ Post comment
+
+No comments yet. Be the first to comment.
+ Show more comments
+
+More from Developed Economies
+
+EIB lends TIM €500m for Italy 5G and data centres
+20 hours ago
+
+TikTok fine: EU orders €1.91bn penalty over addictive design
+22 hours ago
+
+Italy’s FS bets €200bn on rail as 2026 loss looms
+17 December 2026
+
+ECB interest rate rise means dearer loans into 2027
+17 December 2026
+
+Britain to replace BBC licence fee with £150 household levy
+17 December 2026
+
+Anthropic-Nvidia chips may come with US$17bn of new debt
+17 December 2026
+
+OpenAI IPO filing could go public in late February
+16 December 2026
+
+Google to pay US$1bn over AI tools pushed to children
+16 December 2026 
+
+ NewsGhana Services
+ Websites, PR and crisis management
+
+Web design, hosting and servers
+
+Programming, databases and microservices
+
+News coverage and public relations
+
+ See what we do →
+
+Most read
+GHASAI President Urges WeSchool Students To Explore Ghana
+Ghana-India Education Exchange To Strengthen Cultural Ties – Emmanuel Kudzo Dela Ledi
+WeSchool Launches Postgraduate Scholarships, Exchange Programme For Ghanaians
+Google built AI’s foundation, then watched rivals cash in
+Ghanaian Consultant Promotes India-Ghana Educational Partnerships
+Eco currency notes due around 2030, ECOWAS says 
+
+Latest
+Idris Elba in Accra as Ablakwa eyes youth projects for Mahama’s AU year
+10 minutes ago
+Gomoa economic zone cleared to operate as a free zones developer
+14 minutes ago
+Mahama puts DCEs on notice as NDC delegates pick new leaders
+17 minutes ago
+Russia says Ukrainian drones hit Crimea bridge again, trains briefly halted
+2 hours ago
+Ban social media for all under-18s, not just under-16s, says Child Rights International
+2 hours ago
+Two terms count the same, consecutive or not, Avoka says at NDC congress
+3 hours ago 
+
+Markets
+Cedi exchange rates GH¢ per unit
+USD
+12.05
+▲ 0.20%
+EUR
+12.88
+0.00%
+GBP
+15.39
+▲ 0.19%
+CNY
+1.80
+▲ 0.24%
+NGN
+0.0087
+▼ 0.09%
+ZAR
+0.6787
+▼ 0.16%
+Rates: ExchangeRate-API, mid-market, 19 Dec. For information only. 
+
+Get the news first
+
+The day's top stories from Ghana, Africa and the world, in your inbox.
+
+ Email address
+
+ Subscribe
+
+ Google News 
+
+Listen & watchLive RadioStations from Ghana and around the worldLive TVJoyNews, TV3, GBC, Al Jazeera, BBC and moreVideosThe latest clips from news channels 
+
+News Ghana is an online news portal covering Ghana, Africa and the world: politics, business, entertainment, sports and more.
+
+Address: HNo. 225/7, Olooti Street, Apaapa, Accra, Ghana
+
+Tel: +233 24 424 4807
+
+Contact: newsghana101@gmail.com
+
+Get the app
+
+Read NewsGhana in one tap on your phone.
+
+ Download forAndroid
+ Add it oniPhone
+
+Sections
+
+News
+Business
+Sports
+Entertainment
+World News
+Health
+Opinion
+Travel
+Science & Environment
+Auto
+Real Estate
+African Media Agency 
+
+NewsGhana
+
+About Us
+
+Ghana Guide
+
+Our Services
+
+Advertise
+
+Send a Story
+
+Live Radio
+
+Live TV
+
+Movies
+
+Get the App
+
+Contact Us
+
+Documents
+RSS feeds 
+
+ © 2012–2026 NewsGhana. All rights reserved.
+ Privacy PolicyCookie PolicyTerms of UseCopyrightPartnersEditorial StandardsCorrectionsOwnership and Funding

@@ -114,25 +114,35 @@ def candidate(*, title, url, page, poster=None, seconds=None, place, label, foun
     return out
 
 
+SHEET_RELIANCE = ('full_media', 'caption_and_time')  # lookalike.DATED: an exact Published time, never a partial capture
+
+
 def sheet_candidates(posts, today=None):
     """Candidates from his Instagram inspo sheet (lookalike-input.json posts): videos with a meme or humour signal,
-    from the last SHEET_DAYS days when the post says its date."""
+    from the last SHEET_DAYS days by Published (never Retrieved: a capture date is not when the clip was posted). A
+    clip is offered only when its audio was reviewed (`audio_reviewed`, lookalike.py): a meme is its sound as much as
+    its picture, and a partial capture is never offered."""
     today = today or datetime.now(timezone.utc).date()
     out = []
     for p in posts or []:
         if not isinstance(p, dict):
             continue
         page = https(p.get('url'))
-        words = ' '.join(str(p.get(k) or '') for k in ('headline', 'summary', 'caption', 'account'))
+        analysis = p.get('analysis') if isinstance(p.get('analysis'), dict) else {}
+        summary = analysis.get('summary') or p.get('summary')
+        words = ' '.join(str(x or '') for x in (p.get('headline'), summary, p.get('caption'), p.get('account')))
         if not page or not VIDEO_TYPE.search(str(p.get('type') or '')) or not MEME_SIGNAL.search(words):
             continue
-        when = day_of(p.get('published')) or day_of(p.get('retrieved'))
+        if p.get('audio_reviewed') is not True or p.get('reliance', SHEET_RELIANCE[0]) not in SHEET_RELIANCE:
+            continue
+        when = day_of(p.get('published'))
         if when and date.fromisoformat(when) < today - timedelta(days=SHEET_DAYS):
             continue
         account = line(p.get('account'), 80)
-        out.append(candidate(title=p.get('headline') or p.get('summary') or 'A meme video in your sheet', url=page, page=page,
+        account = account if not account or account.startswith('@') else '@' + account  # the sheet's spelling has no '@'
+        out.append(candidate(title=p.get('headline') or summary or 'A meme video in your sheet', url=page, page=page,
                              place='sheet', label='Your Instagram inspo sheet', found_url=page,
-                             credit=f'{account} on Instagram' if account else '', what=p.get('summary') or p.get('headline'), when=when))
+                             credit=f'{account} on Instagram' if account else '', what=summary or p.get('headline'), when=when))
     return out
 
 

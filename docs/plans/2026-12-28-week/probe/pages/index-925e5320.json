@@ -1,0 +1,20 @@
+{
+  "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model": {
+    "file": "925e5320-hf.txt"
+  },
+  "https://arxiv.org/abs/2612.11190": {
+    "file": "925e5320-arxiv.txt"
+  },
+  "https://arxiv.org/html/2612.11190": {
+    "file": "925e5320-arxivhtml.txt"
+  },
+  "https://www.unite.ai/nvidia-releases-kumo-labs-tlp-for-language-guided-table-prediction/": {
+    "unreadable": "Cloudflare error 520 on two tries"
+  },
+  "https://www.startuphub.ai/ai-news/ai-research/2026/nvidia-melds-tables-and-text-for-few-shot-calls": {
+    "unreadable": "HTTP 403 bot challenge on two tries"
+  },
+  "https://nvidia.github.io/structured-data-models/api/generated/sdm.models.KumoLabsTLP": {
+    "file": "925e5320-sdmdocs.txt"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "switched_on": "2026-12-17",
+  "why": "Krish said yes on 17 Dec 2026 to applying Control Center migration 20261231350000_trend_pointer_collectors.sql and switching this job on. The migration was applied to production and read back the same day: pointer rows from collector content-engine/instagram-inspo are kept out of weekly momentum.",
+  "off": "Set enabled to false to stop the Saturday run from posting pointers and filing the Signals reading."
+}

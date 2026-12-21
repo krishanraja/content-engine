@@ -293,6 +293,15 @@ class Deterministic(unittest.TestCase):
         self.assertEqual(ss.primary_sources(story(url='https://www.msn.com/suno')), 0, 'msn is never Suno')
         self.assertEqual(ss.primary_sources(story(first_reported='not a url')), 0)
 
+    def test_an_instagram_post_is_where_a_story_was_found_never_its_source(self):
+        # Ruling (Krish, 2026-12-17): every public claim needs its own named public producer. A post in his inspo sheet
+        # can be `found`, never the source, whoever posted it (an aggregator's retelling or a lab's own account).
+        story = lambda **kw: ss.blind_view(hero(A, 'OpenAI ships a model', 'OpenAI shipped a model.', url=kw.pop('url'), **kw))  # noqa: E731
+        for post in ('https://www.instagram.com/someaccount/p/AbCdEfGhIjK/', 'https://instagram.com/openai/reel/abc/'):
+            self.assertTrue(ss.never_primary(post), post)
+            self.assertEqual(ss.primary_sources(story(url=post, first_reported=post)), 0, post)
+            self.assertEqual(ss.primary_sources(story(url=post, sources=[{'url': post, 'kind': 'original'}])), 0, post)
+
     def test_fit_reads_the_bucket_in_the_sentence_that_carries_the_fact(self):
         # Rewritten by design: the named entities of the focus sectors no longer earn fit; the sentence's bucket does.
         fit = lambda hook, fact: ss.fit_axis(ss.blind_view(hero(A, hook, fact, story=fact, so_what=hook)), True)  # noqa: E731
@@ -1119,6 +1128,33 @@ class Wildcard(unittest.TestCase):
             self.assertEqual(sum(1 for b in poster.calls if b['op'] == 'provoke'), 3, "the day's top two and its wildcard")
         finally:
             shutil.rmtree(plans, ignore_errors=True)
+
+class AudienceOrderTest(unittest.TestCase):
+    def test_feedback_is_bounded_and_keeps_floors_and_locked_slots(self):
+        opts = [{'id': 'a'}, {'weekly': True}, {'id': 'b'}]
+        scores = {'a': {'total': 80}, 'b': {'total': 79, 'story_feedback': {'lift': 2}}}
+        def first():
+            rows, _ = ss.order_day(opts, scores, ['a', 'weekly', 'b'])
+            self.assertTrue(rows[1]['weekly'])
+            return rows[0]['id']
+        self.assertEqual(first(), 'b')
+        scores['b']['floored'] = True
+        self.assertEqual(first(), 'a')
+        scores['b']['floored'] = False
+        scores['b']['story_feedback']['lift'] = 99
+        self.assertEqual(first(), 'a')
+        scores['b']['story_feedback'] = {'lift': 2, 'eligible': False}
+        self.assertFalse(ss.passes(scores['b']))
+        self.assertEqual(first(), 'a')
+
+    def test_spoken_forecast_requires_independent_check_and_disproof(self):
+        import story_check
+        text = 'I predict UK vacancies will exceed 900000 by 31 December 2099. Check the ONS vacancies bulletin. I am wrong if vacancies reach 900000 or fewer.'
+        self.assertEqual(story_check.call_problems([text]), [])
+        self.assertTrue(story_check.call_problems([text.replace('ONS vacancies bulletin', 'internal report')]))
+        self.assertTrue(story_check.call_problems([text.split(' I am wrong')[0]]))
+        self.assertTrue(story_check.call_problems([text + ' Our call is clear.']))
+
 
 if __name__ == '__main__':
     unittest.main()

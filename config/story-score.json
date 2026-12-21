@@ -64,7 +64,7 @@
       "(?:\\b[Tt]he\\s+)?(?:[A-Z][\\w&'.-]*\\s){1,4}(?:reported|reports|first reported|revealed|broke the news|has learned|learned)\\b",
       "(?:\\b[A-Z][\\w&'.-]*\\s?){1,4},\\s*\\d{1,2}\\s+[A-Z][a-z]+\\s+\\d{4}\\b(?:\\s*\\([^)]*\\))?\\s*:"
     ],
-    "never_primary": ["news.yahoo.com", "finance.yahoo.com", "sports.yahoo.com", "uk.news.yahoo.com", "msn.com", "news.google.com", "newsbreak.com", "flipboard.com", "ground.news", "inkl.com", "headtopics.com", "smartnews.com", "newsnow.co.uk", "newsnow.com", "apple.news", "news.apple.com", "pressreader.com", "biztoc.com", "techmeme.com", "muckrack.com", "allsides.com", "feedly.com", "newsbreakapp.com", "aol.com", "ca.news.yahoo.com", "head-topics.com", "ampproject.org"],
+    "never_primary": ["news.yahoo.com", "finance.yahoo.com", "sports.yahoo.com", "uk.news.yahoo.com", "msn.com", "news.google.com", "newsbreak.com", "flipboard.com", "ground.news", "inkl.com", "headtopics.com", "smartnews.com", "newsnow.co.uk", "newsnow.com", "apple.news", "news.apple.com", "pressreader.com", "biztoc.com", "techmeme.com", "muckrack.com", "allsides.com", "feedly.com", "newsbreakapp.com", "aol.com", "ca.news.yahoo.com", "head-topics.com", "ampproject.org", "instagram.com"],
     "second_level": ["co.uk", "org.uk", "ac.uk", "gov.uk", "com.au", "co.jp", "co.nz", "com.br", "co.in"]
   },
   "scale": {"axis_min": 0, "axis_max": 10, "total_max": 100, "weights_sum": 10, "anchor_points": ["10", "7", "4", "1"]},

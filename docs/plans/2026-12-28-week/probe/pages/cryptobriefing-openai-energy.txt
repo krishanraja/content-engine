@@ -1,0 +1,118 @@
+OpenAI says median ChatGPT query uses 0.33 watt-hours of energy
+Skip to content
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+System Light Dark
+Log in
+Create account
+Fear & Greed 12 Extreme Fear
+Crypto market $1.79T +3.1% 24h breadth 203 up 42 down Bitcoin $47,000 +3.8% Ethereum $1,559 +4.7% Solana $60 +5.7% XRP $0.795 +3.9% BNB $454 +3% Top gainers VELO $0.0019 +29.4% WEMIX $0.163 +22.8% MORPHO $1.73 +17.9% Top losers GALA $0.00099 −11.9% DGAI $0.743 −6.4% ZIL $0.00089 −4% Stocks NVDA $141 +2.5% TSLA $393 +4.6% AAPL $338 +2.7% MSFT $452 +2.9% COIN $94 +0.9%
+Fear & Greed 12 Extreme Fear
+Crypto market $1.79T +3.1% 24h breadth 203 up 42 down Bitcoin $47,000 +3.8% Ethereum $1,559 +4.7% Solana $60 +5.7% XRP $0.795 +3.9% BNB $454 +3% Top gainers VELO $0.0019 +29.4% WEMIX $0.163 +22.8% MORPHO $1.73 +17.9% Top losers GALA $0.00099 −11.9% DGAI $0.743 −6.4% ZIL $0.00089 −4% Stocks NVDA $141 +2.5% TSLA $393 +4.6% AAPL $338 +2.7% MSFT $452 +2.9% COIN $94 +0.9%
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Menu
+Search Crypto Briefing
+Crypto
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+Crypto sections
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Create account
+Log in
+Appearance System System Light Dark
+Español
+OpenAI says median ChatGPT query uses 0.33 watt-hours of energy
+OpenAI / Public domain via Wikimedia Commons
+The company's new report also puts median on-site data center water use at 0.002 milliliters per query.
+by
+Diego Almada Lopez
+Wed 9 Dec 2026 · 16:13 EST
+·
+2 min read
+In AI
+Share
+this.removeAttribute('data-copied'), 2000);"
+class="w-7 h-7 border border-foreground/30 text-foreground rounded-full flex items-center justify-center hover:bg-muted transition-colors"
+aria-label="Copy link"
+>
+Follow on Google
+OpenAI has put a number on how much power a typical ChatGPT question uses: 0.33 watt-hours for the median query. That is roughly 15 seconds of watching television.
+The figure comes from a technical report published by OpenAI . The report also says the median query uses 0.002 milliliters of on-site data center water, a drop no bigger than a small sesame seed.
+Crypto Briefing News API
+Building an AI agent or a trading bot? Feed it Crypto Briefing: crypto and stock news as JSON, tagged by asset.
+Start free →
+Median versus average
+The median leaves a lot out. OpenAI’s data puts average electricity use per ChatGPT and Codex query at 2.9 watt-hours, close to nine times the median.
+The 90th-percentile figure is 2.7 watt-hours, which is below the average. Most queries are cheap, and a small slice of very heavy ones pulls the mean up.
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Water follows the same pattern. Median on-site consumption is 0.002 milliliters, while the average is 0.97 milliliters.
+The study used actual ChatGPT and Codex request logs from July 2026, along with data center records. It covers inference only, meaning the work of answering questions. Energy and emissions from training the models are excluded.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+We respect your privacy. Unsubscribe anytime.
+Getting leaner, on paper
+OpenAI also reported efficiency gains over a short window. Between March and July 2026, electricity per query fell by 27% and water per query fell by 49%.
+OpenAI describes the report as the first to combine on-site water use with the water used to generate the electricity that AI queries consume.
+Why the numbers matter
+Earlier disclosures gave less to work with. In June 2025, CEO Sam Altman and others shared estimates without explaining how they were calculated.
+Because these numbers come from real request logs, researchers, regulators and critics can test them. The gap between median and average is the detail to watch, though.
+A headline figure of 0.33 watt-hours sounds trivial per query. The 2.9 watt-hour average is a better guide to total resource use, because heavy queries account for a large share of consumption.
+Leaving out training also narrows the picture. Training large models is a separate and substantial energy cost, so this report describes the cost of answering questions, not of building the system that answers them.
+Advertisement
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Disclosure: This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our Editorial Policy .
+Next in AI
+Microsoft shares fall 4% in worst daily drop since June
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+Crypto and stocks news, every morning.
+Sections
+Crypto Bitcoin Ethereum Altcoins DeFi Stablecoins Regulation Security Stocks Predictions AI Tech Data Newsletter
+Company
+About us Team Contact Advertising News API
+Follow
+X Facebook Telegram LinkedIn
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure .
+© Decentral Media and Crypto Briefing® 2026.
+Editorial policy Disclaimer Press release disclaimer Privacy policy RSS Español
+System Light Dark
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address Subscribe free
+×
+Free daily briefing
+Email address Join
+×
+Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+Create account
+Not now
+Privacy policy

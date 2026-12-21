@@ -1,3 +1,4 @@
+import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 // The fact gate.
 //
 // Krish, 2026-09-25, after the engine's first draft of piece 2 shrank Cisco's
@@ -274,12 +275,13 @@ export function labelledAside(sentence: string, reason = '', section = ''): bool
 /** What every set-aside reason with a number or a forecast in it carries, so
  *  the claim table flags it, and so the ledger can tell a set-aside settled
  *  under the 2026-11-24 rule from one settled before it. */
-export const NO_PREDICTION_MARK = 'a piece makes no prediction'
+const LEGACY_MARK = 'a piece makes no prediction'
+export const FORECAST_REVIEW = 'verify the premise, deadline, independent source and disproof'
 
 /** The flag a set-aside sentence's reason starts with, or '' when it needs none. */
 export function asideFlag(sentence: string): string {
-  if (readsAsForecast(sentence)) return `reads as a forecast, and ${NO_PREDICTION_MARK}; `
-  if (/\d/.test(sentence)) return `labelled, with a number in it, and ${NO_PREDICTION_MARK}; `
+  if (readsAsForecast(sentence)) return `reads as a forecast, ${FORECAST_REVIEW}; `
+  if (/\d/.test(sentence)) return `labelled, with a number in it, ${FORECAST_REVIEW}; `
   return ''
 }
 
@@ -290,7 +292,7 @@ export function asideFlag(sentence: string): string {
 export function staleAside(sentence: string, entry: LedgerEntry | undefined): boolean {
   if (!entry || entry.status !== 'set_aside') return false
   const reason = String(entry.reason || '')
-  if (reason.includes(NO_PREDICTION_MARK)) return false
+  if (reason.includes(LEGACY_MARK) || reason.includes(FORECAST_REVIEW)) return false
   return /\bprediction\b/i.test(reason) || (/\d/.test(sentence) && readsAsForecast(sentence))
 }
 
@@ -835,7 +837,7 @@ export const EXTRACT_SYSTEM = [
   // comparisons of it against other tools on different criteria and rate them".
   'The writer\'s own scores, ratings, rankings and totals ("I give Muse a nine", "my scorecard", "I have Claude on 39") are opinion, never claims: set them aside with reason opinion. The facts quoted to justify a score are still claims.',
   'Not claims: opinions, jokes, analogies, labelled inference or guesses, and scenarios. List any such sentence that contains a number or a quotation under "set_aside" with its reason (scenario, labelled_inference, opinion, analogy), so nothing with a number goes unaccounted for.',
-  'The piece makes no prediction. A sentence that says what will happen is a claim when it reports what a named person or company said; one that forecasts on its own account goes under "set_aside" with reason forecast, so it is flagged.',
+  FORECAST_RULE + ' A sentence that says what will happen is a claim when it reports what a named person or company said; one that forecasts on its own account goes under "set_aside" with reason forecast, so it is flagged.',
   'Return JSON only: {"claims":[{"sentence":"...","claim":"the single fact, stated plainly","kind":"number|date|quote|attribution|event|name|other"}],"set_aside":[{"sentence":"...","reason":"..."}]}',
 ].join('\n')
 
@@ -857,7 +859,7 @@ export const SECOND_LOOK_SYSTEM = [
   'For each sentence, list every factual claim a reader could check as true or false: a number, a date, a quotation or who said something, what a company or person did, a definition presented as fact. One claim per fact, stated plainly.',
   'The writer\'s own score or rating of something ("I give it a nine", "my totals") is an opinion, never a claim.',
   'A scare quote, an analogy, a joke, a made-up example line, an opinion, a hypothetical or a description of a possible future is not a claim; for such a sentence return no claims and give the reason in a few words.',
-  'What a company or person SAID they will do is a claim about what they said. A sentence that forecasts on its own account is not a claim: return no claims and give the reason forecast, so it is flagged. The piece makes no prediction.',
+  'What a company or person SAID they will do is a claim about what they said. A sentence that forecasts on its own account is not a claim: return no claims and give the reason forecast, so it is flagged. ' + FORECAST_RULE,
   'Return JSON only: {"answers":[{"i":0,"claims":[{"claim":"...","kind":"number|date|quote|attribution|event|name|other"}],"reason":"..."}]}',
 ].join('\n')
 

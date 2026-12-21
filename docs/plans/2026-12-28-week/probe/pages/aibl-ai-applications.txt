@@ -1,0 +1,20 @@
+[Fetch note: a direct fetch returned a Cloudflare "Attention Required" block (HTTP 403). This file holds only the sentences the WebFetch tool returned as exact quotes from the page on 2026-12-19; the rest of the page was not captured verbatim.]
+
+Headline: AI is playing with AI: hiring is broken
+Date: 18th December 2026
+
+researchers at the London School of Economics interviewed 30 SMEs in England
+
+adverts drawing 100 to 500 applications within days
+
+many from people who clearly hadn’t read them
+
+One employer estimated that 60–70% of applications now go through ChatGPT or Claude.
+
+AI is playing with AI
+
+In a Robert Half survey of 500 UK hiring managers, two-thirds said AI-generated applications have made hiring take longer.
+
+So employers are turning to things that can’t be faked: a phone call, a paid trial shift, a task done on site.
+
+look critically at how AI is used in CV screening

@@ -37,6 +37,13 @@
       "writes": "carousel/slide-NN.png and post-pack-files.json",
       "sets": ["piece", "good-news", "simple-advice", "how-to", "explainer", "quiz", "meme"],
       "rule": "Carousels come only from this command, in the set's registry order (library.json carousel_sets), to the 3-second swipe (CAROUSEL-FORMAT.md). It never invents words: every slot comes from the piece."
+    },
+    "card": {
+      "script": "scripts/library/make_piece.py",
+      "argv": ["python", "scripts/library/make_piece.py", "{piece}", "--card", "{template}", "--out", "{out}"],
+      "writes": "card/<template>.png and post-pack-files.json",
+      "templates": ["social-quote", "social-receipt"],
+      "rule": "One card from one Library template, filled by the carousel's own rules: every word from the piece's facts, no template sample data, and the piece's checked proof in the evidence slot (Ruling, Krish, 2026-12-17: build the single-image command, starting with the sourced news card). A new card template is a row in make_piece.py CARD_TEMPLATES and here."
     }
   },
   "statuses": {
@@ -62,7 +69,9 @@
     {"kind": "video-cover", "growth": "engine/run/video_cover.py (the designed tall cover for a cut)", "status": "route", "command": "covers", "outputs": ["vertical", "tall"], "note": "The cover and the tall thumbnail come from make_covers.py; the manifest names the cover per channel (cover, cover_offset_ms). Growth keeps only its thumbnailOffset release gate."},
     {"kind": "video-thumbnail", "growth": "engine/run/video_cover.py and the library thumbnail", "status": "route", "command": "covers", "outputs": ["youtube", "tall"]},
     {"kind": "substack-cover", "growth": "the piece's cover for Substack", "status": "route", "command": "covers", "outputs": ["substack"]},
-    {"kind": "meme-square", "growth": "render/templates/meme-square.html", "status": "gap", "library_template": "social-meme", "gap": "A single 1080 x 1080 meme image: the Library has social-meme, but make_piece.py fills carousel sets only (set meme makes a meme carousel), so no command fills one image."},
+    {"kind": "sourced-news-card", "growth": "none: a new kind, the sourced headline card tested by growth-makeyourmindup experiment ig-sourced-news-card (lesson instagram-sourced-headline-card)", "status": "route", "command": "card", "template": "social-quote", "templates": ["social-quote"], "note": "One 1080 x 1350 feed image: the producer's own evidence at full brightness, a headline and a label naming who produced it. The producer is named on the card, never the outlet that repeated it."},
+    {"kind": "sourced-news-card-wide", "growth": "none: the wide twin of sourced-news-card for X and LinkedIn", "status": "route", "command": "card", "template": "social-receipt", "templates": ["social-receipt"], "note": "One 1600 x 900 image with the same evidence, headline and producer label as sourced-news-card."},
+    {"kind": "meme-square", "growth": "render/templates/meme-square.html", "status": "gap", "library_template": "social-meme", "gap": "A single 1080 x 1080 meme image: the Library has social-meme, but make_piece.py fills one image only for the card templates (--card, social-quote and social-receipt; Ruling, Krish, 2026-12-17), and social-meme is not one yet (set meme makes a meme carousel)."},
     {"kind": "meme-vertical", "growth": "render/templates/meme-vertical.html", "status": "gap", "library_template": "social-meme-tall", "gap": "A single 1080 x 1920 meme image: the Library has social-meme-tall, and no command fills it."},
     {"kind": "tall-meme-with-clip", "growth": "render/templates/meme-tall.html and engine/run/tall_meme.py (the clip centred in a fixed window)", "status": "gap", "library_template": "social-meme-video", "gap": "A tall meme with its clip: the Library has social-meme-video, and no command fills it or places a clip in its window. The reskin route (docs/MEME-STANDARD.md) composes a meme template's clip today."},
     {"kind": "video-cover-in-cut", "growth": "engine/run/video_cover.py append_cover (the cover appended as the cut's closing second, thumbnailOffset its middle)", "status": "gap", "library_template": null, "gap": "Building the designed cover into the delivered cut as its closing frames, so cover_offset_ms can be set: make_covers.py writes the cover image, and no Library command appends it to a cut."},

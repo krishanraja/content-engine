@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-17
-head: 805f3ed
+as_of: 2026-12-21
+head: 9d0d69e
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,32 +32,32 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-17)
+## Where it is right now (as of 2026-12-21)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
-- Big tech moves now flow through one path. The AI observatory's radar is read once (apps/control-plane/lib/radar.ts) and each move is tagged into the curation mix's buckets by the one classifier (moveTag, words first, the radar kind only with no cue). The daily hub prints a Big tech moves lane of primary-source headlines in the source's own words. Brain Food's news route serves every move of the week with Krish's Keep and Leave out steer (picks/edition-steer) and a preview of what the mix will fill (_editionPreview.ts, the twin of edition.py, held by tests/fixtures/edition/preview-twin.json). The Sunday ideas read the same moves. The weekly-edition skill curates tier 1 moves first and names any left out. (2026-12-17)
-- The AEO context now serves each venture's AI crawler counts from the last 28 days as search_signals.ai_crawlers, read from Control Center's crawler visits table on the shared database and left out when unknown. It also lists off_site_routes, and the packet schema copy matches AEO-Engine's, so kits whose off-site places carry url, route and why are accepted. (2026-12-15)
-- CTRL (krishanraja/ctrl) is on the Codex lane: home computers build cards queued in its codex/queue and push each as a codex/<id> branch. CTRL is private, so the home computers' git login must reach it. (2026-12-10)
-- The Edition on makeyourmindup.ai now draws its news 60% from the United States, 25% from the United Kingdom and 15% from Australia, and nothing from anywhere else (Ruling, Krish, 2026-12-11). Each industry's and trend lane's Google News search runs in each market's own edition (it was one British search, which let in any English-language outlet anywhere), each trade carries its home market, five Australian trades joined (The Music Network, IF Magazine, Mumbrella, Mediaweek, ArtsHub), and one pure rule, `placeOf` in `apps/control-plane/lib/hub/regions.ts`, places every story by the places it names and its outlet. A story placed elsewhere is turned away at the feed gate, after writing, in carrying forward and in the week's cards; the shortlist and the writer's order follow the shares. Measured on the live feeds on 11 Dec 2026: 144 shortlisted events, 86 American, 37 British, 21 Australian; today's live edition re-placed turns away exactly the Chinese animated feature, the Italian voice clone, and the hellokpop and Vietnam.vn cards. (2026-12-11)
-- The Codex lane no longer reads a failed WSL run as an empty queue: when the clone inside WSL cannot fast-forward or list the ventures' cards, the pass names the cause with the realign and keeps one board item, codex-lane-blocked, open, marked cleared once the queues read again; the session that realigns the clone closes it. On LORIMER that clone (~/dev/content-engine) has not fast-forwarded since main's history was rewritten on 20 Nov, so no venture card has built since. (2026-12-10)
-- his own TikTok captions are checked on Control Center's tiktok channel (voice_gate.py, the engine's /api/voice/check route and its VoiceChannel), no longer as Instagram; the captions writer's brief now tells the session to read krish-voice and his approved taste live before writing words for his own accounts, and to stop if either read fails. (2026-12-10)
-- Brain Food has never been drafted: both Friday runs on 28 Nov and 5 Dec stopped in seconds because claude-code-action refuses a schedule started by github-actions[bot]. weekly-edition.yml now allows that one bot, as engine-learning-weekly.yml does. A read-only gather for the week of 7 Dec found no piece picked or live on Monday, Wednesday or Friday, so the edition holds by its own rule (send_holds) unless Krish rules otherwise. makeyourmindup's publication.json read "unknown" because Substack's archive refuses limit=50; fixed there on its own branch. (2026-12-09)
-- **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-05). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-05)
+- The North Star deadline is now 1 March 2027, replacing the missed 30 November 2026. The target stays 30 finished assets a week; the new ladder starts at 4 in the week of 4 January 2027. (2026-12-21)
+- 0 finished assets were published in the seven days to 2026-12-21 against 30 a week, and the 30 November deadline passed at 0; the last piece went live on 13 November. The week of 28 Dec's board is held by one cause: eight off-day memes and shorts whose humour was never read because Control Center's daily cap refused. The standards check-in passed on 20 Dec and the rejection floor merges again (#1124, #1179), so neither is red any more. The reader is business leaders broadly since 4 Dec (config/beat.json); the creative-industries reader named under "Who it is for" is retired. (2026-12-21)
+- Optional receipt input to plan-week supplies private research questions. Live gathering and editorial approvals remain separate. (2026-12-20)
+- The standards check-in of 2026-12-20 grouped the new floor standards; config/floor-groups.json holds 130 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-20)
+- Swept the scheduled jobs for red runs and false greens. Fixed two: signoff-apply's test now starts from empty configs, so his sign-off presses can reach main (stuck since 2 Dec), and weekly-edition's 23:47 UTC and hand runs now fail when the week holds instead of going green with nothing filed (no edition has ever been filed); the earlier 20:17 firing still holds green by design while Friday's piece is not live. Whether a week with no live piece should go red is Krish's design call. Still red, diagnosed only: sunday-ideas (the humour engine rejects most reads, so every meme and short fails its floor), standards-checkin (HTTP 413 on the check-in insert since 8 Dec, suspected payload size), and so the floor/rejections pull request (1124) stays red on ungrouped standards. Bot-opened pull requests (docs steward) get CI runs with no jobs or awaiting approval, so they never merge. (2026-12-19)
+- content-engine can make one image from the Library: python scripts/library/make_piece.py <piece> --card social-quote (or social-receipt), filled by the carousel's own rules, with asset kinds sourced-news-card and sourced-news-card-wide (Ruling, Krish, 2026-12-17). The first card, Google Research's Green Light (over 100 cities; up to 30% fewer stops and 10% lower emissions at optimised intersections, 17 Dec 2026), has its facts and live proof crop in docs/plans/2026-12-21-week/sourced-card-green-light/. It was not drawn in the cloud session: the Library's lock check refuses a host whose renderer paints the locked templates differently, and this container's does. Page proofs can now scroll a lazily drawn page first ("scroll": true). (2026-12-17)
+- CTRL and Mindmake have their own research shelves ('ctrl' and 'mindmake' in research_shelves), on Krish's yes of 17 Dec 2026. Migration 20270101090600_research_shelves_ctrl_mindmake.sql is applied to production through the Supabase MCP and read back: find_research shelf=ctrl answers, and each shelf holds its first research note from the 17 Dec Instagram inspo review. (2026-12-17)
+- **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
-- 2026-12-17 config/hub-sources.json radar_lane, config/curation-mix.json radar_kinds, config/weekly-edition.json news.radar and news.steer; the hub snapshot allows four lanes.
-Older lines: `docs/history/2026-12-17-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-21 The documents no longer send anyone to the branch story/engine-v5, which landed on main in #1005 on 26 Nov; README, AGENTS.md and WORKBENCH.md open on the number and the step that moves it, and docs/STATE.md was rechecked against main and the database.
+Older lines: `docs/history/2026-12-21-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-17): Control Centre's Brain Food drawer reads GET /api/board/<Monday>/edition/news (preview, steer) and writes picks/edition-steer, and makeyourmindup.ai draws the big_tech lane.
+- Next (2026-12-21): The next session with the engine key clears the eight held options for the week of 28 December (commands in WORKBENCH.md, first section), because four finished assets are due in the week of 4 January. Proof: `board_feed.py gate 2026-12-28` passes.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
-- Failure loop (2026-12-14): 7 incident(s), 0 on modes already guarded (repeat rate 0%); 0 proposal(s) on his list; docs/learning/2026-12-14.md.
-- North Star check (2026-12-17): holds.
+- Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
+- North Star check (2026-12-21): holds.
 
 ## Read next
 

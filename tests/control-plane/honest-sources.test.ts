@@ -137,6 +137,35 @@ describe('POST /api/content-ideas names its source', () => {
     })
   }
 
+  // A Sprint pattern (Ruling, Krish, 2026-12-17): an anonymised lesson from a
+  // finished Mindmake Sprint, with an opaque story ref, that never names a
+  // product or Krish. All words here are synthetic.
+  it('accepts a Sprint pattern with its story ref, and carries the ref', async () => {
+    const r = await postIdea({ raw_text: 'The tension: a slate and no shared view.\nThe lesson: taste decides faster with a record.', source_type: 'sprint_pattern', source_ref: 'story:S-01' })
+    expect(r.status).toBe(200)
+    expect(db.dedupSources).toEqual([{ source_type: 'sprint_pattern', source_ref: 'story:S-01', source_url: null }])
+  })
+
+  for (const ref of [undefined, 'story:Jo Example', 'shift:synthetic-shift']) {
+    it(`refuses a Sprint pattern with ref ${String(ref)}, and writes nothing`, async () => {
+      const r = await postIdea({ raw_text: 'A synthetic lesson.', source_type: 'sprint_pattern', ...(ref ? { source_ref: ref } : {}) })
+      expect(r.status).toBe(400)
+      expect(r.body).toMatchObject({ ok: false, error: 'sprint_pattern_needs_story_ref' })
+      expect(db.calls).toEqual([])
+      expect(db.dedupSources).toEqual([])
+    })
+  }
+
+  for (const leak of ['Built with Mindmake.', 'We did it in CTRL.', 'mind/make helped.', 'Krish ran it.', 'Taste decides \u2014 fast.']) {
+    it(`refuses a Sprint pattern that says "${leak}", and writes nothing`, async () => {
+      const r = await postIdea({ raw_text: leak, source_type: 'sprint_pattern', source_ref: 'story:S-01' })
+      expect(r.status).toBe(400)
+      expect(r.body).toMatchObject({ ok: false, error: 'sprint_pattern_not_anonymous' })
+      expect(db.calls).toEqual([])
+      expect(db.dedupSources).toEqual([])
+    })
+  }
+
   it('accepts manual that names the part he said, and carries the ref', async () => {
     const ref = 'said:00000000-0000-4000-8000-000000000001'
     const r = await postIdea({ raw_text: 'A synthetic idea', source_type: 'manual', source_ref: ref })
@@ -200,6 +229,13 @@ describe('the allowed sources are rows the foreign key admits', () => {
       expect(ALLOWED_SOURCE.has(s), s).toBe(true)
       expect(seededHere(), s).toContain(s)
     }
+  })
+
+  it('sprint_pattern is allowed and seeded under content-engine by a migration that only adds', () => {
+    const sql = readFileSync(join(MIGRATIONS, '20270101090500_sprint_pattern_source.sql'), 'utf8')
+    expect(seededHere()).toContain('sprint_pattern')
+    expect(sql).toMatch(/\('sprint_pattern',[\s\S]*?'content-engine'/)
+    expect(sql).not.toMatch(/\b(drop|alter|delete|update)\b/i)
   })
 
   it('the migration adds the control-center owner before the source that needs it, and reads back the foreign key', () => {

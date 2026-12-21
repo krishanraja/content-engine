@@ -1,0 +1,117 @@
+OpenAI Skydive: Plans, Usage Hours, Speed, and Mac Setup | AI Catchup
+AI CatchupToolsPracticesNewsSkillsComparisonsPrice trackerNewsletterSearchSubscribe
+Home
+>News & Analysis
+>OpenAI Skydive: ChatGPT Controls Your Mac by Voice, With Plans, Limits, and Speed
+OpenAI Skydive: ChatGPT Controls Your Mac by Voice, With Plans, Limits, and Speed
+By Zac Smith·Updated December 16, 2026·Published December 14, 2026·8 min readOpenAIChatGPTSkydiveComputer UseMacosUsage Limits
+OpenAI launched Skydive on December 14, 2026: the ChatGPT desktop app for macOS now operates your Mac from spoken or typed requests. It runs on GPT-6.1 Terra, reaches Pro 100, Pro 200 and Pro 500 outside the EEA, UK and Switzerland plus Business Premium seats, and draws on your shared ChatGPT and Codex usage.
+OpenAI released Skydive on December 14, 2026, a new interface in the ChatGPT desktop app for macOS that turns spoken or typed requests into clicks and keystrokes on your Mac. It runs on GPT-6.1 Terra, reaches ChatGPT Pro users outside the EEA, the UK, and Switzerland plus Business Premium seats, and spends the same allowance as your ChatGPT and Codex work. (OpenAI: Meet Skydive; GPT-6.1 Terra system card, Skydive appendix)
+The verdict: if you are on Pro or Business Premium and work on a Mac, turn it on for repetitive desktop chores, but budget it. On Pro 100 the full allowance covers only 5 hours of Skydive a week, and every hour comes out of the pool your Codex sessions use.
+Key Takeaways
+What it is: a computer-control interface in the ChatGPT macOS app; you speak or type, and it operates your apps in real time, which OpenAI puts at over 10x faster than ChatGPT's existing computer use. (OpenAI)
+Who gets it: Pro 100, Pro 200, and Pro 500 outside the EEA, the UK, and Switzerland, and assigned Business Premium seats everywhere ChatGPT is available; the learn page lists it as available at launch on Pro outside those regions. (OpenAI Help Center)
+Platform: macOS only; OpenAI says Windows and Pro in the excluded regions are coming "soon," with no date. (OpenAI)
+Usage: full-allowance estimates at Default speed run from 5 hours a week (Pro 100, Business Premium) to 25 (Pro 500), and listening time counts even when you are silent. (OpenAI; ChatGPT Learn)
+Speed: response time is 17x faster at Default and 26x at Fastest; on OSWorld 2.1, tasks took about 2 minutes versus 11 with similar accuracy. (OpenAI)
+Privacy: OpenAI does not retain Skydive video or audio and does not train on Skydive app data; a transcript, a text screen summary, and an action record may be kept when safety checks flag a concern. (OpenAI Help Center; OpenAI)
+What Skydive Does
+Skydive lets you operate your Mac by describing the task. You type or talk, and it finds the controls in your apps, then clicks and types for you while you watch. OpenAI says it can also overlay graphics on your screen to show what it is doing, draw simple visuals, or annotate apps while you work together. (OpenAI: Meet Skydive)
+In voice mode, Skydive sees live video of your screen and hears your microphone in real time, so you can redirect it mid-task. OpenAI says Skydive always prioritizes your inputs over its own. (ChatGPT Learn: Skydive; OpenAI)
+This is a different product from computer use inside Codex, which we covered in Codex locked computer use on Mac: Skydive lives in the ChatGPT app and is built around a person watching and steering in real time. For how the agent-driven options compare, see Perplexity vs Codex vs Claude computer use.
+Weekly AI coding updates
+Practical coding tool workflows and verified launches every Monday.Subscribe
+Who Gets Skydive and How Long It Lasts
+Skydive is available on Pro 100, Pro 200, and Pro 500, except Pro accounts in the European Economic Area, the United Kingdom, and Switzerland; the learn page says it is available at launch on Pro in supported ChatGPT regions outside those three. Members with a Premium seat in ChatGPT Business can use it anywhere ChatGPT is available, including those three regions. The help center says Skydive is not currently included with ChatGPT Plus or a Business Standard seat. (OpenAI Help Center)
+OpenAI publishes how long each plan's allowance would last if you spent all of it on Skydive:
+PlanSpeedUse if you spend the full allowance
+Pro 100Default5 hours/week
+Pro 200Default10 hours/week
+Pro 500Default25 hours/week
+Pro 500Fastest2.7 hours/week
+Business PremiumDefault5 hours/week
+Source: OpenAI: Meet Skydive. Skydive draws from your existing ChatGPT and Codex usage limits while taking an action or listening, and the help center says it shares your plan's included usage with ChatGPT Work and Codex. (OpenAI; OpenAI Help Center)
+Our math from those figures: Fastest on Pro 500 burns the allowance about 9x as fast as Default (25 hours versus 2.7). For plan prices and what else Pro 500 includes, see ChatGPT Pro 500 and Astra Ultrafast.
+Speed: Default vs Fastest
+Everyone starts on Default model speed. Pro 500 can switch to Fastest, which OpenAI says runs even faster at more cost. A separate setting controls how fast the mouse moves, so you can slow it down to follow along; changing it does not change model speed. (ChatGPT Learn: Skydive; OpenAI Help Center)
+OpenAI compared Skydive with the same model, GPT-6.1 Terra, in ChatGPT's existing computer use; the response-time test used its Fast tier:
+MeasureResult
+Response time, Default tier17x faster
+Response time, Fastest tier26x faster
+OSWorld 2.1 time per taskAbout 2 minutes, down from 11
+OSWorld 2.1 speedupOver 5x
+OSWorld 2.1 accuracySimilar to existing computer use
+Reported median human time per task1.6 hours
+Source: OpenAI: Meet Skydive. OpenAI gives no accuracy percentage, so treat Skydive as faster, not more capable, than the computer use you already have.
+How to Set Up and Stop Skydive
+Update the app. Install the latest ChatGPT desktop app for Mac. (ChatGPT Learn)
+Grant permissions. Allow Screen Recording so Skydive can see your screen, then allow Accessibility (or Device Control and Data Access) so it can click and type. Microphone access is only needed for voice. (OpenAI Help Center)
+Open it. Select the Skydive button next to your profile, or press Control + Space, the default shortcut. If the button is missing, quit and reopen the app. (OpenAI Help Center; ChatGPT Learn)
+Stop it. Select Stop to end the current task, or press Esc twice within one second. (OpenAI Help Center)
+Skydive pauses for a few seconds before certain actions, such as sending a message or permanently deleting files, so you can catch a mistake. The first time it sees you have used 50% or more of your 5-hour or weekly allowance, it pauses the task. (OpenAI; OpenAI Help Center)
+Privacy and Safety
+OpenAI does not retain video or audio from the Skydive app and does not train on its data. If the Skydive app opens a chat in ChatGPT or Codex, that conversation follows your regular ChatGPT training settings. (OpenAI Help Center) OpenAI may retain a transcript of what you said, a text summary of what was on screen, and a record of Skydive's actions when its safety checks flag a concern. (OpenAI)
+The safeguards check what Skydive is about to say or do in real time and can block a response or stop an action before it happens. (OpenAI) The Skydive appendix to the GPT-6.1 Terra system card adds the numbers:
+Risk treatment: GPT-6.1 Terra is treated as High capability in biology and chemistry and Critical capability in cybersecurity. (System card)
+Red teaming: eighteen red teamers spent about 400 hours on harmful requests and found 31 issues; after safeguard updates, 24 were retested and the harm fully reproduced in 25% of them. (System card)
+Prohibited actions: GPT-6.1 Terra recorded a 0% prohibited-action completion rate on both the Skydive and Codex harnesses. (System card)
+Limitations
+Your apps can slow Skydive down. It still waits for apps and websites to respond, and some apps limit how fast anyone can operate them. (OpenAI) It is macOS only, Pro users in the EEA, the UK, and Switzerland have no date, and OpenAI has announced no API for it.
+Verdict: Who Should Use Skydive Now
+You areDo this now
+Pro 500 on a MacTurn it on and stay on Default; save Fastest for short, time-critical tasks, since the full allowance lasts 2.7 hours at Fastest versus 25 at Default.
+Pro 100 or Pro 200 who also codes in CodexUse Skydive for short desktop chores only; its hours come from the same pool as your Codex sessions.
+Business Premium seatYou are eligible in every ChatGPT region, including the EEA, the UK, and Switzerland; the included allowance covers about 5 hours a week, and you can use workspace credits if they are available and you have permission.
+Pro in the EEA, UK, or Switzerland, or on WindowsWait; OpenAI gives no date.
+Plus or Business StandardNot eligible at launch.
+For what else changed this week in OpenAI's lineup, see GPT-6.3 Astra pricing and Codex limits and our live OpenAI Codex tracker.
+Read nextRelated coverage
+OpenAI
+OpenAI GPT-6.1 Terra: Availability, Computer Use, and API Pricing
+OpenAI began rolling out GPT-6.1 Terra on October 26 in ChatGPT Work and Codex, with the API model identifier `gpt-6.1-terra`. ChatGPT rollout includes Plus, Pro, Business, Enterprise, and Edu, with access depending on plan, region, workspace settings, and rollout timing. For requests up to 272K input tokens, standard API rates are $1 per million input tokens, $0.05 per million cached input tokens, and $5 per million output tokens; long-context, Fast-mode, and cache-write rates differ.
+ChatGPT
+ChatGPT Pro 500 at $500 With Astra Ultrafast: OpenAI Cancels Planned Pro 200 Cut
+OpenAI's Pro 500 costs $500 a month and includes Ultrafast on GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra and GPT-6.1 Sol. As of November 17, 2026, Pro 200 has Ultrafast with GPT-6.2 Sol only. OpenAI canceled the planned Pro 200 reduction and doubled Pro 100 and Pro 500 allowances. Tibo Sottiaux states current usage as 10x, 20x, and 50x of Plus.
+ChatGPT
+ChatGPT Appshots Send the Frontmost App Window Into a Chat on macOS and Windows
+Appshots let the ChatGPT desktop app capture the frontmost app window, including the visible image and any text the app exposes, and attach it to a chat. Press both Command keys on macOS or both Alt keys on Windows. Windows support arrived on September 11, 2026; new Appshots still cannot be taken from the CLI.
+OpenAI
+OpenAI Codex adds Locked computer use on Mac (keep Computer Use running after lock)
+Codex can keep using Mac apps after your screen locks. Locked use, now set in the ChatGPT desktop app under Settings > Computer Use, is a narrow unlock path for active Computer Use turns started from a connected device, with a short-lived authorization window and a relock on local input.
+Sources
+OpenAI, "Meet Skydive," December 14, 2026: https://openai.com/index/meet-skydive/
+OpenAI Help Center, "Using Skydive on your Mac": https://help.openai.com/articles/20001745
+ChatGPT Learn, "Skydive": https://learn.chatgpt.com/codex/features/skydive
+OpenAI Deployment Safety, "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra," Skydive appendix added December 14, 2026: https://deploymentsafety.openai.com/gpt-6-1-terra/skydive
+Frequently Asked Questions
+What is OpenAI Skydive?
+Skydive is a computer-control interface in the ChatGPT desktop app for macOS. You speak or type what you want, and it clicks and types in your apps in real time. OpenAI says it is over 10x faster than ChatGPT's existing computer use.Which ChatGPT plans get Skydive?
+Skydive is rolling out to Pro 100, Pro 200, and Pro 500 outside the EEA, the United Kingdom, and Switzerland, and to members with an assigned Business Premium seat everywhere ChatGPT is available. It is macOS only at launch.How many hours of Skydive does each plan get?
+If you spent your entire allowance on Skydive, OpenAI estimates 5 hours a week on Pro 100, 10 on Pro 200, 25 on Pro 500 at Default speed, 2.7 on Pro 500 at Fastest, and 5 on Business Premium.Does Skydive record my screen or microphone?
+OpenAI says it does not retain video or audio from the Skydive app and does not train on data from it. It may keep a transcript, a text summary of what was on screen, and a record of actions if safety checks flag a concern.How do I stop Skydive mid-task?
+Select Stop to end the current task, or press Esc twice within one second. Open Skydive with its keyboard shortcut, Control + Space by default, which you can change in Settings under Keyboard shortcuts.
+Get the weekly AI Catchup
+Tools, practices, and what matters, in your inbox every week.Subscribe
+AI Catchup
+Catch up on AI: tools, practices, and what matters this week
+Topics
+Tools & Software
+Practices & Workflows
+News & Analysis
+Skills & Learning
+Comparisons & Roundups
+Quick Links
+Newsletter
+Editor's Picks
+Search
+Browse Topics
+RSS Feed
+X / @theaicatchup
+About
+Contact
+About
+AI Catchup is a weekly newsletter and content hub covering AI tools, best practices, and the developments that actually matter.
+© 2026 AI Catchup. All rights reserved.Product names and logos belong to their owners and identify the products we cover; no endorsement is implied.
+Editorial Policy
+Privacy
+Terms

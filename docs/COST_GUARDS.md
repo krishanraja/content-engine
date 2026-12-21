@@ -74,7 +74,7 @@ run that would need one stops and says so.
 
 What counts against the $15 is measured by its own unit keys, never by everything metered (Ruling, Krish, 2026-11-14:
 the chain cap as proposed in `docs/proposals/2026-11-14-phase3-and-chain-cap.md`; his words: "I agree with everything
-else until Batch 6"). The families live in `config/chain-cap.json` (inspirationhouse's daily runs, the engine's Vercel
+else until Batch 6"). The families live in `config/chain-cap.json` (taste-engine's daily runs, the engine's Vercel
 crons, the fact gate, and divergence-engine's calls for the ideas board, which Control Center meters as agent
 `divergent-content-engine` (Ruling, Krish, 2026-11-18: content-engine's divergent calls count inside its $15 weekly chain
 cap; `scripts/post-pack/divergent.py` refuses its paid calls, the wildcard and the at-will `map`, `provoke`, `challenge`, `diverge` and an unanchored or judged `score` (`docs/DIVERGENT.md`), once the week is over); `unit_kind` agent only), and `chainWeekSpend()` in `apps/control-plane/api/_meter.ts` sums them
@@ -96,8 +96,8 @@ The cap is enforced, as the proposal said, with no new table and no new cron (`a
   spend and what is skipped, the counts carry each family's dollars and `skip_<unit key>` = 1 for each skipped run),
   `ok` under it, `failed` when the meter cannot be read. A dry run is `POST /api/triage/sweep {"action": "chain_cap",
   "dry_run": true}`.
-- Over the cap it skips the optional runs `config/chain-cap.json` lists in `skip_when_over`, in order, inspirationhouse
-  tagging (`inspirationhouse-tag`) first: inspirationhouse's daily run (05:17 UTC) already writes this ledger, reads
+- Over the cap it skips the optional runs `config/chain-cap.json` lists in `skip_when_over`, in order, taste-engine's
+  tagging (`inspirationhouse-tag`, its old name kept as the key) first: taste-engine's daily run (05:17 UTC) already writes this ledger, reads
   this week's newest `chain_cap` row before it tags, and skips its tagging while that row is `skipped` and carries
   `skip_inspirationhouse_tag`. No row this week, or a failed one, skips nothing: unknown never stops a run.
 - It writes one board item a week saying so (`chain-cap-<Monday>`, in progress, never on Krish), which closes itself by
@@ -114,7 +114,7 @@ Ruling, Krish, 2026-11-26). Free checks run first and fail a post without a mode
 from `asset_judgements` and pays nothing; at most `DAILY_CAP` (40) panels a day are paid for, then the route answers 429,
 the step exits 2 and the slot is held, never passed. Each row records its `cost_usd`.
 
-## The story score's ledger and the blind proof's ceiling (branch `story/engine-v5`)
+## The story score's ledger and the blind proof's ceiling
 
 The Sunday story engine's paid calls (divergence-engine `provoke` and judged `score`, the humour engine's reads, the
 council on close calls) go through one spend ledger per week, `.cache/story-score/<Monday>.jsonl` (gitignored;

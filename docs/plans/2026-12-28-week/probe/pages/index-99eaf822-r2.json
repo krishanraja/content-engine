@@ -1,0 +1,29 @@
+{
+  "https://www.aboutamazon.com/news/aws/amazon-ergo": {
+    "file": "ergo2-amazon.txt"
+  },
+  "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/": {
+    "file": "ergo2-geekwire.txt"
+  },
+  "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/": {
+    "file": "ergo2-techcrunch.txt"
+  },
+  "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775": {
+    "file": "ergo2-nextplatform.txt"
+  },
+  "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding": {
+    "file": "ergo2-decrypt.txt"
+  },
+  "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet": {
+    "file": "ergo2-hackernoon.txt"
+  },
+  "https://www.tradingview.com/news/gurufocus:f7b311ac4094b:0-amazon-says-bedrock-now-mostly-runs-on-trainium": {
+    "file": "ergo2-tradingview.txt"
+  },
+  "https://www.constellationr.com/insights/news/aws-enters-open-model-game-launch-ergo": {
+    "unreadable": "HTTP 403, access denied"
+  },
+  "https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/": {
+    "unreadable": "HTTP 403, access denied"
+  }
+}

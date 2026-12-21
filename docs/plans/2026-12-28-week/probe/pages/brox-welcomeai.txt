@@ -1,0 +1,178 @@
+Brox’s AI Doctor Clones Promise Faster Pharma Research, but Accuracy Remains Unproven | Welcome.AI
+
+Welcome.AIAI SolutionsLearnFor CompaniesPlus
+
+Sign InSign UpSubmit AI
+Open menuSkip to content
+
+Article Navigation
+
+Contents
+Key FactsSummaryEntitiesKey ConceptsDefinitionsUse CasesFAQ
+
+Company
+Brox
+Original source
+Generative AI
+ExplainLearn
+Brox’s AI Doctor Clones Promise Faster Pharma Research, but Accuracy Remains Unproven
+Pharmaceutical companies are paying to ask AI replicas about doctors’ treatment and prescribing preferences. The approach promises faster, lower-cost research—but whether the clones truly represent individual physicians remains an open question.
+technologyreview.com•December 14, 2026•3 min read
+
+Research and Development
+Healthcare and Life Sciences
+Enterprise
+Key Facts
+
+Brox charges up to $2M yearly, turning cheaper, faster physician research into a premium pharma service.
+Brox has 400 dermatologist clones for 4,800 targeted doctors, suggesting niche coverage can scale with small samples.
+Brox claims 87% accuracy versus generic AI’s 48%; independent research found clones barely beat basic AI.
+Clone fidelity is a key competitive risk: LLM prior knowledge may mimic doctors without capturing individual views.
+Brox pays oncologists about $3,000 to train clones; Pfizer is a client, but pharma adoption remains unproven.
+Summary
+
+Brox is paying physicians to train AI replicas that pharmaceutical companies can query for market research, offering a faster and cheaper alternative to interviewing doctors directly. The model could change how drugmakers study prescribing decisions, but its commercial value depends on a difficult test: whether a clone reflects the individual physician or merely repeats what a general AI model has learned about doctors.
+
+Brox has recruited more than 1,000 physicians, including oncologists and dermatologists. Oncologists can earn about $3,000 to train a clone; dermatologists receive slightly less. Kidney specialist Brian Michel, who has practiced for more than 30 years, earned about $400 for his initial interview and has received roughly $700 in total as he continues training his replica.
+
+For pharmaceutical companies, Brox charges as much as $2 million a year for its highest tier of access. Pfizer is among its clients. The company says its clones can answer questions about topics such as cancer treatment preferences and GLP-1 prescribing, and that each response carries a grade showing how closely it is grounded in the physician’s interview.
+
+The pitch addresses a real market need. Drug companies spend billions of dollars annually on physician market research, while doctors’ time is limited and some specialists are hard to reach. A clone can be queried repeatedly and quickly, potentially making it easier to test how clinicians weigh treatment benefits against side effects or respond to new products. If the answers are reliable, the approach could help companies identify unmet needs earlier—not just refine sales strategies.
+
+But the evidence remains contested. Columbia Business School professor Olivier Toubia created 2,000 digital twins and compared their answers with those of the people they represented. The clones were accurate, he found, but not much more so than a general AI model given basic demographic information. That raises a central attribution problem: a plausible answer may come from the model’s broad training, not from anything distinctive learned about the individual.
+
+Brox CEO Hamish Brocklebank reports a stronger result: an 87% accuracy rate for Brox clones, compared with 48% for a generic AI baseline. Toubia’s research also suggests that interviewing people through AI agents, rather than human interviewers, can improve how closely clones reflect their subjects. The different findings point to a market that still lacks a settled standard for measuring fidelity. Buyers will need to know not only whether a clone sounds credible, but whether it predicts how its source would answer unfamiliar questions.
+
+The business model is part of a wider push to sell synthetic audiences for research. Simile, founded by Stanford researchers, has reached a $2 billion valuation and works with whiskey brands and pollsters. Listen Labs, which works with Levi’s and Sweetgreen, was acquired by Salesforce for a rumored $2 billion. Brox is also building clones of consumers, from anime fans to billionaires. Its strategy is to target relevant subsets rather than replicate entire populations: it has about 400 dermatologist clones for a pool of roughly 5,000 dermatologists it considers relevant, and 42 clones among about 2,500 U.S. oncologists focused on metastatic colorectal cancer.
+
+The next competitive test will be whether synthetic research can demonstrate predictive value beyond conventional surveys and general-purpose AI. If buyers cannot verify that advantage, clones may still sell as a fast way to produce research and presentation-ready numbers, but their influence on drug development will remain limited. Companies that establish transparent validation—especially for questions the clones have not already been asked—will be better positioned to turn physician replicas from an AI novelty into a dependable research tool.
+Entities Mentioned
+
+Companies
+
+Brox
+Pfizer
+Listen Labs
+Salesforce
+Levi’s
+Sweetgreen
+Simile
+Aaru
+
+Products
+
+AI clones
+digital twins
+
+Technologies
+
+artificial intelligence
+AI models
+large language models
+AI agents
+
+People
+
+Hamish Brocklebank
+Brian Michel
+Olivier Toubia
+Nick Cammarata
+
+Organizations
+
+Columbia Business School
+Stanford
+MIT Technology Review
+Key Concepts
+
+AI clones of doctors for pharmaceutical market research
+Digital twins trained through interviews with real people
+Potential cost and speed advantages over traditional physician research
+Accuracy and representativeness of synthetic respondents
+Difficulty distinguishing learned personal preferences from general AI knowledge
+Comparison of clone accuracy with generic AI baselines
+Doctors earning income by training their clones
+Commercial use of digital replicas across consumer populations
+Definitions
+AI cloneAn AI model trained on interviews with an individual to generate answers intended to reflect that person’s views and decisions.
+Digital twinA digital representation of a real person used to simulate their responses for research or other applications.
+Market researchThe collection of information about people’s preferences and behavior to guide business decisions, such as drug development and marketing.
+Generic AI baselineA general AI model used as a comparison point for evaluating how accurately an individual’s clone represents them.
+Use Cases
+→Polling physician clones about preferred treatments and prescribing habits
+→Researching how doctors weigh treatment effectiveness against side effects
+→Helping pharmaceutical companies understand physician and patient needs
+→Simulating niche medical specialties, such as oncologists treating metastatic colorectal cancer
+→Creating consumer clones for research by brands and pollsters
+→Using a clone-generated summary of a doctor’s practice in job applications
+Frequently Asked Questions
+
+How are doctors’ AI clones created?
+Doctors are interviewed about their medical outlook, decisions, and specialty knowledge. Their answers are used to train AI models intended to respond as those doctors would.
+
+Why are pharmaceutical companies interested in these clones?
+Clones can be polled more quickly, cheaply, and accessibly than the physicians themselves. Companies can use them to explore treatment preferences and prescribing behavior.
+
+How accurate are the clones?
+Accuracy is disputed and difficult to measure. Brox claims its clones are 87% accurate compared with 48% for a generic AI baseline, while researcher Olivier Toubia found clones were not much more accurate than a general model in his study.
+
+What do doctors earn for training a clone?
+The article says oncologists can earn around $3,000 for training a clone, while dermatologists earn slightly less. Brian Michel received about $400 for his initial call and had earned roughly $700 in total as he continued training his clone.
+
+What are the main risks or limitations of using AI clones for research?
+A clone may repeat general knowledge already present in its underlying language model rather than capture what is distinctive about the individual. Synthetic answers can also be presented in ways that blur the line between real statements and generated responses.
+
+Where AI Leaders Stay Informed
+The latest AI intelligence, case studies, and research — delivered to your inbox every week.
+Email addressSubscribe
+
+Free to read. Unsubscribe anytime.
+
+Source
+Brox’s AI Doctor Clones Promise Faster Pharma Research, but Accuracy Remains Unprovenhttps://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/
+
+Categories
+
+Research and Development
+Healthcare and Life Sciences
+Enterprise
+Featured CompanyBrox →
+
+Welcome.AI
+The definitive source for AI intelligence, research, and solutions.
+
+Content
+The AI 100
+Latest News
+Research
+Case Studies
+Use Cases
+SEO to GEO
+llms.txt
+
+Solutions
+For Companies
+Trust
+Search
+Companies
+Solutions
+Categories
+Newsletter
+
+Network
+GStars.dev
+Whoo.is
+BookAuthor.AI
+Word.Chat
+Aice.AI
+
+Company
+Docs
+About
+Advisory
+Advertise
+Partners
+Privacy
+Terms
+
+© 2026 Welcome.AI. All rights reserved.

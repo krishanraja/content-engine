@@ -1,0 +1,346 @@
+OpenAI Skydive: ChatGPT Runs Your Mac for $4.62 an Hour Skip to content 
+ Saturday, December 19, 2026 
+ Facebook-f Youtube Linkedin-in Rss X-twitter 
+TradFi 
+Industry News 
+Market News 
+Retail FX 
+Institutional FX 
+Executive Moves 
+Fintech 
+DeFi 
+Digital Assets 
+DeFi Insider 
+Web3 
+Metaverse Gaming NFT 
+More 
+Interviews 
+Inside View 
+Opinion 
+Podcasts 
+Women of the Industry 
+Newsletter 
+Traders 
+Traders Portal 
+Education Portal 
+Listings 
+Retail Brokerages 
+Institutional Providers 
+Fintech 
+Payments 
+DeFi Platforms 
+Trading Platforms 
+Prop Firms 
+Reviews 
+Awards 
+Awards 2026 
+FinanceFeeds Awards 2026 Winners 
+FinanceFeeds Awards 2025 Winners 
+FinanceFeeds Awards 2024 Winners 
+FinanceFeeds Awards 2023 Winners 
+About 
+Advertise 
+Meet the Team 
+Contact 
+Editorial Calendar 
+TradFi 
+Industry News 
+Market News 
+Retail FX 
+Institutional FX 
+Executive Moves 
+Fintech 
+DeFi 
+Digital Assets 
+DeFi Insider 
+Web3 
+Metaverse Gaming NFT 
+More 
+Interviews 
+Inside View 
+Opinion 
+Podcasts 
+Women of the Industry 
+Newsletter 
+Traders 
+Traders Portal 
+Education Portal 
+Listings 
+Retail Brokerages 
+Institutional Providers 
+Fintech 
+Payments 
+DeFi Platforms 
+Trading Platforms 
+Prop Firms 
+Reviews 
+Awards 
+Awards 2026 
+FinanceFeeds Awards 2026 Winners 
+FinanceFeeds Awards 2025 Winners 
+FinanceFeeds Awards 2024 Winners 
+FinanceFeeds Awards 2023 Winners 
+About 
+Advertise 
+Meet the Team 
+Contact 
+Editorial Calendar 
+ Search 
+ Market News, Tech and Fundamental 
+OpenAI Skydive Explained: ChatGPT Now Runs Your Mac by Voice for $4.62 an Hour 
+ By Tobi Opeyemi Amure 
+ December 15, 2026 
+Follow usFollowPreferred source
+Share
+Share this article
+Copy link
+X
+LinkedIn
+Facebook
+Telegram
+WhatsApp
+Threads
+EmailEnglishEN
+Read this article in
+English
+Español
+Français
+Deutsch
+Italiano
+Português
+ไทย
+繁體中文
+한국어
+日本語
+ Share 
+Preferred source 
+ EnglishEspañolFrançaisDeutschItalianoPortuguêsไทย繁體中文한국어日本語
+OpenAI’s Skydive went live on Monday, December 14, and it does one thing that no earlier version of ChatGPT could do at this speed: you talk to your Mac and ChatGPT runs it for you. It opens apps, clicks, types and moves between windows while you are still finishing your sentence. 
+Most of the launch coverage repeated OpenAI’s headline that Skydive is “17 times faster.” That figure measures something narrower than it sounds. The number that matters for anyone deciding whether to pay is how many hours of Skydive a subscription buys. We did that math below, plan by plan, from the allowances OpenAI published. 
+Key facts 
+What it is: a new mode in the ChatGPT desktop app for macOS that controls your computer by voice or typed instructions. 
+Who gets it today: ChatGPT Pro subscribers outside the EEA, UK and Switzerland, and all Business Premium users worldwide. No Windows version yet. 
+Price: no separate fee. It is part of Pro ($100, $200 or $500 a month) and Business Premium, and it uses the same allowance as ChatGPT and Codex. 
+Hours included: about 5 a week on Pro 100, 10 on Pro 200 and 25 on Pro 500, if the whole allowance goes to Skydive. That works out to about $4.62 an hour. 
+Speed: about 2 minutes per desktop task in OpenAI’s tests, against 11 minutes for ChatGPT’s older computer use and about 1.6 hours for a person. 
+Ask this article Answered from FinanceFeeds reporting, with sources 
+What happened before this?What else is FinanceFeeds reporting on this?What is moving markets today? 
+Uses FinanceFeeds articles only. Not financial advice.Clear 
+What is OpenAI Skydive? 
+Skydive is a new way to use the ChatGPT app on a Mac. Instead of typing a prompt and getting text back, you tell ChatGPT what you want done on your computer and it does it in front of you. In OpenAI’s demos it drafted an email in Gmail, worked in Adobe Illustrator and Premiere Pro, played a browser game in Chrome and filled a shopping cart.
+The speed comes from a change in how the model sees the screen. ChatGPT’s earlier computer use worked in a loop: take a screenshot, think, act, take another screenshot. According to OpenAI’s launch post, as quoted by The Register, “Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running.” Your voice goes into the model directly as audio rather than being turned into text first, so Skydive can start the first step before you finish the instruction. 
+It also talks back on the screen. Skydive can draw arrows, circles and short notes on a transparent layer over your apps, for example to point at the button it is about to press. The model underneath is GPT-6.1 Terra, which OpenAI released in October. Skydive is new software around that model, not a new model. 
+You speak. Skydive does. 
+Introducing Skydive in ChatGPT: a whole new way of using your computer. Just tell it what you want, by speaking or typing, and watch it happen at lightning speed. 
+Rolling out today in the ChatGPT desktop app for macOS to Pro users outside the EEA, UK,… pic.twitter.com/ZPcwFNgi4P— OpenAI (@OpenAI) December 14, 2026 
+Sam Altman pitched it as a new way of using a computer rather than a feature. “You can work with your computer in a totally new way,” he said in a video shown on launch day, according to CNBC. In an interview with Bloomberg News he compared the shift to the move from mouse and keyboard to multitouch in 2007, and added: “There’s nothing that feels anything close to this in the market.” 
+Who can use Skydive, and is it free? 
+Skydive is not free and it is not on the free, Go or Plus plans at launch. It is rolling out in the ChatGPT desktop app for macOS to Pro subscribers outside the European Economic Area, the UK and Switzerland, and to all Business Premium users globally. OpenAI has not explained the European exclusion or given a date for it. 
+Reports differ on when cheaper plans get it. Bloomberg reported that Plus users would get access later this month, while Mashable reported that OpenAI said on its livestream that Plus and Business Standard users could try it over the holidays. A Windows version is coming “soon,” with no date. 
+ Plan Monthly price Skydive at launch 
+ Free, Go, Plus $0 to $20 No (Plus reportedly later this month or over the holidays) 
+ Business Standard $25 per seat No 
+ Pro 100 $100 Yes, outside EEA, UK, Switzerland 
+ Pro 200 $200 Yes, outside EEA, UK, Switzerland 
+ Pro 500 $500 Yes, plus the Fastest mode 
+ Business Premium $125 per seat ($100 billed yearly) Yes, worldwide 
+Here is what that looks like in use: one early user posted an uncut five-minute clip of Skydive publishing posts to several social platforms for him posted an uncut five-minute clip of Skydive publishing posts to several social platforms for him. 
+Wow the new ChatGPT Skydive is VERY fast. 
+Here is a clip of me using it to post on multiple platforms. no cuts, just 5 min clip. pic.twitter.com/qHbPEDigV9 
+— Riley Brown (@rileybrown) December 14, 2026 
+What Skydive really costs per hour 
+There is no Skydive price tag. It draws on the same usage allowance as the rest of ChatGPT and Codex, and it keeps drawing while it is listening, not only while it is acting. OpenAI gave rough figures for how long the allowance lasts if all of it goes to Skydive: about 5 hours a week on Pro 100, 10 hours on Pro 200 and 25 hours on Pro 500 at the Default speed. Business Insider reported about 5 hours a week for Business Premium. 
+Turn those weekly hours into monthly hours and divide by the price, and every Pro tier comes out at the same rate. That is our calculation, not an OpenAI figure. 
+ Plan Price a month Skydive hours a week Hours a month Cost per hour 
+ Pro 100 $100 About 5 About 21.7 $4.62 
+ Pro 200 $200 About 10 About 43.3 $4.62 
+ Pro 500 (Default) $500 About 25 About 108 $4.62 
+ Pro 500 (Fastest) $500 About 2.7 About 11.7 $42.74 
+ Business Premium, monthly $125 About 5 About 21.7 $5.77 
+Three things stand out. First, the $500 plan does not buy a cheaper hour, only more of them. Second, Fastest mode, which only Pro 500 gets, costs about nine times as much per hour as Default. Third, at about $4.62 an hour and about 2 minutes per task, one Skydive task costs roughly 15 cents of allowance, if OpenAI’s test timings hold on real work. 
+The limit is the hours, not the price per hour. Five hours a week is about one hour a working day. Anyone who wants Skydive running for most of the day is on the $500 plan or buying extra credits. The pricing blog ThePricer estimated those extra credits at about $120 an hour at Default and $1,200 an hour at Fastest. That is one outlet’s estimate and OpenAI has not published it. 
+OpenAI’s head start may not last long. Within hours of the launch, developers on X were posting free, open-source copies that run on other companies’ models. 
+i used OpenAI Skydive to reverse engineer OpenAI Skydive. 
+30 minutes later, i had an open-source alternative. 
+built with Astra 6.3 and Fable 5.2 
+meet Freefall. 
+you talk, it sees your screen and acts before you finish talking. 
+any model. fully open source.… pic.twitter.com/RIIOxnjk4a 
+— Walid (@WalidBou07) December 15, 2026 
+What “17 times faster” actually means 
+OpenAI’s launch post says Skydive works “at speeds over 10x faster than ChatGPT’s existing computer use capabilities.” The 17x figure, and the 26x figure for Fastest mode, measure response time: how quickly Skydive notices something new on the screen and reacts. They do not measure how fast a whole job gets done. 
+For whole jobs, OpenAI used OSWorld 2.1, a set of multistep tasks in desktop software. Running the same GPT-6.1 Terra model, Skydive took about 2 minutes per task. ChatGPT’s older computer use took about 11 minutes. OpenAI put the average time for a person doing the same tasks at about 1.6 hours.Read next
+Market News19 Dec 2026Nasdaq 100 at 27,827: Annual Reshuffle Takes Effect Monday
+Market News19 Dec 2026Anthropic Stock $155.07: Nasdaq-100 Entry Monday at a Record
+Free daily newsletter
+The day's markets, crypto and fintech news in one email and Telegram Channel.
+Email addressSubscribe
+Sent weekdays at 08:00 UTC. Unsubscribe anytime. Privacy Policy
+Latest edition
+So on whole tasks Skydive is about 5.5 times faster than the old ChatGPT tool, not 17 times. Against a person, OpenAI’s numbers put it about 48 times faster. Both comparisons come from OpenAI’s own tests, and the baseline is OpenAI’s own older product, not a rival such as Anthropic’s Claude. 
+Accuracy is the missing number. OpenAI said Skydive’s accuracy on those tasks was similar to the older tool but did not publish a score. 
+The catch: privacy, safety and mistakes 
+Skydive sees everything on your screen, including video calls and webcam feeds in meeting apps. OpenAI said screen images, video and microphone audio are not stored and are not used for training. The exception: if its safety checks flag something, OpenAI may keep a transcript, a text summary of what was on screen and a log of the actions taken. 
+You stay in control in a few ways. Moving the mouse takes over, pressing Escape twice stops it, and Skydive pauses for a few seconds to let you review before it sends a message or permanently deletes files. OpenAI rebuilt its safety checks to keep up with the speed. According to Mashable, the new first-layer filter caught 90.3% of harmful biology-related content in OpenAI’s tests, compared with 94.6% for the system it replaced, and a second layer catches more than before. 
+The skeptics have a track record to point to. The Register noted that computer-use agents “don’t appear to be seeing widespread use,” and that OpenAI’s earlier Operator agent drew poor reviews because it made too many mistakes. Apple is also adding warnings and extra approvals in macOS 27.3 before third-party software can control other apps, Bloomberg reported. 
+Early testers are split between excitement and caution. 
+I'm playing with Skydive, the new OpenAI feature for controlling your Mac with your voice. This is the biggest new feature in the AI space since the original ChatGPT. I don't know what else to say other than this is a complete and utter game-changer.— Mark Gurman (@markgurman) December 14, 2026 
+ChatGPT Skydive is AGI. 
+I've been using it nonstop the last few hours. I can't find a single task on a computer it can't do better and faster than humans by a wide margin 
+I am absolutely blown away. I've had 20 'iPhone' spine tingling moments today and it isn't stopping 
+— Alex Finn (@AlexFinn) December 15, 2026 
+I’ve been testing @OpenAI Skydive for a bit now. 
+My thoughts in 30s: 
+– holy shit, this thing’s fast
+– when it works, it feels like I’m Tony Stark using Jarvis
+– the underlying model is a bit dumb, so it often makes silly mistakes, or takes the “slow” road (see next bullet)
+– it…— Matt Shumer (@mattshumer_) December 14, 2026 
+Why OpenAI needs Skydive now 
+Skydive arrives in a hard month for OpenAI’s numbers. The Wall Street Journal reported on December 3 that OpenAI’s annualized revenue had stalled near $50 billion at the end of November, about 20% below an internal target. Microsoft, which owns about 24% of OpenAI, fell 3.7% after that report, as we covered at the time. 
+Its main rival is now a public company. Anthropic listed last month in a record IPO, and today, December 15, is the day 303 million Anthropic shares come out of lock-up. CNBC described OpenAI as racing to keep up with Anthropic, and Business Insider reported that OpenAI’s own IPO is expected in the first half of 2027. 
+Skydive pushes in the direction OpenAI needs: toward higher-paying plans. A feature that is only on the $100-and-up Pro tiers and on Business Premium seats gives heavy users a reason to trade up from Plus. Because it spends the same allowance as Codex, the people who use it most will run into their limits fastest. 
+It also puts OpenAI on Apple’s turf. Apple sued OpenAI over trade secrets in July, according to Bloomberg, and Skydive now competes with Siri on Apple’s own computers. Asked about Apple, Altman told Bloomberg: “I hope they think it’s cool.” 
+Where Skydive came from 
+Skydive grew out of Sky, an unreleased Mac app from a startup called Software Applications Inc. OpenAI acquired the company in 2025. Its founders had built Workflow, the iPhone automation app that Apple bought and turned into Shortcuts. One of them, Ari Weinstein, led Skydive at OpenAI.
+RelatedAnthropic Stock $137.50: Index Funds Buy at Today’s Close 
+“We think about it as a replacement for your mouse and keyboard,” Weinstein told Business Insider. Thibault Sottiaux, OpenAI’s head of core product and platform, told the same outlet that people inside the company “are just talking to their computer now all day.” 
+How to turn on Skydive in ChatGPT 
+Check that you are on ChatGPT Pro outside the EEA, UK and Switzerland, or on Business Premium. 
+Update the ChatGPT desktop app for macOS to the latest version. 
+Click the new Skydive icon at the bottom left, next to your profile. 
+Give the app screen-recording permission when macOS asks. 
+Speak or type what you want done. Move the mouse or press Escape twice to stop it. 
+OpenAI Skydive FAQ 
+Is Skydive free? 
+No. At launch it is only on ChatGPT Pro ($100, $200 or $500 a month) and Business Premium. It uses your plan’s shared allowance rather than costing extra. 
+Does Skydive work on Windows? 
+Not yet. It launched on macOS only. OpenAI says a Windows version is coming soon but has not given a date. 
+Can I use Skydive in the UK or EU? 
+Not on Pro. Pro users in the EEA, the UK and Switzerland are excluded at launch. Business Premium users can use it worldwide. 
+How many hours of Skydive do I get? 
+If you spend your whole allowance on it, about 5 hours a week on Pro 100, 10 on Pro 200 and 25 on Pro 500. Fastest mode on Pro 500 gives about 2.7 hours a week. 
+Is Skydive really 17 times faster? 
+The 17x figure measures how fast it reacts to the screen. On whole tasks in OpenAI’s tests, Skydive took about 2 minutes against 11 for ChatGPT’s older computer use, about 5.5 times faster. 
+Does OpenAI store my screen? 
+OpenAI says screen images, video and audio are not stored or used for training. If a safety check flags something, it may keep a transcript, a text summary of the screen and an action log. 
+Altman’s own pitch was blunter than the press release. “Skydive is very fast and when it works well you feel like a superhero,” he wrote on X. The words that will decide whether people keep paying for it are “when it works well,” and OpenAI has not yet published the accuracy number that would settle that. 
+Preferred sources
+See FinanceFeeds first on Google
+Add FinanceFeeds as a preferred source and our reporting surfaces higher in your Top stories. It takes two taps.
+Add on Google 
+ TAGS AI agents, Anthropic, apple, chatgpt, Computer Use, MacOS, OpenAI, Sam Altman, Skydive 
+ Previous articleビットコイン 価格 なぜ下落？ BTCが6%安の4万4400ドル、ETFから2億8900万ドル流出 
+ Next articleOpenAI Skydive explicado: ChatGPT controla tu Mac por voz por 4,62 dólares la hora 
+ Share 
+About the Author: Tobi Opeyemi Amure 
+ Tobi Opeyemi Amure covers the intersection of digital assets and traditional finance, with a focus on market structure, global regulation, tokenization, token analysis, stablecoins and payments infrastructure across the US, EU, APAC and Africa. A Certified Financial Education Instructor (CFEI) with seven years reporting on finance and crypto, his work has appeared in Investopedia, TheStreet, Forbes, Benzinga and TipRanks. He also runs his own personal finance site, tobiwrites.co 
+MORE FROM THE AUTHOR
+Market News 
+ Nasdaq 100 at 27,827: Annual Reshuffle Takes Effect Monday 
+Market News 
+ GOOG Stock $278.61: 9% Off Its Low Into Christmas Week 
+Market News 
+ Anthropic Stock $155.07: Nasdaq-100 Entry Monday at a Record 
+Free daily newsletter
+The day's markets, crypto and fintech news in one email and Telegram Channel.
+Email addressSubscribe
+Sent weekdays at 08:00 UTC. Unsubscribe anytime. Privacy Policy
+Latest edition
+Most Recent
+ Nasdaq 100 at 27,827: Annual Reshuffle Takes Effect Monday 
+ December 19, 2026 
+ GOOG Stock $278.61: 9% Off Its Low Into Christmas Week 
+ December 19, 2026 
+ Anthropic Stock $155.07: Nasdaq-100 Entry Monday at a Record 
+ December 19, 2026 
+ Gold Price Today $3,657: PCE Next After 2nd Weekly Loss 
+ December 19, 2026 
+ Aave Weighs $53 Million Treasury Contribution to Clear Ethereum Bad Debt 
+ December 19, 2026 
+ The world’s premier news source for the online trading industry. 
+ CONTACT US 
+ +1 (855) 341 7701 
+ [email protected] 
+ FFEEDS DMCC 
+ Unit No: BA857 DMCC Business Centre Level No 1 Jewellery & Gemplex 3 Dubai, United Arab Emirates. 
+ FINANCEFEEDS LIMITED 
+ International House, 10 Admirals Way, London, England, E14 9XL. 
+ Facebook-f Youtube Linkedin-in Rss X-twitter Google-plus-g 
+© 2026 FFEEDS DMCC. All Rights Reserved. 
+Trademark 
+Sitemap 
+Disclaimer 
+Privacy Policy 
+Terms of Use 
+Advertising Policy 
+Editorial Policy 
+Trademark 
+Sitemap 
+Disclaimer 
+Privacy Policy 
+Terms of Use 
+Advertising Policy 
+Editorial Policy 
+ The information contained on this website is of a general nature only. The information does not constitute advice or a recommendation on any course of action and does not take into account your personal circumstances, financial situation or individual needs. We strongly recommend you to seek independent professional advice or to conduct your own independent research before acting upon any information contained on this website. 
+Home 
+About 
+Advertise 
+Love 
+Contact 
+Home 
+About 
+Advertise 
+Love 
+Contact 
+Home 
+About 
+Advertise 
+Love 
+Contact 
+Home 
+About 
+Advertise 
+Love 
+Contact 
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept”, you consent to the use of ALL the cookies. However you may visit Cookie Settings to provide a controlled consent.
+Cookie settingsACCEPT
+Manage consent
+ Close 
+Privacy Overview 
+This website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience. 
+ Necessary 
+ Necessary Always Enabled 
+Necessary cookies are absolutely essential for the website to function properly. These cookies ensure basic functionalities and security features of the website, anonymously. 
+CookieDurationDescription
+cookielawinfo-checkbox-analytics11 monthsThis cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Analytics".
+cookielawinfo-checkbox-functional11 monthsThe cookie is set by GDPR cookie consent to record the user consent for the cookies in the category "Functional".
+cookielawinfo-checkbox-necessary11 monthsThis cookie is set by GDPR Cookie Consent plugin. The cookies is used to store the user consent for the cookies in the category "Necessary".
+cookielawinfo-checkbox-others11 monthsThis cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Other.
+cookielawinfo-checkbox-performance11 monthsThis cookie is set by GDPR Cookie Consent plugin. The cookie is used to store the user consent for the cookies in the category "Performance".
+viewed_cookie_policy11 monthsThe cookie is set by the GDPR Cookie Consent plugin and is used to store whether or not user has consented to the use of cookies. It does not store any personal data. 
+ Functional 
+ functional 
+Functional cookies help to perform certain functionalities like sharing the content of the website on social media platforms, collect feedbacks, and other third-party features. 
+ Performance 
+ performance 
+Performance cookies are used to understand and analyze the key performance indexes of the website which helps in delivering a better user experience for the visitors. 
+ Analytics 
+ analytics 
+Analytical cookies are used to understand how visitors interact with the website. These cookies help provide information on metrics the number of visitors, bounce rate, traffic source, etc. 
+ Advertisement 
+ advertisement 
+Advertisement cookies are used to provide visitors with relevant ads and marketing campaigns. These cookies track visitors across websites and collect information to provide customized ads. 
+ Others 
+ others 
+Other uncategorized cookies are those that are being analyzed and have not been classified into a category as yet. 
+ Save & Accept 
+Make FinanceFeeds a preferred source
+Tell Google you want FinanceFeeds higher in Top stories. The setting stays on your Google account.
+1Open Preferred sources on Google.
+2Search FinanceFeeds and tick the box.
+3Save. Our reporting now shows up first.Open on Google (opens in a new tab)
+Opens Google in a new tab. Nothing changes here.
+See FinanceFeeds first on Google
+Set FinanceFeeds as a preferred source and our reporting surfaces higher in your Top stories.
+Not nowAdd on Google (opens in a new tab)
+Preferred source

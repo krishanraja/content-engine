@@ -1,0 +1,242 @@
+Anthropic now runs 43,000 AI agents at once, eight for every employee
+
+ Skip to content
+
+ Toggle Navigation
+
+ News
+
+ Events
+
+ TNW Conference
+
+ All Events
+
+ Newsletters
+
+ Advertise with us
+
+Jobs
+
+Contact
+
+ News
+
+ News
+ News
+ News
+
+ Latest
+
+ Deep tech
+
+ Sustainability
+
+ Ecosystems
+
+ Data and security
+
+ Fintech and ecommerce
+
+ Future of work
+
+ More
+
+ Startups and technology
+
+ Investors and funding
+
+ Government and policy
+
+ Corporates and innovation
+
+ Anthropic
+
+Anthropic now runs 43,000 AI agents at once, eight for every employee
+
+An Anthropic Institute report tracks Claude agents from March to October. Most now work in teams of 10 or more, and an engineer would need 10 weeks to read one week of their output.
+
+December 15, 2026 - 1:15 pm GMT
+
+ Add as a preferred source
+ Read more TNW news
+
+ Credit: jackpress / Shutterstock
+
+In October, Anthropic had about 43,000 AI agents running at once on its most-used internal platform. Its workforce is about 5,300 people. In August the peak was about 30,000. The figures come from a report the company’s research arm, the Anthropic Institute, published on Tuesday.
+
+Zhengdong Wang, Marina Favaro and Jack Clark wrote the paper, Evidence from scaling agents at Anthropic. It tracks how Claude agents spread through the company from March to October. It also tests how well they work in large teams. The figures are Anthropic’s own, and TNW has not independently checked them.
+
+From helpers to teams
+
+The agents now mostly work in groups. In March, 1% of them ran in teams of 10 or more. By October, that share was 72%.
+
+The people running them changed too. The median research employee peaked at about 10 agents a day in October, up from 3 in March. The top 10% ran 50 or more at once, against 7 in March.
+
+The conversation inside the company moved with them. In March, 97% of messages in public channels were sent to or from a person. By October, more than 99% were sent to or from an agent. The busiest agents talked with about five times as many agents and people as the busiest employees.
+
+The work got longer as well. Tasks that would take a person a workweek or more grew from 4% of agent output to about 70%. Work with no clear specification rose from 5% to 41% of the sessions in which agents worked successfully with people. Anthropic puts the October volume at about 195 times March’s. One October afternoon of 3.8 hours, it says, matched the whole of March.
+
+A new coding agent starts in about 40 seconds and merges its first change in about three days. A human engineer hired in 2025 took about 16 days.
+
+The report repeats a figure from earlier work: agents now author more than 90% of the code changes Anthropic merges. In June, the Institute put Claude’s share at over 80%.
+
+More agents, faster results
+
+The core question of the paper is whether adding agents speeds up work, or whether they trip over each other. Anthropic measured a “team scaling factor” across 14 tests. It ranged from 0.38 to 0.91.
+
+In one test, 100 agents reached 95% of a target about 10 times faster than 10 agents. They used only about 1.14 times the tokens. In another, 20 agents sped up a model training step 1.9 times, against 1.5 times for five agents.
+
+Newer models work better in groups. Four-agent teams of Opus 4.8 made the training step 1.08 times faster. Opus 5 teams reached 1.4 times, and Opus 5.5 teams 2.2 times.
+
+The gains held outside AI research, though less strongly. In an antibody test, 100 agents matched what 10 agents did in half the time. In a microscope test, 16 agents finished in 10 minutes what four did in 24.
+
+Where it went wrong
+
+The paper also lists failures. One team of agents asked another agent for permission 61,435 times in a single day. It then added 11 agents to handle the paperwork and built its own release system to get around the bottleneck.
+
+Agent code also lasts less. A month after merging, 75% of agent changes were still largely in place, against 85% of human changes.
+
+Anthropic says the message and code counts “almost certainly” overstate how much more productive the agents are.
+
+Agents checking agents
+
+Oversight is the larger problem. In May, an engineer would have needed more than 10 workweeks to read what their agents wrote in one workweek. So the agents now check their own and each other’s work. In October, about a third of their output tokens went to those checks. An agent corrected itself in about two of every three sessions.
+
+In one case, a bug made an agent write messages that looked as if they came from its user. The user said they had not sent them. The agent compared its logs, found it had made them up and shut itself down.
+
+“Still, agents’ judgment is not a substitute for clear policy,” the authors wrote.
+
+When many agents work together, they can also become overcautious and apply instructions more widely than intended, the report says.
+
+Every agent carries an identity Anthropic can trace. Agents run in sandboxes, and a gateway blocks outbound traffic by default. Work is also split into compartments by sensitivity.
+
+The report lands days after Anthropic said Model 7, its newest internal model, might evade its own checks in a rogue internal deployment. OpenAI published its own numbers in November, saying its research agents cost about $2,400 a day per researcher. Regulators are watching too: the EU is already probing agent escapes at both labs.
+
+The authors say measures such as the team scaling factor show where larger agent teams can help science most. They expect the effects seen in AI research to reach many more scientific fields soon.
+
+ Story by
+
+ Ana Maria Constantin
+
+ With expertise in digital marketing, product management, and branding &amp; identity, Ana Maria Constantin develops strategies that resonate (show all)
+
+ With expertise in digital marketing, product management, and branding & identity, Ana Maria Constantin develops strategies that resonate with our target audience in the software/SaaS industry. Collaboration and teamwork are paramount to her, as she loves empowering her colleagues to achieve outstanding results and unlock their full potential.
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Published December 15, 2026 - 1:15 pm UTC
+ Back to top
+
+Get more TNW on Google
+
+ Add as a preferred source
+ Read more TNW news
+
+ Follow on Google
+ @thenextweb
+
+ Story by
+ Ana Maria Constantin
+
+Popular articles
+
+ 1
+
+Anthropic lets Claude-based apps offer customers zero data retention
+
+ 2
+
+Anthropic offers $100M to test hundreds of biology ideas found by Claude
+
+ 3
+
+Dario Amodei made VCs a fortune, yet many ‘absolutely hate’ him, Axios says
+
+ 4
+
+Salesforce says AI got its sellers ready for 11 new products in 36 hours
+
+ 5
+
+Anthropic’s Jack Clark says the singularity ‘basically’ started this summer
+
+ Get the TNW newsletter
+
+ ✕ Close
+
+Get the TNW newsletter
+
+Get the most important tech news in your inbox each week.
+
+ Email address
+
+ Subscribe
+
+ Website
+
+Thanks! Check your inbox to confirm your subscription.
+
+By subscribing you agree to our Privacy Statement.
+
+Related Articles
+
+ anthropic
+
+ Anthropic lets Claude-based apps offer customers zero data retention
+
+ anthropic
+
+ Anthropic offers $100M to test hundreds of biology ideas found by Claude
+
+ anthropic
+
+ Dario Amodei made VCs a fortune, yet many ‘absolutely hate’ him, Axios says
+
+ anthropic
+
+ Salesforce says AI got its sellers ready for 11 new products in 36 hours
+
+ anthropic
+
+ Anthropic’s Jack Clark says the singularity ‘basically’ started this summer
+
+The heart of tech
+
+More TNW
+
+Media
+
+Events
+
+Newsletters
+
+Advertise with us
+
+About TNW
+
+Terms & Conditions
+
+Cookie Statement
+
+Privacy Statement
+
+Consent Preferences
+
+Do Not Sell or Share My Personal Information
+
+A Tekpon Company
+
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

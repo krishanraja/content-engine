@@ -18,8 +18,17 @@ import { DRIVE_READONLY_SCOPE, googleAccessToken, googleConfigured } from '../_g
 
 export const INSTAGRAM_SHEET_ID = '1N3qftTy5aHiFjMkK_2c_O4rOvTAirw3N'
 export const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-/** Well under Vercel's response limit; the sheet was 1.8 MB on 16 Nov 2026. */
-export const SHEET_MAX_BYTES = 4_000_000
+/**
+ * The largest sheet the route answers. The sheet was 1.8 MB on 16 Nov 2026 and 2.5 MB on 17 Dec 2026, growing about
+ * 0.7 MB a month, so the old 4 MB cap would have been reached around February or March 2027.
+ *
+ * Vercel caps a function's response body at 4.5 MB (VERCEL_RESPONSE_LIMIT_BYTES), so a sheet between that and this cap
+ * is answered by Drive but may be refused by the platform. When that limit binds, the route is to serve only the
+ * Posts, Insights and Sources tabs (the tabs lookalike.py reads for its gates), not to raise this cap again.
+ */
+export const SHEET_MAX_BYTES = 8_000_000
+/** Vercel's response body limit for a function, for the note above and the size header. */
+export const VERCEL_RESPONSE_LIMIT_BYTES = 4_500_000
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardEngine(req, res, ['GET'])) return
@@ -53,6 +62,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     res.setHeader('Content-Type', XLSX_TYPE)
     res.setHeader('Content-Disposition', 'attachment; filename="instagram-inspo.xlsx"')
     res.setHeader('Content-Length', String(bytes.length))
+    // Said in a header, so the weekly reading can show the sheet's size against Vercel's limit before it binds.
+    res.setHeader('X-Sheet-Over-Response-Limit', bytes.length > VERCEL_RESPONSE_LIMIT_BYTES ? 'yes' : 'no')
     res.status(200).end(bytes)
     return
   }

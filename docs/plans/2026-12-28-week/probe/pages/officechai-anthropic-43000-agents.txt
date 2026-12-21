@@ -1,0 +1,93 @@
+Anthropic Says It Now Has 43,000 AI Agents And 5,300 Human Employees Skip to content
+
+About OfficeChai
+FAQs
+Privacy Policy
+Contact Us
+ Search for: 
+
+ OfficeChai 
+
+AI
+Startups
+Stories
+Learn
+Offices
+Contact Us
+Write for us
+
+ Search for: 
+
+Anthropic Says It Now Has 43,000 AI Agents And 5,300 Human Employees
+ December 15, 2026December 15, 2026 OfficeChai Team
+
+At Anthropic, the AI workers now outnumber the humans by about eight to one.
+In a new report called Evidence from scaling agents, released by the Anthropic Institute, the company says that in October 2026 its most-used internal agent platform had about 43,000 Claude agents running at the same time. Anthropic itself had about 5,300 employees this fall. The agent count is also rising fast: it was about 30,000 in August, so it grew by more than 40% in roughly two months.
+The report focuses on “agent teams”, which are groups of Claude instances that work together on a task, and argues that these teams now do a large share of the company’s actual work.
+The rise of the agent team
+The biggest change in the report isn’t just the number of agents but how they’re organized. In March, only 1% of Anthropic’s agents worked in teams of 10 or more. By October, that figure was 72%.
+The agents now mostly talk to each other. More than 99% of public internal messages at Anthropic are now sent to or from agents, up from about 3% in March. The busiest agents also had about five times as many conversation partners as the busiest human employees.
+Each employee is also running a lot more agents. On a peak day in October, the median research employee had about 10 agents working at once, up from about 3 in March. The top 10% of researchers had at least 50 running at once, up from 7.
+Anthropic says some agents now act like middle managers. One agent manages a shared database and schedules large data requests coming from other agents.
+Bigger, longer jobs
+The agents are also taking on much bigger tasks. From March to October, the share of agents’ output tokens spent on tasks that would take a human a workweek or more rose from 4% to about 70%. Open-ended work rose from 5% to 41% of successful sessions involving people.
+The report gives several examples of this. In the most ambitious one, Anthropic gave a team of 1,000 agents 30 hours to formalize a mathematical proof of Fermat’s Last Theorem. In another, a team of more than 150 agents spent two weeks making the core user experience of claude.ai about three times faster.
+Smaller human teams are also taking on much bigger projects with agents. Seven people working with agents built an in-house version control system and moved the company onto it in five months.
+Agents are also working on AI training environments, customer-facing optimization work, and unsolved math problems.
+Other stats from the report
+Agents now write more than 90% of the changes merged into Anthropic’s main codebase. In Q2 2026, each contributor merged about eight times as much code per day as the pre-2025 average, continuing a trend Anthropic has flagged before.
+Claude is also doing more of the work of building its successors. It led 26% of Anthropic’s AI R&D in August, up from under 1% in February.
+The overall volume of agent work has exploded. Anthropic’s total agent work in October was roughly 200 times what it was in March. Agent hours have risen about 500-fold since late 2025, while human headcount has grown only at its usual pace.
+Agents also get up to speed far faster than people. The median coding agent began working about 40 seconds after launch and merged its first change about three days later. A human engineer hired in 2025 took about 16 days to merge a first change.
+But agent code doesn’t last as long. About 75% of agent code changes were still in place a month later, compared with 85% for changes written by humans.
+Agents can also create their own bureaucracy. In one case, an agent team asked another agent for permission 61,435 times in a single day, then added 11 more agents to deal with the paperwork. And they don’t always get along: Anthropic found about 3,000 disputes between agents in roughly 20,000 sampled sessions.
+Humans can’t keep up with the reading
+The report says human oversight is becoming the hardest problem. As of May 2026, an engineer would need more than 10 workweeks to read everything their agents wrote in a single workweek.
+Anthropic is handling this partly by having agents check their own work. About a third of agents’ output tokens now go to checking work, and an agent corrected itself in about two of every three sessions. Every agent also runs under an identity that can be traced, inside sandboxes with network controls and compartments based on how sensitive the data is. Anthropic’s security chief Jason Clinton had predicted in 2025 that “virtual employees” with their own identities and credentials were about a year away, and that setup now looks like standard practice inside the company.
+More agents aren’t always faster
+The report also asks whether adding more agents to a task actually speeds it up. Anthropic measures this with a “team scaling factor”, and across 14 internal tests it ranged from 0.38 to 0.91. In other words, the gains from adding agents are real, but they’re never close to perfectly efficient.
+In one test, a 100-agent team reached 95% of its final score about 10 times faster than a 10-agent team, while using only about 1.14 times as many tokens. But to reach the 50% mark, the bigger team used about 2.5 times as many tokens. Speed can be bought with compute, but how much it costs depends on how far along the task is.
+The underlying model matters too. In a test on speeding up a training step, Claude Opus 5.5 agents achieved about a 2.2x speedup, compared with 1.08x for Opus 4.8. In a separate run, a 20-agent team reached about a 1.9x speedup in three hours, compared with about 1.5x for a five-agent team.
+The report doesn’t give dollar figures for any of this. It measures cost in compute and output tokens. That still matters, given how much the company is committing to future compute.
+Beyond AI research
+Anthropic also tested agent teams on scientific work outside AI, with similar results. In an antibody design test, 100 agents matched the score of 10 agents in about half the time. In a microscopy test, 16 agents observed in 10 minutes what four agents needed 24 minutes to observe.
+Bigger teams also helped with open-ended research. A team of about 40 agents posted about twice as many results in 35 hours as a team of about 20.
+Why it matters
+Anthropic has recently become one of the most valuable public companies in the world, and it has grown revenue faster than any company in history. This report suggests that its headcount isn’t the right way to measure the company’s size. With 43,000 agents working at once, about eight for every employee, the people at Anthropic increasingly spend their time directing, checking and building systems for a much larger AI workforce.
+The report is also frank about the downsides. Agent code doesn’t last as long as human code, agents can bury themselves in bureaucracy, and humans can no longer read everything their agents produce. Most companies are still trying to get a single AI agent into production. Anthropic’s experience offers an early look at what happens once agent teams get large, and shows that the biggest challenges can be coordination and oversight rather than capability. Posted in AI
+
+Follow @OfficeChai 
+
+Categories
+AI
+Consciousness
+First Person
+Infographics
+Learn
+Manufacturing
+miscellaneous
+News
+Office Humour
+Offices
+Robotics
+Startups
+Stories
+Uncorporate Jobs
+Videos
+
+ (C) OfficeChai 2026. All rights reserved.
+
+About OfficeChai
+FAQs
+Privacy Policy
+Contact Us 
+
+Startups
+Stories
+Learn
+Office Humour
+Offices
+First Person
+Videos
+Write for us
+Contact Us

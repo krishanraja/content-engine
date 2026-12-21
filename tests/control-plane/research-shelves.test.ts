@@ -85,3 +85,22 @@ describe('the migration holds the shelf in the database', () => {
     expect(sql).not.toMatch(/\u2014/)
   })
 })
+
+describe('CTRL and Mindmake get their own shelves (Ruling, Krish, 2026-12-17: "Shelves yes")', () => {
+  const sql = readFileSync(new URL('../../supabase/migrations/20270101090600_research_shelves_ctrl_mindmake.sql', import.meta.url), 'utf8')
+  it('registers ctrl for mm_ctrl, owned by the ctrl repository, and mindmake for mindmake, owned by the mindmake repository', () => {
+    expect(sql).toMatch(/\('ctrl', 'CTRL research', 'krishanraja\/ctrl', 'mm_ctrl'/)
+    expect(sql).toMatch(/\('mindmake', 'Mindmake research', 'krishanraja\/mindmake', 'mindmake'/)
+    expect(sql).toMatch(/on conflict \(slug\) do nothing/)
+  })
+  it('only adds rows: no grant, no table change, no em dash', () => {
+    expect(sql).not.toMatch(/\b(grant|alter|drop|create|delete|update)\b/i)
+    expect(sql).not.toMatch(/\u2014/)
+  })
+  it('files a text on shelf:ctrl through the same door as the book', async () => {
+    const { db, calls } = fakeDb()
+    const r = await addText(db, { shelf: 'ctrl', content: RESEARCH, title: 'CTRL research' }, true, 'Claude Code')
+    expect(r).toMatchObject({ ok: true, shelf: 'shelf:ctrl' })
+    expect((calls[0].args.p as Body).shelf).toBe('ctrl')
+  })
+})

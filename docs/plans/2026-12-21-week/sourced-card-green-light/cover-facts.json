@@ -1,0 +1,43 @@
+{
+ "_about": "The card arm of growth-makeyourmindup experiment ig-sourced-news-card (lesson instagram-sourced-headline-card): one sourced news card, made by python scripts/library/make_piece.py <this folder> --card social-quote. Every word is from Google Research's own page; the evidence slot is that page's own sentence, captured live. Not approved and not posted: it waits for Krish.",
+ "date": "2026-12-21",
+ "subchannel": null,
+ "kind": "sourced-news-card",
+ "experiment": "ig-sourced-news-card",
+ "headline": "Google AI smooths traffic in 100+ cities",
+ "sources": {
+  "google-green-light": {
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
+   "producer": "Google Research",
+   "title": "Inside our project to curb stop-and-go traffic",
+   "published": "2026-12-17",
+   "facts": [
+    "Green Light is active in over 100 cities globally.",
+    "It reduces congestion, saves fuel and lowers emissions for up to 57 million vehicle crossings each day.",
+    "Results show up to a 30% reduction in vehicle stops and up to a 10% reduction in emissions at optimized intersections.",
+    "Recommendations go to city traffic engineers, who decide what to implement; no new hardware is needed."
+   ]
+  }
+ },
+ "cover": {
+  "proof": {
+   "page": {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/",
+    "width": 300,
+    "height": 5400,
+    "scroll": true,
+    "crop": [0.0333, 0.87963, 0.9217, 0.90259]
+   },
+   "source": "google-green-light",
+   "tag": "Google Research, 17 Dec 2026",
+   "alt": "Google Research's page on Green Light, 17 December 2026: up to a 30% reduction in vehicle stops and up to a 10% reduction in emissions at optimized intersections."
+  }
+ },
+ "library": {
+  "proof_ink_px": 30,
+  "social-quote": {
+   "headline_1": "Google AI smooths traffic in 100+ cities",
+   "label_1": "Source: Google Research, Green Light, 17 Dec 2026"
+  }
+ }
+}

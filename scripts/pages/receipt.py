@@ -243,8 +243,9 @@ def pdf_proof(spec):
 
 def shot_proof(spec, base, kind):
     """"page": {"url", "crop"} a live source page, or "html": {"path", "crop"} one of the piece's own figures
-    (drawn from its checked facts), shot at 2x in a 1280-wide window and cut to "crop" (fractions of the
-    full page). Kept under .cache/proofs, keyed by what was asked for."""
+    (drawn from its checked facts), shot at 2x in a 1280-wide window ("width" and "height" change it) and cut to
+    "crop" (fractions of the shot). "scroll": true loads a lazily drawn page first. Kept under .cache/proofs, keyed by
+    what was asked for."""
     width = int(spec.get('width') or (1280 if kind == 'page' else 1200))
     crop = spec.get('crop') or [0, 0, 1, 1]
     if kind == 'page':
@@ -259,7 +260,11 @@ def shot_proof(spec, base, kind):
         url = path.resolve().as_uri()
     if not (isinstance(crop, list) and len(crop) == 4 and all(0 <= float(v) <= 1 for v in crop)):
         brand.fail('"proof": "crop" is [x0, y0, x1, y1], fractions of the page from 0 to 1')
-    key = hashlib.sha256(json.dumps([kind, url, width, crop, spec.get('height')]).encode()).hexdigest()[:16]
+    scroll = bool(spec.get('scroll'))
+    # "scroll": true walks the page to its foot and back before the shot, so a page that draws its lower half only as
+    # it is scrolled into view (blog.google does) is captured whole rather than blank. Opt-in, so an older proof's
+    # key and picture never change.
+    key = hashlib.sha256(json.dumps([kind, url, width, crop, spec.get('height')] + (['scroll'] if scroll else [])).encode()).hexdigest()[:16]
     PROOFS.mkdir(parents=True, exist_ok=True)
     out = PROOFS / f'{kind}-{key}.png'
     if out.is_file():
@@ -269,6 +274,13 @@ def shot_proof(spec, base, kind):
         pg = b.new_page(viewport={'width': width, 'height': int(spec.get('height') or 900)}, device_scale_factor=2)
         pg.goto(url, wait_until='domcontentloaded', timeout=60000)
         pg.wait_for_timeout(2500)
+        if scroll:
+            depth = pg.evaluate('document.documentElement.scrollHeight')
+            for y in range(0, int(depth) + 600, 600):
+                pg.evaluate(f'window.scrollTo(0, {y})')
+                pg.wait_for_timeout(150)
+            pg.evaluate('window.scrollTo(0, 0)')
+            pg.wait_for_timeout(1500)
         full = spec.get('height') is None and kind == 'html'
         png = pg.screenshot(full_page=full)
         b.close()

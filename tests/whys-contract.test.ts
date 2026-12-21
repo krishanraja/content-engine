@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  NO_WHY_LADDER, WHY_LADDER_SCHEMA, checkWhyLadder, domainOf, landingVetoes, loopTarget, parseWhyLadder, siteOf,
+  NO_WHY_LADDER, WHY_LADDER_SCHEMA, checkWhyLadder, domainOf, independentSources, landingVetoes, loopTarget, parseWhyLadder,
+  producerKey, siteOf,
   type WhyLadder, type WhyRung,
 } from '../packages/contracts/src/whys'
 import * as contracts from '../packages/contracts/src/index'
@@ -117,6 +118,32 @@ describe('checkWhyLadder: where a ladder falls short, rung by rung', () => {
     expect(problemsOf(l)).toEqual(['Why 2 needs two sources'])
     expect(siteOf('news.bbc.co.uk')).toBe('bbc.co.uk')
     expect(domainOf('ftp://x.org/a')).toBe('')
+  })
+
+  it('counts producers, not domains, when the evidence names them: one producer on two domains is one source', () => {
+    const l = ladder()
+    const by = (domain: string, producer: string) => ({ ...ev(domain), producer })
+    l.rungs[1] = rung(2, { evidence: [by('reuters.com', 'Nvidia'), by('ft.com', 'NVIDIA.')] })
+    expect(problemsOf(l)).toEqual(['Why 2 needs a second source from a different producer'])
+    l.rungs[1] = rung(2, { evidence: [by('reuters.com', 'Nvidia'), by('ft.com', 'Nvidia'), by('sec.gov', 'US Securities and Exchange Commission')] })
+    expect(problemsOf(l)).toEqual([])
+    // Two producers whose filings sit on one site are two sources.
+    l.rungs[1] = rung(2, { evidence: [by('sec.gov', 'Nvidia'), by('sec.gov', 'AMD')] })
+    expect(problemsOf(l)).toEqual([])
+    // An item that names no producer still falls back to the domain rule, so it cannot pair with one on its own site.
+    l.rungs[1] = rung(2, { evidence: [by('reuters.com', 'Nvidia'), ev('reuters.com')] })
+    expect(problemsOf(l)).toEqual(['Why 2 needs a second source from a different producer'])
+    expect(independentSources([ev('reuters.com'), ev('ft.com')])).toBe(2)
+    expect(producerKey(' The  Bank of England. ')).toBe('bank of england')
+  })
+
+  it('reads producer from the research block and keeps the old shape without it', () => {
+    const raw = ladder()
+    raw.rungs[0] = rung(1, { evidence: [{ ...ev('sec.gov'), producer: ' Oracle ' }, ev('reuters.com')] })
+    const r = parseWhyLadder(fenced('why-ladder', raw))
+    expect(r.ladder?.rungs[0]?.evidence[0]?.producer).toBe('Oracle')
+    expect(r.ladder?.rungs[0]?.evidence[1]).not.toHaveProperty('producer')
+    expect(checkWhyLadder(r.ladder!)).toEqual([])
   })
 
   it('needs every source dated, linked and quoted verbatim', () => {
