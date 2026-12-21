@@ -4835,6 +4835,26 @@
           "test": "python3 tests/lookalike_test.py"
         }
       ]
+    },
+    {
+      "id": "edition-run-refused-as-bot",
+      "on": "2026-12-09",
+      "krish": "Not his words: found by a session on 9 Dec 2026 while dry-running Brain Food's first send.",
+      "what": "Every scheduled Friday run of the weekly edition (28 Nov and 5 Dec 2026, both firings each) failed in seconds, so no Brain Food draft ever reached the Saturday card.",
+      "symptom": "The Claude step of .github/workflows/weekly-edition.yml failed with \"Workflow initiated by non-human actor: github-actions (actor not found on GitHub). Add bot to allowed_bots list\".",
+      "cause": "A scheduled run's actor is whoever last changed the workflow's schedule; auto-merge pushes as github-actions[bot], and claude-code-action refuses a bot actor unless it is listed. engine-learning-weekly.yml had the same fault on 8 Nov and its fix was never carried to this job. Fixed on main by PR #1129, after which the 12 Dec runs started; this entry and its test keep the fix from being lost.",
+      "status": "guarded",
+      "mode": "scheduled-claude-run-refused-as-bot",
+      "guard_level": "gate",
+      "surface": "the Friday weekly edition run",
+      "guards": [
+        {
+          "file": ".github/workflows/weekly-edition.yml",
+          "contains": "allowed_bots: 'github-actions'",
+          "how": "The Claude step allows that one bot, never '*', so the scheduled run is not refused",
+          "test": "python3 tests/edition_test.py -k test_the_workflow_fires_twice_on_friday_writes_records_only_and_is_fenced"
+        }
+      ]
     }
   ]
 }
