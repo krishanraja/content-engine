@@ -1,7 +1,7 @@
 # AGENTS.md
 
 **Every session here moves one number:** finished assets published through the engine per week, each passing the 10/10
-judges (`docs/NORTH_STAR.md`; the deadline of 30 November 2026 was missed). Read the reading and the one `Next` in `NOW.md`,
+judges (target and deadline: `docs/NORTH_STAR.md`; the deadline was missed). Read the reading and the one `Next` in `NOW.md`,
 do that first, and leave the proof it asks for. If the `Next` is blocked, name whose move it is in your closeout note, then
 take the nearest step that gets a piece published.
 

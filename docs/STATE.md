@@ -12,9 +12,9 @@ workflow list, the view contract's version, the house rule count, `content_ideas
 engine's landing and what waits on Krish rechecked on 21 Dec 2026 against `main` at `6e5975cc` and the database. Lines
 that carry an older date were not rechecked on 21 Dec
 
-The number all of this serves is finished assets published through the engine per week (`docs/NORTH_STAR.md`): 0 in the
-seven days to 21 Dec 2026, last published 13 Nov. `NOW.md` is the short version and says what is next. This page holds
-only what was checked on the days above, and each line names where.
+The number all of this serves is finished assets published through the engine per week (`docs/NORTH_STAR.md`).
+`NOW.md` is the short version: it holds the reading and says what is next. This page holds only what was checked on the
+days above, and each line names where.
 
 The page it replaced (its 4 November list, the 19 October board cutover and a body last
 verified on 25 September) is kept whole in `docs/history/2026-11-12-STATE-before-recheck.md`; read it as history.
@@ -142,7 +142,7 @@ Each is checked in the record that holds it; only his own words or presses close
 - **Golden frames.** All 10 slots in `config/ve/golden-frames.json` are empty; at least 5 are wanted, and only his
   words naming a moment fill one.
 - **Gate 2 on face-with-proof at 16:9** (`config/ve/design-lock.json`, `drafts`).
-- **The missed deadline.** 30 November 2026 passed at 0 of 30. Krish rules a new date, a new target or a new plan
+- **The missed deadline.** The North Star deadline passed with the target unmet (reading: `NOW.md`). Krish rules a new date, a new target or a new plan
   (`docs/NORTH_STAR.md` is his to change). This ask is not yet filed on his actions ledger.
 - **The blind proof:** his yes to the paid run (at most $10) once its frozen SHA is moved to the current engine files,
   then his answers on the sheet (`A++`, `A+`, `=`, `B+` or `B++` per pair) before the reveal.

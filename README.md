@@ -1,9 +1,9 @@
 # Make Your Mind Up content engine
 
-**The outcome this repository exists for:** 30 finished assets published through the engine per week (essays, Shorts,
-carousels), each passing the 10/10 judges, with Krish spending under an hour a week deciding. The deadline was
-30 November 2026 and it was missed. The number, its target and its source: `docs/NORTH_STAR.md`. Today's reading, the
-gap and the one next action: `NOW.md`. Work that puts no finished asset in front of a reader waits behind work that does.
+**The outcome this repository exists for:** finished assets published through the engine every week (essays, Shorts,
+carousels), each passing the 10/10 judges, with Krish spending under an hour a week deciding. The deadline has passed
+and the target was missed. The target, the deadline and the source: `docs/NORTH_STAR.md`. Today's reading, the gap and
+the one next action: `NOW.md`. Work that puts no finished asset in front of a reader waits behind work that does.
 
 **Publish boards:** the one live board is Control Centre's Content tab (`python3 scripts/post-pack/live_board.py <Monday> [day]` prints its link); the old board pages at content.krishraja.com/board are retired for good and redirect to it (Ruling, Krish, 2026-11-13: the old publish boards are retired for good, and everything old in content-engine is retired). How every actor feeds it, reports to it and files on it: `docs/PUBLISH_BOARDS.md`. Older board instructions in this document are history.
 
