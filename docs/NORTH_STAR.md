@@ -2,7 +2,7 @@
 
 Status: Current
 Owner: Krish Raja
-Last verified: 2026-11-27
+Last verified: 2026-12-21
 
 Serves: Make Your Mind Up's rung on the priority ladder, and through it the Ikigai's mission.
 
@@ -12,30 +12,35 @@ for, so that a part is never optimised against the whole.
 
 ## Horizon
 
-> By 30 November 2026, the engine runs as a full creator studio: every piece becomes an essay, a Short and a carousel at 10/10, and Krish spends under an hour a week deciding.
+> By 1 March 2027, the engine runs as a full creator studio: every piece becomes an essay, a Short and a carousel at 10/10, and Krish spends under an hour a week deciding.
 
 Set by Krish on 18 October 2026, and not reached yet. Everything below serves it, every session in this repository works toward it, and only Krish changes it.
 
 ## The number
 
-**Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges**: 30 by 30 November 2026, on a front-loaded weekly ladder. Checkpoints: 16 Nov 2026: 12; 30 Nov 2026: 30.
+**Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges**: 30 by 1 March 2027, on a front-loaded weekly ladder. Checkpoints: 1 Feb 2027: 15; 1 Mar 2027: 30.
+
+Ruling (Krish, 2026-12-21): "Sort out absolutely everything per your recommendation." Under it, the session that asked for a new date set this one: 1 March 2027, replacing 30 November 2026, which was missed. It restarts from four a week, the old ladder's second rung, because nothing has been published since 13 November. The target is unchanged.
 
 ```yaml north-star-metric
 metric: "Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges"
 unit: count
 direction: up
 target: 30
-deadline: 2026-11-30
+deadline: 2027-03-01
 ladder_shape: front-loaded
 source: "Control Center content_ideas.published_at, last 7 days"
 status: active
 ladder:
-  - [2026-10-26, 1]
-  - [2026-11-02, 4]
-  - [2026-11-09, 8]
-  - [2026-11-16, 12]
-  - [2026-11-23, 20]
-  - [2026-11-30, 30]
+  - [2027-01-04, 4]
+  - [2027-01-11, 7]
+  - [2027-01-18, 10]
+  - [2027-01-25, 12]
+  - [2027-02-01, 15]
+  - [2027-02-08, 18]
+  - [2027-02-15, 22]
+  - [2027-02-22, 26]
+  - [2027-03-01, 30]
 ```
 
 Urgency (U1 to U5) is worked out every week from where the number stands against that week's target, by [the harness contract](https://github.com/krishanraja/ai-harness/blob/main/contract/north-star-metric.md). Set by Krish on 23 October 2026.

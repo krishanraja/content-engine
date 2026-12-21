@@ -34,7 +34,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## Where it is right now (as of 2026-12-21)
 
-<!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
+<!-- north-star-state {"week_of":"2026-12-21","week_target":4,"current":0,"current_as_of":"2026-12-21","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"0 published, with no movement for more than 14 days"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0 in the seven days to 21 December 2026. The 30 November 2026 deadline was missed. New ladder: 4 in the week of 4 January 2027, 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
 - 0 finished assets were published in the seven days to 2026-12-21 against 30 a week, and the 30 November deadline passed at 0; the last piece went live on 13 November. The week of 28 Dec's board is held by one cause: eight off-day memes and shorts whose humour was never read because Control Center's daily cap refused. The standards check-in passed on 20 Dec and the rejection floor merges again (#1124, #1179), so neither is red any more. The reader is business leaders broadly since 4 Dec (config/beat.json); the creative-industries reader named under "Who it is for" is retired. (2026-12-21)
 - Optional receipt input to plan-week supplies private research questions. Live gathering and editorial approvals remain separate. (2026-12-20)
@@ -56,7 +56,7 @@ Older lines: `docs/history/2026-12-21-NOW-moved-1.md` (it names every earlier mo
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-21): recalibration proposed. The 30 November 2026 deadline passed at 0 of 30; Krish rules a new date, target or plan. Not yet filed on Krish's actions ledger.
+- North Star check (2026-12-21): holds. The target stands and the deadline is now 1 March 2027, set under Krish's ruling of 21 December.
 
 ## Read next
 
