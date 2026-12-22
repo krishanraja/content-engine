@@ -88,11 +88,18 @@ python3 tests/editions_reader_test.py -v
 
 The tests intercept requests and serve only checked-in files. They exercise
 ten widths at normal and doubled text size, keyboard controls, all 400
-worker totals, all six price combinations, the accessibility tree, saved
-choices and the fallbacks for reduced motion, blocked storage and disabled
-scripts. Without Playwright this suite reports six skipped tests. For a system
-Chromium set `MYMU_BROWSER` to its executable path. For a second engine
-install Playwright's Firefox and run with `MYMU_BROWSER=firefox`.
+worker totals and all 18 prices across six combinations. They also check
+the byline link to the claim tally, the accessibility tree, saved choices
+and the fallbacks for reduced motion, blocked storage and disabled scripts.
+
+Without Playwright the browser suite reports skips. Check that the tests
+actually ran. For system Chromium set `MYMU_BROWSER` to its executable path.
+To repeat in a second engine on macOS or Linux, run
+
+```sh
+python3 -m playwright install firefox
+MYMU_BROWSER=firefox python3 tests/editions_reader_test.py -v
+```
 
 ## Repair a mismatch
 
