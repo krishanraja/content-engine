@@ -2,6 +2,7 @@
 // (revise / challenge / score / push-to-cleo). Mirrors the inline helpers in
 // transform.ts but de-duplicated, since four routes need the same primitives.
 
+import { hasKeyParts, keyPartsSize, researchExtract, shareOut } from './_researchExtract.js'
 import { houseRulesBlock } from './_houseRules.js'
 import { priceUsd } from './_prices.js'
 import * as meter from './_meter.js'
@@ -123,7 +124,9 @@ export function withMaterial(materials: Material[], material: Material): Materia
  *  Filed sources come first, each in full, up to FILED_SOURCES_BUDGET: they
  *  are what the fact gate holds a piece to. Everything else follows, cut to
  *  `perItem` each and `total` in all; an item that does not fit is named as
- *  trimmed and the next one is still tried.
+ *  trimmed and the next one is still tried. A research document too long to
+ *  give whole gives its short answer, numbers, whys and sources, in what the
+ *  other items leave of `total`, and says the rest is on file.
  *
  *  Until 2026-09-25 every material was introduced as "BACKGROUND MATERIALS
  *  Krish provided (his own research)", including research the engine fetched
@@ -155,14 +158,27 @@ export function materialsContext(materials: Material[], perItem = 2400, total = 
       (unshown.length ? `\n\n[filed but not shown, over the ${FILED_SOURCES_BUDGET} character budget: ${unshown.join('; ')}]` : ''))
   }
 
+  // Every other material takes up to `perItem`, in order, while `total` lasts. What is then left of `total` goes to the
+  // long research documents, so each gives its short answer, numbers, whys and sources (_researchExtract.ts) in place of
+  // its first characters (Krish, 2026-12-22: each piece and its ideas show all of the research). Neither limit moves.
   const groups = new Map<string, string[]>()
-  let used = 0
-  for (const m of materials.filter(x => !isFiledSource(x))) {
+  const items = materials.filter(x => !isFiledSource(x)).map(m => {
     const head = m.title ? `### ${m.title}` : `### ${m.kind} material`
-    const bodyRaw = m.kind === 'link' ? (m.url || '') : (m.content || '')
-    let block = `${head}\n${bodyRaw.slice(0, perItem)}`.trim()
-    if (used + block.length > total) block = `${head}\n[trimmed, ${bodyRaw.length} chars]`
-    else used += block.length
+    const body = m.kind === 'link' ? (m.url || '') : (m.content || '')
+    return { m, head, body, size: 0, long: body.length > perItem && hasKeyParts(body) }
+  })
+  let used = 0
+  for (const x of items) {
+    const size = Math.min(x.body.length, perItem), cost = `${x.head}\n${x.body.slice(0, size)}`.trim().length
+    if (used + cost > total) continue
+    x.size = size
+    used += cost
+  }
+  const long = items.filter(x => x.long)
+  const more = shareOut(long.map(x => Math.max(0, keyPartsSize(x.body) + (x.size ? 0 : x.head.length + 1) - x.size)), total - used)
+  long.forEach((x, i) => { const got = more[i] - (x.size ? 0 : x.head.length + 1); if (x.size || got >= 400) x.size += got })
+  for (const { m, head, body, size } of items) {
+    const block = !size && body ? `${head}\n[trimmed, ${body.length} chars]` : `${head}\n${size < body.length && hasKeyParts(body) ? researchExtract(body, size) : body.slice(0, size)}`.trim()
     const owner = materialOwner(m)
     groups.set(owner, [...(groups.get(owner) || []), block])
   }

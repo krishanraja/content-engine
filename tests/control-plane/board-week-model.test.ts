@@ -132,7 +132,8 @@ describe('the week model (contract 1.12.0)', () => {
     // business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage).
     // 1.40.0 adds the week's schedule card (_weekSchedule.ts; the Buffer plan Krish approved on 8 Dec 2026), left out of
     // the model while config/week-schedule.json is off, its default until he rules.
-    expect(v.contract_version).toBe('1.40.0')
+    // 1.41.0 lists each idea's and item's research on file (read.research_docs), and what no card shows (_ideaResearch.ts).
+    expect(v.contract_version).toBe('1.41.0')
     expect(v.model!.week_schedule).toBeUndefined()
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })), SCHEMA, '$', { open: true })).toEqual([])
     expect(viewProblems(v)).toEqual([])

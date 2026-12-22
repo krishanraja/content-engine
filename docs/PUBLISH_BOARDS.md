@@ -924,6 +924,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
     Teleprompter try) is set aside before the approval is checked (`asWritten`), so Tue 17's `picks/tue-scripts-words`,
     held, still counts. A `send` written by anyone else is still refused.
 
+- **1.41.0 (22 Dec 2026)** adds **`research_docs`** to every idea's and item's `read` (each research document on file for it: `id`, `title`, `kind`, `note`, `at`, `by`, `size`, `where`, `day`, `ideas`, newest first; `[]` when there is none, absent when the store could not be read) and **`model.research_loose`** (what is filed on the week or its days that no card shows). `read.research` keeps its titles ("Research on an idea", below; Krish, 2026-12-22).
 - **1.40.0 (8 Dec 2026)** adds **`model.week_schedule`** (`_weekSchedule.ts`; the Buffer plan Krish approved on 8 Dec 2026, B1 to B3), absent while `config/week-schedule.json` is off, its default until he rules: every made, approved post line of the week's day pieces, QA passed, for Growth's kept and trial channels (`lines`: channel, `due_at` with its offset, `caption_sha256`, files, Growth's `link` field), the Saturday Note from Brain Food's format 2 question, the `payload_sha256` of the set his one press, Schedule the week (`picks/week-schedule`, kind `schedule_week`), binds through the board press route (409 `schedule_changed`, `schedule_held`, `schedule_off`), the `supply` count per kept channel and the edition-sent `gate`. See "The week's schedule".
 - **1.39.0 (4 Dec 2026)** adds **`mix`** to the view (`{ version, decided_by, decided_at, rev, shares, sectors, note, stamped }`, or null when it cannot be read): the curation mix the week's options were made under (`meta.week_option.curation_version`), else the version in force; and **`bucket`**, **`bucket_label`** and **`sectors`** to each model idea, from its curation tag (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). "The curation mix" above.
 - **1.38.0 (3 Dec 2026)** adds `credit` ({maker, handle, url}) to a motion style option in `path.style.motion.options` and to its option in the Pick the motion style press (`choose.options`): who a style is credited to when it came from someone else's work. The Creago styles (`renderer: "creago"` in the bank, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry one; the house styles none. A Creago style is `ready: false` ("Coming soon") while its route says `needs_host`, until the Creago home computer is registered.
@@ -1903,6 +1904,29 @@ Krish: "at this stage of every piece, I need to be able to drag and drop multipl
 - **Drive:** every material filed as research (images and PDFs included, by their role) is copied at once into `makeyourmindup > 6 Research library` (`RESEARCH_LIBRARY_FOLDER_ID`), in the week's folder and the piece's own folder, with a row in `00 Index` (`_researchLibrary.ts` `inLibrary`, `placeOf`); the hourly sweep copies anything the write missed. Nothing for a session to do by hand.
 - **The corpus:** until the piece's lock is signed, every Claude prompt for it carries `corpusLines` (`apps/control-plane/api/board/_corpus.ts`, the one place): every research item on file by id and title, read whole with `read_piece_material` first; the full narrative arc built from it; every claim traced with the 5 Whys to its root cause, each step citing the item it rests on; nothing the corpus does not hold; made incredibly fun to consume within the house voice rules; then filed as the narrative lock for his signature. Control Centre's "Re-run the narrative" copies that same prompt. With nothing on file, it says so and asks him for the research first.
 - **Tests:** `tests/control-plane/board-corpus.test.ts`.
+
+## Research on an idea (contract 1.41.0; Krish, 2026-12-22)
+
+Krish: "Store the research in the library, in the right place. Ensure that each piece and its ideas show all of the research."
+
+Every idea on the ideas board, a publishing day's and an off day's alike, lists every research document on file for it, newest first, each opened and read whole from the idea. The rule is one file, `apps/control-plane/api/board/_ideaResearch.ts`.
+
+**The filing rule.** One document per call, kind and role `research`, and the first line of its note names the idea: `idea: <id>`, several with commas.
+
+| The idea | File it on | First line of the note |
+|---|---|---|
+| A publishing day's idea (Mon, Wed, Fri): it has a piece | the piece (`piece_id`) | not needed; `idea: mon-1` is a label |
+| An off-day idea (Tue, Thu, Sat): it has no piece until he approves it | its week and day | `idea: off-tue-geminimac`, its document id on the board |
+| An idea in the queue: it has a content idea id, and no day yet | that id as the piece | not needed |
+| An idea with no id yet | the week and day it is for, or the week alone | `idea: one-big-number`, a short name in small letters, digits and dashes |
+
+- **By script:** `python3 scripts/post-pack/board_session.py day:<Monday>/tue add DOSSIER.md --kind research --role research --title "..." --idea off-tue-geminimac` writes that line. By connector: `add_piece_material` with the line first in `note`. Never `material_key`: a text on a piece with a key of its own goes to the store alone, away from the writers.
+- **The day in an off-day id never decides it.** `off-tue-x` and `off-thu-x` are one idea, so research stays with an idea he moves to another day; an exact id always wins. An idea made from a named pool idea carries that name in its option's `slug`, and research filed under the name is found by it. A template carried from last week, or an item moved from another week, brings the research filed there.
+- **Nothing is lost.** A document that names an idea the week's board does not have, or names none, is in `model.research_loose`, drawn under its day, and is on the idea the moment one with that id is on the board.
+- **On a card on a day:** its own research, and the day's documents that name no idea. One that names another idea is never on it, in its prompt or in its corpus.
+- **His Approve takes it along.** The moment an off-day idea has a record (his Approve, his first pick, or a recorded piece placed on its day), its documents join the record's working set and its listing with their titles, notes, filers and times (`carryResearch`, `_pieceStore.ts`); the day keeps its copies. One filed on the day afterwards joins at once, and a read of the piece carries whatever an earlier write could not. It never holds up his Approve.
+- **The writers get it.** Every prompt whose step writes words lists each document by id and title, to be read whole first (`researchLines`); until a piece's lock is signed that is its corpus (above). A writer the engine runs itself is given the working set inside its limits (`materialsContext`, `_content.ts`): a document too long to give whole gives its short answer, numbers, whys and sources, and says the rest is on file (`_researchExtract.ts`). So head those four parts `## The short answer`, `## The numbers`, `## The five whys` and `## Sources`.
+- **Held by:** `tests/control-plane/idea-research.test.ts`, `tests/board_session_test.py`.
 
 ## The why-ladder from the research (contract 1.34.0)
 

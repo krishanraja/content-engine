@@ -1,5 +1,7 @@
 """scripts/post-pack/humour_resume.py: a week held only by unread humour lines is finished in the same run, once the daily
 cap has reset, and a week held for anything else is left alone. Nothing here calls a model."""
+import contextlib
+import io
 import json
 import os
 import re
@@ -45,7 +47,7 @@ class Resume(unittest.TestCase):
         # The board as the run left it: no off-day line read.
         reads = {k: {'fact': None, 'line': None, 'angles': {}} for k, *_ in ss.board(json.loads((REAL / 'ideas.json').read_text(encoding='utf-8')))}
         (self.folder / 'story' / 'reads.json').write_text(json.dumps(reads), encoding='utf-8')
-        self.calls, self.slept, self.capped = [], [], False
+        self.calls, self.slept, self.capped, self.refused = [], [], False, False
 
     def tearDown(self):
         shutil.rmtree(self.plans, ignore_errors=True)
@@ -59,6 +61,9 @@ class Resume(unittest.TestCase):
         def read(_req):
             if self.capped:
                 raise RuntimeError('controlcenter_daily_humour_cap_reached')
+            if self.refused:  # a reply came, and the humour engine's validator would not accept it
+                return {'comic_reading': None, 'errors': [{'code': 'interpretation_rejected'}, {'code': 'reading_unsupported'}],
+                        'task_results': [{'errors': [{'code': 'no_valid_interpretation'}]}]}
             return analysis()
         extra = ['--ledger', str(self.plans / 'l.jsonl')] if argv[0] == 'humour' else []
         return ss.main([*argv, *extra], kill=CLEAN, today='2026-12-19', read=read)
@@ -69,6 +74,17 @@ class Resume(unittest.TestCase):
             self.capped = False
         return hr.resume(WEEK, plans=self.plans, run=self.run_score, sleep=sleep,
                          now=lambda: datetime(2026, 12, 19, hour, minute, tzinfo=timezone.utc), **kw)
+
+    def log(self, *at):
+        """What the run says in the public log (the workflow shows only these lines). No line may name an option."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(self.go(*at), 0)
+        lines = [ln for ln in out.getvalue().splitlines() if ln.startswith('Humour reads: ')]
+        self.assertIn('"unread"', out.getvalue(), "the reads' own output is still kept beside these lines")
+        for key, *_ in ss.board(json.loads((REAL / 'ideas.json').read_text(encoding='utf-8'))):
+            self.assertNotIn(key, ' '.join(lines))
+        return ' '.join(lines)
 
     def floors(self):
         doc = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
@@ -97,6 +113,41 @@ class Resume(unittest.TestCase):
         self.assertEqual(self.go(12), 0)
         self.assertEqual((self.calls, self.slept), (['humour', 'score', 'order'], []))
         self.assertGreater(len([f for f in self.floors() if 'not read' in f]), 0, 'an unread line is never a pass')
+
+    def test_a_reply_the_validator_refused_is_said_as_that_and_not_waited_for(self):
+        # 22 Dec 2026: the log said the daily cap was reached, while the engine's validator had refused the replies.
+        self.refused = True
+        said = self.log(22, 32)
+        self.assertEqual((self.calls, self.slept), (['humour', 'score', 'order'], []), 'midnight changes nothing for it')
+        self.assertRegex(said, r"still short, and not for the daily cap, .*Unread: \d+ answered, and the reply refused by the humour engine's validator\.")
+        self.assertNotRegex(said, r'resets in|Waiting')
+        self.assertGreater(len([f for f in self.floors() if 'not read' in f]), 0, 'an unread line is never a pass')
+
+    def test_a_spent_cap_is_said_as_the_cap(self):
+        self.capped = True
+        said = self.log(12)
+        self.assertRegex(said, r"Unread: \d+ refused by Control Center's daily cap\. The cap resets in 722 minutes, past this run's wait of 150\.")
+        self.assertNotIn('validator', said)
+
+    def test_after_the_cap_resets_what_is_left_is_said_for_its_own_reason(self):
+        self.capped = self.refused = True
+        said = self.log(22, 32)
+        self.assertEqual((self.calls, self.slept), (['humour', 'humour', 'score', 'order'], [90]))
+        self.assertRegex(said, r"daily cap\. Waiting 90 minutes for the cap to reset\.")
+        self.assertRegex(said, r"still short after the cap reset\. Unread: \d+ answered, and the reply refused by the humour engine's validator\.")
+
+    def test_each_reason_is_counted_and_a_run_that_says_nothing_is_not_called_the_cap(self):
+        rows = ['tue/a line: no reading: interpretation_rejected, no_valid_interpretation', 'tue/b fact: no reading: malformed_output',
+                'wed/c line: no reading: provider_unreachable', 'wed/d line: humour engine failed: RuntimeError (controlcenter_daily_humour_cap_reached)',
+                'thu/e line: not asked for: no reading: controlcenter_daily_humour_cap_reached']
+        self.assertEqual(hr.stopped_by(json.dumps({'unread': rows, 'capped': True}, indent=1)), (True, (
+            "Unread: 2 answered, and the reply refused by the humour engine's validator; 1 no reading: provider_unreachable; "
+            "2 refused by Control Center's daily cap")))
+        spent = 'tue/a line: humour_read would pass the budget of $3 ($3 spent): no call made'
+        self.assertEqual(hr.stopped_by(json.dumps({'unread': [spent], 'capped': False})),
+                         (False, 'Unread: 1 not asked for, the spend limit being reached'))
+        for nothing in ('', 'no ideas here', '{"reads": 0}', '[]'):
+            self.assertEqual(hr.stopped_by(nothing), (False, 'The reads ended without saying why'))
 
     def test_a_week_held_for_anything_else_is_not_read_for(self):
         (self.folder / 'gate.txt').write_text('gate: REFUSED:\n  mix: money is one short\n', encoding='utf-8')

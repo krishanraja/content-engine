@@ -122,7 +122,11 @@ def _main(result):
 
 
 def _labels(i):
-    return {k: v for k, v in ((i or {}).get('labels_by_axis') or {}).items() if v}
+    """A reading's labels by axis, and what the joke is aimed at beside them as `target`. The engine gives that in a field
+    of its own and never as a label: it drops the one a reply puts among the labels (its pin of 22 Dec 2026)."""
+    out = {k: v for k, v in ((i or {}).get('labels_by_axis') or {}).items() if v}
+    target = ((i or {}).get('target_and_subject') or {}).get('target')
+    return {**out, 'target': [target]} if target and target != 'unknown' else out
 
 
 def _attempted(result):
@@ -163,6 +167,11 @@ def _failure(e):
 def capped(why):
     """True when Control Center refused a read for its daily cap: every later read that day is refused as well."""
     return CAP in str(why or '')
+
+
+def rejected(why):
+    """True when a reply came back and the humour engine's validator would not accept it: nothing to do with the cap."""
+    return bool(re.search(r'\b(interpretation_rejected|no_valid_interpretation|malformed_output)\b', str(why or '')))
 
 
 def _unavailable(result):

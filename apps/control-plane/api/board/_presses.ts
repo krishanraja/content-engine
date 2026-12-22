@@ -708,6 +708,8 @@ async function offdayRecorded(db: SupabaseClient, ctx: { week: string; id: strin
       ...(checks ? { checks } : {}) }
   }
   const again = await db.rpc('board_save', { p_week: week, p_collection: 'queue', p_id: id, p_body: { ...body, send: answer }, p_revision: saved.revision, p_actor: who })
+  // Once his press is saved, the research filed for it while it was an idea goes with it (_pieceStore.ts carryResearch).
+  if (placed.ok) await (await import('../_pieceStore.js')).carryResearch(db as never, String(body.piece_id).toLowerCase(), { item: id, weeks: [week] })
   if (!again.error && again.data?.ok) return { ...again.data, send: answer, line: sendLine(answer) }
   return { ...saved, send: answer, send_recorded: false, line: sendLine(answer) }
 }

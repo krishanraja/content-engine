@@ -6,6 +6,7 @@ import type { FolderDb } from '../_postFolder.js'
  *  his arrives; tests/control-plane/post-folder.test.ts holds the two equal. */
 export const GOT_ROLE = 'krish_got'
 import { driveFileIdOf, isResearchLink, type LinkReader } from '../_researchLink.js'
+import { ideaLine, ideasNamed } from '../board/_ideaResearch.js'
 import { DECISIONS_RULE } from '../board/_decisions.js'
 
 // The piece materials store (api/_pieceStore.ts; docs/PUBLISH_BOARDS.md, "Sessions and materials"): one listing every
@@ -81,8 +82,10 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
       if (!got) return { state: 'unreadable', why: 'no_words_in_the_file' }
       const { url: _u, op: _o, material_key: _k, base_version: _b, ...rest } = body
       const title = typeof body.title === 'string' && body.title.trim() ? `${body.title.trim().slice(0, 260)} (text)` : got.title
+      // The link's note may name the idea it is for; its words are for the same one (board/_ideaResearch.ts).
+      const named = ideasNamed(body.note)
       const filed = await withCopy(await addText(db, { ...rest, op: 'text', content: got.text, kind: 'research', role: typeof body.role === 'string' && body.role ? body.role : 'research',
-        title, note: `The words of ${url} (${got.title}), read from his Drive by the engine when the link was filed as research.` }, bearer, by))
+        title, note: `${named.length ? `${ideaLine(named)}\n` : ''}The words of ${url} (${got.title}), read from his Drive by the engine when the link was filed as research.` }, bearer, by))
       return { state: 'filed', material: filed.material, duplicate: filed.duplicate ?? false, library: filed.library }
     } catch (e) {
       if (e instanceof StoreError) return { state: 'later', why: e.message }

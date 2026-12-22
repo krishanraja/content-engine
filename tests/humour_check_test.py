@@ -197,6 +197,41 @@ class StrayKeys(unittest.TestCase):
         self.assertIn('malformed_output', r['reason'])
 
 
+class SuppliedFacts(unittest.TestCase):
+    """Every read here supplies the format as a fact. Until the pin of 22 Dec 2026 the engine threw a sound reading away
+    when the reply cited that fact as `provided_facts[0]`, named no number, or put a target or a second structure among the
+    labels: three of eight real replies. This holds the pin to it, through the real package."""
+    read, payload = StrayKeys.read, StrayKeys.payload
+
+    def test_a_sound_reading_is_never_lost_to_how_it_cites_the_format(self):
+        for ref in ({'source_ref': 'provided_facts[0]'}, {'source_ref': '0'}, {}):
+            payload = self.payload()
+            payload['interpretations'][0].update(
+                context_claims=[{'claim': 'it is one line offered on its own', 'source_kind': 'provided_fact', **ref}],
+                labels_by_axis={'mechanism': ['exaggeration'], 'structure': ['one_liner', 'notice'], 'target': ['self', 'behaviour']},
+                target={'target': 'institution'})
+            r = self.read(payload)
+            self.assertEqual(r['status'], 'pass', (ref, r))
+            self.assertEqual(r['labels'], {'mechanism': ['exaggeration'], 'structure': ['one_liner'], 'target': ['institution']})
+            self.assertEqual(r['engine']['target'], ['institution'])
+
+    def test_a_fact_that_was_not_supplied_is_still_refused(self):
+        payload = self.payload()
+        payload['interpretations'][0]['context_claims'] = [{'claim': 'c', 'source_kind': 'provided_fact', 'source_ref': 'provided_facts[1]'}]
+        r = self.read(payload)
+        self.assertEqual(r['status'], 'unavailable')
+        self.assertTrue(hc.rejected(r['reason']) and not hc.capped(r['reason']), r)
+
+
+class Target(unittest.TestCase):
+    def test_the_target_is_read_from_the_readings_own_field(self):
+        own = {'labels_by_axis': {'mechanism': ['irony'], 'target': ['self'], 'register': []}, 'target_and_subject': {'target': 'institution'}}
+        self.assertEqual(hc._labels(own), {'mechanism': ['irony'], 'target': ['institution']})
+        for said_nothing in ({}, {'target_and_subject': None}, {'target_and_subject': {'target': 'unknown'}}):
+            self.assertEqual(hc._labels({'labels_by_axis': {'mechanism': ['irony']}, **said_nothing}), {'mechanism': ['irony']})
+        self.assertEqual(hc._labels(None), {})
+
+
 class Refusals(unittest.TestCase):
     """A read's reason carries the refusal's own code, so a caller can tell the day's cap from a passing fault."""
 
