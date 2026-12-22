@@ -579,7 +579,13 @@ jobs:
             # Nothing else runs in this job, so it can wait longer for midnight UTC. The gate needs his inspo sheet's
             # rows, which are never committed, so they are read again first (free, through the engine).
             args+=(--max-wait-min 300)
-            python3 scripts/post-pack/lookalike.py prepare "$MONDAY" > "$RUNNER_TEMP/lookalike.txt" 2>&1 || echo "::warning::His inspo sheet could not be read again, so the gate may refuse the week for it."
+            # Three tries, a minute apart: with no sheet humour_resume.py reads nothing, and the week stays held as it is.
+            for i in 1 2 3; do
+              python3 scripts/post-pack/lookalike.py prepare "$MONDAY" > "$RUNNER_TEMP/lookalike.txt" 2>&1 || true
+              if grep -q '"source": "sheet"' "docs/plans/$MONDAY-week/lookalike-input.json" 2>/dev/null; then break; fi
+              echo "::warning::His inspo sheet could not be read again (try $i of 3)."
+              if [ "$i" != 3 ]; then sleep 60; fi
+            done
           fi
           # The reads' own output names options, so it goes to a file; only this script's counts reach the public log.
           if python3 scripts/post-pack/humour_resume.py "${args[@]}" > "$RUNNER_TEMP/reads.txt" 2>&1; then

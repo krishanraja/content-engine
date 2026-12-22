@@ -41,6 +41,7 @@ class Resume(unittest.TestCase):
         self.folder = self.plans / f'{WEEK}-week'
         shutil.copytree(REAL, self.folder)
         (self.folder / 'gate.txt').write_text(UNREAD, encoding='utf-8')
+        self.sheet({'source': 'sheet', 'warnings': []})
         # The board as the run left it: no off-day line read.
         reads = {k: {'fact': None, 'line': None, 'angles': {}} for k, *_ in ss.board(json.loads((REAL / 'ideas.json').read_text(encoding='utf-8')))}
         (self.folder / 'story' / 'reads.json').write_text(json.dumps(reads), encoding='utf-8')
@@ -48,6 +49,9 @@ class Resume(unittest.TestCase):
 
     def tearDown(self):
         shutil.rmtree(self.plans, ignore_errors=True)
+
+    def sheet(self, given):
+        (self.folder / 'lookalike-input.json').write_text(json.dumps(given), encoding='utf-8')
 
     def run_score(self, argv):
         self.calls.append(argv[0])
@@ -72,7 +76,7 @@ class Resume(unittest.TestCase):
 
     def test_a_warning_from_the_sheet_read_again_is_said_in_the_week(self):
         stale = 'Stale sheet: the newest Published row is 2026-12-17.'
-        (self.folder / 'lookalike-input.json').write_text(json.dumps({'warnings': [stale]}), encoding='utf-8')
+        self.sheet({'source': 'sheet', 'warnings': [stale]})
         self.assertEqual(self.go(19), 0)
         hr.carry_warnings(self.folder)
         self.assertEqual(json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))['_about'].count(stale), 1)
@@ -98,6 +102,30 @@ class Resume(unittest.TestCase):
         (self.folder / 'gate.txt').write_text('gate: REFUSED:\n  mix: money is one short\n', encoding='utf-8')
         self.assertEqual(self.go(19), hr.NOTHING)
         self.assertEqual(self.calls, [])
+
+    def test_a_sheet_that_cannot_be_read_leaves_the_week_held_as_it_was(self):
+        # The gate would refuse every option for the post it names, and the next firing would build the week again.
+        before = {p: p.read_bytes() for p in self.folder.rglob('*') if p.is_file() and p.name != 'lookalike-input.json'}
+        fallback = {'source': 'feed_fallback', 'warnings': ['Feed fallback: the Instagram inspo sheet could not be read (HTTP 503).']}
+        for given in (fallback, None):
+            if given:
+                self.sheet(given)
+            else:
+                (self.folder / 'lookalike-input.json').unlink()
+            self.assertEqual(self.go(19), hr.NOTHING)
+            self.assertEqual(self.calls, [], 'no read is paid for that the gate could not use')
+            after = {p: p.read_bytes() for p in self.folder.rglob('*') if p.is_file() and p.name != 'lookalike-input.json'}
+            self.assertEqual(after, before)
+            self.assertEqual(hr.held_for_reads((self.folder / 'gate.txt').read_text(encoding='utf-8')), 1)
+
+    def test_a_week_written_from_the_feed_is_finished_beside_that_feed(self):
+        said = 'Feed fallback: the Instagram inspo sheet could not be read (HTTP 503).'
+        ideas = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
+        ideas['_about'] = f'{ideas.get("_about") or ""} {said}'
+        (self.folder / 'ideas.json').write_text(json.dumps(ideas), encoding='utf-8')
+        self.sheet({'source': 'feed_fallback', 'warnings': [said]})
+        self.assertEqual(self.go(19), 0)
+        self.assertEqual(self.calls, ['humour', 'score', 'order'])
 
     def test_a_rerun_of_some_days_never_orders_blind(self):
         with self.assertRaises(SystemExit):
@@ -189,6 +217,7 @@ class Workflow(unittest.TestCase):
                 self.assertRegex(body, r"if: (always\(\) && )?steps\.guard\.outputs\.go == 'true'", name)
         reads = steps['The humour reads the daily cap refused, finished in this run']
         self.assertLess(reads.index('lookalike.py prepare "$MONDAY"'), reads.index('if python3 scripts/post-pack/humour_resume.py'))
+        self.assertRegex(reads, r'for i in 1 2 3; do\n\s+python3 scripts/post-pack/lookalike\.py prepare', 'one short outage is not the answer')
         self.assertIn('is still held for its humour reads."; exit 1', steps["Keep the week's ideas for the Sunday room"])
 
     def test_the_order_of_the_steps_and_whose_answer_counts(self):
