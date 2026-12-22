@@ -113,8 +113,11 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
   what was read, and the run waits for the cap to reset and finishes them itself.
 - **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live (`NOW.md`).
 - **`hub_edition`** failed 4 runs in the eight days to 21 Dec ("invalid_snapshot" three times, "snapshot_write_failed"
-  once) and passed 7; **`research_library_mirror`** failed 4 (Google Sheets answered 503 three times, one refused token);
-  no owner is named for either, so the next session that needs one takes it. Changed on 22 Dec, each unproven until it
+  once) and passed 7. The write failures were false: the edition was live and the check that reads it back took minus
+  zero and an empty field for a difference (fixed 22 Dec). Why an edition is sometimes invalid is not known: from 22 Dec
+  the failure names the field in `content_engine_runs`, and the 08:30 retry has published on three of those four days.
+  **`research_library_mirror`** failed 4 (Google Sheets answered 503 three times, one refused token); no owner is named
+  for it. Changed on 22 Dec, each unproven until it
   next runs: **`recordings_drive_inbox`** failed 375 and passed 777, mostly for one home computer's failed Saturday
   preflight, which `runner_watch` now says every three hours instead; **`briefs_assemble`** failed on 18 Dec (the model's
   answer was not JSON) and now tries again on Saturday when the week has no brief; **`editorial_radar`** ran out of its 300

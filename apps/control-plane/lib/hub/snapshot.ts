@@ -48,19 +48,27 @@ const shape = z.object({
     money: z.number().nonnegative(), written_on: z.iso.date() })).max(6)
     .refine(cards => new Set(cards.map(c => c.subsector)).size === cards.length).optional(),
 })
-export function readSnapshot(payload: unknown): Snapshot | null {
+/** Where a payload fails, as paths and rule names only, never content; empty when it reads. The run ledger keeps it: the
+ *  editions of 12, 16, 17 and 19 Dec 2026 failed as invalid_snapshot and only a log nobody could read said where. */
+export function snapshotFaults(payload: unknown): string {
   const result = shape.safeParse(payload)
-  if (!result.success) {
-    // Paths only, never content: the next invalid_snapshot names its field (4 Dec 2026: one failed without saying why).
-    console.warn('hub snapshot invalid at', result.error.issues.slice(0, 8).map(i => i.path.join('.') || '(root)').join(', '))
+  if (!result.success) return result.error.issues.slice(0, 8).map(i => i.path.join('.') || '(root)').join(', ')
+  const s = result.data
+  return [
+    new Set(s.items.map(item => item.id)).size !== s.items.length && 'items: one id twice',
+    sectors.some(({ key }) => s.subsectors.find(r => r.key === key)?.story_count !== s.items.filter(i => i.subsector === key).length) && 'subsectors: story_count',
+    Object.keys(stocks).some(symbol => !Object.hasOwn(s.ticker.stocks, symbol)) && 'ticker.stocks: a company missing',
+    new Set((s.trends || []).map(t => t.key)).size !== (s.trends || []).length && 'trends: one lane twice',
+  ].filter(Boolean).join(', ')
+}
+
+export function readSnapshot(payload: unknown): Snapshot | null {
+  const faults = snapshotFaults(payload)
+  if (faults) {
+    console.warn('hub snapshot invalid at', faults)
     return null
   }
-  const s = result.data
-  if (new Set(s.items.map(item => item.id)).size !== s.items.length || sectors.some(({key}) =>
-    s.subsectors.find(r => r.key === key)?.story_count !== s.items.filter(i => i.subsector === key).length) ||
-    Object.keys(stocks).some(symbol => !Object.hasOwn(s.ticker.stocks, symbol)) ||
-    new Set((s.trends || []).map(t => t.key)).size !== (s.trends || []).length) return null
-  return s as Snapshot
+  return shape.parse(payload) as Snapshot
 }
 
 /** Where an issue sits, if it is inside an enrichment a story or the edition can do without. */

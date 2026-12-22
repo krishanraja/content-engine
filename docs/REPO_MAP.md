@@ -3766,6 +3766,16 @@ POST /api/content-ideas/:id/fact-check run the fact gate on the current body
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
+### `apps/control-plane/api/content-opportunities/_batches.ts`
+
+The radar's clock. Until 2026-12-21 the route judged up to 20 signals and wrote nothing until the last batch was
+
+- `const RADAR_MAX_S`
+- `const RADAR_ANSWER_BY_S`
+- `const RADAR_LAST_START_S`
+- `interface BatchResult<T>`
+- `async function inBatches<T, R>(items: T[], opts: { size: number startedAt: number judge: (batch: T[], timeoutMs: number…`
+
 ### `apps/control-plane/api/content-opportunities/refresh.ts`
 
 - `export default withContentRun('editorial_radar', handler)`
@@ -4734,6 +4744,14 @@ Which Windows runner may take work, and how each one looks from the cloud.
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
+### `apps/control-plane/api/watch/_cloudBackup.ts`
+
+- `const WATCH_BACKUP_EVENT`
+- `const WATCH_BACKUP_REPO`
+- `const WATCH_BACKUP_MACHINE`
+- `type WatchBackupDispatch`
+- `async function dispatchWatchBackup( store: WatchStore = watchStore, now: Date = new Date(), env: Record<string, string …`
+
 ### `apps/control-plane/api/watch/_paid.ts`
 
 Apify runs for the cloud backup, made by the engine so its key never leaves it.
@@ -5099,6 +5117,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 
 ### `apps/control-plane/lib/hub/snapshot.ts`
 
+- `function snapshotFaults(payload: unknown): string`
 - `function readSnapshot(payload: unknown): Snapshot | null`
 - `function salvage<T>(snapshot: T): T`
 

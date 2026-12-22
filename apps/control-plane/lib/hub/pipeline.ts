@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { guardOperatorOrCron } from '../../api/_auth.js'
 import { supabase } from '../../api/_supabase.js'
-import { readSnapshot, salvage } from './snapshot.js'
+import { salvage, snapshotFaults } from './snapshot.js'
 import { latest, discover, markets, pieces, save } from './store.js'
 import { writeEdition, MIN_ITEMS, MAX_ITEMS } from './editorial.js'
 import { carryForward } from './carry.js'
@@ -99,7 +99,8 @@ export async function refresh(mode: Mode, now: number) {
   }
 
   snapshot = salvage(snapshot)
-  if (!readSnapshot(snapshot)) throw Error('invalid_snapshot')
+  const faults = snapshotFaults(snapshot)
+  if (faults) throw Object.assign(Error('invalid_snapshot'), { faults })
   await save(snapshot,mode === 'prices' ? stored.revision : undefined)
   // The edition went out, so its record can say what was printed. It never fails the run; a failure is a count.
   if (ledger) stages = { ...(stages || {}), ...await recordHub(ledger, date) }
@@ -118,7 +119,8 @@ export function cron(mode: Mode) {
       console.error('hub',mode,reason)
       // The stage counts ride on the failure too, so the run record says where a thin day thinned.
       const funnel = (err as { funnel?: Record<string, number> } | null)?.funnel
-      return res.status(503).json({ ok: false, error: reason, ...(funnel || {}) })
+      const faults = (err as { faults?: string } | null)?.faults
+      return res.status(503).json({ ok: false, error: faults ? `${reason} at ${faults}` : reason, ...(funnel || {}) })
     }
   }
 }
