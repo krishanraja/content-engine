@@ -172,7 +172,7 @@ jobs:
           # 2 Dec (46849774543) failed on exactly that, 234 reads unread. krishanraja/humour-engine is public.
           python -m pip install -r requirements-humour.txt
           python -m pip install --no-deps -r requirements-humour-engine.txt
-          python -c "import humour_engine" || { echo "::error::The humour engine package did not install, so every meme and short would fail its floor."; exit 1; }
+          python -c "from humour_engine.models.providers import ControlCenterProvider" || { echo "::error::The humour engine package did not install, or installed old code, so every meme and short would fail its floor."; exit 1; }
           npm ci
           # The Claude Code installer needs its launcher directory to exist (the docs steward's fix, 2026-09-08).
           mkdir -p "$HOME/.local/bin"
