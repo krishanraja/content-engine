@@ -137,6 +137,17 @@ Only the current passing receipt bound to the exact deck and ordered image hashe
 repeat list is flagged under the 7 December ruling. A blocked repeat check holds the carousel. Inspect
 `carousel-repeat-held.json` when the refusal points to it. Fix the cause and rerun the maker.
 
+On a refused attempt, read `stage`, `owner` and `next_action` on the held receipt, then read the exact reasons
+under `problems`. If a writer stopped before recording a reason, confirm it has stopped before handling its lock.
+
+| Stopped at | Who acts and what to check |
+| --- | --- |
+| Dependencies, Library or signed frames | The Library maintainer checks the installed tools and the original signing host. A passing deck cannot clear a failed lock. Preserve every signed hash. |
+| Deck, slide set or layout | The editor checks the named slots and actual pixels at phone size. Refer conflicts with fixed geometry to the Library maintainer. |
+| Cover | The cover maker verifies the fitted title, measured size and matching file hash. |
+| Repeat check or integrity | The editor rechecks the exact files, keeps the inputs stable and rebuilds the complete set. |
+| Installation | The operator checks space, file locks and the integrity of the prior output. |
+
 **Known conflicts observed on 22 December 2026.** The Library’s own alignment and the independent card layout
 checks both apply. In a five-slide synthetic register explainer the Library correctly aligned the body to x = 65 px.
 The 80 px safe box still refused it. The line detector counted three rows of the S3h artwork as type. On all three

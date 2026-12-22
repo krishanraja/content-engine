@@ -1,4 +1,4 @@
-Status: Local fixtures hold changed copy and outdated evidence, require a fresh package decision and restore a verified prior pack. The operator can inspect a pack offline. No publication was recorded.
-Next: Before rollout, exercise a signed article and all its approved derivatives through the updated pack client and control plane in an isolated rehearsal.
-Changed: The checked article travels with the local pack as a digest. Old fact-checked packs need rebuilding before approval. Day-wide answers stay in history and cannot seal files.
+Status: The local register drill verified 24 distinct IDs in 42 rows, held changed evidence and stale approvals, and restored one current package. Production artwork remains held on the tested Linux host. No publication was recorded.
+Next: Verify the two signed Library outros on the original signing host before the next carousel run.
+Changed: The private review compares edits, saved source passages, file hashes and recovery points. Older checked packs need rebuilding. See docs/CHECKED_PACKS.md for the drill and docs/CAROUSEL-STANDARD.md for the slide refusals.
 North Star check (2026-12-22): holds.

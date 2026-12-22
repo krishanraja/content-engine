@@ -467,6 +467,13 @@ The card contract, enforced. Final brief section 2 (27 Aug), superseding the
 - `interface ChainCapResult`
 - `async function enforceChainCap(now: Date, deps: ChainCapDeps = chainCapDeps, o: { scheduled: boolean; write?: boolean }…`
 
+### `apps/control-plane/api/_checkedTime.ts`
+
+The instants compared at a pack, QA and approval boundary use the same
+
+- `function validCheck(value: unknown): value is string`
+- `function atOrAfter(value: unknown, earlier: unknown): boolean`
+
 ### `apps/control-plane/api/_claimReader.ts`
 
 The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on the fleet route (Control Center's
@@ -741,8 +748,11 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function sweep(body: string, claims: Claim[], setAside: Array<{ sentence: string; reason: string }>): { claims: Claim[]…`
 - `function leftoversOf(swept: { claims: Claim[]; setAside: Array<{ sentence: string; reason: string }> }): Claim[]`
 - `function combine(onFile: OnFileVerdict, independent: IndependentVerdict, primary = false): ClaimVerdict`
+- `function citationUrl(value: unknown): value is string`
+- `function supportedClaim(c: CheckedClaim): boolean`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
 - `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
+- `function checkedArticle(meta: Record<string, unknown>, body: string)`
 - `function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null }`
 - `interface LedgerEntry`
 - `interface FactLedger`
@@ -1356,8 +1366,6 @@ The six lenses, and the two channels.
 - `const RETIRED_AREAS`
 
 ### `apps/control-plane/api/_making.ts`
-
-The making record: where one piece is on its way from the workroom to
 
 - `const MAKING_CHANNELS`
 - `type MakingChannel = (typeof MAKING_CHANNELS)[number]`
@@ -2705,6 +2713,8 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface Held`
 - `const HELD_TITLE`
 - `const HELD_CHANGED`
+- `function seriesChoices(ideas: Body | null, day: string): Body[] | null`
+- `function pickHold(a: Approval, options: Body[]): { reason: string; canReview: boolean } | null`
 - `function gatePieces(week: string, pieces: Body[], approvals: Approval[] | null, ideas: Body | null)`
 - `function cutSoWhat(v: unknown): string`
 
@@ -2842,10 +2852,11 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `const MANIFEST_SCHEMAS`
 - `function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null`
 - `function currentParent(piece: Body): boolean`
+- `function currentDraft(piece: Body, draft?: Draft): boolean`
 - `async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>>`
 - `function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?…`
 - `class ManifestBindError`
-- `async function checkPublishBind(db: SupabaseClient, body: Body): Promise<void>`
+- `async function checkPublishBind(db: SupabaseClient, body: Body, week?: string): Promise<void>`
 
 ### `apps/control-plane/api/board/_media.ts`
 
@@ -2998,6 +3009,7 @@ One post is one off-day item (docs/PUBLISH_BOARDS.md, "One post, one item"). Rul
 - `const POSTED_ACTOR`
 - `interface PostedInput`
 - `interface PostedResult`
+- `function latestReceipt(posts: unknown): Required<MakingChannelPost> | null`
 - `function postedInput(body: unknown): { input?: PostedInput; problem?: string }`
 - `function dayDate(week: string, day: PostedDay): string`
 - `async function recordPosted(db: SupabaseClient, week: string, raw: unknown, now: string): Promise<PostedResult>`

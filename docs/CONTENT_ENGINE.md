@@ -441,6 +441,23 @@ from the dashes `save-draft` swaps for commas. Anything else is a 409
 Krish asked for it on 2026-09-25, after the engine's first draft of a piece
 rescaled Cisco's $900 million a year to "close to a million dollars".
 
+**After a correction.** Check the source passage and the current text together. A replacement
+or removal of pinned evidence invalidates the earlier check. Adding evidence alone retains the
+existing sentence-ledger rule. An on-file claim needs a supporting primary quote to stand alone.
+A web pass needs cited evidence at a usable URL. A conflict stays visible. Only the current
+successful check exposes source receipts. Attribution uses the complete matching passage.
+
+A sign-off names an unverified sentence and keeps Krish's exact words, time and the original
+verdict. It cannot clear a contradiction. The separate evidence review retains the automated
+verdict. If a sentence has two disputed claims, identify the exact `claim` as well as the sentence.
+The verbatim quotation must support that claim's figures. Changed text, source or run invalidates
+the review. An interrupted check records no replacement verdict. If the row changes mid-check,
+read it again before deciding whether a retry is needed.
+
+Use [the correction guide](CHECKED_PACKS.md) to compare words, rebuild from the checked source
+and verify derivatives. The fact check, script decision, file approval and publication receipt
+answer different questions.
+
 One thing may change without a new check: the dashes. The confidence number
 that was also exempt (his ruling, 2026-09-26) went with every prediction on
 24 Nov 2026.

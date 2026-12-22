@@ -258,6 +258,12 @@ the YouTube title the captions step writes), written by `scripts/post-pack/piece
 it are the captions step's (`scripts/post-pack/channel_captions.py record`), and a carousel whose
 `carousel-receipt.json` did not pass is not approvable:
 
+The [checked pack](CHECKED_PACKS.md) also carries a private local manifest, `.pack.json`.
+Its parent and file hashes stay on the Content Engine side. The Growth schema stays unchanged.
+For a checked article, a stale parent, unchecked draft, failed QA or withdrawn decision holds
+the handoff. The day and channel boxes remain available to reconcile real posts. A historical
+day answer alone cannot release a version. Read the current board before preparing a dispatch.
+
 1. `draft SPEC --out "0 Publish/manifest.draft.json"`: assets in order with their
    Drive ids and sha256, the exact words and alt text per channel, and QA. The
    board's Approve for publish binds the draft's sha256. The live board
@@ -267,9 +273,10 @@ it are the captions step's (`scripts/post-pack/channel_captions.py record`), and
    after his press needs his press again (`docs/PUBLISH_BOARDS.md`, "Approve for
    publish, bound to the manifest").
 2. `seal --draft D --approval <his picks/<day>-publish document> --out manifest.json`:
-   only his own approval (updated_by Krish), approved, for this piece, bound to
-   this draft, with QA passed, seals it; `approval_sha256` is the sha256 of his
-   press's canonical JSON. Growth refuses an unsealed draft.
+   only Krish's positive publish press for this piece and day, bound to this
+   draft at or after a passing QA check, can seal it. `approval_sha256` hashes
+   the canonical approval JSON. Growth refuses an unsealed draft. The offline
+   seal verifies its inputs and cannot check for a subsequent Undo.
 3. `dispatch --manifest M --url <direct download> --run-id makeyourmindup:<run> --slots S`:
    the `growth-go-live-manifest` payload names the manifest as
    `piece_manifest {url, sha256}` and marks every slot `per_item_review: true`,

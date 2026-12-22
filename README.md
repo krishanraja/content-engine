@@ -1,12 +1,18 @@
 # Make Your Mind Up content engine
 
-**The outcome this repository exists for:** finished assets published through the engine every week (essays, Shorts,
-carousels), each passing the 10/10 judges, with Krish spending under an hour a week deciding. The deadline has passed
-and the target was missed. The target, the deadline and the source: `docs/NORTH_STAR.md`. Today's reading, the gap and
-the one next action: `NOW.md`. Work that puts no finished asset in front of a reader waits behind work that does.
+The [North Star](docs/NORTH_STAR.md) is **30 qualifying published assets a week by 1 March 2027**.
+The checkpoint is 15 by 1 February. Each essay, Short or carousel must pass the required 10/10 judges.
+Krish should spend under an hour a week deciding. Count actual delivery receipts. See [NOW.md](NOW.md)
+for the latest reading and [the dated evidence](docs/STATE.md) for its context.
 
-**Publish boards:** the one live board is Control Centre's Content tab (`python3 scripts/post-pack/live_board.py <Monday> [day]` prints its link); the old board pages at content.krishraja.com/board are retired for good and redirect to it (Ruling, Krish, 2026-11-13: the old publish boards are retired for good, and everything old in content-engine is retired). How every actor feeds it, reports to it and files on it: `docs/PUBLISH_BOARDS.md`. Older board instructions in this document are history.
+**The only live board is Control Center's Content tab.** Run
+`python3 scripts/post-pack/live_board.py <Monday> [day]` to find it.
+[The board contract](docs/PUBLISH_BOARDS.md) explains the records the board reads. The former
+content.krishraja.com/board pages redirect there. Earlier board instructions are historical.
 
+**Correcting an article or recovering files?** Start with [Review a correction and recover a pack](docs/CHECKED_PACKS.md).
+It includes a private rehearsal with no account, a comparison of the edited words and the commands
+to recover the previous verified version. Keep the current files until the replacement verifies.
 
 The engine behind Krish Raja's media business: makeyourmindup, his
 publication (hosted on Substack, with its cover page at makeyourmindup.ai), and
@@ -29,9 +35,9 @@ hosted at makeyourmindup repo"). Package, environment and credential names keep
 their `mindmake` spelling, because renaming them would break the machines that
 read them.
 
-It is building: the choosing half runs around the clock, each week's pieces
-are picked on the Sunday ideas board and made from there, and Krish publishes
-them by hand. Current state: `NOW.md` (short) and `docs/STATE.md` (full).
+The weekly ideas board records what Krish chooses. Content Engine makes the assets.
+[Growth](docs/GROWTH-HANDOFF.md) handles distribution and reports each delivery.
+A manual post can be recorded separately on the live board.
 
 ## Read this first
 
@@ -39,6 +45,7 @@ them by hand. Current state: `NOW.md` (short) and `docs/STATE.md` (full).
 |---|---|
 | do anything at all in this repository | `docs/NORTH_STAR.md`, then `AGENTS.md` |
 | pick up the work where the last session left it, in any tool (Claude Code, Codex) | `WORKBENCH.md` |
+| compare an edit, check the package or restore a previous version | [Checked packs](docs/CHECKED_PACKS.md), then [post-pack](scripts/post-pack/README.md) |
 | work on ideas, judging, drafting, rewriting, channel copy or the ledger | `docs/CONTENT_ENGINE.md` |
 | work on video | `docs/ve/ENGINE.md`, then `docs/ve/RUNBOOK.md` (quick-edit is the fallback until ve passes Phase 3) |
 | work on the Studio runner or renderer | `docs/STUDIO.md`, then `docs/ENGINE_SESSION.md` |
@@ -144,10 +151,10 @@ npm test                        # vitest across tests/, including tests/control-
 npm run check:control-plane     # 28 structural guards for the content engine (skipped on Windows)
 ```
 
-All 28 content-engine guards pass on `main`. One media test,
-`tests/quick-edit-mix.test.ts`, fails in the cloud container (FFmpeg 6.1.1)
-and passes in CI, which installs the pinned FFmpeg 8.1.2. What fails on `main`
-today is in `docs/STATE.md`, "Broken or risky". Anything else failing is yours.
+Run `python3 tests/post_pack_recovery_test.py` for the local correction path.
+Use [the archive checks](editions/README.md) for the reader. Browser tests run separately
+in the existing full verification workflow. The CI media jobs verify the pinned FFmpeg and
+FFprobe binaries. [Dated local limitations](docs/STATE.md) include the Library's signed frames.
 
 Studio setup on Windows starts in `docs/STUDIO.md`, "Quick start".
 

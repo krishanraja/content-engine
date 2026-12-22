@@ -20,6 +20,27 @@ The page it replaced (its 4 November list, the 19 October board cutover and a bo
 verified on 25 September) is kept whole in `docs/history/2026-11-12-STATE-before-recheck.md`; read it as history.
 When this page and the code disagree, the code wins: fix this page.
 
+## Checked packages and previews · 22 December 2026
+
+Local verification against the implementation based on `af7f6b4` used temporary stores,
+synthetic sources and simulated decisions. The [correction drill](CHECKED_PACKS.md)
+blocked an edited article, a source-only change and an obsolete press. A corrected
+pack survived replay and restore with one current manifest. No live decision, upload
+or publication is evidenced by the drill. A prior checked package without the new
+binding must be rebuilt before approval.
+
+The [September archive](../editions/README.md) retains the original checked body,
+historical figures and unpublished status. Local Chromium and Firefox tests cover
+small screens, keyboard use and blocked storage.
+
+**Production artwork is held on the tested Linux host.** Both approved Library outro
+hashes differed, including with the original signing revision. A separate five-slide
+explainer preview triggered 19 layout refusals. The fixed closing site line measured
+27 px of ink against a 35 px floor. Keep the signed frames and thresholds intact.
+Recheck `python3 docs/ve/cards/library/render.py --check-locks` on the signing host
+and [check the actual slides](CAROUSEL-STANDARD.md) before any promotion.
+The 36 known static shrink-limit findings did not increase.
+
 ## What runs
 
 - **The content engine** (`apps/control-plane`) runs on the Vercel project `content-engine` with 27 crons
@@ -144,6 +165,10 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
 The `taste_*` rows in the same run ledger are taste-engine's runs (`krishanraja/taste-engine`, formerly inspirationhouse;
 `src/runs.ts`), not this engine's.
 
+The 21 December [North Star update](NORTH_STAR.md) replaced the missed November deadline.
+The current target is 30 qualifying published assets a week by 1 March 2027, with 15 by
+1 February. The date decision is closed.
+
 ## Waiting on Krish
 
 Each is checked in the record that holds it; only his own words or presses close them.
@@ -152,8 +177,6 @@ Each is checked in the record that holds it; only his own words or presses close
 - **Golden frames.** All 10 slots in `config/ve/golden-frames.json` are empty; at least 5 are wanted, and only his
   words naming a moment fill one.
 - **Gate 2 on face-with-proof at 16:9** (`config/ve/design-lock.json`, `drafts`).
-- **The missed deadline.** The North Star deadline passed with the target unmet (reading: `NOW.md`). Krish rules a new date, a new target or a new plan
-  (`docs/NORTH_STAR.md` is his to change). This ask is not yet filed on his actions ledger.
 - **The blind proof:** his yes to the paid run (at most $10) once its frozen SHA is moved to the current engine files,
   then his answers on the sheet (`A++`, `A+`, `=`, `B+` or `B++` per pair) before the reveal.
 - **The buyer judge** (`config/beat.json` `reader.judges.buyer.flag`): keep its rewrite, or retire it.

@@ -94,36 +94,35 @@ and files leaves the current directory in place. An earlier version stays
 under `DIR/.previous-…/pack/` with its send marker renamed to `.previous.json`.
 Keep the output directory private. History takes disk space and is retained.
 
-### Check and restore a local pack
+### Check an edit before rebuilding
 
-The editor can run both commands offline. Neither reports a decision or sends files.
-Normal builds with a piece ID can contact the engine.
+Start with the [correction and recovery guide](../../docs/CHECKED_PACKS.md) for the offline drill,
+the decision rules and recovery from an interrupted transfer. The following commands run locally.
+Use an existing private directory for the new report. Replace the example paths with your own.
 
 ```sh
-python3 scripts/post-pack/build.py --inspect "DIR/<post folder>" --max-days 1
-python3 scripts/post-pack/build.py --out DIR --restore ".previous-<digest>-<suffix>"
+python3 scripts/post-pack/build.py --inspect "PACK" --compare "WORK/body.md" --report "WORK/edit.html"
+python3 scripts/post-pack/build.py --inspect "PACK" --max-days 1
+python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json" --report "WORK/sources.html"
+python3 scripts/post-pack/build.py --out "DIR" --restore CODE
 ```
 
-Inspection checks all files against the local manifest and lists verified
-restore candidates for this piece. Exit 1 means the current pack could not
-be verified. The optional age limit uses UTC dates. Exit 2 means older than
-your limit. One day is an example. A recent file can still be editorially stale.
+`PACK` is the dated folder inside `DIR`. Choose the 12-character code printed by inspection
+or the complete `.previous-…` name. An optional evidence file is a saved, private fact-check response
+for the same piece and source check. Restore checks every archived file again and keeps the
+displaced version separate. A restore leaves all decisions intact. It gives no release authority.
 
-Copy the whole candidate name into the second command. It rechecks the
-archived manifest and every file, then quarantines the displaced version.
-If a writer dies during the brief directory switch, confirm it has stopped
-before moving its empty `.packing-…` lock aside. If there is no current
-folder, use the previous version name under DIR directly. Keep any unfinished
-`.building-…` directory separate. Inspect again after recovery.
+An inspection returns 0 for matching local bytes, 1 for a failed check or unreadable input,
+and 2 for a changed edit, reused work across source checks, an unfinished build or a pack older than the specified UTC
+day limit. The default imposes no age limit. Keep the HTML private and outside all delivery folders.
+A report never overwrites an existing file.
 
-For a fact-checked article, include one `fact-checked-text` file containing the
-current stored article. Rebuild older packs lacking this digest. The making
-record binds the text to the checked evidence and run. After a correction,
-recheck the article, regenerate affected files, review captions and slides,
-and run QA again. Only the editor's exact publish press covers that draft.
-Restore never replays an approval. The local manifest proves file integrity,
-while the piece manifest binds the files and copy presented for approval.
-Only Growth reports delivery.
+Include one `fact-checked-text` entry with the exact checked article. For approval include
+`manifest.draft.json` in category `publish`. A bound build reads the current check and reports
+its package hash. Rebuild older checked packs missing that binding. If the report failed, verify
+the intended package and its piece first. During authorised production the reporting command is
+`python3 scripts/post-pack/making.py PIECE_ID pack "PACK"`. Only a completed transfer warrants
+a sent receipt.
 
 `example-who-gets-paid.json` is the first post's facts.
 
@@ -138,8 +137,8 @@ Only Growth reports delivery.
 | `subject` | The post's short title, as it should read in the folder name: `Who gets paid`. |
 | `headline` | Optional. The headline, shown in `READ ME.txt`. |
 | `links` | Where it is published: `{"Substack": "https://...", "YouTube": "https://..."}`. |
-| `piece_id` | The piece's `content_ideas` id. With it, `build.py` and `send.py` record the pack and the visual gate on the piece's board row (`making.py`), so Control Center shows them within a second. |
-| `files` | Every file, each with a `kind` (below), or a `category` (`article`, `covers`, `video` or `social`) and a `purpose`. Paths are relative to `post.json`. `name` renames a file; `purpose` replaces the usual words. |
+| `piece_id` | The `content_ideas` UUID. A checked pack needs it for filing. Builds with an ID can read and update the making record. Omit it for a local example. |
+| `files` | Every file, each with a `kind` (below), or a `category` (`publish`, `article`, `covers`, `video` or `social`) and a `purpose`. Paths are relative to `post.json`. `name` renames a file; `purpose` replaces the usual words. |
 
 | `kind` | Goes to | Named | What it is |
 |---|---|---|---|
@@ -360,8 +359,11 @@ files the library already has, and prints what it sent. It authenticates as
 `scripts/engine.py` does, with that file's own code, and records the sender
 as `codex` inside Codex and `claude_code` elsewhere (`--client` changes it).
 
-Sending a file again after a newer version makes it the newest again, and the
-sync writes it back. A file is at most 2 GiB (raised from 500 MiB on 2026-10-18).
+A checked transfer requires the same article, check, package and folder as the current
+making record. The sender verifies the full file list before the first request and each
+file again as it goes. A later interruption can leave some files in the library. Reconcile
+the recorded hashes before retrying. A local rollback alone cannot promote a past version.
+Keep private reports and archives outside the upload set. The per-file limit is 2 GiB.
 
 ## The rule that keeps it complete
 
