@@ -1,3 +1,0 @@
-Status: The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The Sunday ideas run now checks that the reader itself loads before it spends anything, not only that the package is there.
-Next: Krish or a session runs "Sunday ideas" in Actions with week 2026-12-28 (about 50 humour reads, about $0.25 and never more than $3, no Claude step). Proof: `gate.txt` passes and his board shows that week's options.
-North Star check (2026-12-22): holds.
