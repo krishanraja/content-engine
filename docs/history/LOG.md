@@ -5,6 +5,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-22
+
+- reconciled at `41d9db9`: NOW.md re-stamped from `9d0d69e` (25 non-steward commits: the fleet sweep's content-engine fixes, #1183; the weekly edition run's bot-fix guard, #1164; the rejection floor, #1179; the new North Star deadline of 1 March 2027, #1182; the outcome sweep's document fixes, #1180 and #1181; the failure loop's week to 2026-12-20, #1177). Every session's closeout note was already folded on main, none was left to fold, and the NOW.md audit passed. NOW.md contradicted itself on the reader: "Who it is for" still named the creative-industries reader of 26 Nov while a bullet said that reader is retired. `config/beat.json` and `docs/NORTH_STAR.md` hold business leaders broadly (Ruling, Krish, 2026-12-04), so "Who it is for" now says that and the bullet no longer points at a contradiction. No other document was rechecked against its code, so no stamp was bumped.
+- rolled from NOW.md, verbatim (removed once "Who it is for" was corrected):
+  The reader is business leaders broadly since 4 Dec (config/beat.json); the creative-industries reader named under "Who it is for" is retired.
+
 ## 2026-12-19
 
 - reconciled at `800ff1c`: NOW.md re-stamped from `4423f93` (7 non-steward commits: the signoff-apply test starting from empty configs and the weekly-edition run failing when the week holds with nothing filed, PR #1169, with its closeout note already folded at `800ff1c`; the REPO_MAP regeneration for the sprint_pattern intake source, #1167). No closeout note was left to fold. The NOW.md audit flagged `where_too_many` (10 bullets in "Where it is right now", limit 8). The Instagram inspo integration bullet still said the work was on its branch and the job off until INSPO_WEEKLY_ENABLED was 'true'; `.github/workflows/inspo-weekly.yml` is on main and `config/inspo-weekly.json` has "enabled": true, so it is folded into the switched-on bullet without those two stale claims. The audience-evidence and GA4 bullets joined the weekly planning bullet, all three from 17 Dec and about the same return evidence. No other document's subject changed, so no stamp was bumped.
