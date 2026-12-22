@@ -257,7 +257,7 @@ def doctor(poster=post, package=None):
     ok = ok and bool(token)
     if package is None:
         try:
-            import humour_engine  # noqa: F401
+            from humour_engine.models.providers import ControlCenterProvider  # noqa: F401
             package = True
         except ImportError:
             package = False
