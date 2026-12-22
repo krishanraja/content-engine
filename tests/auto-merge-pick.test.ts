@@ -54,7 +54,7 @@ const ON_PULL_REQUESTS = readdirSync(WORKFLOWS).map((f) => readFileSync(join(WOR
 const NAMES = ON_PULL_REQUESTS.map((text) => /^name: (.+)$/m.exec(text)![1]!.trim()).sort()
 const REQUIRED = /\n {10}REQUIRED: '(\[[^\n]*\])'\n/.exec(WORKFLOW)?.[1] ?? ''
 
-interface Run { name: string; event: string; status: string; conclusion: string | null }
+interface Run { name: string; event: string; status: string; conclusion: string | null; completed_at?: string | null }
 interface Look { runs?: Run[]; checks?: Run[]; statuses?: { context: string; state: string }[]; more?: number; unread?: string }
 const run = (name: string, conclusion: string | null = 'success', event = 'pull_request', status = 'completed'): Run => ({ name, event, status, conclusion })
 const green = () => NAMES.map((name) => run(name))
@@ -133,6 +133,28 @@ describe.skipIf(!hasJq || process.platform === 'win32')('auto-merge waits for ev
     expect(never.merge).toBeNull()
     expect(never.slept).toBe(30)
     expect(never.status).toBe(0)
+  }, 60_000)
+  it('judges a check run left in_progress by its conclusion once it has finished', () => {
+    // #1065: now-md-untouched ended in success and still said in_progress three weeks later.
+    const left = (conclusion: string | null, completed_at: string | null = '2026-12-01T21:57:48Z'): Run =>
+      ({ ...run('Left running', conclusion, 'x', 'in_progress'), completed_at })
+    for (const conclusion of ['success', 'skipped', 'neutral']) {
+      const r = mergeStep({ checks: [left(conclusion)] })
+      expect(r.merge, conclusion).not.toBeNull()
+      expect(r.slept, conclusion).toBe(0)
+    }
+    for (const conclusion of ['failure', 'cancelled', 'timed_out', 'action_required', 'startup_failure', 'stale']) {
+      const r = mergeStep({ checks: [left(conclusion)] })
+      expect(r.merge, conclusion).toBeNull()
+      expect(r.said, conclusion).toContain(`\nLeft running: ${conclusion}`)
+    }
+    // With no conclusion, or no time it ended, it is still running; so is a workflow run, which GitHub gives no such time.
+    for (const running of [left(null), left(''), left(null, null), left('success', null)]) {
+      const r = mergeStep({ checks: [running] })
+      expect(r.merge, JSON.stringify(running)).toBeNull()
+      expect(r.said).toContain('waiting: Left running: in_progress')
+    }
+    expect(mergeStep({ runs: [...green(), left('success')] }).merge).toBeNull()
   }, 60_000)
   it('needs every workflow that always checks a pull request to have run on it and succeeded', () => {
     expect(mergeStep({ runs: [] }).merge).toBeNull()
