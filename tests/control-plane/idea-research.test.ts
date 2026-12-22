@@ -64,6 +64,9 @@ describe('the line that ties a document to its idea', () => {
     expect(noteWords('idea: mon-1')).toBeNull()
     expect(noteWords(null)).toBeNull()
     expect(noteWords('idea: a story about chips')).toBe('idea: a story about chips')
+    // A long one comes whole, to its last word: a document's weakest point stands at the end.
+    const long = `40 sources. ${'It was read by a second reader and corrected. '.repeat(20)}Weakest point: one tester, one day.`
+    expect(noteWords(`idea: off-tue-x\n${long}`)).toBe(long)
   })
   it('matches the exact id first, then the same idea on another day, then its short name, never another idea', () => {
     const ids = new Set(['off-tue-macdesk', 'off-thu-macdesk2'])

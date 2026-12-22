@@ -71,11 +71,12 @@ export function ideasNamed(note: unknown): string[] {
 /** The first line of a note that ties a document to its idea, for the scripts and prompts that write one. */
 export const ideaLine = (ids: string | string[]): string => `idea: ${(Array.isArray(ids) ? ids : [ids]).map(x => x.trim().toLowerCase()).join(', ')}`
 
-/** What the note says besides its idea line, on one line. */
+/** What the note says besides its idea line, on one line and whole (the store keeps 2,000 characters of a note): a
+ *  document's weakest point stands at the end of its note, and half of it would mislead. */
 export function noteWords(note: unknown): string | null {
   if (typeof note !== 'string') return null
   const t = linesOf(note).filter(l => !(IDEA_LINE.test(l) && ideasNamed(l).length)).join(' ').replace(/\s+/g, ' ').trim()
-  return t ? (t.length > 300 ? `${t.slice(0, 297).replace(/\s+\S*$/, '')} ...` : t) : null
+  return t || null
 }
 
 /** An off-day id without its day: the idea is the same one on any day. */
