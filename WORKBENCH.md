@@ -4,8 +4,11 @@
 
 Nothing has been published since 13 Nov 2026, and an ideas board Krish cannot see is where the number stops. The gate for
 the week of 28 Dec refuses on one cause: eight off-day memes and shorts never had their humour read, because Control
-Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it). After
-the cap resets (midnight UTC), in a session that holds the engine key:
+Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it).
+
+One press does it: Actions, "Sunday ideas", Run workflow, week `2026-12-28`, the other boxes empty. The run sees the week
+is held only for those lines, runs no Claude step, reads them (at most $3), asks the gate again and puts the week on the
+live board. Or, in a session that holds the engine key, after the cap resets (midnight UTC):
 
 ```
 python3 scripts/post-pack/lookalike.py prepare 2026-12-28
@@ -19,8 +22,10 @@ its reads cost at most $3. Then commit `docs/plans/2026-12-28-week/` through a p
 passes and the live board shows that week's options for his Approve. If a read comes back unsupported, replace that
 option; a meme is never waved through. The cap is Control Center's to change, never one to work around.
 
-From 22 Dec the Sunday ideas run does this for itself in the same job (`sunday-ideas.yml`, "The humour reads the daily
-cap refused"), so a later week waits for a person only when its gate refuses something else.
+From 22 Dec a run whose reads the cap refused waits for midnight UTC when that is at most 150 minutes away, which most
+runs are not near. Otherwise the next firing for that week (Saturday's second, or Control Center's on Sunday at 11:00
+UTC) finishes the held week instead of building another. A person is still needed when the gate refuses something else, or
+when every firing of a weekend falls on the UTC day whose cap is already spent. Neither route has run live yet.
 
 ## Story engine v5: on main, two decisions still open (26 Nov 2026)
 

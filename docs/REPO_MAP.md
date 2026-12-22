@@ -3916,7 +3916,8 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `interface Candidate`
 - `function toCandidates(files: DriveFile[]): { candidates: Candidate[]; listed: number; unreadable: number }`
 - `const UNHANDLED_SAID_HOURS`
-- `function sortUnreadable(files: DriveFile[], now: Date): { files: DriveFile[]; watcher: number; unhandled: number; fresh…`
+- `const WATCHER_EXT`
+- `function sortUnreadable(files: DriveFile[], now: Date, feeds: ReadonlySet<string> = new Set()): { files: DriveFile[]; w…`
 - `interface SelectionInput`
 - `interface Selection`
 - `function selectWithinBudget(input: SelectionInput): Selection`

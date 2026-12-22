@@ -29,15 +29,33 @@ describe('what the scan will read', () => {
 
   it('tells content-watcher\'s files, sub-folders and files nothing reads apart, by type and never by name', () => {
     const now = new Date('2026-12-21T12:00:00Z')
-    const file = (mimeType: string, modifiedTime = '2026-12-21T10:00:00Z') => ({ id: mimeType, name: 'a private name', mimeType, modifiedTime })
+    const file = (mimeType: string, modifiedTime = '2026-12-21T10:00:00Z', name = 'a private name') => ({ id: mimeType, name, mimeType, modifiedTime })
     const out = sortUnreadable([
-      png('a', 10), file('video/quicktime'), file('image/heif'), file('application/vnd.google-apps.folder'),
+      png('a', 10), file('video/quicktime', undefined, 'a.MOV'), file('image/heif', undefined, 'a.heic'), file('application/vnd.google-apps.folder'),
       file('application/zip'), file('application/msword', '2026-12-17T10:00:00Z'),
     ], now)
     expect(out.files).toHaveLength(5)
     expect(out).toMatchObject({ watcher: 2, unhandled: 2, fresh: 1 })
     expect(out.types).toBe('1 video/quicktime, 1 image/heif, 1 application/zip, 1 application/msword')
     expect(sortUnreadable([file('application/vnd.google-apps.folder')], now)).toMatchObject({ files: [], unhandled: 0, fresh: 0 })
+  })
+
+  it('counts as content-watcher\'s only what content-watcher reads, sounds included', () => {
+    const now = new Date('2026-12-21T12:00:00Z')
+    const drop = (name: string, mimeType: string) => ({ id: name, name, mimeType, modifiedTime: '2026-12-21T10:00:00Z' })
+    expect(sortUnreadable([drop('note.m4a', 'audio/mp4'), drop('talk.mp3', 'audio/mpeg'), drop('clip.mp4', 'video/mp4')], now))
+      .toMatchObject({ watcher: 3, unhandled: 0, fresh: 0 })
+    // Types it has no reader for, though Drive calls them a sound, a picture and a video.
+    expect(sortUnreadable([drop('a.flac', 'audio/flac'), drop('b.tiff', 'image/tiff'), drop('c.wmv', 'video/x-ms-wmv')], now))
+      .toMatchObject({ watcher: 0, unhandled: 3, fresh: 3 })
+  })
+
+  it('leaves out a standing feed sheet by its id, and still counts any other workbook', () => {
+    const now = new Date('2026-12-21T12:00:00Z')
+    const xlsx = (id: string) => ({ id, name: 'book.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', modifiedTime: '2026-12-21T10:00:00Z' })
+    const out = sortUnreadable([xlsx('feed'), xlsx('dropped')], now, new Set(['feed']))
+    expect(out.files.map(f => f.id)).toEqual(['dropped'])
+    expect(out).toMatchObject({ unhandled: 1, fresh: 1 })
   })
 
   it('keys the ledger by file and modification, so an edited file returns and an untouched one does not', () => {

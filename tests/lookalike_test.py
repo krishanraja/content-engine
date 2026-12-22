@@ -123,6 +123,23 @@ class PrepareTest(unittest.TestCase):
         self.assertEqual({p['post_id'][:2] for p in posts[lookalike.NEWEST:]}, {'p2'})
         self.assertEqual(len({p['url'] for p in posts}), len(posts), 'no post twice')
 
+    def test_a_sheet_read_again_keeps_the_posts_the_week_already_names(self):
+        # 22 Dec: the week of 28 Dec, read again four days on, had lost seven of the posts its options name to newer rows.
+        rows = [row(n, published=datetime(2026, 11, 15), kind='Post', pages=None) for n in range(1, 106)]
+        rows.append(row(500, published=datetime(2026, 11, 1), kind='Post', pages=None))
+        named = next(p['url'] for p in lookalike.parse_sheet(workbook(rows))[0] if p['post_id'] == 'p500')
+        with tempfile.TemporaryDirectory() as tmp:
+            def read():
+                path, _ = lookalike.prepare('2026-12-07', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
+                return path, [p['url'] for p in json.loads(path.read_text())['posts']]
+            path, before = read()
+            self.assertNotIn(named, before)
+            made_up = 'https://www.instagram.com/p/NOTINTHESHEET/'
+            (path.parent / 'ideas.json').write_text(json.dumps({'days': {'mon': [{'lookalike': {'beats': named}}]},
+                                                                'offdays': {'tue': [{'lookalike': {'beats': made_up}}]}}))
+            _, after = read()
+        self.assertEqual(after, before + [named], 'the named post comes back; one the sheet does not hold never does')
+
     def test_a_stale_sheet_is_a_warning_never_a_quiet_skip(self):
         old = [row(1, published=datetime(2026, 11, 1), retrieved=datetime(2026, 11, 2))]
         with tempfile.TemporaryDirectory() as tmp:

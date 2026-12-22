@@ -12,15 +12,23 @@ and midnight UTC is near enough, it waits for it and reads once more. The gate t
 whether what was read is enough. It changes no floor, no cap and no budget: the
 reads go on the week's own ledger (story_score.py, --budget-usd 3, the workflow's figure for the week).
 
+Most runs end hours before midnight, past what one job can wait (one of the nine full runs from 5 to 20 Dec 2026 ended
+near enough). So every later firing for that week (Saturday's second, Control Center's on Sunday, or one by hand) asks
+--find first: when the last run's week is held for unread lines alone, that week is brought into the checkout and
+finished, and no week is built again from nothing.
+
     python3 scripts/post-pack/humour_resume.py <Monday> [--days tue,thu] [--status FILE ...] [--before FILE] [--max-wait-min 150]
+    python3 scripts/post-pack/humour_resume.py <Monday> --find     # held=true once the held week is in the checkout
 
 Exit 0: the board was scored and ordered again; run the gate. Exit 3: nothing here for it to do, and why is printed
-(counts only, the log is public).
+(counts only, the log is public). --find always exits 0 and prints held=true or held=false.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
+import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -47,10 +55,52 @@ def held_for_reads(gate_text: str) -> int | None:
     return len(rows)
 
 
+def find_held(week, root=ROOT, remote='origin') -> bool:
+    """Whether the week's last run is held only for unread lines; when it is, its folder is put in the checkout.
+
+    A refused run is kept on sunday-ideas/<Monday>-<run> and a session may merge it, so the newest of those branches and
+    of HEAD answers. A week already on offday-revise/<Monday>, the branch the live board reads, is never taken: what is
+    there is newer than any refused run, and he may have answered it."""
+    def git(*args):
+        return subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, encoding='utf-8')
+    folder = f'docs/plans/{week}-week'
+    if git('rev-parse', '-q', '--verify', f'refs/remotes/{remote}/offday-revise/{week}').returncode == 0:
+        return False
+    runs = git('for-each-ref', '--format=%(refname)', f'refs/remotes/{remote}/sunday-ideas/{week}-*').stdout.split()
+    dated = []
+    for ref in ['HEAD', *runs]:
+        at = git('log', '-1', '--format=%ct', ref, '--', folder).stdout.strip()
+        if at and git('cat-file', '-e', f'{ref}:{folder}/ideas.json').returncode == 0:
+            dated.append((int(at), ref))
+    if not dated:
+        return False
+    ref = max(dated, key=lambda x: x[0])[1]
+    gate = git('show', f'{ref}:{folder}/gate.txt')
+    if gate.returncode != 0 or not held_for_reads(gate.stdout):
+        return False
+    return ref == 'HEAD' or git('checkout', ref, '--', folder).returncode == 0
+
+
 def minutes_to_reset(now: datetime) -> float:
     """Minutes until two minutes past the next midnight UTC, when Control Center counts a new day."""
     day = (now + timedelta(days=1)).replace(hour=0, minute=2, second=0, microsecond=0)
     return (day - now).total_seconds() / 60
+
+
+def carry_warnings(folder) -> None:
+    """Say in ideas.json _about, word for word, any warning lookalike-input.json carries that it does not say yet: the gate
+    asks for that, and a sheet read again a day later can have gone stale since the week was written."""
+    path = folder / 'ideas.json'
+    try:
+        given = json.loads((folder / 'lookalike-input.json').read_text(encoding='utf-8'))
+        ideas = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return
+    about = str(ideas.get('_about') or '')
+    new = [w for w in map(str, given.get('warnings') or []) if w and w not in about]
+    if new:
+        ideas['_about'] = ' '.join([about, *new]).strip()
+        path.write_text(json.dumps(ideas, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
 def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=None, run=None, now=None, sleep=time.sleep) -> int:
@@ -78,6 +128,7 @@ def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=N
             sleep(wait * 60)
             if run(reads) != 0:
                 print('Humour reads: still short after the cap reset.')
+    carry_warnings(folder)
     # Whatever was read counts, and the gate alone says whether it is enough: a line still unread still fails its floor.
     if run(['score', week, *at]) != 0:
         print('Humour reads: the board did not score.')
@@ -98,7 +149,11 @@ def main(argv=None) -> int:
     ap.add_argument('--status', nargs='+', help='board_feed status JSON read(s) of the week')
     ap.add_argument('--before', help='the ideas.json copied before a days re-run')
     ap.add_argument('--max-wait-min', type=float, default=150)
+    ap.add_argument('--find', action='store_true', help="bring in the week's last run when it is held for unread lines alone")
     a = ap.parse_args(argv)
+    if a.find:
+        print(f'held={"true" if find_held(a.week) else "false"}')
+        return 0
     if a.days and not a.status:
         ap.error('--days needs --status: nothing he may have answered is ordered blind')
     return resume(a.week, days=a.days, status=a.status, before=a.before, max_wait_min=a.max_wait_min)

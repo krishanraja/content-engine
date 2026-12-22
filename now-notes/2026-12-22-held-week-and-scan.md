@@ -1,0 +1,4 @@
+Status: A week held only for humour reads the daily cap refused is now finished by that week's next firing, with no Claude step, because one run can wait for midnight UTC only when it ends after about 21:30 UTC and most do not. The inspiration scan no longer fails for the Instagram inspo sheet the engine reads by id, and it counts as content-watcher's only the file types content-watcher reads. A week read again also keeps the sheet posts its options name, without which the gate would have refused it. Growth's subscribe route is copied again, and the cycle's first stage now says when it or the channel plan moves on. The week of 28 Dec is still held; the resumed route has not run live.
+Next: Krish or a session runs "Sunday ideas" in Actions with week 2026-12-28 (up to $3 of humour reads, no Claude step). Proof: `gate.txt` passes and his board shows that week's options.
+
+North Star check (2026-12-22): holds.

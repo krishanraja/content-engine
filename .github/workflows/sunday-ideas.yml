@@ -18,8 +18,11 @@ name: Sunday ideas
 # When: GitHub's cron fires hours late (3 to 5 hours measured on produce-day, October 2026), so it fires twice on
 # Saturday, early in UTC: 12:17 and 20:47 UTC. Even five hours late plus a four-hour run, the Ideas tab is live long
 # before 06:00 Sunday New York (10:00 or 11:00 UTC). The guard (scripts/sunday_ideas.py built) makes every firing after
-# the one that put the Ideas tab live do nothing, so the second firing is only a retry. Run workflow by hand any time;
-# "force" builds again even when the tab is live.
+# the one that put the Ideas tab live do nothing, so the second firing is only a retry. When the last run's week is held
+# only because Control Center's daily cap refused its last humour reads, a later firing (Saturday's second, Control
+# Center's own on Sunday at 11:00 UTC when the board is not ready, or one by hand) finishes that week instead of building
+# another: no Claude step, only the unread lines, then the gate (humour_resume.py --find). Run workflow by hand any time;
+# "force" builds again even when the tab is live or the week is held.
 #
 # This repository is public: Claude's full output stays out of the log (claude-code-action's default), and nothing
 # here prints a link, an idea or a source.
@@ -85,7 +88,8 @@ jobs:
   ideas:
     runs-on: ubuntu-latest
     # GitHub's own ceiling: the run (up to about three hours) and, when the humour reads meet the daily cap late in the
-    # day, the wait for it to reset (scripts/post-pack/humour_resume.py, at most 150 minutes).
+    # day, the wait for it to reset (scripts/post-pack/humour_resume.py, at most 150 minutes after a full run and 300 in
+    # a run that only finishes a held week).
     timeout-minutes: 360
     steps:
       - name: Claude Code runs on Krish's subscription, never an API key
@@ -139,17 +143,26 @@ jobs:
             echo "::notice::The Ideas tab for the week of $monday is already live. Nothing to do."
             echo "go=false" >> "$GITHUB_OUTPUT"
           else
-            echo "go=true" >> "$GITHUB_OUTPUT"
+            # A week held only for unread humour lines is finished, never built again from nothing.
+            held=held=false
+            if [ "$FORCE" != "true" ]; then held=$(python3 scripts/post-pack/humour_resume.py "$monday" --find); fi
+            if [ "$held" = "held=true" ]; then
+              echo "::notice::The last run for the week of $monday is held only for unread humour lines. Finishing those; no Claude step runs."
+              echo "held=true" >> "$GITHUB_OUTPUT"
+              echo "go=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "go=true" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - uses: actions/setup-node@v4
-        if: steps.guard.outputs.go == 'true'
+        if: steps.guard.outputs.go == 'true' || steps.guard.outputs.held == 'true'
         with:
           node-version: '24'
           cache: npm
 
       - name: Install the tools the skill runs
-        if: steps.guard.outputs.go == 'true'
+        if: steps.guard.outputs.go == 'true' || steps.guard.outputs.held == 'true'
         run: |
           # requirements-ci.txt carries openpyxl, which reads his Instagram inspo sheet for the lookalike step.
           python -m pip install --require-hashes --no-deps -r requirements-ci.txt
@@ -550,17 +563,24 @@ jobs:
 
       - name: The humour reads the daily cap refused, finished in this run
         id: reads
-        if: always() && steps.guard.outputs.go == 'true' && (steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'false'
+        if: always() && (steps.guard.outputs.held == 'true' || (steps.guard.outputs.go == 'true' && (steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'false'))
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
+          HELD: ${{ steps.guard.outputs.held }}
         run: |
           # The weeks of 14, 21 and 28 Dec 2026 were each held for one thing: Control Center's daily cap refused the last
           # humour reads, and nothing read them once it reset. Only a week held for unread lines alone is taken here; the
           # cap and the floor stay as they are, and nothing below runs a model of its own.
           args=("$MONDAY")
           if [ -n "$DAYS" ]; then args+=(--days "$DAYS" --status "$RUNNER_TEMP/status.json" "$RUNNER_TEMP/status-after.json" --before "$RUNNER_TEMP/ideas-before.json"); fi
+          if [ "$HELD" = "true" ]; then
+            # Nothing else runs in this job, so it can wait longer for midnight UTC. The gate needs his inspo sheet's
+            # rows, which are never committed, so they are read again first (free, through the engine).
+            args+=(--max-wait-min 300)
+            python3 scripts/post-pack/lookalike.py prepare "$MONDAY" > "$RUNNER_TEMP/lookalike.txt" 2>&1 || echo "::warning::His inspo sheet could not be read again, so the gate may refuse the week for it."
+          fi
           # The reads' own output names options, so it goes to a file; only this script's counts reach the public log.
           if python3 scripts/post-pack/humour_resume.py "${args[@]}" > "$RUNNER_TEMP/reads.txt" 2>&1; then
             echo "ran=true" >> "$GITHUB_OUTPUT"
@@ -571,20 +591,21 @@ jobs:
 
       - name: The gate again, after the humour reads
         id: gate3
-        if: always() && steps.guard.outputs.go == 'true' && steps.reads.outputs.ran == 'true'
+        if: always() && steps.reads.outputs.ran == 'true'
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
         run: bash scripts/post-pack/ideas_gate.sh
 
       - name: Keep the week's ideas for the Sunday room
-        if: always() && steps.guard.outputs.go == 'true'
+        if: always() && (steps.guard.outputs.go == 'true' || steps.guard.outputs.held == 'true')
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           RUN_ID: ${{ github.run_id }}
           # The last gate that ran: the one after the humour reads, else the one after the re-gather (Ruling, Krish,
           # 2026-12-02), else the first.
           GATE: ${{ steps.gate3.outputs.passed || steps.gate2.outputs.passed || steps.gate.outputs.passed }}
+          HELD: ${{ steps.guard.outputs.held }}
           GH_TOKEN: ${{ github.token }}
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: |
@@ -594,7 +615,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git switch -c "sunday-ideas/$MONDAY-$RUN_ID"
           git add -- "$folder"
-          git diff --cached --quiet && { echo "Nothing new in $folder."; exit 0; }
+          if git diff --cached --quiet; then
+            echo "Nothing new in $folder."
+            # A held week that gained nothing is still held, and a green run would hide it.
+            if [ "$HELD" = "true" ] && [ "$GATE" != "true" ]; then echo "::error::The week of $MONDAY is still held for its humour reads."; exit 1; fi
+            exit 0
+          fi
           git commit -q -m "Sunday ideas for the week of $MONDAY (run $RUN_ID)" \
             -m "Written by the Sunday ideas run in GitHub Actions on Krish's subscription; the Sunday room merges it." \
             -m 'Ruling (Krish, 2026-10-29): "FYI, I want zero Claude routines. No Claude schedules of any kind in this architecture"'
@@ -619,7 +645,7 @@ jobs:
           fi
 
       - name: The options are on the live board
-        if: steps.guard.outputs.go == 'true' && (steps.gate3.outputs.passed || steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'true'
+        if: (steps.guard.outputs.go == 'true' || steps.guard.outputs.held == 'true') && (steps.gate3.outputs.passed || steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'true'
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           MONDAY: ${{ steps.guard.outputs.monday }}

@@ -717,6 +717,32 @@ def with_carousels(posts):
     return newest + extra
 
 
+def already_named(posts, chosen, ideas_path):
+    """The relied-on sheet posts the week's options already name (lookalike.beats) that `chosen` no longer holds. The
+    sheet moves on within days, so a week read again to be finished (humour_resume.py) or made again in part would
+    otherwise be refused for posts that were in front of the run when it named them. A post that is not in the sheet,
+    or is a partial capture, is never added."""
+    from idea_checks import canon_url
+    try:
+        ideas = json.loads(Path(ideas_path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return []
+    named = set()
+
+    def walk(node):
+        if isinstance(node, dict):
+            look = node.get('lookalike')
+            if isinstance(look, dict) and canon_url(look.get('beats')):
+                named.add(canon_url(look['beats']))
+            node = list(node.values())
+        if isinstance(node, list):
+            for item in node:
+                walk(item)
+    walk(ideas)
+    named -= {canon_url(p.get('url')) for p in chosen}
+    return [p for p in newest_first(relied(posts)) if canon_url(p.get('url')) in named]
+
+
 def read_sheet(week, call_bytes=None, plans=None, today=None, sheet_file=None):
     data = Path(sheet_file).read_bytes() if sheet_file else download(call_bytes)
     book = parse_book(data, today)
@@ -760,6 +786,8 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
     if stale:
         warnings.append(stale)
     chosen = with_carousels(posts)
+    if source == 'sheet':
+        chosen += already_named(posts, chosen, folder / 'ideas.json')
     out = {'_about': ('The newest posts of his Instagram inspo sheet (Drive "Instagram inspo.xlsx"), read for the lookalike step '
                       '(scripts/post-pack/lookalike.py prepare). Newest first, by Published only; partial captures are held apart. '
                       'caption and slides are their words, verbatim; analysis is the workbook\'s reading of them. Posts with one '

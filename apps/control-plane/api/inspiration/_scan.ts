@@ -98,13 +98,23 @@ const FOLDER_MIME = 'application/vnd.google-apps.folder'
 /** How long a new file of a type nothing reads fails the scan: long enough to be seen, not the whole look-back. */
 export const UNHANDLED_SAID_HOURS = 48
 
+/** What content-watcher reads from this folder, by file extension, as it decides itself: content_watcher/watch.py
+ *  DROP_KINDS over content_watcher/post.py's lists (video, audio, image). A file it cannot take is not its work, so a
+ *  change there changes this list too. */
+export const WATCHER_EXT = new Set([
+  '.mp4', '.mov', '.m4v', '.webm', '.mkv', '.avi',
+  '.mp3', '.m4a', '.aac', '.wav', '.ogg', '.opus',
+  '.jpg', '.jpeg', '.png', '.webp', '.heic', '.gif',
+])
+
 /** The files the vision call cannot take, told apart. This folder is also one of content-watcher's drop folders
- *  (api/watch/_upload.ts, cold_ideas), and it reads every video, sound and picture dropped there into text, so those
- *  are its work and not a gap. A sub-folder is not a file. What is left is read by nothing: it is named by type, never by
+ *  (api/watch/_upload.ts, cold_ideas), and it reads the videos, sounds and pictures of WATCHER_EXT dropped there into
+ *  text, so those are its work and not a gap. `feeds` are the ids of standing sheets another route reads by id (his
+ *  Instagram inspo workbook, refreshed every few days); they are not drops. A sub-folder is not a file. What is left is read by nothing: it is named by type, never by
  *  name, and `fresh` counts the ones new enough to be said as a problem. From 17 to 21 December 2026 every run said "1
  *  file(s) were modified ... none of them is a type this can read" and never which type. */
-export function sortUnreadable(files: DriveFile[], now: Date): { files: DriveFile[]; watcher: number; unhandled: number; fresh: number; types: string } {
-  const real = files.filter(f => f.mimeType !== FOLDER_MIME)
+export function sortUnreadable(files: DriveFile[], now: Date, feeds: ReadonlySet<string> = new Set()): { files: DriveFile[]; watcher: number; unhandled: number; fresh: number; types: string } {
+  const real = files.filter(f => f.mimeType !== FOLDER_MIME && !feeds.has(f.id))
   const types = new Map<string, number>()
   let watcher = 0
   let unhandled = 0
@@ -113,7 +123,7 @@ export function sortUnreadable(files: DriveFile[], now: Date): { files: DriveFil
     const mime = f.mimeType || 'no type'
     if (READABLE_MIMES.has(mime)) continue
     types.set(mime, (types.get(mime) || 0) + 1)
-    if (/^(video|audio|image)\//.test(mime)) { watcher++; continue }
+    if (WATCHER_EXT.has(/\.[a-z0-9]+$/i.exec((f.name || '').trim())?.[0].toLowerCase() || '')) { watcher++; continue }
     unhandled++
     if (now.getTime() - Date.parse(f.modifiedTime || '') <= UNHANDLED_SAID_HOURS * 3_600_000) fresh++
   }

@@ -1,7 +1,10 @@
 """scripts/post-pack/humour_resume.py: a week held only by unread humour lines is finished in the same run, once the daily
 cap has reset, and a week held for anything else is left alone. Nothing here calls a model."""
 import json
+import os
+import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -67,6 +70,13 @@ class Resume(unittest.TestCase):
         doc = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
         return [f for opts in doc['offdays'].values() for o in opts for f in (o.get('story_score') or {}).get('floors_failed') or []]
 
+    def test_a_warning_from_the_sheet_read_again_is_said_in_the_week(self):
+        stale = 'Stale sheet: the newest Published row is 2026-12-17.'
+        (self.folder / 'lookalike-input.json').write_text(json.dumps({'warnings': [stale]}), encoding='utf-8')
+        self.assertEqual(self.go(19), 0)
+        hr.carry_warnings(self.folder)
+        self.assertEqual(json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))['_about'].count(stale), 1)
+
     def test_an_unspent_cap_is_read_at_once_and_the_floors_hold(self):
         self.assertEqual(self.go(19), 0)
         self.assertEqual((self.calls, self.slept), (['humour', 'score', 'order'], []))
@@ -94,8 +104,92 @@ class Resume(unittest.TestCase):
             hr.main([WEEK, '--days', 'tue'])
 
 
+class FindHeld(unittest.TestCase):
+    """A later firing finishes the week the last run left held for unread lines, from wherever that run was kept."""
+
+    def setUp(self):
+        self.root = Path(tempfile.mkdtemp())
+        self.folder = self.root / 'docs' / 'plans' / f'{WEEK}-week'
+        self.clock = 1_766_000_000
+        self.git('init', '-q', '-b', 'main')
+        (self.root / 'a').write_text('a', encoding='utf-8')
+        self.commit('first')
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def git(self, *args):
+        when = f'{self.clock} +0000'
+        env = {**os.environ, 'GIT_COMMITTER_DATE': when, 'GIT_AUTHOR_DATE': when}
+        return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', *args],
+                              cwd=self.root, check=True, capture_output=True, text=True, env=env).stdout
+
+    def commit(self, words):
+        self.clock += 60
+        self.git('add', '-A')
+        self.git('commit', '-q', '--allow-empty', '-m', words)
+
+    def keep(self, gate, ideas='{}', branch=None):
+        """A run's folder on a run branch, as the keep step leaves it (or on main, as a session merges it)."""
+        if branch:
+            self.git('switch', '-q', '-c', 'run')
+        self.folder.mkdir(parents=True, exist_ok=True)
+        (self.folder / 'gate.txt').write_text(gate, encoding='utf-8')
+        (self.folder / 'ideas.json').write_text(ideas, encoding='utf-8')
+        self.commit('a run')
+        if branch:
+            self.git('update-ref', f'refs/remotes/origin/{branch}', 'HEAD')
+            self.git('switch', '-q', 'main')
+            self.git('branch', '-q', '-D', 'run')
+
+    def find(self):
+        return hr.find_held(WEEK, root=self.root)
+
+    def test_no_run_yet_is_nothing_to_finish(self):
+        self.assertFalse(self.find())
+
+    def test_a_held_week_on_its_run_branch_is_brought_into_the_checkout(self):
+        self.keep(UNREAD, '{"n": 1}', branch=f'sunday-ideas/{WEEK}-1')
+        self.assertFalse(self.folder.exists())
+        self.assertTrue(self.find())
+        self.assertEqual((self.folder / 'ideas.json').read_text(encoding='utf-8'), '{"n": 1}')
+
+    def test_a_held_week_a_session_merged_is_finished_from_main(self):
+        self.keep(UNREAD)
+        self.assertTrue(self.find())
+
+    def test_the_newest_run_answers_not_an_older_held_one(self):
+        self.keep(UNREAD, '{"n": 1}', branch=f'sunday-ideas/{WEEK}-1')
+        self.keep('gate: REFUSED:\n  mix: money is one short\n', '{"n": 2}', branch=f'sunday-ideas/{WEEK}-2')
+        self.assertFalse(self.find())
+        self.assertFalse(self.folder.exists(), 'nothing is brought in for a week that must be built again')
+
+    def test_another_week_is_never_taken(self):
+        self.keep(UNREAD, branch='sunday-ideas/2026-12-21-1')
+        self.assertFalse(self.find())
+
+    def test_a_week_already_on_the_live_branch_is_left_alone(self):
+        self.keep(UNREAD, branch=f'sunday-ideas/{WEEK}-1')
+        self.git('update-ref', f'refs/remotes/origin/offday-revise/{WEEK}', 'HEAD')
+        self.assertFalse(self.find())
+
+
 class Workflow(unittest.TestCase):
     """The Sunday run asks for it after its last gate, gates again only when it ran, and keeps the last answer."""
+
+    def test_a_held_week_is_finished_without_building_another(self):
+        self.assertIn('if [ "$FORCE" != "true" ]; then held=$(python3 scripts/post-pack/humour_resume.py "$monday" --find); fi', WORKFLOW)
+        steps = {b.split('\n', 1)[0].removeprefix('name: '): b for b in re.split(r'\n      - ', WORKFLOW)}
+        uses_held = [n for n, b in steps.items() if re.search(r"^        if: .*held == 'true'", b, re.M)]
+        self.assertEqual(uses_held, ['uses: actions/setup-node@v4', 'Install the tools the skill runs',
+                                     'The humour reads the daily cap refused, finished in this run', "Keep the week's ideas for the Sunday room",
+                                     'The options are on the live board'])
+        for name, body in steps.items():
+            if 'claude-code-action' in body and 'uses: anthropics' in body:
+                self.assertRegex(body, r"if: (always\(\) && )?steps\.guard\.outputs\.go == 'true'", name)
+        reads = steps['The humour reads the daily cap refused, finished in this run']
+        self.assertLess(reads.index('lookalike.py prepare "$MONDAY"'), reads.index('if python3 scripts/post-pack/humour_resume.py'))
+        self.assertIn('is still held for its humour reads."; exit 1', steps["Keep the week's ideas for the Sunday room"])
 
     def test_the_order_of_the_steps_and_whose_answer_counts(self):
         at = [WORKFLOW.index(x) for x in ('id: gate2', 'id: reads', 'id: gate3', "- name: Keep the week's ideas")]

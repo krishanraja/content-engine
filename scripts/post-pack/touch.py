@@ -321,6 +321,28 @@ def killlist_drift(call, gh=gh_api):
     return 'done', f'drift: upstream {"; ".join(drifted)}; vendor it again (SOURCE.md, "Updating it")', ref
 
 
+def vendored_drift(call, gh=gh_api):
+    """(status, reason, ref): files copied here byte for byte, against the same files upstream now. Growth's subscribe route
+    went a version behind twice in December 2026 with nothing to say so."""
+    drifted, seen = [], hashlib.sha256()
+    for f in call['files']:
+        code, out = gh(f"repos/{call['repo']}/contents/{f['path']}")
+        if code != 0:
+            return 'skipped', f"not served: gh api could not read {f['path']} in {call['repo']} ({_tail(out)})", None
+        try:
+            now = hashlib.sha256(base64.b64decode(json.loads(out)['content'])).hexdigest()
+        except (ValueError, KeyError, TypeError):
+            return 'skipped', f"not served: the upstream {f['path']} did not come back readable", None
+        seen.update(now.encode('ascii'))
+        was = hashlib.sha256((ROOT / f['copy']).read_bytes()).hexdigest()
+        if now != was:
+            drifted.append(f"{f['path']} is now {now[:12]}, {f['copy']} is {was[:12]}")
+    ref = seen.hexdigest()[:12]
+    if not drifted:
+        return 'done', f"no drift: the {len(call['files'])} files copied from {call['repo']} match upstream", ref
+    return 'done', f'drift: upstream {"; ".join(drifted)}; copy it again with its pinned hashes', ref
+
+
 def clone_registry(call, get=http_get):
     """(status, reason, ref): krish-clone's registry, at the raw URL scripts/velib/lint.py reads it from."""
     text = (ROOT / call['source']).read_text(encoding='utf-8')
@@ -356,7 +378,7 @@ def drive_paths_fresh(call, get=None, environ=None):
     return 'done', f'drive-paths.json refreshed {age.days} days ago; a Drive folder a session made is reported with {route}', path.name
 
 
-BUILTINS = {'killlist_drift': killlist_drift, 'clone_registry': clone_registry, 'drive_paths_fresh': drive_paths_fresh}
+BUILTINS = {'killlist_drift': killlist_drift, 'vendored_drift': vendored_drift, 'clone_registry': clone_registry, 'drive_paths_fresh': drive_paths_fresh}
 
 
 def _tail(text, n=160):
@@ -454,7 +476,7 @@ class Runner:
             return self.gh_read(row, ctx, call)
         if kind == 'builtin':
             fn = BUILTINS[call['name']]
-            status, reason, ref = fn(call, self.gh) if call['name'] == 'killlist_drift' else fn(call, self.get)
+            status, reason, ref = fn(call, self.gh) if call['name'] in ('killlist_drift', 'vendored_drift') else fn(call, self.get)
             return self.log(row, ctx, status, reason, ref, kind='not_served' if status == 'skipped' else None)
         reserved, why = self.reserve(row, ctx)
         if row.get('paid') and not reserved:
