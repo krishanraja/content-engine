@@ -263,6 +263,27 @@ class PackRecovery(unittest.TestCase):
         large = '\n'.join(['Repeat'] * 3000)
         self.assertEqual([(1, large, 1, large + 'x')], pack_review.changed_passages(large, large + 'x'))
 
+    def test_directory_spelling_keeps_one_lock_and_one_history(self):
+        # A lexical spelling of the same output root must have exactly the same identity.
+        existing = self.root / 'another'
+        existing.mkdir()
+        out = existing / '..' / self.out.name
+        pack = out / self.pack.name
+        marker = self.pack / build.MANIFEST
+        original = marker.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        self.assertEqual(digest, pack_integrity.current_pack(pack)[1])
+        with pack_integrity.pack_lock(self.out, self.pack.name):
+            self.assertTrue(pack_review.review(pack).interrupted)
+            with self.assertRaisesRegex(build.PackError, 'lock'):
+                build.build(self.root / 'post.json', out, replace=True, checked=checked(42))
+        post = fixture(self.root, 24, PIECE)
+        build.build(post, out, replace=True, today='2026-11-17', checked=checked(24, 'b'))
+        self.assertEqual([digest], [item.digest for item in pack_review.review(pack).previous])
+        build.restore_pack(out, digest[:12])
+        self.assertEqual(original, marker.read_bytes())
+        self.assertEqual([marker], list(self.out.rglob(build.MANIFEST)))
+
     def test_history_distinguishes_versions_with_the_same_date_and_file_count(self):
         post = fixture(self.root, 24, PIECE)
         build.build(post, self.out, replace=True, today='2026-11-16', checked=checked(24, 'b'))

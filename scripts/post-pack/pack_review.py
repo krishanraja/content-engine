@@ -15,7 +15,7 @@ from pathlib import Path
 import library
 from pack_evidence import SourceNote, read_evidence
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
-                            current_pack, lock_path, matches_pack, read_manifest, sha256_of)
+                            current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
 
 
 @dataclass
@@ -31,7 +31,7 @@ class Version:
 
 def version_info(out, version):
     """Read a history marker safely before spending time hashing a potentially unrelated video."""
-    out = Path(out).resolve()
+    out = output_directory(out)
     match = re.fullmatch(r'\.previous-([0-9a-f]{64})-[a-z0-9_]+', version)
     if not match:
         raise PackError('Choose an intact previous version under this output directory.')
@@ -300,6 +300,7 @@ class Review:
     rehearsal: bool = False
     new_check: bool = False
     issue: str = ''
+    invalid_location: bool = False
     warning: str = ''
     compared: bool = False
     before: str = ''
@@ -355,6 +356,9 @@ class Review:
         return ' and '.join([', '.join(labels[:-1]), labels[-1]]) if len(labels) > 1 else ''.join(labels)
 
     def message(self):
+        if self.invalid_location:
+            return ('Check the folder.', self.issue,
+                    'Open the original directory directly. Leave both the folder and its history in place.')
         if self.interrupted:
             reason = self.issue or 'A build, restore or transfer may still be running.'
             return ('Check for unfinished work.', reason,
@@ -362,7 +366,7 @@ class Review:
         if self.issue:
             action = ('Restore a verified version below or rebuild from the sources.' if self.previous
                       else 'Keep the folder aside and rebuild from the original sources.')
-            if not self.current and (self.folder.exists() or self.folder.is_symlink()):
+            if not self.current and self.folder.exists():
                 action = 'Move the damaged folder aside without deleting it. ' + action
             return ('Check the edit.' if self.current else 'Keep this pack on hold.', self.issue,
                     'Choose a readable article file and compare again.' if self.current else action)
@@ -443,7 +447,13 @@ class Review:
 
 
 def review(folder, max_days=None, today=None, compare=None, evidence=None):
-    folder = Path(folder).absolute()
+    try:
+        folder = pack_path(folder)
+        if is_link(folder):
+            raise PackError('Choose the original pack folder. A link cannot stand in for a pack.')
+    except (ValueError, RuntimeError, OSError) as error:
+        # Never read or offer a restore from another directory through a redirect.
+        return Review(Path(folder), issue=str(error), invalid_location=True)
     result = Review(folder, compared=compare is not None)
     piece = None
     try:

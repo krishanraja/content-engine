@@ -134,8 +134,11 @@ describe('the board refuses a press bound to anything but the draft as it stands
     const valid = JSON.parse(bytes.toString())
     const titled = { ...valid, schema: 'content-engine-piece-manifest/1.1', channels: { linkedin: { ...valid.channels.linkedin, title: 'One title' } } }
     const all = [valid, titled, ...examples]
-    const code = 'import sys,json; sys.path.insert(0, "scripts/post-pack"); import piece_manifest as pm; print(json.dumps([not pm.problems(d, draft=True) for d in json.load(sys.stdin)]))'
-    const python = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(all), encoding: 'utf8' }))
+    const code = 'import sys,json; sys.path.insert(0, "scripts/post-pack"); import piece_manifest as pm; print(json.dumps([not pm.problems(d, draft=True) for d in json.load(sys.stdin.buffer)]))'
+    // The bridge receives UTF-8 bytes even when Windows opens its text pipes in a legacy code page.
+    const python = JSON.parse(execFileSync('python3', ['-c', code], {
+      input: JSON.stringify(all), encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'cp1252' },
+    }))
     expect(python).toEqual([true, true, ...examples.map(() => false)])
     expect(all.map(d => !!parseDraft(Buffer.from(JSON.stringify(d)), PIECE))).toEqual(python)
     expect(parseDraft(Buffer.from(JSON.stringify(valid) + ' '.repeat(262144)), PIECE)).toBeNull()
@@ -254,7 +257,7 @@ import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, 'scripts/post-pack')
 import build, making, piece_manifest as pm
-before, after, body, data, initial, first_parent, new_parent = json.load(sys.stdin)
+before, after, body, data, initial, first_parent, new_parent = json.load(sys.stdin.buffer)
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     post = root / 'post.json'
