@@ -1,6 +1,7 @@
 import { yesByDay, type YesRow } from './_yes.js'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { validBody } from './_contracts.js'
+import { atOrAfter, validCheck } from '../_checkedTime.js'
 import type { Making, MakingChannel, MakingChannelPost } from '../_making.js'
 
 // Growth's write-back (Krish, 2026-10-29: "Now that the growth repo takes care of more or less ALL posting, we need
@@ -65,10 +66,24 @@ export interface PostedInput { day: PostedDay; piece_id: string; channel: Posted
 export interface PostedResult { status: number; body: Body }
 
 function receiptUrl(v: unknown): v is string {
-  return typeof v === 'string' && v.length <= 2048 && /^https:\/\/\S+$/.test(v)
+  if (typeof v !== 'string' || v.length > 2048 || !/^https:\/\/[^/?#]/.test(v) || /[\s\\]/.test(v)) return false
+  try {
+    const url = new URL(v)
+    return !!url.hostname && !url.username && !url.password
+  } catch { return false }
 }
-function receiptTime(v: unknown): v is string {
-  return typeof v === 'string' && v.length <= 40 && Number.isFinite(Date.parse(v))
+
+function validReceipt(post: unknown): post is Required<MakingChannelPost> {
+  return isObj(post) && validCheck(post.posted_at) && receiptUrl(post.url)
+    && typeof post.buffer_post_id === 'string' && BUFFER_ID.test(post.buffer_post_id)
+}
+
+/** Keep damaged historical rows behind real receipts when applying the existing twenty-post limit. */
+function receiptOrder(a: Body, b: Body): number {
+  const left = validReceipt(a) ? a.posted_at : null, right = validReceipt(b) ? b.posted_at : null
+  if (!left || !right) return Number(!!left) - Number(!!right)
+  if (!atOrAfter(left, right)) return -1
+  return atOrAfter(right, left) ? 0 : 1
 }
 
 /** Old boxes were in arrival order. Pair the time with the URL and id of the same stored delivery. */
@@ -76,9 +91,8 @@ export function latestReceipt(posts: unknown): Required<MakingChannelPost> | nul
   let latest: Required<MakingChannelPost> | null = null
   if (!Array.isArray(posts)) return null
   for (const post of posts) {
-    if (!isObj(post) || !receiptUrl(post.url) || !receiptTime(post.posted_at)
-      || typeof post.buffer_post_id !== 'string' || !BUFFER_ID.test(post.buffer_post_id)) continue
-    if (!latest || Date.parse(post.posted_at) >= Date.parse(latest.posted_at)) {
+    if (!validReceipt(post)) continue
+    if (!latest || atOrAfter(post.posted_at, latest.posted_at)) {
       latest = { posted_at: post.posted_at, url: post.url, buffer_post_id: post.buffer_post_id }
     }
   }
@@ -91,11 +105,11 @@ export function postedInput(body: unknown): { input?: PostedInput; problem?: str
   const allowed = ['day', 'piece_id', 'channel', 'post_url', 'posted_at', 'buffer_post_id']
   const extra = Object.keys(body).filter(k => !allowed.includes(k))
   if (extra.length) return { problem: `unknown fields: ${extra.join(', ')}` }
-  if (!Object.hasOwn(DAY_OFFSET, String(body.day))) return { problem: `day is one of ${DAYS.join(', ')}` }
+  if (typeof body.day !== 'string' || !Object.hasOwn(DAY_OFFSET, body.day)) return { problem: `day is one of ${DAYS.join(', ')}` }
   if (typeof body.piece_id !== 'string' || !UUID.test(body.piece_id)) return { problem: 'piece_id is the content_ideas id' }
-  if (!Object.hasOwn(POSTED_CHANNELS, String(body.channel))) return { problem: `channel is one of ${Object.keys(POSTED_CHANNELS).join(', ')}` }
+  if (typeof body.channel !== 'string' || !Object.hasOwn(POSTED_CHANNELS, body.channel)) return { problem: `channel is one of ${Object.keys(POSTED_CHANNELS).join(', ')}` }
   if (!receiptUrl(body.post_url)) return { problem: 'post_url is the live post, https' }
-  if (!receiptTime(body.posted_at)) return { problem: 'posted_at is when it went out, ISO 8601' }
+  if (!validCheck(body.posted_at)) return { problem: 'posted_at needs the ISO 8601 post time with seconds and a zone, for example 2026-11-09T14:00:00Z' }
   if (typeof body.buffer_post_id !== 'string' || !BUFFER_ID.test(body.buffer_post_id)) return { problem: 'buffer_post_id is the Buffer post id' }
   return { input: { ...(body as unknown as PostedInput), piece_id: body.piece_id.toLowerCase() } }
 }
@@ -129,7 +143,7 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     const posts = Array.isArray(held.posts) ? (held.posts as Body[]).filter(isObj) : []
     if (held.piece_id && held.piece_id !== piece_id) return { status: 409, body: { ok: false, error: 'box_holds_another_piece' } }
     if (posts.some(p => p.buffer_post_id === input.buffer_post_id)) { tick = held; duplicate = true; break }
-    const kept = [...posts, post].sort((a, b) => Date.parse(String(a.posted_at)) - Date.parse(String(b.posted_at))).slice(-MAX_POSTS)
+    const kept = [...posts, post].sort(receiptOrder).slice(-MAX_POSTS)
     const body: Body = { ...held, done: true, day, piece_id, step: channel, channel, label: POSTED_CHANNELS[channel], at: latestReceipt(kept)?.posted_at, by: POSTED_ACTOR, posts: kept }
     if (!validBody('ticks', tickId, body)) return { status: 400, body: { ok: false, error: 'invalid_posted' } }
     const saved = await db.rpc('board_save', { p_week: week, p_collection: 'ticks', p_id: tickId, p_body: body, p_revision: Number(read.data?.revision || 0), p_actor: POSTED_ACTOR })
@@ -156,7 +170,7 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     if (held && held.buffer_post_id === entry.buffer_post_id) return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
     // Preserve the latest channel receipt when an earlier delivery arrives
     // late or is replayed. The tick above keeps both in chronological order.
-    if (held?.posted_at && Date.parse(held.posted_at) > Date.parse(entry.posted_at))
+    if (validCheck(held?.posted_at) && !atOrAfter(entry.posted_at, held.posted_at))
       return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
     const making = mergeMaking(prev, { channels: { [making_name]: entry } }, POSTED_ACTOR, now)
     const written = await db.from('content_ideas').update({ meta: { ...meta, making }, updated_at: now })

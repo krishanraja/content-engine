@@ -357,10 +357,17 @@ Content-Type: application/json
   `GET /api/board/<Monday>/pieces`, on the same key, says which piece sits on which day and which boxes it has.
 - The piece must be scheduled for that day of that week (`content_ideas.scheduled_for`), or the answer is 409
   `not_this_day` and nothing is written.
-- It ticks `<day>-<channel>` (actor `growth`, with every post on that box under `posts`) and records the channel on
-  the piece's making record (`channels.<channel>`: `posted_at`, `url`, `buffer_post_id`).
-- Idempotent per post: the same `buffer_post_id` again answers `duplicate: true` and writes nothing new. An answer
-  with `making_channel: null` means the box is ticked but the making record was not; send the same call again.
+- Send `day` and `channel` as strings and `post_url` as the public HTTPS link to the delivered post. Use the
+  provider's actual delivery time for `posted_at`. Include a calendar date, seconds and `Z` or a numeric offset
+  such as `-05:00`. Up to six fractional digits are supported. A malformed input returns `invalid_posted` before
+  either record changes. Correct it against the provider record.
+- Growth ticks `<day>-<channel>`. The box retains up to 20 entries in `posts`, ordered by delivery time. The
+  latest valid delivery supplies the time, URL and provider ID together. A late receipt cannot replace a newer
+  entry in `channels.<channel>` on the piece's making record. An earlier delivery may still appear in the history.
+- A repeat of a retained `buffer_post_id` answers `duplicate: true`. The saved receipt supplies the link and time
+  even if the retry contains different details. An answer with `making_channel: null` means the box was updated
+  but the making record still needs repair. Retry the same receipt to finish that record. If the box has no
+  usable stored receipt, reconcile it against the original provider record. Never post again to repair a receipt.
 - A post Growth has only scheduled is not ticked: it goes to `POST /api/board/<Monday>/offday-posts` as `{piece_id,
   day, state: scheduled | cancelled, channel, due_at, buffer_post_id}` (contract 1.10.0, `docs/PUBLISH_BOARDS.md`,
   "Where everything is"), kept on the day's box for its channel with `done` false, so the day says "Scheduled:

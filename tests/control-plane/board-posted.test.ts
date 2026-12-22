@@ -75,6 +75,19 @@ function setup(opts: Parameters<typeof fakeDb>[0] = {}) {
 }
 
 describe('what a post must carry', () => {
+  it('refuses incomplete or impossible receipt times before marking a box', async () => {
+    for (const posted_at of ['2026', '2026-11-31T12:00:00Z', '2026-11-09T12:00:00', '2026-11-09T24:00:00Z']) {
+      const s = setup()
+      expect((await s.call(post({ posted_at }))).out.error, posted_at).toBe('invalid_posted')
+      expect(s.writes).toEqual({ ticks: 0, making: 0 })
+    }
+  })
+  it('requires a string day and channel, and a usable HTTPS destination', () => {
+    for (const extra of [{ day: ['mon'] }, { channel: ['linkedin'] },
+      { post_url: 'https://?id=1' }, { post_url: 'https://example.test:bad/post' }]) {
+      expect(postedInput(post(extra)).input, JSON.stringify(extra)).toBeUndefined()
+    }
+  })
   it('takes the six fields and nothing else', () => {
     expect(postedInput(post()).input?.channel).toBe('linkedin')
     expect(postedInput(post({ day: 'tue' })).input?.day).toBe('tue')
@@ -150,11 +163,46 @@ describe('POST /api/board/<Monday>/posted', () => {
     expect(replay.out).toMatchObject({ ok: true, duplicate: true, making_channel: { buffer_post_id: 'buf_1' } })
     expect(s.writes).toEqual({ ticks: 1, making: 1 })
   })
+  it('keeps the newest receipt when deliveries share a millisecond and arrive in reverse order', async () => {
+    const s = setup()
+    const newest = post({ buffer_post_id: 'buf_2', posted_at: '2026-11-09T09:00:00.000120-05:00' })
+    await s.call(newest)
+    await s.call(post({ posted_at: '2026-11-09T14:00:00.000119Z', post_url: 'https://example.test/older' }))
+    const box = s.ticks.get('mon-linkedin')!.body
+    expect(box.at).toBe(newest.posted_at)
+    expect(box.posts).toMatchObject([{ buffer_post_id: 'buf_1' }, { buffer_post_id: 'buf_2' }])
+    expect(s.piece().meta.making.channels.linkedin.buffer_post_id).toBe('buf_2')
+    expect(s.writes).toEqual({ ticks: 2, making: 1 })
+  })
+  it('retains a newer making entry when only an earlier tick is available', async () => {
+    const s = setup()
+    const recent = { posted_at: '2026-11-09T14:00:00.811009Z', url: 'https://example.test/recent', buffer_post_id: 'buf_2' }
+    s.piece().meta.making.channels.linkedin = recent
+    const response = await s.call(post({ posted_at: '2026-11-09T14:00:00.811008Z' }))
+    expect(response.out.making_channel).toEqual(recent)
+    expect(s.writes).toEqual({ ticks: 1, making: 0 })
+  })
+  it('retains the 20 valid deliveries when a box also contains a broken receipt', async () => {
+    const s = setup()
+    const deliveries = Array.from({ length: 19 }, (_, i) => ({
+      buffer_post_id: 'item_' + i, posted_at: '2026-11-09T14:00:00.000' + String(101 + i) + 'Z',
+      url: 'https://example.test/post/' + i,
+    }))
+    const broken = { ...deliveries[0], posted_at: '2026-11-31T15:00:00Z', buffer_post_id: 'broken' }
+    s.ticks.set('mon-linkedin', { body: { piece_id: PIECE, done: true, posts: [broken, ...deliveries.reverse()] }, revision: 5, by: 'growth' })
+    const answer = await s.call(post({ posted_at: '2026-11-09T14:00:00.000100Z' }))
+    expect(answer.out.making_channel.buffer_post_id).toBe('item_18')
+    expect(answer.out.tick.posts).toHaveLength(20)
+    expect(answer.out.tick.posts[0].buffer_post_id).toBe('buf_1')
+    expect(answer.out.tick.posts.at(-1).buffer_post_id).toBe('item_18')
+  })
   it('repairs from the latest valid stored post even when an old box is out of order', async () => {
     const s = setup()
     const latest = { buffer_post_id: 'buf_2', posted_at: '2026-11-09T13:00:00-05:00', url: 'https://example.test/latest' }
     const earlier = { buffer_post_id: 'buf_1', posted_at: '2026-11-09T17:00:00Z', url: 'https://example.test/earlier' }
-    const posts = [latest, earlier, { ...earlier, buffer_post_id: 'buf_3', posted_at: 'unknown' }]
+    const posts = [latest, earlier, { ...earlier, buffer_post_id: 'buf_3', posted_at: 'unknown' },
+      { ...earlier, buffer_post_id: 'buf_4', posted_at: '2026-11-31T12:00:00Z' },
+      { ...earlier, buffer_post_id: 'buf_5', posted_at: '2026-11-09T20:00:00Z', url: 'https://?id=1' }]
     s.ticks.set('mon-linkedin', { body: { done: true, piece_id: PIECE, posts }, revision: 3, by: 'growth' })
     const replay = await s.call(post())
     expect(replay.out).toMatchObject({ duplicate: true, making_channel: latest })
