@@ -5,7 +5,8 @@ name: CI
 # take hours after you have finished working? I would rather you do quick checks, merge fast and then I use it live."
 # `npm run verify:quick` (scripts/verify-quick.mjs) runs every guard of `npm run verify`, the tests related to the change
 # and the publishing-safety tests every time. The full verify on Linux and Windows and the browser jobs run after merge
-# in full-verify.yml, which never blocks a merge. auto-merge.yml waits on this workflow, by its name "CI", only.
+# in full-verify.yml, which never blocks a merge. auto-merge.yml waits on every check on the pull request, this one and
+# the closeout check (harness-repository-context.yml) always among them.
 on:
   pull_request:
   # make-piece.yml starts CI on its branch this way: its push, made with GitHub's own token, starts none.

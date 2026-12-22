@@ -1,13 +1,21 @@
 name: Auto-merge
 
-# Every pull request merges itself once CI is green, ve included (Ruling, Krish, 2026-11-03: "Change everything to
-# auto-merge all the time. No manual merging"). main has no required checks (Krish, 2026-10-25: "No merge checks."), so
-# GitHub's own auto-merge would not wait for CI; this job merges on green CI instead. Red CI never merges: the branch
-# is fixed and the next green run merges it. A branch with no open pull request is never touched. "CI" is the quick
-# checks only (ci.yml); the full verify (full-verify.yml) runs after the merge and never holds one back.
+# Every pull request merges itself once every check on it is green, ve included (Ruling, Krish, 2026-11-03: "Change
+# everything to auto-merge all the time. No manual merging"). main has no required checks (Krish, 2026-10-25: "No merge
+# checks."), so GitHub's own auto-merge would not wait for them; this job does. A red check never merges: the branch is
+# fixed and the next green run merges it. A branch with no open pull request is never touched, nor is a draft or a pull
+# request labelled `keep`. "CI" is the quick checks only (ci.yml); the full verify (full-verify.yml) runs after the merge
+# and never holds one back.
+#
+# No check on the head commit may be failed or still running, whatever its name (AGENTS.md, "Authority"; Rulings, Krish,
+# 2026-11-18, 2026-11-24 and 2026-12-07). Until 22 December 2026 only the runs named "CI" were counted, so the closeout
+# check in "Repository operating context" could be red and the pull request still merged.
+# .github/scripts/auto-merge-checks.jq holds the rule. Whichever of the two workflows finishes last starts the merge. A
+# new workflow that runs on pull requests is added to `workflows` and REQUIRED below and to stray-guard.yml's CI_WORKFLOW,
+# and tests/auto-merge-pick.test.ts and tests/stray_guard_test.py fail until it is.
 on:
   workflow_run:
-    workflows: [CI]
+    workflows: [CI, Repository operating context]
     types: [completed]
 
 permissions:
@@ -32,7 +40,7 @@ jobs:
           sparse-checkout: .github/scripts
           path: .auto-merge-pick
           persist-credentials: false
-      - name: Merge the pull request whose CI is green
+      - name: Merge the pull request whose checks are all green
         id: merge
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,17 +48,26 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           SHA: ${{ github.event.workflow_run.head_sha }}
           BRANCH: ${{ github.event.workflow_run.head_branch }}
+          REQUIRED: '["CI", "Repository operating context"]'
         run: |
-          prs=$(gh pr list -R "$REPO" --head "$BRANCH" --state open \
-            --json number,headRefOid,isDraft,isCrossRepository,author,headRepositoryOwner)
-          pr=$(printf '%s' "$prs" | jq -r --arg sha "$SHA" --arg owner "$OWNER" -f .auto-merge-pick/.github/scripts/auto-merge-pick.jq)
-          if [ -z "$pr" ]; then echo "No open, ready pull request at $SHA on $BRANCH; nothing to merge."; exit 0; fi
-          # Push and pull_request both run CI on the same commit: merge only when every CI run on it is green.
-          waiting=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&per_page=100" \
-            --jq '[.workflow_runs[] | select(.name == "CI") | select(.status != "completed" or .conclusion != "success")] | length')
-          if [ "$waiting" != "0" ]; then echo "$waiting other CI run(s) on $SHA are not green yet; the last green one merges."; exit 0; fi
-          gh pr merge "$pr" -R "$REPO" --merge
-          echo "Merged #$pr ($SHA) on green CI."
+          set -o pipefail
+          # A check from outside GitHub Actions (Vercel) starts nothing here when it finishes, so when that is all there
+          # is left to wait for, this job waits for it, up to ten minutes; after that the hourly stray guard merges.
+          for look in $(seq 1 31); do
+            prs=$(gh pr list -R "$REPO" --head "$BRANCH" --state open \
+              --json number,headRefOid,isDraft,isCrossRepository,author,headRepositoryOwner,labels)
+            pr=$(printf '%s' "$prs" | jq -r --arg sha "$SHA" --arg owner "$OWNER" -f .auto-merge-pick/.github/scripts/auto-merge-pick.jq)
+            if [ -z "$pr" ]; then echo "No open, ready pull request at $SHA on $BRANCH; nothing to merge."; exit 0; fi
+            pages=$(gh api "repos/$REPO/actions/runs?head_sha=$SHA&per_page=100" \
+              && gh api "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
+              && gh api "repos/$REPO/commits/$SHA/status?per_page=100")
+            held=$(printf '%s' "$pages" | jq -rs --argjson required "$REQUIRED" -f .auto-merge-pick/.github/scripts/auto-merge-checks.jq)
+            if [ -z "$held" ] || printf '%s\n' "$held" | grep -qv '^waiting: '; then break; fi
+            if [ "$look" != 31 ]; then sleep 20; fi
+          done
+          if [ -n "$held" ]; then printf 'Not merging #%s at %s: a check failed, is still running or has not started.\n%s\n' "$pr" "$SHA" "$held"; exit 0; fi
+          gh pr merge "$pr" -R "$REPO" --merge --match-head-commit "$SHA"
+          echo "Merged #$pr ($SHA) on green checks."
           echo "merged=true" >> "$GITHUB_OUTPUT"
           # A merge made with GitHub's own token starts no push workflow on main; start the docs steward by hand, as
           # its dry run: the digest and the validator, with no model, the half a push would run. Its writing half is

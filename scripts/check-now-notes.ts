@@ -2,7 +2,7 @@
 //
 // A pull request closes out through a note (AGENTS.md, "Commit and closeout"), and once it merges auto-merge.yml folds
 // the note into NOW.md with the harness's `.claude/hooks/harness-closeout.mjs --fold`. The harness's closeout job
-// (harness-repository-context.yml) reads notes with the same code, but it is not a check auto-merge waits on. So on 11
+// (harness-repository-context.yml) reads notes with the same code, but auto-merge did not wait on it until 22 Dec 2026. So on 11
 // and 12 Nov three notes whose North Star line began "- " merged on green CI, never folded, and every merge after them
 // reported a failed fold step, while NOW.md went without them.
 //
