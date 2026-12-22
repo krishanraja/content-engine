@@ -156,7 +156,8 @@ an honestly built board, and cannot be met by adding words without the fact chan
    What the floor needs is read first (off days' facts and funny lines, then the hero days', then the pooled angles). A
    reading already made is kept and an unchanged text is never read twice. When Control Center's daily cap refuses, the
    pass stops there, says what is left and exits 2; `humour_resume.py <Monday>` reads the rest once the cap resets at
-   midnight UTC, then scores and orders again.
+   midnight UTC, then scores and orders again. The Sunday workflow runs it, in the same run only when midnight UTC is
+   within 150 minutes, else at that week's next firing.
 9. **The blind axis judges.** `python3 scripts/post-pack/story_score.py brief <Monday>` writes
    `story/judge-brief.md`. Start one `Task` subagent whose whole prompt is that file, and nothing else. It replies with
    `## <key>` lines and `<axis>: <n>/10 because <evidence>` lines. Write the reply to `story/judge.md` and run

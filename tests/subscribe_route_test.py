@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'vendor' / 'makeyourmindup' / 'subscribe-route.json'
-SHA256 = 'c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3'
+SHA256 = '4325536e71fe126803032d23515ae98dc4b44677af3f9c2f4e08bc2e5b140fb2'
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import publish_kit  # noqa: E402
 

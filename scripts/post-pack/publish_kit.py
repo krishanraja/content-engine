@@ -106,7 +106,7 @@ FEATURE_SPOTIFY = f'Spotify (the {FEATURE_NAME})'
 # piece's board item id for one cut is <piece_id>-<cut> (long, short or feature), so Control Center binds a sent post
 # to its item by exact match. A change to the rules changes Growth's file first; this copy follows with its new hash.
 SUBSCRIBE_SPEC = Path(__file__).resolve().parents[2] / 'vendor' / 'makeyourmindup' / 'subscribe-route.json'
-SUBSCRIBE_SPEC_SHA256 = 'c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3'
+SUBSCRIBE_SPEC_SHA256 = '4325536e71fe126803032d23515ae98dc4b44677af3f9c2f4e08bc2e5b140fb2'
 
 
 def load_subscribe_route(path=SUBSCRIBE_SPEC, sha256=SUBSCRIBE_SPEC_SHA256):

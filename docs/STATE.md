@@ -110,7 +110,8 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
   28 Dec refuses on eight off-day memes and shorts whose humour was never read, because Control Center's daily humour cap
   refused the retry (`docs/plans/2026-12-28-week/run-report.md`). The commands that clear it: `WORKBENCH.md`, first section.
   Fixed for later weeks on 22 Dec, unproven until the next run: the reads the floor needs go first, a refused re-run keeps
-  what was read, and the run waits for the cap to reset and finishes them itself.
+  what was read, and a week still held is finished by the run itself when midnight UTC is within 150 minutes, else by the
+  next firing for that week (`humour_resume.py --find`), which runs no Claude step.
 - **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live (`NOW.md`).
 - **`hub_edition`** failed 4 runs in the eight days to 21 Dec ("invalid_snapshot" three times, "snapshot_write_failed"
   once) and passed 7. The write failures were false: the edition was live and the check that reads it back took minus

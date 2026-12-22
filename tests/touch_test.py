@@ -43,6 +43,11 @@ class Fakes:
             # The one line the vendored gate changes, put back (vendor/makeyourmindup/kill-list/SOURCE.md).
             data = data.replace(b"join(HERE, 'kill-list.v1.json')", b"join(HERE, '../../quality/panel/kill-list.v1.json')")
             return 0, json.dumps({'path': path.split('/contents/')[1], 'content': base64.b64encode(data).decode()})
+        copies = {'specs/subscribe-route.json': 'subscribe-route.json', 'mix.json': 'mix.json'}
+        if path.split('/contents/')[1] in copies:
+            import base64
+            data = (ROOT / 'vendor' / 'makeyourmindup' / copies[path.split('/contents/')[1]]).read_bytes()
+            return 0, json.dumps({'path': path.split('/contents/')[1], 'content': base64.b64encode(data).decode()})
         return 0, json.dumps([{'type': 'file', 'name': '2026-11-20-memo.md', 'path': 'docs/x/2026-11-20-memo.md', 'sha': 'a' * 40},
                               {'type': 'file', 'name': '2026-11-27-memo.md', 'path': 'docs/x/2026-11-27-memo.md', 'sha': 'b' * 40}])
 
@@ -146,6 +151,17 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual(status, 'done')
         self.assertRegex(reason, r'^drift: upstream scripts/qa/kill-list\.mjs is now [0-9a-f]{12}, vendored from [0-9a-f]{12}; vendor')
 
+    def test_growths_copied_specs_are_compared_with_growths_files(self):
+        call = next(r for r in touch.cycle()['rows'] if r['id'] == 's1-growth-specs-drift')['how']['call']
+        self.assertEqual(touch.vendored_drift(call, gh=Fakes().gh)[:2],
+                         ('done', 'no drift: the 2 files copied from krishanraja/growth-makeyourmindup match upstream'))
+
+        def moved(path):
+            code, out = Fakes().gh(path)
+            return (code, json.dumps({**json.loads(out), 'content': 'eA=='})) if path.endswith('subscribe-route.json') else (code, out)
+        self.assertRegex(touch.vendored_drift(call, gh=moved)[1], r'^drift: upstream specs/subscribe-route\.json is now [0-9a-f]{12}, ')
+        self.assertEqual(touch.vendored_drift(call, gh=lambda path: (1, 'HTTP 404'))[0], 'skipped')
+
     def test_the_board_steps_name_real_stages(self):
         cfg = touch.cycle()
         for k, v in cfg['steps'].items():
@@ -164,11 +180,12 @@ class RunTest(Base):
         self.assertIn('python3 scripts/post-pack/story_floor.py ' + WEEK, ' | '.join(' '.join(c[:4]) for c in fakes.cmds))
         self.assertTrue(any('divergent.py record' in s for s in scripts), scripts)
         self.assertEqual(sorted(p.split('/contents/')[1] for p in fakes.ghs),
-                         ['quality/panel/kill-list.v1.json', 'scripts/qa/kill-list-self-test.mjs', 'scripts/qa/kill-list.mjs'])
+                         ['mix.json', 'quality/panel/kill-list.v1.json', 'scripts/qa/kill-list-self-test.mjs', 'scripts/qa/kill-list.mjs',
+                          'specs/subscribe-route.json'])
         self.assertEqual({x['id']: x['status'] for x in lines},
-                         {'s1-research-find': 'queued', 's1-taste-floor': 'done', 's1-killlist-drift': 'done', 's1-divergent-record': 'done'})
+                         {'s1-research-find': 'queued', 's1-taste-floor': 'done', 's1-killlist-drift': 'done', 's1-growth-specs-drift': 'done', 's1-divergent-record': 'done'})
         stage1 = [x for x in self.log() if x['stage'] == 1]
-        self.assertEqual(len(stage1), 4)
+        self.assertEqual(len(stage1), 5)
         self.assertEqual({x['status'] for x in self.log() if x['stage'] == 0}, {'not_run'}, 'stage 0 was passed untouched')
         for x in stage1:
             self.assertEqual(set(x) >= {'id', 'stage', 'system', 'direction', 'status', 'reason', 'ref', 'at'}, True)

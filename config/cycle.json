@@ -85,6 +85,12 @@
      "what": "whether makeyourmindup's kill list, its rules, gate or self-test, moved on from the vendored copy",
      "how": {"kind": "builtin", "call": {"name": "killlist_drift", "repo": "krishanraja/makeyourmindup", "source": "vendor/makeyourmindup/kill-list/SOURCE.md"}},
      "required": true, "when": null, "evidence": "upstream sha256 against SOURCE.md", "cites": "vendor/makeyourmindup/kill-list/SOURCE.md"},
+    {"id": "s1-growth-specs-drift", "stage": 1, "system": "growth-makeyourmindup", "direction": "read",
+     "what": "whether Growth's subscribe route and channel plan, which performance is counted by, moved on from the copies here",
+     "how": {"kind": "builtin", "call": {"name": "vendored_drift", "repo": "krishanraja/growth-makeyourmindup", "files": [
+       {"path": "specs/subscribe-route.json", "copy": "vendor/makeyourmindup/subscribe-route.json"},
+       {"path": "mix.json", "copy": "vendor/makeyourmindup/mix.json"}]}},
+     "required": false, "when": null, "evidence": "upstream sha256 against the copy's", "cites": "scripts/post-pack/publish_kit.py SUBSCRIBE_SPEC_SHA256"},
     {"id": "s1-divergent-record", "stage": 1, "system": "divergence-engine", "direction": "inform",
      "what": "what went live, recorded so the engine never hands it back (zero model calls)",
      "how": {"kind": "script", "call": ["python3", "scripts/post-pack/divergent.py", "record", "--live", "{week_dir}/sources.json"]},

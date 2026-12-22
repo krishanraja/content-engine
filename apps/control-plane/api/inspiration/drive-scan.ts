@@ -14,6 +14,7 @@ import {
   DEFAULT_LOOKBACK_DAYS, DEFAULT_MAX_IMAGES, DEFAULT_MAX_IMAGE_BYTES,
   type Candidate, type Seed,
 } from './_scan.js'
+import { INSTAGRAM_SHEET_ID } from './instagram-sheet.js'
 
 // The screenshot lane, in the engine.
 //
@@ -145,6 +146,9 @@ async function writeArtifact(
   return error ? String(error.message || 'unknown').slice(0, 200) : null
 }
 
+/** Sheets kept in this folder that the engine reads by id elsewhere, so a refresh of one is not a new drop. */
+const STANDING_FEEDS: ReadonlySet<string> = new Set([INSTAGRAM_SHEET_ID])
+
 async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardCronRoute(req, res)) return
 
@@ -173,14 +177,15 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   const listing = await driveListFolder(folderId, lookbackDays)
   if (!listing.ok) return res.status(200).json({ ok: false, error: 'drive_list_failed', reason: listing.reason })
 
-  const other = sortUnreadable(listing.files, now)
+  const other = sortUnreadable(listing.files, now, STANDING_FEEDS)
   const { candidates, listed, unreadable } = toCandidates(other.files)
+  const besides = listing.files.some(f => STANDING_FEEDS.has(f.id)) ? ' but the standing Instagram sheet' : ''
   // Every answer from here carries what the scan could not read, and a new file nothing reads fails the run by its type.
   const answer = (body: Record<string, unknown>) => res.status(200).json({
     ...body,
     ...(unreadable ? { unreadable_types: other.types, for_content_watcher: other.watcher, unhandled: other.unhandled } : {}),
     ...(other.fresh && body.ok === true
-      ? { ok: false, error: `${other.fresh} new file(s) in the inspiration folder are of a type neither this scan nor content-watcher reads (${other.types}). Save the page as a PDF or a picture and drop that instead.` }
+      ? { ok: false, error: `${other.fresh} new file(s) in the inspiration folder are of a type neither this scan nor content-watcher reads (${other.types}). Save a document as a PDF, a sheet as a Google Sheet, or a page as a picture, and drop that instead.` }
       : {}),
   })
   if (!candidates.length) {
@@ -210,7 +215,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
         ok: true,
         skipped: probe.total === 0
           ? 'the folder is readable and empty. Nothing to do, and nothing wrong.'
-          : `the folder is readable and holds ${probe.total} file(s), none modified in the last ${lookbackDays} days${probe.newestModified ? ` (newest ${probe.newestModified.slice(0, 10)})` : ''}. Quiet, not broken.`,
+          : `the folder is readable and holds ${probe.total} file(s), none modified in the last ${lookbackDays} days${besides}${probe.newestModified ? ` (newest ${probe.newestModified.slice(0, 10)})` : ''}. Quiet, not broken.`,
         folder_reachable: true,
         files_in_folder: probe.total,
         newest_modified: probe.newestModified ?? null,

@@ -30,7 +30,7 @@
     "read_the_week": "Read the week: {url}"
   },
   "krish_click_only": ["linkedin"],
-  "vendored_sha256": "c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3",
+  "vendored_sha256": "4325536e71fe126803032d23515ae98dc4b44677af3f9c2f4e08bc2e5b140fb2",
   "vendored_sha256_why": "The sha256 of the Growth bytes this file agrees with (vendor/makeyourmindup/subscribe-route.json, pinned the same in tests/subscribe_route_test.py and scripts/post-pack/publish_kit.py SUBSCRIBE_SPEC_SHA256). Re-vendoring Growth's file changes all three in one pull request; tests/subscribe_links_test.py fails if this one lags.",
   "counted_route": {
     "_about": "The one counted link Growth adds to each post (the Buffer plan Krish approved on 8 Dec 2026, play B2; ManyChat play M1). Captions stay link-free: content-engine never writes this link into a caption, and Growth adds exactly one, in the field that clicks on each channel. Growth owns it: page, from, link_field and src_pattern are the vendored specs/subscribe-route.json word for word, on the channels it has a from for, and src is its src_of (_growthPlacement.ts srcOf). LinkedIn is not one of Growth's channels. Until Growth's live is true the post links content-engine writes keep the page above. config/week-schedule.json link must equal this block (tests/subscribe_links_test.py).",
