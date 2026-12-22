@@ -39,6 +39,10 @@ read other files in the checkout.
   requested. No model receives a question.
 - The worker slider changes the annual bill in $5 million steps. The price
   buttons compare the archived rates for a million tokens of writing.
+  With a screen reader, check that moving from 90,000 to 90,500 workers
+  gives $905,000,000 a year. Choose **Fast** and **Reads a long document
+  first**. The announcement should pair Astra with $150.00, Sol with
+  $30.00 and Luna with $1.50 in one comparison.
 - Choose a future and set your confidence. Only these two values are saved,
   in the browser, under `myu-p2-fork` and `myu-p2-conf`. With storage blocked
   they last for the page visit. The reader's choice never changes the
@@ -88,7 +92,8 @@ python3 tests/editions_reader_test.py -v
 
 The tests intercept requests and serve only checked-in files. They exercise
 ten widths at normal and doubled text size, keyboard controls, all 400
-worker totals and all 18 prices across six combinations. They also check
+worker totals and all 18 prices across six combinations. They compare
+the announced totals and prices with the visible figures. They also check
 the byline link to the claim tally, the accessibility tree, saved choices
 and the fallbacks for reduced motion, blocked storage and disabled scripts.
 

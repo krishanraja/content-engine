@@ -81,6 +81,7 @@ summary:focus-visible { outline: 3px solid #15524c; outline-offset: 3px }
 .passage { white-space: pre-wrap }
 .saved { font-family: Fraunces, Georgia, serif; font-weight: 470 }
 details p, details dl { margin-bottom: 1rem }
+header p, footer p, .row p { margin: 0; max-width: none; text-wrap: wrap }
 ul { list-style: none; padding: 0 0 .85rem }
 li { border-top: 1px dotted var(--rule); padding: .75rem 0 }
 li:first-child { border-top: 0 }

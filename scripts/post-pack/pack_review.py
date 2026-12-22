@@ -525,7 +525,7 @@ def file_details(result):
         return ''
     previous = result.previous[0] if result.previous else None
     changes = file_changes(previous, current)
-    rows = ''.join(f'<li><div class="row"><span>{escape(name)}</span><span class="state">{state}</span></div>'
+    rows = ''.join(f'<li><div class="row"><p>{escape(name)}</p><p class="state">{state}</p></div>'
                    f'<code>{digest}</code></li>' for name, state, digest in changes)
     pins = [('Packed UTC', build_time(current.data)), ('Manifest', current.digest)]
     if current.data.get('checked_text_sha256'):
@@ -611,7 +611,7 @@ def render(result):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>{escape(title)} · Content Engine</title><style>{stylesheet()}</style></head>
 <body class="{'hold' if result.status else 'verified'}"><main>
-<header><span>Content Engine</span><span class="status">{heading}</span></header>
+<header><p>Content Engine</p><p class="status">{heading}</p></header>
 <p class="scope">{'Synthetic rehearsal.' if result.rehearsal else 'Local review only.'} Approval and publication unchecked.</p>
 <p class="label"><bdi>{escape(subject)}</bdi></p><h1>{escape(title)}</h1>
 {focus}<p>{escape(reason)}</p>{warning}
@@ -623,7 +623,7 @@ def render(result):
 <p>Keep the idea choice and the original decision record. Revisit the narrative if the story changed.
 A revised script needs its own review. Check each caption, image and slide against the article.</p>
 <p>Only the editor’s publish press can approve the exact files and channel copy. A post link from Growth or a manual live record is separate evidence.</p></details>
-<footer><span>Local review</span><span>Nothing sent</span></footer>
+<footer><p>Local review</p><p>Nothing sent</p></footer>
 </main></body></html>
 '''
 

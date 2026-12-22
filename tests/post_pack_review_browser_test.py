@@ -80,6 +80,25 @@ class ReviewBrowser(unittest.TestCase):
             self.assertEqual([], self.requests)
             self.assertEqual(0, page.locator('a, form, script, iframe').count())
 
+    def test_reads_status_separately_from_the_brand_or_file_name(self):
+        # Orca runs adjacent text nodes in a flex row together, even across a visual gap.
+        states = [('Edit on hold', 'Verified'), ('Checksums match', 'Changed'), ('Check needed', 'Changed')]
+        for index, (status, file_status) in enumerate(states):
+            with self.subTest(status=status):
+                page = self.open(index, scripts=False)
+                self.assertEqual(['Content Engine', status],
+                                 page.locator('header').get_by_role('paragraph').all_text_contents())
+                self.assertEqual(['Local review', 'Nothing sent'],
+                                 page.locator('footer').get_by_role('paragraph').all_text_contents())
+                page.get_by_text('Files and checksums', exact=True).press('Enter')
+                rows = page.locator('.row')
+                self.assertEqual(4, rows.count())
+                for row in rows.all():
+                    name, state = row.get_by_role('paragraph').all_text_contents()
+                    self.assertTrue(name.strip())
+                    self.assertEqual(file_status, state)
+                self.assertEqual([], self.requests)
+
     def test_all_states_and_disclosures_at_double_text(self):
         for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'Check needed', 'On hold')):
             page = self.open(i)

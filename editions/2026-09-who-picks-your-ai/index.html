@@ -77,15 +77,16 @@ p{margin:0}
 /* ---- masthead ---- */
 .mast{padding-block:16px 0}
 .mast-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;border-block:1px solid var(--cream-25);padding-block:.55rem;color:var(--cream-75)}
-.mast-row span:nth-child(2){display:none}
-@media (min-width:560px){.mast-row span:nth-child(2){display:inline}}
+.mast-row > :nth-child(2){display:none}
+@media (min-width:560px){.mast-row > :nth-child(2){display:inline}}
 .mast-logo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.25rem,3vw,2rem)}
 .mast-logo img{width:clamp(150px,22vw,260px);height:auto;display:block}
 
 /* ---- hero ---- */
 .hero{padding-block:clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,6vw,5rem)}
 .hero-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.hero h1{font-size:clamp(3.6rem,15vw,9rem);margin-top:1.1rem}
+/* Preserve the space before the second line in the accessible text. */
+.hero h1{font-size:clamp(3.6rem,15vw,9rem);margin-top:1.1rem;white-space:pre-wrap}
 .hero h1 .l2{display:block;margin-top:.14em}
 .hero .dek{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;max-width:38rem;margin-top:clamp(1.6rem,3.5vw,2.6rem);color:var(--cream)}
 .byline{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.4rem;color:var(--cream-55)}
@@ -341,17 +342,17 @@ p{margin:0}
 <a class="skip" href="#article">Skip to the article</a>
 <header class="grain">
   <div class="wrap mast">
-    <div class="mast-row label"><span>Vol. 01 · Issue 01</span><span>mind.the.gap · Fridays</span><span>Free to read*</span></div>
+    <div class="mast-row label"><p>Vol. 01 · Issue 01</p><p>mind.the.gap · Fridays</p><p>Free to read*</p></div>
     <div class="mast-logo">
       <img src="../../assets/brand/makeyourmindup/v5/oneline.svg" alt="makeyourmindup" width="799" height="89">
       <span class="label" style="color:var(--cream-55)">Preview</span>
     </div>
   </div>
   <div class="wrap hero">
-    <div class="hero-top"><span class="pill">mind.the.gap</span><span class="label" style="color:var(--cream-55)">Fridays · What's coming, before it's obvious</span><span class="sticker hero-sticker">Contains ice cream</span></div>
+    <div class="hero-top"><p class="pill">mind.the.gap</p><p class="label" style="color:var(--cream-55)">Fridays · What's coming, before it's obvious</p><p class="sticker hero-sticker">Contains ice cream</p></div>
     <h1 class="display">Who picks <span class="l2">your <span class="swipe">AI?</span></span></h1>
     <p class="dek">Two years ago you chose which AI answered you. Now, more and more, a piece of software chooses for you. Here's how that happened, and three ways it could go.</p>
-    <div class="byline label"><span>By Krish Raja</span><span>6 minute read</span><a href="#h-checked" aria-label="Every fact checked twice. See the results for all 40 claims.">Every fact checked twice</a></div>
+    <div class="byline label"><p>By Krish Raja</p><p>6 minute read</p><a href="#h-checked" aria-label="Every fact checked twice. See the results for all 40 claims.">Every fact checked twice</a></div>
   </div>
 </header>
 
@@ -392,7 +393,7 @@ p{margin:0}
           <button class="btn" type="button" id="think" aria-pressed="false">+ Thinking scoop</button>
           <button class="btn-primary" type="button" id="order">Order</button>
         </div>
-        <div class="guy"><span class="label" style="color:var(--cream-55)">The guy behind the counter</span><span class="sticker" id="guy-stamp">Picks for you</span></div>
+        <div class="guy"><p class="label" style="color:var(--cream-55)">The guy behind the counter</p><p class="sticker" id="guy-stamp">Picks for you</p></div>
         <p class="readout" id="readout" aria-live="polite">Example order: you asked for a medium <b>Big Brain Fudge</b>. <span class="got">The counter gave you Mini Brain Vanilla.</span></p>
       </div>
       <p>That guy behind the counter is the whole story. Here's how he got there, and where he's taking you next.</p>
@@ -409,7 +410,7 @@ p{margin:0}
         <p>Quick jargon check: OpenAI and Anthropic call their AIs "models". We'll call them brains. In September 2024, OpenAI gave two new brains, o1-preview and o1-mini, to people on its paid ChatGPT Plus and Team plans, and you picked them yourself from a menu called the model picker. They were built to spend more time thinking before they answered, like a kid who reads the whole maths question before scribbling. OpenAI, the company that makes ChatGPT, even said it was "working to" get ChatGPT to automatically choose the right model for you. It hadn't yet. You were the one holding the menu.</p>
         <fieldset class="card picker" style="margin:0">
           <legend class="sr">ChatGPT's model picker, September 2024</legend>
-          <div class="picker-head"><span>Model picker</span><span>Sept 2024</span></div>
+          <div class="picker-head"><p>Model picker</p><p>Sept 2024</p></div>
           <label><input type="radio" autocomplete="off" name="pick24" value="o1-preview"><span><span class="nm">o1-preview</span><span class="ds">Spends more time thinking before it answers</span></span></label>
           <label><input type="radio" autocomplete="off" name="pick24" value="o1-mini"><span><span class="nm">o1-mini</span><span class="ds">The smaller one</span></span></label>
           <label class="soon"><input type="radio" autocomplete="off" name="pick24" value="auto" disabled><span><span class="nm">Choose for me</span><span class="ds">Not yet. OpenAI said it was "working to"</span></span></label>
@@ -445,12 +446,12 @@ p{margin:0}
 
     <div class="line-list">
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">7 Aug 2025</span></div>
+        <div class="dates"><p class="date">7 Aug 2025</p></div>
         <p class="read">On 7 August 2025, OpenAI made GPT-5 the new default brain in ChatGPT. OpenAI called it "a single auto-switching system". Translation: you stopped picking. The app decided which brain answered each question: a quick one for easy stuff, or one that took extra time to "think" for hard stuff.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">8 Aug 2025</span><span class="date">12 Aug 2025</span></div>
+        <div class="dates"><p class="date">8 Aug 2025</p><p class="date">12 Aug 2025</p></div>
         <div class="stop-grid split">
           <p>It broke: the next day, OpenAI's boss, Sam Altman, said the "autoswitcher was out of commission for a chunk of the day". The result, he said, was that "GPT-5 seemed way dumber". People lobbied hard to get the old brain back, and by 12 August 2025 OpenAI had put GPT-4o back on the menu for paying users. The guy behind the counter had scooped the wrong flavour, and half the shop sent it back.</p>
           <div><span class="stamp inline-stamp">Way dumber</span><p class="src" style="margin-top:.8rem">Sam Altman, quoted by TechCrunch, 8 August 2025. OpenAI's release notes, 12 August 2025: "4o is back in the model picker for all paid users by default."</p></div>
@@ -458,17 +459,17 @@ p{margin:0}
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">3 Oct 2025</span><span class="date">March 2026</span></div>
+        <div class="dates"><p class="date">3 Oct 2025</p><p class="date">March 2026</p></div>
         <p class="read">Then OpenAI said it would "soon begin" sending some sensitive chats to a reasoning brain, the kind that stops and thinks first. One example: chats showing "signs of acute distress", from someone in a really bad way. On 3 October 2025, OpenAI's release notes said: "we've been using our real-time router to direct sensitive parts of conversations" that way. The router is the switcher. By March 2026, paying ChatGPT users had a limit on its thinking brain, GPT-5.4 Thinking. Hit the limit, and you get moved down to a smaller one, GPT-5.4 mini. And big companies can set ChatGPT's automatic mode to use that small brain by default.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date plain">Meanwhile at Anthropic</span></div>
+        <div class="dates"><p class="date plain">Meanwhile at Anthropic</p></div>
         <p class="read">Over at Anthropic, the docs say Claude "evaluates each request and decides for itself whether to think and how much". People building apps with Claude can turn its effort setting up to "max", or down to save time and money.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">5 June 2026</span><span class="date plain">The money</span></div>
+        <div class="dates"><p class="date">5 June 2026</p><p class="date plain">The money</p></div>
         <div class="stop-grid split">
           <p>Here's the part that actually matters: the money. On 5 June 2026, CNBC's headline read: "Model routing is a fix for AI overspending. That's a problem for OpenAI and Anthropic." In plain English, letting software pick the brain stops companies overspending on AI, and that's bad news for the companies selling it. Scott Wu runs Cognition, which makes an AI coder called Devin. He said that for a lot of boilerplate work, the dull same-again jobs, companies can get five to 10 times better cost efficiency from brains that are still good enough for the task. That means more work for the money. His example: ask a model to name the third US president. Each one, no matter how expensive, will tell you it was Thomas Jefferson. Paying top price for that is like hiring a professor to tell you what day it is.</p>
           <div class="ask on-ink">
@@ -488,7 +489,7 @@ p{margin:0}
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">June 2026</span><span class="date plain">The bill</span></div>
+        <div class="dates"><p class="date">June 2026</p><p class="date plain">The bill</p></div>
         <div class="stop-grid split">
           <div class="prose">
             <div class="ninety">
@@ -498,18 +499,18 @@ p{margin:0}
             <p>Yet Glean's boss, Arvind Jain, has estimated that roughly 95% of company AI use still runs on the most expensive brains. That includes jobs cheaper ones could easily handle. Jeetu Patel, Cisco's chief product officer, did the sums: about $200 of tokens per worker per week comes to about $10,000 a year each. As CNBC explains, tokens are "blocks of data that models use to generate information", and you pay for every one processed. With 90,000 employees, a company is looking at $900 million a year.</p>
           </div>
           <div class="card bill" role="group" aria-labelledby="bill-h">
-            <div class="menu-title" style="margin:0"><span id="bill-h" class="display" style="font-size:2rem">Cisco's sums</span><span class="label">Jeetu Patel</span></div>
-            <div class="bill-line"><span>Per worker, per week<br><span class="who">Jeetu Patel, Cisco</span></span><span class="v tnum">$200</span></div>
-            <div class="bill-line"><span>Per worker, per year<br><span class="who">Jeetu Patel: "about $10,000"</span></span><span class="v tnum">$10,000</span></div>
+            <div class="menu-title" style="margin:0"><p id="bill-h" class="display" style="font-size:2rem">Cisco's sums</p><p class="label">Jeetu Patel</p></div>
+            <div class="bill-line"><p>Per worker, per week<br><span class="who">Jeetu Patel, Cisco</span></p><p class="v tnum">$200</p></div>
+            <div class="bill-line"><p>Per worker, per year<br><span class="who">Jeetu Patel: "about $10,000"</span></p><p class="v tnum">$10,000</p></div>
             <label for="staff" class="bill-line" style="border:0;padding:0"><span>Workers</span><span class="v tnum" id="staff-n" aria-hidden="true">90,000</span></label>
             <input type="range" autocomplete="off" id="staff" min="500" max="200000" step="500" value="90000">
-            <div class="bill-line bill-total" style="border:0"><span>A year<br><span class="who" id="bill-who">Jeetu Patel, for 90,000 employees</span></span><span class="v tnum" id="bill-v" aria-live="polite" aria-atomic="true">$900m</span></div>
+            <div class="bill-line bill-total" style="border:0"><p>A year<br><span class="who" id="bill-who">Jeetu Patel, for 90,000 employees</span></p><p class="v tnum" id="bill-v">$900m</p></div>
           </div>
         </div>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">5 June 2026</span></div>
+        <div class="dates"><p class="date">5 June 2026</p></div>
         <div class="prose">
           <blockquote class="pull"><span class="mk">"</span>Pricing power is shifting from the companies selling premium AI toward the companies buying it.<span class="mk">"</span></blockquote>
           <p class="label" style="color:var(--cream-55)">CNBC, 5 June 2026</p>
@@ -518,17 +519,17 @@ p{margin:0}
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">22 Sept 2026</span></div>
+        <div class="dates"><p class="date">22 Sept 2026</p></div>
         <p class="read">On 22 September 2026 both big AI companies launched cheaper brains. OpenAI added two GPT-6 brains, Sol and Luna. CNBC reported that it also cut the prices it charges app builders by 50%, compared with its special-offer prices for GPT-5.6. Anthropic said its newest Claude, Opus 5.5, "costs 40% less to run than Opus 5".</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">Today</span></div>
+        <div class="dates"><p class="date">Today</p></div>
         <div class="stop-grid split">
           <p>The price list is now the length of a takeaway menu. OpenAI charges by the token. GPT-6 Luna, the brain OpenAI calls its "most efficient model", costs $0.50 for a million tokens of writing. GPT-6 Astra, its "most capable model", costs $50 for the same. Then you pick a lane. OpenAI's price list says Fast mode costs double, and two cheaper lanes, called Batch and Flex, cost half.</p>
           <div class="card menu" role="group" aria-labelledby="menu-h">
             <span class="sticker new">New 22 Sept</span>
-            <div class="menu-title"><span id="menu-h" class="display">Price list</span><span class="label">A million tokens of writing</span></div>
+            <div class="menu-title"><p id="menu-h" class="display">Price list</p><p class="label">A million tokens of writing</p></div>
             <div class="menu-tabs" role="group" aria-label="Lane">
               <button class="btn" type="button" data-lane="standard" aria-pressed="true">Normal</button>
               <button class="btn" type="button" data-lane="fast" aria-pressed="false">Fast: costs double</button>
@@ -538,11 +539,10 @@ p{margin:0}
               <button class="btn" type="button" data-ctx="short" aria-pressed="true">Short question</button>
               <button class="btn" type="button" data-ctx="long" aria-pressed="false">Reads a long document first</button>
             </div>
-            <div aria-live="polite" aria-atomic="true">
-            <div class="menu-row"><span><span class="nm">GPT-6 Astra</span><span class="ds">"Most capable model"</span></span><span class="lead"></span><span class="pr tnum" data-m="astra">$50.00</span></div>
-            <div class="menu-row"><span><span class="nm">GPT-6 Sol</span><span class="ds">A tier below Astra</span></span><span class="lead"></span><span class="pr tnum" data-m="sol">$10.00</span></div>
-            <div class="menu-row"><span><span class="nm">GPT-6 Luna</span><span class="ds">"Most efficient model"</span></span><span class="lead"></span><span class="pr tnum" data-m="luna">$0.50</span></div>
-            </div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Astra</p><p class="ds">"Most capable model"</p></div><span class="lead"></span><p class="pr tnum" data-m="astra">$50.00</p></div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Sol</p><p class="ds">A tier below Astra</p></div><span class="lead"></span><p class="pr tnum" data-m="sol">$10.00</p></div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Luna</p><p class="ds">"Most efficient model"</p></div><span class="lead"></span><p class="pr tnum" data-m="luna">$0.50</p></div>
+            <p class="sr" id="menu-out" aria-live="polite" aria-atomic="true"></p>
             <p class="src" style="margin-top:.6rem">OpenAI's price list, read 25 September 2026: the price of the writing each brain does. As CNBC explains, tokens are "blocks of data that models use to generate information".</p>
           </div>
         </div>
@@ -631,7 +631,7 @@ p{margin:0}
     <div class="call">
       <div class="call-card">
         <p class="display">By 30 September 2027, at least two of OpenAI, Anthropic and Google will have their software pick the brain automatically, by default, for businesses that build apps on their AI.</p>
-        <div class="call-meta"><span class="stamp">Check back 30 Sept 2027</span><span class="stamp">How sure we are: 75%</span></div>
+        <div class="call-meta"><p class="stamp">Check back 30 Sept 2027</p><p class="stamp">How sure we are: 75%</p></div>
         <p class="src">When the date arrives, we mark it held, broke or unclear. Misses go up as big as hits.</p>
       </div>
       <div class="yours">
@@ -793,7 +793,14 @@ p{margin:0}
   };
   var lane = 'standard', ctx = 'short';
   function money(v){ return '$' + (v < 1 ? v.toFixed(v * 1000 % 10 ? 3 : 2) : v.toFixed(2)) }
-  function menu(){ $$('[data-m]').forEach(function(el){ el.textContent = money(P[lane][ctx][el.dataset.m]) }) }
+  function menu(){
+    // Announce one complete comparison. Three simultaneous updates can leave a lone price without its model.
+    var lines = $$('[data-m]').map(function(el){
+      el.textContent = money(P[lane][ctx][el.dataset.m]);
+      return $('.nm', el.closest('.menu-row')).textContent + ' ' + el.textContent + '.';
+    });
+    $('#menu-out').textContent = lines.join(' ');
+  }
   var lanes = $$('[data-lane]'), ctxs = $$('[data-ctx]');
   lanes.forEach(function(b){ b.addEventListener('click', function(){ press(lanes, b); lane = b.dataset.lane; menu() }) });
   ctxs.forEach(function(b){ b.addEventListener('click', function(){ press(ctxs, b); ctx = b.dataset.ctx; menu() }) });
@@ -816,7 +823,7 @@ p{margin:0}
     $('#staff-n').textContent = n.toLocaleString('en-GB');
     // One slider step is $5m. Keep all three decimal places when needed in billions.
     $('#bill-v').textContent = '$' + (v >= 1e9 ? (v / 1e9) + 'bn' : (v / 1e6) + 'm');
-    staff.setAttribute('aria-valuetext', n.toLocaleString('en-GB') + ' workers');
+    staff.setAttribute('aria-valuetext', n.toLocaleString('en-GB') + ' workers, $' + v.toLocaleString('en-GB') + ' a year');
     $('#bill-who').textContent = n === 90000 ? 'Jeetu Patel, for 90,000 employees' : 'Our arithmetic, at Patel’s $10,000 each';
   }
   staff.addEventListener('input', bill); bill();

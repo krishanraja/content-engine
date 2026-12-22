@@ -104,6 +104,24 @@ class EditionReader(unittest.TestCase):
             self.assertTrue(p.locator('#h-checked').evaluate('e => e.getBoundingClientRect().top < innerHeight'))
             self.assertEqual(['40', '18', '22', '0'], p.locator('.tally b').all_inner_texts())
 
+    def test_reader_can_distinguish_paired_dates_models_and_prices(self):
+        # Adjacent text in a flex row can read as "8 Aug 202512 Aug 2025".
+        # Check the exposed reading order even when the controls cannot run.
+        p = self.open_page(scripts=False)
+        self.assertEqual(1, p.get_by_role('heading', name='Who picks your AI?', exact=True).count())
+        groups = [
+            ('.byline', ['By Krish Raja', '6 minute read']),
+            ('.dates', ['8 Aug 2025', '12 Aug 2025']),
+            ('.menu-row', ['GPT-6 Astra', '"Most capable model"', '$50.00']),
+            ('.menu-row', ['GPT-6 Sol', 'A tier below Astra', '$10.00']),
+            ('.menu-row', ['GPT-6 Luna', '"Most efficient model"', '$0.50']),
+            ('.call-meta', ['Check back 30 Sept 2027', 'How sure we are: 75%']),
+        ]
+        for selector, labels in groups:
+            with self.subTest(labels=labels):
+                group = p.locator(selector).filter(has_text=labels[0])
+                self.assertEqual(labels, group.get_by_role('paragraph').all_text_contents())
+
     def test_keyboard_through_the_counter_and_back_to_the_story(self):
         p = self.open_page()
         p.keyboard.press('Tab')
@@ -163,13 +181,16 @@ class EditionReader(unittest.TestCase):
           for (let n = 500; n <= 200000; n += 500) {
             staff.value = n
             staff.dispatchEvent(new Event('input'))
-            result.push(document.querySelector('#bill-v').textContent)
+            result.push([document.querySelector('#bill-v').textContent, staff.getAttribute('aria-valuetext')])
           }
           return result
         }""")
-        for n, total in enumerate(totals, 1):
+        for n, (total, spoken) in enumerate(totals, 1):
             million = n * 5
             self.assertEqual(total, f'${million}m' if million < 1000 else f'${million / 1000:g}bn')
+            self.assertEqual(spoken, f'{n * 500:,} workers, ${million * 1_000_000:,} a year')
+        announcement = p.locator('.menu [aria-live="polite"][aria-atomic="true"]')
+        self.assertEqual(announcement.text_content(), '')
         for lane, factor in [('standard', 1), ('fast', 2), ('batch', .5)]:
             p.locator(f'[data-lane={lane}]').press('Enter')
             for context, multiplier in [('short', 1), ('long', 1.5)]:
@@ -177,6 +198,8 @@ class EditionReader(unittest.TestCase):
                 amounts = p.locator('[data-m]').all_text_contents()
                 self.assertEqual([float(v.removeprefix('$')) for v in amounts],
                                  [n * factor * multiplier for n in (50, 10, .50)])
+                self.assertEqual(announcement.text_content(),
+                                 f'GPT-6 Astra {amounts[0]}. GPT-6 Sol {amounts[1]}. GPT-6 Luna {amounts[2]}.')
 
     def test_new_and_returning_readers_cannot_change_the_approved_prediction(self):
         p = self.open_page()

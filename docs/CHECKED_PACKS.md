@@ -23,6 +23,8 @@ Each screen is a snapshot taken during the drill. Open the HTML files in order. 
 
 The source notes in the drill are calculations on synthetic rows. No judge, owner or publication decision is recorded. To repeat the exercise use a different directory. A second run refuses to overwrite the first.
 
+With a screen reader, start at the first heading and read **Next step**. Tab reaches the sections below it. Enter or Space opens and closes each one. In **Files and checksums**, listen for the filename, its status and the digest as separate items. **Changed** means the file differs from the previous pack. The page states the approval boundary separately, near the top.
+
 ## Check a real edit before replacing anything
 
 In the commands below, replace `PACK` with the current dated folder, `DIR` with its parent and `WORK` with the private source directory. Use a short path such as `C:\packs` on Windows to leave room for archived names. Use `python` there if that is how Python 3.12 is installed.
