@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.40.0",
+ "contract_version": "1.41.0",
  "week": "2026-11-16",
  "as_of": "2026-11-16T09:00:00.000Z",
  "days": [
@@ -2856,6 +2856,32 @@
      "version": 1,
      "where": "day",
      "sha256": null
+    },
+    {
+     "id": "55555555-6666-4777-8888-999999999999",
+     "kind": "research",
+     "title": "Dossier: the POV that teaches",
+     "size": 41000,
+     "added_by": "Claude Code",
+     "at": "2026-11-15T18:00:00Z",
+     "thumbnail": null,
+     "role": "research",
+     "version": 1,
+     "where": "day",
+     "sha256": "d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1d1"
+    },
+    {
+     "id": "66666666-7777-4888-8999-aaaaaaaaaaaa",
+     "kind": "research",
+     "title": "Fact check: <img src=x onerror=alert(1)> & \"the POV\"",
+     "size": 6200,
+     "added_by": "Claude Code",
+     "at": "2026-11-15T18:30:00Z",
+     "thumbnail": null,
+     "role": "research",
+     "version": 1,
+     "where": "day",
+     "sha256": "d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2d2"
     }
    ]
   },
@@ -4657,7 +4683,21 @@
    "yes": null,
    "posts": [],
    "sessions": [],
-   "materials": []
+   "materials": [
+    {
+     "id": "77777777-8888-4999-8aaa-bbbbbbbbbbbb",
+     "kind": "research",
+     "title": "Dossier: an idea that left the board",
+     "size": 38000,
+     "added_by": "Claude Code",
+     "at": "2026-11-15T17:00:00Z",
+     "thumbnail": null,
+     "role": "research",
+     "version": 1,
+     "where": "day",
+     "sha256": "d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3"
+    }
+   ]
   },
   {
    "day": "thu",
@@ -8973,7 +9013,21 @@
         },
         "problems": [],
         "checked_at": "2026-11-15T09:30:00Z"
-       }
+       },
+       "research_docs": [
+        {
+         "id": "33333333-4444-4555-8666-777777777777",
+         "title": "Oracle research corpus",
+         "kind": "corpus",
+         "note": null,
+         "at": "2026-11-15T20:00:00Z",
+         "by": "Claude Code",
+         "size": 48000,
+         "where": "piece",
+         "day": null,
+         "ideas": []
+        }
+       ]
       },
       "piece_id": "8287846b-6618-4a19-9fb8-23ad4eca2718",
       "item": null,
@@ -9258,7 +9312,8 @@
        "text": null,
        "sources": [],
        "research": [],
-       "said": null
+       "said": null,
+       "research_docs": []
       },
       "piece_id": "5b726fc3-ac63-4607-9293-3257b4ecc75c",
       "item": null,
@@ -9914,7 +9969,8 @@
        "research": [
         "WIRED: a source"
        ],
-       "said": null
+       "said": null,
+       "research_docs": []
       },
       "piece_id": "db9f9f6a-1092-49be-8024-f335e060305a",
       "item": null,
@@ -10558,7 +10614,8 @@
         }
        ],
        "research": [],
-       "said": null
+       "said": null,
+       "research_docs": []
       },
       "piece_id": null,
       "item": "growth:2026-11-16:aiintern",
@@ -10837,7 +10894,8 @@
        "text": null,
        "sources": [],
        "research": [],
-       "said": null
+       "said": null,
+       "research_docs": []
       },
       "piece_id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
       "item": null,
@@ -11137,7 +11195,8 @@
        "text": "Option goodnews",
        "sources": [],
        "research": [],
-       "said": null
+       "said": null,
+       "research_docs": []
       },
       "piece_id": null,
       "item": "engine:2026-11-16:goodnews",
@@ -11816,8 +11875,41 @@
      "fact": null,
      "text": "Option povteach",
      "sources": [],
-     "research": [],
-     "said": "Revised from your words: his words"
+     "research": [
+      "Fact check: <img src=x onerror=alert(1)> & \"the POV\"",
+      "Dossier: the POV that teaches"
+     ],
+     "said": "Revised from your words: his words",
+     "research_docs": [
+      {
+       "id": "66666666-7777-4888-8999-aaaaaaaaaaaa",
+       "title": "Fact check: <img src=x onerror=alert(1)> & \"the POV\"",
+       "kind": "research",
+       "note": "<script>alert(1)</script> Two claims corrected.",
+       "at": "2026-11-15T18:30:00Z",
+       "by": "Claude Code",
+       "size": 6200,
+       "where": "day",
+       "day": "tue",
+       "ideas": [
+        "off-tue-povteach"
+       ]
+      },
+      {
+       "id": "55555555-6666-4777-8888-999999999999",
+       "title": "Dossier: the POV that teaches",
+       "kind": "research",
+       "note": "9 sources, 5 of them primary.",
+       "at": "2026-11-15T18:00:00Z",
+       "by": "Claude Code",
+       "size": 41000,
+       "where": "day",
+       "day": "tue",
+       "ideas": [
+        "off-tue-povteach"
+       ]
+      }
+     ]
     },
     "actions": [
      {
@@ -12180,7 +12272,8 @@
      "text": "Option lookalikes",
      "sources": [],
      "research": [],
-     "said": null
+     "said": null,
+     "research_docs": []
     },
     "actions": [
      {
@@ -12543,7 +12636,8 @@
      "text": "Option doorbell",
      "sources": [],
      "research": [],
-     "said": null
+     "said": null,
+     "research_docs": []
     },
     "actions": [
      {
@@ -12890,6 +12984,22 @@
    }
   ],
   "repeats": [],
+  "research_loose": [
+   {
+    "id": "77777777-8888-4999-8aaa-bbbbbbbbbbbb",
+    "title": "Dossier: an idea that left the board",
+    "kind": "research",
+    "note": null,
+    "at": "2026-11-15T17:00:00Z",
+    "by": "Claude Code",
+    "size": 38000,
+    "where": "day",
+    "day": "wed",
+    "ideas": [
+     "off-wed-gone"
+    ]
+   }
+  ],
   "week_prompt": {
    "action": {
     "kind": "prompt",

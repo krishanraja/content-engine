@@ -1,6 +1,7 @@
 import { SERIES_DAYS, type PostedDay } from './_posted.js'
 import { writeBack } from './_writeBack.js'
 import { corpusLines, corpusOf, type CorpusItem } from './_corpus.js'
+import { researchLines, shownDoc, weekResearch, type IdeaRef, type ResearchDoc, type ResearchInputs, type WeekResearch } from './_ideaResearch.js'
 import { whysView, type ModelWhys } from './_whys.js'
 import { CHANNEL_NAME, KEYWORD_CHANNELS, SCHEDULE_CONFIG, bufferUrl, channelWords, linkFieldWords, placementFor, scheduleChannels } from './_growthPlacement.js'
 import { asWritten, backDocId, takenBackAt, wordsBody, wordsDocId } from './_contracts.js'
@@ -118,6 +119,10 @@ export interface ModelRead {
   text: string | null
   sources: ModelSource[]
   research: string[]
+  /** Contract 1.41.0: every research document on file for it, newest first, each by the id that opens it whole (Krish,
+   *  2026-12-22: "Ensure that each piece and its ideas show all of the research"; _ideaResearch.ts). Empty when nothing is
+   *  on file; absent when the store could not be read. */
+  research_docs?: ResearchDoc[]
   /** His words on it, or a session's, said as whose they are. */
   said: string | null
   /** The piece's why-ladder from its research, checked rung by rung (meta.whys, _whys.ts; contract 1.34.0). Absent when
@@ -235,6 +240,9 @@ export interface WeekModel {
   ideas: ModelIdea[]
   /** Contract 1.17.0: the ideas that left the board because they retell something that went out. */
   repeats?: ModelRepeat[]
+  /** Contract 1.41.0: the research filed on the week or one of its days that no card shows (it names an idea this board does
+   *  not have, or none), so a filed document is never lost. Absent when the store could not be read. */
+  research_loose?: ResearchDoc[]
   /** Contract 1.37.0: the whole week's Claude production prompt and every item's own prompt in the order it is due
    *  (weekPrompt), set by _view.ts after withSavedNotes. Null when no item waits on a Claude session. */
   week_prompt?: WeekPrompt | null
@@ -249,7 +257,12 @@ export interface WeekModel {
 export interface ModelInputs {
   week: string
   /** The work on file by scope: each piece id, and day:<Monday>/<day> (_writeBack.ts workByScope). */
-  work?: Record<string, { sessions: Array<{ by: string; state: string; step: string | null; doing: string | null; last_at: string }>; materials: Array<{ title: string; at: string | null; where?: string; role?: string | null; kind?: string; version?: number; sha256?: string | null }> }>
+  work?: Record<string, { sessions: Array<{ by: string; state: string; step: string | null; doing: string | null; last_at: string }>; materials: Array<{ title: string; at: string | null; where?: string; role?: string | null; kind?: string; version?: number; sha256?: string | null; id?: string }> }>
+  /** The research on file for the week, its pieces and its ideas (_ideaResearch.ts); null or left out when the store could
+   *  not be read. */
+  research?: ResearchInputs | null
+  /** `research` sorted onto the week's ideas, made once by weekModel for every card. */
+  lib?: WeekResearch | null
   today: string
   /** The read's clock, for how long a plan run has been going (_productionPlan.ts planView). */
   now?: Date
@@ -519,10 +532,12 @@ function storyLines(story: StoryState | null | undefined): string {
     : `${file} Krish has not approved it yet. If his notes below ask for a change or a different angle, rewrite it to them, then tell him it is ready to approve on the board. If something in it is still open, settle it with him first.\n\n${corpus}`
 }
 
+/** The steps whose session writes no words: it picks a look, sends or cuts a recording, or schedules what is made. */
+const NOT_WRITING = new Set(['look', 'teleprompter', 'record', 'produce', 'publish'])
 /** The one Claude prompt for an item: what it is, where it stands, how it is made and how to report back to the board.
  *  Contract 1.17.0: it asks for his notes first (`notes`, saved as his comment on the day). The board only copies it
  *  (contract 1.22.0). `head`, when given, says how an off-day post is made at its stage in place of offdayHead. */
-export function itemPrompt(week: string, it: { day: PostedDay; date: string; title: string; line: string; kind_label: string; piece_id: string | null; key: string }, step: string, route: MakeRoute | null = null, story: StoryState | null = null, decisions: PieceDecisions | null = null, reportAs: string | null = null, head: string | null = null, schedule = false): ModelAction {
+export function itemPrompt(week: string, it: { day: PostedDay; date: string; title: string; line: string; kind_label: string; piece_id: string | null; key: string; read?: Pick<ModelRead, 'research_docs'> }, step: string, route: MakeRoute | null = null, story: StoryState | null = null, decisions: PieceDecisions | null = null, reportAs: string | null = null, head: string | null = null, schedule = false): ModelAction {
   const what = it.piece_id ? `the ${DAY_WORD[it.day]} ${it.date} piece ${it.piece_id}` : `the ${DAY_WORD[it.day]} ${it.date} off-day post ${it.key} (${it.kind_label})`
   const growth = !it.piece_id
   const prompt = `You are picking up ${what} of the Make Your Mind Up content engine with no prior context: "${it.title}". `
@@ -531,7 +546,9 @@ export function itemPrompt(week: string, it: { day: PostedDay; date: string; tit
       ? offdayHead(route)
       : 'The repository is krishanraja/content-engine: read AGENTS.md and CLAUDE.md once for the house rules. Work freely; when you need Krish, ask him the one question that changes the work most.\n\n'))
     + storyLines(story)
-    + writeBack({ pieceId: it.piece_id ?? reportAs, week, day: it.day, step, decisions, schedule })
+    // Whoever writes its words is given its research (Krish, 2026-12-22): the corpus until the lock is signed, else this list.
+    + (NOT_WRITING.has(step) || (story?.corpus?.length && !story.approved) ? '' : researchLines(it.read?.research_docs))
+    + writeBack({ pieceId: it.piece_id ?? reportAs, week, day: it.day, step, decisions, schedule, item: it.piece_id ? null : it.key })
   const base = thoughtPress(it.day, stepAnchor(step))
   const save: PressAction = { ...base, label: 'Your notes for Claude', done: 'Saved on the board, and in the prompt.',
     body: { ...base.body, use: 'claude_notes', title: cut(it.title, 300), ...(it.piece_id ? { piece_id: it.piece_id } : { item: it.key }) },
@@ -643,7 +660,10 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   const passed = lapsed && Boolean(making)
   const raw = rawOption(m, d.day, d.piece_id)
   const row = m.pieces.find(x => String(x.id).toLowerCase() === d.piece_id) ?? null
-  const read = withWork(readOf(raw, { row, research: [...(d.path?.materials || []).map(x => x.title), ...d.materials.map(x => x.title)] }), m, [d.piece_id, dayScope(m.week, d.day)])
+  const ref: IdeaRef = { doc_id: d.options.find(o => o.id.toLowerCase() === d.piece_id)?.doc_id ?? null, pieces: [d.piece_id], slug: str(raw?.slug) }
+  // What the day holds for another idea is that idea's: never in this piece's research, its corpus or its prompt.
+  const others = m.lib?.others(ref), mine = d.materials.filter(x => !others?.has(x.id))
+  const read = withResearch(withWork(readOf(raw, { row, research: [...(d.path?.materials || []).map(x => x.title), ...mine.map(x => x.title)] }), m, [d.piece_id, dayScope(m.week, d.day)], others), m, ref, d.day)
   const where = stageOf(PIECE_PATH, done)
   const label = where.label
   const base = { key: `piece:${d.piece_id}`, type: 'piece' as const, day: d.day, date: d.date, kind: PIECE_KIND.key, kind_label: d.series,
@@ -671,7 +691,7 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   // After his approval of the story the prompt stays beside the picks, so he can still change the story (Ruling, Krish,
   // 2026-11-16).
   // Until his lock is signed, every prompt for the piece names the research on file as the corpus (Krish, 2026-11-19).
-  const corpus = isDone('story') ? null : pieceCorpus(m, [d.piece_id, dayScope(m.week, d.day)], [...(d.materials || []), ...(d.path?.materials || [])])
+  const corpus = isDone('story') ? null : pieceCorpus(m, [d.piece_id, dayScope(m.week, d.day)], [...mine, ...(d.path?.materials || []), ...(m.lib?.of(ref) ?? [])], others)
   const story = (approved: boolean, path: string | null = null): StoryState => ({ approved, path, corpus })
   const unsigned: StoryState | null = corpus ? { approved: false, corpus } : null
   if (d.path?.current === 'look' && picks.length) {
@@ -772,7 +792,7 @@ function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number
   const passed = lapsed && Boolean(making)
   const base = { key: `piece:${p.id}`, type: 'piece' as const, day: d.day, date: d.date, kind: PIECE_KIND.key, kind_label: p.series ? p.series.replace(/_/g, '.') : d.series,
     title: workingTitle(m, p.id, p.title, out), approved: p.approval?.label ?? null, stage: stageOf(PIECE_PATH, done), path: steps(PIECE_PATH, done), missed,
-    read: withWork(withLock(readOf(null, { row }), said), m, [p.id]), piece_id: p.id, item: null, supports: null, move: p.move ?? null, links: p.stage?.links ?? [], stories: null,
+    read: withResearch(withWork(withLock(readOf(null, { row }), said), m, [p.id]), m, { doc_id: null, pieces: [p.id] }), piece_id: p.id, item: null, supports: null, move: p.move ?? null, links: p.stage?.links ?? [], stories: null,
     stories_planned: null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
   const step = decided?.next_step ?? (branded ? 'look' : 'next')
   const line = out ? 'Live.' : missed ? `Missed: ${d.label} passed and it is not marked live. If it went out, press It's live with its link.`
@@ -833,18 +853,28 @@ export function scriptsReady(m: Pick<ModelInputs, 'week' | 'scripts' | 'decision
  *  scope too. Tue 17's habits voiceover had nine reports and a dozen materials on day:2026-11-16/tue and its card
  *  showed none of them. The materials' titles go in `research`; the newest session's line goes in `said` when
  *  nothing else is said there. */
-export function withWork(read: ModelRead, m: Pick<ModelInputs, 'work'>, scopes: string[]): ModelRead {
+export function withWork(read: ModelRead, m: Pick<ModelInputs, 'work'>, scopes: string[], skip?: ReadonlySet<string>): ModelRead {
   const work = scopes.map(s => m.work?.[s]).filter((x): x is NonNullable<typeof x> => Boolean(x))
   if (!work.length) return read
-  const materials = work.flatMap(w => w.materials).sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
+  // `skip`: the day's documents that name another idea (_ideaResearch.ts), which are that idea's and never this card's.
+  const materials = work.flatMap(w => w.materials).filter(x => !(x.id && skip?.has(x.id))).sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
   const research = [...new Set([...read.research, ...materials.map(x => x.title)])].slice(0, 40)
   const last = work.flatMap(w => w.sessions).filter(x => x.doing).sort((a, b) => b.last_at.localeCompare(a.last_at))[0]
   const said = read.said ?? (last ? cut(`${last.by}, ${last.last_at.slice(0, 16).replace('T', ' ')} UTC (${last.state}${last.step ? `, ${last.step}` : ''}): ${last.doing}`, 1200) : null)
   return { ...read, research, said }
 }
+/** The research on file for a card, document by document (contract 1.41.0; _ideaResearch.ts): what is on its piece, and what
+ *  the day and the week hold that names it, newest first; with `day`, for a card on a day, the day's documents that name no
+ *  idea too. When the store could not be read the list is left off, so a board never says "none" for "not read". */
+function withResearch(read: ModelRead, m: Pick<ModelInputs, 'lib'>, ref: IdeaRef, day: string | null = null): ModelRead {
+  if (!m.lib) return read
+  const docs = (day ? m.lib.onCard(ref, day) : m.lib.of(ref)).map(shownDoc)
+  if (!docs.length && !m.lib.read(ref)) return read
+  return { ...read, research: [...new Set([...read.research, ...docs.map(x => x.title)])].slice(0, 40), research_docs: docs }
+}
 /** The research on file for a piece across its scopes: the corpus its narrative is built from (_corpus.ts). */
-function pieceCorpus(m: Pick<ModelInputs, 'work'>, scopes: string[], extra: Array<{ id?: unknown; title?: unknown; kind?: unknown; role?: unknown }> = []): CorpusItem[] {
-  const work = scopes.flatMap(s => m.work?.[s]?.materials ?? [])
+function pieceCorpus(m: Pick<ModelInputs, 'work'>, scopes: string[], extra: Array<{ id?: unknown; title?: unknown; kind?: unknown; role?: unknown }> = [], skip?: ReadonlySet<string>): CorpusItem[] {
+  const work = scopes.flatMap(s => m.work?.[s]?.materials ?? []).filter(x => !(x.id && skip?.has(x.id)))
   return corpusOf([...work, ...extra] as Array<{ id?: unknown; title?: unknown; kind?: unknown; role?: unknown }>)
 }
 /** The day's own scope for the work on file. */
@@ -1051,7 +1081,8 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   // An off-day piece he records has its own record in the engine (placeOffday): its reports and materials, and its
   // prompt's write-back, go to that piece; the day's scope is read beside it, where sessions reported before it had one.
   const own = recordedPiece(m, raw) ?? linkedPiece(m, offdayPieceId(m.week, o.doc_id, raw))
-  const read = withWork(readOf(raw, { text: o.text, said: o.said, source: o.source }), m, [...(own ? [own] : []), dayScope(m.week, d.day)])
+  const ref: IdeaRef = { doc_id: o.doc_id, pieces: [own], slug: str(raw?.slug) }
+  const read = withResearch(withWork(readOf(raw, { text: o.text, said: o.said, source: o.source }), m, [...(own ? [own] : []), dayScope(m.week, d.day)], m.lib?.others(ref)), m, ref, d.day)
   // A post whose day passed while it is still being made is never Missed (stillBeingMade): it keeps its real next step.
   const lapsed = state === 'missed'
   const making = lapsed && own ? stillBeingMade(m, [own], [own, dayScope(m.week, d.day)], Boolean(d.piece_id && String(d.piece_id).toLowerCase() === own && d.manifest?.press && d.manifest.state !== 'approved')) : null
@@ -1474,7 +1505,10 @@ export function recentOutOf(m: Pick<ModelInputs, 'week' | 'ideas' | 'plans' | 'p
 }
 
 /** The week model from the view's days (already gated and staged from the records). Pure. */
-export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
+export function weekModel(days: DayView[], given: ModelInputs): WeekModel {
+  // The research on file, sorted onto the week's ideas once, for every card and prompt (contract 1.41.0).
+  const lib = given.research ? weekResearch(given.research, days.flatMap(d => d.options.map(o => o.doc_id))) : null
+  const m: ModelInputs = { ...given, lib }
   const ideas: ModelIdea[] = []
   const ideaRepeats = new Map<string, ModelRepeatOf>()
   const out: ModelDay[] = days.map(d => {
@@ -1506,7 +1540,7 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
     for (const h of (m.heldPieces || []).filter(x => x.day === d.day)) {
       const id = String(h.piece.id).toLowerCase()
       ideas.push({ doc_id: `piece-${id}`, piece_id: id, day: d.day, date: d.date, kind: PIECE_KIND.key, kind_label: d.series, title: cut(h.piece.idea ?? h.piece.thesis, 200),
-        why: 'held_piece', line: 'Held: on this day with no Approve of yours.', read: readOf(null, { row: h.piece }), actions: [h.press], stories: null, move: null,
+        why: 'held_piece', line: 'Held: on this day with no Approve of yours.', read: withResearch(readOf(null, { row: h.piece }), m, { doc_id: null, pieces: [id] }), actions: [h.press], stories: null, move: null,
         ...ideaCuration({ row: h.piece })})
     }
     // The scripts on every card that holds them (scriptsOnCard; Krish, 2026-11-17).
@@ -1564,6 +1598,7 @@ export function weekModel(days: DayView[], m: ModelInputs): WeekModel {
     days: out,
     ideas: waiting,
     repeats,
+    ...(lib ? { research_loose: lib.loose([...out.flatMap(md => md.items), ...waiting].flatMap(x => x.read.research_docs ?? [])).map(shownDoc) } : {}),
     ...(schedule ? { week_schedule: schedule } : {}),
   }
 }
@@ -1579,7 +1614,10 @@ function ideaOf(m: ModelInputs, d: DayView, o: ViewOption, w: { why: ModelIdea['
   return {
     doc_id: o.doc_id, piece_id: pieceId, day: d.day, date: d.date, kind, kind_label: series ? d.series : kindLabel(kind as OffdayKind, supports),
     title: cut(o.title, 200), why: w.why, line: w.line,
-    read: readOf(raw, { text: o.text, said: o.said, row, source: o.source }),
+    // Its research: on its piece, or for an off-day idea, which has no piece until he approves it, filed on its day or the
+    // week and naming it (contract 1.41.0).
+    read: withResearch(readOf(raw, { text: o.text, said: o.said, row, source: o.source }), m,
+      { doc_id: o.doc_id, pieces: [pieceId, series ? null : offdayPieceId(m.week, o.doc_id, raw)], slug: str(raw?.slug) }),
     actions: o.actions || [],
     stories: kind === 'good_news' ? storiesOf(raw, o) : null,
     move: o.move ?? null,
