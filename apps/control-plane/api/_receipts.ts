@@ -14,7 +14,7 @@
 // checker's evidence is its own rendering of a page and is never shown as a
 // quote. Nothing here is written by a model.
 
-import { norm, numbersIn, PASSING, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { norm, quoteHolds, numbersIn, PASSING, type CheckedClaim, type FactCheck } from './_factGate.js'
 import type { Material } from './_content.js'
 
 export interface Receipt {
@@ -66,10 +66,10 @@ function bestPassage(c: CheckedClaim): string | null {
   return [...pool].sort((a, b) => a.length - b.length)[0] ?? null
 }
 
-/** The material a passage came from: the one whose text holds its opening. */
+/** Trace the whole passage. Corrected reports can have the same opening. */
 function sourceOf(passage: string, materials: Material[]): Material | null {
-  const head = norm(passage).slice(0, 60)
-  return materials.find(m => m.content && norm(m.content).includes(head)) || null
+  const matches = materials.filter(m => m.content && quoteHolds(passage, m.content, ''))
+  return matches.find(m => m.verbatim && m.url) || matches.find(m => m.url) || matches[0] || null
 }
 
 export function receipts(fc: FactCheck | null | undefined, materials: Material[]): Receipt[] {

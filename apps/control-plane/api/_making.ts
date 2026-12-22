@@ -1,3 +1,4 @@
+import { atOrAfter, validCheck } from './_checkedTime.js'
 // The making record: where one piece is on its way from the workroom to
 // every channel, kept on content_ideas.meta.making so Control Center's
 // realtime subscription on content_ideas carries every change to the screen
@@ -19,7 +20,7 @@
 // The same shape is mirrored in control-center/src/lib/making.ts. Change one,
 // change the other (docs/CONTENT_ENGINE.md, "The split").
 
-import { activeManualReviews, bodyHash, effectiveBlocking } from './_factGate.js'
+import { activeManualReviews, bodyHash, effectiveBlocking, gateStatus } from './_factGate.js'
 import { MediaRefSchema, mediaReviewProblems, type MediaRef } from '../../../packages/core/src/media-quality.js'
 import { mediaQualityEnforced } from '../../../packages/core/src/media-rollout.js'
 import type { ClipPlacement, ClipUseRecord } from './_routedClips.js'
@@ -75,7 +76,7 @@ export interface MakingTitleLine { title: string; script_sha256: string }
 export interface MakingToneFloor { script_sha256: string; reference_sha256: string; reader: string; verdict: 'pass' | 'fail'; why: string; at: string }
 export interface MakingReadBack { script_sha256: string; at: string; by: string; readers: string[]; found: 'nothing lost' | 'approved by Krish'; krish_words?: string; readers_skipped?: true }
 export interface MakingLink { url: string; at: string }
-export interface MakingPack { parent_sha256?: string; folder: string; packed_at: string; files: number; sent_at?: string; headline?: string }
+export interface MakingPack { pack_sha256?: string; manifest_sha256?: string; parent_sha256?: string; folder: string; packed_at: string; files: number; sent_at?: string; headline?: string }
 /** A post folder's name as library.py post_folder makes it: the date, the day and the series (or Launch), then the subject. */
 export const POST_FOLDER_NAME = /^\d{4}-\d{2}-\d{2} (?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [a-z.]+|Launch) - \S/
 /** The post folder a piece is bound to, when and by whom (Making.post_folder). */
@@ -561,6 +562,17 @@ export function parseMakingPatch(body: unknown, now: string): { patch: MakingPat
     if (!folder) problems.push('pack needs {folder, files}')
     else {
       const pack: MakingPack = { folder, packed_at: when(isObj(v) ? v.packed_at : undefined, now), files: Math.max(0, Math.floor(Number((v as any).files) || 0)) }
+      if (isObj(v)) {
+        for (const key of ['pack_sha256', 'manifest_sha256'] as const) {
+          if (!(key in v)) continue
+          const hash = v[key]
+          if (typeof hash !== 'string' || !SCRIPT_SHA256.test(hash)) problems.push(`pack.${key} needs a sha256`)
+          else pack[key] = hash
+        }
+        if (pack.pack_sha256 && (!validCheck(v.packed_at) || !count(v.files))) problems.push('a verified pack needs its build time and file count')
+        if (pack.pack_sha256 && v.sent_at !== undefined && (!atOrAfter(v.sent_at, v.packed_at) || !atOrAfter(now, v.sent_at)))
+          problems.push('a verified pack needs a filing time between the build and now')
+      }
       const sent = isObj(v) && v.sent_at !== undefined ? when(v.sent_at, now) : null
       if (sent) pack.sent_at = sent
       const headline = isObj(v) ? str(v.headline, 300) : null
@@ -1038,11 +1050,18 @@ export function makingSteps(row: { id?: string; state?: string | null; body?: st
   steps.push(m.workroom ? { key: 'workroom', label: 'Workroom', state: 'done', at: m.workroom.at, link: m.workroom.url } : { key: 'workroom', label: 'Workroom', state: 'todo' })
   // A run that left blocking lines passes once Krish has signed every one off
   // in his own words, as the gate itself counts it (gateStatus).
-  const hasManualReview = activeManualReviews(meta).length > 0
-  const manualBodyCurrent = !hasManualReview || typeof row.body === 'string' && bodyHash(row.body) === factGate?.body_hash
-  const signedThrough = !!factGate && manualBodyCurrent && (Array.isArray(factGate.signed_off) && factGate.signed_off.length > 0 || hasManualReview) && Array.isArray(factGate.claims)
-    && effectiveBlocking(meta).length + (Number(factGate.unchecked) || 0) === 0
-  const factPassed = factGate ? factGate.passed === true || factGate.status === 'passed' || factGate.ok === true || signedThrough : false
+  let factPassed = false
+  if (factGate?.version) {
+    factPassed = typeof row.body === 'string' && gateStatus(meta, row.body).ok
+  } else if (factGate) {
+    // Only rows created before the versioned gate use the old display fields.
+    const hasManualReview = activeManualReviews(meta).length > 0
+    const manualBodyCurrent = !hasManualReview || typeof row.body === 'string' && bodyHash(row.body) === factGate.body_hash
+    const signedThrough = manualBodyCurrent && (Array.isArray(factGate.signed_off) && factGate.signed_off.length > 0 || hasManualReview)
+      && Array.isArray(factGate.claims) && factGate.claims.every(isObj)
+      && effectiveBlocking(meta).length + (Number(factGate.unchecked) || 0) === 0
+    factPassed = factGate.passed === true || factGate.status === 'passed' || factGate.ok === true || signedThrough
+  }
   steps.push(factGate
     ? { key: 'draft', label: 'Fact-checked draft', state: factPassed ? 'done' : 'failed', at: str(factGate.ran_at) || undefined, note: factPassed ? undefined : 'the fact gate did not pass' }
     : { key: 'draft', label: 'Fact-checked draft', state: 'todo' })

@@ -755,7 +755,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         }
         // His Approve for publish binds the piece's manifest as it stands now (1.8.0, _manifest.ts).
         if (collection === 'picks' && /-publish$/.test(id)) {
-          try { await checkPublishBind(db, incoming) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
+          try { await checkPublishBind(db, incoming, week) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
         }
         // His Approve for send binds the week's edition as it stands now (1.35.0, _edition.ts).
         if (collection === 'picks' && id === EDITION_DOC) {

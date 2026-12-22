@@ -30,7 +30,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
 YES_ID = re.compile(r'^yes-(mon|tue|wed|thu|fri|sat|sun)-(board|words)$')
-PUBLISH = re.compile(r'^(mon|wed|fri)-publish$')
+PUBLISH = re.compile(r'^(mon|tue|wed|thu|fri|sat)-publish$')
 
 
 class YesError(Exception):
@@ -58,26 +58,31 @@ def words_body(day, words, said_at, where, session, at=None):
 
 def by_day(documents):
     """His answer for each day from the board's picks documents ({id, body, updated_by}), as _yes.ts reads them."""
+    from piece_manifest import checked_time
     out = {}
     for d in documents or []:
+        if not isinstance(d, dict):
+            continue
         b = d.get('body') if isinstance(d.get('body'), dict) else None
-        if not b or not isinstance(b.get('at'), str):
+        if not b or not isinstance(b.get('approved'), bool) or not checked_time(b.get('at')):
             continue
         entry = None
-        m = YES_ID.match(str(d.get('id') or ''))
+        m = YES_ID.fullmatch(str(d.get('id') or ''))
         if m and b.get('kind') == 'yes' and b.get('day') == m.group(1) and b.get('via') == m.group(2):
             if m.group(2) == 'board' and d.get('updated_by') != 'Krish':
                 continue
-            if m.group(2) == 'words' and not (b.get('approved') is True and str(b.get('words') or '').strip()):
+            if m.group(2) == 'words' and not (b.get('approved') is True and isinstance(b.get('words'), str) and b['words'].strip()):
                 continue
             entry = {'day': m.group(1), 'approved': b.get('approved') is True, 'at': b['at'], 'via': m.group(2),
                      'words': b.get('words'), 'said_where': b.get('said_where'), 'session_ref': b.get('session_ref')}
-        p = PUBLISH.match(str(d.get('id') or ''))
-        if p and b.get('kind') == 'approve_publish' and d.get('updated_by') == 'Krish':
+        p = PUBLISH.fullmatch(str(d.get('id') or ''))
+        if p and b.get('kind') == 'approve_publish' and b.get('day') == p.group(1) and d.get('updated_by') == 'Krish':
             entry = {'day': p.group(1), 'approved': b.get('approved') is True, 'at': b['at'], 'via': 'publish_press',
                      'words': None, 'said_where': None, 'session_ref': None}
-        if entry and (entry['day'] not in out or _t(entry['at']) > _t(out[entry['day']]['at'])):
-            out[entry['day']] = entry
+        if entry:
+            prior = out.get(entry['day'])
+            if not prior or _t(entry['at']) > _t(prior['at']) or (not entry['approved'] and _t(entry['at']) == _t(prior['at'])):
+                out[entry['day']] = entry
     return out
 
 
@@ -118,6 +123,13 @@ def self_test():
             {'id': 'fri-publish', 'body': {'kind': 'approve_publish', 'day': 'fri', 'approved': True, 'at': '2026-10-31T18:17:06Z'}, 'updated_by': 'Krish'},
             {'id': 'yes-sat-board', 'body': {'kind': 'yes', 'day': 'sat', 'via': 'board', 'approved': True, 'at': '2026-11-02T23:00:00Z'}, 'updated_by': 'engine_operator'}]
     y = by_day(docs)
+    for day in DAYS:
+        day_press = {**docs[2], 'id': day + '-publish', 'body': {**docs[2]['body'], 'day': day}}
+        check(f'{day} follows the six-day publish rule', (day in by_day([day_press])) == (day != 'sun'))
+    check('the publish day matches the document', not by_day([{**docs[2], 'id': 'sat-publish'}]))
+    check('a malformed date does not win', not by_day([{**docs[2], 'body': {**docs[2]['body'], 'at': '2026-02-31T09:00:00Z'}}]))
+    tied = {**docs[0], 'body': {**b, 'at': docs[1]['body']['at']}}
+    check('a tie holds in either order', all(not by_day(seq)['wed']['approved'] for seq in ([docs[1], tied], [tied, docs[1]])))
     check('his later Undo beats an earlier chat yes', y['wed']['approved'] is False and y['wed']['via'] == 'board')
     check('his Approve for publish is a yes', y['fri']['via'] == 'publish_press' and y['fri']['approved'] is True)
     check('a board yes not from his login counts for nothing', 'sat' not in y)
@@ -130,7 +142,7 @@ def self_test():
     if problems:
         print('yes self-test FAILED:\n  ' + '\n  '.join(problems))
         return 1
-    print('yes self-test passed: 9 checks')
+    print('yes self-test passed: 16 checks')
     return 0
 
 

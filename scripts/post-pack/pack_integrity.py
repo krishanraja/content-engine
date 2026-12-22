@@ -1,0 +1,190 @@
+"""One local pack check for the builder, recovery, making reports and library transfer.
+
+A file list with purposes alone (the Saturday edition) is a different format.
+Only build.py writes versioned post packs. No network access or approval here.
+"""
+import contextlib
+import hashlib
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+import library
+
+MANIFEST = '.pack.json'
+PIECE_ID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.I)
+ARCHIVED = '.previous.json'
+DRAFT = f'{library.PUBLISH}/manifest.draft.json'
+ARTICLE = f'{library.ARTICLE}/text-that-passed-the-fact-check.md'
+PRIVATE_MARKER = '<meta name="content-engine" content="private-review">'
+
+
+class PackError(ValueError):
+    """A reason to stop, in words a person can act on."""
+
+
+def sha256_of(path):
+    with open(path, 'rb') as handle:
+        return hashlib.file_digest(handle, 'sha256').hexdigest()
+
+
+def read_manifest(path):
+    try:
+        if not path.is_symlink() and path.is_file():
+            data = json.loads(path.read_text(encoding='utf-8'))
+            # JSON escape sequences can decode into isolated surrogates that
+            # cannot be printed, hashed or shown safely in a UTF-8 review.
+            json.dumps(data, ensure_ascii=False, allow_nan=False).encode('utf-8')
+            if (isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 1
+                    and isinstance(data.get('post_folder'), str) and isinstance(data.get('files'), list)
+                    and (data.get('headline') is None or isinstance(data['headline'], str))
+                    and (data.get('piece_id') is None or (isinstance(data['piece_id'], str) and PIECE_ID.fullmatch(data['piece_id'])))):
+                return data
+    except (ValueError, OSError, RecursionError):
+        pass
+    raise PackError(f'{path} is not a readable pack manifest. Keep it for inspection.')
+
+
+def build_time(data):
+    """Older manifests give only the UTC day. Never give an old pack today's timestamp."""
+    try:
+        day = data['packed_on']
+        value = data.get('packed_at', day + 'T00:00:00Z')
+        stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+        if (stamp.tzinfo is not None and stamp.astimezone(timezone.utc).date().isoformat() == day
+                and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z', value)):
+            if stamp > datetime.now(timezone.utc):
+                raise PackError('This pack is dated in the future. Check the clock and rebuild.')
+            return value
+    except PackError:
+        raise
+    except (KeyError, TypeError, AttributeError, ValueError):
+        pass
+    raise PackError('The pack date is missing or invalid. Check the source record.')
+
+
+def article_text(path):
+    return path.read_text(encoding='utf-8-sig').strip()
+
+
+def checked_article(folder, data):
+    """Read only a listed article inside the verified folder. Match the server's LF text pin."""
+    if 'checked_text_sha256' not in data and 'checked_text_path' not in data:
+        return None
+    name = data.get('checked_text_path')
+    if not isinstance(name, str) or name not in {item['path'] for item in data['files']}:
+        raise PackError('The checked article is missing from this pack.')
+    text = article_text(folder / name)
+    if not text or hashlib.sha256(text.encode('utf-8')).hexdigest() != data.get('checked_text_sha256'):
+        raise PackError('The article changed. Check the current text and rebuild the pack.')
+    return text
+
+
+def has_article(data):
+    # Packs written before article pins were introduced can still be inspected
+    # and restored locally. They need a checked rebuild before filing.
+    return ('checked_text_path' in data or 'checked_text_sha256' in data or 'checked_parent_sha256' in data
+            or any(item['path'].casefold() == ARTICLE.casefold() for item in data['files']))
+
+
+def checked_draft(folder, data):
+    if not any(item['path'] == DRAFT for item in data['files']):
+        return None
+    import piece_manifest
+    draft = folder / DRAFT
+    if draft.stat().st_size > piece_manifest.MAX_BYTES:
+        raise PackError('The publish draft is too large for the board.')
+    try:
+        value = json.loads(draft.read_bytes().decode('utf-8'))
+    except ValueError as error:
+        raise PackError('The publish draft is not readable UTF-8 JSON. Rebuild it.') from error
+    errors = piece_manifest.problems(value, draft=True)
+    if errors:
+        raise PackError(f'The publish draft is incomplete. {errors[0]}')
+    if data.get('piece_id') and value['piece_id'] != data['piece_id']:
+        raise PackError('The publish draft belongs to another piece. Check the binding.')
+    return value
+
+
+def verify_files(folder, data, marker=MANIFEST):
+    """Refuse a partial, mixed, redirected or edited pack. A version includes its exact set of files."""
+    folder = Path(folder).absolute()
+    if folder.resolve() != folder or not folder.is_dir():
+        raise PackError('Choose the original pack folder. A link cannot stand in for a pack.')
+    name = data['post_folder']
+    if not library.is_post_folder(name) or data.get('library_prefix') != f'{library.POSTS}/{name}':
+        raise PackError('The library path does not match the post folder. Rebuild the pack.')
+    build_time(data)
+    paths = {marker}
+    for item in data['files']:
+        if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+            raise PackError('The list of files is incomplete. Rebuild the pack.')
+        relative = item['path']
+        path = folder / relative
+        if (relative in paths or not path.is_relative_to(folder) or path.resolve() != path
+                or path.relative_to(folder).as_posix() != relative or any(part.startswith('.') for part in relative.split('/'))
+                or not isinstance(item.get('purpose'), str) or not item['purpose'].strip()):
+            raise PackError('A path or purpose is invalid or duplicated. Rebuild the pack.')
+        if not path.is_file():
+            raise PackError(f'Missing file: {relative}. Rebuild or restore a verified version.')
+        if (type(item.get('bytes')) is not int or item['bytes'] < 1 or path.stat().st_size != item['bytes']
+                or sha256_of(path) != item.get('sha256')):
+            raise PackError(f'Changed file: {relative}. Rebuild or restore a verified version.')
+        paths.add(relative)
+    if library.POST_README not in paths or len(paths) < 3:
+        raise PackError('The pack needs a READ ME and its files. Rebuild the pack.')
+    found = set()
+    for path in folder.rglob('*'):
+        if path.is_symlink():
+            raise PackError('This pack contains a link. Rebuild it with the original files.')
+        if not path.is_dir():
+            found.add(path.relative_to(folder).as_posix())
+    if found != paths:
+        raise PackError('The list of files differs from the manifest. Leave extra files outside the pack.')
+    checked_article(folder, data)
+    if 'checked_parent_sha256' in data and (not data.get('checked_text_sha256') or not re.fullmatch(
+            '[0-9a-f]{64}', str(data['checked_parent_sha256']))):
+        raise PackError('The article reference is incomplete. Rebuild from the checked source.')
+    if data.get('checked_text_sha256'):
+        checked_draft(folder, data)
+
+
+def matches_pack(folder, data, marker=MANIFEST):
+    try:
+        verify_files(folder, data, marker)
+        return True
+    except (ValueError, OSError, RuntimeError):
+        return False
+
+
+def current_pack(folder):
+    """Verify bytes and identity before reporting or planning a transfer."""
+    folder = Path(folder).absolute()
+    marker = folder / MANIFEST
+    if marker.resolve() != marker or not marker.is_file():
+        raise PackError('No current manifest here. Check the output folder and any interrupted replacement.')
+    digest = sha256_of(marker)
+    data = read_manifest(marker)
+    if data['post_folder'] != folder.name:
+        raise PackError('This pack was moved or renamed. Check the binding before rebuilding.')
+    verify_files(folder, data)
+    if sha256_of(marker) != digest:
+        raise PackError('The pack changed during inspection. Wait for the build and retry.')
+    return data, digest
+
+
+@contextlib.contextmanager
+def pack_lock(out, folder):
+    if (out / folder).parent != out or not library.is_post_folder(folder):
+        raise PackError('The pack needs one valid post folder directly under the output directory.')
+    lock = out / ('.packing-' + hashlib.sha256(folder.casefold().encode()).hexdigest()[:16])
+    try:
+        lock.mkdir()
+    except FileExistsError:
+        raise PackError(f'Another build or transfer holds {lock}. Wait for it to finish. If the process died, confirm '
+                        'no writer remains before moving the empty lock aside. Use --restore with a .previous- version if needed.')
+    try:
+        yield
+    finally:
+        lock.rmdir()

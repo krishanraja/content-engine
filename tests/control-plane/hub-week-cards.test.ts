@@ -20,7 +20,7 @@ const story = (id: string, subsector: string, headline: string, dek = 'A plain a
 const card = (over: Partial<WeekCard>): WeekCard => ({ subsector: 'music', story_id: 'old', date: '2026-11-30', headline: 'Old',
   change: 'A change.', you: 'If you make music, it changes.', source: 'Example Outlet', url: 'https://example.org/old', money: 2, written_on: '2026-11-30', ...over })
 const supported = (body: string) => ({ version: 1, body_hash: bodyHash(body), passed: true, independent_checker: 'fixture', blocking: 0,
-  claims: [{ on_file: { verdict: 'supported' } }] })
+  claims: [{ sentence: body, claim: body, on_file: { verdict: 'supported', primary: true, quote: body }, verdict: 'verified_on_file' }] })
 
 beforeEach(() => {
   io.model.mockReset()

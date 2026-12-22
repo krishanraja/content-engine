@@ -29,7 +29,7 @@ import { UTILITY_MODEL } from '../../_models.js'
 import { randomUUID } from 'node:crypto'
 import { lastFactRunCost, meterScope, perplexityCall } from '../../_meter.js'
 import {
-  activeManualReviews, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
+  activeManualReviews, citationUrl, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
   resolveLeftovers, SECOND_LOOK_SYSTEM, sectionOf, settle, signOff, SOURCES_BUDGET, sourcePartHashes, sourcesHash, sourcesText, splitFresh, summarise, sweep,
   type CheckedClaim, type Claim, type ClaimKind, type FactCheck, type FactLedger, type IndependentVerdict, type OnFileVerdict,
 } from '../../_factGate.js'
@@ -244,7 +244,7 @@ async function entail(run: GateRun, c: Claim, ind: CheckedClaim['independent']):
   // Only the source's quoted words count. The checker's own reading of them
   // (correct_value) is shown to Krish, never used as evidence.
   if (!ind.evidence || ind.evidence.trim().length < 12) return { ...ind, verdict: 'unclear', evidence: `${ind.evidence || ''} [no usable quote from the source]`.trim() }
-  if (ind.verdict === 'supported' && (!ind.url || !/^https?:\/\/[^\s/]+/i.test(ind.url)))
+  if (ind.verdict === 'supported' && !citationUrl(ind.url))
     return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [missing citation]' }
   const a = await entailment(run, c, ind.evidence, ind.url)
   const holds = ind.verdict === 'supported' ? a === 'states' : a === 'conflicts'

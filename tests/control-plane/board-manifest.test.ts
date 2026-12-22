@@ -5,6 +5,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { validBody } from '../../apps/control-plane/api/board/_contracts.js'
 import { withApprovals } from './_approvals'
 import { buildView, type ViewInputs } from '../../apps/control-plane/api/board/_view'
 import { checkPublishBind, dayManifest, draftPath, parseDraft, readDrafts, sha256 } from '../../apps/control-plane/api/board/_manifest'
@@ -65,6 +66,9 @@ describe('the day carries its manifest and his Approve for publish, bound to its
     expect(changed.press!.label).toBe('Approve the new files for publish')
     expect(changed.press!.revision).toBe(3)
     expect(changed.why).toMatch(/changed after you approved them/)
+    const undo = { doc_id: 'yes-mon-board', updated_by: 'Krish',
+      body: { kind: 'yes', day: 'mon', via: 'board', approved: false, at: '2026-11-16T09:00:00Z' } }
+    expect(dayManifest(draft, [hisPress(draft.sha256), undo], 'mon')).toMatchObject({ state: 'waiting', approved_at: null })
     // A press that is not his (an operator's write) never counts as his approval.
     expect(dayManifest(draft, [{ ...hisPress(draft.sha256), updated_by: 'engine_operator' }], 'mon')!.state).toBe('waiting')
   })
@@ -87,11 +91,11 @@ describe('the day carries its manifest and his Approve for publish, bound to its
 })
 
 /** A store holding one piece and its draft in the library. */
-function store(bytes: Buffer, opts: { libSha?: string } = {}) {
+function store(bytes: Buffer, opts: { libSha?: string; piece?: Body } = {}) {
   const query = (table: string) => {
     const q: Body = {}
     for (const k of ['select', 'eq', 'in', 'order', 'gte', 'lte', 'limit', 'not', 'is', 'like']) q[k] = () => q
-    q.maybeSingle = async () => ({ error: null, data: table === 'content_ideas' ? piece : null })
+    q.maybeSingle = async () => ({ error: null, data: table === 'content_ideas' ? (opts.piece ?? piece) : null })
     q.then = (resolve: (v: unknown) => void) => resolve(table === 'content_library_files'
       ? { error: null, data: [{ path: `3 Posts/${FOLDER}/0 Publish/manifest.draft.json`, object_key: 'files/x.json', sha256: opts.libSha ?? sha256(bytes), ready_at: '2026-11-15T10:00:00Z' }] }
       : { error: null, data: [] })
@@ -110,13 +114,67 @@ describe('the board refuses a press bound to anything but the draft as it stands
     expect(parseDraft(Buffer.from(JSON.stringify(d)), PIECE)).toBeNull()
   })
 
+  it('accepts and rejects the same channel, asset and QA shapes as the Python seal', () => {
+    const cases: Array<(d: Body) => void> = [
+      d => { d.assets[0].drive_id += '\n' }, d => { d.assets[0].order = 2 ** 54 },
+      d => { d.qa.checked_at = '0000-01-01T12:00:00Z' }, d => { d.qa.checked_at = '2026-11-14T11:22:33+01:60' },
+      d => { d.channels.tiktok.cover.cover_offset_ms = 2 ** 54 },
+      d => { d.channels.linkedin.words = '\udcff' }, d => { d.channels.linkedin.words = '\u001c' },
+      d => { d.channels.linkedin.words = '\ufeff' }, d => { d.channels.linkedin.words = '\u0085' },
+      d => { d.channels = {} }, d => { d.channels.tiktok.words = ' ' }, d => { d.channels.tiktok.assets = ['missing'] },
+      d => { d.channels.linkedin.alt_text = [] }, d => { d.channels.tiktok.cover.sha256 = '3'.repeat(64) },
+      d => { d.channels.tiktok.assets.push('short_video') }, d => { d.extra = true }, d => { d.qa.checked_at = '2026-02-31T00:00:00Z' },
+      d => { delete d.channels.tiktok.cover }, d => { d.channels.tiktok.cover.cover_offset_ms = -1 },
+      d => { d.channels.unknown = d.channels.linkedin }, d => { d.assets[1].name = 'unsupported' },
+      d => { d.assets[0].order = '1' }, d => { d.assets[1].order = 1 }, d => { d.assets.push(null) },
+      d => { d.channels.linkedin.assets = [{}] }, d => { d.channels.tiktok.cover.asset = ['vertical_cover'] },
+      d => { d.channels.linkedin.title = 'A title under the wrong version' }, d => { d.qa.state = 'unknown' },
+    ]
+    const examples = cases.map(breakIt => { const draft = JSON.parse(bytes.toString()); breakIt(draft); return draft })
+    const valid = JSON.parse(bytes.toString())
+    const titled = { ...valid, schema: 'content-engine-piece-manifest/1.1', channels: { linkedin: { ...valid.channels.linkedin, title: 'One title' } } }
+    const all = [valid, titled, ...examples]
+    const code = 'import sys,json; sys.path.insert(0, "scripts/post-pack"); import piece_manifest as pm; print(json.dumps([not pm.problems(d, draft=True) for d in json.load(sys.stdin)]))'
+    const python = JSON.parse(execFileSync('python3', ['-c', code], { input: JSON.stringify(all), encoding: 'utf8' }))
+    expect(python).toEqual([true, true, ...examples.map(() => false)])
+    expect(all.map(d => !!parseDraft(Buffer.from(JSON.stringify(d)), PIECE))).toEqual(python)
+    expect(parseDraft(Buffer.from(JSON.stringify(valid) + ' '.repeat(262144)), PIECE)).toBeNull()
+    expect(parseDraft(Buffer.from(JSON.stringify(valid).replace('"order":1', '"order":1.0')), PIECE)).toBeNull()
+    expect(parseDraft(Buffer.from(JSON.stringify({ ...valid, piece_id: PIECE.toUpperCase() })), PIECE)).toBeNull()
+    const d = { ...parseDraft(bytes, PIECE)!, checked_at: '2026-11-16T08:40:00.000123Z' }
+    expect(dayManifest(d, [hisPress(sha)], 'mon')!.state).toBe('changed')
+  })
+
+  it('refuses a displaced, dropped or buried piece and malformed or missing pins while allowing undo and legacy pieces', async () => {
+    const press = hisPress(sha).body
+    const check = (row: Body, body: Body) => checkPublishBind(store(bytes, { piece: row }) as never, body, WEEK)
+    for (const row of [{ ...piece, scheduled_for: '2026-11-18' }, { ...piece, state: 'dropped' }, { ...piece, buried_at: press.at }]) {
+      await expect(check(row, press)).rejects.toMatchObject({ status: 409, message: 'not_this_day' })
+      await expect(check(row, { ...press, approved: false })).resolves.toBeUndefined()
+    }
+    const { manifest_sha256, ...legacy } = press
+    const array = { ...press, manifest_sha256: [manifest_sha256] }
+    expect(validBody('picks', 'mon-publish', array)).toBe(false)
+    await expect(check(piece, array)).rejects.toMatchObject({ status: 409 })
+    await expect(check(piece, legacy)).rejects.toMatchObject({ status: 409 })
+    await expect(check({ ...piece, meta: {} }, legacy)).resolves.toBeUndefined()
+  })
+
   it('reads the newest library copy whose bytes match the hash the library recorded', async () => {
     expect((await readDrafts(store(bytes) as never, [piece])).get(PIECE)?.sha256).toBe(sha)
     expect((await readDrafts(store(bytes, { libSha: 'f'.repeat(64) }) as never, [piece])).size).toBe(0)
   })
 
+  it('only a zoned press time from this draft onward can appear as approved or be saved', async () => {
+    for (const at of [undefined, '2026-11-15T06:00:00Z', 'November 15 2026 08:00', '2100-01-01T00:00:00Z']) {
+      const press = { ...hisPress(sha), body: { ...hisPress(sha).body, at } }
+      expect(dayManifest(parseDraft(bytes, PIECE)!, [press], 'mon')?.state).toBe('changed')
+      await expect(checkPublishBind(store(bytes) as never, press.body, WEEK)).rejects.toMatchObject({ message: 'manifest_press_time' })
+    }
+  })
+
   it('binds: the draft\'s hash passes, another is manifest_changed, no draft is manifest_not_found', async () => {
-    const body = { kind: 'approve_publish', day: 'mon', piece_id: PIECE, approved: true, manifest_sha256: sha }
+    const body = hisPress(sha).body
     await expect(checkPublishBind(store(bytes) as never, body)).resolves.toBeUndefined()
     await expect(checkPublishBind(store(bytes) as never, { ...body, manifest_sha256: 'e'.repeat(64) })).rejects.toMatchObject({ status: 409, message: 'manifest_changed' })
     await expect(checkPublishBind(store(bytes, { libSha: 'f'.repeat(64) }) as never, body)).rejects.toMatchObject({ status: 409, message: 'manifest_not_found' })
@@ -156,7 +214,7 @@ describe('a corrected article and its delivery files (offline)', () => {
       const meta = { materials, fact_check, fact_ledger }
       const parent_sha256 = checkedParent(meta, body)
       expect(parent_sha256).toBeTruthy()
-      return { ...piece, body, meta: { ...meta, making: { pack: { folder: FOLDER, parent_sha256 } } } }
+      return { ...piece, body, meta: { ...meta, making: { pack: { folder: FOLDER, parent_sha256, pack_sha256: sha256('pack ' + body), manifest_sha256: sha256(draftBytes(body)) } } } }
     }
     const old = check(42, '2026-11-15T06:00:00Z')
     const next = check(24, '2026-11-15T08:00:00Z')
@@ -180,7 +238,12 @@ describe('a corrected article and its delivery files (offline)', () => {
     updated.assets[0].sha256 = sha256('fixture short ' + next.body)
     const corrected = Buffer.from(JSON.stringify({ ...JSON.parse(draftBytes(next.body).toString()), qa: updated.qa,
       assets: updated.assets.map((a, i) => ({ ...a, order: i + 1 })) }))
+    expect(await visible(next, corrected)).toBeUndefined() // an uploaded draft outside the recorded pack
+    next.meta.making.pack.manifest_sha256 = sha256(corrected)
     const draft = await visible(next, corrected)
+    const oldCached = inputs(presses, { [PIECE]: parseDraft(bytes, PIECE)! })
+    oldCached.pieces = [next]
+    expect(buildView(oldCached).days.find(d => d.day === 'mon')!.manifest).toBeNull()
     expect(dayManifest(draft, presses, 'mon')?.state).toBe('changed')
     const renewed = hisPress(sha256(corrected), 4)
     expect(dayManifest(draft, [renewed], 'mon')?.state).toBe('approved')
@@ -190,14 +253,17 @@ import json, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, 'scripts/post-pack')
 import build, making, piece_manifest as pm
-before, after, body, data = json.load(sys.stdin)
+before, after, body, data, initial, first_parent, new_parent = json.load(sys.stdin)
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     post = root / 'post.json'
     def pack(text):
+        (root / 'manifest.draft.json').write_text(data if text == body else initial, encoding='utf-8', newline=chr(10))
         post.write_text(json.dumps(dict(date='2026-11-16', subchannel='follow_the_money', subject='The weekly register',
-            piece_id=after['body']['piece_id'], files=[dict(kind='fact-checked-text', text=text)])))
-        return build.build(post, root, replace=True, today='2026-11-16')
+            piece_id=after['body']['piece_id'], files=[dict(kind='fact-checked-text', text=text),
+            dict(category='publish', file='manifest.draft.json', purpose='Review the exact assets and words.')])))
+        checked = dict(parent_sha256=new_parent if text == body else first_parent, text_sha256=pm.sha256(text))
+        return build.build(post, root, replace=True, today='2026-11-16', checked=checked)
     pack('The total was 42.')
     replaced = pack(body)
     assert 'previous' in replaced
@@ -205,6 +271,8 @@ with tempfile.TemporaryDirectory() as tmp:
     current = list(root.rglob('.pack.json'))
     assert len(current) == 1
     patch = making.pack_patch(current[0].parent)
+    assert patch['pack']['checked_parent_sha256'] == new_parent
+    assert patch['pack']['manifest_sha256'] == after['body']['manifest_sha256']
     def seal(press):
         return pm.encode(pm.seal(data.encode(), dict(id=press['doc_id'], updated_by=press['updated_by'], body=press['body'])))
     try:
@@ -215,7 +283,8 @@ with tempfile.TemporaryDirectory() as tmp:
     sealed = seal(after)
     assert sealed == seal(after)
     print(json.dumps(dict(checked=patch['pack']['checked_text_sha256'], digest=pm.sha256(sealed), current=len(current))))
-`], { input: JSON.stringify([presses[0], renewed, next.body, corrected.toString()]), encoding: 'utf8' }))
+`], { input: JSON.stringify([presses[0], renewed, next.body, corrected.toString(), bytes.toString(),
+      old.meta.making.pack.parent_sha256, next.meta.making.pack.parent_sha256]), encoding: 'utf8' }))
     expect(receipt).toEqual({ checked: sha256(next.body), digest: expect.stringMatching(/^[a-f0-9]{64}$/), current: 1 })
   })
 })

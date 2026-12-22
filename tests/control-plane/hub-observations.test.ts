@@ -44,7 +44,8 @@ beforeEach(() => {
   })
   // Event 3 fails the fact gate; event 4 is plain news the curation prosecutor kills.
   io.facts.mockImplementation(async (body: string) => ({ version: 1, body_hash: bodyHash(body), passed: !body.includes('event 3'),
-    independent_checker: 'fixture', blocking: 0, claims: [{ on_file: { verdict: body.includes('event 3') ? 'contradicted' : 'supported' }, verdict: 'supported' }] }))
+    independent_checker: 'fixture', blocking: body.includes('event 3') ? 1 : 0, claims: [{ sentence: body, claim: body,
+      on_file: { verdict: body.includes('event 3') ? 'contradicted' : 'supported', primary: true, quote: body }, verdict: body.includes('event 3') ? 'contradicted' : 'verified_on_file' }] }))
   io.panel.mockImplementation(async (input: { artifact: string }) => {
     const plain = input.artifact.includes('event 4')
     return { verdicts: [{ judge: 'idea', score: 8, verdict: 'pass' }, { judge: 'angle', score: plain ? 4 : 7, verdict: plain ? 'revise' : 'pass' },

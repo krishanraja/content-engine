@@ -1,0 +1,473 @@
+"""Read a private pack, compare an edit or the last saved version, explain the next step.
+
+The report contains excerpts of the article. It has no script, external requests,
+approval control or write-back. Only --report writes a file, outside the pack.
+"""
+import base64
+import os
+import re
+from dataclasses import dataclass, field
+from datetime import date, datetime, timezone
+from html import escape
+from pathlib import Path
+
+import library
+from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
+                            current_pack, matches_pack, read_manifest, sha256_of)
+
+
+@dataclass
+class Version:
+    folder: Path
+    data: dict
+    digest: str
+    name: str = ''
+
+
+def version_info(out, version):
+    """Read a history marker safely before spending time hashing a potentially unrelated video."""
+    out = Path(out).resolve()
+    match = re.fullmatch(r'\.previous-([0-9a-f]{64})-[a-z0-9_]+', version)
+    if not match:
+        raise PackError('Choose an intact previous version under this output directory.')
+    saved = out / version / 'pack'
+    # A process killed between the two renames leaves the original marker in the archive.
+    marker = saved / ARCHIVED if (saved / ARCHIVED).exists() else saved / MANIFEST
+    if marker.resolve() != marker or not marker.is_file() or sha256_of(marker) != match[1]:
+        raise PackError('Choose an intact previous version under this output directory.')
+    return saved, marker, read_manifest(marker), match[1]
+
+
+def verified_version(out, version):
+    if re.fullmatch(r'[0-9a-f]{12,64}', version):
+        # Repeated restores can leave multiple safe copies of the same bytes.
+        # Never choose implicitly between two different manifest hashes.
+        names = sorted(path.name for path in Path(out).glob(f'.previous-{version}*')
+                       if re.fullmatch(r'\.previous-[0-9a-f]{64}-[a-z0-9_]+', path.name))
+        if len({name.split('-')[1] for name in names}) != 1:
+            raise PackError('That code does not identify one version. Use the full archive name shown by --inspect.')
+        for name in names:
+            try:
+                return verified_version(out, name)
+            except (PackError, OSError, RuntimeError):
+                continue
+        raise PackError('No intact copy of that version remains. The current pack is untouched.')
+    saved, marker, data, digest = version_info(out, version)
+    if not matches_pack(saved, data, marker.name) or sha256_of(marker) != digest:
+        raise PackError('The previous pack changed or is incomplete. The current pack is untouched.')
+    return saved, marker, data, digest
+
+
+def history(folder, piece_id, active=None):
+    """Newest displacement first. A repeat of the same verified bytes is one recovery choice."""
+    retained, refused, seen = [], 0, {active}
+    if not library.is_post_folder(folder.name):
+        return retained, refused
+    candidates = []
+    for path in folder.parent.glob('.previous-*'):
+        try:
+            candidates.append((path.lstat().st_mtime_ns, path.name))
+        except OSError:
+            refused += 1
+    for _, name in sorted(candidates, reverse=True):
+        try:
+            saved, marker, data, digest = version_info(folder.parent, name)
+            if data['post_folder'] != folder.name or (piece_id and data.get('piece_id') != piece_id):
+                continue
+            if digest in seen:
+                continue
+            if not matches_pack(saved, data, marker.name) or sha256_of(marker) != digest:
+                refused += 1
+                continue
+            retained.append(Version(saved, data, digest, name))
+            seen.add(digest)
+        except (OSError, RuntimeError, ValueError):
+            refused += 1
+    return retained, refused
+
+
+def files_by_path(version):
+    return {item['path']: item for item in version.data['files']} if version else {}
+
+
+def file_changes(before, after):
+    """Account for additions, removals and edits. Hash identity alone does not establish editorial readiness."""
+    prior, current = files_by_path(before), files_by_path(after)
+    rows = []
+    for name in sorted(set(prior) | set(current)):
+        old, new = prior.get(name), current.get(name)
+        state = 'Verified' if not before else 'New' if not old else 'Removed' if not new else (
+            'Changed' if new['sha256'] != old['sha256'] else 'Same bytes')
+        rows.append((name, state, (new or old)['sha256']))
+    return rows
+
+
+def reused_work(previous, current):
+    """Flag exact reuse across a changed article or evidence revision. Reuse is a review prompt,
+    not proof of an error. The draft can change only its date while keeping all the channel copy."""
+    if not previous or not current.data.get('checked_text_sha256'):
+        return []
+    if all(previous.data.get(key) == current.data.get(key) for key in ('checked_text_sha256', 'checked_parent_sha256')):
+        return []
+    old = {f['sha256'] for f in previous.data['files']}
+    ignored = {library.POST_README, current.data['checked_text_path'], DRAFT}
+    reused = [name for name, item in files_by_path(current).items() if name not in ignored and item['sha256'] in old]
+    if DRAFT in files_by_path(previous) and DRAFT in files_by_path(current):
+        first = checked_draft(previous.folder, previous.data)
+        last = checked_draft(current.folder, current.data)
+        old_assets = {asset['sha256'] for asset in first['assets']}
+        reused.extend('Draft asset · ' + asset['name'] for asset in last['assets'] if asset['sha256'] in old_assets)
+        old_words = {e['words'] for e in first['channels'].values()}
+        reused.extend('Channel text · ' + name for name, e in last['channels'].items() if e['words'] in old_words)
+    return reused
+
+
+# Do not turn $15.50 into 50, or the middle three figures of a seven-digit
+# count into a standalone claim. Include the sign, unit or whole ISO date.
+FIGURE = re.compile(r'(?:[+−-]?[£$€¥₹]?[+−-]?\d+(?:[.,:/\u202f\xa0-]\d+)*(?:%|[kKmMbB]\b)?)')
+
+
+def difference(before, after):
+    """Bound the excerpt around the first edit, even in a long, repetitive article.
+
+    Only one continuous change is marked. Multiple edits are identified as such
+    by describing this as the first difference, not a complete word-level diff.
+    """
+    left, right = 0, 0
+    common = min(len(before), len(after))
+    while left < common and before[left] == after[left]:
+        left += 1
+    while right < common - left and before[-right - 1] == after[-right - 1]:
+        right += 1
+    # Keep a number or word whole, for example 42 -> 24 or 2 -> 24.
+    if left and any(left < len(t) and t[left].isalnum() for t in (before, after)):
+        while left > 0 and before[left - 1].isalnum():
+            left -= 1
+    while right and before[-right].isalnum():
+        right -= 1
+
+    def excerpt(text):
+        begin, end = left, len(text) - right
+        for token in FIGURE.finditer(text):
+            if token.start() > end:
+                break
+            if token.start() < begin < token.end():
+                begin = token.start()
+            if token.start() < end < token.end():
+                end = token.end()
+        start = max(begin - 85, text.rfind('\n', 0, begin) + 1)
+        stop = min(len(text), end + 75)
+        newline = text.find('\n', end, stop)
+        if newline >= 0:
+            stop = newline
+        prefix = ('…' if start and text[start - 1] != '\n' else '') + text[start:begin]
+        change = text[begin:end]
+        if len(change) > 150:
+            change = change[:147].rstrip() + '…'
+        suffix = text[end:stop] + ('…' if stop < len(text) and text[stop] != '\n' else '')
+        return prefix, change, suffix
+    return excerpt(before), excerpt(after)
+
+
+@dataclass
+class Review:
+    folder: Path
+    current: Version | None = None
+    previous: list = field(default_factory=list)
+    refused: int = 0
+    reused: list[str] = field(default_factory=list)
+    new_check: bool = False
+    issue: str = ''
+    warning: str = ''
+    compared: bool = False
+    before: str = ''
+    after: str = ''
+
+    @property
+    def changed(self):
+        return bool(self.before and self.after and self.before != self.after)
+
+    @property
+    def status(self):
+        if self.issue:
+            return 1
+        if self.warning or self.reused or (self.compared and self.changed):
+            return 2
+        return 0
+
+    def affected(self):
+        if not self.current:
+            return ''
+        paths = files_by_path(self.current)
+        labels = []
+        for name in paths:
+            if name in (library.POST_README, self.current.data.get('checked_text_path')):
+                continue
+            lower = name.lower()
+            if lower.endswith(('.srt', '.vtt')):
+                labels.append('captions')
+            elif 'carousel' in lower:
+                labels.append('carousel')
+            elif name == DRAFT:
+                labels.append('channel copy')
+            elif name.startswith(library.VIDEO + '/'):
+                labels.append('video files')
+            elif name.startswith(library.COVERS + '/'):
+                labels.append('images')
+            elif name.startswith(library.SOCIAL + '/'):
+                labels.append('social posts')
+            else:
+                labels.append('related files')
+        labels = list(dict.fromkeys(labels))
+        return ' and '.join([', '.join(labels[:-1]), labels[-1]]) if len(labels) > 1 else ''.join(labels)
+
+    def message(self):
+        if self.issue:
+            action = ('Restore a verified version below or rebuild from the sources.' if self.previous
+                      else 'Keep the folder aside and rebuild from the original sources.')
+            if not self.current and (self.folder.exists() or self.folder.is_symlink()):
+                action = 'Move the damaged folder aside without deleting it. ' + action
+            return ('Check the edit.' if self.current else 'Keep this pack on hold.', self.issue,
+                    'Choose a readable article file and compare again.' if self.current else action)
+        previous = ''
+        number = False
+        if self.changed:
+            old, new = (part[1] for part in difference(self.before, self.after))
+            number = all(FIGURE.fullmatch(word) for word in (old, new))
+            if number:
+                previous = f'The earlier article says {old}. '
+            elif old.strip() and len(old) <= 55 and '\n' not in old:
+                previous = f'The earlier text reads “{old}”. '
+        if self.changed and self.compared:
+            return ('Check the new number.' if number else 'The article changed.',
+                    previous + 'The original pack is intact. The edit needs a fresh check.',
+                    'Compare the edit with its source. Rerun the fact check before rebuilding the files.')
+        if self.reused:
+            reason = 'The source check changed.' if self.new_check and not self.changed else 'The article changed.'
+            return ('Check the reused files.', previous + reason + ' Some work is identical to the earlier version.',
+                    'Check each item below against the current source. Correct any old claim and repeat QA before approval.')
+        if self.warning:
+            return ('Check the date.', self.warning, 'Compare the pack with the latest article and evidence before using it.')
+        if self.changed:
+            return ('Review the new version.', previous + 'Both local versions passed their file checks.',
+                    'Review the changed files together. Check the current evidence and approvals in Control Center.')
+        if self.new_check:
+            return ('The source check changed.', 'The article text matches. Its evidence or fact check was renewed.',
+                    'Check the current source and publish decision before using these files.')
+        if self.compared:
+            return ('The article matches.', 'The edit matches the packed text. Source or decision records may still have changed.',
+                    'Check the evidence and current decisions in Control Center.')
+        return ('The files match.', 'Every file listed in the local manifest is present and unchanged.',
+                'Check the article, sources and current decisions in Control Center before use.')
+
+    def lines(self):
+        title, reason, action = self.message()
+        lines = [title]
+        if self.changed:
+            old, new = difference(self.before, self.after)
+            lines += ['Before    ' + ''.join(old), ('Edit      ' if self.compared else 'Current   ') + ''.join(new)]
+        lines.extend([reason, 'Next      ' + action])
+        if self.changed and self.affected():
+            lines.append('Recheck   ' + self.affected())
+        lines.extend('Reused    ' + name for name in self.reused)
+        if self.warning and self.warning != reason:
+            lines.append(self.warning)
+        if self.current:
+            data = self.current.data
+            lines += [f"Verified {len(data['files'])} local files. Packed {data['packed_on']} UTC.",
+                      f'Manifest  {self.current.digest}', f"Article   {data.get('checked_text_sha256') or 'no checked text'}"]
+            if data.get('checked_parent_sha256'):
+                lines.append('Check     ' + data['checked_parent_sha256'])
+        if self.refused:
+            lines.append(f'Unverified history in this output directory. Leave {self.refused} record(s) aside.')
+        for version in self.previous:
+            lines.append(f"Restore {version.digest[:12]}  {version.data['packed_on']}  {version.name}")
+        lines.append('Approval and publication were not checked. Nothing sent.')
+        return [re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', line) for line in lines]
+
+
+def review(folder, max_days=None, today=None, compare=None):
+    folder = Path(folder).absolute()
+    result = Review(folder, compared=compare is not None)
+    piece = None
+    try:
+        data, digest = current_pack(folder)
+        piece = data.get('piece_id')
+        age = ((today or datetime.now(timezone.utc).date()) - date.fromisoformat(data['packed_on'])).days
+        if age < 0:
+            raise PackError('This pack is dated in the future. Check the clock and rebuild.')
+        result.current = Version(folder, data, digest)
+        if max_days is not None and age > max_days:
+            unit = 'day' if max_days == 1 else 'days'
+            result.warning = f'Check freshness. Age in days: {age}. Your limit is {max_days} {unit}.'
+    except (ValueError, RuntimeError, OSError) as error:
+        result.issue = str(error)
+    result.previous, result.refused = history(folder, piece, result.current.digest if result.current else None)
+    if not result.current:
+        return result
+    try:
+        # An editor may fix captions first and slides a build later. Keep
+        # comparing against the preceding article until every carry-over is visible.
+        prior = next((v for v in result.previous if any(v.data.get(key) != data.get(key)
+                      for key in ('checked_text_sha256', 'checked_parent_sha256'))), None)
+        if prior:
+            result.reused = reused_work(prior, result.current)
+            result.new_check = (bool(data.get('checked_parent_sha256'))
+                                and data.get('checked_parent_sha256') != prior.data.get('checked_parent_sha256')
+                                and data.get('checked_text_sha256') == prior.data.get('checked_text_sha256'))
+        if compare is not None:
+            candidate = Path(compare)
+            if not data.get('checked_text_path'):
+                raise PackError('This pack contains no checked article. Rebuild it with one before comparing text.')
+            if not candidate.is_file():
+                raise PackError('The revised article could not be found.')
+            result.before = checked_article(folder, data)
+            result.after = article_text(candidate)
+            if not result.after:
+                raise PackError('The revised article is empty.')
+        elif result.previous and data.get('checked_text_path'):
+            previous = result.previous[0]
+            result.before = checked_article(previous.folder, previous.data) or ''
+            result.after = checked_article(folder, data)
+    except (OSError, UnicodeError):
+        result.issue = 'The revised article must be a readable UTF-8 text file.'
+    except PackError as error:
+        result.issue = str(error)
+    return result
+
+
+def stylesheet():
+    """A self-contained private file. Keep the open licenses with the three original typefaces."""
+    fonts = library.ROOT / 'assets/fonts/makeyourmindup'
+    rules = []
+    for family, file, licence, weight in [('Fraunces', 'Fraunces-Upright-Variable', 'Fraunces', '100 900'),
+                                           ('Outfit', 'Outfit-Variable', 'Outfit', '100 900'),
+                                           ('DMMono', 'DMMono-Regular', 'DM-Mono', '400')]:
+        data = base64.b64encode((fonts / (file + '.ttf')).read_bytes()).decode('ascii')
+        notice = (fonts / f'OFL-{licence}.txt').read_text(encoding='utf-8')
+        rules += [f'/* {notice} */', f'@font-face{{font-family:{family};font-weight:{weight};font-display:swap;'
+                  f'src:url(data:font/ttf;base64,{data}) format("truetype")}}']
+    return '\n'.join(rules) + Path(__file__).with_suffix('.css').read_text(encoding='utf-8')
+
+
+def quote(parts):
+    prefix, change, suffix = (escape(s) for s in parts)
+    middle = f'<mark>{change}</mark>' if change else ''
+    return f'<blockquote dir="auto">{prefix}{middle}{suffix}</blockquote>'
+
+
+def file_details(result):
+    current = result.current
+    if not current:
+        return ''
+    previous = result.previous[0] if result.previous and not result.compared else None
+    changes = file_changes(previous, current)
+    rows = ''.join(f'<li><div class="row"><span>{escape(name)}</span><span class="state">{state}</span></div>'
+                   f'<code>{digest}</code></li>' for name, state, digest in changes)
+    pins = [('Packed UTC', build_time(current.data)), ('Manifest', current.digest)]
+    if current.data.get('checked_text_sha256'):
+        pins.append(('Article', current.data['checked_text_sha256']))
+    if current.data.get('checked_parent_sha256'):
+        pins.append(('Source check', current.data['checked_parent_sha256']))
+    if current.data.get('piece_id'):
+        pins.append(('Piece', str(current.data['piece_id'])))
+    if DRAFT in files_by_path(current):
+        pins.append(('Review draft', files_by_path(current)[DRAFT]['sha256']))
+    meta = ''.join(f'<div class="pin"><dt class="label">{label}</dt><dd><code>{escape(v)}</code></dd></div>' for label, v in pins)
+    return (f'<details><summary>Files and checksums</summary><dl>{meta}</dl>'
+            f'<p class="note">SHA-256 identifies the exact bytes in each file. A match says nothing about editorial approval.</p>'
+            f'<ul>{rows}</ul></details>')
+
+
+def version_details(result):
+    if not result.previous and not result.refused:
+        return ''
+    rows = ''.join(f'<li><div class="version"><time>{escape(build_time(v.data))}</time>'
+                   f'<span class="label">{len(v.data["files"])} files</span></div>'
+                   f'<code>python3 scripts/post-pack/build.py --out "DIR" --restore {v.digest[:12]}</code>'
+                   f'<code>{escape(v.name)}</code></li>'
+                   for v in result.previous)
+    note = ('<p>Some saved versions could not be verified. Keep those folders aside.</p>' if result.refused else '')
+    how = ('<p>Check the date and version. Run its command from the repository root, replacing DIR with the output directory.</p>'
+           '<p class="note">This replaces the local pack and keeps the displaced files separately. It leaves decisions unchanged.</p>'
+           if rows else '<p>No verified restore point was found.</p>')
+    return f'<details><summary>Recovery history ({len(result.previous)})</summary>{note}{how}<ul>{rows}</ul></details>'
+
+
+def render(result):
+    title, reason, action = result.message()
+    current = result.current
+    heading = 'On hold' if result.status == 1 else 'Edit on hold' if result.changed and result.compared else 'Check needed' if result.status == 2 else 'Files verified'
+    subject = current.data.get('headline') if current else None
+    subject = subject if isinstance(subject, str) and subject.strip() else result.folder.name
+    focus, comparison = '', ''
+    if result.changed:
+        before, after = difference(result.before, result.after)
+        old, new = ('Packed article', 'Proposed edit') if result.compared else ('Previous pack', 'Current pack')
+        focus = f'<div class="focus"><p class="label">{new}</p>{quote(after)}</div>'
+        comparison = f'''<details><summary>Compare the two versions</summary>
+        <div class="compare"><div class="before"><p class="label">{old}</p>{quote(before)}</div>
+        <div><p class="label">{new}</p>{quote(after)}</div></div>
+        <p class="note">Excerpts start at the first change. Check both complete articles for other edits.</p></details>'''
+    count = len(current.data['files']) if current else 0
+    when = date.fromisoformat(current.data['packed_on']).strftime('%d %b %Y').lstrip('0') if current else ''
+    local = (f'{count} files verified. Packed {when} UTC.' if current
+             else 'No current pack verified. Leave these files out of delivery.')
+    if current and result.changed:
+        affected = result.affected()
+        if affected:
+            local += f' Recheck the {affected}.'
+        if not result.compared and result.previous:
+            changes = file_changes(result.previous[0], current)
+            different = sum(1 for _, state, _ in changes if state != 'Same bytes')
+            local += f' {different} of {len(changes)} files changed.'
+    reused = ''
+    if result.reused:
+        items = ''.join(f'<li>{escape(name)}</li>' for name in result.reused)
+        reused = f'<section class="next"><h2 class="label">Reused work</h2><ul>{items}</ul></section>'
+    warning = f'<p>{escape(result.warning)}</p>' if result.warning and result.warning != reason else ''
+    return f'''<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">{PRIVATE_MARKER}<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{escape(title)} · Content Engine</title><style>{stylesheet()}</style></head>
+<body class="{'hold' if result.status else 'verified'}"><main>
+<header><span>Content Engine</span><span class="status">{heading}</span></header>
+<p class="label">Local review &nbsp;/&nbsp; <bdi>{escape(subject)}</bdi></p><h1>{escape(title)}</h1>
+{focus}<p>{escape(reason)}</p>{warning}
+<section class="next"><h2 class="label">Next step</h2><p>{escape(action)}</p></section>
+{reused}
+<section class="next"><h2 class="label">Local pack</h2><p>{escape(local)}</p></section>
+{comparison}{file_details(result)}{version_details(result)}
+<details><summary>Which decisions still apply?</summary>
+<p>Keep the idea choice and the original decision record. Revisit the narrative if the story changed.
+A revised script needs its own review. Check each caption, image and slide against the article.</p>
+<p>Only the editor’s publish press can approve the exact files and channel copy. A post link from Growth or a manual live record is separate evidence.</p></details>
+<footer><span>Approvals and publication unchecked</span><span>Nothing sent</span></footer>
+</main></body></html>
+'''
+
+
+def write_report(result, target):
+    """Never overwrite an existing file, or put private excerpts in a deliverable pack."""
+    path = Path(target).absolute()
+    parent = path.parent.resolve()
+    pack = result.folder.resolve()
+    if path.suffix.lower() != '.html' or not parent.is_dir():
+        raise PackError('Choose a new .html file in an existing private folder.')
+    if parent.is_relative_to(pack) or any((p / MANIFEST).exists() or (p / ARCHIVED).exists()
+                                         or p.name.startswith(('.previous-', '.building-', '.restoring-'))
+                                         for p in (parent, *parent.parents)):
+        raise PackError('Save the private review outside every pack and its history.')
+    html = render(result).encode('utf-8')
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        raise PackError('This report path is already in use. Choose a new .html name.')
+    try:
+        with os.fdopen(fd, 'wb') as handle:
+            handle.write(html)
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+    return path

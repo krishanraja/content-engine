@@ -49,6 +49,23 @@ describe('his answer for each day', () => {
     expect(yes.sat).toMatchObject({ approved: true, via: 'words', words: 'can you just approve Weds, Fri and Sat for me here' })
     expect(yes.fri).toMatchObject({ approved: true, via: 'publish_press' })
   })
+  it('reads his publish press on all six publishing days and keeps Sunday free', () => {
+    const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
+    const rows = days.map(day => ({ doc_id: `${day}-publish`, updated_by: 'Krish',
+      body: { kind: 'approve_publish', day, approved: true, at: '2026-11-02T09:00:00Z' } }))
+    expect(Object.keys(yesByDay(rows))).toEqual(days.slice(0, 6))
+  })
+  it('matches the document day and honours a simultaneous or later Undo in either order', () => {
+    const press = { doc_id: 'wed-publish', updated_by: 'Krish',
+      body: { kind: 'approve_publish', day: 'wed', approved: true, at: '2026-11-02T22:00:00Z' } }
+    expect(yesByDay([{ ...press, doc_id: 'fri-publish' }])).toEqual({})
+    expect(yesByDay([{ ...press, body: { ...press.body, at: '2026-02-31T22:00:00Z' } }])).toEqual({})
+    for (const at of ['2026-11-02T22:00:00.000Z', '2026-11-02T22:00:00.000001Z']) {
+      const undo = { doc_id: 'yes-wed-board', updated_by: 'Krish', body: board({ approved: false, at }) }
+      expect(yesByDay([press, undo]).wed.approved).toBe(false)
+      expect(yesByDay([undo, press]).wed.approved).toBe(false)
+    }
+  })
   it('a board yes or a publish press that is not his own login counts for nothing', () => {
     const yes = yesByDay([
       { doc_id: 'yes-wed-board', body: board(), updated_by: 'engine_operator' },

@@ -17,8 +17,8 @@ const SOURCES = [
 
 const checked = (verdict: CheckedClaim['verdict']): CheckedClaim => ({
   sentence: 's', claim: 'c', kind: 'number',
-  on_file: { verdict: 'supported', quote: null, note: null },
-  independent: { verdict: 'supported', evidence: null, url: null, checker: 'perplexity:sonar-pro', correct_value: null },
+  on_file: { verdict: 'supported', quote: 'The quoted passage.', note: null, primary: true },
+  independent: { verdict: verdict === 'verified_on_file' ? 'unclear' : 'supported', evidence: 'The quoted passage.', url: 'https://example.test/source', checker: 'perplexity:sonar-pro', correct_value: null },
   verdict,
 })
 
@@ -290,6 +290,25 @@ describe('the gate', () => {
     assert.equal(fc.body_hash, bodyHash(body))
     assert.equal(fc.single_source, 1)
     assert.equal(gateStatus({ fact_check: fc }, body).ok, true)
+  })
+  test('an old web-only record with no citation or with conflicting evidence must be checked again', () => {
+    const web = checked('verified_web')
+    web.sentence = body
+    web.on_file.verdict = 'not_found'
+    for (const url of [null, 'http://', 'https://?', 'https://wrong host', 'file:///tmp/a']) {
+      web.independent.url = url
+      const fact_check = summarise([web], [], body, 'fixture')
+      expect(gateStatus({ fact_check }, body).ok).toBe(false)
+      const hash = sourcesHash({})
+      const ledger = { version: FACT_GATE_VERSION, sources_hash: hash, sentences: {
+        [sentenceKey(body)]: { status: 'passed' as const, claims: [web], at: fact_check.ran_at } } }
+      expect(carryForward(body, [web], [], ledger, hash).toCheck).toEqual([web])
+      expect(settle(body, fact_check, undefined, hash).sentences).toEqual({})
+    }
+    web.independent.url = 'https://example.test/evidence'
+    expect(gateStatus({ fact_check: summarise([web], [], body, 'fixture') }, body).ok).toBe(true)
+    web.on_file.verdict = 'contradicted'
+    expect(gateStatus({ fact_check: summarise([web], [], body, 'fixture') }, body).ok).toBe(false)
   })
   test('a check survives save-draft cleaning the dashes, and not a changed number', () => {
     const raw = 'Cisco did the sums \u2014 $900 million a year across 2025\u20132026.'
@@ -777,6 +796,10 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     if (!both.ok) return
     assert.deepEqual(both.fact_check.signed_off!.map(s => [s.decided_by, s.verdict]), [['Krish', 'unverified'], ['Krish', 'unverified']])
     assert.equal(gateStatus({ fact_check: both.fact_check }, body).ok, true)
+    for (const broken of [{ at: '' }, { verdict: '' }, { said: ' ' }, { decided_by: 'fixture' }]) {
+      const signs = both.fact_check.signed_off!.map(s => ({ ...s, ...broken }))
+      assert.equal(gateStatus({ fact_check: { ...both.fact_check, signed_off: signs } }, body).ok, false)
+    }
     // A changed word in the body still undoes the whole check.
     assert.equal(gateStatus({ fact_check: both.fact_check }, body + 'y').ok, false)
   })
@@ -808,6 +831,8 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     const rerun = summarise([line('Think of it as a car.', 'unverified')], [], body, 'perplexity:sonar-pro')
     assert.equal(carrySignOffs(signed.fact_check, rerun).signed_off!.length, 1)
     const disputed = summarise([line('Think of it as a car.', 'contradicted'), ...rerun.claims], [], body, 'fixture')
+    expect(gateStatus({ fact_check: { ...disputed, passed: true, blocking: 0 } }, body).ok).toBe(false)
+    expect(gateStatus({ fact_check: { ...rerun, passed: true, claims: [null] } }, body).ok).toBe(false)
     expect(carrySignOffs(signed.fact_check, disputed).signed_off).toBeUndefined()
     expect(signOff(disputed, [{ sentence: 'Think of it as a car.', said: 'fixture' }]).ok).toBe(false)
     expect(gateStatus({ fact_check: { ...disputed, signed_off: signed.fact_check.signed_off } }, body).ok).toBe(false)

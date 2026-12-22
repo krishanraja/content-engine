@@ -27,7 +27,8 @@ import { lockRead, newestScripts, pieceDecisions, scriptSection, scriptsChanged,
 import { dayStyle, motionBank, retiredStyle, type DayStyle, type MotionModule } from './_style.js'
 import { liveByDay, liveLine, livePress, postsFor, publishedNow, todayNY, type LivePost } from './_itsLive.js'
 import { ownerDriveToken, weekPosts, type DrivePost, type PostAsset } from './_drivePosts.js'
-import { currentParent, dayManifest, draftPath, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
+import { gateStatus } from '../_factGate.js'
+import { currentDraft, currentParent, dayManifest, draftPath, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
 import { carriedItems, channelWord, dayLabel, dayOptions, liveOn, readItems, readItemsIn, type GrowthPost, type OffdayItem } from './_offdayItems.js'
 import { ideaStage, lateLine, lateOn, postedStage, truthProblems } from './_stage.js'
@@ -740,14 +741,20 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
       next: 'Both takes are in. Cut the videos now, or let tonight\'s overnight run do it',
       actions: [{ kind: 'run', label: 'Cut the videos now', job: 'produce-day', input: { date, piece: id }, runs_on: GH('produce-day') }] }
   }
-  const posting = postingStarted(live)
+  const posting = postingStarted(live) || i.ticks?.some(t => t.updated_by === 'growth' && isObj(t.body)
+    && t.body.done === true && t.body.day === day && String(t.body.piece_id || '').toLowerCase() === id)
   // His yes for the day (one yes anywhere: a board yes, his typed words carried from a session, or Approve for publish)
   // means the day is approved: nothing is left for him to press (Krish, 2026-11-11: "I don't want you to give me back
   // work to do, buttons to click on the publish board").
   const yes = yesByDay(i.picks)[day]
   // Growth's own record of what it has scheduled for the piece (POST /offday-posts, a piece's entries; _posted.ts).
-  const queued = scheduledOf(i.ticks, day, id)
+  const reported = scheduledOf(i.ticks, day, id)
+  const queued = reported.filter(q => Date.parse(q.due_at) >= i.now.getTime())
   if (!posting && yes?.approved) {
+    if (reported.length && !queued.length) {
+      return { ...v, stop: 4, who: 'growth', runs_on: 'Growth records the post link',
+        next: 'The scheduled time passed without a post link. Check the channel before retrying.', actions: [] }
+    }
     const when = queued.length ? `Scheduled: ${[...new Set(queued.map(q => q.label))].join(', ')}, from ${approvedWhen(queued[0].due_at)}` : 'Ready to post: Growth posts it on the day'
     return { ...v, stop: 4, who: 'growth', runs_on: 'Growth posts it on the day',
       next: `Approved${yes.via === 'words' ? ' in your words' : ''}. ${when}`,
@@ -951,26 +958,34 @@ export function buildView(i: ViewInputs): WeekView {
     // ideas board only (Ruling, Krish, 2026-11-13: the publish board shows only what he approved): the day's own lead and
     // presses never carry one. The held lines stay as data; a held piece that is not one of the day's options takes its
     // Approve to the ideas board through the model.
-    const held: Held[] = [...(gate.held.get(d) || []),
-      ...options.filter(o => o.status === 'held')
+    const heldRows = gate.held.get(d) || []
+    const held: Held[] = [...heldRows,
+      ...options.filter(o => o.status === 'held' && !heldRows.some(h => h.piece_id === o.id.toLowerCase()))
         .map(o => ({ piece_id: null, option: o.doc_id, title: /changed/.test(o.held || '') ? HELD_CHANGED : HELD_TITLE, text: `${asSentence(o.title)} ${o.held || ''}`.trim() }))]
     if (SERIES_DAYS.includes(d) && !piece) {
       const listed = new Set(options.map(o => o.id.toLowerCase()))
-      for (const h of gate.held.get(d) || []) {
+      for (const h of heldRows) {
+        if (h.piece_id && gate.unreadable.has(h.piece_id)) continue
         const p = i.pieces.find(x => String(x.id).toLowerCase() === h.piece_id)
         if (p && !listed.has(String(p.id).toLowerCase())) heldPieces.push({ day: d, piece: p, press: approveHeldPress(i, d, p) })
       }
     }
     // His Approve for publish, bound to the piece's manifest, leads while it waits on him (1.8.0).
-    const stale = piece && draftPath(piece) && !currentParent(piece)
-    const manifest = shown && !stale ? dayManifest(i.drafts?.[shown], i.picks, d) : null
-    const checkedPack = piece && draftPath(piece) && isObj(piece.meta) && piece.meta.fact_check
-    if ((stale || (checkedPack && !manifest)) && core.who !== 'done') {
-      core.detail.unshift({ h: 'Package on hold', p: 'There is no verified package for the current article. Check the evidence and file versions before reviewing again. Earlier decisions stay on record.' })
-      core.actions = core.actions.filter(a => !(a.kind === 'press' && a.id === d + '-publish'))
+    const draft = shown ? i.drafts?.[shown] : undefined
+    const manifest = piece && currentDraft(piece, draft) ? dayManifest(draft, i.picks, d) : null
+    const checked = piece && isObj(piece.meta) && piece.meta.fact_check
+    const stale = piece && !currentParent(piece)
+    if ((stale || (checked && !manifest)) && core.who !== 'done') {
+      const evidence = checked ? gateStatus(piece.meta as Body, String(piece.body ?? '')).reason : null
+      const next = evidence ? 'Check the evidence and rebuild the package.'
+        : !draftPath(piece) ? 'Build the package from the checked article.'
+        : stale ? 'Rebuild the files from the latest fact check.'
+        : 'Verify the current draft, its files and its QA record before review.'
+      core.detail.unshift({ h: 'Package on hold', p: [evidence, next, 'Earlier decisions stay on record.'].filter(Boolean).join(' ') })
+      core.actions = core.actions.filter(a => !(a.kind === 'press' && (a.id === d + '-publish' || a.id === 'yes-' + d + '-board')))
       if (core.who === 'growth') {
         core.who = 'stuck'
-        core.next = 'Check the article and rebuild the package before posting.'
+        core.next = next
         core.runs_on = 'A conversation with the editor in Content Engine'
         core.actions = []
       }
@@ -1037,8 +1052,7 @@ export function buildView(i: ViewInputs): WeekView {
     }
     for (const p of d.pieces) {
       const mine = d.piece_id === p.id
-      const ticked = (i.ticks || []).filter(t => t.updated_by === 'growth' && isObj(t.body) && t.body.done === true && t.body.day === d.day && String(t.body.piece_id || '').toLowerCase() === p.id)
-        .map(t => ({ label: String(t.body.label || t.body.step || ''), href: (Array.isArray(t.body.posts) ? (t.body.posts as Body[]).filter(isObj).map(x => x.url).find(u => typeof u === 'string' && /^https:\/\//.test(u)) : undefined) as string | undefined, at: typeof t.body.at === 'string' ? t.body.at : null }))
+      const ticked = dayPosted(i.ticks?.filter(t => isObj(t.body) && String(t.body.piece_id || '').toLowerCase() === p.id), d.day)
       const marks = postsFor(marked[d.day], { piece_id: p.id }).flatMap(x => x.channels.map(c => ({ label: channelWord(c), href: x.url, at: x.at })))
       p.stage = mine && d.who === 'done' && !ticked.length && !marks.length
         ? { state: 'live', label: d.next, at: null, links: [] }

@@ -85,7 +85,8 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
       companies:[],people:[],accusation:false,subject:'a mixing desk in the studio' })
   })
   io.facts.mockImplementation(async (body: string) => ({
-    version:1,body_hash:bodyHash(body),passed:!body.includes('event 8'),independent_checker:'fixture',blocking:0,claims:[{ on_file:{ verdict:'supported' } }],
+    version:1,body_hash:bodyHash(body),passed:!body.includes('event 8'),independent_checker:'fixture',blocking:body.includes('event 8') ? 1 : 0,
+    claims:[{ sentence:body, claim:body, on_file:{ verdict:'supported', primary:true, quote:body }, verdict:body.includes('event 8') ? 'unverified' : 'verified_on_file' }],
   }))
   // The curation gate (Ruling, Krish, 2026-12-01): three lenses and a prosecutor; event 9 is plain news.
   io.panel.mockImplementation(async input => {
@@ -200,12 +201,12 @@ it('picks trend stories by lane, and writes what is moving only from checked sto
 
   const items = [{ id:'t1',trend:'money',date:'2026-11-27',source:'News 1',url:'https://news.example/money/1',headline:'Spending rose',dek:'A firm said spending rose.',why:'Because demand grew.',coverage:1 }]
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:'Spending on AI is rising.',why:'The firm says demand grew.' }))
-  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:true,independent_checker:'fixture',blocking:0,claims:[{ on_file:{ verdict:'supported' } }] }))
+  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:true,independent_checker:'fixture',blocking:0,claims:[{ sentence:body, claim:body, on_file:{ verdict:'supported', primary:true, quote:body }, verdict:'verified_on_file' }] }))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toEqual({ moving:'Spending on AI is rising.',why:'The firm says demand grew.' })
   expect(io.facts.mock.calls.at(-1)![2]).toContain('Because demand grew.')
 
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:'Spending on AI will triple.',why:'Everyone wants it.' }))
-  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:false,independent_checker:'fixture',blocking:1,claims:[{ on_file:{ verdict:'unsupported' } }] }))
+  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:false,independent_checker:'fixture',blocking:1,claims:[{ sentence:body, claim:body, on_file:{ verdict:'not_found' }, verdict:'unverified' }] }))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toBeNull()
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:null,why:null }))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toBeNull()

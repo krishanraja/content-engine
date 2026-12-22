@@ -1,3 +1,7 @@
+import { atOrAfter, validCheck } from '../_checkedTime.js'
+import { yesByDay } from './_yes.js'
+import assetSpec from '../../../../config/asset-spec.json' with { type: 'json' }
+import { dayDate, type PostedDay } from './_posted.js'
 import { checkedParent } from '../_factGate.js'
 import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -62,43 +66,103 @@ export function draftPath(piece: Body): string | null {
 /** The piece manifest's schema ids: /1, and /1.1 when a channel carries a title (scripts/post-pack/piece_manifest.py). */
 export const MANIFEST_SCHEMAS = ['content-engine-piece-manifest/1', 'content-engine-piece-manifest/1.1']
 
-/** A draft's bytes read as the board shows it, or null when it is not a draft of this piece in Growth's shape. */
-export function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null {
-  let d: unknown
-  try { d = JSON.parse(Buffer.from(bytes).toString('utf8')) } catch { return null }
-  // Minor version 1.1 (2026-11-26): an optional per-channel title from the captions step; the board reads both.
-  if (!isObj(d) || !MANIFEST_SCHEMAS.includes(String(d.schema)) || 'approval_sha256' in d) return null
-  if (String(d.piece_id).toLowerCase() !== pieceId.toLowerCase()) return null
-  const assets = (Array.isArray(d.assets) ? d.assets : []).filter(isObj)
-    .filter(a => typeof a.name === 'string' && typeof a.drive_id === 'string' && /^[A-Za-z0-9_-]{10,100}$/.test(a.drive_id) && typeof a.sha256 === 'string' && SHA.test(a.sha256))
-    .map(a => ({ name: String(a.name), drive_id: String(a.drive_id), sha256: String(a.sha256), order: Number(a.order) || 0, url: driveFileUrl(String(a.drive_id)) }))
-    .sort((a, b) => a.order - b.order)
-  // Never present a filtered subset as the whole package being approved.
-  if (!Array.isArray(d.assets) || assets.length !== d.assets.length
-    || new Set(assets.map(a => a.name)).size !== assets.length
-    || new Set(assets.map(a => a.order)).size !== assets.length
-    || assets.some(a => !Number.isSafeInteger(a.order) || a.order < 1)) return null
-  const qa = isObj(d.qa) && typeof d.qa.state === 'string' ? d.qa.state : 'unknown'
-  // Each channel's post (1.40.0): its words and title by sha256, never the words themselves, so the week's schedule binds
-  // exactly the caption his Approve for publish covered. A channel whose words are missing has no post here.
-  const posts: Record<string, DraftPost> = {}
-  for (const [ch, e] of Object.entries(isObj(d.channels) ? d.channels : {})) {
-    if (!isObj(e) || typeof e.words !== 'string' || !e.words.trim()) continue
-    const cover = isObj(e.cover) && typeof e.cover.asset === 'string' && typeof e.cover.sha256 === 'string' && SHA.test(e.cover.sha256)
-      ? { asset: e.cover.asset, sha256: e.cover.sha256, cover_offset_ms: Number.isSafeInteger(e.cover.cover_offset_ms) ? Number(e.cover.cover_offset_ms) : null } : null
-    posts[ch] = { words_sha256: sha256(e.words), title_sha256: typeof e.title === 'string' && e.title.trim() ? sha256(e.title) : null,
-      assets: (Array.isArray(e.assets) ? e.assets : []).filter((a): a is string => typeof a === 'string'), cover }
-  }
-  return { checked_at: isObj(d.qa) ? String(d.qa.checked_at || '') : undefined, piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa, assets, channels: isObj(d.channels) ? Object.keys(d.channels) : [], posts }
+// These constraints are also exercised against piece_manifest.py. The public shape stays Growth's.
+const channels = new Set(['substack-notes', 'threads', 'x', 'instagram', 'facebook', 'tiktok', 'youtube', 'linkedin'])
+const videoChannels = new Set(['instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x'])
+const videos = new Set(['short_video', 'long_video', 'feature_video', 'snackable_video'])
+const covers = new Set(['vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover'])
+const exact = (value: Body, keys: string[]) => Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k))
+
+function knownAsset(name: string): boolean {
+  const names: Record<string, { numbered?: boolean }> = assetSpec.assets as Record<string, { numbered?: boolean }>
+  const numbered = /^([a-z][a-z0-9_]*?)_([1-9][0-9]{0,2})$/.exec(name)
+  return numbered ? names[numbered[1]]?.numbered === true : Object.hasOwn(names, name) && !names[name].numbered
 }
 
-// The public Growth manifest stays in its closed schema. Its exact bytes
-// are approved separately from the parent on the piece's making record.
+// JSON may contain an escaped, unpaired surrogate. It has no UTF-8
+// representation in Python, while the JS encoder silently substitutes U+FFFD.
+const text = (value: unknown): value is string => typeof value === 'string' && !/[\uD800-\uDFFF]/u.test(value)
+const readable = (value: unknown): value is string => text(value) && !!value.replace(/[\u001c-\u001f\u0085\ufeff]/g, '').trim()
+
+function parsePost(ch: string, e: unknown, byName: Map<string, ManifestAsset>, titled: boolean): DraftPost | null {
+  if (!channels.has(ch) || !isObj(e) || Object.keys(e).some(k => !['words', 'alt_text', 'assets', 'cover', 'title'].includes(k))
+    || !readable(e.words) || !Array.isArray(e.assets)
+    || !e.assets.every(n => typeof n === 'string' && byName.has(n)) || new Set(e.assets).size !== e.assets.length
+    || !(e.alt_text === null || (Array.isArray(e.alt_text) && e.alt_text.length === e.assets.length && e.alt_text.every(text)))) return null
+  if ('title' in e && (!titled || !readable(e.title) || [...e.title].length > 100)) return null
+  let cover: DraftPost['cover'] = null
+  if (e.cover != null) {
+    const c = e.cover
+    if (!isObj(c) || !exact(c, ['asset', 'sha256', 'cover_offset_ms']) || typeof c.asset !== 'string' || !covers.has(c.asset)
+      || typeof c.sha256 !== 'string' || byName.get(c.asset)?.sha256 !== c.sha256
+      || (c.cover_offset_ms !== null && (!Number.isSafeInteger(c.cover_offset_ms) || Number(c.cover_offset_ms) < 0))) return null
+    cover = { asset: c.asset, sha256: c.sha256, cover_offset_ms: c.cover_offset_ms === null ? null : Number(c.cover_offset_ms) }
+  } else if (videoChannels.has(ch) && e.assets.some(n => videos.has(n))) return null
+  return { words_sha256: sha256(e.words), title_sha256: typeof e.title === 'string' ? sha256(e.title) : null, assets: e.assets, cover }
+}
+
+/** Never show a filtered subset of the package as the whole thing being approved. */
+export function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null {
+  if (bytes.length > MAX_BYTES) return null
+  let d: unknown
+  try {
+    d = JSON.parse(new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes),
+      (_key: string, value: unknown, context?: { source?: string }) => {
+        // The only numbers permitted here are integer ordinals and offsets.
+        // Python and Growth reject floating-point literals such as 1.0.
+        if (typeof value === 'number' && context?.source && !/^-?\d+$/.test(context.source)) throw new Error('integer required')
+        return value
+      })
+  } catch { return null }
+  if (!isObj(d) || !exact(d, ['schema', 'piece_id', 'qa', 'assets', 'channels'])
+    || typeof d.schema !== 'string' || !MANIFEST_SCHEMAS.includes(d.schema)
+    || typeof d.piece_id !== 'string' || !/^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$/.test(d.piece_id) || d.piece_id !== pieceId.toLowerCase()
+    || !isObj(d.qa) || !exact(d.qa, ['state', 'checked_at']) || !validCheck(d.qa.checked_at)
+    || typeof d.qa.state !== 'string' || !['passed', 'held', 'failed'].includes(d.qa.state)
+    || !Array.isArray(d.assets) || d.assets.length > 40 || !isObj(d.channels) || !Object.keys(d.channels).length) return null
+  const byName = new Map<string, ManifestAsset>()
+  const orders = new Set<number>()
+  for (const a of d.assets) {
+    if (!isObj(a) || !exact(a, ['name', 'drive_id', 'sha256', 'order']) || typeof a.name !== 'string' || !knownAsset(a.name)
+      || typeof a.drive_id !== 'string' || !/^[A-Za-z0-9_-]{10,100}$/.test(a.drive_id)
+      || typeof a.sha256 !== 'string' || !SHA.test(a.sha256) || byName.has(a.name)
+      || typeof a.order !== 'number' || !Number.isSafeInteger(a.order) || a.order < 1 || orders.has(a.order)) return null
+    byName.set(a.name, { name: a.name, drive_id: a.drive_id, sha256: a.sha256, order: a.order, url: driveFileUrl(a.drive_id) })
+    orders.add(a.order)
+  }
+  const posts: Record<string, DraftPost> = {}
+  for (const [ch, e] of Object.entries(d.channels)) {
+    const post = parsePost(ch, e, byName, d.schema === MANIFEST_SCHEMAS[1])
+    if (!post) return null
+    posts[ch] = post
+  }
+  return { checked_at: d.qa.checked_at, piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa: d.qa.state,
+    assets: [...byName.values()].sort((a, b) => a.order - b.order), channels: Object.keys(posts), posts }
+}
+
+// The private pack record joins the checked article to the exact closed Growth draft.
+// A normal piece outside the article gate keeps its existing route.
+function packOf(piece: Body): Body {
+  return isObj(piece.meta) && isObj(piece.meta.making) && isObj(piece.meta.making.pack) ? piece.meta.making.pack : {}
+}
+
 export function currentParent(piece: Body): boolean {
+  if (piece.state === 'dropped' || piece.buried_at) return false
   const meta = isObj(piece.meta) ? piece.meta : {}
-  const pack = isObj(meta.making) && isObj(meta.making.pack) ? meta.making.pack : {}
-  if (!meta.fact_check && !pack.parent_sha256) return true // pieces outside the article gate
+  const pack = packOf(piece)
+  if (!meta.fact_check && !pack.parent_sha256) return true
   return typeof pack.parent_sha256 === 'string' && pack.parent_sha256 === checkedParent(meta, String(piece.body ?? ''))
+    && typeof pack.pack_sha256 === 'string' && SHA.test(pack.pack_sha256)
+}
+
+/** Check cached inputs too. An article pack without a draft may be filed, but cannot be approved. */
+export function currentDraft(piece: Body, draft?: Draft): boolean {
+  if (!draft || draft.piece_id !== String(piece.id).toLowerCase() || !currentParent(piece)) return false
+  const pack = packOf(piece)
+  if (pack.manifest_sha256 && pack.manifest_sha256 !== draft.sha256) return false
+  if (!isObj(piece.meta) || !piece.meta.fact_check) return true
+  return isObj(piece.meta.fact_check) && pack.manifest_sha256 === draft.sha256
+    && atOrAfter(draft.checked_at, piece.meta.fact_check.ran_at)
 }
 
 /** The week's drafts, by piece id: the newest ready library copy of each piece's draft, its bytes matching the hash the
@@ -114,15 +178,13 @@ export async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Ma
     const row = (rows.data as Body[]).find(r => r.path === w.path)
     if (!row || typeof row.object_key !== 'string' || typeof row.sha256 !== 'string') continue
     const meta = w.piece.meta
-    if (isObj(meta) && isObj(meta.fact_check) && !(Date.parse(String(row.ready_at)) >= Date.parse(String(meta.fact_check.ran_at)))) continue
+    if (isObj(meta) && isObj(meta.fact_check) && !atOrAfter(row.ready_at, meta.fact_check.ran_at)) continue
     const file = await db.storage.from(BUCKET).download(row.object_key)
     if (file.error || !file.data) continue
     const bytes = new Uint8Array(await file.data.arrayBuffer())
     if (bytes.length > MAX_BYTES || sha256(bytes) !== row.sha256) continue
     const draft = parseDraft(bytes, w.id)
-    if (!draft) continue
-    // Re-uploading identical old bytes must not revive a previous press.
-    if (isObj(meta) && isObj(meta.fact_check) && !(Date.parse(draft.checked_at || '') >= Date.parse(String(meta.fact_check.ran_at)))) continue
+    if (!draft || !currentDraft(w.piece, draft)) continue
     out.set(w.id, draft)
   }
   return out
@@ -130,8 +192,12 @@ export async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Ma
 
 /** His Approve for publish on a day, as the picks document stands now (his login only), or null. */
 function hisPress(picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?: number }>, day: string) {
-  const doc = picks.find(p => p.doc_id === `${day}-publish` && p.updated_by === 'Krish' && isObj(p.body) && p.body.kind === 'approve_publish')
+  const doc = picks.find(p => p.doc_id === `${day}-publish` && p.updated_by === 'Krish' && isObj(p.body) && p.body.kind === 'approve_publish' && p.body.day === day)
   return doc ? { body: doc.body, revision: Number.isInteger(doc.revision) ? Number(doc.revision) : 0 } : null
+}
+
+function pressTimeCovers(at: unknown, draft: Draft): boolean {
+  return atOrAfter(new Date().toISOString(), at) && (!draft.checked_at || atOrAfter(at, draft.checked_at))
 }
 
 /** The day's manifest with its press: waiting, approved (his press binds exactly this draft) or changed (his press binds
@@ -139,8 +205,10 @@ function hisPress(picks: Array<{ doc_id: string; body: Body; updated_by: string;
 export function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?: number }>, day: string): ViewManifest | null {
   if (!draft) return null
   const his = hisPress(picks, day)
-  const yes = his?.body.approved === true
-  const bound = yes && his!.body.manifest_sha256 === draft.sha256 && String(his!.body.piece_id).toLowerCase() === draft.piece_id
+  // A day-level Undo pauses the release without erasing the old file decision.
+  const withdrawn = yesByDay(picks)[day]?.approved === false
+  const yes = his?.body.approved === true && !withdrawn
+  const bound = yes && pressTimeCovers(his!.body.at, draft) && his!.body.manifest_sha256 === draft.sha256 && his!.body.piece_id === draft.piece_id
   const state: ViewManifest['state'] = bound ? 'approved' : yes ? 'changed' : 'waiting'
   const id = `${day}-publish`
   const press: ManifestPress | null = bound ? null : {
@@ -149,7 +217,7 @@ export function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: str
     body: { kind: 'approve_publish', day, piece_id: draft.piece_id, approved: true, manifest_sha256: draft.sha256 },
     stamp: ['at'], done: `Approved for publish: exactly these ${draft.assets.length} files and their words. Growth posts them; nothing else.`,
   }
-  const why = state === 'changed'
+  const why = withdrawn ? 'Approval for this day was withdrawn. Review the files before approving again.' : yes && !pressTimeCovers(his!.body.at, draft) ? 'The saved press has no valid time after the draft check. Review this version again.' : state === 'changed'
     ? 'The files or words changed after you approved them, so your approval does not cover them. Look at them and approve again; nothing is posted until you do.'
     : draft.qa !== 'passed' ? `QA is ${draft.qa}: Growth holds every post until QA has passed, even after your Approve.` : null
   return { sha256: draft.sha256, qa: draft.qa, assets: draft.assets, channels: draft.channels, state,
@@ -158,17 +226,23 @@ export function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: str
 
 export class ManifestBindError extends Error { constructor(public status: number, message: string) { super(message) } }
 
-/** His Approve for publish binds the draft as it stands now: a press bound to another hash is refused (the draft changed
- *  under his page), and so is one for a piece with no draft. A press with no hash (an older piece, no manifest) is not
- *  this check's. */
-export async function checkPublishBind(db: SupabaseClient, body: Body): Promise<void> {
-  if (body.kind !== 'approve_publish' || body.approved !== true || typeof body.manifest_sha256 !== 'string') return
+/** Take-backs never depend on the files still being available. Only a legacy piece
+ *  without a pack or fact record may save a day decision without a draft. */
+export async function checkPublishBind(db: SupabaseClient, body: Body, week?: string): Promise<void> {
+  if (body.kind !== 'approve_publish' || body.approved !== true) return
   const pieceId = String(body.piece_id || '').toLowerCase()
-  const row = await db.from('content_ideas').select('id, body, meta').eq('id', pieceId).maybeSingle()
+  if (pieceId !== body.piece_id) throw new ManifestBindError(409, 'manifest_changed')
+  const row = await db.from('content_ideas').select('id, body, meta, scheduled_for, buried_at, state').eq('id', pieceId).maybeSingle()
   if (row.error) throw new ManifestBindError(503, 'board_store_unavailable')
   if (!row.data) throw new ManifestBindError(404, 'piece_not_found')
-  if (!currentParent(row.data as Body)) throw new ManifestBindError(409, 'stale_pack')
-  const draft = (await readDrafts(db, [row.data as Body])).get(pieceId)
+  const piece = row.data as Body
+  if (piece.buried_at || piece.state === 'dropped' || (week && piece.scheduled_for !== dayDate(week, body.day as PostedDay)))
+    throw new ManifestBindError(409, 'not_this_day')
+  if (!currentParent(piece)) throw new ManifestBindError(409, 'stale_pack')
+  if (!('manifest_sha256' in body) && !draftPath(piece) && !(isObj(piece.meta) && piece.meta.fact_check)) return
+  if (typeof body.manifest_sha256 !== 'string' || !SHA.test(body.manifest_sha256)) throw new ManifestBindError(409, 'manifest_not_found')
+  const draft = (await readDrafts(db, [piece])).get(pieceId)
   if (!draft) throw new ManifestBindError(409, 'manifest_not_found')
   if (draft.sha256 !== body.manifest_sha256) throw new ManifestBindError(409, 'manifest_changed')
+  if (!pressTimeCovers(body.at, draft)) throw new ManifestBindError(409, 'manifest_press_time')
 }

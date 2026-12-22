@@ -163,6 +163,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import engine  # noqa: E402
+import pack_integrity  # noqa: E402
 
 CHANNELS = ('substack', 'youtube', 'shorts', 'tiktok', 'reels', 'linkedin', 'whatsapp', 'notes', 'spotify',
             'feature_youtube', 'feature_spotify',  # the 15-minute feature's own two posts
@@ -173,7 +174,7 @@ FEATURE = 'feature'
 ALL_CUTS = CUTS + (FEATURE,)
 FEATURES = HERE.parents[1] / 'config' / 'features.json'
 SCRIPT_FLOOR = HERE.parents[1] / 'config' / 'script-floor.json'  # the tone floor: his AI Music take, and what a script is judged on
-UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.I)
+UUID = pack_integrity.PIECE_ID
 SHA256 = re.compile(r'^[a-f0-9]{64}$')  # the engine's rule for script_check.hashes and script_sha256
 BY_ENV = 'MAKING_BY'
 DEFAULT_BY = 'Claude Code'
@@ -1296,40 +1297,28 @@ def changed_cuts(previous, hashes):
     return [cut for cut in ALL_CUTS if before.get(cut) and hashes.get(cut) and before[cut] != hashes[cut]]
 
 
-def verified_article(pack_dir, data):
-    """Check the article pin against the actual staged text, including custom names."""
-    pin = data.get('checked_text_sha256')
-    if pin is None and 'checked_text_path' not in data:
-        return None
-    name = data.get('checked_text_path')
-    folder = Path(pack_dir).resolve()
-    if not isinstance(name, str) or not name or not isinstance(pin, str):
-        raise MakingError('Rebuild the pack with its checked article.')
-    path = folder / name
-    if (path.resolve() != path or not path.is_relative_to(folder) or not path.is_file()
-            or not any(isinstance(f, dict) and f.get('path') == name for f in data['files'])):
-        raise MakingError('The checked article is missing from this pack.')
-    text = path.read_text(encoding='utf-8-sig').strip()
-    if not text or hashlib.sha256(text.encode('utf-8')).hexdigest() != pin:
-        raise MakingError('The article changed. Check the current text and rebuild the pack.')
-    return pin
-
-
-def pack_patch(pack_dir, sent=False):
-    manifest = Path(pack_dir) / '.pack.json'
-    if not manifest.is_file():
-        raise MakingError(f'{pack_dir} is not a pack made by build.py (no .pack.json)')
-    data = json.loads(manifest.read_text(encoding='utf-8'))
-    patch = {'pack': {'folder': data['post_folder'], 'files': len(data.get('files') or []), 'packed_at': now()}}
-    pin = verified_article(pack_dir, data)
-    if pin:
-        patch['pack']['checked_text_sha256'] = pin
+def pack_patch(pack_dir, sent=False, piece_id=None):
+    """Report only the exact verified build. A replay, including a send, never changes its age."""
+    try:
+        data, digest = pack_integrity.current_pack(pack_dir)
+    except (OSError, RuntimeError, ValueError) as error:
+        raise MakingError(str(error)) from error
+    if piece_id and data.get('piece_id') and data['piece_id'] != piece_id:
+        raise MakingError('This pack belongs to another piece. Check its post folder before reporting.')
+    pack = {'folder': data['post_folder'], 'files': len(data['files']), 'packed_at': pack_integrity.build_time(data),
+            'pack_sha256': digest}
+    if data.get('checked_text_sha256'):
+        pack['checked_text_sha256'] = data['checked_text_sha256']
+        if data.get('checked_parent_sha256'):
+            pack['checked_parent_sha256'] = data['checked_parent_sha256']
+    for item in data['files']:
+        if item['path'] == pack_integrity.DRAFT:
+            pack['manifest_sha256'] = item['sha256']
     if data.get('headline'):
-        # the title the post goes out under, so the publish watcher can match it
-        patch['pack']['headline'] = data['headline']
+        pack['headline'] = data['headline']
     if sent:
-        patch['pack']['sent_at'] = now()
-    return patch
+        pack['sent_at'] = now()
+    return {'pack': pack}
 
 
 def _cut(cut):
@@ -1947,7 +1936,10 @@ def bound_post_folder(record):
 def post_folder_of(piece_id, call=None):
     """The folder in 3 Posts the piece is bound to now, as the engine answers (its date put right after a move), or None
     before anything bound one. Raises MakingError when the engine cannot be read: a writer then stops, never guesses."""
-    data = read(piece_id, call)
+    return folder_from(read(piece_id, call))
+
+
+def folder_from(data):
     if data.get('post_folder_held'):
         # The piece moved after its folder was bound and the folder could not follow it yet: nothing is filed.
         raise MakingError(f"the piece's post folder is held: {data['post_folder_held']}")
@@ -1971,8 +1963,8 @@ def piece_id_of(post_path):
         data = json.loads(Path(post_path).read_text(encoding='utf-8-sig'))
     except (OSError, ValueError):
         return ''
-    pid = str(data.get('piece_id') or '')
-    return pid if UUID.match(pid) else ''
+    pid = str(data.get('piece_id') or '') if isinstance(data, dict) else ''
+    return pid.lower() if UUID.fullmatch(pid) else ''
 
 
 def report(piece_id, patch, label):
@@ -2032,8 +2024,23 @@ def self_test():
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         t = Path(tmp)
-        (t / '.pack.json').write_text(json.dumps({'post_folder': '2026-10-09 Fri mind.the.gap - X', 'files': [1, 2, 3]}))
-        p = pack_patch(t, sent=True)
+        folder = t / '2026-10-09 Fri mind.the.gap - X'
+        manifest = {'schema_version': 1, 'post_folder': folder.name, 'library_prefix': '3 Posts/' + folder.name,
+                    'packed_on': '2026-10-09', 'files': []}
+        for name in ('READ ME.txt', '1 Article/article.md', '4 Social/linkedin-post.txt'):
+            target = folder / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(b'words')
+            manifest['files'].append({'path': name, 'purpose': 'Local test.', 'sha256': pack_integrity.sha256_of(target), 'bytes': 5})
+        (folder / '.pack.json').write_text(json.dumps(manifest))
+        p = pack_patch(folder, sent=True)
+        check('a legacy pack keeps its age on replay', p['pack']['packed_at'], '2026-10-09T00:00:00Z')
+        target.unlink()
+        try:
+            pack_patch(folder)
+            check('a missing derivative stops the report', 'returned', 'raised')
+        except MakingError as error:
+            check('the refusal names the missing derivative', name in str(error), True)
         check('the bound folder is the binding, else the pack folder', (bound_post_folder({'post_folder': {'folder': 'A'}, 'pack': {'folder': 'B'}}), bound_post_folder({'pack': {'folder': 'B'}}), bound_post_folder({})), ('A', 'B', None))
         sent = []
         def binder(method, path, body):
@@ -3194,7 +3201,7 @@ def main(argv=None, call=None):
                 print(f'making: the {cut} script\'s words changed since the last check, so a {cut} take '
                       f'recorded from the older words no longer counts', file=sys.stderr)
         elif a.what == 'pack':
-            patch = pack_patch(a.args[0], a.sent)
+            patch = pack_patch(a.args[0], a.sent, piece_id=a.piece_id)
         elif a.what == 'recorded':
             if len(a.args) != 2:
                 ap.error('give the cut and the recording\'s path: recorded long "recordings/<sha256>.mp4"')

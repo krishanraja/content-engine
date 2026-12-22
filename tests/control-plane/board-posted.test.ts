@@ -150,6 +150,18 @@ describe('POST /api/board/<Monday>/posted', () => {
     expect(replay.out).toMatchObject({ ok: true, duplicate: true, making_channel: { buffer_post_id: 'buf_1' } })
     expect(s.writes).toEqual({ ticks: 1, making: 1 })
   })
+  it('repairs from the latest valid stored post even when an old box is out of order', async () => {
+    const s = setup()
+    const latest = { buffer_post_id: 'buf_2', posted_at: '2026-11-09T13:00:00-05:00', url: 'https://example.test/latest' }
+    const earlier = { buffer_post_id: 'buf_1', posted_at: '2026-11-09T17:00:00Z', url: 'https://example.test/earlier' }
+    const posts = [latest, earlier, { ...earlier, buffer_post_id: 'buf_3', posted_at: 'unknown' }]
+    s.ticks.set('mon-linkedin', { body: { done: true, piece_id: PIECE, posts }, revision: 3, by: 'growth' })
+    const replay = await s.call(post())
+    expect(replay.out).toMatchObject({ duplicate: true, making_channel: latest })
+    expect(s.piece().meta.making.channels.linkedin).toEqual(latest)
+    expect(s.writes).toEqual({ ticks: 0, making: 1 })
+    expect(s.ticks.get('mon-linkedin')!.body.posts).toEqual(posts)
+  })
   it('refuses a piece that is not on that day of that week, and writes nothing', async () => {
     const s = setup({ scheduled: '2026-11-02' })
     const r = await s.call(post())
@@ -208,12 +220,12 @@ describe('GET /api/board/<Monday>/pieces', () => {
   const APPROVALS = [approve(B, '2026-11-02', 'picks/mon'), approve(C, '2026-11-05', 'queue/off-thu-c'), approve('66666666-2222-4333-8444-555555555555', '2026-11-08', 'queue/off-sun-x'),
     ...['off-tue-prices', 'off-tue-puppy', 'off-thu-plain', 'off-thu-half', 'off-sun-old'].map(d => approve(d, '2026-11-03', `queue/${d}`))]
   const db = (fail = false, mix: unknown = null, off: Array<{ doc_id: string; body: unknown; updated_by?: string }> = [], said: Array<{ doc_id: string; body: unknown; updated_by: string }> = [],
-    approvals: unknown[] | null = APPROVALS, items: unknown[] | null = []) => {
+    approvals: unknown[] | null = APPROVALS, items: unknown[] | null = [], candidates = rows) => {
     const f: Record<string, unknown> = {}
     const q: any = {
       select: () => q,
       gte: (k: string, v: string) => { f.gte = [k, v]; return q },
-      lte: (k: string, v: string) => { f.lte = [k, v]; return Promise.resolve(fail ? { data: null, error: { message: 'down' } } : { data: rows.filter(r => r.scheduled_for >= String((f.gte as string[])[1]) && r.scheduled_for <= v), error: null }) },
+      lte: (k: string, v: string) => { f.lte = [k, v]; return Promise.resolve(fail ? { data: null, error: { message: 'down' } } : { data: candidates.filter(r => r.scheduled_for >= String((f.gte as string[])[1]) && r.scheduled_for <= v), error: null }) },
     }
     const doc: any = { select: () => doc, eq: () => doc, maybeSingle: async () => ({ data: mix ? { body: mix } : null, error: null }),
       like: async (k: string, v: string) => { expect([k, v]).toEqual(['doc_id', 'off-%']); return { data: off.map(o => ({ updated_by: 'Krish', ...o })), error: null } },
@@ -227,6 +239,19 @@ describe('GET /api/board/<Monday>/pieces', () => {
         return approvals ? { data: approvals, error: null } : { data: null, error: { message: 'down' } }
       } }
   }
+  it('keeps the day and receipt history without handing a stale release answer to Growth', async () => {
+    const stale = { ...rows[1], body: 'Changed text', meta: { fact_check: { version: 1 }, making: { pack: {
+      parent_sha256: 'a'.repeat(64), pack_sha256: 'b'.repeat(64), manifest_sha256: 'c'.repeat(64) } } } }
+    const press = { doc_id: 'mon-publish', updated_by: 'Krish', body: { kind: 'approve_publish', day: 'mon', approved: true,
+      piece_id: B, at: '2026-11-01T18:00:00Z', manifest_sha256: 'c'.repeat(64) } }
+    const read = (pieces: any[], answer = press) => readPieces(db(false, null, [], [answer], APPROVALS, [], pieces) as never, '2026-11-02')
+    const out = await read([stale])
+    expect(out.body.days[0].piece_id).toBe(B)
+    expect(out.body.yes).toEqual({})
+    expect((await read([{ ...stale, state: 'dropped' }])).body.yes).toEqual({})
+    expect((await read([stale], { ...press, body: { ...press.body, approved: false } })).body.yes.mon.approved).toBe(false)
+    expect(press.body.approved).toBe(true)
+  })
   it('checks the approved option again before listing the piece for Growth', async () => {
     const option = { id: B, so_what: '42', story: 'The total was 42.' }
     const pinned = [{ ...APPROVALS[0], option_sha256: optionSha(option) }]

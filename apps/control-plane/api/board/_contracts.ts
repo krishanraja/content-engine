@@ -1,3 +1,4 @@
+import { validCheck } from '../_checkedTime.js'
 import { PLAN_DOC, planSwapsBody } from './_productionPlan.js'
 import { createHash, timingSafeEqual } from 'node:crypto'
 import type { VercelRequest } from '@vercel/node'
@@ -265,7 +266,7 @@ export const YES_ID = /^yes-(mon|tue|wed|thu|fri|sat|sun)-(board|words)$/
 export function yesBody(id: string, body: Record<string, unknown>): boolean {
   const m = YES_ID.exec(id)
   if (!m || body.kind !== 'yes' || body.day !== m[1] || body.via !== m[2] || typeof body.approved !== 'boolean' || 'send' in body) return false
-  if (typeof body.at !== 'string' || !Number.isFinite(Date.parse(body.at))) return false
+  if (!validCheck(body.at)) return false
   if (m[2] === 'board') return !('words' in body) || body.words === null || typeof body.words === 'string' && body.words.length <= 2000
   // From his words: the words themselves, verbatim, when and where he typed them, and the session they came from.
   return body.approved === true && typeof body.words === 'string' && body.words.trim().length > 0 && body.words.length <= 2000
@@ -425,7 +426,7 @@ function decisionBody(id: string, body: Record<string, unknown>): boolean {
   if (kind === 'titles') return (!('piece_id' in body) || piece) && keyed(body.picks, TITLE_SURFACES, x => oneLine(x, 300))
   if (!piece) return false
   if (Object.hasOwn(GATE_KINDS, kind)) return gateBody(kind as GateKind, body)
-  if (kind === 'approve_publish') return typeof body.approved === 'boolean' && (!('manifest_sha256' in body) || SHA256.test(String(body.manifest_sha256)))
+  if (kind === 'approve_publish') return typeof body.approved === 'boolean' && (!('manifest_sha256' in body) || (typeof body.manifest_sha256 === 'string' && SHA256.test(body.manifest_sha256)))
   if (kind === 'reject_asset') {
     return body.asset === m[3] && oneLine(body.label, 300) && typeof body.reason === 'string' && body.reason.trim().length > 0 && body.reason.length <= 4000
       && (!('drive_id' in body) || /^[A-Za-z0-9_-]{10,80}$/.test(String(body.drive_id)))

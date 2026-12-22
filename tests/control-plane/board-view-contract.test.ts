@@ -157,7 +157,7 @@ function full(): ViewInputs {
     // 1.8.0: Monday's piece's draft manifest, which his Approve for publish binds.
     drafts: { [MON]: parseDraft(Buffer.from(`${JSON.stringify({ schema: 'content-engine-piece-manifest/1', piece_id: MON, qa: { state: 'passed', checked_at: '2026-11-16T07:00:00Z' },
       assets: [{ name: 'short_video', drive_id: DRIVE.long, sha256: '1'.repeat(64), order: 1 }, { name: 'vertical_cover', drive_id: DRIVE.cover, sha256: '2'.repeat(64), order: 2 }],
-      channels: { tiktok: { words: 'Synthetic caption.', alt_text: null, assets: ['short_video'] } } }, null, 1)}\n`), MON)! },
+      channels: { tiktok: { words: 'Synthetic caption.', alt_text: null, assets: ['short_video'], cover: { asset: 'vertical_cover', sha256: '2'.repeat(64), cover_offset_ms: null } } } }, null, 1)}\n`), MON)! },
     // 1.35.0: the week's edition on Saturday, waiting on his Approve for send (_edition.ts).
     edition: (() => {
       const bytes = Buffer.from(`${JSON.stringify(EDITION, null, 2)}\n`)

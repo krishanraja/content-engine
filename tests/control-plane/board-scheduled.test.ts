@@ -38,6 +38,14 @@ describe('a piece Growth has scheduled', () => {
     expect(friday.actions.some(a => a.kind === 'press' && ['yes-fri-board', 'fri-publish'].includes(a.id))).toBe(false)
   })
 
+  it('keeps a missing checked pack on hold even when a day answer exists', () => {
+    const missing = { ...piece, meta: { ...piece.meta, fact_check: { passed: false } } }
+    const friday = buildView(inputs({ pieces: [missing] })).days.find(d => d.day === 'fri')!
+    expect(friday.who).toBe('stuck')
+    expect(friday.detail[0]).toMatchObject({ h: 'Package on hold', p: expect.stringContaining('facts') })
+    expect(friday.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
+  })
+
   it('says when it goes out, from Growth\'s record, and the piece is Scheduled', () => {
     const before = buildView(inputs()).days.find(d => d.day === 'fri')!
     expect(before.next).toBe('Approved in your words. Ready to post: Growth posts it on the day')
@@ -59,6 +67,37 @@ describe('a piece Growth has scheduled', () => {
     const out = { ...notes, tick_id: 'fri-x', body: { ...notes.body, done: true, step: 'x', channel: 'x', label: 'X' } }
     const later = { ...notes, tick_id: 'fri-threads', body: { ...notes.body, step: 'threads', channel: 'threads', label: 'Threads', scheduled: [{ due_at: '2026-11-13T18:00:00.000Z' }] } }
     expect(scheduledOf([later, out, notes, { ...notes, updated_by: 'Krish' }], 'fri', FRI).map(s => s.label)).toEqual(['Substack Notes', 'Threads'])
+  })
+
+  it('keeps yesterday’s unconfirmed post open for one day, then marks it missed', () => {
+    // At 01:00 UTC it was still Friday in New York. The old slot does not make it scheduled for Saturday.
+    const past = { ...notes, body: { ...notes.body, scheduled: [{ due_at: '2026-11-14T01:00:00Z' }] } }
+    const saturday = buildView(inputs({ ticks: [past], now: new Date('2026-11-14T15:00:00Z') }))
+    expect(viewProblems(saturday)).toEqual([])
+    const fri = saturday.days.find(d => d.day === 'fri')!
+    expect(fri.next).toMatch(/^Late:/)
+    expect(fri.next).toContain('without a post link')
+    expect(fri.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
+    expect(fri.pieces[0].stage?.state).toBe('made')
+    expect(fri.posted).toEqual([])
+    const sunday = buildView(inputs({ ticks: [past], now: new Date('2026-11-15T15:00:00Z') }))
+    expect(sunday.days.find(d => d.day === 'fri')!.pieces[0].stage?.state).toBe('missed')
+  })
+
+  it('pairs the latest valid receipt with its own time and address on both the day and the piece', () => {
+    const latest = { posted_at: '2026-11-13T14:00:00-05:00', url: 'https://example.test/latest', buffer_post_id: 'b' }
+    const early = { posted_at: '2026-11-13T18:00:00Z', url: 'https://example.test/early', buffer_post_id: 'a' }
+    const invalid = { posted_at: '2026-11-13T20:00:00Z', url: 'wrong', buffer_post_id: 'c' }
+    for (const posts of [[early, latest], [invalid, latest, early]]) {
+      const tick = { ...notes, body: { ...notes.body, done: true, at: early.posted_at, posts } }
+      const view = buildView(inputs({ ticks: [tick] }))
+      const friday = view.days.find(d => d.day === 'fri')!
+      expect(friday.next).not.toContain('Ready to post')
+      expect(friday.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
+      expect(friday.posted).toMatchObject([{ at: latest.posted_at, href: latest.url }])
+      expect(friday.pieces[0].stage).toMatchObject({ state: 'live', at: latest.posted_at, links: [{ href: latest.url }] })
+      expect(viewProblems(view)).toEqual([])
+    }
   })
 })
 

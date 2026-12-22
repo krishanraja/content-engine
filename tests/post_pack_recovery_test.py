@@ -1,0 +1,374 @@
+"""Local correction drill for the editor. No credentials, provider, board write or upload.
+
+Run with --demo NEW_DIRECTORY to keep both offline review files. The register,
+captions and slide copy are synthetic. They carry no editorial authorisation.
+"""
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+TOOLS = ROOT / 'scripts/post-pack'
+sys.path.insert(0, str(TOOLS))
+import build  # noqa: E402
+import making  # noqa: E402
+import pack_review  # noqa: E402
+import send  # noqa: E402
+import piece_manifest  # noqa: E402
+
+PIECE = '8287846b-6618-4a19-9fb8-23ad4eca2718'
+
+
+def article(total):
+    return f'The weekly register contains {total} distinct entries.\n\nThere are 42 rows. Count each ID once.'
+
+
+def checked(total, parent='a'):
+    return dict(parent_sha256=parent * 64, text_sha256=hashlib.sha256(article(total).encode()).hexdigest())
+
+
+def fixture(root, total, piece=None, headline='The weekly register'):
+    """Two source versions. The first export had 42 different IDs. The correction has 18 repeats."""
+    ids = list(range(1, total + 1)) + list(range(1, 43 - total))
+    source = root / f'export-{total}.csv'
+    with source.open('w', encoding='utf-8', newline='') as f:
+        csv.writer(f).writerows([['row', 'id'], *enumerate(ids, 1)])
+    with source.open(encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    distinct = len({r['id'] for r in rows})
+    if len(rows) != 42 or distinct != total:
+        raise ValueError('Bad synthetic register')
+    captions = root / 'short.srt'
+    captions.write_text('1\n00:00:00,000 --> 00:00:02,500\nThe weekly register has 42 rows.\n\n'
+                        f'2\n00:00:02,500 --> 00:00:05,000\n{distinct} entries are distinct.\n', encoding='utf-8', newline='\n')
+    slides = root / 'carousel-copy.txt'
+    slides.write_text(f'42 rows. How many entries?\n42 rows hold {distinct} distinct entries.\n'
+                      f'{42 - distinct} rows repeat an ID.\nCount each ID once.\n', encoding='utf-8', newline='\n')
+    record = dict(date='2026-12-21', subchannel='follow_the_money', subject='The weekly register',
+                  headline=headline, piece_id=piece, files=[
+                      dict(kind='fact-checked-text', text=article(distinct)),
+                      dict(kind='captions', file=captions.name),
+                      dict(category='social', file=slides.name, purpose='Review the carousel words before making the slides.')])
+    post = root / 'post.json'
+    post.write_text(json.dumps(record), encoding='utf-8')
+    return post
+
+
+def with_draft(post, total, checked_at, piece=PIECE):
+    record = json.loads(post.read_text(encoding='utf-8'))
+    draft = {'schema': piece_manifest.SCHEMA, 'piece_id': piece,
+             'qa': {'state': 'passed', 'checked_at': checked_at},
+             'assets': [{'name': 'vertical_cover', 'drive_id': 'b' * 25,
+                         'sha256': hashlib.sha256(str(total).encode()).hexdigest(), 'order': 1}],
+             'channels': {'linkedin': {'words': article(total), 'alt_text': ['The weekly register.'], 'assets': ['vertical_cover']}}}
+    (post.parent / 'manifest.draft.json').write_bytes(piece_manifest.encode(draft))
+    record['files'].append(dict(category='publish', file='manifest.draft.json', purpose='Review the exact assets and channel copy.'))
+    post.write_text(json.dumps(record), encoding='utf-8')
+    return post
+
+
+def rehearse(root):
+    """Exercise the same public inspection and recovery helpers the CLI uses."""
+    root.mkdir(mode=0o700)
+    out = root / 'packs'
+    first = build.build(fixture(root, 42), out, today='2026-12-20')
+    folder = Path(first['path'])
+    marker = folder / build.MANIFEST
+    original = marker.read_bytes()
+    edit = root / 'edit.md'
+    edit.write_text(article(24), encoding='utf-8')
+    held = pack_review.review(folder, compare=edit)
+    if held.status != 2 or not held.changed:
+        raise ValueError('An edited article went undetected')
+    pack_review.write_report(held, root / '01-check-the-edit.html')
+    source = fixture(root, 24)
+    rebuilt = build.build(source, out, replace=True, today='2026-12-22')
+    corrected = marker.read_bytes()
+    checked = pack_review.review(folder)
+    if checked.status or not checked.changed:
+        raise ValueError('The correction could not be verified')
+    pack_review.write_report(checked, root / '02-review-the-files.html')
+    replay = build.build(source, out, replace=True, today='2026-12-22')
+    if 'previous' in replay or marker.read_bytes() != corrected:
+        raise ValueError('A replay changed the pack')
+    old = build.restore_pack(out, rebuilt['previous'])
+    if marker.read_bytes() != original:
+        raise ValueError('Restore changed the original')
+    build.restore_pack(out, old['previous'])
+    if marker.read_bytes() != corrected or list(out.rglob(build.MANIFEST)) != [marker] or pack_review.review(folder, compare=edit).status:
+        raise ValueError('The second recovery cycle did not restore one current package')
+    # The local source receipts stay outside every deliverable package.
+    log = {'mode': 'synthetic, offline', 'decisions_written': 0, 'uploads': 0, 'current_packs': 1, 'versions': []}
+    for count, raw in ((42, original), (24, corrected)):
+        info = json.loads(raw)
+        source = root / f'export-{count}.csv'
+        log['versions'].append({'source': source.name, 'source_sha256': build.sha256_of(source), 'rows': 42, 'distinct': count,
+                                'article_sha256': info['checked_text_sha256'], 'pack_sha256': hashlib.sha256(raw).hexdigest(),
+                                'files': {file['path']: file['sha256'] for file in info['files']}})
+    (root / 'receipt.json').write_text(json.dumps(log, indent=2) + '\n', encoding='utf-8')
+    return folder
+
+
+class PackRecovery(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.out = self.root / 'output'
+        self.pack = Path(build.build(fixture(self.root, 42, PIECE), self.out, today='2026-11-16', checked=checked(42))['path'])
+        self.social = self.pack / '4 Social/carousel-copy.txt'
+
+    def cli(self, *args):
+        return subprocess.run([sys.executable, str(TOOLS / 'build.py'), '--inspect', str(self.pack), *args],
+                              capture_output=True, text=True, encoding='utf-8', cwd=self.root)
+
+    def test_rehearsal(self):
+        folder = rehearse(self.root / 'demo')
+        report = pack_review.review(folder)
+        self.assertTrue(report.changed)
+        self.assertEqual('42', pack_review.difference(report.before, report.after)[0][1])
+        self.assertEqual('24', pack_review.difference(report.before, report.after)[1][1])
+
+    def test_missing_and_changed_derivatives_block_both_reports_and_plans(self):
+        original = self.social.read_bytes()
+        for replacement in (None, b'x' * len(original)):
+            self.social.unlink() if replacement is None else self.social.write_bytes(replacement)
+            with self.assertRaisesRegex(making.MakingError, 'carousel-copy'):
+                making.pack_patch(self.pack)
+            with self.assertRaisesRegex(send.SendError, 'carousel-copy'):
+                send.plan(self.pack, purpose='An extra file.')
+        self.social.write_bytes(original)
+        with self.assertRaisesRegex(making.MakingError, 'another piece'):
+            making.pack_patch(self.pack, piece_id='different')
+        with self.assertRaisesRegex(send.SendError, 'destination'):
+            send.plan(self.pack, prefix='3 Posts/elsewhere')
+
+    def test_replay_and_filing_check_the_same_build(self):
+        receipt = making.pack_patch(self.pack)['pack']
+        self.assertEqual(receipt['packed_at'], '2026-11-16T00:00:00Z')
+        self.assertEqual(receipt['pack_sha256'], build.sha256_of(self.pack / build.MANIFEST))
+        planned = send.plan(self.pack)
+        record = {'making': {'pack': {**receipt, 'parent_sha256': 'a' * 64}}, 'pack_current': True,
+                  'checked_article': checked(42)}
+        send.check_piece(planned, PIECE, lambda _: record)
+        for stale in ({**record, 'checked_article': checked(42, 'b')}, {**record, 'making': {'pack': receipt}},
+                      {**record, 'checked_article': None}, {**record, 'pack_current': False}, {'making': {}, 'pack_current': True}, {}):
+            with self.assertRaisesRegex(send.SendError, 'record this build'):
+                send.check_piece(planned, PIECE, lambda _: stale)
+        with self.assertRaisesRegex(send.SendError, 'could not be checked'):
+            send.check_piece(planned, PIECE, lambda _: (_ for _ in ()).throw(TimeoutError('offline')))
+        last = planned[-1][1]
+        last.write_bytes(b'changed between plan and transfer')
+        fake = send.FakeEngine()
+        with self.assertRaisesRegex(send.SendError, 'changed after verification'):
+            send.send(planned, fake)
+        self.assertFalse(fake.calls)
+
+    def test_recovery_candidate_survives_a_partial_current_pack(self):
+        update = build.build(fixture(self.root, 24, PIECE), self.out, replace=True, today='2026-11-17', checked=checked(24, 'b'))
+        self.social.unlink()
+        review = self.cli('--report', 'damage.html')
+        self.assertEqual(1, review.returncode)
+        self.assertIn(update['previous'], review.stderr)
+        self.assertIn('Missing file', (self.root / 'damage.html').read_text(encoding='utf-8'))
+        with self.assertRaisesRegex(send.SendError, 'previous'):
+            send.plan(self.out / update['previous'] / 'pack', prefix='3 Posts/' + self.pack.name, purpose='Original.')
+        build.restore_pack(self.out, update['previous'])
+        restored = pack_review.review(self.pack)
+        self.assertEqual(0, restored.status)
+        self.assertTrue(restored.refused)
+        self.assertTrue(self.social.is_file())
+
+    def test_report_is_private_non_executable_and_never_overwrites_files(self):
+        edit = self.root / 'revision.md'
+        edit.write_text('<script>alert(1)</script> The register has 24 entries.', encoding='utf-8')
+        dest = self.root / 'one.html'
+        run = self.cli('--compare', str(edit), '--report', str(dest))
+        self.assertEqual(2, run.returncode, run.stderr)
+        self.assertIn('Next', run.stdout)
+        self.assertIn('Nothing sent.', run.stdout)
+        html = dest.read_text(encoding='utf-8')
+        self.assertNotIn('<script>', html)
+        self.assertIn('&lt;script&gt;', html)
+        self.assertIn("default-src 'none'", html)
+        if os.name != 'nt':
+            self.assertEqual(0o600, dest.stat().st_mode & 0o777)
+        self.assertEqual(1, self.cli('--report', str(dest)).returncode)
+        self.assertEqual(html, dest.read_text(encoding='utf-8'))
+        self.assertEqual(1, self.cli('--report', str(self.pack / 'review.html')).returncode)
+        self.assertFalse((self.pack / 'review.html').exists())
+
+    def test_full_figures_in_the_review(self):
+        for old, new in (('$15.50', '$15.40'), ('1,402,000', '1,405,000'), ('−60%', '−20%'), ('42', '24'),
+                         ('2026-12-21', '2026-12-22'), ('€42.10', '€42.90'), ('2', '24')):
+            with self.subTest(number=old):
+                before, after = 'The total is ' + old + '.', 'The total is ' + new + '.'
+                parts = pack_review.difference(before, after)
+                self.assertEqual([old, new], [part[1] for part in parts])
+                result = pack_review.Review(self.pack, before=before, after=after, compared=True)
+                self.assertIn(old, result.message()[1])
+                self.assertIn('<mark>' + new + '</mark>', pack_review.render(result))
+                self.assertIn('Before    ' + before, result.lines())
+
+    def test_checked_build_requires_a_current_matching_parent_and_an_intact_draft(self):
+        marker = self.pack / build.MANIFEST
+        original = marker.read_bytes()
+        post = fixture(self.root, 24, PIECE)
+        for check in (None, checked(42), {}, checked(24, 'x')):
+            with self.assertRaises(build.PackError):
+                build.build(post, self.out, replace=True, checked=check)
+        with_draft(post, 24, '2026-11-16T09:00:00Z', 'another-piece')
+        with self.assertRaisesRegex(build.PackError, 'another piece'):
+            build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        (self.root / 'manifest.draft.json').write_text('{}', encoding='utf-8')
+        with self.assertRaisesRegex(build.PackError, 'draft is incomplete'):
+            build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(marker.read_bytes(), original)
+        self.assertFalse(list(self.out.glob('.previous-*')))
+
+    def test_review_catches_reused_channel_words_and_assets_after_qa_date_change(self):
+        post = fixture(self.root, 42, PIECE)
+        with_draft(post, 42, '2026-11-15T06:00:00Z')
+        build.build(post, self.out, replace=True, checked=checked(42))
+        post = fixture(self.root, 24, PIECE)
+        with_draft(post, 42, '2026-11-15T06:00:00Z')
+        with self.assertRaisesRegex(build.PackError, 'Repeat QA'):
+            build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        post = fixture(self.root, 24, PIECE)
+        with_draft(post, 42, '2026-11-15T09:00:00Z')
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        review = pack_review.review(self.pack)
+        self.assertEqual(2, review.status)
+        self.assertIn('Channel text · linkedin', review.reused)
+        self.assertIn('Draft asset · vertical_cover', review.reused)
+        self.assertIn('Check the reused files.', pack_review.render(review))
+
+    def test_partial_corrections_keep_reminding_the_editor_about_outdated_assets(self):
+        old_slides = self.social.read_bytes()
+        old_captions = (self.root / 'short.srt').read_bytes()
+        post = fixture(self.root, 24, PIECE)
+        (self.root / 'short.srt').write_bytes(old_captions)
+        (self.root / 'carousel-copy.txt').write_bytes(old_slides)
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(2, len(pack_review.review(self.pack).reused))
+        post = fixture(self.root, 24, PIECE)
+        (self.root / 'carousel-copy.txt').write_bytes(old_slides)
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        check = self.cli('--report', str(self.root / 'part.html'))
+        self.assertEqual(check.returncode, 2)
+        self.assertIn('Reused    4 Social/carousel-copy.txt', check.stdout)
+        self.assertIn('4 Social/carousel-copy.txt', (self.root / 'part.html').read_text(encoding='utf-8'))
+        build.build(fixture(self.root, 24, PIECE), self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(self.cli().returncode, 0)
+        build.build(post, self.out, replace=True, checked=checked(24, 'c'))
+        review = pack_review.review(self.pack)
+        self.assertTrue(review.new_check)
+        self.assertIn('source check changed', review.message()[1])
+        self.assertEqual(2, review.status)
+
+    def test_restore_with_a_short_code_needs_one_unambiguous_verified_manifest(self):
+        marker = self.pack / build.MANIFEST
+        original = marker.read_bytes()
+        update = build.build(fixture(self.root, 24, PIECE), self.out, replace=True, checked=checked(24, 'b'))
+        code = hashlib.sha256(original).hexdigest()[:12]
+        review = pack_review.review(self.pack)
+        self.assertIn('--restore ' + code, pack_review.render(review))
+        collision = self.out / ('.previous-' + code + '0' * 52 + '-second')
+        collision.mkdir()
+        with self.assertRaisesRegex(build.PackError, 'one version'):
+            build.restore_pack(self.out, code)
+        collision.rmdir()
+        restored = build.restore_pack(self.out, code)
+        self.assertEqual(original, marker.read_bytes())
+        self.assertNotEqual(restored['previous'], update['previous'])
+        self.assertNotIn(code, [prior.digest[:12] for prior in pack_review.review(self.pack).previous])
+
+    def test_malformed_metadata_has_a_readable_refusal(self):
+        marker = self.pack / build.MANIFEST
+        full = json.loads(marker.read_text(encoding='utf-8'))
+        for invalid in (dict(full, piece_id=[]), dict(full, headline='\udcff'), dict(full, packed_at='2100-01-01T00:00:00Z',
+                                                                              packed_on='2100-01-01')):
+            marker.write_text(json.dumps(invalid), encoding='utf-8')
+            review = pack_review.review(self.pack)
+            self.assertEqual(1, review.status)
+            self.assertIn('Keep this pack on hold.', pack_review.render(review))
+
+    def test_old_or_unbound_pack_never_reaches_the_engine(self):
+        marker = self.pack / build.MANIFEST
+        full = json.loads(marker.read_text(encoding='utf-8'))
+        legacy = {k: v for k, v in full.items() if not k.startswith('checked_')}
+        with patch.object(making, 'read', side_effect=AssertionError('server read')), \
+                patch.object(send, 'Engine', side_effect=AssertionError('upload')), \
+                patch.object(sys, 'argv', ['send.py', str(self.pack)]):
+            for record in (dict(full, piece_id=None), dict(legacy, piece_id=None), legacy):
+                marker.write_text(json.dumps(record), encoding='utf-8')
+                with self.assertRaisesRegex(SystemExit, 'piece ID and current check'):
+                    send.main()
+        marker.write_text(json.dumps({'library_prefix': full['library_prefix'],
+                                      'files': [dict(path=f['path'], purpose=f['purpose']) for f in full['files']]}), encoding='utf-8')
+        with self.assertRaises(send.SendError):
+            send.plan(self.pack)
+
+    def test_loose_folder_cannot_include_a_nested_pack_a_subset_or_a_private_review(self):
+        args = dict(prefix=send.BRAND_KIT, purpose='Review copy.')
+        for path in [self.out, self.pack / '4 Social']:
+            with self.assertRaisesRegex(send.SendError, 'pack'):
+                send.plan(path, **args)
+        folder = self.root / 'loose'
+        folder.mkdir()
+        pack_review.write_report(pack_review.review(self.pack), folder / 'review.html')
+        with self.assertRaisesRegex(send.SendError, 'private review'):
+            send.plan(folder, **args)
+
+    def test_first_rename_fails_without_an_empty_archive_or_lost_work(self):
+        marker = self.pack / build.MANIFEST
+        before = marker.read_bytes()
+        with patch.object(Path, 'rename', side_effect=PermissionError('open file')), self.assertRaises(PermissionError):
+            build.build(fixture(self.root, 24, PIECE), self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(marker.read_bytes(), before)
+        self.assertEqual([self.pack], list(self.out.iterdir()))
+        self.assertEqual([], pack_review.review(self.pack).previous)
+
+    def test_bad_source_and_failed_reads_leave_the_current_pack_intact(self):
+        source = self.root / 'post.json'
+        with patch.object(making, 'read', side_effect=making.MakingError('timeout')):
+            with self.assertRaisesRegex(build.PackError, 'could not be read'):
+                build.build_context(source)
+        for value in (None, False, [], 42):
+            source.write_text(json.dumps(value), encoding='utf-8')
+            self.assertEqual('', making.piece_id_of(source))
+            with self.assertRaisesRegex(build.PackError, 'JSON object'):
+                build.build(source, self.out, replace=True)
+        self.assertEqual(0, pack_review.review(self.pack).status)
+
+    def test_no_network_for_local_inspection_and_dry_run(self):
+        with patch.object(making, 'read', side_effect=AssertionError('server read')), \
+                patch.object(send, 'Engine', side_effect=AssertionError('upload')), \
+                patch.object(sys, 'argv', ['send.py', str(self.pack), '--dry-run']), patch('builtins.print'):
+            send.main()
+        edit = self.root / 'edit.md'
+        self.assertEqual(1, self.cli('--compare', str(edit)).returncode)
+        edit.write_bytes(b' \n')
+        self.assertEqual(1, self.cli('--compare', str(edit)).returncode)
+        edit.write_bytes(article(42).replace('\n', '\r\n').encode('utf-8-sig') + b'\r\n')
+        self.assertEqual(0, self.cli('--compare', str(edit)).returncode)
+        self.assertEqual(2, self.cli('--max-days', '0').returncode)
+
+
+if __name__ == '__main__':
+    if len(sys.argv) == 3 and sys.argv[1] == '--demo':
+        path = Path(sys.argv[2]).resolve()
+        try:
+            rehearse(path)
+        except (OSError, ValueError) as error:
+            sys.exit(f'Choose a new, private folder. {error}')
+        print(f'Open {path / "01-check-the-edit.html"} then 02-review-the-files.html. Synthetic files only. Nothing sent.')
+    else:
+        unittest.main()

@@ -29,6 +29,7 @@ This is his explicit instruction for this one folder, carried out by his own
 machine (scripts/library-sync.ps1), and it covers that folder only.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -51,7 +52,7 @@ import library  # noqa: E402
 import making  # noqa: E402  records the send on the piece's board row
 from library import BRAND_KIT, LibraryError  # noqa: E402
 
-MANIFEST = '.pack.json'
+from pack_integrity import ARCHIVED, MANIFEST, PRIVATE_MARKER, PackError, current_pack, has_article, pack_lock, sha256_of  # noqa: E402
 CLUTTER = {'thumbs.db', 'desktop.ini', '__pycache__'}
 KIT_FOLDER = 'makeyourmindup-brand-kit'  # the folder inside the published kit's zip
 # What each part of the brand kit is for, by its first folder (lower case). The v5 kit (krishanraja/makeyourmindup
@@ -113,9 +114,18 @@ def walk(folder):
     found = []
     for path in Path(folder).rglob('*'):
         relative = PurePosixPath(*path.relative_to(folder).parts)
+        if path.name in (MANIFEST, ARCHIVED) and path.parent != folder and not any(
+                part.startswith('.') for part in relative.parts[:-1]):
+            raise SendError('This folder contains another pack. Choose one complete current pack.')
         if any(part.startswith('.') or part.lower() in CLUTTER for part in relative.parts):
             continue
+        if path.is_symlink():
+            raise SendError('Use the original files. A link cannot be sent.')
         if path.is_file():
+            if path.suffix.lower() in ('.html', '.htm'):
+                with path.open('rb') as stream:
+                    if PRIVATE_MARKER.encode() in stream.read(512):
+                        raise SendError('Keep private review reports outside the files for delivery.')
             found.append((str(relative), path))
     # Sorted by the posix path, so the order is the same on every machine:
     # Windows compares its own paths without regard to case.
@@ -182,18 +192,68 @@ def tall_meme_problems(relative, path):
     return layout_centre.check([str(path)])
 
 
+def is_edition(data):
+    """The separate edition writer supplies only its two filenames and their purposes."""
+    if set(data) != {'library_prefix', 'files'}:
+        return False
+    cfg = json.loads((library.ROOT / 'config/weekly-edition.json').read_text(encoding='utf-8'))
+    prefix = data['library_prefix']
+    if not isinstance(prefix, str) or not prefix.startswith(library.POSTS + '/'):
+        return False
+    name = prefix[len(library.POSTS) + 1:]
+    expected = cfg['library']['folder'].format(edition_date=name[:10], name=cfg['name'])
+    return (library.is_post_folder(name) and name == expected and len(data['files']) == 2
+            and {entry['path'] for entry in data['files']} == {cfg['library']['draft'], cfg['library']['preview']})
+
+
+class TransferPlan(list):
+    """Keep the pack identity with its three-column file list through preflight and transfer."""
+
+    def __init__(self):
+        super().__init__()
+        self.pack = {}
+        self.digest = None
+        self.expected = {}
+
+
 def plan(folder, prefix=None, purpose=None, brand_kit=False, lib=library.MAKEYOURMINDUP):
     """[(library path, Path, purpose)] for everything in folder, checked
     against the library's rule. Raises SendError listing every problem."""
     folder = Path(folder)
     if not folder.is_dir():
         raise SendError(f'{folder} is not a folder')
+    planned = TransferPlan()
+    if (folder / ARCHIVED).exists() or any(p.name.startswith(('.building-', '.restoring-', '.previous-'))
+                                            for p in folder.resolve().parents):
+        raise SendError('A previous or unfinished pack cannot be sent. Restore and verify it first.')
+    if any((p / MANIFEST).exists() or (p / ARCHIVED).exists() for p in folder.resolve().parents):
+        raise SendError('Choose the whole current pack so every file can be verified together.')
     manifest = {}
-    if (folder / MANIFEST).is_file():
-        data = json.loads((folder / MANIFEST).read_text(encoding='utf-8'))
-        manifest = {item['path']: item['purpose'] for item in data.get('files', [])}
-        prefix = prefix or data.get('library_prefix')
-        lib = data.get('library') or lib
+    marker = folder / MANIFEST
+    if not marker.is_file() and library.is_post_folder(folder.name) and (folder / library.POST_README).exists():
+        raise SendError('This pack has lost its manifest. Restore or rebuild it before sending.')
+    if marker.is_symlink():
+        raise SendError('A pack manifest cannot be a link.')
+    if marker.is_file():
+        try:
+            data = json.loads(marker.read_text(encoding='utf-8'))
+            # The edition has an unversioned purpose list. A post pack always
+            # has a schema, size and hash for every file, including the READ ME.
+            if not isinstance(data, dict) or not isinstance(data.get('files'), list):
+                raise SendError('The manifest is incomplete. Rebuild it before sending.')
+            if not is_edition(data):
+                data, planned.digest = current_pack(folder)
+                if (prefix and prefix.strip().strip('/') != data['library_prefix']) or brand_kit or data.get('library'):
+                    raise SendError('This pack has its own library destination. Check its post folder.')
+                planned.expected = {folder / item['path']: item['sha256'] for item in data['files']}
+            elif (prefix and prefix.strip().strip('/') != data['library_prefix']) or brand_kit:
+                raise SendError('The weekly edition has its own library destination.')
+            planned.pack = data
+            manifest = {item['path']: item['purpose'] for item in data['files']}
+            prefix = prefix or data.get('library_prefix')
+            lib = data.get('library') or lib
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError) as error:
+            raise SendError(f'Check the pack before sending. {error}') from error
     if lib not in library.LIBRARIES:
         raise SendError(library.explain('library_unknown'))
     if brand_kit:
@@ -207,7 +267,7 @@ def plan(folder, prefix=None, purpose=None, brand_kit=False, lib=library.MAKEYOU
     files = walk(folder)
     if not files:
         raise SendError(f'{folder} has no files to send')
-    planned, problems = [], []
+    problems = []
     for relative, path in files:
         target = f'{prefix}/{relative}'
         why = manifest.get(relative) or purpose or (brand_kit_purpose(relative) if brand_kit else None)
@@ -225,6 +285,10 @@ def plan(folder, prefix=None, purpose=None, brand_kit=False, lib=library.MAKEYOU
         if centre:
             problems.append(f'  {target}\n    is a tall meme that is not centred on the screen (Ruling, Krish, 2026-11-15):\n      '
                             + '\n      '.join(centre))
+    if planned.pack and not planned.digest and set(manifest) != {relative for relative, _ in files}:
+        raise SendError('The weekly edition needs exactly its preview and draft.')
+    if planned.digest and set(planned.expected) != {path for _, path, _ in planned}:
+        raise SendError('The files to send differ from the verified pack. Build it again.')
     if problems:
         raise SendError('nothing was sent, because:\n' + '\n'.join(problems))
     return planned
@@ -304,7 +368,16 @@ def send(planned, engine_api, out=print, lib=library.MAKEYOURMINDUP):
     named = {} if lib == library.MAKEYOURMINDUP else {'library': lib}
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'quick-edit'))
     import quality
+    expected = getattr(planned, 'expected', {})
     planned = list(planned)
+    # Refuse a known partial transfer before making the first request. Check
+    # again at each write in case a file changes while the transfer runs.
+    if expected:
+        if len(planned) != len(expected) or {path for _, path, _ in planned} != set(expected):
+            raise SendError('The file list changed after verification. Rebuild before retrying.')
+        for target, path, _ in planned:
+            if not path.is_file() or path.is_symlink() or expected[path] != sha256_of(path):
+                raise SendError(f'{target} changed after verification. Rebuild before retrying.')
     # The bed-shape receipt: no video reaches a post's folder unless ve or quick-edit made its bed (config/music-bed.json).
     refused = [line for target, path, why in planned for line in library.video_refusal(path, target)]
     if refused:
@@ -319,6 +392,8 @@ def send(planned, engine_api, out=print, lib=library.MAKEYOURMINDUP):
     done = {'sent': 0, 'already': 0, 'confirmed_only': 0}
     for target, path, why in planned:
         sha, md5 = hashes(path)
+        if expected and expected.get(path) != sha:
+            raise SendError(f'{target} changed after verification. Transfer stopped. Rebuild before retrying.')
         size = path.stat().st_size
         status, answer = engine_api.post('/api/library/upload-url', {'path': target, 'sha256': sha, 'md5': md5,
                                                                     'bytes': size, 'purpose': why, **named})
@@ -430,6 +505,15 @@ def self_test():
             {'path': '2 Covers and images/substack-cover-1200x630.png', 'purpose': 'The cover.'},
             {'path': '4 Social/linkedin-card.png', 'purpose': 'The LinkedIn picture.'}]}), encoding='utf-8')
 
+        def record_files():
+            data = json.loads((pack / MANIFEST).read_text(encoding='utf-8'))
+            data.update(schema_version=1, post_folder=pack.name, packed_on='2026-10-05')
+            for item in data['files']:
+                path = pack / item['path']
+                item.update(sha256=hashes(path)[0], bytes=path.stat().st_size)
+            (pack / MANIFEST).write_text(json.dumps(data), encoding='utf-8')
+
+        record_files()
         fake = FakeEngine()
         planned = plan(pack)
         check('the pack goes under its post folder', [t for t, _, _ in planned], [
@@ -443,8 +527,11 @@ def self_test():
         check('nothing put the second time', len(fake.puts), 3)
 
         (pack / '1 Article/substack-copy.html').write_bytes(b'<p>post, corrected</p>')
+        refused('an unrecorded edit stops transfer', lambda: plan(pack), 'Changed file')
+        record_files()
         check('a changed file is sent again', send(plan(pack), fake, quiet), {'sent': 1, 'already': 3, 'confirmed_only': 0})
         (pack / '1 Article/substack-copy.html').write_bytes(b'<p>post</p>')
+        record_files()
         lines = []
         check('the earlier version sent again', send(plan(pack), fake, lines.append)['already'], 4)
         check('says it is the newest again', any('the newest again' in line for line in lines), True)
@@ -467,8 +554,8 @@ def self_test():
         check('makeyourmindup requests name no library', all(k[0] == 'makeyourmindup' for k in fake.files), True)
 
         (pack / '1 Article/stray.html').write_bytes(b'x')
-        refused('a file the pack does not list', lambda: plan(pack), 'says nothing about what it is for')
-        check('it may be sent with --purpose', len(plan(pack, purpose='A stray page.')), 5)
+        refused('a file the pack does not list', lambda: plan(pack), 'differs from the manifest')
+        refused('a purpose cannot add it', lambda: plan(pack, purpose='A stray page.'), 'differs from the manifest')
         (pack / '1 Article/stray.html').unlink()
 
         loose = tmp / 'loose'
@@ -529,6 +616,31 @@ def self_test():
     return count, failures
 
 
+def check_piece(planned, piece, read=None):
+    """Check a single server snapshot. A local roll-back never revives a filed build."""
+    import post_binding
+    try:
+        answer = (read or making.read)(piece)
+        record = answer.get('making') or {}
+        if answer.get('post_folder_held'):
+            raise SendError(f"The piece's post folder is held: {answer['post_folder_held']}")
+        folder = answer.get('post_folder', making.bound_post_folder(record))
+        why = post_binding.frozen_problem(record, planned.pack['post_folder'], folder)
+        if why:
+            raise SendError(why)
+        saved = record.get('pack') or {}
+        if has_article(planned.pack) or saved.get('parent_sha256') or 'checked_article' in answer or answer.get('pack_current') is False:
+            parent = planned.pack.get('checked_parent_sha256')
+            checked = answer.get('checked_article')
+            if (answer.get('pack_current') is not True or not planned.digest or saved.get('pack_sha256') != planned.digest
+                    or not parent or saved.get('parent_sha256') != parent or not isinstance(checked, dict)
+                    or checked.get('parent_sha256') != parent or checked.get('text_sha256') != planned.pack.get('checked_text_sha256')
+                    or piece != planned.pack.get('piece_id')):
+                raise SendError('The checked article or pack has changed. Check the current facts and record this build before filing.')
+    except (making.MakingError, ValueError, AttributeError, TypeError, OSError) as error:
+        raise SendError(f'The piece’s record could not be checked. Retry after the engine is available. {error}') from error
+
+
 def main():
     ap = argparse.ArgumentParser(description="Send files to the engine's library, for Krish's machine to write into his asset library on Drive.")
     ap.add_argument('folder', nargs='?', help='a pack from build.py, or any folder (with --as)')
@@ -554,52 +666,43 @@ def main():
         ap.error('give a folder to send, or --brand-kit KIT')
     if a.purpose is not None and (library.CONTROL.search(a.purpose) or not 0 < len(a.purpose.strip()) <= 200):
         ap.error('--purpose must be one line of up to 200 characters')
-    unpacked = None
     try:
-        if a.brand_kit:
-            source = Path(a.brand_kit)
-            if source.is_file() and source.suffix.lower() == '.zip':
-                unpacked = Path(tempfile.mkdtemp(prefix='brand-kit-'))
-                source = unzip(source, unpacked)
-            planned = plan(kit_root(source), a.prefix, a.purpose, brand_kit=True)
-        else:
-            planned = plan(a.folder, a.prefix, a.purpose, lib=a.library)
-        if a.folder and (Path(a.folder) / MANIFEST).is_file():
-            # W3.5: the post folder is bound to its piece and its name freezes at the first send.
-            import post_binding
-            pack = json.loads((Path(a.folder) / MANIFEST).read_text(encoding='utf-8'))
-            piece = str(pack.get('piece_id') or '') or making.piece_id_of(Path(a.folder) / 'post.json')
+        with contextlib.ExitStack() as stack:
+            if a.brand_kit:
+                source = Path(a.brand_kit)
+                if source.is_file() and source.suffix.lower() == '.zip':
+                    unpacked = stack.enter_context(tempfile.TemporaryDirectory(prefix='brand-kit-'))
+                    source = unzip(source, unpacked)
+                planned = plan(kit_root(source), a.prefix, a.purpose, brand_kit=True)
+            else:
+                folder = Path(a.folder).absolute()
+                if not a.dry_run and library.is_post_folder(folder.name) and (folder / MANIFEST).is_file():
+                    stack.enter_context(pack_lock(folder.parent, folder.name))
+                planned = plan(folder, a.prefix, a.purpose, lib=a.library)
+            if a.dry_run:
+                for target, path, why in planned:
+                    print(f'{target}  ({size_text(path.stat().st_size)})\n    {why}')
+                print(f'Local plan only. Server checks still apply. {len(planned)} files would be sent. Nothing was sent.')
+                return
+            pack = planned.pack
+            piece = str(pack.get('piece_id') or '')
+            if planned.digest and has_article(pack):
+                if not making.UUID.fullmatch(piece) or not pack.get('checked_parent_sha256'):
+                    raise SendError('This checked pack needs its piece ID and current check. Rebuild it from the bound post before filing.')
+            if pack and a.folder and not piece:
+                piece = making.piece_id_of(Path(a.folder) / 'post.json')
             if piece and pack.get('post_folder'):
-                try:
-                    record = making.record_of(piece)
-                    now_folder = making.post_folder_of(piece)
-                except Exception as error:  # noqa: BLE001 - no record read, no send: the freeze cannot be checked
-                    raise SendError(f'the piece\'s record could not be read, so its folder name cannot be checked: {error}')
-                why = post_binding.frozen_problem(record, pack['post_folder'], now_folder)
-                if why:
-                    raise SendError(why)
-        if a.dry_run:
-            for target, path, why in planned:
-                print(f'{target}  ({size_text(path.stat().st_size)})\n    {why}')
-            print(f'{len(planned)} files would be sent. Nothing was sent.')
-            return
-        lib = a.library
-        if a.folder and (Path(a.folder) / MANIFEST).is_file():
-            lib = json.loads((Path(a.folder) / MANIFEST).read_text(encoding='utf-8')).get('library') or lib
-        done = send(planned, Engine(a.client), lib=lib)
-    except (SendError, LibraryError) as error:
+                check_piece(planned, piece)
+            done = send(planned, Engine(a.client), lib=pack.get('library') or a.library)
+            if piece and planned.digest:
+                patch = making.pack_patch(a.folder, sent=True, piece_id=piece)
+                if patch['pack']['pack_sha256'] != planned.digest:
+                    raise SendError('The pack changed during transfer. Check the filed files before recording a send.')
+                making.report(piece, patch, 'pack sent to the library')
+    except (SendError, LibraryError, PackError, making.MakingError, OSError) as error:
         sys.exit(f'send: {error}')
-    finally:
-        if unpacked:
-            shutil.rmtree(unpacked, ignore_errors=True)
     print(f'Sent {done["sent"] + done["confirmed_only"]}, already there {done["already"]}. '
           "Krish's always-on machine writes them into the library within about ten minutes.")
-    if a.folder and (Path(a.folder) / MANIFEST).is_file():
-        post_json = Path(a.folder) / 'post.json'
-        pack_json = json.loads((Path(a.folder) / MANIFEST).read_text(encoding='utf-8'))
-        piece_id = str(pack_json.get('piece_id') or '') or making.piece_id_of(post_json)
-        if piece_id:
-            making.report(piece_id, making.pack_patch(a.folder, sent=True), 'pack sent to the library')
 
 
 if __name__ == '__main__':

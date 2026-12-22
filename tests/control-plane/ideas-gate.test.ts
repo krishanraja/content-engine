@@ -82,6 +82,54 @@ describe('the view draws only what his approval holds, and names every other pie
     expect(day(older, 'mon').pieces.map(p => p.id)).toEqual([MON])
   })
 
+  it('returns changed wording to Ideas and binds the new decision to the current option', async () => {
+    const changed = { ...MON_OPTION, story: 'The total was corrected.' }
+    const ideas = { days: { mon: [changed] } }
+    const old = inputs({ ideas })
+    const v = buildView(old)
+    const mon = day(v, 'mon')
+    expect(mon.pieces).toEqual([])
+    expect(mon.detail.some(d => d.h === 'Approved by you')).toBe(false)
+    expect(mon.options[0]).toMatchObject({ status: 'held', outcome: null })
+    expect(mon.held).toHaveLength(1)
+    const idea = v.model!.ideas.find(i => i.piece_id === MON)!
+    expect(idea.line).toMatch(/changed/)
+    const press = idea.actions.find(a => a.outcome === 'approved')!
+    const { id, body } = fillPress(press, '', '2026-11-12T10:00:00Z')
+    expect(validBody('picks', id, body)).toBe(true)
+    const saved = await preparePress('picks', id, body)
+    expect(saved.option_sha256).toBe(optionSha(changed))
+    expect(saved.option_sha256).not.toBe(old.approvals![0].option_sha256)
+    const after = buildView(inputs({ ideas, approvals: [approval(WEEK, 'mon', MON, { option_sha256: optionSha(changed) })] }))
+    expect(day(after, 'mon').piece_id).toBe(MON)
+    expect(day(after, 'mon').held).toEqual([])
+    expect(viewProblems(v)).toEqual([])
+    expect(viewProblems(after)).toEqual([])
+  })
+
+  it('holds duplicate choices without offering either one for approval until the list is fixed', () => {
+    const v = buildView(inputs({ ideas: { days: { mon: [MON_OPTION, { ...MON_OPTION, id: MON.toUpperCase(), story: 'Other.' }] } } }))
+    const mon = day(v, 'mon')
+    expect(mon.piece_id).toBeNull()
+    expect(mon.held).toHaveLength(1)
+    expect(mon.options.every(o => o.status === 'held' && !o.outcome && !o.actions.length)).toBe(true)
+    expect(v.model!.ideas.find(o => o.piece_id === MON)?.line).toMatch(/twice/)
+    expect(viewProblems(v)).toEqual([])
+    expect(day(buildView(inputs()), 'mon').piece_id).toBe(MON)
+  })
+
+  it('waits for unreadable pinned ideas without offering a new decision based on the row alone', () => {
+    for (const ideas of [null, { days: { mon: { error: 'incomplete' } } }]) {
+      const v = buildView(inputs({ ideas }))
+      expect(day(v, 'mon').piece_id).toBeNull()
+      expect(day(v, 'mon').held[0].text).toMatch(/read/)
+      expect(v.model!.ideas.some(o => o.piece_id === MON)).toBe(false)
+      expect(viewProblems(v)).toEqual([])
+    }
+    // A piece he moved or approved from a held row need not be one of the week's options.
+    expect(day(buildView(inputs({ ideas: { days: { mon: [] } } })), 'mon').piece_id).toBe(MON)
+  })
+
   it('gives every idea five outcomes, each a press saying where it goes, and an approved idea none other', () => {
     const v = buildView(inputs({ pieces: [], approvals: [] }))
     const opt = day(v, 'mon').options[0]

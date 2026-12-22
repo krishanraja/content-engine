@@ -39,6 +39,14 @@ describe('receipts', () => {
     assert.match(p!.quote, /^Jeetu Patel/)
     assert.match(p!.display, /chief product officer at Cisco, laid out/)
   })
+  test('a corrected source sharing the first sixty characters owns the exact quote', () => {
+    const start = 'The weekly register reports the following figures for distinct entries at the end of the period. '
+    const prior = { ...CNBC, content: start + 'It contains 42 distinct entries.', url: 'https://example.test/old' }
+    const latest = { ...CNBC, id: 'm2', content: start + 'It contains 24 distinct entries.', url: 'https://example.test/current' }
+    const proof = claim({ sentence: latest.content, on_file: { verdict: 'supported', quote: latest.content, note: null, primary: true } })
+    assert.equal(receipts(fc([proof]), [prior, latest])[0]?.source.url, latest.url)
+    assert.deepEqual(receipts(fc([proof]), [prior]), [])
+  })
   test('the screen form drops markup and changes no word', () => {
     assert.equal(displayText('## **Updating GPT-5 (October 3, 2025)**\n\nAs we shared in a [recent blog](https://openai.com/x), we route.'), 'As we shared in a recent blog, we route.')
   })

@@ -140,6 +140,25 @@ export interface Held { piece_id: string | null; option: string | null; title: s
 export const HELD_TITLE = 'Held: not approved by you'
 export const HELD_CHANGED = 'Held: changed since you approved it'
 
+/** A missing option is normal for a moved piece or a pick from a held row. An unreadable list is different. */
+export function seriesChoices(ideas: Body | null, day: string): Body[] | null {
+  if (!isObj(ideas?.days)) return null
+  const list = ideas.days[day]
+  if (list === undefined) return []
+  return Array.isArray(list) && list.every(isObj) ? list : null
+}
+
+/** Both the piece and its card on Ideas use the words the editor saw. */
+export function pickHold(a: Approval, options: Body[]): { reason: string; canReview: boolean } | null {
+  if (a.via !== 'pick' || !a.option_sha256) return null
+  const matches = options.filter(x => String(x.id || '').toLowerCase() === a.idea_id)
+  if (matches.length > 1) return { reason: 'This idea appears twice on the same day. Keep one version and check its approval again.', canReview: false }
+  const o = matches[0]
+  if (o && optionSha({ so_what: cutSoWhat(o.so_what), story: String(o.story || o.so_what || '') }) !== a.option_sha256)
+    return { reason: 'The wording changed after you approved it. Read the updated idea and decide again.', canReview: true }
+  return null
+}
+
 /** The week's pieces split by the gate: the ones his approval holds on their day, and every other one as a held line,
  *  never hidden. ideas.json is read for the text check: an approval that bound the option's words holds only while
  *  the option on the board still has those words. */
@@ -148,7 +167,7 @@ export function gatePieces(week: string, pieces: Body[], approvals: Approval[] |
   const approvalOf = new Map<string, Approval>()
   const held = new Map<string, Held[]>()
   const live = pieces.filter(p => !p.buried_at && p.state !== 'dropped' && typeof p.id === 'string' && UUID.test(p.id) && typeof p.scheduled_for === 'string')
-  const days = isObj(ideas) && isObj(ideas.days) ? ideas.days : {}
+  const unreadable = new Set<string>()
   for (const p of live) {
     const date = String(p.scheduled_for).slice(0, 10)
     const day = (['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const).find(d => dayDate(week, d) === date)
@@ -159,15 +178,13 @@ export function gatePieces(week: string, pieces: Body[], approvals: Approval[] |
     if (!approvals) why = 'Your approvals could not be read just now, so nothing is shown as approved until they can be.'
     else if (!a) why = 'Nothing you pressed on the ideas board put it on this day.'
     else if (a.via === 'pick' && a.option_sha256) {
-      const opts = Array.isArray(days[day]) ? (days[day] as unknown[]).filter(isObj) : []
-      const matches = opts.filter(x => String(x.id || '').toLowerCase() === String(p.id).toLowerCase())
-      const o = matches[0]
-      if (matches.length > 1) {
-        why = 'This idea appears twice on the same day. Keep one version and check its approval again.'
-        heading = HELD_CHANGED
-      } else if (o && optionSha({ so_what: cutSoWhat(o.so_what), story: String(o.story || o.so_what || '') }) !== a.option_sha256) {
-        why = 'Its words on the ideas board changed after you approved it, so your approval does not cover the new words.'
-        heading = HELD_CHANGED
+      const opts = seriesChoices(ideas, day)
+      if (!opts) {
+        unreadable.add(a.idea_id)
+        why = 'The ideas for this day could not be read. Retry before checking the approval.'
+      } else {
+        why = pickHold(a, opts)?.reason ?? null
+        if (why) heading = HELD_CHANGED
       }
     }
     if (why) {
@@ -179,7 +196,7 @@ export function gatePieces(week: string, pieces: Body[], approvals: Approval[] |
     approved.push(p)
     approvalOf.set(String(p.id).toLowerCase(), a!)
   }
-  return { approved, approvalOf, held }
+  return { approved, approvalOf, held, unreadable }
 }
 
 /** The so what a publishing day's press carries: the board's own cut of it (_viewExtras.ts). */
