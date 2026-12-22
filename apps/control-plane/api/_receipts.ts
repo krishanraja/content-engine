@@ -14,7 +14,7 @@
 // checker's evidence is its own rendering of a page and is never shown as a
 // quote. Nothing here is written by a model.
 
-import { norm, quoteHolds, numbersIn, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { figuresCovered, norm, quoteHolds, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
 import type { Material } from './_content.js'
 
 export interface Receipt {
@@ -57,12 +57,12 @@ export function displayText(quote: string): string {
 function bestPassage(c: CheckedClaim): string | null {
   const passages = String(c.on_file.quote || '').split(' | ').map(p => p.trim()).filter(p => norm(p).length >= 12)
   if (!passages.length) return null
-  const want = numbersIn(c.sentence)
-  const carrying = passages.filter(p => {
-    const have = new Set(numbersIn(p))
-    return want.every(n => have.has(n))
-  })
-  const pool = carrying.length ? carrying : passages
+  const eligible = passages.filter(p => figuresCovered(c.claim, [p]))
+  const carrying = eligible.filter(p => figuresCovered(c.sentence, [p]))
+  // A compound sentence may need a different passage for each claim.
+  // Never replace a missing figure with the shortest unrelated excerpt.
+  const split = /\d/.test(displayText(c.claim)) && figuresCovered(c.claim, [c.sentence])
+  const pool = carrying.length || !split ? carrying : eligible
   return [...pool].sort((a, b) => a.length - b.length)[0] ?? null
 }
 

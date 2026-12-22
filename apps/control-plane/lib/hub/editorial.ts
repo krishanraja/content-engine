@@ -4,7 +4,7 @@ import { callClaude, robustJson } from '../../api/_content.js'
 import { JUDGE_MODEL, UTILITY_MODEL } from '../../api/_models.js'
 import { meterScope, runSpend, weekStartKey, OWN_ALLOWANCES } from '../../api/_meter.js'
 import { checkSourcedBody } from '../../api/content-ideas/[id]/fact-check.js'
-import { gateStatus, bodyHash, FACT_GATE_VERSION, supportedClaim, type FactCheck } from '../../api/_factGate.js'
+import { gateStatus, bodyHash, FACT_GATE_VERSION, figuresOnFile, norm, supportedClaim, type FactCheck } from '../../api/_factGate.js'
 import { runPanel } from '../../api/_judges/panel.js'
 import { curationPasses } from '../../api/_judges/roster.js'
 import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.json' with { type: 'json' }
@@ -276,7 +276,8 @@ export function hubLineClean(text: string): boolean {
  *  29 Nov, read from meter_events). A run that left any claim unchecked never passes. */
 export function hubFactOk(fact: FactCheck, body: string, why: string): boolean {
   if (fact?.version !== FACT_GATE_VERSION || !Array.isArray(fact.claims) || !fact.claims.length ||
-      !fact.independent_checker || fact.body_hash !== bodyHash(body) || (fact.unchecked ?? 0) !== 0) return false
+      !fact.independent_checker || fact.body_hash !== bodyHash(body) || (fact.unchecked ?? 0) !== 0 ||
+      !figuresOnFile(body, fact.claims)) return false
   if (fact.passed === true) {
     if (!gateStatus({ fact_check: fact }, body).ok) return false
     if (fact.claims.every(c => c.on_file.verdict === 'supported')) return true
@@ -284,12 +285,12 @@ export function hubFactOk(fact: FactCheck, body: string, why: string): boolean {
   // Only interpretation can take this path. A repeated headline remains
   // a fact, and a broken verification cannot become an opinion by retry.
   if (!why || !body.endsWith('\n\n' + why)) return false
-  const news = body.slice(0, -why.length)
+  const news = norm(body.slice(0, -why.length))
   let facts = 0, unresolved = 0
   for (const c of fact.claims) {
     if (typeof c?.sentence !== 'string' || !c.sentence.trim() || typeof c.claim !== 'string' || !c.claim.trim()) return false
     const line = c.sentence.trim()
-    if (!why.includes(line) || news.includes(line)) {
+    if (!why.includes(line) || news.includes(norm(line))) {
       if (!supportedClaim(c) || c.on_file.verdict !== 'supported') return false
       facts++
       continue
@@ -328,8 +329,10 @@ export async function writeTrendLine(lane: { key: string; label: string }, items
   const moving = typeof raw?.moving === 'string' ? raw.moving.trim() : '', why = typeof raw?.why === 'string' ? raw.why.trim() : ''
   if (!moving || !why || [moving,why].some(x => x.length > 400 || /[—–!<>]/.test(x))) return null
   const material = items.map(i => [i.headline,i.dek,i.why].join('\n')).join('\n\n')
-  const fact = await checkSourcedBody([moving,why].join('\n\n'), items[0].url, material)
-  if (!fact.passed || !gateStatus({ fact_check: fact },[moving,why].join('\n\n')).ok || !fact.claims.length || fact.claims.some(c => c.on_file.verdict !== 'supported')) return null
+  const body = [moving,why].join('\n\n')
+  const fact = await checkSourcedBody(body, items[0].url, material)
+  if (!fact.passed || !gateStatus({ fact_check: fact },body).ok || !fact.claims.length ||
+      fact.claims.some(c => c.on_file.verdict !== 'supported') || !figuresOnFile(body, fact.claims)) return null
   return { moving, why }
 }
 

@@ -26,7 +26,7 @@ describe('auditable manual review of a contradicted claim', () => {
   it('ties each decision to one claim and requires its own numbers in the quote', () => {
     const { meta, input } = fixture()
     const first = { ...meta.fact_check.claims[0], claim: 'The price was $4 for input.' }
-    const second = { ...first, claim: 'The price was $20 for output.' }
+    const second = { ...first, claim: 'On 21 August the price was $20 for output.' }
     meta.fact_check.claims = [first, second]
     meta.fact_check.blocking = 2
     expect(reviewContradiction(meta, sentence, input).ok).toBe(false)

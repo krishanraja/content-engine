@@ -246,3 +246,20 @@ it('never treats a failed evidence check on a fact as an interpretation', async 
   expect(hubFactOk(hubCheck(body, [fact, hubClaim(headline, 'not_found'), reading]), body, why)).toBe(false)
   expect(hubFactOk(hubCheck(body, [fact, hubClaim(headline), reading]), body, why)).toBe(true)
 })
+
+it('checks the figures readers see, including a number lost by a paraphrased interpretation', async () => {
+  const { hubFactOk } = await import('../../apps/control-plane/lib/hub/editorial.js')
+  const news = ['The register is out.', 'The council published the file.']
+  const why = 'That leaves 24 families waiting.'
+  const body = [...news, why].join('\n\n')
+  const facts = news.map(line => hubClaim(line))
+  const shortened = 'Some families are waiting.'
+  const absent = hubClaim(why, 'not_found', shortened)
+  const badSource = { verdict: 'supported' as const, primary: false, note: null, quote: 'The office is open.' }
+  for (const claim of [absent, { ...absent, on_file: badSource },
+    { ...hubClaim(why, 'supported', shortened), on_file: { ...badSource, primary: true } }]) {
+    expect(hubFactOk(hubCheck(body, [...facts, claim]), body, why)).toBe(false)
+  }
+  expect(hubFactOk(hubCheck(body, facts), body, why)).toBe(false)
+  expect(hubFactOk(hubCheck(body, [...facts, hubClaim(why)]), body, why)).toBe(true)
+})

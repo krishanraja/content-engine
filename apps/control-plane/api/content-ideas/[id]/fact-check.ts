@@ -29,7 +29,7 @@ import { UTILITY_MODEL } from '../../_models.js'
 import { randomUUID } from 'node:crypto'
 import { lastFactRunCost, meterScope, perplexityCall } from '../../_meter.js'
 import {
-  checkedArticle,
+  checkedArticle, reusableLedger,
   activeManualReviews, citationUrl, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
   resolveLeftovers, SECOND_LOOK_SYSTEM, sectionOf, settle, signOff, SOURCES_BUDGET, sourcePartHashes, sourcesHash, sourcesText, splitFresh, summarise, sweep,
   type CheckedClaim, type Claim, type ClaimKind, type FactCheck, type FactLedger, type IndependentVerdict, type OnFileVerdict,
@@ -363,7 +363,7 @@ async function stopped(res: VercelResponse, f: ProviderFailure) {
  * body. This costs nothing and is safe only while the filed sources still
  * match the ledger that check used. */
 function currentLedger(body: string, meta: Record<string, any>, hash: string): FactLedger | undefined {
-  const prior = meta.fact_ledger as FactLedger | undefined
+  const prior = reusableLedger(meta, hash)
   const result = meta.fact_check as FactCheck | undefined
   if (!prior || prior.sources_hash !== hash || !result || !gateStatus(meta, body).ok) return prior
   return settle(body, result, prior, hash)

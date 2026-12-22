@@ -447,6 +447,13 @@ existing sentence-ledger rule. An on-file claim needs a supporting primary quote
 A web pass needs cited evidence at a usable URL. A conflict stays visible. Only the current
 successful check exposes source receipts. Attribution uses the complete matching passage.
 
+Both extraction passes compare every visible figure with the claims for that sentence.
+Separate claims may cover different figures in a compound sentence. If a paraphrase
+drops a figure, the full sentence goes back for checking. Digits inside a Markdown
+link destination do not count. Labelled scenarios and guesses retain the existing
+exceptions. A damaged quotation drops out of the next run’s reusable checks. The
+preflight and retry use the same count, so intact checks can be retained.
+
 The daily edition checks each headline and summary against its source. The final
 “why” line may interpret the news. A sentence repeated from the headline or summary
 still needs its evidence. A contradiction or unsupported figure holds the story.

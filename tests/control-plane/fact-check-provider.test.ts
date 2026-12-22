@@ -338,6 +338,27 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
     expect(result.body.fact_check.claims.find((c: any) => c.claim === CLAIMS[2]!.claim).independent.verdict).toBe('unclear')
   })
 
+  it('rechecks a damaged passage once without losing the other two checked sentences', async () => {
+    await factCheck({})
+    const stored = structuredClone(written()[0]!.values.meta)
+    db.row = { id: ID, body: BODY, meta: stored }
+    const damaged = 'With 90,000 employees, a company is looking at $800 million annually.'
+    stored.fact_check.claims[0].on_file.quote = damaged
+    for (const entry of Object.values(stored.fact_ledger.sentences) as any[]) {
+      for (const c of entry.claims || []) if (c.sentence === S1) c.on_file.quote = damaged
+    }
+    const held = await factCheck({}, {}, 'GET')
+    expect(held.body).toMatchObject({ gate: { ok: false }, receipts: [], checked_article: null,
+      next_run: { fresh_sentences: 1, reusable_sentences: 2 } })
+    calls.perplexity.length = 0
+    expect((await factCheck({})).body).toMatchObject({ ok: true, passed: true, carried: 2 })
+    expect(calls.perplexity).toHaveLength(1)
+    db.row.meta = written().at(-1)!.values.meta
+    const fixed = await factCheck({}, {}, 'GET')
+    expect(fixed.body.gate.ok).toBe(true)
+    expect(fixed.body.receipts.some((r: any) => r.quote === CLAIMS[0]!.quote)).toBe(true)
+  })
+
   it('reports a concurrent edit instead of a passing result when the save loses its revision', async () => {
     db.conflict = true
     expect((await factCheck({})).status).toBe(409)
@@ -357,7 +378,15 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
 describe('operator-only manual fact adjudication without provider calls', () => {
   async function prepareReview() {
     const { bodyHash, sourcesHash } = await import('../../apps/control-plane/api/_factGate.js')
-    const fc = { ...LAST, body_hash: bodyHash(BODY), blocking: 1, claims: [{ sentence: S1, claim: CLAIMS[0]!.claim, kind: 'number', verdict: 'contradicted', on_file: {verdict: 'not_found', quote: null, note: null}, independent: {verdict: 'contradicted', evidence: 'An older source', url: 'https://example.test/old', checker: 'test', correct_value: null} }] }
+    // Only the first statement is disputed. Keep the other two checks so
+    // the review cannot silently approve a second, unexamined figure.
+    const clean = CLAIMS.slice(1).map(({ sentence, claim, kind, quote }) => ({
+      sentence, claim, kind, verdict: 'verified', on_file: { verdict: 'supported', quote, note: null },
+      independent: { verdict: 'supported', url: 'https://example.test/source', checker: 'test', evidence: quote, correct_value: null },
+    }))
+    const fc = { ...LAST, body_hash: bodyHash(BODY), blocking: 1, claims: [{ sentence: S1, claim: CLAIMS[0]!.claim,
+      kind: 'number', verdict: 'contradicted', on_file: { verdict: 'not_found', quote: null, note: null },
+      independent: { verdict: 'contradicted', evidence: 'An older source', url: 'https://example.test/old', checker: 'test', correct_value: null } }, ...clean] }
     db.row!.meta.fact_check = fc
     db.row!.updated_at = '2026-10-19T12:00:00Z'
     return {action: 'manual_review', decided_by: 'Krish', said: 'Approve the auditable manual-review route', reason: 'The dated filed source directly supports the claim; the checker used an older source.', sentence: S1, material_id: 'm1', quote: CLAIMS[0]!.quote, expected_body_hash: fc.body_hash, expected_run_at: fc.ran_at, expected_sources_hash: sourcesHash(db.row!.meta)}

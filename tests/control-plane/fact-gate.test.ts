@@ -313,7 +313,9 @@ describe('the gate', () => {
   test('a check survives save-draft cleaning the dashes, and not a changed number', () => {
     const raw = 'Cisco did the sums \u2014 $900 million a year across 2025\u20132026.'
     const saved = 'Cisco did the sums, $900 million a year across 2025-2026.'
-    const fc = summarise([checked('verified')], [], raw, 'perplexity:sonar-pro')
+    const claim = { ...checked('verified'), sentence: raw, claim: raw }
+    claim.on_file.quote = raw
+    const fc = summarise([claim], [], raw, 'perplexity:sonar-pro')
     assert.equal(gateStatus({ fact_check: fc }, saved).ok, true)
     assert.equal(gateStatus({ fact_check: fc }, saved.replace('900', '9')).ok, false)
   })
@@ -907,5 +909,47 @@ describe('evidence pins after a check', () => {
     const ledger = settle(body, fc, null, sourcesHash({ materials }), sourcePartHashes({ materials }))
     expect(gateStatus({ materials, fact_check: fc, fact_ledger: ledger }, body).ok).toBe(false)
     expect(gateStatus({ materials, fact_check: { ...fc, claims: [] }, fact_ledger: { ...ledger, sentences: {} } }, body).ok).toBe(false)
+  })
+})
+
+describe('visible numbers survive claim extraction', () => {
+  const sentence = 'The weekly register contains 24 distinct entries.'
+  const paraphrase = 'The register contains entries.'
+  const wrong = 'The weekly register contains 42 distinct entries.'
+  const shortened: CheckedClaim = { ...checked('verified_on_file'), sentence, claim: paraphrase,
+    on_file: { verdict: 'supported', primary: true, quote: wrong, note: null } }
+  test('neither reading can erase the figure, including a partial answer', () => {
+    expect(sweep(sentence, [shortened], []).claims.some(c => c.claim.includes('24'))).toBe(true)
+    const left = leftoversOf(sweep(sentence, [], []))
+    const second = resolveLeftovers(left, [{ i: 0, claims: [{ claim: paraphrase, kind: 'other' }], reason: '' }])
+    expect(second.claims.some(c => c.claim.includes('24'))).toBe(true)
+  })
+  test('a shorter claim cannot settle, be carried, become a parent or clear the gate', () => {
+    const materials = [{ id: 'register', kind: 'paste', content: wrong, verbatim: true, url: 'https://example.test/register' }]
+    const hash = sourcesHash({ materials })
+    const fact_check = summarise([shortened], [], sentence, 'fixture')
+    const key = sentenceKey(sentence)
+    const ledger = settle(sentence, fact_check, null, hash)
+    expect(ledger.sentences[key]).toBeUndefined()
+    const old = { ...ledger, sentences: { [key]: { at: fact_check.ran_at, status: 'passed' as const, claims: [shortened] } } }
+    expect(carryForward(sentence, [shortened], [], old, hash).toCheck).toEqual([shortened])
+    for (const fact_ledger of [old, ledger, undefined]) {
+      const meta = { materials, fact_check, fact_ledger }
+      expect(gateStatus(meta, sentence).ok).toBe(false)
+      expect(checkedArticle(meta, sentence)).toBeNull()
+    }
+  })
+  test('two claims can account for one sentence without treating a link address as evidence', () => {
+    const line = 'There are 42 rows and [24 names](https://example.test/2026).'
+    const claims = ['The register has 42 rows.', 'There are 24 names.'].map(quote => ({
+      ...shortened, sentence: line, claim: quote, on_file: { ...shortened.on_file, quote },
+    }))
+    const materials = [{ id: 'register', kind: 'paste', content: claims.map(c => c.claim).join(' '), verbatim: true }]
+    const fact_check = summarise(claims, [], line, 'fixture')
+    const fact_ledger = settle(line, fact_check, null, sourcesHash({ materials }))
+    expect(sweep(line, claims, []).claims).toHaveLength(2)
+    expect(gateStatus({ materials, fact_check, fact_ledger }, line).ok).toBe(true)
+    const missing = { ...claims[1]!, claim: 'See [names](https://example.test/24).' }
+    expect(sweep(line, [claims[0]!, missing], []).claims.some(c => c.claim.includes('24 names'))).toBe(true)
   })
 })

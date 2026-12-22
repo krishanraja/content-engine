@@ -71,3 +71,10 @@ describe('receipts', () => {
     assert.ok(r!.fragment)
   })
 })
+
+test('a paraphrase cannot show an on-screen 42 receipt next to a sentence saying 24', () => {
+  const quote = 'The register contains 42 distinct entries.'
+  const wrong = claim({ sentence: 'The register contains 24 distinct entries.', claim: 'The register contains entries.',
+    on_file: { verdict: 'supported', quote, note: null, primary: true } })
+  assert.deepEqual(receipts(fc([wrong]), [{ ...CNBC, content: quote }]), [])
+})

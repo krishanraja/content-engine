@@ -315,6 +315,24 @@ export function numbersIn(s: string): string[] {
     .map(n => { const v = Number(n); return Number.isFinite(v) ? String(v) : n })
 }
 
+/** Several claims can cover a sentence. A paraphrase that drops a figure
+ *  cannot cover it, and a number hidden in a link address never counts. */
+export function figuresCovered(line: string, passages: string[]): boolean {
+  const visible = numbersIn(stripMarkdownLinks(line))
+  if (!visible.length) return true
+  const found = new Set(passages.flatMap(p => numbersIn(stripMarkdownLinks(p))))
+  return visible.every(n => found.has(n))
+}
+
+/** The daily edition requires the figures in its visible copy on file,
+ *  including the interpretation. Do not borrow from unrelated sentences. */
+export function figuresOnFile(body: string, claims: CheckedClaim[]): boolean {
+  return sentences(body).every(line => !/\d/.test(line) || figuresCovered(line, claims
+    .filter(c => c?.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' &&
+      typeof c.sentence === 'string' && overlapping(c.sentence, [line]).length)
+    .map(c => c.on_file.quote!)))
+}
+
 /** The free pre-check (Krish, 2026-10-15, on cutting the model bill: "if you
  *  are 110% sure this does not degrade the quality of the output"). Every
  *  stated sentence whose numbers, read by value as numbersIn reads them,
@@ -513,6 +531,7 @@ export function resolveLeftovers(
     const found = (a.claims || []).filter(c => typeof c?.claim === 'string' && c.claim.trim())
     if (found.length) {
       for (const c of found) claims.push({ sentence: l.sentence, claim: c.claim.trim(), kind: (KIND_SET.has(c.kind) ? c.kind : 'other') as ClaimKind })
+      if (!figuresCovered(l.sentence, found.map(c => c.claim))) claims.push(numberClaim(l.sentence))
       return
     }
     if (/\d/.test(l.sentence) && !labelledAside(l.sentence, a.reason, body ? sectionOf(body, l.sentence) : '')) { claims.push(l); return }
@@ -522,6 +541,10 @@ export function resolveLeftovers(
 }
 
 const KIND_SET = new Set(['number', 'date', 'quote', 'attribution', 'event', 'name', 'other'])
+
+function numberClaim(sentence: string): Claim {
+  return { sentence, claim: stripMarkdownLinks(sentence), kind: 'number' }
+}
 
 /** Every sentence is covered by a claim or an honoured set-aside; anything
  *  left over becomes a claim of its own, for the second look to read. Not only
@@ -541,7 +564,12 @@ export function sweep(body: string, claims: Claim[], setAside: Array<{ sentence:
   const honoured = setAside.filter(a => !/\d/.test(a.sentence) || labelledAside(a.sentence, a.reason, sectionOf(body, a.sentence)))
   const extra: Claim[] = []
   for (const s of sentences(body)) {
-    if (covered(s, claims) || covered(s, honoured)) continue
+    if (covered(s, claims)) {
+      if (/\d/.test(s) && !figuresCovered(s, claims.filter(c => overlapping(c.sentence, [s]).length).map(c => c.claim)))
+        extra.push(numberClaim(s))
+      continue
+    }
+    if (covered(s, honoured)) continue
     extra.push({ sentence: s, claim: s, kind: 'unclassified' })
   }
   return { claims: [...claims, ...extra], setAside: honoured }
@@ -603,26 +631,36 @@ function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, 
     const entry = ledger.sentences[sentenceKey(line)]
     if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length ||
         entry.claims.some(c => !supportedClaim(c) || !present.has(evidenceKey(c))))) return false
-    // A lost claim and a lost ledger entry must not turn an unexplained
-    // figure into a pass. Honour the same exceptions as the original sweep.
-    if (/\d/.test(line) && !fc.claims.some(c => overlapping(c.sentence, [line]).length) &&
-        !fc.set_aside?.some(a => a && typeof a.sentence === 'string' && typeof a.reason === 'string' &&
-          overlapping(a.sentence, [line]).length && labelledAside(a.sentence, a.reason, sectionOf(body, line)))) return false
   }
-  // Normalise each source once for the entire record. A quote may itself
-  // contain a table separator, so first try it whole before trying passages.
+  return passing.every(passageVerifier(meta))
+}
+
+// Normalise each source once per record. A quote may itself contain a
+// table separator, so first try it whole before trying separate passages.
+function passageVerifier(meta: Record<string, any>) {
   const all = sourcesText(meta), primary = primaryText(meta)
   const normal = unspaced(norm(all)), verbatim = unspaced(norm(primary))
-  for (const c of passing) {
-    if (c.on_file.verdict !== 'supported') continue
+  return (c: CheckedClaim) => {
+    if (c.on_file.verdict !== 'supported') return true
     const quote = c.on_file.quote!
     const text = c.on_file.primary === true ? primary : all
     const src = c.on_file.primary === true ? verbatim : normal
-    if (!checkPassages([quote], text, c.claim, src)) continue
+    if (!checkPassages([quote], text, c.claim, src)) return true
     const parts = quote.split(' | ')
-    if (parts.length < 2 || parts.length > 3 || checkPassages(parts, text, c.claim, src)) return false
+    return parts.length >= 2 && parts.length <= 3 && !checkPassages(parts, text, c.claim, src)
   }
-  return true
+}
+
+/** A failed passage must be checkable again. Never edit the stored ledger.
+ *  Both the free estimate and the actual retry use this filtered copy. */
+export function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined {
+  const prior = meta.fact_ledger as FactLedger | undefined
+  if (!usable(prior, hash, sourcePartHashes(meta))) return undefined
+  const supported = passageVerifier(meta)
+  const entries = Object.entries(prior.sentences).filter(([, entry]) =>
+    entry?.status === 'set_aside' || (entry?.status === 'passed' && Array.isArray(entry.claims) &&
+      entry.claims.length && entry.claims.every(c => supportedClaim(c) && supported(c))))
+  return { ...prior, sentences: Object.fromEntries(entries) }
 }
 
 export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker: string | null, at = new Date().toISOString()): FactCheck {
@@ -685,7 +723,8 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
       || !validCheck(s.at) || s.verdict !== 'unverified' || typeof s.said !== 'string' || !s.said.trim()
       || typeof s.sentence !== 'string' || !s.sentence.trim()))))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
-  if (fc.claims.some(c => PASSING.has(c.verdict) ? !supportedClaim(c) :
+  if (fc.claims.some(c => PASSING.has(c.verdict) ? !supportedClaim(c) ||
+      (!meta?.fact_ledger && c.on_file.verdict === 'supported' && !figuresCovered(c.claim, [c.on_file.quote!])) :
       c.verdict === 'unverified' && (c.independent?.verdict === 'contradicted' || c.on_file?.verdict === 'contradicted')) ||
       (meta?.fact_ledger && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
     return { ok: false, reason: 'A checked claim has missing or conflicting evidence. Check the source and run the fact check again.' }
@@ -695,6 +734,15 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
   const remaining = effectiveBlocking(meta || {}).length + (fc.unchecked || 0)
   const left = fc.signed_off?.length || activeManualReviews(meta || {}).length ? remaining : Math.max(remaining, fc.blocking)
   if (left) return { ok: false, reason: `${left} claim${left === 1 ? '' : 's'} failed the fact check. Fix or cut them, then run it again, or Krish signs them off in his own words.` }
+  // Compare the same cleaned text that bodyHash permits through save-draft.
+  for (const line of sentences(sanitizeVoice(body))) {
+    if (!/\d/.test(line)) continue
+    const claims = fc.claims.filter(c => overlapping(sanitizeVoice(c.sentence), [line]).length)
+    if (figuresCovered(line, claims.map(c => c.claim))) continue
+    if (!claims.length && fc.set_aside?.some(a => a && typeof a.sentence === 'string' && typeof a.reason === 'string' &&
+        overlapping(sanitizeVoice(a.sentence), [line]).length && labelledAside(line, a.reason, sectionOf(body, line)))) continue
+    return { ok: false, reason: 'A figure in the article is missing from the checked claims. Check the source and run the fact check again.' }
+  }
   return { ok: true, reason: null }
 }
 
@@ -771,7 +819,8 @@ function overlapping(sentence: string, bodySentences: string[]): string[] {
  *  holds one the 2026-11-24 rule would not settle the same way (staleAside). */
 function entryFor(ledger: FactLedger, sentence: string): LedgerEntry | undefined {
   const entry = ledger.sentences[sentenceKey(sentence)]
-  if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length || !entry.claims.every(supportedClaim))) return undefined
+  if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length || !entry.claims.every(supportedClaim) ||
+      !figuresCovered(sentence, entry.claims.map(c => c.claim)))) return undefined
   if (entry && !['set_aside', 'passed'].includes(entry.status)) return undefined
   return entry && !staleAside(sentence, entry) ? entry : undefined
 }
@@ -931,7 +980,8 @@ export function settle(body: string, result: FactCheck, prior: FactLedger | null
     if (out[key]) continue
     const mine = result.claims.filter(c => overlapping(c.sentence, [s]).length > 0)
     if (mine.length) {
-      if (mine.every(supportedClaim)) out[key] = { status: 'passed', at: result.ran_at, claims: mine }
+      if (mine.every(supportedClaim) && figuresCovered(s, mine.map(c => c.claim)))
+        out[key] = { status: 'passed', at: result.ran_at, claims: mine }
       continue
     }
     const aside = result.set_aside.find(a => overlapping(a.sentence, [s]).length > 0)

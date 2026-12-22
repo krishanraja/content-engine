@@ -55,6 +55,8 @@ python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json"
 
 A saved source record only applies to the packed text. A proposed edit always needs a new check. On-file excerpts can be missing, for instance after a manual review. Read the full ledger and the human decision before relying on any such claim. A file match alone cannot validate evidence.
 
+If the article says “24 entries” and the extracted claim says only “there are entries”, the checker must account for 24. A source saying 42 cannot justify it. Read the entire sentence, even if it takes more than one quote. After a damaged check, the free preflight counts the sentences to recheck and the sentences that can keep their evidence.
+
 ## Correct the source and recheck the package
 
 1. Find the claim in the evidence record. Keep the original receipt. Replace a wrong source, record the corrected passage and rerun the current fact check. A missing citation, changed quoted source, incomplete check or contradiction keeps the item on hold. Check the ledger before retrying a provider. A timeout gives no new verdict.
@@ -116,7 +118,7 @@ The parent is the SHA-256 of a compact UTF-8 JSON array containing `text_sha256`
 
 Update the control plane and Python tools together. On a mixed deployment, hold checked transfers until both sides expose these fields. Rebuild older checked packs that lack this binding. Save a fresh fact-check response for reviews that predate the source hash. The Saturday edition's two-file purpose list and unrelated brand-kit route retain their own checks. The closed Growth manifest schema is unchanged. If rolling back code, suspend affected transfers, revert both sides together and reconcile outstanding approvals before resuming. Preserve every receipt and version.
 
-Run the focused checks below. The browser check uses Playwright with Chromium. The integration test supplies local database, storage, fact and decision fixtures to the real TypeScript and Python paths.
+Run the focused checks below. The browser checks use Playwright 1.62.0 and its Chromium build in CI. The integration test supplies local database, storage, fact and decision fixtures to the real TypeScript and Python paths.
 
 ```sh
 python3 tests/post_pack_recovery_test.py
