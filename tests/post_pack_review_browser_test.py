@@ -55,6 +55,16 @@ class ReviewBrowser(unittest.TestCase):
             self.assertGreaterEqual(page.locator(':focus').evaluate('s=>parseInt(getComputedStyle(s).outlineWidth)'), 3)
             page.keyboard.press('Enter')
             self.assertEqual(['42', '24'], page.locator('.compare mark').all_inner_texts())
+            def arrow(summary):
+                return summary.evaluate("s=>getComputedStyle(s,'::after').transform")
+            outer = page.locator(':focus')
+            inner = page.locator('details details > summary').first
+            self.assertNotEqual(arrow(outer), arrow(inner))
+            page.keyboard.press('Tab')
+            page.keyboard.press('Enter')
+            self.assertEqual(arrow(page.locator('details > summary').first), arrow(inner))
+            page.keyboard.press('Space')
+            page.keyboard.press('Shift+Tab')
             page.keyboard.press('Space')
             self.assertFalse(page.locator('.compare').is_visible())
             page.keyboard.press('Tab')

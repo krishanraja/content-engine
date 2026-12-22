@@ -1,5 +1,7 @@
 """Private excerpts from a saved GET fact-check response. No fetch, decisions or writes."""
+import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -23,10 +25,16 @@ def _text(value):
 
 def _source(url, title=None):
     # Query strings and signed links do not belong in a portable report.
+    # A source without a title can inherit its (sometimes truncated) URL.
+    if title and re.search(r'(?i)https?:|//|[?&][^\s=]+=', _text(title)):
+        if not url and re.match(r'(?i)^https?://', title.strip()):
+            url = title.strip()
+        title = None
     site = ''
     if url:
         parsed = urlsplit(_text(url))
-        if parsed.scheme not in ('http', 'https') or parsed.username is not None or not parsed.hostname:
+        if (parsed.scheme not in ('http', 'https') or parsed.username is not None or not parsed.hostname
+                or any(ch.isspace() for ch in parsed.netloc)):
             raise ValueError('invalid source')
         site = parsed.hostname
     return _text(' · '.join(part for part in (title, site) if part))
@@ -41,7 +49,8 @@ def _notes(record):
     for item in proof:
         sentence, passage = _text(item['sentence']), _text(item['quote'])
         if not any(c['sentence'].strip() == sentence and c['verdict'] in ('verified', 'verified_on_file')
-                   and c['on_file']['verdict'] == 'supported' and passage in _text(c['on_file']['quote']).split(' | ')
+                   and c['on_file']['verdict'] == 'supported'
+                   and passage in (p.strip() for p in _text(c['on_file']['quote']).split(' | '))
                    for c in claims):
             raise ValueError('the receipt has no matching claim')
         source = item['source']
@@ -54,6 +63,13 @@ def _notes(record):
             yield SourceNote(_text(claim['sentence']), 'Web check summary', _text(check['evidence']), _source(check['url']))
 
 
+def parent_sha256(pins, check):
+    """Same UTF-8 JSON as checkedArticle in _factGate.ts. Object order is immaterial."""
+    parts = [pins['text_sha256'], pins['sources_sha256'], check]
+    encoded = json.dumps(parts, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
+    return hashlib.sha256(encoded.encode('utf-8')).hexdigest()
+
+
 def read_evidence(path, pack):
     """A snapshot must identify this piece, this text and this particular run."""
     try:
@@ -62,6 +78,7 @@ def read_evidence(path, pack):
         if (record['ok'] is not True or record['gate']['ok'] is not True
                 or not pack.get('piece_id') or record['piece_id'] != pack['piece_id']
                 or not pack.get('checked_parent_sha256') or pins['parent_sha256'] != pack['checked_parent_sha256']
+                or parent_sha256(pins, record['fact_check']) != pack['checked_parent_sha256']
                 or pins['text_sha256'] != pack['checked_text_sha256']):
             raise ValueError('different revision')
         notes = list(_notes(record))

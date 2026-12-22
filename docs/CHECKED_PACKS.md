@@ -51,7 +51,7 @@ For an engine-bound article, keep the private JSON response from the authorised 
 python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json" --compare "WORK/body.md" --report "WORK/source-review.html"
 ```
 
-**Sources for the packed text** places the article sentence beside the available on-file passage or independent web summary. A summary is labelled separately. Source links appear as plain host names without query strings. The review checks the piece ID, article digest, parent digest and recorded gate result. If the record belongs to an earlier check, is incomplete or the package is unbound, the command returns 1. A local copy cannot authenticate a file's origin or show a later revocation.
+**Sources for the packed text** places the article sentence beside the available on-file passage or independent web summary. A summary is labelled separately. Source links appear as plain host names without query strings. The review checks the piece ID, article digest and recorded gate result. It recomputes the parent digest using the saved fact check and the source hash for that run. Editing a claim and its excerpt together breaks the match. If the record belongs to an earlier check, is incomplete or the package is unbound, the command returns 1. A local copy cannot authenticate a file's origin or show a later revocation.
 
 A saved source record only applies to the packed text. A proposed edit always needs a new check. On-file excerpts can be missing, for instance after a manual review. Read the full ledger and the human decision before relying on any such claim. A file match alone cannot validate evidence.
 
@@ -80,7 +80,7 @@ python3 scripts/post-pack/build.py --inspect "PACK" --report "WORK/rebuilt.html"
 
 ## Recover without losing the previous version
 
-Run `--inspect` first, even if the current pack is damaged. Use the saved excerpt and the affected files to distinguish versions, even when they share a date and file count. Check the UTC time and checksum. Replace `CODE` with its 12 hexadecimal characters, or use the full `.previous-…` name. A short code must resolve to one unique manifest in that output directory.
+Run `--inspect` first, even if the current pack is damaged. Use the saved excerpt and the affected files to distinguish versions, even when they share a date and file count. Check the UTC time and checksum. Replace `CODE` with its 12 hexadecimal characters, or use the full `.previous-…` name. Uppercase and lowercase hex digits both work. A short code must resolve to one unique manifest in that output directory. Use a full archive name exactly as printed.
 
 ```sh
 python3 scripts/post-pack/build.py --out "DIR" --restore CODE
@@ -105,14 +105,16 @@ The restore rechecks the archived manifest and file hashes, stages a copy and sw
 | --- | --- |
 | Evidence | `content_ideas.body`, materials, the current fact check and its source ledger. Each claim needs a usable quote or cited web evidence under the [fact rules](CONTENT_ENGINE.md). A source replacement or removal invalidates the earlier result. Additional supporting material follows the existing ledger rule. |
 | Idea, story and scripts | The picked idea and exact story and script decisions are separate. A changed or ambiguous option is held. Decisions remain visible in history. |
-| Local files | `.pack.json` pins the folder, piece, exact file list, sizes, SHA-256 values and build time. A bound checked pack includes the checked text and server-derived parent hashes. The server derives its parent from the checked body, evidence ledger and run time. |
-| Making record | For a checked article, the `making` and `fact-check` reads expose the same `checked_article` with `parent_sha256` and `text_sha256`, or null when held. `pack_current` checks the binding. A pack report includes `pack_sha256`, `checked_text_sha256`, `checked_parent_sha256` and, when present, `manifest_sha256`. The server derives its own parent. A later send report must identify the same recorded build. |
+| Local files | `.pack.json` pins the folder, piece, exact file list, sizes, SHA-256 values and build time. A bound checked pack includes the checked text and server-derived parent hashes. The server binds the exact article, evidence ledger, run time and individual verdicts in one parent hash. |
+| Making record | For a checked article, the `making` and `fact-check` reads expose the same `checked_article` with `parent_sha256`, `text_sha256` and `sources_sha256`, or null when held. `pack_current` checks the binding. A pack report includes `pack_sha256`, `checked_text_sha256`, `checked_parent_sha256` and, when present, `manifest_sha256`. The server derives its own parent. A later send report must identify the same recorded build. |
 | Publish decision | The library's latest ready draft must match the recorded draft hash. QA and library readiness cannot precede the current fact check. The day, piece, actor, time and SHA-256 on the press must agree. Changing a file, QA time or words changes the draft. A general day answer cannot seal it. |
 | Release and publication | The [board](PUBLISH_BOARDS.md#approve-for-publish-bound-to-the-manifest-contract-180) holds a stale package. Growth receives no positive day answer for such a checked package. An offline seal verifies its supplied draft and press only. Check the live decision, queue and current package separately. Only observed delivery counts. |
 
+The parent is the SHA-256 of a compact UTF-8 JSON array containing `text_sha256`, `sources_sha256` and the complete `fact_check` object in that order. Object keys are sorted recursively. Array order is preserved. The source hash is the one used for the checked ledger. It may differ from the current `sources_hash` after filing additional evidence. Treat source titles as descriptive labels. Verify the attribution against the original source.
+
 ## Compatibility and verification
 
-Update the control plane and Python tools together. On a mixed deployment, hold checked transfers until both sides expose these fields. Rebuild older checked packs without a parent binding. The Saturday edition's two-file purpose list and unrelated brand-kit route retain their own checks. The closed Growth manifest schema is unchanged. If rolling back code, suspend affected transfers, revert both sides together and reconcile outstanding approvals before resuming. Preserve every receipt and version.
+Update the control plane and Python tools together. On a mixed deployment, hold checked transfers until both sides expose these fields. Rebuild older checked packs that lack this binding. Save a fresh fact-check response for reviews that predate the source hash. The Saturday edition's two-file purpose list and unrelated brand-kit route retain their own checks. The closed Growth manifest schema is unchanged. If rolling back code, suspend affected transfers, revert both sides together and reconcile outstanding approvals before resuming. Preserve every receipt and version.
 
 Run the focused checks below. The browser check uses Playwright with Chromium. The integration test supplies local database, storage, fact and decision fixtures to the real TypeScript and Python paths.
 

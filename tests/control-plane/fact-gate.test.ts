@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import {
-  bodyHash, combine, datedContext, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
+  bodyHash, checkedArticle, combine, datedContext, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
   SECOND_LOOK_SYSTEM, sourcesText, splitFresh, summarise, sweep, signOff, stillBlocking, carrySignOffs,
   type CheckedClaim, ENTAIL_SYSTEM, INDEPENDENT_SYSTEM, ON_FILE_SYSTEM, carryForward, countRun, factLedgerCoverage, rerunCeiling, settle, settledLeftovers, sentenceKey, sourcePartHashes, sourcesHash, type FactCheck, type FactLedger, FACT_GATE_VERSION,
 } from '../../apps/control-plane/api/_factGate.js'
@@ -796,6 +796,11 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     if (!both.ok) return
     assert.deepEqual(both.fact_check.signed_off!.map(s => [s.decided_by, s.verdict]), [['Krish', 'unverified'], ['Krish', 'unverified']])
     assert.equal(gateStatus({ fact_check: both.fact_check }, body).ok, true)
+    for (const side of ['on_file', 'independent'] as const) {
+      const damaged = structuredClone(both.fact_check)
+      damaged.claims[0]![side].verdict = 'contradicted'
+      expect(gateStatus({ fact_check: damaged }, body).ok).toBe(false)
+    }
     for (const broken of [{ at: '' }, { verdict: '' }, { said: ' ' }, { decided_by: 'fixture' }]) {
       const signs = both.fact_check.signed_off!.map(s => ({ ...s, ...broken }))
       assert.equal(gateStatus({ fact_check: { ...both.fact_check, signed_off: signs } }, body).ok, false)
@@ -872,6 +877,18 @@ describe('evidence pins after a check', () => {
   })
   test('filing additional evidence keeps the existing ledger', () => {
     expect(read([body, 'Appendix']).ok).toBe(true)
+  })
+  test('a saved review is pinned to the evidence, with stable field order and the original ledger on additions', () => {
+    const original = checkedArticle({ ...meta, fact_check, fact_ledger }, body)
+    const reordered = Object.fromEntries(Object.entries(fact_check).reverse())
+    expect(original?.sources_sha256).toBe(fact_ledger.sources_hash)
+    expect(checkedArticle({ research: [body, 'Appendix'], fact_check: reordered, fact_ledger }, body)).toEqual(original)
+    const revision = structuredClone(fact_check)
+    revision.claims[0]!.independent.evidence = 'New report. The total was 42.'
+    const ledger = settle(body, revision, undefined, sourcesHash(meta), sourcePartHashes(meta))
+    const current = checkedArticle({ ...meta, fact_check: revision, fact_ledger: ledger }, body)
+    expect(current?.text_sha256).toBe(original?.text_sha256)
+    expect(current?.parent_sha256).not.toBe(original?.parent_sha256)
   })
   test('a missing claim or damaged check cannot inherit the settled verdict', () => {
     const claim = fact_check.claims[0]!

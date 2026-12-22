@@ -447,6 +447,11 @@ existing sentence-ledger rule. An on-file claim needs a supporting primary quote
 A web pass needs cited evidence at a usable URL. A conflict stays visible. Only the current
 successful check exposes source receipts. Attribution uses the complete matching passage.
 
+The daily edition checks each headline and summary against its source. The final
+“why” line may interpret the news. A sentence repeated from the headline or summary
+still needs its evidence. A contradiction or unsupported figure holds the story.
+Weekly cards and trend lines use the strict check.
+
 A sign-off names an unverified sentence and keeps Krish's exact words, time and the original
 verdict. It cannot clear a contradiction. The separate evidence review retains the automated
 verdict. If a sentence has two disputed claims, identify the exact `claim` as well as the sentence.

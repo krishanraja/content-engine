@@ -643,17 +643,23 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
 // One local parent for every file in a pack. Rechecking a corrected source
 // creates a new parent even when the final sentence happens to be identical.
 export function checkedParent(meta: Record<string, unknown>, body: string): string | null {
-  const fc = meta.fact_check as FactCheck | undefined
-  if (!fc || !gateStatus(meta, body).ok || !validCheck(fc.ran_at)) return null
-  const ledger = meta.fact_ledger as FactLedger | undefined
-  return createHash('sha256').update(JSON.stringify([fc.body_hash, ledger?.sources_hash ?? sourcesHash(meta), fc.ran_at])).digest('hex')
+  return checkedArticle(meta, body)?.parent_sha256 ?? null
 }
 
 /** The same article identity for the making client and a private evidence review. */
 export function checkedArticle(meta: Record<string, unknown>, body: string) {
   const article = body.replace(/\r\n?/g, '\n').trim()
-  const parent = article && checkedParent(meta, body)
-  return parent ? { parent_sha256: parent, text_sha256: createHash('sha256').update(article).digest('hex') } : null
+  const fc = meta.fact_check as FactCheck | undefined
+  if (!article || !fc || !validCheck(fc.ran_at) || !gateStatus(meta, body).ok) return null
+  const ledger = meta.fact_ledger as FactLedger | undefined
+  const sources_sha256 = ledger?.sources_hash ?? sourcesHash(meta)
+  const text_sha256 = createHash('sha256').update(article).digest('hex')
+  // Pin the verdicts and quotes themselves so an edited response cannot
+  // simply repeat the old IDs. Match pack_evidence.py's sorted UTF-8 JSON.
+  const proof = JSON.stringify([text_sha256, sources_sha256, fc], (_, value) =>
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value)
+  return { parent_sha256: createHash('sha256').update(proof).digest('hex'), text_sha256, sources_sha256 }
 }
 
 /** Whether a body may move on. The check must be of THIS body, and clean. */
@@ -679,7 +685,8 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
       || !validCheck(s.at) || s.verdict !== 'unverified' || typeof s.said !== 'string' || !s.said.trim()
       || typeof s.sentence !== 'string' || !s.sentence.trim()))))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
-  if (fc.claims.some(c => PASSING.has(c.verdict) && !supportedClaim(c)) ||
+  if (fc.claims.some(c => PASSING.has(c.verdict) ? !supportedClaim(c) :
+      c.verdict === 'unverified' && (c.independent?.verdict === 'contradicted' || c.on_file?.verdict === 'contradicted')) ||
       (meta?.fact_ledger && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
     return { ok: false, reason: 'A checked claim has missing or conflicting evidence. Check the source and run the fact check again.' }
   if (fc.passed !== true && !fc.blocking && !fc.claims.some(c => !PASSING.has(c.verdict)))

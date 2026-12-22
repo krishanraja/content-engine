@@ -44,7 +44,8 @@ def version_info(out, version):
 
 
 def verified_version(out, version):
-    if re.fullmatch(r'[0-9a-f]{12,64}', version):
+    if re.fullmatch(r'[0-9a-fA-F]{12,64}', version):
+        version = version.lower()
         # Repeated restores can leave multiple safe copies of the same bytes.
         # Never choose implicitly between two different manifest hashes.
         names = sorted(path.name for path in Path(out).glob(f'.previous-{version}*')

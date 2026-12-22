@@ -22,6 +22,7 @@ sys.path.insert(0, str(TOOLS))
 import build  # noqa: E402
 import making  # noqa: E402
 import pack_review  # noqa: E402
+import pack_evidence  # noqa: E402
 import pack_integrity  # noqa: E402
 import send  # noqa: E402
 import piece_manifest  # noqa: E402
@@ -199,12 +200,17 @@ class PackRecovery(unittest.TestCase):
         path = self.root / 'check.json'
         claim = article(42).split('\n')[0]
         quote = 'The first export has 42 different IDs.'
-        record = {'ok': True, 'gate': {'ok': True}, 'piece_id': PIECE, 'checked_article': checked(42),
+        pins = {**checked(42), 'sources_sha256': 'e' * 64}
+        record = {'ok': True, 'gate': {'ok': True}, 'piece_id': PIECE, 'checked_article': pins,
                   'fact_check': {'claims': [
-                      {'sentence': claim, 'verdict': 'verified_on_file', 'on_file': {'verdict': 'supported', 'quote': quote}},
+                      {'sentence': claim, 'verdict': 'verified_on_file', 'independent': {'verdict': 'unclear'},
+                       'on_file': {'verdict': 'supported', 'primary': True, 'quote': 'Other passage. |  ' + quote}},
                       {'sentence': 'There are 42 rows.', 'verdict': 'verified_web', 'independent': {
                           'verdict': 'supported', 'url': 'https://example.test/report?private=yes', 'evidence': '42 rows.'}}]},
                   'receipts': [{'sentence': claim, 'quote': quote, 'source': {'url': None, 'title': '<b>Register</b>'}}]}
+        pins['parent_sha256'] = pack_evidence.parent_sha256(pins, record['fact_check'])
+        self.pack = Path(build.build(fixture(self.root, 42, PIECE), self.root / 'pinned',
+                                     today='2026-11-16', checked=pins)['path'])
         path.write_text(json.dumps(record), encoding='utf-8')
         edit = self.root / 'edit.md'
         edit.write_text(article(24), encoding='utf-8')
@@ -217,7 +223,18 @@ class PackRecovery(unittest.TestCase):
             self.assertTrue(part in html, part)
         self.assertFalse('private=yes' in html)
         self.assertFalse('<b>Register' in html)
-        for delta in ({'piece_id': 'different'}, {'checked_article': checked(24)}, {'checked_article': checked(42, 'b')},
+        receipt = record['receipts'][0]
+        url = 'https://example.test/c?private=yes'
+        for title in (url, 'Register ' + url[:25], url.upper(), 'example.test?private=yes'):
+            path.write_text(json.dumps({**record, 'receipts': [{**receipt, 'source': {'url': url, 'title': title}}]}))
+            result = pack_review.review(self.pack, evidence=path)
+            self.assertEqual(0, result.status)
+            self.assertEqual('example.test', result.evidence[0].source)
+            self.assertNotIn('private=yes', pack_review.render(result).lower())
+        modified = json.loads(json.dumps(record))
+        modified['receipts'][0]['quote'] = modified['fact_check']['claims'][0]['on_file']['quote'] = '24 different IDs.'
+        for delta in (modified, {'checked_article': {**pins, 'sources_sha256': 'c' * 64}},
+                      {'piece_id': 'different'}, {'checked_article': checked(24)}, {'checked_article': checked(42, 'b')},
                       {'gate': {'ok': False}}, {'receipts': [None]}, {'receipts': [{**record['receipts'][0], 'quote': '24'}]}):
             path.write_text(json.dumps({**record, **delta}), encoding='utf-8')
             invalid = pack_review.review(self.pack, evidence=path)
@@ -483,7 +500,8 @@ class PackRecovery(unittest.TestCase):
         with self.assertRaisesRegex(build.PackError, 'one version'):
             build.restore_pack(self.out, code)
         collision.rmdir()
-        restored = build.restore_pack(self.out, code)
+        self.assertEqual(code, pack_review.verified_version(self.out, code)[-1][:12])
+        restored = build.restore_pack(self.out, code.upper())
         self.assertEqual(original, marker.read_bytes())
         self.assertNotEqual(restored['previous'], update['previous'])
         self.assertNotIn(code, [prior.digest[:12] for prior in pack_review.review(self.pack).previous])
