@@ -251,6 +251,8 @@ class ImageLedCoversTest(unittest.TestCase):
             proof.box([1, 0, 0, 1], 100, 100)
 
     def test_pack_mapping_and_held_rerun(self):
+        piece_id = "2148c1f1-53d3-408e-86a9-407d417ff7e6"
+        self.facts["piece_id"] = piece_id
         (self.base / "cover-facts.json").write_text(json.dumps(self.facts))
         out = self.base / "out"
 
@@ -276,7 +278,7 @@ class ImageLedCoversTest(unittest.TestCase):
         self.assertTrue(all(value is None for fmt, value in crop.items() if fmt != "substack"))
         self.assertEqual([f["headline"] for f in record["files"] if "headline" in f],
                          [{"words": "The fitted title", "px": 121}])
-        entries = pack_entries(out / "covers.json", "story")
+        entries = pack_entries(out / "covers.json", piece_id)
         self.assertTrue(all(item["gate_160"]["fails"] == [] for item in record["files"]))
         self.assertEqual(make_covers.measure(out / OUTPUTS["youtube"][0]),
                          (record["files"][0]["gate_160"]["metrics"], []))
@@ -288,11 +290,16 @@ class ImageLedCoversTest(unittest.TestCase):
         pack_builder = module_from_spec(spec)
         spec.loader.exec_module(pack_builder)
         post = {"date": "2026-11-10", "subject": "A verified pack", "subchannel": "mind_the_gap",
-                "piece_id": "story", "cover_set": "out/covers.json"}
+                "piece_id": piece_id, "cover_set": "out/covers.json"}
         post_path = self.base / "post.json"
+        post_path.write_text(json.dumps({**post, "piece_id": "story"}))
+        with self.assertRaisesRegex(pack_builder.PackError, "piece ID from the board"):
+            pack_builder.build(post_path, out=self.base / "archive")
+        self.assertFalse((self.base / "archive").exists())
         post_path.write_text(json.dumps(post))
         packed = pack_builder.build(post_path, out=self.base / "archive")
         archive = Path(packed["path"])
+        self.assertEqual(json.loads((archive / ".pack.json").read_text())["piece_id"], piece_id)
         self.assertEqual(json.loads((archive / "2 Covers and images/covers.json").read_text()), record)
         self.assertEqual((archive / "2 Covers and images/substack-cover-1200x630.png").read_bytes(),
                          (out / OUTPUTS["substack"][0]).read_bytes())
