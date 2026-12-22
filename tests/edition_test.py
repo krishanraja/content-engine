@@ -142,11 +142,12 @@ class TheSettings(unittest.TestCase):
             for day in CONFIG['pieces']['days']:
                 self.assertIn(place.format(day=day), links['places'], role)
         # Once growth's route carries its edition block and content-engine vendors it (C2), the two must agree.
+        # Growth's schema 2 keeps the edition on its legacy page, live or not (its legacy rule).
         vendored = json.loads((ROOT / 'vendor' / 'makeyourmindup' / 'subscribe-route.json').read_text(encoding='utf-8'))
         if 'edition' in vendored:
             for key in ('utm_source', 'utm_medium', 'utm_campaign', 'utm_content_pattern', 'places'):
                 self.assertEqual(vendored['edition'][key], links[key], key)
-            self.assertEqual(vendored['page'], links['subscribe_page'])
+            self.assertEqual(vendored['legacy']['page'], links['subscribe_page'])
 
     def test_the_library_board_and_template_rows(self):
         self.assertEqual(ed.library_paths(SATURDAY), {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  toCandidates, selectWithinBudget, storyUrl, parseSeedArray, parseSeedResponse, extractionOutcome, filterSeeds, TRANSIENT_SKIPS,
+  toCandidates, sortUnreadable, selectWithinBudget, storyUrl, parseSeedArray, parseSeedResponse, extractionOutcome, filterSeeds, TRANSIENT_SKIPS,
   normaliseHandle, handleKey, creatorMatches, fileHash, artifactKey,
   DEFAULT_MAX_IMAGE_BYTES, DEFAULT_MAX_IMAGES,
 } from '../../apps/control-plane/api/inspiration/_scan.js'
@@ -25,6 +25,19 @@ describe('what the scan will read', () => {
     expect(candidates.map(c => c.id)).toEqual(['a', 'b'])
     // A native Google doc reports no size and must not read as NaN bytes.
     expect(candidates[1].size_bytes).toBe(0)
+  })
+
+  it('tells content-watcher\'s files, sub-folders and files nothing reads apart, by type and never by name', () => {
+    const now = new Date('2026-12-21T12:00:00Z')
+    const file = (mimeType: string, modifiedTime = '2026-12-21T10:00:00Z') => ({ id: mimeType, name: 'a private name', mimeType, modifiedTime })
+    const out = sortUnreadable([
+      png('a', 10), file('video/quicktime'), file('image/heif'), file('application/vnd.google-apps.folder'),
+      file('application/zip'), file('application/msword', '2026-12-17T10:00:00Z'),
+    ], now)
+    expect(out.files).toHaveLength(5)
+    expect(out).toMatchObject({ watcher: 2, unhandled: 2, fresh: 1 })
+    expect(out.types).toBe('1 video/quicktime, 1 image/heif, 1 application/zip, 1 application/msword')
+    expect(sortUnreadable([file('application/vnd.google-apps.folder')], now)).toMatchObject({ files: [], unhandled: 0, fresh: 0 })
   })
 
   it('keys the ledger by file and modification, so an edited file returns and an untouched one does not', () => {

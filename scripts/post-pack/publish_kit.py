@@ -106,16 +106,20 @@ FEATURE_SPOTIFY = f'Spotify (the {FEATURE_NAME})'
 # piece's board item id for one cut is <piece_id>-<cut> (long, short or feature), so Control Center binds a sent post
 # to its item by exact match. A change to the rules changes Growth's file first; this copy follows with its new hash.
 SUBSCRIBE_SPEC = Path(__file__).resolve().parents[2] / 'vendor' / 'makeyourmindup' / 'subscribe-route.json'
-SUBSCRIBE_SPEC_SHA256 = '01f74de9a258897237f8f1ce243f9fbe07b8ff62c42ce5dbf9e4f5dd4153aadb'
+SUBSCRIBE_SPEC_SHA256 = 'c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3'
 
 
 def load_subscribe_route(path=SUBSCRIBE_SPEC, sha256=SUBSCRIBE_SPEC_SHA256):
-    """Growth's subscribe route, refused unless its bytes are the vendored ones."""
+    """Growth's subscribe route as links are built on it today, refused unless its bytes are the vendored ones."""
     import hashlib
     raw = Path(path).read_bytes()
     if hashlib.sha256(raw).hexdigest() != sha256:
         raise ValueError(f'{path} is not the vendored subscribe route (sha256 differs); copy it again from Growth')
-    return json.loads(raw)
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import subscribe_links
+    return subscribe_links.today_route(json.loads(raw))
 
 
 ROUTE = load_subscribe_route()
@@ -501,7 +505,7 @@ def self_test():
         want = f'{SUBSCRIBE_PAGE}?utm_source={source}&utm_medium=social&utm_campaign=growth&utm_content={content}'
         if want not in (got[where].get(label) or ''):
             failures.append(f'{where} {label} must carry the tagged subscribe link {want}')
-    if SUBSCRIBE_PAGE != 'https://home.makeyourmindup.ai/subscribe' or ROUTE.get('schema') != 'mymu-subscribe-route/1':
+    if SUBSCRIBE_PAGE != 'https://home.makeyourmindup.ai/subscribe' or ROUTE.get('schema') != 'mymu-subscribe-route/2' or ROUTE.get('live') is not False:
         failures.append('the subscribe page and schema come from the vendored route')
     if content_of('Engine:2026-11-09:Gitbroke-threads') != 'engine-2026-11-09-gitbroke-threads' or content_of('__-X') != 'x':
         failures.append('content_of follows Growth: lower case, runs become one -, no leading - or _')

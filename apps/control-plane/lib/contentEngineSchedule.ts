@@ -68,8 +68,8 @@ export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
   // Substack, and closes the board items that waited on it.
   { job: 'publish_watch',    path: '/api/publish/watch',                 label: 'Publish watcher',       everyHours: DAY,  graceHours: 12 },
   // Every ten minutes: the Video Engine Inbox, read from Google by its folder
-  // ID, copied into the recordings store; it also fails while a home
-  // computer's last pass reported a problem (api/library/_lanes.ts).
+  // ID, copied into the recordings store. A home computer's own problem is
+  // said by runner_watch, not here (api/library/_lanes.ts).
   { job: 'recordings_drive_inbox', path: '/api/library/recordings/drive-inbox', label: 'Recordings Inbox', everyHours: 1, graceHours: 1 },
   // Hourly: every piece's research copied from the piece store into his Drive's Research library, with a row in its
   // index (docs/DRIVE.md, "The research library"). A failed copy loses nothing: the store is the record.

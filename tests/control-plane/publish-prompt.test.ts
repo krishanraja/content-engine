@@ -54,7 +54,7 @@ describe('the Publish prompt', () => {
 
   it('says no link in the caption, and where Growth adds the one counted link, never "no links"', () => {
     expect(fallback).not.toMatch(/no links/)
-    expect(fallback).toContain('no link in the caption: Growth adds the one counted link in its link field (the profile bio on Instagram and the description\'s last line on YouTube)')
+    expect(fallback).toContain('no link in the caption: Growth adds the one counted link in its link field (the profile bio on Instagram, the description\'s last line on YouTube and the profile bio on TikTok)')
     expect(fallback).toContain('never in the words')
     expect(linkFieldWords(['facebook', 'substack-notes', 'youtube', 'instagram']))
       .toBe('the first comment on Facebook, the link card on Substack Notes, the description\'s last line on YouTube and the profile bio on Instagram')

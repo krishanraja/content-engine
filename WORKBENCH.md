@@ -5,16 +5,22 @@
 Nothing has been published since 13 Nov 2026, and an ideas board Krish cannot see is where the number stops. The gate for
 the week of 28 Dec refuses on one cause: eight off-day memes and shorts never had their humour read, because Control
 Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it). After
-the cap resets, in a session that holds the engine key:
+the cap resets (midnight UTC), in a session that holds the engine key:
 
 ```
-python3 scripts/post-pack/story_score.py humour 2026-12-28 --budget-usd 3 --keys off-tue-tpliseasy,off-tue-duplex,off-tue-tplconfused,off-tue-tplnervous,off-thu-tplfeliz,off-thu-tplcrowd,off-thu-nvidiasay,off-thu-tplnono --slots fact,line --retries 3
+python3 scripts/post-pack/lookalike.py prepare 2026-12-28
+python3 scripts/post-pack/humour_resume.py 2026-12-28
 python3 scripts/post-pack/board_feed.py gate 2026-12-28
 ```
 
-It is done when the gate passes and the live board shows that week's options for his Approve. If a read comes back
-unsupported, replace that option; a meme is never waved through. If the cap refuses again, record it in the closeout note:
-the cap is Control Center's to change, never one to work around.
+The first reads his inspo sheet again (its file is never committed, and the gate needs it). The second reads what the
+floor needs first, keeps every reading already made, stops when the cap refuses, then scores and orders the week again;
+its reads cost at most $3. Then commit `docs/plans/2026-12-28-week/` through a pull request. It is done when the gate
+passes and the live board shows that week's options for his Approve. If a read comes back unsupported, replace that
+option; a meme is never waved through. The cap is Control Center's to change, never one to work around.
+
+From 22 Dec the Sunday ideas run does this for itself in the same job (`sunday-ideas.yml`, "The humour reads the daily
+cap refused"), so a later week waits for a person only when its gate refuses something else.
 
 ## Story engine v5: on main, two decisions still open (26 Nov 2026)
 

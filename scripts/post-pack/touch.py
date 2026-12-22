@@ -297,23 +297,28 @@ def call_key(rid, week, piece, arguments):
 
 
 def killlist_drift(call, gh=gh_api):
-    """(status, reason, ref): makeyourmindup's kill list upstream against the sha256 vendor/.../SOURCE.md records."""
+    """(status, reason, ref): makeyourmindup's kill list upstream, every file of it, against the sha256s
+    vendor/.../SOURCE.md records. The gate's own code drifted for four weeks while only its word list was compared."""
     source = (ROOT / call['source']).read_text(encoding='utf-8')
-    m = re.search(r'`' + re.escape(call['path']) + r'`\s*\|\s*`([0-9a-f]{64})`', source)
-    if not m:
-        return 'failed', f"{call['source']} names no upstream sha256 for {call['path']}", None
-    code, out = gh(f"repos/{call['repo']}/contents/{call['path']}")
-    if code != 0:
-        return 'skipped', f"not served: gh api could not read {call['repo']} ({_tail(out)})", None
-    try:
-        doc = json.loads(out)
-        now = hashlib.sha256(base64.b64decode(doc['content'])).hexdigest()
-    except (ValueError, KeyError, TypeError):
-        return 'skipped', 'not served: the upstream file did not come back readable', None
-    if now == m.group(1):
-        return 'done', 'no drift: the vendored kill list matches upstream', now[:12]
-    return 'done', (f'drift: upstream {call["path"]} is now {now[:12]}, vendored from {m.group(1)[:12]}; vendor it again '
-                    '(SOURCE.md, "Updating it")'), now[:12]
+    rows = re.findall(r'^\| `[^`]+` \| `([^`]+)` \| `([0-9a-f]{64})` \|', source, re.M)
+    if not rows:
+        return 'failed', f"{call['source']} names no upstream file with its sha256", None
+    drifted, seen = [], hashlib.sha256()
+    for path, was in rows:
+        code, out = gh(f"repos/{call['repo']}/contents/{path}")
+        if code != 0:
+            return 'skipped', f"not served: gh api could not read {path} in {call['repo']} ({_tail(out)})", None
+        try:
+            now = hashlib.sha256(base64.b64decode(json.loads(out)['content'])).hexdigest()
+        except (ValueError, KeyError, TypeError):
+            return 'skipped', f'not served: the upstream {path} did not come back readable', None
+        seen.update(now.encode('ascii'))
+        if now != was:
+            drifted.append(f'{path} is now {now[:12]}, vendored from {was[:12]}')
+    ref = seen.hexdigest()[:12]
+    if not drifted:
+        return 'done', f'no drift: the {len(rows)} vendored kill list files match upstream', ref
+    return 'done', f'drift: upstream {"; ".join(drifted)}; vendor it again (SOURCE.md, "Updating it")', ref
 
 
 def clone_registry(call, get=http_get):

@@ -2,22 +2,20 @@
 // prepends it to the canon block), and every agent-facing surface that names
 // the mission derives it from here rather than restating it.
 //
-// Source: Krish's Master Ikigai v4, locked 5 September 2026, and the Control
-// Center Evolution tab of the same workbook. Reconciled against the repo in
-// docs/DECISIONS/016-ikigai-v4-one-swing.md and docs/plans/one-swing/.
+// MISSION and PURPOSE are Krish's own words, word for word from his ikigai, version 5 (ai-harness
+// skills/krish-principles/references/ikigai-v5.md, sheet One Page). tests/control-plane/mission.test.ts holds them.
 //
-// Pure module on purpose: no supabase import, so scripts and guards can load
-// it without secrets. The OS rung of the goal ladder carries the same line as
-// data (goal:os:mission) so the ladder and the prompt cannot disagree.
+// Nothing here says who Mindmake is for or what it sells, and no prompt may. This file carried that buyer, that offer
+// (its length and its price model) and Control Center's five jobs until 2026-12-21, long after Mindmake changed them:
+// its canon is read live by its own growth engine, and Control Center took the same lines out on 2026-10-28.
 //
-// The face and the door are the mind/make diagnostic's buyer. The publication
-// (makeyourmindup) writes for its own reader (config/beat.json reader, through
-// _beat.ts READER; _beat.ts imports only config and _curation, which imports
-// only a type, so this module stays pure). Every path that generates
-// publication content reads readerBlock(), never the face. Ruling (Krish,
-// 2026-12-04): sliders replace the bans; the reader is business leaders
-// broadly, and one curation mix of bucket shares, set by him and versioned,
-// steers every stage. The reader was the creative industries from 2026-11-26.
+// Pure module on purpose: no supabase import, so scripts and guards can load it without secrets.
+//
+// The publication (makeyourmindup) writes for its own reader (config/beat.json reader, through _beat.ts READER;
+// _beat.ts imports only config and _curation, which imports only a type, so this module stays pure). Every path that
+// generates publication content reads readerBlock(). Ruling (Krish, 2026-12-04): sliders replace the bans; the reader
+// is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage.
+// The reader was the creative industries from 2026-11-26.
 
 import { READER } from './_beat.js'
 
@@ -27,58 +25,11 @@ export const MISSION =
 export const PURPOSE =
   'I see what is coming before it is obvious and make it legible to people while it still counts.'
 
-/** The face: the one person the mission is pictured on. */
-export const FACE =
-  'A senior leader who will not admit to anyone that they are not ready for what is happening. Concretely: leaders of PE and VC backed media, adtech and data businesses Krish already knows.'
-
-/** The door: the only thing being sold this quarter. */
-export const DOOR =
-  'A confidential room: a three week private diagnostic, fixed fee, that tells the leader where they stand, what is coming for their business, and what to do first. Sold to people he already knows. Never cold.'
-
-export type Job = 'fill_room' | 'keep_honest' | 'run_room' | 'feed_demand' | 'keep_edge'
-
-export interface JobDef {
-  id: Job
-  /** Priority order from the Control Center Evolution tab. */
-  n: 1 | 2 | 3 | 4 | 5
-  label: string
-  /** What the OS does under this job, one line. */
-  does: string
-  /** Which evolution gate opens it. */
-  gate: 'now' | 'g2' | 'g3'
-}
-
-export const JOBS: JobDef[] = [
-  { id: 'fill_room', n: 1, label: 'Fill the room', gate: 'now',
-    does: 'Keep the list of 25 (then 100) named leaders who fit the face. Draft warm approaches in his voice from live signals. Queue them. Never send.' },
-  { id: 'keep_honest', n: 2, label: 'Keep him honest', gate: 'now',
-    does: 'Track sent, calls, paid, published and hours building unasked. Monday scorecard, Friday variance note. Rule 6 tripwire when unasked build hours exceed zero.' },
-  { id: 'run_room', n: 3, label: 'Run the room', gate: 'g2',
-    does: 'Prepare the dossier before the room and draft the edge file after. Opens when the first room is booked.' },
-  { id: 'feed_demand', n: 4, label: 'Feed the demand engine', gate: 'now',
-    does: 'Turn every room, keynote and podcast into one published piece a week aimed at the face, with sources.' },
-  { id: 'keep_edge', n: 5, label: 'Keep the edge', gate: 'g3',
-    does: 'Run CTRL for paying leaders. Opens when two leaders ask to keep it after the room.' },
-]
-
-const JOB_IDS = new Set<string>(JOBS.map(j => j.id))
-
-export function isJob(v: unknown): v is Job {
-  return typeof v === 'string' && JOB_IDS.has(v)
-}
-
-export function jobLabel(id: Job | string | null | undefined): string {
-  const j = JOBS.find(x => x.id === id)
-  return j ? j.label : ''
-}
-
-/** The rules from the Master tab that the engine holds above memory and workflows. */
+/** What the engine holds above memory and workflows. */
 export const STANDARDS = [
-  'North Star: the mission line above. Any task that cannot name which of the five jobs it serves is refused.',
   'Cited or silent: no number, name or claim ships without a source.',
-  'Approval walls: drafts never send. Krish or the partner sends. No outbound tool has send authority.',
+  'Approval walls: drafts never send. Krish sends. No outbound tool has send authority.',
   'Public by default: every build is shown or announced the week it exists.',
-  'One swing: every item on the calendar traces to a job above.',
 ] as const
 
 /** The NORTH STAR block. Terse: it rides on every reasoning call. */
@@ -87,11 +38,8 @@ export function missionBlock(): string {
     'NORTH STAR (read this first):',
     `Mission: ${MISSION}`,
     `Purpose: ${PURPOSE}`,
-    `The face: ${FACE}`,
-    `The door: ${DOOR}`,
-    `The publication's reader: ${READER.audience_short}. Publication work is written for that reader, never the face.`,
-    'The five jobs of the OS, in priority order:',
-    ...JOBS.map(j => `${j.n}. ${j.label}${j.gate === 'now' ? '' : ' (gated, not yet open)'}: ${j.does}`),
+    `The publication's reader: ${READER.audience_short}. Publication work is written for that reader.`,
+    'Never describe what Mindmake sells, how long it takes or what it costs.',
     'Standards: ' + STANDARDS.join(' '),
   ].join('\n')
 }
@@ -105,14 +53,5 @@ export function readerBlock(): string {
     `WHO THIS IS FOR: ${READER.intro}`,
     `WHAT THEY WANT: ${READER.lines[0]}`,
     'Write for that reader. Name what it changes in how they run their business and how it makes or costs money, not for the industry in general. Cite a source for every claim about the world; a claim without a source is cut.',
-  ].join('\n')
-}
-
-/** The face and the door alone, for mind/make drafts that write to one person, never the publication. */
-export function faceBlock(): string {
-  return [
-    `WHO THIS IS FOR: ${FACE}`,
-    `WHAT IS ON OFFER: ${DOOR}`,
-    'Write for that person. Name what is coming for their business, not for the industry in general. Cite a source for every claim about the world; a claim without a source is cut.',
   ].join('\n')
 }

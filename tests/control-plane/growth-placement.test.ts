@@ -3,9 +3,9 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { bufferUrl, channelWords, placementFor } from '../../apps/control-plane/api/board/_growthPlacement.js'
 
-// vendor/makeyourmindup/mix.json is growth-makeyourmindup's mix.json (0118d32), byte for byte. Change Growth's file first,
+// vendor/makeyourmindup/mix.json is growth-makeyourmindup's mix.json (3e130619), byte for byte. Change Growth's file first,
 // copy it here, and move this hash with it.
-const MIX_SHA = 'a2085c1946e18e1efa5935837a7cb36b8b9caf427a4f2896907db23ca488c497'
+const MIX_SHA = '76287c6e5c340e529b27ce71a0694ed00e1cb05ddda16f47332a04c840e05fa3'
 
 describe('Growth places every post (Krish, 2026-11-19: never his choice)', () => {
   it('the vendored mix.json is Growth\'s file', () => {

@@ -4503,7 +4503,7 @@
       "status": "guarded",
       "mode": "stale-home-copy",
       "guard_level": "gate",
-      "surface": "scripts/recordings-upload.ps1, scripts/library-sync.ps1 and scripts/install-recordings-upload.ps1 on both home computers; the recordings_drive_inbox run; scripts/checkout_tidy.mjs on a person's copy; the Codex lane's clone inside WSL (scripts/velib/codex_lane.py)",
+      "surface": "scripts/recordings-upload.ps1, scripts/library-sync.ps1 and scripts/install-recordings-upload.ps1 on both home computers; the runner_watch run; scripts/checkout_tidy.mjs on a person's copy; the Codex lane's clone inside WSL (scripts/velib/codex_lane.py)",
       "guards": [
         {
           "file": "scripts/home-copy.ps1",
@@ -4526,8 +4526,8 @@
         {
           "file": "apps/control-plane/api/library/_lanes.ts",
           "contains": "export function staleCopies(",
-          "how": "a pull problem held for more than two hours leads the recordings_drive_inbox failure with the machine, the hours and the fix, and is counted as stale_copies in the run ledger",
-          "test": "npx vitest run tests/lane-pull-problems.test.ts tests/control-plane/recordings-drive-inbox.test.ts"
+          "how": "a pull problem held for more than two hours leads the runner_watch failure (the recordings_drive_inbox one until 22 Dec 2026) with the machine, the hours and the fix, and is counted as stale_copies in the run ledger",
+          "test": "npx vitest run tests/lane-pull-problems.test.ts tests/control-plane/runner-health.test.ts"
         },
         {
           "file": "scripts/checkout_tidy.mjs",

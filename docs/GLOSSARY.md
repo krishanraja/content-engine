@@ -58,7 +58,8 @@ this repository start with a retired name.
 - **Voice block and corpus.** `system_config.content_voice_block` (how Krish
   writes) and `system_config.content_corpus` (the house register and each
   channel's playbook). Both are read live by every writer and checker.
-- **The face.** The one reader the work is pictured on (`apps/control-plane/api/_mission.ts`).
+- **The reader.** Who the publication is written for: `config/beat.json` `reader`, put into prompts by `readerBlock()` in
+  `apps/control-plane/api/_mission.ts`. The engine holds no copy of who Mindmake sells to or what it sells.
 
 ## Ideas and pieces (`content_ideas`)
 

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { stableJson } from './_viewContract.js'
-import { CHANNEL_NAME, SCHEDULE_CONFIG, bufferUrl, linkField, scheduleChannels, type LinkField, type ScheduleConfig } from './_growthPlacement.js'
+import { CHANNEL_NAME, SCHEDULE_CONFIG, bufferUrl, linkField, scheduleChannels, srcOf, type LinkField, type ScheduleConfig } from './_growthPlacement.js'
 import type { PostedDay } from './_posted.js'
 import type { PressAction } from './_viewExtras.js'
 import type { Draft } from './_manifest.js'
@@ -170,7 +170,7 @@ export function postLines(i: Pick<ScheduleInputs, 'drafts' | 'pieces'>, d: Sched
     const files = post.assets.map(n => byName.get(n))
     if (!files.length || files.some(f => !f)) continue
     const key = `${d.day}-${channel}-${pid.slice(0, 8)}`
-    const src = `${d.day}-${mmdd(d.date)}-${pid.slice(0, 8)}`
+    const src = srcOf(`piece:${pid}`)
     const utm = `piece-${pid}-${channel}`
     const link = linkField(channel, src, utm, cfg)
     out.push({

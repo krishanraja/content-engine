@@ -161,35 +161,68 @@ class Live(unittest.TestCase):
         json.dumps(r)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
-class PruneToSchema(unittest.TestCase):
+class StrayKeys(unittest.TestCase):
     """28 Nov 2026: the model added keys the engine's candidate schema forbids (an interpretation's `mechanism`), and with
-    one model call a read there is no repair pass, so 264 of 278 reads failed as malformed_output."""
+    one model call a read there is no repair pass, so 264 of 278 reads failed as malformed_output. The engine drops them
+    itself since the pin of 21 Dec 2026, so this holds the pin to it: the read is asked for through the real package."""
 
-    def setUp(self):
+    def read(self, payload):
         try:
-            from humour_engine.analysis.candidate import Candidate
+            import humour_engine  # noqa: F401
         except ImportError:
             self.skipTest('humour-engine is not installed')
-        self.Candidate = Candidate
+        reply = {'ok': True, 'payload': payload, 'model': 'synthetic', 'prompt': 'comprehension-v1:engine',
+                 'usage': {'input_tokens': 1200, 'output_tokens': 300}, 'cost_usd': 0.006, 'cap': 200, 'used': 1}
+        return hc.read_line('My laptop needs a passport now.', 'joke', hc.reader(transport=lambda _u, _b: (200, reply)), 'joke-1')
 
-    def test_a_key_the_schema_does_not_name_is_dropped_and_nothing_else_changes(self):
-        reply = {'comic_reading': 'supported',
-                 'interpretations': [{'id': 'main', 'is_main': True, 'mechanism': 'irony', 'mechanism_labels': ['x'],
-                                      'triggers': ['a line'], 'evidence': [{'segment_id': 'p1', 'quote': 'a line', 'stray': 1}]}],
-                 'stray_top': True}
-        out = hc.prune_to_schema(reply)
-        self.assertNotIn('stray_top', out)
-        self.assertNotIn('mechanism', out['interpretations'][0])
-        self.assertNotIn('mechanism_labels', out['interpretations'][0])
-        self.assertNotIn('stray', out['interpretations'][0]['evidence'][0])
-        self.assertEqual(out['interpretations'][0]['triggers'], ['a line'])
-        self.assertEqual(out['comic_reading'], 'supported')
+    def payload(self, **extra):
+        quote = [{'segment_id': 'p1', 'quote': 'needs a passport', **extra}]
+        return {'comic_reading': 'supported', 'humour_attempt': {'status': 'supported_inference', 'evidence': quote},
+                'interpretations': [{'id': 'main', 'is_main': True, 'literal_reading': 'a laptop needs a document',
+                                     'supported_reading': 'a rule is exaggerated to absurdity',
+                                     'expectations': ['laptops do not carry passports'],
+                                     'connecting_logic': 'treating a laptop like a traveller exaggerates the rule',
+                                     'labels_by_axis': {'mechanism': ['exaggeration']}, 'evidence': quote,
+                                     **({'mechanism': 'irony', 'mechanism_labels': ['x']} if extra else {})}],
+                'missing_context': [], **({'stray_top': True} if extra else {})}
+
+    def test_a_key_the_schema_does_not_name_never_costs_the_read(self):
+        plain, stray = self.read(self.payload()), self.read(self.payload(stray=1))
+        self.assertEqual(plain['status'], 'pass', plain)
+        self.assertEqual(stray, plain, 'the stray keys are dropped and nothing else changes')
 
     def test_a_wrong_value_is_still_refused_by_the_engine(self):
-        bad = hc.prune_to_schema({'comic_reading': 'supported', 'interpretations': 'not a list'})
-        with self.assertRaises(Exception):
-            self.Candidate.model_validate(bad)
+        r = self.read({'comic_reading': 'supported', 'interpretations': 'not a list'})
+        self.assertEqual(r['status'], 'unavailable')
+        self.assertIn('malformed_output', r['reason'])
+
+
+class Refusals(unittest.TestCase):
+    """A read's reason carries the refusal's own code, so a caller can tell the day's cap from a passing fault."""
+
+    def test_the_daily_cap_is_named_through_the_real_package(self):
+        try:
+            import humour_engine  # noqa: F401
+        except ImportError:
+            self.skipTest('humour-engine is not installed')
+        refused = {'ok': False, 'error': 'daily_humour_cap_reached', 'cap': 200, 'used': 200}
+        r = hc.read_line('x', 'joke', hc.reader(transport=lambda _u, _b: (429, refused)), 'joke-1')
+        self.assertEqual(r['status'], 'unavailable')
+        self.assertTrue(hc.capped(r['reason']), r)
+
+    def test_a_raised_refusal_keeps_its_code_and_never_its_message(self):
+        def cap(_req):
+            raise RuntimeError('refused: controlcenter_daily_humour_cap_reached for synthetic-secret')
+        r = hc.read_line('x', 'joke', cap, 'joke-1')
+        self.assertEqual(r['reason'], 'humour engine failed: RuntimeError (controlcenter_daily_humour_cap_reached)')
+        self.assertTrue(hc.capped(r['reason']))
+
+        def slow(_req):
+            raise TimeoutError('synthetic-secret')
+        r = hc.read_script(SCRIPT, slow)
+        self.assertEqual(r['reason'], 'humour engine failed: TimeoutError')
+        self.assertFalse(hc.capped(r['reason']))
+
+
+if __name__ == '__main__':
+    unittest.main()

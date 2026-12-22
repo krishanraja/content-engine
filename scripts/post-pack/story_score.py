@@ -1524,47 +1524,86 @@ def cmd_angles(a, ideas, plans, ledger, poster, cap, kill, cfg):
     return 2 if unread else 0
 
 
-def cmd_humour(a, ideas, plans, ledger, read, cfg):
-    """Read each option's plain fact (surface fact), an off day's funny line, and every pooled angle."""
-    path = file_of(a.week, 'reads', plans, cfg)
-    reads = load(path, {}) or {}
-    pooled = (load(file_of(a.week, 'angles', plans, cfg), {}) or {}).get('pooled') or {}
-    unread, n = [], 0
-    keys = {k.strip() for k in (getattr(a, 'keys', None) or '').split(',') if k.strip()}
-    slots = {k.strip() for k in (getattr(a, 'slots', None) or '').split(',') if k.strip()}
-    for key, day, main, o in board(ideas):
+def words_of(text):
+    """The words one humour read is of, and their fingerprint: what is sent is what the reading is kept against."""
+    sent = str(text or '')[:500]
+    return sent, hashlib.sha256(sent.encode('utf-8')).hexdigest()[:16]
+
+
+def humour_jobs(ideas, pooled, keys, slots, cfg):
+    """Every read the board wants, the ones a floor rests on first: each off day's funny line, then each off day's fact
+    (story_floor refuses a meme or short with neither), then the hero days' facts, then every pooled angle. Angles are
+    four reads in five of a full board and Control Center reads 200 a day, so in board order the memes, which come last,
+    were never reached (the weeks of 14, 21 and 28 Dec 2026). -> [(key, slot, angle id or None, text, surface)]."""
+    lines, off, hero, angles = [], [], [], []
+    for key, _day, main, o in board(ideas):
         if keys and key not in keys:
             continue
         view = blind_view(o, cfg)
-        r = reads.setdefault(key, {'fact': None, 'line': None, 'angles': {}})
-        jobs = [('fact', fact_text(view, main), 'fact', None)]
+        (hero if main else off).append((key, 'fact', None, fact_text(view, main), 'fact'))
         if not main and view.get('funny'):
-            jobs.append(('line', view['funny'], 'funny', None))
-        jobs += [('angle', x['text'], 'funny', x['id']) for x in pooled.get(key) or []]
-        for slot, text, surface, aid in jobs:
-            if slots and slot not in slots:
-                continue
-            if a.max is not None and n >= a.max:
-                unread.append(f'{key} {slot}: over --max {a.max}')
-                continue
-            labels, why = humour(text, surface, f'{key}:{aid or slot}', ledger, read, cfg)
+            lines.append((key, 'line', None, view['funny'], 'funny'))
+        angles += [(key, 'angle', x['id'], x['text'], 'funny') for x in pooled.get(key) or []]
+    return [j for j in lines + off + hero + angles if not slots or j[1] in slots]
+
+
+def cmd_humour(a, ideas, plans, ledger, read, cfg):
+    """Read each option's plain fact (surface fact), an off day's funny line, and every pooled angle.
+
+    A reading is kept until its words change: a rerun reads only what is unread, a refused read never wipes a reading of
+    the same words, and a reading of other words is never left standing for new ones. Control Center's daily cap ends the
+    pass (every later read that day is refused as well); what is left is listed unread and the next run picks it up."""
+    import humour_check
+    path = file_of(a.week, 'reads', plans, cfg)
+    reads = load(path, {}) or {}
+    pooled = (load(file_of(a.week, 'angles', plans, cfg), {}) or {}).get('pooled') or {}
+    unread, n, kept, stopped = [], 0, 0, None
+    keys = {k.strip() for k in (getattr(a, 'keys', None) or '').split(',') if k.strip()}
+    slots = {k.strip() for k in (getattr(a, 'slots', None) or '').split(',') if k.strip()}
+    for key, slot, aid, text, surface in humour_jobs(ideas, pooled, keys, slots, cfg):
+        r = reads.setdefault(key, {'fact': None, 'line': None, 'angles': {}})
+        at, name = (r.setdefault('angles', {}), aid) if aid else (r, slot)
+        sent, words = words_of(text)
+        of = r.setdefault('words', {})
+        # A reading from before 21 Dec 2026 names no words. An angle's id follows its words (pool_angles), so it stands;
+        # a fact or a line is read again, and stands only until that read answers.
+        if at.get(name) is not None and (of.get(name) == words or (aid and name not in of)):
+            kept += 1
+            continue
+        if of.get(name) not in (None, words):
+            at[name] = None
+            of.pop(name)
+        if stopped or (a.max is not None and n >= a.max):
+            unread.append(f'{key} {slot}{" " + aid if aid else ""}: ' + (f'not asked for: {stopped}' if stopped else f'over --max {a.max}'))
+            continue
+        labels, why = humour(sent, surface, f'{key}:{aid or slot}', ledger, read, cfg)
+        n += 1
+        # The engine rejects a reply whose quotes it cannot ground (interpretation_rejected); a fresh read of the same
+        # words is a new draw, never a softer floor. --retries bounds it, and each try is reserved like any read.
+        tries = 0
+        while labels is None and tries < (getattr(a, 'retries', 0) or 0) and not final_refusal(why):
+            labels, why = humour(sent, surface, f'{key}:{aid or slot}:retry{tries + 1}', ledger, read, cfg)
             n += 1
-            # The engine rejects a reply whose quotes it cannot ground (interpretation_rejected); a fresh read of the same
-            # words is a new draw, never a softer floor. --retries bounds it, and each try is reserved like any read.
-            tries = 0
-            while labels is None and tries < (getattr(a, 'retries', 0) or 0) and 'cap' not in str(why) and 'over' not in str(why):
-                labels, why = humour(text, surface, f'{key}:{aid or slot}:retry{tries + 1}', ledger, read, cfg)
-                n += 1
-                tries += 1
-            if labels is None:
-                unread.append(f'{key} {slot}{" " + aid if aid else ""}: {why}')
-            if aid:
-                r.setdefault('angles', {})[aid] = labels
-            else:
-                r[slot] = labels
+            tries += 1
+        if labels is None:
+            unread.append(f'{key} {slot}{" " + aid if aid else ""}: {why}')
+            at.setdefault(name, None)
+            if final_refusal(why):
+                stopped = why
+            continue
+        at[name], of[name] = labels, words
+        save(path, reads)  # each reading was paid for: a run stopped halfway keeps what it read
     save(path, reads)
-    print(json.dumps({'reads': n, 'unread': unread, 'ledger': ledger.summary()}, indent=1, ensure_ascii=False))
+    print(json.dumps({'reads': n, 'kept': kept, 'unread': unread, 'capped': humour_check.capped(stopped), 'ledger': ledger.summary()},
+                     indent=1, ensure_ascii=False))
     return 2 if unread else 0
+
+
+def final_refusal(why):
+    """True when no later read of this run can be answered: Control Center's daily cap, the ledger's own budget
+    (Ledger.reserve), or no engine to ask."""
+    import humour_check
+    return humour_check.capped(why) or 'no call made' in str(why) or 'not reachable' in str(why)
 
 
 def cmd_brief(a, ideas, plans, cfg):

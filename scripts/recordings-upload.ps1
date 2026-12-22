@@ -57,7 +57,7 @@ ID (api/library/recordings/drive-inbox.ts); this upload is the fallback.
 Every pass ends by telling the engine what it found (POST
 /api/library/recordings/lane): an unreachable Inbox, a stale setting, no
 pinned Python, a recording or a publish that
-failed. The engine's Inbox job fails with this machine named while its last
+failed. The engine's runner watch fails with this machine named while its last
 report holds a problem, so Control Center shows it (Krish, 2026-10-24, after
 two days of "cannot be reached" in this log alone). The engine's address is
 ENGINE_BASE_URL, else the one scripts/engine.py uses. It authenticates with the

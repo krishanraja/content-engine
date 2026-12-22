@@ -66,7 +66,7 @@ $line = Read-WatchLogLine
     expect(result.counts).toEqual({ claimed: 0, 'engine.engine_tls_untrusted': 1, seconds: 0 })
     expect(result.utc).toBe('2026-10-26T07:59:23')
     expect(result.block).toEqual({ repaired: [] })
-  })
+  }, 60_000) // it starts Windows PowerShell and parses the whole script
 
   it.runIf(process.platform === 'win32')('sums the last six hours of runs, by class, and leaves older runs out', () => {
     const home = mkdtempSync(join(tmpdir(), 'cwr-'))

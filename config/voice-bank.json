@@ -32,7 +32,7 @@
       "status": "approved",
       "approved_by": "Krish",
       "approved_on": "2026-11-17",
-      "approval_source": "krish-clone config/synthetic-approvals.json, entry krish-voice-elevenlabs-v2 (krishanraja/krish-clone PR #13; generation is refused until it is on main)",
+      "approval_source": "krish-clone config/synthetic-approvals.json, entry krish-voice-elevenlabs-v2 (krishanraja/krish-clone PR #13, on its main since 2026-11-17)",
       "whole_script": {
         "passed": false,
         "on": "2026-11-17",

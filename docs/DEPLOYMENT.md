@@ -8,9 +8,9 @@ The adapter implementation is split into independently reviewable pull requests:
 
 1. Control Center secure export: `krishanraja/control-center#244` (merged).
 2. Control Center existing-route security follow-up: `krishanraja/control-center#246` (merged). PR #245 was superseded to keep the security review independent after #244 merged.
-3. mm-ctrl cached radar export: `krishanraja/mm-ctrl#371` (merged).
+3. CTRL cached radar export: `krishanraja/OLD-ctrl-mindmake#371` (merged; the repository was then called mm-ctrl, and CTRL now lives in `krishanraja/ctrl`).
 
-All three are merged, so this section is the record. The verified mm-ctrl main commit is pinned in `config/studio.json` (`upstream_contracts.mm_ctrl`).
+All three are merged, so this section is the record. The verified CTRL commit is pinned in `config/studio.json` (`upstream_contracts.mm_ctrl`), under the repository's old name: that file is part of the reviewed media standard's hash (`packages/core/src/media-quality.ts`), so the label moves only with the next reviewed change to it. CTRL has since taken `video-radar-export` off `main` (its source is at `krishanraja/ctrl` commit `644feb1d`), and the deployed function still answers (checked 21 December 2026).
 
 ## Secrets
 

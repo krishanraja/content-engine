@@ -34,6 +34,14 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => ({
   },
 }))
 
+// The home computers' reports: their storage and words are _lanes.ts's own, stubbed only at the bucket read.
+const lanes = vi.hoisted(() => ({ reports: [] as unknown[], error: false }))
+vi.mock('../../apps/control-plane/api/library/_library.js', () => ({ configuredLibraryStore: async () => ({ config: { bucket: 'content-library' } }) }))
+vi.mock('../../apps/control-plane/api/library/_lanes.js', async (original) => ({
+  ...await original<typeof import('../../apps/control-plane/api/library/_lanes.js')>(),
+  readLaneReports: async () => lanes,
+}))
+
 // The ledger wrapper is the runs module's concern; here the watch's own answer is under test.
 vi.mock('../../apps/control-plane/api/_runs.js', () => ({
   withContentRun: (_job: string, handler: unknown) => handler,
@@ -302,5 +310,37 @@ describe('GET /api/video-studio/runner/watch', () => {
     const body = await watch()
     assert.equal(body.ok, true)
     assert.equal(body.runner_status, 'idle')
+  })
+
+  test('a home computer\'s own problem fails the watch, naming the machine, a stale copy first', async () => {
+    // 18 to 20 Nov 2026: main's history was rewritten and both copies reported engine_pull_failed for a day unread.
+    const at = new Date(Date.now() - 5 * 60_000).toISOString()
+    const since = new Date(Date.now() - 3 * 3_600_000 - 60_000).toISOString()
+    lanes.reports = [
+      { schema_version: 1, machine: 'SURFACE', at, problems: ['preflight_failed'] },
+      { schema_version: 1, machine: 'LORIMER', at, problems: ['engine_pull_failed'], pull_since: { engine_pull_failed: since } },
+      { schema_version: 1, machine: 'OFF', at: new Date(Date.now() - 7 * 3_600_000).toISOString(), problems: ['inbox_unreachable'] },
+    ]
+    try {
+      world({ roles: seededRoles, heartbeats: [beat(A, 5)] })
+      const body = await watch()
+      assert.equal(body.ok, false)
+      assert.match(body.error, /^home computer LORIMER has run an out-of-date copy of the engine for 3 hours: its recordings-source copy/)
+      assert.match(body.error, /git reset --hard origin\/main/)
+      assert.match(body.error, /home computer SURFACE failed its Saturday overnight preflight/)
+      assert.doesNotMatch(body.error, /OFF/)
+      assert.equal(body.machine_problems, 2)
+      assert.equal(body.stale_copies, 1)
+    } finally { lanes.reports = [] }
+  })
+
+  test('reports that cannot be read are a problem, not a quiet day', async () => {
+    lanes.error = true
+    try {
+      world({ roles: seededRoles, heartbeats: [beat(A, 5)] })
+      const body = await watch()
+      assert.equal(body.ok, false)
+      assert.match(body.error, /home computers' reports could not be read/)
+    } finally { lanes.error = false }
   })
 })

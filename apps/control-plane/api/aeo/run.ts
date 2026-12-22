@@ -19,7 +19,8 @@ import { supabase } from '../_supabase.js'
 
 export const config = { maxDuration: 30 }
 
-const AEO_REPO = process.env.AEO_REPO || 'krishanraja/AEO-Engine'
+// The repository's current name (AEO-Engine until 24 Nov 2026): a POST must not lean on GitHub's redirect.
+const AEO_REPO = process.env.AEO_REPO || 'krishanraja/answers-engine'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 async function dispatch(commandId: number, subjectId: string | null): Promise<{ sent: boolean; error?: string }> {

@@ -84,7 +84,9 @@ permissions:
 jobs:
   ideas:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    # GitHub's own ceiling: the run (up to about three hours) and, when the humour reads meet the daily cap late in the
+    # day, the wait for it to reset (scripts/post-pack/humour_resume.py, at most 150 minutes).
+    timeout-minutes: 360
     steps:
       - name: Claude Code runs on Krish's subscription, never an API key
         env:
@@ -546,13 +548,43 @@ jobs:
           DAYS: ${{ steps.guard.outputs.days }}
         run: bash scripts/post-pack/ideas_gate.sh
 
+      - name: The humour reads the daily cap refused, finished in this run
+        id: reads
+        if: always() && steps.guard.outputs.go == 'true' && (steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'false'
+        env:
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          DAYS: ${{ steps.guard.outputs.days }}
+        run: |
+          # The weeks of 14, 21 and 28 Dec 2026 were each held for one thing: Control Center's daily cap refused the last
+          # humour reads, and nothing read them once it reset. Only a week held for unread lines alone is taken here; the
+          # cap and the floor stay as they are, and nothing below runs a model of its own.
+          args=("$MONDAY")
+          if [ -n "$DAYS" ]; then args+=(--days "$DAYS" --status "$RUNNER_TEMP/status.json" "$RUNNER_TEMP/status-after.json" --before "$RUNNER_TEMP/ideas-before.json"); fi
+          # The reads' own output names options, so it goes to a file; only this script's counts reach the public log.
+          if python3 scripts/post-pack/humour_resume.py "${args[@]}" > "$RUNNER_TEMP/reads.txt" 2>&1; then
+            echo "ran=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ran=false" >> "$GITHUB_OUTPUT"
+          fi
+          grep '^Humour reads: ' "$RUNNER_TEMP/reads.txt" || echo "::warning::The humour reads step ended with no line of its own."
+
+      - name: The gate again, after the humour reads
+        id: gate3
+        if: always() && steps.guard.outputs.go == 'true' && steps.reads.outputs.ran == 'true'
+        env:
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          DAYS: ${{ steps.guard.outputs.days }}
+        run: bash scripts/post-pack/ideas_gate.sh
+
       - name: Keep the week's ideas for the Sunday room
         if: always() && steps.guard.outputs.go == 'true'
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           RUN_ID: ${{ github.run_id }}
-          # The last gate that ran: the one after the re-gather when there was one (Ruling, Krish, 2026-12-02).
-          GATE: ${{ steps.gate2.outputs.passed || steps.gate.outputs.passed }}
+          # The last gate that ran: the one after the humour reads, else the one after the re-gather (Ruling, Krish,
+          # 2026-12-02), else the first.
+          GATE: ${{ steps.gate3.outputs.passed || steps.gate2.outputs.passed || steps.gate.outputs.passed }}
           GH_TOKEN: ${{ github.token }}
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: |
@@ -587,7 +619,7 @@ jobs:
           fi
 
       - name: The options are on the live board
-        if: steps.guard.outputs.go == 'true' && (steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'true'
+        if: steps.guard.outputs.go == 'true' && (steps.gate3.outputs.passed || steps.gate2.outputs.passed || steps.gate.outputs.passed) == 'true'
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           MONDAY: ${{ steps.guard.outputs.monday }}

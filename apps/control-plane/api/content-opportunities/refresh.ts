@@ -17,6 +17,7 @@ import { supabase } from '../_supabase.js'
 import { buildSignalSummary, forbiddenTermsFor, buildProductFor, type BuildMeta } from '../_buildSignals.js'
 import { aeoSignalSummary, isEditorialAeoSubject, type AeoSignalRow } from '../_aeo.js'
 import { withContentRun } from '../_runs.js'
+import { inBatches } from './_batches.js'
 
 type JsonRecord = Record<string, unknown>
 
@@ -157,34 +158,29 @@ function needsRefresh(row: PoolIdeaRow, signal: EditorialSignalV2, now: Date): b
   return !Number.isFinite(generated) || now.getTime() - generated >= REUSE_HOURS * 3_600_000
 }
 
-async function runLensBatch(series: EditorialSeries, signals: EditorialSignalV2[], voice: string, corpus: string) {
-  const hasBuild = signals.some((signal) => Boolean(signal.build))
-  const raw = await callClaude({
-    agent: `editorial-radar-${series}`,
-    model: SYNTHESIS_MODEL,
-    maxTokens: LENS_MAX_TOKENS,
-    think: true,
-    system: buildEditorialLensSystemPrompt(series, voice, corpusForChannel(corpus, series), hasBuild),
-    user: buildEditorialLensUserPrompt(signals),
-  })
-  return parseEditorialLensResponse(robustJson(raw), series, signals)
-}
+type LensAnswer = ReturnType<typeof parseEditorialLensResponse>
 
-async function runLens(series: EditorialSeries, signals: EditorialSignalV2[], voice: string, corpus: string) {
-  const out: Awaited<ReturnType<typeof runLensBatch>> = []
-  for (let i = 0; i < signals.length; i += LENS_BATCH) {
-    const batch = signals.slice(i, i + LENS_BATCH)
-    try {
-      out.push(...await runLensBatch(series, batch, voice, corpus))
-    } catch (error) {
-      // One bad batch must not cost the other three. The signals in it come
-      // back as unjudged, which the next run retries, rather than as
-      // rejections nobody would ever revisit.
-      console.error(`editorial radar batch failed (${series})`, error)
-      out.push(...batch.map((signal) => unjudged(signal, series, `The lens call failed: ${String((error as Error)?.message || error).slice(0, 200)}`)))
-    }
+/** One lens over one batch of at most LENS_BATCH signals. */
+async function runLens(series: EditorialSeries, signals: EditorialSignalV2[], voice: string, corpus: string, timeoutMs: number): Promise<LensAnswer> {
+  const hasBuild = signals.some((signal) => Boolean(signal.build))
+  try {
+    const raw = await callClaude({
+      agent: `editorial-radar-${series}`,
+      model: SYNTHESIS_MODEL,
+      maxTokens: LENS_MAX_TOKENS,
+      think: true,
+      timeoutMs,
+      system: buildEditorialLensSystemPrompt(series, voice, corpusForChannel(corpus, series), hasBuild),
+      user: buildEditorialLensUserPrompt(signals),
+    })
+    return parseEditorialLensResponse(robustJson(raw), series, signals)
+  } catch (error) {
+    // One bad batch must not cost the other three. The signals in it come
+    // back as unjudged, which the next run retries, rather than as
+    // rejections nobody would ever revisit.
+    console.error(`editorial radar batch failed (${series})`, error)
+    return signals.map((signal) => unjudged(signal, series, `The lens call failed: ${String((error as Error)?.message || error).slice(0, 200)}`))
   }
-  return out
 }
 
 async function handler(req: VercelRequest, res: VercelResponse) {
@@ -238,37 +234,46 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       .slice(0, MAX_SIGNALS)
     if (!selected.length) return res.status(200).json({ ok: true, refreshed: 0, skipped: rows.length, reason: 'all_current' })
 
-    const signals = selected.map(({ signal }) => signal)
     const [voice, corpus] = await Promise.all([loadVoiceBlock(), loadCorpus()])
-    const [money, built] = await Promise.all([
-      runLens('money_of_ai', signals, voice, corpus),
-      runLens('built_with_ai', signals, voice, corpus),
-    ])
-    const moneyById = new Map(money.map((item) => [item.signal_id, item]))
-    const builtById = new Map(built.map((item) => [item.signal_id, item]))
-
+    const money: LensAnswer = []
+    const built: LensAnswer = []
     let refreshed = 0
     let conflicted = 0
-    for (const { row, signal } of selected) {
-      const currentMeta = asRecord(row.meta)
-      const nextMeta = {
-        ...currentMeta,
-        editorial_radar: {
-          schema_version: 2,
-          generator_revision: EDITORIAL_RADAR_GENERATOR_REVISION,
-          generated_at: now.toISOString(),
-          source_hash: editorialSignalHash(signal),
-          lenses: {
-            money_of_ai: moneyById.get(signal.id),
-            built_with_ai: builtById.get(signal.id),
-          },
-        },
-      }
-      const update = await supabase.from('content_ideas').update({ meta: nextMeta }).eq('id', row.id).eq('updated_at', row.updated_at).select('id')
-      if (update.error) throw new Error(`content_opportunity_write_failed:${update.error.message}`)
-      if ((update.data || []).length === 1) refreshed += 1
-      else conflicted += 1
-    }
+    const { deferred } = await inBatches(selected, {
+      size: LENS_BATCH,
+      startedAt: now.getTime(),
+      judge: async (batch, timeoutMs) => {
+        const signals = batch.map(({ signal }) => signal)
+        const [moneyBatch, builtBatch] = await Promise.all([
+          runLens('money_of_ai', signals, voice, corpus, timeoutMs),
+          runLens('built_with_ai', signals, voice, corpus, timeoutMs),
+        ])
+        return { moneyBatch, builtBatch }
+      },
+      save: async (batch, { moneyBatch, builtBatch }) => {
+        money.push(...moneyBatch)
+        built.push(...builtBatch)
+        for (const { row, signal } of batch) {
+          const nextMeta = {
+            ...asRecord(row.meta),
+            editorial_radar: {
+              schema_version: 2,
+              generator_revision: EDITORIAL_RADAR_GENERATOR_REVISION,
+              generated_at: now.toISOString(),
+              source_hash: editorialSignalHash(signal),
+              lenses: {
+                money_of_ai: moneyBatch.find((item) => item.signal_id === signal.id),
+                built_with_ai: builtBatch.find((item) => item.signal_id === signal.id),
+              },
+            },
+          }
+          const update = await supabase.from('content_ideas').update({ meta: nextMeta }).eq('id', row.id).eq('updated_at', row.updated_at).select('id')
+          if (update.error) throw new Error(`content_opportunity_write_failed:${update.error.message}`)
+          if ((update.data || []).length === 1) refreshed += 1
+          else conflicted += 1
+        }
+      },
+    })
 
     return res.status(200).json({
       ok: true,
@@ -277,6 +282,8 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       considered: rows.length,
       refreshed,
       conflicted,
+      // Signals the clock left for the next run: never judged, never paid for.
+      deferred: deferred.length,
       eligible: {
         money_of_ai: money.filter((item) => item.status === 'eligible').length,
         built_with_ai: built.filter((item) => item.status === 'eligible').length,

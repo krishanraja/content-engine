@@ -6,6 +6,7 @@
 // (vendor/makeyourmindup/mix.json, pinned by sha256 in tests/control-plane/growth-placement.test.ts, the same way
 // subscribe-route.json is). This file only maps a board kind to one of Growth's lanes; it holds no channel or time of
 // its own. The Publish prompt carries the answer so a session never asks him, and never stops for want of one.
+import { createHash } from 'node:crypto'
 import mix from '../../../../vendor/makeyourmindup/mix.json' with { type: 'json' }
 import weekSchedule from '../../../../config/week-schedule.json' with { type: 'json' }
 import subscribeLinks from '../../../../config/subscribe-links.json' with { type: 'json' }
@@ -74,15 +75,23 @@ export function scheduleChannels(week: string, cfg: Pick<ScheduleConfig, 'kept_c
   return [...new Set([...cfg.kept_channels, ...trial])]
 }
 
+/** A post key as the cover counter takes it in src: Growth's src_of (growth-makeyourmindup engine/route.py, the src_rule of
+ *  vendor/makeyourmindup/subscribe-route.json), so one post has one src whichever repository builds its link. Lower case;
+ *  each run outside a-z and 0-9 becomes one -; a key over 32 keeps its first 23 characters, then - and 8 hex of its sha256. */
+export function srcOf(key: string): string {
+  const k = key.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+  return k.length <= 32 ? k : `${k.slice(0, 23).replace(/-+$/, '')}-${createHash('sha256').update(k).digest('hex').slice(0, 8)}`
+}
+
 /** Growth's one link field on a post (B2): the field that clicks on the channel and the counted url, or a pointer with no
- *  url where the channel cannot carry a clickable link (Instagram: the bio). Null when the channel has no field. */
+ *  url where the channel cannot carry a clickable link (Instagram and TikTok: the profile). Null when it has no field. */
 export interface LinkField { field: string; url: string | null }
 export function linkField(channel: string, src: string, utmContent: string, cfg: Pick<ScheduleConfig, 'link'> = SCHEDULE_CONFIG): LinkField | null {
   const field = (cfg.link.field as Record<string, string>)[channel]
   const from = (cfg.link.from as Record<string, string>)[channel]
   if (!field || !from) return null
-  if (field === 'bio') return { field, url: null }
-  if (!src || src.length > cfg.link.src_max || !/^[a-z0-9][a-z0-9_-]*$/.test(src)) return null
+  if (field === 'profile_or_keyword' || field === 'profile') return { field, url: null }
+  if (!new RegExp(cfg.link.src_pattern).test(src)) return null
   if (!new RegExp(cfg.link.utm_content_pattern).test(utmContent)) return null
   const q = new URLSearchParams({ from, src, utm_content: utmContent })
   return { field, url: `${cfg.link.base}?${q.toString()}` }

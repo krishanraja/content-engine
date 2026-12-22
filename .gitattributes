@@ -53,6 +53,8 @@ vendor/makeyourmindup/kill-list/** -text
 # Growth's subscribe route is pinned by sha256 the same way (scripts/post-pack/publish_kit.py,
 # tests/subscribe_route_test.py): a CRLF checkout on Windows refused it and turned full verify red (14 Nov 2026).
 vendor/makeyourmindup/subscribe-route.json -text
+# Growth's channel and slot plan, the same way (tests/control-plane/growth-placement.test.ts).
+vendor/makeyourmindup/mix.json -text
 
 # tests/no-claude-routines.test.ts reads the workflows' exact text. Keep them LF on Windows too.
 .github/workflows/*.yml text eol=lf

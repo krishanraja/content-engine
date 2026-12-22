@@ -10,10 +10,10 @@ post ends on is written here at make time and Growth posts the words as they are
     edition_url(saturday, place, target=None) route.edition_url (growth PR 144): the weekly edition's own tags
 
 The route's shape comes from vendor/makeyourmindup/subscribe-route.json (Growth's file, vendored byte for byte) when it
-is on the checkout, else from config/subscribe-links.json. The vendored copy on main predates the weekly edition's
-`edition` block; content-engine PR 979 brings it, and until then that block comes from the contract shape in
-config/subscribe-links.json (the shared edition-contract.md, 25 Nov 2026). Offline only:
-no network, no credentials; nothing here posts, sends or spends.
+is on the checkout, else from config/subscribe-links.json. Growth's schema 2 describes a counted route that is not live
+yet and keeps today's page and tags under `legacy`; its rule is to build every link on legacy until its `live` is true,
+so today_route() reads that block, and refuses a file that says live before this module can build the counted links.
+Offline only: no network, no credentials; nothing here posts, sends or spends.
 """
 from __future__ import annotations
 
@@ -33,15 +33,22 @@ def config():
     return json.loads(CONTRACT.read_text(encoding='utf-8'))
 
 
+def today_route(grown):
+    """Growth's file as the route links are built on today: its `legacy` block laid over it while `live` is false."""
+    if grown.get('live') is True:
+        raise ValueError("Growth's counted subscribe route is live, and content-engine still builds the legacy links: "
+                         'build engine/route.py subscribe_url\'s counted link here before vendoring that file')
+    return {**grown, **{k: v for k, v in (grown.get('legacy') or {}).items() if k != 'rule'}}
+
+
 def spec(vendored=VENDORED):
     """The route's shape: Growth's vendored file when present (its own keys win), else the contract."""
     base = config()
     if Path(vendored).is_file():
-        grown = json.loads(Path(vendored).read_text(encoding='utf-8'))
+        grown = today_route(json.loads(Path(vendored).read_text(encoding='utf-8')))
         return {**base, **{k: grown[k] for k in ('page', 'medium', 'campaign', 'utm_content_pattern', 'sources',
                                                   'profile_link_channels', 'edition') if k in grown},
-                'from': 'vendor/makeyourmindup/subscribe-route.json'
-                        + ('' if 'edition' in grown else ' (its edition block from config/subscribe-links.json until PR 979)')}
+                'from': 'vendor/makeyourmindup/subscribe-route.json'}
     return {**base, 'from': 'config/subscribe-links.json'}
 
 

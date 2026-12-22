@@ -7,6 +7,10 @@ name: Cloud backup for pasted links
 # never reaches GitHub), files it into the Inspiration folder its tag names through the engine (api/watch/upload.ts:
 # add only, as Krish), reads it and reports.
 #
+# GitHub drops most of a 15-minute schedule (42 runs in the 14 days to 21 Dec 2026), so the engine starts this itself: its
+# ten-minute job sends `watch-waiting` while a link has waited past the backup's grace (api/watch/_cloudBackup.ts). The
+# schedule stays as the last resort.
+#
 # Most runs only look: one request to the engine, and nothing is set up unless a link is waiting and the engine can
 # file into Drive. A run started by hand can install first and then wait for a link (wait_minutes), so a test takes the
 # link the moment it can be claimed. This repository is public, so nothing here prints a link, a caption or a file
@@ -15,6 +19,8 @@ name: Cloud backup for pasted links
 on:
   schedule:
     - cron: '4,19,34,49 * * * *'
+  repository_dispatch:
+    types: [watch-waiting]
   workflow_dispatch:
     inputs:
       wait_minutes:

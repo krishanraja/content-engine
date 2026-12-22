@@ -7,7 +7,7 @@ import { driveListFolder, driveProbeFolder, driveDownloadFile, googleConfigured 
 import { postHash, verbatimCheck } from '../_creatorFingerprint.js'
 import { buildSystemPrompt, buildUserContent, type Pillar, type CreatorRow, type YieldRow, type ReadableDoc, type ReadableBinary } from './_prompt.js'
 import {
-  toCandidates, selectWithinBudget, parseSeedResponse, extractionOutcome, filterSeeds,
+  toCandidates, sortUnreadable, selectWithinBudget, parseSeedResponse, extractionOutcome, filterSeeds,
   fileHash, artifactKey, storyUrl, handleKey, creatorMatches, artifactInputKind,
   TEXT_MIMES, IMAGE_MIMES, PDF_MIME, TRANSIENT_SKIPS,
   RETRY_AFTER_MINUTES, MAX_DOWNLOAD_ATTEMPTS,
@@ -173,7 +173,16 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   const listing = await driveListFolder(folderId, lookbackDays)
   if (!listing.ok) return res.status(200).json({ ok: false, error: 'drive_list_failed', reason: listing.reason })
 
-  const { candidates, listed, unreadable } = toCandidates(listing.files)
+  const other = sortUnreadable(listing.files, now)
+  const { candidates, listed, unreadable } = toCandidates(other.files)
+  // Every answer from here carries what the scan could not read, and a new file nothing reads fails the run by its type.
+  const answer = (body: Record<string, unknown>) => res.status(200).json({
+    ...body,
+    ...(unreadable ? { unreadable_types: other.types, for_content_watcher: other.watcher, unhandled: other.unhandled } : {}),
+    ...(other.fresh && body.ok === true
+      ? { ok: false, error: `${other.fresh} new file(s) in the inspiration folder are of a type neither this scan nor content-watcher reads (${other.types}). Save the page as a PDF or a picture and drop that instead.` }
+      : {}),
+  })
   if (!candidates.length) {
     // Two very different things both list zero, and the previous message named
     // both in one sentence, which let whoever read it pick the comfortable one.
@@ -189,7 +198,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     if (listed === 0) {
       const probe = await driveProbeFolder(folderId)
       if (!probe.reachable) {
-        return res.status(200).json({
+        return answer({
           ok: false,
           error: 'inspiration_folder_unreachable',
           reason: `the inspiration folder cannot be read, so this lane is dead rather than quiet. ${probe.reason || ''}`.trim(),
@@ -197,7 +206,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
           listed: 0, lookback_days: lookbackDays,
         })
       }
-      return res.status(200).json({
+      return answer({
         ok: true,
         skipped: probe.total === 0
           ? 'the folder is readable and empty. Nothing to do, and nothing wrong.'
@@ -208,9 +217,9 @@ async function handler(req: VercelRequest, res: VercelResponse) {
         listed: 0, unreadable, lookback_days: lookbackDays,
       })
     }
-    return res.status(200).json({
+    return answer({
       ok: true,
-      skipped: `${listed} file(s) were modified in the last ${lookbackDays} days and none of them is a type this can read. Readable types: Docs, Sheets, plain text, Markdown, JPEG, PNG, WebP, GIF and PDF.`,
+      skipped: `${listed} file(s) were modified in the last ${lookbackDays} days and none is a type this scan reads (${other.types}). ${other.watcher} of them content-watcher reads from the same folder. This scan reads Docs, Sheets, plain text, Markdown, JPEG, PNG, WebP, GIF and PDF.`,
       listed, unreadable, lookback_days: lookbackDays,
     })
   }
@@ -229,7 +238,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   })
 
   if (!selection.selected.length) {
-    return res.status(200).json({
+    return answer({
       ok: true,
       skipped: 'nothing_new_to_read',
       listed, unreadable,
@@ -291,7 +300,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (!docs.length && !images.length && !pdfs.length) {
-    return res.status(200).json({
+    return answer({
       ok: true,
       skipped: downloadFailed ? 'every_selected_file_failed_to_download' : 'nothing_readable_downloaded',
       listed, unreadable, selected: selection.selected.length, download_failed: downloadFailed,
@@ -324,14 +333,14 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   let model = ''
   let stopReason: string | null = null
   try {
-    const answer = await callClaudeBlocks(system, buildUserContent(docs, images, pdfs), { agent: 'inspiration_scan', maxTokens: 8000 })
-    raw = answer.text
-    model = answer.model
-    stopReason = answer.stopReason
+    const reply = await callClaudeBlocks(system, buildUserContent(docs, images, pdfs), { agent: 'inspiration_scan', maxTokens: 8000 })
+    raw = reply.text
+    model = reply.model
+    stopReason = reply.stopReason
   } catch (e) {
     // The files stay unregistered on purpose: an API failure is not evidence
     // that this screenshot holds nothing.
-    return res.status(200).json({ ok: false, error: 'extraction_failed', reason: (e as Error)?.message?.slice(0, 200) })
+    return answer({ ok: false, error: 'extraction_failed', reason: (e as Error)?.message?.slice(0, 200) })
   }
 
   const { seeds: parsed, shape } = parseSeedResponse(raw)
@@ -344,7 +353,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       const prior = priorRows.find(r => r.file_key === c.file_key)
       await markLedger(c, 'extraction_failed', (prior?.attempts || 0) + 1, runRef)
     }
-    return res.status(200).json({
+    return answer({
       ok: false,
       error: outcome.error,
       stop_reason: stopReason,
@@ -454,7 +463,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   for (const c of readOk) await markLedger(c, null, 0, runRef)
 
   const writesFailed = artifactErrors.length + storeFailed
-  return res.status(200).json({
+  return answer({
     // A run whose writes failed is a failed run, whatever else it did.
     ok: writesFailed === 0,
     ...(writesFailed ? { error: 'artifact_write_failed', reason: artifactErrors[0] || 'storage upload failed' } : {}),
