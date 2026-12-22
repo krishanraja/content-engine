@@ -10,8 +10,9 @@ Sunday ideas workflow runs this after its last gate, in the same job, because th
 It acts only when the gate's every refusal is a read that was not made, and only beside the posts the week was written
 from (lookalike-input.json): without them the gate refuses every option for the post it names, gate.txt then says more
 than unread lines, and the next firing builds the week again from nothing. It reads what is unread now; when the cap refuses
-and midnight UTC is near enough, it waits for it and reads once more. The gate then says
-whether what was read is enough. It changes no floor, no cap and no budget: the
+and midnight UTC is near enough, it waits for it and reads once more. A read also fails when the humour engine's validator
+refuses the reply, or for a fault on the way. Midnight changes nothing for those, so it says which it was and waits for
+nothing. The gate then says whether what was read is enough. It changes no floor, no cap and no budget: the
 reads go on the week's own ledger (story_score.py, --budget-usd 3, the workflow's figure for the week).
 
 Most runs end hours before midnight, past what one job can wait (one of the nine full runs from 5 to 20 Dec 2026 ended
@@ -28,11 +29,14 @@ Exit 0: the board was scored and ordered again; run the gate. Exit 3: nothing he
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import re
 import subprocess
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -89,6 +93,32 @@ def minutes_to_reset(now: datetime) -> float:
     return (day - now).total_seconds() / 60
 
 
+def stopped_by(said: str) -> tuple[bool, str]:
+    """(whether the daily cap refused a read, what stopped each unread line, counted), from what `story_score.py humour`
+    printed. Counts and the refusals' own codes only: the log is public, and each row names its option before the reason."""
+    import humour_check
+    try:
+        left = json.loads(said[said.index('{'):said.rindex('}') + 1])
+        rows = [str(row).split(': ', 1)[-1] for row in left['unread']]
+    except (ValueError, KeyError, TypeError):
+        return False, 'The reads ended without saying why'
+    why = Counter("refused by Control Center's daily cap" if humour_check.capped(r) else
+                  "answered, and the reply refused by the humour engine's validator" if humour_check.rejected(r) else
+                  'not asked for, the spend limit being reached' if 'no call made' in r else r[:120] for r in rows)
+    return bool(left.get('capped')), 'Unread: ' + '; '.join(f'{n} {r}' for r, n in why.items())
+
+
+def read_left(run, reads) -> tuple[bool, str]:
+    """Read what is unread. (whether the daily cap refused a read, what is still unread and why, '' when nothing is.)"""
+    said = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(said):
+            code = run(reads)
+    finally:
+        print(said.getvalue(), end='')  # kept with this script's own lines, as before
+    return (False, '') if code == 0 else stopped_by(said.getvalue())
+
+
 def carry_warnings(folder) -> None:
     """Say in ideas.json _about, word for word, any warning lookalike-input.json carries that it does not say yet: the gate
     asks for that, and a sheet read again a day later can have gone stale since the week was written."""
@@ -140,15 +170,19 @@ def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=N
         return NOTHING
     reads = ['humour', week, *at, '--slots', SLOTS, '--budget-usd', BUDGET_USD, '--retries', '2']
     print(f'Humour reads: {held} option(s) are held only because a line was not read. Reading what is left.')
-    if run(reads) != 0:
+    capped, left = read_left(run, reads)
+    if capped:
         wait = minutes_to_reset(now())
         if wait > max_wait_min:
-            print(f'Humour reads: still short, and the daily cap resets in {wait:.0f} minutes, past this run\'s wait of {max_wait_min}.')
+            print(f"Humour reads: still short. {left}. The cap resets in {wait:.0f} minutes, past this run's wait of {max_wait_min:.0f}.")
         else:
-            print(f'Humour reads: still short. Waiting {wait:.0f} minutes for the daily cap to reset.')
+            print(f'Humour reads: still short. {left}. Waiting {wait:.0f} minutes for the cap to reset.')
             sleep(wait * 60)
-            if run(reads) != 0:
-                print('Humour reads: still short after the cap reset.')
+            _, left = read_left(run, reads)
+            if left:
+                print(f'Humour reads: still short after the cap reset. {left}.')
+    elif left:
+        print(f'Humour reads: still short, and not for the daily cap, so there is no reset to wait for. {left}.')
     carry_warnings(folder)
     # Whatever was read counts, and the gate alone says whether it is enough: a line still unread still fails its floor.
     if run(['score', week, *at]) != 0:
