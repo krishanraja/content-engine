@@ -1,4 +1,0 @@
-Status: GitHub sometimes leaves a finished check saying it is still in progress. Auto-merge and the hourly stray guard now treat a check run that has a result and an end time as finished, and judge it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running.
-Next: Krish or a session runs "Sunday ideas" in Actions with week 2026-12-28 (about 50 humour reads, about $0.25 and never more than $3, no Claude step). Proof: `gate.txt` passes and his board shows that week's options.
-Changed: Seen on #1065, where now-md-untouched ended in success on 1 December and still says in_progress. Both rules read that commit as still running before this change and as green after it.
-North Star check (2026-12-22): holds.
