@@ -44,12 +44,15 @@ const ALWAYS_TS = [
   'tests/control-plane/old-boards-retired.test.ts',
   'tests/control-plane/teleprompter-send.test.ts', 'tests/control-plane/teleprompter-server.test.ts',
   'tests/control-plane/copy-lint.test.ts', 'tests/floor-tools.test.ts', 'tests/control-plane/board-view-contract.test.ts',
+  // Every workflow that checks a pull request is one a merge waits for: a new one is caught on its own pull request.
+  'tests/auto-merge-pick.test.ts',
 ]
 // The board's contract and schema tests, whatever they are named when they land.
 const ALWAYS_TS_PATTERN = /^tests\/control-plane\/board-[^/]*(contract|schema)[^/]*\.test\.ts$/
 const ALWAYS_PY = [
   'tests/copy_lint_test.py', 'tests/floor_blocking_test.py', 'tests/floor_bar_test.py', 'tests/floor_rulings_test.py',
   'tests/publish_figures_test.py', 'tests/taste_backstop_test.py', 'tests/article_figure_test.py',
+  'tests/stray_guard_test.py',
 ]
 
 // A file name this common names nothing in particular.

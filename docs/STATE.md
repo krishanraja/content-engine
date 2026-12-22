@@ -33,7 +33,7 @@ When this page and the code disagree, the code wins: fix this page.
   `inspo-weekly.yml` (Saturdays 09:43 UTC), `stray-guard.yml` (hourly at :41), `branch-sweep.yml` (Sundays 03:17 UTC: deletes
   branches whose work is on main and lists the rest) and `standards-checkin.yml` (Sundays 07:00 UTC, code only: the
   weekly standards check-in's data, `docs/STANDARDS-CHECKIN.md`). On events: `ci.yml`,
-  `auto-merge.yml` (merges a pull request on green CI, then folds the closeout notes into `NOW.md`),
+  `auto-merge.yml` (merges a pull request once every check on it is green, then folds the closeout notes into `NOW.md`),
   `harness-repository-context.yml` and `now-trim.yml`. By hand or by dispatch only: `make-piece.yml`,
   `inspiration-piece.yml`, `produce-day.yml`, `place-takes.yml`, `repair-round.yml`, `offday-revise.yml`,
   `saturday-goodnews.yml`, `maxine-trial.yml`, `matte-trial.yml`, `production-plan.yml`, `apply-migration.yml` and `signoff-apply.yml` (started by his Approve or Not this on a video
