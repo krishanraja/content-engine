@@ -332,8 +332,9 @@ describe('the gate', () => {
     const route = readFileSync('apps/control-plane/api/content-ideas/[id]/materials.ts', 'utf8')
     assert.match(route, /const verbatim = b\.verbatim === true && kind === 'paste' && \/\^https\?:/)
     const check = readFileSync('apps/control-plane/api/content-ideas/[id]/fact-check.ts', 'utf8')
-    // primaryText moved to api/_factGate.ts (2026-09-28), where it is tested without a database.
-    assert.match(readFileSync('apps/control-plane/api/_factGate.ts', 'utf8'), /filter\(m => m\.verbatim === true && m\.content\)/)
+    const source = { kind: 'paste', verbatim: true, content: 'A source on file.', url: 'https://example.test/filing' }
+    const materials = [source, { ...source, content: '' }, { ...source, verbatim: false }, { ...source, url: 'https://' }]
+    assert.equal(primaryText({ materials }), SOURCE_MARK + 'verbatim excerpt from ' + source.url + '\n' + source.content)
     assert.match(check, /const primary = primaryText\(meta\)/)
     assert.match(check, /combine\(f\.verdict, ind\.verdict, f\.primary === true\)/)
   })
