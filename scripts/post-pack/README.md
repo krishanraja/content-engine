@@ -107,7 +107,9 @@ python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json"
 python3 scripts/post-pack/build.py --out "DIR" --restore CODE
 ```
 
-`PACK` is the dated folder inside `DIR`. Choose the 12-character code printed by inspection
+`PACK` is the dated folder inside `DIR`. Use the original directory. A Windows short name
+for the same parent works. A symbolic link or junction is refused.
+Choose the 12-character code printed by inspection
 or the complete `.previous-…` name. An optional evidence file is a saved, private fact-check response
 for the same piece and source check. Restore checks every archived file again and keeps the
 displaced version separate. A restore leaves all decisions intact. It gives no release authority.

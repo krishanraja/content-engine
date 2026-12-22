@@ -51,7 +51,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library
-from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, build_time, checked_draft, matches_pack, pack_lock, read_manifest, sha256_of)
+from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, build_time, checked_draft, is_link, matches_pack,
+                            output_directory, pack_lock, read_manifest, sha256_of)
 from pack_review import review, verified_version, write_report
 import story_check  # noqa: E402
 import copy_lint  # noqa: E402  the name rule (no_name), the one regex for his name
@@ -696,7 +697,7 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None, che
         folder, planned = plan(post, post_path.parent)
     except (LibraryError, archive.ArchiveError) as error:
         raise PackError(str(error))
-    out = Path(out).resolve()
+    out = output_directory(out)
     out.mkdir(parents=True, exist_ok=True)
     with pack_lock(out, folder):
         if (out / folder).exists() and not replace:
@@ -796,11 +797,11 @@ def install_pack(staged, out, data, replace, *, readme_at=None):
     if read_manifest(staged / MANIFEST) != data or not matches_pack(staged, data):
         raise PackError('The staged pack is incomplete or changed. Check the files and retry.')
     previous = None
-    if dest.exists() or dest.is_symlink():
+    if dest.exists() or is_link(dest):
         if not replace:
             raise PackError(f'{dest} already exists: give --replace to build it again')
         active = dest / MANIFEST
-        if dest.is_symlink() or active.is_symlink() or not active.is_file():
+        if is_link(dest) or active.is_symlink() or not active.is_file():
             raise PackError(f'{dest} was not made by this tool, so it is left alone')
         old = read_manifest(active)
         if old['post_folder'] != folder or old.get('piece_id') != data.get('piece_id'):
@@ -854,7 +855,7 @@ def inspect_pack(folder, max_days=None, today=None):
 
 def restore_pack(out, version):
     """Restore one verified version locally without touching decisions or sending files."""
-    out = Path(out).resolve()
+    out = output_directory(out)
     saved, marker, data, digest = verified_version(out, version)
     with pack_lock(out, data['post_folder']), tempfile.TemporaryDirectory(dir=out, prefix='.restoring-') as tmp:
         if marker.name == MANIFEST:
@@ -895,7 +896,8 @@ def self_test():
     # Warnings are collected, not printed, so the self-test's own output stays clean.
     with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(io.StringIO()) as said:
         _warned.clear()
-        tmp = Path(tmp)
+        # Match the resolved output path when injecting a failed rename on Windows.
+        tmp = Path(tmp).resolve()
         work = tmp / 'work'
         for name, body in (('out/substack.html', b'<p>post</p>'), ('out/page.html', b'<p>page</p>'),
                            ('body.md', b'The words.\n'), ('out/email-pictures-off.html', b'<p>email</p>'),

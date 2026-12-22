@@ -29,6 +29,31 @@ def sha256_of(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def is_link(path):
+    """A Windows directory junction can redirect a pack just like a symlink."""
+    return path.is_symlink() or (hasattr(path, 'is_junction') and path.is_junction())
+
+
+def output_directory(out):
+    """Use the same directory for a build, an inspection and a restore.
+
+    Windows TEMP can use an 8.3 spelling for an ordinary directory. Expanding
+    that spelling is safe. Resolving a symlink or junction would silently
+    select a different location, including for the writer lock and history.
+    """
+    out = Path(out).absolute()
+    resolved = out.resolve()
+    if resolved != out and any(is_link(p) for p in (out, *out.parents)):
+        raise PackError('Choose the original output directory. A link or junction cannot stand in for it.')
+    return resolved
+
+
+def pack_path(folder):
+    """Keep the pack name itself for the exact folder and manifest checks."""
+    folder = Path(folder).absolute()
+    return output_directory(folder.parent) / folder.name
+
+
 def read_manifest(path):
     try:
         if not path.is_symlink() and path.is_file():
@@ -109,7 +134,7 @@ def checked_draft(folder, data):
 
 def verify_files(folder, data, marker=MANIFEST):
     """Refuse a partial, mixed, redirected or edited pack. A version includes its exact set of files."""
-    folder = Path(folder).absolute()
+    folder = pack_path(folder)
     if folder.resolve() != folder or not folder.is_dir():
         raise PackError('Choose the original pack folder. A link cannot stand in for a pack.')
     name = data['post_folder']
@@ -136,7 +161,7 @@ def verify_files(folder, data, marker=MANIFEST):
         raise PackError('The pack needs a READ ME and its files. Rebuild the pack.')
     found = set()
     for path in folder.rglob('*'):
-        if path.is_symlink():
+        if is_link(path):
             raise PackError('This pack contains a link. Rebuild it with the original files.')
         if not path.is_dir():
             found.add(path.relative_to(folder).as_posix())
@@ -160,7 +185,7 @@ def matches_pack(folder, data, marker=MANIFEST):
 
 def current_pack(folder):
     """Verify bytes and identity before reporting or planning a transfer."""
-    folder = Path(folder).absolute()
+    folder = pack_path(folder)
     marker = folder / MANIFEST
     if marker.resolve() != marker or not marker.is_file():
         raise PackError('No current manifest here. Check the output folder and any interrupted replacement.')

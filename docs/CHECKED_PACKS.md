@@ -29,6 +29,8 @@ With a screen reader, start at the first heading and read **Next step**. Tab rea
 
 In the commands below, replace `PACK` with the current dated folder, `DIR` with its parent and `WORK` with the private source directory. Use a short path such as `C:\packs` on Windows to leave room for archived names. Use `python` there if that is how Python 3.12 is installed.
 
+**Use the original directory.** Windows sometimes abbreviates a parent directory with a name such as `EDITOR~1`. The short and full spellings of that directory share the same writer lock and history. Keep the dated pack folder name exactly as the builder wrote it. A symbolic link or a Windows junction redirects the work. If the inspector says **Check the folder**, leave both locations intact. Return to the original output directory and inspect the dated folder there before choosing a recovery code. A refusal through a link does not mean the manifest is lost.
+
 ```sh
 python3 scripts/post-pack/build.py --inspect "PACK" --compare "WORK/body.md" --report "WORK/edit.html"
 python3 scripts/post-pack/build.py --inspect "PACK" --max-days 1

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, mkdirSync, readFileSync, rmdirSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it, vi } from 'vitest'
@@ -185,6 +185,64 @@ describe('a pack Krish reads', () => {
     expect(dry.status, dry.stderr).toBe(0)
     expect(dry.stdout).toContain(`3 Posts/${folder}/1 Article/substack-copy.html`)
     expect(dry.stdout).toContain('22 files would be sent. Nothing was sent.')
+  })
+
+  it('recognises the output directory by either Windows spelling and refuses a redirected pack', () => {
+    const out = join(work, 'long output directory')
+    const folder = '2026-10-07 Wed under.the.hood - Why Koa works'
+    const input = join(work, 'path-check.json')
+    const article = (text: string) => {
+      writeFileSync(input, JSON.stringify({ ...post, files: [{ kind: 'fact-checked-text', text }] }))
+      const built = run('build.py', [input, '--out', out, '--replace'])
+      expect(built.status, built.stderr).toBe(0)
+    }
+    article('There were 42 entries.')
+    const original = readFileSync(join(out, folder, '.pack.json'))
+    const code = createHash('sha256').update(original).digest('hex').slice(0, 12)
+    // NTFS returns the original spelling on volumes where short names are off.
+    let parent = out
+    if (process.platform === 'win32') {
+      const short = spawnSync(PY, ['-c', [
+        'import ctypes, json, sys',
+        'buf = ctypes.create_unicode_buffer(32768)',
+        'n = ctypes.windll.kernel32.GetShortPathNameW(sys.argv[1], buf, len(buf))',
+        'assert 0 < n < len(buf)',
+        'print(json.dumps(buf.value))',
+      ].join('\n'), out], { encoding: 'utf8', env })
+      expect(short.status, short.stderr).toBe(0)
+      parent = JSON.parse(short.stdout)
+    }
+    article('There were 24 entries.')
+    const pack = join(parent, folder)
+    const inspect = run('build.py', ['--inspect', pack])
+    expect(inspect.status, inspect.stderr).toBe(0)
+    expect(inspect.stdout).toContain('Restore ' + code)
+    const dry = run('send.py', [pack, '--dry-run'])
+    expect(dry.status, dry.stderr).toBe(0)
+    const restored = run('build.py', ['--out', parent, '--restore', code])
+    expect(restored.status, restored.stderr).toBe(0)
+    expect(readFileSync(join(pack, '.pack.json'))).toEqual(original)
+
+    const alias = join(work, 'redirected')
+    symlinkSync(out, alias, process.platform === 'win32' ? 'junction' : 'dir')
+    try {
+      const redirected = join(alias, folder)
+      const blocked = run('build.py', ['--inspect', redirected])
+      expect(blocked.status).toBe(1)
+      expect(blocked.stderr).toContain('Open the original directory directly.')
+      expect(blocked.stderr).not.toContain('Restore ')
+      expect(blocked.stderr).not.toContain('Move the damaged folder')
+      expect(run('send.py', [redirected, '--dry-run']).status).not.toBe(0)
+      for (const args of [['--out', alias, '--restore', code], [input, '--out', alias, '--replace']]) {
+        const refused = run('build.py', args)
+        expect(refused.status).not.toBe(0)
+        expect(refused.stderr).toContain('Choose the original output directory.')
+      }
+    } finally {
+      if (process.platform === 'win32') rmdirSync(alias)
+      else unlinkSync(alias)
+    }
+    expect(readFileSync(join(pack, '.pack.json'))).toEqual(original)
   })
 
   it('a checked pack with no piece is refused before consulting the key', () => {
