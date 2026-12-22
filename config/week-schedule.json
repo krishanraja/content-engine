@@ -24,11 +24,11 @@
   },
   "link": {
     "base": "https://makeyourmindup.ai/go/subscribe",
-    "from": { "instagram": "ig", "youtube": "yt", "substack-notes": "sn", "facebook": "fb", "linkedin": "li" },
-    "field": { "instagram": "bio", "youtube": "description", "substack-notes": "link_attachment", "facebook": "first_comment", "linkedin": "first_comment" },
-    "src_max": 32,
+    "from": { "instagram": "ig", "youtube": "yt", "substack-notes": "sn", "facebook": "fb", "tiktok": "tt" },
+    "field": { "instagram": "profile_or_keyword", "youtube": "description", "substack-notes": "linkAttachment", "facebook": "firstComment", "tiktok": "profile" },
+    "src_pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
     "utm_content_pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
-    "why": "B2: captions stay link-free; Growth adds exactly one counted link in the field that clicks. Instagram cannot carry a clickable link, so its line points at the bio (or the ManyChat keyword line once armed) and carries no url."
+    "why": "B2: captions stay link-free; Growth adds exactly one counted link in the field that clicks. Instagram and TikTok cannot carry a clickable link, so their lines point at the profile's (or, on Instagram, end on the ManyChat keyword line once armed) and carry no url. The names, the from values and the src pattern are Growth's (vendor/makeyourmindup/subscribe-route.json; tests/subscribe_links_test.py holds them equal)."
   },
   "board": {
     "press_doc": "week-schedule",

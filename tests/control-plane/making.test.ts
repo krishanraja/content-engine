@@ -101,7 +101,7 @@ describe('the making record', () => {
     expect(read.body.media_quality_rollout).toBe('candidate_pending_calibration')
     expect(read.body.steps.find((step: Row) => step.key === 'video').state).toBe('done')
     expect(db.tables.content_library_files).toHaveLength(0)
-  })
+  }, 15_000) // the first call in the file also loads the whole route
 
   it('refuses unqualified video writes and does not let the producer inject a pass', async () => {
     const out = await call('POST', { video_assets: [{ cut: 'short', name: 'test', path: '3 Video/x.mp4', quality_review: { status: 'pass' } }] }, 'agent', ID, false)

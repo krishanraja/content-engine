@@ -219,19 +219,24 @@ describe('GET /api/library/recordings/drive-inbox', () => {
     expect(res.body.copied).toBe(1)
   })
 
-  it('fails, naming the machine, while a home computer reports a problem', async () => {
+  it('counts a home computer\'s problem and does not fail for it: runner_watch says it', async () => {
     const sent = await call(lane, { method: 'POST', headers: { authorization: `Bearer ${RUNNER}`, 'content-type': 'application/json' }, body: { machine: 'KRISH-PC', problems: ['inbox_env_stale'] } })
     expect(sent.body).toMatchObject({ ok: true, problems: 1 })
     const res = await call(driveInbox, asCron)
-    expect(res.body.ok).toBe(false)
-    expect(res.body.error).toMatch(/home computer KRISH-PC has a MINDMAKE_MEDIA_INBOX setting/)
-    expect(res.body.copied).toBe(1)
-
-    await call(lane, { method: 'POST', headers: { authorization: `Bearer ${RUNNER}`, 'content-type': 'application/json' }, body: { machine: 'KRISH-PC', problems: [] } })
-    expect((await call(driveInbox, asCron)).body.ok).toBe(true)
+    expect(res.body).toMatchObject({ ok: true, copied: 1, machine_problems: 1 })
+    expect(db.runs.at(-1)).toMatchObject({ job: 'recordings_drive_inbox', status: 'ok', counts: { machine_problems: 1 } })
   })
 
-  it('leads with a home copy that could not pull or heal for more than two hours, naming the machine and the fix', async () => {
+  it('a copy that failed is the whole reason, whatever the home computers say', async () => {
+    await call(lane, { method: 'POST', headers: { authorization: `Bearer ${RUNNER}`, 'content-type': 'application/json' }, body: { machine: 'KRISH-PC', problems: ['preflight_failed'] } })
+    db.copyResult = { status: 200, sha256: 'f'.repeat(64) }
+    const res = await call(driveInbox, asCron)
+    expect(res.body.ok).toBe(false)
+    expect(res.body.error).toMatch(/^1 recording\(s\) could not be copied/)
+    expect(res.body.error).not.toMatch(/home computer/)
+  })
+
+  it('keeps the time a home copy first failed to pull, whatever the machine says', async () => {
     // 18 to 20 Nov 2026: main's history was rewritten and both copies reported engine_pull_failed for a day unread.
     const since = new Date(Date.now() - 3 * 3_600_000).toISOString()
     const body = JSON.stringify({ schema_version: 1, machine: 'LORIMER', at: new Date(Date.now() - 5 * 60_000).toISOString(),
@@ -242,12 +247,6 @@ describe('GET /api/library/recordings/drive-inbox', () => {
       body: { machine: 'LORIMER', problems: ['engine_pull_failed'], pull_since: { engine_pull_failed: new Date().toISOString() } } })
     expect(sent.statusCode).toBe(200)
     expect(JSON.parse(db.objects.get('lanes/recordings-lorimer.json')!.body!).pull_since).toEqual({ engine_pull_failed: since })
-    const res = await call(driveInbox, asCron)
-    expect(res.body.ok).toBe(false)
-    expect(res.body.stale_copies).toBe(1)
-    expect(res.body.error).toMatch(/^home computer LORIMER has run an out-of-date copy of the engine for 3 hours: its recordings-source copy/)
-    expect(res.body.error).toContain('git reset --hard origin/main')
-    expect(db.runs.at(-1)).toMatchObject({ job: 'recordings_drive_inbox', status: 'failed' })
   })
 })
 

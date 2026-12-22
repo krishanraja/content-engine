@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'vendor' / 'makeyourmindup' / 'subscribe-route.json'
-SHA256 = '01f74de9a258897237f8f1ce243f9fbe07b8ff62c42ce5dbf9e4f5dd4153aadb'
+SHA256 = 'c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3'
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import publish_kit  # noqa: E402
 
@@ -21,7 +21,20 @@ class SubscribeRouteTest(unittest.TestCase):
     def test_the_vendored_bytes_are_growths(self):
         self.assertEqual(hashlib.sha256(SPEC.read_bytes()).hexdigest(), SHA256)
         self.assertEqual(publish_kit.SUBSCRIBE_SPEC_SHA256, SHA256)
-        self.assertEqual(json.loads(SPEC.read_bytes())['schema'], 'mymu-subscribe-route/1')
+        grown = json.loads(SPEC.read_bytes())
+        self.assertEqual(grown['schema'], 'mymu-subscribe-route/2')
+        self.assertIs(grown['live'], False, 'turning the counted route on is Krish\'s; the links here are built on legacy')
+
+    def test_every_link_stays_on_the_legacy_route_until_growth_says_live(self):
+        import subscribe_links
+        grown = json.loads(SPEC.read_bytes())
+        self.assertEqual(publish_kit.SUBSCRIBE_PAGE, grown['legacy']['page'])
+        self.assertEqual(subscribe_links.spec()['page'], grown['legacy']['page'])
+        self.assertEqual(publish_kit.ROUTE['post_tags'], grown['legacy']['post_tags'])
+        self.assertEqual(publish_kit.subscribe_url('instagram', {}, 'bio'),
+                         'https://home.makeyourmindup.ai/subscribe?utm_source=instagram&utm_medium=social&utm_content=bio')
+        with self.assertRaisesRegex(ValueError, 'counted subscribe route is live'):
+            subscribe_links.today_route(dict(grown, live=True))
 
     def test_git_never_converts_its_line_endings(self):
         # The hash is of the exact bytes, so a Windows checkout must not turn LF into CRLF (full verify red on

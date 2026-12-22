@@ -2,6 +2,8 @@
 10, every axis a weight or floor names exists with anchors at 10, 7, 4 and 1, every floor names a known axis or check,
 and the fun_produce judge sees only the reduced format catalogue. Nothing reads the rubric yet; these hold its shape so
 the scorer can trust it."""
+import contextlib
+import io
 import json
 import re
 import sys
@@ -935,6 +937,97 @@ class Cli(unittest.TestCase):
         self.assertEqual(after['days']['mon'][0]['id'], asked['B'].split('/')[1])
         p.write_text('Chair: A', encoding='utf-8')
         self.assertEqual(self.run_cli('council-record', '--day', 'mon', str(p)), 2, 'a council read missing its seats is never a pass')
+
+
+class HumourPass(unittest.TestCase):
+    """The reads a floor rests on come first, a reading is kept until its words change, and the day's cap ends the pass
+    (the weeks of 14, 21 and 28 Dec 2026: 200 reads a day went on hero facts and angles, the memes were never reached,
+    the gate refused the week, and a refused rerun wiped what had been read)."""
+
+    WEEK = '2026-12-28'
+    CAPPED = 'controlcenter_daily_humour_cap_reached'
+
+    def setUp(self):
+        self.plans = Path(tempfile.mkdtemp())
+        self.folder = self.plans / f'{self.WEEK}-week'
+        (self.folder / 'story').mkdir(parents=True)
+        real = ROOT / 'docs' / 'plans' / f'{self.WEEK}-week'
+        shutil.copy(real / 'ideas.json', self.folder / 'ideas.json')
+        shutil.copy(real / 'story' / 'angles.json', self.folder / 'story' / 'angles.json')
+        self.asked = []
+
+    def tearDown(self):
+        shutil.rmtree(self.plans, ignore_errors=True)
+
+    def reader(self, allowed):
+        def read(req):
+            self.asked.append(req['request_id'])
+            if len(self.asked) > allowed:
+                raise RuntimeError(self.CAPPED)
+            return analysis()
+        return read
+
+    def run_humour(self, allowed, *argv, today='2026-12-19'):
+        self.asked = []
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = ss.main(['humour', self.WEEK, '--plans', str(self.plans), '--ledger', str(self.plans / f'{today}.jsonl'), *argv],
+                           kill=CLEAN, today=today, read=self.reader(allowed))
+        return code, json.loads(out.getvalue())
+
+    def reads(self):
+        return json.loads((self.folder / 'story' / 'reads.json').read_text(encoding='utf-8'))
+
+    def board(self):
+        return ss.board(json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8')))
+
+    def test_a_whole_board_past_the_cap_still_reads_every_line_and_fact(self):
+        code, said = self.run_humour(200)
+        self.assertEqual(code, 2, 'angles are left, so the step says so')
+        self.assertTrue(said['capped'])
+        self.assertEqual(said['reads'], 201, 'the first refusal ends the pass: no read is asked for after it')
+        reads = self.reads()
+        for key, _day, main, o in self.board():
+            self.assertIsNotNone(reads[key]['fact'], key)
+            if not main and o.get('funny'):
+                self.assertIsNotNone(reads[key]['line'], key)
+        left = said['unread']
+        self.assertGreater(len(left), 0)
+        self.assertTrue(all(' angle ' in u for u in left), left[:3])
+        # The next day reads only what is left.
+        code, said = self.run_humour(200, today='2026-12-20')
+        self.assertEqual((code, said['reads'], said['unread']), (0, len(left), []))
+        self.assertEqual(said['kept'], 200)
+        self.assertEqual(self.run_humour(200, today='2026-12-21')[1]['reads'], 0, 'nothing is read twice')
+
+    def test_a_refused_rerun_wipes_nothing_and_is_not_retried(self):
+        self.run_humour(200, '--slots', 'fact,line')
+        before = self.reads()
+        code, said = self.run_humour(0, '--retries', '3')
+        self.assertEqual(code, 2)
+        self.assertEqual(len(self.asked), 1, 'the cap is asked once, never retried and never asked again')
+        after = self.reads()
+        for key, r in before.items():
+            self.assertEqual((after[key]['fact'], after[key]['line']), (r['fact'], r['line']), key)
+
+    def test_a_reading_with_no_words_on_it_stands_when_the_new_read_is_refused(self):
+        key = next(k for k, _d, main, o in self.board() if not main and o.get('funny'))
+        (self.folder / 'story' / 'reads.json').write_text(json.dumps({key: {'fact': None, 'line': {'comic_reading': 'supported'}, 'angles': {}}}))
+        self.run_humour(0)
+        self.assertEqual(self.reads()[key]['line'], {'comic_reading': 'supported'})
+
+    def test_a_rewritten_line_never_keeps_the_old_lines_reading(self):
+        self.run_humour(200, '--slots', 'fact,line')
+        doc = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
+        day, o = next((d, o) for d, opts in doc['offdays'].items() for o in opts if o.get('funny'))
+        o['funny'] = 'A line nobody has read.'
+        (self.folder / 'ideas.json').write_text(json.dumps(doc), encoding='utf-8')
+        key = next(k for k, _d, _m, x in self.board() if x.get('funny') == 'A line nobody has read.')
+        self.run_humour(0, '--slots', 'fact,line')
+        self.assertIsNone(self.reads()[key]['line'], 'other words, no reading: unread, never a pass')
+        code, said = self.run_humour(200, '--slots', 'fact,line')
+        self.assertEqual((code, said['reads']), (0, 1), 'only the new words are read')
+        self.assertIsNotNone(self.reads()[key]['line'])
 
 
 class DryRun(unittest.TestCase):

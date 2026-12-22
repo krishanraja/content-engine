@@ -55,7 +55,7 @@ describe('a pull problem held for more than two hours is a stale copy, named wit
       .toEqual({ engine_pull_failed: '2026-11-18T09:00:00Z' })
   })
 
-  it('leads the Inbox job\'s problems with the machine, the hours and the fix once held over two hours', () => {
+  it('leads the runner watch\'s problems with the machine, the hours and the fix once held over two hours', () => {
     const now = Date.parse('2026-11-19T12:00:00Z')
     const young = carryPullSince(null, report('2026-11-19T11:00:00Z', ['engine_pull_failed']))
     expect(staleCopies([young], now)).toEqual([])

@@ -75,7 +75,10 @@ export async function markets(now: number, prior?: Ticker) {
 export async function pieces() { return (await readCatalogue(3)).entries }
 
 export async function save(snapshot: Snapshot, revision?: string) {
-  const checked = readSnapshot(snapshot)
+  // As the database will hold it: JSON has no undefined and no minus zero, so an edition with either was saved and then
+  // read back as different. On 11, 13 and 14 Dec 2026 that failed the run after the edition was live, so its record was
+  // never kept and it was never announced.
+  const checked = readSnapshot(JSON.parse(JSON.stringify(snapshot)))
   if (!checked) throw Error('invalid_snapshot')
   const row = { edition_date: snapshot.edition_date, payload: checked, revision: randomUUID() }
   const write = revision ? supabase.from('hub_snapshots').update(row).eq('edition_date',row.edition_date).eq('revision',revision)

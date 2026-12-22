@@ -36,6 +36,7 @@ PAD_MAX = 0.250      # never more than this of the gap is kept beside the words
 # The snackable's length is the spec's (config/asset-spec.json formats.snackable, read by asset_spec.py).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'post-pack'))
 import asset_spec  # noqa: E402
+import piece_manifest  # noqa: E402
 MIN_SECONDS, MAX_SECONDS, _FRAME = asset_spec.snackable()
 
 
@@ -69,7 +70,7 @@ def read_words(data):
 
 def approved(manifest, master_sha256):
     """Why this master is not approved, or None: its sha256 must be an asset of a sealed manifest whose QA passed."""
-    if not isinstance(manifest, dict) or manifest.get('schema') != 'content-engine-piece-manifest/1':
+    if not isinstance(manifest, dict) or manifest.get('schema') not in piece_manifest.SCHEMAS:
         return 'the manifest is not the piece\'s sealed 0 Publish/manifest.json'
     if not isinstance(manifest.get('approval_sha256'), str) or len(manifest['approval_sha256']) != 64:
         return 'the manifest is not sealed by his Approve for publish'
@@ -170,8 +171,10 @@ def self_test():
         check('a cut under 5 s is refused', False)
     except SnackError:
         pass
-    sealed = {'schema': 'content-engine-piece-manifest/1', 'approval_sha256': 'b' * 64, 'qa': {'state': 'passed'}, 'assets': [{'sha256': 'a' * 64}]}
+    sealed = {'schema': piece_manifest.SCHEMA, 'approval_sha256': 'b' * 64, 'qa': {'state': 'passed'}, 'assets': [{'sha256': 'a' * 64}]}
     check('a master in the sealed manifest is approved', approved(sealed, 'a' * 64) is None)
+    check('a manifest with a channel title (a YouTube one) is approved too', approved(dict(sealed, schema=piece_manifest.SCHEMA_TITLED), 'a' * 64) is None)
+    check('a manifest of another schema is refused', approved(dict(sealed, schema='content-engine-piece-manifest/2'), 'a' * 64) is not None)
     check('a master not in it is refused', approved(sealed, 'c' * 64) is not None)
     check('an unsealed draft is refused', approved({k: v for k, v in sealed.items() if k != 'approval_sha256'}, 'a' * 64) is not None)
     check('a manifest whose QA is held is refused', approved(dict(sealed, qa={'state': 'held'}), 'a' * 64) is not None)

@@ -24,7 +24,7 @@ beside it (`config/studio.json` `drive_ids`, and the table below), so a moved
 folder is found again by its ID in one lookup. Drive for desktop does not show
 a folder's ID on `H:`, so a home computer cannot check a path against its ID;
 instead each pass checks every path it uses is there and reports a missing
-folder, a stale setting or an unreachable Inbox to the engine, where the `recordings_drive_inbox` job fails with the machine named
+folder, a stale setting or an unreachable Inbox to the engine, where the `runner_watch` job fails with the machine named
 until it is fixed, so Control Center shows it. A clean-up session moved the
 Studio's Inbox and the runner's KeePass file on 2026-10-04 and broke both
 (walk log F63); that now fails loudly instead of quietly.

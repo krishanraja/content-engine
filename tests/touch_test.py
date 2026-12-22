@@ -37,10 +37,12 @@ class Fakes:
 
     def gh(self, path):
         self.ghs.append(path)
-        if path.endswith('kill-list.v1.json'):
+        if 'kill-list' in path:
             import base64
-            data = (ROOT / 'vendor' / 'makeyourmindup' / 'kill-list' / 'kill-list.v1.json').read_bytes()
-            return 0, json.dumps({'path': 'quality/panel/kill-list.v1.json', 'content': base64.b64encode(data).decode()})
+            data = (ROOT / 'vendor' / 'makeyourmindup' / 'kill-list' / path.rsplit('/', 1)[1]).read_bytes()
+            # The one line the vendored gate changes, put back (vendor/makeyourmindup/kill-list/SOURCE.md).
+            data = data.replace(b"join(HERE, 'kill-list.v1.json')", b"join(HERE, '../../quality/panel/kill-list.v1.json')")
+            return 0, json.dumps({'path': path.split('/contents/')[1], 'content': base64.b64encode(data).decode()})
         return 0, json.dumps([{'type': 'file', 'name': '2026-11-20-memo.md', 'path': 'docs/x/2026-11-20-memo.md', 'sha': 'a' * 40},
                               {'type': 'file', 'name': '2026-11-27-memo.md', 'path': 'docs/x/2026-11-27-memo.md', 'sha': 'b' * 40}])
 
@@ -132,7 +134,17 @@ class RegistryTest(unittest.TestCase):
     def test_the_kill_list_source_names_its_upstream_hash(self):
         row = next(r for r in touch.cycle()['rows'] if r['id'] == 's1-killlist-drift')
         status, reason, _ = touch.killlist_drift(row['how']['call'], gh=Fakes().gh)
-        self.assertEqual((status, reason.split(':')[0]), ('done', 'no drift'))
+        self.assertEqual((status, reason), ('done', 'no drift: the 3 vendored kill list files match upstream'))
+
+    def test_a_change_to_the_kill_list_gate_itself_is_drift(self):
+        row = next(r for r in touch.cycle()['rows'] if r['id'] == 's1-killlist-drift')
+
+        def gh(path):
+            code, out = Fakes().gh(path)
+            return (code, json.dumps({**json.loads(out), 'content': 'eA=='})) if path.endswith('/kill-list.mjs') else (code, out)
+        status, reason, _ = touch.killlist_drift(row['how']['call'], gh=gh)
+        self.assertEqual(status, 'done')
+        self.assertRegex(reason, r'^drift: upstream scripts/qa/kill-list\.mjs is now [0-9a-f]{12}, vendored from [0-9a-f]{12}; vendor')
 
     def test_the_board_steps_name_real_stages(self):
         cfg = touch.cycle()
@@ -151,7 +163,8 @@ class RunTest(Base):
         scripts = [' '.join(c[:3]) for c in fakes.cmds]
         self.assertIn('python3 scripts/post-pack/story_floor.py ' + WEEK, ' | '.join(' '.join(c[:4]) for c in fakes.cmds))
         self.assertTrue(any('divergent.py record' in s for s in scripts), scripts)
-        self.assertEqual(fakes.ghs, ['repos/krishanraja/makeyourmindup/contents/quality/panel/kill-list.v1.json'])
+        self.assertEqual(sorted(p.split('/contents/')[1] for p in fakes.ghs),
+                         ['quality/panel/kill-list.v1.json', 'scripts/qa/kill-list-self-test.mjs', 'scripts/qa/kill-list.mjs'])
         self.assertEqual({x['id']: x['status'] for x in lines},
                          {'s1-research-find': 'queued', 's1-taste-floor': 'done', 's1-killlist-drift': 'done', 's1-divergent-record': 'done'})
         stage1 = [x for x in self.log() if x['stage'] == 1]

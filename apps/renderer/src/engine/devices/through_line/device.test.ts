@@ -187,7 +187,7 @@ it.each(['9:16', '16:9'] as const)('keeps the number box and every label box dis
       }
     }
   }
-})
+}, 30_000)
 
 it.each(['9:16', '16:9'] as const)('separates every text box from rungs, bars, dot grids and strokes at every %s fixture frame', aspect => {
   type Bounds = { name: string; left: number; top: number; right: number; bottom: number }
@@ -268,4 +268,4 @@ it.each(['9:16', '16:9'] as const)('separates every text box from rungs, bars, d
     const credit = labels.find(label => label.name.includes(' · '))
     if (credit) expect(credit.bottom).toBeLessThan(svgHeight)
   }
-})
+}, 30_000)

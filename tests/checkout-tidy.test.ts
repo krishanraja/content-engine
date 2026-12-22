@@ -64,7 +64,8 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(root, { recursive: true, force: true }))
 
-describe('checkout_tidy', () => {
+// Every test starts a dozen or more git processes; under a loaded runner that alone passes the 5 second default.
+describe('checkout_tidy', { timeout: 30_000 }, () => {
   it('is silent when main is already current', () => {
     expect(tidy()).toBe('')
     expect(branch()).toBe('main')

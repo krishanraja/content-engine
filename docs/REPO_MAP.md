@@ -409,6 +409,7 @@ _beat: who the publication is for, and whether a story is on the beat.
 - `interface BuildProduct`
 - `const ANONYMOUS_PUBLIC_NAME`
 - `const NAMED_BUILD_PRODUCTS: readonly BuildProduct[]`
+- `function canonicalRepo(repo: string): string`
 - `function normalizeRepo(repo: string): string`
 - `function buildProductFor(repo: string): BuildProduct`
 - `function forbiddenTermsFor(product: BuildProduct): string[]`
@@ -1489,17 +1490,9 @@ The North Star. Every reasoning path reads this first (api/_goals.ts
 
 - `const MISSION`
 - `const PURPOSE`
-- `const FACE`
-- `const DOOR`
-- `type Job`
-- `interface JobDef`
-- `const JOBS: JobDef[]`
-- `function isJob(v: unknown): v is Job`
-- `function jobLabel(id: Job | string | null | undefined): string`
 - `const STANDARDS`
 - `function missionBlock(): string`
 - `function readerBlock(): string`
-- `function faceBlock(): string`
 
 ### `apps/control-plane/api/_modelProvider.ts`
 
@@ -2736,6 +2729,7 @@ Where a finished off-day post goes and when, as Growth already knows it (Krish, 
 - `type ScheduleConfig = typeof weekSchedule`
 - `const SCHEDULE_CONFIG: ScheduleConfig`
 - `function scheduleChannels(week: string, cfg: Pick<ScheduleConfig, 'kept_channels' | 'trial_channels'> = SCHEDULE_CONFIG…`
+- `function srcOf(key: string): string`
 - `interface LinkField`
 - `function linkField(channel: string, src: string, utmContent: string, cfg: Pick<ScheduleConfig, 'link'> = SCHEDULE_CONFI…`
 - `const KEYWORD_CHANNELS: readonly string[]`
@@ -3570,7 +3564,8 @@ One yes anywhere (Ruling, Krish, 2026-11-02): his answer for each day, read from
 
 ### `apps/control-plane/api/briefs/assemble.ts`
 
-- `async function runAssemble(force = false)`
+- `function isSecondAttempt(method: string | undefined, now: Date): boolean`
+- `async function runAssemble(force = false, onlyIfMissing = false)`
 - `const config`
 - `export default withContentRun('briefs_assemble', handler)`
 
@@ -3771,6 +3766,16 @@ POST /api/content-ideas/:id/fact-check run the fact gate on the current body
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
+### `apps/control-plane/api/content-opportunities/_batches.ts`
+
+The radar's clock. Until 2026-12-21 the route judged up to 20 signals and wrote nothing until the last batch was
+
+- `const RADAR_MAX_S`
+- `const RADAR_ANSWER_BY_S`
+- `const RADAR_LAST_START_S`
+- `interface BatchResult<T>`
+- `async function inBatches<T, R>(items: T[], opts: { size: number startedAt: number judge: (batch: T[], timeoutMs: number…`
+
 ### `apps/control-plane/api/content-opportunities/refresh.ts`
 
 - `export default withContentRun('editorial_radar', handler)`
@@ -3910,6 +3915,8 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `interface DriveFile`
 - `interface Candidate`
 - `function toCandidates(files: DriveFile[]): { candidates: Candidate[]; listed: number; unreadable: number }`
+- `const UNHANDLED_SAID_HOURS`
+- `function sortUnreadable(files: DriveFile[], now: Date): { files: DriveFile[]; watcher: number; unhandled: number; fresh…`
 - `interface SelectionInput`
 - `interface Selection`
 - `function selectWithinBudget(input: SelectionInput): Selection`
@@ -4737,6 +4744,14 @@ Which Windows runner may take work, and how each one looks from the cloud.
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
+### `apps/control-plane/api/watch/_cloudBackup.ts`
+
+- `const WATCH_BACKUP_EVENT`
+- `const WATCH_BACKUP_REPO`
+- `const WATCH_BACKUP_MACHINE`
+- `type WatchBackupDispatch`
+- `async function dispatchWatchBackup( store: WatchStore = watchStore, now: Date = new Date(), env: Record<string, string …`
+
 ### `apps/control-plane/api/watch/_paid.ts`
 
 Apify runs for the cloud backup, made by the engine so its key never leaves it.
@@ -5102,6 +5117,7 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 
 ### `apps/control-plane/lib/hub/snapshot.ts`
 
+- `function snapshotFaults(payload: unknown): string`
 - `function readSnapshot(payload: unknown): Snapshot | null`
 - `function salvage<T>(snapshot: T): T`
 

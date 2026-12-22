@@ -7,7 +7,7 @@ tagged with this repository's venture and posted to Control Center's
 backstop route (POST /api/taste/backstop, the route Control Center's own hook
 uses) when TASTE_BACKSTOP_TOKEN is set, or in a cloud session, whose network
 proxy injects that key (I-33, Ruling, Krish, 2026-11-14, D24).
-Without the key, or when the post fails, the lines are appended to the
+Without the key, when the post fails, or when the route refuses a line, the lines are appended to the
 ignored `.scratch/taste/backstop.jsonl` with their digest instead, so a line
 is never kept twice and the runner (Krish's choice, 29 October 2026: "Local
 file, runner posts") takes them on from that file. It never keeps a whole
@@ -180,7 +180,9 @@ def http_post(url, headers, body):
 
 
 def send(rows, token, origin=ORIGIN, post=http_post):
-    """Post rows to Control Center in batches; the digests it accepted. Never raises, never logs the key."""
+    """Post rows to Control Center in batches; the digests it filed or already held. The route answers 200 with one
+    result a row (control-center api/_tasteBackstop.ts), so a row it refused, or never named, is not sent and stays with
+    this repository. Never raises, never logs the key."""
     url = origin.rstrip('/') + '/api/taste/backstop'
     headers = {'authorization': 'Bearer ' + token, 'content-type': 'application/json'}
     accepted = set()
@@ -194,8 +196,10 @@ def send(rows, token, origin=ORIGIN, post=http_post):
             status, reply = post(url, headers, body)
         except Exception:
             continue
-        if 200 <= status < 300 and not (isinstance(reply, dict) and reply.get('ok') is False):
-            accepted.update(r['line_sha256'] for r in batch)
+        results = reply.get('results') if isinstance(reply, dict) and reply.get('ok') is True else None
+        if 200 <= status < 300 and isinstance(results, list):
+            done = {str(x.get('line_sha256')).lower() for x in results if isinstance(x, dict) and x.get('result') in ('filed', 'duplicate')}
+            accepted.update(r['line_sha256'] for r in batch if r['line_sha256'] in done)
     return accepted
 
 
@@ -222,7 +226,9 @@ def main(argv=None, stdin=None, root=ROOT, out=print, env=None, post=None):
         sent = send(rows, token, env.get('CONTROL_CENTER_ORIGIN') or ORIGIN, post) if post and token and rows else set()
         kept = append([r for r in rows if r['line_sha256'] not in sent], root)
         if sent:
-            out('taste backstop: ' + str(len(sent)) + ' sent to Control Center, ' + str(kept) + ' kept locally')
+            refused = len(rows) - len(sent)
+            out('taste backstop: ' + str(len(sent)) + ' sent to Control Center, ' + (str(refused) + ' not taken, ' if refused else '')
+                + str(kept) + ' kept locally')
         else:
             out('taste backstop: ' + str(kept) + ' flagged line' + ('' if kept == 1 else 's') + ' kept locally; nothing sent')
     except Exception:  # a hook never breaks the end of a session, and never prints what it read

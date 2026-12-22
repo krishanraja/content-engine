@@ -20,14 +20,14 @@ vi.mock('../../apps/control-plane/lib/hub/store.js', () => ({
   save: io.save,
 }))
 vi.mock('../../apps/control-plane/lib/hub/editorial.js', () => ({ MIN_ITEMS: 3, MAX_ITEMS: 12, writeEdition: io.edition }))
-vi.mock('../../apps/control-plane/lib/hub/snapshot.js', () => ({ readSnapshot: io.valid, salvage: (s: unknown) => s }))
+vi.mock('../../apps/control-plane/lib/hub/snapshot.js', () => ({ snapshotFaults: () => io.valid() ? '' : 'items.0.url', salvage: (s: unknown) => s }))
 vi.mock('../../apps/control-plane/lib/hub/announce.js', () => ({ announceEdition: async () => 'skipped' }))
 vi.mock('../../apps/control-plane/lib/hub/wiki.js', () => ({ wikiClient: () => ({ image: async () => null, attention: async () => null }), chooseImage: async () => null }))
 vi.mock('../../apps/control-plane/lib/hub/pieceQuestions.js', () => ({ pieceQuestions: async () => ({}) }))
 vi.mock('../../apps/control-plane/lib/hub/weekCards.js', () => ({ weekCards: async () => [] }))
 
 import { HubLedger } from '../../apps/control-plane/lib/hub/observe.js'
-import { refresh } from '../../apps/control-plane/lib/hub/pipeline.js'
+import { cron, refresh } from '../../apps/control-plane/lib/hub/pipeline.js'
 import type { Candidate } from '../../apps/control-plane/lib/hub/feeds.js'
 
 const now = Date.parse('2026-12-03T06:00Z')
@@ -79,4 +79,13 @@ it('records nothing when the save fails or the snapshot is invalid', async () =>
   io.valid.mockReturnValueOnce(false)
   await expect(refresh('daily', now)).rejects.toThrow('invalid_snapshot')
   expect(io.record).not.toHaveBeenCalled()
+})
+
+it('an invalid edition says which field in the run ledger, never the words', async () => {
+  io.edition.mockResolvedValue(edition(3))
+  io.valid.mockReturnValueOnce(false)
+  let body: any
+  const res: any = { status: () => res, json: (b: unknown) => { body = b } }
+  await cron('daily')({} as any, res)
+  expect(body).toMatchObject({ ok: false, error: 'invalid_snapshot at items.0.url' })
 })

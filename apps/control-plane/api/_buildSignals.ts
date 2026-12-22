@@ -74,7 +74,7 @@ export const NAMED_BUILD_PRODUCTS: readonly BuildProduct[] = Object.freeze([
     never_reveal: 'the private price, duration or rate card, client names outside the consented proof set, deployment ids',
   },
   {
-    repo: 'krishanraja/mm-ctrl',
+    repo: 'krishanraja/ctrl',
     key: 'ctrl',
     public_name: 'CTRL',
     role: 'the AI brain product: a personal AI that holds a leader\'s judgement and standards',
@@ -82,7 +82,7 @@ export const NAMED_BUILD_PRODUCTS: readonly BuildProduct[] = Object.freeze([
     never_reveal: 'any login or credential, Supabase project ids, unreleased pricing',
   },
   {
-    repo: 'krishanraja/contentarchives',
+    repo: 'krishanraja/personal-contentarchives',
     key: 'contentarchives',
     public_name: 'contentarchives',
     role: 'the engine that keeps machines and cloud accounts clean: dedupe, dating, safe deletion, rescue',
@@ -103,7 +103,7 @@ export const NAMED_BUILD_PRODUCTS: readonly BuildProduct[] = Object.freeze([
  *  private. Any repo not listed here or above is anonymous with the default
  *  note only. */
 const ANONYMOUS_NOTES: Readonly<Record<string, string>> = Object.freeze({
-  'krishanraja/hunter': 'the purpose of this tool (a job search), any company, role or person it evaluates, and the sheet it writes to',
+  'krishanraja/personal-hunter': 'the purpose of this tool, everything and everyone it evaluates, and the sheet it writes to',
   'krishanraja/full-time': 'the product name and domain, the sport, any team, player, data provider or voice vendor',
 })
 
@@ -111,15 +111,40 @@ const DEFAULT_ANONYMOUS_NOTE = 'the repository name, the product name, its domai
 
 const NAMED_BY_REPO = new Map(NAMED_BUILD_PRODUCTS.map(p => [p.repo, p]))
 
+/** Former repository names, each to its current one, owner left off. The live GITHUB_REPOS setting, a stored row and a
+ *  link in a commit may still carry the old name, so a repository keeps its note and its public name under either, and
+ *  the old name is as forbidden in content as the new one. The same renames as Control Center's src/lib/repoNames.ts,
+ *  as far as this file and its guard need them; this repository is public, so other personal names stay out of it. */
+const REPO_RENAMES: Readonly<Record<string, string>> = Object.freeze({
+  'mm-ctrl': 'ctrl',
+  'ctrl-mindmake': 'ctrl',
+  contentarchives: 'personal-contentarchives',
+  hunter: 'personal-hunter',
+  'aeo-engine': 'answers-engine',
+  inspirationhouse: 'taste-engine',
+  'growth-fulltime': 'growth-full-time',
+  'krish-raja': 'krishraja-site',
+  'divergent-thinker': 'divergence-engine',
+})
+
+/** 'owner/repo', lower case, with a former name turned into the current one. Pure. */
+export function canonicalRepo(repo: string): string {
+  const key = normalizeRepo(repo)
+  const at = key.lastIndexOf('/') + 1
+  const now = Object.prototype.hasOwnProperty.call(REPO_RENAMES, key.slice(at)) ? REPO_RENAMES[key.slice(at)] : null
+  return now ? key.slice(0, at) + now : key
+}
+
 export function normalizeRepo(repo: string): string {
   return repo.trim().toLowerCase().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '')
 }
 
 export function buildProductFor(repo: string): BuildProduct {
   const key = normalizeRepo(repo)
-  const named = NAMED_BY_REPO.get(key)
+  const current = canonicalRepo(repo)
+  const named = NAMED_BY_REPO.get(current)
   if (named) return named
-  const extra = ANONYMOUS_NOTES[key]
+  const extra = ANONYMOUS_NOTES[current]
   return {
     repo: key,
     key: `anon:${key.split('/').pop() || key}`,
@@ -131,13 +156,13 @@ export function buildProductFor(repo: string): BuildProduct {
 }
 
 /** Words that, appearing in a candidate about an anonymous repo, mean the
- *  lens named it. Derived from the repo name so the guard needs no list. */
+ *  lens named it. Derived from the repo's names, former ones included, so the guard needs no list. */
 export function forbiddenTermsFor(product: BuildProduct): string[] {
   if (product.mode !== 'anonymous') return []
-  const short = product.repo.split('/').pop() || product.repo
-  const spaced = short.replace(/[-_]+/g, ' ')
-  const joined = short.replace(/[-_]+/g, '')
-  return [...new Set([short, spaced, joined].filter(t => t.length >= 4))]
+  const current = canonicalRepo(product.repo).split('/').pop() || product.repo
+  // Every name the repository has had: a rename must not let the old name through.
+  const names = [current, ...Object.keys(REPO_RENAMES).filter(old => REPO_RENAMES[old] === current)]
+  return [...new Set(names.flatMap(n => [n, n.replace(/[-_]+/g, ' '), n.replace(/[-_]+/g, '')]).filter(t => t.length >= 4))]
 }
 
 // ── GitHub reads ─────────────────────────────────────────────────────────────

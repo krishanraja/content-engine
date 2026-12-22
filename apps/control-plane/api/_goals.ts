@@ -14,7 +14,7 @@
  * is running on an old instruction rather than treating it as fresh.
  */
 
-import { missionBlock, jobLabel, type Job } from './_mission.js'
+import { missionBlock } from './_mission.js'
 
 export type Horizon = 'os' | 'weekly'
 
@@ -24,8 +24,6 @@ export interface SpineGoal {
   horizon: Horizon
   parent_id: string | null
   venture: string | null
-  /** Which of the five jobs of the OS this serves (api/_mission.ts). */
-  job: Job | null
   is_stale: boolean
   days_since_touch: number | null
 }
@@ -98,7 +96,7 @@ export async function loadActiveGoals(): Promise<GoalSpine> {
   const [goalsRes, healthRes, focusRes, morningRes, eveningRes, historyRes] = await Promise.all([
     supabase
       .from('goals')
-      .select('id, title, horizon, parent_id, venture, job')
+      .select('id, title, horizon, parent_id, venture')
       .eq('status', 'active')
       .order('priority', { ascending: true, nullsFirst: false })
       .order('created_at', { ascending: true }),
@@ -136,7 +134,6 @@ export async function loadActiveGoals(): Promise<GoalSpine> {
       horizon: g.horizon as Horizon,
       parent_id: (g.parent_id as string | null) ?? null,
       venture: (g.venture as string | null) ?? null,
-      job: (g.job as Job | null) ?? null,
       is_stale: h?.is_stale ?? false,
       days_since_touch: h?.days_since_touch ?? null,
     }
@@ -223,7 +220,6 @@ export function goalsPrompt(spine: GoalSpine, context: string): string {
     lines.push(`${LABEL[hz]}:`)
     for (const g of rows) {
       const bits: string[] = []
-      if (g.job) bits.push(`job: ${jobLabel(g.job).toLowerCase()}`)
       if (g.venture) bits.push(g.venture)
       if (g.is_stale) bits.push(`STALE, untouched ${g.days_since_touch ?? '?'}d`)
       lines.push(`- ${g.title}${bits.length ? ` (${bits.join(', ')})` : ''}`)
@@ -252,9 +248,8 @@ export function goalsPrompt(spine: GoalSpine, context: string): string {
 
   lines.push(
     '',
-    `When ${context}, prefer what serves a goal above and say which one, and name`,
-    'which of the five jobs it serves. Refuse work that serves none of the five',
-    'jobs and say so plainly, rather than quietly inventing a reason it fits.',
+    `When ${context}, prefer what serves a goal above and say which one. When nothing`,
+    'above fits, say so plainly rather than quietly inventing a reason it does.',
   )
   if (spine.stale_count > 0) {
     lines.push(

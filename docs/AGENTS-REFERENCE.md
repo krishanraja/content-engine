@@ -100,7 +100,8 @@ writes nowhere else in his Drive. Its queue is `apps/control-plane/api/watch/`
 (content-watcher `docs/WATCH_API.md`). The cloud backup (Krish, 2026-10-28:
 "yes build the cloud backup"; `.github/workflows/watch-cloud.yml`) is the same
 content-watcher on GitHub's machine, taking only a link neither home computer
-took within 15 minutes; it files into the same two folders, by the same rules,
+took within 15 minutes, and started by the engine's ten-minute job when one
+is waiting (`api/watch/_cloudBackup.ts`); it files into the same two folders, by the same rules,
 through `POST /api/watch/upload`, which opens one Drive upload session as Krish
 in the folder the tag names and checks the name and sha256 first.
 

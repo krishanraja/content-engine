@@ -28,7 +28,8 @@ When this page and the code disagree, the code wins: fix this page.
 - **GitHub Actions** (`.github/workflows/`, 26 workflows) holds this repository's scheduled jobs outside Vercel; no
   Claude routine or claude.ai schedule runs any of them (Ruling, Krish, 2026-10-29). On a schedule: `docs-steward.yml` (20:30 UTC nightly), `full-verify.yml`
   (03:23 UTC nightly, on a push to `main`, and started by `auto-merge.yml` after every merge), `engine-learning-weekly.yml` (Sundays 19:37 UTC), `sunday-ideas.yml`
-  (Saturdays 12:17 and 20:47 UTC), `watch-cloud.yml` (every 15 minutes), `weekly-edition.yml` (Fridays 20:17 and 23:47 UTC),
+  (Saturdays 12:17 and 20:47 UTC), `watch-cloud.yml` (every 15 minutes, of which GitHub
+  runs about three a day; the engine starts it when a link waits), `weekly-edition.yml` (Fridays 20:17 and 23:47 UTC),
   `inspo-weekly.yml` (Saturdays 09:43 UTC), `stray-guard.yml` (hourly at :41), `branch-sweep.yml` (Sundays 03:17 UTC: deletes
   branches whose work is on main and lists the rest) and `standards-checkin.yml` (Sundays 07:00 UTC, code only: the
   weekly standards check-in's data, `docs/STANDARDS-CHECKIN.md`). On events: `ci.yml`,
@@ -108,12 +109,19 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
 - **The ideas board does not reach Krish.** `sunday-ideas.yml` failed on 13, 19 and 20 Dec. The gate for the week of
   28 Dec refuses on eight off-day memes and shorts whose humour was never read, because Control Center's daily humour cap
   refused the retry (`docs/plans/2026-12-28-week/run-report.md`). The commands that clear it: `WORKBENCH.md`, first section.
+  Fixed for later weeks on 22 Dec, unproven until the next run: the reads the floor needs go first, a refused re-run keeps
+  what was read, and the run waits for the cap to reset and finishes them itself.
 - **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live (`NOW.md`).
 - **`hub_edition`** failed 4 runs in the eight days to 21 Dec ("invalid_snapshot" three times, "snapshot_write_failed"
-  once) and passed 7; **`research_library_mirror`** failed 4 (Google Sheets answered 503 three times, one refused token);
-  **`recordings_drive_inbox`** failed 375 and passed 777; **`briefs_assemble`** failed on 18 Dec (the model's answer was not
-  JSON). No owner is named for any of the four in this
-  repository, so the next session that needs one of them takes it.
+  once) and passed 7. The write failures were false: the edition was live and the check that reads it back took minus
+  zero and an empty field for a difference (fixed 22 Dec). Why an edition is sometimes invalid is not known: from 22 Dec
+  the failure names the field in `content_engine_runs`, and the 08:30 retry has published on three of those four days.
+  **`research_library_mirror`** failed 4 (Google Sheets answered 503 three times, one refused token); no owner is named
+  for it. Changed on 22 Dec, each unproven until it
+  next runs: **`recordings_drive_inbox`** failed 375 and passed 777, mostly for one home computer's failed Saturday
+  preflight, which `runner_watch` now says every three hours instead; **`briefs_assemble`** failed on 18 Dec (the model's
+  answer was not JSON) and now tries again on Saturday when the week has no brief; **`editorial_radar`** ran out of its 300
+  seconds and saved nothing on nine days from 6 to 21 Dec, and now saves each batch and stops in time.
 - **`signoff-apply`** has not run since its test was fixed on 19 Dec, so the fix is unproven until Krish next presses
   Approve or Not this on a sign-off card.
 - **Cleared since the last check:** the full verify is green on `main` (21 Dec; issue #746 closed 16 Nov), the failure loop's

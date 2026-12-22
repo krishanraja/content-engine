@@ -7,10 +7,11 @@ import { supabase } from '../_supabase.js'
 // reached" every five minutes into recordings-upload.log, and nothing else saw
 // it: a stale MINDMAKE_MEDIA_INBOX pointed at a folder Krish had renamed. Now
 // each pass sends a short report (POST /api/library/recordings/lane, on the
-// runner bearer) and the Inbox job (recordings_drive_inbox), which runs every
-// ten minutes and is in the run ledger, fails with the machine and the problem
-// named while that machine's last report holds one. Control Center shows a
-// failed job.
+// runner bearer) and the runner watch (runner_watch), which runs every three
+// hours and is in the run ledger, fails with the machine and the problem named
+// while that machine's last report holds one. Control Center shows a failed
+// job. (The Inbox job said it until 22 December 2026, every ten minutes, which
+// buried its own failures.)
 //
 // No table: one small JSON object per machine in the library's private
 // bucket, under lanes/, beside nothing the library's index or the recordings
@@ -74,7 +75,7 @@ export const PULL_PROBLEMS: Readonly<Record<string, string>> = Object.freeze({
   library_source_pull_failed: 'library-source',
 })
 
-/** A pull problem held longer than this is a stale copy: the Inbox job's line names the machine, how long, and the
+/** A pull problem held longer than this is a stale copy: the runner watch's line names the machine, how long, and the
  *  fix, ahead of every other problem. */
 export const PULL_STALE_HOURS = 2
 

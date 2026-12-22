@@ -1,6 +1,6 @@
 {
-  "_about": "The subscribe route's shape, for the links content-engine now writes into finished words (the captions step and the Saturday Note; Ruling, Krish, 2026-11-26: content-engine makes every asset, captions included). Growth owns the route: growth-makeyourmindup specs/subscribe-route.json (mymu-subscribe-route/1) and engine/route.py subscribe_url, item_content and edition_url (growth PR 144). Growth's file is vendored byte for byte at vendor/makeyourmindup/subscribe-route.json and scripts/post-pack/subscribe_links.py reads it; this file holds the lines and places, and the weekly edition's `edition` block until content-engine PR 979 brings it into the vendored copy (built from the contract shape in the shared edition-contract.md, 25 Nov 2026). tests/subscribe_links_test.py fails if the two ever disagree.",
-  "schema": "mymu-subscribe-route/1",
+  "_about": "The subscribe route's shape, for the links content-engine now writes into finished words (the captions step and the Saturday Note; Ruling, Krish, 2026-11-26: content-engine makes every asset, captions included). Growth owns the route: growth-makeyourmindup specs/subscribe-route.json (mymu-subscribe-route/2, whose legacy block is the route until its live is true) and engine/route.py subscribe_url, item_content and edition_url (growth PR 144). Growth's file is vendored byte for byte at vendor/makeyourmindup/subscribe-route.json and scripts/post-pack/subscribe_links.py reads it; this file holds the lines and places, and the same shape for a checkout without the vendored copy. tests/subscribe_links_test.py fails if the two ever disagree.",
+  "schema": "mymu-subscribe-route/2",
   "page": "https://home.makeyourmindup.ai/subscribe",
   "medium": "social",
   "campaign": "growth",
@@ -30,32 +30,33 @@
     "read_the_week": "Read the week: {url}"
   },
   "krish_click_only": ["linkedin"],
-  "vendored_sha256": "01f74de9a258897237f8f1ce243f9fbe07b8ff62c42ce5dbf9e4f5dd4153aadb",
+  "vendored_sha256": "c95557ac64d6a77ea5029704c39179eb48293197235edf53f1b312a3eee974f3",
   "vendored_sha256_why": "The sha256 of the Growth bytes this file agrees with (vendor/makeyourmindup/subscribe-route.json, pinned the same in tests/subscribe_route_test.py and scripts/post-pack/publish_kit.py SUBSCRIBE_SPEC_SHA256). Re-vendoring Growth's file changes all three in one pull request; tests/subscribe_links_test.py fails if this one lags.",
   "counted_route": {
-    "_about": "The one counted link Growth adds to each post (the Buffer plan Krish approved on 8 Dec 2026, play B2; ManyChat play M1). Captions stay link-free: content-engine never writes this link into a caption, and Growth adds exactly one, in the field that clicks on each channel. Growth owns it: growth-makeyourmindup specs/subscribe-route.json takes this shape in its own pull request (link_field, src_of), and then its bytes are re-vendored here with their new sha256. Until then the post links content-engine writes keep the page above. config/week-schedule.json link must equal this block (tests/subscribe_links_test.py).",
+    "_about": "The one counted link Growth adds to each post (the Buffer plan Krish approved on 8 Dec 2026, play B2; ManyChat play M1). Captions stay link-free: content-engine never writes this link into a caption, and Growth adds exactly one, in the field that clicks on each channel. Growth owns it: page, from, link_field and src_pattern are the vendored specs/subscribe-route.json word for word, on the channels it has a from for, and src is its src_of (_growthPlacement.ts srcOf). LinkedIn is not one of Growth's channels. Until Growth's live is true the post links content-engine writes keep the page above. config/week-schedule.json link must equal this block (tests/subscribe_links_test.py).",
     "page": "https://makeyourmindup.ai/go/subscribe",
     "from": {
       "instagram": "ig",
       "youtube": "yt",
       "substack-notes": "sn",
       "facebook": "fb",
-      "linkedin": "li"
+      "tiktok": "tt"
     },
     "link_field": {
-      "instagram": "bio",
+      "instagram": "profile_or_keyword",
       "youtube": "description",
-      "substack-notes": "link_attachment",
-      "facebook": "first_comment",
-      "linkedin": "first_comment"
+      "substack-notes": "linkAttachment",
+      "facebook": "firstComment",
+      "tiktok": "profile"
     },
     "field_words": {
-      "bio": "the profile bio",
+      "profile_or_keyword": "the profile bio",
+      "profile": "the profile bio",
       "description": "the description's last line",
-      "link_attachment": "the link card",
-      "first_comment": "the first comment"
+      "linkAttachment": "the link card",
+      "firstComment": "the first comment"
     },
-    "src_max": 32,
+    "src_pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
     "utm_content_pattern": "^[a-z0-9][a-z0-9_-]{0,63}$",
     "keyword_channels": ["instagram", "facebook"],
     "keyword_rule": "When Growth marks a post cta: keyword (growth-makeyourmindup specs/keywords.json), its Instagram or Facebook caption ends on Growth's armed line, word for word, with nothing after it. A keyword mark with no armed line holds that channel's post; it is never posted without one."

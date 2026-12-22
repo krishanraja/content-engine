@@ -77,7 +77,7 @@ communicate better and build a more unique identity and personality."
 
 ### 1.2 The feeling we are building
 
-The reader is the face in `apps/control-plane/api/_mission.ts`: a senior leader
+The reader when this was written (since 4 December 2026 it is `config/beat.json` `reader`) was a senior leader
 at a PE or VC backed media, adtech or data business who will not admit they
 are unready for what is happening. They are busy, sceptical of AI hype, and
 allergic to anything that looks like AI slop.

@@ -387,12 +387,13 @@ are seeded the runner heard most recently stands in for the active one
 only, because the export bearer can read it too; the operator's
 `GET /api/video-studio/runner-roles` has the full hashes.
 
-The `runner_watch` cron runs daily at 06:30 UTC over the same read
+The `runner_watch` cron runs every three hours at :30 UTC over the same read
 (`api/video-studio/_runnerWatch.ts`) and records `silent_hours` for the active
 runner alongside what is waiting and the standby's age. The rule is unchanged:
 silence with nothing waiting is not a problem; the active runner silent for a
 day with work waiting is, and the run is recorded as failed so the alert
-drawer shows it. A standby's silence is never an alert. The attention list
+drawer shows it. It also fails, naming the machine, while a home computer's last
+pass reported a problem of its own (`api/library/_lanes.ts`). A standby's silence is never an alert. The attention list
 also names a standby heartbeating while the active runner is down (switch the
 role if that is the failover you meant), a runner heartbeating with no role
 (after a bearer rotation, switch the active role to the primary's new hash),
@@ -518,7 +519,7 @@ preflight proves a week early whether each machine could run it unattended.
   counts and times, never a path, a message or an account). It goes on the runner key the pass already uses, so no
   new secret is needed.
   - Read it with `GET /api/library/recordings/lane` on the engine key.
-  - A failed preflight adds `preflight_failed` to that machine's problems for 48 hours. That fails the Inbox job,
+  - A failed preflight adds `preflight_failed` to that machine's problems for 48 hours. That fails the runner watch (`runner_watch`),
     so Control Center shows it before Sunday night.
 - **By hand.** Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\overnight\preflight.ps1`. It prints
   the full result and changes nothing.

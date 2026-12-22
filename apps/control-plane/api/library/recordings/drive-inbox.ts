@@ -6,9 +6,10 @@ import { withContentRun } from '../../_runs.js'
 import { supabase } from '../../_supabase.js'
 import { isSignedPreviewUrlAllowed } from '../../video-studio/_previewStorage.js'
 import { INBOX_FOLDER_ID, INBOX_RUN_BUDGET_MS, copyDriveFile, copyFits, decideRecording, listInbox, planInbox, type InboxSkip } from '../_inboxDrive.js'
-import { lanePlainProblems, readLaneReports, staleCopies } from '../_lanes.js'
+import { lanePlainProblems, readLaneReports } from '../_lanes.js'
 import { dispatchPlaceTakes } from '../_placeTakes.js'
 import { configuredLibraryStore, verifyStoredLibraryObject } from '../_library.js'
+import { dispatchWatchBackup } from '../../watch/_cloudBackup.js'
 import { readRecordingManifest, recordingObjectKey, withName, writeRecordingManifest } from '../_recordings.js'
 
 // The Inbox job, recorded in the run ledger as recordings_drive_inbox.
@@ -26,37 +27,43 @@ import { readRecordingManifest, recordingObjectKey, withName, writeRecordingMani
 // the new takes on their pieces (api/library/_placeTakes.ts, place-takes.yml);
 // the answer's place_takes says whether that was sent.
 //
-// It fails, so Control Center shows it, when the Inbox cannot be read by its
-// ID, when a recording could not be copied, and while a home computer's last
-// pass reported a problem (api/library/_lanes.ts).
+// On every run, whatever the Inbox holds, it also starts the cloud backup for
+// pasted links when one has waited with nobody on it (api/watch/_cloudBackup.ts);
+// the answer's watch_backup says what came of it, and it never fails this job.
+//
+// It fails, so Control Center shows it, only for its own work: when the Inbox
+// cannot be read by its ID, when a recording could not be copied, or is too
+// large. A home computer's own problem is counted here (machine_problems) and
+// said by runner_watch (api/video-studio/runner/watch.ts), which looks every
+// three hours: until 22 December 2026 this job failed for it every ten minutes,
+// so one failed Saturday preflight made 414 of its 541 failures in 14 days and
+// a recording that could not be copied would have been one more red row.
 
 async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardCronRoute(req, res)) return
   const started = Date.now()
+  const backup = await dispatchWatchBackup()
+  const watchBackup = { watch_backup: backup.sent === true ? 'sent' : backup.reason, ...(backup.waiting === null ? {} : { watch_waiting: backup.waiting }) }
 
   if (!googleConfigured()) {
-    return res.status(200).json({ ok: false, error: 'the engine has no Google service account (GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY), so it cannot read the Inbox by its ID' })
+    return res.status(200).json({ ok: false, error: 'the engine has no Google service account (GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY), so it cannot read the Inbox by its ID', ...watchBackup })
   }
   const store = await configuredLibraryStore()
-  if (!store.config) return res.status(200).json({ ok: false, error: store.error || 'library_store_unavailable' })
+  if (!store.config) return res.status(200).json({ ok: false, error: store.error || 'library_store_unavailable', ...watchBackup })
   const bucket = store.config.bucket
 
   const cfg = await loadConfig(['recordings_inbox_folder_id'])
   const folderId = String(cfg.recordings_inbox_folder_id || '').trim() || INBOX_FOLDER_ID
 
-  // The home computers first: their problems are reported whatever Drive says.
-  const lanes = await readLaneReports(bucket)
-  const machineProblems = lanePlainProblems(lanes.reports, started)
-  // A home copy that could not pull or heal for more than two hours: counted in the ledger, its line first.
-  const staleCopyCount = staleCopies(lanes.reports, started).length
+  const machineProblems = lanePlainProblems((await readLaneReports(bucket)).reports, started).length
 
   const listing = await listInbox(folderId)
   if (listing.ok === false) {
     return res.status(200).json({
       ok: false,
-      error: `the Video Engine Inbox cannot be read by its ID: ${listing.reason}. ${listing.fix}${machineProblems.length ? ` Also: ${machineProblems.join('; ')}.` : ''}`,
-      machine_problems: machineProblems.length,
-      stale_copies: staleCopyCount,
+      error: `the Video Engine Inbox cannot be read by its ID: ${listing.reason}. ${listing.fix}`,
+      machine_problems: machineProblems,
+      ...watchBackup,
     })
   }
 
@@ -127,17 +134,13 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     too_large: skipped.too_large,
     no_checksum: skipped.no_checksum,
     settling: skipped.settling,
-    machine_problems: machineProblems.length,
-    stale_copies: staleCopyCount,
+    machine_problems: machineProblems,
+    ...watchBackup,
   }
   const problems = [
-    // A stale home copy leads: it means every other lane on that machine runs old code.
-    ...machineProblems.slice(0, staleCopyCount),
     ...(failures.length ? [`${failures.length} recording(s) could not be copied from the Inbox (${failures.slice(0, 3).join('; ')})`] : []),
     ...(listing.truncated ? ['the Inbox holds more files than one run lists; the oldest were not looked at'] : []),
     ...(skipped.too_large ? [`${skipped.too_large} recording(s) in the Inbox are over the 2 GiB the engine takes`] : []),
-    ...machineProblems.slice(staleCopyCount),
-    ...(lanes.error ? ['the home computers\' reports could not be read'] : []),
   ]
   if (problems.length) return res.status(200).json({ ok: false, error: problems.join('. '), ...counts })
   return res.status(200).json({ ok: true, folder: listing.folderName, ...counts })

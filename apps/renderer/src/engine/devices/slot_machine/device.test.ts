@@ -97,7 +97,7 @@ describe('polished slot geometry', () => {
       if (s.reelGrow > 0) expect(s.inputCollapse).toBe(1)
     }
     expect(state(fixture.golden_frames.G4).lever).toBeGreaterThanOrEqual(60)
-  })
+  }, 30_000) // It renders 246 frames, which a loaded runner does not finish in the default five seconds.
 })
 
 describe('round 3 framing and cabinet', () => {

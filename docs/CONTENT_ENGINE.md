@@ -745,7 +745,7 @@ rows in the last seven days.
 | daily 02:00 | `trend_entities` | `/api/trends/entities` |
 | daily 03:00 | `triage_sweep` | `/api/triage/sweep` |
 | daily 04:00 | `content_cluster` | `/api/content-ideas/cluster` |
-| daily 06:30 | `runner_watch` | `/api/video-studio/runner/watch` |
+| every 3 hours at :30 | `runner_watch` | `/api/video-studio/runner/watch`, the runners and the home computers' own problems |
 | daily 10:00 | `archive_stale` | `/api/content-ideas/archive-stale` |
 | daily 11:30 | `feed_ingest` | `/api/feed/ingest` |
 | daily 12:00 | `editorial_radar` | `/api/content-opportunities/refresh` |
@@ -757,6 +757,7 @@ rows in the last seven days.
 | daily 06:30 | `signals_news` | `/api/signals/news` |
 | Fri 17:50 | `arcs_surface` | `/api/arcs/surface` |
 | Fri 18:00 | `briefs_assemble` | `/api/briefs/assemble` |
+| Sat 18:10 | `briefs_assemble` | `/api/briefs/assemble`, only when Friday left no brief |
 | Sat 05:00 | `build_signals` | `/api/discover-build-signals` |
 | Sat 06:00 | `trend_metrics` | `/api/trends/metrics` |
 | Sun 16:00 | `learning_compile` | `/api/learning/compile` |

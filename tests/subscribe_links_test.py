@@ -55,14 +55,11 @@ class LinksTest(unittest.TestCase):
             self.assertTrue(sl.subscribe_url('x', 'a', s).startswith('https://home.makeyourmindup.ai/join?'))
         self.assertEqual(sl.spec(Path(d) / 'absent.json')['from'], 'config/subscribe-links.json')
         if sl.VENDORED.is_file():
-            grown = json.loads(sl.VENDORED.read_text(encoding='utf-8'))
+            grown = sl.today_route(json.loads(sl.VENDORED.read_text(encoding='utf-8')))
+            self.assertEqual(grown['schema'], contract['schema'])
             for key in ('page', 'medium', 'campaign', 'utm_content_pattern', 'sources', 'profile_link_channels'):
                 self.assertEqual(grown[key], contract[key], key)
-            # PR 979 brings the edition block into the vendored copy; until then the contract's edition block is used.
-            if 'edition' in grown:
-                self.assertEqual({k: grown['edition'][k] for k in contract['edition']}, contract['edition'])
-            else:
-                self.assertEqual(sl.spec()['edition'], contract['edition'])
+            self.assertEqual({k: grown['edition'][k] for k in contract['edition']}, contract['edition'])
 
 
     def test_the_contract_names_the_growth_bytes_it_agrees_with(self):
@@ -84,9 +81,17 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(link['base'], route['page'])
         self.assertEqual(link['from'], route['from'])
         self.assertEqual(link['field'], route['link_field'])
-        self.assertEqual(link['src_max'], route['src_max'])
+        self.assertEqual(link['src_pattern'], route['src_pattern'])
         self.assertEqual(link['utm_content_pattern'], route['utm_content_pattern'])
         self.assertTrue(route['page'].startswith('https://makeyourmindup.ai/go/'))
+        # Growth owns the shape: the page, each channel's from, its field's name and the longest post key are Growth's
+        # own, on exactly the channels Growth has a from for (a channel without one stays on the legacy link).
+        grown = json.loads(sl.VENDORED.read_text(encoding='utf-8'))
+        self.assertEqual(route['page'], grown['page'])
+        self.assertEqual(route['from'], grown['from'])
+        self.assertEqual(route['link_field'], {c: grown['link_field'][c] for c in grown['from']})
+        self.assertEqual(route['src_pattern'], grown['src_pattern'])
+        self.assertEqual(route['utm_content_pattern'], grown['utm_content_pattern'])
         # Every field has its words for the Publish prompt, and a keyword channel has a field.
         self.assertTrue(set(route['link_field'].values()) <= set(route['field_words']))
         self.assertTrue(set(route['keyword_channels']) <= set(route['link_field']))

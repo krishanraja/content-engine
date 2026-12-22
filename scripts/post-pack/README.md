@@ -454,8 +454,8 @@ sha256, with the manifest `confirm` writes. No home computer is needed, and a
 rename or move of the folder changes nothing. It reads the Inbox through the
 "anyone with the link" sharing on `makeyourmindup` (2026-10-24); if that is
 turned off, share the Inbox with the service account as Viewer first. A failure (folder unshared
-or gone, a copy that did not check, or a home computer reporting a problem)
-fails the job, and Control Center shows it. The home computers' upload below
+or gone, a copy that did not check) fails the job, and Control Center shows it;
+a home computer's own problem fails `runner_watch` instead. The home computers' upload below
 stays as the fallback until the job has carried a real take end to end; both
 key by sha256, so they never make two copies.
 
@@ -566,7 +566,7 @@ task again; at most once an hour. Both machines answered 0x8007010B on 28 Octobe
 25 and 26 October (suspected: the local folder was renamed with the repository on 24 October). Problems
 it cannot fix become lane problems (`watch_not_installed`, `watch_cannot_reach_engine`,
 `watch_key_problem`, `watch_run_failed`, `watch_not_running`, `watch_update_failed`,
-`watch_task_broken`), which the Inbox job names in Control Center. A session reads every machine's
+`watch_task_broken`), which the runner watch (`runner_watch`) names in Control Center. A session reads every machine's
 last report with `GET /api/library/recordings/lane` on the engine key, and never asks Krish to open a
 log (Krish, 2026-10-28: "i should never really need to copy and paste log files to you like this,
 ever, this is ridiculous").

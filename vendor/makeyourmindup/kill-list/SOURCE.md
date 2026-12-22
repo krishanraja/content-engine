@@ -16,15 +16,15 @@ Exit 1 on any veto. Warnings never fail the run.
 ## Where it came from
 
 - Repository: `krishanraja/makeyourmindup`
-- Commit: `c13d8e21e49814e7d3cf4acfaca713799f1bacd2` (session branch `claude/fervent-brown-d8e55b`, 29 Oct 2026; first vendored from `54cd67d7795499e259fa4c400448b3e0bf809484` on main, 28 Oct 2026)
-- Last changed upstream: `kill-list.mjs` in `9fe587e882d882ac4bf8f8dc3d367626280c13d2` (19 Oct 2026); `kill-list.v1.json` in `aed9b26a4210b3b20956764304c6e3fb54eb23e7` and `kill-list-self-test.mjs` in `dfc9b75f599dfcfd0fdcccb2b6eb25784c74b49f` (29 Oct 2026, the `personal_name` veto and its self-tests)
+- Commit: `be03bded93422f7c8346c5e2f933b5e4e218b206` (main, 21 Dec 2026; first vendored from `54cd67d7795499e259fa4c400448b3e0bf809484` on main, 28 Oct 2026)
+- Last changed upstream: `kill-list.mjs` and `kill-list-self-test.mjs` in `64f771fe906b58c08020fff47a9bea6607bbbe61` (26 Nov 2026, Windows line endings in the front matter); `kill-list.v1.json` in `aed9b26a4210b3b20956764304c6e3fb54eb23e7` (29 Oct 2026, the `personal_name` veto)
 - Rules version: `kill-list.v1`, adopted 2026-09-17
 
 | Vendored file | Upstream path | Upstream sha256 | Vendored sha256 |
 |---|---|---|---|
-| `kill-list.mjs` | `scripts/qa/kill-list.mjs` | `7b01f7744dadc9841acaa7649514742a029b37ded0c7d1a00c34d9e9734e38cc` | `724cd41b104e5f6bbea4fa21228539e5b890dbbb6ecd4d9358da0d972fe6939c` |
+| `kill-list.mjs` | `scripts/qa/kill-list.mjs` | `efc9d13e8eb536c2ceb04e89f6aba04bfe153f67756cde36c7b8e9ed5689524a` | `c29975ea8442bd1a9fb9ef9ea1b9e440c41ab6fcc0badd8d3fd929b8d29922ca` |
 | `kill-list.v1.json` | `quality/panel/kill-list.v1.json` | `87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0` | `87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0` |
-| `kill-list-self-test.mjs` | `scripts/qa/kill-list-self-test.mjs` | `f3303c780b1724b9c4c5c8ac5889fc0cc38b4cc5ddfa96bfdb7813ad6b364037` | `f3303c780b1724b9c4c5c8ac5889fc0cc38b4cc5ddfa96bfdb7813ad6b364037` |
+| `kill-list-self-test.mjs` | `scripts/qa/kill-list-self-test.mjs` | `08304aad55c9a7ec6960950321afebb89bbe3dee52487dd3e2b65ec3bdfdee37` | `08304aad55c9a7ec6960950321afebb89bbe3dee52487dd3e2b65ec3bdfdee37` |
 
 ## The one local change
 

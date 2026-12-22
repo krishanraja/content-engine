@@ -40,6 +40,9 @@ import { withContentRun } from '../_runs.js'
 //
 //   GET (CRON_SECRET) — Fri 18:00 UTC   ·   POST — manual re-assemble (only
 //   while status is 'assembling'/'ready'; never clobbers a brief Krish touched)
+//   GET on a Saturday (18:10 UTC) is the second attempt: it writes a brief only
+//   when Friday left none, so two bad replies no longer cost the week its brief
+//   (18 December 2026).
 
 interface WeekItem { id: string; idea: string; thesis: string | null; source_url: string | null; day: string; source: string }
 
@@ -160,7 +163,12 @@ async function loadKrishWeek(weekStart: Date): Promise<string> {
   return bits.length ? bits.join('\n') : 'Quiet week internally.'
 }
 
-export async function runAssemble(force = false) {
+/** A scheduled run on a Saturday: Friday's second attempt. */
+export function isSecondAttempt(method: string | undefined, now: Date): boolean {
+  return method === 'GET' && now.getUTCDay() === 6
+}
+
+export async function runAssemble(force = false, onlyIfMissing = false) {
   const week = isoWeekLabel()
   const weekStart = startOfIsoWeek()
 
@@ -168,6 +176,8 @@ export async function runAssemble(force = false) {
   if (existing && !['assembling', 'ready'].includes(existing.status) && !force) {
     return { week, skipped: `brief already ${existing.status}; not clobbering Krish's work` }
   }
+
+  if (onlyIfMissing && existing && existing.status !== 'assembling') return { week, skipped: 'the brief is already written' }
 
   const items = await loadWeekItems(weekStart)
   if (items.length < 5) {
@@ -346,7 +356,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardCronRoute(req, res)) return
   const force = req.method === 'POST' ? Boolean((req.body || {}).force) : false
   try {
-    const result = await runAssemble(force)
+    const result = await runAssemble(force, isSecondAttempt(req.method, new Date()))
     return res.json({ ok: true, ...result })
   } catch (e: any) {
     return res.status(500).json({ ok: false, error: String(e?.message || e) })

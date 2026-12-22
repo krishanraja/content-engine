@@ -48,8 +48,8 @@ const read = (rel: string) => readFileSync(new URL(rel, root), 'utf8')
 const expected: Record<string, string> = {
   'krishanraja/control-center': 'Control Center',
   'krishanraja/mindmake': 'the Mindmake site',
-  'krishanraja/mm-ctrl': 'CTRL',
-  'krishanraja/contentarchives': 'contentarchives',
+  'krishanraja/ctrl': 'CTRL',
+  'krishanraja/personal-contentarchives': 'contentarchives',
   'krishanraja/content-engine': 'video-studio',
 }
 assert.equal(NAMED_BUILD_PRODUCTS.length, 5, 'exactly five products may be named in content')
@@ -58,16 +58,22 @@ for (const p of NAMED_BUILD_PRODUCTS) {
   assert.equal(expected[p.repo], p.public_name, `public name for ${p.repo}`)
   assert.ok(p.never_reveal && p.never_reveal.length > 10, `${p.repo} carries a never-reveal note`)
 }
-const hunter = buildProductFor('krishanraja/hunter')
+const hunter = buildProductFor('krishanraja/personal-hunter')
 assert.equal(hunter.mode, 'anonymous')
 assert.equal(hunter.public_name, ANONYMOUS_PUBLIC_NAME)
-assert.match(hunter.never_reveal || '', /job search/i, 'the job-search purpose is on the never-reveal list')
+assert.match(hunter.never_reveal || '', /the purpose of this tool/i, 'its purpose is on the never-reveal list')
 const other = buildProductFor('https://github.com/krishanraja/Some-Other-Repo.git')
 assert.equal(other.mode, 'anonymous')
 assert.equal(other.repo, 'krishanraja/some-other-repo')
-assert.deepEqual(forbiddenTermsFor(hunter), ['hunter'])
+assert.deepEqual(forbiddenTermsFor(hunter), ['personal-hunter', 'personal hunter', 'personalhunter', 'hunter'], 'the old name is as forbidden as the new one')
+// A repository renamed on GitHub keeps its public name or its note under either name, whichever GITHUB_REPOS holds.
+assert.equal(buildProductFor('krishanraja/hunter').never_reveal, hunter.never_reveal)
+assert.deepEqual(forbiddenTermsFor(buildProductFor('krishanraja/hunter')), forbiddenTermsFor(hunter))
+for (const name of ['ctrl', 'mm-ctrl', 'CTRL-mindmake']) assert.equal(buildProductFor(`krishanraja/${name}`).public_name, 'CTRL', name)
+for (const name of ['contentarchives', 'personal-contentarchives']) assert.equal(buildProductFor(`krishanraja/${name}`).public_name, 'contentarchives', name)
+assert.ok(forbiddenTermsFor(buildProductFor('krishanraja/answers-engine')).includes('aeo-engine'))
 assert.ok(forbiddenTermsFor(buildProductFor('krishanraja/full-time')).includes('full time'))
-assert.deepEqual(forbiddenTermsFor(buildProductFor('krishanraja/mm-ctrl')), [], 'named products have no forbidden terms')
+assert.deepEqual(forbiddenTermsFor(buildProductFor('krishanraja/ctrl')), [], 'named products have no forbidden terms')
 
 // ── Commit parsing ───────────────────────────────────────────────────────────
 assert.deepEqual(parseCommitMessage('Merge pull request #276 from krishanraja/feat/x\n\nfeat: unify'), { subject: 'Merge pull request #276 from krishanraja/feat/x', body: 'feat: unify', pr: 276, skip: true })
@@ -226,9 +232,9 @@ assert.match(excerpt.text, /## What it is\nA thing\./)
 assert.match(excerpt.text, /## What changed recently\n- 2026-09-06 shipped the gate\./)
 assert.doesNotMatch(excerpt.text, /Where it is right now|Read next|Do not trust/, 'only the three lens-facing sections travel')
 assert.deepEqual(nowExcerpt('no frontmatter, no sections'), { text: '', never_publish: [] }, 'a malformed NOW.md degrades to nothing, never throws')
-const merged = withNeverPublish(buildProductFor('krishanraja/mm-ctrl'), ['the rate card'])
+const merged = withNeverPublish(buildProductFor('krishanraja/ctrl'), ['the rate card'])
 assert.match(merged.never_reveal || '', /unreleased pricing; the rate card$/, 'never_publish extends the registry note')
-assert.equal(withNeverPublish(buildProductFor('krishanraja/mm-ctrl'), []).never_reveal, buildProductFor('krishanraja/mm-ctrl').never_reveal, 'an empty list changes nothing')
+assert.equal(withNeverPublish(buildProductFor('krishanraja/ctrl'), []).never_reveal, buildProductFor('krishanraja/ctrl').never_reveal, 'an empty list changes nothing')
 assert.match(read('api/_buildSignals.ts'), /fetchDocExcerpts\(key, token, head, compare\.paths, now\)/, 'the ingest passes NOW.md into the excerpt reader')
 
 console.log('PASS  five named products, anonymous side builds, no figures in the Money of AI, one source type in three places, cron wired, steward handshake')

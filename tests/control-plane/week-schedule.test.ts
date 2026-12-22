@@ -8,7 +8,7 @@ import { buildView, viewProblems, type ViewInputs } from '../../apps/control-pla
 import { modelProblems } from '../../apps/control-plane/api/board/_weekModel'
 import { parseDraft, type Draft } from '../../apps/control-plane/api/board/_manifest'
 import { parseEdition } from '../../apps/control-plane/api/board/_edition'
-import { SCHEDULE_CONFIG, linkField, scheduleChannels, type ScheduleConfig } from '../../apps/control-plane/api/board/_growthPlacement'
+import { SCHEDULE_CONFIG, linkField, scheduleChannels, srcOf, type ScheduleConfig } from '../../apps/control-plane/api/board/_growthPlacement'
 import { checkScheduleBind, editionGate, localTime, noteLine, scheduleBody, schedulePayloadSha256, weekSchedule, type ScheduleInputs } from '../../apps/control-plane/api/board/_weekSchedule'
 import { hisOnlyRefusal, validBody } from '../../apps/control-plane/api/board/_contracts'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
@@ -43,6 +43,7 @@ function draftOf(pieceId: string, words = 'Synthetic caption.', qa = 'passed'): 
   const code = 'import json,sys; sys.path.insert(0, "scripts/post-pack"); import piece_manifest as pm; sys.stdout.buffer.write(pm.encode(pm.draft(json.loads(sys.argv[1]))))'
   return parseDraft(execFileSync('python3', ['-c', code, JSON.stringify(spec(pieceId, words, qa))]), pieceId)!
 }
+const SRC = 'piece-8287846b-6618-4a1-81854e21'
 const EDITION = { edition_date: SAT, sha256: 'c'.repeat(64), question: 'Who gets paid when AI helps make the work?' }
 const sent = (at: string | null = '2026-12-12T13:00:05Z') => ({ [SAT_BEFORE]: at })
 
@@ -85,13 +86,13 @@ describe('the lines: every made, approved post on the kept channels, and the Sat
       due_at: '2026-12-14T12:30:00-05:00', item: `piece:${MON}`, piece_id: MON, caption_sha256: createHash('sha256').update('Synthetic caption.').digest('hex'),
       title_sha256: null, holds_until: null, cover: { asset: 'vertical_cover', sha256: '2'.repeat(64), cover_offset_ms: 4000 } })
     expect(ig.assets).toEqual([{ name: 'short_video', url: `https://drive.google.com/uc?export=download&id=${'a'.repeat(25)}`, sha256: '1'.repeat(64) }])
-    // Instagram's caption cannot carry a clickable link: its field is the bio, with no url in the post.
-    expect(ig.link).toEqual({ field: 'bio', url: null, src: 'mon-1214-8287846b', utm_content: `piece-${MON}-instagram` })
+    // Instagram's caption cannot carry a clickable link: its field is the profile, with no url in the post.
+    expect(ig.link).toEqual({ field: 'profile_or_keyword', url: null, src: SRC, utm_content: `piece-${MON}-instagram` })
     const yt = s.lines.find(l => l.key === 'mon-youtube-8287846b')!
     expect(yt.title_sha256).toBe(createHash('sha256').update('A synthetic title').digest('hex'))
-    expect(yt.link).toEqual({ field: 'description', src: 'mon-1214-8287846b', utm_content: `piece-${MON}-youtube`,
-      url: `https://makeyourmindup.ai/go/subscribe?from=yt&src=mon-1214-8287846b&utm_content=piece-${MON}-youtube` })
-    expect(s.lines.find(l => l.key === 'mon-substack-notes-8287846b')!.link!.field).toBe('link_attachment')
+    expect(yt.link).toEqual({ field: 'description', src: SRC, utm_content: `piece-${MON}-youtube`,
+      url: `https://makeyourmindup.ai/go/subscribe?from=yt&src=${SRC}&utm_content=piece-${MON}-youtube` })
+    expect(s.lines.find(l => l.key === 'mon-substack-notes-8287846b')!.link!.field).toBe('linkAttachment')
     // A caption never carries the link: no line carries its post's words at all.
     expect(s.lines.filter(l => l.kind === 'post').every(l => l.text === undefined)).toBe(true)
   })
@@ -101,7 +102,7 @@ describe('the lines: every made, approved post on the kept channels, and the Sat
     expect(note).toMatchObject({ key: 'note-1219', channel: 'substack-notes', day: 'sat', date: SAT, due_at: '2026-12-19T09:30:00-05:00',
       item: `edition:${SAT}`, source_sha256: EDITION.sha256, text: "This week's question: Who gets paid when AI helps make the work?", holds_until: 'edition_sent', assets: [] })
     expect(note.caption_sha256).toBe(createHash('sha256').update(note.text!).digest('hex'))
-    expect(note.link).toEqual({ field: 'link_attachment', src: 'note-1219', utm_content: 'note-1219-substack-notes', title: "This week's question",
+    expect(note.link).toEqual({ field: 'linkAttachment', src: 'note-1219', utm_content: 'note-1219-substack-notes', title: "This week's question",
       description: 'Three stories, one question. Brain Food, free every Saturday.',
       url: 'https://makeyourmindup.ai/go/subscribe?from=sn&src=note-1219&utm_content=note-1219-substack-notes' })
     expect(s.note_gate).toEqual({ edition_date: SAT, state: 'unknown', sent_at: null })
@@ -154,11 +155,23 @@ describe('the lines: every made, approved post on the kept channels, and the Sat
     const trial = { ...ON, trial_channels: { facebook: '2026-12-27' } } as ScheduleConfig
     expect(scheduleChannels(WEEK, trial)).toEqual(['instagram', 'youtube', 'substack-notes', 'facebook'])
     expect(scheduleChannels('2026-12-28', trial)).toEqual(['instagram', 'youtube', 'substack-notes'])
-    expect(linkField('facebook', 'x-1', 'x-1-facebook', trial)).toEqual({ field: 'first_comment', url: 'https://makeyourmindup.ai/go/subscribe?from=fb&src=x-1&utm_content=x-1-facebook' })
+    expect(linkField('facebook', 'x-1', 'x-1-facebook', trial)).toEqual({ field: 'firstComment', url: 'https://makeyourmindup.ai/go/subscribe?from=fb&src=x-1&utm_content=x-1-facebook' })
     // A key over 32 characters, or a utm_content outside the pattern, gets no link rather than a broken one.
     expect(linkField('youtube', 'x'.repeat(33), 'ok', ON)).toBeNull()
     expect(linkField('youtube', 'ok', 'Bad Key!', ON)).toBeNull()
-    expect(linkField('tiktok', 'ok', 'ok', ON)).toBeNull()
+    expect(linkField('tiktok', 'ok', 'ok', ON)).toEqual({ field: 'profile', url: null })
+    // Growth's file has no from for X, Threads or LinkedIn: no counted link.
+    for (const c of ['x', 'threads', 'linkedin']) expect(linkField(c, 'ok', 'ok', ON)).toBeNull()
+  })
+})
+
+describe('the post key', () => {
+  it("is Growth's src_of, so both repositories count one post under one name", () => {
+    // The values growth-makeyourmindup engine/route.py src_of returns for the same keys (read at 3e130619).
+    expect(srcOf(`piece:${MON}`)).toBe(SRC)
+    expect(srcOf('Engine:2026-11-09:Gitbroke')).toBe('engine-2026-11-09-gitbroke')
+    expect(srcOf('note-1219')).toBe('note-1219')
+    expect(srcOf('__X y__')).toBe('x-y')
   })
 })
 

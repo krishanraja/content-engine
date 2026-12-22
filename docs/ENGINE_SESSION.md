@@ -126,8 +126,8 @@ more on the home computers, because each kind of copy has its own route:
   main and, only when the copy has no tracked changes and no merge or rebase in progress, keeps HEAD on a local branch
   `backup/auto-<yyyyMMdd-HHmmss>` (never deleted, never pushed), checks out main and resets it to origin/main.
   Untracked files stay. It writes one line to the lane's log. Only when the heal fails too does the lane report
-  `engine_pull_failed` or `library_source_pull_failed`; once that has been held for more than two hours, the Inbox job
-  (`recordings_drive_inbox`) fails with the machine, how long and the fix by hand as its first line, and counts it as
+  `engine_pull_failed` or `library_source_pull_failed`; once that has been held for more than two hours, the runner watch
+  (`runner_watch`, every three hours) fails with the machine, how long and the fix by hand as its first line, and counts it as
   `stale_copies` in the run ledger (`apps/control-plane/api/library/_lanes.ts`, `staleCopies`).
 - **The runner's pinned checkout** (`runner-source`) is never pulled or healed by these scripts.
   `scripts/verify-runner-source.ps1` guards it, and only its own installer re-pins it.

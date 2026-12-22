@@ -94,6 +94,32 @@ export function toCandidates(files: DriveFile[]): { candidates: Candidate[]; lis
   return { candidates, listed, unreadable: listed - candidates.length }
 }
 
+const FOLDER_MIME = 'application/vnd.google-apps.folder'
+/** How long a new file of a type nothing reads fails the scan: long enough to be seen, not the whole look-back. */
+export const UNHANDLED_SAID_HOURS = 48
+
+/** The files the vision call cannot take, told apart. This folder is also one of content-watcher's drop folders
+ *  (api/watch/_upload.ts, cold_ideas), and it reads every video, sound and picture dropped there into text, so those
+ *  are its work and not a gap. A sub-folder is not a file. What is left is read by nothing: it is named by type, never by
+ *  name, and `fresh` counts the ones new enough to be said as a problem. From 17 to 21 December 2026 every run said "1
+ *  file(s) were modified ... none of them is a type this can read" and never which type. */
+export function sortUnreadable(files: DriveFile[], now: Date): { files: DriveFile[]; watcher: number; unhandled: number; fresh: number; types: string } {
+  const real = files.filter(f => f.mimeType !== FOLDER_MIME)
+  const types = new Map<string, number>()
+  let watcher = 0
+  let unhandled = 0
+  let fresh = 0
+  for (const f of real) {
+    const mime = f.mimeType || 'no type'
+    if (READABLE_MIMES.has(mime)) continue
+    types.set(mime, (types.get(mime) || 0) + 1)
+    if (/^(video|audio|image)\//.test(mime)) { watcher++; continue }
+    unhandled++
+    if (now.getTime() - Date.parse(f.modifiedTime || '') <= UNHANDLED_SAID_HOURS * 3_600_000) fresh++
+  }
+  return { files: real, watcher, unhandled, fresh, types: [...types].map(([mime, n]) => `${n} ${mime}`).join(', ') }
+}
+
 export interface SelectionInput {
   candidates: Candidate[]
   /** file_key of every row already in the ledger that is not due for a retry. */

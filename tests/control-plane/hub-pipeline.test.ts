@@ -18,6 +18,7 @@ afterEach(() => vi.unstubAllGlobals())
 it('persists the verified edition, serves it publicly, refreshes only prices and survives the next failed edition', async () => {
   const now = Date.parse('2026-11-26T06:00Z')
   const rows: any[] = []
+  const observed: any[] = []
   const read = vi.fn(async (input: any, init: any) => {
     const u = new URL(input)
     // The publication's own Substack archive: two pieces, so each gets its question to sit with.
@@ -36,6 +37,12 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
     }
     // The AI observatory's radar (lib/radar.ts; Ruling, Krish, 2026-12-17): one move from the company's own newsroom
     // and one from the trade press, which the public lane never prints.
+    if (table === 'trend_observations' && init.method === 'POST') {
+      // The edition's own record of every candidate it ranked (lib/hub/observe.ts).
+      expect(u.searchParams.get('on_conflict')).toBe('origin,observed_on,url_hash,content_hash')
+      observed.push(...body)
+      return new Response(null,{ status:201,headers:{ 'Content-Range':'*/'+body.length } })
+    }
     if (table === 'trend_observations') {
       expect(u.searchParams.get('collector')).toBe('eq.ai-observatory/radar')
       const raw = (official: boolean, source_kind: string) => ({ company:'openai',kind:'pricing',tier:1,why:'Cheaper seats.',judged:true,official,source_kind,corroborates:null })
@@ -108,6 +115,12 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
   // What this week means for you (Krish, 2026-12-03): the music stories are about licensing, so music has its card.
   expect(rows[0].payload.week_cards.map((c: any) => [c.subsector, c.you])).toEqual([['music','If you make music, your label can now license it for AI training.']])
   expect(ran).toMatchObject({ edition_date:'2026-11-26',items:8,indexnow:'skipped' })
+  // Every ranked candidate is recorded, printed or not, and the run counts what it wrote.
+  expect(ran).toMatchObject({ observations_failed:0,observations_written:observed.length })
+  expect(observed.length).toBeGreaterThan(8)
+  expect(observed.every(o => o.origin === 'hub' && o.observed_on === '2026-11-26' && o.collector.startsWith('hub/'))).toBe(true)
+  expect(observed.filter(o => o.surfaced)).toHaveLength(8)
+  expect(observed.filter(o => !o.surfaced).every(o => o.drop_reason)).toBe(true)
   const morning = await response()
   expect(morning.code).toBe(200)
   expect(morning.headers).toMatchObject({ 'Access-Control-Allow-Origin':'*','Cache-Control':expect.stringContaining('s-maxage=300') })

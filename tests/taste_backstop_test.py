@@ -26,6 +26,13 @@ def record(kind, content, **extra):
     return json.dumps({'type': kind, 'message': {'content': content}, **extra})
 
 
+def filed(body, refused=()):
+    """Control Center's reply: one result a row (control-center api/_tasteBackstop.ts, fileBackstop)."""
+    rows = body['rows']
+    return 200, {'ok': True, 'results': [{'line_sha256': r['line_sha256'], 'result': 'refused' if n in refused else 'filed'}
+                                         for n, r in enumerate(rows)]}
+
+
 def main():
     hexish = 'ab' * 20
     rows = [
@@ -84,7 +91,7 @@ def main():
 
         def accept(url, headers, body):
             calls.append((url, headers, json.loads(body)))
-            return 200, {'ok': True}
+            return filed(json.loads(body))
 
         env = {'TASTE_BACKSTOP_TOKEN': secret, 'CONTROL_CENTER_ORIGIN': 'https://cc.example/'}
         assert tb.main([], stdin=io.StringIO(hook), root=root, out=said.append, env=env, post=accept) == 0
@@ -108,6 +115,27 @@ def main():
         assert len(kept_rows) == 6 and all(r['posted'] is False for r in kept_rows), kept_rows
         assert secret not in (root / tb.OUTBOX).read_text(encoding='utf-8')
 
+        # A 200 can still refuse a line (the ledger's write failed): that line is kept, the filed and duplicate ones are not.
+        def mixed(url, headers, body):
+            status, reply = filed(json.loads(body), refused={1, 4})
+            reply['results'][0]['result'] = 'duplicate'
+            return status, reply
+
+        root3 = root / 'mixed'
+        root3.mkdir()
+        said.clear()
+        assert tb.main([], stdin=io.StringIO(hook), root=root3, out=said.append, env=env, post=mixed) == 0
+        kept_rows = [json.loads(x)['line'] for x in (root3 / tb.OUTBOX).read_text(encoding='utf-8').splitlines()]
+        assert kept_rows == ['I said never use that font.',
+                             'this font is crappy, I have given this feedback before - why would it still keep popping up in carousels?'], kept_rows
+        assert said == ['taste backstop: 4 sent to Control Center, 2 not taken, 2 kept locally'], said
+
+        # A 200 that names no row says nothing was filed: every line is kept.
+        root4 = root / 'silent'
+        root4.mkdir()
+        assert tb.main([], stdin=io.StringIO(hook), root=root4, out=said.append, env=env, post=lambda *_a: (200, {'ok': True})) == 0
+        assert len((root4 / tb.OUTBOX).read_text(encoding='utf-8').splitlines()) == 6
+
         def server_error(url, headers, body):
             return 500, None
 
@@ -124,13 +152,13 @@ def main():
         hook = json.dumps({'transcript_path': str(transcript), 'session_id': 'session_cloud'})
         calls = []
         assert tb.main([], stdin=io.StringIO(hook), root=root, out=lambda _: None, env={'CLAUDE_CODE_REMOTE': 'true'},
-                       post=lambda url, headers, body: (calls.append(headers), (200, {'ok': True}))[1]) == 0
+                       post=lambda url, headers, body: (calls.append(headers), filed(json.loads(body)))[1]) == 0
         assert len(calls) == 1 and calls[0]['authorization'] == 'Bearer ' + tb.PROXY_PLACEHOLDER, calls
         assert not (root / tb.OUTBOX).exists()
         # Anywhere else with no key, nothing is sent.
         calls.clear()
         assert tb.main([], stdin=io.StringIO(hook), root=root, out=lambda _: None, env={},
-                       post=lambda url, headers, body: (calls.append(headers), (200, {'ok': True}))[1]) == 0
+                       post=lambda url, headers, body: (calls.append(headers), filed(json.loads(body)))[1]) == 0
         assert calls == [] and len((root / tb.OUTBOX).read_text(encoding='utf-8').splitlines()) == 6
 
     # Only the hook itself sends. A caller of main() that passes no post, a test above all, keeps the lines
