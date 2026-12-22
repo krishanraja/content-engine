@@ -91,13 +91,25 @@ python3 scripts/post-pack/build.py --out "DIR" --restore CODE
 python3 scripts/post-pack/build.py --inspect "PACK"
 ```
 
-The restore rechecks the archived manifest and file hashes, stages a copy and switches the local folder. The displaced version remains separate. A restored historical version can be read without reinstating its filing or approval authority. Only the current pack has the normal `.pack.json` send marker. Never send an archive, unfinished directory, subfolder or parent directory. Keep a separate backup for disk loss.
+The restore rechecks the archived manifest and file hashes, stages a copy and switches the local folder. The displaced version remains separate. A restored historical version can be read without reinstating its filing or approval authority. Only the dated folder with its matching `.pack.json` is eligible for a transfer check. Never send an archive, unfinished directory, subfolder or parent directory. Keep a separate backup for disk loss.
+
+### A writer stopped during replacement
+
+Run `--inspect` on the expected dated path even when the folder is missing. The old folder may already have moved to history. An interruption can leave a normal-looking marker on an archive or staged copy. Do not rename it or copy it into the current folder by hand.
+
+1. Check the writer on the machine performing the operation. If it is still running or its status is uncertain, leave the lock and every directory in place.
+2. After confirming the writer exited, move its empty `.packing-…` lock aside. Quarantine only the `.building-…` or `.restoring-…` directory you can identify as its work. Keep the entire directory outside the transfer path. Preserve all `.previous-…` folders.
+3. Inspect again. Before the switch the original may still be current. After the switch the replacement may already be complete. If the dated folder is absent, select the verified previous version using its restore code. If there is no verified version, rebuild from the source.
+4. Recheck the files and piece identity. Repeating an identical build keeps the same manifest and original timestamp. Reconcile the current engine record before filing.
+
+The [interruption test](../tests/post_pack_switch_test.py) stops a separate local process before the move and after each of the three renames. It checks the lock, recovery point, byte-for-byte restore and second replay. A host power failure or failing disk still requires a separate backup.
+
+### Other holds
 
 | Observed problem | Recovery |
 | --- | --- |
 | Missing file, modified file, interrupted copy or render | Leave the last verified version in place. Repair the source or select a verified archive. Keep failed output out of delivery. |
 | Missing or unreadable current manifest | Move the damaged directory aside intact before restoring. If no intact version exists, rebuild from original sources. Check piece identity and date before reuse. |
-| Writer stopped during the switch | Confirm the process has stopped. Move only its empty `.packing-…` lock aside. Inspect the expected folder even if absent. The previous version can still have its original marker. The inspector reports the writer lock and can distinguish a complete staged copy from damaged files. An unidentified folder may belong to another job. Leave `.building-…` and `.restoring-…` aside. Only a verified recovery point has a restore command. |
 | Permission or path error | Close files held open by another program. Preserve the complete output tree including hidden folders. Retry under a shorter private root if necessary. |
 | Stale page, moved day, missing file binding or changed source | Refresh the board. Check the current piece and folder. Rebuild and obtain fresh QA after the check. Do not copy a press between drafts or days. |
 | Timeout, interrupted transfer or duplicate receipt | Check the last recorded status before retrying. The making client retries a stale row once. Recheck all files and reconcile partial uploads by hash. Replay a missing posting write-back with the same provider ID. Never create a second post to repair a receipt. |
@@ -124,6 +136,7 @@ Run the focused checks below. The browser checks use Playwright 1.62.0 and its C
 
 ```sh
 python3 tests/post_pack_recovery_test.py
+python3 tests/post_pack_switch_test.py
 python3 tests/post_pack_review_browser_test.py
 python3 tests/editions_reader_test.py
 npx --no-install vitest run tests/control-plane/fact-gate.test.ts tests/control-plane/fact-check-provider.test.ts tests/control-plane/receipts.test.ts
