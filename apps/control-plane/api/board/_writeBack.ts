@@ -97,7 +97,9 @@ export function stageLine(t: WriteBackTarget): string {
   return `${CYCLE_RULE} This step is stage ${stage.id}, ${stage.name}: ${cmd}`
 }
 
-export interface WriteBackTarget { pieceId: string | null; week: string; day: string; step: string; decisions?: PieceDecisions | null; schedule?: boolean }
+export interface WriteBackTarget { pieceId: string | null; week: string; day: string; step: string; decisions?: PieceDecisions | null; schedule?: boolean
+  /** The off-day idea the work is for (off-tue-x), when it has no piece: research filed on the day names it (_ideaResearch.ts). */
+  item?: string | null }
 
 const STEP = /^[a-z][a-z0-9_-]{0,40}$/
 /** A step as a short key the board shows ("storyboard", "post"), from a path key or a label. */
@@ -123,7 +125,8 @@ export function writeBack(t: WriteBackTarget): string {
     + `(blocked, saying what you need, if you stop). The script: board_session.py ${cli} start|progress|done|blocked "one line" --session <your id> --step ${step}\n`
     + `3. File everything you make or draw on (research, scripts, storyboards, screenshots, links) on the piece with add_piece_material, `
     + `or board_session.py ${cli} add <file or text>. Never leave it only in this chat. Read a material with read_piece_material or board_session.py ${cli} read <id>.\n`
-    + `4. ${RESEARCH_RULE} The script: board_session.py ${cli} add <file> --kind research\n`
+    + `4. ${RESEARCH_RULE} The script: board_session.py ${cli} add <file> --kind research${!t.pieceId && t.item ? ` --idea ${t.item}` : ''}\n`
+    + (!t.pieceId && t.item ? `   This post has no piece yet, so the first line of each research document's note is exactly "idea: ${t.item}" (--idea writes it): that line is what shows it on this post.\n` : '')
     + (t.pieceId ? `5. ${APPROVAL_RULE} The script: board_session.py ${cli} approve lock|scripts (docs/PUBLISH_BOARDS.md, "His typed approval")\n` : '')
     + `${t.pieceId ? 6 : 5}. ${t.schedule ? WALLS_SCHEDULE : WALLS}\n`
     + `${t.pieceId ? 7 : 6}. ${CLOSE_LOOP}\n`

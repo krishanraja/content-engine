@@ -1658,6 +1658,7 @@ The YouTube title and description for a piece's video, and the title and
 - `async function fileType(name: unknown): Promise<{ ext: string; contentType: string }>`
 - `async function uploadUrl(db: StoreDb, body: Body): Promise<Body>`
 - `async function confirmFile(db: StoreDb, body: Body, bearer: boolean, by: string, fetcher: Fetcher = fetch as unknown as…`
+- `async function carryResearch(db: StoreDb, pieceId: string, from: { item: string; weeks: Array<string | null | undefined…`
 - `async function archive(db: StoreDb, id: string, by: string, reason: string | null): Promise<Body>`
 - `async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; archived?: boolean } = {}): Promise<Body>`
 - `async function readMaterial(db: StoreDb, id: string): Promise<{ kind: 'text'; body: Body } | { kind: 'redirect'; url: s…`
@@ -1876,6 +1877,15 @@ The research library's whole documents, embedded in chunks (2026-12-03; migratio
 - `const vectorLiteral = (v: number[]) =>`
 - `async function embedPending(store: ChunkStore, embed: Embed, opts: { maxChunks?: number; maxTexts?: number; deadline?: …`
 - `function supabaseChunkStore(db: Db): ChunkStore`
+
+### `apps/control-plane/api/_researchExtract.ts`
+
+What a writer is given of a research document too long to give whole (docs/PUBLISH_BOARDS.md, "Research on an idea").
+
+- `function shareOut(sizes: number[], room: number): number[]`
+- `const hasKeyParts = (text: string): boolean =>`
+- `function keyPartsSize(text: string): number`
+- `function researchExtract(text: string, max: number): string`
 
 ### `apps/control-plane/api/_researchLibrary.ts`
 
@@ -2743,6 +2753,29 @@ Where a finished off-day post goes and when, as Growth already knows it (Krish, 
 - `const STYLE_CACHE`
 - `function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: PressDeps = {})`
 
+### `apps/control-plane/api/board/_ideaResearch.ts`
+
+Which research on file belongs to which idea (docs/PUBLISH_BOARDS.md, "Research on an idea"; contract 1.41.0).
+
+- `interface ResearchDoc`
+- `interface FiledDoc`
+- `const DOCS_MAX`
+- `function ideasNamed(note: unknown): string[]`
+- `const ideaLine = (ids: string | string[]): string =>`
+- `function noteWords(note: unknown): string | null`
+- `const bareIdea = (id: string): string =>`
+- `function isResearch(m: { kind?: unknown; role?: unknown }): boolean`
+- `function researchDocs(overlay: { materials?: unknown[] } | null | undefined): FiledDoc[]`
+- `const shownDoc = (d: FiledDoc): ResearchDoc =>`
+- `interface IdeaRef`
+- `function namesIdea(ideas: string[], ref: IdeaRef, ids: ReadonlySet<string> = new Set()): boolean`
+- `function ideaPieces(ideas: Body | null): string[]`
+- `function fromOtherWeeks(week: string, ideas: Body | null, items: Array<{ week: string | null; day: string | null; origi…`
+- `interface ResearchInputs`
+- `interface WeekResearch`
+- `function weekResearch({ docs, elsewhere }: ResearchInputs, ids: Iterable<string>): WeekResearch`
+- `function researchLines(docs: ResearchDoc[] | null | undefined): string`
+
 ### `apps/control-plane/api/board/_itsLive.ts`
 
 - `const LIVE_OP`
@@ -3437,7 +3470,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function weekPrompt(week: string, model: Pick<WeekModel, 'days'>): WeekPrompt | null`
 - `function stillBeingMade(m: Pick<ModelInputs, 'work' | 'pieces'>, pieceIds: Array<string | null | undefined>, scopes: st…`
 - `function scriptsReady(m: Pick<ModelInputs, 'week' | 'scripts' | 'decisions' | 'picks'>, day: string, pieceId: string, t…`
-- `function withWork(read: ModelRead, m: Pick<ModelInputs, 'work'>, scopes: string[]): ModelRead`
+- `function withWork(read: ModelRead, m: Pick<ModelInputs, 'work'>, scopes: string[], skip?: ReadonlySet<string>): ModelRe…`
 - `function scriptsPress(week: string, day: string, pieceId: string, title: string, filed: FiledScript[], picks: Array<{ d…`
 - `function scriptsOnCard(m: ModelInputs, d: DayView, it: ModelItem): ModelItem`
 - `function takeBackPress(m: Pick<ModelInputs, 'picks'>, day: string, pieceId: string): PressAction`
@@ -3461,7 +3494,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function hookNorm(v: unknown): string | null`
 - `function repeatOf(own: { keys: string[]; week: string; date: string; url: string | null; hook: string | null; recurring…`
 - `function recentOutOf(m: Pick<ModelInputs, 'week' | 'ideas' | 'plans' | 'pieces'>, _days: DayView[], items: OffdayItem[]…`
-- `function weekModel(days: DayView[], m: ModelInputs): WeekModel`
+- `function weekModel(days: DayView[], given: ModelInputs): WeekModel`
 - `function modelProblems(model: WeekModel, days: DayView[]): string[]`
 
 ### `apps/control-plane/api/board/_weekSchedule.ts`

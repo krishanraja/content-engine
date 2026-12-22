@@ -18,6 +18,10 @@ Usage (PIECE is the piece id; for a day with no piece yet it is day:MONDAY/mon..
   python3 scripts/post-pack/board_session.py PIECE blocked "Need Krish to pick the opening" --session ID --step board
   python3 scripts/post-pack/board_session.py PIECE add FILE_OR_TEXT_OR_URL [--title T] [--role R] [--kind K] [--note N] [--session ID]
       a file (a screenshot, a PDF, a Markdown corpus), a link, or text; files are hashed, uploaded and read back
+  python3 scripts/post-pack/board_session.py day:MONDAY/tue add DOSSIER.md --kind research --title T --idea off-tue-ID
+      research for an idea with no piece yet: --idea makes the note's first line "idea: off-tue-ID", which is what shows
+      the document on that idea and carries it onto the piece when he approves it (docs/PUBLISH_BOARDS.md, "Research on
+      an idea"); several ids with commas; on a piece it is not needed
   python3 scripts/post-pack/board_session.py PIECE read MATERIAL_ID [--out DIR]
       a text is printed; a file is saved to DIR (default .scratch/materials/)
   python3 scripts/post-pack/board_session.py PIECE archive MATERIAL_ID --reason "why"
@@ -115,9 +119,30 @@ def report_body(args, kind):
     return body
 
 
+IDEA = re.compile(r'^[a-z0-9][a-z0-9_.:-]{0,79}$')
+NOTE_MAX = 2000
+
+
+def idea_note(idea, note):
+    """The note with its first line naming the ideas the document is for, as the board reads it (apps/control-plane/api/
+    board/_ideaResearch.ts, ideasNamed). An id is one word: small letters, digits, dots, dashes, underscores, colons."""
+    ids = [x.strip().lower() for x in re.split(r'[,;]', idea) if x.strip()]
+    bad = [x for x in ids if not IDEA.match(x)]
+    if bad or not ids:
+        raise SystemExit(f'--idea takes the idea\'s id as the board gives it (off-tue-geminimac, mon-1), several with commas; not {", ".join(bad) or "nothing"}.')
+    line = f'idea: {", ".join(ids)}'
+    rest = '\n'.join(l for l in (note or '').splitlines() if l.strip().lower() != line).strip()
+    whole = f'{line}\n{rest}' if rest else line
+    if len(whole) > NOTE_MAX:
+        raise SystemExit(f'The note is {len(whole)} characters with its idea line; the board keeps {NOTE_MAX}. Shorten it.')
+    return whole
+
+
 def material_body(args, target):
     """(op, body, file path or None) for one thing to file: a file on disk, a link, or text."""
     base = {**scope(args), 'by': args.by}
+    if getattr(args, 'idea', None):
+        args.note = idea_note(args.idea, args.note)
     for k in ('title', 'role', 'kind', 'note', 'session'):
         v = getattr(args, k, None)
         if v:
@@ -356,6 +381,7 @@ def main(argv=None):
     p.add_argument('line', nargs='?', help='the one plain line (a report), or what to add, or a material id')
     p.add_argument('--session'); p.add_argument('--step'); p.add_argument('--key', help='this report\'s own retry key')
     p.add_argument('--title'); p.add_argument('--role'); p.add_argument('--kind'); p.add_argument('--note')
+    p.add_argument('--idea', help='with add: the id of the idea the research is for (off-tue-geminimac), several with commas')
     p.add_argument('--reason'); p.add_argument('--out', default='.scratch/materials')
     p.add_argument('--by', default=default_by())
     p.add_argument('--json', action='store_true', help='print the engine\'s answer whole')

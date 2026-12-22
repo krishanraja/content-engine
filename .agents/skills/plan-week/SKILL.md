@@ -35,6 +35,11 @@ day with no piece yet is `day:<Monday>/<day>`. Add, never replace.
 the piece as you write it, and when Krish sends a Markdown file, file it on the piece first. Each is copied into his
 Research library in Drive.
 
+**Research on an idea (Krish, 2026-12-22: every idea shows all of its research):** file each document on the idea's piece;
+an off-day idea has none yet, so on its week and day, the note's first line exactly `idea: off-tue-<id>`
+(`board_session.py <day> add --idea off-tue-<id>`). Pool ideas and the headings to use:
+`.agents/skills/plan-week/references/idea-research.md`.
+
 ## The Sunday loop (rulings, Krish, 2026-10-28)
 
 Krish records the whole week on a Sunday, and it goes live eight days later:

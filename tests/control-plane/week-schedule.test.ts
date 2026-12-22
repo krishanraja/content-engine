@@ -318,12 +318,12 @@ describe('the view', () => {
 
   it('leaves week_schedule out while the switch is off, and carries it, within the contract, once on', () => {
     const off = view(undefined)
-    expect(off.contract_version).toBe('1.40.0')
+    expect(off.contract_version).toBe('1.41.0')
     expect(off.model!.week_schedule).toBeUndefined()
     const on = view(ON)
     expect(on.model!.week_schedule).toMatchObject({ version: 1, week: WEEK, state: 'empty', gate: { state: 'sent' }, lines: [] })
     const schema = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8'))
-    expect(schema['x-contract-version']).toBe('1.40.0')
+    expect(schema['x-contract-version']).toBe('1.41.0')
     expect(schema.properties.model.properties.week_schedule['x-since']).toBe('1.40.0')
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...on })), SCHEMA, '$', { open: true })).toEqual([])
     expect(viewProblems(on)).toEqual([])

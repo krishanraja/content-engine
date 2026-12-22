@@ -519,6 +519,9 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
           const linked = await linkOffdayPiece(db, pieceId, { week, day: post.d.day, item: String(body.item), title: post.it.title,
             so_what: post.it.read?.so_what ?? null }, new Date().toISOString())
           if (!linked) throw new BoardError(503, 'offday_record_unavailable')
+          // The research filed for it while it had no piece goes with it, from every board it has been on (an item's key names
+          // the week it began on).
+          await (await import('../_pieceStore.js')).carryResearch(db as never, pieceId, { item: String(body.item), weeks: [week, String(post.it.item || '').split(':')[1]] })
           row = await readRow()
         }
         if (row.error || !row.data || !inWeek(row.data, week)) throw new BoardError(404, 'piece_not_in_week')

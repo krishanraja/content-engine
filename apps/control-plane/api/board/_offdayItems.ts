@@ -773,6 +773,8 @@ export async function syncApprove(db: SupabaseClient, week: string, docId: strin
     let row = itemOf(here.data)
     if (row?.state === 'approved') return 'already'
     let option: Body | null = row ? row.option : null
+    // The boards it has been on: an option this week's plan does not hold was carried from last week's (_carryTemplates.ts).
+    const boards = [week, row?.origin_week ?? null]
     const key = row?.item ?? itemKey('engine', week, optionId)
     if (!row) {
       const own = await db.from('offday_items').select(COLUMNS).eq('item', key).maybeSingle()
@@ -780,7 +782,9 @@ export async function syncApprove(db: SupabaseClient, week: string, docId: strin
       if (row && row.state === 'approved') return 'already'
       const plan = await ideas(week).catch(() => null)
       const list = isObj(plan) && isObj(plan.offdays) && Array.isArray(plan.offdays[day]) ? (plan.offdays[day] as unknown[]).filter(isObj) : []
-      option = list.find(x => String(x.id) === optionId) || (isObj(body.idea) && isObj(body.idea.shown) ? { id: optionId, ...body.idea.shown, format: body.format ?? '', source: body.source ?? '' } : null)
+      const planned = list.find(x => String(x.id) === optionId)
+      if (!planned) boards.push(shift(week, -7))
+      option = planned || (isObj(body.idea) && isObj(body.idea.shown) ? { id: optionId, ...body.idea.shown, format: body.format ?? '', source: body.source ?? '' } : null)
       if (!option) return 'skipped'
       // One post, one item (_onePost.ts): his Approve on a post that is already an item somewhere else carries that item
       // here, taking his approval off the day it leaves, never a second item of the same post.
@@ -794,7 +798,7 @@ export async function syncApprove(db: SupabaseClient, week: string, docId: strin
       option_id: optionId, option, drive_folder: driveFolderIdOf(option?.drive), piece_id: typeof body.piece_id === 'string' ? body.piece_id : null,
       state: 'approved', place: { week, day }, writes: [] } })
     if (r.error || !isObj(r.data) || r.data.ok !== true) return 'failed'
-    await linkPostRecord(db, week, day, docId, option, now)
+    await linkPostRecord(db, week, day, docId, option, now, boards)
     return 'placed'
   } catch { return 'failed' }
 }
@@ -803,15 +807,18 @@ export async function syncApprove(db: SupabaseClient, week: string, docId: strin
  *  files on it, shown on the card for his edit and Approve), its scripts approval, its making and, for a post cut on the
  *  ve route, its look, motion and caption picks all attach to one id (_offdayPiece.ts). Every kind, since every post has
  *  copy (Krish, 2026-11-17: "scripts should show for carousels and memes as well - there is copy on every single post").
- *  Never blocks his Approve: a record that cannot be made now is made by his first pick. */
-async function linkPostRecord(db: SupabaseClient, week: string, day: string, docId: string, option: Body | null, now: Date): Promise<void> {
+ *  Never blocks his Approve: a record that cannot be made now is made by his first pick. The research filed for the idea
+ *  while it had no piece goes onto the record with it (_pieceStore.ts carryResearch; Krish, 2026-12-22). */
+async function linkPostRecord(db: SupabaseClient, week: string, day: string, docId: string, option: Body | null, now: Date, boards: Array<string | null> = [week]): Promise<void> {
   if (!option) return
   try {
     const { linkOffdayPiece, offdayPieceId } = await import('./_offdayPiece.js')
     const title = [option.hook, option.title, option.copy].find(v => typeof v === 'string' && v.trim()) as string | undefined
     if (!title) return
-    await linkOffdayPiece(db, offdayPieceId(week, docId, option), { week, day, item: docId, title,
+    const pieceId = offdayPieceId(week, docId, option)
+    const linked = await linkOffdayPiece(db, pieceId, { week, day, item: docId, title,
       so_what: typeof option.so_what === 'string' ? option.so_what : typeof option.copy === 'string' ? option.copy : null }, now.toISOString())
+    if (linked) await (await import('../_pieceStore.js')).carryResearch(db as never, pieceId, { item: docId, weeks: boards, slug: typeof option.slug === 'string' ? option.slug : null })
   } catch { /* his first pick makes it */ }
 }
 

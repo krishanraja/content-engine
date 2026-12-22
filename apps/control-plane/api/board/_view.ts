@@ -23,6 +23,7 @@ import { dayComments, dayPieces, dayPosted, dayYes, ideaLines, materialPress, of
   type PressAction, type ViewComment, type ViewOption, type ViewPiece, type ViewPosted, type ViewYes } from './_viewExtras.js'
 import { HELD_CHANGED, HELD_TITLE, approvedLabel, approvedWhen, asSentence, cutSoWhat, dayShort, dayWords, gatePieces, goes, optionSha, readApprovals, type Approval, type Held } from './_gate.js'
 import { attachOverlay, readOverlay, withWriteBack, workByScope, type Overlay, type ViewMaterial, type ViewSession } from './_writeBack.js'
+import { fromOtherWeeks, ideaPieces, namesIdea, researchDocs, type FiledDoc } from './_ideaResearch.js'
 import { lockRead, newestScripts, pieceDecisions, scriptSection, scriptsChanged, type FiledScript, type LockState, type PieceDecisions, type ScriptsState } from './_decisions.js'
 import { dayStyle, motionBank, retiredStyle, type DayStyle, type MotionModule } from './_style.js'
 import { liveByDay, liveLine, livePress, postsFor, publishedNow, todayNY, type LivePost } from './_itsLive.js'
@@ -384,6 +385,9 @@ export interface ViewInputs {
   revision?: number | null
   /** The sessions and the materials store for the week's pieces and days (board_overlay; _writeBack.ts). */
   overlay?: Overlay | null
+  /** Contract 1.41.0: for an off-day idea that began on another week's board (a template carried from last week, an item he
+   *  moved), the research that week holds for it, by its document id here; null when that week could not be read. */
+  research_elsewhere?: Record<string, FiledDoc[] | null>
   /** The newest script of each cut a session filed on each piece for his Approve, with its words (F47; readView). */
   scripts?: Record<string, FiledScript[]>
   /** Each piece's production plan (_productionPlan.ts), by piece id. */
@@ -1095,7 +1099,8 @@ export function buildView(i: ViewInputs): WeekView {
   // 2026-11-17: "at no point does a voiceover short give me the same controls as a mon/wed/fri piece"). A short only.
   const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
-  const built = weekModel(days, { week: i.week, now: i.now, work: workByScope(i.overlay ?? null), today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
+  const built = weekModel(days, { week: i.week, now: i.now, work: workByScope(i.overlay ?? null),
+    research: i.overlay ? { docs: researchDocs(i.overlay), elsewhere: i.research_elsewhere ?? {} } : null, today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
     // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
     drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,
     editionSent: i.edition_sent ?? null, lastSent: i.last_sent ?? null, scheduleConfig: i.schedule_config,
@@ -1400,7 +1405,11 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   // Who is working on each piece and what is on file for it (the piece materials store); null when it cannot be read.
   // Beside it, everything made for the week's posts, from their folders in Drive (_drivePosts.ts; contract 1.7.0).
   const drivePosts = drive ? drive(week) : weekPosts(week, () => ownerDriveToken(env))
-  const overlay = await readOverlay(db as never, week, (pieces as Body[]).map(p => String(p.id).toLowerCase()))
+  // The pieces behind the week's ideas are read with it, not only the scheduled ones: an idea he has not approved is on no
+  // day, and its research is filed on its piece (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research").
+  let ideas: Body | null = null
+  try { ideas = ideasText ? JSON.parse(ideasText) : null } catch { ideas = null }
+  const overlay = await readOverlay(db as never, week, [...new Set([...(pieces as Body[]).map(p => String(p.id).toLowerCase()), ...ideaPieces(ideas)])])
   // The scripts sessions filed on each piece for his Approve, with their words, so the card can offer his Approve
   // scripts the moment they are filed (F47). A script that cannot be read is left off, never guessed.
   const scripts = await readFiledScripts(db, overlay, (pieces as Body[]).map(p => String(p.id).toLowerCase()))
@@ -1445,8 +1454,6 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   // His notes on this week's pieces and posts saved in any week, so a note follows its piece across a move to another week
   // and is never dropped by the week's own 200 comments (Krish, 2026-11-19: "it never disappears ever again").
   const noteRows = await crossWeekNotes(db, week, (pieces as Body[]).map(p => String(p.id || '')), (items ?? []).map(x => (x.day ? `off-${x.day}-${x.option_id}` : '')))
-  let ideas: Body | null = null
-  try { ideas = ideasText ? JSON.parse(ideasText) : null } catch { ideas = null }
   // Last week's meme templates he has not answered stay on offer this week (Ruling, Krish, 2026-11-19; _carryTemplates.ts).
   {
     const last = shiftYmd(week, -7)
@@ -1455,6 +1462,13 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     const approvedIds = new Set(((allItems || []) as Array<{ option_id?: string; state?: string }>).filter(x => x.state === 'approved').map(x => String(x.option_id)))
     ideas = carryTemplates(ideas, last, (beside[0] ?? null) as Body | null, lastQueue, approvedIds)
   }
+  // An idea that began on another week's board has its research filed there; it comes with it.
+  const came = fromOtherWeeks(week, ideas, items)
+  const research_elsewhere: Record<string, FiledDoc[] | null> = {}
+  await Promise.all([...new Set(came.map(x => x.week))].slice(0, 8).map(async w => {
+    const there = overlay ? await readOverlay(db as never, w, []) : null
+    for (const x of came) if (x.week === w) research_elsewhere[x.doc_id] = there ? researchDocs(there).filter(d => namesIdea(d.ideas, { doc_id: x.doc_id, pieces: [] })) : null
+  }))
   let north: { current: number; target: number; measured?: number } | null = null
   const m = nowText ? /<!-- north-star-state (\{.*?\}) -->/.exec(nowText) : null
   try { if (m) { const s = JSON.parse(m[1]); north = { current: Number(s.current), target: Number(s.week_target) } } } catch { north = null }
@@ -1467,7 +1481,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     history: history as ViewInputs['history'], ideas, runs, north_star: north,
     locks: Object.fromEntries(LOCK_DAYS.map((d, k) => [d, locks[k] as string | null])),
     research_files: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, Boolean(research[k])])), formats, motion,
-    specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, scripts, productionPlans, approvals,
+    specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, research_elsewhere, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
     drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, items, all_items: allItems, recent_pieces: recentPieces as Body[],
     plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix })

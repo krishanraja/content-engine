@@ -97,6 +97,29 @@ class BoardSessionTest(unittest.TestCase):
         self.assertEqual(bs.library_line({'state': 'later'}), 'The research library copy follows within the hour (the store holds it already).')
         self.assertEqual(bs.library_line({'state': 'not_research'}), '')
 
+    def test_research_for_an_idea_with_no_piece_names_it_on_the_notes_first_line(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / 'dossier.md'
+            f.write_text('# Gemini on a Mac\n\n## The short answer\nIt is free.', encoding='utf-8')
+            argv = ['day:2026-12-28/tue', 'add', str(f), '--kind', 'research', '--role', 'research', '--title', 'Dossier: Gemini on a Mac']
+            _, _, calls, _ = run([*argv, '--idea', 'Off-Tue-GeminiMac', '--note', '9 sources.'], [(201, {'ok': True, 'material': {}})])
+            body = calls[0][2]
+            self.assertEqual((body['week'], body['day'], body['kind'], body['role']), ('2026-12-28', 'tue', 'research', 'research'))
+            self.assertEqual(body['note'], 'idea: off-tue-geminimac\n9 sources.')
+            self.assertNotIn('idea', body)
+            # Several ideas, no note of its own, and a note that already carries the line is not given it twice.
+            _, _, calls, _ = run([*argv, '--idea', 'off-tue-geminimac, off-thu-synthid'], [(201, {'ok': True, 'material': {}})])
+            self.assertEqual(calls[0][2]['note'], 'idea: off-tue-geminimac, off-thu-synthid')
+            _, _, calls, _ = run([*argv, '--idea', 'off-tue-geminimac', '--note', 'idea: off-tue-geminimac\n9 sources.'], [(201, {'ok': True, 'material': {}})])
+            self.assertEqual(calls[0][2]['note'], 'idea: off-tue-geminimac\n9 sources.')
+            # Words are not an id, and a note the board would cut is refused, so the line is never lost quietly.
+            for idea, note in (('Gemini on a Mac', ''), (' , ', ''), ('off-tue-geminimac', 'x' * 1990)):
+                with self.assertRaises(SystemExit):
+                    run([*argv, '--idea', idea, '--note', note], [])
+            # Without --idea the note is what was given.
+            _, _, calls, _ = run([*argv, '--note', '9 sources.'], [(201, {'ok': True, 'material': {}})])
+            self.assertEqual(calls[0][2]['note'], '9 sources.')
+
     def test_add_a_corpus_file_a_link_and_text(self):
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / 'corpus.md'

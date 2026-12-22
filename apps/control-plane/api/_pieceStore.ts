@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { withMaterial, readMaterials, MaterialsFull, type Material } from './_content.js'
+import { ideasNamed, namesIdea, researchDocs } from './board/_ideaResearch.js'
 import { containsCommittedSecret } from '../../../scripts/secret-patterns.js'
 
 // Board sessions and the piece materials store (docs/PUBLISH_BOARDS.md, "Sessions and materials";
@@ -344,7 +345,7 @@ export async function addText(db: StoreDb, body: Body, bearer: boolean, by: stri
     storage: isLink ? 'link' : 'text', content: isLink ? null : content, url: isLink ? url : null, kind: base.kind, role: base.role, title, note: base.note,
     source, source_ref: str(body.source_ref, 500), added_by: by, session_id: base.session_id,
   })
-  return { ...stored, working_set: 'store_only' }
+  return { ...stored, working_set: 'store_only', ...await carriedOn(db, base.scope, base.note) }
 }
 
 /** A text or a link on a venture's shelf or a research shelf: the store alone (no piece, no working set, no Drive copy). */
@@ -455,7 +456,84 @@ export async function confirmFile(db: StoreDb, body: Body, bearer: boolean, by: 
     storage: 'bucket', sha256: f.sha, bytes: f.bytes, object_key: f.objectKey, content_type: f.contentType, kind, role: base.role,
     title: base.title || f.name, note: base.note, source: sourceOf(bearer, body), source_ref: str(body.source_ref, 500), added_by: by, session_id: base.session_id,
   })
-  return { ...stored, md5: md5.digest('hex') }
+  return { ...stored, md5: md5.digest('hex'), ...await carriedOn(db, base.scope, base.note) }
+}
+
+// ── research filed before its idea had a piece ─────────────────────────────────────────────────────
+
+/** The research filed on a day or the week for an idea, put on its piece (Krish, 2026-12-22: "Ensure that each piece and
+ *  its ideas show all of the research"; docs/PUBLISH_BOARDS.md, "Research on an idea"). An off-day idea has no piece until
+ *  he approves it, so its documents wait on the day, each naming it (board/_ideaResearch.ts); the moment it has a record
+ *  they join the record's working set, which every writer grounds on and every read of the piece lists, and the capture
+ *  trigger files them in the store in the same write. Each keeps its title, note, filer and time, and its day's own id as
+ *  its key, so carrying again changes nothing; the day keeps its copy. `weeks` are the boards the idea has been on. Never
+ *  throws: his Approve never waits on it, and the next read of the piece carries what this one could not. */
+export async function carryResearch(db: StoreDb, pieceId: string, from: { item: string; weeks: Array<string | null | undefined>; slug?: string | null }): Promise<{ carried: number; on_file: number; left: number }> {
+  const none = { carried: 0, on_file: 0, left: 0 }
+  if (!UUID.test(pieceId)) return none
+  try {
+    const here = new Map<string, Body>(), there = new Set<string>()
+    for (const week of new Set(from.weeks.filter((w): w is string => typeof w === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(w)))) {
+      const seen = await call<Body>(db, 'board_overlay', { p_pieces: [pieceId], p_week: week, p_all_versions: false, p_archived: false })
+      for (const d of researchDocs(seen as { materials?: unknown[] })) {
+        if (d.where === 'piece') { if (d.sha256) there.add(d.sha256) }
+        else if (d.sha256 && namesIdea(d.ideas, { doc_id: from.item, pieces: [pieceId], slug: from.slug })) here.set(d.id, { sha256: d.sha256 })
+      }
+    }
+    const ids = [...here].filter(([, d]) => !there.has(String(d.sha256))).map(([id]) => id)
+    if (!ids.length) return { ...none, on_file: here.size }
+    const rows = await db.from('piece_materials').select('id,kind,role,title,note,sha256,bytes,content_type,storage,text_sha256,object_key,url,source,added_by,added_at,session_id').in('id', ids)
+    if (rows.error) throw new StoreError(503, 'board_store_unavailable')
+    const docs = (rows.data as Body[] || []).filter((d, i, all) => all.findIndex(x => x.sha256 === d.sha256) === i).sort((a, b) => String(a.added_at || '').localeCompare(String(b.added_at || '')))
+    const shas = docs.filter(d => d.storage === 'text').map(d => d.text_sha256)
+    const texts = shas.length ? await db.from('material_texts').select('sha256,content').in('sha256', shas) : { data: [], error: null }
+    if (texts.error) throw new StoreError(503, 'board_store_unavailable')
+    const words = new Map((texts.data as Body[] || []).map(t => [t.sha256, String(t.content ?? '')]))
+    const entries: Array<Material & Body> = [], alone: Body[] = []
+    for (const d of docs) {
+      const content = d.storage === 'text' ? words.get(d.text_sha256) ?? '' : null
+      if (d.storage === 'text' && !content) continue
+      if (d.storage === 'bucket' || (content && content.length > WORKING_SET_MAX)) { alone.push({ ...d, content }); continue }
+      entries.push({ id: String(d.id), kind: d.storage === 'link' ? 'link' : d.kind === 'research' ? 'research' : 'paste', title: String(d.title), content, url: d.storage === 'link' ? String(d.url) : null,
+        bytes: content ? content.length : String(d.url || '').length, at: String(d.added_at || new Date().toISOString()), by: String(d.added_by || 'Claude Code'),
+        ...(d.role ? { role: d.role } : {}), ...(d.note ? { note: d.note } : {}), ...(d.session_id ? { session_id: d.session_id } : {}), store_kind: d.kind, source: d.source } as Material & Body)
+    }
+    let carried = 0
+    if (entries.length) {
+      const write = await patchMeta(db, pieceId, meta => ({ ...meta, materials: entries.reduce<Material[]>((ms, m) => (ms.some(x => x.id === m.id) ? ms : withMaterial(ms, m)), readMaterials(meta)) }))
+      if (write.ok) carried += entries.length
+    }
+    // A file, or a text longer than the working set takes, is the store's alone, as it would be filed on the piece itself.
+    for (const d of alone) {
+      await put(db, { piece_id: pieceId, material_key: `meta:${d.id}`, storage: d.storage, content: d.content, ...(d.storage === 'bucket' ? { sha256: d.sha256, bytes: d.bytes, object_key: d.object_key, content_type: d.content_type } : {}),
+        kind: d.kind, role: d.role, title: d.title, note: d.note, source: d.source, source_ref: `piece_materials:${d.id}`, added_by: d.added_by, session_id: d.session_id, added_at: d.added_at })
+      carried++
+    }
+    return { carried, on_file: here.size, left: docs.length - carried }
+  } catch (e) {
+    console.error('[piece store] research not carried', pieceId, e instanceof Error ? e.message : 'error')
+    return { ...none, left: 1 }
+  }
+}
+
+/** A document filed on a day after his Approve gave its idea a record is on the record too, at once: the records of the
+ *  week's off-day posts that its note names, and any piece it names by id. What it could not do is said and never fails
+ *  the filing. */
+async function carriedOn(db: StoreDb, scope: Scope, note: string | null): Promise<Body> {
+  const named = scope.week ? ideasNamed(note) : []
+  if (!named.length) return {}
+  try {
+    const r = await db.from('content_ideas').select('id,link:meta->offday_link').eq('meta->offday_link->>week', scope.week).limit(60)
+    if (r.error) return {}
+    const to = new Map<string, string>(named.filter(n => UUID.test(n)).map(n => [n, n]))
+    for (const x of (r.data as Body[] || [])) {
+      const item = obj(x.link) && typeof x.link.item === 'string' ? x.link.item : null
+      if (item && namesIdea(named, { doc_id: item, pieces: [String(x.id)] })) to.set(String(x.id).toLowerCase(), item)
+    }
+    const on: string[] = []
+    for (const [piece, item] of to) if ((await carryResearch(db, piece, { item, weeks: [scope.week] })).carried) on.push(piece)
+    return on.length ? { on_pieces: on } : {}
+  } catch { return {} }
 }
 
 export async function archive(db: StoreDb, id: string, by: string, reason: string | null): Promise<Body> {
@@ -483,6 +561,9 @@ export async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; 
     week = scheduled ? mondayOf(scheduled) : null; day = scheduled ? dayOf(scheduled) : null
     piece = { id: r.data.id, idea: r.data.idea, scheduled_for: scheduled, series: r.data.lane_slot ?? null, week, day }
     const working = obj(r.data.meta) && Array.isArray(r.data.meta.materials) ? r.data.meta.materials : []
+    // An off-day post's record reads the research its idea was filed with; what his Approve could not carry comes now.
+    const link = obj(r.data.meta) && obj(r.data.meta.offday_link) ? r.data.meta.offday_link : null
+    if (link && typeof link.item === 'string') await carryResearch(db, scope.piece_id, { item: link.item, weeks: [str(link.week, 10)] })
     if (working.length) await db.rpc('board_capture_materials', { p_piece: scope.piece_id, p_materials: working, p_source: 'meta.materials' })
   }
   const all = await call<Body>(db, 'board_overlay', { p_pieces: scope.piece_id ? [scope.piece_id] : [], p_week: week, p_all_versions: Boolean(opts.all), p_archived: Boolean(opts.archived) })
