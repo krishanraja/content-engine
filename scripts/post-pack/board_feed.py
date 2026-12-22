@@ -368,6 +368,13 @@ def hub_source(wk, read, today=None):
     return {'read_from': read_from, 'items': items, 'trends': trends, 'skipped': skipped}
 
 
+def empty_line(e):
+    """One notice from the engine's `empty`. It holds two shapes: {source, why} for a pool, and a whole line of its own
+    ("audience: no piece was published in the 8 weeks before 2027-01-11"). Until 22 Dec 2026 the second kind stopped the
+    gather after it had written the file, so a week with nothing published in the eight weeks before it had no ideas run."""
+    return f'{e.get("source")}: {e.get("why")}' if isinstance(e, dict) else str(e)
+
+
 def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     """(path written, summary lines). call: (method, path, body) -> (status, text), the engine key by default."""
     import mission_research
@@ -500,7 +507,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
                                          if isinstance(cc, dict) else 'not in the engine\'s answer (the route on production predates them)'))
     lines += [f'  must cover: {m.get("what")}' for m in must_cover]
     lines += [f'  {s.get("slug")}: {len(s.get("pool") or [])} in the pool' for s in out['series']]
-    lines += [f'  empty: {e.get("source")}: {e.get("why")}' for e in out['empty']]
+    lines += [f'  empty: {empty_line(e)}' for e in out['empty']]
     if research is not None:
         lines.append(f"  private research: {len(research['leads'])} questions, {research['held']} held. Never cite a mission as a source.")
     return path, lines
@@ -1483,7 +1490,7 @@ def self_test():
             {'id': 'b', 'idea': 'Engine', 'source_kind': 'engine', 'why_here': 'close to ...'}]
     answers = {
         '/api/week/options?week_start=2026-10-26&include=sources': {'ok': True, 'series': [{'slug': 'follow_the_money', 'mandate': 'M', 'scheduled': []}],
-            'sources': {'counts': {'his': 1, 'inspo': 0, 'engine': 1}, 'empty': [{'source': 'inspo', 'why': 'no scan'}],
+            'sources': {'counts': {'his': 1, 'inspo': 0, 'engine': 1}, 'empty': [{'source': 'inspo', 'why': 'no scan'}, 'audience: no piece was published in the 8 weeks before 2026-10-26'],
                         'series': [{'slug': 'follow_the_money', 'pool': pool}], 'taste': {}, 'his_relayed': [{'id': 'said-1', 'title': 'Do agents'}],
                         'inspiration': {'counts': {'routed': 1}, 'must_cover': [{'id': 'card-1', 'what': 'Inspiration card "x" you routed to Make a piece', 'his_words': 'yes'}]},
                         'cues': {'future_pieces': [{'id': 'c1', 'subject_ref': 'q1', 'said': 'later'}], 'wider_pieces': [], 'tracked': [], 'briefs': [], 'not_for_us': [],
@@ -1548,6 +1555,8 @@ def self_test():
             problems.append('the queue and its combine groups are written')
         if not any('empty: inspo: no scan' in x for x in lines) or 'his 1, inspo 0, engine 1' not in lines[0]:
             problems.append('the counts and the empty source are said')
+        if not any('empty: audience: no piece was published in the 8 weeks before' in x for x in lines):
+            problems.append('a notice the engine sends as one whole line is said, and never stops the gather')
         if data['cues'].get('future_pieces', [{}])[0].get('id') != 'c1' or not any('feedback cues: future pieces 1' in x for x in lines):
             problems.append('his feedback cues are written and counted')
     down = dict(answers)
