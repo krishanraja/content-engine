@@ -1,0 +1,3 @@
+Status: A research document's note reaches the ideas board whole (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research"). The first version, merged an hour earlier, cut a note at 300 characters; the documents filed tonight carry about 600, and end on where the research is weakest, so the cut took off the part a reader most needs. `noteWords` in `apps/control-plane/api/board/_ideaResearch.ts`; the view contract stays at 1.41.0.
+Next: The session that built it reads the live week of 28 December once tonight's documents are filed. Proof: every idea with a document on file lists it on the board, and it opens whole.
+North Star check (2026-12-22): holds.
