@@ -84,8 +84,14 @@ def screenshot(browser, html, fmt, output):
         regions = pg.evaluate("window.coverReady")
         kwargs = {"quality": 95} if output.suffix == ".jpg" else {}
         pg.screenshot(path=output, **kwargs)
-        wide_type = measure_wide_type(pg, output) if fmt in ("youtube", "substack") else None
-        return safe_area(fmt, regions), wide_type, regions
+        fitted = measure_wide_type(pg, output) if fmt in ("youtube", "substack") else None
+        if fmt == "carousel":
+            # Read the selected, fitted headline from this very frame. The figure family also has a number.
+            fitted = pg.evaluate("""() => {
+                const title = document.querySelector('.hl.fit') || document.querySelector('.fit');
+                return {words: title.innerText, px: parseFloat(getComputedStyle(title).fontSize)};
+            }""")
+        return safe_area(fmt, regions), fitted, regions
     finally:
         pg.close()
 
@@ -158,7 +164,7 @@ def build(facts_path, out, systems, assets=None, review=None):
                 name, size = OUTPUTS[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
-                problems, wide_type, regions = screenshot(get_browser(), doc, fmt, dest)
+                problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest)
                 files = [(fmt, dest)]
                 if fmt == "vertical":
                     tall = stage / OUTPUTS["tall"][0]
@@ -172,7 +178,10 @@ def build(facts_path, out, systems, assets=None, review=None):
                         # Measured always; it holds only once SUBSTACK_3X2_HOLDS is on (cover_outputs.py).
                         item["crop_3x2"] = cover_outputs.crop_3x2(regions)
                     vertical_family = families.get("vertical") if fmt in ("vertical", "carousel") else None
-                    metrics, fails = measure(path, wide_type, vertical_family=vertical_family,
+                    if channel == "carousel":
+                        item["headline"] = fitted
+                    metrics, fails = measure(path, fitted if channel in ("youtube", "substack") else None,
+                                             vertical_family=vertical_family,
                                              sidebar=channel != "substack")
                     item["gate_160"] = {"metrics": metrics, "fails": fails}
                     record["issues"].extend(f"{channel}: 160 px {failure}" for failure in fails)

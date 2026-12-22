@@ -76,6 +76,18 @@ class DrawnCards(unittest.TestCase):
         found, cards = carousel_layout.problems(self.deck(['cover', 'good', 'good', 'good']))
         self.assertEqual(found, [], cards)
 
+    def test_unreadable_wrong_size_and_renamed_jpeg_are_refusals(self):
+        paths = self.deck(['cover', 'good', 'good', 'good'])
+        Path(paths[1]).write_bytes(b'broken')
+        Image.new('RGB', (390, 488)).save(paths[2])
+        Image.new('RGB', (1080, 1350)).save(paths[3], format='JPEG')
+        problems, cards = carousel_check.cards_problems(paths)
+        self.assertEqual(cards, [])
+        self.assertEqual(len(problems), 3)
+        self.assertIn('card 2: unreadable', problems[0])
+        self.assertIn('390x488', problems[1])
+        self.assertIn('JPEG', problems[2])
+
     def test_the_v5_count_is_four_to_seven_slides(self):
         # Krish, 2026-11-26: enforce the carousel format (config/carousel-format.json): the cover, 3 to 5 inside, the close.
         self.assertIn('3 slides drawn: a carousel is 4 to 7', carousel_layout.problems(self.deck(['cover', 'good', 'good']))[0])

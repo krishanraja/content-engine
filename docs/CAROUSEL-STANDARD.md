@@ -1,9 +1,9 @@
 # Carousel quality standard
 
-Owner: content-engine. Taste authority: Krish Raja. Updated 5 November 2026; the brand elements rechecked on 12
-November 2026; how a carousel is made rewritten on 13 November 2026; his rulings of 14, 15 and 16 November 2026 added.
+Content Engine owns production. Krish Raja sets the editorial standard. The operating instructions below were checked
+against the v5 Library on 22 December 2026. Earlier examples preserve the decisions that led here.
 
-**The 3-second carousel format wins over everything below (Ruling, Krish, 26 November 2026), and it is enforced.** His
+**The 3-second carousel format takes precedence (Ruling, Krish, 26 November 2026), and it is enforced.** His
 words, relayed verbatim: "Tell the Content-engine story intelligence for makeyourmindup v5 session that it is to enforce
 carousel formatting." The rules are rows in `config/carousel-format.json`, from the locked v5 Library's
 `CAROUSEL-FORMAT.md`, `TITLES.md` and `library.json`, and each is a refusal that fails the run, never a warning: 4 to 7
@@ -53,9 +53,8 @@ using the Codex plug in as per the other usual workflows". Then, the same day: "
 same way", and "Off-day voiceover shorts should go the same way too".
 
 **From 26 November 2026 the pictures come only from the locked v5 Library** (Krish: "I approve the new cover thumbnail
-systems, go"; `docs/ve/cards/library/`, branch `library/gates-and-wiring` until it reaches main). The Library templates
-are the only artwork: no second renderer, no per-piece look, no Codex-built card. Steps 2 to 4 below are that change;
-`config/asset-routes.json` maps every asset kind Growth used to make to its Library command and set.
+systems, go"). The approved templates live in `docs/ve/cards/library/`. The cover comes from the approved cover system.
+Use `config/asset-routes.json` for the command and set assigned to each kind of asset.
 
 So there is one route. A carousel is made in a Claude session that someone opens, usually from the board item's "Copy
 prompt for Claude" (`itemPrompt` in `apps/control-plane/api/board/_weekModel.ts` writes it, with the route from
@@ -64,36 +63,95 @@ prompt filled in). It is never made by a scheduled job, a
 headless model run or a template engine. The Studio's old carousel commands are retired (their record is in
 `docs/history/`, dated 13 November 2026), and so is Growth's Saturday art-direction run. In the session:
 
-1. **Claude writes the deck: the story, the words and the creative direction.** The story route is "The ten-second
-   swipe" below: ask why five times, find the wider trend and prove it with an outside source, tell it in order, every
-   card after the cover one full plain sentence of 8 to 20 words a stranger can follow, and at most 10 cards, ending on
-   the palette's close: the takeaway, then "Follow for more" with the wordmark centred under it. The words live in a `carousel-deck/2` file (the why-ladder, a source per Why; a `carousel-deck/1` file still validates)
-   and `python3 scripts/carousel_check.py DECK.json` passes before anything is drawn. Everything follows this
-   standard, the brand palette (`config/brand-palette.json`, `docs/production/BRAND_PALETTE.md`) and the rejection
-   floor (`python3 scripts/floor.py --format carousel`).
-2. **Claude fills the Library set from the piece**: `python scripts/library/make_piece.py <piece> --set <set>` (the
-   sets are `library.json` `carousel_sets`: piece, good-news, simple-advice, how-to, explainer, quiz, meme;
-   `python3 scripts/post-pack/asset_routes.py command <kind> --piece <piece> --out <folder>` names the set for each
-   kind). It never invents words: every slot comes from the piece.
-3. **The cover and the first slide come from the cover systems**: `python scripts/covers/make_covers.py <piece> --out
-   <folder>`, which writes `covers.json` (post-pack reads it as `cover_set`). Pictures follow the imagery order
-   (`docs/ve/cards/library/ART-DIRECTION.md`): a licensed Commons photo of a named person in their own story, then the
-   real object, company or venue, then a photoreal still of the specific thing built by Codex through the Codex plugin
-   (no generated people, no readable logos or text). No badges.
-4. **Absent Library, no carousel**: while `scripts/library/make_piece.py` or `scripts/covers/make_covers.py` is not on
-   the checkout, stop and say "the v5 Library is not on this checkout yet". Never draw it another way.
-5. **Claude verifies them**: the deck check again on the words as drawn, the drawn cards with
-   `python3 scripts/carousel_check.py --cards card-1.png ...` ("The cover and the page", below), a look at every card at
-   full size and at phone size, then the 10/10 judges below, asked by the make flow itself
-   (`python3 scripts/post-pack/judge_assets.py ask REQUEST.json --week <Monday>`, `op: judge`). Then the captions:
-   `python3 scripts/post-pack/channel_captions.py` writes each channel's words and title into the manifest after a
-   blind read.
-6. **Claude files them** in the post's `3 Posts` folder with `scripts/post-pack/send.py` and reports on the piece or
-   the board as `docs/PUBLISH_BOARDS.md` says ("Sessions and materials"; the cards go back as `slides` with their
-   `drive`, "Seeing a finished carousel" below).
-7. **Krish approves; Growth posts it** through its approved route, and makes nothing.
+1. **Write the story in a `carousel-deck/3` file.** Name the piece folder exactly as it will appear on the command line.
+   Check the primary source, write the claim in plain words and let slide 2 stand alone. Use the limits above,
+   including the takeaway, mint payoff, S3h and site on the close. Check the rejection floor with
+   `python3 scripts/floor.py --format carousel`. Run `python3 scripts/carousel_check.py DECK.json` before drawing.
+2. **Bind the deck to the piece.** In `cover-facts.json`, supply the headline, proof, sources, words for each Library
+   text slot and the piece’s own pictures under `library.images`. For the set assigned to the asset, use
+   `python3 scripts/post-pack/asset_routes.py command <kind> --piece <piece> --out <folder>`. Follow the imagery
+   order in `docs/ve/cards/library/ART-DIRECTION.md`. Use licensed photos first. Where that guide allows a still
+   through the Codex plugin, depict the specific object without generated people, readable logos or text.
+   Keep credits with the evidence and use no badges.
+3. **Run the one maker** from the checkout root on a host where the Library locks verify.
 
-Memes and Notes images take the same route with no deck: a meme carousel is the Library's `meme` set; a single meme
+   ```sh
+   python3 docs/ve/cards/library/render.py --check-locks
+   python3 scripts/carousel_make.py "$piece" --set "$set" --deck "$deck" --out "$out"
+   ```
+
+   The maker calls `scripts/library/make_piece.py` for slide 2 through the close, then `scripts/covers/make_covers.py`
+   for slide 1 and `covers.json`. A missing Library, failed lock, fixed sample data or missing input stops the run.
+   Review the refusal before trying again. Never draw replacement cards elsewhere.
+4. **Inspect the result.** The maker checks the fitted cover headline, the cover receipt and the actual numbered PNGs,
+   then runs the repeat gate. Inspect every slide at full size and at 390 px. Check the approved copy against the
+   painted words, including the payoff colour, exact numbers and the legibility of every source image. Run the
+   antislop check below. A successful local run still needs editorial review.
+5. **Request the 10/10 judges** through the authorised production session with
+   `python3 scripts/post-pack/judge_assets.py ask REQUEST.json --week <Monday>`. After the blind read,
+   `scripts/post-pack/channel_captions.py` writes the channel titles and captions into the manifest.
+6. **File approved work** in the post’s `3 Posts` folder with `scripts/post-pack/send.py` under the authorised
+   handoff. Record the individual `slides` and their `drive` folder as described in `docs/PUBLISH_BOARDS.md`.
+   Krish approves publishing and Growth posts through its approved route.
+
+### Diagnosing a held carousel
+
+Use a separate output folder for each deck. These local checks stop short of a production handoff.
+
+```sh
+python3 scripts/carousel_check.py "$deck"
+python3 scripts/library/make_piece.py "$piece" --set "$set" --deck "$deck" --out "$work" --pack-only
+python3 scripts/carousel_check.py --cards --deck "$deck" "$out"/carousel/slide-*.png
+```
+
+Run the third command only on a complete set in registry order. A diagnostic check cannot issue the maker’s receipt.
+A deck pass verifies declared copy and sizes. A pack pass verifies that the inputs agree with that copy. The drawn
+cards must still pass the layout bars. Each PNG is 1080 × 1350. The cover must match the bytes in `covers.json`
+and its fitted headline must match the checked words and reach 120 px.
+
+For a comparison spread over several slots, put the names in reading order. The checker counts the combined words.
+For example, this is the `text` block of a synthetic `carousel-versus` slide.
+
+```json
+{
+  "glance": {"words": "One list, two counts.", "px": 96},
+  "label": {"words": "Total Distinct", "px": 34, "slots": ["label_1", "label_2"]},
+  "support": {
+    "words": "42 rows Includes repeats. 24 entries Once per entry.",
+    "px": 44,
+    "slots": ["headline_2", "body_1", "headline_3", "body_2"]
+  }
+}
+```
+
+The pack must supply the same text in each named slot. Every inside and close slot appears once. The maker reserves
+the opening slide for the cover system, so the registry’s sample cover cannot introduce unrelated evidence. Fixed
+chart axes, meters and sample evidence in the `piece` interiors still refuse. Repeated instances of one template
+need distinct inputs that the current template-keyed pack cannot represent. A good-news story requires its own
+licensed, credited photographs. Keep the assigned set when a gate refuses it.
+
+**Recovering a run.** A new attempt writes `passed: false` to `carousel-receipt.json` before drawing and preserves a
+previous successful receipt as `carousel-previous.json`. It checks a fresh set of consecutively numbered slides,
+then installs the new files and the passing receipt last. A failed render leaves prior images in place for comparison.
+Only the current passing receipt bound to the exact deck and ordered image hashes qualifies for handoff. An unread
+repeat list is flagged under the 7 December ruling. A blocked repeat check holds the carousel. Inspect
+`carousel-repeat-held.json` when the refusal points to it. Fix the cause and rerun the maker.
+
+**Known conflicts observed on 22 December 2026.** The Library’s own alignment and the independent card layout
+checks both apply. In a five-slide synthetic register explainer the Library correctly aligned the body to x = 65 px.
+The 80 px safe box still refused it. The line detector counted three rows of the S3h artwork as type. On all three
+registered endings the required site itself measured 27 px of ink at the maximum 38 px font size, below the 35 px
+ink floor, and its centre was 184–192 px left of the permitted centre. The cover’s fixed date and proof label
+measured 22 px against a 34 px type floor. These issues require a Library and editorial review of the artwork and
+the measurement rules. A different headline cannot fix the site line. Keep the run held.
+
+A separate host check found that both video outro locks disagreed before encoding on Linux x86-64. The first and
+settled frames matched one another across the signing revision (`2bb5e5f`) and this checkout on the same host.
+The ledger does not identify the signing environment. Use the known approved host and run `render.py --check-locks`.
+Record its OS, browser and build, Playwright, font file hashes and FFmpeg version beside the verification log.
+Preserve the signed hashes. Even a passing lock check leaves all of the card checks in force.
+
+A meme carousel uses a checked deck and the Library’s `meme` set. Single images need no deck. Currently a single meme
 image, a tall meme with its clip and a Notes image (`social-meme`, `social-meme-video`, `social-note-image`) have no
 Library command yet (`config/asset-routes.json` lists them as gaps), so they are not made another way. A sourced news
 card is one image with a route (Ruling, Krish, 2026-12-17: build the single-image command): `python
@@ -687,7 +745,9 @@ are what its card holds Codex to and what the session checks before filing it.
   or licence note and which cards use vendor images; within Instagram's 2,200 characters and content-engine's channel
   copy lint.
 
-## The last card says "Follow for more" (Ruling, Krish, 5 November 2026; superseded 12 November 2026; restored 18 November 2026)
+## Historical close rulings from 5 to 18 November 2026
+
+The 26 November format above supersedes these examples. The follow request belongs in the caption.
 
 Superseded by the brand palette Krish approved on 12 November 2026: the last card of a carousel is `house_close_slide`
 (the takeaway, Subscribe free, the wordmark small in the bottom right), which Growth's templates draw since

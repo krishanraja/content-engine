@@ -12,16 +12,17 @@ carousel formatting." Every carousel content-engine makes goes through here (con
 2. The deck (carousel-deck/3) must pass scripts/carousel_check.py: the set and piece it names are this run's, 4 to 7
    slides in the set's registry order, the cover from make_covers.py, the glance lines, the takeaway close. A refusal
    fails the run (exit 1) before anything is drawn.
-3. make_piece.py <piece> --set <set> --out <folder> draws the set in the registry's order, then
-   make_covers.py <piece> --out <folder> draws the image-led cover over carousel/slide-01.png and writes covers.json.
+3. make_piece.py <piece> --set <set> --deck DECK.json --out <folder> draws the inside and close in order, then
+   make_covers.py <piece> --out <folder> draws the image-led cover at carousel/slide-01.png and writes covers.json.
    A Library refusal (its REFUSED stamp, a non-zero exit) fails the run.
-4. The drawn slides must number 4 to 7 and match the deck; slide 1 must be the one covers.json records. Then it writes
-   <folder>/carousel-receipt.json (carousel_check.receipt), which the manifest draft reads: a carousel whose receipt
-   did not pass is not approvable (scripts/post-pack/piece_manifest.py).
+4. Check the actual PNGs, in deck order, against the same layout bars as carousel_check.py --cards. The cover must
+   be the one the approved cover renderer measured and recorded. Work in a clean staging directory so no previous
+   slide can fill a gap in a partial render.
 5. The repeat gate (scripts/repeat_gate.py --format carousel) runs on the drawn slides and writes
    <folder>/repeat-gate.json: a slide that fails a deterministic check for a correction Krish gave twice or more, traced
    to his own words, stops the run (exit 1); everything else it finds is flagged and printed, never stopped (Ruling,
-   Krish, 2026-12-07). An unread repeat list stops it too (the gate's exit 2): nothing passes unchecked.
+   Krish, 2026-12-07). An unread list is flagged (exit 3). A broken gate stops the run. Only after every required
+   check succeeds does the maker install the new files and write a passing carousel-receipt.json last.
 
 Exit 0 made and passed; 1 refused (the reasons are printed); 2 the Library is not on this checkout. Local renders only:
 nothing here posts, sends, publishes or spends.
@@ -31,14 +32,17 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import carousel_check  # noqa: E402
 import carousel_format  # noqa: E402
+from covers import cover_outputs  # noqa: E402
 
 ROOT = HERE.parent
 
@@ -61,22 +65,54 @@ def _run(argv, run=subprocess.run):
     return done
 
 
-def _cover_sha(out: Path, first: str):
-    """The sha256 covers.json records for the carousel's first slide, or None when it records none."""
+def _cover_sha(out: Path, first: str, headline, floor):
+    """Use the same byte, dimensions, safe area and 160 px checks as the cover handoff."""
     try:
-        record = json.loads((out / 'covers.json').read_text(encoding='utf-8'))
-    except (OSError, ValueError):
-        raise Refused('make_covers.py wrote no covers.json: the first slide comes only from make_covers.py') from None
-    stack = [record]
-    while stack:
-        node = stack.pop()
-        if isinstance(node, dict):
-            if str(node.get('file') or node.get('path') or '').replace('\\', '/').endswith(first) and node.get('sha256'):
-                return node['sha256']
-            stack.extend(node.values())
-        elif isinstance(node, list):
-            stack.extend(node)
-    return None
+        data = cover_outputs.receipt(out / 'covers.json')
+        slide = cover_outputs.validate_file(out / first, 'carousel', data)
+        actual = slide.get('headline') or {}
+        if ' '.join(actual.get('words', '').split()).casefold() != ' '.join(headline.split()).casefold():
+            raise Refused('the fitted cover headline differs from the checked deck. Reconcile the cover facts and the deck')
+        px = actual.get('px')
+        if not isinstance(px, (int, float)) or not math.isfinite(px) or px < floor:
+            raise Refused(f'the fitted cover headline measures {px} px. It needs at least {floor} px')
+        return slide['sha256']
+    except (OSError, ValueError, KeyError, AttributeError, TypeError) as error:
+        raise Refused(f'{first} is not the slide covers.json records as passed: {error}') from None
+
+
+def _record(path, record):
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        temp = Path(folder) / path.name
+        temp.write_text(json.dumps(record, indent=1) + '\n', encoding='utf-8')
+        temp.replace(path)
+
+
+def _install(stage, out, receipt):
+    """Move only this maker's outputs. Roll back the batch if a file cannot be installed."""
+    backup = stage / '.previous'
+    files = sorted(path.relative_to(stage) for path in stage.rglob('*') if path.is_file())
+    files.remove(receipt)
+    files.append(receipt)
+    replaced = []
+    try:
+        for name in files:
+            target = out / name
+            if target.resolve() != target or (target.exists() and not target.is_file()):
+                raise OSError(f'refusing to replace a link or directory at {target}')
+            target.parent.mkdir(exist_ok=True, parents=True)
+            if target.exists():
+                (backup / name).parent.mkdir(exist_ok=True, parents=True)
+                target.replace(backup / name)
+            replaced.append(name)
+            (stage / name).replace(target)
+    except OSError:
+        for name in reversed(replaced):
+            if (backup / name).exists():
+                (backup / name).replace(out / name)
+            else:
+                (out / name).unlink(missing_ok=True)
+        raise
 
 
 def repeat_gate(piece, slides, out):
@@ -84,16 +120,60 @@ def repeat_gate(piece, slides, out):
     import repeat_gate as gate
     receipt = Path(out) / 'repeat-gate.json'
     code = gate.main(['--format', 'carousel', '--piece', str(piece), '--files', *map(str, slides), '--receipt', str(receipt)])
+    if code in (0, 3):
+        problems, _ = gate.handoff_problems(receipt, [hashlib.sha256(p.read_bytes()).hexdigest() for p in slides])
+        if problems:
+            raise Refused('\n'.join(problems))
     return code, receipt
 
 
 def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate):
     """Make the carousel, or Refused. Returns the receipt."""
     fmt = carousel_format.rules()
-    refusal = carousel_format.absent_refusal(fmt, root)
-    if refusal:
-        raise Refused(refusal, 2)
-    deck = json.loads(Path(deck_path).read_text(encoding='utf-8'))
+    out = Path(out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    lock = out / '.covers-running'
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        raise Refused(f'another cover or carousel render owns {lock}') from None
+    target = out / fmt['route']['receipt']
+    held = {'schema': 'carousel-receipt/1', 'made_by': 'carousel_make', 'passed': False, 'piece': str(piece),
+            'set': set_name, 'problems': ['render interrupted or still running']}
+    try:
+        if target.is_file():
+            try:
+                prior = json.loads(target.read_text(encoding='utf-8'))
+            except ValueError:
+                prior = None
+            if isinstance(prior, dict) and prior.get('passed') is True:
+                _record(out / 'carousel-previous.json', prior)
+        _record(target, held)
+        refusal = carousel_format.absent_refusal(fmt, root)
+        if refusal:
+            raise Refused(refusal, 2)
+        with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
+            stage = Path(folder)
+            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held)
+            _record(stage / target.name, rec)
+            _install(stage, out, Path(target.name))
+        return rec
+    except (Refused, OSError, ValueError) as error:
+        held.update(passed=False, problems=[str(error)])
+        _record(target, held)
+        if isinstance(error, Refused):
+            raise
+        raise Refused(str(error)) from error
+    finally:
+        lock.unlink()
+
+
+def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
+    raw = deck_path.read_bytes()
+    deck = json.loads(raw.decode('utf-8'))
+    if not isinstance(deck, dict):
+        raise Refused('expected a carousel-deck/3 object')
+    held['deck_sha256'] = hashlib.sha256(raw).hexdigest()
     found = carousel_check.problems(deck)
     if deck.get('set') != set_name:
         found.insert(0, f'the deck is for set "{deck.get("set")}", this run makes "{set_name}"')
@@ -101,38 +181,38 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         found.insert(0, f'the deck is for piece "{deck.get("piece")}", this run makes "{piece}"')
     if found:
         raise Refused('the deck does not hold the carousel format, so nothing is drawn:\n  ' + '\n  '.join(found))
-    out = Path(out)
-    out.mkdir(parents=True, exist_ok=True)
     route = fmt['route']
-    _run(_argv(route['carousel'], piece=piece, set=set_name, out=out), run)
-    _run(_argv(route['covers'], piece=piece, out=out), run)
-    slides = sorted(out.glob(route['slides_glob']))
-    found = carousel_format.drawn_problems([str(p) for p in slides], fmt, deck)
-    first = out / route['first_slide']
-    want = None
-    if not first.is_file():
-        found.append(f'no {route["first_slide"]}: the first slide comes from make_covers.py')
-    else:
-        want = _cover_sha(out, route['first_slide'])
-        if not want:
-            found.append(f'covers.json records no sha256 for {route["first_slide"]}: the first slide comes only from make_covers.py')
-        elif hashlib.sha256(first.read_bytes()).hexdigest() != want:
-            found.append(f'{route["first_slide"]} is not the slide covers.json records: the first slide comes only from '
-                         'make_covers.py')
-    rec = carousel_check.receipt([str(p) for p in slides], str(deck_path), found, made_by='carousel_make',
-                                 first_slide_sha256=want)
-    (out / route['receipt']).write_text(json.dumps(rec, indent=1) + '\n', encoding='utf-8')
+    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)], run)
+    _run(_argv(route['covers'], piece=piece, out=stage), run)
+    slides = sorted(stage.glob(route['slides_glob']))
+    paths = [str(p) for p in slides]
+    found = carousel_format.drawn_problems(paths, fmt, deck)
+    names = [p.name for p in slides]
+    if names != [f'slide-{n:02d}.png' for n in range(1, len(deck['slides']) + 1)]:
+        found.append('expected consecutive slides from slide-01.png in deck order')
+    if any(p.name not in names for p in out.glob(route['slides_glob'])):
+        found.append('the output contains extra slides from a different deck. Use a new output folder')
     if found:
         raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
-    code, receipt = gate(piece, slides, out)
-    if code == 1:
-        raise Refused(f'the repeat gate stopped it (a correction Krish gave twice or more, traced to his words): {receipt}')
+    want = _cover_sha(stage, route['first_slide'], deck['slides'][0]['text']['headline']['words'],
+                      fmt['cover']['headline_px_min'])
+    rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
+    held.update(slides=rec['slides'], first_slide_sha256=want)
+    found, _ = carousel_check.cards_problems(paths, deck)
+    if found:
+        raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
+    code, receipt = gate(piece, slides, stage)
+    if code not in (0, 3):
+        if receipt.is_file():
+            (out / 'carousel-repeat-held.json').write_bytes(receipt.read_bytes())
+        reason = 'the repeat gate stopped it' if code == 1 else 'the repeat gate did not run'
+        raise Refused(reason + (f': {out / "carousel-repeat-held.json"}' if receipt.is_file() else ''))
     if code == 3:
-        # Ruling (Krish, 2026-12-07): only a failed deterministic check traced to his words stops an asset; an unread
-        # repeat list is a flag on the hand-off, said here and kept on the receipt.
-        print(f'carousel: not checked against his repeated corrections (the list could not be read); flagged: {receipt}')
-    elif code != 0:
-        raise Refused(f'the repeat gate did not run: {receipt}')
+        print(f'carousel: not checked against his repeated corrections (the list could not be read); flagged: {out / receipt.name}')
+    if (deck_path.read_bytes() != raw or rec['deck_sha256'] != held['deck_sha256']
+            or sorted(stage.glob(route['slides_glob'])) != slides
+            or any(hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256'] for p, row in zip(slides, rec['slides']))):
+        raise Refused('the deck or slides changed during the checks. Run the carousel again')
     return rec
 
 

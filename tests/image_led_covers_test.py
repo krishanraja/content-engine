@@ -1,4 +1,5 @@
 import json
+from importlib.util import module_from_spec, spec_from_file_location
 import math
 from pathlib import Path
 import sys
@@ -262,7 +263,8 @@ class ImageLedCoversTest(unittest.TestCase):
             im.save(dest)
             wide = {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
             # Words from x 60, as every wide template sets them today: outside Substack's 3:2 crop.
-            return [], wide, [{"role": "text", "left": 60, "top": 100, "right": 600, "bottom": 200}]
+            fitted = {"words": "The fitted title", "px": 121} if fmt == "carousel" else wide
+            return [], fitted, [{"role": "text", "left": 60, "top": 100, "right": 600, "bottom": 200}]
 
         with patch.object(make_covers, "browser_session", return_value=nullcontext(object())), patch.object(make_covers, "screenshot", side_effect=shot):
             record = make_covers.build(self.base, out, ["wide", "vertical"])
@@ -272,6 +274,8 @@ class ImageLedCoversTest(unittest.TestCase):
         crop = {item["format"]: item.get("crop_3x2") for item in record["files"]}
         self.assertEqual(crop["substack"], ["text outside the 3:2 crop, x 127.5 to 1072.5"])
         self.assertTrue(all(value is None for fmt, value in crop.items() if fmt != "substack"))
+        self.assertEqual([f["headline"] for f in record["files"] if "headline" in f],
+                         [{"words": "The fitted title", "px": 121}])
         entries = pack_entries(out / "covers.json", "story")
         self.assertTrue(all(item["gate_160"]["fails"] == [] for item in record["files"]))
         self.assertEqual(make_covers.measure(out / OUTPUTS["youtube"][0]),
@@ -279,7 +283,10 @@ class ImageLedCoversTest(unittest.TestCase):
         self.assertEqual([(r.get("kind"), r.get("shape")) for r in entries[:4]],
                          [("thumbnail", "wide"), ("substack-cover", None), ("vertical-cover", None), ("thumbnail", "tall")])
         self.assertEqual(Path(entries[4]["file"]).relative_to(out).as_posix(), "carousel/slide-01.png")
-        import build as pack_builder
+        # Other fixtures also import scripts/pages/build.py in this process.
+        spec = spec_from_file_location('post_pack_builder', ROOT / 'scripts/post-pack/build.py')
+        pack_builder = module_from_spec(spec)
+        spec.loader.exec_module(pack_builder)
         post = {"date": "2026-11-10", "subject": "A verified pack", "subchannel": "mind_the_gap",
                 "piece_id": "story", "cover_set": "out/covers.json"}
         post_path = self.base / "post.json"
