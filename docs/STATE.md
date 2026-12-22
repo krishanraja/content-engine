@@ -112,7 +112,9 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
   Fixed for later weeks on 22 Dec, unproven until the next run: the reads the floor needs go first, a refused re-run keeps
   what was read, and a week still held is finished by the run itself when midnight UTC is within 150 minutes, else by the
   next firing for that week (`humour_resume.py --find`), which runs no Claude step. When his inspo sheet cannot
-  be read in that firing (three tries), nothing is read and the week stays held for the one after.
+  be read in that firing (three tries), nothing is read and the week stays held for the one after. The cap was not the only
+  cause: the humour engine also threw away about three sound readings in eight for how the reply cited the format every
+  read supplies (fixed in its pin of 22 Dec), and the resume now says which of the two stopped a line.
 - **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live (`NOW.md`).
 - **`hub_edition`** failed 4 runs in the eight days to 21 Dec ("invalid_snapshot" three times, "snapshot_write_failed"
   once) and passed 7. The write failures were false: the edition was live and the check that reads it back took minus
