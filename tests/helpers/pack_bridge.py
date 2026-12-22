@@ -43,8 +43,13 @@ def run(request):
         except piece_manifest.ManifestError as error:
             return {'ok': False, 'error': str(error)}
         return {'ok': True, 'piece': sealed['piece_id']}
-    report = pack_review.review(folder)
+    evidence = None
+    if 'evidence' in request:
+        evidence = root / 'check.json'
+        evidence.write_text(json.dumps(request['evidence']), encoding='utf-8')
+    report = pack_review.review(folder, evidence=evidence)
     return {'patch': making.pack_patch(folder, piece_id=piece), 'previous': result.get('previous'),
+            'passages': [note.passage for note in (report.evidence or [])],
             'status': report.status, 'draft': draft.decode('utf-8'), 'article': (folder / report.current.data['checked_text_path']).read_text(encoding='utf-8').strip()}
 
 

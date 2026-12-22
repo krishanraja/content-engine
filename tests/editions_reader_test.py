@@ -93,6 +93,17 @@ class EditionReader(unittest.TestCase):
                         """)
                         self.assertEqual(small, [])
 
+    def test_byline_leads_to_the_two_distinct_verdicts_without_script(self):
+        for scripts in (False, True):
+            p = self.open_page(scripts=scripts)
+            p.keyboard.press('Tab')
+            p.keyboard.press('Tab')
+            self.assertEqual(p.locator(':focus').get_attribute('href'), '#h-checked')
+            p.keyboard.press('Enter')
+            self.assertTrue(p.locator('#h-checked:focus').count())
+            self.assertTrue(p.locator('#h-checked').evaluate('e => e.getBoundingClientRect().top < innerHeight'))
+            self.assertEqual(['40', '18', '22', '0'], p.locator('.tally b').all_inner_texts())
+
     def test_keyboard_through_the_counter_and_back_to_the_story(self):
         p = self.open_page()
         p.keyboard.press('Tab')

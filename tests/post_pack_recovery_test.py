@@ -1,6 +1,6 @@
 """Local correction drill for the editor. No credentials, provider, board write or upload.
 
-Run with --demo NEW_DIRECTORY to keep both offline review files. The register,
+Run with --demo NEW_DIRECTORY to keep three offline review files. The register,
 captions and slide copy are synthetic. They carry no editorial authorisation.
 """
 import csv
@@ -99,6 +99,18 @@ def with_draft(post, total, checked_at, piece=PIECE):
     return post
 
 
+def register_notes(path):
+    """A private calculation for the walkthrough. It confers no engine check."""
+    with path.open(encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    ids = [row['entry_id'] for row in rows]
+    total = len(set(ids))
+    return [pack_review.SourceNote(article(total).split('\n')[0], 'Synthetic calculation',
+                                   f'{len(ids)} rows. {len(ids) - total} repeats. {total} distinct IDs.', path.name),
+            pack_review.SourceNote('Compare the first row with row 25.', 'Source rows',
+                                   f'Row 1 · {ids[0]}\nRow 25 · {ids[24]}', path.name)]
+
+
 def rehearse(root):
     """Exercise the same public inspection and recovery helpers the CLI uses."""
     root.mkdir(mode=0o700, parents=True)
@@ -112,6 +124,8 @@ def rehearse(root):
     held = pack_review.review(folder, compare=edit)
     if held.status != 2 or not held.changed:
         raise ValueError('An edited article went undetected')
+    held.evidence = register_notes(root / 'export-42.csv')
+    held.rehearsal = True
     pack_review.write_report(held, root / '01-check-the-edit.html')
     source = fixture(root, 24)
     rebuilt = build.build(source, out, replace=True, today='2026-12-22')
@@ -119,7 +133,20 @@ def rehearse(root):
     checked = pack_review.review(folder)
     if checked.status or not checked.changed:
         raise ValueError('The correction could not be verified')
+    checked.evidence = register_notes(root / 'export-24.csv')
+    checked.rehearsal = True
     pack_review.write_report(checked, root / '02-review-the-files.html')
+    # Only the disposable copy loses a caption. The real lock and inspector
+    # provide a read-only view of the stopped job without repairing anything.
+    with pack_integrity.pack_lock(out, folder.name), tempfile.TemporaryDirectory(dir=out, prefix='.building-') as work:
+        stage = Path(work) / 'pack'
+        shutil.copytree(folder, stage)
+        (stage / '3 Video/short.srt').unlink()
+        stopped = pack_review.review(folder)
+        if stopped.status != 2 or len(stopped.interrupted) != 2 or not stopped.current:
+            raise ValueError('An incomplete staged build went undetected')
+        stopped.rehearsal = True
+        pack_review.write_report(stopped, root / '03-interrupted-build.html')
     replay = build.build(source, out, replace=True, today='2026-12-22')
     if 'previous' in replay or marker.read_bytes() != corrected:
         raise ValueError('A replay changed the pack')
@@ -130,7 +157,8 @@ def rehearse(root):
     if marker.read_bytes() != corrected or list(out.rglob(build.MANIFEST)) != [marker] or pack_review.review(folder, compare=edit).status:
         raise ValueError('The second recovery cycle did not restore one current package')
     # The local source receipts stay outside every deliverable package.
-    log = {'mode': 'synthetic, offline', 'decisions_written': 0, 'uploads': 0, 'current_packs': 1, 'versions': []}
+    log = {'mode': 'synthetic, offline', 'decisions_written': 0, 'uploads': 0, 'current_packs': 1,
+           'incomplete_stage_held': True, 'versions': []}
     for count, raw in ((42, original), (24, corrected)):
         info = json.loads(raw)
         source = root / f'export-{count}.csv'
@@ -166,6 +194,39 @@ class PackRecovery(unittest.TestCase):
         compared = pack_review.review(folder, compare=root / 'edit.md')
         self.assertIn('4 of 4 files differ', compared.file_summary())
         self.assertEqual(4, pack_review.file_details(compared).count('>Changed<'))
+
+    def test_private_sources_match_the_pack_and_never_authorise_an_edit(self):
+        path = self.root / 'check.json'
+        claim = article(42).split('\n')[0]
+        quote = 'The first export has 42 different IDs.'
+        record = {'ok': True, 'gate': {'ok': True}, 'piece_id': PIECE, 'checked_article': checked(42),
+                  'fact_check': {'claims': [
+                      {'sentence': claim, 'verdict': 'verified_on_file', 'on_file': {'verdict': 'supported', 'quote': quote}},
+                      {'sentence': 'There are 42 rows.', 'verdict': 'verified_web', 'independent': {
+                          'verdict': 'supported', 'url': 'https://example.test/report?private=yes', 'evidence': '42 rows.'}}]},
+                  'receipts': [{'sentence': claim, 'quote': quote, 'source': {'url': None, 'title': '<b>Register</b>'}}]}
+        path.write_text(json.dumps(record), encoding='utf-8')
+        edit = self.root / 'edit.md'
+        edit.write_text(article(24), encoding='utf-8')
+        report = self.root / 'private.html'
+        result = self.cli('--compare', str(edit), '--evidence', str(path), '--report', str(report))
+        self.assertEqual(2, result.returncode)
+        self.assertIn(quote, result.stdout)
+        html = report.read_text(encoding='utf-8')
+        for part in ('&lt;b&gt;Register&lt;/b&gt;', quote, 'Web check summary', 'example.test', 'packed article only'):
+            self.assertTrue(part in html, part)
+        self.assertFalse('private=yes' in html)
+        self.assertFalse('<b>Register' in html)
+        for delta in ({'piece_id': 'different'}, {'checked_article': checked(24)}, {'checked_article': checked(42, 'b')},
+                      {'gate': {'ok': False}}, {'receipts': [None]}, {'receipts': [{**record['receipts'][0], 'quote': '24'}]}):
+            path.write_text(json.dumps({**record, **delta}), encoding='utf-8')
+            invalid = pack_review.review(self.pack, evidence=path)
+            self.assertEqual(1, invalid.status)
+            self.assertEqual('', pack_review.source_details(invalid))
+            self.assertIn('Check the source record.', invalid.lines())
+        self.assertEqual(1, self.cli('--evidence', str(path)).returncode)
+        path.unlink()
+        self.assertEqual(1, self.cli('--evidence', str(path)).returncode)
 
     def test_multiple_edits_have_readable_line_numbers_and_escaped_text(self):
         before = '42 people.\n\nKeep this.\n\nRemove this.\n\nHere too.\n\nSame ending.'
@@ -506,6 +567,6 @@ if __name__ == '__main__':
             rehearse(path)
         except (OSError, ValueError) as error:
             sys.exit(f'Choose a new, private folder. {error}')
-        print(f'Open {path / "01-check-the-edit.html"} then 02-review-the-files.html. Synthetic files only. Nothing sent.')
+        print(f'Open {path / "01-check-the-edit.html"}, then 02-review-the-files.html and 03-interrupted-build.html. Synthetic files only. Nothing sent.')
     else:
         unittest.main()

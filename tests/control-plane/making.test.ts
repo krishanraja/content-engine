@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { dayManifest, readDrafts } from '../../apps/control-plane/api/board/_manifest.js'
 import { settle, sourcePartHashes, sourcesHash, summarise } from '../../apps/control-plane/api/_factGate.js'
+import { receipts } from '../../apps/control-plane/api/_receipts.js'
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MediaFixture } from '../helpers/media-quality.js'
@@ -219,7 +220,10 @@ describe('the making record', () => {
     const preflight = async () => python('preflight', { record: (await call('GET')).body })
     async function make(total: number, date: number) {
       const checked = (await call('GET')).body.checked_article
-      const pack = python('make', { total, day: day(date + 1), checked, qa: day(date) + 'T02:00:00Z' })
+      const proof = { ok: true, gate: { ok: true }, piece_id: ID, checked_article: checked, fact_check: row.meta.fact_check,
+        receipts: receipts(row.meta.fact_check, row.meta.materials) }
+      const pack = python('make', { total, day: day(date + 1), checked, qa: day(date) + 'T02:00:00Z', evidence: proof })
+      expect(pack.passages).toContain(source(total).summary)
       expect(pack.article).toBe(row.body)
       expect(pack.status).toBe(0)
       const hash = articleHash(pack.draft)

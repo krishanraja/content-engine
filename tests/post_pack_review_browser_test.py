@@ -23,7 +23,7 @@ class ReviewBrowser(unittest.TestCase):
         cls.root = Path(temp.name).resolve() / 'demo'
         pack = rehearse(cls.root)
         cls.documents = [(cls.root / name).read_text(encoding='utf-8') for name in
-                         ('01-check-the-edit.html', '02-review-the-files.html')]
+                         ('01-check-the-edit.html', '02-review-the-files.html', '03-interrupted-build.html')]
         cls.documents.append(pack_review.render(pack_review.review(pack, 0, date(2026, 12, 23))))
         (pack / '4 Social/carousel-copy.txt').unlink()
         cls.documents.append(pack_review.render(pack_review.review(pack)))
@@ -58,6 +58,11 @@ class ReviewBrowser(unittest.TestCase):
             page.keyboard.press('Space')
             self.assertFalse(page.locator('.compare').is_visible())
             page.keyboard.press('Tab')
+            self.assertEqual('Sources for the packed text (2)', page.locator(':focus').inner_text().strip())
+            page.keyboard.press('Enter')
+            self.assertIn('Row 25 · R-25', page.locator('details[open]').inner_text())
+            page.keyboard.press('Space')
+            page.keyboard.press('Tab')
             self.assertEqual('Files and checksums', page.locator(':focus').inner_text().strip())
             page.keyboard.press('Enter')
             self.assertIn('short.srt', page.locator('details[open]').inner_text())
@@ -65,11 +70,14 @@ class ReviewBrowser(unittest.TestCase):
             self.assertEqual(0, page.locator('a, form, script, iframe').count())
 
     def test_all_states_and_disclosures_at_double_text(self):
-        for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'On hold')):
+        for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'Check needed', 'On hold')):
             page = self.open(i)
             self.assertEqual(state, page.locator('.status').text_content())
             self.assertIn('Approval and publication unchecked', page.locator('.scope').inner_text())
             self.assertTrue(page.locator('.scope').evaluate('e => e.getBoundingClientRect().bottom < innerHeight'))
+            if i == 2:
+                self.assertIn('Writer lock present', page.locator('main').inner_text())
+                self.assertIn('Incomplete or changed files', page.locator('main').inner_text())
             self.assertEqual(['loaded'] * 3, page.evaluate('[...document.fonts].map(f => f.status)'))
             for button in page.locator('summary').all():
                 button.click()

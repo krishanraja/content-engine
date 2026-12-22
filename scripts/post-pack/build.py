@@ -1192,6 +1192,7 @@ def main():
     ap.add_argument('--replace', action='store_true', help='build again over a pack this tool made before')
     ap.add_argument('--inspect', metavar='FOLDER', help='verify a local pack and list its verified restore candidates')
     ap.add_argument('--compare', metavar='ARTICLE', help='with --inspect, show the first edit and exit 2 when the text differs')
+    ap.add_argument('--evidence', metavar='CHECK.json', help='with --inspect, compare a saved fact-check response to the packed article')
     ap.add_argument('--report', metavar='REVIEW.html', help='with --inspect, save a new private offline review outside the pack')
     ap.add_argument('--max-days', type=int, help='with --inspect, exit 2 when the pack exceeds this many UTC days')
     ap.add_argument('--restore', metavar='VERSION', help='restore a verified local version by its 12-character code or full archive name')
@@ -1199,13 +1200,13 @@ def main():
     a = ap.parse_args()
     if a.max_days is not None and (not a.inspect or a.max_days < 0):
         ap.error('--max-days needs --inspect and a non-negative day count')
-    if (a.compare or a.report) and not a.inspect:
-        ap.error('--compare and --report need --inspect FOLDER')
+    if (a.compare or a.report or a.evidence) and not a.inspect:
+        ap.error('--compare, --evidence and --report need --inspect FOLDER')
     if a.inspect:
         if a.post or a.restore or a.replace or a.out or a.self_test:
-            ap.error('--inspect takes a folder with optional --compare, --report and --max-days')
+            ap.error('--inspect takes a folder with optional --compare, --evidence, --report and --max-days')
         try:
-            result = review(a.inspect, a.max_days, compare=a.compare)
+            result = review(a.inspect, a.max_days, compare=a.compare, evidence=a.evidence)
             print('\n'.join(result.lines()), file=sys.stderr if result.issue else sys.stdout)
             if a.report:
                 print(f'Private review: {write_report(result, a.report)}')

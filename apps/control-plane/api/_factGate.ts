@@ -649,6 +649,13 @@ export function checkedParent(meta: Record<string, unknown>, body: string): stri
   return createHash('sha256').update(JSON.stringify([fc.body_hash, ledger?.sources_hash ?? sourcesHash(meta), fc.ran_at])).digest('hex')
 }
 
+/** The same article identity for the making client and a private evidence review. */
+export function checkedArticle(meta: Record<string, unknown>, body: string) {
+  const article = body.replace(/\r\n?/g, '\n').trim()
+  const parent = article && checkedParent(meta, body)
+  return parent ? { parent_sha256: parent, text_sha256: createHash('sha256').update(article).digest('hex') } : null
+}
+
 /** Whether a body may move on. The check must be of THIS body, and clean. */
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).

@@ -132,7 +132,7 @@ function upstream(plan: Plan) {
 const { default: handler } = await import('../../apps/control-plane/api/content-ideas/[id]/fact-check.js')
 const provider = await import('../../apps/control-plane/api/_modelProvider.js')
 
-async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}) {
+async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}, method = 'POST') {
   vi.stubGlobal('fetch', vi.fn(upstream(plan)))
   const out = { status: 0, headers: {} as Record<string, string>, body: undefined as any }
   const res: Record<string, any> = {
@@ -143,7 +143,7 @@ async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}) 
     end() { return res },
   }
   try {
-    await handler({ method: 'POST', headers: { authorization: `Bearer ${TOKEN}` }, query: { id: ID }, body: requestBody } as never, res as never)
+    await handler({ method, headers: { authorization: `Bearer ${TOKEN}` }, query: { id: ID }, body: requestBody } as never, res as never)
   } finally {
     vi.unstubAllGlobals()
   }
@@ -180,6 +180,21 @@ function expectFailedRun(r: Awaited<ReturnType<typeof factCheck>>) {
   expect(db.row!.meta.fact_check).toBe(LAST)
   expect(recorded().some(f => f.class === 'usage_limit' && f.reset_at === '2099-10-01T00:00:00.000Z')).toBe(true)
 }
+
+it('names the exact checked article for private review and withdraws it after a material edit', async () => {
+  const { checkedArticle } = await import('../../apps/control-plane/api/_factGate.js')
+  await factCheck({})
+  db.row = { id: ID, body: BODY, meta: { ...db.row!.meta, ...written()[0]!.values.meta } }
+  const expected = checkedArticle(db.row.meta, BODY)
+  expect(expected).toBeTruthy()
+  const first = await factCheck({}, {}, 'GET')
+  expect(first.body).toMatchObject({ piece_id: ID, checked_article: expected, gate: { ok: true } })
+  expect(first.body.receipts.length).toBeGreaterThan(0)
+  db.row.body = BODY + ' There were 100 entries.'
+  const next = await factCheck({}, {}, 'GET')
+  expect(next.body).toMatchObject({ piece_id: ID, checked_article: null, gate: { ok: false }, receipts: [] })
+  expect(written()).toHaveLength(1)
+})
 
 describe('POST /api/content-ideas/:id/fact-check when the model provider fails', () => {
   it('keeps the last check on provider timeout, then recovers on a clean run', async () => {

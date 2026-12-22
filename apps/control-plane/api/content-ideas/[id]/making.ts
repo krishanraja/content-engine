@@ -1,7 +1,6 @@
 import { atOrAfter } from '../../_checkedTime.js'
-import { createHash } from 'node:crypto'
 import { currentParent } from '../../board/_manifest.js'
-import { checkedParent } from '../../_factGate.js'
+import { checkedArticle } from '../../_factGate.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
@@ -111,10 +110,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const prev = (meta.making || null) as Making | null
 
   const needsArticle = Boolean(meta.fact_check || prev?.pack?.parent_sha256)
-  const article = String(row.body ?? '').replace(/\r\n?/g, '\n').trim()
   const retired = row.state === 'dropped' || Boolean(row.buried_at)
-  const revision = !retired && needsArticle && article ? checkedParent(meta, String(row.body ?? '')) : null
-  const checked = revision ? { parent_sha256: revision, text_sha256: createHash('sha256').update(article).digest('hex') } : null
+  const checked = !retired && needsArticle ? checkedArticle(meta, String(row.body ?? '')) : null
   if (req.method === 'GET') {
     const current = await verifiedMaking(supabase, ideaId, prev)
     return res.status(200).json({ ok: true, idea_id: ideaId, state: (row as any).state, lane_slot: (row as any).lane_slot ?? null, media_quality_rollout: mediaQualityRollout().status, making: current, steps: makingSteps({ ...row, meta: { ...meta, making: current } } as any),

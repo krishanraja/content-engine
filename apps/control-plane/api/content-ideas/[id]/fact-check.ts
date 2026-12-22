@@ -29,6 +29,7 @@ import { UTILITY_MODEL } from '../../_models.js'
 import { randomUUID } from 'node:crypto'
 import { lastFactRunCost, meterScope, perplexityCall } from '../../_meter.js'
 import {
+  checkedArticle,
   activeManualReviews, citationUrl, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
   resolveLeftovers, SECOND_LOOK_SYSTEM, sectionOf, settle, signOff, SOURCES_BUDGET, sourcePartHashes, sourcesHash, sourcesText, splitFresh, summarise, sweep,
   type CheckedClaim, type Claim, type ClaimKind, type FactCheck, type FactLedger, type IndependentVerdict, type OnFileVerdict,
@@ -395,7 +396,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const precheck = { numbers_not_on_file: numbersNotOnFile(body, meta), filed_sources_cut: filedSourcesCut(meta) }
     // What the last paid run cost, from the meter, for engine.py's --budget (G2).
     const lastRunCost = await lastFactRunCost().catch(() => null)
-    return res.status(200).json({ ok: true, fact_check: meta.fact_check || null, manual_reviews: meta.fact_manual_reviews || [], active_manual_reviews: activeManualReviews(meta), sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof, next_run: nextRun, precheck, last_run_cost: lastRunCost })
+    return res.status(200).json({ ok: true, piece_id: id, checked_article: gate.ok ? checkedArticle(meta, body) : null,
+      fact_check: meta.fact_check || null, manual_reviews: meta.fact_manual_reviews || [], active_manual_reviews: activeManualReviews(meta),
+      sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof, next_run: nextRun, precheck, last_run_cost: lastRunCost })
   }
 
   const request = req.body && typeof req.body === 'object' && !Array.isArray(req.body)

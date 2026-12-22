@@ -32,6 +32,8 @@ Open [the local preview](http://127.0.0.1:8000/editions/2026-09-who-picks-your-a
 and stop the server with Ctrl+C when done. Keep the server local, as it can
 read other files in the checkout.
 
+- Follow **Every fact checked twice** in the byline to see the outcomes
+  for all 40 claims. The link also works offline and without scripts.
 - Use Tab to enter the 40 flavours once and the arrow keys to change the
   choice. The order is an illustration. The two answers stay hidden until
   requested. No model receives a question.

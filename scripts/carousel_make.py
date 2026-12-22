@@ -53,6 +53,20 @@ class Refused(Exception):
         self.code = code
 
 
+RECOVERY = {
+    'dependencies': ('Library maintainer', 'Check that both Library and cover tools are present on this checkout.'),
+    'deck': ('Editor', 'Match the piece, set and text slots to the deck before drawing any slides.'),
+    'library': ('Library maintainer', 'Check the Library refusal below. Keep the previous images aside.'),
+    'signed frames': ('Library maintainer', 'Run python3 docs/ve/cards/library/render.py --check-locks on the signing host. Preserve the signed hashes.'),
+    'cover': ('Cover maker', 'Check the fitted cover words, source and measured cover receipt together.'),
+    'slide set': ('Editor', 'Rebuild the complete deck in a fresh output folder. Never mix slides across runs.'),
+    'layout': ('Editor', 'Review each named slide at phone size. Refer fixed template conflicts to the Library maintainer.'),
+    'repeat check': ('Editor', 'Read the repeat check for these exact slides before retrying.'),
+    'integrity': ('Editor', 'Keep the inputs unchanged through the last check and rerun the whole deck.'),
+    'installation': ('Operator', 'Check space, file locks and write permissions. Verify the previous files before retrying.'),
+}
+
+
 def _argv(template, **fill):
     return [sys.executable if part == 'python' else part.format(**fill) for part in template]
 
@@ -149,26 +163,32 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
             if isinstance(prior, dict) and prior.get('passed') is True:
                 _record(out / 'carousel-previous.json', prior)
         _record(target, held)
+        held['stage'] = 'dependencies'
         refusal = carousel_format.absent_refusal(fmt, root)
         if refusal:
             raise Refused(refusal, 2)
         with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
             stage = Path(folder)
             rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held)
+            held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
         return rec
     except (Refused, OSError, ValueError) as error:
-        held.update(passed=False, problems=[str(error)])
+        stage_name = held.get('stage', 'installation')
+        if stage_name == 'library' and ('LOCK FAILED' in str(error) or 'Lock check failed' in str(error)):
+            stage_name = 'signed frames'
+        owner, action = RECOVERY[stage_name]
+        held.update(passed=False, stage=stage_name, owner=owner, next_action=action, problems=[str(error)])
         _record(target, held)
-        if isinstance(error, Refused):
-            raise
-        raise Refused(str(error)) from error
+        message = f'Stopped at {stage_name}. {owner} · {action}\n{error}'
+        raise Refused(message, error.code if isinstance(error, Refused) else 1) from error
     finally:
         lock.unlink()
 
 
 def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
+    held['stage'] = 'deck'
     raw = deck_path.read_bytes()
     deck = json.loads(raw.decode('utf-8'))
     if not isinstance(deck, dict):
@@ -182,8 +202,11 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
     if found:
         raise Refused('the deck does not hold the carousel format, so nothing is drawn:\n  ' + '\n  '.join(found))
     route = fmt['route']
+    held['stage'] = 'library'
     _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)], run)
+    held['stage'] = 'cover'
     _run(_argv(route['covers'], piece=piece, out=stage), run)
+    held['stage'] = 'slide set'
     slides = sorted(stage.glob(route['slides_glob']))
     paths = [str(p) for p in slides]
     found = carousel_format.drawn_problems(paths, fmt, deck)
@@ -194,13 +217,16 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
         found.append('the output contains extra slides from a different deck. Use a new output folder')
     if found:
         raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
+    held['stage'] = 'cover'
     want = _cover_sha(stage, route['first_slide'], deck['slides'][0]['text']['headline']['words'],
                       fmt['cover']['headline_px_min'])
     rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
     held.update(slides=rec['slides'], first_slide_sha256=want)
+    held['stage'] = 'layout'
     found, _ = carousel_check.cards_problems(paths, deck)
     if found:
         raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
+    held['stage'] = 'repeat check'
     code, receipt = gate(piece, slides, stage)
     if code not in (0, 3):
         if receipt.is_file():
@@ -209,6 +235,7 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
         raise Refused(reason + (f': {out / "carousel-repeat-held.json"}' if receipt.is_file() else ''))
     if code == 3:
         print(f'carousel: not checked against his repeated corrections (the list could not be read); flagged: {out / receipt.name}')
+    held['stage'] = 'integrity'
     if (deck_path.read_bytes() != raw or rec['deck_sha256'] != held['deck_sha256']
             or sorted(stage.glob(route['slides_glob'])) != slides
             or any(hashlib.sha256(p.read_bytes()).hexdigest() != row['sha256'] for p, row in zip(slides, rec['slides']))):

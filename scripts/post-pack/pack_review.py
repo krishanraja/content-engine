@@ -13,6 +13,7 @@ from html import escape
 from pathlib import Path
 
 import library
+from pack_evidence import SourceNote, read_evidence
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
                             current_pack, lock_path, matches_pack, read_manifest, sha256_of)
 
@@ -293,6 +294,9 @@ class Review:
     refused: int = 0
     reused: list[str] = field(default_factory=list)
     interrupted: list[str] = field(default_factory=list)
+    evidence: list[SourceNote] | None = None
+    evidence_issue: str = ''
+    rehearsal: bool = False
     new_check: bool = False
     issue: str = ''
     warning: str = ''
@@ -306,7 +310,7 @@ class Review:
 
     @property
     def status(self):
-        if self.issue:
+        if self.issue or self.evidence_issue:
             return 1
         if self.warning or self.reused or self.interrupted or (self.compared and self.changed):
             return 2
@@ -361,6 +365,9 @@ class Review:
                 action = 'Move the damaged folder aside without deleting it. ' + action
             return ('Check the edit.' if self.current else 'Keep this pack on hold.', self.issue,
                     'Choose a readable article file and compare again.' if self.current else action)
+        if self.evidence_issue:
+            return ('Check the source record.', self.evidence_issue,
+                    'Use the saved fact check for this piece and version. If the source changed, check the facts and rebuild.')
         previous = ''
         number = False
         if self.changed:
@@ -406,6 +413,12 @@ class Review:
                 lines.append(f'Changes   {len(groups)} groups of lines. Open the private report to read each one.')
         lines.extend([reason, 'Next      ' + action])
         lines.extend('Writer    ' + note for note in self.interrupted)
+        if self.evidence is not None:
+            lines.append('Saved sources for the packed article only. Check the current evidence before use.')
+            for note in self.evidence:
+                lines.extend(['Claim     ' + note.sentence, note.label + '    ' + note.passage, 'Source    ' + note.source])
+            if not self.evidence:
+                lines.append('No source excerpts. Read the full fact record in Control Center.')
         if self.changed and self.affected():
             lines.append('Recheck   ' + self.affected())
         if self.current and self.previous:
@@ -428,7 +441,7 @@ class Review:
         return [re.sub(r'[\x00-\x1f\x7f-\x9f]', ' ', line) for line in lines]
 
 
-def review(folder, max_days=None, today=None, compare=None):
+def review(folder, max_days=None, today=None, compare=None, evidence=None):
     folder = Path(folder).absolute()
     result = Review(folder, compared=compare is not None)
     piece = None
@@ -448,6 +461,11 @@ def review(folder, max_days=None, today=None, compare=None):
     result.previous, result.refused = history(folder, piece, result.current)
     if not result.current:
         return result
+    if evidence is not None:
+        try:
+            result.evidence = read_evidence(evidence, data)
+        except PackError as error:
+            result.evidence_issue = str(error)
     try:
         # A bad caption can return after several clean builds. Check all
         # verified parents for exact reuse and show each reminder once.
@@ -539,6 +557,18 @@ def version_details(result):
     return f'<details><summary>Recovery history ({len(result.previous)})</summary>{note}{how}<ul>{rows}</ul></details>'
 
 
+def source_details(result):
+    if result.evidence is None:
+        return ''
+    rows = ''.join(f'<li><p class="saved" dir="auto">{escape(note.sentence)}</p>'
+                   f'<p class="label">{escape(note.label)}</p><p class="passage" dir="auto">{escape(note.passage)}</p>'
+                   f'<p class="note" dir="auto">{escape(note.source)}</p></li>' for note in result.evidence)
+    scope = ('Saved sources apply to the packed article only. Check the complete, current record in Control Center.'
+             if rows else 'No source excerpts. Read the full fact record in Control Center.')
+    return (f'<details><summary>Sources for the packed text ({len(result.evidence)})</summary>'
+            f'<p class="note">{scope}</p><ul>{rows}</ul></details>')
+
+
 def render(result):
     title, reason, action = result.message()
     current = result.current
@@ -581,13 +611,13 @@ def render(result):
 <title>{escape(title)} · Content Engine</title><style>{stylesheet()}</style></head>
 <body class="{'hold' if result.status else 'verified'}"><main>
 <header><span>Content Engine</span><span class="status">{heading}</span></header>
-<p class="scope">Local review only. Approval and publication unchecked.</p>
+<p class="scope">{'Synthetic rehearsal.' if result.rehearsal else 'Local review only.'} Approval and publication unchecked.</p>
 <p class="label"><bdi>{escape(subject)}</bdi></p><h1>{escape(title)}</h1>
 {focus}<p>{escape(reason)}</p>{warning}
 <section class="next"><h2 class="label">Next step</h2><p>{escape(action)}</p></section>
 {unfinished}{reused}
 <section class="next"><h2 class="label">Local pack</h2><p>{escape(local)}</p></section>
-{comparison}{file_details(result)}{version_details(result)}
+{comparison}{source_details(result)}{file_details(result)}{version_details(result)}
 <details><summary>Which decisions still apply?</summary>
 <p>Keep the idea choice and the original decision record. Revisit the narrative if the story changed.
 A revised script needs its own review. Check each caption, image and slide against the article.</p>

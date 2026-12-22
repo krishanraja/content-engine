@@ -369,6 +369,23 @@ class TheOneMakeRoute(unittest.TestCase):
         p.write_text(json.dumps(deck or piece_deck()), encoding='utf-8')
         return p
 
+    def test_a_signed_frame_hold_names_the_check_and_who_can_recover_it(self):
+        def failed(*args, **kwargs):
+            return SimpleNamespace(returncode=1, stdout='', stderr='LOCK FAILED video-vertical-outro')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            with self.assertRaisesRegex(carousel_make.Refused, 'Stopped at signed frames') as err:
+                carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=failed, root=fake_root(tmp))
+            receipt = json.loads((out / 'carousel-receipt.json').read_text())
+            self.assertFalse(receipt['passed'])
+            self.assertEqual(receipt['stage'], 'signed frames')
+            self.assertEqual(receipt['owner'], 'Library maintainer')
+            self.assertIn('--check-locks', receipt['next_action'])
+            self.assertIn('LOCK FAILED video-vertical-outro', str(err.exception))
+            self.assertIn('LOCK FAILED video-vertical-outro', receipt['problems'][0])
+            self.assertFalse((out / 'carousel').exists())
+
     def test_it_refuses_plainly_while_the_library_is_absent(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaises(carousel_make.Refused) as r:
