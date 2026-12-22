@@ -22,7 +22,7 @@ function pageText(html: string): string {
   return t.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ')
 }
 
-describe('every web edition says only what the fact gate checked', () => {
+describe('every web edition retains the text that passed the fact gate', () => {
   test('there is at least one edition', () => assert.ok(dirs.length >= 1))
   for (const d of dirs) {
     test(`${d}: body.md is the version that passed`, () => {
@@ -42,12 +42,50 @@ describe('every web edition says only what the fact gate checked', () => {
         for (const raw of text.split(/(?<=[.!?"])\s+(?=[A-Z"])/)) {
           const s = raw.replace(/\s+/g, ' ').trim()
           const labelled = s.match(/^(Winners|Losers|First sign|How sure we are): (.+)$/)
-          const need = labelled ? labelled[2].replace(/^\[|\]$/g, '') : s.replace(/\.$/, '')
-          if (labelled && labelled[1] === 'How sure we are') continue
+          const need = (labelled ? labelled[2].replace(/^\[|\]$/g, '') : s).replace(/\.$/, '')
           if (!page.toLowerCase().includes(need.toLowerCase())) missing.push(s)
         }
       }
       assert.deepEqual(missing, [])
     })
   }
+})
+
+describe('Who picks your AI? · archived preview', () => {
+  const folder = join(ROOT, '2026-09-who-picks-your-ai')
+  const html = readFileSync(join(folder, 'index.html'), 'utf8')
+  const page = pageText(html)
+  const ed = JSON.parse(readFileSync(join(folder, 'edition.json'), 'utf8'))
+
+  test('the percentage approved after the historical hash is fixed in the text and on the page', () => {
+    // At the time the fact check ran, this number was still a placeholder.
+    assert.match(ed.status, /approved by Krish on 2026-09-28 at this text and 75%/)
+    for (const text of [readFileSync(join(folder, 'body.md'), 'utf8'), page]) {
+      assert.deepEqual(text.match(/How sure we are: \d+%/g), ['How sure we are: 75%'])
+    }
+  })
+
+  test('the tally separates both checks from each single-source result', () => {
+    const { claims, verified, verified_on_file, verified_web, set_aside } = ed.fact_check
+    assert.equal(claims, verified + verified_on_file + verified_web)
+    const tally = [claims, 'Facts checked', verified, 'Confirmed by both checks',
+      verified_on_file, 'Confirmed by the source only', verified_web, 'Confirmed on the web only']
+    assert.ok(page.includes(tally.join(' ')))
+    assert.ok(page.includes(`${set_aside} sentences were set aside`))
+  })
+
+  test('the preview loads its fonts and mark from this checkout', () => {
+    assert.match(html, /^<!doctype html>\s*<html lang="en-GB">/i)
+    assert.ok(html.includes(`<title>${ed.title}</title>`))
+    assert.match(html, /name="viewport" content="width=device-width, initial-scale=1"/)
+    assert.doesNotMatch(html, /<(?:link|script)\b[^>]*(?:href|src)=/i)
+    const assets = [...html.matchAll(/(?:<img\b[^>]*src=|url\()"([^"]+)"/g)]
+      .map(m => m[1]).filter(ref => !ref.startsWith('data:'))
+    assert.ok(assets.some(ref => ref.endsWith('.ttf')))
+    assert.ok(assets.some(ref => ref.endsWith('/oneline.svg')))
+    for (const ref of assets) {
+      assert.match(ref, /^\.\.\/\.\.\/assets\//)
+      assert.ok(existsSync(join(folder, ref)), ref)
+    }
+  })
 })
