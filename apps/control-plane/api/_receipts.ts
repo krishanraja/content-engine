@@ -14,7 +14,7 @@
 // checker's evidence is its own rendering of a page and is never shown as a
 // quote. Nothing here is written by a model.
 
-import { norm, quoteHolds, numbersIn, PASSING, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { norm, quoteHolds, numbersIn, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
 import type { Material } from './_content.js'
 
 export interface Receipt {
@@ -73,10 +73,10 @@ function sourceOf(passage: string, materials: Material[]): Material | null {
 }
 
 export function receipts(fc: FactCheck | null | undefined, materials: Material[]): Receipt[] {
-  if (!fc?.passed) return []
+  if (fc?.passed !== true || !Array.isArray(fc.claims)) return []
   const out: Receipt[] = []
   for (const c of fc.claims) {
-    if (!PASSING.has(c.verdict) || c.on_file.verdict !== 'supported') continue
+    if (!supportedClaim(c) || c.on_file.verdict !== 'supported') continue
     const quote = bestPassage(c)
     if (!quote) continue
     const m = sourceOf(quote, materials)

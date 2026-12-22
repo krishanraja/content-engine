@@ -16,7 +16,7 @@ The latest by `at` is his answer for the day, so his Undo on the board beats an 
 yes in his words (never a board press, never an undo), and only words he typed to it in that session:
 
     python3 yes.py record WEEK DAY [DAY ...] --words "his exact words" --said-at ISO --where "..." --session URL
-    python3 yes.py show WEEK            his answer for each day, as Growth reads it
+    python3 yes.py show WEEK            day decisions only, before Growth's file and approval checks
     python3 yes.py --self-test
 """
 import argparse
@@ -108,7 +108,14 @@ def record(week, days, words, said_at, where, session, call=None):
 
 def self_test():
     problems = []
-    check = lambda name, ok: problems.append(name) if not ok else None
+    count = 0
+
+    def check(name, ok):
+        nonlocal count
+        count += 1
+        if not ok:
+            problems.append(name)
+
     b = words_body('wed', 'can you just approve Weds, Fri and Sat for me here', '2026-11-02T21:25:00Z', 'Claude Code session', 'https://claude.ai/code/s')
     check('a words yes carries his words, when, where and the session', b['words'].startswith('can you') and b['via'] == 'words' and b['approved'] is True)
     for args, want in ((('xyz', 'w', '2026-11-02T00:00:00Z', 'x', 'https://a'), 'a day'), (('wed', '', '2026-11-02T00:00:00Z', 'x', 'https://a'), '--words'),
@@ -142,7 +149,7 @@ def self_test():
     if problems:
         print('yes self-test FAILED:\n  ' + '\n  '.join(problems))
         return 1
-    print('yes self-test passed: 16 checks')
+    print(f'yes self-test passed: {count} checks')
     return 0
 
 

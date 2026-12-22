@@ -51,7 +51,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library
-from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, checked_draft, matches_pack, pack_lock, read_manifest, sha256_of)
+from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, build_time, checked_draft, matches_pack, pack_lock, read_manifest, sha256_of)
 from pack_review import review, verified_version, write_report
 import story_check  # noqa: E402
 import copy_lint  # noqa: E402  the name rule (no_name), the one regex for his name
@@ -710,12 +710,20 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None, che
         clock = datetime.now(timezone.utc)
         made = today or clock.date().isoformat()
         packed_at = today + 'T00:00:00Z' if today else clock.isoformat(timespec='milliseconds').replace('+00:00', 'Z')
-        readme = read_me(post, folder, planned, made)
+        def readme_at(day):
+            return read_me(post, folder, planned, day)
+
         with tempfile.TemporaryDirectory(dir=out, prefix='.building-') as tmp:
             staged = Path(tmp) / 'pack'
             staged.mkdir()
-            data = write_pack(staged, planned, post, readme, folder, made, packed_at, checked)
-            return install_pack(staged, out, data, replace)
+            data = write_pack(staged, planned, post, readme_at(made), folder, made, packed_at, checked)
+            return install_pack(staged, out, data, replace, readme_at=readme_at)
+
+
+def readme_entry(text):
+    raw = text.encode('utf-8')
+    return {'path': POST_README, 'purpose': 'What every file in this folder is for, and where it goes.',
+            'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
 
 
 def write_pack(dest, planned, post, readme, folder, made, packed_at, checked):
@@ -731,8 +739,7 @@ def write_pack(dest, planned, post, readme, folder, made, packed_at, checked):
             target.write_text(item['text'], encoding='utf-8', newline='\n')
         manifest.append({'path': item['path'], 'purpose': item['purpose'], 'bytes': target.stat().st_size, 'sha256': expected})
     (dest / POST_README).write_text(readme, encoding='utf-8', newline='\n')
-    manifest.append({'path': POST_README, 'purpose': 'What every file in this folder is for, and where it goes.',
-                     'bytes': len(readme.encode('utf-8')), 'sha256': hashlib.sha256(readme.encode('utf-8')).hexdigest()})
+    manifest.append(readme_entry(readme))
     data = {
         'schema_version': 1,
         'post_folder': folder,
@@ -765,7 +772,24 @@ def write_pack(dest, planned, post, readme, folder, made, packed_at, checked):
     return data
 
 
-def install_pack(staged, out, data, replace):
+def same_build(old, data, readme_at):
+    """Compare the whole candidate as it would have been written on the original day.
+
+    The generated instructions also contain a build date. Ignoring the file altogether
+    would lose edits to the links or instructions that appear only there.
+    """
+    if 'packed_at' not in old:
+        return False
+    try:
+        build_time(old)
+    except PackError:
+        return False
+    original = readme_entry(readme_at(old['packed_on']))
+    files = [original if item['path'] == POST_README else item for item in data['files']]
+    return {**data, 'files': files, 'packed_on': old['packed_on'], 'packed_at': old['packed_at']} == old
+
+
+def install_pack(staged, out, data, replace, *, readme_at=None):
     """Caller holds pack_lock. Only the short switch between complete directories interrupts readers."""
     folder = data['post_folder']
     dest = out / folder
@@ -783,15 +807,16 @@ def install_pack(staged, out, data, replace):
             raise PackError('This folder belongs to a different piece. Check the binding before rebuilding.')
         # A prior approval on identical draft bytes must not cross a new
         # checked parent. Fresh QA changes the draft, even for re-used art.
-        if (staged.parent.name.startswith('.building-') and data.get('checked_parent_sha256')
+        if (readme_at and data.get('checked_parent_sha256')
                 and old.get('checked_parent_sha256') != data['checked_parent_sha256']):
             prior = next((f.get('sha256') for f in old['files'] if isinstance(f, dict) and f.get('path') == DRAFT), None)
             if prior and any(f['path'] == DRAFT and f['sha256'] == prior for f in data['files']):
                 raise PackError('The article was checked again. Repeat QA and rebuild the publish draft first.')
         # An identical replay keeps its original time and receipt. An explicit
         # restore must always reproduce the selected manifest byte for byte.
-        replay = staged.parent.name.startswith('.building-') and 'packed_at' in old and {**data, 'packed_at': old['packed_at']} == old
-        if (data == old or replay) and matches_pack(dest, old):
+        replay = (same_build(old, data, readme_at) if readme_at
+                  else sha256_of(staged / MANIFEST) == sha256_of(active))
+        if replay and matches_pack(dest, old):
             return {'folder': folder, 'path': str(dest), 'files': [f['path'] for f in data['files']]}
         if (dest / ARCHIVED).exists() or (dest / ARCHIVED).is_symlink():
             raise PackError(f'{dest} already contains {ARCHIVED}. Check the folder before replacing it.')
@@ -997,6 +1022,12 @@ def self_test():
 
         from unittest.mock import patch
         check('same-day replay keeps one pack and no redundant history', list(out.iterdir()), [pack])
+
+        next_day = build(work / 'post.json', out, replace=True, today='2026-10-07')
+        check('next-day replay keeps the original time and receipt', read_manifest(pack / MANIFEST), manifest)
+        check('next-day replay keeps one pack and no redundant history', 'previous' in next_day, False)
+        # Change only the links in the generated READ ME. This is a real revision.
+        (work / 'post.json').write_text(json.dumps({**post, 'links': {}}), encoding='utf-8')
 
         def rebuild():
             return build(work / 'post.json', out, replace=True, today='2026-10-07')

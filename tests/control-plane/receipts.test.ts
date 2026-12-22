@@ -28,6 +28,11 @@ function fc(claims: CheckedClaim[], passed = true): FactCheck {
 }
 
 describe('receipts', () => {
+  test('an incomplete check produces no receipt and never crashes the board', () => {
+    for (const claims of [null, [null], [{ ...claim({}), independent: null }], [{ ...claim({}), on_file: null }]]) {
+      assert.deepEqual(receipts({ ...fc([]), claims } as FactCheck, [CNBC]), [])
+    }
+  })
   test('the passage that carries the sentence\'s numbers, with its source', () => {
     const [r] = receipts(fc([claim({})]), [CNBC])
     assert.equal(r!.quote, 'With 90,000 employees, a company is looking at $900 million annually.')

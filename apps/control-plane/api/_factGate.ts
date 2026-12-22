@@ -443,6 +443,10 @@ export function datedContext(text: string, quote: string): string[] {
 const unspaced = (s: string): string => s.replace(/[\s"'`]+/g, '')
 
 export function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null {
+  return checkPassages(quotes, sourcesText, claim, unspaced(norm(sourcesText)))
+}
+
+function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string): string | null {
   // A passage too short to trust is dropped, never counted: one run failed a
   // correct claim because the checker added the heading "## GPT-5" as a
   // passage. Dropping one can only remove support, never add it.
@@ -451,7 +455,6 @@ export function quotesFail(quotes: Array<string | null> | null, sourcesText: str
   // Spacing is not wording. Checkers join paragraphs ("as 4o did.Altman
   // said", piece 2 run 15) and respace table rows ("| Output | $50.00 |",
   // run 14); the same words in the same order still hold.
-  const src = unspaced(norm(sourcesText))
   for (const q of list) {
     if (!inOrder(unspaced(norm(q)), src)) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
   }
@@ -573,12 +576,53 @@ export function citationUrl(value: unknown): value is string {
 
 // Read old passes with the same evidence requirements as a new check. Otherwise
 // a retry keeps carrying the very verdict the editor needs to repair.
-function supportedClaim(c: CheckedClaim): boolean {
-  if (!c || !PASSING.has(c.verdict) || c.on_file?.verdict === 'contradicted' || c.independent?.verdict === 'contradicted') return false
+export function supportedClaim(c: CheckedClaim): boolean {
+  if (!c || !PASSING.has(c.verdict) || typeof c.sentence !== 'string' || !c.sentence.trim()
+      || typeof c.claim !== 'string' || !c.claim.trim()
+      || !['supported', 'not_found'].includes(c.on_file?.verdict)
+      || !['supported', 'unclear', 'unavailable'].includes(c.independent?.verdict)
+      || combine(c.on_file.verdict, c.independent.verdict, c.on_file.primary === true) !== c.verdict) return false
   const file = c.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' && !!c.on_file.quote.trim()
   const web = c.independent?.verdict === 'supported' && citationUrl(c.independent.url) && typeof c.independent.evidence === 'string' && !!c.independent.evidence.trim()
   if (c.verdict === 'verified_on_file') return file && c.on_file.primary === true
   return c.verdict === 'verified_web' ? web : file && web
+}
+
+// Compare the fields that earned the verdict. A carry-forward may add a
+// timestamp, and database JSON need not retain the original key order.
+function evidenceKey(c: CheckedClaim): string {
+  return JSON.stringify([c.sentence, c.claim, c.kind, c.verdict, c.on_file.verdict, c.on_file.primary,
+    c.on_file.quote, c.independent.verdict, c.independent.checker, c.independent.url, c.independent.evidence])
+}
+
+function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, ledger: FactLedger): boolean {
+  const passing = fc.claims.filter(c => PASSING.has(c.verdict))
+  const present = new Set(passing.map(evidenceKey))
+  const lines = sentences(body)
+  for (const line of lines) {
+    const entry = ledger.sentences[sentenceKey(line)]
+    if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length ||
+        entry.claims.some(c => !supportedClaim(c) || !present.has(evidenceKey(c))))) return false
+    // A lost claim and a lost ledger entry must not turn an unexplained
+    // figure into a pass. Honour the same exceptions as the original sweep.
+    if (/\d/.test(line) && !fc.claims.some(c => overlapping(c.sentence, [line]).length) &&
+        !fc.set_aside?.some(a => a && typeof a.sentence === 'string' && typeof a.reason === 'string' &&
+          overlapping(a.sentence, [line]).length && labelledAside(a.sentence, a.reason, sectionOf(body, line)))) return false
+  }
+  // Normalise each source once for the entire record. A quote may itself
+  // contain a table separator, so first try it whole before trying passages.
+  const all = sourcesText(meta), primary = primaryText(meta)
+  const normal = unspaced(norm(all)), verbatim = unspaced(norm(primary))
+  for (const c of passing) {
+    if (c.on_file.verdict !== 'supported') continue
+    const quote = c.on_file.quote!
+    const text = c.on_file.primary === true ? primary : all
+    const src = c.on_file.primary === true ? verbatim : normal
+    if (!checkPassages([quote], text, c.claim, src)) continue
+    const parts = quote.split(' | ')
+    if (parts.length < 2 || parts.length > 3 || checkPassages(parts, text, c.claim, src)) return false
+  }
+  return true
 }
 
 export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker: string | null, at = new Date().toISOString()): FactCheck {
@@ -620,14 +664,16 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
   if (!fc.passed && fc.unchecked && fc.unchecked === fc.blocking) return { ok: false, reason: `${fc.unchecked} claim${fc.unchecked === 1 ? ' is' : 's are'} still to check. Run the fact check again: what passed is kept.` }
   // Claims a run left unchecked are a count, never in claims, so a sign-off
   // can never cover one.
-  if (!Array.isArray(fc.claims) || fc.claims.some(c => !c || typeof c.sentence !== 'string' || !c.sentence.trim()
+  if (!Array.isArray(fc.claims) || (fc.set_aside != null && !Array.isArray(fc.set_aside))
+    || fc.claims.some(c => !c || typeof c.sentence !== 'string' || !c.sentence.trim()
       || !(PASSING.has(c.verdict) || c.verdict === 'unverified' || c.verdict === 'contradicted'))
     || !Number.isSafeInteger(fc.blocking) || fc.blocking < 0 || (fc.unchecked != null && (!Number.isSafeInteger(fc.unchecked) || fc.unchecked < 0))
     || (fc.signed_off != null && (!Array.isArray(fc.signed_off) || fc.signed_off.some(s => !s || s.decided_by !== 'Krish'
       || !validCheck(s.at) || s.verdict !== 'unverified' || typeof s.said !== 'string' || !s.said.trim()
       || typeof s.sentence !== 'string' || !s.sentence.trim()))))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
-  if (fc.claims.some(c => PASSING.has(c.verdict) && !supportedClaim(c)))
+  if (fc.claims.some(c => PASSING.has(c.verdict) && !supportedClaim(c)) ||
+      (meta?.fact_ledger && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
     return { ok: false, reason: 'A checked claim has missing or conflicting evidence. Check the source and run the fact check again.' }
   if (fc.passed !== true && !fc.blocking && !fc.claims.some(c => !PASSING.has(c.verdict)))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
@@ -717,7 +763,8 @@ function entryFor(ledger: FactLedger, sentence: string): LedgerEntry | undefined
 }
 
 function usable(ledger: FactLedger | null | undefined, hash: string, parts?: string[]): ledger is FactLedger {
-  if (!ledger || ledger.version !== FACT_GATE_VERSION || !ledger.sentences) return false
+  if (!ledger || ledger.version !== FACT_GATE_VERSION || !ledger.sentences ||
+      typeof ledger.sentences !== 'object' || Array.isArray(ledger.sentences)) return false
   if (ledger.sources_hash === hash) return true
   // Only sources added since: every part the ledger was checked against is still there.
   if (!parts || !Array.isArray(ledger.source_parts) || !ledger.source_parts.length) return false

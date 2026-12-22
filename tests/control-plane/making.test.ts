@@ -185,14 +185,31 @@ describe('the making record', () => {
       { encoding: 'utf8', input: JSON.stringify({ root, operation, piece: ID, ...options }) }))
     const row = db.tables.content_ideas[0]
     row.scheduled_for = '2026-12-21'
-    const text = (n: number) => `The weekly register contains ${n} distinct entries.\n\nThere are 42 rows. Count each ID once.`
+    const evidence = new Map([42, 24].map(total => [total, python('evidence', { total })]))
+    const text = (n: number): string => evidence.get(n).article
     const day = (n: number) => `2026-12-${n}`
+    function source(n: number) {
+      const csv: string = evidence.get(n).csv
+      const ids = csv.trim().split('\n').slice(1).map(line => line.split(',')[1])
+      expect(ids).toHaveLength(42)
+      const distinct = new Set(ids).size
+      expect(distinct).toBe(n)
+      const repeats = ids.filter((id, index) => ids.indexOf(id) !== index)
+      const report = [`Export of ${ids.length} rows with ${distinct} distinct entries and ${repeats.length} repeats.`,
+        `First row ID ${ids[0]}, row 25 ID ${ids[24]}.`]
+      if (repeats.length) {
+        expect(repeats).toEqual(ids.slice(0, repeats.length))
+        report.push(`The first ID and the next ${repeats.length - 1} IDs all appear twice.`)
+      }
+      return { csv, summary: report.join(' ') }
+    }
     function check(n: number, date: number) {
       const body = text(n)
-      const materials = [{ id: 'register', kind: 'paste', content: body, verbatim: true, url: 'https://example.test/register' }]
-      const claims = body.split('\n\n').map(sentence => ({ kind: 'number', sentence, claim: sentence,
-        on_file: { verdict: 'supported', quote: sentence, note: null, primary: true },
-        independent: { verdict: 'supported', evidence: sentence, url: 'https://example.test/audit', checker: 'fixture', correct_value: null },
+      const { csv, summary } = source(n)
+      const materials = [{ id: 'register', kind: 'paste', content: csv + '\n' + summary, verbatim: true, url: 'https://example.test/register' }]
+      const claims = body.split('\n\n').filter(line => /\d/.test(line) && !line.startsWith('#')).map(sentence => ({ kind: 'number', sentence, claim: sentence,
+        on_file: { verdict: 'supported', quote: summary, note: null, primary: true },
+        independent: { verdict: 'supported', evidence: summary, url: 'https://example.test/audit', checker: 'fixture', correct_value: null },
         verdict: 'verified' } as const))
       const fact_check = summarise(claims, [], body, 'fixture', day(date) + 'T01:00:00Z')
       const fact_ledger = settle(body, fact_check, undefined, sourcesHash({ materials }), sourcePartHashes({ materials }))
@@ -229,7 +246,7 @@ describe('the making record', () => {
       expect((await readDrafts(prior.files as never, [row])).size).toBe(0)
       expect((await preflight()).ok).toBe(false)
       row.body = text(42)
-      row.meta.materials[0].content = text(24)
+      row.meta.materials[0].content = source(24).csv
       expect((await call('POST', prior.pack.patch)).status).toBe(409)
       expect((await preflight()).ok).toBe(false)
       check(24, 21)

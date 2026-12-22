@@ -4,10 +4,12 @@ Run with --demo NEW_DIRECTORY to keep both offline review files. The register,
 captions and slide copy are synthetic. They carry no editorial authorisation.
 """
 import csv
+from datetime import date
 import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,6 +22,7 @@ sys.path.insert(0, str(TOOLS))
 import build  # noqa: E402
 import making  # noqa: E402
 import pack_review  # noqa: E402
+import pack_integrity  # noqa: E402
 import send  # noqa: E402
 import piece_manifest  # noqa: E402
 
@@ -27,7 +30,24 @@ PIECE = '8287846b-6618-4a19-9fb8-23ad4eca2718'
 
 
 def article(total):
-    return f'The weekly register contains {total} distinct entries.\n\nThere are 42 rows. Count each ID once.'
+    lead = f'The weekly register contains {total} distinct entries.\n\nThere are 42 rows. Count each ID once.'
+    if total == 42:
+        return lead + '\n\nLook at the first row. Its ID is R-01. Row 25 has a different ID, R-25.'
+    return lead + """
+
+## Where did the other 18 go?
+
+Look at the first row. Its ID is R-01. Now look at row 25. There it is again.
+
+The same thing happens to the next 17 IDs. If you count every row, those 18 entries get counted twice. All 42 rows still belong in the register.
+
+## Which answer belongs in the headline?
+
+For a question about the number of rows, use 42. For a question about distinct entries, use 24.
+
+Before you repeat a number from a spreadsheet, try asking one question.
+
+What does a row stand for?"""
 
 
 def checked(total, parent='a'):
@@ -39,18 +59,23 @@ def fixture(root, total, piece=None, headline='The weekly register'):
     ids = list(range(1, total + 1)) + list(range(1, 43 - total))
     source = root / f'export-{total}.csv'
     with source.open('w', encoding='utf-8', newline='') as f:
-        csv.writer(f).writerows([['row', 'id'], *enumerate(ids, 1)])
+        csv.writer(f).writerows([['row_number', 'entry_id'], *enumerate((f'R-{n:02d}' for n in ids), 1)])
     with source.open(encoding='utf-8') as f:
         rows = list(csv.DictReader(f))
-    distinct = len({r['id'] for r in rows})
+    distinct = len({r['entry_id'] for r in rows})
     if len(rows) != 42 or distinct != total:
         raise ValueError('Bad synthetic register')
     captions = root / 'short.srt'
-    captions.write_text('1\n00:00:00,000 --> 00:00:02,500\nThe weekly register has 42 rows.\n\n'
-                        f'2\n00:00:02,500 --> 00:00:05,000\n{distinct} entries are distinct.\n', encoding='utf-8', newline='\n')
+    captions.write_text('1\n00:00:00,000 --> 00:00:01,760\nThe file has 42 rows.\n\n'
+                        f'2\n00:00:01,760 --> 00:00:04,000\n{distinct} distinct entries.\n', encoding='utf-8', newline='\n')
     slides = root / 'carousel-copy.txt'
-    slides.write_text(f'42 rows. How many entries?\n42 rows hold {distinct} distinct entries.\n'
-                      f'{42 - distinct} rows repeat an ID.\nCount each ID once.\n', encoding='utf-8', newline='\n')
+    example = 'R-01 repeats on row 25.' if distinct == 24 else 'Row 25 has its own ID.'
+    question = '42 or 24?' if distinct == 24 else 'How many entries?'
+    slides.write_text(f'{question}\n\n42 rows represent {distinct} distinct entries.\n\n'
+                      f'ID check\n{42 - distinct} rows duplicate earlier entries.\n{example}\n\n'
+                      f'One list, two counts.\nTotal\n42 rows\n{"Includes repeats." if distinct == 24 else "No repeats."}\n'
+                      f'Distinct\n{distinct} entries\nOnce per entry.\n\nCount each ID\nonly once.\nmakeyourmindup.ai\n',
+                      encoding='utf-8', newline='\n')
     record = dict(date='2026-12-21', subchannel='follow_the_money', subject='The weekly register',
                   headline=headline, piece_id=piece, files=[
                       dict(kind='fact-checked-text', text=article(distinct)),
@@ -67,7 +92,7 @@ def with_draft(post, total, checked_at, piece=PIECE):
              'qa': {'state': 'passed', 'checked_at': checked_at},
              'assets': [{'name': 'vertical_cover', 'drive_id': 'b' * 25,
                          'sha256': hashlib.sha256(str(total).encode()).hexdigest(), 'order': 1}],
-             'channels': {'linkedin': {'words': article(total), 'alt_text': ['The weekly register.'], 'assets': ['vertical_cover']}}}
+             'channels': {'linkedin': {'words': article(total), 'alt_text': [f'The weekly register has {total} distinct entries.'], 'assets': ['vertical_cover']}}}
     (post.parent / 'manifest.draft.json').write_bytes(piece_manifest.encode(draft))
     record['files'].append(dict(category='publish', file='manifest.draft.json', purpose='Review the exact assets and channel copy.'))
     post.write_text(json.dumps(record), encoding='utf-8')
@@ -76,14 +101,14 @@ def with_draft(post, total, checked_at, piece=PIECE):
 
 def rehearse(root):
     """Exercise the same public inspection and recovery helpers the CLI uses."""
-    root.mkdir(mode=0o700)
+    root.mkdir(mode=0o700, parents=True)
     out = root / 'packs'
     first = build.build(fixture(root, 42), out, today='2026-12-20')
     folder = Path(first['path'])
     marker = folder / build.MANIFEST
     original = marker.read_bytes()
     edit = root / 'edit.md'
-    edit.write_text(article(24), encoding='utf-8')
+    edit.write_text(article(24), encoding='utf-8', newline='\n')
     held = pack_review.review(folder, compare=edit)
     if held.status != 2 or not held.changed:
         raise ValueError('An edited article went undetected')
@@ -130,11 +155,109 @@ class PackRecovery(unittest.TestCase):
                               capture_output=True, text=True, encoding='utf-8', cwd=self.root)
 
     def test_rehearsal(self):
-        folder = rehearse(self.root / 'demo')
+        root = self.root / '.cache' / 'demo'
+        folder = rehearse(root)
+        with self.assertRaises(FileExistsError):
+            rehearse(root)
         report = pack_review.review(folder)
         self.assertTrue(report.changed)
         self.assertEqual('42', pack_review.difference(report.before, report.after)[0][1])
         self.assertEqual('24', pack_review.difference(report.before, report.after)[1][1])
+        compared = pack_review.review(folder, compare=root / 'edit.md')
+        self.assertIn('4 of 4 files differ', compared.file_summary())
+        self.assertEqual(4, pack_review.file_details(compared).count('>Changed<'))
+
+    def test_multiple_edits_have_readable_line_numbers_and_escaped_text(self):
+        before = '42 people.\n\nKeep this.\n\nRemove this.\n\nHere too.\n\nSame ending.'
+        after = '24 people.\n\nKeep this.\n\nHere too.\n\nSame ending.\n<script>Do not run()</script>'
+        report = pack_review.Review(self.pack, before=before, after=after, compared=True)
+        html = pack_review.passage_details(report, 'Packed article', 'Proposed edit')
+        self.assertEqual(3, len(pack_review.changed_passages(before, after)))
+        for word in ('1. Changed', '2. Removed', '3. Added', 'Packed article · line 5',
+                     'Proposed edit · line 8', '&lt;script&gt;Do not run()&lt;/script&gt;'):
+            self.assertIn(word, html)
+        self.assertNotIn('<script>', html)
+        self.assertIn('3 groups of lines', '\n'.join(report.lines()))
+        large = '\n'.join(['Repeat'] * 3000)
+        self.assertEqual([(1, large, 1, large + 'x')], pack_review.changed_passages(large, large + 'x'))
+
+    def test_history_distinguishes_versions_with_the_same_date_and_file_count(self):
+        post = fixture(self.root, 24, PIECE)
+        build.build(post, self.out, replace=True, today='2026-11-16', checked=checked(24, 'b'))
+        caption = self.root / 'short.srt'
+        caption.write_bytes(caption.read_bytes().replace(b'file', b'table'))
+        build.build(post, self.out, replace=True, today='2026-11-16', checked=checked(24, 'b'))
+        report = pack_review.review(self.pack)
+        self.assertEqual(2, len(report.previous))
+        for text in ('Same article as the current pack.', 'Restoring affects 3 Video/short.srt.', '42 distinct entries.'):
+            self.assertIn(text, '\n'.join(report.lines()))
+            self.assertIn(text, pack_review.version_details(report))
+        (self.pack / '3 Video/short.srt').unlink()
+        damaged = pack_review.review(self.pack)
+        self.assertEqual(1, damaged.status)
+        self.assertTrue(all('distinct entries.' in v.excerpt for v in damaged.previous))
+
+    def test_unfinished_work_is_named_without_unlocking_or_offering_a_partial_restore(self):
+        marker = self.pack / build.MANIFEST
+        original = marker.read_bytes()
+        with pack_integrity.pack_lock(self.out, self.pack.name):
+            lock = pack_integrity.lock_path(self.out, self.pack.name)
+            waiting = pack_review.review(self.pack)
+            self.assertEqual(2, waiting.status)
+            self.assertIn(lock.name, pack_review.render(waiting))
+            stage = self.out / '.building-example' / 'pack'
+            shutil.copytree(self.pack, stage)
+            self.assertIn('Files match the staged manifest', '\n'.join(pack_review.review(self.pack).lines()))
+            (stage / '3 Video/short.srt').unlink()
+            report = pack_review.review(self.pack)
+            self.assertIn('Incomplete or changed files', pack_review.render(report))
+            self.assertEqual([], report.previous)
+            self.assertTrue(lock.is_dir())
+            self.assertEqual(original, marker.read_bytes())
+        self.assertEqual(2, pack_review.review(self.pack).status)
+        stage.parent.rename(self.root / 'aside')
+        self.assertEqual(0, pack_review.review(self.pack).status)
+
+    def test_identical_replay_on_another_day_cannot_refresh_old_files(self):
+        path = self.root / 'post.json'
+        original = (self.pack / build.MANIFEST).read_bytes()
+        receipt = making.pack_patch(self.pack)
+        rebuilt = build.build(path, self.out, replace=True, checked=checked(42), today='2026-11-18')
+        self.assertNotIn('previous', rebuilt)
+        self.assertEqual(original, (self.pack / build.MANIFEST).read_bytes())
+        self.assertEqual(receipt, making.pack_patch(self.pack))
+        self.assertEqual(2, pack_review.review(self.pack, 1, date(2026, 11, 18)).status)
+        self.assertEqual([self.pack], list(self.out.iterdir()))
+        # A real change confined to the generated instructions still needs a new version.
+        post = json.loads(path.read_text(encoding='utf-8'))
+        post['links'] = {'Article': 'https://example.test/register'}
+        path.write_text(json.dumps(post), encoding='utf-8')
+        changed = build.build(path, self.out, replace=True, checked=checked(42), today='2026-11-18')
+        self.assertIn('previous', changed)
+        self.assertIn(post['links']['Article'], (self.pack / build.POST_README).read_text(encoding='utf-8'))
+        report = pack_review.review(self.pack, 1, date(2026, 11, 18))
+        self.assertEqual(0, report.status)
+        self.assertIn('Only READ ME.txt differs', pack_review.render(report))
+
+    def test_reused_alt_text_and_title_after_correcting_the_other_channel_words(self):
+        def prepare(total, day, title, alt):
+            post = with_draft(fixture(self.root, total, PIECE), total, f'2026-11-{day}T06:00:00Z')
+            path = self.root / 'manifest.draft.json'
+            draft = json.loads(path.read_bytes())
+            draft['schema'] = piece_manifest.SCHEMA_TITLED
+            draft['channels']['linkedin'].update(title=title, alt_text=[alt])
+            path.write_bytes(piece_manifest.encode(draft))
+            return build.build(post, self.out, replace=True, checked=checked(total, 'a' if total == 42 else 'b'))
+
+        prepare(42, 15, '42 entries', '42 distinct entries.')
+        prepare(24, 16, '42 entries', '42 distinct entries.')
+        result = pack_review.review(self.pack)
+        self.assertEqual(2, result.status)
+        self.assertCountEqual(['Channel title · linkedin', 'Alt text · linkedin · vertical_cover'], result.reused)
+        prepare(24, 17, '24 entries', '42 distinct entries.')
+        self.assertEqual(['Alt text · linkedin · vertical_cover'], pack_review.review(self.pack).reused)
+        prepare(24, 18, '24 entries', '24 distinct entries.')
+        self.assertEqual(0, pack_review.review(self.pack).status)
 
     def test_missing_and_changed_derivatives_block_both_reports_and_plans(self):
         original = self.social.read_bytes()
@@ -272,6 +395,20 @@ class PackRecovery(unittest.TestCase):
         self.assertTrue(review.new_check)
         self.assertIn('source check changed', review.message()[1])
         self.assertEqual(2, review.status)
+
+    def test_reintroduced_captions_from_two_checks_ago_stay_visible(self):
+        captions = self.root / 'short.srt'
+        original = captions.read_bytes()
+        post = fixture(self.root, 24, PIECE)
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(0, pack_review.review(self.pack).status)
+        captions.write_bytes(original)
+        slides = self.root / 'carousel-copy.txt'
+        slides.write_bytes(slides.read_bytes() + b'\n')
+        build.build(post, self.out, replace=True, checked=checked(24, 'c'))
+        report = pack_review.review(self.pack)
+        self.assertEqual(2, report.status)
+        self.assertEqual(['3 Video/short.srt'], report.reused)
 
     def test_restore_with_a_short_code_needs_one_unambiguous_verified_manifest(self):
         marker = self.pack / build.MANIFEST

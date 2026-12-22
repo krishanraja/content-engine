@@ -861,7 +861,8 @@ describe('no bare scores in the article (house rule PLAIN_SCORES, Krish 2026-10-
 describe('evidence pins after a check', () => {
   const body = 'The total was 42.'
   const meta = { research: [body] }
-  const fact_check = summarise([{ ...checked('verified'), sentence: body, claim: body }], [], body, 'fixture')
+  const fact_check = summarise([{ ...checked('verified'), sentence: body, claim: body,
+    on_file: { verdict: 'supported', quote: body, note: null } }], [], body, 'fixture')
   const fact_ledger = settle(body, fact_check, null, sourcesHash(meta), sourcePartHashes(meta))
   const read = (research: string[]) => gateStatus({ research, fact_check, fact_ledger }, body)
   test('a source replacement or removal invalidates unchanged copy', () => {
@@ -871,5 +872,23 @@ describe('evidence pins after a check', () => {
   })
   test('filing additional evidence keeps the existing ledger', () => {
     expect(read([body, 'Appendix']).ok).toBe(true)
+  })
+  test('a missing claim or damaged check cannot inherit the settled verdict', () => {
+    const claim = fact_check.claims[0]!
+    for (const claims of [[], [{ ...claim, independent: null }], [{ ...claim, on_file: null }],
+      [{ ...claim, on_file: { ...claim.on_file, quote: 'The total was 24.' } }],
+      [{ ...claim, independent: { ...claim.independent, evidence: 'Changed after the original check.' } }]]) {
+      expect(gateStatus({ ...meta, fact_ledger, fact_check: { ...fact_check, claims } }, body).ok).toBe(false)
+    }
+  })
+  test('matching records cannot turn a quote for a different number into support', () => {
+    const wrong = 'The total was 24.'
+    const materials = [{ id: 'register', kind: 'paste', content: wrong, verbatim: true, url: 'https://example.test/source' }]
+    const claim = { ...checked('verified_on_file'), sentence: body, claim: body }
+    claim.on_file.quote = wrong
+    const fc = summarise([claim], [], body, 'fixture')
+    const ledger = settle(body, fc, null, sourcesHash({ materials }), sourcePartHashes({ materials }))
+    expect(gateStatus({ materials, fact_check: fc, fact_ledger: ledger }, body).ok).toBe(false)
+    expect(gateStatus({ materials, fact_check: { ...fc, claims: [] }, fact_ledger: { ...ledger, sentences: {} } }, body).ok).toBe(false)
   })
 })

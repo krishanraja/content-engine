@@ -174,11 +174,15 @@ def current_pack(folder):
     return data, digest
 
 
-@contextlib.contextmanager
-def pack_lock(out, folder):
+def lock_path(out, folder):
     if (out / folder).parent != out or not library.is_post_folder(folder):
         raise PackError('The pack needs one valid post folder directly under the output directory.')
-    lock = out / ('.packing-' + hashlib.sha256(folder.casefold().encode()).hexdigest()[:16])
+    return out / ('.packing-' + hashlib.sha256(folder.casefold().encode()).hexdigest()[:16])
+
+
+@contextlib.contextmanager
+def pack_lock(out, folder):
+    lock = lock_path(out, folder)
     try:
         lock.mkdir()
     except FileExistsError:

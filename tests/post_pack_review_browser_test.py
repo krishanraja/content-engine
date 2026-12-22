@@ -65,9 +65,11 @@ class ReviewBrowser(unittest.TestCase):
             self.assertEqual(0, page.locator('a, form, script, iframe').count())
 
     def test_all_states_and_disclosures_at_double_text(self):
-        for i, state in enumerate(('Edit on hold', 'Files verified', 'Check needed', 'On hold')):
+        for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'On hold')):
             page = self.open(i)
             self.assertEqual(state, page.locator('.status').text_content())
+            self.assertIn('Approval and publication unchecked', page.locator('.scope').inner_text())
+            self.assertTrue(page.locator('.scope').evaluate('e => e.getBoundingClientRect().bottom < innerHeight'))
             self.assertEqual(['loaded'] * 3, page.evaluate('[...document.fonts].map(f => f.status)'))
             for button in page.locator('summary').all():
                 button.click()

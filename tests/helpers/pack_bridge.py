@@ -4,13 +4,17 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from post_pack_recovery_test import build, fixture, making, pack_review, piece_manifest, send, with_draft  # noqa: E402
+from post_pack_recovery_test import article, build, fixture, making, pack_review, piece_manifest, send, with_draft  # noqa: E402
 
 
 def run(request):
     root, piece = Path(request['root']), request['piece']
     out = root / 'packs'
     operation = request['operation']
+    if operation == 'evidence':
+        total = request['total']
+        fixture(root, total)
+        return {'article': article(total), 'csv': (root / f'export-{total}.csv').read_text(encoding='utf-8')}
     if operation == 'make':
         total = request['total']
         post = with_draft(fixture(root, total, piece), total, request['qa'], piece)
