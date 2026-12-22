@@ -2212,7 +2212,11 @@ def gate_self_test():
                    bare_joins([{'off': 0.0}, {'off': 3.0}, {'off': 4.0}], [(3.0, 9.0, 0.9)], []), [4.0]))
     # The cut's rate is the take's own: about 24 fps from teleprompter.com is made at 24, never 30.
     uneven = work / 'uneven-24.mp4'
-    ff('-f', 'lavfi', '-i', 'color=c=0x0C1512:s=108x192:r=24:d=2', '-vf', "setpts='PTS+0.002*sin(N)/TB'", '-fps_mode', 'passthrough',
+    # Keep 2 ms jitter below a frame and use enough frames that even a
+    # muxer omitting the last frame's duration stays below the 24.5 midpoint.
+    # FFmpeg 7 reported 48 frames / 1.958 s for the old two-second sample.
+    ff('-f', 'lavfi', '-i', 'color=c=0x0C1512:s=108x192:r=24:d=4',
+       '-vf', "settb=1/24000,setpts='PTS+0.002*sin(N)/TB'", '-enc_time_base', '1:24000', '-fps_mode', 'passthrough',
        '-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p', uneven)
     checks.append(('a take at about 24 fps is cut at 24; at 30, at 30; "fps" in the config wins',
                    (render_fps({}, uneven), render_fps({}, end), render_fps({'fps': 25}, uneven)), (24, 30, 25)))
