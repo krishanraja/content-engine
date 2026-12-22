@@ -305,7 +305,7 @@
      "type": "wildcard",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -421,7 +421,7 @@
      "type": "hero_mon",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00"
+     "at": "2026-12-22T16:25:56+00:00"
     }
    },
    {
@@ -539,7 +539,7 @@
      "type": "hero_mon",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00"
+     "at": "2026-12-22T16:25:56+00:00"
     }
    }
   ],
@@ -661,7 +661,7 @@
      "type": "hero_wed",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true,
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     }
@@ -775,7 +775,7 @@
      "type": "wildcard",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true,
      "thin_week": "a thin week: only two options passed every floor after a second gather"
     }
@@ -890,7 +890,7 @@
      "type": "hero_fri",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00"
+     "at": "2026-12-22T16:25:56+00:00"
     }
    },
    {
@@ -1014,7 +1014,7 @@
      "type": "wildcard",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -1117,13 +1117,137 @@
      "type": "hero_fri",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00"
+     "at": "2026-12-22T16:25:56+00:00"
     }
    }
   ]
  },
  "offdays": {
   "tue": [
+   {
+    "id": "nanobanana",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "Google's Nano Banana 3 splits an AI picture into editable layers and upscales it to 8K; five cards for designers.",
+      "Five-card explainer on Nano Banana 3, which splits a generated image into editable layers and upscales it to 8K."
+     ],
+     "against": 70
+    },
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "9to5Google, Google rolling out Nano Banana 3, new Gemini app image editor (2026-12-08)",
+     "url": "https://9to5google.com/2026/12/08/nano-banana-3/"
+    },
+    "sources": [],
+    "source_tag": "trade_press",
+    "copy": "Google's Nano Banana 3 image model splits a flat picture into layers, background, objects and text, fills in what was hidden behind each, and upscales to 8K. Five cards for designers and creators on what changed and how to use it.",
+    "hook": "Designers can now split a Nano Banana 3 image into layers and upscale it to 8K.",
+    "story": "9to5Google reported on 8 December that Google is rolling out Nano Banana 3 with a new image editor in the Gemini app. It can split a flat image into separate layers, the background, the objects and the text, filling in what was hidden behind each piece, edit a single object while leaving the rest untouched, and upscale native 1K and 2K outputs up to 8K.",
+    "fact": "9to5Google (2026-12-08): \"Prompt a flat image into separate layers: the background, the objects, and the text.\"",
+    "pitch": {
+     "see": "One generated picture peeling apart into its background, subject and text, like sheets of tracing paper.",
+     "lands": "A designer or creator learns the one change that makes AI images editable instead of take-it-or-leave-it, and where to try it.",
+     "why_now": "9to5Google, 2026-12-08.",
+     "share": "AI images now come apart in layers."
+    },
+    "shape": "story",
+    "dive": "The model separates an image into layers, so creators can move or change one element without regenerating the whole picture.",
+    "aim": "utility",
+    "funny": "AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
+     "our_take": "The post showed a new tool trick; ours tells a designer what it saves and what it costs."
+    },
+    "cards": [
+     {
+      "words": "AI images now come apart in layers.",
+      "picture": "One picture peeling into three sheets"
+     },
+     {
+      "words": "Move the subject, keep the background: no new picture needed.",
+      "picture": "Google's own layers demo"
+     },
+     {
+      "words": "Then upscale to 8K for print.",
+      "picture": "A small image beside its 8K version"
+     },
+     {
+      "words": "It fills in what was hidden behind each layer.",
+      "picture": "Google's own before-and-after"
+     },
+     {
+      "words": "Remake one old ad this week, layer by layer.",
+      "picture": "An ad split into layers on a desk"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "AI images now come apart in layers.",
+       "picture": "One picture peeling into three sheets"
+      },
+      {
+       "words": "Move the subject, keep the background: no new picture needed.",
+       "picture": "Google's own layers demo"
+      },
+      {
+       "words": "Then upscale to 8K for print.",
+       "picture": "A small image beside its 8K version"
+      },
+      {
+       "words": "It fills in what was hidden behind each layer.",
+       "picture": "Google's own before-and-after"
+      },
+      {
+       "words": "Remake one old ad this week, layer by layer.",
+       "picture": "An ad split into layers on a desk"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/"
+    },
+    "lens": {
+     "subject": "creator",
+     "who": "designers and creators",
+     "under_the_hood": "Image models now output separable layers, so a creator edits one element without regenerating the picture."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI image tools are adding editing controls designers already use, like layers and upscaling.",
+     "source_url": "https://9to5google.com/2026/12/08/nano-banana-3/",
+     "date": "2026-12-08"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 70.6,
+     "axes": {
+      "utility": 8.0,
+      "mechanism": null,
+      "named_thing": 10,
+      "fun_consume": 6.0,
+      "fun_produce": 7.0,
+      "fit": 7,
+      "absurdity_humour": 2.0
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-22T16:25:56+00:00"
+    },
+    "recommended": true
+   },
    {
     "id": "geminimac",
     "read_back": {
@@ -1234,7 +1358,6 @@
      "source_url": "https://www.macobserver.com/news/google-gemini-can-now-control-your-mac-without-a-paid-subscription/",
      "date": "2026-12-15"
     },
-    "recommended": true,
     "covers": [],
     "story_score": {
      "total": 77.3,
@@ -1250,134 +1373,8 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true,
-     "close_call": "close call, your pick"
-    }
-   },
-   {
-    "id": "nanobanana",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "Google's Nano Banana 3 splits an AI picture into editable layers and upscales it to 8K; five cards for designers.",
-      "Five-card explainer on Nano Banana 3, which splits a generated image into editable layers and upscales it to 8K."
-     ],
-     "against": 70
-    },
-    "kind": "explainer",
-    "format": "Explainer carousel, 5 cards, 4:5",
-    "source": {
-     "label": "9to5Google, Google rolling out Nano Banana 3, new Gemini app image editor (2026-12-08)",
-     "url": "https://9to5google.com/2026/12/08/nano-banana-3/"
-    },
-    "sources": [],
-    "source_tag": "trade_press",
-    "copy": "Google's Nano Banana 3 image model splits a flat picture into layers, background, objects and text, fills in what was hidden behind each, and upscales to 8K. Five cards for designers and creators on what changed and how to use it.",
-    "hook": "Designers can now split a Nano Banana 3 image into layers and upscale it to 8K.",
-    "story": "9to5Google reported on 8 December that Google is rolling out Nano Banana 3 with a new image editor in the Gemini app. It can split a flat image into separate layers, the background, the objects and the text, filling in what was hidden behind each piece, edit a single object while leaving the rest untouched, and upscale native 1K and 2K outputs up to 8K.",
-    "fact": "9to5Google (2026-12-08): \"Prompt a flat image into separate layers: the background, the objects, and the text.\"",
-    "pitch": {
-     "see": "One generated picture peeling apart into its background, subject and text, like sheets of tracing paper.",
-     "lands": "A designer or creator learns the one change that makes AI images editable instead of take-it-or-leave-it, and where to try it.",
-     "why_now": "9to5Google, 2026-12-08.",
-     "share": "AI images now come apart in layers."
-    },
-    "shape": "story",
-    "dive": "The model separates an image into layers, so creators can move or change one element without regenerating the whole picture.",
-    "aim": "utility",
-    "funny": "AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.",
-    "lookalike": {
-     "pattern": "tool-unlock",
-     "beats": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
-     "our_take": "The post showed a new tool trick; ours tells a designer what it saves and what it costs."
-    },
-    "cards": [
-     {
-      "words": "AI images now come apart in layers.",
-      "picture": "One picture peeling into three sheets"
-     },
-     {
-      "words": "Move the subject, keep the background: no new picture needed.",
-      "picture": "Google's own layers demo"
-     },
-     {
-      "words": "Then upscale to 8K for print.",
-      "picture": "A small image beside its 8K version"
-     },
-     {
-      "words": "It fills in what was hidden behind each layer.",
-      "picture": "Google's own before-and-after"
-     },
-     {
-      "words": "Remake one old ad this week, layer by layer.",
-      "picture": "An ad split into layers on a desk"
-     }
-    ],
-    "learned_from": [
-     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
-    ],
-    "direction": {
-     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
-     "format": "5 cards, 4:5",
-     "frames": [
-      {
-       "words": "AI images now come apart in layers.",
-       "picture": "One picture peeling into three sheets"
-      },
-      {
-       "words": "Move the subject, keep the background: no new picture needed.",
-       "picture": "Google's own layers demo"
-      },
-      {
-       "words": "Then upscale to 8K for print.",
-       "picture": "A small image beside its 8K version"
-      },
-      {
-       "words": "It fills in what was hidden behind each layer.",
-       "picture": "Google's own before-and-after"
-      },
-      {
-       "words": "Remake one old ad this week, layer by layer.",
-       "picture": "An ad split into layers on a desk"
-      }
-     ],
-     "tone": "Plain, useful and a little dry: the joke is in the facts.",
-     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
-     "inspo_url": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/"
-    },
-    "lens": {
-     "subject": "creator",
-     "who": "designers and creators",
-     "under_the_hood": "Image models now output separable layers, so a creator edits one element without regenerating the picture."
-    },
-    "trend": {
-     "lane": "technology",
-     "line": "AI image tools are adding editing controls designers already use, like layers and upscaling.",
-     "source_url": "https://9to5google.com/2026/12/08/nano-banana-3/",
-     "date": "2026-12-08"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 77.3,
-     "axes": {
-      "utility": 8.0,
-      "mechanism": null,
-      "named_thing": 10,
-      "fun_consume": 6.0,
-      "fun_produce": 7.0,
-      "fit": 7,
-      "absurdity_humour": null
-     },
-     "type": "explainer",
-     "floors_failed": [],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true,
-     "close_call": "close call, your pick"
+     "at": "2026-12-22T16:25:56+00:00",
+     "humour_unread": true
     }
    },
    {
@@ -1505,7 +1502,7 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -1616,7 +1613,7 @@
     },
     "covers": [],
     "story_score": {
-     "total": 66.7,
+     "total": 61.2,
      "axes": {
       "utility": 6.0,
       "mechanism": null,
@@ -1624,13 +1621,12 @@
       "fun_consume": 4.0,
       "fun_produce": 4.0,
       "fit": 10,
-      "absurdity_humour": null
+      "absurdity_humour": 2.0
      },
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
+     "at": "2026-12-22T16:25:56+00:00"
     }
    },
    {
@@ -1697,9 +1693,9 @@
     },
     "covers": [],
     "story_score": {
-     "total": 72.3,
+     "total": 54.0,
      "axes": {
-      "absurdity_humour": null,
+      "absurdity_humour": 2.0,
       "fun_consume": 7.0,
       "unique_angle": 10.0,
       "named_thing": 7,
@@ -1708,11 +1704,176 @@
      },
      "type": "offday_meme",
      "floors_failed": [
+      "a meme's humour reads as supported",
+      "a meme never needs explaining"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-22T16:25:56+00:00"
+    }
+   },
+   {
+    "id": "tplconfused",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "Will Ferrell meme: he says he is a little confused, captioned about Cloudflare's $7.9 billion deal for ordinary chips.",
+      "Will Ferrell meme captioned about the AI boom now needing $7.9 billion of ordinary chips."
+     ],
+     "against": 70
+    },
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782"
+    },
+    "copy": "Will Ferrell says, slowly, that he is feeling a little confused. It becomes a leader reading that Cloudflare will sell one AI company $7.9 billion of the ordinary chips.",
+    "hook": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+    "pitch": {
+     "see": "Meme: Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\". Captioned \"Me reading that the AI boom now needs $7.9 billion of the boring chips\".",
+     "lands": "The slow confusion is the gap between what we were told AI runs on and what the bills now say: the payoff lands on the hype, never on a person."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+    "template": {
+     "title": "Will Ferrell feeling a little confused",
+     "clip": {
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782",
+      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782",
+      "poster": "https://p19-common-sign.tiktokcdn-us.com/tos-no1a-p-0037-no/oE1mjVAH5HfQICkeLAQAVEt8V0XAqWIMAfIFqg~tplv-tiktokx-dmt-logom:tos-no1a-i-0068-no/ocPLtqMcXAgT5FMeAjygAFfIa8qQgIA8AVgVfQ.image?dr=9634&x-expires=1797872400&x-signature=hUJztluWlg09aAzfDe7ZMyyCwwg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+      "seconds": 8
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782"
+     },
+     "credit": "@viralgreenscreenhub on TikTok",
+     "what_happens": "Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\".",
+     "why_it_works": "The slow, polite confusion is the gap between what we were told AI runs on and what the bills now say: the joke lands on the hype, never on a person.",
+     "mechanism": [
+      "understatement",
+      "incongruity"
+     ],
+     "moment": null,
+     "date": "2026-11-10"
+    },
+    "caption_ideas": [
+     "Me reading that the AI boom now needs $7.9 billion of the boring chips",
+     "Me finding out the AI app costs 50% more if I buy it on my phone",
+     "Me when the AI agent asks for permission for the 61,435th time today"
+    ],
+    "trend": {
+     "lane": "money",
+     "line": "AI companies are signing long contracts for ordinary processors to run agents, beside graphics chips.",
+     "source_url": "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/",
+     "date": "2026-12-15"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 50.8,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 5.0,
+      "unique_angle": 0.0,
+      "named_thing": 7,
+      "fun_produce": 6.0,
+      "fit": 10
+     },
+     "type": "offday_meme",
+     "floors_failed": [
       "a meme's humour reads as supported (not read)",
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
+     "humour_unread": true
+    }
+   },
+   {
+    "id": "tplnervous",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "Sweating man meme: a nervous student in an oral exam reading out answers his AI agent wrote, captioned as a degree joke.",
+      "Nervous Paul meme captioned about reading out the answers an AI agent wrote in an oral exam."
+     ],
+     "against": 70
+    },
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021"
+    },
+    "copy": "A man sits sweating, glancing around nervously. It becomes the person whose AI agent earned their degree, in the oral exam.",
+    "hook": "Me in the oral exam reading out the answers my AI agent wrote",
+    "pitch": {
+     "see": "Meme: a man sweats and glances about nervously. Captioned \"Me in the oral exam reading out the answers my AI agent wrote\".",
+     "lands": "The sweat is the moment a shortcut has to pass for the real thing: the payoff lands on the shortcut, never on a person."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "Me in the oral exam reading out the answers my AI agent wrote",
+    "template": {
+     "title": "Nervous Paul",
+     "clip": {
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021",
+      "page": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021",
+      "poster": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/oYOfZyAtIiT1bPrD7trEjBoBIIs0SqnfgATisR~tplv-tiktokx-origin.image?dr=9636&x-expires=1797872400&x-signature=j0sIvliHDpR7rP7JudyhhqlbSR4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
+      "seconds": 17
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021"
+     },
+     "credit": "@greenscreenmemes.com on TikTok",
+     "what_happens": "A man sits sweating and glancing around nervously.",
+     "why_it_works": "Visible nerves are the instant a shortcut has to pass for the real thing in front of someone: the joke lands on the shortcut, never on a person.",
+     "mechanism": [
+      "exaggeration",
+      "irony"
+     ],
+     "moment": null,
+     "date": "2026-12-17"
+    },
+    "caption_ideas": [
+     "Me in the oral exam reading out the answers my AI agent wrote",
+     "The candidate handed a laptop with the internet switched off",
+     "Me watching the AI click Delete, hoping it pauses like it promised"
+    ],
+    "trend": {
+     "lane": "behaviour",
+     "line": "People are using AI agents to complete whole courses and applications on their behalf.",
+     "source_url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
+     "date": "2026-12-15"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 49.2,
+     "axes": {
+      "absurdity_humour": null,
+      "fun_consume": 7.0,
+      "unique_angle": 0.0,
+      "named_thing": 4,
+      "fun_produce": 7.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme's humour reads as supported (not read)",
+      "a meme never needs explaining (not read)"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -1820,9 +1981,9 @@
     },
     "covers": [],
     "story_score": {
-     "total": 56.7,
+     "total": 47.5,
      "axes": {
-      "absurdity_humour": null,
+      "absurdity_humour": 2.0,
       "fun_consume": 7.0,
       "named_thing": 7,
       "fun_produce": 6.0,
@@ -1833,182 +1994,138 @@
      },
      "type": "offday_short",
      "floors_failed": [
-      "a short leads on humour the engine can read (not read)",
-      "a short's joke never needs explaining (not read)"
+      "a short's joke never needs explaining"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
-    }
-   },
-   {
-    "id": "tplconfused",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "Will Ferrell meme: he says he is a little confused, captioned about Cloudflare's $7.9 billion deal for ordinary chips.",
-      "Will Ferrell meme captioned about the AI boom now needing $7.9 billion of ordinary chips."
-     ],
-     "against": 70
-    },
-    "kind": "meme",
-    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
-    "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782"
-    },
-    "copy": "Will Ferrell says, slowly, that he is feeling a little confused. It becomes a leader reading that Cloudflare will sell one AI company $7.9 billion of the ordinary chips.",
-    "hook": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
-    "pitch": {
-     "see": "Meme: Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\". Captioned \"Me reading that the AI boom now needs $7.9 billion of the boring chips\".",
-     "lands": "The slow confusion is the gap between what we were told AI runs on and what the bills now say: the payoff lands on the hype, never on a person."
-    },
-    "aim": "humour",
-    "shape": "story",
-    "funny": "Me reading that the AI boom now needs $7.9 billion of the boring chips",
-    "template": {
-     "title": "Will Ferrell feeling a little confused",
-     "clip": {
-      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782",
-      "page": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782",
-      "poster": "https://p19-common-sign.tiktokcdn-us.com/tos-no1a-p-0037-no/oE1mjVAH5HfQICkeLAQAVEt8V0XAqWIMAfIFqg~tplv-tiktokx-dmt-logom:tos-no1a-i-0068-no/ocPLtqMcXAgT5FMeAjygAFfIa8qQgIA8AVgVfQ.image?dr=9634&x-expires=1797872400&x-signature=hUJztluWlg09aAzfDe7ZMyyCwwg%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
-      "seconds": 8
-     },
-     "found": {
-      "place": "tiktok",
-      "label": "TikTok, #memetemplate",
-      "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782"
-     },
-     "credit": "@viralgreenscreenhub on TikTok",
-     "what_happens": "Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\".",
-     "why_it_works": "The slow, polite confusion is the gap between what we were told AI runs on and what the bills now say: the joke lands on the hype, never on a person.",
-     "mechanism": [
-      "understatement",
-      "incongruity"
-     ],
-     "moment": null,
-     "date": "2026-11-10"
-    },
-    "caption_ideas": [
-     "Me reading that the AI boom now needs $7.9 billion of the boring chips",
-     "Me finding out the AI app costs 50% more if I buy it on my phone",
-     "Me when the AI agent asks for permission for the 61,435th time today"
-    ],
-    "trend": {
-     "lane": "money",
-     "line": "AI companies are signing long contracts for ordinary processors to run agents, beside graphics chips.",
-     "source_url": "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/",
-     "date": "2026-12-15"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 50.8,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 5.0,
-      "unique_angle": 0.0,
-      "named_thing": 7,
-      "fun_produce": 6.0,
-      "fit": 10
-     },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
-    }
-   },
-   {
-    "id": "tplnervous",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "Sweating man meme: a nervous student in an oral exam reading out answers his AI agent wrote, captioned as a degree joke.",
-      "Nervous Paul meme captioned about reading out the answers an AI agent wrote in an oral exam."
-     ],
-     "against": 70
-    },
-    "kind": "meme",
-    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
-    "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021"
-    },
-    "copy": "A man sits sweating, glancing around nervously. It becomes the person whose AI agent earned their degree, in the oral exam.",
-    "hook": "Me in the oral exam reading out the answers my AI agent wrote",
-    "pitch": {
-     "see": "Meme: a man sweats and glances about nervously. Captioned \"Me in the oral exam reading out the answers my AI agent wrote\".",
-     "lands": "The sweat is the moment a shortcut has to pass for the real thing: the payoff lands on the shortcut, never on a person."
-    },
-    "aim": "humour",
-    "shape": "story",
-    "funny": "Me in the oral exam reading out the answers my AI agent wrote",
-    "template": {
-     "title": "Nervous Paul",
-     "clip": {
-      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021",
-      "page": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021",
-      "poster": "https://p19-common-sign.tiktokcdn-us.com/tos-useast5-p-0068-tx/oYOfZyAtIiT1bPrD7trEjBoBIIs0SqnfgATisR~tplv-tiktokx-origin.image?dr=9636&x-expires=1797872400&x-signature=j0sIvliHDpR7rP7JudyhhqlbSR4%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=useast8",
-      "seconds": 17
-     },
-     "found": {
-      "place": "tiktok",
-      "label": "TikTok, #memetemplate",
-      "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021"
-     },
-     "credit": "@greenscreenmemes.com on TikTok",
-     "what_happens": "A man sits sweating and glancing around nervously.",
-     "why_it_works": "Visible nerves are the instant a shortcut has to pass for the real thing in front of someone: the joke lands on the shortcut, never on a person.",
-     "mechanism": [
-      "exaggeration",
-      "irony"
-     ],
-     "moment": null,
-     "date": "2026-12-17"
-    },
-    "caption_ideas": [
-     "Me in the oral exam reading out the answers my AI agent wrote",
-     "The candidate handed a laptop with the internet switched off",
-     "Me watching the AI click Delete, hoping it pauses like it promised"
-    ],
-    "trend": {
-     "lane": "behaviour",
-     "line": "People are using AI agents to complete whole courses and applications on their behalf.",
-     "source_url": "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/",
-     "date": "2026-12-15"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 49.2,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
-      "unique_angle": 0.0,
-      "named_thing": 4,
-      "fun_produce": 7.0,
-      "fit": 7
-     },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
+     "at": "2026-12-22T16:25:56+00:00"
     }
    }
   ],
   "thu": [
+   {
+    "id": "synthid",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "Google's SynthID Detector checks images, video and audio for hidden AI marks before you post them; five cards for marketers.",
+      "Five-card explainer on Google's SynthID Detector, which checks images, video and audio for AI watermarks before you post."
+     ],
+     "against": 70
+    },
+    "kind": "explainer",
+    "format": "Explainer carousel, 5 cards, 4:5",
+    "source": {
+     "label": "Google, New updates to SynthID Detector (2026-12-10)",
+     "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
+    },
+    "sources": [],
+    "source_tag": "engine_research",
+    "copy": "Google's SynthID Detector now checks images, video and audio for the hidden marks AI makers add, and its Verify AI API is open for images. Five cards for marketing teams on checking where a picture came from before you post it.",
+    "hook": "Brands can now check a picture's AI origin with Google's SynthID Detector before they post it.",
+    "story": "Google said on 10 December that SynthID Detector now checks images, video and audio for SynthID watermarks and C2PA content credentials, and that its Verify AI API is generally available for images. OpenAI, NVIDIA, Kakao, Apple and HeyGen are named partners.",
+    "fact": "Google, New updates to SynthID Detector (2026-12-10): the Verify AI API is generally available for images.",
+    "pitch": {
+     "see": "A magnifying glass over a product photo, revealing a faint maker's stamp.",
+     "lands": "A marketing lead learns there is now a quick check for where a picture came from, and what it can and cannot read.",
+     "why_now": "Google, 2026-12-10.",
+     "share": "Check where a picture came from before you post it."
+    },
+    "shape": "story",
+    "dive": "AI makers embed an invisible watermark or a signed credential in what they generate, and the detector reads those marks back.",
+    "aim": "utility",
+    "funny": "Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.",
+    "lookalike": {
+     "pattern": "tool-unlock",
+     "beats": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
+     "our_take": "The post showed a new tool; ours tells a marketing team when to use it and what it misses."
+    },
+    "cards": [
+     {
+      "words": "Check where a picture came from before you post it.",
+      "picture": "A magnifying glass over a product photo"
+     },
+     {
+      "words": "SynthID Detector reads the hidden marks AI makers add.",
+      "picture": "Google's own detector screen"
+     },
+     {
+      "words": "Images, video and audio. The API is open for images.",
+      "picture": "Three file icons with ticks"
+     },
+     {
+      "words": "It reads marks from Google, OpenAI, NVIDIA and others. No mark, no answer.",
+      "picture": "A partner logo row beside a blank stamp"
+     },
+     {
+      "words": "Run your next campaign's images through it first.",
+      "picture": "A campaign folder with a tick"
+     }
+    ],
+    "learned_from": [
+     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
+    ],
+    "direction": {
+     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
+     "format": "5 cards, 4:5",
+     "frames": [
+      {
+       "words": "Check where a picture came from before you post it.",
+       "picture": "A magnifying glass over a product photo"
+      },
+      {
+       "words": "SynthID Detector reads the hidden marks AI makers add.",
+       "picture": "Google's own detector screen"
+      },
+      {
+       "words": "Images, video and audio. The API is open for images.",
+       "picture": "Three file icons with ticks"
+      },
+      {
+       "words": "It reads marks from Google, OpenAI, NVIDIA and others. No mark, no answer.",
+       "picture": "A partner logo row beside a blank stamp"
+      },
+      {
+       "words": "Run your next campaign's images through it first.",
+       "picture": "A campaign folder with a tick"
+      }
+     ],
+     "tone": "Plain, useful and a little dry: the joke is in the facts.",
+     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
+     "inspo_url": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/"
+    },
+    "lens": {
+     "subject": "business",
+     "who": "Google",
+     "under_the_hood": "AI makers embed invisible marks in what they generate, and a detector reads them back to show where content came from."
+    },
+    "trend": {
+     "lane": "technology",
+     "line": "AI companies are agreeing shared marks so pictures and video can be traced to the tool that made them.",
+     "source_url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+     "date": "2026-12-10"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 49.4,
+     "axes": {
+      "utility": 6.0,
+      "mechanism": null,
+      "named_thing": 7,
+      "fun_consume": 5.0,
+      "fun_produce": 5.0,
+      "fit": 4,
+      "absurdity_humour": 0.0
+     },
+     "type": "explainer",
+     "floors_failed": [],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-22T16:25:56+00:00"
+    },
+    "recommended": true
+   },
    {
     "id": "zendesk",
     "read_back": {
@@ -2115,7 +2232,6 @@
      "date": "2026-12-14"
     },
     "covers": [],
-    "recommended": true,
     "story_score": {
      "total": 71.3,
      "axes": {
@@ -2130,9 +2246,8 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true,
-     "close_call": "close call, your pick"
+     "at": "2026-12-22T16:25:56+00:00",
+     "humour_unread": true
     }
    },
    {
@@ -2255,9 +2370,8 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true,
-     "close_call": "close call, your pick"
+     "at": "2026-12-22T16:25:56+00:00",
+     "humour_unread": true
     }
    },
    {
@@ -2385,131 +2499,7 @@
      "type": "explainer",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
-    }
-   },
-   {
-    "id": "synthid",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "Google's SynthID Detector checks images, video and audio for hidden AI marks before you post them; five cards for marketers.",
-      "Five-card explainer on Google's SynthID Detector, which checks images, video and audio for AI watermarks before you post."
-     ],
-     "against": 70
-    },
-    "kind": "explainer",
-    "format": "Explainer carousel, 5 cards, 4:5",
-    "source": {
-     "label": "Google, New updates to SynthID Detector (2026-12-10)",
-     "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
-    },
-    "sources": [],
-    "source_tag": "engine_research",
-    "copy": "Google's SynthID Detector now checks images, video and audio for the hidden marks AI makers add, and its Verify AI API is open for images. Five cards for marketing teams on checking where a picture came from before you post it.",
-    "hook": "Brands can now check a picture's AI origin with Google's SynthID Detector before they post it.",
-    "story": "Google said on 10 December that SynthID Detector now checks images, video and audio for SynthID watermarks and C2PA content credentials, and that its Verify AI API is generally available for images. OpenAI, NVIDIA, Kakao, Apple and HeyGen are named partners.",
-    "fact": "Google, New updates to SynthID Detector (2026-12-10): the Verify AI API is generally available for images.",
-    "pitch": {
-     "see": "A magnifying glass over a product photo, revealing a faint maker's stamp.",
-     "lands": "A marketing lead learns there is now a quick check for where a picture came from, and what it can and cannot read.",
-     "why_now": "Google, 2026-12-10.",
-     "share": "Check where a picture came from before you post it."
-    },
-    "shape": "story",
-    "dive": "AI makers embed an invisible watermark or a signed credential in what they generate, and the detector reads those marks back.",
-    "aim": "utility",
-    "funny": "Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.",
-    "lookalike": {
-     "pattern": "tool-unlock",
-     "beats": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/",
-     "our_take": "The post showed a new tool; ours tells a marketing team when to use it and what it misses."
-    },
-    "cards": [
-     {
-      "words": "Check where a picture came from before you post it.",
-      "picture": "A magnifying glass over a product photo"
-     },
-     {
-      "words": "SynthID Detector reads the hidden marks AI makers add.",
-      "picture": "Google's own detector screen"
-     },
-     {
-      "words": "Images, video and audio. The API is open for images.",
-      "picture": "Three file icons with ticks"
-     },
-     {
-      "words": "It reads marks from Google, OpenAI, NVIDIA and others. No mark, no answer.",
-      "picture": "A partner logo row beside a blank stamp"
-     },
-     {
-      "words": "Run your next campaign's images through it first.",
-      "picture": "A campaign folder with a tick"
-     }
-    ],
-    "learned_from": [
-     "\"be really helpful to the layperson to understand what they can use when\" (your Improve, 9 Nov, of the lookalikes explainer)"
-    ],
-    "direction": {
-     "look": "The v5 explainer look, modelled on the new-tool carousels in your Instagram inspo sheet",
-     "format": "5 cards, 4:5",
-     "frames": [
-      {
-       "words": "Check where a picture came from before you post it.",
-       "picture": "A magnifying glass over a product photo"
-      },
-      {
-       "words": "SynthID Detector reads the hidden marks AI makers add.",
-       "picture": "Google's own detector screen"
-      },
-      {
-       "words": "Images, video and audio. The API is open for images.",
-       "picture": "Three file icons with ticks"
-      },
-      {
-       "words": "It reads marks from Google, OpenAI, NVIDIA and others. No mark, no answer.",
-       "picture": "A partner logo row beside a blank stamp"
-      },
-      {
-       "words": "Run your next campaign's images through it first.",
-       "picture": "A campaign folder with a tick"
-      }
-     ],
-     "tone": "Plain, useful and a little dry: the joke is in the facts.",
-     "kit": "v5 Library explainer set: house type, brand palette, the vendor screenshot as the hero picture",
-     "inspo_url": "https://www.instagram.com/getintoai/p/DfR9kIEk0d_/"
-    },
-    "lens": {
-     "subject": "business",
-     "who": "Google",
-     "under_the_hood": "AI makers embed invisible marks in what they generate, and a detector reads them back to show where content came from."
-    },
-    "trend": {
-     "lane": "technology",
-     "line": "AI companies are agreeing shared marks so pictures and video can be traced to the tool that made them.",
-     "source_url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
-     "date": "2026-12-10"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 56.0,
-     "axes": {
-      "utility": 6.0,
-      "mechanism": null,
-      "named_thing": 7,
-      "fun_consume": 5.0,
-      "fun_produce": 5.0,
-      "fit": 4,
-      "absurdity_humour": null
-     },
-     "type": "explainer",
-     "floors_failed": [],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -2592,90 +2582,7 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
-    }
-   },
-   {
-    "id": "tplcrowd",
-    "read_back": {
-     "readers": [
-      "fresh reader A (a17cdcb7)",
-      "fresh reader B (abe35d1e)"
-     ],
-     "says": [
-      "DiCaprio walking out to a roaring crowd, captioned as the one AI agent that finished its task, walking past the other 42,999.",
-      "DiCaprio meme captioned about the one AI agent that finished its task, walking past the other 42,999."
-     ],
-     "against": 70
-    },
-    "kind": "meme",
-    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
-    "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061"
-    },
-    "copy": "Leonardo DiCaprio walks out to a roaring crowd. It becomes the one AI agent that actually finished its task, greeted by the other 42,999.",
-    "hook": "The one AI agent that finished its task, walking past the other 42,999",
-    "pitch": {
-     "see": "Meme: DiCaprio walks out to a roaring crowd of fans. Captioned \"The one AI agent that finished its task, walking past the other 42,999\".",
-     "lands": "The hero's welcome for doing the job is the gap between activity and results: the payoff lands on the hype, never on a person."
-    },
-    "aim": "humour",
-    "shape": "story",
-    "funny": "The one AI agent that finished its task, walking past the other 42,999",
-    "template": {
-     "title": "DiCaprio and the crowd",
-     "clip": {
-      "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061",
-      "page": "https://www.tiktok.com/@flurrist/video/7272749964328013061",
-      "poster": "https://p16-common-sign.tiktokcdn.com/tos-maliva-p-0068/oIEVG2IgS2AeCDffP4rOK2bAZ8nBCCFQcB0JDb~tplv-tiktokx-origin.image?dr=14575&x-expires=1797872400&x-signature=bxozvo7vUKdKpAGGgJSGgLugMpw%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my",
-      "seconds": 11
-     },
-     "found": {
-      "place": "tiktok",
-      "label": "TikTok, #memetemplate",
-      "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061"
-     },
-     "credit": "@flurrist on TikTok",
-     "what_happens": "Leonardo DiCaprio walks out to a roaring crowd of fans.",
-     "why_it_works": "A hero's welcome for simply doing the job exposes how low the bar has slipped: the joke lands on the hype, never on a person.",
-     "mechanism": [
-      "exaggeration",
-      "irony"
-     ],
-     "moment": null,
-     "date": "2023-09-07"
-    },
-    "caption_ideas": [
-     "The one AI agent that finished its task, walking past the other 42,999",
-     "The candidate who wrote their own cover letter",
-     "The AI query that used the median 0.33 watt-hours"
-    ],
-    "trend": {
-     "lane": "technology",
-     "line": "Companies are running thousands of AI agents at once and struggling to measure their real output.",
-     "source_url": "https://www.anthropic.com/institute/scaling-agents",
-     "date": "2026-12-15"
-    },
-    "covers": [],
-    "story_score": {
-     "total": 62.2,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 6.0,
-      "unique_angle": 5.62,
-      "named_thing": 7,
-      "fun_produce": 6.0,
-      "fit": 7
-     },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -2808,7 +2715,7 @@
       "a short's joke never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    },
@@ -2891,8 +2798,89 @@
       "a meme never needs explaining (not read)"
      ],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
+    }
+   },
+   {
+    "id": "tplcrowd",
+    "read_back": {
+     "readers": [
+      "fresh reader A (a17cdcb7)",
+      "fresh reader B (abe35d1e)"
+     ],
+     "says": [
+      "DiCaprio walking out to a roaring crowd, captioned as the one AI agent that finished its task, walking past the other 42,999.",
+      "DiCaprio meme captioned about the one AI agent that finished its task, walking past the other 42,999."
+     ],
+     "against": 70
+    },
+    "kind": "meme",
+    "format": "Meme template, your caption on the clip, 9:16 and 4:5",
+    "source": {
+     "label": "TikTok, #memetemplate",
+     "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061"
+    },
+    "copy": "Leonardo DiCaprio walks out to a roaring crowd. It becomes the one AI agent that actually finished its task, greeted by the other 42,999.",
+    "hook": "The one AI agent that finished its task, walking past the other 42,999",
+    "pitch": {
+     "see": "Meme: DiCaprio walks out to a roaring crowd of fans. Captioned \"The one AI agent that finished its task, walking past the other 42,999\".",
+     "lands": "The hero's welcome for doing the job is the gap between activity and results: the payoff lands on the hype, never on a person."
+    },
+    "aim": "humour",
+    "shape": "story",
+    "funny": "The one AI agent that finished its task, walking past the other 42,999",
+    "template": {
+     "title": "DiCaprio and the crowd",
+     "clip": {
+      "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061",
+      "page": "https://www.tiktok.com/@flurrist/video/7272749964328013061",
+      "poster": "https://p16-common-sign.tiktokcdn.com/tos-maliva-p-0068/oIEVG2IgS2AeCDffP4rOK2bAZ8nBCCFQcB0JDb~tplv-tiktokx-origin.image?dr=14575&x-expires=1797872400&x-signature=bxozvo7vUKdKpAGGgJSGgLugMpw%3D&t=4d5b0474&ps=13740610&shp=81f88b70&shcp=43f4a2f9&idc=my",
+      "seconds": 11
+     },
+     "found": {
+      "place": "tiktok",
+      "label": "TikTok, #memetemplate",
+      "url": "https://www.tiktok.com/@flurrist/video/7272749964328013061"
+     },
+     "credit": "@flurrist on TikTok",
+     "what_happens": "Leonardo DiCaprio walks out to a roaring crowd of fans.",
+     "why_it_works": "A hero's welcome for simply doing the job exposes how low the bar has slipped: the joke lands on the hype, never on a person.",
+     "mechanism": [
+      "exaggeration",
+      "irony"
+     ],
+     "moment": null,
+     "date": "2023-09-07"
+    },
+    "caption_ideas": [
+     "The one AI agent that finished its task, walking past the other 42,999",
+     "The candidate who wrote their own cover letter",
+     "The AI query that used the median 0.33 watt-hours"
+    ],
+    "trend": {
+     "lane": "technology",
+     "line": "Companies are running thousands of AI agents at once and struggling to measure their real output.",
+     "source_url": "https://www.anthropic.com/institute/scaling-agents",
+     "date": "2026-12-15"
+    },
+    "covers": [],
+    "story_score": {
+     "total": 47.4,
+     "axes": {
+      "absurdity_humour": 2.0,
+      "fun_consume": 6.0,
+      "unique_angle": 5.62,
+      "named_thing": 7,
+      "fun_produce": 6.0,
+      "fit": 7
+     },
+     "type": "offday_meme",
+     "floors_failed": [
+      "a meme never needs explaining"
+     ],
+     "rubric_version": "story-score/2",
+     "at": "2026-12-22T16:25:56+00:00"
     }
    }
   ],
@@ -3403,7 +3391,7 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true,
      "close_call": "close call, your pick"
     },
@@ -3620,7 +3608,7 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true,
      "close_call": "close call, your pick"
     }
@@ -3829,8 +3817,7 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
-     "humour_unread": true
+     "at": "2026-12-22T16:25:56+00:00"
     }
    },
    {
@@ -4048,7 +4035,7 @@
      "type": "goodnews",
      "floors_failed": [],
      "rubric_version": "story-score/2",
-     "at": "2026-12-20T11:27:17+00:00",
+     "at": "2026-12-22T16:25:56+00:00",
      "humour_unread": true
     }
    }

@@ -1,126 +1,8 @@
 {
  "rubric_version": "story-score/2",
  "week": "2026-12-28",
- "at": "2026-12-20T11:27:23+00:00",
+ "at": "2026-12-22T16:26:04+00:00",
  "options": {
-  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": {
-   "total": 61.0,
-   "axes": {
-    "whys": 8,
-    "scale": 8.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": 2.0,
-    "fun_consume": 6.0,
-    "fun_produce": 7.0,
-    "fit": 10,
-    "named_thing": 10
-   },
-   "type": "hero_mon",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [],
-   "floored": false,
-   "humour_unread": false,
-   "read_weight": 10.0,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 5,
-    "landing_ok": true,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": true,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": "ambiguous",
-    "needs_explaining": true,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null
-   },
-   "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "a $7.9 billion seven-year contract filed in an 8-K moves AI compute spending towards ordinary CPUs, which changes what suppliers pass on to every business paying for agents",
-    "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle 2",
-    "fun_consume": "the \"chip that mostly sits and waits\" line is worth repeating, but the buyer is unnamed, so there is no named thing to recognise",
-    "fun_produce": "the receipt-prints format fits ($2.3 billion of capex in, $7.9 billion billed) with the 8-K exhibit as screen proof, though an unnamed buyer weakens the named-then-money pattern",
-    "fit": "Capabilities, models & tools, Economics & macro, Technical trends & movements, with its economics, in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist"
-   },
-   "angle": {
-    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#aa617af446f3",
-    "lens": "own",
-    "text": "On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
-   "story_feedback": {
-    "kind": "other",
-    "eligible": true,
-    "lift": 0,
-    "reason": "2 pieces in this series drew 9 visits in the first week. Sign-ups unknown. Too early to change the order.",
-    "since": "2026-11-02"
-   }
-  },
-  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
-   "total": 57.8,
-   "axes": {
-    "whys": 8,
-    "scale": 8.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": 0.0,
-    "fun_consume": 6.0,
-    "fun_produce": 6.0,
-    "fit": 10,
-    "named_thing": 10
-   },
-   "type": "hero_mon",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [],
-   "floored": false,
-   "humour_unread": false,
-   "read_weight": 10.0,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 5,
-    "landing_ok": true,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": true,
-    "mechanism_rungs": 2,
-    "counter_rungs": 3,
-    "comic_reading": "not_supported",
-    "needs_explaining": true,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null
-   },
-   "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "Anthropic borrowing about $17 billion from Goldman Sachs and Apollo against Nvidia chips makes chips a lending asset, with a measurable effect on how AI capacity is priced across the sector",
-    "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle 0",
-    "fun_consume": "the used-van repossession line is memorable, but the story is early talks reported second-hand and the bank-lending idea is abstract for a busy reader",
-    "fun_produce": "the mechanism image (chips financed like aircraft or vans) and the dated-prediction format fit, but the only proof object is a Bloomberg headline of talks, not a signed deal",
-    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist"
-   },
-   "angle": {
-    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#8db798c33649",
-    "lens": "own",
-    "text": "Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
-   "story_feedback": {
-    "kind": "other",
-    "eligible": true,
-    "lift": 0,
-    "reason": "2 pieces in this series drew 9 visits in the first week. Sign-ups unknown. Too early to change the order.",
-    "since": "2026-11-02"
-   }
-  },
   "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d": {
    "total": 73.1,
    "axes": {
@@ -173,7 +55,125 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
+  },
+  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": {
+   "total": 61.0,
+   "axes": {
+    "whys": 8,
+    "scale": 8.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": 2.0,
+    "fun_consume": 6.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": "ambiguous",
+    "needs_explaining": true,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 2 inferred",
+    "scale": "a $7.9 billion seven-year contract filed in an 8-K moves AI compute spending towards ordinary CPUs, which changes what suppliers pass on to every business paying for agents",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact None, angle 2",
+    "fun_consume": "the \"chip that mostly sits and waits\" line is worth repeating, but the buyer is unnamed, so there is no named thing to recognise",
+    "fun_produce": "the receipt-prints format fits ($2.3 billion of capex in, $7.9 billion billed) with the 8-K exhibit as screen proof, though an unnamed buyer weakens the named-then-money pattern",
+    "fit": "Capabilities, models & tools, Economics & macro, Technical trends & movements, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#aa617af446f3",
+    "lens": "own",
+    "text": "On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-22T16:25:56+00:00",
+   "story_feedback": {
+    "kind": "other",
+    "eligible": true,
+    "lift": 0,
+    "reason": "2 pieces in this series drew 9 visits in the first week. Sign-ups unknown. Too early to change the order.",
+    "since": "2026-11-02"
+   }
+  },
+  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
+   "total": 57.8,
+   "axes": {
+    "whys": 8,
+    "scale": 8.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": 0.0,
+    "fun_consume": 6.0,
+    "fun_produce": 6.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 2,
+    "counter_rungs": 3,
+    "comic_reading": "not_supported",
+    "needs_explaining": true,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 2 inferred",
+    "scale": "Anthropic borrowing about $17 billion from Goldman Sachs and Apollo against Nvidia chips makes chips a lending asset, with a measurable effect on how AI capacity is priced across the sector",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle 0",
+    "fun_consume": "the used-van repossession line is memorable, but the story is early talks reported second-hand and the bank-lending idea is abstract for a busy reader",
+    "fun_produce": "the mechanism image (chips financed like aircraft or vans) and the dated-prediction format fit, but the only proof object is a Bloomberg headline of talks, not a signed deal",
+    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#8db798c33649",
+    "lens": "own",
+    "text": "Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-22T16:25:56+00:00",
+   "story_feedback": {
+    "kind": "other",
+    "eligible": true,
+    "lift": 0,
+    "reason": "2 pieces in this series drew 9 visits in the first week. Sign-ups unknown. Too early to change the order.",
+    "since": "2026-11-02"
+   }
   },
   "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": {
    "total": 66.4,
@@ -227,7 +227,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-22T16:25:56+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -288,7 +288,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-22T16:25:56+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -347,66 +347,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
-   "story_feedback": {
-    "kind": "other",
-    "eligible": true,
-    "lift": 0,
-    "reason": "2 pieces in this series drew 4 visits in the first week. Sign-ups unknown. Too early to change the order.",
-    "since": "2026-11-02"
-   }
-  },
-  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": {
-   "total": 50.2,
-   "axes": {
-    "whys": 8,
-    "scale": 3.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": 1.0,
-    "fun_consume": 8.0,
-    "fun_produce": 8.0,
-    "fit": 7,
-    "named_thing": 10
-   },
-   "type": "hero_fri",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [],
-   "floored": false,
-   "humour_unread": false,
-   "read_weight": 10.0,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 5,
-    "landing_ok": true,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": "not_supported",
-    "needs_explaining": true,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null
-   },
-   "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "it is one creator's live stream, with half a million views but no money or work consequence beyond the illustration",
-    "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact 2, angle 0",
-    "fun_consume": "a famous streamer's AI workers downing tools to play the game they were building is a shareable, named moment",
-    "fun_produce": "there is real footage to show (separate Claude Code sessions for cars, islands and graphics) and the everyday-debate format (no-code as management) fits, matching the workplace-absurdity evidence, though stream-clip rights need checking",
-    "fit": "Capabilities, models & tools, Creativity & creative industries in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist"
-   },
-   "angle": {
-    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#31c1534fd565",
-    "lens": "own",
-    "text": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-22T16:25:56+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -467,12 +408,71 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-22T16:25:56+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
     "lift": 0,
     "reason": "2 pieces in this series drew 9 visits in the first week. Sign-ups unknown. Too early to change the order.",
+    "since": "2026-11-02"
+   }
+  },
+  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": {
+   "total": 50.2,
+   "axes": {
+    "whys": 8,
+    "scale": 3.0,
+    "unique_angle": 0.0,
+    "absurdity_humour": 1.0,
+    "fun_consume": 8.0,
+    "fun_produce": 8.0,
+    "fit": 7,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": "not_supported",
+    "needs_explaining": true,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 2 inferred",
+    "scale": "it is one creator's live stream, with half a million views but no money or work consequence beyond the illustration",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 2, angle 0",
+    "fun_consume": "a famous streamer's AI workers downing tools to play the game they were building is a shareable, named moment",
+    "fun_produce": "there is real footage to show (separate Claude Code sessions for cars, islands and graphics) and the everyday-debate format (no-code as management) fits, matching the workplace-absurdity evidence, though stream-clip rights need checking",
+    "fit": "Capabilities, models & tools, Creativity & creative industries in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#31c1534fd565",
+    "lens": "own",
+    "text": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-22T16:25:56+00:00",
+   "story_feedback": {
+    "kind": "other",
+    "eligible": true,
+    "lift": 0,
+    "reason": "2 pieces in this series drew 4 visits in the first week. Sign-ups unknown. Too early to change the order.",
     "since": "2026-11-02"
    }
   },
@@ -523,10 +523,10 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/nanobanana": {
-   "total": 77.3,
+   "total": 70.6,
    "axes": {
     "utility": 8.0,
     "mechanism": null,
@@ -534,18 +534,17 @@
     "fun_consume": 6.0,
     "fun_produce": 7.0,
     "fit": 7,
-    "absurdity_humour": null
+    "absurdity_humour": 2.0
    },
    "type": "explainer",
    "floors_failed": [],
    "notes": [],
    "unread": [
-    "absurdity_humour",
     "mechanism"
    ],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
@@ -555,8 +554,8 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "carousel_format": true
@@ -568,7 +567,7 @@
     "fun_consume": "splitting a flat image into layers is a visible \"oh, that is handy\" moment, and the cake you can now unbake is a good image",
     "fun_produce": "the carousel has a clear show object: a flat image pulled apart into background, objects and text, then upscaled to 8K",
     "fit": "Creativity & creative industries in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
+    "absurdity_humour": "humour engine: fact None, angle 2"
    },
    "angle": {
     "id": "tue/nanobanana#45f273bc68bf",
@@ -577,7 +576,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/musevideo": {
    "total": 70.0,
@@ -631,10 +630,10 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/mistral5": {
-   "total": 66.7,
+   "total": 61.2,
    "axes": {
     "utility": 6.0,
     "mechanism": null,
@@ -642,18 +641,17 @@
     "fun_consume": 4.0,
     "fun_produce": 4.0,
     "fit": 10,
-    "absurdity_humour": null
+    "absurdity_humour": 2.0
    },
    "type": "explainer",
    "floors_failed": [],
    "notes": [],
    "unread": [
-    "absurdity_humour",
     "mechanism"
    ],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
@@ -663,8 +661,8 @@
     "money_figure_sourced": true,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "carousel_format": true
@@ -676,7 +674,7 @@
     "fun_consume": "a price per million tokens and a downloadable model are useful but flat for a business leader",
     "fun_produce": "there is little to show beyond a price table, so the carousel reads as text over stills",
     "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
+    "absurdity_humour": "humour engine: fact None, angle 2"
    },
    "angle": {
     "id": "tue/mistral5#ba69ef8de3d1",
@@ -685,12 +683,12 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/tpliseasy": {
-   "total": 72.3,
+   "total": 54.0,
    "axes": {
-    "absurdity_humour": null,
+    "absurdity_humour": 2.0,
     "fun_consume": 7.0,
     "unique_angle": 10.0,
     "named_thing": 7,
@@ -699,16 +697,14 @@
    },
    "type": "offday_meme",
    "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
+    "a meme's humour reads as supported",
+    "a meme never needs explaining"
    ],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
@@ -718,14 +714,14 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "template_ok": true
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
+    "absurdity_humour": "humour engine: fact 2, angle None",
     "fun_consume": "70 cover letters from the same chatbot is a recognisable workplace absurdity a small employer would share",
     "unique_angle": "best sound angle",
     "named_thing": "named in the body, with a number or twist",
@@ -739,12 +735,12 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/duplex": {
-   "total": 56.7,
+   "total": 47.5,
    "axes": {
-    "absurdity_humour": null,
+    "absurdity_humour": 2.0,
     "fun_consume": 7.0,
     "named_thing": 7,
     "fun_produce": 6.0,
@@ -755,16 +751,13 @@
    },
    "type": "offday_short",
    "floors_failed": [
-    "a short leads on humour the engine can read (not read)",
-    "a short's joke never needs explaining (not read)"
+    "a short's joke never needs explaining"
    ],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": 3,
     "probe_rungs": 4,
@@ -774,13 +767,13 @@
     "money_figure_sourced": false,
     "mechanism_rungs": 3,
     "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
+    "absurdity_humour": "humour engine: fact None, angle 2",
     "fun_consume": "\"after years of making AI polite, Google built one that interrupts\" is a repeatable moment",
     "named_thing": "named, the number or twist in the body",
     "fun_produce": "a voiceover short can play a real clip of the model cutting in mid-sentence, but the story names no demo to show",
@@ -791,7 +784,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/tplconfused": {
    "total": 50.8,
@@ -840,7 +833,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "tue/tplnervous": {
    "total": 49.2,
@@ -889,7 +882,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/zendesk": {
    "total": 71.3,
@@ -943,7 +936,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/lyria4": {
    "total": 67.3,
@@ -992,7 +985,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/kling45": {
    "total": 63.3,
@@ -1046,10 +1039,10 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/synthid": {
-   "total": 56.0,
+   "total": 49.4,
    "axes": {
     "utility": 6.0,
     "mechanism": null,
@@ -1057,18 +1050,17 @@
     "fun_consume": 5.0,
     "fun_produce": 5.0,
     "fit": 4,
-    "absurdity_humour": null
+    "absurdity_humour": 0.0
    },
    "type": "explainer",
    "floors_failed": [],
    "notes": [],
    "unread": [
-    "absurdity_humour",
     "mechanism"
    ],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
@@ -1078,8 +1070,8 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "carousel_format": true
@@ -1091,11 +1083,11 @@
     "fun_consume": "checking a picture's AI origin before posting is useful, but the label you cannot see is a flat idea",
     "fun_produce": "there is one thing to show (an image run through the detector with its verdict), otherwise it is text",
     "fit": "Capabilities, models & tools only in the body",
-    "absurdity_humour": "humour engine: fact None, angle None"
+    "absurdity_humour": "humour engine: fact 0, angle None"
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/tplfeliz": {
    "total": 69.2,
@@ -1149,12 +1141,12 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/tplcrowd": {
-   "total": 62.2,
+   "total": 47.4,
    "axes": {
-    "absurdity_humour": null,
+    "absurdity_humour": 2.0,
     "fun_consume": 6.0,
     "unique_angle": 5.62,
     "named_thing": 7,
@@ -1163,16 +1155,13 @@
    },
    "type": "offday_meme",
    "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
+    "a meme never needs explaining"
    ],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
@@ -1182,14 +1171,14 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "template_ok": true
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
+    "absurdity_humour": "humour engine: fact 2, angle 2",
     "fun_consume": "one agent out of 43,000 finishing its task is a funny, relatable reversal, though the 42,999 figure is not explained",
     "unique_angle": "best sound angle",
     "named_thing": "named in the body, with a number or twist",
@@ -1203,7 +1192,7 @@
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/nvidiasay": {
    "total": 54.7,
@@ -1255,7 +1244,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "thu/tplnono": {
    "total": 53.8,
@@ -1304,7 +1293,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "sat/goodnews": {
    "total": 67.6,
@@ -1324,7 +1313,7 @@
     "wonder"
    ],
    "floored": false,
-   "humour_unread": true,
+   "humour_unread": false,
    "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
@@ -1335,8 +1324,8 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": true,
     "steps_verifiable": null,
     "goodnews_mix_share": 1.0,
     "carousel_format": true,
@@ -1353,56 +1342,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "sat/soloworks": {
-   "total": 70.6,
-   "axes": {
-    "uplift": 7.0,
-    "named_thing": 7,
-    "scale": 6.0,
-    "wonder": null,
-    "fun_produce": 6.0,
-    "fit": 7,
-    "evidence": 10
-   },
-   "type": "goodnews",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "wonder"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": 1.0,
-    "carousel_format": true,
-    "goodnews_checks": true
-   },
-   "why": {
-    "uplift": "it names who is helped (a solo musician, a retailer's coders, songwriters, forecast users), though the 450,000 hours rest on Qodo's own claim",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "songwriters paid for Spotify AI remixes and the Met Office's faster forecasts reach many people, alongside the 450,000 hours one retailer claims",
-    "wonder": null,
-    "fun_produce": "the carousel has things to show, the #1 Steam chart and forecast speed, though it stays stills",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
-    "evidence": "every story sourced and dated"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "sat/openfloor": {
    "total": 71.8,
@@ -1451,7 +1391,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "sat/findfix": {
    "total": 71.8,
@@ -1500,7 +1440,56 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
+  },
+  "sat/soloworks": {
+   "total": 70.6,
+   "axes": {
+    "uplift": 7.0,
+    "named_thing": 7,
+    "scale": 6.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 7,
+    "evidence": 10
+   },
+   "type": "goodnews",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 0,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": true,
+    "steps_verifiable": null,
+    "goodnews_mix_share": 1.0,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "it names who is helped (a solo musician, a retailer's coders, songwriters, forecast users), though the 450,000 hours rest on Qodo's own claim",
+    "named_thing": "named in the body, with a number or twist",
+    "scale": "songwriters paid for Spotify AI remixes and the Met Office's faster forecasts reach many people, alongside the 450,000 hours one retailer claims",
+    "wonder": null,
+    "fun_produce": "the carousel has things to show, the #1 Steam chart and forecast speed, though it stays stills",
+    "fit": "Creativity & creative industries in the sentence that carries the fact",
+    "evidence": "every story sourced and dated"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-22T16:25:56+00:00"
   },
   "sat/oddjobs": {
    "total": 59.4,
@@ -1549,7 +1538,7 @@
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-22T16:25:56+00:00"
   }
  },
  "unscored": [],
@@ -1569,26 +1558,6 @@
   }
  },
  "close_calls": [
-  {
-   "day": "tue",
-   "keys": [
-    "tue/geminimac",
-    "tue/nanobanana"
-   ],
-   "why": "within 5 of 100 (77.3 and 77.3)",
-   "council": null,
-   "says": "close call, your pick"
-  },
-  {
-   "day": "thu",
-   "keys": [
-    "thu/zendesk",
-    "thu/lyria4"
-   ],
-   "why": "within 5 of 100 (71.3 and 67.3)",
-   "council": null,
-   "says": "close call, your pick"
-  },
   {
    "day": "sat",
    "keys": [
