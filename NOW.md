@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-21
+as_of: 2026-12-22
 head: 9d0d69e
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,10 +32,11 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-21)
+## Where it is right now (as of 2026-12-22)
 
 <!-- north-star-state {"week_of":"2026-11-23","week_target":20,"current":0,"current_as_of":"2026-11-27","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"under 40% of the week's target two weeks running (0% now)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 20 this week, on the way to 30 by 30 November 2026. Everything else pauses unless it moves the number.
 
+- The fleet sweep's content-engine faults are fixed in one pull request. The Sunday ideas run reads what the floor needs first, keeps every humour reading, and finishes the reads the daily cap refused in the same run; the editorial radar saves batch by batch inside its time; a home computer's fault is said by `runner_watch`, not by the Inbox job every ten minutes; the engine starts the cloud backup when a pasted link waits; the weekly brief tries twice; Growth's subscribe route, channel plan and the kill list are the current copies; tests that timed out on a loaded runner have their own limits. The week of 28 Dec is still held: its last eight humour reads are paid and were not run. Migration 20270101090700 (the taste ledger accepts spoken_rules) is on file and not applied. (2026-12-22)
 - The weekly edition run's bot fix (PR #1129) now has a test and a failures entry (edition-run-refused-as-bot), so it cannot be lost. The runs of 12 and 18 to 19 Dec held correctly because no piece went live; Brain Food has still never sent (publication.json last_brain_food_sent null, state stale). Growth's Substack step is still off-until-krish, its v5 branding line is unrecorded, and Save links stay off with approved_by null. (2026-12-21)
 - The North Star deadline is now 1 March 2027, replacing the missed 30 November 2026. The target stays 30 finished assets a week; the new ladder starts at 4 in the week of 4 January 2027. (2026-12-21)
 - 0 finished assets were published in the seven days to 2026-12-21 against 30 a week, and the 30 November deadline passed at 0; the last piece went live on 13 November. The week of 28 Dec's board is held by one cause: eight off-day memes and shorts whose humour was never read because Control Center's daily cap refused. The standards check-in passed on 20 Dec and the rejection floor merges again (#1124, #1179), so neither is red any more. The reader is business leaders broadly since 4 Dec (config/beat.json); the creative-industries reader named under "Who it is for" is retired. (2026-12-21)
@@ -54,11 +55,11 @@ Older lines: `docs/history/2026-12-21-NOW-moved-1.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-21): The next session with the engine key clears the eight held options for the week of 28 December (commands in WORKBENCH.md, first section), because Brain Food drafts only once a piece is live (Ruling, Krish, 2026-12-17) and four finished assets are due in the week of 4 January. Proof: `board_feed.py gate 2026-12-28` passes.
+- Next (2026-12-22): A session with the engine key runs the three commands in WORKBENCH.md, first section, for the week of 28 December (up to $3 of humour reads). Proof: `board_feed.py gate 2026-12-28` passes and his board shows that week's options.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-21): holds.
+- North Star check (2026-12-22): holds.
 
 ## Read next
 
