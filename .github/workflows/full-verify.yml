@@ -122,6 +122,10 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Click every button on a publish page
         run: python scripts/post-pack/buttons_in_browser.py
+      - name: Read the archive and recover a checked pack offline
+        run: |
+          python tests/editions_reader_test.py
+          python tests/post_pack_review_browser_test.py
       # The covers load the house fonts from node_modules (@fontsource), so the cover tests need the packages.
       - uses: actions/setup-node@v4
         with:
