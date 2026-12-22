@@ -12,10 +12,13 @@
 #   - one that ended in anything but success, skipped or neutral holds it;
 #   - a required workflow holds it unless it ran on the pull request itself and every one of its runs succeeded;
 #   - more of them than a page holds, or a page that could not be read, holds it: an unread one may be red.
+# GitHub sometimes leaves a finished check run saying in_progress for good (#1065, December 2026), so a check run with a
+# conclusion and a completed_at is finished, whatever its status says, and is judged by its conclusion.
 # A line starts with "waiting: " only when a check run or a commit status is still running. No workflow run starts
 # auto-merge again when one of those finishes, so auto-merge.yml waits for them itself.
 # Argument: --argjson required '["<workflow name>", ...]'. Tested by tests/auto-merge-pick.test.ts.
 def bad($allowed): . as $state | ($allowed | index($state)) == null;
+def finished: .status == "completed" or ((.conclusion // "") != "" and (.completed_at // "") != "");
 ["success", "skipped", "neutral"] as $fine
 | if (length != 3) or (.[0].workflow_runs | type) != "array" or (.[1].check_runs | type) != "array"
     or (.[2].statuses | type) != "array"
@@ -36,7 +39,7 @@ def bad($allowed): . as $state | ($allowed | index($state)) == null;
         | "\($name): not started on the pull request" ),
       ( $checks[]
         | .name as $name
-        | if .status != "completed" then "waiting: \($name): \(.status // "unknown")"
+        | if finished | not then "waiting: \($name): \(.status // "unknown")"
           else (.conclusion // "no conclusion") | select(bad($fine)) | "\($name): \(.)" end ),
       ( $statuses[]
         | if .state == "pending" then "waiting: \(.context): pending"
