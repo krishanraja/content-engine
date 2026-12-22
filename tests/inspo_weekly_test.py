@@ -56,8 +56,8 @@ def book_bytes():
                     theme_rows=[['Chips', 'Fast hardware', 'https://www.instagram.com/someone/p/post1/', 'Caption-derived']])
 
 
-def build():
-    data = book_bytes()
+def build(data=None):
+    data = data or book_bytes()
     book = lookalike.parse_book(data, lookalike.date.fromisoformat(WEEK))
     pointers = lookalike.pointer_rows(book['posts'], WEEK)
     title, content = lookalike.weekly_reading(book, WEEK, len(data), pointers)
@@ -99,7 +99,8 @@ class PointerTest(unittest.TestCase):
         self.assertEqual(pointers[1]['url'], 'https://www.instagram.com/reel/post2/', 'the canonical URL, without the tracking query')
 
     def test_the_same_sheet_gives_the_same_records_and_reading(self):
-        a, b = build(), build()
+        data = book_bytes()  # one sheet: a workbook saved twice carries two save times, and so two sizes
+        a, b = build(data), build(data)
         self.assertEqual(a[1], b[1])
         self.assertEqual(a[3], b[3])
         self.assertEqual(lookalike.reading_material(WEEK, a[2], a[3]), lookalike.reading_material(WEEK, b[2], b[3]))

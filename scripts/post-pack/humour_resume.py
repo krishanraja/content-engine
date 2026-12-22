@@ -7,7 +7,9 @@ and 28 Dec 2026 were each held that way, and nothing scheduled read the rest onc
 Sunday ideas workflow runs this after its last gate, in the same job, because the gate needs files the run never commits
 (lookalike-input.json).
 
-It acts only when the gate's every refusal is a read that was not made. It reads what is unread now; when the cap refuses
+It acts only when the gate's every refusal is a read that was not made, and only beside the posts the week was written
+from (lookalike-input.json): without them the gate refuses every option for the post it names, gate.txt then says more
+than unread lines, and the next firing builds the week again from nothing. It reads what is unread now; when the cap refuses
 and midnight UTC is near enough, it waits for it and reads once more. The gate then says
 whether what was read is enough. It changes no floor, no cap and no budget: the
 reads go on the week's own ledger (story_score.py, --budget-usd 3, the workflow's figure for the week).
@@ -103,6 +105,21 @@ def carry_warnings(folder) -> None:
         path.write_text(json.dumps(ideas, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def posts_missing(folder) -> str | None:
+    """Why the gate could not check the posts this week's options name, or None when it can. A sheet that cannot be read
+    leaves the gathered feed in its place (lookalike.py prepare): right for a week written from that feed, which says so in
+    its _about word for word, and wrong for one written from the sheet."""
+    try:
+        given = json.loads((folder / 'lookalike-input.json').read_text(encoding='utf-8'))
+        about = str(json.loads((folder / 'ideas.json').read_text(encoding='utf-8')).get('_about') or '')
+    except (OSError, ValueError, AttributeError):
+        return 'the posts its options name are not in the checkout'
+    if given.get('source') == 'sheet':
+        return None
+    said = [str(w) for w in given.get('warnings') or [] if str(w).startswith(('Feed fallback', 'No lookalike this week'))]
+    return None if said and all(w in about for w in said) else 'his inspo sheet could not be read'
+
+
 def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=None, run=None, now=None, sleep=time.sleep) -> int:
     folder = Path(plans or ROOT / 'docs' / 'plans') / f'{week}-week'
     if run is None:
@@ -116,6 +133,10 @@ def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=N
         held = None
     if not held:
         print('Humour reads: the gate refused something other than an unread line, so finishing the reads would not pass the week.')
+        return NOTHING
+    missing = posts_missing(folder)
+    if missing:
+        print(f'Humour reads: {missing}, so nothing was read and gate.txt is as it was. The week stays held, and its next firing tries again.')
         return NOTHING
     reads = ['humour', week, *at, '--slots', SLOTS, '--budget-usd', BUDGET_USD, '--retries', '2']
     print(f'Humour reads: {held} option(s) are held only because a line was not read. Reading what is left.')

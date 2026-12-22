@@ -1,0 +1,4 @@
+Status: When the Instagram inspo sheet cannot be read, a week held for humour reads now stays held: the run tries the sheet three times, then reads nothing and leaves gate.txt as it was, so the next firing finishes that week instead of building it again. Finishing the week of 28 Dec takes about 50 reads, not the "last eight" an earlier line gave: eight is how many options the gate refuses. That is about $0.25 at the configured $0.005 a read, inside the $3 limit and the 200 a day cap. The resumed route has still not run live. A test that failed at random on the size of a saved workbook is steady.
+Next: Krish or a session runs "Sunday ideas" in Actions with week 2026-12-28 (about 50 humour reads, about $0.25 and never more than $3, no Claude step). Proof: `gate.txt` passes and his board shows that week's options.
+
+North Star check (2026-12-22): holds.

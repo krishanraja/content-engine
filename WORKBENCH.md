@@ -7,8 +7,9 @@ the week of 28 Dec refuses on one cause: eight off-day memes and shorts never ha
 Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it).
 
 One press does it: Actions, "Sunday ideas", Run workflow, week `2026-12-28`, the other boxes empty. The run sees the week
-is held only for those lines, runs no Claude step, reads them (at most $3), asks the gate again and puts the week on the
-live board. Or, in a session that holds the engine key, after the cap resets (midnight UTC):
+is held only for those lines, runs no Claude step, reads what is unread, asks the gate again and puts the week on the
+live board. That is about 50 reads, not eight: the gate names eight options, and the other options' unread lines are read
+in the same pass (counted with a stubbed reader on 22 Dec; about $0.25 at $0.005 a read, and never more than $3). Or, in a session that holds the engine key, after the cap resets (midnight UTC):
 
 ```
 python3 scripts/post-pack/lookalike.py prepare 2026-12-28
@@ -16,7 +17,8 @@ python3 scripts/post-pack/humour_resume.py 2026-12-28
 python3 scripts/post-pack/board_feed.py gate 2026-12-28
 ```
 
-The first reads his inspo sheet again (its file is never committed, and the gate needs it). The second reads what the
+The first reads his inspo sheet again (its file is never committed, and the gate needs it). When it says
+`feed_fallback` the sheet could not be read: the second then reads nothing and leaves the week held, so run it again. The second reads what the
 floor needs first, keeps every reading already made, stops when the cap refuses, then scores and orders the week again;
 its reads cost at most $3. Then commit `docs/plans/2026-12-28-week/` through a pull request. It is done when the gate
 passes and the live board shows that week's options for his Approve. If a read comes back unsupported, replace that
