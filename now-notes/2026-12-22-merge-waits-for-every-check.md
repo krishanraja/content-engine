@@ -1,4 +1,0 @@
-Status: A pull request here now merges itself only when every check on its exact last commit has finished and none failed, whatever the check is called, and both CI and the closeout check have run on it. Before, auto-merge and the hourly stray guard counted only the runs named CI, so a pull request could merge past a red closeout check. The guard now also merges only the commit it checked, and both leave a pull request labelled keep for Krish. Pull requests opened by GitHub's own token still wait, as they did before: GitHub holds their checks until a person presses Approve and run. (2026-12-22)
-Next: Krish or a session runs "Sunday ideas" in Actions with week 2026-12-28 (about 50 humour reads, about $0.25 and never more than $3, no Claude step). Proof: `gate.txt` passes and his board shows that week's options.
-Changed: Auto-merge and the stray guard wait for every check on a pull request, not only CI.
-North Star check (2026-12-22): holds.
