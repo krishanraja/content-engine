@@ -92,3 +92,16 @@ test('the excerpt the editor sees retains the supporting heading and the raw quo
     assert.equal(r.words, r.display.split(' ').length)
   }
 })
+
+test('a larger number or a bare URL cannot steal attribution from a source quoting 24', () => {
+  const quote = '24 distinct entries appear on the list.'
+  const sentence = 'The register contains 24 distinct entries.'
+  const proof = claim({ sentence, claim: sentence, on_file: { verdict: 'supported', primary: true, quote, note: null } })
+  const correct = { ...CNBC, content: quote, url: 'https://example.test/correct' }
+  for (const content of ['1' + quote, 'https://example.test/' + quote]) {
+    const decoy = { ...CNBC, content }
+    assert.deepEqual(receipts(fc([proof]), [decoy]), [])
+    for (const sources of [[decoy, correct], [correct, decoy]])
+      assert.equal(receipts(fc([proof]), sources)[0]?.source.url, correct.url)
+  }
+})

@@ -14,7 +14,7 @@
 // checker's evidence is its own rendering of a page and is never shown as a
 // quote. Nothing here is written by a model.
 
-import { figuresCovered, inOrder, norm, passageWords, quoteHolds, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { citationUrl, figuresCovered, inOrder, norm, passageWords, quoteHolds, sourceWords, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
 import { stripMarkdownLinks } from './_text.js'
 import type { Material } from './_content.js'
 
@@ -68,7 +68,7 @@ function bestPassage(c: CheckedClaim) {
 /** Trace the whole passage. Corrected sources can share a long opening.
  *  Normalise each material once for all claims in this read. */
 function sourceLookup(materials: Material[]) {
-  const indexed = materials.filter(m => m.content).map(m => ({ m, words: passageWords(m.content!) }))
+  const indexed = materials.filter(m => m.content && (!m.verbatim || citationUrl(m.url))).map(m => ({ m, words: sourceWords(m.content!) }))
   return (passage: string): Material | undefined => {
     const words = passageWords(passage)
     const matches = indexed.filter(item => inOrder(words, item.words)).map(item => item.m)

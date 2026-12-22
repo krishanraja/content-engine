@@ -18,7 +18,7 @@ export function checkedArticle(meta: Record<string, unknown>, body: string) {
 export function articleEvidence(meta: Record<string, unknown>, body: string) {
   const article = body.replace(/\r\n?/g, '\n').trim()
   const fc = meta.fact_check as FactCheck | undefined
-  if (!article || !fc || !validCheck(fc.ran_at) || !gateStatus(meta, body).ok) return null
+  if (!article || !fc || !validCheck(fc.ran_at) || !gateStatus(meta, body, { requireSources: true }).ok) return null
   const ledger = meta.fact_ledger as FactLedger | undefined
   const sources_sha256 = ledger?.sources_hash ?? sourcesHash(meta)
   const text_sha256 = createHash('sha256').update(article).digest('hex')

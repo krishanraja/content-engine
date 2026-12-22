@@ -37,7 +37,7 @@ import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 import { createHash } from 'node:crypto'
 import { readMaterials, sanitizeVoice } from './_content.js'
 import { stripMarkdownLinks } from './_text.js'
-import { figuresCovered, missingFigures, numbersIn } from './_figures.js'
+import { figuresCovered, markAmounts, missingFigures, numbersIn } from './_figures.js'
 export { figuresCovered, numbersIn } from './_figures.js'
 
 export type ClaimKind = 'number' | 'date' | 'quote' | 'attribution' | 'event' | 'name' | 'other' | 'unclassified'
@@ -250,8 +250,8 @@ function factLines(body: string): string[] {
   for (const heading of String(body || '').matchAll(/^[ \t]*#{1,6}[ \t]+(.+)$/gm)) {
     const text = heading[1].trim().replace(/^(?:why\s+)?\d+[.):]\s+/i, '')
     const visible = norm(text)
-    if (/^(?:the )?5 whys\b\D*$/.test(visible)) continue
-    if (/(?:[$€£]\s*\d|\d\s*%|(?<![\w-])\d[\d,.]*\s+\p{L}{2,}|\d.*[.!]$)/u.test(visible)) lines.push(text)
+    if (/^(?:(?:the )?5 whys\b\D*|(?:why\s+)?\d+[.)]?)$/.test(visible)) continue
+    if (/(?<![\p{L}\d.-])[-−+]?\d/u.test(visible)) lines.push(text)
   }
   return lines
 }
@@ -340,7 +340,8 @@ export function figuresOnFile(body: string, claims: CheckedClaim[]): boolean {
  *  so a session can fix or file before it pays for a run. A sentence that
  *  reads as a forecast is read like any other, as the gate reads it. */
 export function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }> {
-  const onFile = new Set(numbersIn(stripMarkdownLinks(sourcesText(meta || {}))))
+  const onFile = new Set(sourceBodies(sourcesText(meta || {})).flatMap(part =>
+    numbersIn(stripMarkdownLinks(part).replace(/https?:\/\/\S+/gi, ' '))))
   const out: Array<{ sentence: string; numbers: string[] }> = []
   for (const s of factLines(body)) {
     const missing = [...new Set(numbersIn(stripMarkdownLinks(s)).filter(n => !onFile.has(n)))]
@@ -422,7 +423,7 @@ function diveOnFile(d: Record<string, any>, findings: string, materials: ReturnT
 
 /** Only the verbatim excerpts: the sources' own words, not anyone's summary. */
 export function primaryText(meta: Record<string, any>): string {
-  return readMaterials(meta).filter(m => m.verbatim === true && m.content)
+  return readMaterials(meta).filter(m => m.verbatim === true && citationUrl(m.url) && m.content)
     .map(m => `${SOURCE_MARK}verbatim excerpt from ${m.url}\n${m.content}`).join('\n\n')
 }
 
@@ -432,9 +433,9 @@ export function primaryText(meta: Record<string, any>): string {
  *  puts the date in the heading and the fact under it. */
 export function datedContext(text: string, quote: string): string[] {
   const lines = String(text || '').split('\n')
-  const probe = norm(quote).slice(0, 50)
-  if (probe.length < 12) return []
-  const at = lines.findIndex(l => norm(l).includes(probe))
+  if (norm(quote).length < 12) return []
+  const probe = passageWords(quote)
+  const at = lines.findIndex(l => !l.startsWith(SOURCE_MARK) && sourceWords(l).includes(probe))
   if (at < 0) return []
   const out: string[] = []
   for (let i = at - 1; i >= 0; i--) {
@@ -447,21 +448,29 @@ export function datedContext(text: string, quote: string): string[] {
   return out
 }
 
-/** Why a set of passages fails, or null when every one is really in the
- *  sources and together they carry every number in the claim. Up to three
- *  passages, because a fact is often split: the date in a heading, the fact
- *  below it. */
-/** The words alone: no spacing and no quotation marks (norm has already
- *  made curly quotes straight). A checker that drops the marks around a
- *  quoted term ('a real-time router that', piece 2 run 16) quotes the same
- *  words in the same order. */
-export const passageWords = (s: string): string => norm(s).replace(/[\s"'`]+/g, '')
-
-export function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null {
-  return checkPassages(quotes, sourcesText, claim, passageWords(sourcesText))
+/** Strip generated source labels and URLs before checking excerpts. Each
+ *  passage, including all its ellipsis fragments, belongs to one document. */
+function sourceBodies(text: string): string[] {
+  return String(text || '').split(/^### SOURCE: [^\n]*(?:\n|$)/gm).filter(Boolean)
 }
 
-function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string): string | null {
+/** A checker may drop the quotation marks around a term, rewrap a table
+ *  or join paragraphs. A digit cannot join the number next to it. */
+export function passageWords(s: string): string {
+  return markAmounts(norm(s).replace(/["'`]/g, '')).replace(/\s+/g, '')
+}
+
+/** Bare URLs are useful references but never part of an exact quotation.
+ *  Keep their position so the text on either side cannot be spliced. */
+export function sourceWords(s: string): string {
+  return passageWords(stripMarkdownLinks(s).replace(/https?:\/\/\S+/gi, '\x02'))
+}
+
+export function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null {
+  return checkPassages(quotes, sourcesText, claim, sourceBodies(sourcesText).map(sourceWords))
+}
+
+function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string[]): string | null {
   // A passage too short to trust is dropped, never counted: one run failed a
   // correct claim because the checker added the heading "## GPT-5" as a
   // passage. Dropping one can only remove support, never add it.
@@ -471,7 +480,8 @@ function checkPassages(quotes: Array<string | null> | null, sourcesText: string,
   // said", piece 2 run 15) and respace table rows ("| Output | $50.00 |",
   // run 14); the same words in the same order still hold.
   for (const q of list) {
-    if (!inOrder(passageWords(q), src)) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
+    const words = passageWords(q)
+    if (!src.some(text => inOrder(words, text))) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
   }
   // Numbers are read from the words a reader sees. A link's address is not
   // the passage: "[the filing](https://sec.gov/.../2025/68635.htm)" carries
@@ -487,7 +497,7 @@ function checkPassages(quotes: Array<string | null> | null, sourcesText: string,
 export function inOrder(passage: string, text: string): boolean {
   const pieces = passage.split(/\s*(?:\.\.\.|…)\s*/).map(p => p.trim()).filter(Boolean)
   if (!pieces.length) return false
-  if (pieces.length > 1 && pieces.some(p => p.length < 8)) return false
+  if (pieces.length > 1 && pieces.some(p => p.replace(/\x01/g, '').length < 8)) return false
   let from = 0
   for (const p of pieces) {
     const at = text.indexOf(p, from)
@@ -617,8 +627,9 @@ function evidenceKey(c: CheckedClaim): string {
     c.on_file.quote, c.independent.verdict, c.independent.checker, c.independent.url, c.independent.evidence])
 }
 
-function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, ledger: FactLedger): boolean {
+function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, ledger?: FactLedger): boolean {
   const passing = fc.claims.filter(c => PASSING.has(c.verdict))
+  if (!ledger) return passing.every(passageVerifier(meta))
   const present = new Set(passing.map(evidenceKey))
   const lines = factLines(body)
   for (const line of lines) {
@@ -633,7 +644,7 @@ function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, 
 // table separator, so first try it whole before trying separate passages.
 function passageVerifier(meta: Record<string, any>) {
   const all = sourcesText(meta), primary = primaryText(meta)
-  const normal = passageWords(all), verbatim = passageWords(primary)
+  const normal = sourceBodies(all).map(sourceWords), verbatim = sourceBodies(primary).map(sourceWords)
   return (c: CheckedClaim) => {
     if (c.on_file.verdict !== 'supported') return true
     const quote = c.on_file.quote!
@@ -675,7 +686,7 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
 /** Whether a body may move on. The check must be of THIS body, and clean. */
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).
-export function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null } {
+export function gateStatus(meta: Record<string, any> | null, body: string, options: { requireSources?: boolean } = {}): { ok: boolean; reason: string | null } {
   const fc = meta?.fact_check as FactCheck | undefined
   if (!fc || fc.version !== FACT_GATE_VERSION) return { ok: false, reason: 'The facts in this piece have not been checked yet. Run the fact check first.' }
   if (fc.body_hash !== bodyHash(body)) return { ok: false, reason: 'The words changed after the fact check. Run it again on this version.' }
@@ -695,10 +706,13 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
       || !validCheck(s.at) || s.verdict !== 'unverified' || typeof s.said !== 'string' || !s.said.trim()
       || typeof s.sentence !== 'string' || !s.sentence.trim()))))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
+  // Legacy summaries and the Hub can arrive without the source record.
+  // When making a pack or attributing a passage, verify the actual text.
+  const verifyPassages = options.requireSources || !!meta?.fact_ledger || !!readMaterials(meta).length
   if (fc.claims.some(c => PASSING.has(c.verdict) ? !supportedClaim(c) ||
-      (!meta?.fact_ledger && c.on_file.verdict === 'supported' && !figuresCovered(c.claim, [c.on_file.quote!])) :
+      (!verifyPassages && c.on_file.verdict === 'supported' && !figuresCovered(c.claim, [c.on_file.quote!])) :
       c.verdict === 'unverified' && (c.independent?.verdict === 'contradicted' || c.on_file?.verdict === 'contradicted')) ||
-      (meta?.fact_ledger && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
+      (verifyPassages && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
     return { ok: false, reason: 'A checked claim has missing or conflicting evidence. Check the source and run the fact check again.' }
   if (fc.passed !== true && !fc.blocking && !fc.claims.some(c => !PASSING.has(c.verdict)))
     return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }

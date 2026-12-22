@@ -748,7 +748,8 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function sourceParts(meta: Record<string, any>): string[]`
 - `function primaryText(meta: Record<string, any>): string`
 - `function datedContext(text: string, quote: string): string[]`
-- `const passageWords = (s: string): string =>`
+- `function passageWords(s: string): string`
+- `function sourceWords(s: string): string`
 - `function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null`
 - `function inOrder(passage: string, text: string): boolean`
 - `function quoteHolds(quote: string | null, sourcesText: string, claim: string): boolean`
@@ -760,7 +761,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function supportedClaim(c: CheckedClaim): boolean`
 - `function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
-- `function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null }`
+- `function gateStatus(meta: Record<string, any> | null, body: string, options: { requireSources?: boolean } = {}): { ok: …`
 - `interface LedgerEntry`
 - `interface FactLedger`
 - `function sentenceKey(sentence: string): string`
@@ -798,6 +799,7 @@ Krish's feedback cues, for Sunday's gather (GET /api/week/options?include=source
 
 Numeric checks that can be made without asking another model. A match
 
+- `function markAmounts(text: string): string`
 - `function numbersIn(s: string): string[]`
 - `function missingFigures(line: string, passages: string[]): string[]`
 - `function figuresCovered(line: string, passages: string[]): boolean`

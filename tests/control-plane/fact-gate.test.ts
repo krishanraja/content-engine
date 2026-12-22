@@ -756,8 +756,10 @@ describe('numbersNotOnFile', () => {
       { sentence: 'How sure we are: 35%.', numbers: ['35'] },
     ])
   })
-  test('headings are not sentences', () => {
-    expect(numbersNotOnFile('## GPT-5 IN 2031\n\nCisco has 90,000 employees.', meta)).toEqual([])
+  test('a model label is separate from a headline that introduces a date', () => {
+    expect(numbersNotOnFile('## GPT-5\n\nCisco has 90,000 employees.', meta)).toEqual([])
+    expect(numbersNotOnFile('## GPT-5 IN 2031\n\nCisco has 90,000 employees.', meta))
+      .toEqual([{ sentence: 'GPT-5 IN 2031', numbers: ['5', '2031'] }])
   })
 })
 
@@ -947,7 +949,7 @@ describe('visible numbers survive claim extraction', () => {
     const claims = ['The register has 42 rows.', 'There are 24 names.'].map(quote => ({
       ...shortened, sentence: line, claim: quote, on_file: { ...shortened.on_file, quote },
     }))
-    const materials = [{ id: 'register', kind: 'paste', content: claims.map(c => c.claim).join(' '), verbatim: true }]
+    const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', content: claims.map(c => c.claim).join(' '), verbatim: true }]
     const fact_check = summarise(claims, [], line, 'fixture')
     const fact_ledger = settle(line, fact_check, null, sourcesHash({ materials }))
     expect(sweep(line, claims, []).claims).toHaveLength(2)
@@ -966,7 +968,7 @@ describe('quantities stay attached to the evidence that earned the verdict', () 
   test('a compound sentence can cite two passages in reverse order but cannot switch their labels', () => {
     for (const correct of [false, true]) {
       const claims = [file(`It lists ${correct ? 24 : 42} distinct entries.`), file(`It lists ${correct ? 42 : 24} rows.`)]
-      const materials = [{ id: 'register', kind: 'paste', verbatim: true, content: claims.map(c => c.claim).join(' ') }]
+      const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', verbatim: true, content: claims.map(c => c.claim).join(' ') }]
       const fact_check = summarise(claims, [], line, 'fixture')
       const fact_ledger = settle(line, fact_check, undefined, sourcesHash({ materials }))
       const meta = { materials, fact_check, fact_ledger }
@@ -981,8 +983,9 @@ describe('quantities stay attached to the evidence that earned the verdict', () 
   test('a numerical headline needs its own support even when the body has already passed', () => {
     const sentence = 'There are 24 distinct entries in the register.'
     const claim = { ...file(sentence), sentence }
-    const materials = [{ id: 'register', kind: 'paste', verbatim: true, content: sentence }]
-    for (const title of ['The register has 42 distinct entries.', '42 rows', 'It cost £42', 'Growth of 42%']) {
+    const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', verbatim: true, content: sentence }]
+    for (const title of ['The register has 42 distinct entries.', '42 rows', 'It cost £42', 'Growth of 42%',
+      'Distinct entries: 42', 'The weekly register contains 42', 'A tally of 42']) {
       const body = '# ' + title + '\n\n' + sentence
       const fact_check = summarise([claim], [], body, 'fixture')
       expect(numbersNotOnFile(body, { materials })).toEqual([{ sentence: title, numbers: ['42'] }])
@@ -1015,14 +1018,54 @@ describe('quantities stay attached to the evidence that earned the verdict', () 
   test('rejects conflicting signs, currencies, percentages and magnitudes without rounding the digits', () => {
     for (const [a, b] of [
       ['−24 percent', '+24%'], ['-24', '24'], ['24%', '24 entries'], ['£24 million', '£24 thousand'],
-      ['$24 million', '£24 million'], ['9007199254740993', '9007199254740992'], ['24 entries', '[entries](https://example.test/24)'],
+      ['$24 million', '£24 million'], ['£24m', '£24k'], ['US$24', '£24'], ['9007199254740993', '9007199254740992'], ['24 entries', '[entries](https://example.test/24)'],
     ] as const) {
       const passage = `The reported total is ${b}.`
       expect(figuresCovered(a, [passage]), a).toBe(false)
       expect(quoteHolds(passage, passage, a), a).toBe(false)
     }
     for (const [a, b] of [['-24 percent', '−24%'], ['£24 million', 'GBP 24.00 million'], ['GPT-5 in 2025-26', 'GPT-5 in 2025–26'],
-      ['$10,000.00', 'USD 10000'], ['24 per cent', '24%'], ['24, 42', '42 and 24']] as const)
+      ['$10,000.00', 'USD 10000'], ['$24', 'US$24'], ['24 per cent', '24%'], ['24, 42', '42 and 24']] as const)
       expect(figuresCovered(a, [b]), a).toBe(true)
+  })
+})
+
+describe('verbatim evidence keeps each amount whole', () => {
+  const quote = '24 distinct entries are on the list.'
+  const larger = '124 distinct entries are on the list.'
+  const sentence = 'The weekly register contains 24 distinct entries.'
+  const claim: CheckedClaim = { ...checked('verified_on_file'), sentence, claim: sentence,
+    on_file: { verdict: 'supported', primary: true, quote, note: null } }
+  const fact_check = summarise([claim], [], sentence, 'fixture')
+  test('no excerpt starts or stops inside an amount, including either side of an ellipsis', () => {
+    for (const [excerpt, source] of [[quote, larger], ['The price was £24', 'The price was £240.'],
+      ['The price was £24', 'The price was £24.99.'], ['The price was £24', 'The price was £24 million.'],
+      ['24% of the total balance.', '−24% of the total balance.'], ['£24 million invested.', '-£24 million invested.'],
+      ['The count was 24 ... as reported yesterday.', 'The count was 240 entries as reported yesterday.'],
+      ['The original register ... 24 distinct entries.', 'The original register had 124 distinct entries.'],
+      ['The list has 24 entries.', 'The list has 2 4 entries.'],
+      ['The original register ... as reported yesterday.', 'The original register.\n### SOURCE: second\nas reported yesterday.'],
+    ] as const) expect(quoteHolds(excerpt, source, ''), source).toBe(false)
+    expect(quoteHolds(quote, larger + '\n' + quote, sentence)).toBe(true)
+    expect(quoteHolds('The original register ... 24 distinct entries.',
+      'The original register had 124 distinct entries. It now has 24 distinct entries.', sentence)).toBe(true)
+  })
+  test('source addresses, display titles and larger numbers cannot support an article, including before ledgers', () => {
+    for (const content of [larger, 'distinct entries are on the list.', 'https://example.test/24\ndistinct entries are on the list.', quote]) {
+      const materials = [{ id: 'reg', kind: 'paste', verbatim: true, title: '24', url: 'https://example.test/24', content }]
+      const hash = sourcesHash({ materials })
+      const ledger = settle(sentence, fact_check, undefined, hash)
+      for (const fact_ledger of [ledger, undefined]) {
+        const meta = { materials, fact_check, fact_ledger }
+        expect(!!checkedArticle(meta, sentence), content).toBe(content === quote)
+        expect(gateStatus(meta, sentence).ok).toBe(content === quote)
+      }
+      expect(!!numbersNotOnFile(sentence, { materials }).length).toBe(content !== quote)
+    }
+    for (const url of [undefined, 'mailto:reader@example.test', 'https://user:pass@example.test', 'not a link']) {
+      const materials = [{ id: 'reg', kind: 'paste', verbatim: true, content: quote, url }]
+      expect(checkedArticle({ materials, fact_check }, sentence)).toBeNull()
+    }
+    expect(checkedArticle({ fact_check }, sentence)).toBeNull()
   })
 })
