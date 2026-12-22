@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { bodyHash } from '../../apps/control-plane/api/_factGate'
+import { hubCheck } from '../helpers/hub-facts.js'
 
 // What this week means for you (Krish, 2026-12-03: "Nobody cares about share prices, they care about what that means
 // for them"): one card per industry, chosen for money, carried forward, and checked against its own checked story.
@@ -19,13 +19,11 @@ const story = (id: string, subsector: string, headline: string, dek = 'A plain a
   companies: [], tickers: [], coverage: 1, image: { kind: null, url: null } })
 const card = (over: Partial<WeekCard>): WeekCard => ({ subsector: 'music', story_id: 'old', date: '2026-11-30', headline: 'Old',
   change: 'A change.', you: 'If you make music, it changes.', source: 'Example Outlet', url: 'https://example.org/old', money: 2, written_on: '2026-11-30', ...over })
-const supported = (body: string) => ({ version: 1, body_hash: bodyHash(body), passed: true, independent_checker: 'fixture', blocking: 0,
-  claims: [{ sentence: body, claim: body, on_file: { verdict: 'supported', primary: true, quote: body }, verdict: 'verified_on_file' }] })
 
 beforeEach(() => {
   io.model.mockReset()
   io.facts.mockReset()
-  io.facts.mockImplementation(async (body: string) => supported(body))
+  io.facts.mockImplementation(async (body: string) => hubCheck(body))
 })
 
 describe('choosing the week\'s story for each industry', () => {

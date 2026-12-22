@@ -4,7 +4,7 @@ import { callClaude, robustJson } from '../../api/_content.js'
 import { JUDGE_MODEL, UTILITY_MODEL } from '../../api/_models.js'
 import { meterScope, runSpend, weekStartKey, OWN_ALLOWANCES } from '../../api/_meter.js'
 import { checkSourcedBody } from '../../api/content-ideas/[id]/fact-check.js'
-import { gateStatus, bodyHash, PASSING, type FactCheck } from '../../api/_factGate.js'
+import { gateStatus, bodyHash, FACT_GATE_VERSION, supportedClaim, type FactCheck } from '../../api/_factGate.js'
 import { runPanel } from '../../api/_judges/panel.js'
 import { curationPasses } from '../../api/_judges/roster.js'
 import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.json' with { type: 'json' }
@@ -275,14 +275,34 @@ export function hubLineClean(text: string): boolean {
  *  which dropped most items on interpretation alone (10 written, 3 cleared on 1 Dec; 12 and 5 on 30 Nov; 20 and 9 on
  *  29 Nov, read from meter_events). A run that left any claim unchecked never passes. */
 export function hubFactOk(fact: FactCheck, body: string, why: string): boolean {
-  if (!fact?.claims?.length || !fact.independent_checker) return false
-  if (fact.passed && gateStatus({ fact_check: fact }, body).ok && fact.claims.every(c => c.on_file?.verdict === 'supported')) return true
-  if (fact.body_hash !== bodyHash(body) || (fact.unchecked ?? 0) > 0) return false
-  const inWhy = (c: { sentence?: string }) => !!c.sentence?.trim() && why.includes(c.sentence.trim())
-  const facts = fact.claims.filter(c => !inWhy(c)), reading = fact.claims.filter(inWhy)
-  if (!facts.length || facts.some(c => c.on_file?.verdict !== 'supported' || !PASSING.has(c.verdict))) return false
-  return reading.every(c => c.on_file?.verdict !== 'contradicted' && c.verdict !== 'contradicted' && c.independent?.verdict !== 'contradicted'
-    && (!/\d/.test(c.claim) || c.on_file?.verdict === 'supported'))
+  if (fact?.version !== FACT_GATE_VERSION || !Array.isArray(fact.claims) || !fact.claims.length ||
+      !fact.independent_checker || fact.body_hash !== bodyHash(body) || (fact.unchecked ?? 0) !== 0) return false
+  if (fact.passed === true) {
+    if (!gateStatus({ fact_check: fact }, body).ok) return false
+    if (fact.claims.every(c => c.on_file.verdict === 'supported')) return true
+  }
+  // Only interpretation can take this path. A repeated headline remains
+  // a fact, and a broken verification cannot become an opinion by retry.
+  if (!why || !body.endsWith('\n\n' + why)) return false
+  const news = body.slice(0, -why.length)
+  let facts = 0, unresolved = 0
+  for (const c of fact.claims) {
+    if (typeof c?.sentence !== 'string' || !c.sentence.trim() || typeof c.claim !== 'string' || !c.claim.trim()) return false
+    const line = c.sentence.trim()
+    if (!why.includes(line) || news.includes(line)) {
+      if (!supportedClaim(c) || c.on_file.verdict !== 'supported') return false
+      facts++
+      continue
+    }
+    if (c.verdict === 'unverified') {
+      if (!['supported', 'not_found'].includes(c.on_file?.verdict) ||
+          !['unclear', 'unavailable'].includes(c.independent?.verdict)) return false
+      unresolved++
+    } else if (!supportedClaim(c)) return false
+    if (/\d/.test(c.claim) && (c.on_file.verdict !== 'supported' ||
+        typeof c.on_file.quote !== 'string' || !c.on_file.quote.trim())) return false
+  }
+  return facts > 0 && fact.blocking === unresolved && fact.passed === (unresolved === 0)
 }
 
 /** Whether the hub may make another paid call: its own allowance (Ruling, Krish, 2026-11-28: $15 a week, at most $2.50

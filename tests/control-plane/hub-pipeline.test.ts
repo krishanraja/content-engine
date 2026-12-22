@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { bodyHash } from '../../apps/control-plane/api/_factGate.js'
+import { hubCheck, hubClaim } from '../helpers/hub-facts.js'
 import { readSnapshot } from '../../apps/control-plane/lib/hub/snapshot.js'
 
 const io = vi.hoisted(() => {
@@ -84,10 +84,7 @@ it('persists the verified edition, serves it publicly, refreshes only prices and
       question:input.title.endsWith(' 3') ? 'Leaders must act now, so what will you do?' : 'Who decides what counts as the song once a machine has heard it?',
       companies:[],people:[],accusation:false,subject:'a mixing desk in the studio' })
   })
-  io.facts.mockImplementation(async (body: string) => ({
-    version:1,body_hash:bodyHash(body),passed:!body.includes('event 8'),independent_checker:'fixture',blocking:body.includes('event 8') ? 1 : 0,
-    claims:[{ sentence:body, claim:body, on_file:{ verdict:'supported', primary:true, quote:body }, verdict:body.includes('event 8') ? 'unverified' : 'verified_on_file' }],
-  }))
+  io.facts.mockImplementation(async (body: string) => hubCheck(body, [hubClaim(body, body.includes('event 8') ? 'not_found' : 'supported')]))
   // The curation gate (Ruling, Krish, 2026-12-01): three lenses and a prosecutor; event 9 is plain news.
   io.panel.mockImplementation(async input => {
     expect(input.gate).toBe('curation')
@@ -201,12 +198,12 @@ it('picks trend stories by lane, and writes what is moving only from checked sto
 
   const items = [{ id:'t1',trend:'money',date:'2026-11-27',source:'News 1',url:'https://news.example/money/1',headline:'Spending rose',dek:'A firm said spending rose.',why:'Because demand grew.',coverage:1 }]
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:'Spending on AI is rising.',why:'The firm says demand grew.' }))
-  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:true,independent_checker:'fixture',blocking:0,claims:[{ sentence:body, claim:body, on_file:{ verdict:'supported', primary:true, quote:body }, verdict:'verified_on_file' }] }))
+  io.facts.mockImplementationOnce(async (body: string) => hubCheck(body))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toEqual({ moving:'Spending on AI is rising.',why:'The firm says demand grew.' })
   expect(io.facts.mock.calls.at(-1)![2]).toContain('Because demand grew.')
 
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:'Spending on AI will triple.',why:'Everyone wants it.' }))
-  io.facts.mockImplementationOnce(async (body: string) => ({ version:1,body_hash:bodyHash(body),passed:false,independent_checker:'fixture',blocking:1,claims:[{ sentence:body, claim:body, on_file:{ verdict:'not_found' }, verdict:'unverified' }] }))
+  io.facts.mockImplementationOnce(async (body: string) => hubCheck(body, [hubClaim(body,'not_found')]))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toBeNull()
   io.model.mockResolvedValueOnce(JSON.stringify({ moving:null,why:null }))
   expect(await ed.writeTrendLine({ key:'money',label:'Money' },items)).toBeNull()
@@ -221,12 +218,31 @@ it('passes a story on the curation rule, keeps the fact gate strict on facts, an
     expect(ed.hubQuestion(bad)).toBeNull()
   const body = 'Tidal will delete 29 million AI tracks\n\nFrom 9 December it stops accepting them.\n\nThe first big streamer to choose removal over labels.'
   const why = 'The first big streamer to choose removal over labels.'
-  const claim = (sentence: string, claim: string, on: string, verdict = 'verified') => ({ sentence, claim, kind:'fact', on_file:{ verdict:on }, independent:{ verdict:'unclear' }, verdict })
-  const fact = (claims: any[]) => ({ version:1, body_hash:bodyHash(body), passed:false, independent_checker:'fixture', blocking:1, claims }) as any
-  const facts = [claim('Tidal will delete 29 million AI tracks','Tidal will delete 29 million AI tracks','supported'),claim('From 9 December it stops accepting them.','From 9 December','supported')]
-  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal is the first big streamer to choose removal','not_found','unverified')]),body,why)).toBe(true)
-  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal is the first of 3 streamers','not_found','unverified')]),body,why)).toBe(false)
-  expect(ed.hubFactOk(fact([...facts,claim(why,'Tidal chose removal','contradicted','contradicted')]),body,why)).toBe(false)
-  expect(ed.hubFactOk(fact([facts[0],claim('From 9 December it stops accepting them.','From 9 December','not_found','unverified')]),body,why)).toBe(false)
-  expect(ed.hubFactOk({ ...fact(facts), unchecked:1 },body,why)).toBe(false)
+  const facts = [hubClaim('Tidal will delete 29 million AI tracks'), hubClaim('From 9 December it stops accepting them.')]
+  const reading = hubClaim(why, 'not_found', 'Tidal is the first big streamer to choose removal')
+  const check = hubCheck(body, [...facts, reading])
+  expect(ed.hubFactOk(check, body, why)).toBe(true)
+  expect(ed.hubFactOk(hubCheck(body, [...facts, hubClaim(why, 'not_found', 'Tidal is the first of 3 streamers')]), body, why)).toBe(false)
+  expect(ed.hubFactOk(hubCheck(body, [...facts, hubClaim(why, 'contradicted')]), body, why)).toBe(false)
+  expect(ed.hubFactOk(hubCheck(body, [facts[0], hubClaim(facts[1].sentence, 'not_found')]), body, why)).toBe(false)
+  expect(ed.hubFactOk({ ...check, unchecked: 1 }, body, why)).toBe(false)
+})
+
+it('never treats a failed evidence check on a fact as an interpretation', async () => {
+  const { hubFactOk } = await import('../../apps/control-plane/lib/hub/editorial.js')
+  const headline = 'Sales rose.'
+  const detail = 'The firm reported a rise.'
+  const why = 'Sales rose. That may pay for new work.'
+  const body = [headline, detail, why].join('\n\n')
+  const fact = hubClaim(detail)
+  const reading = hubClaim(why, 'not_found')
+  for (const claim of [
+    { ...fact, on_file: { ...fact.on_file, quote: null } },
+    { ...fact, independent: { ...fact.independent, verdict: 'contradicted' as const } },
+  ]) {
+    expect(hubFactOk(hubCheck(body, [claim]), body, why)).toBe(false)
+    expect(hubFactOk(hubCheck(body, [claim, reading]), body, why)).toBe(false)
+  }
+  expect(hubFactOk(hubCheck(body, [fact, hubClaim(headline, 'not_found'), reading]), body, why)).toBe(false)
+  expect(hubFactOk(hubCheck(body, [fact, hubClaim(headline), reading]), body, why)).toBe(true)
 })
