@@ -733,6 +733,8 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function asideFlag(sentence: string): string`
 - `function staleAside(sentence: string, entry: LedgerEntry | undefined): boolean`
 - `function numbersIn(s: string): string[]`
+- `function figuresCovered(line: string, passages: string[]): boolean`
+- `function figuresOnFile(body: string, claims: CheckedClaim[]): boolean`
 - `function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }>`
 - `const SOURCE_MARK`
 - `const SOURCES_BUDGET`
@@ -750,6 +752,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function combine(onFile: OnFileVerdict, independent: IndependentVerdict, primary = false): ClaimVerdict`
 - `function citationUrl(value: unknown): value is string`
 - `function supportedClaim(c: CheckedClaim): boolean`
+- `function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
 - `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
 - `function checkedArticle(meta: Record<string, unknown>, body: string)`
