@@ -8,8 +8,9 @@ import unittest
 
 from playwright.sync_api import sync_playwright
 
-from post_pack_recovery_test import rehearse, ROOT
-import pack_review
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from post_pack_recovery_test import rehearse, ROOT  # noqa: E402
+import pack_review  # noqa: E402
 
 sys.path.insert(0, str(ROOT / 'scripts/pages'))
 import brand  # noqa: E402

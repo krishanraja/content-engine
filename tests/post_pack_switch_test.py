@@ -3,11 +3,13 @@ import hashlib
 import multiprocessing
 import os
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from post_pack_recovery_test import build, fixture, pack_integrity, pack_review, send
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from post_pack_recovery_test import build, fixture, pack_integrity, pack_review, send  # noqa: E402
 
 
 def stop_writer(root, boundary):
