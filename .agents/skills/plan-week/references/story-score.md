@@ -155,7 +155,7 @@ an honestly built board, and cannot be met by adding words without the fact chan
    rewritten from the sourced fact and read again. A short or meme whose humour was not read is never placed first.
    What the floor needs is read first (off days' facts and funny lines, then the hero days', then the pooled angles). A
    reading already made is kept and an unchanged text is never read twice. When Control Center's daily cap refuses, the
-   pass stops there, says what is left and exits 1; `humour_resume.py <Monday>` reads the rest once the cap resets at
+   pass stops there, says what is left and exits 2; `humour_resume.py <Monday>` reads the rest once the cap resets at
    midnight UTC, then scores and orders again.
 9. **The blind axis judges.** `python3 scripts/post-pack/story_score.py brief <Monday>` writes
    `story/judge-brief.md`. Start one `Task` subagent whose whole prompt is that file, and nothing else. It replies with
