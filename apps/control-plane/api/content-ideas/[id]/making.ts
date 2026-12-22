@@ -1,6 +1,6 @@
 import { atOrAfter } from '../../_checkedTime.js'
 import { currentParent } from '../../board/_manifest.js'
-import { checkedArticle } from '../../_factGate.js'
+import { checkedArticle } from '../../_checkedArticle.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'

@@ -63,9 +63,10 @@ def _notes(record):
             yield SourceNote(_text(claim['sentence']), 'Web check summary', _text(check['evidence']), _source(check['url']))
 
 
-def parent_sha256(pins, check):
-    """Same UTF-8 JSON as checkedArticle in _factGate.ts. Object order is immaterial."""
-    parts = [pins['text_sha256'], pins['sources_sha256'], check]
+def parent_sha256(pins, check, receipts):
+    """Same UTF-8 JSON as articleEvidence in _checkedArticle.ts. Object order is immaterial."""
+    citations = [[r['sentence'], r['quote'], r['source']['title'], r['source']['url']] for r in receipts]
+    parts = [pins['text_sha256'], pins['sources_sha256'], check, citations]
     encoded = json.dumps(parts, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False)
     return hashlib.sha256(encoded.encode('utf-8')).hexdigest()
 
@@ -78,7 +79,7 @@ def read_evidence(path, pack):
         if (record['ok'] is not True or record['gate']['ok'] is not True
                 or not pack.get('piece_id') or record['piece_id'] != pack['piece_id']
                 or not pack.get('checked_parent_sha256') or pins['parent_sha256'] != pack['checked_parent_sha256']
-                or parent_sha256(pins, record['fact_check']) != pack['checked_parent_sha256']
+                or parent_sha256(pins, record['fact_check'], record['receipts']) != pack['checked_parent_sha256']
                 or pins['text_sha256'] != pack['checked_text_sha256']):
             raise ValueError('different revision')
         notes = list(_notes(record))

@@ -467,6 +467,12 @@ The card contract, enforced. Final brief section 2 (27 Aug), superseding the
 - `interface ChainCapResult`
 - `async function enforceChainCap(now: Date, deps: ChainCapDeps = chainCapDeps, o: { scheduled: boolean; write?: boolean }…`
 
+### `apps/control-plane/api/_checkedArticle.ts`
+
+- `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
+- `function checkedArticle(meta: Record<string, unknown>, body: string)`
+- `function articleEvidence(meta: Record<string, unknown>, body: string)`
+
 ### `apps/control-plane/api/_checkedTime.ts`
 
 The instants compared at a pack, QA and approval boundary use the same
@@ -706,6 +712,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 
 ### `apps/control-plane/api/_factGate.ts`
 
+- `export { figuresCovered, numbersIn } from './_figures.js'`
 - `type ClaimKind`
 - `type OnFileVerdict = 'supported' | 'contradicted' | 'not_found'`
 - `type IndependentVerdict = 'supported' | 'contradicted' | 'unclear' | 'unavailable'`
@@ -732,8 +739,6 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `const FORECAST_REVIEW`
 - `function asideFlag(sentence: string): string`
 - `function staleAside(sentence: string, entry: LedgerEntry | undefined): boolean`
-- `function numbersIn(s: string): string[]`
-- `function figuresCovered(line: string, passages: string[]): boolean`
 - `function figuresOnFile(body: string, claims: CheckedClaim[]): boolean`
 - `function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }>`
 - `const SOURCE_MARK`
@@ -743,6 +748,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function sourceParts(meta: Record<string, any>): string[]`
 - `function primaryText(meta: Record<string, any>): string`
 - `function datedContext(text: string, quote: string): string[]`
+- `const passageWords = (s: string): string =>`
 - `function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null`
 - `function inOrder(passage: string, text: string): boolean`
 - `function quoteHolds(quote: string | null, sourcesText: string, claim: string): boolean`
@@ -754,8 +760,6 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function supportedClaim(c: CheckedClaim): boolean`
 - `function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
-- `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
-- `function checkedArticle(meta: Record<string, unknown>, body: string)`
 - `function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null }`
 - `interface LedgerEntry`
 - `interface FactLedger`
@@ -789,6 +793,14 @@ Krish's feedback cues, for Sunday's gather (GET /api/week/options?include=source
 - `function buildCues(rows: Row[]): CuesBlock`
 - `function tableMissing(error: { message?: string; code?: string } | null): boolean`
 - `function cuesFrom(res: { data: Row[] | null; error: { message?: string; code?: string } | null }): { cues: CuesBlock; e…`
+
+### `apps/control-plane/api/_figures.ts`
+
+Numeric checks that can be made without asking another model. A match
+
+- `function numbersIn(s: string): string[]`
+- `function missingFigures(line: string, passages: string[]): string[]`
+- `function figuresCovered(line: string, passages: string[]): boolean`
 
 ### `apps/control-plane/api/_finalPass.ts`
 
@@ -1848,7 +1860,7 @@ Provider outcomes, and the difference between "not configured" and "out of
 Receipts: the fact gate's checked quotes, ready to put on screen.
 
 - `interface Receipt`
-- `function displayText(quote: string): string`
+- `function displayText(quote: string, required = ''): string`
 - `function receipts(fc: FactCheck | null | undefined, materials: Material[]): Receipt[]`
 
 ### `apps/control-plane/api/_rejectSignal.ts`

@@ -208,7 +208,7 @@ class PackRecovery(unittest.TestCase):
                       {'sentence': 'There are 42 rows.', 'verdict': 'verified_web', 'independent': {
                           'verdict': 'supported', 'url': 'https://example.test/report?private=yes', 'evidence': '42 rows.'}}]},
                   'receipts': [{'sentence': claim, 'quote': quote, 'source': {'url': None, 'title': '<b>Register</b>'}}]}
-        pins['parent_sha256'] = pack_evidence.parent_sha256(pins, record['fact_check'])
+        pins['parent_sha256'] = pack_evidence.parent_sha256(pins, record['fact_check'], record['receipts'])
         self.pack = Path(build.build(fixture(self.root, 42, PIECE), self.root / 'pinned',
                                      today='2026-11-16', checked=pins)['path'])
         path.write_text(json.dumps(record), encoding='utf-8')
@@ -228,12 +228,16 @@ class PackRecovery(unittest.TestCase):
         for title in (url, 'Register ' + url[:25], url.upper(), 'example.test?private=yes'):
             path.write_text(json.dumps({**record, 'receipts': [{**receipt, 'source': {'url': url, 'title': title}}]}))
             result = pack_review.review(self.pack, evidence=path)
-            self.assertEqual(0, result.status)
-            self.assertEqual('example.test', result.evidence[0].source)
+            self.assertEqual(1, result.status)
+            self.assertEqual('', pack_review.source_details(result))
+            self.assertEqual('example.test', pack_evidence._source(url, title))
             self.assertNotIn('private=yes', pack_review.render(result).lower())
         modified = json.loads(json.dumps(record))
         modified['receipts'][0]['quote'] = modified['fact_check']['claims'][0]['on_file']['quote'] = '24 different IDs.'
-        for delta in (modified, {'checked_article': {**pins, 'sources_sha256': 'c' * 64}},
+        for delta in (modified, {'receipts': []}, {'receipts': [receipt, receipt]},
+                      {'receipts': [{**receipt, 'source': {**receipt['source'], 'title': 'Other register'}}]},
+                      {'receipts': [{**receipt, 'source': {**receipt['source'], 'url': 'https://example.test/wrong'}}]},
+                      {'checked_article': {**pins, 'sources_sha256': 'c' * 64}},
                       {'piece_id': 'different'}, {'checked_article': checked(24)}, {'checked_article': checked(42, 'b')},
                       {'gate': {'ok': False}}, {'receipts': [None]}, {'receipts': [{**record['receipts'][0], 'quote': '24'}]}):
             path.write_text(json.dumps({**record, **delta}), encoding='utf-8')

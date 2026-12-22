@@ -198,7 +198,8 @@ describe('the board refuses a press bound to anything but the draft as it stands
 
 describe('a corrected article and its delivery files (offline)', () => {
   it('holds stale files, requires fresh QA and approval, and replays one package', async () => {
-    const { checkedParent, combine, gateStatus, quoteHolds, settle, sourcePartHashes, sourcesHash, summarise } =
+    const { checkedParent } = await import('../../apps/control-plane/api/_checkedArticle.js')
+    const { combine, gateStatus, quoteHolds, settle, sourcePartHashes, sourcesHash, summarise } =
       await import('../../apps/control-plane/api/_factGate.js')
     const source = 'https://example.test/register'
     const words = (n: number) => `The total was ${n}.`

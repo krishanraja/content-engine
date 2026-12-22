@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
+import { checkedArticle } from '../../apps/control-plane/api/_checkedArticle.js'
 import {
-  bodyHash, checkedArticle, combine, datedContext, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
+  bodyHash, combine, datedContext, figuresCovered, figuresOnFile, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
   SECOND_LOOK_SYSTEM, sourcesText, splitFresh, summarise, sweep, signOff, stillBlocking, carrySignOffs,
   type CheckedClaim, ENTAIL_SYSTEM, INDEPENDENT_SYSTEM, ON_FILE_SYSTEM, carryForward, countRun, factLedgerCoverage, rerunCeiling, settle, settledLeftovers, sentenceKey, sourcePartHashes, sourcesHash, type FactCheck, type FactLedger, FACT_GATE_VERSION,
 } from '../../apps/control-plane/api/_factGate.js'
@@ -315,6 +316,7 @@ describe('the gate', () => {
     const saved = 'Cisco did the sums, $900 million a year across 2025-2026.'
     const claim = { ...checked('verified'), sentence: raw, claim: raw }
     claim.on_file.quote = raw
+    claim.independent.evidence = raw
     const fc = summarise([claim], [], raw, 'perplexity:sonar-pro')
     assert.equal(gateStatus({ fact_check: fc }, saved).ok, true)
     assert.equal(gateStatus({ fact_check: fc }, saved.replace('900', '9')).ok, false)
@@ -555,7 +557,7 @@ describe('a checked sentence keeps its result until it changes (walk log F52)', 
   const passed = (sentence: string, claim: string): CheckedClaim => ({
     sentence, claim, kind: 'number',
     on_file: { verdict: 'supported', quote: 'Koa 0.86. GPT-5.5 0.90.', note: null, primary: true },
-    independent: { verdict: 'supported', evidence: 'Koa 0.86', url: 'https://example.test/w', checker: 'perplexity:sonar-pro', correct_value: null },
+    independent: { verdict: 'supported', evidence: 'Koa 0.86. GPT-5.5 0.90.', url: 'https://example.test/w', checker: 'perplexity:sonar-pro', correct_value: null },
     verdict: 'verified',
   })
   const failed = (sentence: string): CheckedClaim => ({ ...passed(sentence, sentence), kind: 'other', on_file: { verdict: 'not_found', quote: null, note: 'opinion', primary: false }, independent: { verdict: 'unclear', evidence: null, url: null, checker: 'perplexity:sonar-pro', correct_value: null }, verdict: 'unverified' })
@@ -869,6 +871,7 @@ describe('evidence pins after a check', () => {
   const body = 'The total was 42.'
   const meta = { research: [body] }
   const fact_check = summarise([{ ...checked('verified'), sentence: body, claim: body,
+    independent: { ...checked('verified').independent, evidence: body },
     on_file: { verdict: 'supported', quote: body, note: null } }], [], body, 'fixture')
   const fact_ledger = settle(body, fact_check, null, sourcesHash(meta), sourcePartHashes(meta))
   const read = (research: string[]) => gateStatus({ research, fact_check, fact_ledger }, body)
@@ -951,5 +954,75 @@ describe('visible numbers survive claim extraction', () => {
     expect(gateStatus({ materials, fact_check, fact_ledger }, line).ok).toBe(true)
     const missing = { ...claims[1]!, claim: 'See [names](https://example.test/24).' }
     expect(sweep(line, [claims[0]!, missing], []).claims.some(c => c.claim.includes('24 names'))).toBe(true)
+  })
+})
+
+describe('quantities stay attached to the evidence that earned the verdict', () => {
+  const line = 'The register lists 42 rows and [24 distinct entries](https://example.test/2026).'
+  const file = (quote: string): CheckedClaim => ({
+    ...checked('verified_on_file'), sentence: line, claim: quote,
+    on_file: { verdict: 'supported', quote, primary: true, note: null },
+  })
+  test('a compound sentence can cite two passages in reverse order but cannot switch their labels', () => {
+    for (const correct of [false, true]) {
+      const claims = [file(`It lists ${correct ? 24 : 42} distinct entries.`), file(`It lists ${correct ? 42 : 24} rows.`)]
+      const materials = [{ id: 'register', kind: 'paste', verbatim: true, content: claims.map(c => c.claim).join(' ') }]
+      const fact_check = summarise(claims, [], line, 'fixture')
+      const fact_ledger = settle(line, fact_check, undefined, sourcesHash({ materials }))
+      const meta = { materials, fact_check, fact_ledger }
+      expect(!!checkedArticle(meta, line)).toBe(correct)
+      expect(!!fact_ledger.sentences[sentenceKey(line)]).toBe(correct)
+      expect(figuresOnFile(line, claims)).toBe(correct)
+      expect(sweep(line, claims, []).claims).toHaveLength(correct ? 2 : 3)
+      const left = leftoversOf(sweep(line, [], []))
+      expect(resolveLeftovers(left, [{ i: 0, claims, reason: '' }]).claims).toHaveLength(correct ? 2 : 3)
+    }
+  })
+  test('a numerical headline needs its own support even when the body has already passed', () => {
+    const sentence = 'There are 24 distinct entries in the register.'
+    const claim = { ...file(sentence), sentence }
+    const materials = [{ id: 'register', kind: 'paste', verbatim: true, content: sentence }]
+    for (const title of ['The register has 42 distinct entries.', '42 rows', 'It cost £42', 'Growth of 42%']) {
+      const body = '# ' + title + '\n\n' + sentence
+      const fact_check = summarise([claim], [], body, 'fixture')
+      expect(numbersNotOnFile(body, { materials })).toEqual([{ sentence: title, numbers: ['42'] }])
+      expect(leftoversOf(sweep(body, [claim], [])).map(c => c.sentence)).toContain(title)
+      expect(checkedArticle({ materials, fact_check }, body)).toBeNull()
+      expect(figuresOnFile(body, [claim])).toBe(false)
+    }
+    const title = '24 entries'
+    const body = '## The 5 Whys\n\n## ' + title + '\n\n' + sentence
+    const claims = [claim, { ...claim, claim: title, sentence: title }]
+    const fact_check = summarise(claims, [], body, 'fixture')
+    const fact_ledger = settle(body, fact_check, undefined, sourcesHash({ materials }))
+    expect(leftoversOf(sweep(body, claims, []))).toHaveLength(0)
+    expect(factLedgerCoverage(body, fact_ledger, sourcesHash({ materials })).reusable_sentences).toBe(2)
+    expect(checkedArticle({ materials, fact_check, fact_ledger }, body)).toBeTruthy()
+  })
+  test('a web verdict cannot make a different or absent quantity pass or carry forward', () => {
+    const sentence = 'There were 24 distinct entries.'
+    for (const evidence of [sentence, 'There were 42 distinct entries.', 'There were entries.', 'See https://example.test/24']) {
+      const web = checked('verified_web')
+      web.sentence = web.claim = sentence
+      web.on_file = { verdict: 'not_found', quote: null, note: null }
+      web.independent.evidence = evidence
+      const fact_check = summarise([web], [], sentence, 'fixture')
+      const fact_ledger = settle(sentence, fact_check, undefined, sourcesHash({}))
+      expect(!!checkedArticle({ fact_check, fact_ledger }, sentence)).toBe(evidence === sentence)
+      expect(!!fact_ledger.sentences[sentenceKey(sentence)]).toBe(evidence === sentence)
+    }
+  })
+  test('rejects conflicting signs, currencies, percentages and magnitudes without rounding the digits', () => {
+    for (const [a, b] of [
+      ['−24 percent', '+24%'], ['-24', '24'], ['24%', '24 entries'], ['£24 million', '£24 thousand'],
+      ['$24 million', '£24 million'], ['9007199254740993', '9007199254740992'], ['24 entries', '[entries](https://example.test/24)'],
+    ] as const) {
+      const passage = `The reported total is ${b}.`
+      expect(figuresCovered(a, [passage]), a).toBe(false)
+      expect(quoteHolds(passage, passage, a), a).toBe(false)
+    }
+    for (const [a, b] of [['-24 percent', '−24%'], ['£24 million', 'GBP 24.00 million'], ['GPT-5 in 2025-26', 'GPT-5 in 2025–26'],
+      ['$10,000.00', 'USD 10000'], ['24 per cent', '24%'], ['24, 42', '42 and 24']] as const)
+      expect(figuresCovered(a, [b]), a).toBe(true)
   })
 })

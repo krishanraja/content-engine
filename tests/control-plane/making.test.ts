@@ -208,7 +208,8 @@ describe('the making record', () => {
       const body = text(n)
       const { csv, summary } = source(n)
       const materials = [{ id: 'register', kind: 'paste', content: csv + '\n' + summary, verbatim: true, url: 'https://example.test/register' }]
-      const claims = body.split('\n\n').filter(line => /\d/.test(line) && !line.startsWith('#')).map(sentence => ({ kind: 'number', sentence, claim: sentence,
+      const lines = body.split('\n\n').filter(line => /\d/.test(line)).map(line => line.replace(/^#+ /, ''))
+      const claims = lines.map(sentence => ({ kind: 'number', sentence, claim: sentence,
         on_file: { verdict: 'supported', quote: summary, note: null, primary: true },
         independent: { verdict: 'supported', evidence: summary, url: 'https://example.test/audit', checker: 'fixture', correct_value: null },
         verdict: 'verified' } as const))

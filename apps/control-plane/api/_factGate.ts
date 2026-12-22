@@ -37,6 +37,8 @@ import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 import { createHash } from 'node:crypto'
 import { readMaterials, sanitizeVoice } from './_content.js'
 import { stripMarkdownLinks } from './_text.js'
+import { figuresCovered, missingFigures, numbersIn } from './_figures.js'
+export { figuresCovered, numbersIn } from './_figures.js'
 
 export type ClaimKind = 'number' | 'date' | 'quote' | 'attribution' | 'event' | 'name' | 'other' | 'unclassified'
 export type OnFileVerdict = 'supported' | 'contradicted' | 'not_found'
@@ -240,6 +242,20 @@ export function sentences(body: string): string[] {
   return out
 }
 
+/** A section label is not prose, but a headline can itself assert a
+ *  count, price or percentage. Include those in every pass, from the free
+ *  estimate to ledger reuse. Ignore outline numbering and the 5 Whys label. */
+function factLines(body: string): string[] {
+  const lines = sentences(body)
+  for (const heading of String(body || '').matchAll(/^[ \t]*#{1,6}[ \t]+(.+)$/gm)) {
+    const text = heading[1].trim().replace(/^(?:why\s+)?\d+[.):]\s+/i, '')
+    const visible = norm(text)
+    if (/^(?:the )?5 whys\b\D*$/.test(visible)) continue
+    if (/(?:[$€£]\s*\d|\d\s*%|(?<![\w-])\d[\d,.]*\s+\p{L}{2,}|\d.*[.!]$)/u.test(visible)) lines.push(text)
+  }
+  return lines
+}
+
 /** The heading a sentence sits under, so a line read on its own ("First sign:
  *  the model picker disappears") is read as part of THE FORKS, a scenario. */
 export function sectionOf(body: string, sentence: string): string {
@@ -305,29 +321,10 @@ export function staleAside(sentence: string, entry: LedgerEntry | undefined): bo
   return /\bprediction\b/i.test(reason) || (/\d/.test(sentence) && readsAsForecast(sentence))
 }
 
-/** The numbers in a text, by value: "$900 million" -> "900", "$150.00" ->
- *  "150", "08" -> "8", "10,000" -> "10000". A price table and a sentence
- *  write the same number differently. */
-export function numbersIn(s: string): string[] {
-  return (String(s || '').match(/\d[\d,]*(?:\.\d+)?/g) || [])
-    .map(n => n.replace(/,/g, ''))
-    .filter(n => n.length > 0)
-    .map(n => { const v = Number(n); return Number.isFinite(v) ? String(v) : n })
-}
-
-/** Several claims can cover a sentence. A paraphrase that drops a figure
- *  cannot cover it, and a number hidden in a link address never counts. */
-export function figuresCovered(line: string, passages: string[]): boolean {
-  const visible = numbersIn(stripMarkdownLinks(line))
-  if (!visible.length) return true
-  const found = new Set(passages.flatMap(p => numbersIn(stripMarkdownLinks(p))))
-  return visible.every(n => found.has(n))
-}
-
 /** The daily edition requires the figures in its visible copy on file,
  *  including the interpretation. Do not borrow from unrelated sentences. */
 export function figuresOnFile(body: string, claims: CheckedClaim[]): boolean {
-  return sentences(body).every(line => !/\d/.test(line) || figuresCovered(line, claims
+  return factLines(body).every(line => !/\d/.test(line) || figuresCovered(line, claims
     .filter(c => c?.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' &&
       typeof c.sentence === 'string' && overlapping(c.sentence, [line]).length)
     .map(c => c.on_file.quote!)))
@@ -345,7 +342,7 @@ export function figuresOnFile(body: string, claims: CheckedClaim[]): boolean {
 export function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }> {
   const onFile = new Set(numbersIn(stripMarkdownLinks(sourcesText(meta || {}))))
   const out: Array<{ sentence: string; numbers: string[] }> = []
-  for (const s of sentences(body)) {
+  for (const s of factLines(body)) {
     const missing = [...new Set(numbersIn(stripMarkdownLinks(s)).filter(n => !onFile.has(n)))]
     if (missing.length) out.push({ sentence: s, numbers: missing })
   }
@@ -458,10 +455,10 @@ export function datedContext(text: string, quote: string): string[] {
  *  made curly quotes straight). A checker that drops the marks around a
  *  quoted term ('a real-time router that', piece 2 run 16) quotes the same
  *  words in the same order. */
-const unspaced = (s: string): string => s.replace(/[\s"'`]+/g, '')
+export const passageWords = (s: string): string => norm(s).replace(/[\s"'`]+/g, '')
 
 export function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null {
-  return checkPassages(quotes, sourcesText, claim, unspaced(norm(sourcesText)))
+  return checkPassages(quotes, sourcesText, claim, passageWords(sourcesText))
 }
 
 function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string): string | null {
@@ -474,17 +471,13 @@ function checkPassages(quotes: Array<string | null> | null, sourcesText: string,
   // said", piece 2 run 15) and respace table rows ("| Output | $50.00 |",
   // run 14); the same words in the same order still hold.
   for (const q of list) {
-    if (!inOrder(unspaced(norm(q)), src)) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
+    if (!inOrder(passageWords(q), src)) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
   }
   // Numbers are read from the words a reader sees. A link's address is not
   // the passage: "[the filing](https://sec.gov/.../2025/68635.htm)" carries
   // neither 2025 nor 68635.
-  const carried = new Set(list.flatMap(q => numbersIn(stripMarkdownLinks(q))))
-  let missing = numbersIn(claim).filter(n => !carried.has(n))
-  if (missing.length) {
-    for (const line of datedContext(sourcesText, list[0])) numbersIn(stripMarkdownLinks(line)).forEach(n => carried.add(n))
-    missing = missing.filter(n => !carried.has(n))
-  }
+  let missing = missingFigures(claim, list)
+  if (missing.length) missing = missingFigures(claim, [...list, ...datedContext(sourcesText, list[0])])
   return missing.length ? `the passages do not carry ${missing.join(', ')}` : null
 }
 
@@ -556,14 +549,14 @@ export function sweep(body: string, claims: Claim[], setAside: Array<{ sentence:
 } {
   const covered = (s: string, list: Array<{ sentence: string }>) => {
     const n = norm(s)
-    return list.some(c => { const m = norm(c.sentence); return m.length >= 12 && (n.includes(m) || m.includes(n)) })
+    return list.some(c => { const m = norm(c.sentence); return n === m || (m.length >= 12 && (n.includes(m) || m.includes(n))) })
   }
   // A set-aside with a number in it is honoured only when it is a labelled
   // scenario, guess or inference; an unlabelled one, a forecast on the piece's
   // own account included, is read again as a claim of its own.
   const honoured = setAside.filter(a => !/\d/.test(a.sentence) || labelledAside(a.sentence, a.reason, sectionOf(body, a.sentence)))
   const extra: Claim[] = []
-  for (const s of sentences(body)) {
+  for (const s of factLines(body)) {
     if (covered(s, claims)) {
       if (/\d/.test(s) && !figuresCovered(s, claims.filter(c => overlapping(c.sentence, [s]).length).map(c => c.claim)))
         extra.push(numberClaim(s))
@@ -611,7 +604,8 @@ export function supportedClaim(c: CheckedClaim): boolean {
       || !['supported', 'unclear', 'unavailable'].includes(c.independent?.verdict)
       || combine(c.on_file.verdict, c.independent.verdict, c.on_file.primary === true) !== c.verdict) return false
   const file = c.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' && !!c.on_file.quote.trim()
-  const web = c.independent?.verdict === 'supported' && citationUrl(c.independent.url) && typeof c.independent.evidence === 'string' && !!c.independent.evidence.trim()
+  const web = c.independent.verdict === 'supported' && citationUrl(c.independent.url) &&
+    typeof c.independent.evidence === 'string' && !!c.independent.evidence.trim() && figuresCovered(c.claim, [c.independent.evidence])
   if (c.verdict === 'verified_on_file') return file && c.on_file.primary === true
   return c.verdict === 'verified_web' ? web : file && web
 }
@@ -626,7 +620,7 @@ function evidenceKey(c: CheckedClaim): string {
 function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, ledger: FactLedger): boolean {
   const passing = fc.claims.filter(c => PASSING.has(c.verdict))
   const present = new Set(passing.map(evidenceKey))
-  const lines = sentences(body)
+  const lines = factLines(body)
   for (const line of lines) {
     const entry = ledger.sentences[sentenceKey(line)]
     if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length ||
@@ -639,7 +633,7 @@ function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, 
 // table separator, so first try it whole before trying separate passages.
 function passageVerifier(meta: Record<string, any>) {
   const all = sourcesText(meta), primary = primaryText(meta)
-  const normal = unspaced(norm(all)), verbatim = unspaced(norm(primary))
+  const normal = passageWords(all), verbatim = passageWords(primary)
   return (c: CheckedClaim) => {
     if (c.on_file.verdict !== 'supported') return true
     const quote = c.on_file.quote!
@@ -678,28 +672,6 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
   }
 }
 
-// One local parent for every file in a pack. Rechecking a corrected source
-// creates a new parent even when the final sentence happens to be identical.
-export function checkedParent(meta: Record<string, unknown>, body: string): string | null {
-  return checkedArticle(meta, body)?.parent_sha256 ?? null
-}
-
-/** The same article identity for the making client and a private evidence review. */
-export function checkedArticle(meta: Record<string, unknown>, body: string) {
-  const article = body.replace(/\r\n?/g, '\n').trim()
-  const fc = meta.fact_check as FactCheck | undefined
-  if (!article || !fc || !validCheck(fc.ran_at) || !gateStatus(meta, body).ok) return null
-  const ledger = meta.fact_ledger as FactLedger | undefined
-  const sources_sha256 = ledger?.sources_hash ?? sourcesHash(meta)
-  const text_sha256 = createHash('sha256').update(article).digest('hex')
-  // Pin the verdicts and quotes themselves so an edited response cannot
-  // simply repeat the old IDs. Match pack_evidence.py's sorted UTF-8 JSON.
-  const proof = JSON.stringify([text_sha256, sources_sha256, fc], (_, value) =>
-    value && typeof value === 'object' && !Array.isArray(value)
-      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value)
-  return { parent_sha256: createHash('sha256').update(proof).digest('hex'), text_sha256, sources_sha256 }
-}
-
 /** Whether a body may move on. The check must be of THIS body, and clean. */
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).
@@ -735,7 +707,7 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
   const left = fc.signed_off?.length || activeManualReviews(meta || {}).length ? remaining : Math.max(remaining, fc.blocking)
   if (left) return { ok: false, reason: `${left} claim${left === 1 ? '' : 's'} failed the fact check. Fix or cut them, then run it again, or Krish signs them off in his own words.` }
   // Compare the same cleaned text that bodyHash permits through save-draft.
-  for (const line of sentences(sanitizeVoice(body))) {
+  for (const line of factLines(sanitizeVoice(body))) {
     if (!/\d/.test(line)) continue
     const claims = fc.claims.filter(c => overlapping(sanitizeVoice(c.sentence), [line]).length)
     if (figuresCovered(line, claims.map(c => c.claim))) continue
@@ -851,7 +823,7 @@ export function factLedgerCoverage(
   hash: string,
   parts?: string[],
 ): FactLedgerCoverage {
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const ledgerUsable = usable(ledger, hash, parts)
   const reusable = ledgerUsable
     ? bodySentences.filter(s => !!entryFor(ledger, s)).length
@@ -879,7 +851,7 @@ export function carryForward(
   parts?: string[],
 ): { toCheck: Claim[]; carried: CheckedClaim[]; setAside: Array<{ sentence: string; reason: string }>; sentences: number } {
   if (!usable(ledger, hash, parts)) return { toCheck: claims, carried: [], setAside, sentences: 0 }
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const toCheck: Claim[] = []
   const carried: CheckedClaim[] = []
   const aside = [...setAside]
@@ -916,7 +888,7 @@ export function settledLeftovers(
   parts?: string[],
 ): { settled: Claim[]; open: Claim[] } {
   if (!usable(ledger, hash, parts)) return { settled: [], open: leftovers }
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const settled: Claim[] = []
   const open: Claim[] = []
   for (const l of leftovers) {
@@ -968,7 +940,7 @@ export function splitFresh<T>(toCheck: T[], max: number): { now: T[]; later: num
  *  body, and every sentence this run passed or set aside. A sentence with a
  *  failing claim is not added. */
 export function settle(body: string, result: FactCheck, prior: FactLedger | null | undefined, hash: string, parts?: string[]): FactLedger {
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const out: Record<string, LedgerEntry> = {}
   // A stale set-aside (staleAside) is not carried, so this run settles it afresh.
   if (usable(prior, hash, parts)) for (const s of bodySentences) {

@@ -51,11 +51,13 @@ For an engine-bound article, keep the private JSON response from the authorised 
 python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json" --compare "WORK/body.md" --report "WORK/source-review.html"
 ```
 
-**Sources for the packed text** places the article sentence beside the available on-file passage or independent web summary. A summary is labelled separately. Source links appear as plain host names without query strings. The review checks the piece ID, article digest and recorded gate result. It recomputes the parent digest using the saved fact check and the source hash for that run. Editing a claim and its excerpt together breaks the match. If the record belongs to an earlier check, is incomplete or the package is unbound, the command returns 1. A local copy cannot authenticate a file's origin or show a later revocation.
+**Sources for the packed text** places the article sentence beside the available on-file passage or independent web summary. A summary is labelled separately. Source links appear as plain host names without query strings. The review checks the piece ID, article digest and recorded gate result. It recomputes the parent digest from the saved fact check, the source hash for that run and the ordered citations. Changing the source label, switching the link, dropping an excerpt or editing a claim with its quote breaks the match. If the record belongs to an earlier check, is incomplete or the package is unbound, the command returns 1. A local copy cannot authenticate a file's origin or show a later revocation.
 
 A saved source record only applies to the packed text. A proposed edit always needs a new check. On-file excerpts can be missing, for instance after a manual review. Read the full ledger and the human decision before relying on any such claim. A file match alone cannot validate evidence.
 
-If the article says “24 entries” and the extracted claim says only “there are entries”, the checker must account for 24. A source saying 42 cannot justify it. Read the entire sentence, even if it takes more than one quote. After a damaged check, the free preflight counts the sentences to recheck and the sentences that can keep their evidence.
+If the article says “24 entries” and the extracted claim says only “there are entries”, the checker must account for 24. In “42 rows and 24 distinct entries”, two separate passages can support the two quantities. Swapping the values beside those same labels fails. A heading carrying the supporting figure stays visible in a receipt. If a stored passage is damaged, the free preflight counts the sentences that need another check and those that can keep their evidence.
+
+Check the whole sentence, headline and cited page. The automatic check catches digits omitted in extraction, changes of sign, common currency symbols, percentages, magnitude words and repeated labels attached to the wrong numbers. It also checks numerical claims in headings, including prices and counts. It cannot establish that two paraphrases mean the same thing, detect every unit or decide whether a comparison uses the right period. A supported web verdict needs a usable citation and evidence for its figures. If the evidence falls short, go back to the original source.
 
 ## Correct the source and recheck the package
 
@@ -112,7 +114,7 @@ The restore rechecks the archived manifest and file hashes, stages a copy and sw
 | Publish decision | The library's latest ready draft must match the recorded draft hash. QA and library readiness cannot precede the current fact check. The day, piece, actor, time and SHA-256 on the press must agree. Changing a file, QA time or words changes the draft. A general day answer cannot seal it. |
 | Release and publication | The [board](PUBLISH_BOARDS.md#approve-for-publish-bound-to-the-manifest-contract-180) holds a stale package. Growth receives no positive day answer for such a checked package. An offline seal verifies its supplied draft and press only. Check the live decision, queue and current package separately. Only observed delivery counts. |
 
-The parent is the SHA-256 of a compact UTF-8 JSON array containing `text_sha256`, `sources_sha256` and the complete `fact_check` object in that order. Object keys are sorted recursively. Array order is preserved. The source hash is the one used for the checked ledger. It may differ from the current `sources_hash` after filing additional evidence. Treat source titles as descriptive labels. Verify the attribution against the original source.
+[The API](../apps/control-plane/api/_checkedArticle.ts) and [the offline reader](../scripts/post-pack/pack_evidence.py) compute the same SHA-256 over a compact UTF-8 JSON array, `[text_sha256, sources_sha256, fact_check, citations]`. Each citation contains `[sentence, quote, source.title, source.url]` from one receipt. Use the complete fact check, sort object keys recursively and preserve array order. The visible formatting and screen-fit hints do not change the binding. The source hash is the one used for the checked ledger. It may differ from the current `sources_hash` after filing additional evidence. Treat source titles as descriptive labels. Verify the attribution against the original source.
 
 ## Compatibility and verification
 
@@ -124,6 +126,7 @@ Run the focused checks below. The browser checks use Playwright 1.62.0 and its C
 python3 tests/post_pack_recovery_test.py
 python3 tests/post_pack_review_browser_test.py
 python3 tests/editions_reader_test.py
+npx --no-install vitest run tests/control-plane/fact-gate.test.ts tests/control-plane/fact-check-provider.test.ts tests/control-plane/receipts.test.ts
 npx --no-install vitest run tests/control-plane/making.test.ts tests/control-plane/board-manifest.test.ts tests/control-plane/board-posted.test.ts tests/control-plane/board-yes.test.ts
 ```
 

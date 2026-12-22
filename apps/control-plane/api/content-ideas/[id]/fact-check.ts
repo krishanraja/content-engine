@@ -16,20 +16,20 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
-import { callClaude, pathId, readMaterials, robustJson, type ClaudeOpts } from '../../_content.js'
+import { callClaude, pathId, robustJson, type ClaudeOpts } from '../../_content.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { webResearch } from '../../_enrich.js'
 import {
   classifyAnthropicFailure, isModelUnavailable, ModelUnavailableError, recordAnthropicFailure, refusesEveryCall, type ProviderFailure,
 } from '../../_modelProvider.js'
 import { publishChecks, publishStatus } from '../../_publishChecks.js'
-import { receipts } from '../../_receipts.js'
+import { articleEvidence } from '../../_checkedArticle.js'
 import { failureAnswer } from '../../_stream.js'
 import { UTILITY_MODEL } from '../../_models.js'
 import { randomUUID } from 'node:crypto'
 import { lastFactRunCost, meterScope, perplexityCall } from '../../_meter.js'
 import {
-  checkedArticle, reusableLedger,
+  figuresCovered, reusableLedger,
   activeManualReviews, citationUrl, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
   resolveLeftovers, SECOND_LOOK_SYSTEM, sectionOf, settle, signOff, SOURCES_BUDGET, sourcePartHashes, sourcesHash, sourcesText, splitFresh, summarise, sweep,
   type CheckedClaim, type Claim, type ClaimKind, type FactCheck, type FactLedger, type IndependentVerdict, type OnFileVerdict,
@@ -247,6 +247,8 @@ async function entail(run: GateRun, c: Claim, ind: CheckedClaim['independent']):
   if (!ind.evidence || ind.evidence.trim().length < 12) return { ...ind, verdict: 'unclear', evidence: `${ind.evidence || ''} [no usable quote from the source]`.trim() }
   if (ind.verdict === 'supported' && !citationUrl(ind.url))
     return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [missing citation]' }
+  if (ind.verdict === 'supported' && !figuresCovered(c.claim, [ind.evidence]))
+    return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [check the figures against the claim]' }
   const a = await entailment(run, c, ind.evidence, ind.url)
   const holds = ind.verdict === 'supported' ? a === 'states' : a === 'conflicts'
   return holds ? ind : { ...ind, verdict: 'unclear', evidence: `${ind.evidence} [${ind.verdict} not borne out by the quoted evidence]` }
@@ -390,15 +392,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Receipts: the source's own words behind each checked claim, for a Short,
     // a carousel or a web edition to show on screen (api/_receipts.ts). Only
     // for the exact version that passed.
-    const proof = gate.ok ? receipts(meta.fact_check, readMaterials(meta)) : []
+    const proof = gate.ok ? articleEvidence(meta, body) : null
     // The free pre-check (api/_factGate.ts numbersNotOnFile): what a paid run
     // would have to lean on the web for, read before anyone pays for one.
     const precheck = { numbers_not_on_file: numbersNotOnFile(body, meta), filed_sources_cut: filedSourcesCut(meta) }
     // What the last paid run cost, from the meter, for engine.py's --budget (G2).
     const lastRunCost = await lastFactRunCost().catch(() => null)
-    return res.status(200).json({ ok: true, piece_id: id, checked_article: gate.ok ? checkedArticle(meta, body) : null,
+    return res.status(200).json({ ok: true, piece_id: id, checked_article: proof?.checked_article ?? null,
       fact_check: meta.fact_check || null, manual_reviews: meta.fact_manual_reviews || [], active_manual_reviews: activeManualReviews(meta),
-      sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof, next_run: nextRun, precheck, last_run_cost: lastRunCost })
+      sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof?.receipts ?? [], next_run: nextRun, precheck, last_run_cost: lastRunCost })
   }
 
   const request = req.body && typeof req.body === 'object' && !Array.isArray(req.body)

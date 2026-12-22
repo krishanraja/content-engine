@@ -2,7 +2,7 @@ import { atOrAfter, validCheck } from '../_checkedTime.js'
 import { yesByDay } from './_yes.js'
 import assetSpec from '../../../../config/asset-spec.json' with { type: 'json' }
 import { dayDate, type PostedDay } from './_posted.js'
-import { checkedParent } from '../_factGate.js'
+import { checkedParent } from '../_checkedArticle.js'
 import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { driveFileUrl } from './_drivePosts.js'

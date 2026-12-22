@@ -182,7 +182,7 @@ function expectFailedRun(r: Awaited<ReturnType<typeof factCheck>>) {
 }
 
 it('names the exact checked article for private review and withdraws it after a material edit', async () => {
-  const { checkedArticle } = await import('../../apps/control-plane/api/_factGate.js')
+  const { checkedArticle } = await import('../../apps/control-plane/api/_checkedArticle.js')
   await factCheck({})
   db.row = { id: ID, body: BODY, meta: { ...db.row!.meta, ...written()[0]!.values.meta } }
   const expected = checkedArticle(db.row.meta, BODY)
@@ -336,6 +336,16 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
       ? { status: 200, out: { verdict: 'supported', evidence: CLAIMS[2]!.quote, url: 'missing' } } : undefined })
     expect(result.body.passed).toBe(false)
     expect(result.body.fact_check.claims.find((c: any) => c.claim === CLAIMS[2]!.claim).independent.verdict).toBe('unclear')
+  })
+
+  it('reads the numeric evidence before trusting a web verdict or spending another check', async () => {
+    const filing = CLAIMS[2]!
+    const evidence = filing.quote.replace('2026', '2025')
+    const result = await factCheck({ perplexity: claim => claim === filing.claim
+      ? { status: 200, out: { verdict: 'supported', evidence, url: 'https://example.test/filing' } } : undefined })
+    expect(result.body.passed).toBe(false)
+    const finding = result.body.fact_check.claims.find((c: any) => c.claim === filing.claim)
+    expect(finding.independent).toMatchObject({ verdict: 'unclear', evidence: expect.stringContaining('check the figures') })
   })
 
   it('rechecks a damaged passage once without losing the other two checked sentences', async () => {
