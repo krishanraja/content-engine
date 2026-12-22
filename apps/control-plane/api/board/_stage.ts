@@ -17,6 +17,7 @@
 // held by tests/control-plane/board-truth.test.ts). Pure.
 
 import { approvedWhen } from './_gate.js'
+import { todayNY } from './_itsLive.js'
 import { channelWord, dayLabel, type ViewGrowthPost } from './_offdayItems.js'
 
 export const STAGE_STATES = ['idea', 'approved', 'made', 'scheduled', 'live', 'missed'] as const
@@ -60,20 +61,21 @@ export function postedStage(input: {
 }): ViewStage {
   const live = [...input.growth.filter(p => p.state === 'live').map(p => ({ label: channelWord(p.channel), href: p.href, at: p.at })), ...input.out]
   if (live.length) {
-    const at = live.map(p => p.at).filter((x): x is string => Boolean(x)).sort().pop() ?? null
+    const at = live.map(p => p.at).filter((x): x is string => !!x && Number.isFinite(Date.parse(x)))
+      .sort((a, b) => Date.parse(a) - Date.parse(b)).pop() ?? null
     return { state: 'live', label: `Live on ${list(live.map(p => p.label))}`, at,
       links: live.filter(p => p.href).map(p => ({ label: p.label, href: p.href! })) }
   }
   const scheduled = [...input.growth.filter(p => p.state === 'scheduled' && p.due_at).map(p => ({ label: channelWord(p.channel), due_at: p.due_at! })), ...input.scheduled]
-    .sort((a, b) => a.due_at.localeCompare(b.due_at))
+    .filter(s => Number.isFinite(Date.parse(s.due_at))).sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at))
   // A post scheduled to go out after its day is not missed: it says when it goes (Fri 13 Nov's "Your AI thinks it's the
   // best" was scheduled in Buffer for Tue 17; only his Move to… changes its day on the board).
-  const ahead = scheduled.filter(s => s.due_at.slice(0, 10) >= input.today)
-  if (missedOn(input.date, input.today) && !ahead.length) {
+  const now = input.date < input.today ? scheduled.filter(s => todayNY(new Date(s.due_at)) >= input.today) : scheduled
+  if (missedOn(input.date, input.today) && !now.length) {
     return { state: 'missed', label: `Missed: ${dayLabel(input.date)} passed and it is not marked live`, at: null, links: [] }
   }
-  if (scheduled.length) {
-    const now = input.date < input.today ? ahead : scheduled
+  // Yesterday's last slot may have passed without a receipt. Keep the previous step open for the Late day.
+  if (now.length) {
     const first = now[0].due_at
     return { state: 'scheduled', label: `Scheduled on ${list(now.map(s => s.label))} for ${approvedWhen(first)}${input.date < input.today ? `, after its day (${dayLabel(input.date)})` : ''}`, at: first, links: [] }
   }

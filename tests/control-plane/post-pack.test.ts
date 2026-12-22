@@ -187,8 +187,18 @@ describe('a pack Krish reads', () => {
     expect(dry.stdout).toContain('22 files would be sent. Nothing was sent.')
   })
 
-  it('send.py without a key says what to do, and sends nothing', () => {
+  it('a checked pack with no piece is refused before consulting the key', () => {
     const result = run('send.py', [join(work, 'packs', '2026-10-07 Wed under.the.hood - Why Koa works')])
+    expect(result.status).not.toBe(0)
+    expect(result.stderr).toContain('piece ID and current check')
+    expect(result.stdout).not.toContain('sent ')
+  })
+
+  it('send.py without a key says what to do, and sends nothing', () => {
+    const kit = join(work, 'unbound-kit')
+    mkdirSync(kit)
+    writeFileSync(join(kit, 'readme.txt'), 'Synthetic kit')
+    const result = run('send.py', ['--brand-kit', kit])
     if (process.platform !== 'win32') {
       expect(result.status).not.toBe(0)
       expect(result.stderr).toContain('Set ENGINE_OPERATOR_TOKEN')

@@ -29,6 +29,7 @@ renderer may set it). Its slot is "slot", or the role's slot in config library_s
 from __future__ import annotations
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -108,7 +109,7 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
         return [f'not a {SCHEMA} deck: every carousel is written as the v5 Library will draw it (config/carousel-format.json)']
     sets = sets_of(fmt, lib)
     name = deck.get('set')
-    if name not in sets:
+    if not isinstance(name, str) or name not in sets:
         return [f'set "{name}" is not a Library carousel set ({", ".join(sets)}): a carousel is made only by '
                 'make_piece.py --set <set>']
     if not str(deck.get('piece') or '').strip():
@@ -117,6 +118,16 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
     slides = deck.get('slides')
     if not isinstance(slides, list) or not all(isinstance(s, dict) for s in slides):
         return out + ['"slides" is the list of slides, cover first']
+    for i, slide in enumerate(slides, 1):
+        if not isinstance(slide.get('template'), str):
+            return out + [f'slide {i}: name its Library template']
+        if not isinstance(slide.get('text'), dict):
+            return out + [f'slide {i}: "text" holds its words by role']
+        for role, element in slide['text'].items():
+            if not isinstance(element, dict) or not isinstance(element.get('words'), str):
+                return out + [f'slide {i}: {role} needs a string of words']
+            if 'slot' in element and not isinstance(element['slot'], str):
+                return out + [f'slide {i}: {role} needs a Library slot name']
     n = len(slides)
     S = fmt['slides']
     if not S['min'] <= n <= S['max']:
@@ -194,7 +205,7 @@ def _text_problems(fmt, items, have_lib, i, slide, part) -> list[str]:
         px = el.get('px')
         if px is None:
             px = slot.get('min_size_px')
-        if not isinstance(px, (int, float)) or isinstance(px, bool):
+        if not isinstance(px, (int, float)) or isinstance(px, bool) or (isinstance(px, float) and not math.isfinite(px)):
             out.append(f'slide {i}: {role} has no size ("px"); '
                        + ('its slot gives none either' if have_lib else f'{fmt["absent"]}, so give its px'))
         elif px < fmt['type_floor_px']:
@@ -271,8 +282,8 @@ def _inside_problems(fmt, items, i, slide, set_name) -> tuple[list[str], int]:
     share = visual.get('share') if isinstance(visual, dict) else None
     if not isinstance(visual, dict) or not str(visual.get('kind') or '').strip():
         out.append(f'slide {i}: one dominant visual ("visual": {{"kind", "share"}})')
-    elif not isinstance(share, (int, float)) or share < I['visual_share_min']:
-        out.append(f'slide {i}: the visual fills {share} of the slide; at least {I["visual_share_min"]}')
+    elif not isinstance(share, (int, float)) or isinstance(share, bool) or not I['visual_share_min'] <= share <= 1:
+        out.append(f'slide {i}: the visual fills {share} of the slide; at least {I["visual_share_min"]} and at most 1')
     if slide.get('visuals', 1) != I['visuals']:
         out.append(f'slide {i}: {slide.get("visuals")} visuals; one dominant visual a slide')
     if set_name == 'how-to':

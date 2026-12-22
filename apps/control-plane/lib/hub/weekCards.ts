@@ -1,7 +1,7 @@
 import { callClaude, robustJson } from '../../api/_content.js'
 import { UTILITY_MODEL } from '../../api/_models.js'
 import { checkSourcedBody } from '../../api/content-ideas/[id]/fact-check.js'
-import { gateStatus } from '../../api/_factGate.js'
+import { figuresOnFile, gateStatus } from '../../api/_factGate.js'
 import { hubLineClean } from './editorial.js'
 import { dayMs, sectors, type Story } from './types.js'
 import { admitted, placeOf, hostOf, storyPlace } from './regions.js'
@@ -71,7 +71,8 @@ export async function writeCard(story: Story, label: string, today: string): Pro
   const body = [change, you].join('\n\n')
   const material = [story.headline, story.dek, story.why].join('\n')
   const fact = await checkSourcedBody(body, story.url, material)
-  if (!fact?.passed || !gateStatus({ fact_check: fact }, body).ok || !fact.claims?.length || fact.claims.some(c => c.on_file?.verdict !== 'supported')) return null
+  if (!fact?.passed || !gateStatus({ fact_check: fact }, body).ok || !fact.claims?.length ||
+      fact.claims.some(c => c.on_file?.verdict !== 'supported') || !figuresOnFile(body, fact.claims)) return null
   return { subsector: story.subsector, story_id: story.id, date: story.date, headline: story.headline, change, you,
     source: story.source, url: story.url, money: moneyScore(story), written_on: today }
 }

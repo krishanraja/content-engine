@@ -276,7 +276,7 @@ skill's own, and never a bucket chosen by a model at run time.
 | `POST /api/content-ideas/[id]/draft` | writes a 700 to 1000 word draft to the subchannel's mandate from everything curation left on the row (`api/_curation.ts`); refuses an unrouted idea (409 `no_subchannel`); moves `seeded` or `researching` to `drafting`; keeps the last 10 drafts. Self-checked before it is written (below) | Sonnet [`cleo-draft`; the self-check's retry `cleo-draft-retry`] |
 | `POST /api/content-ideas/[id]/revise` | streams a rewrite preview (tone, length, zoom, feedback, humour; in place when given a selection). Reads the mandate. Never writes `body`; the caller saves an accepted rewrite. Self-checked before `done` (below) | Sonnet, or Opus for humour [`cleo-revise`; the self-check's retry `cleo-revise-retry`], prompt caching on |
 | `POST /api/content-ideas/[id]/final-pass` | the ship-moment rubric: instant fails, autofixes, suggestions, a verify list; judged against the subchannel's mandate, or the investigation rubric when an evidence manifest is attached | Sonnet [`cleo-final-pass`] |
-| `POST /api/content-ideas/[id]/fact-check` (`GET` reads the last result) | the fact gate (`api/_factGate.ts`). Lists every checkable claim, sweeps the body so no sentence with a number or a quotation escapes, then checks each claim twice: against the sources on file (the model must quote up to three passages verbatim that carry the claim's numbers, and code confirms them) and independently on the web (Perplexity `sonar-pro`, else Exa or Brave judged), whose verdict counts only when a second model finds its quoted evidence bears it out. One source is enough only when it is a verbatim excerpt (a material filed with `verbatim: true` and its URL); a claim found only in a summary needs the web to agree. Stores `meta.fact_check`, pinned to a hash of the exact body. A sentence an earlier run passed or set aside keeps that result while its words and the sources are unchanged (`meta.fact_ledger`, walk log F52); a failed sentence is always checked again, and any change to the sources starts the ledger again. `GET` reports how many exact sentences the next run can reuse, and `precheck.numbers_not_on_file`: every stated number no filed source carries, read without a model (2026-10-15). `scripts/engine.py` reads that `GET` before every `POST` and refuses the paid run while the list is not empty, unless `--despite-precheck`. A paid rerun may send `max_fresh_sentences`; when the current body exceeds that hard scope, the route refuses before its first model or web call (`rerun_scope`, walk log F55). `{ action: 'sign_off', decided_by: 'Krish', lines: [{ sentence, said }] }` records Krish passing named blocking lines in his own words (`meta.fact_check.signed_off`, guard G9 in `docs/COST_GUARDS.md`); no model is called, and the gate opens when every blocking line is signed off and none is left unchecked. Every paid run's calls, Perplexity's included, are stamped with the piece and the run in `meter_events` (cost guard G12) once that migration is applied | Sonnet [`fact-gate-*`], Perplexity |
+| `POST /api/content-ideas/[id]/fact-check` (`GET` reads the last result) | the fact gate (`api/_factGate.ts`). Lists checkable claims and sweeps the body, including counts and prices in headings. A missing figure goes back for checking. Each claim has two checks, against the sources on file (the model must quote up to three passages verbatim that carry the claim's numbers, and code confirms them) and independently on the web (Perplexity `sonar-pro`, else Exa or Brave judged), where supporting evidence must have a usable citation, carry the figures and pass a second reading. The [private review](CHECKED_PACKS.md#compare-the-claim-with-its-evidence) binds each on-file passage to its source title and link. One source is enough only when it is a verbatim excerpt (a material filed with `verbatim: true` and its URL); a claim found only in a summary needs the web to agree. Stores `meta.fact_check`, pinned to a hash of the exact body. A sentence an earlier run passed or set aside keeps that result while its words and the sources are unchanged (`meta.fact_ledger`, walk log F52); a failed sentence is always checked again, and any change to the sources starts the ledger again. `GET` reports how many exact sentences the next run can reuse, and `precheck.numbers_not_on_file`: every stated number no filed source carries, read without a model (2026-10-15). `scripts/engine.py` reads that `GET` before every `POST` and refuses the paid run while the list is not empty, unless `--despite-precheck`. A paid rerun may send `max_fresh_sentences`; when the current body exceeds that hard scope, the route refuses before its first model or web call (`rerun_scope`, walk log F55). `{ action: 'sign_off', decided_by: 'Krish', lines: [{ sentence, said }] }` records Krish passing named blocking lines in his own words (`meta.fact_check.signed_off`, guard G9 in `docs/COST_GUARDS.md`); no model is called, and the gate opens when every blocking line is signed off and none is left unchecked. Every paid run's calls, Perplexity's included, are stamped with the piece and the run in `meter_events` (cost guard G12) once that migration is applied | Sonnet [`fact-gate-*`], Perplexity |
 | `POST /api/content-ideas/[id]/dive-deeper` | suggests research questions or runs one scoped dive and files it as a material | Perplexity `sonar-pro`, Sonnet [`cleo-dive-deeper`] |
 | `POST /api/content-ideas/[id]/challenge` | steelman, counter-case, sharper take | Perplexity, NewsAPI, Apify, Sonnet [`cleo-challenge`] |
 | `POST /api/content-ideas/[id]/deepen` | comparison research. Accepts only `paid` and `built` | Sonnet [`cleo-deepen`] |
@@ -440,6 +440,35 @@ from the dashes `save-draft` swaps for commas. Anything else is a 409
 `fact_gate` with a plain reason. Relaying Krish's decision does not skip it.
 Krish asked for it on 2026-09-25, after the engine's first draft of a piece
 rescaled Cisco's $900 million a year to "close to a million dollars".
+
+**After a correction.** Check the source passage and the current text together. A replacement
+or removal of pinned evidence invalidates the earlier check. Adding evidence alone retains the
+existing sentence-ledger rule. An on-file claim needs a supporting primary quote to stand alone.
+A web pass needs cited evidence at a usable URL. A conflict stays visible. Only the current
+successful check exposes source receipts. Attribution uses the complete matching passage.
+
+Both extraction passes compare every visible figure with the claims for that sentence.
+Separate claims may cover different figures in a compound sentence. If a paraphrase
+drops a figure, the full sentence goes back for checking. Digits inside a Markdown
+link destination do not count. Labelled scenarios and guesses retain the existing
+exceptions. A damaged quotation drops out of the next run’s reusable checks. The
+preflight and retry use the same count, so intact checks can be retained.
+
+The daily edition checks each headline and summary against its source. The final
+“why” line may interpret the news. A sentence repeated from the headline or summary
+still needs its evidence. A contradiction or unsupported figure holds the story.
+Weekly cards and trend lines use the strict check.
+
+A sign-off names an unverified sentence and keeps Krish's exact words, time and the original
+verdict. It cannot clear a contradiction. The separate evidence review retains the automated
+verdict. If a sentence has two disputed claims, identify the exact `claim` as well as the sentence.
+The verbatim quotation must support that claim's figures. Changed text, source or run invalidates
+the review. An interrupted check records no replacement verdict. If the row changes mid-check,
+read it again before deciding whether a retry is needed.
+
+Use [the correction guide](CHECKED_PACKS.md) to compare words, rebuild from the checked source
+and verify derivatives. The fact check, script decision, file approval and publication receipt
+answer different questions.
 
 One thing may change without a new check: the dashes. The confidence number
 that was also exempt (his ruling, 2026-09-26) went with every prediction on

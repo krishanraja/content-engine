@@ -41,6 +41,91 @@ class PackTest(unittest.TestCase):
             make_piece.facts_path(self.out / 'missing')
 
 
+class DeckPackTest(unittest.TestCase):
+    """Use a real set and real slot names. The small test fixture only prepares inputs, never a render or approval."""
+
+    def setUp(self):
+        sys.path.insert(0, str(ROOT / 'tests'))
+        from carousel_format_test import el, inside, piece_deck
+        from PIL import Image
+
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.base = Path(tmp.name)
+        self.out = self.base / 'out'
+        self.file = self.base / 'cover-facts.json'
+        Image.new('RGB', (8, 10), 'white').save(self.base / 'table.png')
+        self.deck = piece_deck()
+        self.deck.update(piece=str(self.base), set='explainer')
+        self.deck['slides'][0]['text'] = {'headline': el('42 or 24?', 120)}
+        self.deck['slides'][1:-1] = [
+            inside('carousel-body', '42 rows represent 24 distinct entries.', 'screenshot'),
+            inside('carousel-explainer-step', '18 entries appear twice.', 'screenshot',
+                   label=el('ID check', 34), support=el('R-01 repeats on row 25.', 44)),
+            inside('carousel-versus', 'One list, two counts.', 'comparison',
+                   label=el('Total Distinct', 34, slots=['label_1', 'label_2']),
+                   support=el('42 rows Includes repeats. 24 entries Once per entry.', 44,
+                              slots=['headline_2', 'body_1', 'headline_3', 'body_2']))]
+        self.deck['slides'][-1].update(payoff='only once.', text={
+            'takeaway': el('Count each ID only once.', 90, lines=2), 'site': el('makeyourmindup.ai', 34)})
+        self.facts = {
+            'carousel-body': {'headline_1': '42 rows represent 24 distinct entries.'},
+            'carousel-explainer-step': {'headline_1': '18 entries appear twice.', 'label_1': 'ID check',
+                                        'body_1': 'R-01 repeats on row 25.'},
+            'carousel-versus': {'headline_1': 'One list, two counts.', 'label_1': 'Total', 'label_2': 'Distinct',
+                                'headline_2': '42 rows', 'body_1': 'Includes repeats.',
+                                'headline_3': '24 entries', 'body_2': 'Once per entry.'},
+            'carousel-close': {'body_1': 'Count each ID\nonly once.', 'label_1': 'makeyourmindup.ai'},
+            'images': {key: {'photo_1': {'src': 'table.png'}} for key in ('carousel-body', 'carousel-explainer-step')}}
+
+    def pack(self):
+        self.file.write_text(json.dumps({'library': self.facts}), encoding='utf-8')
+        return make_piece.build_pack(self.file, 'explainer', self.out, deck=self.deck)
+
+    def test_explainer_reserves_the_cover_and_checks_all_other_words(self):
+        pack, outputs, _ = self.pack()
+        self.assertEqual(list(pack['content']), [slide['template'] for slide in self.deck['slides'][1:]])
+        self.assertEqual([name for _, name in outputs], [f'carousel/slide-{n:02d}.png' for n in range(2, 6)])
+        self.assertEqual(pack['images']['carousel-body']['photo_1']['src'], '../table.png')
+        path = self.base / 'deck.json'
+        path.write_text(json.dumps(self.deck), encoding='utf-8')
+        args = [str(self.base), '--set', 'explainer', '--deck', str(path), '--out', str(self.out), '--pack-only']
+        self.assertEqual(make_piece.main(args), 0)
+        self.assertEqual(json.loads((self.out / 'library-pack.json').read_text()), pack)
+        self.assertFalse((self.out / 'carousel').exists())
+
+    def test_mismatched_copy_or_missing_picture_refuses(self):
+        self.facts['carousel-versus']['headline_3'] = '42 entries'
+        del self.facts['images']['carousel-body']
+        with self.assertRaises(make_piece.PieceError) as refusal:
+            self.pack()
+        self.assertIn('slide 4: support differs', str(refusal.exception))
+        self.assertIn('carousel-body.photo_1 in library.images', str(refusal.exception))
+
+    def test_an_image_cannot_replace_copy_or_omit_its_source(self):
+        self.facts['images']['carousel-body'] = {'photo_1': {}, 'headline_1': {'src': 'table.png'}}
+        with self.assertRaises(make_piece.PieceError) as refusal:
+            self.pack()
+        self.assertIn('photo_1 needs a picture path', str(refusal.exception))
+        self.assertIn('headline_1 is not a photo slot', str(refusal.exception))
+
+    def test_missing_roles_reassigned_copy_and_sample_overrides_refuse(self):
+        text = self.deck['slides'][2]['text']
+        text['credit'] = dict(text.pop('support'), slot='body_1')
+        self.facts['carousel-body']['photo_1'] = 'sample'
+        with self.assertRaises(make_piece.PieceError) as refusal:
+            self.pack()
+        self.assertIn('credit must name', str(refusal.exception))
+        self.assertIn('deck omits carousel-explainer-step text slots body_1', str(refusal.exception))
+        self.assertIn('never a sample image', str(refusal.exception))
+
+    def test_fixed_devices_stay_refused_even_with_a_checked_deck(self):
+        from carousel_format_test import piece_deck
+        self.pack()
+        with self.assertRaisesRegex(make_piece.PieceError, 'sample data'):
+            make_piece.build_pack(self.file, 'piece', self.out, deck=piece_deck())
+
+
 class CardTest(unittest.TestCase):
     """One card from one Library template (Ruling, Krish, 2026-12-17: build the single-image command), by the carousel's
     own rules: every word from the piece, the checked proof in the evidence slot, never another template."""

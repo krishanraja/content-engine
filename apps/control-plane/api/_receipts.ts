@@ -14,7 +14,8 @@
 // checker's evidence is its own rendering of a page and is never shown as a
 // quote. Nothing here is written by a model.
 
-import { norm, numbersIn, PASSING, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { citationUrl, figuresCovered, inOrder, norm, passageWords, quoteHolds, sourceWords, supportedClaim, type CheckedClaim, type FactCheck } from './_factGate.js'
+import { stripMarkdownLinks } from './_text.js'
 import type { Material } from './_content.js'
 
 export interface Receipt {
@@ -23,7 +24,7 @@ export interface Receipt {
   /** The source's own words, one passage, verbatim, as the gate found them. */
   quote: string
   /** The same words with the page's markup taken out (link syntax, bold
-   *  marks, heading lines), for putting on screen. No word is changed. */
+   *  marks, optional section headings), for putting on screen. */
   display: string
   words: number
   /** Short enough to read on a phone screen in a beat (30 words or fewer). */
@@ -42,48 +43,53 @@ export interface Receipt {
 const SCREEN_WORDS = 30
 const FRAGMENT_WORDS = 6
 
-/** A passage's words without the page's markup. */
-export function displayText(quote: string): string {
-  return quote
-    .split('\n').filter(l => !/^\s*#{1,6}\s/.test(l)).join(' ')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\*\*|__|`/g, '')
-    .replace(/\s+/g, ' ')
-    .trim()
+/** Keep the original heading when dropping it would leave an empty or
+ *  misleading excerpt. The original Markdown remains available in quote. */
+export function displayText(quote: string, required = ''): string {
+  const clean = (s: string) => stripMarkdownLinks(s).replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim()
+  const short = clean(quote.replace(/^\s*#{1,6}\s+.*$/gm, ' '))
+  return short && figuresCovered(required, [short]) ? short : clean(quote.replace(/^\s*#{1,6}\s+/gm, ''))
 }
 
-/** The passage that best proves the claim: it carries every number the
- *  piece's sentence uses, and is the shortest that does. */
-function bestPassage(c: CheckedClaim): string | null {
+/** Prefer one complete passage, otherwise take the shortest visible proof
+ *  of this particular claim in a sentence with several separate facts. */
+function bestPassage(c: CheckedClaim) {
   const passages = String(c.on_file.quote || '').split(' | ').map(p => p.trim()).filter(p => norm(p).length >= 12)
-  if (!passages.length) return null
-  const want = numbersIn(c.sentence)
-  const carrying = passages.filter(p => {
-    const have = new Set(numbersIn(p))
-    return want.every(n => have.has(n))
-  })
-  const pool = carrying.length ? carrying : passages
-  return [...pool].sort((a, b) => a.length - b.length)[0] ?? null
+  const split = /\d/.test(displayText(c.claim)) && figuresCovered(c.claim, [c.sentence])
+  for (const required of split ? [c.sentence, c.claim] : [c.sentence]) {
+    const best = passages.map(quote => ({ quote, display: displayText(quote, required) }))
+      .filter(p => p.display && figuresCovered(c.claim, [p.display]) && figuresCovered(required, [p.display]))
+      .sort((a, b) => a.display.length - b.display.length)[0]
+    if (best) return best
+  }
+  return null
 }
 
-/** The material a passage came from: the one whose text holds its opening. */
-function sourceOf(passage: string, materials: Material[]): Material | null {
-  const head = norm(passage).slice(0, 60)
-  return materials.find(m => m.content && norm(m.content).includes(head)) || null
+/** Trace the whole passage. Corrected sources can share a long opening.
+ *  Normalise each material once for all claims in this read. */
+function sourceLookup(materials: Material[]) {
+  const indexed = materials.filter(m => m.content && (!m.verbatim || citationUrl(m.url))).map(m => ({ m, words: sourceWords(m.content!) }))
+  return (passage: string): Material | undefined => {
+    const words = passageWords(passage)
+    const matches = indexed.filter(item => inOrder(words, item.words)).map(item => item.m)
+    return matches.find(m => m.verbatim && m.url) || matches.find(m => m.url) || matches[0]
+  }
 }
 
 export function receipts(fc: FactCheck | null | undefined, materials: Material[]): Receipt[] {
-  if (!fc?.passed) return []
+  if (fc?.passed !== true || !Array.isArray(fc.claims)) return []
   const out: Receipt[] = []
+  const sourceOf = sourceLookup(materials)
   for (const c of fc.claims) {
-    if (!PASSING.has(c.verdict) || c.on_file.verdict !== 'supported') continue
-    const quote = bestPassage(c)
-    if (!quote) continue
-    const m = sourceOf(quote, materials)
-    const webAgrees = c.independent.verdict === 'supported'
+    if (!supportedClaim(c) || c.on_file.verdict !== 'supported') continue
+    const passage = bestPassage(c)
+    if (!passage) continue
+    const { quote, display } = passage
+    const m = sourceOf(quote)
+    // Agreement with a fact is not attribution of these exact words.
+    const webAgrees = c.independent.verdict === 'supported' && quoteHolds(quote, c.independent.evidence!, '')
     const url = m?.url || (webAgrees ? c.independent.url : null) || null
     if (!url && !m?.title) continue // a receipt with no source is an assertion
-    const display = displayText(quote)
     const words = display.split(/\s+/).filter(Boolean).length
     out.push({
       sentence: c.sentence,

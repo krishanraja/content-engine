@@ -23,6 +23,25 @@ describe('auditable manual review of a contradicted claim', () => {
     expect(activeManualReviews(meta)).toHaveLength(1)
     expect(reviewContradiction(meta, sentence, input, 'later')).toMatchObject({review: {id: result.review.id}})
   })
+  it('ties each decision to one claim and requires its own numbers in the quote', () => {
+    const { meta, input } = fixture()
+    const first = { ...meta.fact_check.claims[0], claim: 'The price was $4 for input.' }
+    const second = { ...first, claim: 'On 21 August the price was $20 for output.' }
+    meta.fact_check.claims = [first, second]
+    meta.fact_check.blocking = 2
+    expect(reviewContradiction(meta, sentence, input).ok).toBe(false)
+    expect(reviewContradiction(meta, sentence, { ...input, claim: second.claim, quote: 'the price was $4 for input' }).ok).toBe(false)
+    const one = reviewContradiction(meta, sentence, { ...input, claim: first.claim, quote: 'the price was $4 for input' })
+    if (!one.ok) throw new Error(one.error)
+    meta.fact_manual_reviews = [one.review]
+    expect(gateStatus(meta, sentence).ok).toBe(false)
+    const two = reviewContradiction(meta, sentence, { ...input, claim: second.claim })
+    if (!two.ok) throw new Error(two.error)
+    meta.fact_manual_reviews.push(two.review)
+    expect(gateStatus(meta, sentence).ok).toBe(true)
+    meta.fact_check.claims[1] = { ...second, verdict: 'unverified' }
+    expect(gateStatus(meta, sentence).ok).toBe(false)
+  })
   it('does not broaden ordinary sign-off', () => {
     const {meta} = fixture()
     expect(signOff(meta.fact_check, [{sentence, said: 'Approved'}]).ok).toBe(false)

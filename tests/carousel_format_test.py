@@ -14,6 +14,8 @@ from types import SimpleNamespace
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+import carousel_layout_test as layouts  # noqa: E402
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import carousel_check  # noqa: E402
@@ -118,6 +120,19 @@ class SlidesAndOrder(unittest.TestCase):
         d = piece_deck()
         d['slides'][0]['made_by'] = 'codex'
         self.assertIn('slide 1 comes from make_covers.py', said(d))
+
+    def test_invalid_values_do_not_bypass_the_size_or_visual_floors(self):
+        for bad in (float('nan'), float('inf'), True):
+            d = piece_deck()
+            d['slides'][1]['visual']['share'] = bad
+            d['slides'][1]['text']['glance']['px'] = bad
+            self.assertIn('visual fills', said(d))
+            self.assertIn('glance has no size', said(d))
+        for field, value, reason in (('text', ['Hello'], 'words by role'), ('template', [], 'Library template'),
+                                     ('text', {'glance': 'bad'}, 'needs a string')):
+            d = piece_deck()
+            d['slides'][1][field] = value
+            self.assertIn(reason, said(d))
 
     def test_the_good_news_roundup_carries_four(self):
         self.assertEqual(cf.deck_problems(good_news_deck(4), FMT, None), [])
@@ -318,21 +333,32 @@ def fake_root(tmp):
     return root
 
 
-def fake_run(out, slides=6, cover_bytes=b'cover', record_sha=None):
+def fake_run(out, slides=6, cover_bytes=None, record_sha=None, kind='good', headline=None):
     calls = []
 
     def run(argv, cwd=None, capture_output=True, text=True):
         calls.append([str(a) for a in argv])
         script = str(argv[1])
-        folder = out / 'carousel'
+        stage = Path(argv[argv.index('--out') + 1])
+        assert out != stage, 'render into a clean directory'
+        folder = stage / 'carousel'
         folder.mkdir(parents=True, exist_ok=True)
         if script.endswith('make_piece.py'):
-            for n in range(1, slides + 1):
-                (folder / f'slide-{n:02d}.png').write_bytes(f'slide {n}'.encode())
+            for n in range(2, slides + 1):
+                layouts.card(folder / f'slide-{n:02d}.png', kind)
         else:
-            (folder / 'slide-01.png').write_bytes(cover_bytes)
-            sha = record_sha or hashlib.sha256(cover_bytes).hexdigest()
-            (out / 'covers.json').write_text(json.dumps({'outputs': [{'file': 'carousel/slide-01.png', 'sha256': sha}]}))
+            first = folder / 'slide-01.png'
+            if cover_bytes is None:
+                layouts.card(first, 'cover')
+            else:
+                first.write_bytes(cover_bytes)
+            sha = record_sha or hashlib.sha256(first.read_bytes()).hexdigest()
+            row = {'file': 'carousel/slide-01.png', 'sha256': sha, 'format': 'carousel', 'logos': [],
+                   'headline': headline or piece_deck()['slides'][0]['text']['headline'],
+                   'dimensions': [1080, 1350], 'safe_area': [], 'gate_160': {'fails': [], 'metrics':
+                   {'colour': .1, 'contrast': .7, 'light': .1, 'busy': .2}}}
+            (stage / 'covers.json').write_text(json.dumps({'files': [row], 'renderer': 'scripts/covers/make_covers.py',
+                                                           'status': 'passed', 'issues': []}))
         return SimpleNamespace(returncode=0, stdout='', stderr='')
     return run, calls
 
@@ -342,6 +368,23 @@ class TheOneMakeRoute(unittest.TestCase):
         p = Path(tmp) / 'deck.json'
         p.write_text(json.dumps(deck or piece_deck()), encoding='utf-8')
         return p
+
+    def test_a_signed_frame_hold_names_the_check_and_who_can_recover_it(self):
+        def failed(*args, **kwargs):
+            return SimpleNamespace(returncode=1, stdout='', stderr='LOCK FAILED video-vertical-outro')
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            with self.assertRaisesRegex(carousel_make.Refused, 'Stopped at signed frames') as err:
+                carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=failed, root=fake_root(tmp))
+            receipt = json.loads((out / 'carousel-receipt.json').read_text())
+            self.assertFalse(receipt['passed'])
+            self.assertEqual(receipt['stage'], 'signed frames')
+            self.assertEqual(receipt['owner'], 'Library maintainer')
+            self.assertIn('--check-locks', receipt['next_action'])
+            self.assertIn('LOCK FAILED video-vertical-outro', str(err.exception))
+            self.assertIn('LOCK FAILED video-vertical-outro', receipt['problems'][0])
+            self.assertFalse((out / 'carousel').exists())
 
     def test_it_refuses_plainly_while_the_library_is_absent(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -377,7 +420,7 @@ class TheOneMakeRoute(unittest.TestCase):
             self.assertTrue(rec['passed'])
             self.assertEqual(len(rec['slides']), 6)
             self.assertEqual((rec['made_by'], rec['set']), ('carousel_make', 'piece'))
-            self.assertEqual(rec['first_slide_sha256'], hashlib.sha256(b'cover').hexdigest())
+            self.assertEqual(rec['first_slide_sha256'], hashlib.sha256((out / 'carousel/slide-01.png').read_bytes()).hexdigest())
             self.assertTrue(rec['deck_sha256'])
             self.assertTrue(json.loads((out / 'carousel-receipt.json').read_text())['passed'])
         self.assertEqual([c[1] for c in calls], ['scripts/library/make_piece.py', 'scripts/covers/make_covers.py'])
@@ -409,6 +452,8 @@ class TheOneMakeRoute(unittest.TestCase):
                     carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
                                        root=fake_root(tmp), gate=lambda piece, slides, o, c=code: (c, o / 'repeat-gate.json'))
                 self.assertIn(said, str(r.exception))
+                self.assertFalse(json.loads((out / 'carousel-receipt.json').read_text())['passed'])
+                self.assertFalse((out / 'carousel').exists())
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / 'out'
             run, _ = fake_run(out)
@@ -416,11 +461,81 @@ class TheOneMakeRoute(unittest.TestCase):
                                      root=fake_root(tmp), gate=lambda piece, slides, o: (3, o / 'repeat-gate.json'))
             self.assertTrue(rec['passed'], 'an unread repeat list is flagged, never a stop')
 
+    def test_layout_failure_or_corrupt_cover_never_gets_a_passing_receipt(self):
+        for options, expected in (({'kind': 'plain'}, 'off centre'), ({'cover_bytes': b'broken'}, 'image'),
+                                  ({'headline': el('A different title', 120)}, 'differs from the checked deck'),
+                                  ({'headline': dict(piece_deck()['slides'][0]['text']['headline'], px=119)}, 'at least 120')):
+            with self.subTest(options=options), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / 'out'
+                run, _ = fake_run(out, **options)
+                with self.assertRaisesRegex(carousel_make.Refused, expected):
+                    carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
+                                       root=fake_root(tmp), gate=lambda *a: self.fail('bad pixels reached the repeat gate'))
+                self.assertFalse(json.loads((out / 'carousel-receipt.json').read_text())['passed'])
+                self.assertFalse((out / 'carousel').exists())
+
+    def test_partial_render_cannot_reuse_a_previous_slide_or_destroy_good_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            root, deck = fake_root(tmp), self.deck_file(tmp)
+
+            def render(slides):
+                run, _ = fake_run(out, slides=slides)
+                return carousel_make.make('docs/plans/2026-11-27', 'piece', deck, out, run=run, root=root,
+                                          gate=lambda p, s, o: (0, o / 'repeat-gate.json'))
+
+            good = render(6)
+            prior = {p.name: p.read_bytes() for p in (out / 'carousel').glob('*.png')}
+            with self.assertRaisesRegex(carousel_make.Refused, '5 slides drawn for a deck of 6'):
+                render(5)
+            self.assertFalse(json.loads((out / 'carousel-receipt.json').read_text())['passed'])
+            self.assertEqual(good, json.loads((out / 'carousel-previous.json').read_text()))
+            self.assertEqual(prior, {p.name: p.read_bytes() for p in (out / 'carousel').glob('*.png')})
+            self.assertEqual(render(6), good)
+            self.assertFalse((out / '.covers-running').exists())
+
+    def test_slide_swap_during_repeat_gate_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            run, _ = fake_run(out)
+
+            def swap(piece, slides, stage):
+                slides[2].write_bytes(b'changed')
+                return 0, stage / 'repeat-gate.json'
+
+            with self.assertRaisesRegex(carousel_make.Refused, 'changed during'):
+                carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=run,
+                                   root=fake_root(tmp), gate=swap)
+            self.assertFalse(json.loads((out / 'carousel-receipt.json').read_text())['passed'])
+
     def test_the_make_route_runs_the_real_repeat_gate_by_default(self):
         import inspect
         self.assertIs(inspect.signature(carousel_make.make).parameters['gate'].default, carousel_make.repeat_gate)
         src = inspect.getsource(carousel_make.repeat_gate)
         self.assertIn("'--format', 'carousel'", src)
+
+    def test_success_code_without_a_bound_repeat_receipt_refuses(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch('repeat_gate.main', return_value=0):
+            folder = Path(tmp)
+            slide = folder / 'slide-01.png'
+            slide.write_bytes(b'changed')
+            with self.assertRaisesRegex(carousel_make.Refused, 'no repeat gate receipt'):
+                carousel_make.repeat_gate('piece', [slide], folder)
+
+    def test_install_rolls_back_even_if_the_final_receipt_cannot_move(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage, out = Path(tmp) / 'stage', Path(tmp) / 'out'
+            stage.mkdir()
+            out.mkdir()
+            receipt = Path('carousel-receipt.json')
+            (out / 'slide.png').write_bytes(b'old')
+            (stage / 'slide.png').write_bytes(b'new')
+            (stage / receipt).write_text('new receipt')
+            (out / receipt).mkdir()
+            with self.assertRaisesRegex(OSError, 'directory'):
+                carousel_make._install(stage, out, receipt)
+            self.assertEqual((out / 'slide.png').read_bytes(), b'old')
+            self.assertTrue((out / receipt).is_dir())
 
     def test_a_library_refusal_fails_the_run(self):
         with tempfile.TemporaryDirectory() as tmp:

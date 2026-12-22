@@ -1,6 +1,7 @@
 import { yesByDay, type YesRow } from './_yes.js'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { validBody } from './_contracts.js'
+import { atOrAfter, validCheck } from '../_checkedTime.js'
 import type { Making, MakingChannel, MakingChannelPost } from '../_making.js'
 
 // Growth's write-back (Krish, 2026-10-29: "Now that the growth repo takes care of more or less ALL posting, we need
@@ -64,17 +65,51 @@ const MAX_POSTS = 20
 export interface PostedInput { day: PostedDay; piece_id: string; channel: PostedChannel; post_url: string; posted_at: string; buffer_post_id: string }
 export interface PostedResult { status: number; body: Body }
 
+function receiptUrl(v: unknown): v is string {
+  if (typeof v !== 'string' || v.length > 2048 || !/^https:\/\/[^/?#]/.test(v) || /[\s\\]/.test(v)) return false
+  try {
+    const url = new URL(v)
+    return !!url.hostname && !url.username && !url.password
+  } catch { return false }
+}
+
+function validReceipt(post: unknown): post is Required<MakingChannelPost> {
+  return isObj(post) && validCheck(post.posted_at) && receiptUrl(post.url)
+    && typeof post.buffer_post_id === 'string' && BUFFER_ID.test(post.buffer_post_id)
+}
+
+/** Keep damaged historical rows behind real receipts when applying the existing twenty-post limit. */
+function receiptOrder(a: Body, b: Body): number {
+  const left = validReceipt(a) ? a.posted_at : null, right = validReceipt(b) ? b.posted_at : null
+  if (!left || !right) return Number(!!left) - Number(!!right)
+  if (!atOrAfter(left, right)) return -1
+  return atOrAfter(right, left) ? 0 : 1
+}
+
+/** Old boxes were in arrival order. Pair the time with the URL and id of the same stored delivery. */
+export function latestReceipt(posts: unknown): Required<MakingChannelPost> | null {
+  let latest: Required<MakingChannelPost> | null = null
+  if (!Array.isArray(posts)) return null
+  for (const post of posts) {
+    if (!validReceipt(post)) continue
+    if (!latest || atOrAfter(post.posted_at, latest.posted_at)) {
+      latest = { posted_at: post.posted_at, url: post.url, buffer_post_id: post.buffer_post_id }
+    }
+  }
+  return latest
+}
+
 /** The body Growth sends, checked, or the reason it is refused. */
 export function postedInput(body: unknown): { input?: PostedInput; problem?: string } {
   if (!isObj(body)) return { problem: 'the body is an object' }
   const allowed = ['day', 'piece_id', 'channel', 'post_url', 'posted_at', 'buffer_post_id']
   const extra = Object.keys(body).filter(k => !allowed.includes(k))
   if (extra.length) return { problem: `unknown fields: ${extra.join(', ')}` }
-  if (!Object.hasOwn(DAY_OFFSET, String(body.day))) return { problem: `day is one of ${DAYS.join(', ')}` }
+  if (typeof body.day !== 'string' || !Object.hasOwn(DAY_OFFSET, body.day)) return { problem: `day is one of ${DAYS.join(', ')}` }
   if (typeof body.piece_id !== 'string' || !UUID.test(body.piece_id)) return { problem: 'piece_id is the content_ideas id' }
-  if (!Object.hasOwn(POSTED_CHANNELS, String(body.channel))) return { problem: `channel is one of ${Object.keys(POSTED_CHANNELS).join(', ')}` }
-  if (typeof body.post_url !== 'string' || body.post_url.length > 2048 || !/^https:\/\/\S+$/.test(body.post_url)) return { problem: 'post_url is the live post, https' }
-  if (typeof body.posted_at !== 'string' || body.posted_at.length > 40 || !Number.isFinite(Date.parse(body.posted_at))) return { problem: 'posted_at is when it went out, ISO 8601' }
+  if (typeof body.channel !== 'string' || !Object.hasOwn(POSTED_CHANNELS, body.channel)) return { problem: `channel is one of ${Object.keys(POSTED_CHANNELS).join(', ')}` }
+  if (!receiptUrl(body.post_url)) return { problem: 'post_url is the live post, https' }
+  if (!validCheck(body.posted_at)) return { problem: 'posted_at needs the ISO 8601 post time with seconds and a zone, for example 2026-11-09T14:00:00Z' }
   if (typeof body.buffer_post_id !== 'string' || !BUFFER_ID.test(body.buffer_post_id)) return { problem: 'buffer_post_id is the Buffer post id' }
   return { input: { ...(body as unknown as PostedInput), piece_id: body.piece_id.toLowerCase() } }
 }
@@ -108,8 +143,8 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     const posts = Array.isArray(held.posts) ? (held.posts as Body[]).filter(isObj) : []
     if (held.piece_id && held.piece_id !== piece_id) return { status: 409, body: { ok: false, error: 'box_holds_another_piece' } }
     if (posts.some(p => p.buffer_post_id === input.buffer_post_id)) { tick = held; duplicate = true; break }
-    const kept = [...posts, post].sort((a, b) => String(a.posted_at).localeCompare(String(b.posted_at))).slice(-MAX_POSTS)
-    const body: Body = { ...held, done: true, day, piece_id, step: channel, channel, label: POSTED_CHANNELS[channel], at: kept[kept.length - 1].posted_at, by: POSTED_ACTOR, posts: kept }
+    const kept = [...posts, post].sort(receiptOrder).slice(-MAX_POSTS)
+    const body: Body = { ...held, done: true, day, piece_id, step: channel, channel, label: POSTED_CHANNELS[channel], at: latestReceipt(kept)?.posted_at, by: POSTED_ACTOR, posts: kept }
     if (!validBody('ticks', tickId, body)) return { status: 400, body: { ok: false, error: 'invalid_posted' } }
     const saved = await db.rpc('board_save', { p_week: week, p_collection: 'ticks', p_id: tickId, p_body: body, p_revision: Number(read.data?.revision || 0), p_actor: POSTED_ACTOR })
     if (saved.error) return { status: 503, body: { ok: false, error: 'board_store_unavailable' } }
@@ -121,7 +156,10 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
   // The making record: where the piece counts (AGENTS.md rule 14). The box is already ticked; a making write that
   // cannot land is said, and a replay writes it (the box answers duplicate, the record is still checked).
   const { mergeMaking } = await import('../_making.js')
-  const entry: MakingChannelPost = { posted_at: input.posted_at, url: input.post_url, buffer_post_id: input.buffer_post_id }
+  // Replays must use the stored receipt, never a different URL or time
+  // supplied on a retry with the same provider id.
+  const entry = latestReceipt(tick.posts)
+  if (!entry) return { status: 409, body: { ok: false, error: 'invalid_stored_receipt' } }
   const making_name: MakingChannel = MAKING_NAME[channel] ?? channel as MakingChannel
   for (let tries = 0; tries < 2; tries++) {
     const read = await db.from('content_ideas').select('id, meta, updated_at').eq('id', piece_id).maybeSingle()
@@ -129,7 +167,11 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     const meta: Body = isObj((read.data as Body).meta) ? (read.data as Body).meta as Body : {}
     const prev = isObj(meta.making) ? meta.making as unknown as Making : null
     const held = prev?.channels?.[making_name]
-    if (held && held.buffer_post_id === input.buffer_post_id) return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
+    if (held && held.buffer_post_id === entry.buffer_post_id) return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
+    // Preserve the latest channel receipt when an earlier delivery arrives
+    // late or is replayed. The tick above keeps both in chronological order.
+    if (validCheck(held?.posted_at) && !atOrAfter(entry.posted_at, held.posted_at))
+      return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
     const making = mergeMaking(prev, { channels: { [making_name]: entry } }, POSTED_ACTOR, now)
     const written = await db.from('content_ideas').update({ meta: { ...meta, making }, updated_at: now })
       .eq('id', piece_id).eq('updated_at', (read.data as Body).updated_at).select('id')
@@ -166,16 +208,23 @@ export function piecesByDay(week: string, raw: Body[]): Array<{ day: PostedDay; 
  *  he approved). When two share a date, a series day keeps the piece of its own series, an off day the piece whose
  *  meta.offday names that date, then the one changed last; one piece a day, as Growth reads it. When his approvals
  *  cannot be read, nothing is handed over (503 approvals_unavailable), never everything. */
-export async function readPieces(db: SupabaseClient, week: string): Promise<{ status: number; body: Body }> {
+export async function readPieces(db: SupabaseClient, week: string,
+  loadIdeas: (week: string) => Promise<Body | null> = async w => (await import('./_view.js')).readWeekIdeas(w)): Promise<{ status: number; body: Body }> {
   const end = dayDate(week, 'sun')
-  const read = await db.from('content_ideas').select('id, scheduled_for, lane_slot, state, buried_at, meta, updated_at')
+  const read = await db.from('content_ideas').select('id, body, scheduled_for, lane_slot, state, buried_at, meta, updated_at')
     .gte('scheduled_for', week).lte('scheduled_for', end)
   if (read.error) return { status: 503, body: { ok: false, error: 'board_store_unavailable' } }
-  const { readApprovals, approvalFor } = await import('./_gate.js')
+  const { readApprovals, gatePieces } = await import('./_gate.js')
   const approvals = await readApprovals(db, week)
   if (!approvals) return { status: 503, body: { ok: false, error: 'approvals_unavailable' } }
-  const approved = ((read.data || []) as Body[]).filter(r => typeof r.scheduled_for === 'string' && approvalFor(approvals, r, String(r.scheduled_for).slice(0, 10)))
-  const days: PieceDay[] = piecesByDay(week, approved).map(({ day, date, piece, series }) => {
+  // Check the same option text the board checks. Unpinned weeks need no extra read.
+  const pinned = approvals.some(a => a.via === 'pick' && a.option_sha256)
+  const ideas = pinned ? await loadIdeas(week).catch(() => null) : null
+  if (pinned && !isObj(ideas?.days)) return { status: 503, body: { ok: false, error: 'ideas_unavailable' } }
+  const { approved, unreadable } = gatePieces(week, (read.data || []) as Body[], approvals, ideas)
+  if (unreadable.size) return { status: 503, body: { ok: false, error: 'ideas_unavailable' } }
+  const selected = piecesByDay(week, approved)
+  const days: PieceDay[] = selected.map(({ day, date, piece, series }) => {
     const entry: PieceDay = { day, date, piece_id: String(piece.id).toLowerCase(), channels: [...(series ? SERIES_DAY_CHANNELS : OFF_DAY_CHANNELS)] }
     if (!series) {
       const own = isObj(piece.meta) && isObj(piece.meta.offday) ? String(piece.meta.offday.slot || '') : ''
@@ -229,7 +278,27 @@ export async function readPieces(db: SupabaseClient, week: string): Promise<{ st
   const said = await db.from('board_documents').select('doc_id,body,updated_by').eq('week', week).eq('collection', 'picks')
     .or('doc_id.like.yes-%,doc_id.like.%-publish,doc_id.like.live-%')
   if (said.error) return { status: 503, body: { ok: false, error: 'board_store_unavailable' } }
-  const yes = yesByDay((said.data || []) as YesRow[])
+  const answers = (said.data || []) as Array<YesRow & { body: Body; updated_by: string }>
+  const yes = yesByDay(answers)
+  // Keep the date, boxes and actual posts for reconciliation. A day answer
+  // alone must never tell Growth to release a stale or unapproved package.
+  const { dayManifest, readDrafts } = await import('./_manifest.js')
+  const bound = selected.filter(({ day, piece }) => {
+    const meta = isObj(piece.meta) ? piece.meta : {}
+    const pack = isObj(meta.making) && isObj(meta.making.pack) ? meta.making.pack : {}
+    return yes[day]?.approved && (meta.fact_check || pack.parent_sha256 || pack.manifest_sha256)
+  })
+  const drafts = await readDrafts(db, bound.map(({ piece }) => piece))
+  for (const { day, piece } of bound) {
+    const draft = drafts.get(String(piece.id).toLowerCase())
+    if (draft?.qa !== 'passed' || dayManifest(draft, answers, day)?.state !== 'approved') delete yes[day]
+  }
+  for (const press of answers) {
+    if (!isObj(press.body) || press.body.kind !== 'approve_publish' || !press.body.manifest_sha256) continue
+    const day = String(press.body.day)
+    if (yes[day]?.via === 'publish_press' && yes[day]?.approved
+      && !days.some(d => d.day === day && d.piece_id === press.body.piece_id)) delete yes[day]
+  }
   // Every post he marked live on the board ("It's live", _itsLive.ts), for Growth's learning: a post he made by hand
   // is one Buffer never saw. Each with its day, its piece or off-day option, its channels, its link and when.
   const { liveByDay } = await import('./_itsLive.js')
@@ -299,8 +368,8 @@ export function scheduledOf(ticks: Array<{ tick_id: string; body: Body; updated_
     if (t.updated_by !== POSTED_ACTOR || !isObj(t.body) || t.body.done === true || t.body.day !== day) continue
     if (pieceId && t.body.piece_id && String(t.body.piece_id).toLowerCase() !== pieceId) continue
     for (const s of Array.isArray(t.body.scheduled) ? (t.body.scheduled as Body[]).filter(isObj) : []) {
-      if (typeof s.due_at === 'string') out.push({ channel: String(t.body.channel || t.body.step), label: String(t.body.label || t.body.step), due_at: s.due_at })
+      if (typeof s.due_at === 'string' && Number.isFinite(Date.parse(s.due_at))) out.push({ channel: String(t.body.channel || t.body.step), label: String(t.body.label || t.body.step), due_at: s.due_at })
     }
   }
-  return out.sort((a, b) => a.due_at.localeCompare(b.due_at))
+  return out.sort((a, b) => Date.parse(a.due_at) - Date.parse(b.due_at))
 }

@@ -132,7 +132,7 @@ function upstream(plan: Plan) {
 const { default: handler } = await import('../../apps/control-plane/api/content-ideas/[id]/fact-check.js')
 const provider = await import('../../apps/control-plane/api/_modelProvider.js')
 
-async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}) {
+async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}, method = 'POST') {
   vi.stubGlobal('fetch', vi.fn(upstream(plan)))
   const out = { status: 0, headers: {} as Record<string, string>, body: undefined as any }
   const res: Record<string, any> = {
@@ -143,7 +143,7 @@ async function factCheck(plan: Plan, requestBody: Record<string, unknown> = {}) 
     end() { return res },
   }
   try {
-    await handler({ method: 'POST', headers: { authorization: `Bearer ${TOKEN}` }, query: { id: ID }, body: requestBody } as never, res as never)
+    await handler({ method, headers: { authorization: `Bearer ${TOKEN}` }, query: { id: ID }, body: requestBody } as never, res as never)
   } finally {
     vi.unstubAllGlobals()
   }
@@ -181,7 +181,30 @@ function expectFailedRun(r: Awaited<ReturnType<typeof factCheck>>) {
   expect(recorded().some(f => f.class === 'usage_limit' && f.reset_at === '2099-10-01T00:00:00.000Z')).toBe(true)
 }
 
+it('names the exact checked article for private review and withdraws it after a material edit', async () => {
+  const { checkedArticle } = await import('../../apps/control-plane/api/_checkedArticle.js')
+  await factCheck({})
+  db.row = { id: ID, body: BODY, meta: { ...db.row!.meta, ...written()[0]!.values.meta } }
+  const expected = checkedArticle(db.row.meta, BODY)
+  expect(expected).toBeTruthy()
+  const first = await factCheck({}, {}, 'GET')
+  expect(first.body).toMatchObject({ piece_id: ID, checked_article: expected, gate: { ok: true } })
+  expect(first.body.receipts.length).toBeGreaterThan(0)
+  db.row.body = BODY + ' There were 100 entries.'
+  const next = await factCheck({}, {}, 'GET')
+  expect(next.body).toMatchObject({ piece_id: ID, checked_article: null, gate: { ok: false }, receipts: [] })
+  expect(written()).toHaveLength(1)
+})
+
 describe('POST /api/content-ideas/:id/fact-check when the model provider fails', () => {
+  it('keeps the last check on provider timeout, then recovers on a clean run', async () => {
+    const result = await factCheck({ refuse: () => { throw new DOMException('timed out', 'TimeoutError') } })
+    expect(result.status).toBe(503)
+    expect(written()).toHaveLength(0)
+    expect(db.row!.meta.fact_check).toBe(LAST)
+    expect((await factCheck({})).body.passed).toBe(true)
+  })
+
   it('refuses an unexpectedly broad rerun before any paid provider call', async () => {
     const r = await factCheck({}, { max_fresh_sentences: 1 })
     expect(r.status).toBe(409)
@@ -308,6 +331,49 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
     expect(calls.perplexity).toHaveLength(0)
   })
 
+  it('refuses a web-only claim with an unusable citation', async () => {
+    const result = await factCheck({ perplexity: claim => claim === CLAIMS[2]!.claim
+      ? { status: 200, out: { verdict: 'supported', evidence: CLAIMS[2]!.quote, url: 'missing' } } : undefined })
+    expect(result.body.passed).toBe(false)
+    expect(result.body.fact_check.claims.find((c: any) => c.claim === CLAIMS[2]!.claim).independent.verdict).toBe('unclear')
+  })
+
+  it('reads the numeric evidence before trusting a web verdict or spending another check', async () => {
+    const filing = CLAIMS[2]!
+    const evidence = filing.quote.replace('2026', '2025')
+    const result = await factCheck({ perplexity: claim => claim === filing.claim
+      ? { status: 200, out: { verdict: 'supported', evidence, url: 'https://example.test/filing' } } : undefined })
+    expect(result.body.passed).toBe(false)
+    const finding = result.body.fact_check.claims.find((c: any) => c.claim === filing.claim)
+    expect(finding.independent).toMatchObject({ verdict: 'unclear', evidence: expect.stringContaining('check the figures') })
+  })
+
+  it('rechecks a damaged passage once without losing the other two checked sentences', async () => {
+    await factCheck({})
+    const stored = structuredClone(written()[0]!.values.meta)
+    db.row = { id: ID, body: BODY, meta: stored }
+    const damaged = 'With 90,000 employees, a company is looking at $800 million annually.'
+    stored.fact_check.claims[0].on_file.quote = damaged
+    for (const entry of Object.values(stored.fact_ledger.sentences) as any[]) {
+      for (const c of entry.claims || []) if (c.sentence === S1) c.on_file.quote = damaged
+    }
+    const held = await factCheck({}, {}, 'GET')
+    expect(held.body).toMatchObject({ gate: { ok: false }, receipts: [], checked_article: null,
+      next_run: { fresh_sentences: 1, reusable_sentences: 2 } })
+    calls.perplexity.length = 0
+    expect((await factCheck({})).body).toMatchObject({ ok: true, passed: true, carried: 2 })
+    expect(calls.perplexity).toHaveLength(1)
+    db.row.meta = written().at(-1)!.values.meta
+    const fixed = await factCheck({}, {}, 'GET')
+    expect(fixed.body.gate.ok).toBe(true)
+    expect(fixed.body.receipts.some((r: any) => r.quote === CLAIMS[0]!.quote)).toBe(true)
+  })
+
+  it('reports a concurrent edit instead of a passing result when the save loses its revision', async () => {
+    db.conflict = true
+    expect((await factCheck({})).status).toBe(409)
+  })
+
   it('a changed source checks everything again', async () => {
     await factCheck({})
     const stored = written()[0]!.values.meta
@@ -322,7 +388,15 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
 describe('operator-only manual fact adjudication without provider calls', () => {
   async function prepareReview() {
     const { bodyHash, sourcesHash } = await import('../../apps/control-plane/api/_factGate.js')
-    const fc = { ...LAST, body_hash: bodyHash(BODY), blocking: 1, claims: [{ sentence: S1, claim: CLAIMS[0]!.claim, kind: 'number', verdict: 'contradicted', on_file: {verdict: 'not_found', quote: null, note: null}, independent: {verdict: 'contradicted', evidence: 'An older source', url: 'https://example.test/old', checker: 'test', correct_value: null} }] }
+    // Only the first statement is disputed. Keep the other two checks so
+    // the review cannot silently approve a second, unexamined figure.
+    const clean = CLAIMS.slice(1).map(({ sentence, claim, kind, quote }) => ({
+      sentence, claim, kind, verdict: 'verified', on_file: { verdict: 'supported', quote, note: null },
+      independent: { verdict: 'supported', url: 'https://example.test/source', checker: 'test', evidence: quote, correct_value: null },
+    }))
+    const fc = { ...LAST, body_hash: bodyHash(BODY), blocking: 1, claims: [{ sentence: S1, claim: CLAIMS[0]!.claim,
+      kind: 'number', verdict: 'contradicted', on_file: { verdict: 'not_found', quote: null, note: null },
+      independent: { verdict: 'contradicted', evidence: 'An older source', url: 'https://example.test/old', checker: 'test', correct_value: null } }, ...clean] }
     db.row!.meta.fact_check = fc
     db.row!.updated_at = '2026-10-19T12:00:00Z'
     return {action: 'manual_review', decided_by: 'Krish', said: 'Approve the auditable manual-review route', reason: 'The dated filed source directly supports the claim; the checker used an older source.', sentence: S1, material_id: 'm1', quote: CLAIMS[0]!.quote, expected_body_hash: fc.body_hash, expected_run_at: fc.ran_at, expected_sources_hash: sourcesHash(db.row!.meta)}

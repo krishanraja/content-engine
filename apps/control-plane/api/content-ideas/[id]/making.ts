@@ -1,3 +1,6 @@
+import { atOrAfter } from '../../_checkedTime.js'
+import { currentParent } from '../../board/_manifest.js'
+import { checkedArticle } from '../../_checkedArticle.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
@@ -106,11 +109,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const meta = ((row as any).meta && typeof (row as any).meta === 'object' ? (row as any).meta : {}) as Record<string, unknown>
   const prev = (meta.making || null) as Making | null
 
+  const needsArticle = Boolean(meta.fact_check || prev?.pack?.parent_sha256)
+  const retired = row.state === 'dropped' || Boolean(row.buried_at)
+  const checked = !retired && needsArticle ? checkedArticle(meta, String(row.body ?? '')) : null
   if (req.method === 'GET') {
     const current = await verifiedMaking(supabase, ideaId, prev)
     return res.status(200).json({ ok: true, idea_id: ideaId, state: (row as any).state, lane_slot: (row as any).lane_slot ?? null, media_quality_rollout: mediaQualityRollout().status, making: current, steps: makingSteps({ ...row, meta: { ...meta, making: current } } as any),
       // The folder in 3 Posts the piece is bound to now (followed to its day after a move), or null: every writer files
       // there. Held: the piece moved and its folder could not follow it yet, so a writer files nothing.
+      // This snapshot lets the library writer refuse a restored or unreported article before any upload.
+      ...(needsArticle || retired ? { checked_article: checked } : {}),
+      pack_current: !folderHeld && currentParent(row as Record<string, unknown>),
       post_folder: folderHeld ? null : boundPostFolder(current),
       ...(folderHeld ? { post_folder_held: folderHeld } : {}),
       // An off-day piece he records: the option he approved and its exact words, which recording_match.py hears takes against.
@@ -158,6 +167,26 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch (e) { return res.status(e instanceof MediaQualityError ? 409 : 503).json({ ok: false, error: 'media_unqualified', problems: [e instanceof MediaQualityError ? e.message : 'review verification unavailable'] }) }
 
   const who = typeof body.by === 'string' && body.by.trim() ? body.by.trim().slice(0, 60) : operatorBearerAllowed(req) ? 'Claude Code' : 'Krish'
+  // Derive the pin on the server. A later send receipt for the same build
+  // must never silently re-parent an old pack after an edit.
+  const reported = body.pack as Record<string, unknown>
+  if (patch.pack && (needsArticle || retired || 'checked_text_sha256' in reported || 'checked_parent_sha256' in reported)) {
+    const pack = patch.pack
+    const prior = prev?.pack
+    const sameBuild = !!prior && !!pack.pack_sha256 && prior.pack_sha256 === pack.pack_sha256
+    if (!checked || !pack.pack_sha256 || reported.checked_text_sha256 !== checked.text_sha256
+      || reported.checked_parent_sha256 !== checked.parent_sha256 || (pack.sent_at && !sameBuild)
+      || !atOrAfter(now, pack.packed_at)
+      || (sameBuild && (prior.parent_sha256 !== checked.parent_sha256 || prior.manifest_sha256 !== pack.manifest_sha256
+        || prior.packed_at !== pack.packed_at || prior.files !== pack.files))
+      || !atOrAfter(pack.packed_at, (meta.fact_check as { ran_at: string }).ran_at)
+      || (prior?.pack_sha256 && !atOrAfter(pack.packed_at, prior.packed_at))) {
+      return res.status(409).json({ ok: false, error: 'stale_pack', problems: ['Check the current article and rebuild its files before recording the pack.'] })
+    }
+    // Reporting the same build again cannot erase its first successful filing.
+    if (sameBuild && prior.sent_at) pack.sent_at = prior.sent_at
+    pack.parent_sha256 = checked.parent_sha256
+  }
   const next = mergeMaking(prev, patch, who, now)
   const { data: written, error: upErr } = await supabase
     .from('content_ideas')

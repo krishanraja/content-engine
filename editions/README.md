@@ -1,42 +1,122 @@
 # Editions
 
-The web edition of a publication piece: the full, interactive page in the
-makeyourmindup house style (the v5 look Krish locked on 25 Nov 2026; an
-edition made before then keeps the look it was published in), built from the
-exact text that passed the fact gate.
+An edition pairs a web page with the exact text and fact check behind it.
+For new pages, follow [the page builder](../scripts/pages/README.md).
+Its web and Substack copies must both carry every checked sentence. The
+current house style is v5, locked on 25 November 2026. Archived pages keep
+their original design.
 
-Each edition is a folder:
+## Open the September preview
 
-| File | What it is |
+[Who picks your AI?](2026-09-who-picks-your-ai/index.html) is a hand-built
+mind.the.gap preview. **Krish approved the text and 75% on 28 September
+2026. It was never published.** The dated prediction and the review
+questions in the footer are part of this archive. The prices and sources
+reflect the dates on the page.
+
+Open the HTML in place in the checkout. It loads the four original
+typefaces from [the bundled fonts](../assets/fonts/makeyourmindup/) and
+uses [the local wordmark](../assets/brand/makeyourmindup/v5/oneline.svg).
+Keep those relative paths intact. No `logo.png`, external font service or
+API key is needed. The source and subscription links lead offsite only
+when followed.
+
+If your browser blocks local files, serve the checkout privately on the
+loopback address. From the repository root, run
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local preview](http://127.0.0.1:8000/editions/2026-09-who-picks-your-ai/)
+and stop the server with Ctrl+C when done. Keep the server local, as it can
+read other files in the checkout.
+
+- Follow **Every fact checked twice** in the byline to see the outcomes
+  for all 40 claims. The link also works offline and without scripts.
+- Use Tab to enter the 40 flavours once and the arrow keys to change the
+  choice. The order is an illustration. The two answers stay hidden until
+  requested. No model receives a question.
+- The worker slider changes the annual bill in $5 million steps. The price
+  buttons compare the archived rates for a million tokens of writing.
+  With a screen reader, check that moving from 90,000 to 90,500 workers
+  gives $905,000,000 a year. Choose **Fast** and **Reads a long document
+  first**. The announcement should pair Astra with $150.00, Sol with
+  $30.00 and Luna with $1.50 in one comparison.
+- Choose a future and set your confidence. Only these two values are saved,
+  in the browser, under `myu-p2-fork` and `myu-p2-conf`. With storage blocked
+  they last for the page visit. The reader's choice never changes the
+  approved prediction or records an approval.
+- Either pause control stops both scrolling strips. Reduced motion stops
+  them automatically. With JavaScript disabled, the article, example
+  prices, prediction, tally and sources remain readable.
+
+## Check the text and evidence
+
+| File | What to check |
 |---|---|
-| `index.html` | The page. Self-contained apart from Google Fonts and `logo.png`. |
-| `body.md` | The piece's text at the version the fact gate passed. The page says this and nothing else. |
-| `edition.json` | The piece's id, its subchannel, and the fact-gate record for `body.md`: its hash, when the check ran, and the tally. |
-| `logo.png` | Not in the repository: image files are never committed (`scripts/check-no-secrets.ts`). Copy `logos/makeyourmindup-oneline-2400w.png` from the v5 brand kit (`brand-kit/makeyourmindup-brand-kit.zip` in `krishanraja/makeyourmindup`, inside its `makeyourmindup-brand-kit/` folder) beside the page as `logo.png` when publishing it. The same mark as a vector is `assets/brand/makeyourmindup/v5/oneline.svg` here. |
+| [body.md](2026-09-who-picks-your-ai/body.md) | The text that passed. Keep the words and numbers together with their receipt. |
+| [edition.json](2026-09-who-picks-your-ai/edition.json) | Piece ID, subchannel, check time, hash, counts and approval status. |
+| [index.html](2026-09-who-picks-your-ai/index.html) | Every checked sentence, plus the original illustrations, labels and sources. |
 
-`tests/control-plane/editions.test.ts` holds every edition to two rules:
+On 26 September 2026, 18 of 40 claims were confirmed by both checks,
+22 by the primary source alone and zero by the independent web check
+alone. The receipt sets aside 54 sentences. Each claim counts once.
+The [fact gate](../apps/control-plane/api/_factGate.ts) defines these
+verdicts. The archive records what was checked then. Opening the page
+does not recheck sources or count as publication.
 
-1. `body.md` is the version that passed: its fact-gate hash equals the one in
-   `edition.json`, and `edition.json` says it passed.
-2. Every sentence of `body.md` is on the page. A sentence laid out as a
-   labelled row ("Winners: ...") only needs the words after its label.
+The September hash was taken before the confidence was set. Its historical
+normalisation treats that one number as a placeholder. A separate test
+pins the approved 75% in the body and the rendered text. This treatment
+belongs only to the archive. Predictions retired on 24 November 2026.
 
-So the page can add illustrations, labels and sources, but it cannot say a
-fact the gate did not check. Change the text, and the check must run again
-(`POST /api/content-ideas/:id/fact-check`, or the Check the facts button in
-Control Center) before `edition.json` and `body.md` can be updated.
+From the repository root, after `npm ci`, run
 
-The house rules for these pages come from Krish on 2026-09-25: reading age 12
-with real humour, and no word a reader has to interpret, including our own
-coined labels. Labels on the page name things by what a reader sees ("Cisco's
-sums", "Price list", "Our prediction"), never by a nickname we invented.
+```sh
+npx --no-install vitest run tests/control-plane/editions.test.ts
+```
 
-Since 2026-10-05 a page is built with `scripts/pages` instead of by hand: it
-takes `body.md` and a short file of page facts, makes the page (fully
-self-contained, so `logo.png` is no longer needed beside it) and a copy that
-pastes into Substack, and refuses to write either if a sentence of `body.md`
-would be missing (`scripts/pages/README.md`).
+The [text tests](../tests/control-plane/editions.test.ts) compare the
+historical hash, sentence coverage, confidence, tally and local file paths.
+A labelled row such as “Winners” can carry its label separately. These
+checks cannot judge the truth of new copy or replace an editor's review.
 
-The first edition, `2026-09-who-picks-your-ai`, was built by hand. It is
-mind.the.gap's device: a dated line that ends in "put it all together",
-three futures that fork and never rejoin, and a prediction with a date.
+For the [reader tests](../tests/editions_reader_test.py), install Playwright
+for Python and Chromium as in [the page builder setup](../scripts/pages/README.md#setup).
+Run
+
+```sh
+python3 tests/editions_reader_test.py -v
+```
+
+The tests intercept requests and serve only checked-in files. They exercise
+ten widths at normal and doubled text size, keyboard controls, all 400
+worker totals and all 18 prices across six combinations. They compare
+the announced totals and prices with the visible figures. They also check
+the byline link to the claim tally, the accessibility tree, saved choices
+and the fallbacks for reduced motion, blocked storage and disabled scripts.
+
+Without Playwright the browser suite reports skips. Check that the tests
+actually ran. For system Chromium set `MYMU_BROWSER` to its executable path.
+To repeat in a second engine on macOS or Linux, run
+
+```sh
+python3 -m playwright install firefox
+MYMU_BROWSER=firefox python3 tests/editions_reader_test.py -v
+```
+
+## Repair a mismatch
+
+If the mark or type is missing, check the paths above and restore the
+bundled assets from the same revision. If the text, percentage or tally
+drifts, compare the page with the checked body and receipt. Restore the
+last matching page from version control and rerun both checks. Keep
+historical approval intact. A material edit belongs on the current piece
+and needs a fresh fact check and the applicable approvals before packaging.
+
+The original house rules from 25 September 2026 still apply to this
+preview. Write for a reading age of 12 with real humour. Name things by
+what the reader sees, such as “Cisco's sums” and “Price list”. Keep the
+dated line that ends with “Put it all together”, the three futures that
+fork and never rejoin, and the dated prediction.

@@ -258,6 +258,12 @@ the YouTube title the captions step writes), written by `scripts/post-pack/piece
 it are the captions step's (`scripts/post-pack/channel_captions.py record`), and a carousel whose
 `carousel-receipt.json` did not pass is not approvable:
 
+The [checked pack](CHECKED_PACKS.md) also carries a private local manifest, `.pack.json`.
+Its parent and file hashes stay on the Content Engine side. The Growth schema stays unchanged.
+For a checked article, a stale parent, unchecked draft, failed QA or withdrawn decision holds
+the handoff. The day and channel boxes remain available to reconcile real posts. A historical
+day answer alone cannot release a version. Read the current board before preparing a dispatch.
+
 1. `draft SPEC --out "0 Publish/manifest.draft.json"`: assets in order with their
    Drive ids and sha256, the exact words and alt text per channel, and QA. The
    board's Approve for publish binds the draft's sha256. The live board
@@ -267,9 +273,10 @@ it are the captions step's (`scripts/post-pack/channel_captions.py record`), and
    after his press needs his press again (`docs/PUBLISH_BOARDS.md`, "Approve for
    publish, bound to the manifest").
 2. `seal --draft D --approval <his picks/<day>-publish document> --out manifest.json`:
-   only his own approval (updated_by Krish), approved, for this piece, bound to
-   this draft, with QA passed, seals it; `approval_sha256` is the sha256 of his
-   press's canonical JSON. Growth refuses an unsealed draft.
+   only Krish's positive publish press for this piece and day, bound to this
+   draft at or after a passing QA check, can seal it. `approval_sha256` hashes
+   the canonical approval JSON. Growth refuses an unsealed draft. The offline
+   seal verifies its inputs and cannot check for a subsequent Undo.
 3. `dispatch --manifest M --url <direct download> --run-id makeyourmindup:<run> --slots S`:
    the `growth-go-live-manifest` payload names the manifest as
    `piece_manifest {url, sha256}` and marks every slot `per_item_review: true`,
@@ -350,10 +357,17 @@ Content-Type: application/json
   `GET /api/board/<Monday>/pieces`, on the same key, says which piece sits on which day and which boxes it has.
 - The piece must be scheduled for that day of that week (`content_ideas.scheduled_for`), or the answer is 409
   `not_this_day` and nothing is written.
-- It ticks `<day>-<channel>` (actor `growth`, with every post on that box under `posts`) and records the channel on
-  the piece's making record (`channels.<channel>`: `posted_at`, `url`, `buffer_post_id`).
-- Idempotent per post: the same `buffer_post_id` again answers `duplicate: true` and writes nothing new. An answer
-  with `making_channel: null` means the box is ticked but the making record was not; send the same call again.
+- Send `day` and `channel` as strings and `post_url` as the public HTTPS link to the delivered post. Use the
+  provider's actual delivery time for `posted_at`. Include a calendar date, seconds and `Z` or a numeric offset
+  such as `-05:00`. Up to six fractional digits are supported. A malformed input returns `invalid_posted` before
+  either record changes. Correct it against the provider record.
+- Growth ticks `<day>-<channel>`. The box retains up to 20 entries in `posts`, ordered by delivery time. The
+  latest valid delivery supplies the time, URL and provider ID together. A late receipt cannot replace a newer
+  entry in `channels.<channel>` on the piece's making record. An earlier delivery may still appear in the history.
+- A repeat of a retained `buffer_post_id` answers `duplicate: true`. The saved receipt supplies the link and time
+  even if the retry contains different details. An answer with `making_channel: null` means the box was updated
+  but the making record still needs repair. Retry the same receipt to finish that record. If the box has no
+  usable stored receipt, reconcile it against the original provider record. Never post again to repair a receipt.
 - A post Growth has only scheduled is not ticked: it goes to `POST /api/board/<Monday>/offday-posts` as `{piece_id,
   day, state: scheduled | cancelled, channel, due_at, buffer_post_id}` (contract 1.10.0, `docs/PUBLISH_BOARDS.md`,
   "Where everything is"), kept on the day's box for its channel with `done` false, so the day says "Scheduled:

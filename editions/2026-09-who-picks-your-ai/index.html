@@ -1,8 +1,19 @@
-<title>Who Picks Your AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,100..900&family=Fraunces:ital,opsz,wght@1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who picks your AI?</title>
 <style>
+/* The local headline face is much narrower than its fallback. Reserve that
+   face for the title while loading, and show body copy immediately. */
+@font-face{font-family:Anton;src:url("../../assets/fonts/makeyourmindup/Anton-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:Archivo;src:url("../../assets/fonts/makeyourmindup/Archivo-Variable.ttf") format("truetype");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:Fraunces;src:url("../../assets/fonts/makeyourmindup/Fraunces-Italic-Variable.ttf") format("truetype");font-style:italic;font-weight:300 600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../../assets/fonts/makeyourmindup/IBMPlexMono-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../../assets/fonts/makeyourmindup/IBMPlexMono-Medium.ttf") format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("../../assets/fonts/makeyourmindup/IBMPlexMono-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+
 /* makeyourmindup house style, brand book v1.0. Every colour has one job. */
 :root{
   color-scheme: dark;
@@ -22,23 +33,29 @@
 @media (min-width:1024px){:root{--gut:40px}}
 *{box-sizing:border-box}
 html{background:var(--ink)}
-body{background:var(--ink);color:var(--cream);font-family:var(--f-sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;overflow-wrap:anywhere;background:var(--ink);color:var(--cream);font-family:var(--f-sans);font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
 a{color:inherit}
+input[type=range]{min-width:0;margin:0;min-height:44px}
+button{font-size:inherit;overflow-wrap:inherit;max-width:100%}
+.card :focus-visible,.coral :focus-visible,.sources :focus-visible{outline-color:var(--ink)}
+.skip{position:absolute;z-index:5;left:var(--gut);top:.5rem;background:var(--mint);color:var(--ink);padding:.5rem}
+.skip:not(:focus){transform:translateY(-150%)}
 :focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 .wrap{max-width:1400px;margin-inline:auto;padding-inline:var(--gut)}
 .read{max-width:40rem}
 .label{font-family:var(--f-mono);font-size:.75rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
-.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.88;letter-spacing:.005em;text-wrap:balance;margin:0}
+.display{font-family:var(--f-display);font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:.005em;text-wrap:balance;margin:0}
 .dek{font-family:var(--f-dek);font-style:italic;font-weight:400}
 .heavy{font-family:var(--f-sans);font-weight:900;font-variation-settings:'wdth' 112;letter-spacing:-.02em}
 p{margin:0}
 .prose{display:grid;gap:1.1rem}
 .prose p{max-width:40rem}
 .pill{display:inline-flex;align-items:center;font-family:var(--f-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:lowercase;background:var(--coral);color:var(--ink);padding:.3rem .55rem}
-.sticker{font-family:var(--f-mono);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:999px;color:var(--ink);box-shadow:var(--shadow-sm);white-space:nowrap}
+.sticker{font-family:var(--f-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:999px;color:var(--ink);box-shadow:var(--shadow-sm);max-width:100%}
 .stamp{display:inline-block;font-family:var(--f-mono);font-weight:600;letter-spacing:.22em;text-transform:uppercase;border:3px solid currentColor;padding:.35rem .7rem;font-size:.8rem}
 .swipe{position:relative;z-index:0;white-space:nowrap;color:var(--ink)}
-.swipe::before{content:"";position:absolute;inset:24% -.06em 6% -.06em;background:var(--mint);transform:skewX(-8deg) rotate(-1deg);z-index:-1}
+.swipe::before{content:"";position:absolute;inset:15% -.06em 17% -.06em;background:var(--mint);transform:skewX(-8deg) rotate(-1deg);z-index:-1}
 .grain{position:relative;isolation:isolate}
 .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;z-index:0;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 .grain>*{position:relative;z-index:1}
@@ -52,7 +69,7 @@ p{margin:0}
 .on-ink .btn-primary{box-shadow:6px 6px 0 0 var(--cream)}
 .card{border:2px solid var(--ink);box-shadow:var(--shadow);background:var(--cream);color:var(--ink)}
 .on-ink .card{box-shadow:6px 6px 0 0 var(--ink-deep)}
-.src{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;color:var(--cream-55);line-height:1.5}
+.src{font-family:var(--f-mono);font-size:.8rem;letter-spacing:.04em;color:var(--cream-55);line-height:1.5}
 .card .src{color:rgba(12,21,18,.62)}
 .tnum{font-variant-numeric:tabular-nums}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -60,23 +77,33 @@ p{margin:0}
 /* ---- masthead ---- */
 .mast{padding-block:16px 0}
 .mast-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;border-block:1px solid var(--cream-25);padding-block:.55rem;color:var(--cream-75)}
-.mast-row span:nth-child(2){display:none}
-@media (min-width:560px){.mast-row span:nth-child(2){display:inline}}
-.mast-logo{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.25rem,3vw,2rem)}
+.mast-row > :nth-child(2){display:none}
+@media (min-width:560px){.mast-row > :nth-child(2){display:inline}}
+.mast-logo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-block:clamp(1.25rem,3vw,2rem)}
 .mast-logo img{width:clamp(150px,22vw,260px);height:auto;display:block}
 
 /* ---- hero ---- */
 .hero{padding-block:clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,6vw,5rem)}
 .hero-top{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
-.hero h1{font-size:clamp(3.6rem,15vw,9rem);margin-top:1.1rem}
+/* Preserve the space before the second line in the accessible text. */
+.hero h1{font-size:clamp(3.6rem,15vw,9rem);margin-top:1.1rem;white-space:pre-wrap}
 .hero h1 .l2{display:block;margin-top:.14em}
 .hero .dek{font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.35;max-width:38rem;margin-top:clamp(1.6rem,3.5vw,2.6rem);color:var(--cream)}
-.byline{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.4rem;color:var(--cream-55)}
-.hero-sticker{background:var(--coral);transform:rotate(-5deg);margin-left:.4rem}
+.byline{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.2rem;margin-top:1.4rem;color:var(--cream-55)}
+.byline a{display:inline-flex;align-items:center;min-height:32px;color:var(--mint);text-decoration-thickness:1px;text-underline-offset:.24em}
+.byline a:hover{text-decoration-thickness:2px}
+#h-checked{scroll-margin-top:4rem}
+#h-checked:focus-visible{outline-color:var(--ink)}
+.hero-sticker{max-width:calc(100% - .8rem);background:var(--coral);transform:rotate(-5deg);margin-left:.4rem}
 
 /* ---- marquee ---- */
-.marquee{overflow:hidden;border-block:2px solid rgba(126,240,192,.4);background:var(--ink-deep);padding-block:.95rem}
+.marquee{display:flex;align-items:center;border-block:2px solid rgba(126,240,192,.4);background:var(--ink-deep);padding-block:.95rem}
+.marquee-window{flex:1;overflow:hidden}
 .marquee-track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.paused .marquee-track{animation-play-state:paused}
+.motion{flex:none;margin-inline:1rem var(--gut);width:44px;height:44px;display:grid;place-items:center;background:var(--ink-deep);color:var(--cream);border:2px solid currentColor;cursor:pointer}
+.motion::before{content:"";width:5px;height:16px;border-inline:5px solid currentColor}
+.motion[aria-pressed=true]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 14px;border-left-color:currentColor}
 .marquee span{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:.02em;padding-inline:1.4rem;white-space:nowrap;color:var(--cream)}
 .marquee i{font-style:normal;color:var(--mint)}
 .marquee b{font-weight:400;color:var(--coral)}
@@ -94,7 +121,7 @@ p{margin:0}
 .panel{background:var(--ink-soft);border:2px solid var(--cream-12);padding:clamp(1rem,2.5vw,1.6rem)}
 .panel h3{font-family:var(--f-mono);font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:0 0 .9rem;color:var(--cream-75)}
 .then-tubs{display:flex;gap:1rem;flex-wrap:wrap}
-.tub{cursor:pointer;border:2px solid var(--cream);background:transparent;color:var(--cream);padding:.6rem .8rem .7rem;display:grid;justify-items:center;gap:.45rem;min-width:8.5rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.tub{cursor:pointer;border:2px solid var(--cream);background:transparent;color:var(--cream);padding:.6rem .8rem .7rem;display:grid;justify-items:center;gap:.45rem;width:min(8.5rem,100%);font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
 .tub .scoop{width:64px;height:64px;border-radius:50%;border:2px solid var(--cream)}
 .tub[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
 .tub[aria-pressed="true"] .scoop{border-color:var(--ink)}
@@ -103,11 +130,13 @@ p{margin:0}
 .tub[aria-pressed="true"] .scoop.van{background:var(--ink-soft)}
 .then-out{margin-top:1rem;min-height:1.6rem;font-family:var(--f-mono);font-size:.82rem;color:var(--mint)}
 .shop{display:grid;gap:1rem}
-.flavours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
-@media (max-width:520px){.flavours{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}}
-.fl{aspect-ratio:1;max-width:100%;border-radius:50%;border:2px solid var(--cream-55);cursor:pointer;padding:0;background:var(--ink);position:relative}
+.flavours{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+@media (max-width:370px){.flavours{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.fl{appearance:none;width:100%;aspect-ratio:1;margin:0;border-radius:50%;border:2px solid var(--cream-55);cursor:pointer;padding:0;background:var(--ink);position:relative}
 .fl:hover{border-color:var(--cream)}
-.fl[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint)}
+.fl:checked{border-color:var(--mint);box-shadow:0 0 0 3px var(--mint)}
+.fl:checked::after{content:"";position:absolute;inset:25%;border:3px solid var(--ink);border-radius:50%;background:var(--mint);outline:2px solid var(--cream)}
+.fl:focus-visible{outline-color:var(--cream);outline-offset:5px;z-index:1}
 .fl.routed{border-color:var(--coral);box-shadow:0 0 0 3px var(--coral)}
 .fl.t1{background:var(--cream)} .fl.t2{background:var(--coral)} .fl.t3{background:var(--mint)}
 .fl.t4{background:repeating-linear-gradient(45deg,var(--cream) 0 3px,var(--ink) 3px 7px)}
@@ -116,8 +145,10 @@ p{margin:0}
 .fl.t7{background:conic-gradient(var(--cream) 0 25%,var(--coral) 0 50%,var(--cream) 0 75%,var(--coral) 0)}
 .fl.t8{background:radial-gradient(circle at 35% 35%,var(--mint) 0 30%,var(--ink-soft) 31%)}
 .shop-controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
-.seg{display:inline-flex}
+.seg{display:inline-flex;flex-wrap:wrap;max-width:100%}
 .seg .btn{box-shadow:none;margin-right:-2px}
+.seg .btn:focus-visible{position:relative;z-index:1}
+@media (max-width:420px){.seg .btn{padding-inline:.6rem}}
 .readout{font-family:var(--f-mono);font-size:.82rem;line-height:1.6;min-height:3.2rem;color:var(--cream-75)}
 .readout b{font-weight:600;color:var(--cream)}
 .readout .got{color:var(--coral)}
@@ -130,16 +161,16 @@ p{margin:0}
 .duo{display:grid;gap:clamp(1.5rem,3vw,2.5rem);grid-template-columns:1fr}
 @media (min-width:980px){.duo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 .duo>div{display:grid;gap:1.2rem;align-content:start}
-.picker{padding:0;max-width:26rem}
-.picker-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding:.6rem .8rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.picker{min-width:0;padding:0;max-width:26rem}
+.picker-head{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:space-between;align-items:center;border-bottom:2px solid var(--ink);padding:.6rem .8rem;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
 .picker label{display:flex;gap:.7rem;align-items:flex-start;padding:.7rem .8rem;border-bottom:1px solid var(--ink-20);cursor:pointer}
 .picker label:last-child{border-bottom:0}
 .picker input{accent-color:var(--ink);margin-top:.25rem}
 .picker .nm{font-weight:700}
 .picker .ds{display:block;font-size:.85rem;color:rgba(12,21,18,.7)}
-.picker .soon{opacity:.55;cursor:not-allowed}
-.gears{display:flex;gap:.6rem;align-items:flex-end}
-.gear{cursor:pointer;background:transparent;border:2px solid var(--cream);color:var(--cream);font-family:var(--f-mono);font-weight:600;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;display:grid;justify-items:center;gap:.5rem;padding:.6rem .7rem}
+.picker .soon{color:rgba(12,21,18,.7);cursor:not-allowed}
+.gears{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end}
+.gear{cursor:pointer;background:transparent;border:2px solid var(--cream);color:var(--cream);font-family:var(--f-mono);font-weight:600;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;display:grid;justify-items:center;gap:.5rem;padding:.6rem .7rem}
 .gear .cog{border-radius:50%;border:3px dashed var(--cream)}
 .gear[aria-pressed="true"]{background:var(--cream);color:var(--ink)}
 .gear[aria-pressed="true"] .cog{border-color:var(--ink)}
@@ -155,32 +186,39 @@ p{margin:0}
 .stop .dot{position:absolute;top:.2rem;left:calc(var(--rail-x) + 2px - 8px - var(--pad));width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--coral)}
 .stop.lit .dot{box-shadow:0 0 0 5px rgba(255,106,77,.35)}
 .dates{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.7rem}
-.date{font-family:var(--f-mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .45rem;background:var(--coral);color:var(--ink)}
+.date{font-family:var(--f-mono);font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.2rem .45rem;background:var(--coral);color:var(--ink)}
 .date.plain{background:transparent;color:var(--cream-75);border:1px solid var(--cream-25)}
 .stop-grid{display:grid;gap:1.4rem;grid-template-columns:1fr}
-@media (min-width:1100px){.stop-grid.split{grid-template-columns:minmax(0,40rem) minmax(0,1fr);align-items:start;gap:2.5rem}}
+@media (min-width:1100px){.stop-grid.split{grid-template-columns:minmax(0,min(40rem,55%)) minmax(0,1fr);align-items:start;gap:2.5rem}}
 .inline-stamp{color:var(--coral);transform:rotate(-4deg);display:inline-block}
 .end{position:relative;padding-left:var(--pad);display:grid;gap:.9rem}
 .end .ring{position:absolute;left:calc(var(--rail-x) + 2px - 13px);top:.1rem;width:26px;height:26px;border-radius:50%;background:var(--mint);border:4px solid var(--ink);box-shadow:0 0 0 3px var(--mint)}
 .end h3{font-size:clamp(2.4rem,7vw,4.4rem);color:var(--mint)}
 
 /* menu */
-.menu{padding:clamp(1rem,2.5vw,1.5rem);max-width:34rem;position:relative}
-.menu-title{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:3px double var(--ink);padding-bottom:.6rem;margin-bottom:.8rem}
+.menu{container-type:inline-size;padding:clamp(1rem,2.5vw,1.5rem);max-width:34rem;position:relative}
+.menu-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:3px double var(--ink);padding-bottom:.6rem;margin-bottom:.8rem}
 .menu-title .display{font-size:2rem}
 .menu-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem}
 .menu-row{display:flex;align-items:baseline;gap:.5rem;padding-block:.55rem}
 .menu-row .nm{font-weight:800;font-variation-settings:'wdth' 108}
 .menu-row .ds{font-size:.82rem;color:rgba(12,21,18,.65);display:block;font-weight:400}
 .menu-row .lead{flex:1;border-bottom:2px dotted var(--ink-50);transform:translateY(-.3rem);min-width:1rem}
-.menu-row .pr{font-family:var(--f-display);font-size:1.7rem;line-height:1}
+.menu-row .pr{flex-shrink:0;font-family:var(--f-display);font-size:1.7rem;line-height:1}
+@container (max-width:15rem){
+  .menu-row{display:grid;gap:.25rem}
+  .menu-row .lead{display:none}
+}
 .menu .new{position:absolute;top:-14px;right:14px;background:var(--coral);transform:rotate(5deg)}
+@container (max-width:23rem){
+  .menu .new{position:static;display:flex;width:fit-content;margin:0 0 1rem auto}
+}
 
 /* jefferson */
 .ask{display:grid;gap:.8rem;max-width:34rem}
 .ask-q{font-family:var(--f-dek);font-style:italic;font-size:1.35rem}
 .ask-row{display:flex;flex-wrap:wrap;gap:.6rem}
-.bubble{border:2px solid var(--cream);padding:.7rem .9rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.bubble{flex-wrap:wrap;border:2px solid var(--cream);padding:.7rem .9rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
 .bubble b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;text-transform:uppercase}
 
 /* 95 */
@@ -193,47 +231,51 @@ p{margin:0}
 
 /* the bill */
 .bill{padding:clamp(1rem,2.5vw,1.6rem);max-width:36rem;display:grid;gap:.9rem}
-.bill-line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px dashed var(--ink-50);padding-bottom:.55rem}
+.bill-line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:1rem;border-bottom:1px dashed var(--ink-50);padding-bottom:.55rem}
 .bill-line .v{font-family:var(--f-display);font-size:1.7rem;line-height:1}
 .bill-total .v{font-size:clamp(2.2rem,6vw,3.2rem);color:var(--ink)}
-.bill input[type=range]{width:100%;accent-color:var(--coral)}
-.who{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(12,21,18,.65)}
+.bill input[type=range]{width:100%;accent-color:var(--ink)}
+.who{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(12,21,18,.65)}
 
 /* quote */
 .pull{font-family:var(--f-dek);font-style:italic;font-size:clamp(1.6rem,4vw,2.6rem);line-height:1.2;max-width:48rem;margin:0}
 .pull .mk{color:var(--mint)}
 
 /* next: coral block */
+.coral>.wrap{container-type:inline-size}
 .coral{background:var(--coral);color:var(--ink)}
 .coral .sec-head .label{color:var(--ink)}
 .coral .prose p{color:var(--ink)}
 .coral .sticker{background:var(--cream)}
 .frost{display:grid;gap:.8rem;max-width:30rem}
 .glass{border:2px solid var(--ink);background:var(--cream);color:var(--ink);padding:1rem;box-shadow:var(--shadow);display:grid;gap:.35rem;transition:filter .3s ease}
-.glass .q{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.glass .q{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
 .glass .a{font-family:var(--f-display);font-size:2rem;text-transform:uppercase;line-height:1}
 .glass.frosted .a{filter:blur(9px);user-select:none}
 .coral .seg .btn{box-shadow:none}
 
 /* forks */
 .forkfig{margin-block:1rem 0;display:none}
-@media (min-width:980px){.forkfig{display:block}}
+@container (min-width:55rem){.forkfig{display:block}}
 .forkfig svg{display:block;width:100%;height:auto;max-height:180px}
 .forks{display:grid;gap:clamp(1rem,2vw,1.5rem);grid-template-columns:1fr;margin-top:1.6rem}
-@media (min-width:980px){.forks{margin-top:0}}
-@media (min-width:980px){.forks{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.fork{position:relative;padding:clamp(1rem,2.2vw,1.4rem);display:grid;gap:.8rem;align-content:start;cursor:pointer;transition:transform .15s ease}
-.fork[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:4px}
+@container (min-width:55rem){
+  .forks{margin-top:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fork{grid-template-rows:auto auto auto 1fr auto}
+  .fork h3{min-height:1.92em}
+}
+.fork{position:relative;padding:clamp(1rem,2.2vw,1.4rem);display:grid;gap:.8rem;align-content:start}
+.fork.chosen{outline:3px solid var(--ink);outline-offset:4px}
 .fork .line{height:0;border-top:5px solid var(--ink);width:56px;display:none}
-@media (min-width:980px){.fork .line{display:block}}
+@container (min-width:55rem){.fork .line{display:block}}
 .fork .line.dash{border-top-style:dashed}
 .fork .line.dot{border-top-style:dotted}
 .fork h3{font-size:clamp(2rem,4.2vw,2.8rem)}
-.fork dl{margin:0;display:grid;gap:.6rem}
-.fork dt{font-family:var(--f-mono);font-weight:600;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.fork dl{align-content:start;margin:0;display:grid;gap:.6rem}
+.fork dt{font-family:var(--f-mono);font-weight:600;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
 .fork dd{margin:0;font-size:.98rem}
 .fork .bet{position:static;justify-self:start;background:var(--mint);transform:rotate(-3deg)}
-@media (min-width:980px){.fork .bet{position:absolute;top:-16px;right:12px;transform:rotate(4deg)}}
+@container (min-width:55rem){.fork .bet{position:absolute;top:-16px;right:12px;transform:rotate(4deg)}}
 .fork .mine{justify-self:start}
 .picks{margin-top:1.4rem;font-family:var(--f-mono);font-size:.85rem;letter-spacing:.06em;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
 .picks b{font-weight:600}
@@ -256,12 +298,21 @@ p{margin:0}
 .tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink)}
 .tally div{background:var(--cream);padding:.9rem;display:grid;gap:.2rem}
 .tally b{font-family:var(--f-display);font-weight:400;font-size:2.4rem;line-height:1}
-.tally span{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
-.sources{list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
-.sources li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.8rem;padding-block:.55rem;border-bottom:1px solid var(--cream-12)}
-.sources .when{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--cream-55);min-width:6.8rem;padding-top:.15rem}
-.sources a{text-decoration-color:var(--cream-25);text-underline-offset:3px;overflow-wrap:anywhere}
+.tally span{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.sources{container-type:inline-size;list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.checked .src{color:rgba(12,21,18,.7)}
+.sources li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.8rem;padding-block:.55rem;border-bottom:1px solid var(--cream-12)}
+.sources .when{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;color:rgba(12,21,18,.7);padding-top:.15rem}
+.sources a{text-decoration-color:var(--ink-50);text-underline-offset:3px;overflow-wrap:anywhere}
 
+@container (max-width:26rem){.sources li{grid-template-columns:1fr;gap:.2rem}}
+@media (max-width:420px){
+  .menu-title,.bill-line,.bubble{gap:.35rem}
+}
+@media (forced-colors:active){
+  .fl{appearance:auto}
+  .fork.chosen,.btn[aria-pressed="true"],.tub[aria-pressed="true"],.gear[aria-pressed="true"]{outline:3px double Highlight;outline-offset:-5px}
+}
 /* footer */
 .foot{background:var(--ink-deep);padding-block:clamp(2.5rem,6vw,4.5rem)}
 .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
@@ -273,34 +324,46 @@ p{margin:0}
 .krish code{font-family:var(--f-mono);font-size:.9em;background:rgba(12,21,18,.08);padding:.05rem .3rem}
 
 @media (prefers-reduced-motion:reduce){
-  .marquee-track{animation:none}
+  .marquee-track{animation:none;display:block;width:auto;text-align:center}
+  .marquee-track span{display:block;white-space:normal;text-wrap:balance;line-height:1.35}
+  .marquee-track span+span,.motion{display:none}
   .pop{animation:none}
   *{transition:none!important}
 }
 </style>
-
+<noscript>
+  <style>
+  .marquee-track{animation:none}
+  .motion,.panel,.picker,.gears,.ask,.dots,.menu-tabs,.duo>.frost,.mine,#your-pick,.yours,.forkfig,#staff{display:none}
+  </style>
+</noscript>
+</head>
+<body>
+<a class="skip" href="#article">Skip to the article</a>
 <header class="grain">
   <div class="wrap mast">
-    <div class="mast-row label"><span>Vol. 01 · Issue 01</span><span>mind.the.gap · Fridays</span><span>Free to read*</span></div>
+    <div class="mast-row label"><p>Vol. 01 · Issue 01</p><p>mind.the.gap · Fridays</p><p>Free to read*</p></div>
     <div class="mast-logo">
-      <img src="logo.png" alt="makeyourmindup" width="1200" height="141">
+      <img src="../../assets/brand/makeyourmindup/v5/oneline.svg" alt="makeyourmindup" width="799" height="89">
       <span class="label" style="color:var(--cream-55)">Preview</span>
     </div>
   </div>
   <div class="wrap hero">
-    <div class="hero-top"><span class="pill">mind.the.gap</span><span class="label" style="color:var(--cream-55)">Fridays · What's coming, before it's obvious</span><span class="sticker hero-sticker">Contains ice cream</span></div>
-    <h1 class="display">Who picks<span class="l2">your <span class="swipe">AI?</span></span></h1>
+    <div class="hero-top"><p class="pill">mind.the.gap</p><p class="label" style="color:var(--cream-55)">Fridays · What's coming, before it's obvious</p><p class="sticker hero-sticker">Contains ice cream</p></div>
+    <h1 class="display">Who picks <span class="l2">your <span class="swipe">AI?</span></span></h1>
     <p class="dek">Two years ago you chose which AI answered you. Now, more and more, a piece of software chooses for you. Here's how that happened, and three ways it could go.</p>
-    <div class="byline label"><span>By Krish Raja</span><span>6 minute read</span><span>Every fact checked twice</span></div>
+    <div class="byline label"><p>By Krish Raja</p><p>6 minute read</p><a href="#h-checked" aria-label="Every fact checked twice. See the results for all 40 claims.">Every fact checked twice</a></div>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<div class="marquee"><div class="marquee-window" aria-hidden="true"><div class="marquee-track">
   <span><b>mind.the.gap</b> · Fridays <i>✦</i> Every call scored in public <i>✦</i> Free from jargon <i>✦</i> No added sermons <i>✦</i> Contains British spelling <i>✦</i></span>
   <span><b>mind.the.gap</b> · Fridays <i>✦</i> Every call scored in public <i>✦</i> Free from jargon <i>✦</i> No added sermons <i>✦</i> Contains British spelling <i>✦</i></span>
 </div></div>
+<button class="motion" type="button" aria-label="Pause scrolling text" aria-pressed="false"></button>
+</div>
 
-<main>
+<main id="article" tabindex="-1">
 <!-- ============ THE COUNTER ============ -->
 <section class="sec grain on-ink" aria-labelledby="h-counter">
   <div class="wrap counter">
@@ -320,7 +383,7 @@ p{margin:0}
       <p class="dek" style="font-size:clamp(1.3rem,2.6vw,1.6rem);line-height:1.35">Now it's an ice cream shop with forty flavours and three sizes. There's a "thinking" scoop that costs extra. And there's a guy behind the counter who sometimes just picks for you without asking.</p>
       <div class="panel shop">
         <h3>Now · forty flavours</h3>
-        <div class="flavours" id="flavours" role="group" aria-label="Forty flavours"></div>
+        <div class="flavours" id="flavours" role="radiogroup" aria-label="Forty flavours"></div>
         <div class="shop-controls">
           <div class="seg" role="group" aria-label="Size">
             <button class="btn" type="button" data-size="Small" aria-pressed="false">Small</button>
@@ -330,7 +393,7 @@ p{margin:0}
           <button class="btn" type="button" id="think" aria-pressed="false">+ Thinking scoop</button>
           <button class="btn-primary" type="button" id="order">Order</button>
         </div>
-        <div class="guy"><span class="label" style="color:var(--cream-55)">The guy behind the counter</span><span class="sticker" id="guy-stamp">Picks for you</span></div>
+        <div class="guy"><p class="label" style="color:var(--cream-55)">The guy behind the counter</p><p class="sticker" id="guy-stamp">Picks for you</p></div>
         <p class="readout" id="readout" aria-live="polite">Example order: you asked for a medium <b>Big Brain Fudge</b>. <span class="got">The counter gave you Mini Brain Vanilla.</span></p>
       </div>
       <p>That guy behind the counter is the whole story. Here's how he got there, and where he's taking you next.</p>
@@ -347,10 +410,10 @@ p{margin:0}
         <p>Quick jargon check: OpenAI and Anthropic call their AIs "models". We'll call them brains. In September 2024, OpenAI gave two new brains, o1-preview and o1-mini, to people on its paid ChatGPT Plus and Team plans, and you picked them yourself from a menu called the model picker. They were built to spend more time thinking before they answered, like a kid who reads the whole maths question before scribbling. OpenAI, the company that makes ChatGPT, even said it was "working to" get ChatGPT to automatically choose the right model for you. It hadn't yet. You were the one holding the menu.</p>
         <fieldset class="card picker" style="margin:0">
           <legend class="sr">ChatGPT's model picker, September 2024</legend>
-          <div class="picker-head"><span>Model picker</span><span>Sept 2024</span></div>
-          <label><input type="radio" name="pick24" value="o1-preview"><span><span class="nm">o1-preview</span><span class="ds">Spends more time thinking before it answers</span></span></label>
-          <label><input type="radio" name="pick24" value="o1-mini"><span><span class="nm">o1-mini</span><span class="ds">The smaller one</span></span></label>
-          <label class="soon"><input type="radio" name="pick24" value="auto" disabled><span><span class="nm">Choose for me</span><span class="ds">Not yet. OpenAI said it was "working to"</span></span></label>
+          <div class="picker-head"><p>Model picker</p><p>Sept 2024</p></div>
+          <label><input type="radio" autocomplete="off" name="pick24" value="o1-preview"><span><span class="nm">o1-preview</span><span class="ds">Spends more time thinking before it answers</span></span></label>
+          <label><input type="radio" autocomplete="off" name="pick24" value="o1-mini"><span><span class="nm">o1-mini</span><span class="ds">The smaller one</span></span></label>
+          <label class="soon"><input type="radio" autocomplete="off" name="pick24" value="auto" disabled><span><span class="nm">Choose for me</span><span class="ds">Not yet. OpenAI said it was "working to"</span></span></label>
         </fieldset>
         <p class="out" id="pick24-out" aria-live="polite"></p>
         <p class="src">Drawn from OpenAI's release notes, 12 September 2024: "Both o1-preview and o1-mini can be selected manually in the model picker."</p>
@@ -369,10 +432,12 @@ p{margin:0}
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track">
+<div class="marquee"><div class="marquee-window" aria-hidden="true"><div class="marquee-track">
   <span>What it used to be <i>✦</i> What it is now <i>✦</i> <b>Where it could go</b> <i>✦</i> Our prediction <i>✦</i></span>
   <span>What it used to be <i>✦</i> What it is now <i>✦</i> <b>Where it could go</b> <i>✦</i> Our prediction <i>✦</i></span>
 </div></div>
+<button class="motion" type="button" aria-label="Pause scrolling text" aria-pressed="false"></button>
+</div>
 
 <!-- ============ NOW ============ -->
 <section class="sec grain" aria-labelledby="h-now">
@@ -381,12 +446,12 @@ p{margin:0}
 
     <div class="line-list">
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">7 Aug 2025</span></div>
+        <div class="dates"><p class="date">7 Aug 2025</p></div>
         <p class="read">On 7 August 2025, OpenAI made GPT-5 the new default brain in ChatGPT. OpenAI called it "a single auto-switching system". Translation: you stopped picking. The app decided which brain answered each question: a quick one for easy stuff, or one that took extra time to "think" for hard stuff.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">8 Aug 2025</span><span class="date">12 Aug 2025</span></div>
+        <div class="dates"><p class="date">8 Aug 2025</p><p class="date">12 Aug 2025</p></div>
         <div class="stop-grid split">
           <p>It broke: the next day, OpenAI's boss, Sam Altman, said the "autoswitcher was out of commission for a chunk of the day". The result, he said, was that "GPT-5 seemed way dumber". People lobbied hard to get the old brain back, and by 12 August 2025 OpenAI had put GPT-4o back on the menu for paying users. The guy behind the counter had scooped the wrong flavour, and half the shop sent it back.</p>
           <div><span class="stamp inline-stamp">Way dumber</span><p class="src" style="margin-top:.8rem">Sam Altman, quoted by TechCrunch, 8 August 2025. OpenAI's release notes, 12 August 2025: "4o is back in the model picker for all paid users by default."</p></div>
@@ -394,35 +459,37 @@ p{margin:0}
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">3 Oct 2025</span><span class="date">March 2026</span></div>
+        <div class="dates"><p class="date">3 Oct 2025</p><p class="date">March 2026</p></div>
         <p class="read">Then OpenAI said it would "soon begin" sending some sensitive chats to a reasoning brain, the kind that stops and thinks first. One example: chats showing "signs of acute distress", from someone in a really bad way. On 3 October 2025, OpenAI's release notes said: "we've been using our real-time router to direct sensitive parts of conversations" that way. The router is the switcher. By March 2026, paying ChatGPT users had a limit on its thinking brain, GPT-5.4 Thinking. Hit the limit, and you get moved down to a smaller one, GPT-5.4 mini. And big companies can set ChatGPT's automatic mode to use that small brain by default.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date plain">Meanwhile at Anthropic</span></div>
+        <div class="dates"><p class="date plain">Meanwhile at Anthropic</p></div>
         <p class="read">Over at Anthropic, the docs say Claude "evaluates each request and decides for itself whether to think and how much". People building apps with Claude can turn its effort setting up to "max", or down to save time and money.</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">5 June 2026</span><span class="date plain">The money</span></div>
+        <div class="dates"><p class="date">5 June 2026</p><p class="date plain">The money</p></div>
         <div class="stop-grid split">
           <p>Here's the part that actually matters: the money. On 5 June 2026, CNBC's headline read: "Model routing is a fix for AI overspending. That's a problem for OpenAI and Anthropic." In plain English, letting software pick the brain stops companies overspending on AI, and that's bad news for the companies selling it. Scott Wu runs Cognition, which makes an AI coder called Devin. He said that for a lot of boilerplate work, the dull same-again jobs, companies can get five to 10 times better cost efficiency from brains that are still good enough for the task. That means more work for the money. His example: ask a model to name the third US president. Each one, no matter how expensive, will tell you it was Thomas Jefferson. Paying top price for that is like hiring a professor to tell you what day it is.</p>
           <div class="ask on-ink">
             <p class="ask-q">Who was the third US president?</p>
             <div class="ask-row">
-              <button class="btn" type="button" data-ask="astra">Ask the $50 one</button>
-              <button class="btn" type="button" data-ask="luna">Ask the $0.50 one</button>
+              <button class="btn" type="button" data-ask="astra" aria-controls="ans-astra" aria-expanded="false">Ask the $50 one</button>
+              <button class="btn" type="button" data-ask="luna" aria-controls="ans-luna" aria-expanded="false">Ask the $0.50 one</button>
             </div>
+            <div aria-live="polite">
             <div class="bubble" id="ans-astra" hidden><b>Thomas Jefferson.</b><span class="label">GPT-6 Astra · $50</span></div>
             <div class="bubble" id="ans-luna" hidden><b>Thomas Jefferson.</b><span class="label">GPT-6 Luna · $0.50</span></div>
-            <p class="out" id="ask-out" aria-live="polite"></p>
+            <p class="out" id="ask-out"></p>
+            </div>
             <p class="src">Scott Wu's example, reported by CNBC. Prices are what OpenAI charges for a million tokens of writing. These answers are an illustration, not a live question.</p>
           </div>
         </div>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">June 2026</span><span class="date plain">The bill</span></div>
+        <div class="dates"><p class="date">June 2026</p><p class="date plain">The bill</p></div>
         <div class="stop-grid split">
           <div class="prose">
             <div class="ninety">
@@ -431,19 +498,19 @@ p{margin:0}
             </div>
             <p>Yet Glean's boss, Arvind Jain, has estimated that roughly 95% of company AI use still runs on the most expensive brains. That includes jobs cheaper ones could easily handle. Jeetu Patel, Cisco's chief product officer, did the sums: about $200 of tokens per worker per week comes to about $10,000 a year each. As CNBC explains, tokens are "blocks of data that models use to generate information", and you pay for every one processed. With 90,000 employees, a company is looking at $900 million a year.</p>
           </div>
-          <div class="card bill" aria-labelledby="bill-h">
-            <div class="menu-title" style="margin:0"><span id="bill-h" class="display" style="font-size:2rem">Cisco's sums</span><span class="label">Jeetu Patel</span></div>
-            <div class="bill-line"><span>Per worker, per week<br><span class="who">Jeetu Patel, Cisco</span></span><span class="v tnum">$200</span></div>
-            <div class="bill-line"><span>Per worker, per year<br><span class="who">Jeetu Patel: "about $10,000"</span></span><span class="v tnum">$10,000</span></div>
-            <label for="staff" class="bill-line" style="border:0;padding:0"><span>Workers</span><span class="v tnum" id="staff-n">90,000</span></label>
-            <input type="range" id="staff" min="500" max="200000" step="500" value="90000">
-            <div class="bill-line bill-total" style="border:0"><span>A year<br><span class="who" id="bill-who">Jeetu Patel, for 90,000 employees</span></span><span class="v tnum" id="bill-v">$900m</span></div>
+          <div class="card bill" role="group" aria-labelledby="bill-h">
+            <div class="menu-title" style="margin:0"><p id="bill-h" class="display" style="font-size:2rem">Cisco's sums</p><p class="label">Jeetu Patel</p></div>
+            <div class="bill-line"><p>Per worker, per week<br><span class="who">Jeetu Patel, Cisco</span></p><p class="v tnum">$200</p></div>
+            <div class="bill-line"><p>Per worker, per year<br><span class="who">Jeetu Patel: "about $10,000"</span></p><p class="v tnum">$10,000</p></div>
+            <label for="staff" class="bill-line" style="border:0;padding:0"><span>Workers</span><span class="v tnum" id="staff-n" aria-hidden="true">90,000</span></label>
+            <input type="range" autocomplete="off" id="staff" min="500" max="200000" step="500" value="90000">
+            <div class="bill-line bill-total" style="border:0"><p>A year<br><span class="who" id="bill-who">Jeetu Patel, for 90,000 employees</span></p><p class="v tnum" id="bill-v">$900m</p></div>
           </div>
         </div>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">5 June 2026</span></div>
+        <div class="dates"><p class="date">5 June 2026</p></div>
         <div class="prose">
           <blockquote class="pull"><span class="mk">"</span>Pricing power is shifting from the companies selling premium AI toward the companies buying it.<span class="mk">"</span></blockquote>
           <p class="label" style="color:var(--cream-55)">CNBC, 5 June 2026</p>
@@ -452,17 +519,17 @@ p{margin:0}
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">22 Sept 2026</span></div>
+        <div class="dates"><p class="date">22 Sept 2026</p></div>
         <p class="read">On 22 September 2026 both big AI companies launched cheaper brains. OpenAI added two GPT-6 brains, Sol and Luna. CNBC reported that it also cut the prices it charges app builders by 50%, compared with its special-offer prices for GPT-5.6. Anthropic said its newest Claude, Opus 5.5, "costs 40% less to run than Opus 5".</p>
       </article>
 
       <article class="stop"><span class="dot" aria-hidden="true"></span>
-        <div class="dates"><span class="date">Today</span></div>
+        <div class="dates"><p class="date">Today</p></div>
         <div class="stop-grid split">
           <p>The price list is now the length of a takeaway menu. OpenAI charges by the token. GPT-6 Luna, the brain OpenAI calls its "most efficient model", costs $0.50 for a million tokens of writing. GPT-6 Astra, its "most capable model", costs $50 for the same. Then you pick a lane. OpenAI's price list says Fast mode costs double, and two cheaper lanes, called Batch and Flex, cost half.</p>
-          <div class="card menu" aria-labelledby="menu-h">
+          <div class="card menu" role="group" aria-labelledby="menu-h">
             <span class="sticker new">New 22 Sept</span>
-            <div class="menu-title"><span id="menu-h" class="display">Price list</span><span class="label">A million tokens of writing</span></div>
+            <div class="menu-title"><p id="menu-h" class="display">Price list</p><p class="label">A million tokens of writing</p></div>
             <div class="menu-tabs" role="group" aria-label="Lane">
               <button class="btn" type="button" data-lane="standard" aria-pressed="true">Normal</button>
               <button class="btn" type="button" data-lane="fast" aria-pressed="false">Fast: costs double</button>
@@ -472,9 +539,10 @@ p{margin:0}
               <button class="btn" type="button" data-ctx="short" aria-pressed="true">Short question</button>
               <button class="btn" type="button" data-ctx="long" aria-pressed="false">Reads a long document first</button>
             </div>
-            <div class="menu-row"><span><span class="nm">GPT-6 Astra</span><span class="ds">"Most capable model"</span></span><span class="lead"></span><span class="pr tnum" data-m="astra">$50.00</span></div>
-            <div class="menu-row"><span><span class="nm">GPT-6 Sol</span><span class="ds">A tier below Astra</span></span><span class="lead"></span><span class="pr tnum" data-m="sol">$10.00</span></div>
-            <div class="menu-row"><span><span class="nm">GPT-6 Luna</span><span class="ds">"Most efficient model"</span></span><span class="lead"></span><span class="pr tnum" data-m="luna">$0.50</span></div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Astra</p><p class="ds">"Most capable model"</p></div><span class="lead"></span><p class="pr tnum" data-m="astra">$50.00</p></div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Sol</p><p class="ds">A tier below Astra</p></div><span class="lead"></span><p class="pr tnum" data-m="sol">$10.00</p></div>
+            <div class="menu-row"><div><p class="nm">GPT-6 Luna</p><p class="ds">"Most efficient model"</p></div><span class="lead"></span><p class="pr tnum" data-m="luna">$0.50</p></div>
+            <p class="sr" id="menu-out" aria-live="polite" aria-atomic="true"></p>
             <p class="src" style="margin-top:.6rem">OpenAI's price list, read 25 September 2026: the price of the writing each brain does. As CNBC explains, tokens are "blocks of data that models use to generate information".</p>
           </div>
         </div>
@@ -504,7 +572,7 @@ p{margin:0}
           <button class="btn" type="button" data-frost="clear" aria-pressed="true">Today</button>
           <button class="btn" type="button" data-frost="frosted" aria-pressed="false">If they stop telling you</button>
         </div>
-        <div class="glass" id="glass">
+        <div class="glass" id="glass" aria-live="polite" aria-atomic="true">
           <span class="q">Which brain answered you?</span>
           <span class="a" id="glass-a">GPT-5.4 mini</span>
           <span class="q" id="glass-note" style="opacity:.7">You asked. It told you.</span>
@@ -517,39 +585,39 @@ p{margin:0}
     <figure class="forkfig" aria-hidden="true"><svg viewBox="0 0 1200 180" preserveAspectRatio="none" id="fork-svg"></svg></figure>
 
     <div class="forks" role="group" aria-label="The three futures">
-      <article class="card fork" data-fork="vending" aria-pressed="false" tabindex="0">
+      <article class="card fork" data-fork="vending" aria-labelledby="fork-vending">
         <span class="sticker bet">Our bet</span>
         <span class="line" aria-hidden="true"></span>
-        <h3 class="display">The Vending Machine</h3>
+        <h3 id="fork-vending" class="display">The Vending Machine</h3>
         <p>Every AI company makes the switching automatic and hides it. Everywhere, all the time. You press a button, something comes out, you never see the machinery.</p>
         <dl>
           <div><dt>Winners</dt><dd>The AI companies, whose pitch would shift from "our brain is smarter" to "our machine never jams".</dd></div>
           <div><dt>Losers</dt><dd>People who wanted to pick the smart brain on purpose and can't any more.</dd></div>
           <div><dt>First sign</dt><dd>The menu of brains disappears from the app for everyone, paying customers included.</dd></div>
         </dl>
-        <button class="btn mine" type="button" data-mine="The Vending Machine">I think this one</button>
+        <button class="btn mine" type="button" aria-pressed="false" aria-label="I think this one, The Vending Machine" data-mine="The Vending Machine">I think this one</button>
       </article>
-      <article class="card fork" data-fork="secret" aria-pressed="false" tabindex="0">
+      <article class="card fork" data-fork="secret" aria-labelledby="fork-secret">
         <span class="line dash" aria-hidden="true"></span>
-        <h3 class="display">The Secret Menu</h3>
+        <h3 id="fork-secret" class="display">The Secret Menu</h3>
         <p>The switching stays automatic for everyone. But a hidden menu opens back up for people who know to ask, and picking your own brain costs extra.</p>
         <dl>
           <div><dt>Winners</dt><dd>Professionals who need a specific brain for a specific job.</dd></div>
           <div><dt>Losers</dt><dd>Everyday users who never knew the secret menu existed.</dd></div>
           <div><dt>First sign</dt><dd>A "choose your model" switch buried three menus deep, clearly built for people who go looking for it.</dd></div>
         </dl>
-        <button class="btn mine" type="button" data-mine="The Secret Menu">I think this one</button>
+        <button class="btn mine" type="button" aria-pressed="false" aria-label="I think this one, The Secret Menu" data-mine="The Secret Menu">I think this one</button>
       </article>
-      <article class="card fork" data-fork="group" aria-pressed="false" tabindex="0">
+      <article class="card fork" data-fork="group" aria-labelledby="fork-group">
         <span class="line dot" aria-hidden="true"></span>
-        <h3 class="display">The Group Project</h3>
+        <h3 id="fork-group" class="display">The Group Project</h3>
         <p>Several brains, cheap and expensive, answer the same question at once. Something compares the answers before showing you one. It would be slower and pricier per question, but much harder to get a "way dumber" day.</p>
         <dl>
           <div><dt>Winners</dt><dd>Anyone doing something that really matters, like medical questions, legal questions, or code that runs a real business.</dd></div>
           <div><dt>Losers</dt><dd>The AI companies' profits, because running three brains costs more than running one.</dd></div>
           <div><dt>First sign</dt><dd>Your answer takes visibly longer to arrive than it used to, on purpose.</dd></div>
         </dl>
-        <button class="btn mine" type="button" data-mine="The Group Project">I think this one</button>
+        <button class="btn mine" type="button" aria-pressed="false" aria-label="I think this one, The Group Project" data-mine="The Group Project">I think this one</button>
       </article>
     </div>
     <div class="picks" aria-live="polite"><span>Our bet: the Vending Machine.</span><span id="your-pick">Your pick: <b>make your mind up</b></span></div>
@@ -563,13 +631,13 @@ p{margin:0}
     <div class="call">
       <div class="call-card">
         <p class="display">By 30 September 2027, at least two of OpenAI, Anthropic and Google will have their software pick the brain automatically, by default, for businesses that build apps on their AI.</p>
-        <div class="call-meta"><span class="stamp">Check back 30 Sept 2027</span><span class="stamp">How sure we are: 75%</span></div>
+        <div class="call-meta"><p class="stamp">Check back 30 Sept 2027</p><p class="stamp">How sure we are: 75%</p></div>
         <p class="src">When the date arrives, we mark it held, broke or unclear. Misses go up as big as hits.</p>
       </div>
       <div class="yours">
         <label for="mine-conf" class="label" style="color:var(--cream-75)">How sure are you?</label>
-        <span class="n tnum" id="mine-n">50%</span>
-        <input type="range" id="mine-conf" min="0" max="100" step="5" value="50">
+        <span class="n tnum" id="mine-n" aria-hidden="true">50%</span>
+        <input type="range" autocomplete="off" id="mine-conf" min="0" max="100" step="5" value="50">
         <p class="src">Your number stays in this browser. You make your mind up.</p>
       </div>
     </div>
@@ -580,30 +648,30 @@ p{margin:0}
 <section class="sec" aria-labelledby="h-checked" style="background:var(--cream);color:var(--ink)">
   <div class="wrap checked">
     <div class="prose">
-      <div class="sec-head" style="margin-bottom:0"><span class="label" style="color:var(--ink)">How we checked</span><h2 id="h-checked" class="display">Checked twice</h2></div>
+      <div class="sec-head" style="margin-bottom:0"><span class="label" style="color:var(--ink)">How we checked</span><h2 id="h-checked" tabindex="-1" class="display">Checked twice</h2></div>
       <p>Every number, date and quote in this piece was checked twice before it could reach you: against the source's own words, copied exactly, and on the web by a separate checker. The jokes, the three futures and our prediction were set aside, because they are ours.</p>
       <div class="tally">
-        <div><b class="tnum">40</b><span>Facts checked</span></div>
-        <div><b class="tnum">18</b><span>Confirmed by both checks</span></div>
-        <div><b class="tnum">22</b><span>Word for word in the source</span></div>
-        <div><b class="tnum">0</b><span>Confirmed on the web</span></div>
+        <div><b class="tnum">40</b> <span>Facts checked</span></div>
+        <div><b class="tnum">18</b> <span>Confirmed by both checks</span></div>
+        <div><b class="tnum">22</b> <span>Confirmed by the source only</span></div>
+        <div><b class="tnum">0</b> <span>Confirmed on the web only</span></div>
       </div>
       <p class="src">Passed the fact check on 26 September 2026. 54 sentences were set aside as jokes, scenarios or our guesses.</p>
     </div>
     <div>
       <p class="label" style="margin-bottom:.8rem">Sources, in date order</p>
       <ol class="sources" style="color:var(--ink)">
-        <li><span class="when" style="color:rgba(12,21,18,.6)">2024</span><a href="https://www.anthropic.com/news/claude-3-family">Anthropic, Introducing the next generation of Claude</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">12 Sept 2024</span><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI release notes: o1-preview and o1-mini</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">7, 12 Aug 2025</span><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI, ChatGPT release notes: GPT-5, and GPT-5 updates</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">8 Aug 2025</span><a href="https://techcrunch.com/2025/08/08/sam-altman-addresses-bumpy-gpt-5-rollout-bringing-4o-back-and-the-chart-crime/">TechCrunch: Sam Altman addresses bumpy GPT-5 rollout</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">Undated</span><a href="https://openai.com/index/building-more-helpful-chatgpt-experiences-for-everyone/">OpenAI, Building more helpful ChatGPT experiences for everyone</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">3 Oct 2025, 18 Mar 2026</span><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI release notes: Updating GPT-5; GPT-5.4 mini in ChatGPT</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">5 June 2026</span><a href="https://www.cnbc.com/2026/06/05/model-routing-on-ai-is-a-problem-for-openai-and-anthropic.html">CNBC: Model routing is a fix for AI overspending</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">22 Sept 2026</span><a href="https://www.cnbc.com/2026/09/22/anthropic-openai-cheaper-ai-models.html">CNBC: Anthropic and OpenAI roll out cheaper models</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">Read 25 Sept 2026</span><a href="https://www.anthropic.com/claude/opus">Anthropic: Claude Opus</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">Read 25 Sept 2026</span><a href="https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking">Anthropic docs: Adaptive thinking, and Effort</a></li>
-        <li><span class="when" style="color:rgba(12,21,18,.6)">Read 25 Sept 2026</span><a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list, and the GPT-6 Luna and Astra pages</a></li>
+        <li><span class="when">2024</span><a href="https://www.anthropic.com/news/claude-3-family">Anthropic, Introducing the next generation of Claude</a></li>
+        <li><span class="when">12 Sept 2024</span><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI release notes: o1-preview and o1-mini</a></li>
+        <li><span class="when">7, 12 Aug 2025</span><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">OpenAI, ChatGPT release notes: GPT-5, and GPT-5 updates</a></li>
+        <li><span class="when">8 Aug 2025</span><a href="https://techcrunch.com/2025/08/08/sam-altman-addresses-bumpy-gpt-5-rollout-bringing-4o-back-and-the-chart-crime/">TechCrunch: Sam Altman addresses bumpy GPT-5 rollout</a></li>
+        <li><span class="when">Undated</span><a href="https://openai.com/index/building-more-helpful-chatgpt-experiences-for-everyone/">OpenAI, Building more helpful ChatGPT experiences for everyone</a></li>
+        <li><span class="when">3 Oct 2025, 18 Mar 2026</span><a href="https://help.openai.com/en/articles/9624314-model-release-notes">OpenAI release notes: Updating GPT-5; GPT-5.4 mini in ChatGPT</a></li>
+        <li><span class="when">5 June 2026</span><a href="https://www.cnbc.com/2026/06/05/model-routing-on-ai-is-a-problem-for-openai-and-anthropic.html">CNBC: Model routing is a fix for AI overspending</a></li>
+        <li><span class="when">22 Sept 2026</span><a href="https://www.cnbc.com/2026/09/22/anthropic-openai-cheaper-ai-models.html">CNBC: Anthropic and OpenAI roll out cheaper models</a></li>
+        <li><span class="when">Read 25 Sept 2026</span><a href="https://www.anthropic.com/claude/opus">Anthropic: Claude Opus</a></li>
+        <li><span class="when">Read 25 Sept 2026</span><a href="https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking">Anthropic docs: Adaptive thinking, and Effort</a></li>
+        <li><span class="when">Read 25 Sept 2026</span><a href="https://developers.openai.com/api/docs/pricing">OpenAI's price list, and the GPT-6 Luna and Astra pages</a></li>
       </ol>
     </div>
   </div>
@@ -613,7 +681,7 @@ p{margin:0}
 <footer class="foot grain on-ink">
   <div class="wrap">
     <div class="foot-row">
-      <img src="logo.png" alt="makeyourmindup" width="1200" height="141">
+      <img src="../../assets/brand/makeyourmindup/v5/oneline.svg" alt="makeyourmindup" width="799" height="89">
       <a class="btn-primary" href="https://www.makeyourmindup.ai/">Subscribe free <span aria-hidden="true">↗</span></a>
     </div>
     <p class="dek" style="margin-top:1.4rem">You make your mind up.</p>
@@ -640,6 +708,13 @@ p{margin:0}
   function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)) }
   function press(group, btn){ group.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false') }) }
 
+  $$('.motion').forEach(function(button){
+    button.addEventListener('click', function(){
+      var paused = document.body.classList.toggle('paused');
+      $$('.motion').forEach(function(b){ b.setAttribute('aria-pressed', String(paused)) });
+    });
+  });
+
   // Two years ago: you chose, you got.
   var thenBtns = $$('[data-then]');
   thenBtns.forEach(function(b){ b.addEventListener('click', function(){
@@ -656,12 +731,12 @@ p{margin:0}
   var cheap = ['Mini Brain Vanilla','Bargain Bin Banana','Budget Butterscotch','Whatever Is Cheapest Vanilla','House Special Vanilla','Guesswork Gelato'];
   var grid = $('#flavours'), picked = 'Big Brain Fudge', size = 'medium', thinking = false, lastRouted = null;
   names.forEach(function(n, i){
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'fl t' + ((i * 3 + Math.floor(i / 8)) % 8 + 1); b.setAttribute('aria-label', n);
-    b.setAttribute('aria-pressed', n === picked ? 'true' : 'false'); b.dataset.name = n; b.title = n;
+    var b = document.createElement('input');
+    b.type = 'radio'; b.autocomplete = 'off'; b.name = 'flavour'; b.className = 'fl t' + ((i * 3 + Math.floor(i / 8)) % 8 + 1); b.setAttribute('aria-label', n);
+    b.checked = n === picked; b.dataset.name = n; b.title = n;
     if (n === 'Mini Brain Vanilla') { b.classList.add('routed'); lastRouted = b }
     b.addEventListener('click', function(){
-      picked = n; $$('.fl').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false') });
+      picked = n;
       if (lastRouted) { lastRouted.classList.remove('routed'); lastRouted = null }
       $('#readout').innerHTML = 'You picked <b>' + n + '</b>. Now order it.';
     });
@@ -718,7 +793,14 @@ p{margin:0}
   };
   var lane = 'standard', ctx = 'short';
   function money(v){ return '$' + (v < 1 ? v.toFixed(v * 1000 % 10 ? 3 : 2) : v.toFixed(2)) }
-  function menu(){ $$('[data-m]').forEach(function(el){ el.textContent = money(P[lane][ctx][el.dataset.m]) }) }
+  function menu(){
+    // Announce one complete comparison. Three simultaneous updates can leave a lone price without its model.
+    var lines = $$('[data-m]').map(function(el){
+      el.textContent = money(P[lane][ctx][el.dataset.m]);
+      return $('.nm', el.closest('.menu-row')).textContent + ' ' + el.textContent + '.';
+    });
+    $('#menu-out').textContent = lines.join(' ');
+  }
   var lanes = $$('[data-lane]'), ctxs = $$('[data-ctx]');
   lanes.forEach(function(b){ b.addEventListener('click', function(){ press(lanes, b); lane = b.dataset.lane; menu() }) });
   ctxs.forEach(function(b){ b.addEventListener('click', function(){ press(ctxs, b); ctx = b.dataset.ctx; menu() }) });
@@ -726,6 +808,7 @@ p{margin:0}
   // Ask any brain.
   var asked = {};
   $$('[data-ask]').forEach(function(b){ b.addEventListener('click', function(){
+    b.setAttribute('aria-expanded', 'true');
     asked[b.dataset.ask] = true; $('#ans-' + b.dataset.ask).hidden = false;
     if (asked.astra && asked.luna) $('#ask-out').textContent = 'Same answer. One charges 100 times as much for the same amount of writing ($50 against $0.50, our arithmetic).';
   }) });
@@ -738,34 +821,21 @@ p{margin:0}
   function bill(){
     var n = +staff.value, v = n * 10000;
     $('#staff-n').textContent = n.toLocaleString('en-GB');
-    $('#bill-v').textContent = v >= 1e9 ? '$' + (v / 1e9).toFixed(2).replace(/\.?0+$/, '') + 'bn' : '$' + Math.round(v / 1e6).toLocaleString('en-GB') + 'm';
+    // One slider step is $5m. Keep all three decimal places when needed in billions.
+    $('#bill-v').textContent = '$' + (v >= 1e9 ? (v / 1e9) + 'bn' : (v / 1e6) + 'm');
+    staff.setAttribute('aria-valuetext', n.toLocaleString('en-GB') + ' workers, $' + v.toLocaleString('en-GB') + ' a year');
     $('#bill-who').textContent = n === 90000 ? 'Jeetu Patel, for 90,000 employees' : 'Our arithmetic, at Patel’s $10,000 each';
   }
-  staff.addEventListener('input', bill);
+  staff.addEventListener('input', bill); bill();
 
   // The counter goes frosted.
   var fr = $$('[data-frost]');
   fr.forEach(function(b){ b.addEventListener('click', function(){
     press(fr, b); var frosted = b.dataset.frost === 'frosted';
     $('#glass').classList.toggle('frosted', frosted);
+    $('#glass-a').setAttribute('aria-hidden', String(frosted));
     $('#glass-note').textContent = frosted ? 'You asked. Nobody said.' : 'You asked. It told you.';
   }) });
-
-  // Forks: our bet, your pick.
-  var forks = $$('.fork');
-  function highlight(key){
-    forks.forEach(function(f){ f.setAttribute('aria-pressed', f.dataset.fork === key ? 'true' : 'false') });
-    $$('#fork-svg path').forEach(function(p){ p.setAttribute('stroke-width', p.dataset.fork === key ? '9' : '5') });
-  }
-  forks.forEach(function(f){
-    f.addEventListener('click', function(e){ if (!e.target.closest('.mine')) highlight(f.dataset.fork) });
-    f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); highlight(f.dataset.fork) } });
-  });
-  function showPick(name){ $('#your-pick').innerHTML = 'Your pick: <b>' + (name || 'make your mind up') + '</b>' }
-  $$('.mine').forEach(function(b){ b.addEventListener('click', function(){
-    store.set('fork', b.dataset.mine); showPick(b.dataset.mine); highlight(b.closest('.fork').dataset.fork);
-  }) });
-  showPick(store.get('fork'));
 
   // The fork: one thread in, three out, never meeting again.
   var fs = $('#fork-svg');
@@ -776,10 +846,33 @@ p{margin:0}
   ].map(function(p){ return '<path data-fork="' + p[0] + '" d="' + p[1] + '" fill="none" stroke="#0C1512" stroke-width="5" vector-effect="non-scaling-stroke" stroke-linecap="round"' + (p[2] ? ' stroke-dasharray="' + p[2] + '"' : '') + '/>' }).join('')
     + '<circle cx="600" cy="6" r="10" fill="#7EF0C0" stroke="#0C1512" stroke-width="4" vector-effect="non-scaling-stroke"/>';
 
-  // Your confidence.
-  var mc = $('#mine-conf'); var saved = store.get('conf'); if (saved !== null && !isNaN(+saved)) mc.value = saved;
-  function conf(){ $('#mine-n').textContent = mc.value + '%'; store.set('conf', mc.value) }
-  mc.addEventListener('input', conf); conf();
+  // Restore only one of the three known choices. The button is the sole control.
+  var choices = $$('.mine');
+  function showPick(button){
+    var card = button.closest('.fork');
+    press(choices, button);
+    $$('.fork').forEach(function(f){ f.classList.toggle('chosen', f === card) });
+    $$('#fork-svg path').forEach(function(p){ p.setAttribute('stroke-width', p.dataset.fork === card.dataset.fork ? '9' : '5') });
+    $('#your-pick b').textContent = button.dataset.mine;
+  }
+  var savedPick = store.get('fork');
+  choices.forEach(function(button){
+    button.addEventListener('click', function(){
+      showPick(button);
+      store.set('fork', button.dataset.mine);
+    });
+    if (button.dataset.mine === savedPick) showPick(button);
+  });
+
+  // The editor's 75% stays fixed. Ignore stale or invalid reader values.
+  var mc = $('#mine-conf'), saved = store.get('conf');
+  mc.value = saved !== null && /^(?:100|[1-9]?[05])$/.test(saved) ? saved : mc.defaultValue;
+  function conf(){
+    $('#mine-n').textContent = mc.value + '%';
+    mc.setAttribute('aria-valuetext', mc.value + '%');
+  }
+  mc.addEventListener('input', function(){ conf(); store.set('conf', mc.value) });
+  conf();
 
   // Light the stop you are reading.
   if ('IntersectionObserver' in window) {
@@ -788,3 +881,5 @@ p{margin:0}
   }
 })();
 </script>
+</body>
+</html>

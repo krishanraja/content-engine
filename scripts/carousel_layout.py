@@ -68,12 +68,15 @@ def _runs(flags, gap: int):
     return out
 
 
-def measure(path: str | Path, b: dict | None = None) -> dict:
-    """One card's numbers: its ground, type lines, empty bands, picture share."""
+def measure(path: str | Path, b: dict | None = None, *, canvas=None) -> dict:
+    """Measure ground, type lines, empty bands and picture share. Repeat checks also measure other formats."""
     import numpy as np
     from PIL import Image
     b = b or bars()
-    a = np.asarray(Image.open(path).convert('RGB')).astype(np.int16)
+    with Image.open(path) as source:
+        if canvas and (source.format != 'PNG' or source.size != canvas or getattr(source, 'n_frames', 1) != 1):
+            raise ValueError(f'expected a single {canvas[0]}x{canvas[1]} PNG, got {source.size[0]}x{source.size[1]} {source.format}')
+        a = np.asarray(source.convert('RGB')).astype(np.int16)
     h, w, _ = a.shape
     sx0, sy0, sx1, sy1 = safe_box()
     sx0, sx1 = round(sx0 * w / 1080), round(sx1 * w / 1080)
@@ -145,10 +148,19 @@ def problems(paths: list, b: dict | None = None) -> tuple[list[str], list[dict]]
     b = b or bars()
     if len(paths) < 2:
         return ['a deck needs a cover and at least one card after it'], []
-    cards = [measure(p, b) for p in paths]
     # The v5 format's count (config/carousel-format.json; Krish, 2026-11-26: enforce the carousel format): 4 to 7.
     import carousel_format
+    from PIL import Image
     out: list[str] = carousel_format.drawn_problems(paths)
+    canvas = tuple(json.loads(PALETTE.read_text(encoding='utf-8'))['safe']['feed_canvas'])
+    cards = []
+    for n, path in enumerate(paths, 1):
+        try:
+            cards.append(measure(path, b, canvas=canvas))
+        except (OSError, ValueError, Image.DecompressionBombError) as error:
+            out.append(f'card {n}: unreadable or invalid slide: {error}')
+    if len(cards) != len(paths):
+        return out, []
     cover, rest = cards[0], cards[1:]
     body_heads = sorted(c['headline_px'] for c in rest if c['headline_px'])
     median = body_heads[len(body_heads) // 2] if body_heads else 0

@@ -1367,13 +1367,32 @@ old board page's Approve for publish bound its sha256; the live board's view car
   revision, body: { kind: 'approve_publish', day, piece_id, approved: true, manifest_sha256 }, stamp: ['at'], done }`,
   null once his press binds the draft; while it waits it also leads the day's `actions`. Control Centre shows every file
   of the manifest, each seen and linked in Drive, beside the press.
-- **His press:** `PUT /api/board/<Monday>/picks/<day>-publish`. The route refuses a press whose `manifest_sha256` is not
-  the draft as it stands now (409 `manifest_changed`, a page left open while the draft changed) or names a piece with no
-  draft (409 `manifest_not_found`). A press with no `manifest_sha256` (an older piece) and a take-back are unchanged.
-- **The seal:** `piece_manifest.py seal --draft D --approval <his picks/<day>-publish document>` accepts the press as
-  the live board saves it and refuses it for any other draft ("bound to another manifest").
-- **Held by:** `tests/control-plane/board-manifest.test.ts` (the bind, the seal through piece_manifest.py itself, the
-  refusal on a changed hash) and `tests/control-plane/board-view-contract.test.ts`.
+### After a source or file change
+
+A checked article needs its current evidence, body and run bound to the pack. The recorded draft
+hash must agree with the newest ready library copy. Both its ready time and its QA time must be
+at least as recent as the check. An incomplete draft, missing current pack or stale binding
+withholds the manifest. The operator sees **Package on hold** with the next recovery step.
+[Review a correction and recover a pack](CHECKED_PACKS.md) covers the commands and version history.
+
+`PUT /api/board/<Monday>/picks/<day>-publish` checks a positive press against the current row.
+A move, burial or drop returns `not_this_day`. An outdated parent returns `stale_pack`. A missing
+or changed draft returns `manifest_not_found` or `manifest_changed`. A press before QA, in the
+future or without a usable time returns `manifest_press_time`. These are 409 responses. Refresh
+and review the current piece. A take-back still works if the draft is unavailable. A legacy day
+decision without a hash is allowed only when the piece has neither a pack folder nor a fact record.
+
+The latest answer still records the day's decision. A later Undo holds a release and wins a tie.
+Only the exact publish press for Monday through Saturday can bind a draft. A typed day answer
+cannot seal a package. The schedule includes only approved drafts with passing QA.
+`GET /api/board/<Monday>/pieces` preserves the day, channel boxes and actual posting history
+for reconciliation. It withholds a positive answer when the selected checked package is stale.
+The stored decision remains available for audit.
+
+`piece_manifest.py seal` compares the supplied draft and approval document. It cannot discover
+a subsequent withdrawal or source change offline. Always check the current board before a handoff.
+See `tests/control-plane/board-manifest.test.ts`, `board-posted.test.ts`, `board-yes.test.ts`,
+`making.test.ts` and `tests/post_pack_recovery_test.py` for the failure and recovery cases.
 
 ## The Publish step on a finished post (week model, 18 Nov 2026)
 

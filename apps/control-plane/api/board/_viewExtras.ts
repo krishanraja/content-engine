@@ -1,8 +1,8 @@
 import { saturdayHold } from './_goodNews.js'
-import { POSTED_CHANNELS, dayDate, type PostedDay } from './_posted.js'
+import { POSTED_CHANNELS, dayDate, latestReceipt, type PostedDay } from './_posted.js'
 import { offdaySides } from './_offdaySides.js'
 import { yesByDay } from './_yes.js'
-import { OUTCOMES, OUTCOME_OF_USE, OUTCOME_OF_VERDICT, approvedLabel, dayShort, dayWords, goes, optionSha, type Approval, type Outcome } from './_gate.js'
+import { OUTCOMES, OUTCOME_OF_USE, OUTCOME_OF_VERDICT, approvedLabel, cutSoWhat, dayShort, dayWords, goes, optionSha, pickHold, seriesChoices, type Approval, type Outcome } from './_gate.js'
 import { channelOfUrl, type LivePost } from './_itsLive.js'
 import { driveFolderIdOf } from './_drivePosts.js'
 import { carriedItems, dayLabel as dateLabel, dayOptions, elsewhereLines, moveSpec, twinLines, viewPosts, type MoveSpec, type OffdayItem, type ViewGrowthPost } from './_offdayItems.js'
@@ -241,8 +241,11 @@ export function dayPosted(rows: ExtrasInputs['ticks'], day: string, live: LivePo
   const growth = (rows || []).filter(t => t.updated_by === 'growth' && isObj(t.body) && t.body.done === true && t.body.day === day)
     .map((t): ViewPosted => {
       const posts = Array.isArray(t.body.posts) ? t.body.posts.filter(isObj) : []
-      const href = https(posts[0]?.url)
-      return { step: String(t.body.step || ''), label: String(t.body.label || t.body.step || ''), at: typeof t.body.at === 'string' ? t.body.at : null, ...(href ? { href } : {}), by: 'growth' }
+      const latest = latestReceipt(posts)
+      // Older ticks have a single link and only the box itself carries the timestamp.
+      const href = latest?.url ?? (posts.length === 1 && !posts[0].posted_at ? https(posts[0].url) : undefined)
+      const at = latest?.posted_at ?? (typeof t.body.at === 'string' ? t.body.at : null)
+      return { step: String(t.body.step || ''), label: String(t.body.label || t.body.step || ''), at, ...(href ? { href } : {}), by: 'growth' }
     })
   const mine = live.flatMap(p => p.channels.map((c): ViewPosted => {
     const href = https(p.url)
@@ -262,26 +265,29 @@ export function dayYes(picks: ExtrasInputs['picks'], day: string): ViewYes | nul
  *  other four are queue/<pick> with the use each outcome is stored as (_gate.ts OUTCOME_OF_USE). An idea he approved
  *  carries no other press: one idea, one outcome. */
 export function seriesOptions(i: ExtrasInputs, day: string, placed: boolean, onDay: Body | null = null): ViewOption[] {
-  const list = isObj(i.ideas) && isObj(i.ideas.days) && Array.isArray(i.ideas.days[day]) ? (i.ideas.days[day] as unknown[]).filter(isObj) : []
+  const list = seriesChoices(i.ideas, day) ?? []
   const current = (i.approvals || []).find(a => a.via === 'pick' && a.day === day) || null
+  const problem = current && pickHold(current, list)
   return list.map((o, n) => {
     const pick = `${day}-${n + 1}`
     const press = his(i.queue).find(q => q.doc_id === pick)?.body
     const ideaId = typeof o.id === 'string' ? o.id : null
-    const approved = Boolean(current && ideaId && current.idea_id === ideaId.toLowerCase())
-    const pressed = typeof press?.use === 'string' ? OUTCOME_OF_USE[press.use] : undefined
-    const status = approved ? 'approved' : pressed || 'open'
+    const picked = Boolean(current && ideaId && current.idea_id === ideaId.toLowerCase())
+    const hold = picked ? problem : null
+    const approved = picked && !hold
+    const pressed = !hold && typeof press?.use === 'string' ? OUTCOME_OF_USE[press.use] : undefined
+    const status = hold ? 'held' : approved ? 'approved' : pressed || 'open'
     const pressWords = typeof press?.reason === 'string' && press.reason.trim() ? press.reason : typeof press?.note === 'string' && press.note.trim() ? press.note : null
-    const said = approved ? current!.words : pressWords
+    const said = picked ? current!.words : pressWords
     const story = String(o.story || o.so_what || '')
-    const so_what = cut(o.so_what, 2000)
+    const so_what = cutSoWhat(o.so_what)
     const card = { pick, idea_id: ideaId, so_what, story, series: SERIES_SLOT[day], week: i.week, day, option_sha256: optionSha({ so_what, story }) }
     const use = (u: string, outcome: Outcome, label: string, done: string, words?: PressAction['words'], extra: Body = {}): PressAction => ({
       kind: 'press', label, collection: 'queue', id: pick, revision: rev(i.queue, pick),
       body: { ...card, queued: true, use: u, ...extra }, ...(words ? { words } : {}), stamp: ['at'], done, outcome, goes: goes(outcome, i.week, day) })
     const actions: PressAction[] = []
-    let held: string | undefined
-    if (!approved) {
+    let held: string | undefined = hold?.reason
+    if (!approved && (!hold || hold.canReview)) {
       // A day that already holds his piece: the Approve says what it replaces and asks where that piece goes
       // (contract 1.13.0, _seriesMoves.ts). Every option keeps an Approve.
       if (placed && onDay && i.now && ideaId && UUID.test(ideaId) && ideaId.toLowerCase() !== String(onDay.id).toLowerCase()) {

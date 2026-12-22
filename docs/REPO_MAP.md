@@ -467,6 +467,19 @@ The card contract, enforced. Final brief section 2 (27 Aug), superseding the
 - `interface ChainCapResult`
 - `async function enforceChainCap(now: Date, deps: ChainCapDeps = chainCapDeps, o: { scheduled: boolean; write?: boolean }…`
 
+### `apps/control-plane/api/_checkedArticle.ts`
+
+- `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
+- `function checkedArticle(meta: Record<string, unknown>, body: string)`
+- `function articleEvidence(meta: Record<string, unknown>, body: string)`
+
+### `apps/control-plane/api/_checkedTime.ts`
+
+The instants compared at a pack, QA and approval boundary use the same
+
+- `function validCheck(value: unknown): value is string`
+- `function atOrAfter(value: unknown, earlier: unknown): boolean`
+
 ### `apps/control-plane/api/_claimReader.ts`
 
 The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on the fleet route (Control Center's
@@ -699,6 +712,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 
 ### `apps/control-plane/api/_factGate.ts`
 
+- `export { figuresCovered, numbersIn } from './_figures.js'`
 - `type ClaimKind`
 - `type OnFileVerdict = 'supported' | 'contradicted' | 'not_found'`
 - `type IndependentVerdict = 'supported' | 'contradicted' | 'unclear' | 'unavailable'`
@@ -725,7 +739,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `const FORECAST_REVIEW`
 - `function asideFlag(sentence: string): string`
 - `function staleAside(sentence: string, entry: LedgerEntry | undefined): boolean`
-- `function numbersIn(s: string): string[]`
+- `function figuresOnFile(body: string, claims: CheckedClaim[]): boolean`
 - `function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }>`
 - `const SOURCE_MARK`
 - `const SOURCES_BUDGET`
@@ -734,6 +748,8 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function sourceParts(meta: Record<string, any>): string[]`
 - `function primaryText(meta: Record<string, any>): string`
 - `function datedContext(text: string, quote: string): string[]`
+- `function passageWords(s: string): string`
+- `function sourceWords(s: string): string`
 - `function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null`
 - `function inOrder(passage: string, text: string): boolean`
 - `function quoteHolds(quote: string | null, sourcesText: string, claim: string): boolean`
@@ -741,8 +757,11 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function sweep(body: string, claims: Claim[], setAside: Array<{ sentence: string; reason: string }>): { claims: Claim[]…`
 - `function leftoversOf(swept: { claims: Claim[]; setAside: Array<{ sentence: string; reason: string }> }): Claim[]`
 - `function combine(onFile: OnFileVerdict, independent: IndependentVerdict, primary = false): ClaimVerdict`
+- `function citationUrl(value: unknown): value is string`
+- `function supportedClaim(c: CheckedClaim): boolean`
+- `function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
-- `function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null }`
+- `function gateStatus(meta: Record<string, any> | null, body: string, options: { requireSources?: boolean } = {}): { ok: …`
 - `interface LedgerEntry`
 - `interface FactLedger`
 - `function sentenceKey(sentence: string): string`
@@ -775,6 +794,15 @@ Krish's feedback cues, for Sunday's gather (GET /api/week/options?include=source
 - `function buildCues(rows: Row[]): CuesBlock`
 - `function tableMissing(error: { message?: string; code?: string } | null): boolean`
 - `function cuesFrom(res: { data: Row[] | null; error: { message?: string; code?: string } | null }): { cues: CuesBlock; e…`
+
+### `apps/control-plane/api/_figures.ts`
+
+Numeric checks that can be made without asking another model. A match
+
+- `function markAmounts(text: string): string`
+- `function numbersIn(s: string): string[]`
+- `function missingFigures(line: string, passages: string[]): string[]`
+- `function figuresCovered(line: string, passages: string[]): boolean`
 
 ### `apps/control-plane/api/_finalPass.ts`
 
@@ -1356,8 +1384,6 @@ The six lenses, and the two channels.
 
 ### `apps/control-plane/api/_making.ts`
 
-The making record: where one piece is on its way from the workroom to
-
 - `const MAKING_CHANNELS`
 - `type MakingChannel = (typeof MAKING_CHANNELS)[number]`
 - `const CORE_CHANNELS: readonly MakingChannel[]`
@@ -1837,7 +1863,7 @@ Provider outcomes, and the difference between "not configured" and "out of
 Receipts: the fact gate's checked quotes, ready to put on screen.
 
 - `interface Receipt`
-- `function displayText(quote: string): string`
+- `function displayText(quote: string, required = ''): string`
 - `function receipts(fc: FactCheck | null | undefined, materials: Material[]): Receipt[]`
 
 ### `apps/control-plane/api/_rejectSignal.ts`
@@ -2714,6 +2740,8 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface Held`
 - `const HELD_TITLE`
 - `const HELD_CHANGED`
+- `function seriesChoices(ideas: Body | null, day: string): Body[] | null`
+- `function pickHold(a: Approval, options: Body[]): { reason: string; canReview: boolean } | null`
 - `function gatePieces(week: string, pieces: Body[], approvals: Approval[] | null, ideas: Body | null)`
 - `function cutSoWhat(v: unknown): string`
 
@@ -2873,10 +2901,12 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `function draftPath(piece: Body): string | null`
 - `const MANIFEST_SCHEMAS`
 - `function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null`
+- `function currentParent(piece: Body): boolean`
+- `function currentDraft(piece: Body, draft?: Draft): boolean`
 - `async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>>`
 - `function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?…`
 - `class ManifestBindError`
-- `async function checkPublishBind(db: SupabaseClient, body: Body): Promise<void>`
+- `async function checkPublishBind(db: SupabaseClient, body: Body, week?: string): Promise<void>`
 
 ### `apps/control-plane/api/board/_media.ts`
 
@@ -3029,12 +3059,13 @@ One post is one off-day item (docs/PUBLISH_BOARDS.md, "One post, one item"). Rul
 - `const POSTED_ACTOR`
 - `interface PostedInput`
 - `interface PostedResult`
+- `function latestReceipt(posts: unknown): Required<MakingChannelPost> | null`
 - `function postedInput(body: unknown): { input?: PostedInput; problem?: string }`
 - `function dayDate(week: string, day: PostedDay): string`
 - `async function recordPosted(db: SupabaseClient, week: string, raw: unknown, now: string): Promise<PostedResult>`
 - `interface PieceDay`
 - `function piecesByDay(week: string, raw: Body[]): Array<{ day: PostedDay; date: string; piece: Body; series: boolean }>`
-- `async function readPieces(db: SupabaseClient, week: string): Promise<{ status: number; body: Body }>`
+- `async function readPieces(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null> = async w…`
 - `interface PieceScheduled`
 - `function pieceScheduled(v: unknown): PieceScheduled | null`
 - `async function recordScheduled(db: SupabaseClient, week: string, entries: PieceScheduled[], now: string): Promise<{ kep…`

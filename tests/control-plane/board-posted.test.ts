@@ -1,3 +1,4 @@
+import { optionSha } from '../../apps/control-plane/api/board/_gate.js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
@@ -74,6 +75,19 @@ function setup(opts: Parameters<typeof fakeDb>[0] = {}) {
 }
 
 describe('what a post must carry', () => {
+  it('refuses incomplete or impossible receipt times before marking a box', async () => {
+    for (const posted_at of ['2026', '2026-11-31T12:00:00Z', '2026-11-09T12:00:00', '2026-11-09T24:00:00Z']) {
+      const s = setup()
+      expect((await s.call(post({ posted_at }))).out.error, posted_at).toBe('invalid_posted')
+      expect(s.writes).toEqual({ ticks: 0, making: 0 })
+    }
+  })
+  it('requires a string day and channel, and a usable HTTPS destination', () => {
+    for (const extra of [{ day: ['mon'] }, { channel: ['linkedin'] },
+      { post_url: 'https://?id=1' }, { post_url: 'https://example.test:bad/post' }]) {
+      expect(postedInput(post(extra)).input, JSON.stringify(extra)).toBeUndefined()
+    }
+  })
   it('takes the six fields and nothing else', () => {
     expect(postedInput(post()).input?.channel).toBe('linkedin')
     expect(postedInput(post({ day: 'tue' })).input?.day).toBe('tue')
@@ -131,6 +145,15 @@ describe('POST /api/board/<Monday>/posted', () => {
     expect(second.out.duplicate).toBe(false)
     expect(s.ticks.get('mon-linkedin')!.body.posts.map((p: any) => p.buffer_post_id)).toEqual(['buf_1', 'buf_2'])
   })
+  it('keeps the newest receipt when a late post arrives and replays', async () => {
+    const s = setup()
+    await s.call(post({ buffer_post_id: 'buf_2', posted_at: '2026-11-09T18:00:00Z' }))
+    await s.call(post())
+    expect((await s.call(post())).out.duplicate).toBe(true)
+    await s.call(post({ posted_at: '2026-11-09T21:00:00Z' }))
+    expect(s.piece().meta.making.channels.linkedin.buffer_post_id).toBe('buf_2')
+    expect(s.writes).toEqual({ ticks: 2, making: 1 })
+  })
   it('finishes the making record on a replay when the first write could not land it', async () => {
     const s = setup({ staleMaking: 2 })
     const first = await s.call(post())
@@ -139,6 +162,53 @@ describe('POST /api/board/<Monday>/posted', () => {
     const replay = await s.call(post())
     expect(replay.out).toMatchObject({ ok: true, duplicate: true, making_channel: { buffer_post_id: 'buf_1' } })
     expect(s.writes).toEqual({ ticks: 1, making: 1 })
+  })
+  it('keeps the newest receipt when deliveries share a millisecond and arrive in reverse order', async () => {
+    const s = setup()
+    const newest = post({ buffer_post_id: 'buf_2', posted_at: '2026-11-09T09:00:00.000120-05:00' })
+    await s.call(newest)
+    await s.call(post({ posted_at: '2026-11-09T14:00:00.000119Z', post_url: 'https://example.test/older' }))
+    const box = s.ticks.get('mon-linkedin')!.body
+    expect(box.at).toBe(newest.posted_at)
+    expect(box.posts).toMatchObject([{ buffer_post_id: 'buf_1' }, { buffer_post_id: 'buf_2' }])
+    expect(s.piece().meta.making.channels.linkedin.buffer_post_id).toBe('buf_2')
+    expect(s.writes).toEqual({ ticks: 2, making: 1 })
+  })
+  it('retains a newer making entry when only an earlier tick is available', async () => {
+    const s = setup()
+    const recent = { posted_at: '2026-11-09T14:00:00.811009Z', url: 'https://example.test/recent', buffer_post_id: 'buf_2' }
+    s.piece().meta.making.channels.linkedin = recent
+    const response = await s.call(post({ posted_at: '2026-11-09T14:00:00.811008Z' }))
+    expect(response.out.making_channel).toEqual(recent)
+    expect(s.writes).toEqual({ ticks: 1, making: 0 })
+  })
+  it('retains the 20 valid deliveries when a box also contains a broken receipt', async () => {
+    const s = setup()
+    const deliveries = Array.from({ length: 19 }, (_, i) => ({
+      buffer_post_id: 'item_' + i, posted_at: '2026-11-09T14:00:00.000' + String(101 + i) + 'Z',
+      url: 'https://example.test/post/' + i,
+    }))
+    const broken = { ...deliveries[0], posted_at: '2026-11-31T15:00:00Z', buffer_post_id: 'broken' }
+    s.ticks.set('mon-linkedin', { body: { piece_id: PIECE, done: true, posts: [broken, ...deliveries.reverse()] }, revision: 5, by: 'growth' })
+    const answer = await s.call(post({ posted_at: '2026-11-09T14:00:00.000100Z' }))
+    expect(answer.out.making_channel.buffer_post_id).toBe('item_18')
+    expect(answer.out.tick.posts).toHaveLength(20)
+    expect(answer.out.tick.posts[0].buffer_post_id).toBe('buf_1')
+    expect(answer.out.tick.posts.at(-1).buffer_post_id).toBe('item_18')
+  })
+  it('repairs from the latest valid stored post even when an old box is out of order', async () => {
+    const s = setup()
+    const latest = { buffer_post_id: 'buf_2', posted_at: '2026-11-09T13:00:00-05:00', url: 'https://example.test/latest' }
+    const earlier = { buffer_post_id: 'buf_1', posted_at: '2026-11-09T17:00:00Z', url: 'https://example.test/earlier' }
+    const posts = [latest, earlier, { ...earlier, buffer_post_id: 'buf_3', posted_at: 'unknown' },
+      { ...earlier, buffer_post_id: 'buf_4', posted_at: '2026-11-31T12:00:00Z' },
+      { ...earlier, buffer_post_id: 'buf_5', posted_at: '2026-11-09T20:00:00Z', url: 'https://?id=1' }]
+    s.ticks.set('mon-linkedin', { body: { done: true, piece_id: PIECE, posts }, revision: 3, by: 'growth' })
+    const replay = await s.call(post())
+    expect(replay.out).toMatchObject({ duplicate: true, making_channel: latest })
+    expect(s.piece().meta.making.channels.linkedin).toEqual(latest)
+    expect(s.writes).toEqual({ ticks: 0, making: 1 })
+    expect(s.ticks.get('mon-linkedin')!.body.posts).toEqual(posts)
   })
   it('refuses a piece that is not on that day of that week, and writes nothing', async () => {
     const s = setup({ scheduled: '2026-11-02' })
@@ -198,12 +268,12 @@ describe('GET /api/board/<Monday>/pieces', () => {
   const APPROVALS = [approve(B, '2026-11-02', 'picks/mon'), approve(C, '2026-11-05', 'queue/off-thu-c'), approve('66666666-2222-4333-8444-555555555555', '2026-11-08', 'queue/off-sun-x'),
     ...['off-tue-prices', 'off-tue-puppy', 'off-thu-plain', 'off-thu-half', 'off-sun-old'].map(d => approve(d, '2026-11-03', `queue/${d}`))]
   const db = (fail = false, mix: unknown = null, off: Array<{ doc_id: string; body: unknown; updated_by?: string }> = [], said: Array<{ doc_id: string; body: unknown; updated_by: string }> = [],
-    approvals: unknown[] | null = APPROVALS, items: unknown[] | null = []) => {
+    approvals: unknown[] | null = APPROVALS, items: unknown[] | null = [], candidates = rows) => {
     const f: Record<string, unknown> = {}
     const q: any = {
       select: () => q,
       gte: (k: string, v: string) => { f.gte = [k, v]; return q },
-      lte: (k: string, v: string) => { f.lte = [k, v]; return Promise.resolve(fail ? { data: null, error: { message: 'down' } } : { data: rows.filter(r => r.scheduled_for >= String((f.gte as string[])[1]) && r.scheduled_for <= v), error: null }) },
+      lte: (k: string, v: string) => { f.lte = [k, v]; return Promise.resolve(fail ? { data: null, error: { message: 'down' } } : { data: candidates.filter(r => r.scheduled_for >= String((f.gte as string[])[1]) && r.scheduled_for <= v), error: null }) },
     }
     const doc: any = { select: () => doc, eq: () => doc, maybeSingle: async () => ({ data: mix ? { body: mix } : null, error: null }),
       like: async (k: string, v: string) => { expect([k, v]).toEqual(['doc_id', 'off-%']); return { data: off.map(o => ({ updated_by: 'Krish', ...o })), error: null } },
@@ -217,6 +287,29 @@ describe('GET /api/board/<Monday>/pieces', () => {
         return approvals ? { data: approvals, error: null } : { data: null, error: { message: 'down' } }
       } }
   }
+  it('keeps the day and receipt history without handing a stale release answer to Growth', async () => {
+    const stale = { ...rows[1], body: 'Changed text', meta: { fact_check: { version: 1 }, making: { pack: {
+      parent_sha256: 'a'.repeat(64), pack_sha256: 'b'.repeat(64), manifest_sha256: 'c'.repeat(64) } } } }
+    const press = { doc_id: 'mon-publish', updated_by: 'Krish', body: { kind: 'approve_publish', day: 'mon', approved: true,
+      piece_id: B, at: '2026-11-01T18:00:00Z', manifest_sha256: 'c'.repeat(64) } }
+    const read = (pieces: any[], answer = press) => readPieces(db(false, null, [], [answer], APPROVALS, [], pieces) as never, '2026-11-02')
+    const out = await read([stale])
+    expect(out.body.days[0].piece_id).toBe(B)
+    expect(out.body.yes).toEqual({})
+    expect((await read([{ ...stale, state: 'dropped' }])).body.yes).toEqual({})
+    expect((await read([stale], { ...press, body: { ...press.body, approved: false } })).body.yes.mon.approved).toBe(false)
+    expect(press.body.approved).toBe(true)
+  })
+  it('checks the approved option again before listing the piece for Growth', async () => {
+    const option = { id: B, so_what: '42', story: 'The total was 42.' }
+    const pinned = [{ ...APPROVALS[0], option_sha256: optionSha(option) }]
+    const read = (load: () => Promise<any>) => readPieces(db(false, null, [], [], pinned) as never, '2026-11-02', load)
+    expect((await read(async () => ({ days: { mon: [option] } }))).body.days).toHaveLength(1)
+    expect((await read(async () => ({ days: { mon: [{ ...option, story: 'The total was 24.' }] } }))).body.days).toEqual([])
+    expect((await read(async () => ({ days: { mon: [option, option] } }))).body.days).toEqual([])
+    expect((await read(async () => { throw new Error('timeout') })).status).toBe(503)
+    expect((await read(async () => null)).status).toBe(503)
+  })
   it('hands Growth only what his approval holds (the ideas gate), and nothing when his approvals cannot be read', async () => {
     // Krish, 2026-11-11: "I shouldn't end up seeing random ideas in the publish board that I never wanted there and that
     // I didn't approve to move to the publish board". content-engine makes, and Growth posts, only what he approved.

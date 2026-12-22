@@ -1,3 +1,10 @@
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { dayManifest, readDrafts } from '../../apps/control-plane/api/board/_manifest.js'
+import { settle, sourcePartHashes, sourcesHash, summarise } from '../../apps/control-plane/api/_factGate.js'
+import { receipts } from '../../apps/control-plane/api/_receipts.js'
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MediaFixture } from '../helpers/media-quality.js'
@@ -72,7 +79,7 @@ beforeEach(() => {
   rollout.active = true // Explicit synthetic activation; shipped configuration remains pending.
   process.env.ENGINE_OPERATOR_TOKEN = TOKEN
   process.env.ACCESS_CODE = CODE
-  db.tables = { content_ideas: [{ id: ID, idea: 'Why are there suddenly so many AIs?', state: 'review', meta: { fact_check: { passed: true, ran_at: '2026-10-10T01:00:00Z' } }, updated_at: '2026-10-10T00:00:00Z' }] }
+  db.tables = { content_ideas: [{ id: ID, idea: 'Why are there suddenly so many AIs?', state: 'review', body: 'Fixture', meta: { fact_check: summarise([], [], 'Fixture', 'fixture', '2026-10-10T01:00:00Z') }, updated_at: '2026-10-10T00:00:00Z' }] }
   db.writes = []
   db.beforeUpdate = null
   db.media = new MediaFixture()
@@ -82,6 +89,7 @@ beforeEach(() => {
 })
 afterEach(() => { vi.unstubAllGlobals(); delete process.env.MEDIA_REVIEW_PUBLIC_KEYS })
 
+const articleHash = (text: string) => createHash('sha256').update(text).digest('hex')
 const SHA = (c: string) => c.repeat(64)
 
 describe('the making record', () => {
@@ -141,12 +149,166 @@ describe('the making record', () => {
     expect(one.body.making.by).toBe('Claude Code')
     expect(db.writes[0][2].meta.fact_check).toBeTruthy()
     expect(db.writes[0][2].meta.making.visual_gate.passed).toBe(true)
-    const two = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 14 } })
+    const checked_parent_sha256 = (await call('GET')).body.checked_article.parent_sha256
+    const two = await call('POST', { pack: { checked_parent_sha256, folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', checked_text_sha256: articleHash('Fixture'), pack_sha256: SHA('a'), packed_at: '2026-10-10T01:30:00Z', files: 14 } })
     expect(two.body.making.workroom).toBeTruthy()
     expect(two.body.steps.find((s: Row) => s.key === 'pack')).toMatchObject({ state: 'now', label: 'Pack built' })
-    const three = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 14, sent_at: '2026-10-10T02:00:00Z' } })
+    const three = await call('POST', { pack: { checked_parent_sha256, folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', checked_text_sha256: articleHash('Fixture'), pack_sha256: SHA('a'), packed_at: '2026-10-10T01:30:00Z', files: 14, sent_at: '2026-10-10T02:00:00Z' } })
     expect(three.body.steps.find((s: Row) => s.key === 'pack')).toMatchObject({ state: 'done', label: 'Pack in Drive' })
     expect(three.body.steps.find((s: Row) => s.key === 'scripts').state).toBe('now')
+  })
+
+  it('a send must name the recorded build and its draft, and later replays keep the filing time', async () => {
+    const pack = { checked_parent_sha256: (await call('GET')).body.checked_article.parent_sha256, folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', checked_text_sha256: articleHash('Fixture'),
+      pack_sha256: SHA('a'), manifest_sha256: SHA('b'), files: 3, packed_at: '2026-10-10T01:30:00Z' }
+    const sent_at = '2026-10-10T02:00:00Z'
+    expect((await call('GET')).body.pack_current).toBe(false)
+    expect((await call('POST', { pack: { ...pack, sent_at } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, pack_sha256: [SHA('c')] } })).status).toBe(400)
+    expect((await call('POST', { pack: { ...pack, packed_at: 'not a time' } })).status).toBe(400)
+    expect((await call('POST', { pack: { ...pack, packed_at: '2100-01-01T00:00:00Z' } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, checked_parent_sha256: SHA('0') } })).status).toBe(409)
+    expect((await call('POST', { pack })).status).toBe(200)
+    expect((await call('GET')).body.pack_current).toBe(true)
+    expect((await call('POST', { pack: { ...pack, sent_at, manifest_sha256: SHA('c') } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, sent_at, pack_sha256: SHA('c') } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, sent_at } })).status).toBe(200)
+    expect((await call('POST', { pack })).body.making.pack.sent_at).toBe(sent_at)
+    expect((await call('POST', { pack: { ...pack, pack_sha256: SHA('c'), packed_at: '2026-10-10T01:04:00Z' } })).status).toBe(409)
+    db.tables.content_ideas[0].body = 'Edited'
+    expect((await call('GET')).body.pack_current).toBe(false)
+  })
+
+  it('rehearses a source correction between the making route and the real local pack, seal and recovery tools', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'checked-article-'))
+    const python = (operation: string, options: Row = {}) => JSON.parse(execFileSync(
+      process.platform === 'win32' ? 'python' : 'python3', ['tests/helpers/pack_bridge.py'],
+      { encoding: 'utf8', input: JSON.stringify({ root, operation, piece: ID, ...options }) }))
+    const row = db.tables.content_ideas[0]
+    row.scheduled_for = '2026-12-21'
+    const evidence = new Map([42, 24].map(total => [total, python('evidence', { total })]))
+    const text = (n: number): string => evidence.get(n).article
+    const day = (n: number) => `2026-12-${n}`
+    function source(n: number) {
+      const csv: string = evidence.get(n).csv
+      const ids = csv.trim().split('\n').slice(1).map(line => line.split(',')[1])
+      expect(ids).toHaveLength(42)
+      const distinct = new Set(ids).size
+      expect(distinct).toBe(n)
+      const repeats = ids.filter((id, index) => ids.indexOf(id) !== index)
+      const report = [`Export of ${ids.length} rows with ${distinct} distinct entries and ${repeats.length} repeats.`,
+        `First row ID ${ids[0]}, row 25 ID ${ids[24]}.`]
+      if (repeats.length) {
+        expect(repeats).toEqual(ids.slice(0, repeats.length))
+        report.push(`The first ID and the next ${repeats.length - 1} IDs all appear twice.`)
+      }
+      return { csv, summary: report.join(' ') }
+    }
+    function check(n: number, date: number) {
+      const body = text(n)
+      const { csv, summary } = source(n)
+      const materials = [{ id: 'register', kind: 'paste', content: csv + '\n' + summary, verbatim: true, url: 'https://example.test/register' }]
+      const lines = body.split('\n\n').filter(line => /\d/.test(line)).map(line => line.replace(/^#+ /, ''))
+      const claims = lines.map(sentence => ({ kind: 'number', sentence, claim: sentence,
+        on_file: { verdict: 'supported', quote: summary, note: null, primary: true },
+        independent: { verdict: 'supported', evidence: summary, url: 'https://example.test/audit', checker: 'fixture', correct_value: null },
+        verdict: 'verified' } as const))
+      const fact_check = summarise(claims, [], body, 'fixture', day(date) + 'T01:00:00Z')
+      const fact_ledger = settle(body, fact_check, undefined, sourcesHash({ materials }), sourcePartHashes({ materials }))
+      row.body = body
+      row.meta = { ...row.meta, materials, fact_check, fact_ledger }
+    }
+    const preflight = async () => python('preflight', { record: (await call('GET')).body })
+    async function make(total: number, date: number) {
+      const checked = (await call('GET')).body.checked_article
+      const proof = { ok: true, gate: { ok: true }, piece_id: ID, checked_article: checked, fact_check: row.meta.fact_check,
+        receipts: receipts(row.meta.fact_check, row.meta.materials) }
+      const pack = python('make', { total, day: day(date + 1), checked, qa: day(date) + 'T02:00:00Z', evidence: proof })
+      expect(pack.passages).toContain(source(total).summary)
+      expect(pack.article).toBe(row.body)
+      expect(pack.status).toBe(0)
+      const hash = articleHash(pack.draft)
+      expect(pack.patch.pack.manifest_sha256).toBe(hash)
+      expect((await call('POST', pack.patch)).status).toBe(200)
+      expect(await preflight()).toEqual({ ok: true, files: 5 })
+      const stored = { path: `3 Posts/${pack.patch.pack.folder}/0 Publish/manifest.draft.json`,
+        object_key: 'fixture', sha256: hash, ready_at: day(date + 1) + 'T01:00:00Z' }
+      const query: Row = { then: (resolve: (result: Row) => void) => resolve({ error: null, data: [stored] }) }
+      for (const key of ['select', 'eq', 'in', 'order']) query[key] = () => query
+      const files = { from: () => query, storage: { from: () => ({ download: async () => ({ error: null, data: new Blob([pack.draft]) }) }) } }
+      const draft = (await readDrafts(files as never, [row])).get(ID)
+      expect(draft?.sha256).toBe(hash)
+      const press = { id: 'mon-publish', doc_id: 'mon-publish', updated_by: 'Krish', body: {
+        kind: 'approve_publish', day: 'mon', approved: true, piece_id: ID, manifest_sha256: hash, at: day(date + 1) + 'T02:00:00Z' } }
+      expect(dayManifest(draft, [press], 'mon')?.state).toBe('approved')
+      expect(python('seal', { press })).toEqual({ ok: true, piece: ID })
+      return { draft, press, pack, files }
+    }
+    try {
+      check(42, 19)
+      const prior = await make(42, 19)
+      row.body = text(24)
+      expect((await readDrafts(prior.files as never, [row])).size).toBe(0)
+      expect((await preflight()).ok).toBe(false)
+      row.body = text(42)
+      row.meta.materials[0].content = source(24).csv
+      expect((await call('POST', prior.pack.patch)).status).toBe(409)
+      expect((await preflight()).ok).toBe(false)
+      check(24, 21)
+      const corrected = await make(24, 21)
+      expect(dayManifest(corrected.draft, [prior.press], 'mon')?.state).toBe('changed')
+      expect(python('seal', { press: prior.press }).ok).toBe(false)
+      const replay = await make(24, 21)
+      expect(replay.pack.previous).toBeNull()
+      expect(replay.pack.patch).toEqual(corrected.pack.patch)
+      const old = python('restore', { version: corrected.pack.previous })
+      expect(old.patch).toEqual(prior.pack.patch)
+      expect((await preflight()).ok).toBe(false)
+      expect((await call('POST', old.patch)).status).toBe(409)
+      const current = python('restore', { version: old.previous })
+      expect(current.patch).toEqual(corrected.pack.patch)
+      expect((await preflight()).ok).toBe(true)
+      expect(python('preflight', { timeout: true }).ok).toBe(false)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }, 60_000)
+
+  it('holds a first checked build when the fact record disappears or the piece is retired', async () => {
+    const row = db.tables.content_ideas[0]
+    const pack = { checked_parent_sha256: (await call('GET')).body.checked_article.parent_sha256,
+      checked_text_sha256: articleHash('Fixture'), pack_sha256: SHA('a'), files: 3,
+      folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', packed_at: '2026-10-10T02:00:00Z' }
+    row.state = 'dropped'
+    expect((await call('GET')).body).toMatchObject({ checked_article: null, pack_current: false })
+    expect((await call('POST', { pack })).body.error).toBe('stale_pack')
+    row.state = 'review'
+    row.buried_at = pack.packed_at
+    expect((await call('GET')).body).toMatchObject({ checked_article: null, pack_current: false })
+    expect((await call('POST', { pack })).body.error).toBe('stale_pack')
+    row.buried_at = null
+    row.meta = {}
+    expect((await call('POST', { pack })).body.error).toBe('stale_pack')
+    expect(db.writes).toHaveLength(0)
+  })
+
+  it('binds a pack on the server and refuses to re-parent it through a send receipt', async () => {
+    const row = db.tables.content_ideas[0]
+    const pack = { checked_parent_sha256: (await call('GET')).body.checked_article.parent_sha256, pack_sha256: SHA('a'), manifest_sha256: SHA('b'), checked_text_sha256: articleHash('Fixture'), folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 3, packed_at: '2026-10-10T02:00:00Z' }
+    const result = await call('POST', { pack: { ...pack, parent_sha256: 'forged' } })
+    const parent = result.body.making.pack.parent_sha256
+    expect(parent).toMatch(/^[a-f0-9]{64}$/)
+    row.body = 'Corrected'
+    expect((await call('POST', { pack })).status).toBe(409)
+    row.meta.fact_check = summarise([], [], row.body, 'fixture', '2026-10-10T03:00:00Z')
+    expect((await call('POST', { pack: { ...pack, sent_at: '2026-10-10T04:00:00Z' } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, packed_at: '2026-10-10T04:00:00Z' } })).status).toBe(409)
+    pack.checked_text_sha256 = articleHash(row.body)
+    expect((await call('POST', { pack: { ...pack, packed_at: '2026-10-10T04:00:00Z' } })).status).toBe(409)
+    pack.checked_parent_sha256 = (await call('GET')).body.checked_article.parent_sha256
+    pack.pack_sha256 = SHA('c')
+    pack.manifest_sha256 = SHA('d')
+    expect((await call('POST', { pack: { ...pack, packed_at: '2026-10-10T04:00:00Z' } })).body.making.pack.parent_sha256).not.toBe(parent)
   })
 
   it('a failed gate is shown as failed with its first problem', async () => {
@@ -328,7 +490,7 @@ describe('the making record', () => {
     expect(again.body.making.started_at).toBe(started)
     // A record from before started_at was kept begins at its earliest step.
     db.tables.content_ideas[0].meta.making = { workroom: { url: 'https://x.ai', at: '2026-10-10T09:00:00Z' }, pack: { folder: 'f', files: 1, packed_at: '2026-10-11T19:14:09Z' }, updated_at: '2026-10-11T19:14:09Z', by: 'Claude Code' }
-    const legacy = await call('POST', { pack: { folder: 'f', files: 2 } })
+    const legacy = await call('POST', { pack: { checked_parent_sha256: (await call('GET')).body.checked_article.parent_sha256, folder: 'f', checked_text_sha256: articleHash('Fixture'), pack_sha256: SHA('a'), packed_at: '2026-10-12T01:00:00Z', files: 2 } })
     expect(legacy.body.making.started_at).toBe('2026-10-10T09:00:00Z')
   })
 

@@ -206,7 +206,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
       const week = scalar(req.query.week)
       if (!monday(week)) return res.status(400).json({ ok: false, error: 'invalid_week' })
       try {
-        const result = await readPieces(await getDb(), week)
+        const result = await readPieces(await getDb(), week, deps.ideas)
         return res.status(result.status).json(result.body)
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
     }
@@ -758,7 +758,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         }
         // His Approve for publish binds the piece's manifest as it stands now (1.8.0, _manifest.ts).
         if (collection === 'picks' && /-publish$/.test(id)) {
-          try { await checkPublishBind(db, incoming) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
+          try { await checkPublishBind(db, incoming, week) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
         }
         // His Approve for send binds the week's edition as it stands now (1.35.0, _edition.ts).
         if (collection === 'picks' && id === EDITION_DOC) {

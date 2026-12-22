@@ -16,20 +16,21 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
-import { callClaude, pathId, readMaterials, robustJson, type ClaudeOpts } from '../../_content.js'
+import { callClaude, pathId, robustJson, type ClaudeOpts } from '../../_content.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { webResearch } from '../../_enrich.js'
 import {
   classifyAnthropicFailure, isModelUnavailable, ModelUnavailableError, recordAnthropicFailure, refusesEveryCall, type ProviderFailure,
 } from '../../_modelProvider.js'
 import { publishChecks, publishStatus } from '../../_publishChecks.js'
-import { receipts } from '../../_receipts.js'
+import { articleEvidence } from '../../_checkedArticle.js'
 import { failureAnswer } from '../../_stream.js'
 import { UTILITY_MODEL } from '../../_models.js'
 import { randomUUID } from 'node:crypto'
 import { lastFactRunCost, meterScope, perplexityCall } from '../../_meter.js'
 import {
-  activeManualReviews, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
+  figuresCovered, reusableLedger,
+  activeManualReviews, citationUrl, reviewContradiction, bodyHash, carryForward, carrySignOffs, combine, countRun, rerunCeiling, settledLeftovers, ENTAIL_SYSTEM, filedSourcesCut, numbersNotOnFile, EXTRACT_SYSTEM, factLedgerCoverage, gateStatus, INDEPENDENT_SYSTEM, leftoversOf, norm, ON_FILE_SYSTEM, primaryText, quotesFail,
   resolveLeftovers, SECOND_LOOK_SYSTEM, sectionOf, settle, signOff, SOURCES_BUDGET, sourcePartHashes, sourcesHash, sourcesText, splitFresh, summarise, sweep,
   type CheckedClaim, type Claim, type ClaimKind, type FactCheck, type FactLedger, type IndependentVerdict, type OnFileVerdict,
 } from '../../_factGate.js'
@@ -244,6 +245,10 @@ async function entail(run: GateRun, c: Claim, ind: CheckedClaim['independent']):
   // Only the source's quoted words count. The checker's own reading of them
   // (correct_value) is shown to Krish, never used as evidence.
   if (!ind.evidence || ind.evidence.trim().length < 12) return { ...ind, verdict: 'unclear', evidence: `${ind.evidence || ''} [no usable quote from the source]`.trim() }
+  if (ind.verdict === 'supported' && !citationUrl(ind.url))
+    return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [missing citation]' }
+  if (ind.verdict === 'supported' && !figuresCovered(c.claim, [ind.evidence]))
+    return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [check the figures against the claim]' }
   const a = await entailment(run, c, ind.evidence, ind.url)
   const holds = ind.verdict === 'supported' ? a === 'states' : a === 'conflicts'
   return holds ? ind : { ...ind, verdict: 'unclear', evidence: `${ind.evidence} [${ind.verdict} not borne out by the quoted evidence]` }
@@ -360,7 +365,7 @@ async function stopped(res: VercelResponse, f: ProviderFailure) {
  * body. This costs nothing and is safe only while the filed sources still
  * match the ledger that check used. */
 function currentLedger(body: string, meta: Record<string, any>, hash: string): FactLedger | undefined {
-  const prior = meta.fact_ledger as FactLedger | undefined
+  const prior = reusableLedger(meta, hash)
   const result = meta.fact_check as FactCheck | undefined
   if (!prior || prior.sources_hash !== hash || !result || !gateStatus(meta, body).ok) return prior
   return settle(body, result, prior, hash)
@@ -387,13 +392,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     // Receipts: the source's own words behind each checked claim, for a Short,
     // a carousel or a web edition to show on screen (api/_receipts.ts). Only
     // for the exact version that passed.
-    const proof = gate.ok ? receipts(meta.fact_check, readMaterials(meta)) : []
+    const proof = gate.ok ? articleEvidence(meta, body) : null
     // The free pre-check (api/_factGate.ts numbersNotOnFile): what a paid run
     // would have to lean on the web for, read before anyone pays for one.
     const precheck = { numbers_not_on_file: numbersNotOnFile(body, meta), filed_sources_cut: filedSourcesCut(meta) }
     // What the last paid run cost, from the meter, for engine.py's --budget (G2).
     const lastRunCost = await lastFactRunCost().catch(() => null)
-    return res.status(200).json({ ok: true, fact_check: meta.fact_check || null, manual_reviews: meta.fact_manual_reviews || [], active_manual_reviews: activeManualReviews(meta), sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof, next_run: nextRun, precheck, last_run_cost: lastRunCost })
+    return res.status(200).json({ ok: true, piece_id: id, checked_article: proof?.checked_article ?? null,
+      fact_check: meta.fact_check || null, manual_reviews: meta.fact_manual_reviews || [], active_manual_reviews: activeManualReviews(meta),
+      sources_hash: sourceHash, gate, checks, ready: publishStatus(checks).ok, receipts: proof?.receipts ?? [], next_run: nextRun, precheck, last_run_cost: lastRunCost })
   }
 
   const request = req.body && typeof req.body === 'object' && !Array.isArray(req.body)
@@ -428,12 +435,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const lines = Array.isArray(request.lines) ? request.lines as Array<{ sentence: string; said: string }> : []
     const signed = signOff(current, lines)
     if (signed.ok === false) return res.status(400).json({ ok: false, error: signed.error })
-    const fresh = await supabase.from('content_ideas').select('meta').eq('id', id).single()
-    const nowMeta = (fresh.data?.meta || meta) as Record<string, any>
-    if ((nowMeta.fact_check as FactCheck | undefined)?.ran_at !== current.ran_at) return res.status(409).json({ ok: false, error: 'A new fact check landed meanwhile. Read it and sign off again.' })
-    const nextMeta = { ...nowMeta, fact_check: signed.fact_check }
-    const { error: upErr } = await supabase.from('content_ideas').update({ meta: nextMeta, updated_at: new Date().toISOString() }).eq('id', id)
-    if (upErr) return res.status(500).json({ ok: false, error: upErr.message })
+    const nextMeta = { ...meta, fact_check: signed.fact_check }
+    const saved = await supabase.from('content_ideas').update({ meta: nextMeta, updated_at: new Date().toISOString() })
+      .eq('id', id).eq('updated_at', row.updated_at).select('id').maybeSingle()
+    if (saved.error) return res.status(500).json({ ok: false, error: saved.error.message })
+    if (!saved.data) return res.status(409).json({ ok: false, error: 'The piece changed during sign-off. Read the current check again.' })
     return res.status(200).json({ ok: true, signed_off: signed.fact_check.signed_off, gate: gateStatus(nextMeta, body) })
   }
 
@@ -481,15 +487,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // cover every claim, so it is never stored.
   if (run.failure) return stopped(res, run.failure)
 
-  // A run takes minutes. Merge into the meta as it is NOW, so a material or a
-  // ladder result saved meanwhile survives. If the body moved on, the stored
-  // hash already says this check was of an older body, and the gate refuses.
-  const fresh = await supabase.from('content_ideas').select('meta').eq('id', id).single()
-  const nowMeta = (fresh.data?.meta || meta) as Record<string, any>
-  const { error: upErr } = await supabase.from('content_ideas')
-    .update({ meta: { ...nowMeta, fact_check: carrySignOffs(nowMeta.fact_check as FactCheck | undefined, result), fact_ledger: nextLedger, fact_runs: countRun(nowMeta, today, result.ran_at, said) }, updated_at: new Date().toISOString() })
-    .eq('id', id)
-  if (upErr) return res.status(500).json({ ok: false, error: upErr.message })
+  // Merge unrelated edits, but never certify a different source, overwrite
+  // a newer decision or lose an edit between the refresh and the write.
+  const fresh = await supabase.from('content_ideas').select('body,meta,updated_at').eq('id', id).single()
+  if (fresh.error || !fresh.data) return res.status(503).json({ ok: false, error: 'Could not refresh the piece. No check was saved.' })
+  const nowMeta = (fresh.data.meta || {}) as Record<string, any>
+  if (bodyHash(fresh.data.body) !== bodyHash(body) || sourcesHash(nowMeta) !== sourceHash
+    || JSON.stringify(nowMeta.fact_check) !== JSON.stringify(meta.fact_check))
+    return res.status(409).json({ ok: false, error: 'The article, evidence or decision changed during the check. Read the current version.' })
+  const previous = meta.fact_ledger && !factLedgerCoverage(body, meta.fact_ledger, sourceHash, sourcePartHashes(meta)).ledger_usable
+    ? undefined : nowMeta.fact_check as FactCheck | undefined
+  const saved = await supabase.from('content_ideas')
+    .update({ meta: { ...nowMeta, fact_check: carrySignOffs(previous, result), fact_ledger: nextLedger, fact_runs: countRun(nowMeta, today, result.ran_at, said) }, updated_at: new Date().toISOString() })
+    .eq('id', id).eq('updated_at', fresh.data.updated_at).select('id').maybeSingle()
+  if (saved.error) return res.status(500).json({ ok: false, error: saved.error.message })
+  if (!saved.data) return res.status(409).json({ ok: false, error: 'The piece changed while saving. Read the current version.' })
 
   return res.status(200).json({
     ok: true, passed: result.passed, blocking: result.blocking, single_source: result.single_source,

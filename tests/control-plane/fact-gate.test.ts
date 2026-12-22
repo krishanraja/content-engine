@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
+import { checkedArticle } from '../../apps/control-plane/api/_checkedArticle.js'
 import {
-  bodyHash, combine, datedContext, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
+  bodyHash, combine, datedContext, figuresCovered, figuresOnFile, EXTRACT_SYSTEM, gateStatus, inOrder, leftoversOf, norm, numbersIn, numbersNotOnFile, primaryText, quoteHolds, quotesFail, readsAsForecast, labelledAside, resolveLeftovers, sectionOf, sentences, SOURCE_MARK,
   SECOND_LOOK_SYSTEM, sourcesText, splitFresh, summarise, sweep, signOff, stillBlocking, carrySignOffs,
   type CheckedClaim, ENTAIL_SYSTEM, INDEPENDENT_SYSTEM, ON_FILE_SYSTEM, carryForward, countRun, factLedgerCoverage, rerunCeiling, settle, settledLeftovers, sentenceKey, sourcePartHashes, sourcesHash, type FactCheck, type FactLedger, FACT_GATE_VERSION,
 } from '../../apps/control-plane/api/_factGate.js'
@@ -17,8 +18,8 @@ const SOURCES = [
 
 const checked = (verdict: CheckedClaim['verdict']): CheckedClaim => ({
   sentence: 's', claim: 'c', kind: 'number',
-  on_file: { verdict: 'supported', quote: null, note: null },
-  independent: { verdict: 'supported', evidence: null, url: null, checker: 'perplexity:sonar-pro', correct_value: null },
+  on_file: { verdict: 'supported', quote: 'The quoted passage.', note: null, primary: true },
+  independent: { verdict: verdict === 'verified_on_file' ? 'unclear' : 'supported', evidence: 'The quoted passage.', url: 'https://example.test/source', checker: 'perplexity:sonar-pro', correct_value: null },
   verdict,
 })
 
@@ -291,10 +292,32 @@ describe('the gate', () => {
     assert.equal(fc.single_source, 1)
     assert.equal(gateStatus({ fact_check: fc }, body).ok, true)
   })
+  test('an old web-only record with no citation or with conflicting evidence must be checked again', () => {
+    const web = checked('verified_web')
+    web.sentence = body
+    web.on_file.verdict = 'not_found'
+    for (const url of [null, 'http://', 'https://?', 'https://wrong host', 'file:///tmp/a']) {
+      web.independent.url = url
+      const fact_check = summarise([web], [], body, 'fixture')
+      expect(gateStatus({ fact_check }, body).ok).toBe(false)
+      const hash = sourcesHash({})
+      const ledger = { version: FACT_GATE_VERSION, sources_hash: hash, sentences: {
+        [sentenceKey(body)]: { status: 'passed' as const, claims: [web], at: fact_check.ran_at } } }
+      expect(carryForward(body, [web], [], ledger, hash).toCheck).toEqual([web])
+      expect(settle(body, fact_check, undefined, hash).sentences).toEqual({})
+    }
+    web.independent.url = 'https://example.test/evidence'
+    expect(gateStatus({ fact_check: summarise([web], [], body, 'fixture') }, body).ok).toBe(true)
+    web.on_file.verdict = 'contradicted'
+    expect(gateStatus({ fact_check: summarise([web], [], body, 'fixture') }, body).ok).toBe(false)
+  })
   test('a check survives save-draft cleaning the dashes, and not a changed number', () => {
     const raw = 'Cisco did the sums \u2014 $900 million a year across 2025\u20132026.'
     const saved = 'Cisco did the sums, $900 million a year across 2025-2026.'
-    const fc = summarise([checked('verified')], [], raw, 'perplexity:sonar-pro')
+    const claim = { ...checked('verified'), sentence: raw, claim: raw }
+    claim.on_file.quote = raw
+    claim.independent.evidence = raw
+    const fc = summarise([claim], [], raw, 'perplexity:sonar-pro')
     assert.equal(gateStatus({ fact_check: fc }, saved).ok, true)
     assert.equal(gateStatus({ fact_check: fc }, saved.replace('900', '9')).ok, false)
   })
@@ -309,8 +332,9 @@ describe('the gate', () => {
     const route = readFileSync('apps/control-plane/api/content-ideas/[id]/materials.ts', 'utf8')
     assert.match(route, /const verbatim = b\.verbatim === true && kind === 'paste' && \/\^https\?:/)
     const check = readFileSync('apps/control-plane/api/content-ideas/[id]/fact-check.ts', 'utf8')
-    // primaryText moved to api/_factGate.ts (2026-09-28), where it is tested without a database.
-    assert.match(readFileSync('apps/control-plane/api/_factGate.ts', 'utf8'), /filter\(m => m\.verbatim === true && m\.content\)/)
+    const source = { kind: 'paste', verbatim: true, content: 'A source on file.', url: 'https://example.test/filing' }
+    const materials = [source, { ...source, content: '' }, { ...source, verbatim: false }, { ...source, url: 'https://' }]
+    assert.equal(primaryText({ materials }), SOURCE_MARK + 'verbatim excerpt from ' + source.url + '\n' + source.content)
     assert.match(check, /const primary = primaryText\(meta\)/)
     assert.match(check, /combine\(f\.verdict, ind\.verdict, f\.primary === true\)/)
   })
@@ -534,7 +558,7 @@ describe('a checked sentence keeps its result until it changes (walk log F52)', 
   const passed = (sentence: string, claim: string): CheckedClaim => ({
     sentence, claim, kind: 'number',
     on_file: { verdict: 'supported', quote: 'Koa 0.86. GPT-5.5 0.90.', note: null, primary: true },
-    independent: { verdict: 'supported', evidence: 'Koa 0.86', url: 'https://example.test/w', checker: 'perplexity:sonar-pro', correct_value: null },
+    independent: { verdict: 'supported', evidence: 'Koa 0.86. GPT-5.5 0.90.', url: 'https://example.test/w', checker: 'perplexity:sonar-pro', correct_value: null },
     verdict: 'verified',
   })
   const failed = (sentence: string): CheckedClaim => ({ ...passed(sentence, sentence), kind: 'other', on_file: { verdict: 'not_found', quote: null, note: 'opinion', primary: false }, independent: { verdict: 'unclear', evidence: null, url: null, checker: 'perplexity:sonar-pro', correct_value: null }, verdict: 'unverified' })
@@ -733,8 +757,10 @@ describe('numbersNotOnFile', () => {
       { sentence: 'How sure we are: 35%.', numbers: ['35'] },
     ])
   })
-  test('headings are not sentences', () => {
-    expect(numbersNotOnFile('## GPT-5 IN 2031\n\nCisco has 90,000 employees.', meta)).toEqual([])
+  test('a model label is separate from a headline that introduces a date', () => {
+    expect(numbersNotOnFile('## GPT-5\n\nCisco has 90,000 employees.', meta)).toEqual([])
+    expect(numbersNotOnFile('## GPT-5 IN 2031\n\nCisco has 90,000 employees.', meta))
+      .toEqual([{ sentence: 'GPT-5 IN 2031', numbers: ['5', '2031'] }])
   })
 })
 
@@ -777,6 +803,15 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     if (!both.ok) return
     assert.deepEqual(both.fact_check.signed_off!.map(s => [s.decided_by, s.verdict]), [['Krish', 'unverified'], ['Krish', 'unverified']])
     assert.equal(gateStatus({ fact_check: both.fact_check }, body).ok, true)
+    for (const side of ['on_file', 'independent'] as const) {
+      const damaged = structuredClone(both.fact_check)
+      damaged.claims[0]![side].verdict = 'contradicted'
+      expect(gateStatus({ fact_check: damaged }, body).ok).toBe(false)
+    }
+    for (const broken of [{ at: '' }, { verdict: '' }, { said: ' ' }, { decided_by: 'fixture' }]) {
+      const signs = both.fact_check.signed_off!.map(s => ({ ...s, ...broken }))
+      assert.equal(gateStatus({ fact_check: { ...both.fact_check, signed_off: signs } }, body).ok, false)
+    }
     // A changed word in the body still undoes the whole check.
     assert.equal(gateStatus({ fact_check: both.fact_check }, body + 'y').ok, false)
   })
@@ -807,6 +842,12 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     if (!signed.ok) throw new Error(signed.error)
     const rerun = summarise([line('Think of it as a car.', 'unverified')], [], body, 'perplexity:sonar-pro')
     assert.equal(carrySignOffs(signed.fact_check, rerun).signed_off!.length, 1)
+    const disputed = summarise([line('Think of it as a car.', 'contradicted'), ...rerun.claims], [], body, 'fixture')
+    expect(gateStatus({ fact_check: { ...disputed, passed: true, blocking: 0 } }, body).ok).toBe(false)
+    expect(gateStatus({ fact_check: { ...rerun, passed: true, claims: [null] } }, body).ok).toBe(false)
+    expect(carrySignOffs(signed.fact_check, disputed).signed_off).toBeUndefined()
+    expect(signOff(disputed, [{ sentence: 'Think of it as a car.', said: 'fixture' }]).ok).toBe(false)
+    expect(gateStatus({ fact_check: { ...disputed, signed_off: signed.fact_check.signed_off } }, body).ok).toBe(false)
     const reworded = summarise([line('Think of it as a lorry.', 'unverified')], [], body, 'perplexity:sonar-pro')
     assert.equal(carrySignOffs(signed.fact_check, reworded).signed_off, undefined)
   })
@@ -826,5 +867,206 @@ describe('no bare scores in the article (house rule PLAIN_SCORES, Krish 2026-10-
     const check = publishChecks(old, { ok: true, reason: null }).find(c => c.id === 'PLAIN_SCORES')!
     assert.equal(check.blocking, true)
     assert.equal(check.ok, false)
+  })
+})
+
+describe('evidence pins after a check', () => {
+  const body = 'The total was 42.'
+  const meta = { research: [body] }
+  const fact_check = summarise([{ ...checked('verified'), sentence: body, claim: body,
+    independent: { ...checked('verified').independent, evidence: body },
+    on_file: { verdict: 'supported', quote: body, note: null } }], [], body, 'fixture')
+  const fact_ledger = settle(body, fact_check, null, sourcesHash(meta), sourcePartHashes(meta))
+  const read = (research: string[]) => gateStatus({ research, fact_check, fact_ledger }, body)
+  test('a source replacement or removal invalidates unchanged copy', () => {
+    expect(read([body]).ok).toBe(true)
+    expect(read(['The total was 24.'])).toMatchObject({ ok: false, reason: expect.stringMatching(/source/) })
+    expect(read([]).ok).toBe(false)
+  })
+  test('filing additional evidence keeps the existing ledger', () => {
+    expect(read([body, 'Appendix']).ok).toBe(true)
+  })
+  test('a saved review is pinned to the evidence, with stable field order and the original ledger on additions', () => {
+    const original = checkedArticle({ ...meta, fact_check, fact_ledger }, body)
+    const reordered = Object.fromEntries(Object.entries(fact_check).reverse())
+    expect(original?.sources_sha256).toBe(fact_ledger.sources_hash)
+    expect(checkedArticle({ research: [body, 'Appendix'], fact_check: reordered, fact_ledger }, body)).toEqual(original)
+    const revision = structuredClone(fact_check)
+    revision.claims[0]!.independent.evidence = 'New report. The total was 42.'
+    const ledger = settle(body, revision, undefined, sourcesHash(meta), sourcePartHashes(meta))
+    const current = checkedArticle({ ...meta, fact_check: revision, fact_ledger: ledger }, body)
+    expect(current?.text_sha256).toBe(original?.text_sha256)
+    expect(current?.parent_sha256).not.toBe(original?.parent_sha256)
+  })
+  test('a missing claim or damaged check cannot inherit the settled verdict', () => {
+    const claim = fact_check.claims[0]!
+    for (const claims of [[], [{ ...claim, independent: null }], [{ ...claim, on_file: null }],
+      [{ ...claim, on_file: { ...claim.on_file, quote: 'The total was 24.' } }],
+      [{ ...claim, independent: { ...claim.independent, evidence: 'Changed after the original check.' } }]]) {
+      expect(gateStatus({ ...meta, fact_ledger, fact_check: { ...fact_check, claims } }, body).ok).toBe(false)
+    }
+  })
+  test('matching records cannot turn a quote for a different number into support', () => {
+    const wrong = 'The total was 24.'
+    const materials = [{ id: 'register', kind: 'paste', content: wrong, verbatim: true, url: 'https://example.test/source' }]
+    const claim = { ...checked('verified_on_file'), sentence: body, claim: body }
+    claim.on_file.quote = wrong
+    const fc = summarise([claim], [], body, 'fixture')
+    const ledger = settle(body, fc, null, sourcesHash({ materials }), sourcePartHashes({ materials }))
+    expect(gateStatus({ materials, fact_check: fc, fact_ledger: ledger }, body).ok).toBe(false)
+    expect(gateStatus({ materials, fact_check: { ...fc, claims: [] }, fact_ledger: { ...ledger, sentences: {} } }, body).ok).toBe(false)
+  })
+})
+
+describe('visible numbers survive claim extraction', () => {
+  const sentence = 'The weekly register contains 24 distinct entries.'
+  const paraphrase = 'The register contains entries.'
+  const wrong = 'The weekly register contains 42 distinct entries.'
+  const shortened: CheckedClaim = { ...checked('verified_on_file'), sentence, claim: paraphrase,
+    on_file: { verdict: 'supported', primary: true, quote: wrong, note: null } }
+  test('neither reading can erase the figure, including a partial answer', () => {
+    expect(sweep(sentence, [shortened], []).claims.some(c => c.claim.includes('24'))).toBe(true)
+    const left = leftoversOf(sweep(sentence, [], []))
+    const second = resolveLeftovers(left, [{ i: 0, claims: [{ claim: paraphrase, kind: 'other' }], reason: '' }])
+    expect(second.claims.some(c => c.claim.includes('24'))).toBe(true)
+  })
+  test('a shorter claim cannot settle, be carried, become a parent or clear the gate', () => {
+    const materials = [{ id: 'register', kind: 'paste', content: wrong, verbatim: true, url: 'https://example.test/register' }]
+    const hash = sourcesHash({ materials })
+    const fact_check = summarise([shortened], [], sentence, 'fixture')
+    const key = sentenceKey(sentence)
+    const ledger = settle(sentence, fact_check, null, hash)
+    expect(ledger.sentences[key]).toBeUndefined()
+    const old = { ...ledger, sentences: { [key]: { at: fact_check.ran_at, status: 'passed' as const, claims: [shortened] } } }
+    expect(carryForward(sentence, [shortened], [], old, hash).toCheck).toEqual([shortened])
+    for (const fact_ledger of [old, ledger, undefined]) {
+      const meta = { materials, fact_check, fact_ledger }
+      expect(gateStatus(meta, sentence).ok).toBe(false)
+      expect(checkedArticle(meta, sentence)).toBeNull()
+    }
+  })
+  test('two claims can account for one sentence without treating a link address as evidence', () => {
+    const line = 'There are 42 rows and [24 names](https://example.test/2026).'
+    const claims = ['The register has 42 rows.', 'There are 24 names.'].map(quote => ({
+      ...shortened, sentence: line, claim: quote, on_file: { ...shortened.on_file, quote },
+    }))
+    const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', content: claims.map(c => c.claim).join(' '), verbatim: true }]
+    const fact_check = summarise(claims, [], line, 'fixture')
+    const fact_ledger = settle(line, fact_check, null, sourcesHash({ materials }))
+    expect(sweep(line, claims, []).claims).toHaveLength(2)
+    expect(gateStatus({ materials, fact_check, fact_ledger }, line).ok).toBe(true)
+    const missing = { ...claims[1]!, claim: 'See [names](https://example.test/24).' }
+    expect(sweep(line, [claims[0]!, missing], []).claims.some(c => c.claim.includes('24 names'))).toBe(true)
+  })
+})
+
+describe('quantities stay attached to the evidence that earned the verdict', () => {
+  const line = 'The register lists 42 rows and [24 distinct entries](https://example.test/2026).'
+  const file = (quote: string): CheckedClaim => ({
+    ...checked('verified_on_file'), sentence: line, claim: quote,
+    on_file: { verdict: 'supported', quote, primary: true, note: null },
+  })
+  test('a compound sentence can cite two passages in reverse order but cannot switch their labels', () => {
+    for (const correct of [false, true]) {
+      const claims = [file(`It lists ${correct ? 24 : 42} distinct entries.`), file(`It lists ${correct ? 42 : 24} rows.`)]
+      const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', verbatim: true, content: claims.map(c => c.claim).join(' ') }]
+      const fact_check = summarise(claims, [], line, 'fixture')
+      const fact_ledger = settle(line, fact_check, undefined, sourcesHash({ materials }))
+      const meta = { materials, fact_check, fact_ledger }
+      expect(!!checkedArticle(meta, line)).toBe(correct)
+      expect(!!fact_ledger.sentences[sentenceKey(line)]).toBe(correct)
+      expect(figuresOnFile(line, claims)).toBe(correct)
+      expect(sweep(line, claims, []).claims).toHaveLength(correct ? 2 : 3)
+      const left = leftoversOf(sweep(line, [], []))
+      expect(resolveLeftovers(left, [{ i: 0, claims, reason: '' }]).claims).toHaveLength(correct ? 2 : 3)
+    }
+  })
+  test('a numerical headline needs its own support even when the body has already passed', () => {
+    const sentence = 'There are 24 distinct entries in the register.'
+    const claim = { ...file(sentence), sentence }
+    const materials = [{ id: 'register', kind: 'paste', url: 'https://example.test/register', verbatim: true, content: sentence }]
+    for (const title of ['The register has 42 distinct entries.', '42 rows', 'It cost £42', 'Growth of 42%',
+      'Distinct entries: 42', 'The weekly register contains 42', 'A tally of 42']) {
+      const body = '# ' + title + '\n\n' + sentence
+      const fact_check = summarise([claim], [], body, 'fixture')
+      expect(numbersNotOnFile(body, { materials })).toEqual([{ sentence: title, numbers: ['42'] }])
+      expect(leftoversOf(sweep(body, [claim], [])).map(c => c.sentence)).toContain(title)
+      expect(checkedArticle({ materials, fact_check }, body)).toBeNull()
+      expect(figuresOnFile(body, [claim])).toBe(false)
+    }
+    const title = '24 entries'
+    const body = '## The 5 Whys\n\n## ' + title + '\n\n' + sentence
+    const claims = [claim, { ...claim, claim: title, sentence: title }]
+    const fact_check = summarise(claims, [], body, 'fixture')
+    const fact_ledger = settle(body, fact_check, undefined, sourcesHash({ materials }))
+    expect(leftoversOf(sweep(body, claims, []))).toHaveLength(0)
+    expect(factLedgerCoverage(body, fact_ledger, sourcesHash({ materials })).reusable_sentences).toBe(2)
+    expect(checkedArticle({ materials, fact_check, fact_ledger }, body)).toBeTruthy()
+  })
+  test('a web verdict cannot make a different or absent quantity pass or carry forward', () => {
+    const sentence = 'There were 24 distinct entries.'
+    for (const evidence of [sentence, 'There were 42 distinct entries.', 'There were entries.', 'See https://example.test/24']) {
+      const web = checked('verified_web')
+      web.sentence = web.claim = sentence
+      web.on_file = { verdict: 'not_found', quote: null, note: null }
+      web.independent.evidence = evidence
+      const fact_check = summarise([web], [], sentence, 'fixture')
+      const fact_ledger = settle(sentence, fact_check, undefined, sourcesHash({}))
+      expect(!!checkedArticle({ fact_check, fact_ledger }, sentence)).toBe(evidence === sentence)
+      expect(!!fact_ledger.sentences[sentenceKey(sentence)]).toBe(evidence === sentence)
+    }
+  })
+  test('rejects conflicting signs, currencies, percentages and magnitudes without rounding the digits', () => {
+    for (const [a, b] of [
+      ['−24 percent', '+24%'], ['-24', '24'], ['24%', '24 entries'], ['£24 million', '£24 thousand'],
+      ['$24 million', '£24 million'], ['£24m', '£24k'], ['US$24', '£24'], ['9007199254740993', '9007199254740992'], ['24 entries', '[entries](https://example.test/24)'],
+    ] as const) {
+      const passage = `The reported total is ${b}.`
+      expect(figuresCovered(a, [passage]), a).toBe(false)
+      expect(quoteHolds(passage, passage, a), a).toBe(false)
+    }
+    for (const [a, b] of [['-24 percent', '−24%'], ['£24 million', 'GBP 24.00 million'], ['GPT-5 in 2025-26', 'GPT-5 in 2025–26'],
+      ['$10,000.00', 'USD 10000'], ['$24', 'US$24'], ['24 per cent', '24%'], ['24, 42', '42 and 24']] as const)
+      expect(figuresCovered(a, [b]), a).toBe(true)
+  })
+})
+
+describe('verbatim evidence keeps each amount whole', () => {
+  const quote = '24 distinct entries are on the list.'
+  const larger = '124 distinct entries are on the list.'
+  const sentence = 'The weekly register contains 24 distinct entries.'
+  const claim: CheckedClaim = { ...checked('verified_on_file'), sentence, claim: sentence,
+    on_file: { verdict: 'supported', primary: true, quote, note: null } }
+  const fact_check = summarise([claim], [], sentence, 'fixture')
+  test('no excerpt starts or stops inside an amount, including either side of an ellipsis', () => {
+    for (const [excerpt, source] of [[quote, larger], ['The price was £24', 'The price was £240.'],
+      ['The price was £24', 'The price was £24.99.'], ['The price was £24', 'The price was £24 million.'],
+      ['24% of the total balance.', '−24% of the total balance.'], ['£24 million invested.', '-£24 million invested.'],
+      ['The count was 24 ... as reported yesterday.', 'The count was 240 entries as reported yesterday.'],
+      ['The original register ... 24 distinct entries.', 'The original register had 124 distinct entries.'],
+      ['The list has 24 entries.', 'The list has 2 4 entries.'],
+      ['The original register ... as reported yesterday.', 'The original register.\n### SOURCE: second\nas reported yesterday.'],
+    ] as const) expect(quoteHolds(excerpt, source, ''), source).toBe(false)
+    expect(quoteHolds(quote, larger + '\n' + quote, sentence)).toBe(true)
+    expect(quoteHolds('The original register ... 24 distinct entries.',
+      'The original register had 124 distinct entries. It now has 24 distinct entries.', sentence)).toBe(true)
+  })
+  test('source addresses, display titles and larger numbers cannot support an article, including before ledgers', () => {
+    for (const content of [larger, 'distinct entries are on the list.', 'https://example.test/24\ndistinct entries are on the list.', quote]) {
+      const materials = [{ id: 'reg', kind: 'paste', verbatim: true, title: '24', url: 'https://example.test/24', content }]
+      const hash = sourcesHash({ materials })
+      const ledger = settle(sentence, fact_check, undefined, hash)
+      for (const fact_ledger of [ledger, undefined]) {
+        const meta = { materials, fact_check, fact_ledger }
+        expect(!!checkedArticle(meta, sentence), content).toBe(content === quote)
+        expect(gateStatus(meta, sentence).ok).toBe(content === quote)
+      }
+      expect(!!numbersNotOnFile(sentence, { materials }).length).toBe(content !== quote)
+    }
+    for (const url of [undefined, 'mailto:reader@example.test', 'https://user:pass@example.test', 'not a link']) {
+      const materials = [{ id: 'reg', kind: 'paste', verbatim: true, content: quote, url }]
+      expect(checkedArticle({ materials, fact_check }, sentence)).toBeNull()
+    }
+    expect(checkedArticle({ fact_check }, sentence)).toBeNull()
   })
 })

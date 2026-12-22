@@ -1,3 +1,4 @@
+import { validCheck } from './_checkedTime.js'
 import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 // The fact gate.
 //
@@ -36,6 +37,8 @@ import { FORECAST_RULE } from '../../../packages/contracts/src/whys.js'
 import { createHash } from 'node:crypto'
 import { readMaterials, sanitizeVoice } from './_content.js'
 import { stripMarkdownLinks } from './_text.js'
+import { figuresCovered, markAmounts, missingFigures, numbersIn } from './_figures.js'
+export { figuresCovered, numbersIn } from './_figures.js'
 
 export type ClaimKind = 'number' | 'date' | 'quote' | 'attribution' | 'event' | 'name' | 'other' | 'unclassified'
 export type OnFileVerdict = 'supported' | 'contradicted' | 'not_found'
@@ -104,7 +107,7 @@ export interface SignOff {
 /** The failing claims his sign-offs do not cover. */
 export function stillBlocking(fc: Pick<FactCheck, 'claims' | 'signed_off'>): CheckedClaim[] {
   const passed = new Set((fc.signed_off || []).map(s => sentenceKey(s.sentence)))
-  return fc.claims.filter(c => !PASSING.has(c.verdict) && !passed.has(sentenceKey(c.sentence)))
+  return fc.claims.filter(c => c.verdict === 'contradicted' || (!PASSING.has(c.verdict) && !passed.has(sentenceKey(c.sentence))))
 }
 
 /** Adds his sign-off of named lines to a check. Each line must be one this
@@ -124,7 +127,7 @@ export function signOff(
     if (!claim) return { ok: false, error: `Not a blocking line of this check: "${String(line?.sentence || '').slice(0, 120)}"` }
     // Krish, 2026-10-18: a line the evidence contradicts is fixed, never
     // signed off. Only a line the checker could not match may be passed.
-    if (claim.verdict === 'contradicted') return { ok: false, error: `The sources contradict this line, so it cannot be signed off; change the line: "${claim.sentence.slice(0, 120)}"` }
+    if (fc.claims.some(c => c.verdict === 'contradicted' && sentenceKey(c.sentence) === sentenceKey(claim.sentence))) return { ok: false, error: `The sources contradict this line, so it cannot be signed off; change the line: "${claim.sentence.slice(0, 120)}"` }
     kept.set(sentenceKey(claim.sentence), { sentence: claim.sentence, said, at, decided_by: 'Krish', verdict: claim.verdict })
   }
   return { ok: true, fact_check: { ...fc, signed_off: [...kept.values()] } }
@@ -133,6 +136,7 @@ export function signOff(
 /** A new run keeps the sign-offs whose exact sentence still blocks in it. */
 export function carrySignOffs(prior: FactCheck | undefined, next: FactCheck): FactCheck {
   const keys = new Set(next.claims.filter(c => !PASSING.has(c.verdict)).map(c => sentenceKey(c.sentence)))
+  for (const claim of next.claims) if (claim.verdict === 'contradicted') keys.delete(sentenceKey(claim.sentence))
   const kept = (prior?.signed_off || []).filter(s => keys.has(sentenceKey(s.sentence)))
   return kept.length ? { ...next, signed_off: kept } : next
 }
@@ -162,12 +166,16 @@ export function reviewContradiction(meta: Record<string, any>, body: string, inp
     return { ok: false, error: 'The article, sources or checker run changed. Read the current evidence before reviewing.' }
   if (input.decided_by !== 'Krish' || typeof input.said !== 'string' || !input.said.trim() || typeof input.reason !== 'string' || !input.reason.trim())
     return { ok: false, error: 'Manual review requires Krish, his exact approval words, and the evidence-based reason.' }
-  const claim = fc.claims.find(c => c.sentence === input.sentence && c.verdict === 'contradicted')
+  const matches = (Array.isArray(fc.claims) ? fc.claims : []).filter(c => c?.sentence === input.sentence && c?.verdict === 'contradicted'
+    && (input.claim === undefined || c.claim === input.claim))
+  if (matches.length > 1) return { ok: false, error: 'This sentence has more than one disputed claim. Name the exact claim being reviewed.' }
+  const claim = matches[0]
   if (!claim) return { ok: false, error: 'Name one exact contradicted sentence from this checker run.' }
   const material = readMaterials(meta).find(m => m.id === input.material_id)
   const quote = typeof input.quote === 'string' ? input.quote.trim() : ''
-  if (!material?.verbatim || !material.url?.startsWith('https://') || !quote || !material.content?.includes(quote))
-    return { ok: false, error: 'Evidence must quote an existing verbatim filed source with its HTTPS source URL.' }
+  if (!material?.verbatim || !citationUrl(material.url) || !material.url?.startsWith('https://') || !quote
+    || !material.content?.includes(quote) || !quoteHolds(quote, material.content, claim.claim))
+    return { ok: false, error: 'Evidence must quote a filed HTTPS source verbatim and include the figures in this claim.' }
   const values = { sentence: claim.sentence, decided_by: 'Krish' as const, said: input.said.trim(), reason: input.reason.trim(), body_hash: fc.body_hash,
     run_at: fc.ran_at, sources_hash: sourcesHash(meta), original_claim: structuredClone(claim),
     evidence: { material_id: material.id, url: material.url, quote, content_hash: bodyHash(material.content) } }
@@ -176,19 +184,22 @@ export function reviewContradiction(meta: Record<string, any>, body: string, inp
 
 export function activeManualReviews(meta: Record<string, any>): ManualFactReview[] {
   const fc = meta.fact_check as FactCheck | undefined
-  if (!fc || !Array.isArray(meta.fact_manual_reviews)) return []
+  if (!fc || !Array.isArray(fc.claims) || !Array.isArray(meta.fact_manual_reviews)) return []
   return meta.fact_manual_reviews.filter((r: ManualFactReview) => {
-    if (!r || r.decided_by !== 'Krish' || !r.said || !r.reason || !r.evidence || r.body_hash !== fc.body_hash || r.run_at !== fc.ran_at || r.sources_hash !== sourcesHash(meta)) return false
-    const claim = fc.claims.find(c => c.sentence === r.sentence && c.verdict === 'contradicted')
+    if (!r || r.decided_by !== 'Krish' || !validCheck(r.at) || typeof r.said !== 'string' || !r.said.trim()
+      || typeof r.reason !== 'string' || !r.reason.trim() || !r.evidence || r.body_hash !== fc.body_hash || r.run_at !== fc.ran_at || r.sources_hash !== sourcesHash(meta)) return false
+    const claim = fc.claims.find(c => c?.sentence === r.sentence && c?.verdict === 'contradicted'
+      && JSON.stringify(c) === JSON.stringify(r.original_claim))
     const material = readMaterials(meta).find(m => m.id === r.evidence.material_id)
-    return !!claim && JSON.stringify(claim) === JSON.stringify(r.original_claim) && material?.verbatim === true && material.url === r.evidence.url
-      && !!r.evidence.quote && !!material.content?.includes(r.evidence.quote) && bodyHash(material.content) === r.evidence.content_hash
+    return !!claim && material?.verbatim === true && material.url === r.evidence.url && citationUrl(material.url) && material.url.startsWith('https://')
+      && typeof r.evidence.quote === 'string' && !!material.content?.includes(r.evidence.quote)
+      && quoteHolds(r.evidence.quote, material.content, claim.claim) && bodyHash(material.content) === r.evidence.content_hash
   })
 }
 
 export function effectiveBlocking(meta: Record<string, any>): CheckedClaim[] {
-  const reviewed = new Set(activeManualReviews(meta).map(r => r.sentence))
-  return stillBlocking(meta.fact_check).filter(c => !reviewed.has(c.sentence))
+  const reviewed = new Set(activeManualReviews(meta).map(r => JSON.stringify(r.original_claim)))
+  return stillBlocking(meta.fact_check).filter(c => !reviewed.has(JSON.stringify(c)))
 }
 export const PASSING: ReadonlySet<ClaimVerdict> = new Set(['verified', 'verified_on_file', 'verified_web'])
 
@@ -229,6 +240,20 @@ export function sentences(body: string): string[] {
     }
   }
   return out
+}
+
+/** A section label is not prose, but a headline can itself assert a
+ *  count, price or percentage. Include those in every pass, from the free
+ *  estimate to ledger reuse. Ignore outline numbering and the 5 Whys label. */
+function factLines(body: string): string[] {
+  const lines = sentences(body)
+  for (const heading of String(body || '').matchAll(/^[ \t]*#{1,6}[ \t]+(.+)$/gm)) {
+    const text = heading[1].trim().replace(/^(?:why\s+)?\d+[.):]\s+/i, '')
+    const visible = norm(text)
+    if (/^(?:(?:the )?5 whys\b\D*|(?:why\s+)?\d+[.)]?)$/.test(visible)) continue
+    if (/(?<![\p{L}\d.-])[-−+]?\d/u.test(visible)) lines.push(text)
+  }
+  return lines
 }
 
 /** The heading a sentence sits under, so a line read on its own ("First sign:
@@ -296,14 +321,13 @@ export function staleAside(sentence: string, entry: LedgerEntry | undefined): bo
   return /\bprediction\b/i.test(reason) || (/\d/.test(sentence) && readsAsForecast(sentence))
 }
 
-/** The numbers in a text, by value: "$900 million" -> "900", "$150.00" ->
- *  "150", "08" -> "8", "10,000" -> "10000". A price table and a sentence
- *  write the same number differently. */
-export function numbersIn(s: string): string[] {
-  return (String(s || '').match(/\d[\d,]*(?:\.\d+)?/g) || [])
-    .map(n => n.replace(/,/g, ''))
-    .filter(n => n.length > 0)
-    .map(n => { const v = Number(n); return Number.isFinite(v) ? String(v) : n })
+/** The daily edition requires the figures in its visible copy on file,
+ *  including the interpretation. Do not borrow from unrelated sentences. */
+export function figuresOnFile(body: string, claims: CheckedClaim[]): boolean {
+  return factLines(body).every(line => !/\d/.test(line) || figuresCovered(line, claims
+    .filter(c => c?.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' &&
+      typeof c.sentence === 'string' && overlapping(c.sentence, [line]).length)
+    .map(c => c.on_file.quote!)))
 }
 
 /** The free pre-check (Krish, 2026-10-15, on cutting the model bill: "if you
@@ -316,9 +340,10 @@ export function numbersIn(s: string): string[] {
  *  so a session can fix or file before it pays for a run. A sentence that
  *  reads as a forecast is read like any other, as the gate reads it. */
 export function numbersNotOnFile(body: string, meta: Record<string, any>): Array<{ sentence: string; numbers: string[] }> {
-  const onFile = new Set(numbersIn(stripMarkdownLinks(sourcesText(meta || {}))))
+  const onFile = new Set(sourceBodies(sourcesText(meta || {})).flatMap(part =>
+    numbersIn(stripMarkdownLinks(part).replace(/https?:\/\/\S+/gi, ' '))))
   const out: Array<{ sentence: string; numbers: string[] }> = []
-  for (const s of sentences(body)) {
+  for (const s of factLines(body)) {
     const missing = [...new Set(numbersIn(stripMarkdownLinks(s)).filter(n => !onFile.has(n)))]
     if (missing.length) out.push({ sentence: s, numbers: missing })
   }
@@ -398,7 +423,7 @@ function diveOnFile(d: Record<string, any>, findings: string, materials: ReturnT
 
 /** Only the verbatim excerpts: the sources' own words, not anyone's summary. */
 export function primaryText(meta: Record<string, any>): string {
-  return readMaterials(meta).filter(m => m.verbatim === true && m.content)
+  return readMaterials(meta).filter(m => m.verbatim === true && citationUrl(m.url) && m.content)
     .map(m => `${SOURCE_MARK}verbatim excerpt from ${m.url}\n${m.content}`).join('\n\n')
 }
 
@@ -408,9 +433,9 @@ export function primaryText(meta: Record<string, any>): string {
  *  puts the date in the heading and the fact under it. */
 export function datedContext(text: string, quote: string): string[] {
   const lines = String(text || '').split('\n')
-  const probe = norm(quote).slice(0, 50)
-  if (probe.length < 12) return []
-  const at = lines.findIndex(l => norm(l).includes(probe))
+  if (norm(quote).length < 12) return []
+  const probe = passageWords(quote)
+  const at = lines.findIndex(l => !l.startsWith(SOURCE_MARK) && sourceWords(l).includes(probe))
   if (at < 0) return []
   const out: string[] = []
   for (let i = at - 1; i >= 0; i--) {
@@ -423,17 +448,29 @@ export function datedContext(text: string, quote: string): string[] {
   return out
 }
 
-/** Why a set of passages fails, or null when every one is really in the
- *  sources and together they carry every number in the claim. Up to three
- *  passages, because a fact is often split: the date in a heading, the fact
- *  below it. */
-/** The words alone: no spacing and no quotation marks (norm has already
- *  made curly quotes straight). A checker that drops the marks around a
- *  quoted term ('a real-time router that', piece 2 run 16) quotes the same
- *  words in the same order. */
-const unspaced = (s: string): string => s.replace(/[\s"'`]+/g, '')
+/** Strip generated source labels and URLs before checking excerpts. Each
+ *  passage, including all its ellipsis fragments, belongs to one document. */
+function sourceBodies(text: string): string[] {
+  return String(text || '').split(/^### SOURCE: [^\n]*(?:\n|$)/gm).filter(Boolean)
+}
+
+/** A checker may drop the quotation marks around a term, rewrap a table
+ *  or join paragraphs. A digit cannot join the number next to it. */
+export function passageWords(s: string): string {
+  return markAmounts(norm(s).replace(/["'`]/g, '')).replace(/\s+/g, '')
+}
+
+/** Bare URLs are useful references but never part of an exact quotation.
+ *  Keep their position so the text on either side cannot be spliced. */
+export function sourceWords(s: string): string {
+  return passageWords(stripMarkdownLinks(s).replace(/https?:\/\/\S+/gi, '\x02'))
+}
 
 export function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null {
+  return checkPassages(quotes, sourcesText, claim, sourceBodies(sourcesText).map(sourceWords))
+}
+
+function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string[]): string | null {
   // A passage too short to trust is dropped, never counted: one run failed a
   // correct claim because the checker added the heading "## GPT-5" as a
   // passage. Dropping one can only remove support, never add it.
@@ -442,19 +479,15 @@ export function quotesFail(quotes: Array<string | null> | null, sourcesText: str
   // Spacing is not wording. Checkers join paragraphs ("as 4o did.Altman
   // said", piece 2 run 15) and respace table rows ("| Output | $50.00 |",
   // run 14); the same words in the same order still hold.
-  const src = unspaced(norm(sourcesText))
   for (const q of list) {
-    if (!inOrder(unspaced(norm(q)), src)) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
+    const words = passageWords(q)
+    if (!src.some(text => inOrder(words, text))) return `passage not found word for word in the sources: "${q.slice(0, 80)}"`
   }
   // Numbers are read from the words a reader sees. A link's address is not
   // the passage: "[the filing](https://sec.gov/.../2025/68635.htm)" carries
   // neither 2025 nor 68635.
-  const carried = new Set(list.flatMap(q => numbersIn(stripMarkdownLinks(q))))
-  let missing = numbersIn(claim).filter(n => !carried.has(n))
-  if (missing.length) {
-    for (const line of datedContext(sourcesText, list[0])) numbersIn(stripMarkdownLinks(line)).forEach(n => carried.add(n))
-    missing = missing.filter(n => !carried.has(n))
-  }
+  let missing = missingFigures(claim, list)
+  if (missing.length) missing = missingFigures(claim, [...list, ...datedContext(sourcesText, list[0])])
   return missing.length ? `the passages do not carry ${missing.join(', ')}` : null
 }
 
@@ -464,7 +497,7 @@ export function quotesFail(quotes: Array<string | null> | null, sourcesText: str
 export function inOrder(passage: string, text: string): boolean {
   const pieces = passage.split(/\s*(?:\.\.\.|…)\s*/).map(p => p.trim()).filter(Boolean)
   if (!pieces.length) return false
-  if (pieces.length > 1 && pieces.some(p => p.length < 8)) return false
+  if (pieces.length > 1 && pieces.some(p => p.replace(/\x01/g, '').length < 8)) return false
   let from = 0
   for (const p of pieces) {
     const at = text.indexOf(p, from)
@@ -501,6 +534,7 @@ export function resolveLeftovers(
     const found = (a.claims || []).filter(c => typeof c?.claim === 'string' && c.claim.trim())
     if (found.length) {
       for (const c of found) claims.push({ sentence: l.sentence, claim: c.claim.trim(), kind: (KIND_SET.has(c.kind) ? c.kind : 'other') as ClaimKind })
+      if (!figuresCovered(l.sentence, found.map(c => c.claim))) claims.push(numberClaim(l.sentence))
       return
     }
     if (/\d/.test(l.sentence) && !labelledAside(l.sentence, a.reason, body ? sectionOf(body, l.sentence) : '')) { claims.push(l); return }
@@ -510,6 +544,10 @@ export function resolveLeftovers(
 }
 
 const KIND_SET = new Set(['number', 'date', 'quote', 'attribution', 'event', 'name', 'other'])
+
+function numberClaim(sentence: string): Claim {
+  return { sentence, claim: stripMarkdownLinks(sentence), kind: 'number' }
+}
 
 /** Every sentence is covered by a claim or an honoured set-aside; anything
  *  left over becomes a claim of its own, for the second look to read. Not only
@@ -521,15 +559,20 @@ export function sweep(body: string, claims: Claim[], setAside: Array<{ sentence:
 } {
   const covered = (s: string, list: Array<{ sentence: string }>) => {
     const n = norm(s)
-    return list.some(c => { const m = norm(c.sentence); return m.length >= 12 && (n.includes(m) || m.includes(n)) })
+    return list.some(c => { const m = norm(c.sentence); return n === m || (m.length >= 12 && (n.includes(m) || m.includes(n))) })
   }
   // A set-aside with a number in it is honoured only when it is a labelled
   // scenario, guess or inference; an unlabelled one, a forecast on the piece's
   // own account included, is read again as a claim of its own.
   const honoured = setAside.filter(a => !/\d/.test(a.sentence) || labelledAside(a.sentence, a.reason, sectionOf(body, a.sentence)))
   const extra: Claim[] = []
-  for (const s of sentences(body)) {
-    if (covered(s, claims) || covered(s, honoured)) continue
+  for (const s of factLines(body)) {
+    if (covered(s, claims)) {
+      if (/\d/.test(s) && !figuresCovered(s, claims.filter(c => overlapping(c.sentence, [s]).length).map(c => c.claim)))
+        extra.push(numberClaim(s))
+      continue
+    }
+    if (covered(s, honoured)) continue
     extra.push({ sentence: s, claim: s, kind: 'unclassified' })
   }
   return { claims: [...claims, ...extra], setAside: honoured }
@@ -557,6 +600,74 @@ export function combine(onFile: OnFileVerdict, independent: IndependentVerdict, 
   return 'unverified'
 }
 
+export function citationUrl(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^https?:\/\/[^\s/]+/i.test(value) || /\s/.test(value)) return false
+  try { const u = new URL(value); return !!u.hostname && !u.username && !u.password } catch { return false }
+}
+
+// Read old passes with the same evidence requirements as a new check. Otherwise
+// a retry keeps carrying the very verdict the editor needs to repair.
+export function supportedClaim(c: CheckedClaim): boolean {
+  if (!c || !PASSING.has(c.verdict) || typeof c.sentence !== 'string' || !c.sentence.trim()
+      || typeof c.claim !== 'string' || !c.claim.trim()
+      || !['supported', 'not_found'].includes(c.on_file?.verdict)
+      || !['supported', 'unclear', 'unavailable'].includes(c.independent?.verdict)
+      || combine(c.on_file.verdict, c.independent.verdict, c.on_file.primary === true) !== c.verdict) return false
+  const file = c.on_file?.verdict === 'supported' && typeof c.on_file.quote === 'string' && !!c.on_file.quote.trim()
+  const web = c.independent.verdict === 'supported' && citationUrl(c.independent.url) &&
+    typeof c.independent.evidence === 'string' && !!c.independent.evidence.trim() && figuresCovered(c.claim, [c.independent.evidence])
+  if (c.verdict === 'verified_on_file') return file && c.on_file.primary === true
+  return c.verdict === 'verified_web' ? web : file && web
+}
+
+// Compare the fields that earned the verdict. A carry-forward may add a
+// timestamp, and database JSON need not retain the original key order.
+function evidenceKey(c: CheckedClaim): string {
+  return JSON.stringify([c.sentence, c.claim, c.kind, c.verdict, c.on_file.verdict, c.on_file.primary,
+    c.on_file.quote, c.independent.verdict, c.independent.checker, c.independent.url, c.independent.evidence])
+}
+
+function evidenceIntact(meta: Record<string, any>, body: string, fc: FactCheck, ledger?: FactLedger): boolean {
+  const passing = fc.claims.filter(c => PASSING.has(c.verdict))
+  if (!ledger) return passing.every(passageVerifier(meta))
+  const present = new Set(passing.map(evidenceKey))
+  const lines = factLines(body)
+  for (const line of lines) {
+    const entry = ledger.sentences[sentenceKey(line)]
+    if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length ||
+        entry.claims.some(c => !supportedClaim(c) || !present.has(evidenceKey(c))))) return false
+  }
+  return passing.every(passageVerifier(meta))
+}
+
+// Normalise each source once per record. A quote may itself contain a
+// table separator, so first try it whole before trying separate passages.
+function passageVerifier(meta: Record<string, any>) {
+  const all = sourcesText(meta), primary = primaryText(meta)
+  const normal = sourceBodies(all).map(sourceWords), verbatim = sourceBodies(primary).map(sourceWords)
+  return (c: CheckedClaim) => {
+    if (c.on_file.verdict !== 'supported') return true
+    const quote = c.on_file.quote!
+    const text = c.on_file.primary === true ? primary : all
+    const src = c.on_file.primary === true ? verbatim : normal
+    if (!checkPassages([quote], text, c.claim, src)) return true
+    const parts = quote.split(' | ')
+    return parts.length >= 2 && parts.length <= 3 && !checkPassages(parts, text, c.claim, src)
+  }
+}
+
+/** A failed passage must be checkable again. Never edit the stored ledger.
+ *  Both the free estimate and the actual retry use this filtered copy. */
+export function reusableLedger(meta: Record<string, any>, hash: string): FactLedger | undefined {
+  const prior = meta.fact_ledger as FactLedger | undefined
+  if (!usable(prior, hash, sourcePartHashes(meta))) return undefined
+  const supported = passageVerifier(meta)
+  const entries = Object.entries(prior.sentences).filter(([, entry]) =>
+    entry?.status === 'set_aside' || (entry?.status === 'passed' && Array.isArray(entry.claims) &&
+      entry.claims.length && entry.claims.every(c => supportedClaim(c) && supported(c))))
+  return { ...prior, sentences: Object.fromEntries(entries) }
+}
+
 export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker: string | null, at = new Date().toISOString()): FactCheck {
   const blocking = claims.filter(c => !PASSING.has(c.verdict)).length
   return {
@@ -575,16 +686,49 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
 /** Whether a body may move on. The check must be of THIS body, and clean. */
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).
-export function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null } {
+export function gateStatus(meta: Record<string, any> | null, body: string, options: { requireSources?: boolean } = {}): { ok: boolean; reason: string | null } {
   const fc = meta?.fact_check as FactCheck | undefined
   if (!fc || fc.version !== FACT_GATE_VERSION) return { ok: false, reason: 'The facts in this piece have not been checked yet. Run the fact check first.' }
   if (fc.body_hash !== bodyHash(body)) return { ok: false, reason: 'The words changed after the fact check. Run it again on this version.' }
+  // Old records may predate the ledger. Where evidence was pinned, use the
+  // same additive-source rule as carryForward, including for signed lines.
+  if (meta?.fact_ledger && !usable(meta.fact_ledger, sourcesHash(meta), sourcePartHashes(meta)))
+    return { ok: false, reason: 'A source changed or was removed. Check the current evidence and run the fact check again.' }
   if (!fc.independent_checker) return { ok: false, reason: 'No independent fact checker was connected, so nothing can pass. Perplexity needs its key.' }
   if (!fc.passed && fc.unchecked && fc.unchecked === fc.blocking) return { ok: false, reason: `${fc.unchecked} claim${fc.unchecked === 1 ? ' is' : 's are'} still to check. Run the fact check again: what passed is kept.` }
   // Claims a run left unchecked are a count, never in claims, so a sign-off
   // can never cover one.
-  const left = fc.passed ? 0 : fc.signed_off?.length || activeManualReviews(meta || {}).length ? effectiveBlocking(meta || {}).length + (fc.unchecked || 0) : fc.blocking
+  if (!Array.isArray(fc.claims) || (fc.set_aside != null && !Array.isArray(fc.set_aside))
+    || fc.claims.some(c => !c || typeof c.sentence !== 'string' || !c.sentence.trim()
+      || !(PASSING.has(c.verdict) || c.verdict === 'unverified' || c.verdict === 'contradicted'))
+    || !Number.isSafeInteger(fc.blocking) || fc.blocking < 0 || (fc.unchecked != null && (!Number.isSafeInteger(fc.unchecked) || fc.unchecked < 0))
+    || (fc.signed_off != null && (!Array.isArray(fc.signed_off) || fc.signed_off.some(s => !s || s.decided_by !== 'Krish'
+      || !validCheck(s.at) || s.verdict !== 'unverified' || typeof s.said !== 'string' || !s.said.trim()
+      || typeof s.sentence !== 'string' || !s.sentence.trim()))))
+    return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
+  // Legacy summaries and the Hub can arrive without the source record.
+  // When making a pack or attributing a passage, verify the actual text.
+  const verifyPassages = options.requireSources || !!meta?.fact_ledger || !!readMaterials(meta).length
+  if (fc.claims.some(c => PASSING.has(c.verdict) ? !supportedClaim(c) ||
+      (!verifyPassages && c.on_file.verdict === 'supported' && !figuresCovered(c.claim, [c.on_file.quote!])) :
+      c.verdict === 'unverified' && (c.independent?.verdict === 'contradicted' || c.on_file?.verdict === 'contradicted')) ||
+      (verifyPassages && !evidenceIntact(meta, body, fc, meta.fact_ledger)))
+    return { ok: false, reason: 'A checked claim has missing or conflicting evidence. Check the source and run the fact check again.' }
+  if (fc.passed !== true && !fc.blocking && !fc.claims.some(c => !PASSING.has(c.verdict)))
+    return { ok: false, reason: 'The fact record is incomplete. Run the check again.' }
+  // A damaged summary must never hide an unresolved verdict, even if it still says passed.
+  const remaining = effectiveBlocking(meta || {}).length + (fc.unchecked || 0)
+  const left = fc.signed_off?.length || activeManualReviews(meta || {}).length ? remaining : Math.max(remaining, fc.blocking)
   if (left) return { ok: false, reason: `${left} claim${left === 1 ? '' : 's'} failed the fact check. Fix or cut them, then run it again, or Krish signs them off in his own words.` }
+  // Compare the same cleaned text that bodyHash permits through save-draft.
+  for (const line of factLines(sanitizeVoice(body))) {
+    if (!/\d/.test(line)) continue
+    const claims = fc.claims.filter(c => overlapping(sanitizeVoice(c.sentence), [line]).length)
+    if (figuresCovered(line, claims.map(c => c.claim))) continue
+    if (!claims.length && fc.set_aside?.some(a => a && typeof a.sentence === 'string' && typeof a.reason === 'string' &&
+        overlapping(sanitizeVoice(a.sentence), [line]).length && labelledAside(line, a.reason, sectionOf(body, line)))) continue
+    return { ok: false, reason: 'A figure in the article is missing from the checked claims. Check the source and run the fact check again.' }
+  }
   return { ok: true, reason: null }
 }
 
@@ -661,11 +805,15 @@ function overlapping(sentence: string, bodySentences: string[]): string[] {
  *  holds one the 2026-11-24 rule would not settle the same way (staleAside). */
 function entryFor(ledger: FactLedger, sentence: string): LedgerEntry | undefined {
   const entry = ledger.sentences[sentenceKey(sentence)]
+  if (entry?.status === 'passed' && (!Array.isArray(entry.claims) || !entry.claims.length || !entry.claims.every(supportedClaim) ||
+      !figuresCovered(sentence, entry.claims.map(c => c.claim)))) return undefined
+  if (entry && !['set_aside', 'passed'].includes(entry.status)) return undefined
   return entry && !staleAside(sentence, entry) ? entry : undefined
 }
 
 function usable(ledger: FactLedger | null | undefined, hash: string, parts?: string[]): ledger is FactLedger {
-  if (!ledger || ledger.version !== FACT_GATE_VERSION || !ledger.sentences) return false
+  if (!ledger || ledger.version !== FACT_GATE_VERSION || !ledger.sentences ||
+      typeof ledger.sentences !== 'object' || Array.isArray(ledger.sentences)) return false
   if (ledger.sources_hash === hash) return true
   // Only sources added since: every part the ledger was checked against is still there.
   if (!parts || !Array.isArray(ledger.source_parts) || !ledger.source_parts.length) return false
@@ -689,7 +837,7 @@ export function factLedgerCoverage(
   hash: string,
   parts?: string[],
 ): FactLedgerCoverage {
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const ledgerUsable = usable(ledger, hash, parts)
   const reusable = ledgerUsable
     ? bodySentences.filter(s => !!entryFor(ledger, s)).length
@@ -717,7 +865,7 @@ export function carryForward(
   parts?: string[],
 ): { toCheck: Claim[]; carried: CheckedClaim[]; setAside: Array<{ sentence: string; reason: string }>; sentences: number } {
   if (!usable(ledger, hash, parts)) return { toCheck: claims, carried: [], setAside, sentences: 0 }
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const toCheck: Claim[] = []
   const carried: CheckedClaim[] = []
   const aside = [...setAside]
@@ -754,7 +902,7 @@ export function settledLeftovers(
   parts?: string[],
 ): { settled: Claim[]; open: Claim[] } {
   if (!usable(ledger, hash, parts)) return { settled: [], open: leftovers }
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const settled: Claim[] = []
   const open: Claim[] = []
   for (const l of leftovers) {
@@ -806,7 +954,7 @@ export function splitFresh<T>(toCheck: T[], max: number): { now: T[]; later: num
  *  body, and every sentence this run passed or set aside. A sentence with a
  *  failing claim is not added. */
 export function settle(body: string, result: FactCheck, prior: FactLedger | null | undefined, hash: string, parts?: string[]): FactLedger {
-  const bodySentences = sentences(body)
+  const bodySentences = factLines(body)
   const out: Record<string, LedgerEntry> = {}
   // A stale set-aside (staleAside) is not carried, so this run settles it afresh.
   if (usable(prior, hash, parts)) for (const s of bodySentences) {
@@ -818,7 +966,8 @@ export function settle(body: string, result: FactCheck, prior: FactLedger | null
     if (out[key]) continue
     const mine = result.claims.filter(c => overlapping(c.sentence, [s]).length > 0)
     if (mine.length) {
-      if (mine.every(c => PASSING.has(c.verdict))) out[key] = { status: 'passed', at: result.ran_at, claims: mine }
+      if (mine.every(supportedClaim) && figuresCovered(s, mine.map(c => c.claim)))
+        out[key] = { status: 'passed', at: result.ran_at, claims: mine }
       continue
     }
     const aside = result.set_aside.find(a => overlapping(a.sentence, [s]).length > 0)

@@ -1,0 +1,111 @@
+:root {
+  color-scheme: light;
+  --ink: #0c1512;
+  --paper: #f4efe4;
+  --muted: #40514a;
+  --rule: #aaa99f;
+  --accent: #ff6a4d;
+  --highlight: #ffda62;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.46 Outfit, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main { width: min(100% - 2.5rem, 47rem); margin: auto; padding: clamp(1.5rem, 5vw, 4rem) 0 }
+header, footer, .row, .version { display: flex; flex-flow: row wrap; justify-content: space-between; gap: .5rem 1rem }
+header, footer, .label, .status, code, time, .state { font: 400 .83rem/1.55 DMMono, monospace }
+header, footer, .label, .status, .state { text-transform: uppercase; letter-spacing: .045em }
+header { align-items: center; border-bottom: 2px solid; padding-bottom: .9rem }
+.status { display: inline-block; padding: .2rem .55rem; background: #7ef0c0 }
+.hold .status { background: var(--accent) }
+.label, .state, footer { color: var(--muted) }
+h1, h2, p, ul, dl, dd, blockquote { margin: 0 }
+h1, blockquote { font-family: Fraunces, Georgia, serif; text-wrap: balance }
+h1 {
+  font-size: clamp(2.3rem, 7vw, 4.6rem);
+  line-height: 1.01;
+  font-weight: 515;
+  letter-spacing: -.045em;
+  margin: .45rem 0 1.35rem;
+}
+h2 { font-size: 1em; font-weight: 610 }
+main > .label { margin-top: clamp(1.5rem, 4vw, 3rem); text-transform: none; letter-spacing: .015em }
+.scope { color: var(--muted); font-size: 1rem; margin-top: .65rem }
+p { max-width: 60ch; text-wrap: pretty }
+strong { font-weight: 610 }
+blockquote { font-size: clamp(1.45rem, 3.25vw, 2rem); font-weight: 470; line-height: 1.32; letter-spacing: -.02em; white-space: pre-wrap }
+.focus { border-left: 5px solid var(--accent); padding-left: clamp(.85rem, 3vw, 1.5rem); margin: 1.65rem 0 1.25rem }
+mark { color: inherit; background: var(--highlight); text-decoration: underline; text-underline-offset: .13em }
+.before mark { background: #e2dccf; text-decoration: line-through }
+.next, .pin { display: grid; grid-template-columns: 8rem 1fr; align-items: baseline; gap: .5rem 1.25rem }
+.next { border-top: 1px solid var(--rule); padding: 1.25rem 0 }
+.next:first-of-type { margin-top: 1.75rem }
+.next p { max-width: 48ch }
+details { border-top: 1px solid var(--rule); padding: 0 .05rem }
+summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 3.6rem;
+  padding: .8rem 0;
+  font-weight: 590;
+}
+summary::-webkit-details-marker { display: none }
+summary::after {
+  content: '';
+  display: block;
+  width: .6rem;
+  height: .6rem;
+  border: solid currentColor;
+  border-width: 0 .13rem .13rem 0;
+  flex: 0 0 auto;
+  margin: 0 .6rem .25rem;
+  transform: rotate(45deg);
+}
+details[open] > summary::after { transform: rotate(225deg); margin: .25rem .6rem 0 }
+summary:hover { text-decoration: underline; text-underline-offset: .23em }
+summary:focus-visible { outline: 3px solid #15524c; outline-offset: 3px }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem; margin: .85rem 0 1.25rem }
+.compare blockquote { font-size: clamp(1.3rem, 3vw, 1.65rem); margin: .45rem 0 0 }
+.changes { margin: 1.6rem 0 1rem }
+.passages { margin-left: .8rem }
+.passages summary { font-size: 1rem }
+.passages .label { margin-bottom: .25rem }
+.passage { white-space: pre-wrap }
+.saved { font-family: Fraunces, Georgia, serif; font-weight: 470 }
+details p, details dl { margin-bottom: 1rem }
+header p, footer p, .row p { margin: 0; max-width: none; text-wrap: wrap }
+ul { list-style: none; padding: 0 0 .85rem }
+li { border-top: 1px dotted var(--rule); padding: .75rem 0 }
+li:first-child { border-top: 0 }
+code { display: block; user-select: all; letter-spacing: -.02em; color: var(--muted); margin-top: .3rem }
+.version { margin: .8rem 0 .15rem }
+.pin { padding-top: .35rem }
+.pin dd { min-width: 0 }
+.note { color: var(--muted); font-size: 1rem }
+footer { padding-top: 1.25rem; margin-top: 1.3rem; border-top: 2px solid var(--ink) }
+@media (max-width: 38rem) {
+  .compare, .next, .pin { grid-template-columns: minmax(0, 1fr) }
+  .compare { gap: 1.25rem }
+  .next { padding: 1rem 0 }
+  main { width: min(100% - 2.2rem, 47rem) }
+}
+@media (forced-colors: active) {
+  summary:focus-visible { outline-color: Highlight }
+  .status { border: 1px solid }
+}
+@media print {
+  body { background: white; color: black; font-size: 11pt }
+  main { width: 100%; padding: 0 }
+  h1 { font-size: 32pt }
+  .next, .compare, blockquote, li { break-inside: avoid }
+  details:not([open]) { display: none }
+  summary::after { display: none }
+}

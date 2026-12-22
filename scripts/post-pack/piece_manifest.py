@@ -64,7 +64,9 @@ import hashlib
 import json
 import re
 import sys
+import tempfile
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -82,7 +84,7 @@ PIECE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$')
 NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$')
 DRIVE_ID = re.compile(r'^[A-Za-z0-9_-]{10,100}$')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
-CHECKED_AT = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$')
+CHECKED_AT = re.compile(r'^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$')
 RUN_ID = re.compile(r'^[A-Za-z0-9](?:[A-Za-z0-9:.-]{0,118}[A-Za-z0-9])?$')
 SLOT_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 BUFFER_ID = re.compile(r'^[a-f0-9]{24}$')
@@ -121,6 +123,21 @@ def encode(manifest):
     return (json.dumps(manifest, indent=1, ensure_ascii=False, sort_keys=False) + '\n').encode('utf-8')
 
 
+def checked_time(value):
+    if not isinstance(value, str) or not CHECKED_AT.fullmatch(value):
+        return False
+    try:
+        datetime.fromisoformat(value.replace('Z', '+00:00'))
+        return True
+    except ValueError:
+        return False
+
+
+def readable(value):
+    # Match JS trim on a BOM as well as Python's additional blank characters.
+    return isinstance(value, str) and bool(value.replace('\ufeff', '').strip())
+
+
 def problems(value, draft=False):
     """Why this is not Growth's closed shape (or the draft's: everything but approval_sha256), [] when it is. Mirrors
     growth-makeyourmindup engine/run/piece_manifest.py validate()."""
@@ -128,15 +145,19 @@ def problems(value, draft=False):
     keys = {'schema', 'piece_id', 'qa', 'assets', 'channels'} | (set() if draft else {'approval_sha256'})
     if not isinstance(value, dict) or set(value) != keys:
         return [f'the keys are exactly {sorted(keys)}']
+    try:
+        encode(value)
+    except (UnicodeError, RecursionError):
+        return ['the manifest must be valid UTF-8']
     if value['schema'] not in SCHEMAS:
         out.append(f'schema is {SCHEMA} (or {SCHEMA_TITLED} when a channel carries a title)')
-    if not isinstance(value['piece_id'], str) or not PIECE_ID.match(value['piece_id']):
+    if not isinstance(value['piece_id'], str) or not PIECE_ID.fullmatch(value['piece_id']):
         out.append('piece_id is the piece\'s id')
-    if not draft and not (isinstance(value['approval_sha256'], str) and HEX64.match(value['approval_sha256'])):
+    if not draft and not (isinstance(value['approval_sha256'], str) and HEX64.fullmatch(value['approval_sha256'])):
         out.append('approval_sha256 is the sha256 of his approval')
     qa = value['qa']
     if not isinstance(qa, dict) or set(qa) != {'state', 'checked_at'} or qa.get('state') not in ('passed', 'held', 'failed') \
-            or not (isinstance(qa.get('checked_at'), str) and CHECKED_AT.match(qa['checked_at'])):
+            or not checked_time(qa.get('checked_at')):
         out.append('qa is {state: passed|held|failed, checked_at: a time with its zone}')
     assets = value['assets']
     names, orders = set(), set()
@@ -145,10 +166,10 @@ def problems(value, draft=False):
         assets = []
     for a in assets:
         if not isinstance(a, dict) or set(a) != {'name', 'drive_id', 'sha256', 'order'} \
-                or not (isinstance(a['name'], str) and NAME.match(a['name'])) \
-                or not (isinstance(a['drive_id'], str) and DRIVE_ID.match(a['drive_id'])) \
-                or not (isinstance(a['sha256'], str) and HEX64.match(a['sha256'])) \
-                or isinstance(a['order'], bool) or not isinstance(a['order'], int) or a['order'] < 1:
+                or not (isinstance(a['name'], str) and NAME.fullmatch(a['name'])) \
+                or not (isinstance(a['drive_id'], str) and DRIVE_ID.fullmatch(a['drive_id'])) \
+                or not (isinstance(a['sha256'], str) and HEX64.fullmatch(a['sha256'])) \
+                or isinstance(a['order'], bool) or not isinstance(a['order'], int) or not 1 <= a['order'] <= 2**53 - 1:
             out.append(f'asset {a!r:.80}: name (letters, digits, . _ -), drive_id, sha256 and order from 1')
             continue
         if asset_spec.asset_kind(a['name']) is None:
@@ -167,8 +188,8 @@ def problems(value, draft=False):
             out.append(f'{ch}: not one of Growth\'s channels ({", ".join(CHANNELS)})')
             continue
         if not isinstance(e, dict) or not {'words', 'alt_text', 'assets'} <= set(e) <= {'words', 'alt_text', 'assets', 'cover', 'title'} \
-                or not (isinstance(e['words'], str) and e['words'].strip()) \
-                or not isinstance(e['assets'], list) or any(n not in names for n in e['assets']) or len(set(e['assets'])) != len(e['assets']):
+                or not readable(e['words']) \
+                or not isinstance(e['assets'], list) or any(not isinstance(n, str) or n not in names for n in e['assets']) or len(set(e['assets'])) != len(e['assets']):
             out.append(f'{ch}: words, alt_text and assets (names from assets, each once)')
             continue
         alt = e['alt_text']
@@ -177,9 +198,9 @@ def problems(value, draft=False):
         if 'title' in e:
             if value['schema'] != SCHEMA_TITLED:
                 out.append(f'{ch}: a title needs schema {SCHEMA_TITLED}')
-            elif not (isinstance(e['title'], str) and e['title'].strip() and len(e['title']) <= TITLE_MAX):
+            elif not (readable(e['title']) and len(e['title']) <= TITLE_MAX):
                 out.append(f'{ch}: title is the post title, at most {TITLE_MAX} characters')
-        out.extend(cover_problems(ch, e, {a['name']: a for a in assets if isinstance(a, dict) and 'name' in a}))
+        out.extend(cover_problems(ch, e, {a['name']: a for a in assets if isinstance(a, dict) and isinstance(a.get('name'), str)}))
     return out
 
 
@@ -195,13 +216,13 @@ def cover_problems(ch, entry, by_name):
     if not isinstance(cover, dict) or set(cover) != {'asset', 'sha256', 'cover_offset_ms'}:
         return [f'{ch}: cover is {{asset, sha256, cover_offset_ms}}']
     out = []
-    held = by_name.get(cover['asset'])
+    held = by_name.get(cover['asset']) if isinstance(cover['asset'], str) else None
     if held is None or asset_spec.asset_kind(cover['asset']) not in COVER_ASSETS:
         out.append(f'{ch}: the cover is one of this manifest\'s cover images ({", ".join(COVER_ASSETS)})')
     elif cover['sha256'] != held.get('sha256'):
         out.append(f'{ch}: the cover\'s sha256 is not its asset\'s')
     offset = cover['cover_offset_ms']
-    if offset is not None and (isinstance(offset, bool) or not isinstance(offset, int) or offset < 0):
+    if offset is not None and (isinstance(offset, bool) or not isinstance(offset, int) or not 0 <= offset <= 2**53 - 1):
         out.append(f'{ch}: cover_offset_ms is the time of the built-in cover frame in ms, or null')
     return out
 
@@ -285,6 +306,10 @@ def draft(spec, base=Path('.')):
     repeat gate stopped, or, from its start date, one with an asset no passing repeat gate receipt binds."""
     if not isinstance(spec, dict):
         raise ManifestError('SPEC is {"piece_id", "qa", "assets": [...], "channels": {...}}')
+    if not isinstance(spec.get('assets'), list) or not all(isinstance(a, dict) for a in spec['assets']):
+        raise ManifestError('Every listed asset needs a name, Drive id and sha256.')
+    if not isinstance(spec.get('channels'), dict):
+        raise ManifestError('Choose at least one channel for this draft.')
     held = carousel_problems(spec, base)
     if held:
         raise ManifestError('the carousel is not approvable:\n  ' + '\n  '.join(held))
@@ -307,6 +332,8 @@ def draft(spec, base=Path('.')):
 
 def seal(draft_bytes, approval):
     """The manifest Growth reads: the draft plus approval_sha256, only when his approval binds this draft."""
+    if len(draft_bytes) > MAX_BYTES:
+        raise ManifestError('The draft is too large to review on the board.')
     try:
         d = json.loads(draft_bytes.decode('utf-8'))
     except (UnicodeDecodeError, ValueError):
@@ -315,24 +342,11 @@ def seal(draft_bytes, approval):
     if bad:
         raise ManifestError('the draft is not Growth\'s shape:\n  ' + '\n  '.join(bad))
     body = approval.get('body') if isinstance(approval, dict) and isinstance(approval.get('body'), dict) else {}
-    # One yes anywhere (Ruling, Krish, 2026-11-02): his yes in his own typed words, carried by a session
-    # (picks/<day>... yes-<day>-words, yes.py), approves the day's package as it stands when sealed. It is never a
-    # press he did not make: it holds his words verbatim with where, when and the session link.
-    if isinstance(approval, dict) and re.fullmatch(r'yes-(mon|wed|fri)-(words|board)', str(approval.get('id') or '')):
-        via = str(approval['id']).rsplit('-', 1)[1]
-        if body.get('kind') != 'yes' or body.get('via') != via or body.get('approved') is not True:
-            raise ManifestError('his yes is not approved (or he took it back)')
-        if via == 'board' and approval.get('updated_by') != 'Krish':
-            raise ManifestError('a board yes counts only from his own login')
-        if via == 'words' and not (str(body.get('words') or '').strip() and body.get('said_at') and body.get('session_ref')):
-            raise ManifestError('a yes in his words carries the words, when he typed them and the session link')
-        if d['qa']['state'] != 'passed':
-            raise ManifestError(f'QA is {d["qa"]["state"]}: Growth holds every slot until QA has passed')
-        return {**{k: d[k] for k in ('schema', 'piece_id')}, 'approval_sha256': sha256(canonical(body)),
-                **{k: d[k] for k in ('qa', 'assets', 'channels')}}
+    # Day-wide yes records remain history. Only the exact publish press binds
+    # the files and words (docs/PUBLISH_BOARDS.md, 12 November ruling).
     if not isinstance(approval, dict) or approval.get('updated_by') != 'Krish':
         raise ManifestError('the approval is not his: only a picks/<day>-publish document Krish wrote counts')
-    if not re.fullmatch(r'(mon|wed|fri)-publish', str(approval.get('id') or '')) or body.get('kind') != 'approve_publish':
+    if body.get('day') not in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat') or approval.get('id') != f"{body['day']}-publish" or body.get('kind') != 'approve_publish':
         raise ManifestError('the approval is his Approve for publish press, picks/<day>-publish')
     if body.get('approved') is not True:
         raise ManifestError('he has not approved it (or took his approval back)')
@@ -340,6 +354,9 @@ def seal(draft_bytes, approval):
         raise ManifestError(f'the approval is for {body.get("piece_id")}, not {d["piece_id"]}')
     if body.get('manifest_sha256') != sha256(draft_bytes):
         raise ManifestError('his approval is bound to another manifest: rebuild the board with this draft and have him approve it')
+    stamp = datetime.fromisoformat(body['at'].replace('Z', '+00:00')) if checked_time(body.get('at')) else None
+    if not stamp or not datetime.fromisoformat(d['qa']['checked_at'].replace('Z', '+00:00')) <= stamp <= datetime.now(timezone.utc):
+        raise ManifestError('The press needs its recorded time after the draft check.')
     if d['qa']['state'] != 'passed':
         raise ManifestError(f'QA is {d["qa"]["state"]}: Growth holds every slot until QA has passed')
     return {**{k: d[k] for k in ('schema', 'piece_id')}, 'approval_sha256': sha256(canonical(body)),
@@ -355,6 +372,8 @@ def dispatch_payload(manifest_bytes, url, run_id, slots, express=None):
     bad = problems(m)
     if bad:
         raise ManifestError('the manifest is not Growth\'s shape (seal it first):\n  ' + '\n  '.join(bad))
+    if m['qa']['state'] != 'passed':
+        raise ManifestError('QA must pass before preparing a handoff')
     if len(manifest_bytes) > MAX_BYTES:
         raise ManifestError(f'the manifest is over {MAX_BYTES} bytes')
     if not isinstance(url, str) or not url.startswith('https://') or VIEWER.match(url):
@@ -372,7 +391,7 @@ def dispatch_payload(manifest_bytes, url, run_id, slots, express=None):
         seen.add(s['slot'])
         if s['channel'] not in m['channels']:
             raise ManifestError(f'slot {s["slot"]}: {s["channel"]} has no post in the manifest, so Growth would hold it')
-        if not BUFFER_ID.match(str(s['buffer_draft_id'])) or not HEX64.match(str(s['payload_sha256'])) or not FORMAT.match(str(s['format'])):
+        if not BUFFER_ID.match(str(s['buffer_draft_id'])) or not HEX64.fullmatch(str(s['payload_sha256'])) or not FORMAT.match(str(s['format'])):
             raise ManifestError(f'slot {s["slot"]}: buffer_draft_id, payload_sha256 and format as Growth takes them')
         if s['due_at'] is not None and not DUE_AT.match(str(s['due_at'])):
             raise ManifestError(f'slot {s["slot"]}: due_at is a time with its zone, or null')
@@ -401,8 +420,18 @@ def deliver(payload, yes, call=None):
         return r.status
 
 
+def write_manifest(path, data):
+    """Readers see the old file or a complete replacement, even on a short write."""
+    dest = Path(path)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        staged = Path(tmp) / 'manifest.json'
+        staged.write_bytes(data)
+        if staged.read_bytes() != data:
+            raise ManifestError('The staged manifest is incomplete. The previous file is unchanged.')
+        staged.replace(dest)
+
+
 def self_test():
-    import tempfile
     problems_seen = []
     check = lambda name, ok: problems_seen.append(name) if not ok else None
     piece = '11111111-2222-4333-8444-555555555555'
@@ -441,6 +470,13 @@ def self_test():
     approval = {'id': 'mon-publish', 'updated_by': 'Krish',
                 'body': {'kind': 'approve_publish', 'day': 'mon', 'piece_id': piece, 'approved': True, 'manifest_sha256': sha256(db), 'at': '2026-11-09T07:40:00Z'}}
     m = seal(db, approval)
+    for day in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'):
+        press = {**approval, 'id': day + '-publish', 'body': {**approval['body'], 'day': day}}
+        try:
+            seal(db, press)
+            check(f'{day} is open to a publish press', day != 'sun')
+        except ManifestError:
+            check(f'{day} is a rest day', day == 'sun')
     check('the sealed manifest is Growth\'s closed shape with his approval digest', problems(m) == []
           and m['approval_sha256'] == sha256(canonical(approval['body'])) and list(m) == ['schema', 'piece_id', 'approval_sha256', 'qa', 'assets', 'channels'])
     try:
@@ -451,15 +487,10 @@ def self_test():
         pass
     except Exception as error:  # noqa: BLE001 - a schema failure is reported as a failed check
         check(f'the sealed manifest passes Growth\'s JSON schema ({error})', False)
-    # One yes anywhere: his yes in his own typed words seals; a board yes not from his login, or a taken-back yes, does not.
-    said = {'id': 'mon-words', 'updated_by': 'engine_operator', 'body': {'kind': 'yes', 'day': 'mon', 'via': 'words', 'approved': True,
-            'at': '2026-11-02T21:30:00Z', 'words': 'approve Monday', 'said_at': '2026-11-02T21:25:00Z', 'said_where': 'a session',
-            'session_ref': 'https://claude.ai/code/s'}}
-    said['id'] = 'yes-mon-words'
-    check('his typed yes seals the package, its digest over his words', seal(db, said)['approval_sha256'] == sha256(canonical(said['body'])))
-    for bad, why in ((dict(said, id='yes-mon-board'), 'a board yes a session wrote'),
-                     (dict(said, body=dict(said['body'], approved=False)), 'a yes taken back'),
-                     (dict(said, body=dict(said['body'], words='')), 'a yes without his words')):
+    for via, actor in [('words', 'engine_operator'), ('board', 'Krish')]:
+        bad = {'id': f'yes-mon-{via}', 'updated_by': actor, 'body': {'kind': 'yes', 'day': 'mon', 'via': via,
+               'approved': True, 'words': 'Synthetic yes', 'said_at': '2026-11-02T21:25:00Z', 'session_ref': 'fixture'}}
+        why = f'an unbound day approval via {via}'
         try:
             seal(db, bad)
             check(f'the seal refuses {why}', False)
@@ -469,6 +500,7 @@ def self_test():
                         ({'body': dict(approval['body'], approved=False)}, 'an approval taken back'),
                         ({'body': dict(approval['body'], manifest_sha256='f' * 64)}, 'an approval of another manifest'),
                         ({'body': dict(approval['body'], piece_id='22222222-2222-4333-8444-555555555555')}, 'an approval of another piece'),
+                        ({'id': 'wed-publish'}, 'a different day'),
                         ({'id': 'mon-scripts'}, 'another press')):
         try:
             seal(db, {**approval, **change})
@@ -492,7 +524,8 @@ def self_test():
     # Growth's closed shape for this event (engine/run/handoff.py validate_manifest at 38fada1).
     check('the payload is Growth\'s closed growth-go-live-manifest shape', set(p) <= {'run_id', 'slots', 'express', 'piece_manifest'}
           and all(set(s) == set(SLOT_KEYS) for s in p['slots']) and set(p['piece_manifest']) == {'url', 'sha256'})
-    for args, why in (((mb, 'https://drive.google.com/file/d/' + 'c' * 25 + '/view', 'makeyourmindup:r', [slot(1, 'tiktok')]), 'a Drive viewer page'),
+    for args, why in (((encode(dict(m, qa=dict(m['qa'], state='held'))), url, 'makeyourmindup:r', [slot(1, 'tiktok')]), 'held QA'),
+                      ((mb, 'https://drive.google.com/file/d/' + 'c' * 25 + '/view', 'makeyourmindup:r', [slot(1, 'tiktok')]), 'a Drive viewer page'),
                       ((mb, url, 'makeyourmindup:r', [slot(1, 'x')]), 'a slot on a channel the manifest has no post for'),
                       ((mb, url, 'makeyourmindup:r', [slot(1, 'linkedin')]), 'LinkedIn not as a click'),
                       ((mb, url, 'other:r', [slot(1, 'tiktok')]), 'a run id that is not makeyourmindup\'s'),
@@ -580,14 +613,14 @@ def main(argv=None):
             base = Path(a.spec).parent if a.spec != '-' else Path('.')
             data = encode(draft(spec, base))
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.out).write_bytes(data)
+            write_manifest(a.out, data)
             print(f'wrote {a.out}, sha256 {sha256(data)}; build the board with --publish-manifest DAY={a.out}')
             for flag in repeat_problems(spec, base)[1]:
                 print(f'repeat gate flag (show it on the hand-off card): {flag}')
             return 0
         if a.cmd == 'seal':
             data = encode(seal(_read(a.draft, '--draft'), json.loads(_read(a.approval, '--approval').decode('utf-8'))))
-            Path(a.out).write_bytes(data)
+            write_manifest(a.out, data)
             print(f'wrote {a.out}, sha256 {sha256(data)}')
             return 0
         if a.cmd == 'dispatch':
