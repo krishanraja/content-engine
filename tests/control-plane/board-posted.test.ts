@@ -1,3 +1,4 @@
+import { optionSha } from '../../apps/control-plane/api/board/_gate.js'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
@@ -131,6 +132,15 @@ describe('POST /api/board/<Monday>/posted', () => {
     expect(second.out.duplicate).toBe(false)
     expect(s.ticks.get('mon-linkedin')!.body.posts.map((p: any) => p.buffer_post_id)).toEqual(['buf_1', 'buf_2'])
   })
+  it('keeps the newest receipt when a late post arrives and replays', async () => {
+    const s = setup()
+    await s.call(post({ buffer_post_id: 'buf_2', posted_at: '2026-11-09T18:00:00Z' }))
+    await s.call(post())
+    expect((await s.call(post())).out.duplicate).toBe(true)
+    await s.call(post({ posted_at: '2026-11-09T21:00:00Z' }))
+    expect(s.piece().meta.making.channels.linkedin.buffer_post_id).toBe('buf_2')
+    expect(s.writes).toEqual({ ticks: 2, making: 1 })
+  })
   it('finishes the making record on a replay when the first write could not land it', async () => {
     const s = setup({ staleMaking: 2 })
     const first = await s.call(post())
@@ -217,6 +227,16 @@ describe('GET /api/board/<Monday>/pieces', () => {
         return approvals ? { data: approvals, error: null } : { data: null, error: { message: 'down' } }
       } }
   }
+  it('checks the approved option again before listing the piece for Growth', async () => {
+    const option = { id: B, so_what: '42', story: 'The total was 42.' }
+    const pinned = [{ ...APPROVALS[0], option_sha256: optionSha(option) }]
+    const read = (load: () => Promise<any>) => readPieces(db(false, null, [], [], pinned) as never, '2026-11-02', load)
+    expect((await read(async () => ({ days: { mon: [option] } }))).body.days).toHaveLength(1)
+    expect((await read(async () => ({ days: { mon: [{ ...option, story: 'The total was 24.' }] } }))).body.days).toEqual([])
+    expect((await read(async () => ({ days: { mon: [option, option] } }))).body.days).toEqual([])
+    expect((await read(async () => { throw new Error('timeout') })).status).toBe(503)
+    expect((await read(async () => null)).status).toBe(503)
+  })
   it('hands Growth only what his approval holds (the ideas gate), and nothing when his approvals cannot be read', async () => {
     // Krish, 2026-11-11: "I shouldn't end up seeing random ideas in the publish board that I never wanted there and that
     // I didn't approve to move to the publish board". content-engine makes, and Growth posts, only what he approved.

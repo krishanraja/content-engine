@@ -1296,12 +1296,34 @@ def changed_cuts(previous, hashes):
     return [cut for cut in ALL_CUTS if before.get(cut) and hashes.get(cut) and before[cut] != hashes[cut]]
 
 
+def verified_article(pack_dir, data):
+    """Check the article pin against the actual staged text, including custom names."""
+    pin = data.get('checked_text_sha256')
+    if pin is None and 'checked_text_path' not in data:
+        return None
+    name = data.get('checked_text_path')
+    folder = Path(pack_dir).resolve()
+    if not isinstance(name, str) or not name or not isinstance(pin, str):
+        raise MakingError('Rebuild the pack with its checked article.')
+    path = folder / name
+    if (path.resolve() != path or not path.is_relative_to(folder) or not path.is_file()
+            or not any(isinstance(f, dict) and f.get('path') == name for f in data['files'])):
+        raise MakingError('The checked article is missing from this pack.')
+    text = path.read_text(encoding='utf-8-sig').strip()
+    if not text or hashlib.sha256(text.encode('utf-8')).hexdigest() != pin:
+        raise MakingError('The article changed. Check the current text and rebuild the pack.')
+    return pin
+
+
 def pack_patch(pack_dir, sent=False):
     manifest = Path(pack_dir) / '.pack.json'
     if not manifest.is_file():
         raise MakingError(f'{pack_dir} is not a pack made by build.py (no .pack.json)')
     data = json.loads(manifest.read_text(encoding='utf-8'))
     patch = {'pack': {'folder': data['post_folder'], 'files': len(data.get('files') or []), 'packed_at': now()}}
+    pin = verified_article(pack_dir, data)
+    if pin:
+        patch['pack']['checked_text_sha256'] = pin
     if data.get('headline'):
         # the title the post goes out under, so the publish watcher can match it
         patch['pack']['headline'] = data['headline']

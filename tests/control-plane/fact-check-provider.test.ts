@@ -182,6 +182,14 @@ function expectFailedRun(r: Awaited<ReturnType<typeof factCheck>>) {
 }
 
 describe('POST /api/content-ideas/:id/fact-check when the model provider fails', () => {
+  it('keeps the last check on provider timeout, then recovers on a clean run', async () => {
+    const result = await factCheck({ refuse: () => { throw new DOMException('timed out', 'TimeoutError') } })
+    expect(result.status).toBe(503)
+    expect(written()).toHaveLength(0)
+    expect(db.row!.meta.fact_check).toBe(LAST)
+    expect((await factCheck({})).body.passed).toBe(true)
+  })
+
   it('refuses an unexpectedly broad rerun before any paid provider call', async () => {
     const r = await factCheck({}, { max_fresh_sentences: 1 })
     expect(r.status).toBe(409)
@@ -306,6 +314,18 @@ describe('a sentence an earlier run settled keeps its result (walk log F52)', ()
     expect(again.body).toMatchObject({ ok: true, passed: true })
     expect((again.body as { carried: number }).carried).toBeGreaterThan(0)
     expect(calls.perplexity).toHaveLength(0)
+  })
+
+  it('refuses a web-only claim with an unusable citation', async () => {
+    const result = await factCheck({ perplexity: claim => claim === CLAIMS[2]!.claim
+      ? { status: 200, out: { verdict: 'supported', evidence: CLAIMS[2]!.quote, url: 'missing' } } : undefined })
+    expect(result.body.passed).toBe(false)
+    expect(result.body.fact_check.claims.find((c: any) => c.claim === CLAIMS[2]!.claim).independent.verdict).toBe('unclear')
+  })
+
+  it('reports a concurrent edit instead of a passing result when the save loses its revision', async () => {
+    db.conflict = true
+    expect((await factCheck({})).status).toBe(409)
   })
 
   it('a changed source checks everything again', async () => {

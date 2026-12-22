@@ -1,3 +1,4 @@
+import { checkedParent } from '../_factGate.js'
 import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { driveFileUrl } from './_drivePosts.js'
@@ -27,7 +28,7 @@ export interface ManifestAsset { name: string; drive_id: string; sha256: string;
  *  words and of its title (1.1), the assets it posts by name in order, and its designed cover. Never in the view. */
 export interface DraftPost { words_sha256: string; title_sha256: string | null; assets: string[]; cover: { asset: string; sha256: string; cover_offset_ms: number | null } | null }
 /** A piece's draft manifest as the board reads it. */
-export interface Draft { piece_id: string; sha256: string; qa: string; assets: ManifestAsset[]; channels: string[]; posts?: Record<string, DraftPost> }
+export interface Draft { checked_at?: string; piece_id: string; sha256: string; qa: string; assets: ManifestAsset[]; channels: string[]; posts?: Record<string, DraftPost> }
 /** The view's `manifest` on a series day (1.8.0). */
 export interface ViewManifest {
   sha256: string
@@ -72,6 +73,11 @@ export function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null {
     .filter(a => typeof a.name === 'string' && typeof a.drive_id === 'string' && /^[A-Za-z0-9_-]{10,100}$/.test(a.drive_id) && typeof a.sha256 === 'string' && SHA.test(a.sha256))
     .map(a => ({ name: String(a.name), drive_id: String(a.drive_id), sha256: String(a.sha256), order: Number(a.order) || 0, url: driveFileUrl(String(a.drive_id)) }))
     .sort((a, b) => a.order - b.order)
+  // Never present a filtered subset as the whole package being approved.
+  if (!Array.isArray(d.assets) || assets.length !== d.assets.length
+    || new Set(assets.map(a => a.name)).size !== assets.length
+    || new Set(assets.map(a => a.order)).size !== assets.length
+    || assets.some(a => !Number.isSafeInteger(a.order) || a.order < 1)) return null
   const qa = isObj(d.qa) && typeof d.qa.state === 'string' ? d.qa.state : 'unknown'
   // Each channel's post (1.40.0): its words and title by sha256, never the words themselves, so the week's schedule binds
   // exactly the caption his Approve for publish covered. A channel whose words are missing has no post here.
@@ -83,14 +89,23 @@ export function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null {
     posts[ch] = { words_sha256: sha256(e.words), title_sha256: typeof e.title === 'string' && e.title.trim() ? sha256(e.title) : null,
       assets: (Array.isArray(e.assets) ? e.assets : []).filter((a): a is string => typeof a === 'string'), cover }
   }
-  return { piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa, assets, channels: isObj(d.channels) ? Object.keys(d.channels) : [], posts }
+  return { checked_at: isObj(d.qa) ? String(d.qa.checked_at || '') : undefined, piece_id: pieceId.toLowerCase(), sha256: sha256(bytes), qa, assets, channels: isObj(d.channels) ? Object.keys(d.channels) : [], posts }
+}
+
+// The public Growth manifest stays in its closed schema. Its exact bytes
+// are approved separately from the parent on the piece's making record.
+export function currentParent(piece: Body): boolean {
+  const meta = isObj(piece.meta) ? piece.meta : {}
+  const pack = isObj(meta.making) && isObj(meta.making.pack) ? meta.making.pack : {}
+  if (!meta.fact_check && !pack.parent_sha256) return true // pieces outside the article gate
+  return typeof pack.parent_sha256 === 'string' && pack.parent_sha256 === checkedParent(meta, String(piece.body ?? ''))
 }
 
 /** The week's drafts, by piece id: the newest ready library copy of each piece's draft, its bytes matching the hash the
  *  library recorded. A piece with none, or a store that cannot be read, is left out (no manifest, no press). */
 export async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>> {
   const out = new Map<string, Draft>()
-  const want = pieces.map(p => ({ id: String(p.id).toLowerCase(), path: draftPath(p) })).filter((x): x is { id: string; path: string } => Boolean(x.path))
+  const want = pieces.filter(currentParent).map(p => ({ piece: p, id: String(p.id).toLowerCase(), path: draftPath(p) })).filter((x): x is { piece: Body; id: string; path: string } => Boolean(x.path))
   if (!want.length) return out
   const rows = await db.from('content_library_files').select('path, object_key, sha256, ready_at').eq('library', LIBRARY).eq('state', 'ready')
     .in('path', want.map(w => w.path)).order('ready_at', { ascending: false })
@@ -98,12 +113,17 @@ export async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Ma
   for (const w of want) {
     const row = (rows.data as Body[]).find(r => r.path === w.path)
     if (!row || typeof row.object_key !== 'string' || typeof row.sha256 !== 'string') continue
+    const meta = w.piece.meta
+    if (isObj(meta) && isObj(meta.fact_check) && !(Date.parse(String(row.ready_at)) >= Date.parse(String(meta.fact_check.ran_at)))) continue
     const file = await db.storage.from(BUCKET).download(row.object_key)
     if (file.error || !file.data) continue
     const bytes = new Uint8Array(await file.data.arrayBuffer())
     if (bytes.length > MAX_BYTES || sha256(bytes) !== row.sha256) continue
     const draft = parseDraft(bytes, w.id)
-    if (draft) out.set(w.id, draft)
+    if (!draft) continue
+    // Re-uploading identical old bytes must not revive a previous press.
+    if (isObj(meta) && isObj(meta.fact_check) && !(Date.parse(draft.checked_at || '') >= Date.parse(String(meta.fact_check.ran_at)))) continue
+    out.set(w.id, draft)
   }
   return out
 }
@@ -144,9 +164,10 @@ export class ManifestBindError extends Error { constructor(public status: number
 export async function checkPublishBind(db: SupabaseClient, body: Body): Promise<void> {
   if (body.kind !== 'approve_publish' || body.approved !== true || typeof body.manifest_sha256 !== 'string') return
   const pieceId = String(body.piece_id || '').toLowerCase()
-  const row = await db.from('content_ideas').select('id, meta').eq('id', pieceId).maybeSingle()
+  const row = await db.from('content_ideas').select('id, body, meta').eq('id', pieceId).maybeSingle()
   if (row.error) throw new ManifestBindError(503, 'board_store_unavailable')
   if (!row.data) throw new ManifestBindError(404, 'piece_not_found')
+  if (!currentParent(row.data as Body)) throw new ManifestBindError(409, 'stale_pack')
   const draft = (await readDrafts(db, [row.data as Body])).get(pieceId)
   if (!draft) throw new ManifestBindError(409, 'manifest_not_found')
   if (draft.sha256 !== body.manifest_sha256) throw new ManifestBindError(409, 'manifest_changed')

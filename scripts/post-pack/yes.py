@@ -4,8 +4,8 @@
 Ruling, Krish, 2026-11-02: "yes, start with one yes anywhere"; "the reason I dont press approve is cos this board is crap
 and outdated all the time, and yet you refuse to do work until i press approve".
 
-His yes to a day is one record on the week's board (picks), read by the board, the piece manifest (piece_manifest.py
-seal) and Growth's scheduler (GET /api/board/<Monday>/pieces, `yes`):
+His yes to a day is one record on the week's board (picks), read by the board and Growth's
+scheduler. Only an exact publish press can seal a manifest. Day records remain visible through (GET /api/board/<Monday>/pieces, `yes`):
 
     picks/yes-<day>-board   his Yes or Undo pressed on the board, his login only;
     picks/yes-<day>-words   his exact typed words from a session, carried here with when and where he typed them and

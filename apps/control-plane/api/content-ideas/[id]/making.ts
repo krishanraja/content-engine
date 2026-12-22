@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { checkedParent } from '../../_factGate.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
@@ -158,6 +160,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   } catch (e) { return res.status(e instanceof MediaQualityError ? 409 : 503).json({ ok: false, error: 'media_unqualified', problems: [e instanceof MediaQualityError ? e.message : 'review verification unavailable'] }) }
 
   const who = typeof body.by === 'string' && body.by.trim() ? body.by.trim().slice(0, 60) : operatorBearerAllowed(req) ? 'Claude Code' : 'Krish'
+  // Derive the pin on the server. A later send receipt for the same build
+  // must never silently re-parent an old pack after an edit.
+  if (patch.pack && (meta.fact_check || prev?.pack?.parent_sha256)) {
+    const parent = checkedParent(meta, String(row.body ?? ''))
+    const sameBuild = !!prev?.pack && (!!patch.pack.sent_at || prev.pack.packed_at === patch.pack.packed_at)
+    const text = String(row.body ?? '').replace(/\r\n?/g, '\n').trim()
+    const digest = createHash('sha256').update(text).digest('hex')
+    const reported = (body.pack as Record<string, unknown>).checked_text_sha256
+    if (!parent || !text || !patch.pack.files || reported !== digest || (sameBuild && prev?.pack?.parent_sha256 !== parent)
+      || !(Date.parse(patch.pack.packed_at) >= Date.parse((meta.fact_check as { ran_at: string }).ran_at))) {
+      return res.status(409).json({ ok: false, error: 'stale_pack', problems: ['Check the current article and rebuild its files before recording the pack.'] })
+    }
+    if (sameBuild && prev?.pack) patch.pack.packed_at = prev.pack.packed_at
+    patch.pack.parent_sha256 = parent
+  }
   const next = mergeMaking(prev, patch, who, now)
   const { data: written, error: upErr } = await supabase
     .from('content_ideas')

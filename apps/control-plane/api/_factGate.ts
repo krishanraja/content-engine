@@ -104,7 +104,7 @@ export interface SignOff {
 /** The failing claims his sign-offs do not cover. */
 export function stillBlocking(fc: Pick<FactCheck, 'claims' | 'signed_off'>): CheckedClaim[] {
   const passed = new Set((fc.signed_off || []).map(s => sentenceKey(s.sentence)))
-  return fc.claims.filter(c => !PASSING.has(c.verdict) && !passed.has(sentenceKey(c.sentence)))
+  return fc.claims.filter(c => c.verdict === 'contradicted' || (!PASSING.has(c.verdict) && !passed.has(sentenceKey(c.sentence))))
 }
 
 /** Adds his sign-off of named lines to a check. Each line must be one this
@@ -124,7 +124,7 @@ export function signOff(
     if (!claim) return { ok: false, error: `Not a blocking line of this check: "${String(line?.sentence || '').slice(0, 120)}"` }
     // Krish, 2026-10-18: a line the evidence contradicts is fixed, never
     // signed off. Only a line the checker could not match may be passed.
-    if (claim.verdict === 'contradicted') return { ok: false, error: `The sources contradict this line, so it cannot be signed off; change the line: "${claim.sentence.slice(0, 120)}"` }
+    if (fc.claims.some(c => c.verdict === 'contradicted' && sentenceKey(c.sentence) === sentenceKey(claim.sentence))) return { ok: false, error: `The sources contradict this line, so it cannot be signed off; change the line: "${claim.sentence.slice(0, 120)}"` }
     kept.set(sentenceKey(claim.sentence), { sentence: claim.sentence, said, at, decided_by: 'Krish', verdict: claim.verdict })
   }
   return { ok: true, fact_check: { ...fc, signed_off: [...kept.values()] } }
@@ -133,6 +133,7 @@ export function signOff(
 /** A new run keeps the sign-offs whose exact sentence still blocks in it. */
 export function carrySignOffs(prior: FactCheck | undefined, next: FactCheck): FactCheck {
   const keys = new Set(next.claims.filter(c => !PASSING.has(c.verdict)).map(c => sentenceKey(c.sentence)))
+  for (const claim of next.claims) if (claim.verdict === 'contradicted') keys.delete(sentenceKey(claim.sentence))
   const kept = (prior?.signed_off || []).filter(s => keys.has(sentenceKey(s.sentence)))
   return kept.length ? { ...next, signed_off: kept } : next
 }
@@ -572,6 +573,15 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
   }
 }
 
+// One local parent for every file in a pack. Rechecking a corrected source
+// creates a new parent even when the final sentence happens to be identical.
+export function checkedParent(meta: Record<string, unknown>, body: string): string | null {
+  const fc = meta.fact_check as FactCheck | undefined
+  if (!fc || !gateStatus(meta, body).ok || !Number.isFinite(Date.parse(fc.ran_at))) return null
+  const ledger = meta.fact_ledger as FactLedger | undefined
+  return createHash('sha256').update(JSON.stringify([fc.body_hash, ledger?.sources_hash ?? sourcesHash(meta), fc.ran_at])).digest('hex')
+}
+
 /** Whether a body may move on. The check must be of THIS body, and clean. */
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).
@@ -579,6 +589,10 @@ export function gateStatus(meta: Record<string, any> | null, body: string): { ok
   const fc = meta?.fact_check as FactCheck | undefined
   if (!fc || fc.version !== FACT_GATE_VERSION) return { ok: false, reason: 'The facts in this piece have not been checked yet. Run the fact check first.' }
   if (fc.body_hash !== bodyHash(body)) return { ok: false, reason: 'The words changed after the fact check. Run it again on this version.' }
+  // Old records may predate the ledger. Where evidence was pinned, use the
+  // same additive-source rule as carryForward, including for signed lines.
+  if (meta?.fact_ledger && !usable(meta.fact_ledger, sourcesHash(meta), sourcePartHashes(meta)))
+    return { ok: false, reason: 'A source changed or was removed. Check the current evidence and run the fact check again.' }
   if (!fc.independent_checker) return { ok: false, reason: 'No independent fact checker was connected, so nothing can pass. Perplexity needs its key.' }
   if (!fc.passed && fc.unchecked && fc.unchecked === fc.blocking) return { ok: false, reason: `${fc.unchecked} claim${fc.unchecked === 1 ? ' is' : 's are'} still to check. Run the fact check again: what passed is kept.` }
   // Claims a run left unchecked are a count, never in claims, so a sign-off

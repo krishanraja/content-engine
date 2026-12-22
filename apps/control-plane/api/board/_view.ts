@@ -27,7 +27,7 @@ import { lockRead, newestScripts, pieceDecisions, scriptSection, scriptsChanged,
 import { dayStyle, motionBank, retiredStyle, type DayStyle, type MotionModule } from './_style.js'
 import { liveByDay, liveLine, livePress, postsFor, publishedNow, todayNY, type LivePost } from './_itsLive.js'
 import { ownerDriveToken, weekPosts, type DrivePost, type PostAsset } from './_drivePosts.js'
-import { dayManifest, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
+import { currentParent, dayManifest, draftPath, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
 import { carriedItems, channelWord, dayLabel, dayOptions, liveOn, readItems, readItemsIn, type GrowthPost, type OffdayItem } from './_offdayItems.js'
 import { ideaStage, lateLine, lateOn, postedStage, truthProblems } from './_stage.js'
@@ -962,7 +962,24 @@ export function buildView(i: ViewInputs): WeekView {
       }
     }
     // His Approve for publish, bound to the piece's manifest, leads while it waits on him (1.8.0).
-    const manifest = shown ? dayManifest(i.drafts?.[shown], i.picks, d) : null
+    const stale = piece && draftPath(piece) && !currentParent(piece)
+    const manifest = shown && !stale ? dayManifest(i.drafts?.[shown], i.picks, d) : null
+    const checkedPack = piece && draftPath(piece) && isObj(piece.meta) && piece.meta.fact_check
+    if ((stale || (checkedPack && !manifest)) && core.who !== 'done') {
+      core.detail.unshift({ h: 'Package on hold', p: 'There is no verified package for the current article. Check the evidence and file versions before reviewing again. Earlier decisions stay on record.' })
+      core.actions = core.actions.filter(a => !(a.kind === 'press' && a.id === d + '-publish'))
+      if (core.who === 'growth') {
+        core.who = 'stuck'
+        core.next = 'Check the article and rebuild the package before posting.'
+        core.runs_on = 'A conversation with the editor in Content Engine'
+        core.actions = []
+      }
+    } else if (manifest && core.who === 'growth' && (manifest.state !== 'approved' || manifest.qa !== 'passed')) {
+      core.who = manifest.qa === 'passed' ? 'you' : 'stuck'
+      core.next = manifest.qa === 'passed' ? 'Review the files and approve this package.' : 'Check the files again. QA has not passed.'
+      core.runs_on = 'A conversation with the editor in Content Engine'
+      core.actions = []
+    }
     if (manifest?.press && core.who !== 'done') core.actions = [manifest.press, ...core.actions.filter(a => !(a.kind === 'press' && a.id === manifest.press!.id))]
     // The week's edition on Saturday, his Approve for send first while it waits on him (1.35.0).
     const edition = d === EDITION_DAY ? editionView(i.edition, i.picks, i.week) : null

@@ -64,6 +64,7 @@ import hashlib
 import json
 import re
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -315,24 +316,11 @@ def seal(draft_bytes, approval):
     if bad:
         raise ManifestError('the draft is not Growth\'s shape:\n  ' + '\n  '.join(bad))
     body = approval.get('body') if isinstance(approval, dict) and isinstance(approval.get('body'), dict) else {}
-    # One yes anywhere (Ruling, Krish, 2026-11-02): his yes in his own typed words, carried by a session
-    # (picks/<day>... yes-<day>-words, yes.py), approves the day's package as it stands when sealed. It is never a
-    # press he did not make: it holds his words verbatim with where, when and the session link.
-    if isinstance(approval, dict) and re.fullmatch(r'yes-(mon|wed|fri)-(words|board)', str(approval.get('id') or '')):
-        via = str(approval['id']).rsplit('-', 1)[1]
-        if body.get('kind') != 'yes' or body.get('via') != via or body.get('approved') is not True:
-            raise ManifestError('his yes is not approved (or he took it back)')
-        if via == 'board' and approval.get('updated_by') != 'Krish':
-            raise ManifestError('a board yes counts only from his own login')
-        if via == 'words' and not (str(body.get('words') or '').strip() and body.get('said_at') and body.get('session_ref')):
-            raise ManifestError('a yes in his words carries the words, when he typed them and the session link')
-        if d['qa']['state'] != 'passed':
-            raise ManifestError(f'QA is {d["qa"]["state"]}: Growth holds every slot until QA has passed')
-        return {**{k: d[k] for k in ('schema', 'piece_id')}, 'approval_sha256': sha256(canonical(body)),
-                **{k: d[k] for k in ('qa', 'assets', 'channels')}}
+    # Day-wide yes records remain history. Only the exact publish press binds
+    # the files and words (docs/PUBLISH_BOARDS.md, 12 November ruling).
     if not isinstance(approval, dict) or approval.get('updated_by') != 'Krish':
         raise ManifestError('the approval is not his: only a picks/<day>-publish document Krish wrote counts')
-    if not re.fullmatch(r'(mon|wed|fri)-publish', str(approval.get('id') or '')) or body.get('kind') != 'approve_publish':
+    if body.get('day') not in ('mon', 'wed', 'fri') or approval.get('id') != f"{body['day']}-publish" or body.get('kind') != 'approve_publish':
         raise ManifestError('the approval is his Approve for publish press, picks/<day>-publish')
     if body.get('approved') is not True:
         raise ManifestError('he has not approved it (or took his approval back)')
@@ -355,6 +343,8 @@ def dispatch_payload(manifest_bytes, url, run_id, slots, express=None):
     bad = problems(m)
     if bad:
         raise ManifestError('the manifest is not Growth\'s shape (seal it first):\n  ' + '\n  '.join(bad))
+    if m['qa']['state'] != 'passed':
+        raise ManifestError('QA must pass before preparing a handoff')
     if len(manifest_bytes) > MAX_BYTES:
         raise ManifestError(f'the manifest is over {MAX_BYTES} bytes')
     if not isinstance(url, str) or not url.startswith('https://') or VIEWER.match(url):
@@ -401,8 +391,18 @@ def deliver(payload, yes, call=None):
         return r.status
 
 
+def write_manifest(path, data):
+    """Readers see the old file or a complete replacement, even on a short write."""
+    dest = Path(path)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        staged = Path(tmp) / 'manifest.json'
+        staged.write_bytes(data)
+        if staged.read_bytes() != data:
+            raise ManifestError('The staged manifest is incomplete. The previous file is unchanged.')
+        staged.replace(dest)
+
+
 def self_test():
-    import tempfile
     problems_seen = []
     check = lambda name, ok: problems_seen.append(name) if not ok else None
     piece = '11111111-2222-4333-8444-555555555555'
@@ -451,15 +451,10 @@ def self_test():
         pass
     except Exception as error:  # noqa: BLE001 - a schema failure is reported as a failed check
         check(f'the sealed manifest passes Growth\'s JSON schema ({error})', False)
-    # One yes anywhere: his yes in his own typed words seals; a board yes not from his login, or a taken-back yes, does not.
-    said = {'id': 'mon-words', 'updated_by': 'engine_operator', 'body': {'kind': 'yes', 'day': 'mon', 'via': 'words', 'approved': True,
-            'at': '2026-11-02T21:30:00Z', 'words': 'approve Monday', 'said_at': '2026-11-02T21:25:00Z', 'said_where': 'a session',
-            'session_ref': 'https://claude.ai/code/s'}}
-    said['id'] = 'yes-mon-words'
-    check('his typed yes seals the package, its digest over his words', seal(db, said)['approval_sha256'] == sha256(canonical(said['body'])))
-    for bad, why in ((dict(said, id='yes-mon-board'), 'a board yes a session wrote'),
-                     (dict(said, body=dict(said['body'], approved=False)), 'a yes taken back'),
-                     (dict(said, body=dict(said['body'], words='')), 'a yes without his words')):
+    for via, actor in [('words', 'engine_operator'), ('board', 'Krish')]:
+        bad = {'id': f'yes-mon-{via}', 'updated_by': actor, 'body': {'kind': 'yes', 'day': 'mon', 'via': via,
+               'approved': True, 'words': 'Synthetic yes', 'said_at': '2026-11-02T21:25:00Z', 'session_ref': 'fixture'}}
+        why = f'an unbound day approval via {via}'
         try:
             seal(db, bad)
             check(f'the seal refuses {why}', False)
@@ -469,6 +464,7 @@ def self_test():
                         ({'body': dict(approval['body'], approved=False)}, 'an approval taken back'),
                         ({'body': dict(approval['body'], manifest_sha256='f' * 64)}, 'an approval of another manifest'),
                         ({'body': dict(approval['body'], piece_id='22222222-2222-4333-8444-555555555555')}, 'an approval of another piece'),
+                        ({'id': 'wed-publish'}, 'a different day'),
                         ({'id': 'mon-scripts'}, 'another press')):
         try:
             seal(db, {**approval, **change})
@@ -492,7 +488,8 @@ def self_test():
     # Growth's closed shape for this event (engine/run/handoff.py validate_manifest at 38fada1).
     check('the payload is Growth\'s closed growth-go-live-manifest shape', set(p) <= {'run_id', 'slots', 'express', 'piece_manifest'}
           and all(set(s) == set(SLOT_KEYS) for s in p['slots']) and set(p['piece_manifest']) == {'url', 'sha256'})
-    for args, why in (((mb, 'https://drive.google.com/file/d/' + 'c' * 25 + '/view', 'makeyourmindup:r', [slot(1, 'tiktok')]), 'a Drive viewer page'),
+    for args, why in (((encode(dict(m, qa=dict(m['qa'], state='held'))), url, 'makeyourmindup:r', [slot(1, 'tiktok')]), 'held QA'),
+                      ((mb, 'https://drive.google.com/file/d/' + 'c' * 25 + '/view', 'makeyourmindup:r', [slot(1, 'tiktok')]), 'a Drive viewer page'),
                       ((mb, url, 'makeyourmindup:r', [slot(1, 'x')]), 'a slot on a channel the manifest has no post for'),
                       ((mb, url, 'makeyourmindup:r', [slot(1, 'linkedin')]), 'LinkedIn not as a click'),
                       ((mb, url, 'other:r', [slot(1, 'tiktok')]), 'a run id that is not makeyourmindup\'s'),
@@ -580,14 +577,14 @@ def main(argv=None):
             base = Path(a.spec).parent if a.spec != '-' else Path('.')
             data = encode(draft(spec, base))
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-            Path(a.out).write_bytes(data)
+            write_manifest(a.out, data)
             print(f'wrote {a.out}, sha256 {sha256(data)}; build the board with --publish-manifest DAY={a.out}')
             for flag in repeat_problems(spec, base)[1]:
                 print(f'repeat gate flag (show it on the hand-off card): {flag}')
             return 0
         if a.cmd == 'seal':
             data = encode(seal(_read(a.draft, '--draft'), json.loads(_read(a.approval, '--approval').decode('utf-8'))))
-            Path(a.out).write_bytes(data)
+            write_manifest(a.out, data)
             print(f'wrote {a.out}, sha256 {sha256(data)}')
             return 0
         if a.cmd == 'dispatch':

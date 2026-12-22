@@ -1,3 +1,4 @@
+import { summarise } from '../../apps/control-plane/api/_factGate.js'
 import { createHash } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MediaFixture } from '../helpers/media-quality.js'
@@ -72,7 +73,7 @@ beforeEach(() => {
   rollout.active = true // Explicit synthetic activation; shipped configuration remains pending.
   process.env.ENGINE_OPERATOR_TOKEN = TOKEN
   process.env.ACCESS_CODE = CODE
-  db.tables = { content_ideas: [{ id: ID, idea: 'Why are there suddenly so many AIs?', state: 'review', meta: { fact_check: { passed: true, ran_at: '2026-10-10T01:00:00Z' } }, updated_at: '2026-10-10T00:00:00Z' }] }
+  db.tables = { content_ideas: [{ id: ID, idea: 'Why are there suddenly so many AIs?', state: 'review', body: 'Fixture', meta: { fact_check: summarise([], [], 'Fixture', 'fixture', '2026-10-10T01:00:00Z') }, updated_at: '2026-10-10T00:00:00Z' }] }
   db.writes = []
   db.beforeUpdate = null
   db.media = new MediaFixture()
@@ -82,6 +83,7 @@ beforeEach(() => {
 })
 afterEach(() => { vi.unstubAllGlobals(); delete process.env.MEDIA_REVIEW_PUBLIC_KEYS })
 
+const articleHash = (text: string) => createHash('sha256').update(text).digest('hex')
 const SHA = (c: string) => c.repeat(64)
 
 describe('the making record', () => {
@@ -141,12 +143,27 @@ describe('the making record', () => {
     expect(one.body.making.by).toBe('Claude Code')
     expect(db.writes[0][2].meta.fact_check).toBeTruthy()
     expect(db.writes[0][2].meta.making.visual_gate.passed).toBe(true)
-    const two = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 14 } })
+    const two = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', checked_text_sha256: articleHash('Fixture'), files: 14 } })
     expect(two.body.making.workroom).toBeTruthy()
     expect(two.body.steps.find((s: Row) => s.key === 'pack')).toMatchObject({ state: 'now', label: 'Pack built' })
-    const three = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 14, sent_at: '2026-10-10T02:00:00Z' } })
+    const three = await call('POST', { pack: { folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', checked_text_sha256: articleHash('Fixture'), files: 14, sent_at: '2026-10-10T02:00:00Z' } })
     expect(three.body.steps.find((s: Row) => s.key === 'pack')).toMatchObject({ state: 'done', label: 'Pack in Drive' })
     expect(three.body.steps.find((s: Row) => s.key === 'scripts').state).toBe('now')
+  })
+
+  it('binds a pack on the server and refuses to re-parent it through a send receipt', async () => {
+    const row = db.tables.content_ideas[0]
+    const pack = { checked_text_sha256: articleHash('Fixture'), folder: '2026-10-09 Fri mind.the.gap - Why so many AIs', files: 3, packed_at: '2026-10-10T02:00:00Z' }
+    const result = await call('POST', { pack: { ...pack, parent_sha256: 'forged' } })
+    const parent = result.body.making.pack.parent_sha256
+    expect(parent).toMatch(/^[a-f0-9]{64}$/)
+    row.body = 'Corrected'
+    expect((await call('POST', { pack })).status).toBe(409)
+    row.meta.fact_check = summarise([], [], row.body, 'fixture', '2026-10-10T03:00:00Z')
+    expect((await call('POST', { pack: { ...pack, sent_at: '2026-10-10T04:00:00Z' } })).status).toBe(409)
+    expect((await call('POST', { pack: { ...pack, packed_at: '2026-10-10T04:00:00Z' } })).status).toBe(409)
+    pack.checked_text_sha256 = articleHash(row.body)
+    expect((await call('POST', { pack: { ...pack, packed_at: '2026-10-10T04:00:00Z' } })).body.making.pack.parent_sha256).not.toBe(parent)
   })
 
   it('a failed gate is shown as failed with its first problem', async () => {
@@ -328,7 +345,7 @@ describe('the making record', () => {
     expect(again.body.making.started_at).toBe(started)
     // A record from before started_at was kept begins at its earliest step.
     db.tables.content_ideas[0].meta.making = { workroom: { url: 'https://x.ai', at: '2026-10-10T09:00:00Z' }, pack: { folder: 'f', files: 1, packed_at: '2026-10-11T19:14:09Z' }, updated_at: '2026-10-11T19:14:09Z', by: 'Claude Code' }
-    const legacy = await call('POST', { pack: { folder: 'f', files: 2 } })
+    const legacy = await call('POST', { pack: { folder: 'f', checked_text_sha256: articleHash('Fixture'), files: 2 } })
     expect(legacy.body.making.started_at).toBe('2026-10-10T09:00:00Z')
   })
 

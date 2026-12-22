@@ -807,6 +807,10 @@ describe('Krish signs off a line the checker could not match (guard G9)', () => 
     if (!signed.ok) throw new Error(signed.error)
     const rerun = summarise([line('Think of it as a car.', 'unverified')], [], body, 'perplexity:sonar-pro')
     assert.equal(carrySignOffs(signed.fact_check, rerun).signed_off!.length, 1)
+    const disputed = summarise([line('Think of it as a car.', 'contradicted'), ...rerun.claims], [], body, 'fixture')
+    expect(carrySignOffs(signed.fact_check, disputed).signed_off).toBeUndefined()
+    expect(signOff(disputed, [{ sentence: 'Think of it as a car.', said: 'fixture' }]).ok).toBe(false)
+    expect(gateStatus({ fact_check: { ...disputed, signed_off: signed.fact_check.signed_off } }, body).ok).toBe(false)
     const reworded = summarise([line('Think of it as a lorry.', 'unverified')], [], body, 'perplexity:sonar-pro')
     assert.equal(carrySignOffs(signed.fact_check, reworded).signed_off, undefined)
   })
@@ -826,5 +830,21 @@ describe('no bare scores in the article (house rule PLAIN_SCORES, Krish 2026-10-
     const check = publishChecks(old, { ok: true, reason: null }).find(c => c.id === 'PLAIN_SCORES')!
     assert.equal(check.blocking, true)
     assert.equal(check.ok, false)
+  })
+})
+
+describe('evidence pins after a check', () => {
+  const body = 'The total was 42.'
+  const meta = { research: [body] }
+  const fact_check = summarise([{ ...checked('verified'), sentence: body, claim: body }], [], body, 'fixture')
+  const fact_ledger = settle(body, fact_check, null, sourcesHash(meta), sourcePartHashes(meta))
+  const read = (research: string[]) => gateStatus({ research, fact_check, fact_ledger }, body)
+  test('a source replacement or removal invalidates unchanged copy', () => {
+    expect(read([body]).ok).toBe(true)
+    expect(read(['The total was 24.'])).toMatchObject({ ok: false, reason: expect.stringMatching(/source/) })
+    expect(read([]).ok).toBe(false)
+  })
+  test('filing additional evidence keeps the existing ledger', () => {
+    expect(read([body, 'Appendix']).ok).toBe(true)
   })
 })

@@ -244,6 +244,8 @@ async function entail(run: GateRun, c: Claim, ind: CheckedClaim['independent']):
   // Only the source's quoted words count. The checker's own reading of them
   // (correct_value) is shown to Krish, never used as evidence.
   if (!ind.evidence || ind.evidence.trim().length < 12) return { ...ind, verdict: 'unclear', evidence: `${ind.evidence || ''} [no usable quote from the source]`.trim() }
+  if (ind.verdict === 'supported' && (!ind.url || !/^https?:\/\/[^\s/]+/i.test(ind.url)))
+    return { ...ind, verdict: 'unclear', evidence: ind.evidence + ' [missing citation]' }
   const a = await entailment(run, c, ind.evidence, ind.url)
   const holds = ind.verdict === 'supported' ? a === 'states' : a === 'conflicts'
   return holds ? ind : { ...ind, verdict: 'unclear', evidence: `${ind.evidence} [${ind.verdict} not borne out by the quoted evidence]` }
@@ -428,12 +430,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const lines = Array.isArray(request.lines) ? request.lines as Array<{ sentence: string; said: string }> : []
     const signed = signOff(current, lines)
     if (signed.ok === false) return res.status(400).json({ ok: false, error: signed.error })
-    const fresh = await supabase.from('content_ideas').select('meta').eq('id', id).single()
-    const nowMeta = (fresh.data?.meta || meta) as Record<string, any>
-    if ((nowMeta.fact_check as FactCheck | undefined)?.ran_at !== current.ran_at) return res.status(409).json({ ok: false, error: 'A new fact check landed meanwhile. Read it and sign off again.' })
-    const nextMeta = { ...nowMeta, fact_check: signed.fact_check }
-    const { error: upErr } = await supabase.from('content_ideas').update({ meta: nextMeta, updated_at: new Date().toISOString() }).eq('id', id)
-    if (upErr) return res.status(500).json({ ok: false, error: upErr.message })
+    const nextMeta = { ...meta, fact_check: signed.fact_check }
+    const saved = await supabase.from('content_ideas').update({ meta: nextMeta, updated_at: new Date().toISOString() })
+      .eq('id', id).eq('updated_at', row.updated_at).select('id').maybeSingle()
+    if (saved.error) return res.status(500).json({ ok: false, error: saved.error.message })
+    if (!saved.data) return res.status(409).json({ ok: false, error: 'The piece changed during sign-off. Read the current check again.' })
     return res.status(200).json({ ok: true, signed_off: signed.fact_check.signed_off, gate: gateStatus(nextMeta, body) })
   }
 
@@ -481,15 +482,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // cover every claim, so it is never stored.
   if (run.failure) return stopped(res, run.failure)
 
-  // A run takes minutes. Merge into the meta as it is NOW, so a material or a
-  // ladder result saved meanwhile survives. If the body moved on, the stored
-  // hash already says this check was of an older body, and the gate refuses.
-  const fresh = await supabase.from('content_ideas').select('meta').eq('id', id).single()
-  const nowMeta = (fresh.data?.meta || meta) as Record<string, any>
-  const { error: upErr } = await supabase.from('content_ideas')
-    .update({ meta: { ...nowMeta, fact_check: carrySignOffs(nowMeta.fact_check as FactCheck | undefined, result), fact_ledger: nextLedger, fact_runs: countRun(nowMeta, today, result.ran_at, said) }, updated_at: new Date().toISOString() })
-    .eq('id', id)
-  if (upErr) return res.status(500).json({ ok: false, error: upErr.message })
+  // Merge unrelated edits, but never certify a different source, overwrite
+  // a newer decision or lose an edit between the refresh and the write.
+  const fresh = await supabase.from('content_ideas').select('body,meta,updated_at').eq('id', id).single()
+  if (fresh.error || !fresh.data) return res.status(503).json({ ok: false, error: 'Could not refresh the piece. No check was saved.' })
+  const nowMeta = (fresh.data.meta || {}) as Record<string, any>
+  if (bodyHash(fresh.data.body) !== bodyHash(body) || sourcesHash(nowMeta) !== sourceHash
+    || JSON.stringify(nowMeta.fact_check) !== JSON.stringify(meta.fact_check))
+    return res.status(409).json({ ok: false, error: 'The article, evidence or decision changed during the check. Read the current version.' })
+  const previous = meta.fact_ledger && !factLedgerCoverage(body, meta.fact_ledger, sourceHash, sourcePartHashes(meta)).ledger_usable
+    ? undefined : nowMeta.fact_check as FactCheck | undefined
+  const saved = await supabase.from('content_ideas')
+    .update({ meta: { ...nowMeta, fact_check: carrySignOffs(previous, result), fact_ledger: nextLedger, fact_runs: countRun(nowMeta, today, result.ran_at, said) }, updated_at: new Date().toISOString() })
+    .eq('id', id).eq('updated_at', fresh.data.updated_at).select('id').maybeSingle()
+  if (saved.error) return res.status(500).json({ ok: false, error: saved.error.message })
+  if (!saved.data) return res.status(409).json({ ok: false, error: 'The piece changed while saving. Read the current version.' })
 
   return res.status(200).json({
     ok: true, passed: result.passed, blocking: result.blocking, single_source: result.single_source,

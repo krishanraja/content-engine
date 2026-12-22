@@ -88,9 +88,44 @@ writes `READ ME.txt`: the post, where it is published, then every file with
 what it is for, in plain words. It also writes `.pack.json`, the list
 `send.py` reads. It stops before copying anything if a file is missing, two
 files would share a name, a name breaks the library's rule, or a file has
-nothing saying what it is for. It never writes over a pack: `--replace`
-builds again over one it made before. `example-who-gets-paid.json` is the
-first post's facts.
+nothing saying what it is for. With `--replace`, a complete staged copy must match the source
+hashes before it takes the old folder's place. Replaying the same manifest
+and files leaves the current directory in place. An earlier version stays
+under `DIR/.previous-…/pack/` with its send marker renamed to `.previous.json`.
+Keep the output directory private. History takes disk space and is retained.
+
+### Check and restore a local pack
+
+The editor can run both commands offline. Neither reports a decision or sends files.
+Normal builds with a piece ID can contact the engine.
+
+```sh
+python3 scripts/post-pack/build.py --inspect "DIR/<post folder>" --max-days 1
+python3 scripts/post-pack/build.py --out DIR --restore ".previous-<digest>-<suffix>"
+```
+
+Inspection checks all files against the local manifest and lists verified
+restore candidates for this piece. Exit 1 means the current pack could not
+be verified. The optional age limit uses UTC dates. Exit 2 means older than
+your limit. One day is an example. A recent file can still be editorially stale.
+
+Copy the whole candidate name into the second command. It rechecks the
+archived manifest and every file, then quarantines the displaced version.
+If a writer dies during the brief directory switch, confirm it has stopped
+before moving its empty `.packing-…` lock aside. If there is no current
+folder, use the previous version name under DIR directly. Keep any unfinished
+`.building-…` directory separate. Inspect again after recovery.
+
+For a fact-checked article, include one `fact-checked-text` file containing the
+current stored article. Rebuild older packs lacking this digest. The making
+record binds the text to the checked evidence and run. After a correction,
+recheck the article, regenerate affected files, review captions and slides,
+and run QA again. Only the editor's exact publish press covers that draft.
+Restore never replays an approval. The local manifest proves file integrity,
+while the piece manifest binds the files and copy presented for approval.
+Only Growth reports delivery.
+
+`example-who-gets-paid.json` is the first post's facts.
 
 `post.json`:
 

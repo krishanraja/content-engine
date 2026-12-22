@@ -8,6 +8,7 @@ new post gets its own new folder with all assets including the article HTML I
 can copy paste, video scripts, etc etc".
 
     python build.py post.json [--out DIR] [--replace]
+    python build.py --restore VERSION [--out DIR]  # local only, no board report
     python build.py --self-test
 
 post.json names the post and its files (README.md has every field):
@@ -697,34 +698,42 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None):
         folder, planned = plan(post, post_path.parent)
     except (LibraryError, archive.ArchiveError) as error:
         raise PackError(str(error))
-    thumbnail_gate_or_refuse(post, planned)
-    visual_gate_or_refuse(post, planned, post_path.parent)
-    name_gate_or_refuse(planned)
-    made = today or datetime.now(timezone.utc).date().isoformat()
-    readme = read_me(post, folder, planned, made)
-
     out = Path(out).resolve()
-    dest = out / folder
-    if dest.exists():
-        if not replace:
-            raise PackError(f'{dest} already exists: give --replace to build it again')
-        if not (dest / MANIFEST).is_file() or dest.parent != out:
-            raise PackError(f'{dest} was not made by this tool, so it is left alone')
-        shutil.rmtree(dest)
-    dest.mkdir(parents=True)
+    out.mkdir(parents=True, exist_ok=True)
+    with pack_lock(out, folder):
+        if (out / folder).exists() and not replace:
+            raise PackError(f'{out / folder} already exists: give --replace to build it again')
+        for item in planned:
+            if 'source' in item:
+                item['source_hash'] = sha256_of(item['source'])
+        thumbnail_gate_or_refuse(post, planned)
+        visual_gate_or_refuse(post, planned, post_path.parent)
+        name_gate_or_refuse(planned)
+        made = today or datetime.now(timezone.utc).date().isoformat()
+        readme = read_me(post, folder, planned, made)
+        with tempfile.TemporaryDirectory(dir=out, prefix='.building-') as tmp:
+            staged = Path(tmp) / 'pack'
+            staged.mkdir()
+            data = write_pack(staged, planned, post, readme, folder, made)
+            return install_pack(staged, out, data, replace)
+
+
+def write_pack(dest, planned, post, readme, folder, made):
     manifest = []
     for item in planned:
         target = dest / item['path']
         target.parent.mkdir(parents=True, exist_ok=True)
         if 'source' in item:
+            expected = item['source_hash']
             shutil.copyfile(item['source'], target)
         else:
+            expected = hashlib.sha256(item['text'].encode('utf-8')).hexdigest()
             target.write_text(item['text'], encoding='utf-8', newline='\n')
-        manifest.append({'path': item['path'], 'purpose': item['purpose'], 'bytes': target.stat().st_size, 'sha256': sha256_of(target)})
+        manifest.append({'path': item['path'], 'purpose': item['purpose'], 'bytes': target.stat().st_size, 'sha256': expected})
     (dest / POST_README).write_text(readme, encoding='utf-8', newline='\n')
     manifest.append({'path': POST_README, 'purpose': 'What every file in this folder is for, and where it goes.',
-                     'bytes': (dest / POST_README).stat().st_size, 'sha256': sha256_of(dest / POST_README)})
-    (dest / MANIFEST).write_text(json.dumps({
+                     'bytes': len(readme.encode('utf-8')), 'sha256': hashlib.sha256(readme.encode('utf-8')).hexdigest()})
+    data = {
         'schema_version': 1,
         'post_folder': folder,
         'library_prefix': f'{POSTS}/{folder}',
@@ -732,8 +741,180 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None):
         'piece_id': post.get('piece_id') or None,
         'headline': post.get('headline') or None,
         'files': manifest,
-    }, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
-    return {'folder': folder, 'path': str(dest), 'files': [item['path'] for item in manifest]}
+    }
+    articles = [dest / item['path'] for item in planned if item.get('kind') == 'fact-checked-text']
+    if len(articles) > 1:
+        raise PackError('Choose one checked article for this pack.')
+    if articles:
+        text = articles[0].read_text(encoding='utf-8-sig').strip()
+        if not text:
+            raise PackError('The checked article is empty. Keep the previous pack.')
+        data['checked_text_path'] = articles[0].relative_to(dest).as_posix()
+        data['checked_text_sha256'] = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    (dest / MANIFEST).write_text(json.dumps(data, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    return data
+
+
+# Moved packs have no active send manifest. The version name pins the
+# archived manifest itself, not just the files that it describes.
+ARCHIVED = '.previous.json'
+
+
+def read_manifest(path):
+    try:
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if (isinstance(data, dict) and data.get('schema_version') == 1 and
+                isinstance(data.get('post_folder'), str) and isinstance(data.get('files'), list)):
+            return data
+    except (ValueError, OSError):
+        pass
+    raise PackError(f'{path} is not a readable pack manifest. Keep it for inspection.')
+
+
+def matches_pack(folder, data, marker=MANIFEST):
+    expected = {marker}
+    for item in data['files']:
+        if not isinstance(item, dict) or not isinstance(item.get('path'), str):
+            return False
+        name = item['path']
+        path = folder / name
+        if (name in expected or path.resolve() != path or not path.is_relative_to(folder)
+                or not path.is_file() or not path.stat().st_size or path.stat().st_size != item.get('bytes')
+                or sha256_of(path) != item.get('sha256')):
+            return False
+        expected.add(name)
+    try:
+        making.verified_article(folder, data)
+    except (making.MakingError, UnicodeError):
+        return False
+    files = set()
+    for path in folder.rglob('*'):
+        if path.is_symlink():
+            return False
+        if not path.is_dir():
+            files.add(path.relative_to(folder).as_posix())
+    return POST_README in expected and len(expected) > 2 and files == expected
+
+
+@contextlib.contextmanager
+def pack_lock(out, folder):
+    if (out / folder).parent != out or not library.is_post_folder(folder):
+        raise PackError('The pack needs one valid post folder directly under the output directory.')
+    lock = out / ('.packing-' + hashlib.sha256(folder.casefold().encode()).hexdigest()[:16])
+    try:
+        lock.mkdir()
+    except FileExistsError:
+        raise PackError(f'Another build holds {lock}. Wait for it to finish. If the process died, confirm no writer '
+                        'remains before moving the empty lock aside. Use --restore with a .previous- version if needed.')
+    try:
+        yield
+    finally:
+        lock.rmdir()
+
+
+def install_pack(staged, out, data, replace):
+    """Caller holds pack_lock. Only the short switch between complete directories interrupts readers."""
+    folder = data['post_folder']
+    dest = out / folder
+    if read_manifest(staged / MANIFEST) != data or not matches_pack(staged, data):
+        raise PackError('The staged pack is incomplete or changed. Check the files and retry.')
+    previous = None
+    if dest.exists() or dest.is_symlink():
+        if not replace:
+            raise PackError(f'{dest} already exists: give --replace to build it again')
+        active = dest / MANIFEST
+        if dest.is_symlink() or active.is_symlink() or not active.is_file():
+            raise PackError(f'{dest} was not made by this tool, so it is left alone')
+        old = read_manifest(active)
+        if old['post_folder'] != folder or (old.get('piece_id') and old['piece_id'] != data.get('piece_id')):
+            raise PackError('This folder belongs to a different piece. Check the binding before rebuilding.')
+        if data == old and matches_pack(dest, old):
+            return {'folder': folder, 'path': str(dest), 'files': [f['path'] for f in data['files']]}
+        if (dest / ARCHIVED).exists() or (dest / ARCHIVED).is_symlink():
+            raise PackError(f'{dest} already contains {ARCHIVED}. Check the folder before replacing it.')
+        previous = Path(tempfile.mkdtemp(dir=out, prefix=f'.previous-{sha256_of(active)}-'))
+        dest.rename(previous / 'pack')
+    try:
+        if previous:
+            (previous / 'pack' / MANIFEST).rename(previous / 'pack' / ARCHIVED)
+        staged.rename(dest)
+    except BaseException:
+        if previous:
+            saved = previous / 'pack'
+            if (saved / ARCHIVED).exists():
+                (saved / ARCHIVED).rename(saved / MANIFEST)
+            saved.rename(dest)
+            previous.rmdir()
+        raise
+    result = {'folder': folder, 'path': str(dest), 'files': [f['path'] for f in data['files']]}
+    if previous:
+        result['previous'] = previous.name
+    return result
+
+
+def verified_version(out, version):
+    """Verify the history marker and every byte before offering a restore."""
+    out = Path(out).resolve()
+    match = re.fullmatch(r'\.previous-([0-9a-f]{64})-[a-z0-9_]+', version)
+    if not match:
+        raise PackError('Choose an intact previous version under this output directory.')
+    saved = out / version / 'pack'
+    # A process killed between the two renames leaves the original marker in the archive.
+    marker = saved / ARCHIVED if (saved / ARCHIVED).exists() else saved / MANIFEST
+    if marker.resolve() != marker or not marker.is_file() or sha256_of(marker) != match[1]:
+        raise PackError('Choose an intact previous version under this output directory.')
+    data = read_manifest(marker)
+    if not matches_pack(saved, data, marker.name):
+        raise PackError('The previous pack changed or is incomplete. The current pack is untouched.')
+    return saved, marker, data, match[1]
+
+
+def inspect_pack(folder, max_days=None, today=None):
+    """Read-only operator check. Age is a local reminder, never an editorial decision."""
+    folder = Path(folder).absolute()
+    marker = folder / MANIFEST
+    if marker.resolve() != marker or not marker.is_file():
+        raise PackError('No current manifest here. Check the output folder and any interrupted replacement.')
+    data = read_manifest(marker)
+    if data['post_folder'] != folder.name or not matches_pack(folder, data):
+        raise PackError('The current files differ from the manifest. Rebuild or restore a verified version.')
+    try:
+        age = ((today or datetime.now(timezone.utc).date()) - date.fromisoformat(data['packed_on'])).days
+    except (KeyError, TypeError, ValueError):
+        raise PackError('The pack date is missing or invalid. Check the source record.')
+    if age < 0:
+        raise PackError('This pack is dated in the future. Check the clock and rebuild.')
+    lines = [f"Verified {len(data['files'])} local files. Packed {data['packed_on']} UTC.",
+             f"Manifest  {sha256_of(marker)}", f"Article   {data.get('checked_text_sha256') or 'no checked text'}"]
+    stale = max_days is not None and age > max_days
+    if stale:
+        unit = 'day' if max_days == 1 else 'days'
+        lines.append(f'Check freshness. Age in days: {age}. Your limit is {max_days} {unit}.')
+    for version in sorted(folder.parent.glob('.previous-*')):
+        try:
+            _, _, old, _ = verified_version(folder.parent, version.name)
+        except (PackError, OSError):
+            lines.append(f'Unverified history in this output directory. Leave aside {version.name}')
+            continue
+        if old['post_folder'] == folder.name and old.get('piece_id') == data.get('piece_id'):
+            lines.append(f"Restore candidate from {old.get('packed_on', 'unknown date')}  {version.name}")
+    lines.append('Approval and publication were not checked. Nothing sent.')
+    return lines, stale
+
+
+def restore_pack(out, version):
+    """Restore one verified version locally without touching decisions or sending files."""
+    out = Path(out).resolve()
+    saved, marker, data, digest = verified_version(out, version)
+    with pack_lock(out, data['post_folder']), tempfile.TemporaryDirectory(dir=out, prefix='.restoring-') as tmp:
+        if marker.name == MANIFEST:
+            marker.rename(saved / ARCHIVED)
+        staged = Path(tmp) / 'pack'
+        shutil.copytree(saved, staged, symlinks=True)
+        (staged / ARCHIVED).rename(staged / MANIFEST)
+        if sha256_of(staged / MANIFEST) != digest:
+            raise PackError('Restore verification failed. The current pack is untouched.')
+        return install_pack(staged, out, data, True)
 
 
 # ---------------------------------------------------------------- self-test
@@ -865,6 +1046,7 @@ def self_test():
                   (work / 'out' / file).read_bytes())
         readme = (pack / POST_README).read_text(encoding='utf-8')
         manifest = json.loads((pack / MANIFEST).read_text(encoding='utf-8'))
+        check('article digest mismatch', matches_pack(pack, dict(manifest, checked_text_sha256='0' * 64)), False)
         check('manifest prefix', manifest['library_prefix'], f'{POSTS}/{folder}')
         check('manifest lists every file', sorted(f['path'] for f in manifest['files']), sorted(n for n in expected if n != '.pack.json'))
         for item in manifest['files']:
@@ -887,6 +1069,64 @@ def self_test():
         refused('built twice', lambda: build(work / 'post.json', out), 'already exists')
         again = build(work / 'post.json', out, replace=True, today='2026-10-06')
         check('built again with --replace', again['folder'], folder)
+
+        from unittest.mock import patch
+        check('same-day replay keeps one pack and no redundant history', list(out.iterdir()), [pack])
+
+        def rebuild():
+            return build(work / 'post.json', out, replace=True, today='2026-10-07')
+
+        with patch.object(shutil, 'copyfile', side_effect=OSError('disk full')):
+            try:
+                rebuild()
+            except OSError as error:
+                check('interrupted copy', str(error), 'disk full')
+            else:
+                failures.append('an interrupted copy succeeded')
+        check('an interrupted copy leaves every old file intact', matches_pack(pack, manifest), True)
+        with patch.object(shutil, 'copyfile', side_effect=lambda src, dst: dst.write_bytes(b'partial')):
+            refused('a short copy', rebuild, 'staged pack is incomplete')
+        check('a short copy leaves the old manifest intact', read_manifest(pack / MANIFEST), manifest)
+        with pack_lock(out, folder):
+            refused('concurrent replacement', rebuild, 'Another build holds')
+
+        rename = Path.rename
+
+        def fail_switch(path, target):
+            if target == pack and path.parent.name.startswith('.building-'):
+                raise OSError('switch failed')
+            return rename(path, target)
+
+        with patch.object(Path, 'rename', fail_switch):
+            try:
+                rebuild()
+            except OSError as error:
+                check('switch failed', str(error), 'switch failed')
+            else:
+                failures.append('a failed switch succeeded')
+        check('a failed switch restores the previous manifest', read_manifest(pack / MANIFEST), manifest)
+        check('a failed switch restores every previous file', matches_pack(pack, manifest), True)
+
+        version = rebuild()['previous']
+        check('replacement quarantines the old manifest', list(out.rglob(MANIFEST)), [pack / MANIFEST])
+        check('the replacement is current', read_manifest(pack / MANIFEST)['packed_on'], '2026-10-07')
+        lines, stale = inspect_pack(pack, 1, date(2026, 10, 8))
+        check('age at the limit is current', stale, False)
+        check('the editor sees the verified previous version', any(version in line for line in lines), True)
+        check('past the chosen limit prompts a freshness check', inspect_pack(pack, 1, date(2026, 10, 9))[1], True)
+        refused('future pack date', lambda: inspect_pack(pack, 1, date(2026, 10, 6)), 'future')
+        replacement = restore_pack(out, version)['previous']
+        check('restore selects the exact old manifest', read_manifest(pack / MANIFEST), manifest)
+        check('restore leaves one current pack', list(out.rglob(MANIFEST)), [pack / MANIFEST])
+        (out / replacement / 'pack' / POST_README).write_text('altered', encoding='utf-8')
+        refused('tampered history', lambda: restore_pack(out, replacement), 'changed or is incomplete')
+        refused('a version outside the output directory', lambda: restore_pack(out, '../' + version), 'intact previous')
+        check('bad restore keeps current pack intact', matches_pack(pack, manifest), True)
+        interrupted = Path(tempfile.mkdtemp(dir=out, prefix=f'.previous-{sha256_of(pack / MANIFEST)}-'))
+        pack.rename(interrupted / 'pack')
+        restore_pack(out, interrupted.name)
+        check('restore after a hard stop before the manifest rename', matches_pack(pack, manifest), True)
+        check('interrupted archive is quarantined after recovery', list(out.rglob(MANIFEST)), [pack / MANIFEST])
 
         def variant(**changes):
             changed = {**post, **changes}
@@ -994,8 +1234,24 @@ def main():
     ap.add_argument('post', nargs='?', help='the post file (README.md has every field)')
     ap.add_argument('--out', help=f'where to build the pack (default: {DEFAULT_OUT.relative_to(library.ROOT)})')
     ap.add_argument('--replace', action='store_true', help='build again over a pack this tool made before')
+    ap.add_argument('--inspect', metavar='FOLDER', help='verify a local pack and list its verified restore candidates')
+    ap.add_argument('--max-days', type=int, help='with --inspect, exit 2 when the pack exceeds this many UTC days')
+    ap.add_argument('--restore', metavar='VERSION', help='restore a previous local pack after verifying every file')
     ap.add_argument('--self-test', action='store_true', help='check the naming, the path rule and a build in a temporary folder')
     a = ap.parse_args()
+    if a.max_days is not None and (not a.inspect or a.max_days < 0):
+        ap.error('--max-days needs --inspect and a non-negative day count')
+    if a.inspect:
+        if a.post or a.restore or a.replace or a.out or a.self_test:
+            ap.error('--inspect takes a pack folder and optional --max-days')
+        try:
+            lines, stale = inspect_pack(a.inspect, a.max_days)
+        except (PackError, OSError) as error:
+            sys.exit(f'post-pack: {error}')
+        print('\n'.join(lines))
+        if stale:
+            sys.exit(2)
+        return
     if a.self_test:
         count, failures = self_test()
         if failures:
@@ -1003,14 +1259,27 @@ def main():
             sys.exit(f'post-pack self-test failed: {len(failures)} of {count} checks')
         print(f'post-pack self-test passed: {count} checks')
         return
+    if a.restore:
+        if a.post or a.replace:
+            ap.error('--restore takes only a version and optional --out')
+        try:
+            result = restore_pack(a.out or DEFAULT_OUT, a.restore)
+        except (PackError, OSError) as error:
+            sys.exit(f'post-pack: {error}')
+        print(f'Restored {result["path"]} locally. Check current approvals before use. Nothing sent.')
+        if 'previous' in result:
+            print(f'Previous version: {result["previous"]}')
+        return
     if not a.post:
         ap.error('give the post file, or --self-test')
     try:
         bound = bound_folder_for(a.post)
         result = build(a.post, a.out or DEFAULT_OUT, a.replace, bound=bound)
-    except (PackError, LibraryError) as error:
+    except (PackError, LibraryError, OSError) as error:
         sys.exit(f'post-pack: {error}')
     print(f'Packed {len(result["files"])} files into {result["path"]}')
+    if 'previous' in result:
+        print(f'Previous version: {result["previous"]} (use --restore with the same output directory)')
     for name in result['files']:
         print(f'  {name}')
     piece_id = making.piece_id_of(a.post)

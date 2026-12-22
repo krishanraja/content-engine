@@ -742,6 +742,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function leftoversOf(swept: { claims: Claim[]; setAside: Array<{ sentence: string; reason: string }> }): Claim[]`
 - `function combine(onFile: OnFileVerdict, independent: IndependentVerdict, primary = false): ClaimVerdict`
 - `function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: string; reason: string }>, body: string, checker…`
+- `function checkedParent(meta: Record<string, unknown>, body: string): string | null`
 - `function gateStatus(meta: Record<string, any> | null, body: string): { ok: boolean; reason: string | null }`
 - `interface LedgerEntry`
 - `interface FactLedger`
@@ -2840,6 +2841,7 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `function draftPath(piece: Body): string | null`
 - `const MANIFEST_SCHEMAS`
 - `function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null`
+- `function currentParent(piece: Body): boolean`
 - `async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>>`
 - `function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?…`
 - `class ManifestBindError`
@@ -3001,7 +3003,7 @@ One post is one off-day item (docs/PUBLISH_BOARDS.md, "One post, one item"). Rul
 - `async function recordPosted(db: SupabaseClient, week: string, raw: unknown, now: string): Promise<PostedResult>`
 - `interface PieceDay`
 - `function piecesByDay(week: string, raw: Body[]): Array<{ day: PostedDay; date: string; piece: Body; series: boolean }>`
-- `async function readPieces(db: SupabaseClient, week: string): Promise<{ status: number; body: Body }>`
+- `async function readPieces(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null> = async w…`
 - `interface PieceScheduled`
 - `function pieceScheduled(v: unknown): PieceScheduled | null`
 - `async function recordScheduled(db: SupabaseClient, week: string, entries: PieceScheduled[], now: string): Promise<{ kep…`

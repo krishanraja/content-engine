@@ -160,8 +160,12 @@ export function gatePieces(week: string, pieces: Body[], approvals: Approval[] |
     else if (!a) why = 'Nothing you pressed on the ideas board put it on this day.'
     else if (a.via === 'pick' && a.option_sha256) {
       const opts = Array.isArray(days[day]) ? (days[day] as unknown[]).filter(isObj) : []
-      const o = opts.find(x => String(x.id || '').toLowerCase() === String(p.id).toLowerCase())
-      if (o && optionSha({ so_what: cutSoWhat(o.so_what), story: String(o.story || o.so_what || '') }) !== a.option_sha256) {
+      const matches = opts.filter(x => String(x.id || '').toLowerCase() === String(p.id).toLowerCase())
+      const o = matches[0]
+      if (matches.length > 1) {
+        why = 'This idea appears twice on the same day. Keep one version and check its approval again.'
+        heading = HELD_CHANGED
+      } else if (o && optionSha({ so_what: cutSoWhat(o.so_what), story: String(o.story || o.so_what || '') }) !== a.option_sha256) {
         why = 'Its words on the ideas board changed after you approved it, so your approval does not cover the new words.'
         heading = HELD_CHANGED
       }

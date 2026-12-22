@@ -104,6 +104,12 @@ describe('the board refuses a press bound to anything but the draft as it stands
   const bytes = draftBytes()
   const sha = sha256(bytes)
 
+  it('refuses a partial asset list instead of hiding a malformed entry', () => {
+    const d = JSON.parse(bytes.toString())
+    d.assets[1].sha256 = 'truncated'
+    expect(parseDraft(Buffer.from(JSON.stringify(d)), PIECE)).toBeNull()
+  })
+
   it('reads the newest library copy whose bytes match the hash the library recorded', async () => {
     expect((await readDrafts(store(bytes) as never, [piece])).get(PIECE)?.sha256).toBe(sha)
     expect((await readDrafts(store(bytes, { libSha: 'f'.repeat(64) }) as never, [piece])).size).toBe(0)
@@ -129,5 +135,87 @@ describe('the board refuses a press bound to anything but the draft as it stands
     const body = { kind: 'approve_publish', day: 'mon', piece_id: PIECE, approved: true, manifest_sha256: 'e'.repeat(64), at: '2026-11-16T08:41:00Z' }
     await handler({ method: 'PUT', headers: { cookie, origin: 'https://controlcenter.krishraja.com' }, query: { week: WEEK, collection: 'picks', id: 'mon-publish' }, body: { body, revision: 0 } } as unknown as VercelRequest, res)
     expect([status, out]).toEqual([409, { ok: false, error: 'manifest_changed' }])
+  })
+})
+
+describe('a corrected article and its delivery files (offline)', () => {
+  it('holds stale files, requires fresh QA and approval, and replays one package', async () => {
+    const { checkedParent, combine, gateStatus, quoteHolds, settle, sourcePartHashes, sourcesHash, summarise } =
+      await import('../../apps/control-plane/api/_factGate.js')
+    const source = 'https://example.test/register'
+    const words = (n: number) => `The total was ${n}.`
+    function check(n: number, at: string) {
+      const body = words(n)
+      const materials = [{ id: 'register', kind: 'paste', verbatim: true, url: source, content: body }]
+      expect(quoteHolds(body, materials[0].content, body)).toBe(true)
+      const fact_check = summarise([{ sentence: body, claim: body, kind: 'number',
+        on_file: { verdict: 'supported', quote: body, primary: true, note: null },
+        independent: { verdict: 'supported', evidence: body, url: 'https://example.test/audit', checker: 'fixture', correct_value: null },
+        verdict: combine('supported', 'supported', true) }], [], body, 'fixture', at)
+      const fact_ledger = settle(body, fact_check, undefined, sourcesHash({ materials }), sourcePartHashes({ materials }))
+      const meta = { materials, fact_check, fact_ledger }
+      const parent_sha256 = checkedParent(meta, body)
+      expect(parent_sha256).toBeTruthy()
+      return { ...piece, body, meta: { ...meta, making: { pack: { folder: FOLDER, parent_sha256 } } } }
+    }
+    const old = check(42, '2026-11-15T06:00:00Z')
+    const next = check(24, '2026-11-15T08:00:00Z')
+    const bytes = draftBytes(old.body)
+    const visible = async (p: Body, data = bytes) => (await readDrafts(store(data) as never, [p])).get(PIECE)
+    const presses = [hisPress(sha256(bytes))]
+    expect(dayManifest(await visible(old), presses, 'mon')?.state).toBe('approved')
+    expect(gateStatus(old.meta, next.body).ok).toBe(false)
+    expect(await visible({ ...old, body: next.body })).toBeUndefined()
+    const cached = inputs(presses, { [PIECE]: parseDraft(bytes, PIECE)! })
+    cached.pieces = [{ ...old, body: next.body }]
+    const monday = buildView(cached).days.find(d => d.day === 'mon')!
+    expect(monday.manifest).toBeNull()
+    expect(monday.detail[0].h).toBe('Package on hold')
+    expect(monday.actions.some(a => a.kind === 'press' && a.id === 'mon-publish')).toBe(false)
+    expect(await visible({ ...old, meta: { ...old.meta, materials: next.meta.materials } })).toBeUndefined()
+    expect(await visible({ ...next, meta: { ...next.meta, making: old.meta.making } })).toBeUndefined()
+    expect(await visible(next)).toBeUndefined() // old QA, even after a fresh upload
+    const updated = spec(next.body)
+    updated.qa.checked_at = '2026-11-15T09:00:00Z'
+    updated.assets[0].sha256 = sha256('fixture short ' + next.body)
+    const corrected = Buffer.from(JSON.stringify({ ...JSON.parse(draftBytes(next.body).toString()), qa: updated.qa,
+      assets: updated.assets.map((a, i) => ({ ...a, order: i + 1 })) }))
+    const draft = await visible(next, corrected)
+    expect(dayManifest(draft, presses, 'mon')?.state).toBe('changed')
+    const renewed = hisPress(sha256(corrected), 4)
+    expect(dayManifest(draft, [renewed], 'mon')?.state).toBe('approved')
+    // Run real local pack and seal functions. No remote writer exists in this fixture.
+    const receipt = JSON.parse(execFileSync('python3', ['-c', `
+import json, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, 'scripts/post-pack')
+import build, making, piece_manifest as pm
+before, after, body, data = json.load(sys.stdin)
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    post = root / 'post.json'
+    def pack(text):
+        post.write_text(json.dumps(dict(date='2026-11-16', subchannel='follow_the_money', subject='The weekly register',
+            piece_id=after['body']['piece_id'], files=[dict(kind='fact-checked-text', text=text)])))
+        return build.build(post, root, replace=True, today='2026-11-16')
+    pack('The total was 42.')
+    replaced = pack(body)
+    assert 'previous' in replaced
+    assert 'previous' not in pack(body)
+    current = list(root.rglob('.pack.json'))
+    assert len(current) == 1
+    patch = making.pack_patch(current[0].parent)
+    def seal(press):
+        return pm.encode(pm.seal(data.encode(), dict(id=press['doc_id'], updated_by=press['updated_by'], body=press['body'])))
+    try:
+        seal(before)
+        raise AssertionError('old press accepted')
+    except pm.ManifestError:
+        pass
+    sealed = seal(after)
+    assert sealed == seal(after)
+    print(json.dumps(dict(checked=patch['pack']['checked_text_sha256'], digest=pm.sha256(sealed), current=len(current))))
+`], { input: JSON.stringify([presses[0], renewed, next.body, corrected.toString()]), encoding: 'utf8' }))
+    expect(receipt).toEqual({ checked: sha256(next.body), digest: expect.stringMatching(/^[a-f0-9]{64}$/), current: 1 })
   })
 })

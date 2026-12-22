@@ -26,6 +26,18 @@ const inputs = (over: Partial<ViewInputs> = {}): ViewInputs => ({ week: WEEK, no
   ideas: null, locks: { fri: 'Signed by Krish: "yes", 2026-11-07, lock sha256 ' + lockBodyHash('') }, approvals: approvedAll(WEEK, [piece]), research_files: { fri: true }, ...over } as ViewInputs)
 
 describe('a piece Growth has scheduled', () => {
+  it('withholds the Growth prompt when a day yes outlives the checked package', () => {
+    const stale = { ...piece, meta: { ...piece.meta, fact_check: { passed: false },
+      making: { ...piece.meta.making, pack: { folder: 'Fixture' } } } }
+    const view = buildView(inputs({ pieces: [stale] }))
+    expect(viewProblems(view)).toEqual([])
+    const friday = view.days.find(d => d.day === 'fri')!
+    expect(friday.who).toBe('stuck')
+    expect(friday.next).toMatch(/rebuild/)
+    expect(friday.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
+    expect(friday.actions.some(a => a.kind === 'press' && ['yes-fri-board', 'fri-publish'].includes(a.id))).toBe(false)
+  })
+
   it('says when it goes out, from Growth\'s record, and the piece is Scheduled', () => {
     const before = buildView(inputs()).days.find(d => d.day === 'fri')!
     expect(before.next).toBe('Approved in your words. Ready to post: Growth posts it on the day')

@@ -206,7 +206,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
       const week = scalar(req.query.week)
       if (!monday(week)) return res.status(400).json({ ok: false, error: 'invalid_week' })
       try {
-        const result = await readPieces(await getDb(), week)
+        const result = await readPieces(await getDb(), week, deps.ideas)
         return res.status(result.status).json(result.body)
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
     }

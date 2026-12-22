@@ -108,7 +108,7 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     const posts = Array.isArray(held.posts) ? (held.posts as Body[]).filter(isObj) : []
     if (held.piece_id && held.piece_id !== piece_id) return { status: 409, body: { ok: false, error: 'box_holds_another_piece' } }
     if (posts.some(p => p.buffer_post_id === input.buffer_post_id)) { tick = held; duplicate = true; break }
-    const kept = [...posts, post].sort((a, b) => String(a.posted_at).localeCompare(String(b.posted_at))).slice(-MAX_POSTS)
+    const kept = [...posts, post].sort((a, b) => Date.parse(String(a.posted_at)) - Date.parse(String(b.posted_at))).slice(-MAX_POSTS)
     const body: Body = { ...held, done: true, day, piece_id, step: channel, channel, label: POSTED_CHANNELS[channel], at: kept[kept.length - 1].posted_at, by: POSTED_ACTOR, posts: kept }
     if (!validBody('ticks', tickId, body)) return { status: 400, body: { ok: false, error: 'invalid_posted' } }
     const saved = await db.rpc('board_save', { p_week: week, p_collection: 'ticks', p_id: tickId, p_body: body, p_revision: Number(read.data?.revision || 0), p_actor: POSTED_ACTOR })
@@ -121,7 +121,10 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
   // The making record: where the piece counts (AGENTS.md rule 14). The box is already ticked; a making write that
   // cannot land is said, and a replay writes it (the box answers duplicate, the record is still checked).
   const { mergeMaking } = await import('../_making.js')
-  const entry: MakingChannelPost = { posted_at: input.posted_at, url: input.post_url, buffer_post_id: input.buffer_post_id }
+  // Replays must use the stored receipt, never a different URL or time
+  // supplied on a retry with the same provider id.
+  const latest = (tick.posts as Body[]).at(-1)!
+  const entry: MakingChannelPost = { posted_at: String(latest.posted_at), url: String(latest.url), buffer_post_id: String(latest.buffer_post_id) }
   const making_name: MakingChannel = MAKING_NAME[channel] ?? channel as MakingChannel
   for (let tries = 0; tries < 2; tries++) {
     const read = await db.from('content_ideas').select('id, meta, updated_at').eq('id', piece_id).maybeSingle()
@@ -129,7 +132,11 @@ export async function recordPosted(db: SupabaseClient, week: string, raw: unknow
     const meta: Body = isObj((read.data as Body).meta) ? (read.data as Body).meta as Body : {}
     const prev = isObj(meta.making) ? meta.making as unknown as Making : null
     const held = prev?.channels?.[making_name]
-    if (held && held.buffer_post_id === input.buffer_post_id) return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
+    if (held && held.buffer_post_id === entry.buffer_post_id) return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
+    // Preserve the latest channel receipt when an earlier delivery arrives
+    // late or is replayed. The tick above keeps both in chronological order.
+    if (held?.posted_at && Date.parse(held.posted_at) > Date.parse(entry.posted_at))
+      return { status: 200, body: { ok: true, duplicate, tick_id: tickId, tick, making_channel: held } }
     const making = mergeMaking(prev, { channels: { [making_name]: entry } }, POSTED_ACTOR, now)
     const written = await db.from('content_ideas').update({ meta: { ...meta, making }, updated_at: now })
       .eq('id', piece_id).eq('updated_at', (read.data as Body).updated_at).select('id')
@@ -166,15 +173,20 @@ export function piecesByDay(week: string, raw: Body[]): Array<{ day: PostedDay; 
  *  he approved). When two share a date, a series day keeps the piece of its own series, an off day the piece whose
  *  meta.offday names that date, then the one changed last; one piece a day, as Growth reads it. When his approvals
  *  cannot be read, nothing is handed over (503 approvals_unavailable), never everything. */
-export async function readPieces(db: SupabaseClient, week: string): Promise<{ status: number; body: Body }> {
+export async function readPieces(db: SupabaseClient, week: string,
+  loadIdeas: (week: string) => Promise<Body | null> = async w => (await import('./_view.js')).readWeekIdeas(w)): Promise<{ status: number; body: Body }> {
   const end = dayDate(week, 'sun')
   const read = await db.from('content_ideas').select('id, scheduled_for, lane_slot, state, buried_at, meta, updated_at')
     .gte('scheduled_for', week).lte('scheduled_for', end)
   if (read.error) return { status: 503, body: { ok: false, error: 'board_store_unavailable' } }
-  const { readApprovals, approvalFor } = await import('./_gate.js')
+  const { readApprovals, gatePieces } = await import('./_gate.js')
   const approvals = await readApprovals(db, week)
   if (!approvals) return { status: 503, body: { ok: false, error: 'approvals_unavailable' } }
-  const approved = ((read.data || []) as Body[]).filter(r => typeof r.scheduled_for === 'string' && approvalFor(approvals, r, String(r.scheduled_for).slice(0, 10)))
+  // Check the same option text the board checks. Unpinned weeks need no extra read.
+  const pinned = approvals.some(a => a.via === 'pick' && a.option_sha256)
+  const ideas = pinned ? await loadIdeas(week).catch(() => null) : null
+  if (pinned && !isObj(ideas?.days)) return { status: 503, body: { ok: false, error: 'ideas_unavailable' } }
+  const { approved } = gatePieces(week, (read.data || []) as Body[], approvals, ideas)
   const days: PieceDay[] = piecesByDay(week, approved).map(({ day, date, piece, series }) => {
     const entry: PieceDay = { day, date, piece_id: String(piece.id).toLowerCase(), channels: [...(series ? SERIES_DAY_CHANNELS : OFF_DAY_CHANNELS)] }
     if (!series) {

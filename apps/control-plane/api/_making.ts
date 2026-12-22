@@ -75,7 +75,7 @@ export interface MakingTitleLine { title: string; script_sha256: string }
 export interface MakingToneFloor { script_sha256: string; reference_sha256: string; reader: string; verdict: 'pass' | 'fail'; why: string; at: string }
 export interface MakingReadBack { script_sha256: string; at: string; by: string; readers: string[]; found: 'nothing lost' | 'approved by Krish'; krish_words?: string; readers_skipped?: true }
 export interface MakingLink { url: string; at: string }
-export interface MakingPack { folder: string; packed_at: string; files: number; sent_at?: string; headline?: string }
+export interface MakingPack { parent_sha256?: string; folder: string; packed_at: string; files: number; sent_at?: string; headline?: string }
 /** A post folder's name as library.py post_folder makes it: the date, the day and the series (or Launch), then the subject. */
 export const POST_FOLDER_NAME = /^\d{4}-\d{2}-\d{2} (?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) [a-z.]+|Launch) - \S/
 /** The post folder a piece is bound to, when and by whom (Making.post_folder). */
