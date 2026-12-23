@@ -8,6 +8,7 @@ import { driveFolderIdOf } from './_drivePosts.js'
 import { carriedItems, dayLabel as dateLabel, dayOptions, elsewhereLines, moveSpec, twinLines, viewPosts, type MoveSpec, type OffdayItem, type ViewGrowthPost } from './_offdayItems.js'
 import type { ViewStage } from './_stage.js'
 import { replacePress, seriesMoveSpec } from './_seriesMoves.js'
+import { headlineOf } from './_ideaRecord.js'
 
 // The parts of the week the live board needs beside each day's next step (Ruling, Krish, 2026-11-11: one live board, in
 // Control Centre; the old board is a read-only archive; Ruling, Krish, 2026-11-13: the old boards are retired for good and redirect to it). Contract 1.2.0 of GET /api/board/<Monday>/view adds, on each
@@ -270,7 +271,8 @@ export function dayYes(picks: ExtrasInputs['picks'], day: string): ViewYes | nul
 /** The Sunday room's options for a publishing day, each with its outcome and the five presses that answer it. Approve is
  *  his pick for the day (picks/<day>): it puts the idea on the publish board on that day (placePick, _presses.ts). The
  *  other four are queue/<pick> with the use each outcome is stored as (_gate.ts OUTCOME_OF_USE). An idea he approved
- *  carries no other press: one idea, one outcome. */
+ *  carries no other press: one idea, one outcome. An idea with an id has all five whether or not the engine holds a
+ *  record of it: his Approve makes the record (_ideaRecord.ts), so nothing here looks for one. */
 export function seriesOptions(i: ExtrasInputs, day: string, placed: boolean, onDay: Body | null = null): ViewOption[] {
   const list = seriesChoices(i.ideas, day) ?? []
   const current = (i.approvals || []).find(a => a.via === 'pick' && a.day === day) || null
@@ -308,7 +310,7 @@ export function seriesOptions(i: ExtrasInputs, day: string, placed: boolean, onD
             words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
             done: `Approved. It is on the publish board for ${dayWords(i.week, day)}.`, outcome: 'approved', goes: goes('approved', i.week, day) })
         } else {
-          held = 'This idea has no record in the engine yet, so it cannot be approved: the ideas run gives every idea one.'
+          held = 'This idea has no id of its own yet, so it cannot be approved: the ideas run gives every idea one.'
         }
       }
       actions.push(
@@ -414,7 +416,6 @@ export function ideaLines(i: ExtrasInputs, day: string): ViewOption[] {
   return out
 }
 
-const headlineOf = (story: string) => { const m = /Headline:\s*(.+?)(?:\s+Hook:|$)/.exec(story); return m ? cut(m[1], 200) : '' }
 function nextMonday(week: string): string { const d = new Date(`${week}T00:00:00Z`); d.setUTCDate(d.getUTCDate() + 7); return d.toISOString().slice(0, 10) }
 
 /** The verdict on one side of an off-day option, read as the full board reads it: only a side bound to what is shown now. */

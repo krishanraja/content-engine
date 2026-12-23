@@ -2781,6 +2781,20 @@ Where a finished off-day post goes and when, as Growth already knows it (Krish, 
 - `const STYLE_CACHE`
 - `function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: PressDeps = {})`
 
+### `apps/control-plane/api/board/_ideaRecord.ts`
+
+The engine's record (one content_ideas row) of an idea he approves on the ideas board, and the words it holds.
+
+- `interface RecordWords`
+- `function headlineOf(story: unknown): string | null`
+- `function recordWords(o: Body): RecordWords | null`
+- `async function makeRecord(db: SupabaseClient, id: string, w: RecordWords, now: string): Promise<boolean>`
+- `const WORD_COLUMNS`
+- `function wordsOpen(row: Body): boolean`
+- `function newWords(row: Body, option: Body, now: string): Body | null`
+- `async function approvedOption(ideas: (week: string) => Promise<Body | null>, week: string, press: Body): Promise<Body |…`
+- `async function takeResearch(db: SupabaseClient, week: string, press: Body, option: Body | null): Promise<void>`
+
 ### `apps/control-plane/api/board/_ideaResearch.ts`
 
 Which research on file belongs to which idea (docs/PUBLISH_BOARDS.md, "Research on an idea"; contract 1.41.0).
@@ -3095,7 +3109,7 @@ One post is one off-day item (docs/PUBLISH_BOARDS.md, "One post, one item"). Rul
 - `function offdayDate(week: string, day: string): string`
 - `async function placeOffday(db: SupabaseClient, ctx: { week: string; id: string; body: Body; who: string; now: string })…`
 - `async function offdayRecord(db: SupabaseClient, pieceId: string, body: Body, now: string): Promise<boolean>`
-- `async function placePick(db: SupabaseClient, ctx: { week: string; day: string; body: Body; now: string }): Promise<{ st…`
+- `async function placePick(db: SupabaseClient, ctx: { week: string; day: string; body: Body; now: string; option?: Body |…`
 - `function ideaReport(week: string, id: string, body: Body, now: string)`
 - `async function afterPress(db: SupabaseClient, ctx: { week: string; collection: string; id: string; body: Body; who: str…`
 

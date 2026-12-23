@@ -175,5 +175,29 @@ await save('picks/fri', { day: 'fri', pick: 'fri-5', idea_id: I, series: 'mind_t
 await db.query(`update content_ideas set scheduled_for = '2026-11-20', state = 'drafting' where id = $1`, [I])
 assert.equal((await one(`select scheduled_for::text d from content_ideas where id = $1`, [I])).d, '2026-11-20', 'his Approve places it, on its day')
 
+// ── an idea the engine holds no record of: his Approve is kept by its id, and its row is made after it, on no day ─────
+// An idea may be proposed under a fresh UUID (docs/PUBLISH_BOARDS.md, "The ideas gate"). Nothing in the gate asks for a
+// row before his press; the row his Approve makes (_ideaRecord.ts makeRecord) still meets the gate for its day.
+const LATER_WEEK = '2026-11-30', FRESH = '5b0c9a4e-6d5e-4b7e-9c53-1f0a2f6f7a11'
+const freshPick = { day: 'mon', pick: 'mon-2', idea_id: FRESH, series: 'follow_the_money', story: 'A rail firm moved its fares.', so_what: 'Commuters pay.', option_sha256: 'a'.repeat(64) }
+const makeRow = () => db.query(`insert into content_ideas (id, idea, state, meta) values ($1, 'The fare rise nobody saw', 'seeded', '{"curation": {}}')`, [FRESH])
+await save('queue/mon-2', { ...press('mon-2', 'next_week', { target_week: '2026-12-07' }), idea_id: FRESH }, 'Krish', LATER_WEEK)
+await save('picks/mon', freshPick, 'engine_operator', LATER_WEEK)
+assert.deepEqual(await rows(`select idea_id from board_approvals_now($1)`, [LATER_WEEK]), [], 'a pick a session saves for it is no approval')
+await refused(`insert into content_ideas (id, idea, scheduled_for) values ($1, 'Straight onto Monday', '2026-11-30')`, [FRESH], NOT_APPROVED,
+  'and a row made for it cannot start on the day')
+await save('picks/mon', { ...freshPick, at: '2026-11-26T10:00:00Z' }, 'Krish', LATER_WEEK)
+assert.deepEqual((await rows(`select doc, outcome from idea_outcomes where idea_id = $1 order by id`, [FRESH])).map(r => [r.doc, r.outcome]),
+  [['queue/mon-2', 'filed'], ['picks/mon', 'approved']], 'his answers on it are kept by its id')
+assert.equal((await rows(`select 1 from content_ideas where id = $1`, [FRESH])).length, 0, 'and none of them needed or made a row')
+await makeRow()
+assert.equal((await one(`select scheduled_for from content_ideas where id = $1`, [FRESH])).scheduled_for, null)
+await assert.rejects(makeRow(), /duplicate key/i, 'a second press at the same moment makes no second row, and is told so in the words makeRecord reads')
+await refused(`update content_ideas set scheduled_for = '2026-12-02' where id = $1`, [FRESH], NOT_APPROVED, 'his approval holds it on its own day alone')
+// The write that places it may bring its words up to the ones he approved, with the old ones kept.
+await db.query(`update content_ideas set scheduled_for = '2026-11-30', state = 'drafting', idea = 'The approved words', meta = meta || '{"words_were": [{"idea": "The fare rise nobody saw"}]}' where id = $1`, [FRESH])
+assert.deepEqual(await one(`select scheduled_for::text d, idea, meta->'words_were'->0->>'idea' was from content_ideas where id = $1`, [FRESH]),
+  { d: '2026-11-30', idea: 'The approved words', was: 'The fare rise nobody saw' })
+
 await db.close()
 console.log('ideas gate: every unapproved route refused; his Approve places exactly its piece on exactly its day; answers append only')

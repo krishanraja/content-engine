@@ -2,6 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { dayDate, type PostedDay } from './_posted.js'
 import { dayLabel, moveDays, todayIn, MOVE_AHEAD_DAYS, REST_DAYS, type LibraryFollower, type MoveDay, type MoveRequest, type MoveResult, type MoveSpec } from './_offdayItems.js'
 import { optionSha, cutSoWhat } from './_gate.js'
+import { approvedOption, makeRecord, newWords, recordWords, takeResearch, wordsOpen } from './_ideaRecord.js'
 import type { PressAction } from './_viewExtras.js'
 
 // A series piece moves to any day, and his Approve on a day that already holds a piece replaces it (docs/PUBLISH_BOARDS.md,
@@ -26,6 +27,10 @@ import type { PressAction } from './_viewExtras.js'
 // approval of it on that day), then each piece's scheduled_for, guarded on the updated_at the board read; the ideas
 // gate on content_ideas checks his approval for every new day, and idea_outcomes records each approval from the
 // revision he saved. Then the research library's index rows follow each piece that moved.
+//
+// An idea he approves over a piece may have no record in the engine yet, or one that says something else: his Approve
+// makes it, or brings it up to the words he approved, as on an empty day (_ideaRecord.ts). It is made only once every
+// other check has passed, so a refused press leaves nothing behind.
 
 type Body = Record<string, unknown>
 const isObj = (v: unknown): v is Body => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
@@ -37,7 +42,7 @@ export const PIECE_ITEM = /^piece:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{
 export const SERIES_OF: Record<string, string> = { mon: 'follow_the_money', wed: 'under_the_hood', fri: 'mind_the_gap' }
 const PICKABLE = ['seeded', 'researching', 'drafting']
 const DAY_ONLY = ['review', 'approved']
-const PIECE_COLUMNS = 'id, idea, thesis, state, scheduled_for, lane_slot, buried_at, published_at, protected_at, meta, updated_at'
+const PIECE_COLUMNS = 'id, idea, thesis, source_url, canonical_url, source_snippet, body, state, scheduled_for, lane_slot, buried_at, published_at, protected_at, meta, updated_at'
 
 const dayKeyOf = (d: string) => DAYS[(new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7]
 const shift = (d: string, n: number) => { const t = new Date(`${d}T00:00:00Z`); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10) }
@@ -80,8 +85,9 @@ export function replaceChoices(now: Date, date: string, title: string): NonNulla
     options: [...days.map(d => ({ value: d.date, label: d.label })), { value: 'later', label: 'Ideas for Later' }, { value: 'alongside', label: `Alongside it on ${dayLabel(date)}` }] }
 }
 
-/** The pick a replacing Approve saves, as an Approve on that option would save it. */
-export interface PickCard { pick: string; idea_id: string; series: string; story: string; so_what: string; option_sha256: string }
+/** The pick a replacing Approve saves, as an Approve on that option would save it. From his Ideas for Later it says the
+ *  board the idea was last on, and its place there (from_week, from_pick). */
+export interface PickCard { pick: string; idea_id: string; series: string; story: string; so_what: string; option_sha256: string; from_week?: string; from_pick?: string }
 
 /** The Approve on a day that already holds a piece (contract 1.13.0): it says what it replaces and asks where the
  *  current piece goes. POST /api/board/<week>/replace with the body and the chosen `current_to`. */
@@ -104,6 +110,8 @@ export interface SeriesDeps {
   now: Date
   /** The research library's index rows of a piece; null when they cannot be written. */
   library?: LibraryFollower | null
+  /** A week's ideas.json (_view.ts readWeekIdeas), for the option behind a replacing Approve. */
+  ideas?: (week: string) => Promise<Body | null>
 }
 
 const SAY: Record<string, string> = {
@@ -117,6 +125,8 @@ const SAY: Record<string, string> = {
   new_elsewhere: 'That idea is already on another day: move it from there.',
   new_not_pickable: 'That idea cannot go on a day now (it is buried, dropped, published or past the draft).',
   changed_words: 'Its words changed since the board was read. The board has reloaded.',
+  no_words: 'That idea is not in the engine, and this press carries no words to record it with, so nothing moved.',
+  record_not_made: 'That idea is not in the engine, and its record could not be made just now, so nothing moved. Press again.',
   not_approved_by_krish: 'The database found no approval of yours for it on that day, so nothing moved.',
 }
 const refuse = (status: number, error: string, extra: Body = {}): MoveResult => ({ status, body: { ok: false, error, line: SAY[error] || null, ...extra } })
@@ -229,6 +239,8 @@ export function replaceInput(body: unknown): { input?: ReplaceRequest; problem?:
   const pk = body.pick
   if (!isObj(pk) || typeof pk.idea_id !== 'string' || !UUID.test(pk.idea_id) || typeof pk.pick !== 'string' || !/^[a-z0-9-]{1,40}$/.test(pk.pick)) return { problem: 'invalid_pick' }
   if (typeof pk.story !== 'string' || typeof pk.so_what !== 'string' || typeof pk.option_sha256 !== 'string') return { problem: 'invalid_pick' }
+  const from = typeof pk.from_week === 'string' && DATE.test(pk.from_week) && typeof pk.from_pick === 'string' && /^[a-z0-9-]{1,40}$/.test(pk.from_pick)
+    ? { from_week: pk.from_week, from_pick: pk.from_pick } : {}
   const note = isObj(body) && typeof body.note === 'string' ? body.note : typeof pk.note === 'string' ? pk.note : null
   if (note && note.length > 2000) return { problem: 'invalid_note' }
   const rp = body.replaces
@@ -241,8 +253,31 @@ export function replaceInput(body: unknown): { input?: ReplaceRequest; problem?:
   else if (isObj(raw) && typeof raw.date === 'string' && DATE.test(raw.date)) current_to = { date: raw.date }
   else return { problem: 'invalid_current_to' }
   return { input: { day, revision: Number(body.revision), replaces: { piece: item[1].toLowerCase(), version: Number(rp.version) }, current_to,
-    pick: { pick: pk.pick, idea_id: pk.idea_id.toLowerCase(), series: SERIES_OF[day], story: pk.story, so_what: pk.so_what, option_sha256: pk.option_sha256, note },
+    pick: { pick: pk.pick, idea_id: pk.idea_id.toLowerCase(), series: SERIES_OF[day], story: pk.story, so_what: pk.so_what, option_sha256: pk.option_sha256, note, ...from },
     at: typeof body.at === 'string' ? body.at : null } }
+}
+
+/** Why an idea cannot go on this date now, or null when it can. */
+function unfit(p: Body, date: string): MoveResult | null {
+  if (p.buried_at || p.state === 'dropped' || p.state === 'published' || p.published_at) return refuse(409, 'new_not_pickable')
+  if (ymd(p.scheduled_for) && ymd(p.scheduled_for) !== date) return refuse(409, 'new_elsewhere')
+  return PICKABLE.includes(String(p.state)) || DAY_ONLY.includes(String(p.state)) ? null : refuse(409, 'new_not_pickable')
+}
+/** The record of an idea the transaction just put on its day, brought up to the option he approved. It said something else
+ *  before his press, and nothing had been made from it (wordsOpen); it is read again here, so one a session began to write
+ *  from in the moment since keeps its words. 'words' when it is written, 'old_words' when it is not: that never undoes his
+ *  Approve, and the answer says so. */
+async function bringUp(db: SupabaseClient, id: string, option: Body): Promise<'words' | 'old_words'> {
+  for (let tries = 0; tries < 2; tries++) {
+    const row = await readPiece(db, id)
+    const now = new Date().toISOString()
+    const change = row && row !== 'error' && !(typeof row.body === 'string' && row.body.trim()) ? newWords(row, option, now) : null
+    if (!row || row === 'error' || !change) return 'old_words'
+    const written = await db.from('content_ideas').update({ ...change, updated_at: now }).eq('id', id).eq('updated_at', row.updated_at).select('id')
+    if (written.error) return 'old_words'
+    if (written.data?.length) return 'words'
+  }
+  return 'old_words'
 }
 
 /** His Approve of an idea on a day that already holds a piece: the new pick, where the old piece goes, both pieces' days,
@@ -253,15 +288,12 @@ export async function replacePick(db: SupabaseClient, week: string, req: Replace
   // The words he approved are the words the press carried.
   if (optionSha({ so_what: cutSoWhat(req.pick.so_what), story: req.pick.story }) !== req.pick.option_sha256
     && optionSha({ so_what: req.pick.so_what, story: req.pick.story }) !== req.pick.option_sha256) return refuse(409, 'changed_words')
-  const [old, fresh] = await Promise.all([readPiece(db, req.replaces.piece), readPiece(db, req.pick.idea_id)])
-  if (old === 'error' || fresh === 'error') return refuse(503, 'board_store_unavailable')
+  const [old, held] = await Promise.all([readPiece(db, req.replaces.piece), readPiece(db, req.pick.idea_id)])
+  if (old === 'error' || held === 'error') return refuse(503, 'board_store_unavailable')
   if (!old || ymd(old.scheduled_for) !== date) return refuse(409, 'not_on_day')
   if (pieceVersion(old) !== req.replaces.version) return refuse(409, 'stale', { version: pieceVersion(old) })
-  if (!fresh || fresh.buried_at || fresh.state === 'dropped' || fresh.state === 'published' || fresh.published_at) return refuse(409, 'new_not_pickable')
-  if (ymd(fresh.scheduled_for) && ymd(fresh.scheduled_for) !== date) return refuse(409, 'new_elsewhere')
-  const update: Body = PICKABLE.includes(String(fresh.state)) ? { state: 'drafting', lane_slot: req.pick.series, protect: true }
-    : DAY_ONLY.includes(String(fresh.state)) ? {} : { refused: true }
-  if (update.refused) return refuse(409, 'new_not_pickable')
+  const cannot = held && unfit(held, date)
+  if (cannot) return cannot
   const goes = req.current_to
   if (typeof goes === 'object') {
     const why = checkDay(goes.date, deps.now)
@@ -272,7 +304,7 @@ export async function replacePick(db: SupabaseClient, week: string, req: Replace
 
   const at = req.at || deps.now.toISOString()
   const pickBody: Body = { day: req.day, pick: req.pick.pick, idea_id: req.pick.idea_id, series: req.pick.series, story: req.pick.story, so_what: req.pick.so_what,
-    option_sha256: req.pick.option_sha256, at, ...(req.pick.note ? { note: req.pick.note } : {}),
+    option_sha256: req.pick.option_sha256, at, ...(req.pick.from_week && req.pick.from_pick ? { from_week: req.pick.from_week, from_pick: req.pick.from_pick } : {}), ...(req.pick.note ? { note: req.pick.note } : {}),
     replaced: { piece_id: req.replaces.piece, to: typeof goes === 'object' ? goes.date : goes } }
   const writes: Array<{ week: string; id: string; body: Body; revision: number }> = [{ week, id: req.day, body: pickBody, revision: req.revision }]
   try {
@@ -283,17 +315,39 @@ export async function replacePick(db: SupabaseClient, week: string, req: Replace
       if (goes !== 'later') writes.push(await placement(db, goes.date, req.replaces.piece, { placed: true, moved: { from_date: date, at }, at }))
     }
   } catch { return refuse(503, 'board_store_unavailable') }
+
+  // The option on the board behind his press. An idea with no record yet gets it here, once everything else has passed. A
+  // press that lands in the moment between can still make the transaction refuse: the record then waits, seeded and on no
+  // day, for his next Approve.
+  const option = !held || wordsOpen(held) ? await approvedOption(deps.ideas ?? (async () => null), week, pickBody) : null
+  let fresh = held
+  if (!fresh) {
+    const words = recordWords(option ?? pickBody)
+    if (!words) return refuse(409, 'no_words')
+    const standing = await pickRevision(db, week, req.day)
+    if (standing === 'error') return refuse(503, 'board_store_unavailable')
+    if (standing !== req.revision) return refuse(409, 'stale')
+    const made = await makeRecord(db, req.pick.idea_id, words, deps.now.toISOString()) ? await readPiece(db, req.pick.idea_id) : null
+    if (!made || made === 'error') return refuse(503, 'record_not_made')
+    // Another press may have made it a moment ago and taken it on: it is held to the same checks as any other.
+    const taken = unfit(made, date)
+    if (taken) return taken
+    fresh = made
+  }
+  const update: Body = PICKABLE.includes(String(fresh.state)) ? { state: 'drafting', lane_slot: req.pick.series, protect: true } : {}
   const oldTo = goes === 'alongside' ? date : goes === 'later' ? null : goes.date
   const fail = await call(db, { actor: 'Krish', kind: 'replace', words: req.pick.note ?? null, writes, pieces: [
     { id: req.replaces.piece, updated_at: old.updated_at, scheduled_for: oldTo, kind: 'replaced', from_date: date, to_place: goes === 'alongside' ? 'alongside' : goes === 'later' ? 'later' : 'day' },
     ...(ymd(fresh.scheduled_for) === date ? [] : [{ id: req.pick.idea_id, updated_at: fresh.updated_at, scheduled_for: date, kind: 'replace', from_date: ymd(fresh.scheduled_for), to_place: 'day', ...update }]),
   ] })
   if (fail) return fail
+  const record = !held ? 'made' : option && newWords(held, option, at) ? await bringUp(db, req.pick.idea_id, option).catch(() => 'old_words' as const) : null
+  await takeResearch(db, week, pickBody, option)
   const followed = await follow(deps, goes === 'alongside' ? [req.pick.idea_id] : [req.pick.idea_id, req.replaces.piece])
   const title = titleOf(old)
   const where = goes === 'alongside' ? `stays on ${dayLabel(date)} beside it` : goes === 'later' ? 'is back in your Ideas for Later' : `moved to ${dayLabel(goes.date)}, approved for that day`
   return { status: 200, body: { ok: true, day: req.day, date, piece: req.pick.idea_id, replaced: { piece: req.replaces.piece, title, to: oldTo, place: typeof goes === 'object' ? 'day' : goes },
-    line: `Approved for ${dayLabel(date)}. "${cut(title, 80)}" ${where}.`,
+    line: `Approved for ${dayLabel(date)}. "${cut(title, 80)}" ${where}.${record === 'old_words' ? ' Its record in the engine still has its earlier words.' : ''}`, ...(record ? { record } : {}),
     weeks: [...new Set([week, oldTo ? mondayOf(oldTo) : null].filter(Boolean))], followed } }
 }
 
