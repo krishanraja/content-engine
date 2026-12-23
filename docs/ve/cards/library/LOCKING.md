@@ -28,6 +28,38 @@ python render.py --unlock <id> --reason ROUND-BRIEF.md
 
 The command checks the ID in the brief and records the file name and hash alongside the original approval. A reviewer can also withdraw an approval with a plain-text reason. The item returns to pending approval. After a revision, present the new render to Krish and lock it with his new words.
 
+## Compare two machines
+
+If a lock differs, hold the affected production run. On the original signing machine and the machine
+that failed, check out the same revision. From the **repository root** run the following once per host.
+Pick a new JSON file in an existing private directory outside the checkout.
+
+```sh
+python3 -B docs/ve/cards/library/render.py --check-locks --report "$HOME/library-check.json"
+```
+
+Keep the exit code and the report together. The comparison comes from the same capture as the lock check.
+Read `result` first. Only `match` with a successful exit verifies the recorded locks. `no-locks` means
+there were no approved IDs. For `inputs-changed`, inspect `changed_inputs`, stop concurrent changes and
+rerun. For `incomplete`, a missing report or truncated JSON, check the dependency or capture error and
+use a new path. An interrupted run cannot establish a match.
+
+For `mismatch`, compare `revision`, the file hashes in `sha256` and the two `runtime` records.
+Read the affected template's `different`, `expected` and `observed` fields. The stage locates the
+earliest difference. It cannot identify a cause on its own.
+
+| Stage | First comparison |
+| --- | --- |
+| `geometry-or-timing` | Canvas, frame count and rate. |
+| `before-encoding` | Source RGB, including the opening and settled frames. Compare browser build, OS, Playwright, fonts and Library inputs before investigating the encoder. |
+| `decoded-video` | Source RGB matched. Compare FFmpeg builds, encoding and decoding. |
+| `capture-incomplete` | Check the capture error. Treat this run as unverified. |
+| `other` | Compare all reported fields with the signed entry. |
+
+Keep the evidence private. Preserve the ledger and saved exports. Identical repeated failures on a
+second machine do not authorise replacing a hash. The Library maintainer must establish a reproducible
+match or follow the explicit revision and approval process above.
+
 ## What gets rendered
 
 The first full or changed-only render creates `.scratch/library/out/render-manifest.json` at the worktree root. It records the inputs and file hashes for each active template. Earlier renders without a manifest need one baseline run. The planner follows the item's registry entry, nested slides, drawing functions, SVG symbols, fonts, crops, evidence and house stills. A shared mark or photograph invalidates its consumers. An edit to the common rendering code can affect every item.

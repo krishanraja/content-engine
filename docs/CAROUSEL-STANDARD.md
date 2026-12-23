@@ -158,9 +158,43 @@ the measurement rules. A different headline cannot fix the site line. Keep the r
 
 A separate host check found that both video outro locks disagreed before encoding on Linux x86-64. The first and
 settled frames matched one another across the signing revision (`2bb5e5f`) and this checkout on the same host.
-The ledger does not identify the signing environment. Use the known approved host and run `render.py --check-locks`.
-Record its OS, browser and build, Playwright, font file hashes and FFmpeg version beside the verification log.
-Preserve the signed hashes. Even a passing lock check leaves all of the card checks in force.
+The ledger does not identify the signing environment. [Compare the two machines](ve/cards/library/LOCKING.md#compare-two-machines)
+on the same revision. Preserve the signed hashes. Even a passing lock check leaves all of the card checks in force.
+
+### Review a held layout
+
+From the repository root, set `piece`, `set`, `deck` and `out` to the piece ID, assigned set, checked deck
+file and carousel directory. Set `private` to an existing private folder outside the output. Give each
+attempt a new HTML name. During an authorised run, ask the maker to keep the layout before temporary
+slides disappear.
+
+```sh
+python3 scripts/carousel_make.py "$piece" --set "$set" --deck "$deck" --out "$out" \
+  --report "$private/attempt.html"
+```
+
+The report exists only if the maker reaches layout and can save the inspection. Earlier failures,
+including a failed Library lock, leave the receipt as the place to start. An HTML report can survive
+a later failure. Always check the current maker receipt before handoff.
+
+For an **existing** candidate set, inspect the pixels locally without making a receipt. Supply the
+matching deck and every PNG once, in reading order. Use four to seven 1,080 × 1,350 images of at
+most 8 MiB each. For a held render, use the saved report above. The prior files left in `out` can
+belong to an earlier attempt.
+
+```sh
+python3 scripts/carousel_check.py --cards --deck "$deck" --report "$private/inspection.html" \
+  "$out"/carousel/slide-*.png
+```
+
+Exit 0 means no layout findings, 1 means inspect the findings, and 2 means correct the inputs or
+report path. Leave out `--receipt`. Tab to a card and press Enter. Toggle **Show margins and centre line**
+and **Enlarge cards** with Space. Read the actual image against the deck, especially labels, numbers
+and credits. Check the image digest under **Measurements and file**. The report pairs by order.
+It cannot certify the words, the signed templates, a repeat check or a publishing decision.
+Keep it private and outside delivery folders.
+
+### Other Library routes
 
 A meme carousel uses a checked deck and the Library’s `meme` set. Single images need no deck. Currently a single meme
 image, a tall meme with its clip and a Notes image (`social-meme`, `social-meme-video`, `social-note-image`) have no

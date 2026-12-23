@@ -14,6 +14,9 @@ content.krishraja.com/board pages redirect there. Earlier board instructions are
 It includes a private rehearsal with no account, a comparison of the edited words and the commands
 to recover the previous verified version. Keep the current files until the replacement verifies.
 
+**Checking the artwork?** [Inspect the artwork](docs/CHECKED_PACKS.md#inspect-the-artwork) to
+see what a feed crops, where captions can hide the image and who can clear a held carousel.
+
 The engine behind Krish Raja's media business: makeyourmindup, his
 publication (hosted on Substack, with its cover page at makeyourmindup.ai), and
 every asset made from it (the article, both cuts, thumbnails, covers, carousels, memes, Notes and

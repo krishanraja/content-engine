@@ -25,6 +25,38 @@ The source notes in the drill are calculations on synthetic rows. No judge, owne
 
 With a screen reader, start at the first heading and read **Next step**. Tab reaches the sections below it. Enter or Space opens and closes each one. In **Files and checksums**, listen for the filename, its status and the digest as separate items. **Changed** means the file differs from the previous pack. The page states the approval boundary separately, near the top.
 
+## Inspect the artwork
+
+For a pack built with `cover_set`, keep the five original images, `covers.json` and its own
+`repeat-gate.json` together. Use the [Library playbook](ve/cards/library/COVERS-PLAYBOOK.md#hand-off-five-files)
+to make them. The drill above uses text only. To inspect an existing artwork pack, replace
+`PACK` with its dated folder and `WORK` with an existing private directory outside the output.
+
+```sh
+python3 scripts/post-pack/build.py --inspect "PACK" --report "WORK/artwork.html"
+python3 scripts/post-pack/send.py "PACK" --dry-run
+```
+
+Read **Next step** first. If a file has changed, keep both versions and rebuild from the originals.
+An unavailable preview is a reason to open the original. Older packs can lack the artwork checks.
+
+1. Open **Compare the Substack crop**. Use the arrow keys to switch between the whole cover, shaded edges
+   and a centred 3:2 crop. Check the first and last letters, the figure and the credit. At 1,200 × 630
+   the crop removes 127.5 pixels from each side. A feed can place it differently.
+2. Open **Check the tall images**. Compare the tall JPEG with **Show vertical cover** selected and cleared.
+   Check the middle 3:4 in **Grid**, then the areas shaded for **Reels**, **TikTok** and **Shorts**.
+   Read the art at phone size. A chart or a logo can sit behind a control even when the scan found no words.
+3. Read the warnings in `READ ME.txt`, inspection and the dry run. A different cover date needs a human check.
+   An unread corrections list is still unread. Check the list and any judge card before a real decision.
+   A skipped text scan needs a manual check or a fresh build with FFmpeg and Tesseract available.
+   The pack stores possible overlap counts and the guide version. It discards the recognised words.
+   If the channel guide changed, review a fresh build against the new guide.
+
+Only an authorised production build can replace the dated package. Keep the HTML private. It contains
+the actual pictures and can contain unpublished text. Build and send reject a marked report even when renamed.
+For slides, use the [carousel review](CAROUSEL-STANDARD.md#review-a-held-layout). For a failed signed frame,
+the [Library check](ve/cards/library/LOCKING.md#compare-two-machines) identifies the first difference.
+
 ## Check a real edit before replacing anything
 
 In the commands below, replace `PACK` with the current dated folder, `DIR` with its parent and `WORK` with the private source directory. Use a short path such as `C:\packs` on Windows to leave room for archived names. Use `python` there if that is how Python 3.12 is installed.
