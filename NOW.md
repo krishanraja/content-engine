@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
 - The standards check-in of 2026-12-23 grouped the new floor standards; config/floor-groups.json holds 135 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-23)
 - Every Python test now runs after each merge, and before one when the pinned Python changes. Until 23 December a pull request that changed the pinned Python ran no Python test at all, and the full verify after merge left out the 124 that no vitest test starts, so #1209 broke `tests/story_wall_test.py` on main while both stayed green. All of them pass now. (2026-12-23)
 - The ideas board for the week of 28 December passes its gate and is on the live board: 43 open ideas (20 main, 23 for the off days), each held to its own checked research, which its card opens. Nothing on it is approved, placed or scheduled. (2026-12-23)
@@ -52,15 +53,12 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - A piece Krish recorded that has not gone out now counts as recent however old it is, so the ideas run can see that its story is taken. The four recordings of 17 November had dropped out after 21 days, and an idea made for 4 January told one of their stories again; it was kept off that board. (2026-12-23)
 - The local pack checks now distinguish Windows short names from redirected directories. A redirected inspection keeps saved versions private. (2026-12-22)
 - The local register drill verified 24 distinct IDs in 42 rows, held changed evidence and stale approvals, and restored one current package. Production artwork remains held on the tested Linux host. No publication was recorded. (2026-12-22)
-- A research document's note reaches the ideas board whole (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research"). The first version, merged an hour earlier, cut a note at 300 characters; the documents filed tonight carry about 600, and end on where the research is weakest, so the cut took off the part a reader most needs. `noteWords` in `apps/control-plane/api/board/_ideaResearch.ts`; the view contract stays at 1.41.0. (2026-12-22)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-23 `scripts/verify-quick.mjs` (`--python`), `.github/workflows/full-verify.yml`, `docs/AGENTS-REFERENCE.md`, one test.
-- 2026-12-23 `docs/plans/2026-12-28-week/`, and the seven carried-over memes in `docs/plans/2026-12-21-week/ideas.json`.
-- 2026-12-23 `docs/plans/2027-01-04-week/`, the first section of `WORKBENCH.md`.
-Older lines: `docs/history/2026-12-23-NOW-moved-5.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-23-NOW-moved-6.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
