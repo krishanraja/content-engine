@@ -1,0 +1,123 @@
+"""The optional report must describe the real lock verdict and leave approvals alone."""
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
+import io
+import json
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+LIBRARY = Path(__file__).resolve().parents[1] / 'docs/ve/cards/library'
+sys.path.insert(0, str(LIBRARY))
+import lock_report
+import render
+import render_lock
+
+
+class CheckReport(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
+        self.here = self.base / 'checkout/docs/ve/cards/library'
+        self.here.mkdir(parents=True)
+        self.output = self.base / 'check.json'
+        self.lock = self.here / 'lock.json'
+        self.fp = dict(width=1080, height=1920, frames=90, fps=25, first_rgb24_sha256='1' * 64,
+                       settled_rgb24_sha256='2' * 64, source_rgb24_sha256='3' * 64, decoded_yuv420p_sha256='4' * 64)
+        self.rows = [dict(id=name, approved_by='private name', date='2026-12-09', words='private words',
+                          renderer='browser', fingerprint=self.fp) for name in ('one', 'two')]
+        registry = json.dumps(dict(items=[dict(id=row['id']) for row in self.rows]))
+        (self.here / 'library.json').write_text(registry)
+        (self.here / 'library.html').write_text('const registry=' + registry + ';\n')
+        self.book(self.rows)
+        self.enterContext(patch.object(render, 'HERE', self.here))
+        self.enterContext(patch.object(lock_report, 'command', return_value=''))
+        page = SimpleNamespace(context=SimpleNamespace(browser=SimpleNamespace(version='141.0')))
+        self.enterContext(patch.object(render, 'capture_page', return_value=nullcontext(page)))
+        self.enterContext(redirect_stdout(io.StringIO()))
+        self.enterContext(redirect_stderr(io.StringIO()))
+
+    def book(self, rows):
+        self.lock.write_text(json.dumps(dict(version=1, locked=rows, pending_approval=[], history=[])))
+
+    def run_check(self, *args):
+        with patch.object(sys, 'argv', ['render.py', *(args or ['--check-locks', '--report', str(self.output)])]):
+            render.main()
+
+    def result(self, verdict):
+        raw = self.output.read_text(encoding='utf-8')
+        self.assertNotIn('private', raw)
+        self.assertNotIn(self.base.name, raw)
+        data = json.loads(raw)
+        self.assertEqual(data['result'], verdict)
+        return data
+
+    def test_pass_and_no_second_capture(self):
+        prior = self.lock.read_bytes()
+        with patch.object(render_lock, 'fingerprint', return_value=self.fp) as capture:
+            self.run_check()
+            self.assertEqual(capture.call_count, 2)
+        data = self.result('match')
+        self.assertEqual(data['runtime']['chromium'], '141.0')
+        self.assertEqual(data['locked'], 2)
+        self.assertEqual(data['changed_inputs'], [])
+        self.assertEqual(data['templates'][0]['observed'], self.fp)
+        self.assertEqual(self.lock.read_bytes(), prior)
+
+    def test_source_and_decoder_disagreements_keep_the_normal_failure(self):
+        bad = [dict(self.fp, source_rgb24_sha256='a' * 64), dict(self.fp, decoded_yuv420p_sha256='b' * 64)]
+        with patch.object(render_lock, 'fingerprint', side_effect=bad), self.assertRaisesRegex(ValueError, 'one, two'):
+            self.run_check()
+        rows = self.result('mismatch')['templates']
+        self.assertEqual([r['stage'] for r in rows], ['before-encoding', 'decoded-video'])
+        self.assertEqual([r['observed'] for r in rows], bad)
+        self.assertEqual(rows[0]['different'], ['source_rgb24_sha256'])
+        self.assertEqual(lock_report.stage(['fps']), 'geometry-or-timing')
+
+    def test_dependency_failure_records_no_invented_frames(self):
+        with patch.object(render_lock, 'fingerprint', side_effect=[OSError('private path'), self.fp]), \
+                self.assertRaisesRegex(ValueError, 'for one'):
+            self.run_check()
+        rows = self.result('incomplete')['templates']
+        self.assertIsNone(rows[0]['observed'])
+        self.assertEqual(rows[1]['stage'], 'match')
+
+    def test_input_changed_during_capture(self):
+        def edit(*_):
+            self.assertEqual(json.loads(self.output.read_text())['result'], 'incomplete')
+            (self.here / 'paint.js').write_text('private')
+            return self.fp
+        with patch.object(render_lock, 'fingerprint', side_effect=edit), self.assertRaisesRegex(ValueError, 'inputs changed'):
+            self.run_check()
+        self.assertEqual(self.result('inputs-changed')['changed_inputs'], ['docs/ve/cards/library/paint.js'])
+
+    def test_unreadable_ledger_and_no_locks_are_never_a_match(self):
+        self.lock.write_text('{')
+        with self.assertRaises(ValueError):
+            self.run_check()
+        self.assertIsNone(self.result('incomplete')['locked'])
+        self.output.unlink()
+        self.book([])
+        self.run_check()
+        self.assertEqual(self.result('no-locks')['locked'], 0)
+
+    def test_no_approvals_or_overwrites(self):
+        prior = self.lock.read_bytes()
+        for args in ([], ['--changed'], ['--unlock', 'one', '--reason', 'private'],
+                     ['--lock', 'three', '--approved-by', 'private', '--words', 'private']):
+            with self.assertRaises(SystemExit):
+                self.run_check(*args, '--report', str(self.output))
+            self.assertFalse(self.output.exists())
+        for path in (self.here.parents[3] / 'report.json', self.base / 'invalid.txt', self.lock):
+            with self.assertRaises(ValueError):
+                self.run_check('--check-locks', '--report', str(path))
+        self.assertEqual(self.lock.read_bytes(), prior)
+        self.output.write_text('keep')
+        with self.assertRaises(FileExistsError):
+            self.run_check()
+        self.assertEqual(self.output.read_text(), 'keep')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -85,10 +85,11 @@ def ledger(here):
     return value
 
 
-def verify(rows, items, capture, scratch):
+def verify(rows, items, capture, scratch, *, observe=None):
     failed = []
     for row in rows:
         key = row['id']
+        actual = different = None
         try:
             if key not in items:
                 raise ValueError('missing or retired template')
@@ -100,6 +101,8 @@ def verify(rows, items, capture, scratch):
         except (Exception, SystemExit) as exc:
             print(f'LOCK FAILED {key}: {exc}',file=sys.stderr,flush=True)
             failed.append(key)
+        if observe:
+            observe(row, actual, different)
     if failed:
         raise ValueError('Lock check failed for '+', '.join(failed))
     print(f'Lock check passed ({len(rows)} locked template(s)).',flush=True)
