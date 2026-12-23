@@ -1,5 +1,10 @@
 # The cover and thumbnail standard (headline first, fewest parts)
 
+For new artwork use the [Library playbook](../ve/cards/library/COVERS-PLAYBOOK.md#hand-off-five-files)
+and [inspect the crops and channel guides](../CHECKED_PACKS.md#inspect-the-artwork).
+The November drawer references below document the earlier decisions. The 26 November ruling
+retired those commands for production.
+
 Status: approved. Krish, 2026-11-09: "approve the cover standard as written". It binds every cover and thumbnail made
 from now on. It reaches the rejection floor (`floor.py --format cover`) through the Rejections engine
 (krishanraja/taste-engine since 30 Nov 2026), which alone writes `config/rejection-floor.json`; the cover drawer's defaults

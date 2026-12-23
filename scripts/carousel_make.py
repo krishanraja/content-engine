@@ -4,7 +4,7 @@
 Krish, 26 Nov 2026: "Tell the Content-engine story intelligence for makeyourmindup v5 session that it is to enforce
 carousel formatting." Every carousel content-engine makes goes through here (config/carousel-format.json route):
 
-    python3 scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder>
+    python3 scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder> [--report PRIVATE.html]
 
 1. The Library must be on this checkout (scripts/library/make_piece.py and scripts/covers/make_covers.py, which land
    on main since #984). Absent: it refuses with "the v5 Library is not on this checkout yet" (exit 2) and
@@ -57,7 +57,7 @@ RECOVERY = {
     'dependencies': ('Library maintainer', 'Check that both Library and cover tools are present on this checkout.'),
     'deck': ('Editor', 'Match the piece, set and text slots to the deck before drawing any slides.'),
     'library': ('Library maintainer', 'Check the Library refusal below. Keep the previous images aside.'),
-    'signed frames': ('Library maintainer', 'Run python3 docs/ve/cards/library/render.py --check-locks on the signing host. Preserve the signed hashes.'),
+    'signed frames': ('Library maintainer', 'Run python3 docs/ve/cards/library/render.py --check-locks --report <new-private-file.json> on the signing host. Preserve the signed hashes.'),
     'cover': ('Cover maker', 'Check the fitted cover words, source and measured cover receipt together.'),
     'slide set': ('Editor', 'Rebuild the complete deck in a fresh output folder. Never mix slides across runs.'),
     'layout': ('Editor', 'Review each named slide at phone size. Refer fixed template conflicts to the Library maintainer.'),
@@ -104,29 +104,9 @@ def _record(path, record):
 
 def _install(stage, out, receipt):
     """Move only this maker's outputs. Roll back the batch if a file cannot be installed."""
-    backup = stage / '.previous'
     files = sorted(path.relative_to(stage) for path in stage.rglob('*') if path.is_file())
     files.remove(receipt)
-    files.append(receipt)
-    replaced = []
-    try:
-        for name in files:
-            target = out / name
-            if target.resolve() != target or (target.exists() and not target.is_file()):
-                raise OSError(f'refusing to replace a link or directory at {target}')
-            target.parent.mkdir(exist_ok=True, parents=True)
-            if target.exists():
-                (backup / name).parent.mkdir(exist_ok=True, parents=True)
-                target.replace(backup / name)
-            replaced.append(name)
-            (stage / name).replace(target)
-    except OSError:
-        for name in reversed(replaced):
-            if (backup / name).exists():
-                (backup / name).replace(out / name)
-            else:
-                (out / name).unlink(missing_ok=True)
-        raise
+    cover_outputs.install(stage, out, files, receipt)
 
 
 def repeat_gate(piece, slides, out):
@@ -135,16 +115,26 @@ def repeat_gate(piece, slides, out):
     receipt = Path(out) / 'repeat-gate.json'
     code = gate.main(['--format', 'carousel', '--piece', str(piece), '--files', *map(str, slides), '--receipt', str(receipt)])
     if code in (0, 3):
-        problems, _ = gate.handoff_problems(receipt, [hashlib.sha256(p.read_bytes()).hexdigest() for p in slides])
+        record = gate.read_receipt(receipt)
+        files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in slides}
+        problems, _ = gate.file_handoff(record, files, fmt='carousel', piece=str(piece))
         if problems:
             raise Refused('\n'.join(problems))
+        if (code == 3) != (record.get('unread') is True):
+            raise Refused('The repeat check and its receipt disagree. Run the complete carousel check again.')
     return code, receipt
 
 
-def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate):
+def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate, *, report=None):
     """Make the carousel, or Refused. Returns the receipt."""
     fmt = carousel_format.rules()
     out = Path(out).resolve()
+    if report:
+        import carousel_review
+        try:
+            report = carousel_review.destination(report, [out])
+        except (OSError, ValueError) as error:
+            raise Refused(str(error), 2) from error
     out.mkdir(parents=True, exist_ok=True)
     lock = out / '.covers-running'
     try:
@@ -169,7 +159,7 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
             raise Refused(refusal, 2)
         with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
             stage = Path(folder)
-            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held)
+            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report)
             held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
@@ -187,7 +177,7 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         lock.unlink()
 
 
-def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
+def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
     held['stage'] = 'deck'
     raw = deck_path.read_bytes()
     deck = json.loads(raw.decode('utf-8'))
@@ -223,7 +213,13 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held):
     rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
-    found, _ = carousel_check.cards_problems(paths, deck)
+    found, cards = carousel_check.cards_problems(paths, deck)
+    if report:
+        import carousel_review
+        if deck_path.read_bytes() != raw or rec['deck_sha256'] != held['deck_sha256']:
+            raise Refused('The deck changed during the layout check. Run it again.')
+        saved = carousel_review.save(report, slides, deck, rec, cards, found, exclude=[out])
+        print(f'Private layout review saved to {saved}')
     if found:
         raise Refused('the drawn carousel does not hold the format:\n  ' + '\n  '.join(found))
     held['stage'] = 'repeat check'
@@ -249,9 +245,10 @@ def main(argv=None, run=subprocess.run):
     ap.add_argument('--set', required=True, dest='set_name')
     ap.add_argument('--deck', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--report', help='New private layout review HTML outside the output folder')
     a = ap.parse_args(argv)
     try:
-        rec = make(a.piece, a.set_name, a.deck, a.out, run)
+        rec = make(a.piece, a.set_name, a.deck, a.out, run, report=a.report)
     except Refused as r:
         print(f'carousel_make: REFUSED {r}', file=sys.stderr)
         return r.code

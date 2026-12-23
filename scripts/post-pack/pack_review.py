@@ -13,9 +13,10 @@ from html import escape
 from pathlib import Path
 
 import library
+from pack_cover import cover_details
 from pack_evidence import SourceNote, read_evidence
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
-                            current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
+                            cover_notes, current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
 
 
 @dataclass
@@ -407,6 +408,11 @@ class Review:
         return ('The files match.', 'Every file listed in the local manifest is present and unchanged.',
                 'Check the article, sources and current decisions in Control Center before use.')
 
+    def cover_notes(self):
+        if self.current and 'cover_checks' in self.current.data:
+            return cover_notes(self.current.data['cover_checks'])
+        return []
+
     def lines(self):
         title, reason, action = self.message()
         lines = [title]
@@ -418,6 +424,7 @@ class Review:
                 lines.append(f'Changes   {len(groups)} groups of lines. Open the private report to read each one.')
         lines.extend([reason, 'Next      ' + action])
         lines.extend('Writer    ' + note for note in self.interrupted)
+        lines.extend('Cover     ' + note for note in self.cover_notes())
         if self.evidence is not None:
             lines.append('Saved sources for the packed article only. Check the current evidence before use.')
             for note in self.evidence:
@@ -615,17 +622,23 @@ def render(result):
     if result.interrupted:
         notes = ''.join(f'<li>{escape(note)}</li>' for note in result.interrupted)
         unfinished = f'<section class="next"><h2 class="label">Unfinished work</h2><ul>{notes}</ul></section>'
+    covers = cover_details(result)
+    css = stylesheet()
+    images = ''
+    if 'data:image/png;base64,' in covers:
+        css += Path(__file__).with_name('pack_cover.css').read_text(encoding='utf-8')
+        images = ' img-src data:;'
     return f'''<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">{PRIVATE_MARKER}<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>{escape(title)} · Content Engine</title><style>{stylesheet()}</style></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';{images} font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{escape(title)} · Content Engine</title><style>{css}</style></head>
 <body class="{'hold' if result.status else 'verified'}"><main>
 <header><p>Content Engine</p><p class="status">{heading}</p></header>
 <p class="scope">{'Synthetic rehearsal.' if result.rehearsal else 'Local review only.'} Approval and publication unchecked.</p>
 <p class="label"><bdi>{escape(subject)}</bdi></p><h1>{escape(title)}</h1>
 {focus}<p>{escape(reason)}</p>{warning}
-<section class="next"><h2 class="label">Next step</h2><p>{escape(action)}</p></section>
+<section class="next"><h2 class="label">Next step</h2><p>{escape(action)}</p></section>{covers}
 {unfinished}{reused}
 <section class="next"><h2 class="label">Local pack</h2><p>{escape(local)}</p></section>
 {comparison}{source_details(result)}{file_details(result)}{version_details(result)}
@@ -638,18 +651,29 @@ A revised script needs its own review. Check each caption, image and slide again
 '''
 
 
-def write_report(result, target):
-    """Never overwrite an existing file, or put private excerpts in a deliverable pack."""
+def private_path(target, exclude):
+    """Keep local diagnostics outside the deliverables and any earlier versions."""
     path = Path(target).absolute()
     parent = path.parent.resolve()
-    pack = result.folder.resolve()
     if path.suffix.lower() != '.html' or not parent.is_dir():
         raise PackError('Choose a new .html file in an existing private folder.')
-    if parent.is_relative_to(pack) or any((p / MANIFEST).exists() or (p / ARCHIVED).exists()
-                                         or p.name.startswith(('.previous-', '.building-', '.restoring-'))
-                                         for p in (parent, *parent.parents)):
+    if any(parent.is_relative_to(root.resolve()) for root in exclude) or any(
+            (p / MANIFEST).exists() or (p / ARCHIVED).exists()
+            or p.name.startswith(('.previous-', '.building-', '.restoring-')) for p in (parent, *parent.parents)):
         raise PackError('Save the private review outside every pack and its history.')
-    html = render(result).encode('utf-8')
+    if path.exists() or is_link(path):
+        raise PackError('This report path is already in use. Choose a new .html name.')
+    return path
+
+
+def write_report(result, target):
+    """Never overwrite an existing file, or put private excerpts in a deliverable pack."""
+    path = private_path(target, [result.folder])
+    return write_private_html(path, render(result))
+
+
+def write_private_html(path, document):
+    html = document.encode('utf-8')
     try:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     except FileExistsError:
