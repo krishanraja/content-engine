@@ -140,7 +140,8 @@ style instead: name its id in an idea's `style_from`. One already made
 **Half and half.** Each publishing day (Monday, Wednesday, Friday) has at
 least one option from his asks (`source_kind` `his` or `inspo`) and at least
 one from engine research (`source_kind` `engine`). No idea repeats a piece
-made or scheduled in the 21 days before the week (`sources.json` `recent`).
+made or scheduled in the 21 days before the week, or one he recorded that has
+not gone out, however old (`sources.json` `recent`; those carry `waiting`).
 `board_feed.py cover <Monday>` checks all three.
 
 **Every idea is a full story pitch**, and test 6 in full: `.agents/skills/plan-week/references/ideas-gate.md`.
@@ -271,7 +272,8 @@ he ticks: `references/inspiration-piece.md`.
    creator moves with his angle; `claims`, taste claims (form only;
    evidence, never a rule until he approves one); `asks`, every card he
    typed words on (see "his asks" above); `recent`, the pieces of the last
-   21 days. `must_cover` lists every routed card, every ask and every
+   21 days and every recorded piece still waiting to go out (`waiting`).
+   `must_cover` lists every routed card, every ask and every
    board item holding his words: each one goes in some idea's `covers`, or
    in ideas.json `accounted` with the reason it is not on the board. The
    gather stops when production has no `inspiration` block, and the board

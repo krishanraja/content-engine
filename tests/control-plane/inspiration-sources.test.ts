@@ -160,6 +160,21 @@ describe('the Inspiration House block', () => {
     ] })
     expect(out.recent).toEqual([{ id: 'p1', idea: 'Who pays', state: 'published', scheduled_for: '2026-10-26', series: 'follow_the_money', covers: ['card-9'] }])
   })
+
+  // 23 Dec 2026: four pieces he recorded on 17 November had not gone out, and 21 days later the run could not see them.
+  // The January board was about to offer one of their stories a second time.
+  it('a piece he recorded that has not gone out is listed however old it is, once, and marked waiting', () => {
+    const recorded = { state: 'drafting', lane_slot: 'under_the_hood', scheduled_for: '2026-11-18', published_at: null, meta: { takes_in: { by: 'Krish', files: [{ name: 'long.mp4' }] } } }
+    const out = buildInspiration({ weekStart: '2027-01-04', items: [], recentPieces: [
+      { id: 'recorded', idea: 'Build or buy', ...recorded },
+      { id: 'recorded', idea: 'Build or buy', ...recorded },
+      { id: 'went-out', idea: 'Went out', ...recorded, state: 'published', published_at: '2026-11-19T07:00:00Z' },
+      { id: 'never-recorded', idea: 'Never recorded', ...recorded, meta: {} },
+      { id: 'later', idea: 'On this board', ...recorded, scheduled_for: '2027-01-04' },
+      { id: 'lately', idea: 'Lately', state: 'drafting', lane_slot: null, scheduled_for: '2026-12-21', meta: {} },
+    ] })
+    expect(out.recent.map(r => [r.id, r.waiting])).toEqual([['lately', undefined], ['recorded', true]])
+  })
   // Krish, 2026-11-17: "If I put actual feedback in the inspiration board as to why I like something, that is not really
   // a guess is it?" The engine's read of a card (inspirationhouse tag-v4) rides each card, labelled grounded or bare.
   describe('the engine read of each card', () => {
