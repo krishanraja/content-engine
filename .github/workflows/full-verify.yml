@@ -101,6 +101,11 @@ jobs:
           VE_REQUIRE_OCR: '1'
           INCIDENTS_OFFLINE: '1'
         run: python scripts/check_failures.py --run
+      # The Python tests no vitest test starts. A pull request runs only the ones that name a file it changed, so a change
+      # that breaks another one shows here, by name (tests/story_wall_test.py, 23 Dec 2026).
+      - name: Every other Python test
+        if: runner.os == 'Linux'
+        run: node scripts/verify-quick.mjs --python
 
   browser-buttons:
     # Every Download, Copy picture and Copy button on a built publish page,

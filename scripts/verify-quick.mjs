@@ -10,18 +10,20 @@
 //   - the publishing-safety tests every time, touched or not (the publish, secret and taste guards, the teleprompter
 //     send, the copy lint, the floor, the board's view contract, no Claude routines),
 // and falls back to the whole suite when shared config changed (package.json, the lockfile, vitest or TypeScript
-// config, the pinned Python). The full `npm run verify`, on Linux and Windows with the browser jobs, runs after merge
-// in .github/workflows/full-verify.yml and never blocks one.
+// config, the pinned Python): every vitest test, and every Python test no vitest test starts. The full `npm run verify`,
+// on Linux and Windows with the browser jobs, runs after merge in .github/workflows/full-verify.yml and never blocks one.
 //
 //   npm run verify:quick                    # against origin/main
 //   VERIFY_BASE=<ref> npm run verify:quick  # against another base
 //   npm run verify:quick -- --plan          # print what it would run, run nothing
+//   npm run verify:quick -- --python        # only the Python tests no vitest test starts, all of them (full-verify.yml)
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { basename, join } from 'node:path'
 
 const ROOT = process.cwd()
 const PLAN = process.argv.includes('--plan')
+const PYTHON_ONLY = process.argv.includes('--python')
 const WIN = process.platform === 'win32'
 const PY = process.env.PYTHON || (WIN ? 'python' : 'python3')
 
@@ -108,6 +110,11 @@ const PY_TESTS = readdirSync('tests').filter((n) => n.endsWith('_test.py')).map(
   .filter((f) => !CARD_ONLY_PY.has(f) && !browserOnly(f))
 const names = (file, body) => body.includes(file) || (!GENERIC.has(basename(file)) && basename(file).length >= 6 && body.includes(basename(file)))
 
+// The Python tests that nothing else starts: `npm run test` runs vitest alone, and some vitest tests run a Python test
+// themselves. Until 23 Dec 2026 a whole-suite run left these out, and so did the full verify after merge: a pull request
+// that moved the pinned Python broke tests/story_wall_test.py and both stayed green.
+const pythonAlone = () => PY_TESTS.filter((f) => !TS_TESTS.some((t) => read(t).includes(basename(f))))
+
 function packageMoved() {
   let before
   try { before = JSON.parse(git('show', `${BASE}:package.json`)) } catch { return true }
@@ -115,11 +122,11 @@ function packageMoved() {
 }
 
 function plan(changed) {
-  if (changed === null) return { full: true, ts: [], py: [] }
+  if (changed === null) return { full: true, ts: [], py: pythonAlone() }
   const trigger = changed.find((f) => FULL_SUITE.some((r) => r.test(f))) || (changed.includes('package.json') && packageMoved() ? 'package.json' : undefined)
   if (trigger) {
     console.log(`verify:quick: ${trigger} changed; running the whole unit suite.`)
-    return { full: true, ts: [], py: [] }
+    return { full: true, ts: [], py: pythonAlone() }
   }
   const live = changed.filter((f) => existsSync(f))
   const ts = new Set([...ALWAYS_TS.filter((f) => existsSync(f)), ...TS_TESTS.filter((f) => ALWAYS_TS_PATTERN.test(f))])
@@ -148,15 +155,23 @@ function run(label, cmd, args) {
 }
 
 const t0 = Date.now()
+if (PYTHON_ONLY) {
+  // Every one runs before it answers, so a red main names each test that broke, not only the first.
+  const failed = pythonAlone().filter((f) => {
+    console.log(`\n> python ${f}`)
+    return !PLAN && spawnSync(PY, [f], { cwd: ROOT, stdio: 'inherit', shell: WIN, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }).status !== 0
+  })
+  console.log(failed.length ? `\nPython tests FAILED: ${failed.join(', ')}` : `\n${pythonAlone().length} Python test(s) passed.`)
+  process.exit(failed.length ? 1 : 0)
+}
 const p = plan(changedFiles())
-console.log(p.full ? 'Tests: the whole unit suite.' : `Tests: ${p.ts.length} vitest target(s), ${p.py.length} Python test(s).`)
-if (!p.full) { for (const f of p.ts) console.log(`  vitest related ${f}`); for (const f of p.py) console.log(`  python ${f}`) }
+console.log(p.full ? `Tests: the whole unit suite and ${p.py.length} Python test(s).` : `Tests: ${p.ts.length} vitest target(s), ${p.py.length} Python test(s).`)
+if (!p.full) for (const f of p.ts) console.log(`  vitest related ${f}`)
+for (const f of p.py) console.log(`  python ${f}`)
 
 for (const step of steps.slice(0, 2)) run(step, 'npm', ['run', step]) // the typechecks first
 if (p.full) run('test (whole suite)', 'npx', ['vitest', 'run'])
-else {
-  if (p.ts.length) run('test (related)', 'npx', ['vitest', 'related', '--run', '--passWithNoTests', ...p.ts])
-  for (const f of p.py) run(`python ${f}`, PY, [f])
-}
+else if (p.ts.length) run('test (related)', 'npx', ['vitest', 'related', '--run', '--passWithNoTests', ...p.ts])
+for (const f of p.py) run(`python ${f}`, PY, [f])
 for (const step of steps.slice(2)) run(step, 'npm', ['run', step])
 if (!PLAN) console.log(`\nverify:quick passed in ${((Date.now() - t0) / 1000).toFixed(0)}s. The full verify runs after merge (full-verify.yml).`)

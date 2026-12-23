@@ -627,10 +627,11 @@ authoritative for reading; the repository is authoritative for what is correct.
 Run `npm run verify:quick` before pushing: every guard of `npm run verify`, the
 vitest tests related to the change since the merge base, the Python tests that
 changed or name a changed file, and the publishing-safety tests every time
-(`scripts/verify-quick.mjs`; shared config falls back to the whole suite). CI
+(`scripts/verify-quick.mjs`; shared config falls back to the whole suite, the
+Python tests no vitest test starts among it). CI
 (`.github/workflows/ci.yml`, the workflow auto-merge waits on) runs exactly
-that on Linux. The full `npm run verify` on Linux and Windows, with the browser
-jobs, runs after merge in `.github/workflows/full-verify.yml` (on main, nightly
+that on Linux. The full `npm run verify` on Linux and Windows, with every other
+Python test and the browser jobs, runs after merge in `.github/workflows/full-verify.yml` (on main, nightly
 and by hand), never blocks a merge, and opens or updates one issue when main
 goes red, closing it when main is green again. Ruling (Krish, 2026-11-11): quick checks on pull requests, the full verify after merge; merge fast and he tests live. Validate all repo-scoped skills with
 `npm run skills:validate`. Codex reads `.agents/skills`; Claude Code reads
