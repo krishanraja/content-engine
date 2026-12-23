@@ -55,6 +55,20 @@ Compare at least three similar stories and three alternatives in one series. Whe
 use return visits per 100 new readers. Otherwise use comparable accepted forms per 100 clicks, then sign-up sessions,
 then article visits. Keep evidence gaps explicit and use the engine adjustment only once.
 
+## The feed's posts
+
+Moved here from the skill's core, word for word (`scripts/check_skill_core.py`, the core's byte cap). Step 0 reads them
+from the ledger, not from `sources.json`:
+
+The feed's posts from the last 8 days, the latest
+fresh posts from the channels he follows (`select title, excerpt,
+meta->>'account' as account, meta->>'url' as url, occurred_at from
+taste_evidence where venture = 'publication' and source = 'drive_cold'
+and source_ref like 'instagram:%' and occurred_at > now() - interval
+'8 days' order by occurred_at desc`; the ledger is keyed by venture and
+this repository reads Make Your Mind Up's, `publication`): other people's
+posts, so a topic signal and never his view.
+
 ## The curation mix in force (`curation_mix`)
 
 The gather reads the mix in force once and writes it here: its `version`, `shares` per bucket, the `sectors` he

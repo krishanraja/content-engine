@@ -1452,6 +1452,210 @@ def keep(week, days, before_path, status_path, ideas_path=None, plans=None):
     return keep_problems(before, after, status, days) + refill_breadth(before, after, status, days)
 
 
+# A head start (ideas.json `head_start` {made_on, why, left, finished_on, dropped}): a week whose options were researched
+# days or weeks before its own Sunday ideas run, with the readings only that run makes still to come (plan-week
+# references/head-start.md). The run finishes the week and never starts it again; these checks hold it to that.
+HEAD_START_LEFT = ('humour', 'angles', 'good_news')  # what a head start may leave: the two paid readings and Saturday's good news
+# What each paid reading answers: the floor checks (config/story-score.json floors) and the axes, by their source there.
+LEFT_READS = {'sound_angle': 'angles', 'comic_reading': 'humour', 'needs_explaining': 'humour', 'divergent_judge': 'angles', 'humour': 'humour'}
+EARLY_RUN_DAYS = 2  # a run started by hand up to two days before its Saturday (_viewExtras.ts EARLY_RUN_DAYS)
+DROP_WHY = re.compile(r'\b(?:he (?:refused|rejected)|repeats?|no longer true|fail(?:s|ed)? (?:its|the)(?: \w+){0,3} floors?)\b', re.I)
+DROP_WORDS = 5  # a reason says which of the four it is, and enough beside it to check
+TOLD_WORDS = 3  # what was put right on an option, in enough words to say
+RUN_READS = ('story_score', 'recommended', 'read_back', 'lookalike')  # what a run's own readings write on an option
+WEEKLY_HIS = ('copy', 'hook', 'pitch', 'direction')  # the good news's own words: his Approve is bound to them (_offdaySides.ts), never to its stories
+
+
+def is_day(text):
+    """Whether a value is a date written YYYY-MM-DD."""
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', text if isinstance(text, str) else ''):
+        return False
+    try:
+        return bool(date.fromisoformat(text))
+    except ValueError:
+        return False
+
+
+def head_start_open(ideas):
+    """Whether a week's ideas.json is a head start no run has finished: it carries the mark, and finished_on is no date."""
+    mark = ideas.get('head_start') if isinstance(ideas, dict) else None
+    return bool(mark) and not (isinstance(mark, dict) and is_day(mark.get('finished_on')))
+
+
+def head_start_mark_problems(ideas):
+    """Why a week's head_start mark is not ready to go on main, or []: it is {made_on, why, left, finished_on}, and a slip in
+    it would leave the week's own run starting the week again, or never finishing it."""
+    mark = (ideas or {}).get('head_start') if isinstance(ideas, dict) else None
+    if not isinstance(mark, dict):
+        return ['head_start: ideas.json carries no head_start object']
+    out = []
+    if not is_day(mark.get('made_on')):
+        out.append('head_start: made_on is the day it was made, YYYY-MM-DD')
+    if not (isinstance(mark.get('why'), str) and mark['why'].strip()):
+        out.append('head_start: why says in one sentence why it was made early')
+    left = mark.get('left')
+    if not (isinstance(left, list) and left and all(x in HEAD_START_LEFT for x in left)):
+        out.append(f'head_start: left lists what waits for the run, one or more of: {", ".join(HEAD_START_LEFT)}')
+    if 'finished_on' not in mark or mark['finished_on'] is not None:
+        out.append('head_start: finished_on is null until the run writes the day it finished')
+    return out
+
+
+def adding_mends(finding):
+    """Whether a gate line about a day or the week is one more options can put right. A bucket over its share of the mix,
+    options that carry no bucket and too many templates are not: one already there has to go or change, and the run takes
+    none off for that. Nor is a gather with no recent posts in it, which left every option unchecked against them."""
+    many = re.search(r'the week offers (\d+) meme templates; it offers \d+ to (\d+)', finding['line'])
+    return not (finding['ref'] in ('sources', 'bucket:none') or re.search(r', over by \d+ ', finding['line']) or (many and int(many[1]) > int(many[2])))
+
+
+def head_start_made(week, ideas_path=None, plans=None):
+    """A head start read as it is made, before it goes on main: {now, fills, waits}, each the gate's own lines. waits: what
+    `left` names (a paid reading not made, Saturday's good news) and the touches, which are the run's own. fills: a day or
+    the week still short of something, which the run fills by adding (adding_mends). now: the mark, an option with anything
+    else wrong with it, for no run was told of that, or a week that holds too many of something, for no run takes one off.
+    A reading that waits is taken as one that will pass, so an option with no total, or a day with none that pass, waits
+    when that reading is all it lacks."""
+    wk = monday(week).isoformat()
+    folder = Path(plans or ROOT / 'docs' / 'plans') / f'{wk}-week'
+    ideas = json.loads(Path(ideas_path or folder / 'ideas.json').read_text(encoding='utf-8'))
+    sources = json.loads((folder / 'sources.json').read_text(encoding='utf-8'))
+    faults = head_start_mark_problems(ideas)
+    mark = ideas.get('head_start') if isinstance(ideas.get('head_start'), dict) else {}
+    left = {x for x in mark.get('left') or [] if x in HEAD_START_LEFT} if isinstance(mark.get('left'), list) else set()
+    score = idea_checks.STORY
+    rows = [f for t in score['types'].values() for f in t.get('floors') or []] + (score.get('hero_floors') or {}).get('floors', [])
+    unread = {f'{f["reason"]} (not read)' for f in rows if LEFT_READS.get(f.get('check')) in left}
+    paid = {a['id'] for a in score['axes'] if LEFT_READS.get(a.get('source')) in left}
+    read = json.loads(json.dumps(ideas))  # the week with those readings made, and none of them a floor or an axis short
+    for _ref, _day, _main, o in idea_checks.board_raw(read):
+        s = o.get('story_score') if isinstance(o.get('story_score'), dict) else {}
+        s['floors_failed'] = [r for r in s.get('floors_failed') or [] if r not in unread]
+        axes = s.get('axes') if isinstance(s.get('axes'), dict) else {}
+        weights = (score['types'].get(str(s.get('type'))) or {}).get('weights') or {}
+        if axes and s.get('total') is None and sum(w for a, w in weights.items() if a in paid or axes.get(a) is not None) >= score['abstain']['min_read_weight']:
+            s['total'] = 0.0
+
+    def key(f):  # a floor line lists what is still unread, and a day's line its count: one line in both readings of the week
+        return f['code'], f['ref'], '' if f['code'] == 'story_floor' else re.sub(r'\d+', '#', f['line'])
+    options = {ref: o for ref, _day, _main, o in idea_checks.board_raw(ideas)}
+    saturday = {'sat', 'off-sat', *(ref for ref, o in options.items() if o.get('weekly'))} if 'good_news' in left else set()
+    found = [f for f in wave1(ideas, sources, plans) if f['code'] in GATE_CODES]
+    names = {key(f) for f in found}
+    still = [f for f in wave1(read, sources, plans) if f['code'] in GATE_CODES and f['code'] != 'touch' and f['ref'] not in saturday and key(f) in names]
+    keys = {key(f) for f in still}
+    fills = [f for f in still if f['ref'] not in options and adding_mends(f)]
+    return {'now': faults + [f['line'] for f in still if f not in fills], 'fills': [f['line'] for f in fills],
+            'waits': [f['line'] for f in found if key(f) not in keys]}
+
+
+def goodnews_from(week):
+    """The first day a week's good news may be found (YYYY-MM-DD): the Saturday its run fires, or EARLY_RUN_DAYS before."""
+    return (monday(week) - timedelta(days=9 + EARLY_RUN_DAYS)).isoformat()
+
+
+def goodnews_in(week, o):
+    """Whether a weekly good-news option holds this week's stories, exactly as the live board reads it (_viewExtras.ts
+    storiesFresh): as many as its carousel carries, none found before goodnews_from. A finished week the board did not read
+    as built would be started again from nothing by the run's next firing."""
+    import week_plan
+    stories = [s for s in o.get('stories') or [] if isinstance(s, dict)]
+    return len(stories) >= week_plan.STORY_COUNT and is_day(o.get('stories_due')) and o['stories_due'] >= goodnews_from(week)
+
+
+def as_shown(o):
+    """An option but for what a run's own readings write on it (RUN_READS, and a wildcard's distance from the obvious): the
+    words, the story and the sources he reads, to compare two versions of it."""
+    o = {k: v for k, v in o.items() if k not in RUN_READS}
+    if isinstance(o.get('wildcard'), dict):
+        o['wildcard'] = {k: v for k, v in o['wildcard'].items() if k != 'distance'}
+    return canonical(o)
+
+
+def head_start_problems(week, before, after, answered=None):
+    """(problems, counts) for a run that finishes a head start, before being the week as it stood when the run began. Every
+    option on it is still on its own day, or in head_start.dropped with a real reason (DROP_WHY); its words are as they
+    were (as_shown), or head_start.changed says what was put right. One he has answered (answered: {option_status key: his
+    answer}) comes back as he answered it, and only an off-day one he rejected may leave: on a publishing day the board
+    stores his press by place (queue/<day>-<n>), so the next option there would wear it. Saturday's good news is found, and
+    finished_on is written. Each line names an option by its day, place and id, never its words."""
+    answered = answered or {}
+    mark = after.get('head_start') if isinstance((after or {}).get('head_start'), dict) else {}
+    was = before.get('head_start') if isinstance((before or {}).get('head_start'), dict) else {}
+
+    def listed(field, words):
+        return {str(d.get('id') or '').lower(): str(d.get(words) or '') for d in mark.get(field) or [] if isinstance(d, dict)}
+    real = {i for i, why in listed('dropped', 'reason').items() if DROP_WHY.search(why) and len(why.split()) >= DROP_WORDS}
+    told = {i for i, what in listed('changed', 'what').items() if len(what.split()) >= TOLD_WORDS}
+    out, n = [], {'on it': 0, 'kept': 0, 'changed': 0, 'dropped': 0, 'gone': 0}
+    if not mark or head_start_open(after):
+        out.append('head_start: finished_on is not a date (YYYY-MM-DD), so this run did not finish the head start')
+    now = {}
+    for _ref, day, main, o in idea_checks.board_raw(after):
+        now.setdefault((main, day), []).append(o)
+    for ref, day, main, o in idea_checks.board_raw(before):
+        oid = str(o.get('id') or '').lower()
+        name = f'{ref} ({oid[:8]})' if main else ref
+        said = answered.get(idea_checks.status_key(day, main, o))
+        here = now.get((main, day)) or []
+        this = next((x for x in here if str(x.get('id') or '').lower() == oid), None)
+        n['on it'] += 1
+        if this is None:
+            if said and (main or said != 'rejected'):
+                out.append(f'head_start: {name} is gone, and he has answered it ({said}): put it back as it was' + (', in its place' if main else ''))
+            elif oid in real:
+                n['dropped'] += 1
+                continue
+            else:
+                out.append(f'head_start: {name} is gone from its day, and head_start.dropped gives no real reason (he refused it, it repeats '
+                           'something, it is no longer true, or it fails its floor after one fix); put it back, or say which and why')
+            n['gone'] += 1
+            continue
+        n['kept'] += 1
+        if o.get('weekly'):  # the good news takes its stories, answered or not; its words are his once he has answered it
+            if said and any(canonical(this.get(f)) != canonical(o.get(f)) for f in WEEKLY_HIS):
+                out.append(f'head_start: {name} is {said}: its {", ".join(WEEKLY_HIS)} come back exactly as he answered them, with its stories beside them')
+        elif said:
+            place = here.index(this) + 1 if main else None
+            if as_shown(this) != as_shown(o) or (main and place != int(ref.rsplit('-', 1)[-1])):
+                out.append(f'head_start: {name} is {said}: it comes back exactly as he answered it' + (', in its place' if main else ''))
+        elif as_shown(this) != as_shown(o):
+            n['changed'] += 1
+            if oid not in told:
+                out.append(f'head_start: {name} is not as the head start left it, and head_start.changed does not say what was put right '
+                           '({"id", "what"}); say it, or put its words back')
+    weekly = [(ref, o) for ref, _day, _main, o in idea_checks.board_raw(after) if o.get('weekly')]
+    if not weekly and ('good_news' in (was.get('left') or []) or any(o.get('weekly') for _r, _d, _m, o in idea_checks.board_raw(before))):
+        out.append("head_start: Saturday's weekly good news is not on the board, and this run was there to find it")
+    out += [f"head_start: {ref} does not hold this week's stories, found on or after the run's own Saturday (stories, stories_due)"
+            for ref, o in weekly if not goodnews_in(week, o)]
+    n['added'] = len(idea_checks.board_raw(after)) - n['kept']
+    return out, n
+
+
+def head_start_gate(week, before_path, status_path=None, ideas_path=None, plans=None):
+    """The ideas gate on a week a run finished from a head start: gate_report's lists, his and the counts. Every line the
+    gate fails a week on fails this one, and so does head_start_problems. A line about an option he has answered is only
+    reported (his): the run must leave that option as it is, so the two checks never ask it for opposite things (as
+    remakeable says for a re-run of some days). Everything else is open to the gate, whatever a status read says of it: an
+    option the run added is on no read, and is never passed unchecked. status_path: one read of the status, or several."""
+    wk = monday(week).isoformat()
+    folder = Path(plans or ROOT / 'docs' / 'plans') / f'{wk}-week'
+    before = json.loads(Path(before_path).read_text(encoding='utf-8'))
+    after = json.loads(Path(ideas_path or folder / 'ideas.json').read_text(encoding='utf-8'))
+    answered = {k: v for k, v in (merged_status(status_path) if status_path else {}).items() if v not in REMAKE}
+    problems, counts = head_start_problems(wk, before, after, answered)
+    board = idea_checks.board_raw(after)
+    status = {idea_checks.status_key(day, main, o): 'open' for _ref, day, main, o in board}
+    status.update({k: v for k, v in answered.items() if k in status})
+    his = {ref for ref, day, main, o in board if status[idea_checks.status_key(day, main, o)] not in REMAKE}
+    found = wave1(after, json.loads((folder / 'sources.json').read_text(encoding='utf-8')), plans, status=status)
+    failing = [f for f in found if f['code'] in GATE_CODES]
+    return {'problems': problems + [f['line'] for f in failing if f['ref'] not in his], 'his': [f['line'] for f in failing if f['ref'] in his],
+            'warned': [f['line'] for f in found if f['code'] == 'warned'],
+            'ticks': [f['line'] for f in found if f['code'] in ('his_tick', 'his_repeat')], 'counts': counts}
+
+
 def load_recent(path):
     """Recent posts from a file or a folder, for the repeat check run offline: a folder of view answers saved as
     <Monday>.json (GET /api/board/<Monday>/view), or a file holding a list of posts or {"recent_posts": [...]}."""
@@ -1700,6 +1904,22 @@ def cover_self_test():
         problems.append('fresh ideas are not repeats')
     if not repeat_problems({'days': days}, {}):
         problems.append('a sources.json without recent pieces says repeats cannot be checked')
+    # (d) a head start is finished, never started again: no option leaves, or is reworded, without a real reason said.
+    two = {'head_start': {'made_on': '2026-12-22', 'why': 'w', 'left': ['humour'], 'finished_on': None},
+           'offdays': {'tue': [{'id': 'a', 'copy': 'One.'}, {'id': 'b', 'copy': 'Two.'}]}}
+    done = lambda opts, **kw: {'head_start': dict(two['head_start'], finished_on='2026-12-26', **kw), 'offdays': {'tue': opts}}
+    one, other = two['offdays']['tue']
+    ends = lambda after, said=None: head_start_problems('2027-01-04', two, after, said)[0]
+    if ends(done([one, other])) or not ends(two) or not head_start_open(two) or head_start_open(done([one, other])):
+        problems.append('a head start with every option kept is finished once finished_on is a date, and not before')
+    if not ends(done([one])) or not ends(done([one], dropped=[{'id': 'b', 'reason': 'a stronger one came in today'}])):
+        problems.append('an option gone from a head start with no real reason is refused')
+    if ends(done([one], dropped=[{'id': 'b', 'reason': 'no longer true: the firm withdrew it'}])):
+        problems.append('an option gone for one of the four reasons, said, passes')
+    if not ends(done([one, dict(other, copy='New.')])) or ends(done([one, dict(other, copy='New.')], changed=[{'id': 'b', 'what': 'the price moved today'}])):
+        problems.append('a reworded option is refused until head_start.changed says what was put right')
+    if not ends(done([one, dict(other, copy='New.')], changed=[{'id': 'b', 'what': 'the price moved today'}]), {'off:tue:b': 'approved'}):
+        problems.append('an option he has answered comes back as he answered it')
     return problems
 
 
@@ -1739,6 +1959,13 @@ def main(argv=None):
     kp.add_argument('--before', required=True, help='the week\'s ideas.json as it stood before the re-run')
     kp.add_argument('--status', required=True, action='append', help='a status file board_feed.py status wrote, before the re-run (and again after it); an option answered in any is kept')
     kp.add_argument('--ideas', help='an ideas file other than docs/plans/<Monday>-week/ideas.json')
+    hs = sub.add_parser('head-start', help='a week researched before its run (ideas.json head_start): as it is made, what to put right before it goes on main; '
+                                           'with --before, the gate on the run that finished it, every option still there or dropped with a real reason')
+    hs.add_argument('week', help='the Monday the week starts on, YYYY-MM-DD')
+    hs.add_argument('--before', help='the week\'s ideas.json as the head start left it, copied before the run')
+    hs.add_argument('--status', action='append', help='a status file board_feed.py status wrote, before the run (and again after it): an option answered in any is his')
+    hs.add_argument('--ideas', help='an ideas file other than docs/plans/<Monday>-week/ideas.json')
+    hs.add_argument('--plans', help='the plans folder, for a week in another checkout (default docs/plans)')
     sub.add_parser('self-test')
     args = ap.parse_args(argv)
     if args.cmd == 'repeats':
@@ -1775,6 +2002,36 @@ def main(argv=None):
             print(f'board_feed keep: could not read the week: {error}', file=sys.stderr)
             return 2
         print('keep: ' + ('REFUSED:\n  ' + '\n  '.join(problems) if problems else f'only the open options on {args.days} were made again, each with at least {REFILL_OPEN} to choose from'))
+        return 1 if problems else 0
+    if args.cmd == 'head-start' and not args.before:
+        try:
+            made = head_start_made(args.week, args.ideas, args.plans)
+        except (FeedError, OSError, ValueError) as error:
+            print(f'board_feed head-start: could not read the week: {error}', file=sys.stderr)
+            return 2
+        for what, why in (('waits', 'waits for the run'), ('fills', 'short, and the run fills it unless you do')):
+            for line in made[what]:
+                print(f'{why}: {line}')
+        print('head start: ' + ('NOT READY:\n  ' + '\n  '.join(made['now']) if made['now'] else
+                                f'ready to go on main; {len(made["waits"])} line(s) wait for the run, {len(made["fills"])} it fills'))
+        return 1 if made['now'] else 0
+    if args.cmd == 'head-start':
+        try:
+            report = head_start_gate(args.week, args.before, args.status, args.ideas, args.plans)
+        except (FeedError, OSError, ValueError) as error:
+            print(f'board_feed head-start: could not read the week: {error}', file=sys.stderr)
+            return 2
+        for line in report['warned']:
+            print(f'shown with his words: {line}')
+        for line in report['ticks']:
+            print(line)
+        for line in report['his']:
+            print(f'on an option he has answered, so his and not this run\'s to change: {line}')
+        problems, n = report['problems'], report['counts']
+        print('gate: ' + ('REFUSED:\n  ' + '\n  '.join(problems) if problems else 'the head start is finished, and nothing on the week is refused'))
+        # Counts only: ideas_gate.sh puts this one line in the public log.
+        print(f'head start: {n["on it"]} option(s) on it, {n["kept"]} kept ({n["changed"]} of them put right), {n["dropped"]} dropped with a reason, '
+              f'{n["gone"]} gone without one; {n["added"]} added')
         return 1 if problems else 0
     if args.cmd == 'taps':
         try:

@@ -47,7 +47,7 @@ class Resume(unittest.TestCase):
         # The board as the run left it: no off-day line read.
         reads = {k: {'fact': None, 'line': None, 'angles': {}} for k, *_ in ss.board(json.loads((REAL / 'ideas.json').read_text(encoding='utf-8')))}
         (self.folder / 'story' / 'reads.json').write_text(json.dumps(reads), encoding='utf-8')
-        self.calls, self.slept, self.capped, self.refused = [], [], False, False
+        self.calls, self.args, self.slept, self.capped, self.refused = [], [], [], False, False
 
     def tearDown(self):
         shutil.rmtree(self.plans, ignore_errors=True)
@@ -57,6 +57,7 @@ class Resume(unittest.TestCase):
 
     def run_score(self, argv):
         self.calls.append(argv[0])
+        self.args.append(argv)
 
         def read(_req):
             if self.capped:
@@ -182,6 +183,43 @@ class Resume(unittest.TestCase):
         with self.assertRaises(SystemExit):
             hr.main([WEEK, '--days', 'tue'])
 
+    def test_a_week_finished_from_a_head_start_keeps_the_places_he_answered_on(self):
+        ideas = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
+        tue = [o['id'] for o in ideas['offdays']['tue']]
+        ideas['offdays']['tue'].reverse()  # the head start's own order, which its scores would not give
+        for o in ideas['offdays']['tue']:
+            o['story_score'] = {'total': None, 'floors_failed': ["a meme's humour reads as supported (not read)"]}
+        (self.folder / 'ideas.json').write_text(json.dumps(ideas), encoding='utf-8')
+        status, before = self.plans / 'status.json', self.plans / 'before.json'
+        shutil.copy(self.folder / 'ideas.json', before)
+        said = {f'off:tue:{tue[0]}': 'approved'}
+        status.write_text(json.dumps({'status': {f'off:tue:{i}': said.get(f'off:tue:{i}', 'open') for i in tue}}), encoding='utf-8')
+        self.assertEqual(self.go(19, status=[str(status)], before=str(before)), 0)
+        self.assertEqual(self.args[-1][-6:], ['--status', str(status), '--before', str(before), '--head-start', '--write'])
+        after = json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))
+        self.assertEqual([o['id'] for o in after['offdays']['tue']], tue[::-1])
+        self.assertEqual(next(o for o in after['offdays']['tue'] if o['id'] == tue[0]), next(o for o in ideas['offdays']['tue'] if o['id'] == tue[0]), 'what he answered is untouched')
+        unread = lambda doc: [f for o in doc['offdays']['tue'] if o['id'] != tue[0] for f in o['story_score']['floors_failed'] if 'not read' in f]
+        self.assertEqual((len(unread(ideas)), unread(after)), (len(tue) - 1, []), 'the open ones beside it take the reads just made')
+
+    def test_a_re_run_of_some_days_is_ordered_as_it_was(self):
+        status = self.plans / 'status.json'
+        status.write_text(json.dumps({'status': {}}), encoding='utf-8')
+        self.assertEqual(self.go(19, days='tue', status=[str(status)]), 0)
+        self.assertEqual(self.args[-1][-3:], ['--status', str(status), '--write'])
+        self.args.clear()
+        (self.folder / 'gate.txt').write_text(UNREAD, encoding='utf-8')
+        self.assertEqual(self.go(19), 0)
+        self.assertEqual(self.args[-1][-2:], ['--fresh', '--write'], 'and a week with no head start is ordered fresh')
+
+    def test_a_week_whose_answers_were_not_kept_is_not_read_for(self):
+        kept = self.plans / 'status.json'
+        kept.write_text('{}', encoding='utf-8')
+        for argv in (['--status', str(self.plans / 'gone.json')], ['--status', str(kept), '--before', str(self.plans / 'gone.json')]):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(hr.main([WEEK, *argv]), hr.NOTHING)
+            self.assertIn('were not kept', out.getvalue())
+
 
 class FindHeld(unittest.TestCase):
     """A later firing finishes the week the last run left held for unread lines, from wherever that run was kept."""
@@ -246,6 +284,17 @@ class FindHeld(unittest.TestCase):
     def test_another_week_is_never_taken(self):
         self.keep(UNREAD, branch='sunday-ideas/2026-12-21-1')
         self.assertFalse(self.find())
+
+    def test_a_head_start_no_run_has_finished_is_never_taken_as_held(self):
+        # Its lines are unread because it was made before its run: more than its humour is left, so the run finishes it whole.
+        mark = {'made_on': '2026-12-10', 'why': 'Early.', 'left': ['humour'], 'finished_on': None}
+        self.keep(UNREAD, json.dumps({'head_start': mark}))
+        self.assertFalse(self.find())
+        self.keep(UNREAD, json.dumps({'head_start': mark, 'n': 1}), branch=f'sunday-ideas/{WEEK}-1')
+        self.assertFalse(self.find(), 'nor from a run that did not finish it')
+        self.keep(UNREAD, json.dumps({'head_start': dict(mark, finished_on='2026-12-19')}), branch=f'sunday-ideas/{WEEK}-2')
+        self.assertTrue(self.find(), 'finished, and held for its last reads, it is held as any week is')
+        self.assertEqual(json.loads((self.folder / 'ideas.json').read_text(encoding='utf-8'))['head_start']['finished_on'], '2026-12-19')
 
     def test_a_week_already_on_the_live_branch_is_left_alone(self):
         self.keep(UNREAD, branch=f'sunday-ideas/{WEEK}-1')
