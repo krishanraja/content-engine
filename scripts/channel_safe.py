@@ -68,7 +68,8 @@ def tesseract_words(png: Path) -> list[tuple[str, float, tuple[int, int, int, in
     exe = shutil.which('tesseract')
     if not exe:
         raise OSError('tesseract is not on PATH')
-    tsv = subprocess.run([exe, str(png), 'stdout', '--psm', '11', 'tsv'], capture_output=True, text=True, check=True).stdout
+    tsv = subprocess.run([exe, str(png), 'stdout', '--psm', '11', 'tsv'], capture_output=True,
+                         encoding='utf-8', check=True, timeout=30).stdout
     words = []
     for line in tsv.splitlines()[1:]:
         cols = line.split('\t')
@@ -86,7 +87,8 @@ def frames(path: Path, every: float, out: Path) -> list[tuple[float, Path]]:
     out.mkdir(parents=True, exist_ok=True)
     if path.suffix.lower() not in VIDEO_SUFFIXES:
         target = out / 'frame-0.png'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(path), '-vf', 'scale=1080:1920', str(target)], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(path), '-vf', 'scale=1080:1920', str(target)],
+                       check=True, timeout=30)
         return [(0.0, target)]
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(path), '-vf', f'fps=1/{every},scale=1080:1920',
                     str(out / 'frame-%04d.png')], check=True)
@@ -113,7 +115,7 @@ def frame_violations(path, shape: str = 'tall', every: float = 1.0, read=None, w
                         if overlap(box, zone['box']) > share:
                             hits.append({'at_s': round(at, 2), 'word': text, 'box': list(box),
                                          'channel': zone['channel'], 'zone': zone['name']})
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.SubprocessError) as error:
         # A missing or failing reader never crashes the maker that called it, and never passes.
         return {'value': None, 'target': target, 'pass': None, 'status': 'not_run', 'reason': str(error)[:300]}
     return {'value': {'in_zones': hits[:20], 'count': len(hits)}, 'target': target, 'pass': not hits}

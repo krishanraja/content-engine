@@ -118,6 +118,11 @@ class Frames(unittest.TestCase):
             result = channel_safe.frame_violations(png, read=broken)
             self.assertIsNone(result['pass'])
             self.assertEqual(result['status'], 'not_run')
+            def timed_out(_p):
+                raise subprocess.TimeoutExpired(['tesseract'], 30)
+            result = channel_safe.frame_violations(png, read=timed_out)
+            self.assertIsNone(result['pass'])
+            self.assertEqual(result['status'], 'not_run')
 
     @real_ocr
     def test_real_ocr_finds_a_headline_under_the_top_bar(self):

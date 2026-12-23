@@ -311,6 +311,7 @@ class ImageLedCoversTest(unittest.TestCase):
     def test_cover_warnings_survive_the_handoff_and_a_changed_run_cannot_replace_it(self):
         import pack_review
         import repeat_gate
+        import channel_safe
         out, record, _ = self.render_set()
         spec = spec_from_file_location('post_pack_builder', ROOT / 'scripts/post-pack/build.py')
         builder = module_from_spec(spec)
@@ -325,10 +326,16 @@ class ImageLedCoversTest(unittest.TestCase):
             raise OSError('private-error-detail')
         self.assertEqual(repeat_gate.main(args, fetch=offline, floor_path=self.base / 'absent'), 3)
         dest = self.base / 'packs'
-        path = Path(builder.build(post, dest, today='2026-12-21')['path'])
+        with patch('shutil.which', return_value='/local'), patch.object(channel_safe, 'frame_violations', side_effect=[
+            {'pass': False, 'value': {'count': 9, 'in_zones': [{'word': 'private-ocr-word'}]}},
+            {'pass': None, 'reason': 'private-error-detail'}
+        ]) as scan:
+            path = Path(builder.build(post, dest, today='2026-12-21')['path'])
+            self.assertEqual([c.args[1] for c in scan.call_args_list], ['cover_tall', 'cover_tall'])
         previous = (path / '.pack.json').read_bytes()
         checks = json.loads(previous)['cover_checks']
         self.assertEqual(checks['repeat'], 'unread')
+        self.assertEqual(checks['channel_hits'], {'tall': 9, 'vertical': None})
         self.assertEqual(checks['repeat_sha256'], hashlib.sha256(repeat.read_bytes()).hexdigest())
         review = pack_review.review(path)
         self.assertEqual(review.status, 0)  # advisory, not an approval
@@ -336,7 +343,15 @@ class ImageLedCoversTest(unittest.TestCase):
             self.assertIn('No repeated corrections were checked', view)
             self.assertIn('3:2 Substack crop', view)
             self.assertIn('cover date differs', view)
+            self.assertIn('9 possible text overlaps', view)
+            self.assertIn('text scan did not run on the vertical cover', view)
             self.assertNotIn('private-error-detail', view)
+            self.assertNotIn('private-ocr-word', view)
+        self.assertNotIn(b'private-ocr-word', previous)
+        self.assertIn('Check the tall images', pack_review.render(review))
+        with patch.dict(review.current.data['cover_checks'], zones_sha256='0' * 64):
+            self.assertIn('Channel guides have changed', pack_review.render(review))
+            self.assertNotIn('Check the tall images', pack_review.render(review))
         self.assertFalse(list(path.rglob('repeat-gate.json')))
         self.assertIn('src="data:image/png;base64,', pack_review.render(review))
         self.assertIn("img-src data:", pack_review.render(review))

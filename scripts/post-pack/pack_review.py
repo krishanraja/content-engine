@@ -4,18 +4,16 @@ The report contains excerpts of the article. It has no script, external requests
 approval control or write-back. Only --report writes a file, outside the pack.
 """
 import base64
-import hashlib
-import json
 from difflib import SequenceMatcher
 import os
 import re
-import struct
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 
 import library
+from pack_cover import cover_details
 from pack_evidence import SourceNote, read_evidence
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
                             cover_notes, current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
@@ -536,61 +534,6 @@ def quote(parts):
     prefix, change, suffix = (escape(s) for s in parts)
     middle = f'<mark>{change}</mark>' if change else ''
     return f'<blockquote dir="auto">{prefix}{middle}{suffix}</blockquote>'
-
-
-def _preview_bytes(current, name, limit):
-    relative = f'{library.COVERS}/{name}'
-    row = next((f for f in current.data['files'] if f['path'] == relative), None)
-    path = current.folder / relative
-    if (not row or type(row.get('bytes')) is not int or not 0 < row['bytes'] <= limit
-            or path.resolve() != path or not path.is_file()):
-        return None
-    with path.open('rb') as source:
-        raw = source.read(row['bytes'] + 1)
-    if len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256']:
-        return raw
-
-
-def cover_image(current):
-    """Embed only the current, verified PNG. A later render must not change an earlier report."""
-    try:
-        raw = _preview_bytes(current, 'substack-cover-1200x630.png', 8 * 1024 * 1024)
-        saved = _preview_bytes(current, 'covers.json', 1024 * 1024)
-        header = b'\x89PNG\r\n\x1a\n' + struct.pack('>I4sII', 13, b'IHDR', 1200, 630)
-        if not raw or not raw.startswith(header) or not saved:
-            return ''
-        # The renderer records the actual headline separately from the article title.
-        data = json.loads(saved)
-        digest = hashlib.sha256(raw).hexdigest()
-        if [f['sha256'] for f in data['files'] if f['format'] == 'substack'] != [digest]:
-            return ''
-        title = data.get('inputs', {}).get('cover', '')
-        title = ' '.join(title) if isinstance(title, list) else str(title)
-    except (OSError, AttributeError, KeyError, TypeError, ValueError, RecursionError, RuntimeError):
-        return ''
-    return f'<img width="1200" height="630" alt="Substack cover. {escape(title)}" src="data:image/png;base64,{base64.b64encode(raw).decode("ascii")}">'
-
-
-def cover_details(result):
-    notes = result.cover_notes()
-    if not result.current or 'cover_checks' not in result.current.data:
-        return ''
-    info = ''
-    if notes:
-        lines = ''.join(f'<li>{escape(note)}</li>' for note in notes)
-        info = f'<section class="next"><h2 class="label">Check the covers</h2><ul>{lines}</ul></section>'
-    image = cover_image(result.current)
-    if not image:
-        return info + '<p class="note">Preview unavailable. Inspect the original Substack image and check the pack again.</p>'
-    return info + f'''<details class="crop"><summary>Compare the Substack crop</summary>
-<p>The original is 1,200 × 630 pixels. A centred 3:2 crop keeps the middle 945 pixels.
-Check the headline, figures and source credit. The live feed may position them differently.</p>
-<fieldset><legend class="label">Cover view</legend><div class="views">
-<label><input type="radio" name="view" value="full">Full image</label>
-<label><input type="radio" name="view" value="edges" checked>Edges</label>
-<label><input type="radio" name="view" value="trim">3:2 crop</label>
-</div><div class="frame">{image}</div></fieldset>
-<p class="note">In the Edges view, shading marks the 127.5 pixels lost on each side. Use the arrow keys to change views.</p></details>'''
 
 
 def file_details(result):

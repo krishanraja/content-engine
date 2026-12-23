@@ -65,6 +65,18 @@ def cover_notes(checks):
         notes.append('The centred 3:2 Substack crop cuts into the text or mark area. Inspect both edges at phone size.')
     if checks['other_day']:
         notes.append('The cover date differs from the post date. Check the visible date and the previous published design.')
+    if 'channel_hits' in checks or 'zones_sha256' in checks:
+        hits = checks.get('channel_hits')
+        if (not isinstance(hits, dict) or set(hits) != {'tall', 'vertical'}
+                or not re.fullmatch('[0-9a-f]{64}', str(checks.get('zones_sha256')))
+                or any(n is not None and (type(n) is not int or n < 0) for n in hits.values())):
+            raise PackError('Incomplete channel checks. Inspect the tall images and rebuild this pack.')
+        for key, name in [('tall', 'tall thumbnail'), ('vertical', 'vertical cover')]:
+            n = hits[key]
+            if n is None:
+                notes.append(f'The text scan did not run on the {name}. Inspect its edges and run channel_safe.py with --shape cover_tall.')
+            elif n:
+                notes.append(f'The {name} has {n} possible text overlap{"s" if n != 1 else ""}. Check the grid crop and channel controls.')
     return notes
 
 

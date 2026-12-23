@@ -108,13 +108,21 @@ class ReviewBrowser(unittest.TestCase):
         images = folder / pack_review.library.COVERS
         images.mkdir(parents=True)
         png = images / 'substack-cover-1200x630.png'
+        tall = images / 'tall.jpg'
+        vertical = images / 'vertical.png'
         Image.new('RGB', (1200, 630), '#15524c').save(png)
+        Image.new('RGB', (1080, 1920), '#15524c').save(tall)
+        Image.new('RGB', (1080, 1920), '#7ef0c0').save(vertical)
         receipt = images / 'covers.json'
-        receipt.write_text(json.dumps({'inputs': {'cover': ['One', 'figure']}, 'files': [
-            {'format': 'substack', 'sha256': pack_review.sha256_of(png)}]}))
-        checks = dict(repeat='unread', repeat_sha256='a' * 64, flags=1, crop=True, other_day=False)
+        receipt.write_text(json.dumps({'inputs': {'cover': ['Different', 'title']}, 'files': [
+            {'format': 'substack', 'headline': {'words': 'One figure'}, 'sha256': pack_review.sha256_of(png)},
+            {'format': 'vertical', 'sha256': pack_review.sha256_of(vertical)},
+            {'format': 'tall', 'sha256': pack_review.sha256_of(tall)}]}))
+        zones = ROOT / 'config/channel-safe-zones.json'
+        checks = dict(repeat='unread', repeat_sha256='a' * 64, flags=1, crop=True, other_day=False,
+                      zones_sha256=pack_review.sha256_of(zones), channel_hits={'tall': 1, 'vertical': None})
         rows = [dict(path=p.relative_to(folder).as_posix(), bytes=p.stat().st_size, purpose='Preview',
-                     sha256=pack_review.sha256_of(p)) for p in (png, receipt)]
+                     sha256=pack_review.sha256_of(p)) for p in (png, receipt, vertical, tall)]
         info = dict(post_folder='Preview', files=rows, cover_checks=checks, packed_on='2026-12-21')
         version = pack_review.Version(folder, info, hashlib.sha256(receipt.read_bytes()).hexdigest())
         doc = pack_review.render(pack_review.Review(folder, current=version))
@@ -139,6 +147,24 @@ class ReviewBrowser(unittest.TestCase):
                 self.assertEqual(shaded, view == 'edges')
                 self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
                 page.keyboard.press('ArrowRight')
+        page.locator('.channels summary').focus()
+        page.keyboard.press('Space')
+        page.keyboard.press('Tab')
+        self.assertTrue(page.locator('.channels .tall').is_visible())
+        self.assertIn('1 possible text overlap', page.locator('.channels .tall').inner_text())
+        for channel in ('instagram_grid', 'instagram_reels', 'tiktok', 'youtube_shorts', 'full'):
+            self.assertEqual(channel, page.locator(':focus:checked').input_value())
+            box = page.locator('.phone img:visible').bounding_box()
+            self.assertAlmostEqual(box['width'] / box['height'], .75 if channel == 'instagram_grid' else 9/16, places=2)
+            areas = json.loads(zones.read_bytes())['channels']
+            expected = 0 if channel in ('instagram_grid', 'full') else len(areas[channel]['zones'])
+            self.assertEqual(expected, page.locator('.zone:visible').count())
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            page.keyboard.press('ArrowRight')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Space')
+        self.assertIn('Text scan unavailable', page.locator('.channels .vertical').inner_text())
+        self.assertTrue(page.locator('.phone img:visible').get_attribute('alt').startswith('Vertical cover'))
         self.assertEqual([], self.requests)
 
     def test_all_states_and_disclosures_at_double_text(self):
