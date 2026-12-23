@@ -20,6 +20,18 @@ The page it replaced (its 4 November list, the 19 October board cutover and a bo
 verified on 25 September) is kept whole in `docs/history/2026-11-12-STATE-before-recheck.md`; read it as history.
 When this page and the code disagree, the code wins: fix this page.
 
+## Longer corrections · 23 December 2026
+
+The [offline drill](CHECKED_PACKS.md#try-the-entire-local-drill) now includes an estimate based
+on the two register exports. At £2.50 per distinct ID, the edit changes £105.00 to £60.00.
+The report links figures to the sentence and line in each version. A saved fact check can also
+identify the claim and receipt positions behind the original text.
+
+In a separate synthetic comparison of 554 words at a 390 px viewport width, the old report
+placed the revised amount 3,911 px below the passage heading in Chromium and 3,862 px in Firefox.
+The link to it appeared 329 px below the heading in both. This measures page distance. Reading
+time and comprehension still need a human test.
+
 ## Artwork handoff · 23 December 2026
 
 Local checks based on `582f8642` used the synthetic register. A [private pack review](CHECKED_PACKS.md#inspect-the-artwork)

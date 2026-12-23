@@ -6,7 +6,7 @@ Use this when an article changes, its evidence changes, or a render stops halfwa
 
 ## Try the entire local drill
 
-From the repository root, use the repository's Python 3.12 environment and a new directory. This exercise needs no account or credentials. It creates a private synthetic register, two versions of the article, captions and slide copy, three offline reviews and a receipt. It runs a replacement, a replay and two restores. It never contacts an engine, provider or channel.
+From the repository root, use the repository's Python 3.12 environment and a new directory. This exercise needs no account or credentials. It creates a private synthetic register, two versions of the article, captions and slide copy, four offline reviews and a receipt. It runs a replacement, a replay and two restores. It never contacts an engine, provider or channel.
 
 ```sh
 python3 tests/post_pack_recovery_test.py --demo .cache/register-review
@@ -19,6 +19,7 @@ Each screen is a snapshot taken during the drill. Open the HTML files in order. 
 | `01-check-the-edit.html` | The proposed 24 conflicts with a pack that says 42. Tab to **Compare the two versions** and press Enter. Open the changed passages to read the later edits. The original export had 42 distinct IDs. |
 | `02-review-the-files.html` | Open **Sources for the packed text**. The corrected export still has 42 rows. Rows 1 and 25 now share R-01, and 17 more pairs repeat. This leaves **24 distinct entries**. Compare `export-24.csv` with `export-42.csv`. |
 | `03-interrupted-build.html` | A simulated writer holds a lock and a temporary copy lacks its captions. The current four files still verify. Open **Recovery history** to identify the previous text and affected files. The simulation cleans up its temporary copy and lock. |
+| `04-check-the-forecast.html` | Open **Compare the two versions**. Follow **£60.00** to the revised estimate and press Enter again to return. At £2.50 per distinct ID, 42 IDs cost £105.00 and 24 cost £60.00. Check both dates. The inputs are `forecast-before.md` and `forecast-edit.md`. This separate comparison uses a temporary pack. |
 | `receipt.json` | Two source hashes, one current package after replay and two restores, zero uploads and zero decisions. |
 
 The source notes in the drill are calculations on synthetic rows. No judge, owner or publication decision is recorded. To repeat the exercise use a different directory. A second run refuses to overwrite the first.
@@ -80,7 +81,27 @@ These commands read local inputs. Only `--report` creates a file. Use a new priv
 | 1 | The package or requested input cannot be verified, or a report could not be written. Keep the affected files aside. Read the named error and recover below. |
 | 2 | A proposed edit differs, work was reused across checks, a writer or unfinished copy needs attention, or the age exceeds the chosen limit. Review before proceeding. The command parser also uses 2 for invalid arguments and prints usage. |
 
-The comparison highlights the first edit. Expand the changed passages to read later changes by line number. Very large comparisons can appear as one continuous block. Read both complete articles before making a decision. The tool treats UTF-8 BOM, line endings and outer whitespace consistently for the article text. File hashes still cover the exact bytes. A report can flag unchanged files, renamed copies, asset hashes, channel copy, titles and alt text from any verified earlier check, including a caption reintroduced several versions later. It cannot infer the meaning of a changed image or prove a paraphrase correct. Check the spoken number, on-screen text, cover, caption, each slide, title, alt text and channel copy together.
+### Read a long correction
+
+Open **Compare the two versions**. The short excerpts show the first edit. Read the changed passages
+below them. With five to 120 groups, **Jump to a passage** lists their opening words. Select a group
+to focus it. If it is folded, press Enter to read it. Follow the return link to regain your place.
+
+For five or more groups or one passage of at least 800 characters, the review looks for changed figures.
+Dates, money and percentages come first. **Other figures and IDs** holds the remaining values when
+there are both kinds. Select a number to read it in context. Press Enter again to go back to its link.
+The line number belongs to that version, counting from the first line in the trimmed article.
+
+Each side has its own list. A value can move or acquire a different meaning without changing its digits.
+The index helps navigation. It cannot establish which facts are correct. A very large edit may have no
+index or appear as one continuous block. Read both complete articles before making a decision.
+The comparison normalises a UTF-8 BOM, line endings and outer whitespace. File hashes still cover the
+exact bytes.
+
+A report can flag unchanged files, renamed copies, asset hashes, channel copy, titles and alt text
+from any verified earlier check, including a caption reintroduced several versions later. It cannot
+infer the meaning of a changed image or prove a paraphrase correct. Check the spoken number,
+on-screen text, cover, caption, each slide, title, alt text and channel copy together.
 
 ## Compare the claim with its evidence
 
@@ -91,6 +112,13 @@ python3 scripts/post-pack/build.py --inspect "PACK" --evidence "WORK/check.json"
 ```
 
 **Sources for the packed text** places the article sentence beside the available on-file passage or independent web summary. A summary is labelled separately. Source links appear as plain host names without query strings. The review checks the piece ID, article digest and recorded gate result. It recomputes the parent digest from the saved fact check, the source hash for that run and the ordered citations. Changing the source label, switching the link, dropping an excerpt or editing a claim with its quote breaks the match. If the record belongs to an earlier check, is incomplete or the package is unbound, the command returns 1. A local copy cannot authenticate a file's origin or show a later revocation.
+
+To find the underlying source, count from one in `fact_check.claims` and `receipts` in that same
+saved record. A web summary points to the claim's `independent` check. An on-file excerpt lists
+the receipt and every matching claim. **Packed line** appears only for one exact occurrence of the
+wording. If it repeats or differs, check the surrounding paragraphs yourself. The portable report
+keeps the host and usable title. Open the authorised record for the original URL, reporting period
+and context.
 
 A saved source record only applies to the packed text. A proposed edit always needs a new check. On-file excerpts can be missing, for instance after a manual review. Read the full ledger and the human decision before relying on any such claim. A file match alone cannot validate evidence.
 
