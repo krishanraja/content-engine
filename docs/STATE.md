@@ -27,6 +27,11 @@ on the two register exports. At £2.50 per distinct ID, the edit changes £105.0
 The report links figures to the sentence and line in each version. A saved fact check can also
 identify the claim and receipt positions behind the original text.
 
+In the [rewritten caption check](CHECKED_PACKS.md#check-a-rewritten-caption), a synthetic pack
+changed every file but still said “42 distinct entries” in five places. Inspection now returns 2
+and identifies the subtitle, slide copy, channel text, title and alt text. The corrected pack keeps
+“42 rows” and returns 0. Spoken claims, rendered text and deliberate quotations need human review.
+
 In a separate synthetic comparison of 554 words at a 390 px viewport width, the old report
 placed the revised amount 3,911 px below the passage heading in Chromium and 3,862 px in Firefox.
 The link to it appeared 329 px below the heading in both. This measures page distance. Reading

@@ -79,7 +79,7 @@ These commands read local inputs. Only `--report` creates a file. Use a new priv
 | --- | --- |
 | 0 | The listed bytes match. Read the changes and check the current source and decisions before use. |
 | 1 | The package or requested input cannot be verified, or a report could not be written. Keep the affected files aside. Read the named error and recover below. |
-| 2 | A proposed edit differs, work was reused across checks, a writer or unfinished copy needs attention, or the age exceeds the chosen limit. Review before proceeding. The command parser also uses 2 for invalid arguments and prints usage. |
+| 2 | A proposed edit differs, earlier work or wording needs review, a writer or unfinished copy needs attention, or the age exceeds the chosen limit. Review before proceeding. The command parser also uses 2 for invalid arguments and prints usage. |
 
 ### Read a long correction
 
@@ -102,6 +102,29 @@ A report can flag unchanged files, renamed copies, asset hashes, channel copy, t
 from any verified earlier check, including a caption reintroduced several versions later. It cannot
 infer the meaning of a changed image or prove a paraphrase correct. Check the spoken number,
 on-screen text, cover, caption, each slide, title, alt text and channel copy together.
+
+### Check a rewritten caption
+
+After a correction, inspect the rebuilt pack. **Earlier wording** can identify a count that survived
+a rewrite even when every file changed. The terminal labels each location **Wording**. In the
+register example the export still has 42 rows, but only 24 distinct entries. A new caption saying
+“I counted 42 distinct entries” needs a second look. “42 rows” remains correct.
+
+1. Read the matching words and what the current article says. The report names the earlier pack.
+   It uses the latest verified version with different article text, skipping builds of the same text.
+   A proposed edit supplied with `--compare` stays separate from this check of the saved files.
+2. Find the line in the named file or channel field. Count from one. An alt text number refers to the
+   asset's position within that channel. Read across subtitle line breaks and listen to the recording.
+   The earlier number may be a deliberate quote or comparison.
+3. Compare the words with the original source. Correct any error in the working files, rebuild,
+   repeat QA and check the actual output. A warning never edits a file or changes a decision.
+
+The check looks for a number followed by one or two matching words. It skips ambiguous counts.
+It reads UTF-8 `.srt`, `.vtt`, `.txt` and `.md` files in **3 Video** and **4 Social**, plus the
+text, title and alt text in the publish draft. It covers up to 128 text files, 256 KiB per file and
+1 MiB in total. Articles over 262,144 characters, unreadable text or more than 48 locations need
+manual review. A clean check can miss paraphrases, bare numbers, speech and text in pictures.
+Check them directly before relying on the correction.
 
 ## Compare the claim with its evidence
 

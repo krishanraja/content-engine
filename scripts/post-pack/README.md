@@ -102,6 +102,9 @@ Use an existing private directory for the new report. Replace the example paths 
 For a [long correction](../../docs/CHECKED_PACKS.md#read-a-long-correction), follow a figure to its
 sentence or open the list of changed passages. The evidence view gives positions in the saved record,
 counting from one. The private URL stays in that record.
+After rebuilding, [check the rewritten captions](../../docs/CHECKED_PACKS.md#check-a-rewritten-caption).
+An earlier quantity can survive a change in file hashes. **Wording** gives the file or draft field
+and the line to read against the current article.
 
 ```sh
 python3 scripts/post-pack/build.py --inspect "PACK" --compare "WORK/body.md" --report "WORK/edit.html"
@@ -118,7 +121,7 @@ for the same piece and source check. Restore checks every archived file again an
 displaced version separate. A restore leaves all decisions intact. It gives no release authority.
 
 An inspection returns 0 for matching local bytes, 1 for a failed check or unreadable input,
-and 2 for a changed edit, reused work across source checks, an unfinished build or a pack older than the specified UTC
+and 2 for a changed edit, reused work or earlier wording, an unfinished build or a pack older than the specified UTC
 day limit. The default imposes no age limit. Keep the HTML private and outside all delivery folders.
 A report never overwrites an existing file.
 
