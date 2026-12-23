@@ -347,16 +347,20 @@ def fake_run(out, slides=6, cover_bytes=None, record_sha=None, kind='good', head
             for n in range(2, slides + 1):
                 layouts.card(folder / f'slide-{n:02d}.png', kind)
         else:
+            with mock.patch.object(sys, 'path', [str(ROOT / 'docs/ve/cards/library'), *sys.path]):
+                from thumb_gate import measure
             first = folder / 'slide-01.png'
             if cover_bytes is None:
                 layouts.card(first, 'cover')
             else:
                 first.write_bytes(cover_bytes)
             sha = record_sha or hashlib.sha256(first.read_bytes()).hexdigest()
+            # A corrupt file can still arrive with a plausible passing receipt.
+            metrics, fails = measure(first) if cover_bytes is None else (
+                {'colour': .1, 'contrast': .7, 'light': .1, 'busy': .2}, [])
             row = {'file': 'carousel/slide-01.png', 'sha256': sha, 'format': 'carousel', 'logos': [],
                    'headline': headline or piece_deck()['slides'][0]['text']['headline'],
-                   'dimensions': [1080, 1350], 'safe_area': [], 'gate_160': {'fails': [], 'metrics':
-                   {'colour': .1, 'contrast': .7, 'light': .1, 'busy': .2}}}
+                   'dimensions': [1080, 1350], 'safe_area': [], 'gate_160': {'fails': fails, 'metrics': metrics}}
             (stage / 'covers.json').write_text(json.dumps({'files': [row], 'renderer': 'scripts/covers/make_covers.py',
                                                            'status': 'passed', 'issues': []}))
         return SimpleNamespace(returncode=0, stdout='', stderr='')

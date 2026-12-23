@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 from unittest.mock import patch
 
 from PIL import Image
@@ -30,9 +31,13 @@ def digest(path):
 
 
 def write_record(path, value):
-    temp = path.with_suffix(".tmp")
-    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    temp.replace(path)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+        temp = Path(f.name)
+    try:
+        temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 @contextmanager
@@ -116,9 +121,17 @@ def build(facts_path, out, systems, assets=None, review=None):
         lock.touch(exist_ok=False)
     except FileExistsError:
         raise ValueError(f"Another render owns {lock}. If the process died, remove its lock before retrying.") from None
+    target = out / "covers.json"
     try:
         record["status"] = "rendering"
-        write_record(out / "covers.json", record)
+        if target.is_file() and not target.is_symlink():
+            try:
+                prior = json.loads(target.read_text(encoding="utf-8"))
+            except (ValueError, RecursionError):
+                prior = None
+            if isinstance(prior, dict) and prior.get("status") == "passed":
+                write_record(out / "covers-previous.json", prior)
+        write_record(target, record)
         facts_bytes = facts_path.read_bytes()
         record["facts_sha256"] = hashlib.sha256(facts_bytes).hexdigest()
         facts = json.loads(facts_bytes.decode("utf-8-sig"))
@@ -190,25 +203,23 @@ def build(facts_path, out, systems, assets=None, review=None):
                     record["files"].append(item)
                     record["issues"].extend(f"{channel}: {issue}" for issue in problems)
                     if review:
-                        target = review / item["file"]
-                        target.parent.mkdir(exist_ok=True)
-                        shutil.copyfile(path, target)
+                        preview = review / item["file"]
+                        preview.parent.mkdir(exist_ok=True)
+                        shutil.copyfile(path, preview)
             if not record["issues"]:
-                for item in record["files"]:
-                    target = out / item["file"]
-                    target.parent.mkdir(exist_ok=True)
-                    (stage / item["file"]).replace(target)
-        record["status"] = "held" if record["issues"] else "passed"
+                write_record(stage / target.name, dict(record, status="passed"))
+                cover_outputs.install(stage, out, [item["file"] for item in record["files"]], target.name)
+                record["status"] = "passed"
     except Exception as exc:
         # A failed run invalidates the previous receipt even if a browser or converter crashed.
+        record["status"] = "held"
         record["issues"].append((str(exc) or type(exc).__name__).splitlines()[0])
     finally:
-        if record["status"] == "rendering":
+        if record["status"] != "passed":
             record["status"] = "held"
-        try:
             write_record(out / "covers.json", record)
-        finally:
-            lock.unlink()
+        # Keep the lock if even writing a held receipt failed. An old pass must not become current.
+        lock.unlink()
     return record
 
 

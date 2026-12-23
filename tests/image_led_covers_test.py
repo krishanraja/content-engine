@@ -1,3 +1,5 @@
+import copy
+import hashlib
 import json
 from importlib.util import module_from_spec, spec_from_file_location
 import math
@@ -250,7 +252,7 @@ class ImageLedCoversTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             proof.box([1, 0, 0, 1], 100, 100)
 
-    def test_pack_mapping_and_held_rerun(self):
+    def render_set(self):
         piece_id = "2148c1f1-53d3-408e-86a9-407d417ff7e6"
         self.facts["piece_id"] = piece_id
         (self.base / "cover-facts.json").write_text(json.dumps(self.facts))
@@ -272,6 +274,153 @@ class ImageLedCoversTest(unittest.TestCase):
             record = make_covers.build(self.base, out, ["wide", "vertical"])
         self.assertEqual(record["issues"], [])
         self.assertEqual(record["status"], "passed")
+        return out, record, shot
+
+    def test_cover_receipt_must_match_the_actual_pixels_and_only_one_row(self):
+        out, record, _ = self.render_set()
+        receipt = out / "covers.json"
+        for field, bad in (("contrast", 0.001), ("light", True), ("busy", float('nan')), ("busy", 10**500),
+                           ("colour", []), ("local_contrast", 4.49), ("cap_height_px", 6.99)):
+            with self.subTest(metric=field):
+                changed = copy.deepcopy(record)
+                changed["files"][0]["gate_160"]["metrics"][field] = bad
+                receipt.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "160 px"):
+                    pack_entries(receipt)
+        for extra in (None, record["files"][0], dict(record["files"][1], format="youtube")):
+            receipt.write_text(json.dumps(dict(record, files=record["files"] + [extra])))
+            with self.assertRaisesRegex(ValueError, "duplicate cover"):
+                pack_entries(receipt)
+        receipt.write_text(json.dumps(record).replace('"issues": []', '"issues": ["held"], "issues": []'))
+        with self.assertRaisesRegex(ValueError, "Duplicate field"):
+            pack_entries(receipt)
+        receipt.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError, "running"):
+            (out / ".covers-running").touch()
+            pack_entries(receipt)
+        (out / ".covers-running").unlink()
+        # Lying about dimensions or file type must fail even with a freshly recomputed digest.
+        path = out / OUTPUTS["youtube"][0]
+        for size, fmt in [((160, 90), 'JPEG'), (OUTPUTS['youtube'][1], 'PNG')]:
+            Image.new('RGB', size).save(path, format=fmt)
+            record['files'][0]['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
+            receipt.write_text(json.dumps(record))
+            with self.assertRaisesRegex(ValueError, "size or format"):
+                pack_entries(receipt)
+
+    def test_cover_warnings_survive_the_handoff_and_a_changed_run_cannot_replace_it(self):
+        import pack_review
+        import repeat_gate
+        out, record, _ = self.render_set()
+        spec = spec_from_file_location('post_pack_builder', ROOT / 'scripts/post-pack/build.py')
+        builder = module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        post = self.base / 'post.json'
+        post.write_text(json.dumps(dict(date='2026-12-21', subject='Local review', subchannel='mind_the_gap',
+                                        piece_id=record['piece_id'], cover_set='out/covers.json')))
+        repeat = out / 'repeat-gate.json'
+        args = ['--format', 'cover', '--piece', record['piece_id'], '--no-log', '--receipt', str(repeat),
+                '--files', *(str(out / name) for name, _ in OUTPUTS.values())]
+        def offline(*_):
+            raise OSError('private-error-detail')
+        self.assertEqual(repeat_gate.main(args, fetch=offline, floor_path=self.base / 'absent'), 3)
+        dest = self.base / 'packs'
+        path = Path(builder.build(post, dest, today='2026-12-21')['path'])
+        previous = (path / '.pack.json').read_bytes()
+        checks = json.loads(previous)['cover_checks']
+        self.assertEqual(checks['repeat'], 'unread')
+        self.assertEqual(checks['repeat_sha256'], hashlib.sha256(repeat.read_bytes()).hexdigest())
+        review = pack_review.review(path)
+        self.assertEqual(review.status, 0)  # advisory, not an approval
+        for view in (pack_review.render(review), '\n'.join(review.lines()), (path / 'READ ME.txt').read_text(encoding='utf-8')):
+            self.assertIn('No repeated corrections were checked', view)
+            self.assertIn('3:2 Substack crop', view)
+            self.assertIn('cover date differs', view)
+            self.assertNotIn('private-error-detail', view)
+        self.assertFalse(list(path.rglob('repeat-gate.json')))
+        self.assertIn('src="data:image/png;base64,', pack_review.render(review))
+        self.assertIn("img-src data:", pack_review.render(review))
+        for name in ('substack-cover-1200x630.png', 'covers.json'):
+            packed = path / '2 Covers and images' / name
+            raw = packed.read_bytes()
+            packed.unlink()
+            self.assertIn('Preview unavailable', pack_review.render(review))
+            packed.write_bytes(b'0' + raw[1:])
+            self.assertNotIn('src="data:image', pack_review.render(review))
+            packed.write_bytes(raw)
+        for replacement in (None, dict(checks, crop=False), dict(checks, flags=0, repeat='live')):
+            data = json.loads(previous)
+            if replacement:
+                data['cover_checks'] = replacement
+            else:
+                del data['cover_checks']
+            (path / '.pack.json').write_text(json.dumps(data))
+            self.assertNotEqual(pack_review.review(path).status, 0)
+        (path / '.pack.json').write_bytes(previous)
+        write = builder.write_pack
+        def mid_build(*args):
+            data = write(*args)
+            repeat.write_text('{}')
+            return data
+        with patch.object(builder, 'write_pack', side_effect=mid_build):
+            with self.assertRaisesRegex(builder.PackError, 'changed during the build'):
+                builder.build(post, dest, today='2026-12-21', replace=True)
+        self.assertEqual((path / '.pack.json').read_bytes(), previous)
+        self.assertEqual(list(dest.iterdir()), [path])
+
+    def test_cover_install_restores_a_batch_even_when_the_receipt_move_fails(self):
+        out, prior, shot = self.render_set()
+        files = {out / name: (out / name).read_bytes() for name, _ in OUTPUTS.values()}
+        (out / 'covers.tmp').write_bytes(b'unrelated')
+        replace = Path.replace
+        for problem in ('cover-1200x630.png', 'covers.json'):
+            def interrupt(path, target):
+                if path.name == problem and path.parent.name.startswith('.render-') and target.parent == out:
+                    raise OSError('simulated file lock')
+                return replace(path, target)
+
+            def different(*args):
+                measurement = shot(*args)
+                with Image.open(args[-1]) as image:
+                    flipped = image.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                flipped.save(args[-1])
+                return measurement
+
+            with self.subTest(file=problem), patch.object(make_covers, 'browser_session', return_value=nullcontext(None)), \
+                    patch.object(make_covers, 'screenshot', side_effect=different), patch.object(Path, 'replace', interrupt):
+                held = make_covers.build(self.base, out, ['wide', 'vertical'])
+                self.assertEqual(held['status'], 'held')
+                self.assertEqual(held['issues'], ['simulated file lock'])
+                self.assertEqual(cover_facts.read(out / 'covers-previous.json'), prior)
+                self.assertEqual(cover_facts.read(out / 'covers.json'), held)
+                self.assertEqual({p: p.read_bytes() for p in files}, files)
+                self.assertEqual((out / 'covers.tmp').read_bytes(), b'unrelated')
+                self.assertFalse(list(out.glob('.cover*')))
+        with patch.object(make_covers, 'browser_session', return_value=nullcontext(None)), \
+                patch.object(make_covers, 'screenshot', side_effect=shot):
+            self.assertEqual(make_covers.build(self.base, out, ['wide', 'vertical'])['status'], 'passed')
+        self.assertEqual(len(pack_entries(out / 'covers.json')), 6)
+
+    def test_second_disk_fault_keeps_recoverable_files(self):
+        stage, out = self.base / 'stage', self.base / 'output'
+        stage.mkdir()
+        out.mkdir()
+        (out / 'cover.png').write_bytes(b'previous')
+        (stage / 'cover.png').write_bytes(b'candidate')
+        (stage / 'covers.json').write_bytes(b'candidate receipt')
+        replace = Path.replace
+        def interrupt(path, target):
+            if path.name == 'covers.json' or path.parent.name.startswith('.cover-backup-'):
+                raise OSError('simulated second fault')
+            return replace(path, target)
+        with patch.object(Path, 'replace', interrupt), self.assertRaisesRegex(OSError, 'for recovery'):
+            cover_outputs.install(stage, out, ['cover.png'], 'covers.json')
+        self.assertEqual(next(out.glob('.cover-backup-*/cover.png')).read_bytes(), b'previous')
+        self.assertFalse((out / 'covers.json').exists())
+
+    def test_pack_mapping_and_held_rerun(self):
+        out, record, shot = self.render_set()
+        piece_id = record['piece_id']
         # The 3:2 crop is measured and recorded on the Substack row, and holds nothing while its switch is off.
         crop = {item["format"]: item.get("crop_3x2") for item in record["files"]}
         self.assertEqual(crop["substack"], ["text outside the 3:2 crop, x 127.5 to 1072.5"])

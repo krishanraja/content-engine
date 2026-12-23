@@ -104,29 +104,9 @@ def _record(path, record):
 
 def _install(stage, out, receipt):
     """Move only this maker's outputs. Roll back the batch if a file cannot be installed."""
-    backup = stage / '.previous'
     files = sorted(path.relative_to(stage) for path in stage.rglob('*') if path.is_file())
     files.remove(receipt)
-    files.append(receipt)
-    replaced = []
-    try:
-        for name in files:
-            target = out / name
-            if target.resolve() != target or (target.exists() and not target.is_file()):
-                raise OSError(f'refusing to replace a link or directory at {target}')
-            target.parent.mkdir(exist_ok=True, parents=True)
-            if target.exists():
-                (backup / name).parent.mkdir(exist_ok=True, parents=True)
-                target.replace(backup / name)
-            replaced.append(name)
-            (stage / name).replace(target)
-    except OSError:
-        for name in reversed(replaced):
-            if (backup / name).exists():
-                (backup / name).replace(out / name)
-            else:
-                (out / name).unlink(missing_ok=True)
-        raise
+    cover_outputs.install(stage, out, files, receipt)
 
 
 def repeat_gate(piece, slides, out):
@@ -135,9 +115,13 @@ def repeat_gate(piece, slides, out):
     receipt = Path(out) / 'repeat-gate.json'
     code = gate.main(['--format', 'carousel', '--piece', str(piece), '--files', *map(str, slides), '--receipt', str(receipt)])
     if code in (0, 3):
-        problems, _ = gate.handoff_problems(receipt, [hashlib.sha256(p.read_bytes()).hexdigest() for p in slides])
+        record = gate.read_receipt(receipt)
+        files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in slides}
+        problems, _ = gate.file_handoff(record, files, fmt='carousel', piece=str(piece))
         if problems:
             raise Refused('\n'.join(problems))
+        if (code == 3) != (record.get('unread') is True):
+            raise Refused('The repeat check and its receipt disagree. Run the complete carousel check again.')
     return code, receipt
 
 

@@ -1,5 +1,7 @@
 """Keyboard, no-script and reflow checks for the editor's private review."""
 from datetime import date
+import hashlib
+import json
 import os
 from pathlib import Path
 import sys
@@ -7,6 +9,7 @@ import tempfile
 import unittest
 
 from playwright.sync_api import sync_playwright
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from post_pack_recovery_test import rehearse, ROOT  # noqa: E402
@@ -98,6 +101,45 @@ class ReviewBrowser(unittest.TestCase):
                     self.assertTrue(name.strip())
                     self.assertEqual(file_status, state)
                 self.assertEqual([], self.requests)
+
+    def test_cover_views_work_without_scripts_or_network(self):
+        # A small fixture exercises the same report path without the Library or any external assets.
+        folder = self.root / 'preview'
+        images = folder / pack_review.library.COVERS
+        images.mkdir(parents=True)
+        png = images / 'substack-cover-1200x630.png'
+        Image.new('RGB', (1200, 630), '#15524c').save(png)
+        receipt = images / 'covers.json'
+        receipt.write_text(json.dumps({'inputs': {'cover': ['One', 'figure']}, 'files': [
+            {'format': 'substack', 'sha256': pack_review.sha256_of(png)}]}))
+        checks = dict(repeat='unread', repeat_sha256='a' * 64, flags=1, crop=True, other_day=False)
+        rows = [dict(path=p.relative_to(folder).as_posix(), bytes=p.stat().st_size, purpose='Preview',
+                     sha256=pack_review.sha256_of(p)) for p in (png, receipt)]
+        info = dict(post_folder='Preview', files=rows, cover_checks=checks, packed_on='2026-12-21')
+        version = pack_review.Version(folder, info, hashlib.sha256(receipt.read_bytes()).hexdigest())
+        doc = pack_review.render(pack_review.Review(folder, current=version))
+        self.documents.append(doc)
+        self.addCleanup(self.documents.pop)
+        page = self.open(-1, scripts=False)
+        self.assertIn('No repeated corrections were checked', page.locator('main').inner_text())
+        page.locator('.crop summary').focus()
+        page.keyboard.press('Space')
+        page.keyboard.press('Tab')
+        image = page.locator('.crop img')
+        self.assertEqual(image.get_attribute('alt'), 'Substack cover. One figure')
+        self.assertEqual(1200, image.evaluate('i=>i.naturalWidth'))
+        for width, size in [(390, 100), (1280, 100), (320, 200)]:
+            page.set_viewport_size({'width': width, 'height': 860})
+            page.evaluate("n=>document.documentElement.style.fontSize=n+'%'", size)
+            for view in ('edges', 'trim', 'full'):
+                self.assertEqual(page.locator(':focus:checked').input_value(), view)
+                box = image.bounding_box()
+                self.assertAlmostEqual(box['width'] / box['height'], 1.5 if view == 'trim' else 1200 / 630, places=2)
+                shaded = page.locator('.frame').evaluate("f=>getComputedStyle(f,'::before').content !== 'none'")
+                self.assertEqual(shaded, view == 'edges')
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                page.keyboard.press('ArrowRight')
+        self.assertEqual([], self.requests)
 
     def test_all_states_and_disclosures_at_double_text(self):
         for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'Check needed', 'On hold')):

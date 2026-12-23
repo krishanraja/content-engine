@@ -29,6 +29,39 @@ def sha256_of(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def cover_reference(checks):
+    """Bind the check summary to the saved instructions independently of later wording changes."""
+    raw = json.dumps(checks, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return 'Cover review reference ' + hashlib.sha256(raw).hexdigest()[:16]
+
+
+def cover_notes(checks):
+    """Only fixed, public-safe guidance travels with the files. Keep critic notes and errors private."""
+    if not isinstance(checks, dict):
+        raise PackError('Unreadable cover checks. Rebuild this pack from the original covers.')
+    repeat, flags, digest = (checks.get(key) for key in ('repeat', 'flags', 'repeat_sha256'))
+    if (repeat not in ('live', 'fallback', 'earlier', 'unread') or type(flags) is not int or flags < 0
+            or 'crop' not in checks or type(checks['crop']) not in (bool, type(None)) or type(checks.get('other_day')) is not bool
+            or (repeat == 'unread' and flags != 1)
+            or ((digest is not None or repeat != 'earlier') and
+                (not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest)))):
+        raise PackError('Incomplete cover checks. Inspect both receipts and rebuild this pack.')
+    notes = []
+    if repeat == 'unread':
+        notes.append('The corrections list was unavailable. No repeated corrections were checked. Recheck these covers when the list returns.')
+    elif flags:
+        notes.append(f'The cover check flagged {flags} item{"s" if flags != 1 else ""}. Review the repeat receipt with the thumbnail critic.')
+    if repeat == 'fallback':
+        notes.append('The cover check used the saved corrections list. Check for newer corrections.')
+    if checks['crop'] is None:
+        notes.append('This render has no Substack crop measurement. Check the 3:2 view at phone size.')
+    elif checks['crop']:
+        notes.append('The centred 3:2 Substack crop cuts into the text or mark area. Inspect both edges at phone size.')
+    if checks['other_day']:
+        notes.append('The cover date differs from the post date. Check the visible date and the previous published design.')
+    return notes
+
+
 def is_link(path):
     """A Windows directory junction can redirect a pack just like a symlink."""
     return path.is_symlink() or (hasattr(path, 'is_junction') and path.is_junction())
@@ -167,6 +200,14 @@ def verify_files(folder, data, marker=MANIFEST):
             found.add(path.relative_to(folder).as_posix())
     if found != paths:
         raise PackError('The list of files differs from the manifest. Leave extra files outside the pack.')
+    if 'cover_checks' in data or f'{library.COVERS}/covers.json' in paths:
+        expected = []
+        if 'cover_checks' in data:
+            cover_notes(data['cover_checks'])
+            expected.append(cover_reference(data['cover_checks']))
+        instructions = (folder / library.POST_README).read_text(encoding='utf-8')
+        if re.findall(r'^Cover review reference [0-9a-f]{16}$', instructions, re.M) != expected:
+            raise PackError('The cover notes disagree with the pack. Restore a verified version or rebuild it.')
     checked_article(folder, data)
     if 'checked_parent_sha256' in data and (not data.get('checked_text_sha256') or not re.fullmatch(
             '[0-9a-f]{64}', str(data['checked_parent_sha256']))):

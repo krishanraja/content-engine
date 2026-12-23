@@ -51,7 +51,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import library
-from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, build_time, checked_draft, is_link, matches_pack,
+from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PackError, build_time, checked_draft, cover_notes, cover_reference, is_link, matches_pack,
                             output_directory, pack_lock, read_manifest, sha256_of)
 from pack_review import review, verified_version, write_report
 import story_check  # noqa: E402
@@ -194,12 +194,14 @@ def plan(post, base):
     # Its series, passed to the story gate; the series line itself is retired (house rule SERIES_OPENER, 2026-10-21).
     series = None if post.get('launch') else library.subchannel_name(post.get('subchannel')).replace('.', '_')
     entries = post.get('files', [])
+    cover_run = None
     if post.get('cover_set') and isinstance(entries, list):
         try:
-            entries = entries + visual_gate.cover_outputs.pack_entries(base / post['cover_set'], post.get('piece_id'))
-        except (ValueError, OSError, KeyError, TypeError) as exc:
+            path = base / post['cover_set']
+            cover_run = CoverRun(path, folder[:10], post.get('piece_id'))
+            entries = entries + cover_run.entries
+        except (ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
             raise PackError(str(exc)) from exc
-        cover_repeat_gate_or_refuse(base / post['cover_set'], folder[:10])
     if not isinstance(entries, list) or not entries:
         raise PackError('"files" must list the files to include')
     planned = []
@@ -303,6 +305,14 @@ def plan(post, base):
             name = source.name
         planned.append({'kind': kind, 'logos': [l for l in (entry.get('logos') or []) if isinstance(l, str)], 'evidence': entry.get('evidence') if isinstance(entry.get('evidence'), dict) else None, 'section': section, 'name': safe_name(name), 'purpose': purpose, 'source': source})
 
+    if cover_run:
+        # Attach only the locally verified record, never a value supplied by post.json.
+        for item in planned:
+            if item.get('source') == cover_run.path and item['name'] == 'covers.json':
+                item['cover_run'] = cover_run
+                break
+        else:
+            raise PackError('Missing the cover receipt. Build again with the complete set.')
     cover_set_or_refuse(planned)
 
     seen = {}
@@ -345,7 +355,7 @@ COVER_ROUTE = ('Make the covers with python scripts/covers/make_covers.py <piece
                'is not on this checkout yet, and no other drawer stands in for it')
 
 
-def cover_repeat_gate_or_refuse(cover_set, day):
+def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
     """The covers' repeat gate receipt (scripts/repeat_gate.py --format cover, written beside covers.json as
     repeat-gate.json): a blocked one refuses the pack whatever the day; from the gate's start date a missing one, a
     failed one or one for other bytes refuses too; a flag passes and is said. Ruling (Krish, 2026-12-07): the repeat gate
@@ -355,16 +365,68 @@ def cover_repeat_gate_or_refuse(cover_set, day):
     import repeat_gate
     from covers import cover_outputs
     cover_set = Path(cover_set)
-    shas = []
-    for name, _ in cover_outputs.OUTPUTS.values():
-        if (cover_set.parent / name).is_file():
-            shas.append(hashlib.sha256((cover_set.parent / name).read_bytes()).hexdigest())
-    problems, flags = repeat_gate.handoff_problems(cover_set.parent / 'repeat-gate.json', shas, need=repeat_gate.binds(day))
+    if data is None:
+        data = json.loads(cover_set.read_text(encoding='utf-8'))
+    images = [cover_set.parent / name for name, _ in cover_outputs.OUTPUTS.values()]
+    files = {file.name: sha256_of(file) for file in images if file.is_file()}
+    receipt = repeat_gate.read_receipt(cover_set.parent / 'repeat-gate.json')
+    required = repeat_gate.binds(day)
+    problems, flags = repeat_gate.file_handoff(receipt, files, fmt='cover', piece=data.get('piece_id'), need=required)
     if problems:
         raise PackError('the covers are not handed off: ' + '; '.join(problems) + ' (run python3 scripts/repeat_gate.py '
-                        f'--format cover --files <the cover files> --receipt {cover_set.parent / "repeat-gate.json"})')
-    for flag in flags:
-        warn(f'repeat gate flag on the covers (show it on the hand-off): {flag}')
+                        f'--format cover --piece <piece ID> --files <the five cover files> --receipt {cover_set.parent / "repeat-gate.json"})')
+    if not required:
+        return 'earlier', len(flags)
+    return ('unread' if receipt.get('unread') else receipt['source']), len(flags)
+
+
+class CoverRun:
+    """Keep the five images and both receipts together from selection to the final folder switch."""
+
+    def __init__(self, path, day, piece):
+        if path.name != 'covers.json' or is_link(path.parent) or is_link(path):
+            raise PackError('Choose the original covers.json and its enclosing directory.')
+        self.path = path = path.resolve()
+        self.inputs = self.snapshot()
+        self.entries = visual_gate.cover_outputs.pack_entries(path, piece)
+        data = visual_gate.cover_outputs.receipt(path)
+        state, count = cover_repeat_gate_or_refuse(path, day, data=data)
+        wide = next(row for row in data['files'] if row['format'] == 'substack')
+        crop = wide.get('crop_3x2')
+        self.summary = dict(repeat=state, flags=count, repeat_sha256=self.inputs.get('repeat-gate.json'),
+                            crop=bool(crop) if isinstance(crop, list) else None, other_day=data.get('date') != day)
+        self.check()
+        for note in cover_notes(self.summary):
+            warn(note)
+
+    def snapshot(self):
+        folder = self.path.parent
+        if (folder / '.covers-running').exists() or is_link(folder / '.covers-running'):
+            raise PackError('A cover render may still be running. Wait for the writer and inspect the set.')
+        names = [name for name, _ in visual_gate.cover_outputs.OUTPUTS.values()]
+        names.append(self.path.name)
+        if (folder / 'repeat-gate.json').exists() or is_link(folder / 'repeat-gate.json'):
+            names.append('repeat-gate.json')
+        if any((folder / name).resolve() != folder / name or not (folder / name).is_file() for name in names):
+            raise PackError('Choose the original five covers and receipts together in their render folder.')
+        return {name: sha256_of(folder / name) for name in names}
+
+    def check(self, planned=None):
+        try:
+            if planned is not None:
+                selected = {item['source']: item['source_hash'] for item in planned if 'source' in item}
+                if any(selected.get(self.path.parent / name) != digest for name, digest in self.inputs.items()
+                       if name != 'repeat-gate.json'):
+                    raise PackError('The planned images differ from the cover check. Rebuild from one complete render.')
+            if self.inputs == self.snapshot():
+                return
+        except OSError:
+            pass
+        raise PackError('The covers or their receipts changed during the build. Check the set and build again.')
+
+
+def cover_run(planned):
+    return next((item['cover_run'] for item in planned if 'cover_run' in item), None)
 
 
 def cover_set_or_refuse(planned):
@@ -640,6 +702,9 @@ def read_me(post, folder, planned, made):
     if links:
         lines += ['', 'Where it is published:']
         lines += [f'- {where}: {url}' for where, url in links.items()]
+    run = cover_run(planned)
+    if run:
+        lines += ['', 'Check the covers', *cover_notes(run.summary), cover_reference(run.summary)]
     lines += ['', 'What is in this folder, what each file is for, and where it goes.']
     for section in library.POST_SECTIONS:
         items = sorted((item for item in planned if item['section'] == section), key=lambda item: item['name'].lower())
@@ -718,6 +783,9 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None, che
             staged = Path(tmp) / 'pack'
             staged.mkdir()
             data = write_pack(staged, planned, post, readme_at(made), folder, made, packed_at, checked)
+            run = cover_run(planned)
+            if run:
+                run.check(planned)
             return install_pack(staged, out, data, replace, readme_at=readme_at)
 
 
@@ -751,6 +819,9 @@ def write_pack(dest, planned, post, readme, folder, made, packed_at, checked):
         'headline': post.get('headline') or None,
         'files': manifest,
     }
+    run = cover_run(planned)
+    if run:
+        data['cover_checks'] = run.summary
     articles = [dest / item['path'] for item in planned if item.get('kind') == 'fact-checked-text']
     if len(articles) > 1:
         raise PackError('Choose one checked article for this pack.')

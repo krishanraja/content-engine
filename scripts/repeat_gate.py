@@ -264,13 +264,97 @@ def read_receipt(where) -> dict | None:
         return where
     if where is None:
         return None
+    if not isinstance(where, (str, Path)):
+        return None
     p = Path(where)
     if p.is_dir():
         p = p / repeat_checks.config()['receipt_file']
+    def unique(pairs):
+        fields = dict(pairs)
+        if len(fields) != len(pairs):
+            raise ValueError('duplicate field in repeat check')
+        return fields
+
     try:
-        return json.loads(p.read_text(encoding='utf-8'))
-    except (OSError, ValueError):
+        value = json.loads(p.read_text(encoding='utf-8'), object_pairs_hook=unique)
+        return value if isinstance(value, dict) else None
+    except (OSError, ValueError, RecursionError):
         return None
+
+
+def file_handoff(receipt, files, *, fmt, piece, need=True):
+    """Check a complete maker run. A shared image can have different corrections in two formats.
+
+    files maps each expected basename to its digest. The order of the command line is immaterial.
+    The critic and live service may still have work to do, even when these records agree.
+    """
+    if not isinstance(receipt, dict) or receipt.get('schema') != SCHEMA:
+        return handoff_problems(None, need=need)
+    invalid = [f'Incomplete or inconsistent {fmt} repeat receipt. Run the check again for this piece.']
+    slugs, flags = receipt.get('slugs'), receipt.get('flags')
+
+    def stopped(item):
+        return isinstance(item, dict) and (item.get('blocked') or item.get('verdict') == 'fail')
+
+    def contains_stop(row):
+        assets = row.get('assets') if isinstance(row, dict) else None
+        return stopped(row) or (isinstance(assets, list) and any(map(stopped, assets)))
+
+    if receipt.get('blocked') or (isinstance(slugs, list) and any(map(contains_stop, slugs))):
+        # A stopped run never clears an earlier piece, even before the hand-off cutover.
+        return ['the repeat gate stopped it. Check the blocked corrections in repeat-gate.json'], []
+    if not need:
+        return [], flags if isinstance(flags, list) else []
+    if receipt.get('made_by') != 'repeat_gate' or receipt.get('passed') is not True or receipt.get('blocked') != []:
+        return invalid, []
+    cfg = repeat_checks.config()
+    if fmt not in cfg['formats'] or receipt.get('format') != fmt or receipt.get('venture') != cfg['venture']:
+        return [f'The repeat gate receipt is for another format or venture. Run --format {fmt} for this publication.'], []
+    if piece and receipt.get('piece') != piece:
+        return ['The repeat gate receipt belongs to another piece. Run it with --piece for this piece.'], []
+
+    def same_files(assets):
+        return (isinstance(assets, list) and len(assets) == len(files)
+                and all(isinstance(a, dict) and isinstance(a.get('file'), str) for a in assets)
+                and {a['file']: a.get('sha256') for a in assets} == files)
+
+    if not files or not same_files(receipt.get('assets')):
+        return ['the repeat gate receipt is for other bytes or filenames. Recheck all files together.'], []
+    if not isinstance(slugs, list) or not isinstance(flags, list) or not all(isinstance(f, str) for f in flags):
+        return invalid, []
+    if receipt.get('unread') is True:
+        # The 7 December ruling permits a genuinely unread list, always with a visible flag.
+        if slugs or receipt.get('source') is not None or not receipt.get('error'):
+            return invalid, []
+        return [], ['The corrections list was unavailable. No repeated corrections were checked.']
+    if 'unread' in receipt or receipt.get('source') not in ('live', 'fallback') or receipt.get('error'):
+        return invalid, []
+    expected_flags = []
+    seen = set()
+    for row in slugs:
+        if (not isinstance(row, dict) or not isinstance(row.get('slug'), str) or not row['slug']
+                or row['slug'] in seen or row.get('blocked') is not False or not applies(row['slug'], fmt, cfg)
+                or not same_files(row.get('assets'))):
+            return invalid, []
+        seen.add(row['slug'])
+        for asset in row['assets']:
+            checks = asset.get('checks')
+            if not isinstance(checks, list) or any(
+                    not isinstance(c, dict) or c.get('result') not in ('pass', 'fail', 'unmeasured')
+                    or not isinstance(c.get('check'), str) or not isinstance(c.get('detail'), str) for c in checks):
+                return invalid, []
+            mode, verdict, blocked, _ = _verdict_for(checks, row, fmt, cfg)
+            if (blocked or asset.get('blocked') is not False
+                    or (asset.get('mode'), asset.get('verdict')) != (mode, verdict)):
+                return invalid, []
+        worst = max(row['assets'], key=lambda a: ORDER[a['verdict']])
+        if (row.get('verdict'), row.get('mode')) != (worst['verdict'], worst.get('mode')):
+            return invalid, []
+        if row['verdict'] != 'pass':
+            expected_flags.append(f"{row['slug']}: {row['verdict']} ({row['mode']})")
+    if flags != expected_flags:
+        return invalid, []
+    return [], flags
 
 
 def handoff_problems(where, shas=(), *, need: bool = True) -> tuple[list[str], list[str]]:

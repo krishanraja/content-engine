@@ -52,7 +52,7 @@ import library  # noqa: E402
 import making  # noqa: E402  records the send on the piece's board row
 from library import BRAND_KIT, LibraryError  # noqa: E402
 
-from pack_integrity import ARCHIVED, MANIFEST, PRIVATE_MARKER, PackError, current_pack, has_article, pack_lock, sha256_of  # noqa: E402
+from pack_integrity import ARCHIVED, MANIFEST, PRIVATE_MARKER, PackError, cover_notes, current_pack, has_article, pack_lock, sha256_of  # noqa: E402
 CLUTTER = {'thumbs.db', 'desktop.ini', '__pycache__'}
 KIT_FOLDER = 'makeyourmindup-brand-kit'  # the folder inside the published kit's zip
 # What each part of the brand kit is for, by its first folder (lower case). The v5 kit (krishanraja/makeyourmindup
@@ -679,6 +679,9 @@ def main():
                 if not a.dry_run and library.is_post_folder(folder.name) and (folder / MANIFEST).is_file():
                     stack.enter_context(pack_lock(folder.parent, folder.name))
                 planned = plan(folder, a.prefix, a.purpose, lib=a.library)
+            if planned.pack and 'cover_checks' in planned.pack:
+                for note in cover_notes(planned.pack['cover_checks']):
+                    print('Cover check: ' + note, file=sys.stderr)
             if a.dry_run:
                 for target, path, why in planned:
                     print(f'{target}  ({size_text(path.stat().st_size)})\n    {why}')

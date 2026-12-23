@@ -1,0 +1,36 @@
+/* 1200 × 630 keeps 945 px in a centred 3:2 crop. Show the original pixels in every view. */
+.crop fieldset { border: 0; margin: 0; min-width: 0; padding: 0 }
+.crop legend { padding: 0 }
+.crop .views { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: .5rem 0 .9rem; padding: .2rem }
+.crop label {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .35rem .6rem;
+  cursor: pointer;
+  border-bottom: 2px solid var(--rule)
+}
+.crop label:has(:checked) { background: #7ef0c0; border-color: var(--ink) }
+.crop label:focus-within { outline: 3px solid #15524c; outline-offset: 3px }
+.crop input { margin: 0; width: 1.1rem; height: 1.1rem; accent-color: #15524c }
+.crop .frame { position: relative; margin-bottom: .8rem }
+.crop img { display: block; width: 100%; height: auto }
+.crop fieldset:has([value="edges"]:checked) .frame::before,
+.crop fieldset:has([value="edges"]:checked) .frame::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 10.625%;
+  background: rgba(12,21,18,.74);
+  border-inline-end: 2px solid #ffda62;
+  box-sizing: border-box;
+  forced-color-adjust: none
+}
+.crop .frame::before { left: 0 }
+.crop .frame::after { right: 0; transform: scaleX(-1) }
+.crop fieldset:has([value="trim"]:checked) img { aspect-ratio: 3/2; object-fit: cover }
+@media (forced-colors: active) {
+  .crop label:focus-within { outline-color: Highlight }
+  .crop label:has(:checked) { border-color: Highlight }
+}
