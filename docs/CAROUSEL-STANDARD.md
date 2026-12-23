@@ -164,7 +164,7 @@ on the same revision. Preserve the signed hashes. Even a passing lock check leav
 ### Review a held layout
 
 From the repository root, set `piece`, `set`, `deck` and `out` to the piece ID, assigned set, checked deck
-file and carousel directory. Set `private` to an existing private folder outside the output. Give each
+file and output folder. Set `private` to an existing private folder outside the output. Give each
 attempt a new HTML name. During an authorised run, ask the maker to keep the layout before temporary
 slides disappear.
 
