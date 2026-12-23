@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-22
-head: 41d9db9
+as_of: 2026-12-23
+head: 582f864
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,10 +32,11 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-22)
+## Where it is right now (as of 2026-12-23)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- A piece Krish recorded that has not gone out now counts as recent however old it is, so the ideas run can see that its story is taken. The four recordings of 17 November had dropped out after 21 days, and an idea made for 4 January told one of their stories again; it was kept off that board. (2026-12-23)
 - The local pack checks now distinguish Windows short names from redirected directories. A redirected inspection keeps saved versions private. (2026-12-22)
 - The local register drill verified 24 distinct IDs in 42 rows, held changed evidence and stale approvals, and restored one current package. Production artwork remains held on the tested Linux host. No publication was recorded. (2026-12-22)
 - A research document's note reaches the ideas board whole (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research"). The first version, merged an hour earlier, cut a note at 300 characters; the documents filed tonight carry about 600, and end on where the research is weakest, so the cut took off the part a reader most needs. `noteWords` in `apps/control-plane/api/board/_ideaResearch.ts`; the view contract stays at 1.41.0. (2026-12-22)
@@ -44,24 +45,21 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - the weekly gather no longer stops on a plain notice. The engine's `empty` list holds two shapes, a {source, why} pair and a whole line, and `board_feed.py gather` read only the first, so a week with nothing published in the eight weeks before it (the week of 11 January, from 2 January) would have had no ideas run. Its self-test now carries both shapes. (2026-12-22)
 - The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The Sunday ideas run now checks that the reader itself loads before it spends anything, not only that the package is there. (2026-12-22)
 - GitHub sometimes leaves a finished check saying it is still in progress. Auto-merge and the hourly stray guard now treat a check run that has a result and an end time as finished, and judge it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running. (2026-12-22)
-- A pull request here now merges itself only when every check on its exact last commit has finished and none failed, whatever the check is called, and both CI and the closeout check have run on it. Before, auto-merge and the hourly stray guard counted only the runs named CI, so a pull request could merge past a red closeout check. The guard now also merges only the commit it checked, and both leave a pull request labelled keep for Krish. Pull requests opened by GitHub's own token still wait, as they did before: GitHub holds their checks until a person presses Approve and run. (2026-12-22) (2026-12-22)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
-- 2026-12-22 Build, inspection and restore share one output path. The board test reads UTF-8 input on Windows. See docs/CHECKED_PACKS.md for recovery.
-- 2026-12-22 The private review compares edits, saved source passages, file hashes and recovery points. Older checked packs need rebuilding. See docs/CHECKED_PACKS.md for the drill and docs/CAROUSEL-STANDARD.md for the slide refusals.
-- 2026-12-22 Seen on #1065, where now-md-untouched ended in success on 1 December and still says in_progress. Both rules read that commit as still running before this change and as green after it.
-Older lines: `docs/history/2026-12-22-NOW-moved-5.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-23 `buildRecent` and the week options read (`apps/control-plane/api/_inspirationSources.ts`, `week/options.ts`), the plan-week skill and its repeat step (`references/lookalike.md`).
+Older lines: `docs/history/2026-12-23-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-22): Verify the two signed Library outros on the original signing host before the next production carousel.
+- Next (2026-12-23): The Saturday 26 December ideas run reads the four pieces in `sources.json` `recent`, each marked `waiting`; check that its repeat reader was given them.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-22): holds.
+- North Star check (2026-12-23): holds.
 
 ## Read next
 
