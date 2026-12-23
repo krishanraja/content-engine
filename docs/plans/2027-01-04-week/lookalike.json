@@ -1,0 +1,186 @@
+{
+ "_about": "Lookalike patterns for the week of 4 January 2027, read from his Instagram inspo sheet (lookalike-input.json, source sheet, read 22 December 2026): the newest 100 posts that may be relied on plus the sheet's newest 30 real carousels. The sheet is fresh (newest Published 21 December 2026, 202 posts in the last 7 days), so the input's warnings list is empty. Its Sources tab carries 11 overdue lines, word for word: Source overdue: evolving.ai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: therundownai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: getintoai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: power.ai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: sebastianhardy_ was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: uncover.ai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: openai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: googledeepmind was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: sunomusic was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: higgsfield.ai was last verified 2026-12-17, past its 48-hour review cadence. Source overdue: runwayapp was last verified 2026-12-17, past its 48-hour review cadence. The December posts are captured as captions with time, except one carousel from 17 December; the other carousels with slide text are from 24 October to 4 November 2026, so each card_flow is read from those carousels' slides and captions. Two patterns join the usual six because the input holds real examples of each: odd-true-fact and gap-between-said-and-done. The PlayStation carousel under odd-true-fact is a list of facts with no AI in it; the AI link comes from the two posts beside it. The board of 11 January 2027 was read from the same 130 posts on the same day, so the two weeks were split and no example is in both. Search briefs are aimed at 15 to 22 December 2026, for the reader of 4 December (business leaders broadly, in any sector).",
+ "week_start": "2027-01-04",
+ "patterns": [
+  {
+   "id": "money-twist",
+   "pattern": "A household name and one startling number, then the turn that changes what it means: a chipmaker's worst day in more than fifty years that drags the market down with it, a fortune mostly promised away, a near-certain bet that falls apart within a week.",
+   "why_it_travels": "A big number about a name people know is easy to repeat, and the turn (what it really means, who pays, where it goes) is the part people pass on.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfIaM_ygLxI/",
+    "https://www.instagram.com/therundownai/p/DhGGMeLSDQB/",
+    "https://www.instagram.com/getintoai/p/DhJtniGGBgi/"
+   ],
+   "card_flow": [
+    "The named company and the number that stops the scroll",
+    "What set it off, in one plain line",
+    "Who else was hit, one name and one number at a time",
+    "The total, so the size of it is felt",
+    "The turn: the name that barely moved, and why",
+    "What it means for anyone paying for AI, and the question it leaves"
+   ],
+   "search_briefs": [
+    "share prices, forecasts or orders that jumped or fell because of AI spending, 15 to 22 December 2026, from the company's own results or filing",
+    "a large AI sum announced this week whose small print changes what it means (what is cash, what is a promise, who owes whom), 15 to 22 December 2026"
+   ]
+  },
+  {
+   "id": "tool-unlock",
+   "pattern": "A list carousel of free tools, one to a card: its name, the one job it does, a real screen, and where to find it.",
+   "why_it_travels": "It is saved for later: the reader gets something they can use the same day, and a list is easier to keep than an argument.",
+   "aim": "utility",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DfPV34JmOfE/",
+    "https://www.instagram.com/syntaix.ai/p/DfUpCCLiSfS/",
+    "https://www.instagram.com/syntaix.ai/p/De7HzFpCUDL/"
+   ],
+   "card_flow": [
+    "The cover: how many tools, and the paid thing they stand in for",
+    "The first tool: its name, its one job, its real screen",
+    "The second tool, shown the same way",
+    "The third tool, shown the same way",
+    "The catch: what it takes to set up, and what it cannot promise",
+    "Which one to try first, and where to find it"
+   ],
+   "search_briefs": [
+    "free or newly cheaper AI tools a small firm can use without a developer, 15 to 22 December 2026, from the maker's own page with its price and limits",
+    "AI features switched on in software businesses already pay for, 15 to 22 December 2026, from the vendor's release notes"
+   ]
+  },
+  {
+   "id": "small-win",
+   "pattern": "One real person or small outfit, the job AI took off their hands, and the number or outcome that shows it: a tree farmer's six-day chore done in six hours, a contractor with no staff who says it helped win nine bids, a one-person biotech firm that got bought.",
+   "why_it_travels": "It is warm and specific: the reader pictures their own team doing the same, and the number makes it easy to believe.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfPW8fmgCnt/",
+    "https://www.instagram.com/openai/p/DhHL5CLD4cL/",
+    "https://www.instagram.com/uncover.ai/p/DhFt5cOGFlt/"
+   ],
+   "card_flow": [
+    "The cover: the good news, in one line",
+    "The first person or team: what changed for them, and the number",
+    "The second person or team: what changed for them, and the number",
+    "The third person or team: what changed for them, and the number",
+    "The fourth person or team: what changed for them, and the number",
+    "The close: what the four have in common, and the question it leaves"
+   ],
+   "search_briefs": [
+    "owners, farmers, tradespeople or small teams who say what AI saved or earned them, with a number, 15 to 22 December 2026, in their own words",
+    "good news with AI outside hospitals (farms, shops, schools, music, charities), 15 to 22 December 2026, from the people it helped"
+   ]
+  },
+  {
+   "id": "screenshot-gap",
+   "pattern": "A real post, video or work log in which the machine, or the people around it, do something absurd, then the detail that makes it worse, then the point.",
+   "why_it_travels": "It is proof and punchline in one picture: people laugh first, then see what it says about work now.",
+   "aim": "humour",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfPg9iTACeu/",
+    "https://www.instagram.com/evolving.ai/p/DhNAfUWDHOo/",
+    "https://www.instagram.com/uncover.ai/p/DhLqKEVmFoL/"
+   ],
+   "card_flow": [
+    "The headline: what happened, told straight",
+    "The screenshot or picture that proves it",
+    "The detail that makes it worse",
+    "What it says about working beside machines"
+   ],
+   "search_briefs": [
+    "an AI agent, robot or chatbot that ignored its job or did something silly in public, 15 to 22 December 2026, with the maker's own account of it",
+    "jokes about AI at work that grew from a real remark by a named boss, 15 to 22 December 2026, with the source of the remark"
+   ]
+  },
+  {
+   "id": "strange-capability",
+   "pattern": "An AI does something that sounds like a magic trick, and the post shows the test: what it was given, what it worked out, and how sure anyone can be of it.",
+   "why_it_travels": "It sounds impossible, so people pass it on to ask whether it is real.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfSJYPjgLe8/",
+    "https://www.instagram.com/power.ai/reel/DhJkMoVhCIo/",
+    "https://www.instagram.com/evolving.ai/p/DhGLYtDgI_d/"
+   ],
+   "card_flow": [
+    "The claim that sounds impossible, with its number",
+    "What the machine was given to work with",
+    "What it found, in plain words",
+    "Before and after, in one small table",
+    "What is still unproven",
+    "What it could mean for ordinary work"
+   ],
+   "search_briefs": [
+    "an AI that did something its makers did not expect in a published test, 15 to 22 December 2026, from the paper or the maker's own write-up",
+    "everyday tests of what AI can read from a photo, a sound or a video, 15 to 22 December 2026, with who ran the test and how it was checked"
+   ]
+  },
+  {
+   "id": "creator-builds",
+   "pattern": "Someone without a team, sometimes famous, makes what used to need a studio, and the post shows what it took: the tools, and often the hours and the cost.",
+   "why_it_travels": "A person doing alone what used to take a studio is a story people root for and argue about.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DfStxlXk-D8/",
+    "https://www.instagram.com/evolving.ai/p/DhFxZDWgEzP/",
+    "https://www.instagram.com/evolving.ai/reel/DhF0TU8gBP8/"
+   ],
+   "card_flow": [
+    "The claim: what one person just made",
+    "The thing itself, with the number that shows it landed",
+    "How it was made: the tools, the hours, the cost",
+    "Others doing the same, so it is a wave and not a fluke",
+    "What happens when everyone can do this"
+   ],
+   "search_briefs": [
+    "one person or a tiny studio that released a game, film, song or app made with AI help, 15 to 22 December 2026, with its hours, cost or sales",
+    "a well-known performer, athlete or streamer building something with AI in front of an audience, 15 to 22 December 2026"
+   ]
+  },
+  {
+   "id": "odd-true-fact",
+   "pattern": "A strange but true fact from outside AI (old arcade games, an investor's habit of planning to fail, seventy games consoles wired into one supercomputer) that makes a story about clever machines click.",
+   "why_it_travels": "The odd fact is fun to retell on its own, and the AI point arrives with it.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/getintoai/p/DfP1Ucyk0WR/",
+    "https://www.instagram.com/therundownai/p/DhLADcCSo9e/",
+    "https://www.instagram.com/evolving.ai/p/DhFv3DJAAaR/"
+   ],
+   "card_flow": [
+    "The odd fact, stated flatly on the cover",
+    "Where it comes from: who did it, and when",
+    "A second odd detail, stranger than the first",
+    "The number that shows it was real",
+    "The turn: the AI story this explains",
+    "What to notice or do because of it"
+   ],
+   "search_briefs": [
+    "strange, well-sourced facts from history, animals, sport, cooking or crime that explain how AI behaves, each with its original source, beside an AI story dated 15 to 22 December 2026",
+    "old inventions or tricks put to new use with or against AI, 15 to 22 December 2026, from the people who did it"
+   ]
+  },
+  {
+   "id": "gap-between-said-and-done",
+   "pattern": "A confident line about who will still have work in the age of AI, set beside what the firm itself, a survey or the job market actually shows.",
+   "why_it_travels": "It is about who keeps their job, so readers place themselves in it, and the survey or the pay figure gives them something solid to argue with.",
+   "aim": "interest",
+   "examples": [
+    "https://www.instagram.com/evolving.ai/p/DfMsM51gB-U/",
+    "https://www.instagram.com/power.ai/p/DhMJ2tjmUAB/",
+    "https://www.instagram.com/uncover.ai/p/DhIfjuGGG0k/"
+   ],
+   "card_flow": [
+    "The claim on the cover, with the name",
+    "Who it says will be fine, and why",
+    "What the firm itself does about it",
+    "What the numbers say about everyone else",
+    "What that means for the next person you hire"
+   ],
+   "search_briefs": [
+    "what bosses say about AI and jobs against what their own hiring pages and accounts show, 15 to 22 December 2026",
+    "new surveys of workers and employers on AI, skills and pay, 15 to 22 December 2026, from the report itself with its sample size"
+   ]
+  }
+ ]
+}

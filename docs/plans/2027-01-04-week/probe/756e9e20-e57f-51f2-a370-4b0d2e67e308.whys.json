@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Who in the company is hiding their AI use the most?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why do bosses hide their AI use more?",
+   "answer": "Partly, it seems, because more of them say they use it heavily, and the people who use it most hide it most. Surveys document each half. Joining them is our inference: nobody has published hiding by rank and amount of use together.",
+   "evidence": [
+    {
+     "url": "https://www.workday.com/en-us/perspectives/ai/ai-at-work-november.html",
+     "domain": "workday.com",
+     "date": "2026-11-19",
+     "quote": "Among employees who use AI for almost all their work, 75% reported concealing it, compared with 34% among those using it for only a small part"
+    },
+    {
+     "url": "https://www.workday.com/en-us/perspectives/ai/ai-at-work-october.html",
+     "domain": "workday.com",
+     "date": "2026-10-22",
+     "quote": "44% of senior leaders report heavy AI use, compared to 9% of individual contributors."
+    },
+    {
+     "url": "https://www.gallup.com/workplace/713063/ai-workplace-productivity.aspx",
+     "domain": "gallup.com",
+     "date": "2026-07-27",
+     "quote": "51% of leaders use AI frequently, up from 17% in 2023, compared with an increase from 15% to 36% among managers and from 9% to 26% among individual contributors."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "A survey of senior executives found US bosses using AI slightly less than employees, 1.7 hours a week against 1.8. OpenAI's records of employer accounts show executives sending fewer messages than early-career staff."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why do bosses use AI more?",
+   "answer": "Because of the kind of work they do: desk work, words and messages, where AI is easy to apply.",
+   "evidence": [
+    {
+     "url": "https://www.gallup.com/workplace/701195/frequent-workplace-continued-rise.aspx",
+     "domain": "gallup.com",
+     "date": "2026-01-25",
+     "quote": "leaders are more likely to hold office-based and remote-capable roles where AI tools are more easily applied."
+    },
+    {
+     "url": "https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf",
+     "domain": "cdn.openai.com",
+     "date": "2025-09-15",
+     "quote": "Writing is especially common for users employed in management and business occupations, accounting for 52% of all work-related messages."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Among people whose jobs can be done from home, the lead of leaders shrinks to 11 points, 57% against 46%."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why is it risky for a boss to just say so?",
+   "answer": "Because owning up costs trust. In 13 experiments people trusted others less once they said AI had helped, and staff rated bosses who leaned on it heavily as less sincere. That may matter most in a job paid for judgement.",
+   "evidence": [
+    {
+     "url": "https://www.sciencedaily.com/releases/2025/08/250811104226.htm",
+     "domain": "sciencedaily.com",
+     "date": "2025-08-12",
+     "quote": "Only 40% to 52% of employees viewed supervisors as sincere when they used high levels of AI, compared to 83% for low-assistance messages."
+    },
+    {
+     "url": "https://news.arizona.edu/news/disclosing-ai-use-can-backfire-research-shows",
+     "domain": "news.arizona.edu",
+     "date": "2025-05-22",
+     "quote": "when someone disclosed using AI, trust declined significantly"
+    },
+    {
+     "url": "https://www.leadwithai.co/article/charter-ai-pulse-agency-workflow-redesign",
+     "domain": "leadwithai.co",
+     "date": "2026-10-30",
+     "quote": "The leading reason is fear of looking less capable (49.3%)."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The marking down is measured; that it is what keeps real bosses quiet is our inference. Senior women feared the penalty less than junior women, so rank may protect people, and bosses' own reasons have not been published."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does AI help count against judgement?",
+   "answer": "Because others cannot see judgement, so they go by visible effort. That people use effort as a stand-in is documented. Applying it to bosses and AI is our inference.",
+   "evidence": [
+    {
+     "url": "https://sloanreview.mit.edu/article/why-showing-your-face-at-work-matters/",
+     "domain": "sloanreview.mit.edu",
+     "date": "2012-06-19",
+     "quote": "I send voice mail late in the evening because my boss’s voice mail system would report what time the message was left"
+    },
+    {
+     "url": "https://www.microsoft.com/en-us/worklab/work-trend-index/hybrid-work-is-just-work",
+     "domain": "microsoft.com",
+     "date": "2022-09-22",
+     "quote": "85% of leaders say that the shift to hybrid work has made it challenging to have confidence that employees are being productive."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "In CHIP50 the top reason workers gave for not mentioning AI, just ahead of having no policy, was that the boss only cares about the end result."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does AI in particular look like skipping the effort?",
+   "answer": "Because it wipes away the signs of work, so people who get help from AI are seen as lazier. And few firms have said what is fair: only 35% of workers call the rules on owning up very or extremely clear.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/html/2612.00544v1",
+     "domain": "arxiv.org",
+     "date": "2026-11-30",
+     "quote": "AI creates effort opacity by making the traces of effort in work less informative"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088386/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2025-05-08",
+     "quote": "observers perceive people who get help from AI as lazier, less competent, and less diligent than people who get help from other sources"
+    },
+    {
+     "url": "https://www.workday.com/en-us/perspectives/ai/ai-at-work-october.html",
+     "domain": "workday.com",
+     "date": "2026-10-22",
+     "quote": "Only 35% of employees say their employer’s expectations for disclosing AI use are very or extremely clear."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Time, experience and training have not cured it: evaluators who used more AI did not become kinder, and well-trained staff hid more, not less."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "In two separate surveys bosses were more likely to admit hiding AI than staff who manage nobody: 52% against 28% at Workday, and 43.7% of managers and 37.1% of executives against 27.1% at Charter. Nobody has compared ranks who use AI equally, so rank may not be the cause.",
+  "open_question": "Would the gap between bosses and staff survive if both used AI equally often?"
+ }
+}

@@ -1,0 +1,166 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why would a company that is losing money cut its prices?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would it cut prices while it is making a loss?",
+   "answer": "It says a cheaper job makes customers use Claude more. It also says its newer model needs less computer power, so it can charge less for it.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "Lower costs per task drive greater usage"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-4-5",
+     "domain": "anthropic.com",
+     "date": "2025-11-24",
+     "quote": "Pricing is now $5/$25 per million tokens"
+    },
+    {
+     "url": "https://www.anthropic.com/news/claude-opus-5-5",
+     "domain": "anthropic.com",
+     "date": "2026-09-22",
+     "quote": "Opus 5.5 requires less compute to serve than Opus 5, and its pricing reflects that"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "This is the company's own explanation. Growth sped up after the November 2025 cut, but its filing credits several things, and newer Claude models can count about 30% more tokens for the same text."
+   },
+   "mechanism_type": "incentive",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "If more sales help, why did a spring profit still become a summer loss?",
+   "answer": "Sales rose, but the company says $5.0 billion of dearer, short-notice computers and $2.0 billion for charity, paid in its own shares because Anthropic gives when its staff give, pushed it into a loss.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "primarily driven by $5.0 billion of compute under short-term commitments, which currently costs significantly more than comparable compute procured under our multi-year commitments, and $2.0 billion of non-cash charges related to our donation matching program."
+    },
+    {
+     "url": "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/",
+     "domain": "ppc.land",
+     "date": "2026-11-03",
+     "quote": "includes roughly half of its cost in short-term capacity."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Sales rose by more than the computer bill ($5.4 billion against $4.3 billion), so without the gift charge profit would have grown to about $1.4 billion. The adjusted profit rose, though it fell from 19% to 15% of sales."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did it rent computers in a hurry?",
+   "answer": "Computers are ordered 12 to 18 months ahead, and the company says it has badly underestimated how many it needed for customers and research.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "In the past, we have significantly underestimated our compute requirements"
+    },
+    {
+     "url": "https://finance.yahoo.com/technology/ai/articles/anthropics-gross-margin-rocketed-85-110500052.html",
+     "domain": "finance.yahoo.com",
+     "date": "2026-10-31",
+     "quote": "It contracts for compute 12 to 18 months ahead of delivery, so today's costs reflect capacity ordered when revenue was a fraction of what it is now."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Customers alone did not cause it. In the summer quarter $9.5 billion went on research and $2.4 billion on serving paying customers (our sum)."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does renting in a hurry cost more?",
+   "answer": "Many firms wanted the same chips at once, so rental prices climbed.",
+   "evidence": [
+    {
+     "url": "https://newsletter.semianalysis.com/p/the-great-gpu-shortage-rental-capacity",
+     "domain": "newsletter.semianalysis.com",
+     "date": "2026-04-02",
+     "quote": "H100 1-year GPU rental contract pricing has shot up almost 40% from a low of $1.70/hr/GPU in October 2025 to $2.35/hr/GPU by March 2026."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "currently costs significantly more than comparable compute"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The market prices stop in March 2026, before the summer. The size of Anthropic's own premium is not disclosed, so nobody outside can say how much of the $5.0 billion was extra."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why not order plenty early?",
+   "answer": "The computer bills are fixed for years and the customers can leave. Its chief executive says that misjudging growth by a single year could mean going bankrupt.",
+   "evidence": [
+    {
+     "url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "domain": "dwarkesh.com",
+     "date": "2026-02-13",
+     "quote": "If I’m just off by a year in that rate of growth, or if the growth rate is 5x a year instead of 10x a year, then you go bankrupt."
+    },
+    {
+     "url": "https://fortune.com/2026/10/26/anthropics-s-1-makes-clear-its-on-the-hook-for-billions-in-compute-its-customers-can-walk-at-any-time-2/",
+     "domain": "fortune.com",
+     "date": "2026-10-26",
+     "quote": "Anthropic is on the hook for billions in compute. Its customers can walk away at any time"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Its promises of about $900.9 billion no longer look cautious; the risk may now be having too much."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 6,
+   "question": "Why not stop inventing and keep the profit?",
+   "answer": "The company argues that an older model soon loses its customers to a better one. That makes research close to a running cost.",
+   "evidence": [
+    {
+     "url": "https://www.dwarkesh.com/p/dario-amodei-2",
+     "domain": "dwarkesh.com",
+     "date": "2026-02-13",
+     "quote": "then you don’t have any demand because you’ll fall behind."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "accounted for over 80% of our revenue for the three months ended September 30, 2026."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "A high share for new models does not prove customers would have left, and Epoch AI estimated that OpenAI's GPT-5 did not earn back its cost."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "On Anthropic's own split, serving paying customers takes a small part of each dollar, and the loss comes from research, dearer short-notice computers and a gift charge. Selling more at lower prices can help to cover those bills, but they are large and many are fixed for years while customers can leave.",
+  "open_question": "If you cut your prices tomorrow, which of your bills would stay exactly the same?"
+ }
+}

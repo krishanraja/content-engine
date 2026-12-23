@@ -1,0 +1,141 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why are some of the world's richest companies using other people's money to build AI?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why are such rich companies using other people's money?",
+   "answer": "The bill for buildings and machines grew faster than the cash coming in. In January to September 2026 the five biggest builders spent about $103 for every $100 of cash their businesses made, up from $68 in 2025. The whole gap came from July to September.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+     "domain": "sec.gov",
+     "date": "2026-10-29",
+     "quote": "Free cash flow decreased to an outflow of $42.4 billion for the trailing twelve months"
+    },
+    {
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/09/4c_Van-Nieuwerburgh.pdf",
+     "domain": "brookings.edu",
+     "date": "2026-09-25",
+     "quote": "surpassing their combined operating cash flow for the first time"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The gap was only $17.5 billion, came from one quarter, and vanishes over the twelve months to September. Microsoft and Meta still had cash left. Much of the new money bought stakes in labs, repaid debt or built up cash. The Brookings \"first time\" is a projection for all of 2026."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did the bill outrun the cash?",
+   "answer": "The heads of Google and Meta say being late is worse than overspending. That each one builds because the others do is our reading of what they say, backed by a model.",
+   "evidence": [
+    {
+     "url": "https://abc.xyz/2024-q2-earnings-call/",
+     "domain": "abc.xyz",
+     "date": "2024-07-23",
+     "quote": "the risk of underinvesting is dramatically greater than the risk of overinvesting for us here"
+    },
+    {
+     "url": "https://fortune.com/2025/09/19/zuckerberg-ai-bubble-definitely-possibility-sam-altman-collapse/",
+     "domain": "fortune.com",
+     "date": "2025-09-19",
+     "quote": "But I would say the risk is higher on the other side"
+    },
+    {
+     "url": "https://www.bis.org/publ/work1367.pdf",
+     "domain": "bis.org",
+     "date": "2026-07-14",
+     "quote": "The AI race generates significant over-investment, exceeding the socially efficient level by around 50% under a conservative baseline."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Customers are waiting: Microsoft said in October 2026 that it still has demand that exceeds supply."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why do lenders say yes?",
+   "answer": "Because the loans look safe and pay more. A long rental promise from a rich tenant lets a building company borrow, and American insurers need to set aside very little capital against such bonds.",
+   "evidence": [
+    {
+     "url": "https://www.bis.org/publications/bulletin-143-who-funding-ai-build-out-and-who-bears-risk.pdf",
+     "domain": "bis.org",
+     "date": "2026-12-16",
+     "quote": "For insurers, these securities combine low regulatory capital charges with a sizeable yield pickup."
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026",
+     "domain": "bankofengland.co.uk",
+     "date": "2026-11-26",
+     "quote": "long-term contractual commitments help these vehicles raise debt by providing expected revenues to service it"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Lenders are pickier than a year ago: TeraWulf paid 10.25% even with a 20-year Anthropic lease, Oracle paid up to 8.65%, and OpenAI's lenders reportedly want repayment in three years, not five."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why rent through side companies instead of simply borrowing?",
+   "answer": "Because it adds computers without adding debt directly to the company's own books, and leaves room to walk away from ageing equipment. The price is higher interest, paid back through the rent.",
+   "evidence": [
+    {
+     "url": "https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf",
+     "domain": "bis.org",
+     "date": "2026-10-27",
+     "quote": "Hyperscalers gain capacity without adding debt directly to their balance sheets."
+    },
+    {
+     "url": "https://www.brookings.edu/wp-content/uploads/2026/09/4c_Van-Nieuwerburgh.pdf",
+     "domain": "brookings.edu",
+     "date": "2026-09-25",
+     "quote": "that spread implies more than $5 billion of additional interest expense for Beignet"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The leases are legal and disclosed, and long contracts make a sudden run on funding less likely."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do chip makers back their own customers?",
+   "answer": "Because the newest customers cannot borrow cheaply alone, and the seller needs the sale. An investment or a guarantee from the chip maker lets the order go ahead.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-09",
+     "quote": "currently lack the ability to secure long-term infrastructure contracts and investment-grade financing capacity"
+    },
+    {
+     "url": "https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf",
+     "domain": "bis.org",
+     "date": "2026-10-27",
+     "quote": "supporting its customers’ financing sustains demand for its hardware"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Such ties can be sensible ways to secure scarce supplies, and Nvidia has paid nothing on its guarantees so far."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI building now leans on bonds, new shares, loans and long leases as well as on the big companies' own takings. Behind that money stand banks, insurers, investment funds and pension funds, so some ordinary savers are in it too.",
+  "open_question": "Will the companies renting all this computing earn enough from their customers to pay the rent they have promised?"
+ }
+}

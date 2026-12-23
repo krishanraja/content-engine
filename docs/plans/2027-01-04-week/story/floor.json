@@ -1,0 +1,181 @@
+{
+ "week": "2027-01-04",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-6",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-take-the-key-back",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-ask-again-or-ask-a-person",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-ai-rush-hour",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-ai-switch-in-google-plan",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-forty-three-tests-it-never-ran",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-shredding-paper",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplsuitcase",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplfishslap",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplfirememo",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplsnowcat",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-late-invoices",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-model-who-does-not-exist",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-googly-eyes",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-the-question-with-no-answer",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-hidden-ai-visitors",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-trap-for-the-approve-button",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplfallinghouse",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tpltrack",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplbranch",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplrobotheap",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

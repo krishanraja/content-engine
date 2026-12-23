@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Now that anyone can make a game, a film or a show, who is left to play and watch them?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why are there suddenly so many games and shows?",
+   "answer": "The skill barrier fell. Typing a description now does what used to take code, crews and months.",
+   "evidence": [
+    {
+     "url": "https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond",
+     "domain": "about.roblox.com",
+     "date": "2026-12-08",
+     "quote": "Until recently, the blocker to creating a game was the complexity involved."
+    },
+    {
+     "url": "https://kr-asia.com/chinas-short-drama-producers-go-abroad-and-find-familiar-rivals-waiting",
+     "domain": "kr-asia.com",
+     "date": "2026-12-21",
+     "quote": "A live-action drama typically took two to three months to produce. With AI, that period could be shortened to a week."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Steam went from under 5,000 new games in 2015 to about 21,000 in 2025, so AI sped up an older flood."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did playing and watching not grow to match?",
+   "answer": "Because the day did not grow. Americans had 5.2 hours of free time a day in 2015 and 5.2 in 2025. On Roblox, by an outside count it disputes, games made were running at about six times the 1 September rate by mid-December, while people playing rose 8%.",
+   "evidence": [
+    {
+     "url": "https://www.bls.gov/news.release/atus.nr0.htm",
+     "domain": "bls.gov",
+     "date": "2026-06-25",
+     "quote": "accounting for half of all leisure time, on average (5.2 hours)"
+    },
+    {
+     "url": "https://www.bls.gov/news.release/archives/atus_06242016.htm",
+     "domain": "bls.gov",
+     "date": "2016-06-24",
+     "quote": "spent 5.2 hours doing leisure and sports activities"
+    },
+    {
+     "url": "https://www.gamesindustry.biz/they-cut-off-everyone-elses-legs-instead-of-dealing-with-the-actual-problem-the-industry-reacts-to-valve-cancelling-steam-next-fest",
+     "domain": "gamesindustry.biz",
+     "date": "2026-12-01",
+     "quote": "While the number of games being made continues to increase, the amount of time people have to play is not,"
+    },
+    {
+     "url": "https://www.bloomberglinea.com/tecnologia/roblox-apuesta-por-la-ia-para-crear-videojuegos-pero-enfrenta-un-reto-de-calidad/",
+     "domain": "bloomberglinea.com",
+     "date": "2026-12-16",
+     "quote": "Si bien la creación de juegos en Roblox ha aumentado un 512% desde el 1 de septiembre, el número de usuarios activos en la plataforma en cualquier momento dado solo ha subido un 8% en ese mismo periodo, según datos de Offpath."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Games and computer fun did win a bigger slice of the same American day: 37 minutes in 2025 against 25 in 2015."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why do the hours go to things that are already popular?",
+   "answer": "People copy what others picked, and the shop shows them what is already moving. A small early crowd becomes a bigger one, and a new game with no crowd stays out of sight.",
+   "evidence": [
+    {
+     "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf",
+     "domain": "princeton.edu",
+     "date": "2006-02-10",
+     "quote": "increased both inequality and unpredictability of success"
+    },
+    {
+     "url": "https://howtomarketagame.com/2026/10/28/ai-cloners-are-here-are-indie-devs-cooked/",
+     "domain": "howtomarketagame.com",
+     "date": "2026-10-28",
+     "quote": "Steam is good at promoting games that already have momentum and really good at hiding games with none."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "About 40% of the 100 games shown most in Roblox’s recommendations were under three months old."
+   },
+   "mechanism_type": "feedback",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why do makers not get rich from the saving?",
+   "answer": "Everyone got the saving at once, so prices fell and the bill moved to being noticed.",
+   "evidence": [
+    {
+     "url": "https://kr-asia.com/chinas-short-drama-producers-go-abroad-and-find-familiar-rivals-waiting",
+     "domain": "kr-asia.com",
+     "date": "2026-12-21",
+     "quote": "Now each show costs a tenth as much, but you get one hit out of 1,000. What you saved on costs hardly matters."
+    },
+    {
+     "url": "https://fragwyz.substack.com/p/half-of-new-steam-games-now-disclose",
+     "domain": "fragwyz.substack.com",
+     "date": "2026-11-04",
+     "quote": "AI games took 42% of launches last quarter and about 12% of sales. Revenue per game outside the hits halved."
+    },
+    {
+     "url": "https://arxiv.org/html/2607.20349v3",
+     "domain": "arxiv.org",
+     "date": "2026-08-03",
+     "quote": "the number of books with observed sales in a quarter grew 19.2-fold, while quarterly revenue grew only 8.9-fold."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Most games never earned much, with or without AI, and no study found proves cause."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do the big platforms open the doors anyway?",
+   "answer": "They own the shop, the till and the ranking, so more tries give them more to choose from and more to sell, while makers carry much of the risk. The motive is partly our reading.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm",
+     "domain": "sec.gov",
+     "date": "2026-02-11",
+     "quote": "As creators build increasingly high-quality and diverse content, more users are attracted to our Platform."
+    },
+    {
+     "url": "https://kr-asia.com/chinas-short-drama-producers-go-abroad-and-find-familiar-rivals-waiting",
+     "domain": "kr-asia.com",
+     "date": "2026-12-21",
+     "quote": "A flood of titles gave them greater bargaining power over suppliers and a larger pool of shows from which to select potential hits."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The flood costs them too: Roblox's server and safety bill rose 24% and Valve cancelled its February try-out week."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "The players are still there, in record numbers on Steam, but free time in America is no longer than in 2015, and most playing time on Steam goes to older games. On the evidence here, making got cheap and being noticed became the costly part, more clearly in games and in soap operas made for phones than in films.",
+  "open_question": "When someone types a game into being, does anyone beyond their friends ever play it?"
+ }
+}

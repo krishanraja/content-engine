@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Is AI really building itself, or is it just a very fast helper?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why are people saying AI is building itself?",
+   "answer": "In 2026 the labs published figures showing AI doing more of the research while progress sped up, and an outside tester estimated that Anthropic's AI is improving about twice as fast as before on clearly set tasks. Most of the measuring is done by the firms themselves.",
+   "evidence": [
+    {
+     "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+     "domain": "metr.org",
+     "date": "2026-11-05",
+     "quote": "around twice the rate they did between March 2024 and October 2025"
+    },
+    {
+     "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
+     "domain": "openai.com",
+     "date": "2026-11-18",
+     "quote": "Agents now complete nearly half of two-to-four-hour research tasks on their own. But humans are still central to AI development."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "On public models METR sees no strong acceleration or deceleration, and OpenAI’s own index rose 16.4 points a year, near the industry’s 14."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why can nobody say how much of the extra speed came from AI?",
+   "answer": "Several things changed at once. Firms used far more AI, and they also spent far more on research. Anthropic says AI did not cause much of its first jump but now drives a substantial part. OpenAI credits long research and computing first. Two economists say their own sums cannot prove a cause.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/dec-2026-aird-risk-update",
+     "domain": "anthropic.com",
+     "date": "2026-12-10",
+     "quote": "we are still uncertain about the precise attribution"
+    },
+    {
+     "url": "https://openai.com/index/perplexity-and-intelligence/",
+     "domain": "openai.com",
+     "date": "2026-11-22",
+     "quote": "only in a smaller part to automation"
+    },
+    {
+     "url": "https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence",
+     "domain": "siliconcontinent.com",
+     "date": "2026-11-13",
+     "quote": "These figures are accounting; nothing causal can be inferred."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "METR, the outside tester, does offer a guess: perhaps 80% of Anthropic's extra speed in October 2026 was due to AI, given with substantial uncertainty."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why is AI strong at code and weak at choosing what to try?",
+   "answer": "It learns fastest where a computer can mark the answer, such as code that passes its tests. Picking a good question, or reading a muddy result, has no such marker.",
+   "evidence": [
+    {
+     "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai",
+     "domain": "aisi.gov.uk",
+     "date": "2026-11-30",
+     "quote": "in tasks where success is easy to check, such as code that passes its tests"
+    },
+    {
+     "url": "https://www.anthropic.com/research/automated-alignment-researchers",
+     "domain": "anthropic.com",
+     "date": "2026-04-14",
+     "quote": "a single, objective measure of success"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Anthropic already counts AI doing most of the work in 23% of core-idea tasks."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why has faster coding not turned into AI that runs away by itself?",
+   "answer": "Speeding up one step moves the queue to the next: choosing, checking, chips, power and experiments that must run in order. The queue is documented. Whether it will last is open.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+     "domain": "anthropic.com",
+     "date": "2026-12-21",
+     "quote": "speeding up one part of a process sometimes moves the bottleneck somewhere else"
+    },
+    {
+     "url": "https://time.com/article/2026/08/07/ai-recursive-self-improvement-anthropic-openai/",
+     "domain": "time.com",
+     "date": "2026-08-07",
+     "quote": "We’re unfortunately in a constant compute crunch"
+    },
+    {
+     "url": "https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026",
+     "domain": "bankofengland.co.uk",
+     "date": "2026-07-07",
+     "quote": "could limit the buildout of AI data centre capacity"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "METR did not see evidence for significant bottlenecks at Anthropic in the next 12 months."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why can outsiders not tell how far it has gone?",
+   "answer": "Each lab fears a rival will get there first, so the proof is both a selling point and a secret. This is documented for Anthropic and our inference for the rest.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "we risk falling progressively further behind"
+    },
+    {
+     "url": "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/",
+     "domain": "metr.org",
+     "date": "2026-11-05",
+     "quote": "Anthropic redacted a majority of the evidence we found most informative"
+    },
+    {
+     "url": "https://ec.europa.eu/newsroom/dae/redirection/document/136793",
+     "domain": "ec.europa.eu",
+     "date": "2026-12-16",
+     "quote": "neither group of experts can rule out the claims from the other group"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Labs do publish some unflattering figures, such as Anthropic’s count that AI normally does none of 542 kinds of research work alone."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI does much of the hands-on work of building AI at Anthropic, and has probably sped it up. People still choose, judge and approve, and we found no public case of an AI making a better version of itself with nobody helping.",
+  "open_question": "How big are the improvements Anthropic says its AI has made alone, and will anyone outside get to check them?"
+ }
+}

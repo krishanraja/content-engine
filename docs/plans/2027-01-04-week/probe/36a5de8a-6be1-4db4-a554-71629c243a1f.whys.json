@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How do you work out what AI would really save on your next video, shot by shot?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does one maker say AI takes 95% off an advert while a big producer says 30 or 40%?",
+   "answer": "They count different things. The under $2,000 figure for Kalshi's advert covered only the prompting, and the maker's fee was not disclosed, so nobody outside can check his 95%. WPP's production CEO is talking about jobs where skilled people are still paid. His figure is his own estimate, and he sells this work.",
+   "evidence": [
+    {
+     "url": "https://digiday.com/future-of-tv/future-of-tv-briefing-qa-with-wpp-productions-richard-glasson-on-how-much-ai-is-really-taking-out-of-production-costs/",
+     "domain": "digiday.com",
+     "date": "2026-12-16",
+     "quote": "I think the reality is that we’re looking at maybe 30 or 40% of cost being taken out. And that’s because there is still human craft, there is still human taste."
+    },
+    {
+     "url": "https://www.npr.org/2025/06/23/nx-s1-5432712/ai-video-ad-kalshi-advertising-nba-finals",
+     "domain": "npr.org",
+     "date": "2025-06-23",
+     "quote": "the actual cost of prompting the AI"
+    },
+    {
+     "url": "https://www.npr.org/2025/06/23/nx-s1-5432712/ai-video-ad-kalshi-advertising-nba-finals",
+     "domain": "npr.org",
+     "date": "2025-06-23",
+     "quote": "Kalshi's Jack Such declined to disclose Accetturo's fee for creating the ad."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "All-AI soap operas made for phones in China are reported to cut the cost of making them by up to 90%, though that leaves out marketing, which analysts say eats most of the saving."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why do the skilled people still have to be paid?",
+   "answer": "Because most tries fail, and somebody has to choose, fix and join the good ones. The maker of Kalshi's advert counted 300 to 400 tries for 15 usable clips. The company behind a McDonald's advert said ten people worked on it full-time for five weeks.",
+   "evidence": [
+    {
+     "url": "https://www.theverge.com/news/686474/kalshi-ai-generated-ad-nba-finals-google-veo-3",
+     "domain": "theverge.com",
+     "date": "2025-06-12",
+     "quote": "This took about 300–400 generations to get 15 usable clips"
+    },
+    {
+     "url": "https://www.nbcnews.com/world/europe/mcdonalds-ai-generated-christmas-advert-social-media-backlash-rcna248590",
+     "domain": "nbcnews.com",
+     "date": "2025-12-11",
+     "quote": "the hours that went into this job far exceeded a traditional shoot. Ten people, five weeks, full-time."
+    },
+    {
+     "url": "https://www.scmp.com/tech/tech-trends/article/3377792/cant-beat-retry-tax-real-economics-cheap-chinese-ai-video-generators",
+     "domain": "scmp.com",
+     "date": "2026-12-13",
+     "quote": "Just like chipmaking, video generation has a yield rate, and right now, I doubt it even reaches 20 per cent"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "It need not take long: the maker of Kalshi's advert said one person did it in two or three days. Film crews also discard most footage, and no fair figure was found to compare the two."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why do so many tries fail?",
+   "answer": "You type what you want and the tool makes a fresh guess each time. It learned how things look, not reliably how they behave, and it can lose an exact face or product between shots. Every guess is billed by the second, good or bad.",
+   "evidence": [
+    {
+     "url": "https://www.scmp.com/tech/tech-trends/article/3377792/cant-beat-retry-tax-real-economics-cheap-chinese-ai-video-generators",
+     "domain": "scmp.com",
+     "date": "2026-12-13",
+     "quote": "Most AI video models still struggle to accurately understand user prompts and produce clips with consistent characters and scenes"
+    },
+    {
+     "url": "https://arxiv.org/abs/2501.09038",
+     "domain": "arxiv.org",
+     "date": "2025-02-27",
+     "quote": "visual realism does not imply physical understanding"
+    },
+    {
+     "url": "https://dev.meta.ai/docs/muse-video",
+     "domain": "dev.meta.ai",
+     "date": "2026-12-22",
+     "quote": "references keep a character consistent, but not always exactly."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The academic test used older models and its authors expected fast progress. One studio kept a product and seven characters steady in Kling 4.5. No large independent test of December 2026 tools was found."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why can't a brand accept a picture that is near enough?",
+   "answer": "Because some shots are offered as proof. In 1965 the US Supreme Court ruled against a shaving advert whose sandpaper was really plexiglass with sand on it. If the picture backs a claim it has to be true, so those shots carry a duty that a background does not.",
+   "evidence": [
+    {
+     "url": "https://www.law.cornell.edu/supremecourt/text/380/374",
+     "domain": "law.cornell.edu",
+     "date": "1965-04-05",
+     "quote": "made of plexiglass to which sand had been applied"
+    },
+    {
+     "url": "https://www.asa.org.uk/news/generative-ai-advertising-decoding-ai-regulation.html",
+     "domain": "asa.org.uk",
+     "date": "2023-08-31",
+     "quote": "there is the potential for them to mislead if they do not accurately reflect the efficacy of the product"
+    },
+    {
+     "url": "https://www.thebrandbeat.com/news/elizabeth-schmidt-llumina-studios-ai-creative-studio-beauty-brands",
+     "domain": "thebrandbeat.com",
+     "date": "2026-08-31",
+     "quote": "If I'm claiming that this moisturizer reduces wrinkles by 15 percent in six weeks, I can't use an AI image with that claim"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Most shots prove nothing. A kitchen behind a real jar is just a kitchen."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why doesn't the total bill fall as far as the price of a clip?",
+   "answer": "Beyond the people still needed, the firms named here say the saving gets spent again. WPP's production CEO says clients want to use budgets better, not cut them deeply. Chime, a US money app, says it went from 2,000 adverts of one kind to nearly 10,000 in a year.",
+   "evidence": [
+    {
+     "url": "https://digiday.com/marketing/ai-is-giving-in-house-marketing-teams-a-bigger-role-and-agency-fees-are-paying-the-price/",
+     "domain": "digiday.com",
+     "date": "2026-12-14",
+     "quote": "Direct response assets scaled from 2,000 assets last year to nearly 10,000 assets this year."
+    },
+    {
+     "url": "https://www.thebrandbeat.com/news/elizabeth-schmidt-llumina-studios-ai-creative-studio-beauty-brands",
+     "domain": "thebrandbeat.com",
+     "date": "2026-08-31",
+     "quote": "it's over two to three thousand assets"
+    },
+    {
+     "url": "https://digiday.com/future-of-tv/future-of-tv-briefing-qa-with-wpp-productions-richard-glasson-on-how-much-ai-is-really-taking-out-of-production-costs/",
+     "domain": "digiday.com",
+     "date": "2026-12-16",
+     "quote": "clients are looking to use their budgets more effectively rather than take significant cost out of their budgets"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Nobody has counted how many brands simply keep the money. AI is not the only cause either: one beauty designer says online shopping had already pushed up the number of pieces needed."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI has made the clips a tiny part of the bill: places go to AI first, exact faces and products still need checking, and proof that a product works still needs a camera. On our sums the largest cost of an all-AI advert is the people who choose and fix the takes, and a mixed one saves when a whole filming day drops out.",
+  "open_question": "If the pictures are nearly free, what are you really paying for in your next video?"
+ }
+}

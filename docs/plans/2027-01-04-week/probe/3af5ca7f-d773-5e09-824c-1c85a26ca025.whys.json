@@ -1,0 +1,159 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why would anyone pay millions for a dead company's old emails?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why pay $10 million for a dead airline's emails?",
+   "answer": "To help train AI. Google says the files can help improve its products and AI models. It has not said which ones.",
+   "evidence": [
+    {
+     "url": "https://au.finance.yahoo.com/news/google-buying-spirit-airlines-data-011239397.html",
+     "domain": "au.finance.yahoo.com",
+     "date": "2026-08-19",
+     "quote": "We acquired part of an enterprise dataset from Spirit Airlines, which can be helpful in improving our products and AI models"
+    },
+    {
+     "url": "https://therecord.media/judge-signs-off-google-purchase-spirit-airlines-data",
+     "domain": "therecord.media",
+     "date": "2026-11-18",
+     "quote": "The company has said it intends to use the data for AI model training."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Google has not said which product, which model or how. Nor has anyone shown why the price was $10 million and not some other sum."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why would AI need old office emails?",
+   "answer": "Because builders are making AI helpers that do a job step by step. A finished document does not show the steps, the choices or the fixes. Builders say old company files do.",
+   "evidence": [
+    {
+     "url": "https://finance.yahoo.com/technology/ai/articles/google-wants-spirit-airlines-data-130649663.html",
+     "domain": "finance.yahoo.com",
+     "date": "2026-09-14",
+     "quote": "While a language model can learn from a finished document or piece of code, an agent needs to learn how to choose actions, use tools, respond to intermediate results and recover from mistakes."
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/inod/transcripts/726845-q3-2026/",
+     "domain": "stockanalysis.com",
+     "date": "2026-11-05",
+     "quote": "Frontier labs want raw, real-world data as well as agentic trajectories with verifiable outcomes required to train their models."
+    },
+    {
+     "url": "https://www.mercor.com/blog/your-company-is-sitting-on-a-new-asset-its-data/",
+     "domain": "mercor.com",
+     "date": "2026-11-12",
+     "quote": "developers increasingly need examples of how work happens inside organizations."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "No published test shows that training on real company data beats the alternatives. A December test by micro1 used real files, but only to examine finished models."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why not use the web, or make the work up?",
+   "answer": "Good public writing is limited, and invented offices miss the mess of real ones.",
+   "evidence": [
+    {
+     "url": "https://epoch.ai/blog/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data",
+     "domain": "epoch.ai",
+     "date": "2024-06-06",
+     "quote": "language models will fully utilize this stock between 2026 and 2032"
+    },
+    {
+     "url": "https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/",
+     "domain": "wired.com",
+     "date": "2026-11-06",
+     "quote": "that didn’t capture the messiness of an actual operating business"
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/10/13/1145755/ai-labs-buying-data-from-dead-startups-to-train-models/",
+     "domain": "technologyreview.com",
+     "date": "2026-10-13",
+     "quote": "Real archives avoid common errors in synthetic worlds, such as references to dates that don’t exist"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Made-up tasks also improved three models in the WorkFactory study, and Epoch AI has already moved its running-out date later once."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why buy from the dead, not the living?",
+   "answer": "Because a dead company has files nobody is using, bills to pay and a court that sells what is left. Two buyers told bankruptcy lawyers that such files are otherwise wiped.",
+   "evidence": [
+    {
+     "url": "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/",
+     "domain": "arstechnica.com",
+     "date": "2026-12-14",
+     "quote": "is almost never in the asset schedule, so it gets switched off and deleted at close instead of sold."
+    },
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/11/363",
+     "domain": "law.cornell.edu",
+     "date": "2026-12-22",
+     "quote": "may use, sell, or lease, other than in the ordinary course of business, property of the estate"
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/10/13/1145755/ai-labs-buying-data-from-dead-startups-to-train-models/",
+     "domain": "technologyreview.com",
+     "date": "2026-10-13",
+     "quote": "The proceeds typically flow to senior creditors and investors"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Living companies now sell too, so the dead were only the first supply."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why could the sale get so far without asking the staff?",
+   "answer": "Because the US privacy check in bankruptcy sales was written for customers, after a toy shop tried to sell its customer list in 2000. What staff write at work falls outside it.",
+   "evidence": [
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/11/101",
+     "domain": "law.cornell.edu",
+     "date": "2026-12-22",
+     "quote": "if provided by an individual to the debtor in connection with obtaining a product or a service from the debtor primarily for personal, family, or household purposes"
+    },
+    {
+     "url": "https://www.techpolicy.press/spirit-airlines-is-selling-its-workers-data-that-cant-fly/",
+     "domain": "techpolicy.press",
+     "date": "2026-10-12",
+     "quote": "The Bankruptcy Code similarly limits its privacy inquiries to consumers."
+    },
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysb.331039/gov.uscourts.nysb.331039.1489.0.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2026-08-18",
+     "quote": "The privacy architecture of this transaction is consumer-facing; its payload is disproportionately employee-facing."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The unions were heard in the end and won real protections, and Spirit says its staff privacy notice allowed details to pass to a buyer."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI companies say they want old work files because they show how a job gets done, and a dead company has debts and a court that sells what is left. In the US that sale comes with a privacy check for customers and none for staff. Spirit is the only confirmed sale for millions we found, and no public test shows that such files make AI better.",
+  "open_question": "If your company closed tomorrow, who would speak for the people who wrote its emails?"
+ }
+}

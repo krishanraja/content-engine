@@ -1,0 +1,159 @@
+{
+ "schema": "why-ladder/1",
+ "question": "If both ends of a phone call are machines, why is there still a phone call?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why is there still a call if both ends are machines?",
+   "answer": "Partly because the call collects what the computer message left out. Most checks on a medical bill already go by computer. The phone is for the ones where the reply says too little, though habit plays a part.",
+   "evidence": [
+    {
+     "url": "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf",
+     "domain": "caqh.org",
+     "date": "2026-12-22",
+     "quote": "they receive more robust information through these processes than through the ASC X12N 277 Claim Status response transaction"
+    },
+    {
+     "url": "https://www.superdial.com/blog/agent-to-agent-rcm-white-paper",
+     "domain": "superdial.com",
+     "date": "2026-11-18",
+     "quote": "A standard electronic claim-status response may carry the full answer, or only a status code without the reason behind it."
+    },
+    {
+     "url": "https://www.fiercehealthcare.com/health-tech/superdial-secures-385m-advance-agent-agent-communication-between-providers-and-payers",
+     "domain": "fiercehealthcare.com",
+     "date": "2026-12-18",
+     "quote": "Our agent can carry that information forward and use a phone call to get only the remaining details."
+    },
+    {
+     "url": "https://www.infinitus.ai/blog/payors-are-blocking-ai-agent-calls-what-does-that-mean-for-infinitus/",
+     "domain": "infinitus.ai",
+     "date": "2025-11-24",
+     "quote": "Our AI agents only call payors if information is not available digitally first"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some of it is habit: Stedi, which sells the electronic route, says many teams were not using electronic cover checks at all."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why can a quick computer reply arrive without the reason?",
+   "answer": "Because the operating rules set how fast an insurer must answer, and not how full the answer must be. The limit is 20 seconds. A reply that comes on time and gives no reason still meets that rule.",
+   "evidence": [
+    {
+     "url": "https://www.govinfo.gov/content/pkg/FR-2011-07-08/html/2011-16834.htm",
+     "domain": "govinfo.gov",
+     "date": "2011-07-08",
+     "quote": "support a maximum response time of 20 seconds"
+    },
+    {
+     "url": "https://www.dataspring.com/hubfs/drupal/CAQH%20CORE%20Claim%20Status%20(276_277)%20Infrastructure%20Rule%20vCS2.0.pdf",
+     "domain": "dataspring.com",
+     "date": "2026-12-22",
+     "quote": "This rule does not address the data content of the v5010 276 nor the data content of the health plan’s response using the v5010 277."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The message has room for a reason, and SuperDial says the message is enough for many claims. Nobody publishes how often the reason is missing. That the rules are what keeps replies thin is our inference."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does nobody simply make the reply fuller?",
+   "answer": "Perhaps because whoever would do the work gets the smaller share of the benefit. By our sum from a 2023 survey, clinics would get about 92% of the saving still to be had on these checks and insurers about 8%. That this explains the gap is our inference.",
+   "evidence": [
+    {
+     "url": "https://www.hamiltonproject.org/assets/files/Cutler_PP_LO.pdf",
+     "domain": "hamiltonproject.org",
+     "date": "2026-12-22",
+     "quote": "no single actor has an incentive to pay for"
+    },
+    {
+     "url": "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf",
+     "domain": "caqh.org",
+     "date": "2026-12-22",
+     "quote": "Claim Status Inquiry Partial 396 682 $ 191 $ 2,209 $ 2,400"
+    },
+    {
+     "url": "https://www.govinfo.gov/content/pkg/FR-2011-07-08/html/2011-16834.htm",
+     "domain": "govinfo.gov",
+     "date": "2011-07-08",
+     "quote": "providers will assume the least cost and see the greatest benefit from the implementation of operating rules"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "In 2011 the government forecast insurers would save about twice what they spent on such rules. Insurers also pay for calls that reach staff. The economist quoted here, David Cutler, wrote about billing codes and quality reports, not claim checks."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does the gap get filled by phone?",
+   "answer": "Because anyone can ring a number without setting anything up first. The computer route can mean enrolling with the insurer before it opens. The phone has always worked, so people and their robots go back to it.",
+   "evidence": [
+    {
+     "url": "https://www.stedi.com/blog/replace-payer-phone-calls-with-stedi",
+     "domain": "stedi.com",
+     "date": "2026-05-08",
+     "quote": "Phone calls are flexible and need no setup."
+    },
+    {
+     "url": "https://sierra.ai/blog/ai-agent-call-detection",
+     "domain": "sierra.ai",
+     "date": "2026-12-08",
+     "quote": "Some agents will keep calling the main number because it has always worked."
+    },
+    {
+     "url": "https://www.stedi.com/docs/healthcare/check-claim-status",
+     "domain": "stedi.com",
+     "date": "2026-12-22",
+     "quote": "Some payers require enrollment before allowing providers to submit real-time claim status checks through a new clearinghouse."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Both companies also sell a way round the phone, and no neutral study was found. Sierra and SuperDial say they would rather the call never happened."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why might AI keep that call going?",
+   "answer": "Because AI takes over the waiting. A check by phone takes clinic staff about 25 minutes, and a robot can sit through that for them. If the call stops hurting, there may be less push to mend the message. That is our inference, and nobody has shown it.",
+   "evidence": [
+    {
+     "url": "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf",
+     "domain": "caqh.org",
+     "date": "2026-12-22",
+     "quote": "25 minutes per inquiry"
+    },
+    {
+     "url": "https://www.superdial.com/blog/agent-to-agent-rcm-white-paper",
+     "domain": "superdial.com",
+     "date": "2026-11-18",
+     "quote": "Automating each step makes the exchange cheaper to continue. It does nothing to make it end."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Strong: SuperDial says the phone is its most expensive route and it has \"every incentive to use other channels first\". Some insurers are refusing robots or giving them private lines. The quoted SuperDial line is about payment disputes."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "The computers already have a direct link, and use it for most checks. The phone survives partly because the reply on that link can say what happened without saying why, and a phone call needs no set-up.",
+  "open_question": "If a robot makes the call painless, does the message ever get mended?"
+ }
+}

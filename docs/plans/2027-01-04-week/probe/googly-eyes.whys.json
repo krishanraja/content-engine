@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "What does a robot need most when it is alone on the pavement?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why do delivery robots have googly eyes?",
+   "answer": "Because an early one looked frightening. After it was compared to a bomb disposal robot, the team set out to make people happy and added eyes, lips and bright paint.",
+   "evidence": [
+    {
+     "url": "https://www.wired.com/story/postmates-delivery-robot-serve/",
+     "domain": "wired.com",
+     "date": "2018-12-13",
+     "quote": "There's this perception issue, this dystopian view"
+    },
+    {
+     "url": "https://www.aol.com/articles/humans-robots-peacefully-co-exist-081101253.html",
+     "domain": "aol.com",
+     "date": "2026-04-06",
+     "quote": "A product manager put googly eyes on an early robot, and soon people were pulling over in their cars to ask if they could buy one, he said."
+    },
+    {
+     "url": "https://www.thebolditalic.com/why-do-i-want-to-kick-those-cute-little-food-delivery-robots/",
+     "domain": "thebolditalic.com",
+     "date": "2020-01-06",
+     "quote": "a better chance at living in harmony with pedestrians"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The Serve stories come through one executive, and Starship's robots have no googly eyes."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why does it matter what strangers think?",
+   "answer": "The robot travels alone, costs far more than a hire scooter, and depends on people not wrecking it.",
+   "evidence": [
+    {
+     "url": "https://www.aol.com/articles/humans-robots-peacefully-co-exist-081101253.html",
+     "domain": "aol.com",
+     "date": "2026-04-06",
+     "quote": "we couldn't tolerate anything near that"
+    },
+    {
+     "url": "https://www.starship.xyz/faq/",
+     "domain": "starship.xyz",
+     "date": "2024-05-23",
+     "quote": "If somebody tries to break into, damage or pick up the robot, a loud siren will sound as a deterrent."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Coco's boss says abuse has been immaterial to the business."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why would eyes change behaviour?",
+   "answer": "People tend to treat things that move and have faces as if they were alive, so a stuck robot looks sad and gets help.",
+   "evidence": [
+    {
+     "url": "https://www.thebolditalic.com/why-do-i-want-to-kick-those-cute-little-food-delivery-robots/",
+     "domain": "thebolditalic.com",
+     "date": "2020-01-06",
+     "quote": "because they move and can have faces"
+    },
+    {
+     "url": "https://www.aol.com/articles/humans-robots-peacefully-co-exist-081101253.html",
+     "domain": "aol.com",
+     "date": "2026-04-06",
+     "quote": "If the robot's stuck somewhere, it looks sad and people run over and help it."
+    },
+    {
+     "url": "https://arxiv.org/pdf/2404.09844",
+     "domain": "arxiv.org",
+     "date": "2024-04-15",
+     "quote": "printout of a face attached to an LMD robot elicited more"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41598-026-74160-9",
+     "domain": "nature.com",
+     "date": "2026-10-13",
+     "quote": "the presence of facial features significantly increased Likeability"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A 2025 study found no effect of human-like looks on stated willingness to help. Some people may also enjoy kicking something that seems alive but cannot feel."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why do some people still attack or block them?",
+   "answer": "The row is about jobs, space and not being asked, which a friendly face does not answer.",
+   "evidence": [
+    {
+     "url": "https://6abc.com/post/woman-arrested-blocking-delivery-robot-center-city-philadelphia-confrontation/19941323/",
+     "domain": "6abc.com",
+     "date": "2026-10-16",
+     "quote": "I know they're taking the jobs of human delivery workers"
+    },
+    {
+     "url": "https://www.aol.com/articles/had-way-backlash-over-delivery-230210224.html",
+     "domain": "aol.com",
+     "date": "2026-06-17",
+     "quote": "no-one asked us for permission to use the sidewalks for this business enterprise"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some of it is plain mischief."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does charm not settle that?",
+   "answer": "A face changes how the robot seems, not what it does on the pavement or to a rider's job.",
+   "evidence": [
+    {
+     "url": "https://www.aol.co.uk/articles/trial-using-robots-deliver-uber-162539000.html",
+     "domain": "aol.co.uk",
+     "date": "2026-08-24",
+     "quote": "make sure pavements are for people"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm",
+     "domain": "sec.gov",
+     "date": "2026-03-12",
+     "quote": "Incidents involving sidewalk delivery robots and individuals with disabilities have led some jurisdictions to ban or restrict sidewalk delivery operations."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Most trips pass quietly, so charm may be enough on most streets."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "It needs strangers to leave it alone or help it. One team added googly eyes after an early robot was compared to a bomb disposal machine, but there is no proof that eyes prevent damage, and a face does not settle rows over jobs, space and permission.",
+  "open_question": "Would the same robot without eyes be harmed or helped less?"
+ }
+}

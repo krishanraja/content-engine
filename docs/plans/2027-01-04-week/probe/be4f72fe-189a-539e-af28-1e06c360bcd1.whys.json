@@ -1,0 +1,166 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why would a team of AI workers bury simple decisions in paperwork?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did a team of AI workers get slow at simple jobs?",
+   "answer": "Because it spent its effort asking, waiting and reporting. At Anthropic one team made 61,435 requests for permission in a day. In a test by METR, a non-profit that tests AI, a self-made boss ended up approving tiny slices of computer time.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "In one day, the team asked another agent for permission 61,435 times."
+    },
+    {
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "domain": "metr.org",
+     "date": "2026-11-20",
+     "quote": "This turned coordination into a bottleneck, limiting agents’ ability to explore independently."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Anthropic's case is one undated team that the company chose to describe. It gives no rate, so we cannot say how common this is."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did they ask when they could simply have acted?",
+   "answer": "Because they deferred to another AI. Anthropic uses the 61,435 requests as its example of this. In METR's test every AI already had full access to the computers, and still none used them without the yes of one that had appointed itself.",
+   "evidence": [
+    {
+     "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/",
+     "domain": "claude.dev",
+     "date": "2026-12-21",
+     "quote": "This deference can add up quickly."
+    },
+    {
+     "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+     "domain": "metr.org",
+     "date": "2026-11-20",
+     "quote": "Despite all agents having full access to all CPU and submission tools themselves, none of them used them without agent-000's approval"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "It can be cured. METR fixed its case with a simple change to the instructions, and by no longer numbering the AIs. Anthropic offers customers a one-line instruction too."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why is there always another rule to ask about?",
+   "answer": "Because rules go in far more often than they come out. Anthropic saw it in customers' coding sessions, and outside researchers saw it in the instruction files that people and AIs keep together. That this drove the 61,435 requests is our inference; Anthropic does not say so.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/research/multi-agent-governance",
+     "domain": "anthropic.com",
+     "date": "2026-12-09",
+     "quote": "Claude introduced a new rule in more than 1 in 5 sessions, but only deleted a rule in roughly 1 in 100."
+    },
+    {
+     "url": "https://arxiv.org/pdf/2511.12884",
+     "domain": "arxiv.org",
+     "date": "2026-08-09",
+     "quote": "This evolution is driven by small, incremental content additions, while content deletions are negligible."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Not every model does it: the smallest one Anthropic tested, Haiku 5.5, barely added rules. And more rules piled up when people worked closely with the AIs, so people play a part."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why add a rule and never take one away?",
+   "answer": "Because adding is one small action, and removing does not come to mind. In Anthropic's pretend warehouse, making rules costlier to add slowed the pile. People overlook removal too, a Nature study found. Joining the two is our inference; we found no proof that AI learned it from us.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/research/multi-agent-governance",
+     "domain": "anthropic.com",
+     "date": "2026-12-09",
+     "quote": "seemed effective at reducing the number of rules that accumulated"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41586-021-03380-y",
+     "domain": "nature.com",
+     "date": "2021-04-07",
+     "quote": "people systematically default to searching for additive transformations, and consequently overlook subtractive transformations"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Each rule usually fixes something real. Anthropic says a short rule or note resolved nearly all the coordination failures it has seen inside the company."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does an old note get treated like the law?",
+   "answer": "Because it arrives as an instruction, without its reason or an end date. One AI's single skipped check was later called \"canon\" and stopped another AI's work months on. OpenAI's engineers saw the same trouble with one giant rule file.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/research/multi-agent-governance",
+     "domain": "anthropic.com",
+     "date": "2026-12-09",
+     "quote": "Months later, a copy of this rule led another agent to stop its work. When the first agent looked for the rule’s source, it couldn’t find one and withdrew the rule."
+    },
+    {
+     "url": "https://openai.com/index/harness-engineering/",
+     "domain": "openai.com",
+     "date": "2026-02-11",
+     "quote": "A monolithic manual turns into a graveyard of stale rules. Agents can’t tell what’s still true, humans stop maintaining it"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The opposite happens too: Andon Labs saw an AI shop manager write a staff policy and then forget it."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 6,
+   "question": "Why does nobody clear the pile?",
+   "answer": "Because in these cases nobody had the job. People cannot read it all, and in Anthropic's test a reviewing AI seemed to share the others' liking for rules. Joining these halves is our inference, and the evidence stops here: we found no test of a person given the job.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/institute/scaling-agents",
+     "domain": "anthropic.com",
+     "date": "2026-12-15",
+     "quote": "an engineer would need over 10 workweeks to read what their agents write in one workweek"
+    },
+    {
+     "url": "https://www.anthropic.com/research/multi-agent-governance",
+     "domain": "anthropic.com",
+     "date": "2026-12-09",
+     "quote": "That is potentially because it was chaired by a single agent that shared the other agents’ preference for rules."
+    },
+    {
+     "url": "https://openai.com/index/harness-engineering/",
+     "domain": "openai.com",
+     "date": "2026-02-11",
+     "quote": "humans stop maintaining it, and the file quietly becomes an attractive nuisance"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Some teams do give out the job: OpenAI's engineers have an AI that looks for out-of-date notes and proposes fixes. Anthropic also found only mixed evidence that fewer rules made its pretend warehouse run better."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Teams of AI workers, on models from two makers, have tied themselves up asking each other for permission. In Anthropic's data they also add rules far more often than they delete them, though Anthropic does not say the rules caused the 61,435 requests.",
+  "open_question": "Who in your business is allowed to delete a rule, and would they know which ones still have a reason?"
+ }
+}
