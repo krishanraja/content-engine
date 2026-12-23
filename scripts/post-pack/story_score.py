@@ -1560,11 +1560,11 @@ def same_answer(reads):
     """What to say when every line and fact read on a board came back as needing explaining, or None. The check had stopped
     telling lines apart for a month before anyone saw it (failure humour-check-flagged-every-line): each run rewrote its
     jokes, paid to read them again and was refused again. A warning about the checker, never a pass for the lines."""
-    said = [x['needs_explaining'] for r in reads.values() for x in ((r or {}).get('line'), (r or {}).get('fact'))
+    flags = [x['needs_explaining'] for r in reads.values() for x in ((r or {}).get('line'), (r or {}).get('fact'))
             if isinstance(x, dict) and 'needs_explaining' in x]
-    if len(said) < SAME_ANSWER or not all(said):
+    if len(flags) < SAME_ANSWER or not all(flags):
         return None
-    return (f'all {len(said)} readings say the line needs explaining. Suspect the checker before the lines: read one line that '
+    return (f'all {len(flags)} readings say the line needs explaining. Suspect the checker before the lines: read one line that '
             'plainly works, and do not rewrite or pay to read these again until it passes')
 
 
