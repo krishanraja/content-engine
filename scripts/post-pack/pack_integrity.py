@@ -29,6 +29,19 @@ def sha256_of(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def preview_bytes(current, relative, limit):
+    """Use only the checked bytes, even if a file changed after the inspection."""
+    row = next((f for f in current.data['files'] if f['path'] == relative), None)
+    path = current.folder / relative
+    if (not row or type(row.get('bytes')) is not int or not 0 < row['bytes'] <= limit
+            or not path.is_relative_to(current.folder) or path.resolve() != path or not path.is_file()):
+        return None
+    with path.open('rb') as source:
+        raw = source.read(row['bytes'] + 1)
+    if len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256']:
+        return raw
+
+
 def private_review(path):
     """Both report writers put this marker before the embedded fonts. A rename must not hide it."""
     with path.open('rb') as stream:

@@ -6,26 +6,14 @@ import json
 import struct
 
 import library
-from pack_integrity import CHANNEL_NAMES
-
-
-def _preview_bytes(current, relative, limit):
-    row = next((f for f in current.data['files'] if f['path'] == relative), None)
-    path = current.folder / relative
-    if (not row or type(row.get('bytes')) is not int or not 0 < row['bytes'] <= limit
-            or not path.is_relative_to(current.folder) or path.resolve() != path or not path.is_file()):
-        return None
-    with path.open('rb') as source:
-        raw = source.read(row['bytes'] + 1)
-    if len(raw) == row['bytes'] and hashlib.sha256(raw).hexdigest() == row['sha256']:
-        return raw
+from pack_integrity import CHANNEL_NAMES, preview_bytes
 
 
 def _image(current, data, fmt, label):
     row, = (f for f in data['files'] if f['format'] == fmt)
     digest = row['sha256']
     name = next(f['path'] for f in current.data['files'] if f['sha256'] == digest)
-    raw = _preview_bytes(current, name, 8 * 1024 * 1024)
+    raw = preview_bytes(current, name, 8 * 1024 * 1024)
     width, height = (1200, 630) if fmt == 'substack' else (1080, 1920)
     kind = 'jpeg' if fmt == 'tall' else 'png'
     signature = b'\xff\xd8\xff' if kind == 'jpeg' else b'\x89PNG\r\n\x1a\n' + struct.pack('>I4sII', 13, b'IHDR', width, height)
@@ -85,7 +73,7 @@ def cover_details(result):
         lines = ''.join(f'<li>{escape(note)}</li>' for note in notes)
         info = f'<section class="next"><h2 class="label">Check the covers</h2><ul>{lines}</ul></section>'
     try:
-        saved = _preview_bytes(result.current, f'{library.COVERS}/covers.json', 1024 * 1024)
+        saved = preview_bytes(result.current, f'{library.COVERS}/covers.json', 1024 * 1024)
         data = json.loads(saved)
         image = _image(result.current, data, 'substack', 'Substack cover')
         tall = _tall(result.current, data)
