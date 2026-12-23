@@ -478,7 +478,7 @@ async function readInspiration(week: string, listed: string[] = []) {
   const feedSince = new Date(Date.parse(`${week}T00:00:00Z`) - (FEED_DAYS + 9) * 86_400_000).toISOString()
   const lookalikeSince = new Date(Date.parse(`${week}T00:00:00Z`) - (LOOKALIKE_FEED_DAYS + 9) * 86_400_000).toISOString()
   const correctionsSince = new Date(Date.parse(`${week}T00:00:00Z`) - (CORRECTION_DAYS + 9) * 86_400_000).toISOString()
-  const [items, routed, asked, recent, reads, moves, claims, feed, corrections, hindsight] = await Promise.all([
+  const [items, routed, asked, recent, waiting, reads, moves, claims, feed, corrections, hindsight] = await Promise.all([
     // The newest 500 loose cards: a reference set's files (facets.collection, a bulk study of thumbnails) are for making,
     // not story sources, and would crowd the window. A file in one he wrote on still arrives through `asked` below.
     supabase.from('inspiration_items').select(INSPO_COLS).is('facets->collection', null).order('created_at', { ascending: false }).limit(500),
@@ -488,8 +488,11 @@ async function readInspiration(week: string, listed: string[] = []) {
     supabase.from('inspiration_items').select(INSPO_COLS).or('why_here.not.is.null,why_like_source.eq.typed,would_do.not.is.null')
       .order('created_at', { ascending: false }).limit(1000),
     // Pieces scheduled in the RECENT_DAYS before the week, for the no-repeat check (board_feed.py cover).
-    supabase.from('content_ideas').select('id,idea,state,lane_slot,scheduled_for,meta').in('state', PICKED_STATES).is('buried_at', null)
+    supabase.from('content_ideas').select('id,idea,state,lane_slot,scheduled_for,published_at,meta').in('state', PICKED_STATES).is('buried_at', null)
       .gte('scheduled_for', recentSince).lt('scheduled_for', week).limit(200),
+    // And every piece he recorded that has not gone out, however long ago (buildRecent marks it `waiting`).
+    supabase.from('content_ideas').select('id,idea,state,lane_slot,scheduled_for,published_at,meta').in('state', PICKED_STATES).is('buried_at', null)
+      .not('meta->takes_in', 'is', null).is('published_at', null).lt('scheduled_for', week).limit(200),
     supabase.from('content_reads').select('id,sha256,source_url,platform,shape,read_md,created_at').order('created_at', { ascending: false }).limit(60),
     supabase.from('creator_moves').select('id,creator_slug,post_url,why_it_works,krish_angle,content_idea_id,created_at').order('created_at', { ascending: false }).limit(20),
     // The ledger's claims and the answers they quote are Make Your Mind Up's only (TASTE_VENTURE).
@@ -506,7 +509,7 @@ async function readInspiration(week: string, listed: string[] = []) {
     supabase.from('piece_scores_current').select('piece_id,basis,narrative,production,note,scored_at').eq('basis', 'hindsight')
       .order('scored_at', { ascending: false }).limit(60),
   ])
-  const failed = items.error || routed.error || asked.error || recent.error || reads.error || moves.error || claims.error
+  const failed = items.error || routed.error || asked.error || recent.error || waiting.error || reads.error || moves.error || claims.error
   if (failed) throw new Error(`inspiration: ${failed.message}`)
   const split = feed.error ? { feed: [], lookalike: [] } : splitFeed((feed.data || []) as Array<Record<string, any>>, feedSince)
   const extra = {
@@ -527,7 +530,7 @@ async function readInspiration(week: string, listed: string[] = []) {
   for (const r of [...(routed.data || []), ...(asked.data || [])] as Array<Record<string, any>>) if (!seen.has(r.id)) { seen.add(r.id); all.push(r) }
   const block = buildInspiration({ weekStart: week, items: all as Array<Record<string, any>>,
     reads: (reads.data || []) as Array<Record<string, any>>, moves: (moves.data || []) as Array<Record<string, any>>,
-    claims: (claims.data || []) as Array<Record<string, any>>, listedIdeas: listed, recentPieces: (recent.data || []) as Array<Record<string, any>>,
+    claims: (claims.data || []) as Array<Record<string, any>>, listedIdeas: listed, recentPieces: [...(recent.data || []), ...(waiting.data || [])] as Array<Record<string, any>>,
     quotesStanding: (standing.data || []).map((r: Record<string, any>) => String(r.id)) })
   return { ...block, ...extra, counts: { ...block.counts, feed: extra.feed.length, lookalike_feed: extra.lookalike_feed.length, corrections: extra.corrections.length, hindsight: extra.hindsight.length } }
 }

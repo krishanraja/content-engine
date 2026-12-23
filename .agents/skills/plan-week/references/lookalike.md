@@ -126,7 +126,8 @@ last week. Why is it on my ideas board for this week?'). No rule above can see a
 
 1. When every option is written, give a fresh reader (a separate subagent, the Task tool, with none of your reasoning)
    two lists: every option on the board (its ref, hook, `pitch.see` or story, and copy) and every post in
-   `sources.json` `recent_posts` (its key, title, date and `words`). Ask, for each option, one question: does it tell
+   `sources.json` `recent_posts` (its key, title, date and `words`), with every piece in `recent` marked `waiting` (he
+   recorded it and it has not gone out: its story is taken, however old it is). Ask, for each option, one question: does it tell
    the same story as one of those posts, the same news or the same advice to the same reader, under any words? The
    reader answers `new` or `same_story`, names the post, and gives one line of why.
 2. Write its answers, unchanged, into ideas.json `repeat_review`: `{"reader": "<the subagent you asked>", "checked":
