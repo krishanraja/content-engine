@@ -1,0 +1,4 @@
+Status: A week researched before its own Sunday ideas run is now finished by that run and never started again. Its `ideas.json` carries a `head_start` mark. The run keeps every option with its day and its words, makes the paid readings, finds Saturday's good news and writes the day it finished.
+Next: The Saturday 26 December run finishes the week of 4 January. Check that the week reads as built and that every option is still there.
+Changed: `board_feed.py head-start` checks a week before it goes on main, and keeps a version that lost or reworded an option without a real reason off the live board (plan-week `references/head-start.md`). The board now counts four good-news stories as this week's, as every run has found since 30 November; it asked for five, so a full week never read as built. His Improve on an off-day option now starts from the version he sees, never from a run the gate refused.
+North Star check (2026-12-22): holds.

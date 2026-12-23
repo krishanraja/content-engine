@@ -538,6 +538,8 @@ esac
         live = self.live()
         self.assertIn('The words he asked for.', [o.get('copy') for o in live['offdays']['tue']])
         self.assertEqual(live['head_start']['finished_on'], '2026-12-05')
+        self.git('update-ref', f'refs/remotes/origin/{self.BRANCH}', 'refs/remotes/origin/main')
+        self.assertIsNone(si.head_start(WEEK, self.repo), "the run's own last step, whose copy of the branch is from before it began")
 
     def test_a_branch_that_does_not_merge_stops_the_run_before_it_spends(self):
         self.git('switch', '-q', '-c', self.BRANCH)
