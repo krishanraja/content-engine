@@ -25,6 +25,7 @@ import pack_review  # noqa: E402
 import pack_edits  # noqa: E402
 import pack_evidence  # noqa: E402
 import pack_integrity  # noqa: E402
+import pack_phrases  # noqa: E402
 import send  # noqa: E402
 import piece_manifest  # noqa: E402
 
@@ -99,6 +100,24 @@ def with_draft(post, total, checked_at, piece=PIECE):
     record['files'].append(dict(category='publish', file='manifest.draft.json', purpose='Review the exact assets and channel copy.'))
     post.write_text(json.dumps(record), encoding='utf-8')
     return post
+
+
+def rewritten_copy(root, out):
+    """Replace every file. Five new passages still claim the first export's count."""
+    build.build(fixture(root, 42, PIECE), out, today='2026-12-20', checked=checked(42))
+    post = with_draft(fixture(root, 24, PIECE), 24, '2026-12-21T10:00:00Z')
+    path = root / 'manifest.draft.json'
+    draft = json.loads(path.read_bytes())
+    draft['schema'] = piece_manifest.SCHEMA_TITLED
+    draft['assets'][0]['drive_id'] = 'offline-fixture-no-lookup'
+    draft['channels']['linkedin'].update(words='Our latest export.\n42 distinct entries in 42 rows.',
+                                         title='42 distinct entries in this file',
+                                         alt_text=['A table with 42 distinct entries.'])
+    path.write_bytes(piece_manifest.encode(draft))
+    (root / 'short.srt').write_bytes(b'1\r\n00:00:00,000 --> 00:00:01,760\r\n'
+                                     b'I count 42 distinct\r\nentries in the export.\r\n')
+    (root / 'carousel-copy.txt').write_text('The latest register\n\n42 rows\n42 distinct entries\n', encoding='utf-8')
+    return Path(build.build(post, out, today='2026-12-21', replace=True, checked=checked(24, 'b'))['path'])
 
 
 def register_notes(path):
@@ -226,7 +245,8 @@ class PackRecovery(unittest.TestCase):
 
     def cli(self, *args):
         return subprocess.run([sys.executable, str(TOOLS / 'build.py'), '--inspect', str(self.pack), *args],
-                              capture_output=True, text=True, encoding='utf-8', cwd=self.root)
+                              capture_output=True, text=True, encoding='utf-8', cwd=self.root,
+                              env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
 
     def test_rehearsal(self):
         root = self.root / '.cache' / 'demo'
@@ -618,6 +638,83 @@ class PackRecovery(unittest.TestCase):
         self.assertTrue(review.new_check)
         self.assertIn('source check changed', review.message()[1])
         self.assertEqual(2, review.status)
+
+    def test_rewritten_copy_points_to_the_earlier_quantity_and_each_location(self):
+        self.pack = rewritten_copy(self.root, self.root / 'rewritten')
+        marker = (self.pack / build.MANIFEST).read_bytes()
+        report = self.root / 'earlier.html'
+        run = self.cli('--report', str(report))
+        self.assertEqual(run.returncode, 2, run.stdout)
+        self.assertNotIn('Reused    ', run.stdout)
+        page = report.read_text(encoding='utf-8')
+        for name, n in [('3 Video/short.srt', 3), ('4 Social/carousel-copy.txt', 4),
+                        ('Channel text · linkedin', 2), ('Channel title · linkedin', 1), ('Alt text 1 · linkedin', 1)]:
+            self.assertIn(f'{name} · line {n} · 42 distinct entries (article: 24 distinct entries)', run.stdout)
+            self.assertIn(f'<bdi>{name}</bdi> · line {n}', page)
+        self.assertEqual(5, run.stdout.count('Wording   '))
+        self.assertEqual(1, run.stdout.count('Check     '))
+        self.assertIn('5 lines still say “42 distinct entries”.', run.stdout)
+        self.assertIn('A quote or a comparison can be intentional.', page)
+        self.assertNotIn('offline-fixture-no-lookup', page)
+        self.assertNotIn('offline-fixture-no-lookup', run.stdout)
+        self.assertEqual(marker, (self.pack / build.MANIFEST).read_bytes())
+        self.assertEqual(2, pack_review.review(self.pack, compare=self.root / 'carousel-copy.txt').status)
+
+    def test_rewriting_the_words_twice_cannot_hide_the_earlier_count(self):
+        for n in (1, 2):
+            post = fixture(self.root, 24, PIECE)
+            text = f'Version {n}.\nThe file contains 42 distinct entries in 42 rows.'
+            (self.root / 'carousel-copy.txt').write_text(text, encoding='utf-8')
+            build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+            result = pack_review.review(self.pack)
+            self.assertEqual(2, result.status)
+            self.assertEqual(['42 distinct entries'], [m.wording for m in result.mentions])
+            self.assertIn('One line still says “42 distinct entries”.', result.lines())
+            self.assertEqual(result.previous[-1].digest[:12], result.mention_version)
+        build.build(fixture(self.root, 24, PIECE), self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(0, pack_review.review(self.pack).status)
+
+    def test_quantities_do_not_borrow_digits_or_assume_one_meaning_for_a_count(self):
+        post = fixture(self.root, 24, PIECE)
+        decoys = ['142', '£42', '42%', 'R-42', '−42', '42,000', '42.00', '2026-12-42']
+        path = self.root / 'carousel-copy.txt'
+        path.write_text('\n'.join([n + ' distinct entries.' for n in decoys] +
+                                  ['42 rows.', '42 distinct groups.', '42.\nDistinct entries.']), encoding='utf-8')
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        self.assertEqual(0, pack_review.review(self.pack).status)
+        for current in ['24 distinct entries. 42 distinct entries.', '42 distinct groups. 24 distinct entries.',
+                        '24 distinct entries. 35 distinct entries.', 'No count here.']:
+            self.assertFalse(pack_phrases._changed(article(42), current))
+        self.assertEqual({('42', ('distinct', 'entries')): '24 DISTINCT ENTRIES'},
+                         pack_phrases._changed(article(42), '24 DISTINCT ENTRIES.'))
+
+    def test_wording_limits_and_change_during_read_never_show_unchecked_copy(self):
+        for data in (b'\xff', b'x' * (256 * 1024 + 1)):
+            post = fixture(self.root, 24, PIECE)
+            (self.root / 'carousel-copy.txt').write_bytes(data)
+            build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+            view = pack_review.review(self.pack)
+            self.assertFalse(view.mentions)
+            self.assertIn('Check the original', view.mention_note)
+            self.assertIn('Manual check', pack_review.mention_details(view))
+            self.assertIn(view.mention_note, pack_review.render(view))
+        current = pack_review.review(self.pack).current
+        (self.pack / '3 Video/short.srt').write_text('Private 42 distinct entries.', encoding='utf-8')
+        with self.assertRaisesRegex(build.PackError, 'changed during review'):
+            pack_phrases.earlier_quantities(current, article(42))
+
+    def test_long_lists_identify_the_limit_and_preserve_the_first_line_numbers(self):
+        post = fixture(self.root, 24, PIECE)
+        (self.root / 'carousel-copy.txt').write_text('42 distinct entries.\n' * 49, encoding='utf-8')
+        build.build(post, self.out, replace=True, checked=checked(24, 'b'))
+        view = pack_review.review(self.pack)
+        self.assertEqual(2, view.status)
+        self.assertEqual(list(range(1, 49)), [m.line for m in view.mentions])
+        self.assertIn('At least 48 lines still say', view.message()[1])
+        self.assertIn('Check the original', view.mention_note)
+        found, note = pack_phrases.earlier_quantities(view.current, 'x' * 262145)
+        self.assertEqual([], found)
+        self.assertIn('Check the original', note)
 
     def test_reintroduced_captions_from_two_checks_ago_stay_visible(self):
         captions = self.root / 'short.srt'

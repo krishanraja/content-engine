@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from post_pack_recovery_test import rehearse, ROOT  # noqa: E402
+from post_pack_recovery_test import rehearse, rewritten_copy, ROOT  # noqa: E402
 import pack_review  # noqa: E402
 
 sys.path.insert(0, str(ROOT / 'scripts/pages'))
@@ -152,6 +152,24 @@ class ReviewBrowser(unittest.TestCase):
         page.keyboard.press('Enter')
         self.assertEqual(page.locator(':focus').get_attribute('id'), 'list-5')
         self.assertFalse(self.requests)
+
+    def test_earlier_quantities_in_new_copy_have_file_and_channel_locations(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td).resolve()
+            folder = rewritten_copy(root, root / 'packs')
+            document = pack_review.render(pack_review.review(folder))
+        page = self.open(0, scripts=False)
+        page.set_content(document)
+        self.assertEqual('Check the earlier wording.', page.locator('h1').text_content())
+        self.assertEqual('42 distinct entries', page.locator('.wording mark').text_content())
+        self.assertIn('24 distinct entries', page.locator('.wording').text_content())
+        self.assertEqual(5, page.locator('.wording li').count())
+        self.assertEqual('3 Video/short.srt · line 3', page.locator('.wording li').first.text_content())
+        self.assertIn('Alt text 1 · linkedin', page.locator('.wording li').last.text_content())
+        for width in (320, 390, 1280):
+            page.set_viewport_size({'width': width, 'height': 844})
+            self.assertLessEqual(page.locator('.wording').bounding_box()['width'], width)
+        self.assertEqual([], self.requests)
 
     def test_cover_views_work_without_scripts_or_network(self):
         # A small fixture exercises the same report path without the Library or any external assets.

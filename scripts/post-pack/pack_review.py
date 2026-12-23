@@ -17,6 +17,7 @@ import pack_edits
 from pack_cover import cover_details
 from pack_edits import FIGURE
 from pack_evidence import SourceNote, read_evidence
+from pack_phrases import Mention, earlier_quantities, mention_details
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
                             cover_notes, current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
 
@@ -327,6 +328,9 @@ class Review:
     compared: bool = False
     before: str = ''
     after: str = ''
+    mentions: list[Mention] = field(default_factory=list)
+    mention_note: str = ''
+    mention_version: str = ''
 
     @property
     def changed(self):
@@ -336,7 +340,7 @@ class Review:
     def status(self):
         if self.issue or self.evidence_issue:
             return 1
-        if self.warning or self.reused or self.interrupted or (self.compared and self.changed):
+        if self.warning or self.reused or self.mentions or self.interrupted or (self.compared and self.changed):
             return 2
         return 0
 
@@ -412,6 +416,16 @@ class Review:
             reason = 'The source check changed.' if self.new_check and not self.changed else 'The article changed.'
             return ('Check the reused files.', previous + reason + ' Some work is identical to the earlier version.',
                     'Check each item below against the current source. Correct any old claim and repeat QA before approval.')
+        if self.mentions:
+            wording = self.mentions[0].wording
+            count = len(self.mentions)
+            where = 'One line still says' if count == 1 else f'{count} lines still say'
+            if self.mention_note:
+                where = 'At least one line still says' if count == 1 else 'At least ' + where
+            reason = (f'{where} “{wording}”.' if all(m.wording == wording for m in self.mentions) else
+                      'The current files repeat several quantities that changed in the article.')
+            return ('Check the earlier wording.', reason,
+                    'Compare the lines below with the source. Check the recording and artwork before approval.')
         if self.warning:
             return ('Check the date.', self.warning, 'Compare the pack with the latest article and evidence before using it.')
         if self.changed:
@@ -459,6 +473,11 @@ class Review:
         if self.current and self.previous:
             lines.append(self.file_summary())
         lines.extend('Reused    ' + name for name in self.reused)
+        if self.mentions:
+            lines.append('Earlier wording from pack ' + self.mention_version + ' in the current files. Check the context.')
+            lines.extend(f'Wording   {m.where} · line {m.line} · {m.wording} (article: {m.article})' for m in self.mentions)
+        if self.mention_note:
+            lines.append(self.mention_note)
         if self.warning and self.warning != reason:
             lines.append(self.warning)
         if self.current:
@@ -532,6 +551,14 @@ def review(folder, max_days=None, today=None, compare=None, evidence=None):
             previous = result.previous[0]
             result.before = checked_article(previous.folder, previous.data) or ''
             result.after = result.current.article
+        # A new build can change just the caption. Skip same-text rebuilds to keep the correction visible.
+        prior_text = next((v for v in earlier if v.data.get('checked_text_sha256')
+                           and v.data['checked_text_sha256'] != data.get('checked_text_sha256')), None)
+        if prior_text and result.current.article:
+            before = (result.before if compare is None and prior_text is result.previous[0] else
+                      checked_article(prior_text.folder, prior_text.data))
+            result.mentions, result.mention_note = earlier_quantities(result.current, before)
+            result.mention_version = prior_text.digest[:12]
     except (OSError, UnicodeError):
         result.issue = 'The revised article must be a readable UTF-8 text file.'
     except PackError as error:
@@ -669,7 +696,7 @@ def render(result):
 <p class="label"><bdi>{escape(subject)}</bdi></p><h1>{escape(title)}</h1>
 {focus}<p>{escape(reason)}</p>{warning}
 <section class="next"><h2 class="label">Next step</h2><p>{escape(action)}</p></section>{covers}
-{unfinished}{reused}
+{unfinished}{reused}{mention_details(result)}
 <section class="next"><h2 class="label">Local pack</h2><p>{escape(local)}</p></section>
 {comparison}{source_details(result)}{file_details(result)}{version_details(result)}
 <details><summary>Which decisions still apply?</summary>
