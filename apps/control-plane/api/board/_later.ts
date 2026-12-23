@@ -6,6 +6,7 @@ import type { PressAction } from './_viewExtras.js'
 import { todayNY } from './_itsLive.js'
 import { itemKey, laterMoveSpec, moveSpec, readItemsIn, type MoveSpec, type OffdayItem } from './_offdayItems.js'
 import { replacePress } from './_seriesMoves.js'
+import { headlineOf } from './_ideaRecord.js'
 
 // Ideas for later (Krish, 2026-11-12: "Does my 'Ideas for Later' tab contain everything I've not approved but not
 // rejected in all the previous ideas boards?"). GET /api/board/later reads every option on every ideas board so far
@@ -140,9 +141,8 @@ export function boardOptions(boards: LaterInputs['boards'], pieces: Body[] = [])
         const id = typeof o.id === 'string' && UUID.test(o.id) ? o.id.toLowerCase() : from.get(`${b.week}/${day}-${n + 1}`) ?? null
         const story = String(o.story || o.so_what || '')
         const question = isObj(o.pitch) ? cut(o.pitch.question, 200) : ''
-        const head = /Headline:\s*(.+?)(?:\s+Hook:|$)/.exec(story)
         out.push({ week: b.week, day, kind: 'series', pick: `${day}-${n + 1}`, idea_id: id, option_id: id || `${day}-${n + 1}`, weekly: false,
-          title: question || (head ? cut(head[1], 200) : '') || cut(o.so_what, 200) || `${day}-${n + 1}`, text: cut(o.so_what, 600),
+          title: question || headlineOf(story) || cut(o.so_what, 200) || `${day}-${n + 1}`, text: cut(o.so_what, 600),
           format: null, source: isObj(o.source) ? cut(o.source.label, 200) || null : typeof o.source === 'string' ? cut(o.source, 200) || null : null,
           so_what: cut(o.so_what, 2000), story, o })
       })
@@ -352,20 +352,22 @@ export function laterPresses(i: LaterInputs, s: Shown, today: string): { actions
   let held: string | null = null
   if (s.kind === 'series') {
     const card = { pick: s.pick, idea_id: s.idea_id, so_what: s.so_what, story: s.story, series: SERIES_SLOT[s.day], week: s.week, day: s.day, option_sha256: optionSha({ so_what: s.so_what, story: s.story }) }
+    // Where it was last on a board, so his Approve finds the option and the research filed for it there (_ideaRecord.ts).
+    const from = { from_week: s.week, from_pick: s.pick }
     const target = s.idea_id && SERIES_SLOT[s.day] ? freeDay(i, s.day, 'series', today) : null
     if (target) {
       actions.push({ kind: 'press', label: `Approve for ${dayShort(target, s.day)}`, week: target, collection: 'picks', id: s.day, revision: rev(i, target, 'picks', s.day),
-        body: { day: s.day, pick: `later-${s.idea_id!.slice(0, 8)}`, idea_id: s.idea_id, series: SERIES_SLOT[s.day], story: s.story, so_what: s.so_what, option_sha256: card.option_sha256 },
+        body: { day: s.day, pick: `later-${s.idea_id!.slice(0, 8)}`, idea_id: s.idea_id, series: SERIES_SLOT[s.day], story: s.story, so_what: s.so_what, option_sha256: card.option_sha256, ...from },
         stamp: ['at'], words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
         done: `Approved. It is on the publish board for ${dayWords(target, s.day)}.`, outcome: 'approved', goes: goes('approved', target, s.day) })
     } else held = s.idea_id ? `Every ${dayWords(weekOf(today), s.day).split(' ')[0]} in the next ${AHEAD} weeks has its piece, so it waits for a free one.`
-      : 'This idea has no record in the engine, so it cannot go on a day: an ideas run that offers it again gives it one.'
+      : 'This idea has no id of its own, so it cannot go on a day: an ideas run that offers it again gives it one.'
     // Every date of its weekday that already holds his piece: an Approve that says what it replaces and asks where that
     // piece goes (contract 1.13.0). Krish, 13 Nov 2026: "There is no approve button."
     if (s.idea_id && SERIES_SLOT[s.day]) {
       for (const r of replaceTargets(i, s.day, s.idea_id, today)) {
         actions.push(replacePress({ week: r.week, day: s.day, revision: rev(i, r.week, 'picks', s.day), now: i.now, current: r.piece,
-          card: { pick: `later-${s.idea_id.slice(0, 8)}`, idea_id: s.idea_id, series: SERIES_SLOT[s.day], story: s.story, so_what: s.so_what, option_sha256: card.option_sha256 } }))
+          card: { pick: `later-${s.idea_id.slice(0, 8)}`, idea_id: s.idea_id, series: SERIES_SLOT[s.day], story: s.story, so_what: s.so_what, option_sha256: card.option_sha256, ...from } }))
         held = null
       }
     }

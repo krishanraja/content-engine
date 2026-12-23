@@ -696,7 +696,8 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         const { replaceInput, replacePick } = await import('./_seriesMoves.js')
         const { input, problem } = replaceInput(req.body)
         if (!input) throw new BoardError(400, problem || 'invalid_replace')
-        const result = await replacePick(db, week, input, { now: deps.now ? new Date(deps.now()) : new Date(), library: deps.library ? deps.library(db) : await moveLibrary(db) })
+        const result = await replacePick(db, week, input, { now: deps.now ? new Date(deps.now()) : new Date(), library: deps.library ? deps.library(db) : await moveLibrary(db),
+          ideas: deps.ideas ?? (w => readWeekIdeas(w)) })
         return res.status(result.status).json(result.body)
       }
       if (op === 'run') {

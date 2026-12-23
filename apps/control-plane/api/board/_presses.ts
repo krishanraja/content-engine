@@ -5,6 +5,7 @@ import type { Making, MakingGates } from '../_making.js'
 import { dispatchOffdayRevise, type ReviseDispatch } from './_offdayRevise.js'
 import { recordIncident, stageOfAsset, type Incident } from '../_incidents.js'
 import { optionSha } from './_gate.js'
+import { WORD_COLUMNS, approvedOption, makeRecord, newWords, recordWords, takeResearch, wordsOpen } from './_ideaRecord.js'
 import { dayDate, type PostedDay } from './_posted.js'
 
 const PIECE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -47,7 +48,9 @@ const PIECE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 //     2026-11-11: "If they're approved, they should move into the publish board"): before the save the hash of the words
 //     he saw is worked out here (option_sha256), so his approval binds exactly those. The database records the approval
 //     from the saved revision (idea_outcomes), and after the save the server puts that idea on its day (placePick). The
-//     database refuses the placement unless that approval stands, whoever writes it.
+//     database refuses the placement unless that approval stands, whoever writes it. An idea the engine holds no record
+//     of gets one from the option's own words with this press, and one whose record says something else is brought up to
+//     the words he approved (_ideaRecord.ts).
 //   - Reject and Improve for a future piece on a publishing day's idea (queue/<pick>, use not_for_us or improve): his
 //     words go to his taste ledger once, as his own words (ideaReport), and the outcome is kept for the next ideas run.
 //
@@ -649,19 +652,13 @@ export async function placeOffday(db: SupabaseClient, ctx: { week: string; id: s
   return { ok: false, error: 'the idea changed twice while it was being put on its day' }
 }
 
-/** The record of an off-day piece he approved that has none, under the id its option names: seeded, as every idea row
- *  starts (content-ideas.ts), with the option's own words. The day and its making are written by placeOffday's update
- *  under the ideas gate, never here. */
+/** The record of an off-day piece he approved that has none, under the id its option names, with the option's own words
+ *  (_ideaRecord.ts makeRecord). The day and its making are written by placeOffday's update under the ideas gate, never
+ *  here. */
 export async function offdayRecord(db: SupabaseClient, pieceId: string, body: Body, now: string): Promise<boolean> {
   const text = (v: unknown, cap: number) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, cap) : null)
   const idea = text(body.title, 500) ?? text(body.folder_title, 500)
-  if (!idea) return false
-  const made = await db.from('content_ideas').insert({
-    id: pieceId, idea, thesis: text(body.so_what, 2000), source_type: 'week_research', source_snippet: text(body.so_what, 280) ?? idea.slice(0, 280),
-    source_captured_at: now, state: 'seeded', origin: 'agent', distribution: [], confidence: 0,
-  }).select('id')
-  // Made by another press a moment ago is as good as made here.
-  return !made.error || /duplicate key/i.test(String(made.error.message || ''))
+  return idea ? makeRecord(db, pieceId, { idea, thesis: text(body.so_what, 2000), source_url: null }, now) : false
 }
 
 /** His press on an off-day option he records: the piece on its day (placeOffday), then, on an Approve, the exact words
@@ -720,16 +717,29 @@ const DAY_ONLY = ['review', 'approved']
  *  yet, or only given the day when it is already written; the same write Control Centre's pick makes (contentPick.ts
  *  planPick). The database refuses it unless his approval for that idea and that date stands (content_ideas_board_gate),
  *  so this is the only way an idea crosses, and it crosses only on his press. Guarded on the row's updated_at, read again
- *  once on a stale row. A piece already on another day stays there and the answer says so: he decides, nothing moves it. */
-export async function placePick(db: SupabaseClient, ctx: { week: string; day: string; body: Body; now: string }): Promise<{ status: 'placed' | 'already' | 'refused'; date: string; error?: string }> {
-  const { week, day, body, now } = ctx
+ *  once on a stale row. A piece already on another day stays there and the answer says so: he decides, nothing moves it.
+ *
+ *  `option` is the board's own option behind the press (approvedOption). An idea the engine holds no record of gets one
+ *  first, with no day, from the option's words or else the press's; one whose record says something else, and that nothing
+ *  has been made from yet, is brought up to the words he approved in the same write that gives it its day. `record` says
+ *  which of the two happened. */
+export async function placePick(db: SupabaseClient, ctx: { week: string; day: string; body: Body; now: string; option?: Body | null }): Promise<{ status: 'placed' | 'already' | 'refused'; date: string; record?: 'made' | 'words'; error?: string }> {
+  const { week, day, body, now, option = null } = ctx
   const date = dayDate(week, day as PostedDay)
   const pieceId = String(body.idea_id || '').toLowerCase()
-  if (!PIECE_UUID.test(pieceId)) return { status: 'refused', date, error: 'the idea has no record in the engine, so it cannot go on a day' }
-  for (let tries = 0; tries < 2; tries++) {
-    const read = await db.from('content_ideas').select('id, state, scheduled_for, lane_slot, buried_at, protected_at, updated_at').eq('id', pieceId).maybeSingle()
+  if (!PIECE_UUID.test(pieceId)) return { status: 'refused', date, error: 'the idea has no id of its own, so it cannot go on a day' }
+  let made = false
+  for (let tries = 0; tries < 2;) {
+    const read = await db.from('content_ideas').select(`id, lane_slot, protected_at, updated_at, ${WORD_COLUMNS}`).eq('id', pieceId).maybeSingle()
     if (read.error) return { status: 'refused', date, error: 'the idea could not be read' }
-    if (!read.data) return { status: 'refused', date, error: 'the idea is not in the engine' }
+    if (!read.data) {
+      const words = recordWords(option ?? body)
+      if (!words) return { status: 'refused', date, error: 'the idea is not in the engine, and this Approve carries no words to record it with' }
+      if (made || !(await makeRecord(db, pieceId, words, now))) return { status: 'refused', date, error: 'the idea is not in the engine, and its record could not be made' }
+      made = true
+      continue
+    }
+    tries++
     const row = read.data as Record<string, any>
     if (row.buried_at || row.state === 'dropped' || row.state === 'published') return { status: 'refused', date, error: 'the idea is buried, dropped or already published' }
     if (row.scheduled_for === date) return { status: 'already', date }
@@ -738,12 +748,13 @@ export async function placePick(db: SupabaseClient, ctx: { week: string; day: st
     if (PICKABLE.includes(row.state)) update = { state: 'drafting', lane_slot: body.series, scheduled_for: date, ...(row.protected_at ? {} : { protected_at: now }) }
     else if (DAY_ONLY.includes(row.state)) update = { scheduled_for: date }
     else return { status: 'refused', date, error: `the idea is ${row.state}, so it cannot go on a day` }
-    const written = await db.from('content_ideas').update({ ...update, updated_at: now }).eq('id', pieceId).eq('updated_at', row.updated_at).select('id')
+    const change = option && wordsOpen(row) ? newWords(row, option, now) : null
+    const written = await db.from('content_ideas').update({ ...update, ...change, updated_at: now }).eq('id', pieceId).eq('updated_at', row.updated_at).select('id')
     if (written.error) {
       const msg = String(written.error.message || '')
       return { status: 'refused', date, error: /not_approved_by_krish/.test(msg) ? 'the database found no approval of yours for it on this day' : 'the idea could not be written' }
     }
-    if (written.data?.length) return { status: 'placed', date }
+    if (written.data?.length) return { status: 'placed', date, ...(made ? { record: 'made' as const } : change ? { record: 'words' as const } : {}) }
   }
   return { status: 'refused', date, error: 'the idea changed twice while it was being put on its day' }
 }
@@ -787,9 +798,12 @@ export async function afterPress(db: SupabaseClient, ctx: { week: string; collec
     }
   }
   if (collection === 'picks' && /^(mon|wed|fri)$/.test(id) && !('kind' in body) && 'pick' in body) {
-    // His Approve on a publishing day's idea: it goes on its day (the ideas gate). Only his own press places anything.
+    // His Approve on a publishing day's idea: it goes on its day (the ideas gate). Only his own press places anything, or
+    // makes or changes an idea's record. The research filed for it while it had no record goes with it, once it has one.
     if (who !== 'Krish') return null
-    const placed = await placePick(db, { week, day: id, body, now }).catch(() => ({ status: 'refused' as const, date: dayDate(week, id as PostedDay), error: 'the idea could not be written' }))
+    const option = await approvedOption(deps.ideas ?? (async w => (await import('./_view.js')).readWeekIdeas(w)), week, body)
+    const placed = await placePick(db, { week, day: id, body, now, option }).catch(() => ({ status: 'refused' as const, date: dayDate(week, id as PostedDay), error: 'the idea could not be written' }))
+    if (placed.status !== 'refused') await takeResearch(db, week, body, option)
     return { ...saved, placed }
   }
   if (collection === 'comments' && who === 'Krish' && body.use === 'claude_notes') {

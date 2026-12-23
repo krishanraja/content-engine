@@ -189,6 +189,15 @@ table is ever changed, removed or truncated. His presses before 11 November were
 (`source: board_history_backfill`); a pick from then carries no option hash, so its words were not bound and the
 board does not pretend they were.
 
+**An idea the engine holds no record of.** An idea may be proposed under a fresh UUID (the option's `id`) with no row in
+`content_ideas`, so nothing is written, and no paid relevance call is made, for an idea he never takes. It shows with all
+five presses, and only his Approve makes the row: seeded, on no day, from the option's own words (`idea` from
+`pitch.headline`, else the headline in its `story`, else its `so_what`; `thesis` from `so_what`; the address in
+`source`), and then the gate below decides its day (`_ideaRecord.ts`, for `placePick`, `replacePick` and `placeOffday`
+alike). A row that is on no day, with nothing made from it yet, and says something else than the words he approved is
+brought up to them by the same press, the old ones kept with their date in `meta.words_were`. Leave an idea with no row
+out of `POST /api/week/options`, which refuses the whole day for it.
+
 **The gate, in three places.**
 
 1. *The database* refuses to put a piece on a day (`scheduled_for` set or changed, or a piece on a day brought back
@@ -553,7 +562,10 @@ stays on the same day beside the new one). The press is `op: "replace"`: `POST /
 `{day, revision, pick: {pick, idea_id, series, story, so_what, option_sha256}, replaces: {item: "piece:<id>", version},
 current_to, note?, at}`. 403 `his_press` for anyone else. It refuses words that changed (`changed_words`), a stale pick
 or piece (`stale`), a piece no longer on that day (`not_on_day`), an idea already on another day (`new_elsewhere`), and
-a past day, a Sunday or a day past four weeks for the old piece. One call to `series_piece_place` then:
+a past day, a Sunday or a day past four weeks for the old piece. An idea the engine holds no record of gets one here,
+once every one of those checks has passed ("The ideas gate", above), so a refused press leaves nothing behind
+(`no_words` when the press carries none, `record_not_made` when it could not be written). One call to
+`series_piece_place` then:
 
 1. saves his pick for the day (`picks/<day>`, the same body his Approve saves, with `replaced`), which idea_outcomes
    records as `approved` via `pick`;
@@ -566,7 +578,8 @@ a past day, a Sunday or a day past four weeks for the old piece. One call to `se
 
 Any part refused, none of it lands. The research library's index rows then follow each piece that moved
 (`libraryFollower`). The answer carries `line` ("Approved for Fri 20 Nov. "<title>" moved to Tue 17 Nov, approved for
-that day.").
+that day."), and `record` when his press made the idea's record (`made`), brought it up to the words he approved
+(`words`), or could not (`old_words`: the Approve stands, and the line says so).
 
 **Move to… on a series piece.** Every piece his approval holds on a day carries `move` (`days[].pieces[].move` and the
 model's piece item `move`), the same shape as an off-day item's: `item` is `piece:<id>`, `version` is the piece's
@@ -1212,9 +1225,11 @@ neither approved nor rejected:
   answered on a board whose week has not begun waits on the Sunday slate (`counts.on_slate`), not here.
 - **The presses**: each item carries the five presses of the ideas gate, each with the `week` it saves into: File for
   later, Reject, Save as a trend and Improve on the board it was last on; Approve for the next free date of its own
-  weekday within four weeks (`picks/<day>`, or `queue/off-<day>-<id>` bound to the words it showed). An idea with no
-  record, a Sunday option or a week's good news has no Approve, and says why (`held`). Only his Approve puts an idea on a
-  publish board, through the same routes and the same refusals.
+  weekday within four weeks (`picks/<day>`, or `queue/off-<day>-<id>` bound to the words it showed). A publishing day's
+  Approve also says where the idea was last on a board (`from_week`, `from_pick`), so its option and its research are
+  found there. An idea with no id of its own, a Sunday option or a week's good news has no Approve, and says why
+  (`held`); one with an id and no record in the engine has one, and it makes the record ("The ideas gate"). Only his
+  Approve puts an idea on a publish board, through the same routes and the same refusals.
 - **An off-day option approved onto another board** is drawn on its new day from the words his Approve bound
   (`offdayList`), so the approval covers it and Growth's read hands it over.
 
@@ -1723,7 +1738,7 @@ writes them; a document whose `updated_by` is not Krish is never his.
 
 | Press | Where | Writes | What the server does | Who reads it |
 |---|---|---|---|---|
-| Approve for the day (Pick until 11 Nov), with a note | Ideas, the pick box | `picks/<day>` `{pick, idea_id, series, story, so_what, option_sha256, day, at, note?}` | works out `option_sha256` from the words he saw (refused as `approval_hash_mismatch` when the press brings another), records the approval (`idea_outcomes`), and puts that idea on its day (`placePick`), answering `placed` `{status: placed, already or refused, date, error?}`; only his press does, and the database refuses any other placement ("The ideas gate") | plan-week: the note is his words for the brief |
+| Approve for the day (Pick until 11 Nov), with a note | Ideas, the pick box | `picks/<day>` `{pick, idea_id, series, story, so_what, option_sha256, day, at, note?}` | works out `option_sha256` from the words he saw (refused as `approval_hash_mismatch` when the press brings another), records the approval (`idea_outcomes`), and puts that idea on its day (`placePick`), answering `placed` `{status: placed, already or refused, date, record?, error?}` (`record`: `made` or `words`, "The ideas gate"); only his press does, and the database refuses any other placement ("The ideas gate") | plan-week: the note is his words for the brief |
 | Save as a trend (Wider piece until 11 Nov) | Ideas | `queue/<pick>` `{use: "wider_piece_context", note}`, the trend his words name | records the outcome (trend) | the Inspiration House cue run reads it from the board (`src/collect/feedbackCues.ts`, documents Krish wrote) and files a `wider_piece_context` cue, his note as said (a theme when he named one); plan-week reads the cue. Never relayed to the idea queue |
 | Future trend (until 11 Nov; reads as Save as a trend) | Ideas | `queue/<pick>` `{use: "track_over_time", note?}` | records the outcome (trend) | the cue run files a `track_over_time` cue; plan-week reads it. Never relayed to the idea queue |
 | File for later (Next week until 11 Nov) | Ideas | `queue/<pick>` `{use: "next_week", target_week: <the Monday after>, queued: true, note?}` | records the outcome (filed) | plan-week relays it to the idea queue (`action: queue`, no verdict) and offers it first on the day it fits the week of `target_week`; the cue run files a `future_piece` cue |
@@ -1916,6 +1931,7 @@ Every idea on the ideas board, a publishing day's and an off day's alike, lists 
 | The idea | File it on | First line of the note |
 |---|---|---|
 | A publishing day's idea (Mon, Wed, Fri): it has a piece | the piece (`piece_id`) | not needed; `idea: mon-1` is a label |
+| A publishing day's idea the engine holds no record of yet | its week and day | `idea: <its id>`, the option's `id` |
 | An off-day idea (Tue, Thu, Sat): it has no piece until he approves it | its week and day | `idea: off-tue-geminimac`, its document id on the board |
 | An idea in the queue: it has a content idea id, and no day yet | that id as the piece | not needed |
 | An idea with no id yet | the week and day it is for, or the week alone | `idea: one-big-number`, a short name in small letters, digits and dashes |
@@ -1924,7 +1940,7 @@ Every idea on the ideas board, a publishing day's and an off day's alike, lists 
 - **The day in an off-day id never decides it.** `off-tue-x` and `off-thu-x` are one idea, so research stays with an idea he moves to another day; an exact id always wins. An idea made from a named pool idea carries that name in its option's `slug`, and research filed under the name is found by it. A template carried from last week, or an item moved from another week, brings the research filed there.
 - **Nothing is lost.** A document that names an idea the week's board does not have, or names none, is in `model.research_loose`, drawn under its day, and is on the idea the moment one with that id is on the board.
 - **On a card on a day:** its own research, and the day's documents that name no idea. One that names another idea is never on it, in its prompt or in its corpus.
-- **His Approve takes it along.** The moment an off-day idea has a record (his Approve, his first pick, or a recorded piece placed on its day), its documents join the record's working set and its listing with their titles, notes, filers and times (`carryResearch`, `_pieceStore.ts`); the day keeps its copies. One filed on the day afterwards joins at once, and a read of the piece carries whatever an earlier write could not. It never holds up his Approve.
+- **His Approve takes it along.** The moment an idea has a record (his Approve, his first pick, or a recorded piece placed on its day), its documents join the record's working set and its listing with their titles, notes, filers and times (`carryResearch`, `_pieceStore.ts`); the day keeps its copies. One filed on the day afterwards joins at once, and a read of the piece carries whatever an earlier write could not. It never holds up his Approve.
 - **The writers get it.** Every prompt whose step writes words lists each document by id and title, to be read whole first (`researchLines`); until a piece's lock is signed that is its corpus (above). A writer the engine runs itself is given the working set inside its limits (`materialsContext`, `_content.ts`): a document too long to give whole gives its short answer, numbers, whys and sources, and says the rest is on file (`_researchExtract.ts`). So head those four parts `## The short answer`, `## The numbers`, `## The five whys` and `## Sources`.
 - **Held by:** `tests/control-plane/idea-research.test.ts`, `tests/board_session_test.py`.
 
