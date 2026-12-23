@@ -708,18 +708,29 @@ A revised script needs its own review. Check each caption, image and slide again
 '''
 
 
-def write_report(result, target):
-    """Never overwrite an existing file, or put private excerpts in a deliverable pack."""
+def private_path(target, exclude):
+    """Keep local diagnostics outside the deliverables and any earlier versions."""
     path = Path(target).absolute()
     parent = path.parent.resolve()
-    pack = result.folder.resolve()
     if path.suffix.lower() != '.html' or not parent.is_dir():
         raise PackError('Choose a new .html file in an existing private folder.')
-    if parent.is_relative_to(pack) or any((p / MANIFEST).exists() or (p / ARCHIVED).exists()
-                                         or p.name.startswith(('.previous-', '.building-', '.restoring-'))
-                                         for p in (parent, *parent.parents)):
+    if any(parent.is_relative_to(root.resolve()) for root in exclude) or any(
+            (p / MANIFEST).exists() or (p / ARCHIVED).exists()
+            or p.name.startswith(('.previous-', '.building-', '.restoring-')) for p in (parent, *parent.parents)):
         raise PackError('Save the private review outside every pack and its history.')
-    html = render(result).encode('utf-8')
+    if path.exists() or is_link(path):
+        raise PackError('This report path is already in use. Choose a new .html name.')
+    return path
+
+
+def write_report(result, target):
+    """Never overwrite an existing file, or put private excerpts in a deliverable pack."""
+    path = private_path(target, [result.folder])
+    return write_private_html(path, render(result))
+
+
+def write_private_html(path, document):
+    html = document.encode('utf-8')
     try:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     except FileExistsError:

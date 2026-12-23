@@ -368,6 +368,78 @@ def fake_run(out, slides=6, cover_bytes=None, record_sha=None, kind='good', head
 
 
 class TheOneMakeRoute(unittest.TestCase):
+    def test_inspect_staged_slides_on_a_layout_hold_without_installing_them(self):
+        import send
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            copy = Path(tmp) / 'private'
+            copy.mkdir()
+            report = copy / 'held.html'
+            draw, _ = fake_run(out, kind='plain')
+            with self.assertRaisesRegex(carousel_make.Refused, 'off centre'):
+                carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=draw,
+                                   root=fake_root(tmp), report=report, gate=mock.Mock(side_effect=AssertionError))
+            held = json.loads((out / 'carousel-receipt.json').read_bytes())
+            self.assertFalse(held['passed'])
+            self.assertFalse((out / 'carousel').exists())
+            html = report.read_text(encoding='utf-8')
+            self.assertIn('On hold', html)
+            self.assertIn('off centre', html)
+            self.assertIn(held['deck_sha256'], html)
+            self.assertEqual(html.count('src="data:image/png;base64,'), 6)
+            self.assertNotIn('<script', html)
+            self.assertNotIn(str(out), html)
+            for row in held['slides']:
+                self.assertIn(row['sha256'], html)
+            with self.assertRaisesRegex(send.SendError, 'private review'):
+                send.walk(copy)
+
+    def test_private_report_cannot_enter_the_run_or_replace_a_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            out.mkdir()
+            report = Path(tmp) / 'kept.html'
+            report.write_text('preserve')
+            draw, calls = fake_run(out)
+            for path in (report, out / 'bad.html', out / 'slides.json'):
+                with self.assertRaises(carousel_make.Refused):
+                    carousel_make.make('x', 'piece', self.deck_file(tmp), out, run=draw, report=path)
+            self.assertEqual(report.read_text(), 'preserve')
+            self.assertFalse(calls)
+            self.assertFalse(list(out.iterdir()))
+
+    def test_standalone_layout_check_is_a_snapshot_without_a_maker_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp).resolve() / 'cards'
+            out.mkdir()
+            report = out.parent / 'layout.html'
+            deck = self.deck_file(tmp)
+            paths = [out / f'slide-{i:02d}.png' for i in range(1, 7)]
+            for i, path in enumerate(paths):
+                layouts.card(path, 'good' if i else 'cover')
+            options = ['--cards', '--deck', str(deck), '--report', str(report)]
+            args = [*options, *map(str, paths)]
+            self.assertEqual(carousel_check.main(['--cards', '--report']), 2)
+            self.assertEqual(carousel_check.main(['--cards', '--report', str(report)]), 2)
+            self.assertEqual(carousel_check.main([*args, '--receipt', 'other.json']), 2)
+            self.assertFalse(report.exists())
+            self.assertEqual(carousel_check.main(args), 0)
+            html = report.read_text(encoding='utf-8')
+            self.assertIn('Review only', html)
+            self.assertIn('Review all 6 cards', html)
+            self.assertFalse(list(out.rglob('*.json')))
+            self.assertEqual(carousel_check.main(args), 2)
+            self.assertEqual(report.read_text(encoding='utf-8'), html)
+            report.unlink()
+            check = carousel_check.cards_problems
+            def swap(*a):
+                result = check(*a)
+                paths[-1].write_bytes(paths[0].read_bytes())
+                return result
+            with mock.patch.object(carousel_check, 'cards_problems', side_effect=swap):
+                self.assertEqual(carousel_check.main(args), 2)
+            self.assertFalse(report.exists())
+
     def deck_file(self, tmp, deck=None):
         p = Path(tmp) / 'deck.json'
         p.write_text(json.dumps(deck or piece_deck()), encoding='utf-8')

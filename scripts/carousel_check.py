@@ -11,6 +11,8 @@ their old checks stay below as legacy_problems() for the history only (no route 
     python3 scripts/carousel_check.py DECK.json         exit 0 the deck may be made, 1 with every reason
     python3 scripts/carousel_check.py --cards [--deck DECK.json] [--receipt OUT.json] slide-01.png ... slide-NN.png
                                                         the drawn slides: 4 to 7, as many as the deck, and the layout bars
+    python3 scripts/carousel_check.py --cards --deck DECK.json --report PRIVATE.html slide-01.png ... slide-NN.png
+                                                        keep a local review, even on a layout refusal
 
 The history (the ten-second swipe this replaced; Krish, 2026-11-13).
 
@@ -381,26 +383,49 @@ def receipt(paths: list, deck_path: str | None = None, found: list | None = None
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--cards']:
-        rest, deck_path, out_path = list(argv[1:]), None, None
-        for flag in ('--deck', '--receipt'):
+        rest, deck_path, out_path, report = list(argv[1:]), None, None, None
+        for flag in ('--deck', '--receipt', '--report'):
             if flag in rest:
                 i = rest.index(flag)
+                if rest.count(flag) != 1 or i + 1 == len(rest) or rest[i + 1].startswith('--'):
+                    print(f'carousel_check: REFUSED {flag} needs one file')
+                    return 2
                 value = rest[i + 1]
                 del rest[i:i + 2]
                 if flag == '--deck':
                     deck_path = value
+                elif flag == '--report':
+                    report = value
                 else:
                     out_path = value
+        if report and (not deck_path or out_path):
+            print('carousel_check: REFUSED use --report with --deck in a separate check without --receipt')
+            return 2
         if out_path and not deck_path:
             # A receipt names the deck it checked: without one, slides from any renderer would pass on their count and
             # layout alone, never checked for the set, the word limits or a make_covers first slide.
             print('carousel_check: REFUSED --receipt needs --deck: a receipt is written only for slides checked against their '
                   'deck (python3 scripts/carousel_make.py writes the one the manifest reads)')
             return 2
-        deck = json.loads(Path(deck_path).read_text(encoding='utf-8')) if deck_path else None
-        found, cards = cards_problems(rest, deck)
-        if deck is not None:
-            found = problems(deck) + found
+        try:
+            raw = Path(deck_path).read_bytes() if deck_path else None
+            deck = json.loads(raw) if deck_path else None
+            issues = problems(deck) if deck is not None else []
+            if report:
+                import carousel_review
+                if not deck or issues:
+                    raise ValueError('Check the deck before requesting a layout report. ' + ' '.join(issues))
+                inputs = receipt(rest, deck_path)
+            found, cards = cards_problems(rest, deck)
+            found = issues + found
+            if report:
+                if Path(deck_path).read_bytes() != raw:
+                    raise ValueError('The deck changed during the layout check. Run it again.')
+                saved = carousel_review.save(report, rest, deck, inputs, cards, found)
+                print(f'Private layout review saved to {saved}')
+        except (OSError, ValueError) as error:
+            print(f'carousel_check: REFUSED {error}')
+            return 2
         for p in found:
             print(f'carousel_check: REFUSED {p}')
         if out_path:

@@ -29,6 +29,12 @@ def sha256_of(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def private_review(path):
+    """Both report writers put this marker before the embedded fonts. A rename must not hide it."""
+    with path.open('rb') as stream:
+        return PRIVATE_MARKER.encode() in stream.read(512)
+
+
 def cover_reference(checks):
     """Bind the check summary to the saved instructions independently of later wording changes."""
     raw = json.dumps(checks, sort_keys=True, separators=(',', ':')).encode('utf-8')
@@ -189,6 +195,8 @@ def verify_files(folder, data, marker=MANIFEST):
         if (type(item.get('bytes')) is not int or item['bytes'] < 1 or path.stat().st_size != item['bytes']
                 or sha256_of(path) != item.get('sha256')):
             raise PackError(f'Changed file: {relative}. Rebuild or restore a verified version.')
+        if private_review(path):
+            raise PackError('Keep private review reports outside the files for delivery.')
         paths.add(relative)
     if library.POST_README not in paths or len(paths) < 3:
         raise PackError('The pack needs a READ ME and its files. Rebuild the pack.')

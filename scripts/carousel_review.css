@@ -1,0 +1,43 @@
+main { width: min(100% - 2.4rem, 62rem) }
+nav, .controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem }
+nav { margin: 1.6rem 0 .55rem }
+nav a, label, .return {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 2.8rem;
+  padding-block: .4rem;
+  font-weight: 560;
+  color: #15524c;
+  text-underline-offset: .2em
+}
+label { cursor: pointer; color: var(--ink) }
+input { accent-color: #15524c; width: 1.3rem; height: 1.3rem; flex-shrink: 0; margin: 0 }
+a:focus-visible, label:focus-within, .card:target { outline: .16rem solid #15524c; outline-offset: .25rem }
+.card { margin-top: 2rem; padding-top: .9rem; border-top: 2px solid; scroll-margin-block-start: 1rem }
+h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; font-size: 1.55rem }
+h3 { margin: 0 0 .5rem }
+.copy { font: 480 1.42rem/1.32 Fraunces, Georgia, serif; margin-bottom: 1.6rem }
+.spread { display: grid; gap: 1.5rem 2.2rem; grid-template-columns: minmax(0, 390px) minmax(0, 1fr) }
+.proof { max-width: 390px; position: relative; margin: auto }
+.proof img { display: block; width: 100%; height: auto }
+.spread details { margin-top: 1rem }
+main:has(#guides:checked) .margin, main:has(#guides:checked) .axis {
+  position: absolute;
+  outline: 2px dashed #0c1512;
+  box-shadow: 0 0 0 2px #ffd84d;
+  pointer-events: none
+}
+.axis { top: 0; height: 100%; left: 50% }
+main:has(#larger:checked) { width: min(100% - 2.4rem, 1080px) }
+main:has(#larger:checked) .spread { grid-template-columns: minmax(0, 1fr) }
+main:has(#larger:checked) .proof { max-width: 100% }
+@media (max-width: 48rem) {
+  .spread { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 430px) {
+  .controls label:last-child { display: none }
+}
+@media (forced-colors: active) {
+  a:focus-visible, label:focus-within, .card:target, .proof span { outline-color: Highlight }
+}

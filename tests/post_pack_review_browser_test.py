@@ -170,6 +170,50 @@ class ReviewBrowser(unittest.TestCase):
                         self.assertEqual(0, page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'))
             self.assertEqual([], self.requests)
 
+    def test_jump_to_a_held_card_and_check_its_guides_without_scripts(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import carousel_review
+        group = self.root / 'slides'
+        group.mkdir()
+        paths = [group / f'{i}.png' for i in range(4)]
+        for path in paths:
+            Image.new('RGB', (1080, 1350), '#15524c').save(path)
+        summary = {'deck_sha256': 'b' * 64, 'slides': [dict(sha256=pack_review.sha256_of(p)) for p in paths]}
+        card = dict(size=[1080, 1350], headline_px=70, picture_pct=16, empty_rows_pct=23, smallest_body_ink_px=34)
+        slide = dict(template='carousel-body', text={'glance': {'words': 'A <script> tag & a number'}})
+        report = carousel_review.save(self.root / 'slides.html', paths, dict(set='synthetic', slides=[slide] * 4),
+                                      summary, [card] * 4, ['card 2: type outside the margin'])
+        self.documents.append(report.read_text(encoding='utf-8'))
+        self.addCleanup(self.documents.pop)
+        page = self.open(-1, scripts=False)
+        self.assertEqual(page.locator('script').count(), 0)
+        self.assertIn('A <script> tag', page.locator('.copy').first.inner_text())
+        self.assertEqual('On hold', page.locator('.status').text_content())
+        page.focus('#guides')
+        page.keyboard.press('Space')
+        for width in (320, 1280):
+            page.set_viewport_size({'width': width, 'height': 720})
+            page.evaluate("document.documentElement.style.fontSize='200%'")
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            self.assertEqual(page.locator('.margin').count(), 3)
+            image = page.locator('#card-2 img').bounding_box()
+            box = page.locator('#card-2 .margin').bounding_box()
+            self.assertAlmostEqual((box['x'] - image['x']) / image['width'], 80 / 1080, places=3)
+            self.assertAlmostEqual((box['y'] - image['y']) / image['height'], 80 / 1350, places=3)
+        page.focus('#larger')
+        page.keyboard.press('Space')
+        self.assertGreater(page.locator('#card-2 img').bounding_box()['width'], image['width'])
+        page.locator('nav a').nth(1).focus()
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'card-2')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        self.assertTrue(page.locator('#card-2 details').evaluate('e=>e.open'))
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'overview')
+        self.assertEqual([], self.requests)
+
 
 if __name__ == '__main__':
     unittest.main()

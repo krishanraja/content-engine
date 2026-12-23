@@ -52,7 +52,7 @@ import library  # noqa: E402
 import making  # noqa: E402  records the send on the piece's board row
 from library import BRAND_KIT, LibraryError  # noqa: E402
 
-from pack_integrity import ARCHIVED, MANIFEST, PRIVATE_MARKER, PackError, cover_notes, current_pack, has_article, pack_lock, sha256_of  # noqa: E402
+from pack_integrity import ARCHIVED, MANIFEST, PackError, cover_notes, current_pack, has_article, pack_lock, private_review, sha256_of  # noqa: E402
 CLUTTER = {'thumbs.db', 'desktop.ini', '__pycache__'}
 KIT_FOLDER = 'makeyourmindup-brand-kit'  # the folder inside the published kit's zip
 # What each part of the brand kit is for, by its first folder (lower case). The v5 kit (krishanraja/makeyourmindup
@@ -122,10 +122,8 @@ def walk(folder):
         if path.is_symlink():
             raise SendError('Use the original files. A link cannot be sent.')
         if path.is_file():
-            if path.suffix.lower() in ('.html', '.htm'):
-                with path.open('rb') as stream:
-                    if PRIVATE_MARKER.encode() in stream.read(512):
-                        raise SendError('Keep private review reports outside the files for delivery.')
+            if private_review(path):
+                raise SendError('Keep private review reports outside the files for delivery.')
             found.append((str(relative), path))
     # Sorted by the posix path, so the order is the same on every machine:
     # Windows compares its own paths without regard to case.
