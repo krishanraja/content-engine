@@ -255,7 +255,8 @@ he ticks: `references/inspiration-piece.md`.
    ladder score, each with `source_kind` and `why_here`; the queue and its
    combine groups; `his_relayed` board items; and which source is empty and
    why. Say the counts and every empty source in your reply.
-   Read `audience` as `references/sources.md` says.
+   Read `filed_research` first, each document on file for this week whole, then
+   `audience`: both as `references/sources.md` says.
    **His Inspiration House is read in the same gather** (Krish, 2026-10-24:
    "Double check my inspirationhouse gets read properly when ideas are
    being built, alongside all the other sources of content suggestions").

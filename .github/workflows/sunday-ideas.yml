@@ -370,6 +370,9 @@ jobs:
             Approve does. Never set a piece's day (no /api/content-ideas/<id>/schedule), never write a pick or a press,
             and never write "decided" on an option: his words in a session are never his press.
 
+            Research already filed on this week comes first (sources.json filed_research): read each document whole before
+            you look for anything new, as .agents/skills/plan-week/references/sources.md says.
+
             Read every source the gather gives (board_feed.py gather, sources.json) and say each one's count in your
             reply: his answers on the ideas boards of the last eight weeks (outcomes: what he approved, filed, rejected
             with his reason, saved as a trend or improved with his note), his off-day verdicts, his feedback cues, his
