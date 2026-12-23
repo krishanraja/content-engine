@@ -21,7 +21,7 @@ if [ "$held" != "true" ] && g ls-remote --exit-code --heads "$remote" "$branch" 
   g fetch -q "$remote" "+refs/heads/$branch:refs/weekbranch/week"
   git config user.name 'github-actions[bot]'
   git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-  git merge -q --no-edit -m "The week of $monday as the live board has it, before the run finishes it" refs/weekbranch/week \
+  git merge -q --no-edit -m "The week of $monday as the live board has it, before the run finishes it" refs/weekbranch/week > /dev/null \
     || { git merge --abort || true; echo "::error::$branch does not merge onto main, so the week of $monday cannot be finished until a session merges it by hand."; exit 1; }
 fi
 git show "HEAD:docs/plans/$monday-week/ideas.json" > "$RUNNER_TEMP/ideas-before.json"
