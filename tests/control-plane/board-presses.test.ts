@@ -189,8 +189,11 @@ function setup(send?: (input: SendApprovedInput) => Promise<SendResult>, opts: D
   const cookie = `cc_access=${createHash('sha256').update(process.env.ACCESS_CODE).digest('hex')}`
   const fake = fakeDb(opts)
   const sent: SendApprovedInput[] = []
+  // This board has no weekly ideas file. Keep the ownership check independent of GitHub.
+  const ideas = vi.fn(async (_week: string) => null)
   const handler = createBoardHandler(async () => fake.db as never, {
     now: () => '2026-11-01T12:30:05.000Z',
+    ideas,
     send: async input => { sent.push(input); return send ? send(input) : { status: 'no_key', error: 'TELEPROMPTER_API_KEY is not set' } },
   })
   const call = async (method: string, query: Record<string, string>, body?: unknown, who: 'krish' | 'operator' = 'krish') => {
@@ -201,7 +204,7 @@ function setup(send?: (input: SendApprovedInput) => Promise<SendResult>, opts: D
     return { status, out }
   }
   const put = (collection: string, id: string, body: unknown, who: 'krish' | 'operator' = 'krish', revision = 0) => call('PUT', { collection, id }, { body, revision }, who)
-  return { ...fake, sent, put, call }
+  return { ...fake, sent, put, call, ideas }
 }
 
 const FOLDER = 'F'.repeat(8) + '-AAAA-4AAA-8AAA-' + 'A'.repeat(12)
@@ -373,7 +376,9 @@ describe('a document he saved stays his', () => {
     // else wrote stays open to the engine.
     expect(await t.put('picks', 'wed', { pick: 'wed-1', day: 'wed', story: 'Relayed.' }, 'operator')).toMatchObject({ status: 403, out: { error: 'pick_is_his' } })
     expect((await t.put('queue', 'wed-1', { pick: 'wed-1', queued: true }, 'operator')).status).toBe(200)
+    expect(t.ideas.mock.calls).toEqual([['2026-11-09']])
     expect((await t.put('picks', 'wed', { pick: 'wed-3', day: 'wed', story: 'His.' }, 'krish')).status).toBe(200)
+    expect(t.ideas.mock.calls).toEqual([['2026-11-09'], ['2026-11-09']])
   })
 })
 
