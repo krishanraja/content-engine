@@ -527,6 +527,20 @@ class Order(unittest.TestCase):
         new, _ = ss.order_board(ideas, totals, {})
         self.assertEqual(self.ids(new), ['a', 'b'], 'a status that does not know an option keeps the day')
 
+    def test_a_head_start_day_he_answered_on_keeps_its_places_and_its_open_options_take_this_runs_scores(self):
+        ideas = self.board({'id': 'a', 'story_score': {'total': 1}}, {'id': 'b', 'story_score': {'total': 2}, 'fact': 'f'},
+                           tue=({'id': 'c', 'story_score': {'total': 3}}, {'id': 'd', 'story_score': {'total': 4}}))
+        totals = {'mon/a': scored(10), 'mon/b': scored(90), 'tue/c': scored(20, 'offday_short'), 'tue/d': scored(80, 'offday_short')}
+        said = {'idea:a': 'approved', 'idea:b': 'open', 'off:tue:c': 'open', 'off:tue:d': 'open'}
+        new, rep = ss.order_board(ideas, totals, said, head_start=True)
+        self.assertEqual(rep['kept'], ['mon'])
+        self.assertEqual(new['days']['mon'][0], ideas['days']['mon'][0], 'what he answered is as he answered it')
+        self.assertEqual((new['days']['mon'][1]['id'], new['days']['mon'][1]['story_score']['total'], new['days']['mon'][1]['fact']), ('b', 90, 'f'))
+        self.assertEqual(self.ids(new, 'tue', 'offdays'), ['d', 'c'], 'a day he has not answered on is ordered as ever')
+        plain, _ = ss.order_board(ideas, totals, said)
+        self.assertEqual(plain['days'], ideas['days'], 'and a week with no head start keeps an answered day byte for byte')
+        self.assertEqual(plain['offdays'], new['offdays'])
+
     def test_his_option_goes_first_at_equal_totals_only(self):
         his = {'id': 'h', 'source_kind': 'his'}
         new, _ = ss.order_board(self.board({'id': 'e', 'source_kind': 'engine'}, his), {'mon/e': scored(80), 'mon/h': scored(80)}, None)

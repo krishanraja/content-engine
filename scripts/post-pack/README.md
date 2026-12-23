@@ -234,6 +234,8 @@ README is kept in `docs/history/2026-11-13-old-boards-retired.md`. From here:
   `board_web.py touch <Monday>` makes the live board read the week again after a file changes.
 - `board_feed.py gather <Monday>`, `cover <Monday>` and `gate <Monday>` gather the week's sources and check its
   `ideas.json` (`week_plan.py`: the file's shape, the off-day options, the style rules) before the board reads it.
+- `board_feed.py head-start <Monday>` reads a week researched before its own run and says what to put right before it
+  goes on main. With `--before` it is the gate on the run that finished it (plan-week `references/head-start.md`).
 - `board_session.py <piece>` reports a session's progress and files what it makes on the piece.
 - A session copies each channel tick onto the piece with `making.py <piece> posted <channel> [url]`; Record is done
   from the takes on the record, never from a tick.

@@ -930,10 +930,12 @@ def thin_says(ideas, group, day, opts, scores, cfg=None):
     return None
 
 
-def order_board(ideas, scores, status, council=None, cfg=None, before=None):
+def order_board(ideas, scores, status, council=None, cfg=None, before=None, head_start=False):
     """(new ideas, report). Only open days are ordered; the first movable option is recommended. before: the board as it
-    stood before a `days` re-run (an option on neither it nor the status is new, so open). report: {ordered, kept,
-    close_calls, moved}."""
+    stood before a `days` re-run (an option on neither it nor the status is new, so open). head_start: the week was
+    researched before its run (ideas.json head_start), so on a day he has answered on, which keeps its places, each open
+    option still takes this run's score: the one it carries is from before the paid readings, and the gate reads it.
+    report: {ordered, kept, close_calls, moved}."""
     cfg = cfg or RUBRIC
     had = ic.keys_on(before) if before is not None else None
     new = json.loads(json.dumps(ideas))
@@ -945,6 +947,10 @@ def order_board(ideas, scores, status, council=None, cfg=None, before=None):
                 continue
             if not day_open(group, day, opts, status, had):
                 report['kept'].append(day)
+                for o in opts if head_start else []:
+                    s = scores.get(key_of(day, o)) if isinstance(o, dict) and not o.get('weekly') else None
+                    if s and ic.option_open(status_key(group, day, o), status, had):
+                        o['story_score'] = compact(s)
                 continue
             keys = [key_of(day, o) for o in opts]
             if not any((scores.get(k) or {}).get('total') is not None for k in keys):
@@ -1532,7 +1538,7 @@ def words_of(text):
 
 def humour_jobs(ideas, pooled, keys, slots, cfg):
     """Every read the board wants, the ones a floor rests on first: each off day's funny line, then each off day's fact
-    (story_floor refuses a meme or short with neither), then the hero days' facts, then every pooled angle. Angles are
+    (the floor refuses a meme or short with neither), then the hero days' facts, then every pooled angle. Angles are
     four reads in five of a full board and Control Center reads 200 a day, so in board order the memes, which come last,
     were never reached (the weeks of 14, 21 and 28 Dec 2026). -> [(key, slot, angle id or None, text, surface)]."""
     lines, off, hero, angles = [], [], [], []
@@ -1682,7 +1688,7 @@ def cmd_order(a, ideas, ideas_path, plans, cfg):
     if status is not None and before is None:
         print('order --status without --before (the ideas.json copied before the run): an option the status does not name '
               'reads as not known, and its day is kept', file=sys.stderr)
-    new, report = order_board(ideas, doc['options'], status, council, cfg, before)
+    new, report = order_board(ideas, doc['options'], status, council, cfg, before, a.head_start)
     if a.write:
         save(ideas_path, new)
     doc['close_calls'] = report['close_calls']
@@ -1772,6 +1778,7 @@ def main(argv=None, *, poster=None, cap=None, read=None, kill=None, plans=None, 
     o.add_argument('--status', nargs='+', help='board_feed status JSON read(s) of the week')
     o.add_argument('--fresh', action='store_true', help='the board was never shown: every day is open')
     o.add_argument('--before', help='with --status: the ideas.json copied before a days re-run (an option on neither it nor the status is new, so open)')
+    o.add_argument('--head-start', action='store_true', help='with --status, a week finished from a head start: a day he has answered on keeps its places, and its open options take this run\'s scores')
     o.add_argument('--write', action='store_true', help='write the ordered ideas.json (default: print the report only)')
     cb = wk(sub.add_parser('council-brief'))
     cb.add_argument('--day', required=True)

@@ -1831,9 +1831,12 @@ and 20:47 UTC, the second only a retry), idempotent for the week, and startable 
 its `days` input makes again only the options nobody answered on those days). It fills the whole ideas board
 once a week, Saturday's good news included (Ruling, Krish, 2026-11-11: the ideas board fills once a week in full,
 Saturday's good news included; the Thursday good-news schedule is retired): the publishing days' options, every off
-day's options and Saturday's five real, sourced stories, each checked against its primary source, with `stories_due`
-the day it found them. Its guard (`scripts/sunday_ideas.py built`) counts the week as built only when the view carries
-all of it. The trade-off, said plainly: the run fills the board for the week that starts eight days after its Sunday,
+day's options and Saturday's real, sourced stories (four since the week of 30 Nov, `config/carousel-format.json`), each
+checked against its primary source, with `stories_due` the day it found them. Its guard (`scripts/sunday_ideas.py built`)
+counts the week as built only when the view carries all of it. A week researched before its own run carries `head_start`
+in its `ideas.json` (plan-week `references/head-start.md`): it is on the board from main, the guard reads it as not built,
+and its run finishes it. `board_feed.py head-start` keeps a version that lost an option, or reworded one, without a real
+reason off the live board, so the head start stays there as it was. The trade-off, said plainly: the run fills the board for the week that starts eight days after its Sunday,
 so a story it finds is about two weeks old by the Saturday it posts on (it is dated within the seven days up to the
 run); before the Saturday post is made (by content-engine since 26 Nov 2026), the fact gate checks every story against
 its source again.

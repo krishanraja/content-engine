@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { approval, withApprovals } from './_approvals'
 import { buildView, type ViewInputs } from '../../apps/control-plane/api/board/_view'
-import { fillPress, ideasRunOf, storiesFresh, type PressAction } from '../../apps/control-plane/api/board/_viewExtras'
+import carouselFormat from '../../config/carousel-format.json'
+import { fillPress, GOOD_NEWS_FORMAT, ideasRunOf, storiesFresh, type PressAction } from '../../apps/control-plane/api/board/_viewExtras'
 import { validBody } from '../../apps/control-plane/api/board/_contracts'
 import { offdaySides } from '../../apps/control-plane/api/board/_offdaySides'
 import { liveInput } from '../../apps/control-plane/api/board/_itsLive'
@@ -103,6 +104,12 @@ describe('one live board: the view carries everything the old board showed', () 
     expect(storiesFresh(WEEK, { stories: [1, 2, 3, 4, 5].map(story), stories_due: '2026-10-29' })).toBe(true)
     expect(storiesFresh('2026-11-23', { stories: [1, 2, 3, 4, 5].map(story), stories_due: '2026-11-13' })).toBe(true)
     expect(storiesFresh(WEEK, { stories: [1, 2, 3, 4].map(story), stories_due: '2026-11-12' })).toBe(false)
+    // From the 3-second carousel's first week the good news holds four, which is what every run finds: a week they had
+    // filled read as missing its stories while this asked for five. The weeks before it still need their five.
+    expect(GOOD_NEWS_FORMAT).toMatchObject({ from: carouselFormat.from, items: carouselFormat.good_news.items })
+    const found = (week: string, n: number) => storiesFresh(week, { stories: Array.from({ length: n }, (_, i) => story(i)), stories_due: ideasRunOf(week) })
+    expect([found('2026-11-30', 4), found('2026-11-30', 3), found('2027-01-04', 4), found('2027-01-04', 5)]).toEqual([true, false, true, true])
+    expect([found('2026-11-23', 4), found('2026-11-23', 5)]).toEqual([false, true])
     // Without his Approve the good news is an option to judge, held while a session's words call it decided.
     const unpressed = day(buildView(week()), 'sat')
     expect(unpressed.who).toBe('you')

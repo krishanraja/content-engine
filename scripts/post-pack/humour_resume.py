@@ -21,6 +21,7 @@ near enough). So every later firing for that week (Saturday's second, Control Ce
 finished, and no week is built again from nothing.
 
     python3 scripts/post-pack/humour_resume.py <Monday> [--days tue,thu] [--status FILE ...] [--before FILE] [--max-wait-min 150]
+        # --status without --days: a week finished from a head start, which he may have answered on the live board
     python3 scripts/post-pack/humour_resume.py <Monday> --find     # held=true once the held week is in the checkout
 
 Exit 0: the board was scored and ordered again; run the gate. Exit 3: nothing here for it to do, and why is printed
@@ -66,7 +67,8 @@ def find_held(week, root=ROOT, remote='origin') -> bool:
 
     A refused run is kept on sunday-ideas/<Monday>-<run> and a session may merge it, so the newest of those branches and
     of HEAD answers. A week already on offday-revise/<Monday>, the branch the live board reads, is never taken: what is
-    there is newer than any refused run, and he may have answered it."""
+    there is newer than any refused run, and he may have answered it. Nor is a head start no run has finished (ideas.json
+    head_start): its lines are unread because it was made before its run, and more than its humour is left to do."""
     def git(*args):
         return subprocess.run(['git', *args], cwd=root, capture_output=True, text=True, encoding='utf-8')
     folder = f'docs/plans/{week}-week'
@@ -83,6 +85,12 @@ def find_held(week, root=ROOT, remote='origin') -> bool:
     ref = max(dated, key=lambda x: x[0])[1]
     gate = git('show', f'{ref}:{folder}/gate.txt')
     if gate.returncode != 0 or not held_for_reads(gate.stdout):
+        return False
+    import board_feed
+    try:
+        if board_feed.head_start_open(json.loads(git('show', f'{ref}:{folder}/ideas.json').stdout)):
+            return False
+    except ValueError:
         return False
     return ref == 'HEAD' or git('checkout', ref, '--', folder).returncode == 0
 
@@ -188,8 +196,9 @@ def resume(week, *, days='', status=None, before=None, max_wait_min=150, plans=N
     if run(['score', week, *at]) != 0:
         print('Humour reads: the board did not score.')
         return NOTHING
-    # A re-run of some days orders against what he has answered; a board that was never shown is ordered fresh.
-    order = ['--status', *status, *(['--before', before] if before else [])] if days else ['--fresh']
+    # A re-run of some days, and a week finished from a head start (its status is given, no days), order against what he
+    # has answered; a board that was never shown is ordered fresh.
+    order = ['--status', *status, *(['--before', before] if before else []), *([] if days else ['--head-start'])] if status else ['--fresh']
     if run(['order', week, *at, *order, '--write']) != 0:
         print('Humour reads: the board did not order.')
         return NOTHING
@@ -202,7 +211,7 @@ def main(argv=None) -> int:
     ap.add_argument('week', help='the Monday, YYYY-MM-DD')
     ap.add_argument('--days', default='', help='a re-run of some days (then --status is needed)')
     ap.add_argument('--status', nargs='+', help='board_feed status JSON read(s) of the week')
-    ap.add_argument('--before', help='the ideas.json copied before a days re-run')
+    ap.add_argument('--before', help='the ideas.json copied before a days re-run, or before a head start was finished')
     ap.add_argument('--max-wait-min', type=float, default=150)
     ap.add_argument('--find', action='store_true', help="bring in the week's last run when it is held for unread lines alone")
     a = ap.parse_args(argv)
@@ -211,6 +220,9 @@ def main(argv=None) -> int:
         return 0
     if a.days and not a.status:
         ap.error('--days needs --status: nothing he may have answered is ordered blind')
+    if any(not Path(p).is_file() for p in [*(a.status or []), *([a.before] if a.before else [])]):
+        print('Humour reads: the week or its answers as they stood before this run were not kept, so nothing was read.')
+        return NOTHING
     return resume(a.week, days=a.days, status=a.status, before=a.before, max_wait_min=a.max_wait_min)
 
 
