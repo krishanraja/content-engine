@@ -286,14 +286,31 @@ def option_status(view, outcomes):
     return status
 
 
-def read_status(wk, call):
-    """(status, error) for the week's own options, read live; error is None when both reads answered."""
+def read_week(wk, call):
+    """(status, filed research, error) for the week's own live board; error is None when both reads answered."""
     try:
         view = get(call, f'/api/board/{wk}/view')
         outcomes = get(call, f'/api/board/{wk}/outcomes')
     except (FeedError, making.MakingError) as error:
-        return {}, str(error)
-    return option_status(view, outcomes), None
+        return {}, [], str(error)
+    return option_status(view, outcomes), filed_research(view), None
+
+
+def read_status(wk, call):
+    """(status, error) for the week's own options, read live."""
+    status, _filed, error = read_week(wk, call)
+    return status, error
+
+
+def filed_research(view):
+    """[{id, day, ideas, at, size, read}]: the research on file for the week that no idea on its board shows
+    (model.research_loose; docs/PUBLISH_BOARDS.md, "Research on an idea"), which is work done ahead of the run (Krish,
+    2026-12-22: "Get my content engine all the head start that you possibly can"). Never a title or a note: sources.json is
+    committed to a public repository, and the store gives both with the key."""
+    model = view.get('model') if isinstance(view, dict) and isinstance(view.get('model'), dict) else {}
+    return [{'id': str(d['id']), 'day': d.get('day'), 'ideas': [str(x) for x in d.get('ideas') or []], 'at': d.get('at'), 'size': d.get('size'),
+             'read': f'/api/content-ideas/store?op=read&id={d["id"]}'}
+            for d in model.get('research_loose') or [] if isinstance(d, dict) and d.get('id')]
 
 
 HUB_FIELDS = ('id', 'subsector', 'trend', 'date', 'source', 'url', 'headline', 'dek', 'why', 'companies', 'coverage',
@@ -387,7 +404,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     options = get(call, f'/api/week/options?week_start={wk}&include=sources')
     queue = get(call, '/api/idea-queue?combine=1')
     posts, post_errors = recent_posts(wk, call)
-    status, status_error = read_status(wk, call)
+    status, filed, status_error = read_week(wk, call)
     sources = options.get('sources')
     if not isinstance(sources, dict):
         raise FeedError('the engine answered without a sources block; is the include=sources route deployed?')
@@ -448,6 +465,9 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
         # makes again only the open ones on some days (sunday-ideas.yml `days`; board_feed.py keep).
         'option_status': status,
         **({'option_status_error': status_error} if status_error else {}),
+        # Research already filed on this week that no idea on its board shows yet: read first, before anything new is
+        # looked for (plan-week references/sources.md). Not read when option_status_error says the board was not.
+        'filed_research': filed,
         # The ideas gate (Ruling, Krish, 2026-11-11): his answers on the eight boards before this one, the cues the run
         # learns from, and what cover and gate check (idea_checks.py): a subject he refused, a return no deeper.
         'outcomes': sources.get('outcomes') if isinstance(sources.get('outcomes'), dict) else {},
@@ -502,6 +522,8 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
                  + (f'; NOT READ: {out["recent_posts_error"]} (the gate fails until a gather reads them)' if post_errors else ''))
     lines.append(f'  this week\'s options: {sum(1 for v in status.values() if v == "open")} open, {sum(1 for v in status.values() if v != "open")} answered or held'
                  + (f'; NOT READ: {status_error}' if status_error else ''))
+    lines.append('  research already filed on the week: ' + (f'NOT READ: {status_error}' if status_error else
+                 f'{len(filed)} document(s) no idea shows yet' + ('; read each one before looking for anything new (references/sources.md)' if filed else '')))
     cc = out['cues'].get('counts') if out['cues'] else None
     lines.append('  feedback cues: ' + (', '.join(f'{k.replace("_", " ")} {cc.get(k, 0)}' for k in ('future_pieces', 'wider_pieces', 'wider_themes', 'tracked', 'briefs', 'not_for_us'))
                                          if isinstance(cc, dict) else 'not in the engine\'s answer (the route on production predates them)'))
@@ -1507,7 +1529,9 @@ def self_test():
             item(f'off-tue-a{back}', 'post', 'live', f'Post {back} went out', f'https://www.e.com/{back}/?utm_source=x'),
             item(f'off-tue-b{back}', 'post', 'nonsense', 'Not a post', 'https://e.com/skip')]}], 'ideas': []}}
     answers['/api/board/2026-10-26/view'] = {'ok': True, 'model': {'days': [], 'ideas': [{'doc_id': 'off-thu-open1', 'why': 'open'},
-                                                                                          {'doc_id': 'mon-1', 'piece_id': 'P1', 'why': 'open'}]}}
+                                                                                          {'doc_id': 'mon-1', 'piece_id': 'P1', 'why': 'open'}],
+        'research_loose': [{'id': 'doc-1', 'title': 'Dossier: private title', 'note': 'private words', 'day': 'mon', 'ideas': ['who-keeps-it'],
+                            'at': '2026-10-20T09:00:00Z', 'size': 900, 'where': 'day', 'by': 'someone'}]}}
     answers['/api/board/2026-10-26/outcomes'] = {'ok': True, 'outcomes': [{'doc': 'queue/mon-1', 'idea_id': 'P1', 'outcome': 'filed', 'decided_at': '2026-10-25T10:00:00Z'}]}
     # The curation mix in force, read once and stamped (Ruling, Krish, 2026-12-04: sliders replace the bans).
     answers['/api/board/mix?venture=publication'] = {'ok': True, 'mix': dict(mix_gate.curation.default_mix(), version=3, decided_by='Krish')}
@@ -1545,6 +1569,10 @@ def self_test():
             problems.append('every post he approved on the last three boards is read, its narrative lock left out, and counted')
         if data['option_status'] != {'off:thu:open1': 'open', 'idea:p1': 'filed'}:
             problems.append(f'this week\'s options are open until his press answers them ({data["option_status"]})')
+        if data['filed_research'] != [{'id': 'doc-1', 'day': 'mon', 'ideas': ['who-keeps-it'], 'at': '2026-10-20T09:00:00Z', 'size': 900,
+                                       'read': '/api/content-ideas/store?op=read&id=doc-1'}] or 'private' in json.dumps(data['filed_research']) \
+                or not any('research already filed on the week: 1 document(s) no idea shows yet; read each one' in x for x in lines):
+            problems.append(f'research filed on the week that no idea shows is listed to read first, never its title or note ({data.get("filed_research")})')
         if data['series'][0]['pool'][0]['source_kind'] != 'his' or data['series'][0]['mandate'] != 'M':
             problems.append('the pool keeps its order, his first, with the mandate beside it')
         if [m['id'] for m in data['must_cover']] != ['card-1', 'said-1', 'a'] or not any('routed 1' in x for x in lines):
@@ -1568,6 +1596,13 @@ def self_test():
             problems.append('a past board that cannot be read is said in recent_posts_error, never an empty week')
         if not idea_checks.repeat_read_findings(data, '2026-10-26'):
             problems.append('the gate fails while a past board could not be read')
+    no_week = dict(answers)
+    no_week.pop('/api/board/2026-10-26/view')
+    with tempfile.TemporaryDirectory() as tmp:
+        path, lines = gather('2026-10-26', lambda m, p, b: (200, json.dumps(no_week[p])) if p in no_week else (503, 'down'), tmp, read=lambda p: {})
+        data = json.loads(Path(path).read_text(encoding='utf-8'))
+        if data['filed_research'] != [] or not data.get('option_status_error') or not any('research already filed on the week: NOT READ' in x for x in lines):
+            problems.append('research on a week whose board could not be read is said to be unread, never none')
     no_cues = json.loads(json.dumps(answers))
     no_cues['/api/week/options?week_start=2026-10-26&include=sources']['sources'].pop('cues')
     with tempfile.TemporaryDirectory() as tmp:

@@ -1,7 +1,25 @@
-# The Sunday sources: cues and audience
+# The Sunday sources: filed research, cues and audience
 
-Read with `.agents/skills/plan-week/SKILL.md`, step 1 (the gather). Both blocks are in
+Read with `.agents/skills/plan-week/SKILL.md`, step 1 (the gather). Every block here is in
 `docs/plans/<Monday>-week/sources.json`.
+
+## Research already filed on the week (`filed_research`)
+
+Deep research is sometimes done and filed days or weeks before a week's own run (Krish, 2026-12-22: "Get my content
+engine all the head start that you possibly can"). `filed_research` lists every document on file for this week or one of
+its days that no idea on its board shows yet: its `id`, `day`, the short name of its idea (`ideas`), when it was filed
+(`at`) and where to read it (`read`). Its title and note are left out on purpose, because `sources.json` is committed to
+a public repository. Until 23 December 2026 the run never looked, so work done ahead of a week would have gone unused.
+
+- **Read each one whole before you look for anything new**: `python3 scripts/engine.py GET "<read>" --full`. It is
+  finished work: sources opened, quotes copied, a second reader's check, and its weakest point said.
+- **Offer an idea from each one that still holds.** It passes every rule any other idea passes: what he refused, no
+  repeat, the mix, the trend's dates. Open the source of every figure you use again on the day, and look for anything
+  newer: the document says when it was researched and what to watch.
+- **Keep its name, so the research shows on the idea.** On a publishing day put the name from `ideas` in the option's
+  `slug`; on an off day make it the option's `id`.
+- **Say what you left.** Name each document you did not use and why, in your reply. Never file it again.
+- `option_status_error` means the week's board could not be read, so an empty list then means unread, never none.
 
 ## His feedback cues (`cues`)
 
