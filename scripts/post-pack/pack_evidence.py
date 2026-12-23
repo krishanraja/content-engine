@@ -6,7 +6,29 @@ from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from pack_edits import TOKEN
 from pack_integrity import PackError
+
+
+def _positions(article, sentence):
+    """A line containing 124 rows cannot locate a claim beginning with 24 rows."""
+    start = article.find(sentence)
+    if start == -1 or not sentence:
+        return
+    # Both boundaries move forward. Repeated partial matches on one line must not rescan the line.
+    offset = article.rfind('\n', 0, start) + 1
+    starts = (t.start() for t in TOKEN.finditer(article, offset))
+    ends = (t.end() for t in TOKEN.finditer(article, offset))
+    left, right = -1, -1
+    while start != -1:
+        end = start + len(sentence)
+        while left < start:
+            left = next(starts, len(article))
+        while right < end:
+            right = next(ends, len(article))
+        if left == start and right == end:
+            yield start
+        start = article.find(sentence, max(start + 1, left))
 
 
 @dataclass(frozen=True)
@@ -15,6 +37,26 @@ class SourceNote:
     label: str
     passage: str
     source: str
+    claims: tuple[int, ...] = ()
+    receipt: int | None = None
+
+    def location(self, article):
+        """One-based positions in the bound snapshot. Never guess which duplicate the writer meant."""
+        if not self.claims:
+            return ''  # The local exercise can also show calculations without an evidence ledger.
+        label = 'Claim' if len(self.claims) == 1 else 'Claims'
+        parts = [label + ' ' + ', '.join(map(str, self.claims))]
+        if self.receipt is not None:
+            parts.append(f'Receipt {self.receipt}')
+        positions = _positions(article, self.sentence)
+        start = next(positions, None)
+        if start is None:
+            parts.append('Check the wording in the packed article')
+        elif next(positions, None) is not None:
+            parts.append('This wording appears more than once')
+        else:
+            parts.append('Packed line ' + str(article.count('\n', 0, start) + 1))
+        return ' · '.join(parts)
 
 
 def _text(value):
@@ -46,21 +88,24 @@ def _notes(record):
     proof = record['receipts']
     if not isinstance(claims, list) or not isinstance(proof, list):
         raise ValueError('missing claims or receipts')
-    for item in proof:
+    for position, item in enumerate(proof, 1):
         sentence, passage = _text(item['sentence']), _text(item['quote'])
-        if not any(c['sentence'].strip() == sentence and c['verdict'] in ('verified', 'verified_on_file')
-                   and c['on_file']['verdict'] == 'supported'
-                   and passage in (p.strip() for p in _text(c['on_file']['quote']).split(' | '))
-                   for c in claims):
+        matches = tuple(n for n, c in enumerate(claims, 1)
+                        if c['sentence'].strip() == sentence and c['verdict'] in ('verified', 'verified_on_file')
+                        and c['on_file']['verdict'] == 'supported'
+                        and passage in (p.strip() for p in _text(c['on_file']['quote']).split(' | ')))
+        if not matches:
             raise ValueError('the receipt has no matching claim')
         source = item['source']
-        yield SourceNote(sentence, 'Passage on file', passage, _source(source.get('url'), source.get('title')))
-    for claim in claims:
+        yield SourceNote(sentence, 'Passage on file', passage, _source(source.get('url'), source.get('title')),
+                         claims=matches, receipt=position)
+    for n, claim in enumerate(claims, 1):
         if claim['verdict'] == 'verified_web':
             check = claim['independent']
             if check['verdict'] != 'supported':
                 raise ValueError('missing independent evidence')
-            yield SourceNote(_text(claim['sentence']), 'Web check summary', _text(check['evidence']), _source(check['url']))
+            yield SourceNote(_text(claim['sentence']), 'Web check summary', _text(check['evidence']), _source(check['url']),
+                             claims=(n,))
 
 
 def parent_sha256(pins, check, receipts):

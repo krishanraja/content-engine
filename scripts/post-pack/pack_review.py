@@ -13,7 +13,9 @@ from html import escape
 from pathlib import Path
 
 import library
+import pack_edits
 from pack_cover import cover_details
+from pack_edits import FIGURE
 from pack_evidence import SourceNote, read_evidence
 from pack_integrity import (ARCHIVED, DRAFT, MANIFEST, PRIVATE_MARKER, PackError, article_text, build_time, checked_article, checked_draft,
                             cover_notes, current_pack, is_link, lock_path, matches_pack, output_directory, pack_path, read_manifest, sha256_of)
@@ -194,11 +196,6 @@ def reused_work(previous, current):
     return reused
 
 
-# Do not turn $15.50 into 50, or the middle three figures of a seven-digit
-# count into a standalone claim. Include the sign, unit or whole ISO date.
-FIGURE = re.compile(r'(?:[+−-]?[£$€¥₹]?[+−-]?\d+(?:[.,:/\u202f\xa0-]\d+)*(?:%|[kKmMbB]\b)?)')
-
-
 def difference(before, after):
     """Bound the excerpt around the first edit, even in a long, repetitive article.
 
@@ -269,23 +266,47 @@ def passage_details(result, old, new):
     if len(groups) == 1 and max(len(groups[0][1] or ''), len(groups[0][3] or '')) <= 120:
         return ''
 
-    def passage(label, line, text):
+    places, note = pack_edits.index(groups)
+    navigation = pack_edits.navigation(places, (old, new), note)
+
+    def passage(label, line, text, key):
         if text is None:
             return ''
+        if places:
+            content = pack_edits.annotated(text, places.get(key, []), label)
+            return (f'<p class="label">{label} · line {line}</p>'
+                    f'<p class="passage" dir="auto">{content or "Blank line"}</p>')
         if text.strip():
             line += text[:len(text) - len(text.lstrip())].count('\n')
         words = text.strip() or 'Blank line'
         return (f'<p class="label">{label} · line {line}</p>'
                 f'<p class="passage" dir="auto">{escape(words)}</p>')
 
-    rows = []
-    for index, (a, original, b, edited) in enumerate(groups, 1):
+    rows, links = [], []
+    for number, (a, original, b, edited) in enumerate(groups, 1):
         action = 'Added' if original is None else 'Removed' if edited is None else 'Changed'
         first = ' '.join((edited or original or 'Blank line').split())
         short = first[:65].rstrip() + ('…' if len(first) > 65 else '')
-        rows.append(f'<details class="passages"><summary>{index}. {action} · {escape(short)}</summary>'
-                    f'{passage(old, a, original)}{passage(new, b, edited)}</details>')
-    return '<h2 class="changes">Read the changed passages</h2>' + ''.join(rows)
+        if original is not None and edited is not None and original.strip() == edited.strip():
+            short = 'Spacing or blank lines changed'
+        title = f'{number}. {action}'
+        description = f'{title} · {escape(short or "Blank line")}'
+        body = passage(old, a, original, (number - 1, 0)) + passage(new, b, edited, (number - 1, 1))
+        target = ''
+        if 5 <= len(groups) <= 120:
+            links.append(f'<a id="list-{number}" href="#passage-{number}">{description}</a>')
+            target = f' id="passage-{number}"'
+            body += f'<a class="back" href="#list-{number}">Back to passage {number} in the list</a>'
+        if places:
+            # Keep every target visible once Compare is open. No script or nested disclosure to unblock a link.
+            rows.append(f'<div class="edit-block"><h3{target} tabindex="-1">{title}</h3>{body}</div>')
+        else:
+            rows.append(f'<details class="passages"><summary{target}>{description}</summary>'
+                        f'{body}</details>')
+    if links:
+        navigation += (f'<details class="passage-list"><summary>Jump to a passage · {len(links)}</summary>'
+                       f'<nav aria-label="Changed passages">{"".join(links)}</nav></details>')
+    return '<h2 class="changes">Read the changed passages</h2>' + navigation + ''.join(rows)
 
 
 @dataclass
@@ -428,6 +449,8 @@ class Review:
         if self.evidence is not None:
             lines.append('Saved sources for the packed article only. Check the current evidence before use.')
             for note in self.evidence:
+                if self.current and (location := note.location(self.current.article)):
+                    lines.append('Find      ' + location)
                 lines.extend(['Claim     ' + note.sentence, note.label + '    ' + note.passage, 'Source    ' + note.source])
             if not self.evidence:
                 lines.append('No source excerpts. Read the full fact record in Control Center.')
@@ -578,11 +601,18 @@ def version_details(result):
 def source_details(result):
     if result.evidence is None:
         return ''
-    rows = ''.join(f'<li><p class="saved" dir="auto">{escape(note.sentence)}</p>'
+
+    def position(note):
+        location = note.location(result.current.article) if result.current else ''
+        return f'<p class="note">{escape(location)}</p>' if location else ''
+
+    rows = ''.join(f'<li>{position(note)}<p class="saved" dir="auto">{escape(note.sentence)}</p>'
                    f'<p class="label">{escape(note.label)}</p><p class="passage" dir="auto">{escape(note.passage)}</p>'
                    f'<p class="note" dir="auto">{escape(note.source)}</p></li>' for note in result.evidence)
     scope = ('Saved sources apply to the packed article only. Check the complete, current record in Control Center.'
              if rows else 'No source excerpts. Read the full fact record in Control Center.')
+    if any(note.claims for note in result.evidence):
+        scope += ' Count from 1 in the saved claims and receipts. Some claims can lack excerpts.'
     return (f'<details><summary>Sources for the packed text ({len(result.evidence)})</summary>'
             f'<p class="note">{scope}</p><ul>{rows}</ul></details>')
 

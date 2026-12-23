@@ -102,6 +102,57 @@ class ReviewBrowser(unittest.TestCase):
                     self.assertEqual(file_status, state)
                 self.assertEqual([], self.requests)
 
+    def test_keyboard_returns_to_the_exact_amount_in_a_long_correction(self):
+        intro = 'A row can be a second observation of the same entry. ' * 38
+        old = intro + 'The fee for R-25 was £105.00. The date was 2026-12-18.'
+        new = intro + 'The fee for R-01 was £60.00. The date was 2026-12-21.'
+        result = pack_review.Review(self.root, before=old, after=new, compared=True)
+        for enabled in (True, False):
+            page = self.open(0, scripts=enabled)
+            page.set_content(pack_review.render(result))
+            page.locator('details > summary').first.focus()
+            page.keyboard.press('Enter')
+            page.keyboard.press('Tab')
+            self.assertEqual('£105.00', page.locator('.targets a:focus bdi').inner_text())
+            for token in ('£105.00', '£60.00', 'R-01'):
+                if token == 'R-01':
+                    page.locator('.figures summary').focus()
+                    page.keyboard.press('Space')
+                link = page.locator('.targets a').filter(has_text=token).first
+                link.focus()
+                page.keyboard.press('Enter')
+                target = page.locator('.passage a:focus')
+                self.assertEqual(target.inner_text(), token)
+                box = target.bounding_box()
+                self.assertGreaterEqual(box['y'], 0)
+                self.assertLess(box['y'], 844)
+                page.keyboard.press('Enter')
+                self.assertEqual(page.locator('.targets a:focus').get_attribute('id'), link.get_attribute('id'))
+            self.assertEqual(page.locator('.passage').all_text_contents(), [old, new])
+            self.assertFalse(self.requests)
+
+    def test_passage_list_handles_changed_words_without_a_figure_index(self):
+        def article(prefix):
+            return '\n\n'.join(f'{prefix} {word}.' for word in ('tea', 'bread', 'fruit', 'eggs', 'rice'))
+        result = pack_review.Review(self.root, before=article('Old'), after=article('New'), compared=True)
+        page = self.open(0, scripts=False)
+        page.set_content(pack_review.render(result))
+        page.locator('details > summary').first.focus()
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator('.figures').count(), 0)
+        page.keyboard.press('Tab')
+        self.assertIn('Jump to a passage', page.locator(':focus').inner_text())
+        page.keyboard.press('Space')
+        page.locator('#list-5').focus()
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'passage-5')
+        page.keyboard.press('Space')
+        self.assertEqual(page.locator('.passage:visible').all_inner_texts(), ['Old rice.', 'New rice.'])
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'list-5')
+        self.assertFalse(self.requests)
+
     def test_cover_views_work_without_scripts_or_network(self):
         # A small fixture exercises the same report path without the Library or any external assets.
         folder = self.root / 'preview'

@@ -99,6 +99,9 @@ Keep the output directory private. History takes disk space and is retained.
 Start with the [correction and recovery guide](../../docs/CHECKED_PACKS.md) for the offline drill,
 the decision rules and recovery from an interrupted transfer. The following commands run locally.
 Use an existing private directory for the new report. Replace the example paths with your own.
+For a [long correction](../../docs/CHECKED_PACKS.md#read-a-long-correction), follow a figure to its
+sentence or open the list of changed passages. The evidence view gives positions in the saved record,
+counting from one. The private URL stays in that record.
 
 ```sh
 python3 scripts/post-pack/build.py --inspect "PACK" --compare "WORK/body.md" --report "WORK/edit.html"

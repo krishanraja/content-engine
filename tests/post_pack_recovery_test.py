@@ -1,6 +1,6 @@
 """Local correction drill for the editor. No credentials, provider, board write or upload.
 
-Run with --demo NEW_DIRECTORY to keep three offline review files. The register,
+Run with --demo NEW_DIRECTORY to keep four offline review files. The register,
 captions and slide copy are synthetic. They carry no editorial authorisation.
 """
 import csv
@@ -22,6 +22,7 @@ sys.path.insert(0, str(TOOLS))
 import build  # noqa: E402
 import making  # noqa: E402
 import pack_review  # noqa: E402
+import pack_edits  # noqa: E402
 import pack_evidence  # noqa: E402
 import pack_integrity  # noqa: E402
 import send  # noqa: E402
@@ -112,6 +113,49 @@ def register_notes(path):
                                    f'Row 1 · {ids[0]}\nRow 25 · {ids[24]}', path.name)]
 
 
+def forecast_example(root):
+    """One separate draft comparison. Only the private inputs and report survive."""
+    def forecast(source, day):
+        with source.open(encoding='utf-8') as stream:
+            ids = [row['entry_id'] for row in csv.DictReader(stream)]
+        total = len(set(ids))
+        fee_pence = 250 * total
+        return f"""What would it cost to review the register?
+
+The export dated {day} contains {len(ids)} rows. A row records an observation. The team pays for the first review of each distinct ID. A second observation stays in the file so the reviewer can see what happened.
+
+Which rows belong together?
+
+Start with row 1. Its ID is {ids[0]}. Then look at row 25, which carries {ids[24]}. To check the rest, keep the rows in their original order and underline each ID the first time it appears.
+
+The register has {total} distinct IDs. That leaves {len(ids) - total} repeated observations. Keep the underlined entries for the fee calculation.
+
+How much is one review?
+
+In this example one review costs £2.50. At that rate, the team would pay for {total} reviews. If it paid per observation instead, it would have to include every row.
+
+The estimate for the week is £{fee_pence // 100}.{fee_pence % 100:02d}. Before using the figure, check the date of the export and which unit the invoice uses. This is a synthetic example. Nobody was billed."""
+
+    before = root / 'forecast-before.md'
+    edit = root / 'forecast-edit.md'
+    before.write_text(forecast(root / 'export-42.csv', '2026-12-14'), encoding='utf-8', newline='\n')
+    edit.write_text(forecast(root / 'export-24.csv', '2026-12-21'), encoding='utf-8', newline='\n')
+    report = root / '04-check-the-forecast.html'
+    with tempfile.TemporaryDirectory() as tmp:
+        scratch = Path(tmp).resolve()
+        post = scratch / 'post.json'
+        spec = dict(date='2026-12-21', subchannel='follow_the_money', subject='The review estimate',
+                    files=[dict(kind='fact-checked-text', text=before.read_text(encoding='utf-8'))])
+        post.write_text(json.dumps(spec), encoding='utf-8')
+        folder = Path(build.build(post, scratch / 'packs', today='2026-12-21')['path'])
+        view = pack_review.review(folder, compare=edit)
+        if view.status != 2 or not view.changed:
+            raise ValueError('An edited estimate must stay on hold')
+        view.rehearsal = True
+        pack_review.write_report(view, report)
+    return {path.name: build.sha256_of(path) for path in (before, edit, report)}
+
+
 def rehearse(root):
     """Exercise the same public inspection and recovery helpers the CLI uses."""
     root.mkdir(mode=0o700, parents=True)
@@ -166,6 +210,7 @@ def rehearse(root):
         log['versions'].append({'source': source.name, 'source_sha256': build.sha256_of(source), 'rows': 42, 'distinct': count,
                                 'article_sha256': info['checked_text_sha256'], 'pack_sha256': hashlib.sha256(raw).hexdigest(),
                                 'files': {file['path']: file['sha256'] for file in info['files']}})
+    log['forecast_comparison'] = forecast_example(root)
     (root / 'receipt.json').write_text(json.dumps(log, indent=2) + '\n', encoding='utf-8')
     return folder
 
@@ -186,6 +231,13 @@ class PackRecovery(unittest.TestCase):
     def test_rehearsal(self):
         root = self.root / '.cache' / 'demo'
         folder = rehearse(root)
+        forecast = (root / '04-check-the-forecast.html').read_text(encoding='utf-8')
+        for value in ('£105.00', '£60.00', 'R-01', 'R-25', '2026-12-14', '2026-12-21'):
+            self.assertIn(f'<bdi>{value}</bdi>', forecast)
+        self.assertIn('Synthetic rehearsal', forecast)
+        self.assertIn('Jump to a passage · 5', forecast)
+        self.assertNotIn('<bdi>£2.50</bdi>', forecast)
+        self.assertEqual([folder / build.MANIFEST], list(root.rglob(build.MANIFEST)))
         with self.assertRaises(FileExistsError):
             rehearse(root)
         report = pack_review.review(folder)
@@ -219,6 +271,9 @@ class PackRecovery(unittest.TestCase):
         self.assertEqual(2, result.returncode)
         self.assertIn(quote, result.stdout)
         html = report.read_text(encoding='utf-8')
+        for view in (html, result.stdout):
+            self.assertIn('Claim 1 · Receipt 1 · Packed line 1', view)
+            self.assertIn('Claim 2 · Packed line 3', view)
         for part in ('&lt;b&gt;Register&lt;/b&gt;', quote, 'Web check summary', 'example.test', 'packed article only'):
             self.assertTrue(part in html, part)
         self.assertFalse('private=yes' in html)
@@ -249,6 +304,24 @@ class PackRecovery(unittest.TestCase):
         path.unlink()
         self.assertEqual(1, self.cli('--evidence', str(path)).returncode)
 
+    def test_repeated_claims_and_lines_are_identified_without_guessing(self):
+        claim = {'sentence': 'There are 42 rows.', 'verdict': 'verified_on_file',
+                 'on_file': {'verdict': 'supported', 'quote': '42 rows with IDs.'}}
+        row = {'sentence': claim['sentence'], 'quote': claim['on_file']['quote'],
+               'source': {'title': 'Register', 'url': 'https://example.test/a?signed=private'}}
+        notes = list(pack_evidence._notes({'fact_check': {'claims': [claim, claim]}, 'receipts': [row, row]}))
+        self.assertEqual(notes[1].location('Title\n\nThere are 42 rows.\n'),
+                         'Claims 1, 2 · Receipt 2 · Packed line 3')
+        self.assertEqual(notes[0].location('There are 42 rows. There are 42 rows.'),
+                         'Claims 1, 2 · Receipt 1 · This wording appears more than once')
+        self.assertEqual(notes[0].location('The export has 42 rows.'),
+                         'Claims 1, 2 · Receipt 1 · Check the wording in the packed article')
+        self.assertEqual(notes[1].source, 'Register · example.test')
+        note = pack_evidence.SourceNote('24', 'Passage on file', '24 IDs', 'Register', claims=(1,))
+        misleading = '124 24% −24 £24.00 R-24 2026-12-24 0.24 24,000'
+        self.assertIn('Check the wording', note.location(misleading))
+        self.assertEqual(note.location(misleading + '\n24 IDs'), 'Claim 1 · Packed line 2')
+
     def test_multiple_edits_have_readable_line_numbers_and_escaped_text(self):
         before = '42 people.\n\nKeep this.\n\nRemove this.\n\nHere too.\n\nSame ending.'
         after = '24 people.\n\nKeep this.\n\nHere too.\n\nSame ending.\n<script>Do not run()</script>'
@@ -262,6 +335,53 @@ class PackRecovery(unittest.TestCase):
         self.assertIn('3 groups of lines', '\n'.join(report.lines()))
         large = '\n'.join(['Repeat'] * 3000)
         self.assertEqual([(1, large, 1, large + 'x')], pack_review.changed_passages(large, large + 'x'))
+
+    def test_figure_links_keep_each_version_and_the_exact_source_line(self):
+        pad = 'This row is unchanged. ' * 40
+        before = 'First\n' + pad + 'On 2026-11-09 we paid £1,250.50 for R-01.\nThe change was −12.5%.'
+        after = 'First\n' + pad + 'On 2026-12-21 we paid £1,205.05 for R-18.\nThe change was +10.2%.'
+        groups = pack_review.changed_passages(before, after)
+        places, note = pack_edits.index(groups)
+        self.assertFalse(note)
+        self.assertEqual([(p.value, p.line) for p in places[0, 0]],
+                         [('2026-11-09', 2), ('£1,250.50', 2), ('R-01', 2), ('−12.5%', 3)])
+        self.assertEqual([(p.value, p.line) for p in places[0, 1]],
+                         [('2026-12-21', 2), ('£1,205.05', 2), ('R-18', 2), ('+10.2%', 3)])
+        for side in (0, 1):
+            text = groups[0][2 * side + 1]
+            for p in places[0, side]:
+                self.assertEqual(text[p.start:p.stop], p.value)
+        html = pack_review.passage_details(pack_review.Review(self.pack, before=before, after=after),
+                                           'Previous pack', 'Current pack')
+        self.assertIn('Other figures and IDs · 2', html)
+        self.assertEqual(html.count('class="figure"'), 8)
+        for i in range(1, 9):
+            for part in ('figure', 'jump'):
+                self.assertEqual(html.count(f'id="{part}-{i}"'), 1)
+                self.assertEqual(html.count(f'href="#{part}-{i}"'), 1)
+
+    def test_insertions_do_not_create_false_old_prices_or_hide_identical_amounts(self):
+        text = ('Same words. ' * 70) + 'The fee is £105.00.\n'
+        proposal = text + 'After a second pass it is £60.00. <a href="x">42</a>'
+        places, _ = pack_edits.index([(1, text, 1, proposal)])
+        self.assertNotIn((0, 0), places)
+        self.assertEqual([(p.value, p.line) for p in places[0, 1]], [('£60.00', 2), ('42', 2)])
+        rendered = pack_edits.annotated(proposal, places[0, 1], 'Proposed edit')
+        self.assertIn('£105.00.', rendered)
+        self.assertIn('&lt;a href=&quot;x&quot;&gt;', rendered)
+        self.assertNotIn('<a href="x">', rendered)
+        self.assertEqual(pack_edits.index([(1, text, 1, text.replace('fee', 'total'))]), ({}, ''))
+        self.assertEqual(pack_edits.index([(1, '42', 1, '24')]), ({}, ''))
+
+    def test_large_edits_get_all_passages_or_a_complete_index(self):
+        for old, new in [('old ' * 1500, 'new ' * 1500), ('x' * 120_001, 'y'),
+                         ('Keep ' * 180, '4 ' * 121), ('a' * 950, '1' * 81)]:
+            report = pack_review.Review(self.pack, before=old, after=new)
+            html = pack_review.passage_details(report, 'Packed article', 'Proposed edit')
+            self.assertIn('too large for a figure index', html)
+            self.assertNotIn('href="#figure-', html)
+            self.assertIn(old.strip(), html)
+            self.assertIn(new.strip(), html)
 
     def test_directory_spelling_keeps_one_lock_and_one_history(self):
         # A lexical spelling of the same output root must have exactly the same identity.
@@ -613,6 +733,7 @@ if __name__ == '__main__':
             rehearse(path)
         except (OSError, ValueError) as error:
             sys.exit(f'Choose a new, private folder. {error}')
-        print(f'Open {path / "01-check-the-edit.html"}, then 02-review-the-files.html and 03-interrupted-build.html. Synthetic files only. Nothing sent.')
+        print(f'Open {path / "01-check-the-edit.html"}, then 02-review-the-files.html, 03-interrupted-build.html '
+              'and 04-check-the-forecast.html. Synthetic files only. Nothing sent.')
     else:
         unittest.main()

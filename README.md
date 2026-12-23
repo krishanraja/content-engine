@@ -13,6 +13,8 @@ content.krishraja.com/board pages redirect there. Earlier board instructions are
 **Correcting an article or recovering files?** Start with [Review a correction and recover a pack](docs/CHECKED_PACKS.md).
 It includes a private rehearsal with no account, a comparison of the edited words and the commands
 to recover the previous verified version. Keep the current files until the replacement verifies.
+For longer edits, [jump to a changed amount or date](docs/CHECKED_PACKS.md#read-a-long-correction)
+and check its sentence in each version.
 
 **Checking the artwork?** [Inspect the artwork](docs/CHECKED_PACKS.md#inspect-the-artwork) to
 see what a feed crops, where captions can hide the image and who can clear a held carousel.
