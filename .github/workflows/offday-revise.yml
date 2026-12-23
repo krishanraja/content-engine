@@ -19,9 +19,9 @@ name: Revise off-day options
 # fenced by permissions, not by its prompt: Bash only for the named engine scripts and git status and diff, writes
 # only under docs/plans/, no read of /proc, and the checkout keeps no GitHub credential. Only the keep step, after
 # Claude has stopped and only when it succeeded, pushes, with the token passed for that one command, to the branch that
-# holds the week's ideas: the week's offday-revise/<Monday> branch once it exists, else the newest
-# sunday-ideas/<Monday>-* branch (the Sunday room merges it), else a new offday-revise/<Monday> branch from main with a
-# pull request, so every revision lands on one branch and none is lost.
+# holds the week's ideas as the live board shows them: the week's offday-revise/<Monday> branch once it exists, else a new
+# one from main with a pull request; only a week main does not hold is revised on its newest sunday-ideas/<Monday>-* branch
+# (the Sunday room merges it). So every revision lands on one branch and none is lost.
 
 on:
   workflow_dispatch:
@@ -92,9 +92,13 @@ jobs:
           for b in $(git for-each-ref --sort=-committerdate --format='%(refname:short)' "refs/remotes/origin/sunday-ideas/$WEEK-*"); do
             if has "$b" && ! git merge-base --is-ancestor "$b" origin/main; then sunday="$b"; break; fi
           done
+          # What he pressed on is what the live board shows: the week's own branch, then main. Beside a week main holds, a
+          # sunday-ideas branch is a version the gate refused (a head start's, say) or one main already has: a revision
+          # there was never shown to him.
           if git rev-parse -q --verify "$own" >/dev/null; then from="$own"
+          elif [ -f "$folder/ideas.json" ]; then from="origin/main"
           elif [ -n "$sunday" ]; then from="$sunday"
-          elif [ -f "$folder/ideas.json" ] || [ -f "$folder/offdays-growth.json" ]; then from="origin/main"
+          elif [ -f "$folder/offdays-growth.json" ]; then from="origin/main"
           else echo "::error::No ideas.json or offdays-growth.json for the week of $WEEK on main, a sunday-ideas branch or offday-revise/$WEEK."; exit 1
           fi
           git switch -q -c revise "$from"

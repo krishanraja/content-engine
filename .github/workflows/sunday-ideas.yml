@@ -24,6 +24,11 @@ name: Sunday ideas
 # another: no Claude step, only the unread lines, then the gate (humour_resume.py --find). Run workflow by hand any time;
 # "force" builds again even when the tab is live or the week is held.
 #
+# A week researched before its own run (ideas.json head_start; plan-week references/head-start.md) is finished here, never
+# started again: the guard reads it as not built, the run keeps its options and makes what was left (the paid readings,
+# Saturday's good news), and board_feed.py head-start refuses a version that lost one of them without a real reason. A
+# refused version stays off the live board, so the head start stays there as it was and the next firing tries again.
+#
 # This repository is public: Claude's full output stays out of the log (claude-code-action's default), and nothing
 # here prints a link, an idea or a source.
 #
@@ -136,9 +141,18 @@ jobs:
             exit 1
           fi
           echo "days=$days" >> "$GITHUB_OUTPUT"
+          # A week researched before this run is finished, never built again from nothing, even with "force".
+          head=head_start=false
+          if [ -z "$days" ]; then head=$(python3 scripts/sunday_ideas.py head-start "$monday"); fi
+          echo "$head" >> "$GITHUB_OUTPUT"
+          if [ "$head" = "head_start=true" ]; then echo "::notice::The week of $monday has a head start. This run finishes it and keeps what is on it."; fi
           if [ -n "$days" ]; then
             echo "::notice::Making again only the options nobody answered on $days of the week of $monday."
             echo "go=true" >> "$GITHUB_OUTPUT"
+          elif [ "$head" = "head_start=early" ]; then
+            # Started by hand too soon: it would pay for every reading, then be refused for good news found too early.
+            echo "::notice::The week of $monday has a head start, and its good news can be found only from two days before its own Saturday run. Nothing was started; that run finishes it."
+            echo "go=false" >> "$GITHUB_OUTPUT"
           elif [ "$state" = "built=true" ] && [ "$FORCE" != "true" ]; then
             echo "::notice::The Ideas tab for the week of $monday is already live. Nothing to do."
             echo "go=false" >> "$GITHUB_OUTPUT"
@@ -202,6 +216,16 @@ jobs:
           # Outside docs/plans, where the run cannot write: what the keep check holds the run to.
           cp "$folder/ideas.json" "$RUNNER_TEMP/ideas-before.json"
           python3 scripts/post-pack/board_feed.py status "$MONDAY" --out "$RUNNER_TEMP/status.json"
+
+      - name: The head start as the live board has it, and what he has answered on it
+        id: head
+        if: steps.guard.outputs.head_start == 'true'
+        env:
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          HELD: ${{ steps.guard.outputs.held }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/head_start_before.sh "$MONDAY" "${HELD:-false}" "$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
 
       - name: Trending meme videos through Apify, once a week (costed, his standing approval)
         # Ruling (Krish, 2026-11-17): "run Apify weekly in the Sunday ideas run". One run of at most 30 TikTok meme
@@ -321,6 +345,18 @@ jobs:
             one-story carousel on Saturday.
             board_feed.py gate refuses the rest (goodnews).
 
+            A head start on this week: ${{ steps.guard.outputs.head_start == 'true' && 'yes' || 'none' }}. When yes, the week was
+            researched before this run (ideas.json head_start). Finish it, never start it again: follow
+            .agents/skills/plan-week/references/head-start.md before anything else here. Every option on it keeps its id,
+            its day and its words. One you had to correct is listed in head_start.changed, and one leaves only for one of
+            the four reasons there, listed in head_start.dropped. He may answer while you work: just before the order run
+            board_feed.py status <Monday> --out ${{ runner.temp }}/status-now.json, then order with --status
+            ${{ runner.temp }}/status.json ${{ runner.temp }}/status-now.json --before
+            ${{ runner.temp }}/ideas-before.json --head-start. Where this prompt says board_feed.py gate, run
+            board_feed.py head-start <Monday> --before ${{ runner.temp }}/ideas-before.json --status
+            ${{ runner.temp }}/status.json --status ${{ runner.temp }}/status-now.json: the same gate, with your options
+            held to the head start's. The workflow runs it again and keeps your version off the live board if it refuses.
+
             Days to make again: ${{ steps.guard.outputs.days || 'none, this run fills the whole board' }}. When days are
             named, make again only the options nobody answered (open in sources.json option_status) on those days of
             that week, and leave every other option exactly as it is, byte for byte and in its place: approved,
@@ -435,13 +471,13 @@ jobs:
           PY
 
       - name: His presses read again, now the run has stopped
-        if: always() && steps.guard.outputs.go == 'true' && steps.guard.outputs.days != ''
+        if: always() && ((steps.guard.outputs.go == 'true' && steps.guard.outputs.days != '') || steps.guard.outputs.head_start == 'true')
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
           MONDAY: ${{ steps.guard.outputs.monday }}
         run: |
           # An option he answered while the run was making the day again (a re-run can take hours) is his, not the run's:
-          # the keep check holds every option answered in either read to come back byte for byte.
+          # the keep check (and the head start's) holds every option answered in either read to come back byte for byte.
           python3 scripts/post-pack/board_feed.py status "$MONDAY" --out "$RUNNER_TEMP/status-after.json"
 
       - name: What he refused stays refused, checked in code
@@ -450,6 +486,9 @@ jobs:
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
+          HEAD_START: ${{ steps.guard.outputs.head_start }}
+          # Only a head start uses it: his answers, read once more just before the check.
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: bash scripts/post-pack/ideas_gate.sh
 
       - name: Which hero days are short, to gather again
@@ -503,8 +542,12 @@ jobs:
             lines in gate.txt; config/curation-mix.json names each bucket): ${{ steps.short.outputs.buckets || 'none' }}.
             When any are named, gather options in those buckets for the hero days with the fewest passing options, and
             where a day is full replace its lowest-scoring option of a bucket the gate says is over by one in a short
-            bucket. 
+            bucket.
 
+            A head start on this week: ${{ steps.guard.outputs.head_start == 'true' && 'yes' || 'none' }}. When yes, follow
+            .agents/skills/plan-week/references/head-start.md: add options beside the ones it has and take none off, except for one
+            of the four reasons there, listed in head_start.dropped (one you correct goes in head_start.changed). Order with --head-start as well, and run
+            board_feed.py head-start <Monday> with that --before and --status where this prompt says board_feed.py gate.
 
             Follow .agents/skills/plan-week/references/story-score.md, "A thin week, never an empty board": gather once
             more for each short day, from sources the first gather did not use (the hub, the series pools, the trade
@@ -559,6 +602,9 @@ jobs:
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
+          HEAD_START: ${{ steps.guard.outputs.head_start }}
+          # Only a head start uses it: his answers, read once more just before the check.
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: bash scripts/post-pack/ideas_gate.sh
 
       - name: The humour reads the daily cap refused, finished in this run
@@ -569,12 +615,14 @@ jobs:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
           HELD: ${{ steps.guard.outputs.held }}
+          HEAD_START: ${{ steps.guard.outputs.head_start }}
         run: |
           # The weeks of 14, 21 and 28 Dec 2026 were each held for one thing: Control Center's daily cap refused the last
           # humour reads, and nothing read them once it reset. Only a week held for unread lines alone is taken here; the
           # cap and the floor stay as they are, and nothing below runs a model of its own.
           args=("$MONDAY")
           if [ -n "$DAYS" ]; then args+=(--days "$DAYS" --status "$RUNNER_TEMP/status.json" "$RUNNER_TEMP/status-after.json" --before "$RUNNER_TEMP/ideas-before.json"); fi
+          if [ "$HEAD_START" = "true" ]; then args+=(--status "$RUNNER_TEMP/status.json" "$RUNNER_TEMP/status-after.json" --before "$RUNNER_TEMP/ideas-before.json"); fi
           if [ "$HELD" = "true" ]; then
             # Nothing else runs in this job, so it can wait longer for midnight UTC. The gate needs his inspo sheet's
             # rows, which are never committed, so they are read again first (free, through the engine).
@@ -601,6 +649,9 @@ jobs:
         env:
           MONDAY: ${{ steps.guard.outputs.monday }}
           DAYS: ${{ steps.guard.outputs.days }}
+          HEAD_START: ${{ steps.guard.outputs.head_start }}
+          # Only a head start uses it: his answers, read once more just before the check.
+          ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
         run: bash scripts/post-pack/ideas_gate.sh
 
       - name: Keep the week's ideas for the Sunday room

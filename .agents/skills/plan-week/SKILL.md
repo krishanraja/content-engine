@@ -154,6 +154,8 @@ he ticks: `references/inspiration-piece.md`.
 
 ## Steps
 
+**A head start** (`ideas.json` `head_start`) is finished, never started again: `references/head-start.md`.
+
 0. **Close out the week that is ending.** Copy Krish's ticks from its
    publish board onto the records (`.agents/skills/make-piece/SKILL.md`,
    "The week's ticks"), with that week's board link (its item

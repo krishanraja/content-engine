@@ -181,9 +181,47 @@ print(view_has_ideas(v)); print('|'.join(missing(v)))
 v['days'][1]['options'].append(opt('wed-1')); gn['stories_fresh'] = True
 print(view_has_ideas(v)); print('|'.join(missing(v)) or 'none')
 `], { cwd: ROOT, encoding: 'utf8' })
-    expect(why.stdout.trim().split(/\r?\n/)).toEqual(['False', "wed: no options|good news: this week's five stories are not in (stories_due 2026-11-13); saturday-goodnews.yml finds them", 'True', 'none'])
+    expect(why.stdout.trim().split(/\r?\n/)).toEqual(['False', "wed: no options|good news: this week's stories are not in (stories_due 2026-11-13); saturday-goodnews.yml finds them", 'True', 'none'])
     expect(text).toMatch(/if: steps\.guard\.outputs\.go == 'true'\n\s+uses: anthropics\/claude-code-action/)
     expect(text).toContain('Stop\n            after step 7.')
+  })
+
+  it('the Sunday run finishes a week researched ahead of it and never starts it again', () => {
+    // ideas.json head_start (plan-week references/head-start.md). What the guard answers is tried in tests/head_start_test.py.
+    const text = read('.github/workflows/sunday-ideas.yml')
+    const steps = stepsOf(text)
+    const at = (part: string) => steps.findIndex((s) => s.block.includes(part))
+    const head = 'bash scripts/head_start_before.sh "$MONDAY" "${HELD:-false}"'
+    const his = steps.find((s) => s.name === 'His presses read again, now the run has stopped')!
+    // The week as he sees it and his answers are kept before anything is paid for, and read again once Claude has stopped.
+    expect(steps[at(head)]!.block).toContain("if: steps.guard.outputs.head_start == 'true'")
+    expect([at(head), at('secrets.APIFY_TOKEN'), at('uses: anthropics/claude-code-action'), steps.indexOf(his)]).toEqual(
+      [at(head), at('secrets.APIFY_TOKEN'), at('uses: anthropics/claude-code-action'), steps.indexOf(his)].sort((a, b) => a - b))
+    expect(his.block).toContain("|| steps.guard.outputs.head_start == 'true')")
+    // Every gate, the one after a re-gather and the one after the humour reads included, checks it as a head start.
+    const gates = steps.filter((s) => s.block.includes('bash scripts/post-pack/ideas_gate.sh'))
+    expect(gates).toHaveLength(3)
+    for (const gate of gates) {
+      expect(gate.block, gate.name).toContain('HEAD_START: ${{ steps.guard.outputs.head_start }}')
+      expect(gate.block, gate.name).toContain('ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}')
+    }
+    // Both Claude steps are told, by the same guard, and are given the check they will be held to.
+    const claude = steps.filter((s) => /uses: anthropics\/claude-code-action/.test(s.block))
+    expect(claude).toHaveLength(2)
+    for (const step of claude) {
+      expect(step.block, step.name).toContain("A head start on this week: ${{ steps.guard.outputs.head_start == 'true' && 'yes' || 'none' }}.")
+      for (const said of ['plan-week/references/head-start.md', 'head_start.dropped', 'head_start.changed', '--head-start', 'board_feed.py head-start <Monday>']) {
+        expect(step.block.replace(/\s+/g, ' '), `${step.name}: ${said}`).toContain(said)
+      }
+      // GitHub refuses a workflow whose text with an expression in it is longer than 21,000 characters.
+      expect(step.block.length, step.name).toBeLessThan(21_000)
+    }
+    expect(steps.find((s) => s.block.includes('humour_resume.py "${args[@]}"'))!.block).toMatch(
+      /if \[ "\$HEAD_START" = "true" \]; then args\+=\(--status "\$RUNNER_TEMP\/status\.json" "\$RUNNER_TEMP\/status-after\.json" --before "\$RUNNER_TEMP\/ideas-before\.json"\); fi/)
+    // The public log: counts and dates only. The check's findings go to a file beside the ideas, never to the log.
+    const gate = read('scripts/post-pack/ideas_gate.sh')
+    expect(gate).toMatch(/board_feed\.py head-start "\$MONDAY"[^\n]*\\\n[^\n]*> "\$folder\/gate\.txt" 2>&1; then/)
+    expect(gate).not.toMatch(/\b(?:cat|tail|head) "\$folder/)
   })
 
   it('the weekly failure loop runs on Sunday off the hour, outside the morning rush, deterministic first, and a hand run is a dry run', () => {

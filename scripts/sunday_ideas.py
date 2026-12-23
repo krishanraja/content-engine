@@ -11,9 +11,15 @@ this guard makes every firing after the first one that built the Ideas tab do no
     python3 scripts/sunday_ideas.py week --date YYYY-MM-DD      # a typed Monday, checked and printed as YYYY-MM-DD
     python3 scripts/sunday_ideas.py built MONDAY                 # built=true once the Ideas tab is live
     python3 scripts/sunday_ideas.py built MONDAY --days tue,thu  # a re-run of some days: only those days answer
+    python3 scripts/sunday_ideas.py head-start MONDAY            # head_start=true while the week has one no run has finished
+
+A head start (ideas.json `head_start`; plan-week references/head-start.md) is a week researched before its own run,
+with the readings only that run makes still to come. Until the run writes its finished_on the week is not built,
+whatever the live board shows, so the run finishes it; after that `built` answers as for any week. A run by hand
+before that week's good news may be found (two days before its Saturday) could not finish it: head_start=early.
 
 One refresh a week, everything in it (Ruling, Krish, 2026-11-11: the ideas board fills once a week in full, Saturday's
-good news included; the Thursday good-news schedule is retired). So this run finds Saturday's five good-news stories
+good news included; the Thursday good-news schedule is retired). So this run finds Saturday's good-news stories
 too, and `built` says built only once the view carries each publishing day's options and, when the week has the
 weekly good news, its stories (stories_fresh): a firing that left them out is retried by the next one.
 
@@ -31,13 +37,16 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import json
 import re
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 sys.path.insert(0, str(HERE / 'post-pack'))
 
 NEW_YORK = ZoneInfo('America/New_York')
@@ -88,7 +97,7 @@ def missing(view: dict, days: list[str] | None = None) -> list[str]:
     weekly = [o for d in by_day.values() for o in d.get('options') or [] if isinstance(o, dict) and 'stories_fresh' in o]
     if weekly and not any(o.get('stories_fresh') is True for o in weekly):
         due = sorted({str(o.get('stories_due') or 'none') for o in weekly})
-        out.append(f"good news: this week's five stories are not in (stories_due {', '.join(due)}); saturday-goodnews.yml finds them")
+        out.append(f"good news: this week's stories are not in (stories_due {', '.join(due)}); saturday-goodnews.yml finds them")
     return out
 
 
@@ -99,8 +108,35 @@ def view_has_ideas(view: dict, days: list[str] | None = None) -> bool:
     return not missing(view, days)
 
 
+def head_start(monday: str, root: Path | None = None) -> dict | None:
+    """The week's head start that no run has finished, or None: the mark in ideas.json on the checkout and on
+    offday-revise/<Monday>, which the live board reads first. The newest made_on answers, and of two made on one day the
+    finished one, so a week is finished from the moment its run's version is on its branch, before that reaches main."""
+    import board_feed  # standard library only, so the guard can ask before anything is installed
+    root = root or ROOT
+    file = f'docs/plans/{monday}-week/ideas.json'
+    texts = [(root / file).read_text(encoding='utf-8')] if (root / file).is_file() else []
+    branch = subprocess.run(['git', 'show', f'refs/remotes/origin/offday-revise/{monday}:{file}'], cwd=root, capture_output=True, text=True)
+    texts += [branch.stdout] if branch.returncode == 0 else []
+    marks = []
+    for ideas in map(json.loads, texts):
+        if isinstance(ideas, dict) and ideas.get('head_start'):
+            mark = ideas['head_start'] if isinstance(ideas['head_start'], dict) else {}
+            marks.append((str(mark.get('made_on') or ''), not board_feed.head_start_open(ideas), mark))
+    newest = max(marks, key=lambda m: m[:2], default=None)
+    return None if newest is None or newest[1] else newest[2]
+
+
+def head_start_line(monday: str, mark: dict) -> str:
+    """Why a week with an unfinished head start is not built, for the public log: a date and a count, never its words."""
+    import board_feed
+    made = f" made on {mark['made_on']}" if board_feed.is_day(mark.get('made_on')) else ''
+    left = mark.get('left')
+    return (f"the week of {monday} has a head start{made} that no run has finished yet"
+            + (f' ({len(left)} thing(s) left to do)' if isinstance(left, list) and left else '') + ', so it is not built')
+
+
 def read_view(monday: str) -> dict:
-    import json
     import os
     key = os.environ.get('ENGINE_OPERATOR_TOKEN') or ''
     if not key:
@@ -127,6 +163,8 @@ def main() -> int:
     why = sub.add_parser('why', help="what keeps the week's view from carrying the whole ideas board; nothing when built")
     why.add_argument('monday')
     why.add_argument('--days', default='', help='a re-run of some days: only these days answer, e.g. tue,thu')
+    head = sub.add_parser('head-start', help='head_start=true while the week has a head start no run has finished, early before its good news can be found')
+    head.add_argument('monday')
     args = parser.parse_args()
     try:
         if args.command == 'week' and args.date:
@@ -141,11 +179,23 @@ def main() -> int:
         print(f'sunday ideas: {error}', file=sys.stderr)
         return 2
     try:
+        # A re-run of some days answers for those days only, so a head start is never its to finish.
+        days = _named(getattr(args, 'days', '').split(','))
+        mark = None if days else head_start(monday.isoformat())
+        if args.command == 'head-start':
+            import board_feed
+            early = mark is not None and dt.datetime.now(dt.timezone.utc).date().isoformat() < board_feed.goodnews_from(monday.isoformat())
+            print(f'head_start={"false" if mark is None else "early" if early else "true"}')
+            return 0
         if args.command == 'why':
-            for line in missing(read_view(monday.isoformat()), args.days.split(',')):
+            for line in ([] if mark is None else [head_start_line(monday.isoformat(), mark)]) + missing(read_view(monday.isoformat()), days):
                 print(line)
             return 0
-        print(f'built={"true" if built(monday.isoformat(), args.days.split(',')) else "false"}')
+        if mark is not None:
+            print(f'sunday ideas: {head_start_line(monday.isoformat(), mark)}', file=sys.stderr)
+            print('built=false')
+            return 0
+        print(f'built={"true" if built(monday.isoformat(), days) else "false"}')
     except Exception as error:  # an unreadable board is never read as built or as not built
         print(f'sunday ideas: could not read the week board for {monday}: {error}', file=sys.stderr)
         return 1
