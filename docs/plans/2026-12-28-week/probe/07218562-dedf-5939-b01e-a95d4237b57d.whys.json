@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Banks do well when customers leave their money alone, so what happens if an AI shops around for them?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why has customers' AI not moved their savings yet?",
+   "answer": "Many big banks block these helpers or let them look but not touch. Few people may be asking them to try. That banks block is on the record. That blocking is what keeps the savings still is our inference.",
+   "evidence": [
+    {
+     "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/3q26-earnings-transcript.pdf",
+     "domain": "jpmorganchase.com",
+     "date": "2026-10-13",
+     "quote": "to the extent that we're able to block those, we are blocking them to protect customers and protect ourselves."
+    },
+    {
+     "url": "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts",
+     "domain": "theguardian.com",
+     "date": "2026-12-17",
+     "quote": "No major UK bank has allowed agents such as dots or Muse to connect with customer accounts."
+    },
+    {
+     "url": "https://plaid.com/blog/agent-detection-agentic-finance/",
+     "domain": "plaid.com",
+     "date": "2026-11-16",
+     "quote": "Access is read-only, runs through existing bank-approved APIs"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Schwab's daily count of blocked agents is small, so demand may be low. One trade report says Wells Fargo lets agents make transactions, and in a second-hand account of a news test a new helper sent money from inside a customer's own login. So blocking alone cannot explain it."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why do banks keep them out?",
+   "answer": "Because nobody has settled in law who pays when an agent gets it wrong. That is the reason banks give, and a trade report agrees the American rules do not mention agents.",
+   "evidence": [
+    {
+     "url": "https://stockanalysis.com/stocks/pnc/transcripts/812489-goldman-sachs-2026-u-s-financial-services-conference/",
+     "domain": "stockanalysis.com",
+     "date": "2026-12-09",
+     "quote": "the liability structure is such that is necessary to set through law to allow somebody else to press a button on your behalf in our system does not exist, and we won't let that happen until it does exist."
+    },
+    {
+     "url": "https://finxtech.com/whos-responsible-when-an-ai-agent-screws-up/",
+     "domain": "finxtech.com",
+     "date": "2026-12-10",
+     "quote": "neither regulation specifically addresses agentic commerce or consumer AI agents"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "U.S. Bank and Wells Fargo have already written terms that put the risk on the customer. California's Rohit Chopra doubts they can. The open question is whether a court would agree."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does who pays matter more for savings than for shopping?",
+   "answer": "Bank transfers can be final, and the law is murky once you have given somebody your login. When a stranger is to blame, cards have a $50 limit, and so do accounts if you report it within two business days. The comparison is our inference and is weaker than it looks.",
+   "evidence": [
+    {
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/12/",
+     "domain": "consumerfinance.gov",
+     "date": "2026-12-22",
+     "quote": "shall not exceed the lesser of $50 or the amount of money, property, labor, or services obtained by the unauthorized use"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/2/",
+     "domain": "consumerfinance.gov",
+     "date": "2026-12-22",
+     "quote": "the consumer is fully liable for the transfers"
+    },
+    {
+     "url": "https://www.theclearinghouse.org/payment-systems/rtp",
+     "domain": "theclearinghouse.org",
+     "date": "2026-12-22",
+     "quote": "Instant Settlement: Final, anytime, every day"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/6/",
+     "domain": "consumerfinance.gov",
+     "date": "2026-12-22",
+     "quote": "the consumer's liability shall not exceed the lesser of $50"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The card limit covers use without permission, so it may not help with an invited agent either. Moving cash between two accounts in your own name is far safer than paying a stranger."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does money that sits still matter so much to a bank?",
+   "answer": "Because the bank pays little for it and earns more on it, and that gap pays for accounts that look free, as JPMorgan says itself. Whether this also makes banks slow to open the door is our guess: they give safety as the reason.",
+   "evidence": [
+    {
+     "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/3q26-earnings-transcript.pdf",
+     "domain": "jpmorganchase.com",
+     "date": "2026-10-13",
+     "quote": "And one of the ways you earn that is NII from money that sits there idle. But if you couldn't do it that way, over time, you'd do something different."
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm",
+     "domain": "sec.gov",
+     "date": "2026-10-30",
+     "quote": "Total deposit spreads (excludes noninterest costs) 3.13%"
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/jpm/transcripts/799364-goldman-sachs-2026-u-s-financial-services-conference/",
+     "domain": "stockanalysis.com",
+     "date": "2026-12-09",
+     "quote": "we get paid for that through deposit margin."
+    },
+    {
+     "url": "https://thefinancialbrand.com/news/artificial-intelligence-banking/why-agentic-ai-could-trigger-a-deposit-exodus-and-what-banks-can-do-about-it-200453",
+     "domain": "thefinancialbrand.com",
+     "date": "2026-11-03",
+     "quote": "These statements are likely just strategic delay."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Bank of America's chief said blocking was not a lasting position, and JPMorgan's finance chief said a bank should not hope its deposits stay because money is hard to move."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why can a bank pay so little for it?",
+   "answer": "Because most people rarely move it, and banks can set prices knowing that. American and British evidence agrees on how rarely people move. The link to price rests on one model, and no bank says how much of its gap comes from people not noticing.",
+   "evidence": [
+    {
+     "url": "https://www.nber.org/papers/w34267",
+     "domain": "nber.org",
+     "date": "2026-12-22",
+     "quote": "only 5–15% of depositors open new accounts per year. More closures are driven by moving or death than rate-shopping."
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/57ac9667e5274a0f6c00007a/retail-banking-market-investigation-full-final-report.pdf",
+     "domain": "assets.publishing.service.gov.uk",
+     "date": "2016-08-09",
+     "quote": "Only 3% of PCA customers had switched PCAs to a different bank in the last year."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some money sits still for good reason, such as bills. The same study leaves about 43% of the value to other causes."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Banks earn a wide gap on everyday money that people rarely move. U.S. Bancorp, an American bank that tracks AI helpers, calls their activity on deposits really minimal. Ally, another bank, calls it quite low, and we found no published case of an agent moving anyone's savings to a better rate.",
+  "open_question": "How much of your own profit depends on nobody checking?"
+ }
+}

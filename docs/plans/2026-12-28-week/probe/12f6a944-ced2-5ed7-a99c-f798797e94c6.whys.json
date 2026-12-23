@@ -1,0 +1,171 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How do you check that your business could cope if AI cost five times as much tomorrow?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does Airbus plan for AI to cost five times more?",
+   "answer": "Because it thinks today's price is unusually low and has seen software sellers push for more at every renewal. The number five itself is not explained.",
+   "evidence": [
+    {
+     "url": "https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655",
+     "domain": "theregister.com",
+     "date": "2026-12-07",
+     "quote": "The price that we are currently paying for AI solutions is very low,"
+    },
+    {
+     "url": "https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655",
+     "domain": "theregister.com",
+     "date": "2026-12-07",
+     "quote": "the same mechanism with the AI providers."
+    },
+    {
+     "url": "https://hbr.org/2026/08/how-to-respond-to-the-coming-ai-cost-shock",
+     "domain": "hbr.org",
+     "date": "2026-08-17",
+     "quote": "organizations are effectively being paid to adopt AI."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Most of the AI price changes one tracker logged in 2026 were cuts, and the average price paid by firms in one study fell 47% from late July to early December."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why might today's price be low?",
+   "answer": "Launch discounts, flat monthly plans and loss-making companies hold parts of the market down. That all AI is sold below cost is not supported.",
+   "evidence": [
+    {
+     "url": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/",
+     "domain": "github.blog",
+     "date": "2026-04-27",
+     "quote": "GitHub has absorbed much of the escalating inference cost behind that usage"
+    },
+    {
+     "url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+     "domain": "cloud.google.com",
+     "date": "2026-12-22",
+     "quote": "introductory pricing of $0.75 / $3.75 per 1M tokens input / output through December 31, 2026"
+    },
+    {
+     "url": "https://qz.com/openai-leaked-financials-losses-revenue-ipo-061626",
+     "domain": "qz.com",
+     "date": "2026-06-16",
+     "quote": "The operating loss for 2025 was $20.92 billion."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Anthropic's direct cost of serving customers was only about 14% of its sales in the first nine months of 2026, before training new models, free users and reseller fees."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why would sellers start low?",
+   "answer": "To win customers and get built into daily work while rivals do the same. That AI labs plan to raise prices later is our inference; none has said so.",
+   "evidence": [
+    {
+     "url": "https://hbr.org/2026/08/how-to-respond-to-the-coming-ai-cost-shock",
+     "domain": "hbr.org",
+     "date": "2026-08-17",
+     "quote": "This customer-acquisition playbook created a false sense of budgetary and operational security"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-17",
+     "quote": "we seek to convert these users into paying customers over time."
+    },
+    {
+     "url": "https://www.theregister.com/2025/12/15/salesforce_ai_monetization/",
+     "domain": "theregister.com",
+     "date": "2025-12-15",
+     "quote": "And then I have another 20 years to monetize that customer."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Low prices may be plain competition that lasts: Ramp says the price war is not likely to cool soon, because customers switch easily."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why would a customer pay more instead of leaving?",
+   "answer": "Because leaving takes time, money and risk, and the seller can charge up to that cost. Clear for older software; for AI still a worry.",
+   "evidence": [
+    {
+     "url": "https://regmedia.co.uk/2024/10/01/att_broadcom_filing.pdf",
+     "domain": "regmedia.co.uk",
+     "date": "2024-08-19",
+     "quote": "The estimated costs of migrating away from VMware."
+    },
+    {
+     "url": "https://www.theregister.com/off-prem/2025/11/26/microsoft-habit-proves-hard-to-kick-for-airbus/2224071",
+     "domain": "theregister.com",
+     "date": "2025-11-26",
+     "quote": "Then-CEO Tom Enders predicted migration would finish in 18 months, a timeline that, in hindsight, was \"extremely ambitious,\" according to Catherine Jestin"
+    },
+    {
+     "url": "https://www.theregister.com/software/2025/01/21/gartner-vmware-migrations-will-be-long-costly-risky/1435740",
+     "domain": "theregister.com",
+     "date": "2025-01-21",
+     "quote": "found projects will take 18 to 48 months."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Around 8% of firms in one study switch AI supplier each month, so today AI looks easier to leave than VMware was."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why is going back to people hard, so that it has to be planned on day one?",
+   "answer": "People can lose skills they stop using, fewer beginners are hired for coding jobs, and in time nobody may know the job. Each link has some evidence; the full chain has not been seen.",
+   "evidence": [
+    {
+     "url": "https://www.imeche.org/news/news-article/ai-won-t-take-your-job-but-someone-who-knows-ai-will-airbus-boss-warns-paris-air-show-audience",
+     "domain": "imeche.org",
+     "date": "2025-06-17",
+     "quote": "Other than her, “absolutely nobody” was able to code in the necessary Cobol coding language"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2611.31083",
+     "domain": "arxiv.org",
+     "date": "2026-11-06",
+     "quote": "with no effect on separations,"
+    },
+    {
+     "url": "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO13002.pdf",
+     "domain": "faa.gov",
+     "date": "2013-01-04",
+     "quote": "could lead to degradation of the pilot’s ability to quickly recover the aircraft"
+    },
+    {
+     "url": "https://time.com/7309274/ai-lancet-study-artificial-intelligence-colonoscopy-cancer-detection-medicine-deskilling/",
+     "domain": "time.com",
+     "date": "2025-08-13",
+     "quote": "the rate dropped to 22% when clinicians were unassisted by AI."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "A study of doctors losing skill is disputed, AI helped Airbus rebuild lost manuals, and an Australian bank reversed its AI job cuts within weeks."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "If AI, once set up, costs less than a fifth of what it saves, a fivefold price rise still leaves a business ahead. Above that line, the cases we found suggest the time it takes to leave matters as much as the size of the rise.",
+  "open_question": "Which job in your business could nobody do by hand next Monday?"
+ }
+}

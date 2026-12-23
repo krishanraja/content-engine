@@ -4,17 +4,17 @@
  "options": [
   {
    "id": "e7d207b8-fa33-45a9-925a-6315fe0a178b",
-   "rank": 1,
-   "pitch": "How do you put a price on an AI that works your computer for you, and what are you really buying? OpenAI's Skydive, out since 14 December, sees your screen and clicks through your apps, and OpenAI prices it in hours a week: about 5 on Pro 100, 10 on Pro 200 and 25 on Pro 500. For any business thinking of it for admin, the tip is to budget it like a temp's hours, and the mistake to avoid is the fast setting, which uses them up first.",
-   "why_now": "OpenAI launched Skydive on 14 December 2026 and added Windows on 18 December.",
-   "recommended": true,
+   "rank": 4,
+   "pitch": "How do you work out what one finished job costs when an AI charges by the clock? How to price one finished job when OpenAI's Skydive costs $4.62 to $120 an hour. An AI sold by the clock charges for right and wrong work alike, so its hourly rate cannot tell you what a finished job costs. One timed job can, with three things written down: the minutes used (failed tries included), the minutes spent checking, and whether you kept the result.",
+   "why_now": "OpenAI launched Skydive on 14 December 2026 and brought it to Windows on 18 December. Some people on cheaper plans can use it free for up to an hour a week until 2 January 2027, so a first job can be timed at no extra cost. Personal plans leave out the UK and most of Europe; a business Premium seat works there.",
+   "recommended": false,
    "covers": []
   },
   {
    "id": "283dcecc-54b1-4ab6-99df-564b12a37345",
-   "rank": 2,
-   "pitch": "Wildcard: How could a piece of software earn a real college degree, and what was it actually doing all along? Riley Walz wrote in The New York Times on 14 December that an AI agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, and that he read its answers aloud in the oral exams. For any business that hires on qualifications, it shows how much of a certificate can now be done by software.",
-   "why_now": "Walz's essay ran in The New York Times on 14 December 2026.",
+   "rank": 6,
+   "pitch": "Wildcard: How did software help a man earn a real college degree without studying, and what was it doing all along? Riley Walz says software fed him answers in 22 video exams for a $1,500 Newlane degree. The college could confirm the right man was on camera and that his answers were good. Its published checks did not test who was supplying them. If you hire, train or certify people through a screen they control, you have the same blind spot, and the certificate will not tell you.",
+   "why_now": "Walz's essay ran in The New York Times on 14 December 2026. His professor gave her side on 18 December 2026, and no decision from the college was public by 22 December.",
    "recommended": false,
    "covers": []
   }

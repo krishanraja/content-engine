@@ -1616,32 +1616,21 @@
    },
    {
     "id": "tplshocked",
-    "read_back": {
-     "readers": [
-      "reader A2 (fresh subagent, 13 Dec 2026)",
-      "reader B2 (fresh subagent, 13 Dec 2026)"
-     ],
-     "says": [
-      "A joke: the board are shocked when they see a shop run by AI took 77 hours and $1,000 to make 12 sales and no profit.",
-      "A joke: the bosses are shocked that a shop run by AI for 77 hours took $1,000, made 12 sales and earned no profit."
-     ],
-     "against": 68
-    },
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@viralgreenscreenhub/video/7467330373098278176"
+     "label": "Andon Labs, Make Me a Million-Bench (2026-12-04)",
+     "url": "https://andonlabs.com/evals/mmm-bench"
     },
-    "copy": "A person looks up, slowly, in total shock. It becomes the board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit",
-    "hook": "The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit",
+    "copy": "A person looks up, slowly, in total shock. It becomes a board reading what happened when a research firm, Andon Labs, gave AI agents 15 real businesses and $1,000 each: after 77 hours, 12 sales between them and no profit in any.",
+    "hook": "The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether.",
     "pitch": {
-     "see": "Meme: A person looks up, slowly, in total shock. Captioned \"The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit\".",
-     "lands": "The slow look up is the gap between the pitch deck and the result: the payoff lands on the claim that agents can run a business, never on a person."
+     "see": "Meme: A person looks up, slowly, in total shock. Captioned \"The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether.\".",
+     "lands": "The slow look up is the gap between the pitch deck and the result. The joke lands on the claim that a business can run itself and pay, never on a person. To be fair to the AI, Andon Labs says every paid order was delivered, and 77 hours is a very short time to judge any new business."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Me when the AI agent says it finished the task and I open the file",
+    "funny": "The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether.",
     "template": {
      "title": "Shocked looking above",
      "clip": {
@@ -1657,7 +1646,7 @@
      },
      "credit": "@viralgreenscreenhub on TikTok",
      "what_happens": "A person looks up, slowly, in total shock.",
-     "why_it_works": "The slow look up is the gap between the pitch deck and the result: the payoff lands on the claim that agents can run a business, never on a person.",
+     "why_it_works": "The slow look up is the gap between the pitch deck and the result: the payoff lands on the claim that a business can run itself and pay, never on a person.",
      "mechanism": [
       "understatement",
       "irony"
@@ -1666,35 +1655,56 @@
      "date": "2025-02-03"
     },
     "caption_ideas": [
-     "The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit",
+     "The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether.",
+     "The board learning that the AI ranked first out of three made no sales at all",
      "Me when the AI agent says it finished the task and I open the file",
      "The team checking the AI's work for the fourth time this morning"
     ],
     "trend": {
      "lane": "technology",
-     "line": "AI agents are being handed real money and accounts to see if they can run companies.",
-     "source_url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money/",
-     "date": "2026-12-06"
+     "line": "AI agents are being given real money and real customers to test whether they can run a business at a profit.",
+     "source_url": "https://cryptobriefing.com/andon-labs-ai-startups-no-profit/",
+     "date": "2026-12-12"
     },
     "covers": [],
-    "story_score": {
-     "total": 63.1,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
-      "unique_angle": 0.0,
-      "named_thing": 10,
-      "fun_produce": 7.0,
-      "fit": 10
+    "sources": [
+     {
+      "label": "Dealroom, AI agents ran 15 real businesses for 77 hours (2026-12-06)",
+      "url": "https://dealroom.co/news/179175-ai-agents-ran-15-real-businesses-for-77-hours-all-15-lost-money"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
+     {
+      "label": "MLQ.ai, Andon Labs gave 15 AI-run businesses $1,000 each (2026-12-06)",
+      "url": "https://mlq.ai/news/andon-labs-gave-15-ai-run-businesses-1000-each-and-none-made-a-profit/"
+     },
+     {
+      "label": "Crypto Briefing, None of the 15 AI-run startups turned a profit (2026-12-12)",
+      "url": "https://cryptobriefing.com/andon-labs-ai-startups-no-profit/"
+     },
+     {
+      "label": "Hacker News, discussion with replies from Andon's co-founder (2026-12-05)",
+      "url": "https://news.ycombinator.com/item?id=50769052"
+     },
+     {
+      "label": "Federal Reserve Banks, 2024 Report on Startup Firms (2024-12-04)",
+      "url": "https://www.fedsmallbusiness.org/reports/survey/2024/2024-report-on-startup-firms"
+     },
+     {
+      "label": "Andon Labs, Vending-Bench 3, a simulated test (2026-12-18)",
+      "url": "https://andonlabs.com/evals/vending-bench-3"
+     }
+    ],
+    "fact": "Andon Labs, Make Me a Million-Bench (2026-12-04): \"None of the 15 businesses made a profit.\"",
+    "source_tag": "engine_research",
+    "read_back": {
+     "readers": [
+      "caption reader E, 23 Dec 2026 run",
+      "caption reader F, 23 Dec 2026 run"
      ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
+     "says": [
+      "Someone looks up in total shock, like a boss hearing that 15 businesses run by AI made only 12 sales between them. The joke is that you first think 12 each, which is already bad, and then it says altogether, so that is less than one each. I get it and it is funny.",
+      "A boss looks up in total shock on finding out that 15 businesses run by AI only made 12 sales between them, so not even one each. The 'Not each. Altogether.' bit is the joke and it is funny."
+     ],
+     "against": 68
     }
    },
    {
@@ -1713,18 +1723,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7682238060355964174"
+     "label": "Google, Gemini API release notes, entry for 1 December 2026 (2026-12-01)",
+     "url": "https://ai.google.dev/gemini-api/docs/changelog.md.txt"
     },
-    "copy": "A cat sits at a table carefully counting a stack of banknotes. It becomes the AI supplier the morning your launch discount ends",
+    "copy": "A cat sits at a table carefully counting a stack of banknotes. It becomes the AI supplier the morning your launch discount ends. That morning was real: on 1 December 2026 Google doubled the price of two AI models that companies build into their own software.",
     "hook": "The AI supplier the morning your launch discount ends",
     "pitch": {
      "see": "Meme: A cat sits at a table carefully counting a stack of banknotes. Captioned \"The AI supplier the morning your launch discount ends\".",
-     "lands": "The cat's calm counting is the AI supplier totting up the bill: personification, set in the budget meeting every leader sits through."
+     "lands": "Same model, same work, double the price, and in Google's case the end date was public from launch. The joke is on the habit of budgeting on a launch offer, never on a person."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Our AI model after we asked it to cut costs and it billed us for thinking about it",
+    "funny": "The launch price was real, the end date was printed, and the only one who read it was the cat",
     "template": {
      "title": "Cat counting money",
      "clip": {
@@ -1740,7 +1750,7 @@
      },
      "credit": "@greenscreenmemes.com on TikTok",
      "what_happens": "A cat sits at a table carefully counting a stack of banknotes.",
-     "why_it_works": "The cat's calm counting is the AI supplier totting up the bill: personification, set in the budget meeting every leader sits through.",
+     "why_it_works": "The cat's calm counting is the AI supplier adding up the bill at full price: the joke lands on the habit of budgeting on a launch offer, never on a person.",
      "mechanism": [
       "personification",
       "irony"
@@ -1750,35 +1760,44 @@
     },
     "caption_ideas": [
      "The AI supplier the morning your launch discount ends",
-     "Our AI model after we asked it to cut costs and it billed us for thinking about it",
-     "Finance discovering the AI pilot charges per word"
+     "The only one who read the end date on our AI launch price",
+     "The AI supplier counting every little piece of every word we sent it"
     ],
     "trend": {
      "lane": "money",
-     "line": "AI suppliers are ending launch discounts and charging businesses more for the same models.",
-     "source_url": "https://mxchat.ai/ai-api-price-changes-december-2026/",
-     "date": "2026-12-01"
+     "line": "Some AI launch prices carry an end date: two Google models doubled on 1 December 2026, and a cheaper one is due to double on 1 January 2027.",
+     "source_url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004",
+     "date": "2026-12-07"
     },
     "covers": [],
-    "story_score": {
-     "total": 49.2,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
-      "unique_angle": 0.0,
-      "named_thing": 4,
-      "fun_produce": 7.0,
-      "fit": 7
+    "sources": [
+     {
+      "label": "The Register, Google doubles API prices for Gemini coding models (2026-12-07)",
+      "url": "https://www.theregister.com/ai-and-ml/2026/12/07/google-doubles-api-prices-for-gemini-coding-models/5315004"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "TechRepublic, Google Doubles Gemini 4 Carbon and Argon API Prices (2026-12-09)",
+      "url": "https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/"
+     },
+     {
+      "label": "Google Cloud, price page listing the 1 January 2027 rise (undated)",
+      "url": "https://cloud.google.com/model-garden/pricing"
+     },
+     {
+      "label": "Anthropic, Introducing Claude Sonnet 5, with its cancelled price rise (2026-06-30)",
+      "url": "https://www.anthropic.com/news/claude-sonnet-5"
+     },
+     {
+      "label": "Software Pricing Partners, AI Pricing Observatory (undated)",
+      "url": "https://softwarepricing.com/pricing-observatory/"
+     },
+     {
+      "label": "Green Screen Memes, terms on who owns the footage (undated)",
+      "url": "https://greenscreenmemes.com/terms-of-service/"
+     }
+    ],
+    "fact": "The Register, Google doubles API prices for Gemini coding models (2026-12-07): \"Google has doubled API prices for Gemini 4 Carbon and Argon as introductory discounts expire\"",
+    "source_tag": "engine_research"
    },
    {
     "id": "tpltheatre",
@@ -1796,18 +1815,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7716845334940388622"
+     "label": "Boston Consulting Group, CEOs and Boards Are Aligned on AI in Theory, but Divided in Practice (2026-05-04)",
+     "url": "https://www.bcg.com/publications/2026/ceos-and-boards-are-aligned-on-ai-in-theory-but-divided-in-practice"
     },
-    "copy": "A packed theatre audience leaps to its feet, cheering wildly. It becomes the board when the AI pilot finally sends one email on its own",
+    "copy": "A packed theatre audience leaps to its feet, cheering wildly. It becomes the board when the AI pilot finally sends one email on its own. It is an exaggeration, since many big firms are well past this, but 60% of chief executives in a BCG survey did say their boards are too impatient about AI.",
     "hook": "The board when the AI pilot finally sends one email on its own",
     "pitch": {
      "see": "Meme: A packed theatre audience leaps to its feet, cheering wildly. Captioned \"The board when the AI pilot finally sends one email on its own\".",
-     "lands": "Wild applause for something tiny is the board when the AI pilot finally does one thing: exaggeration aimed at the hype, set in the boardroom."
+     "lands": "Wild applause for something tiny. The true half: in a Zapier survey, 55% of US executives said a person still approves most or all of what their AI does. The joke is on what we clap for, never on a person."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Leadership seeing the AI dashboard has a green number on it",
+    "funny": "In one public test at Christmas 2025, AI agents built spreadsheets to prove they had sent their thank-you emails. The people who got them had not asked for any.",
     "template": {
      "title": "Theatre going crazy",
      "clip": {
@@ -1823,7 +1842,7 @@
      },
      "credit": "@greenscreenmemes.com on TikTok",
      "what_happens": "A packed theatre audience leaps to its feet, cheering wildly.",
-     "why_it_works": "Wild applause for something tiny is the board when the AI pilot finally does one thing: exaggeration aimed at the hype, set in the boardroom.",
+     "why_it_works": "Wild applause for something tiny: we clap when the AI acts, when we should clap when it helps. The exaggeration lands on the hype in the boardroom, never on a person.",
      "mechanism": [
       "exaggeration",
       "incongruity"
@@ -1834,34 +1853,44 @@
     "caption_ideas": [
      "The board when the AI pilot finally sends one email on its own",
      "Leadership seeing the AI dashboard has a green number on it",
-     "The all-hands when the chatbot books the right meeting room"
+     "The all-hands when the chatbot books the right meeting room",
+     "When did you last give a standing ovation to an email?"
     ],
     "trend": {
      "lane": "behaviour",
-     "line": "Companies are handing more everyday office work to AI agents and checking what comes back.",
-     "source_url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
-     "date": "2026-12-09"
+     "line": "Big firms are handing AI agents weightier work: in EY's survey of organisations already using them, 41% let agents make or approve material decisions.",
+     "source_url": "https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/",
+     "date": "2026-12-11"
     },
     "covers": [],
-    "story_score": {
-     "total": 46.2,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 6.0,
-      "unique_angle": 0.0,
-      "named_thing": 4,
-      "fun_produce": 7.0,
-      "fit": 7
+    "fact": "Boston Consulting Group, CEOs and Boards Are Aligned on AI in Theory, but Divided in Practice (2026-05-04): \"60% of CEOs think boards are too impatient with the pace of AI transformation.\"",
+    "sources": [
+     {
+      "label": "Zapier, survey of 518 US executives on human approval of AI (2026-09-08)",
+      "url": "https://zapier.com/blog/ai-and-human-approval/"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "EY, survey of organisations using AI agents (2026-12-03)",
+      "url": "https://www.prnewswire.com/il/news-releases/ey-survey-organizations-with-connected-ai-agent-controls-more-likely-to-report-greater-savings-and-to-reinvest-in-growth-302957206.html"
+     },
+     {
+      "label": "Fortune, 41% of companies let AI agents approve major decisions (2026-12-11)",
+      "url": "https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/"
+     },
+     {
+      "label": "AI Village, Do random acts of kindness, the story of what happened (December 2025)",
+      "url": "https://theaidigest.org/village/goal/do-random-acts-kindness"
+     },
+     {
+      "label": "The Decoder, Two-thirds of IT leaders report AI results, but few would interrupt the CEO's vacation (2026-09-26)",
+      "url": "https://the-decoder.com/two-thirds-of-it-leaders-report-ai-results-but-few-would-interrupt-the-ceos-vacation-over-them/"
+     },
+     {
+      "label": "CIO, The AI rush is over (2026-12-22)",
+      "url": "https://www.cio.com/article/4263240/the-ai-rush-is-over.html"
+     }
+    ],
+    "source_tag": "engine_research"
    },
    {
     "id": "tplkittens",
@@ -1879,18 +1908,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@greenscreenmemes.com/video/7658586680651205901"
+     "label": "University of Hong Kong researchers, When Less Is More, working paper on arXiv (2026-09-26)",
+     "url": "https://arxiv.org/html/2609.32859v1"
     },
-    "copy": "Kittens bounce and dance on a green screen. It becomes the sales team the day the AI usage target got halved and sales went up",
+    "copy": "Kittens bounce and dance on a green screen. They become the sales team at one big medical-device firm in China, where the monthly AI target was halved from 200 questions to 100 and sales per person then rose by an estimated 7 percent.",
     "hook": "The sales team the day the AI usage target got halved and sales went up",
     "pitch": {
-     "see": "Meme: Kittens bounce and dance on a green screen. Captioned \"The sales team the day the AI usage target got halved and sales went up\".",
-     "lands": "Pure joy at being asked to do less: the payoff lands on the usage target, which a working paper found was costing sales, never on the staff."
+     "see": "Meme: Kittens bounce and dance on a green screen. Captioned \"The sales team the day the AI usage target got halved and sales went up\". A small line under the clip reads: \"True story: 200 AI questions a month became 100. Monthly sales per person rose an estimated 7 percent. (University of Hong Kong working paper, 2026.)\"",
+     "lands": "Pure joy at a target shrinking. About 90 percent of the questions that vanished were repeats or nothing to do with work, and the useful ones barely moved. The joke lands on the target, never on the staff or the firm."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Sales staff the first week the CRM started typing up their calls for them",
+    "funny": "Staff were told to ask the AI 200 questions a month. By number 220, 95 percent of users had nothing left to ask.",
     "template": {
      "title": "Kittens dancing",
      "clip": {
@@ -1906,7 +1935,7 @@
      },
      "credit": "@greenscreenmemes.com on TikTok",
      "what_happens": "Kittens bounce and dance on a green screen.",
-     "why_it_works": "Pure joy at being asked to do less: the payoff lands on the usage target, which a working paper found was costing sales, never on the staff.",
+     "why_it_works": "Pure joy at a target shrinking: the joke lands on a number that people were feeding with filler questions, never on the staff.",
      "mechanism": [
       "exaggeration",
       "reversal"
@@ -1916,35 +1945,41 @@
     },
     "caption_ideas": [
      "The sales team the day the AI usage target got halved and sales went up",
-     "Sales staff the first week the CRM started typing up their calls for them",
+     "The office when the AI question target drops from 200 a month to 100",
+     "The AI finding out each of us only has to ask it 100 questions a month now",
      "Everyone when the boss stops counting prompts and starts counting customers"
     ],
     "trend": {
      "lane": "behaviour",
-     "line": "Firms are setting AI usage targets for staff, and staff are padding their use to meet them.",
-     "source_url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
-     "date": "2026-12-02"
+     "line": "Some big firms are stepping back from rewarding heavy AI use: Amazon's staff leaderboard was reported shut in June, and Meta is reported to be planning AI budgets for January.",
+     "source_url": "https://finance.yahoo.com/technology/ai/articles/meta-employees-monthly-ai-token-183235260.html",
+     "date": "2026-12-17"
     },
     "covers": [],
-    "story_score": {
-     "total": 36.9,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 5.0,
-      "unique_angle": 0.0,
-      "named_thing": 4,
-      "fun_produce": 6.0,
-      "fit": 4
+    "sources": [
+     {
+      "label": "University of Hong Kong, case study of the same firm (2026-01-14)",
+      "url": "https://camo.hku.hk/nanocase-medtech/"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "DigitalToday, Cutting mandatory AI use target in half lifts sales 7 percent (2026-12-02)",
+      "url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds"
+     },
+     {
+      "label": "TechnoEdge, report in Japanese on the same study (2026-12-03)",
+      "url": "https://www.techno-edge.net/article/2026/12/03/5887.html"
+     },
+     {
+      "label": "Human Resources Director, Amazon shuts down AI leaderboard after 'tokenmaxxing' (2026-06-01)",
+      "url": "https://www.hcamag.com/us/specialization/hr-technology/amazon-shuts-down-ai-leaderboard-after-tokenmaxxing/577189"
+     },
+     {
+      "label": "24/7 Wall St. on Yahoo Finance, Meta to give staff monthly AI budgets (2026-12-17)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/meta-employees-monthly-ai-token-183235260.html"
+     }
+    ],
+    "fact": "University of Hong Kong researchers, When Less Is More, working paper on arXiv (2026-09-26): \"Among sales employees, monthly sales increased by 7 percent.\"",
+    "source_tag": "engine_research"
    }
   ],
   "thu": [
@@ -2607,18 +2642,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "The week's moments, web search",
+     "label": "TAG24, Viral Video of the Day: Bikers take Christmas tree on wild ride through NYC (2026-12-10)",
      "url": "https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-10-2026-bikers-take-christmas-tree-on-wild-ride-through-nyc-3544102"
     },
-    "copy": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop. It becomes the two-week AI pilot carrying the whole 2027 plan",
+    "copy": "Two riders weave through New York traffic on hire bikes, one with a huge Christmas tree strapped to the back of his. Then they ride into a convenience store. The tree bike becomes the two-week AI pilot, a small test, carrying the whole 2027 plan. The two weeks is our exaggeration. What has been counted is this: in a Gartner survey of 2,002 technology chiefs, reported in October 2026, only 31% had rules for stopping an AI pilot that is not working.",
     "hook": "The two-week AI pilot carrying the whole 2027 plan",
     "pitch": {
-     "see": "Meme: A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop. Captioned \"The two-week AI pilot carrying the whole 2027 plan\".",
-     "lands": "Carrying something far too big on something far too small is the AI pilot holding up a whole department's plans: exaggeration set in the year-end plan."
+     "see": "Meme: Two riders weave through New York traffic on hire bikes, one with a huge Christmas tree strapped to the back of his. Then they ride into a convenience store. Captioned \"The two-week AI pilot carrying the whole 2027 plan\".",
+     "lands": "The bike is fine and so is the tree. The trouble is asking one to carry the other, which is what happens when a small AI test has to hold up a year's plan. The joke is on the plan, never on the riders."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "IT bringing the new AI tool into the office before the policy arrives",
+    "funny": "In one UK guide to running an AI pilot, the first two weeks are for getting ready to start. By that guide, a two-week pilot is over before it begins.",
     "template": {
      "title": "The Christmas tree on a bike",
      "clip": {
@@ -2633,46 +2668,56 @@
       "url": "https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-10-2026-bikers-take-christmas-tree-on-wild-ride-through-nyc-3544102"
      },
      "credit": "City Bike Boys (@citybikeboys) on TikTok",
-     "rights": "A creator's own viral video, not a published template: ask @citybikeboys for permission, or find the same moment as a greenscreen template with reuse terms, before it is made; otherwise drop it (the kill pass, 13 Dec).",
-     "what_happens": "A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop.",
-     "why_it_works": "Carrying something far too big on something far too small is the AI pilot holding up a whole department's plans: exaggeration set in the year-end plan.",
+     "rights": "A creator's own viral video, not a published template, and not cleared: ask @citybikeboys for permission before it is made, or draw our own small bike and big tree. Otherwise drop it. Do not name or tag the riders as a warning, and do not suggest anyone copies them: Citi Bike's hire terms say \"You may not attach anything to a Bicycle\".",
+     "what_happens": "Two riders weave through New York traffic on hire bikes, one with a huge Christmas tree strapped to the back of his. Then they ride into a convenience store.",
+     "why_it_works": "A load far too big for the thing carrying it: a small AI test asked to hold up a whole year's plan. It is exaggeration, set at year-end planning time, and it reads with the sound off.",
      "mechanism": [
       "exaggeration",
       "literalisation"
      ],
-     "moment": "City Bike Boys carry a huge Christmas tree on a Citi Bike through Manhattan traffic, TAG24 viral video of the day, 2026-12-10",
+     "moment": "City Bike Boys ride through New York traffic on Citi Bikes, one of the two carrying a huge Christmas tree, TAG24 viral video of the day, 2026-12-10",
      "date": "2026-12-10"
     },
     "caption_ideas": [
      "The two-week AI pilot carrying the whole 2027 plan",
-     "IT bringing the new AI tool into the office before the policy arrives"
+     "The AI pilot went well, so we put next year's budget on it",
+     "The AI pilot arriving at the budget meeting with all of 2027 on its back"
     ],
     "trend": {
      "lane": "behaviour",
-     "line": "Companies are handing more everyday office work to AI agents and checking what comes back.",
-     "source_url": "https://tollbit.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
-     "date": "2026-12-09"
+     "line": "Many AI pilots stay small: only 13% of IT resellers in a TD SYNNEX survey, reported in December 2026, say most of their customers' pilots have reached full use.",
+     "source_url": "https://www.cio.com/article/4263240/the-ai-rush-is-over.html",
+     "date": "2026-12-22"
     },
     "covers": [],
-    "story_score": {
-     "total": 55.4,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
-      "unique_angle": 0.0,
-      "named_thing": 7,
-      "fun_produce": 8.0,
-      "fit": 7
+    "fact": "eWeek, Only 13% of CIOs See Major AI Value, Gartner Finds; Few Have Exit Rules (2026-10-22): \"just 31% have rules for stopping unsuccessful AI pilots\"",
+    "sources": [
+     {
+      "label": "eWeek, Gartner survey: 31% of technology chiefs have rules for stopping AI pilots (2026-10-22)",
+      "url": "https://www.eweek.com/news/gartner-cio-ai-value-rules/"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "CPA Practice Advisor, Gartner survey: 54% plan to pay for more AI in 2027 through office job and cost cuts (2026-12-01)",
+      "url": "https://cpapracticeadvisor.com/2026/12/01/gartner-says-enterprises-risk-undermining-ai-returns-through-early-sga-cuts/194946"
+     },
+     {
+      "label": "CIO, The AI rush is over: how few pilots IT resellers see reach full use (2026-12-22)",
+      "url": "https://www.cio.com/article/4263240/the-ai-rush-is-over.html"
+     },
+     {
+      "label": "CIO, The AI prototype worked. Who promised the launch? (2026-11-11)",
+      "url": "https://www.cio.com/article/4246975/the-ai-prototype-worked-who-promised-the-launch.html"
+     },
+     {
+      "label": "SpotDev, How to run an AI pilot in 8 to 12 weeks (2026-09-14)",
+      "url": "https://www.spotdev.co.uk/blog/how-to-run-an-ai-pilot"
+     },
+     {
+      "label": "Fortune, the other side: Cisco widened a four-week AI test in the next six weeks (2026-03-19)",
+      "url": "https://fortune.com/2026/03/19/from-pilot-mania-to-portfolio-discipline-ai-purgatory/"
+     }
+    ],
+    "source_tag": "engine_research"
    },
    {
     "id": "tplcatzone",
@@ -2690,18 +2735,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "TikTok, #memetemplate",
-     "url": "https://www.tiktok.com/@igreenscreenthings/video/7249450626361478443"
+     "label": "University of Hong Kong researchers, When Less Is More, working paper on arXiv (2026-09-26)",
+     "url": "https://arxiv.org/html/2609.32859v1"
     },
-    "copy": "A black cat stares blankly into space, eyes unfocused. It becomes staff on prompt 198 of the 200 the firm says they must send this month",
+    "copy": "A black cat stares blankly, eyes unfocused. It becomes staff on prompt 198 of the 200 the firm says they must send this month. One large medical-device maker in China really did set that number in March 2025, for about 5,000 staff. In a typical month, about one user in eight stopped on exactly 200.",
     "hook": "Staff on prompt 198 of the 200 the firm says they must send this month",
     "pitch": {
-     "see": "Meme: A black cat stares blankly into space, eyes unfocused. Captioned \"Staff on prompt 198 of the 200 the firm says they must send this month\".",
-     "lands": "The blank stare is staff after the fifth mandatory AI prompt of the morning: understatement, set in the office where usage targets now live."
+     "see": "Meme: A black cat stares blankly, eyes unfocused. Captioned \"Staff on prompt 198 of the 200 the firm says they must send this month\". A small line under the clip reads: \"True story: in 2025 one firm told staff to ask its AI 200 questions a month. In a typical month, about one user in eight stopped on exactly 200. (University of Hong Kong working paper, 2026.)\"",
+     "lands": "The blank stare is anyone who still owes the AI two questions and has none left to ask. At the one firm studied, the busiest days were the last ones before the deadline. The joke lands on counting prompts, never on the staff."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Me reading the AI's summary of a meeting I was in",
+    "funny": "A Stanford academic says people make cat meme videos because it uses up a lot of AI. This is not one of those.",
     "template": {
      "title": "Black cat zoning out",
      "clip": {
@@ -2716,45 +2761,57 @@
       "url": "https://www.tiktok.com/@igreenscreenthings/video/7249450626361478443"
      },
      "credit": "@igreenscreenthings on TikTok",
-     "what_happens": "A black cat stares blankly into space, eyes unfocused.",
-     "why_it_works": "The blank stare is staff after the fifth mandatory AI prompt of the morning: understatement, set in the office where usage targets now live.",
+     "what_happens": "A black cat stares blankly, eyes unfocused.",
+     "why_it_works": "The blank stare is anyone who still owes the AI two questions and has none left to ask: understatement, landing on the habit of counting prompts, never on the staff.",
      "mechanism": [
       "understatement",
       "literalisation"
      ],
      "moment": null,
-     "date": "2023-06-27"
+     "date": "2023-06-27",
+     "rights": "@igreenscreenthings shared this template but did not film it: Know Your Meme says a Japanese TikTok user did, in March 2023. For any paid or brand use, get permission or film a fresh cat."
     },
     "caption_ideas": [
      "Staff on prompt 198 of the 200 the firm says they must send this month",
+     "Last working day of the month. The AI counter says 198. The target says 200.",
+     "When you still owe the AI two questions this month and have none left",
      "Me reading the AI's summary of a meeting I was in"
     ],
     "trend": {
      "lane": "behaviour",
-     "line": "Firms are setting AI usage targets for staff, and staff are padding their use to meet them.",
-     "source_url": "https://www.digitaltoday.co.kr/en/view/134113/cutting-mandatory-ai-use-target-in-half-lifts-sales-7-percent-study-finds",
-     "date": "2026-12-02"
+     "line": "The news is moving from pushing staff to use AI towards capping it: Meta is reported to plan monthly AI budgets for its staff from January 2027. It declined to comment.",
+     "source_url": "https://finance.yahoo.com/technology/ai/articles/meta-employees-monthly-ai-token-183235260.html",
+     "date": "2026-12-17"
     },
     "covers": [],
-    "story_score": {
-     "total": 53.8,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 7.0,
-      "unique_angle": 0.0,
-      "named_thing": 7,
-      "fun_produce": 7.0,
-      "fit": 7
+    "fact": "University of Hong Kong researchers, When Less Is More, working paper on arXiv (2026-09-26): \"A large medical-device company required roughly 5,000 employees to submit at least 200 queries per month to an internal AI assistant.\"",
+    "sources": [
+     {
+      "label": "University of Hong Kong, case study of the same firm: the rule, the warning and the fine (2026-01-14)",
+      "url": "https://camo.hku.hk/nanocase-medtech/"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "SurveyMonkey for CNBC, the other side: only 6% of US workers say their company requires AI (2026-08-19)",
+      "url": "https://www.surveymonkey.com/curiosity/cnbc-ai-work-survey-august-2026/"
+     },
+     {
+      "label": "City AM, Shoosmiths to give staff extra £1m after hitting AI target (2025-12-16)",
+      "url": "https://www.cityam.com/shoosmiths-to-give-staff-extra-1m-after-hitting-ai-target/"
+     },
+     {
+      "label": "The Philadelphia Inquirer, Why mandating AI use in the workplace can backfire (2026-11-04)",
+      "url": "https://www.inquirer.com/business/ai-mandatory-workplace-job-employees-incentive-disengage-20261104.html"
+     },
+     {
+      "label": "24/7 Wall St. on Yahoo Finance, Meta to give staff monthly AI budgets (2026-12-17)",
+      "url": "https://finance.yahoo.com/technology/ai/articles/meta-employees-monthly-ai-token-183235260.html"
+     },
+     {
+      "label": "Know Your Meme, Black Cat Zoning Out: where the clip came from (2023)",
+      "url": "https://knowyourmeme.com/memes/black-cat-zoning-out"
+     }
+    ],
+    "source_tag": "engine_research"
    },
    {
     "id": "tpldachshund",
@@ -2772,18 +2829,18 @@
     "kind": "meme",
     "format": "Meme template, your caption on the clip, 9:16 and 4:5",
     "source": {
-     "label": "The week's moments, web search",
-     "url": "https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-8-2026-dachshund-gets-toy-stuck-in-his-ear-hair-with-hilarious-results-3544100"
+     "label": "IT Brief UK, Wrike survey finds AI time savings eaten by rework (2026-12-11)",
+     "url": "https://itbrief.co.uk/story/wrike-survey-finds-ai-time-savings-eaten-by-rework"
     },
-    "copy": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur. It becomes the team searching for the AI savings while still checking every answer by hand",
+    "copy": "A dachshund turns his head from side to side, trying to reach a small ball caught in his own ear fur. It becomes the team searching for the AI savings while still checking every answer by hand. In one survey of 700 senior managers, reported in December 2026, 34% of the time AI saves goes on reviewing, checking or correcting its work. That is their own estimate, and the survey was paid for by Wrike, which sells work software.",
     "hook": "The team searching for the AI savings while still checking every answer by hand",
     "pitch": {
-     "see": "Meme: A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur. Captioned \"The team searching for the AI savings while still checking every answer by hand\".",
-     "lands": "Chasing something stuck on your own head is the team hunting for the AI savings that sit in its own workflow: self-defeating logic, set in the office."
+     "see": "Meme: A dachshund turns his head from side to side, trying to reach a small ball caught in his own ear fur. Captioned \"The team searching for the AI savings while still checking every answer by hand\".",
+     "lands": "Some of the missing hours are in the team's own routine, like the ball in the dog's own ear. It fits careful teams, not every team, and the joke is on the routine, never on a person."
     },
     "aim": "humour",
     "shape": "story",
-    "funny": "Leadership looking for AI's return on investment in a process nobody changed",
+    "funny": "Asked for their AI resolutions for 2027, 23% of people who choose to use it at work said they would check it more carefully",
     "template": {
      "title": "The ball in the ear",
      "clip": {
@@ -2798,46 +2855,56 @@
       "url": "https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-8-2026-dachshund-gets-toy-stuck-in-his-ear-hair-with-hilarious-results-3544100"
      },
      "credit": "Katie (@katieegrassy) on TikTok",
-     "rights": "A pet owner's own viral video, not a published template: ask @katieegrassy for permission, or find the same moment as a greenscreen template with reuse terms, before it is made; otherwise drop it (the kill pass, 13 Dec).",
-     "what_happens": "A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur.",
-     "why_it_works": "Chasing something stuck on your own head is the team hunting for the AI savings that sit in its own workflow: self-defeating logic, set in the office.",
+     "rights": "A pet owner's own viral video, not a published template: ask @katieegrassy for permission before it is made, or draw our own dachshund. Otherwise drop it. Do not print the owner's name in the post.",
+     "what_happens": "A dachshund turns his head from side to side, trying to reach a small ball caught in his own ear fur.",
+     "why_it_works": "Some of the missing hours are in the team's own routine, like the ball in the dog's own ear. It fits careful teams, not every team, and the joke is on the routine, never on a person.",
      "mechanism": [
       "self_defeating_logic",
       "literalisation"
      ],
-     "moment": "A dachshund cannot reach the toy caught in his own ear fur, TAG24 viral video of the day, 2026-12-08",
+     "moment": "A dachshund tries to reach the toy caught in his own ear fur, TAG24 viral video of the day, 2026-12-08",
      "date": "2026-12-08"
     },
     "caption_ideas": [
      "The team searching for the AI savings while still checking every answer by hand",
-     "Leadership looking for AI's return on investment in a process nobody changed"
+     "Looking for the 4.6 hours AI saved me this week, after 4 hours 20 minutes of checking it",
+     "The meeting to find the time AI saved, held by the people who spent it checking AI"
     ],
     "trend": {
      "lane": "behaviour",
-     "line": "US employers cited AI for far more job cuts in November than in any month before.",
-     "source_url": "https://www.cfodive.com/news/ai-related-job-cuts-resurge-november-layoffs/876337/",
-     "date": "2026-12-03"
+     "line": "Workers are planning more checking: in Workday's November 2026 poll, 23% of people who choose to use AI at work resolve to check its output more carefully in 2027.",
+     "source_url": "https://www.workday.com/en-us/perspectives/ai/ai-at-work-december.html",
+     "date": "2026-12-15"
     },
     "covers": [],
-    "story_score": {
-     "total": 46.2,
-     "axes": {
-      "absurdity_humour": null,
-      "fun_consume": 6.0,
-      "unique_angle": 0.0,
-      "named_thing": 7,
-      "fun_produce": 7.0,
-      "fit": 4
+    "sources": [
+     {
+      "label": "Workday, New Year, New Skills: AI resolutions for 2027 (2026-12-15)",
+      "url": "https://www.workday.com/en-us/perspectives/ai/ai-at-work-december.html"
      },
-     "type": "offday_meme",
-     "floors_failed": [
-      "a meme's humour reads as supported (not read)",
-      "a meme never needs explaining (not read)"
-     ],
-     "rubric_version": "story-score/2",
-     "at": "2026-12-13T11:51:40+00:00",
-     "humour_unread": true
-    }
+     {
+      "label": "Foxit, survey behind the 4.6 hours and the 16 minutes left (2026-03-11)",
+      "url": "https://www.foxit.com/company/press/12167.html"
+     },
+     {
+      "label": "Gallup, the other side: as many frequent AI users review less as review more (2026-11-16)",
+      "url": "https://www.gallup.com/workplace/716585/ai-changing-employees-spend-time-work.aspx"
+     },
+     {
+      "label": "UK Home Office, M365 Copilot evaluation report, where timed tests did save time (2026-12-15)",
+      "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report"
+     },
+     {
+      "label": "Accounting Today, 97% of firms that use AI have people check at least some outputs (2026-11-24)",
+      "url": "https://www.accountingtoday.com/news/97-of-firms-that-use-ai-have-people-check-at-least-some-outputs"
+     },
+     {
+      "label": "TAG24, Viral Video of the Day: dachshund gets toy stuck in his ear hair (2026-12-08)",
+      "url": "https://www.tag24.com/en/topic/viral-video-of-the-day/viral-video-of-the-day-for-december-8-2026-dachshund-gets-toy-stuck-in-his-ear-hair-with-hilarious-results-3544100"
+     }
+    ],
+    "fact": "IT Brief UK, Wrike survey finds AI time savings eaten by rework (2026-12-11): \"34% of the time saved by AI is spent reviewing, checking or correcting its output\"",
+    "source_tag": "engine_research"
    }
   ],
   "sat": [

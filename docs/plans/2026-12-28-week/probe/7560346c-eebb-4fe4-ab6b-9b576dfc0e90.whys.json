@@ -1,153 +1,147 @@
 {
-  "schema": "why-ladder/1",
-  "question": "Why are drug companies paying to poll AI clones of doctors instead of the doctors themselves?",
-  "rungs": [
+ "schema": "why-ladder/1",
+ "question": "What are you really buying when you pay to survey people who are not actually there?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would a drug company pay to question a clone?",
+   "answer": "Clones answer quickly, can be asked without limit, and are easier to reach than the doctors themselves.",
+   "evidence": [
     {
-      "n": 1,
-      "question": "Why are drug companies paying to poll AI clones of doctors instead of the doctors themselves?",
-      "answer": "Drug companies spend heavily to learn why doctors prescribe as they do, and specialists are slow and hard to reach. A clone can be asked again and again, at once, for less per question, so firms like Pfizer buy access to Brox's panels to get answers in days rather than wait on recruitment.",
-      "evidence": [
-        {
-          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "domain": "technologyreview.com",
-          "date": "2026-12-14",
-          "quote": "Pharma companies can then pay to poll the clones, which are less expensive and more accessible than the physicians themselves"
-        },
-        {
-          "url": "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven",
-          "domain": "welcome.ai",
-          "date": "2026-12-14",
-          "quote": "Drug companies spend billions of dollars annually on physician market research, while doctors’ time is limited and some specialists are hard to reach."
-        },
-        {
-          "url": "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank",
-          "domain": "pharmexec.com",
-          "date": "2026-10-30",
-          "quote": "many of them are hard to reach."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Cheaper is per question, not per contract: Brox's subscriptions run from $100,000 to $2 million a year, and no source compares that with what a pharma client spends on traditional panels. Gadget Review notes no source has independently measured the efficiency benefit."
-      },
-      "mechanism_type": null,
-      "stop": null
+     "url": "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank",
+     "domain": "pharmexec.com",
+     "date": "2026-10-30",
+     "quote": "traditional research simply cannot keep up with that velocity"
     },
     {
-      "n": 2,
-      "question": "Why can Brox pay doctors more than research firms do and still sell the clones cheaply?",
-      "answer": "Because it buys an asset, not an hour. A research firm pays an oncologist about $500 for one interview that answers one question once. Brox pays up to $2,000 an hour for four to five hours, then sells the resulting clone to many clients across many studies by subscription.",
-      "evidence": [
-        {
-          "url": "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank",
-          "domain": "pharmexec.com",
-          "date": "2026-10-30",
-          "quote": "Whereas a typical research firm might pay an oncologist $500 for an hour of their time, we can economically justify paying $2,000 or more, because each clone we build can be used repeatedly across multiple engagements."
-        },
-        {
-          "url": "https://cryptobriefing.com/brox-ai-doctor-clones-pharma-research/",
-          "domain": "cryptobriefing.com",
-          "date": "2026-12-14",
-          "quote": "Brox can pay more because it reuses what it buys. A traditional interview answers one client’s question once. A digital clone can be queried again and again across many studies."
-        },
-        {
-          "url": "https://www.aiexpertmagazine.com/pfizer-backed-startup-clones-doctors-ai-market-research/",
-          "domain": "aiexpertmagazine.com",
-          "date": "2026-12-14",
-          "quote": "Traditional honoraria pay a specialist once for one interview; a clone is an asset the client queries indefinitely."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The higher rate is the company's own account in a trade interview; MIT Technology Review's example doctor, a nephrologist, reported about $700 in total so far. Payment varies by specialty and the per-hour figure is not independently checked."
-      },
-      "mechanism_type": "the money",
-      "stop": null
+     "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+     "domain": "technologyreview.com",
+     "date": "2026-12-14",
+     "quote": "which are less expensive and more accessible than the physicians themselves"
     },
     {
-      "n": 3,
-      "question": "Why should a buyer believe a clone answers the way its doctor would?",
-      "answer": "Mostly on the seller's word. Brox says its clones match their real doctors 87% of the time against 48% for a generic AI model, and grades each answer by how grounded it is in the interviews. The sources report no independent audit of that figure.",
-      "evidence": [
-        {
-          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "domain": "technologyreview.com",
-          "date": "2026-12-14",
-          "quote": "Brocklebank says when you compare the Brox clones' answers with those offered by their real human counterparts, the clones have an 87% accuracy rate, versus a generic AI baseline of 48%."
-        },
-        {
-          "url": "https://www.aiexpertmagazine.com/pfizer-backed-startup-clones-doctors-ai-market-research/",
-          "domain": "aiexpertmagazine.com",
-          "date": "2026-12-14",
-          "quote": "most fidelity claims remain self-reported and unaudited"
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Independent academic work exists: Toubia's study of 2,058 people, published in Marketing Science per Gadget Review, found twins reached 71.72% accuracy, 87.67% of people's own test-retest consistency. It tests digital twins in general, not Brox's doctor clones."
-      },
-      "mechanism_type": null,
-      "stop": null
-    },
-    {
-      "n": 4,
-      "question": "Why is a clone's fidelity so hard to check?",
-      "answer": "The language model under each clone already knows how doctors in general tend to think. When a clone gives the right answer, nobody can easily tell whether it learned that doctor or just repeated the average doctor. Toubia found person-built twins were barely more accurate than a generic model given basic demographics.",
-      "evidence": [
-        {
-          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "domain": "technologyreview.com",
-          "date": "2026-12-14",
-          "quote": "If a clone gives the same answer as its real-life counterpart, it’s difficult to know whether it learned something distinctive about that particular doctor through their interviews or simply drew on what it already knew about how doctors tend to think."
-        },
-        {
-          "url": "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven",
-          "domain": "welcome.ai",
-          "date": "2026-12-14",
-          "quote": "a plausible answer may come from the model’s broad training, not from anything distinctive learned about the individual."
-        },
-        {
-          "url": "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/",
-          "domain": "forklog.com",
-          "date": "2026-12-14",
-          "quote": "The responses were accurate but not significantly more so than a standard AI model given basic demographic data."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Brox's own comparison claims a 39-point lift over a generic baseline, which is exactly the test that would answer this, but it is unpublished. Toubia also found interviews run by AI agents produced closer clones."
-      },
-      "mechanism_type": "the model",
-      "stop": null
-    },
-    {
-      "n": 5,
-      "question": "Why would companies buy clones before their fidelity is proven?",
-      "answer": "One researcher offers a reason, which he calls cynical: teams under pressure to look AI-forward want numbers and a slide, and a clone panel supplies them fast. That is a motive one person suggested, reported once and repeated, not a measured buying pattern.",
-      "evidence": [
-        {
-          "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
-          "domain": "technologyreview.com",
-          "date": "2026-12-14",
-          "quote": "“I think some people are just under so much pressure to do something to be able to show you’re ’AI-forward,’” he says."
-        },
-        {
-          "url": "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/",
-          "domain": "forklog.com",
-          "date": "2026-12-14",
-          "quote": "He suggests that some companies are so eager to appear advanced in AI that they are willing to publish weak studies just to show results. He described this view as cynical."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "Brocklebank says pharma wants faster decisions because traditional research cannot keep up, and Brox reports 10x revenue growth from 2025 to 2026, which may reflect real use. Neither source shows buyers checked fidelity before paying. Scope: the seven pages read."
-      },
-      "mechanism_type": null,
-      "stop": "motive_not_mechanism"
+     "url": "https://www.brox.ai/simulations",
+     "domain": "brox.ai",
+     "date": "2026-12-22",
+     "quote": "Unlimited, no incremental cost"
     }
-  ],
-  "landing": {
-    "shows": "The product sells reuse: pay a doctor once, query the copy forever. Its quality figure is the seller's own, and the test that would separate the doctor from the average doctor is unpublished. If independent question-level checks show clones beat a generic model on new questions, synthetic panels replace early research; if they do not, clones stay a fast way to make slides. The signal is a published, independent validation, or Pfizer's renewal.",
-    "open_question": "If you cannot tell whether a clone learned the doctor or just the average doctor, what exactly are you paying the doctor for?"
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "At $2 million for the top tier, cheaper is true only for heavy users. No drug company was found explaining its reasons in public."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why can Brox pay doctors well and still offer unlimited questions?",
+   "answer": "Because it buys something it can use again. Brox's chief executive says a clone takes four to five hours of a doctor's time and can then be used across many projects. Its sales page offers buyers extra scenarios at no added cost. MIT Technology Review reports around $3,000 for a cancer doctor.",
+   "evidence": [
+    {
+     "url": "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank",
+     "domain": "pharmexec.com",
+     "date": "2026-10-30",
+     "quote": "Whereas a typical research firm might pay an oncologist $500 for an hour of their time, we can economically justify paying $2,000 or more, because each clone we build can be used repeatedly across multiple engagements."
+    },
+    {
+     "url": "https://www.brox.ai/simulations",
+     "domain": "brox.ai",
+     "date": "2026-12-22",
+     "quote": "Unlimited, no incremental cost"
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+     "domain": "technologyreview.com",
+     "date": "2026-12-14",
+     "quote": "who can make around $3,000 each for training a clone"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The $2,000 an hour is what the company says it can justify. Around $3,000 for four to five hours is nearer $600 to $750 an hour (our sum). Doctors can also withdraw their data after being paid, so the stock can shrink."
+   },
+   "mechanism_type": "the money",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why should a buyer believe a clone answers the way its doctor would?",
+   "answer": "Mostly on the seller's word. Brox says clones match their own people 87% of the time, against 48% for a generic AI. That comes from an internal study and measures matching answers, not what anyone later did. Brox says only its banking test is scored against real life.",
+   "evidence": [
+    {
+     "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+     "domain": "technologyreview.com",
+     "date": "2026-12-14",
+     "quote": "Brocklebank says when you compare the Brox clones' answers with those offered by their real human counterparts, the clones have an 87% accuracy rate, versus a generic AI baseline of 48%."
+    },
+    {
+     "url": "https://reports.brox.ai/en/case-studies/the-say-do-gap",
+     "domain": "reports.brox.ai",
+     "date": "2026-06-09",
+     "quote": "Only banking is scored against reality; pharma & sports are bets on the record awaiting 2026/27 data"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "In that bank test, marked by Brox and called its best case, clones missed by 2.5 points while the 235 real people, asked directly, missed by 38.8. Real answers can be a poor guide too."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why is it hard to tell what the clone learned from the person?",
+   "answer": "The AI has already read how such people talk, so a right answer may come from the crowd and not the person. In Columbia's test on ordinary adults, full clones scored 0.748 for accuracy and an AI told 14 basic facts scored 0.746. For doctors the question is open.",
+   "evidence": [
+    {
+     "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+     "domain": "technologyreview.com",
+     "date": "2026-12-14",
+     "quote": "it’s difficult to know whether it learned something distinctive about that particular doctor through their interviews or simply drew on what it already knew"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2509.19088",
+     "domain": "arxiv.org",
+     "date": "2026-04-19",
+     "quote": "an illusion of personalization rather than genuine individual-level insight"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A Stanford-led study found interviews plus surveys lifted accuracy from 60.4% to 72.8%. Three authors co-founded a company selling simulations. Columbia's Toubia also says AI-led interviews gave better clones."
+   },
+   "mechanism_type": "the model",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do people buy before there is proof?",
+   "answer": "Probably because a number is useful in a meeting even when nobody can test it, and investors have already backed the idea.",
+   "evidence": [
+    {
+     "url": "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/",
+     "domain": "technologyreview.com",
+     "date": "2026-12-14",
+     "quote": "I think some people are just under so much pressure to do something to be able to show you’re ’AI-forward,’"
+    },
+    {
+     "url": "https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation/",
+     "domain": "techcrunch.com",
+     "date": "2025-12-05",
+     "quote": "its annual recurring revenue (ARR) is still below $10 million"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Some buyers are careful: Itaú uses simulation to sort ideas and real research for the riskiest questions. One professor's view is not a survey of buyers."
+   },
+   "mechanism_type": null,
+   "stop": "motive_not_mechanism"
   }
+ ],
+ "landing": {
+  "shows": "The buyer gets a fast estimate of what a real person might say, made from earlier interviews and from what an AI already knew about people like them. Tests on ordinary adults disagree about how much knowing the person helps, and we found no published accuracy test of Brox's doctor clones.",
+  "open_question": "If a clone gives an answer its doctor never gave, who said it?"
+ }
 }

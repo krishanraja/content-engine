@@ -1,9 +1,1 @@
-gate: REFUSED:
-  story_floor: off-tue-tpliseasy fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-tue-duplex fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-tue-tplconfused fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-tue-tplnervous fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-thu-tplfeliz fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-thu-tplcrowd fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-thu-nvidiasay fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
-  story_floor: off-thu-tplnono fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+gate: nothing he refused is offered again, no warned option leads its day, every return comes back deeper, and nothing repeats what went out

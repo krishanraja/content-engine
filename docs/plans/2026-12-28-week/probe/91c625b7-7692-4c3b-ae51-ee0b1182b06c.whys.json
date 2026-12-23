@@ -1,141 +1,159 @@
 {
-  "schema": "why-ladder/1",
-  "question": "Why would Anthropic borrow about $17 billion against the Nvidia chips it wants to buy?",
-  "rungs": [
+ "schema": "why-ladder/1",
+ "question": "Why would a bank lend billions against computer chips that may be out of date in three years?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why lend against something that ages so fast?",
+   "answer": "Because the lender is really lending against a customer's promise to pay. The chips get little credit, and the grade starts with the customer.",
+   "evidence": [
     {
-      "n": 1,
-      "question": "Why is Anthropic trying to borrow about $17 billion?",
-      "answer": "To buy Nvidia chips. Bloomberg's people familiar say it would be the first deal under the financing platform Nvidia set up with six big asset managers, which aims to bring in more than $500 billion of outside money for AI computing over time.",
-      "evidence": [
-        {
-          "url": "https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1",
-          "domain": "news.bgov.com",
-          "date": "2026-12-16",
-          "quote": "Anthropic PBC  is in talks with lenders to raise about $17 billion to buy chips from  Nvidia Corp. , the first such deal out of a $500 billion partnership  Jensen Huang ’s firm announced earlier this year."
-        },
-        {
-          "url": "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/",
-          "domain": "citybiz.co",
-          "date": "2026-12-17",
-          "quote": "If completed, the transaction would be the first under Nvidia’s financing initiative with six major asset managers: Apollo, BlackRock, Blackstone, Brookfield, Goldman Sachs and KKR."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Every source rests on unnamed people and the talks are early and nonbinding: Bloomberg says size and structure may change, and Anthropic, Apollo, Blackstone and Goldman declined to comment (citybiz). The deal may never happen in this form."
-      },
-      "mechanism_type": null,
-      "stop": null
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/blackstone-bx-q3-2026-earnings-call-transcript/",
+     "domain": "fool.com",
+     "date": "2026-10-22",
+     "quote": "people are not putting much value on the underlying assets. They are solely looking at the credit of the counterparties."
     },
     {
-      "n": 2,
-      "question": "Why would the loan be secured on the chips rather than on Anthropic itself?",
-      "answer": "The lenders would lend against the hardware, the way a lender finances kit it can repossess, not against Anthropic's general credit. Earlier chip deals put the hardware and the debt in a separate company, which keeps the borrowing off the lab's own balance sheet.",
-      "evidence": [
-        {
-          "url": "https://aiweekly.co/alerts/anthropic-in-talks-to-raise-17b-from-goldman-apollo-and-blackstone-for-nvidia",
-          "domain": "aiweekly.co",
-          "date": "2026-12-16",
-          "quote": "The loans would be secured against the chips themselves rather than Anthropic's balance sheet, mirroring the $44B structure Apollo and Goldman priced for SpaceX's Vera Rubin GPU purchases in November."
-        },
-        {
-          "url": "https://cryptobriefing.com/goldman-apollo-anthropic-17-billion-chip-debt/",
-          "domain": "cryptobriefing.com",
-          "date": "2026-12-16",
-          "quote": "Put simply, Wall Street would lend against the chips themselves rather than against Anthropic’s general creditworthiness."
-        },
-        {
-          "url": "https://cryptobriefing.com/goldman-apollo-anthropic-17-billion-chip-debt/",
-          "domain": "cryptobriefing.com",
-          "date": "2026-12-16",
-          "quote": "These structures let companies secure costly hardware without loading new liabilities directly onto their own balance sheets."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Both sites appear to be summarising the same Bloomberg report, whose readable part does not state the collateral; Bloomberg says structure may change. The comparison with lorries or aircraft is not made by any source read. Searched: the five readable pages."
-      },
-      "mechanism_type": "asset-backed lending: the chips are the collateral, often held in a special-purpose vehicle that owns the hardware and carries the debt",
-      "stop": null
+     "url": "https://www.thestar.com.my/tech/tech-news/2026/10/01/nvidia039s-bet-that-its-chips-can-finance-the-ai-boom-gets-a-wall-street-reality-check",
+     "domain": "thestar.com.my",
+     "date": "2026-10-01",
+     "quote": "rely on Meta's contractual payments, which are viewed as highly dependable."
     },
     {
-      "n": 3,
-      "question": "Why borrow at all, when Anthropic has just raised money in a record share sale?",
-      "answer": "Its computing bill is far larger than its income: it has outlined heavy spending on capacity and is still unprofitable. Debt lets it pay for each big purchase without selling more shares every time. Anthropic itself gives no reason; it declined to comment.",
-      "evidence": [
-        {
-          "url": "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/",
-          "domain": "citybiz.co",
-          "date": "2026-12-17",
-          "quote": "The company has outlined substantial spending on computing capacity and infrastructure, while the AP noted that it had taken on debt and remained unprofitable under standard accounting rules."
-        },
-        {
-          "url": "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips",
-          "domain": "yourstory.com",
-          "date": "2026-12-17",
-          "quote": "Debt offers another way to finance the expansion without raising fresh equity for every major purchase."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "citybiz, citing the AP, says the IPO raised about $81 billion; nothing read shows that money is already committed, so the case that Anthropic needs the loan rather than prefers it is unproven."
-      },
-      "mechanism_type": "capital structure: debt for specific hardware instead of new equity",
-      "stop": null
-    },
-    {
-      "n": 4,
-      "question": "Why would lenders accept chips as security?",
-      "answer": "Nvidia softens their risk. It has said it may cover part of the chips' leftover value, up to 25% of some projects, so lenders can finance borrowers with weaker credit. Lenders are also betting that demand for AI computing keeps growing.",
-      "evidence": [
-        {
-          "url": "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/",
-          "domain": "citybiz.co",
-          "date": "2026-12-17",
-          "quote": "Nvidia has said it may provide residual-value support for up to 25% of some projects. The support is intended to help lenders assess financing for borrowers with weaker credit profiles."
-        },
-        {
-          "url": "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips",
-          "domain": "yourstory.com",
-          "date": "2026-12-17",
-          "quote": "Nvidia CEO Jensen Huang has previously said the company could backstop a portion of transactions under the platform."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Chips lose value as newer generations arrive, so the collateral could erode faster than the debt is repaid (cryptobriefing); AI Weekly calls chip generation risk the key concern for lenders. Bloomberg, via citybiz, says Nvidia's backstop is smaller than Broadcom's, which could complicate the talks."
-      },
-      "mechanism_type": "residual-value guarantee: the chipmaker promises lenders part of the hardware's resale value",
-      "stop": null
-    },
-    {
-      "n": 5,
-      "question": "Why would Nvidia guarantee part of the value of chips it has already sold?",
-      "answer": "It helps customers buy its chips without paying the whole bill up front, so more of them can buy. One source says this outright; Nvidia gave no comment, and its own announcement was not among the sources.",
-      "evidence": [
-        {
-          "url": "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips",
-          "domain": "yourstory.com",
-          "date": "2026-12-17",
-          "quote": "For Nvidia, such financing arrangements could help customers acquire its chips without paying the entire bill upfront."
-        },
-        {
-          "url": "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/",
-          "domain": "citybiz.co",
-          "date": "2026-12-17",
-          "quote": "Nvidia announced the program in August 2026, saying the platforms aim to mobilize more than $500 billion in third-party capital over time for AI computing infrastructure."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "Nvidia did not respond to requests for comment (citybiz), and no source links Nvidia's August announcement, so its own stated reason was not read. Searched: the five readable pages."
-      },
-      "mechanism_type": "vendor financing: the seller supports its buyers' credit to keep sales flowing",
-      "stop": "evidence_exhausted"
+     "url": "https://capefearadvisors.substack.com/p/the-rating-and-the-price",
+     "domain": "capefearadvisors.substack.com",
+     "date": "2026-12-12",
+     "quote": "the creditworthiness of the rated notes is strongly linked to that of the lessee"
     }
-  ],
-  "landing": {
-    "shows": "The money runs in a circle: Nvidia sells the chips, outside lenders fund the purchase, the chips are the security, and Nvidia promises to cover part of their resale value. The whole deal rests on one assumption, that a chip keeps enough value for the life of the loan. If older chips stay in demand, chip-backed lending keeps growing (Crypto Briefing cites Financial Times tallies of $232 billion by mid-December, a single-source figure). If each new generation sharply cuts the value of the last, lenders lean on Nvidia's backstop or ask for tighter terms. The signal that separates them is the final terms when the deal closes, especially the size of Nvidia's residual-value support and the loan's length compared with a chip's working life. These are early, unconfirmed talks.",
-    "open_question": "If a loan is only as safe as the chips behind it, what happens to the lenders when next year's chip makes this year's look old?"
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Gray thinks chips deserve more credit and expects lenders to give it. CoreWeave's August 2026 loan already leans partly on renewals."
+   },
+   "mechanism_type": "credit check: the lender grades the customer who must pay, before the kit",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why does a three-year life not frighten them?",
+   "answer": "Because the strictest deals are built so the debt shrinks before the chips lose their value. SpaceX pays 15% of the chips' price first, then equal slices each quarter, and nothing large is left at the end. Many other loans are not shown to do this.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-04",
+     "quote": "an amount equal to one-nineteenth of the financed cost of the applicable tranche"
+    },
+    {
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/03/apollo-apo-q3-2026-earnings-call-transcript/",
+     "domain": "fool.com",
+     "date": "2026-11-03",
+     "quote": "financing that fully amortizes over a fixed period, assumes no residual value and is further supported by guarantees from IG counterparties, offers the best combination of safety and return"
+    },
+    {
+     "url": "https://www.wing.vc/content/how-the-gpu-became-collateral",
+     "domain": "wing.vc",
+     "date": "2026-12-22",
+     "quote": "repay before you ever have to sell a used GPU, is the founding insight of the whole asset class"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A tracker finds only ten of 32 loans known to be repaid in full and three ending in one big payment. CoreWeave's first loan also ends in one, and its August 2026 loan outlasts its contracts by about two years."
+   },
+   "mechanism_type": "amortisation: the debt is paid off bit by bit while the chips lose value",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why trust the promise when the customer is not graded safe?",
+   "answer": "Because someone stronger covers part of the loss. One agency privately graded Anthropic one step below safe in June, by reports. Broadcom covers the gap up to 85% or 72.5% of what is owed on two earlier deals. Nvidia says up to 25%, case by case.",
+   "evidence": [
+    {
+     "url": "https://businessmodelanalyst.com/anthropic-17-billion-nvidia-chip-loan-quarter-backstop/",
+     "domain": "businessmodelanalyst.com",
+     "date": "2026-12-18",
+     "quote": "Kroll Bond Rating Agency assigned Anthropic a BB+ issuer rating in June, one notch below investment grade"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
+     "domain": "sec.gov",
+     "date": "2026-10-27",
+     "quote": "any difference between 72.5% of the outstanding amounts owed on the lease and the value of the AI racks received upon the sale of the assets at that time"
+    },
+    {
+     "url": "https://blogs.nvidia.com/blog/nvidia-ai-factory-compute/",
+     "domain": "blogs.nvidia.com",
+     "date": "2026-08-11",
+     "quote": "for up to 25% of an opportunity, assessed carefully on a project-by-project basis"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The helper can weaken at the same time as the customer, and a smaller Nvidia promise leaves more resting on Anthropic. S&P cut Nvidia's own grade on 22 December 2026."
+   },
+   "mechanism_type": "residual-value guarantee: the chip seller promises to cover part of any shortfall",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why would the chip seller take on that risk?",
+   "answer": "Because it sells more chips, to customers who cannot yet borrow cheaply without help.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-09",
+     "quote": "currently lack the ability to secure long-term infrastructure contracts and investment-grade financing capacity"
+    },
+    {
+     "url": "https://www.semafor.com/article/12/17/2026/anthropics-17b-chip-deal-takes-shape",
+     "domain": "semafor.com",
+     "date": "2026-12-17",
+     "quote": "That arrangement gets lenders more comfortable putting their money behind junk-rated borrowers like Anthropic."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Nvidia warns that fast technology change could cut what it recovers."
+   },
+   "mechanism_type": "vendor support: the seller lends its credit to its own customers",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do lenders want this business at all?",
+   "answer": "Because chip deals pay more than ordinary safe loans, for years, which suits insurers and other long-term savers.",
+   "evidence": [
+    {
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/11/03/apollo-apo-q3-2026-earnings-call-transcript/",
+     "domain": "fool.com",
+     "date": "2026-11-03",
+     "quote": "The chip financings that we're getting with single-A credits are 8.5% to 9%."
+    },
+    {
+     "url": "https://www.fool.com/earnings/call-transcripts/2026/10/22/blackstone-bx-q3-2026-earnings-call-transcript/",
+     "domain": "fool.com",
+     "date": "2026-10-22",
+     "quote": "the additional spread they can earn for the same underlying credit"
+    },
+    {
+     "url": "https://capefearadvisors.substack.com/p/the-rating-and-the-price",
+     "domain": "capefearadvisors.substack.com",
+     "date": "2026-12-12",
+     "quote": "They priced at 8.259 percent, 345 basis points over Treasuries, against an average US high-grade yield of 5.95 percent"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The higher rate is also a sign that the market sees more risk in this debt."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
   }
+ ],
+ "landing": {
+  "shows": "Lenders on the big public chip deals rely first on the customer's promise to pay, then in the strictest deals on fast repayment, and sometimes on a guarantee from the chip seller. The terms of Anthropic's own $17 billion loan are not public, so nobody outside the talks can say which of these protections it has.",
+  "open_question": "If the customer, the chip seller and the price of old chips all weaken at once, who is left to pay?"
+ }
 }

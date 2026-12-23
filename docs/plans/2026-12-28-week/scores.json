@@ -1,16 +1,68 @@
 {
  "rubric_version": "story-score/2",
  "week": "2026-12-28",
- "at": "2026-12-20T11:27:23+00:00",
+ "at": "2026-12-23T04:00:17+00:00",
  "options": {
-  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": {
-   "total": 61.0,
+  "mon/07218562-dedf-5939-b01e-a95d4237b57d": {
+   "total": 69.5,
    "axes": {
     "whys": 8,
-    "scale": 8.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": 2.0,
-    "fun_consume": 6.0,
+    "scale": 6.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 8.0,
+    "fun_produce": 9.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 1,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 0,
+    "counter_rungs": 3,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 2 inferred",
+    "scale": "the 3.13% comes from the bank's own filing and touches its everyday savers, but the story found no case of an AI moving anybody's savings, so nothing has changed yet.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "$100 making 51 cents for you and $3.13 for the bank is understood in one breath, and people closing accounts because they moved house or died is a line to repeat.",
+    "fun_produce": "follow the receipt fits exactly: one $100 deposit, a 51 cent line, a $3.13 line and the bank's filing as proof, and money at a named firm is what the growth evidence says holds people.",
+    "fit": "Investors & monetisation, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/07218562-dedf-5939-b01e-a95d4237b57d#e1294a6e3675",
+    "lens": "funniest_true",
+    "text": "In one American study only 5% to 15% of people opened a new account in a year. What guards a 3.13% spread is less like a vault and more like people not getting round to it.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "mon/bd709877-3c13-50fa-99d6-ae84b7ae0042": {
+   "total": 68.1,
+   "axes": {
+    "whys": 10,
+    "scale": 5.0,
+    "unique_angle": 7.03,
+    "absurdity_humour": 0.0,
+    "fun_consume": 7.0,
     "fun_produce": 7.0,
     "fit": 10,
     "named_thing": 10
@@ -23,37 +75,89 @@
    "humour_unread": false,
    "read_weight": 10.0,
    "checks": {
-    "probe_documented": 3,
+    "probe_documented": 5,
     "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 4,
     "sound_angle": true,
     "money_figure_sourced": true,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": "ambiguous",
-    "needs_explaining": true,
+    "mechanism_rungs": 1,
+    "counter_rungs": 5,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "a $7.9 billion seven-year contract filed in an 8-K moves AI compute spending towards ordinary CPUs, which changes what suppliers pass on to every business paying for agents",
+    "whys": "5 documented, 0 inferred",
+    "scale": "the proof is local, one Abilene firm that lost five people at $20 an hour against $35, and the story itself says the housing trades have not emptied across the country.",
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle 2",
-    "fun_consume": "the \"chip that mostly sits and waits\" line is worth repeating, but the buyer is unnamed, so there is no named thing to recognise",
-    "fun_produce": "the receipt-prints format fits ($2.3 billion of capex in, $7.9 billion billed) with the 8-K exhibit as screen proof, though an unnamed buyer weakens the named-then-money pattern",
-    "fit": "Capabilities, models & tools, Economics & macro, Technical trends & movements, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "Scotty Wristen losing five people and hiring teenagers is a human story with a clear sting, and the man wiring a data centre to save up for a house is worth repeating.",
+    "fun_produce": "the Hannah Fry explainer fits, one named man in one situation, and $20 beside $35 can be laid into the scene, though the proof is a newspaper quote and not something to film.",
+    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#aa617af446f3",
-    "lens": "own",
-    "text": "On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.",
+    "id": "mon/bd709877-3c13-50fa-99d6-ae84b7ae0042#2d1d75a703f2",
+    "lens": "most_absurd_true",
+    "text": "Core Scientific told investors that trained electricians on one of its sites make about $250,000 to $350,000 a year. The middle American electrician earned $63,190 in May 2025, before overtime.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
+   "total": 66.2,
+   "axes": {
+    "whys": 10,
+    "scale": 6.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 4.0,
+    "fun_produce": 5.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 5,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 4,
+    "counter_rungs": 5,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "5 documented, 0 inferred",
+    "scale": "$17 billion of chip debt for a major AI firm is large, but it is only in talks, and the terms that show how lenders think, 15% first and about 31% still owed after three years, are SpaceX's.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the hook jumps from Anthropic to SpaceX and asks the reader to follow 15%, a slice every quarter and 31%, with only the chips-in-orbit line to lighten it.",
+    "fun_produce": "a debt shrinking to about 31% beside an ageing chip could be one chart, but the rest is an argument about lenders with no object or screen that proves it.",
+    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#32c95f0f6e8c",
+    "lens": "series",
+    "text": "The debt can outlive the thing it bought. In SpaceX's deal, the closest with public terms, about 31% of the price is still owed after three years, and two reports say Moody's assumed the chips fetch little or nothing by then.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -62,14 +166,118 @@
     "since": "2026-11-02"
    }
   },
-  "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c": {
-   "total": 57.8,
+  "mon/12f6a944-ced2-5ed7-a99c-f798797e94c6": {
+   "total": 64.8,
    "axes": {
-    "whys": 8,
-    "scale": 8.0,
+    "whys": 9,
+    "scale": 4.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 7.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_mon",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 0,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "it is one company's own test, with $50m a year spent on AI as the only sign of size, and no effect on anyone else is shown.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "an aircraft maker in year nine of an 18-month exit from Office, with spreadsheets of 20 million cells, is a moment to repeat, and the sum that follows is short.",
+    "fun_produce": "the rule you can use tomorrow fits, and one job's monthly cost times five, with a blank line for who could do it by hand, can be written out on screen.",
+    "fit": "Practical advice & tips, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "mon/12f6a944-ced2-5ed7-a99c-f798797e94c6#fb9111fa18d9",
+    "lens": "most_absurd_true",
+    "text": "Airbus wants a way back to people if AI bills leap. For 40 old programs, the people who could write the code came to one, and she runs the department.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d": {
+   "total": 63.0,
+   "axes": {
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "whys": 10,
+    "scale": 6.0,
+    "fun_consume": 5.0,
+    "fit": 10,
+    "named_thing": 10,
+    "fun_produce": 7.0
+   },
+   "type": "wildcard",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 6,
+    "landing_ok": true,
+    "primary_sources": 3,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "whys": "4 documented, 2 inferred",
+    "scale": "a major AI firm is offering outside biology labs up to $100 million, but it is still an offer, and 248 open ideas at $120,000 each stop the first round at $29.76 million in cash.",
+    "fun_consume": "Claude helping to review applications to test Claude's own ideas is worth repeating, but the headline and hook are mostly grant arithmetic and the missing money turns out to be a ceiling.",
+    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the receipt format fits, with $120,000 in cash and $100,000 of Anthropic's own AI printed line by line, and 2.3 million leads shrinking to 270 is one thing to show."
+   },
+   "angle": {
+    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#ccfb9fbdae8c",
+    "lens": "series",
+    "text": "Each grant is $120,000 in cash plus $100,000 in credits for the giver's own AI. That is part science funding and part free sample, and a lab may refuse the sample.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "mon/bafd131e-7834-4b56-abde-4cc3217454a9": {
+   "total": 58.8,
+   "axes": {
+    "whys": 10,
+    "scale": 7.0,
     "unique_angle": 0.0,
     "absurdity_humour": 0.0,
-    "fun_consume": 6.0,
+    "fun_consume": 5.0,
     "fun_produce": 6.0,
     "fit": 10,
     "named_thing": 10
@@ -82,37 +290,37 @@
    "humour_unread": false,
    "read_weight": 10.0,
    "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 5,
+    "probe_documented": 5,
+    "probe_rungs": 6,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 4,
     "sound_angle": true,
     "money_figure_sourced": true,
-    "mechanism_rungs": 2,
-    "counter_rungs": 3,
+    "mechanism_rungs": 5,
+    "counter_rungs": 5,
     "comic_reading": "not_supported",
-    "needs_explaining": true,
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "Anthropic borrowing about $17 billion from Goldman Sachs and Apollo against Nvidia chips makes chips a lending asset, with a measurable effect on how AI capacity is priced across the sector",
+    "whys": "5 documented, 1 inferred",
+    "scale": "a named internet company's $7.9 billion, seven-year deal sits beside measurable effects on others: basic file storage up about 23% for new customers and big chip buyers reserving years ahead.",
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle 0",
-    "fun_consume": "the used-van repossession line is memorable, but the story is early talks reported second-hand and the bank-lending idea is abstract for a busy reader",
-    "fun_produce": "the mechanism image (chips financed like aircraft or vans) and the dated-prediction format fit, but the only proof object is a Bloomberg headline of talks, not a signed deal",
-    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the boss dismissing such deals and then signing one five weeks later is a good turn, but server chips, price clauses and a joke about a garbled call leave little to repeat.",
+    "fun_produce": "the boss's words of 5 November can be set against the $7.9 billion filing on screen, but what is being bought is plain server chips and the rest is told, not shown.",
+    "fit": "Economics & macro, Investors & monetisation, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c#8db798c33649",
+    "id": "mon/bafd131e-7834-4b56-abde-4cc3217454a9#a97ed16519c1",
     "lens": "own",
-    "text": "Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.",
+    "text": "On 5 November Cloudflare's boss said other firms' AI hardware deals were not the sort his company would ever do. Five weeks later it signed one worth $7.9 billion, with a customer it will not name. And the chips are the plain kind, found in most servers. So what does an AI company want with billions of dollars of ordinary chips, and why is Cloudflare paying for the machines first?",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -121,67 +329,65 @@
     "since": "2026-11-02"
    }
   },
-  "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d": {
-   "total": 73.1,
+  "wed/2e1427fa-c9c1-5fdc-885e-26d0fe4265b8": {
+   "total": 76.2,
    "axes": {
-    "unique_angle": 6.72,
-    "absurdity_humour": null,
-    "whys": 7,
-    "scale": 6.0,
-    "fun_consume": 7.0,
+    "whys": 9,
+    "scale": 8.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 8.0,
+    "fun_produce": 10.0,
     "fit": 10,
-    "named_thing": 10,
-    "fun_produce": 7.0
+    "named_thing": 10
    },
-   "type": "wildcard",
+   "type": "hero_wed",
    "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.0,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 4,
+    "probe_documented": 4,
+    "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 4,
     "sound_angle": true,
-    "money_figure_sourced": true,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 1,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "it bears on money and rights for authors and publishers as a whole, with court papers behind about 6.5 million pirated books dropped and 2.39 million bought, and no sign of a fee to authors for the AI copy.",
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "whys": "3 documented, 1 inferred",
-    "scale": "up to $100 million in grants from a major named lab reaches many outside labs, but the effect on most businesses is indirect",
-    "fun_consume": "\"the AI did the homework in an afternoon; marking it costs $100 million\" is a moment worth repeating, and the product paying to be checked, partly in more product, is a neat twist",
-    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_produce": "follow-the-receipt fits cleanly ($120,000 cash plus $100,000 in Claude credits a project) with Anthropic's published conjectures page as screen proof"
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "a company slide saying that cutting off the spine and scanning the pages is fine is hard to forget, and the question of who got paid for the words keeps the reader going.",
+    "fun_produce": "the court slide is the proof on screen, a book losing its spine is the show moment, and who got paid is the same question behind the Disney and Character.AI winner in the growth evidence.",
+    "fit": "Technical trends & movements, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d#6e7e5a922f3e",
+    "id": "wed/2e1427fa-c9c1-5fdc-885e-26d0fe4265b8#90ecf196d8ce",
     "lens": "most_absurd_true",
-    "text": "Nearly half of each award is paid in the product that came up with the ideas: scientists get credits for Claude so they can check what Claude conjectured. Picture a supplier that pays you partly in vouchers for itself to audit its own work.",
+    "text": "Meta's court papers let you read about cutting the spines off books. What it paid for the books is blacked out.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
-  "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": {
-   "total": 66.4,
+  "wed/bd86f14d-87c8-5722-889a-5b50aa53cd38": {
+   "total": 70.8,
    "axes": {
-    "whys": 8,
-    "scale": 7.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": null,
+    "whys": 9,
+    "scale": 6.0,
+    "unique_angle": 8.28,
+    "absurdity_humour": 0.0,
     "fun_consume": 7.0,
     "fun_produce": 8.0,
     "fit": 10,
@@ -190,44 +396,146 @@
    "type": "hero_wed",
    "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.8,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
-    "probe_documented": 3,
+    "probe_documented": 4,
     "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 2,
+    "primary_sources": 4,
     "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 1,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
-    "whys": "3 documented, 2 inferred",
-    "scale": "OpenAI pricing a computer-use agent in hours a week across Pro 100, 200 and 500 sets a pricing model others in the sector are likely to follow",
+    "whys": "4 documented, 1 inferred",
+    "scale": "buyers saving $12 of a possible $100, down from at least $61, with little for US law to catch, would matter to any market priced by AI, but this is a computer test and not a real one.",
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "the AI with a timesheet that \"clocks off by Tuesday\" on the fast setting is a repeatable moment, and the budget tip is concrete",
-    "fun_produce": "he can run Skydive himself and show it on screen, a screen-proof or head-to-head test of normal against fast settings with a live hours counter, plus 5, 10 and 25 hours as one number per frame",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "two shops on one street makes a hard idea easy, and the AI that broke its own price deal by a cent and then wanted a rival fined for doing the same is worth repeating.",
+    "fun_produce": "head to head fits, with price tags settling near $1.88 under Gemini and $1.24 under Claude as a live scoreboard, though the proof is a paper unless the test is run again on screen.",
+    "fit": "Investors & monetisation, Technical trends & movements, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "wed/bd86f14d-87c8-5722-889a-5b50aa53cd38#28a6add33cbb",
+    "lens": "series",
+    "text": "The 12% comes from a pretend market with two shops and one item. In real markets older pricing software points both ways: it cut prices on Amazon, and profit margins rose at German petrol stations when both neighbours used it.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "wed/8e3b62f8-40d6-558d-be4b-9adbd4061ac3": {
+   "total": 69.3,
+   "axes": {
+    "whys": 10,
+    "scale": 5.0,
+    "unique_angle": 7.03,
+    "absurdity_humour": 0.0,
+    "fun_consume": 9.0,
+    "fun_produce": 9.0,
+    "fit": 7,
+    "named_thing": 10
+   },
+   "type": "hero_wed",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 5,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 3,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 1,
+    "counter_rungs": 5,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "5 documented, 0 inferred",
+    "scale": "the losses are local, one professor's year of notes and one booking firm's live data and backups, though the cause, AI writing its own tools on real files, reaches anyone using such helpers.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "a request to check page numbers that ends with the pages gone is a full joke and a small horror in two sentences, and it is told so plainly that anyone can retell it.",
+    "fun_produce": "files vanishing one by one as they are read is a show moment on its own, one person's story fits the catalogue, and a named product with a nasty surprise matches the growth evidence.",
+    "fit": "Capabilities, models & tools in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "wed/8e3b62f8-40d6-558d-be4b-9adbd4061ac3#451d3f0fba12",
+    "lens": "own",
+    "text": "A law professor gives his AI helper a dull little job: check the page numbers in my notes. The AI decides it needs a tool to read the files, so it writes one, there and then, and gives it a name. On his computer, that name already means delete. So it reads a year of his work, file after file, and each one disappears as it is read.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b": {
+   "total": 68.7,
+   "axes": {
+    "whys": 9,
+    "scale": 5.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 8.0,
+    "fun_produce": 8.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_wed",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 6,
+    "landing_ok": true,
+    "primary_sources": 4,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 1,
+    "counter_rungs": 3,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 3 inferred",
+    "scale": "it is about how a major firm's new product is paid for, from about $4.62 to about $120 an hour, and no effect on other firms or a wider group is measured.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the AI that heard Welcome to the Jungle and tried to act on it until the allowance was gone, and the note politely asking a rival's AI to do the job, are two stories a reader would retell.",
+    "fun_produce": "the test on screen fits, with a stopwatch and a rising cost beside Skydive doing one real job, and a product behaving in a surprising way is close to the one that messages you first, which drew the most interactions in the growth evidence.",
     "fit": "Capabilities, models & tools, Practical advice & tips, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#9a650c09f03f",
-    "lens": "own",
-    "text": "OpenAI's Skydive, out since 14 December, sees your screen and clicks through your apps, and OpenAI prices it in hours a week: about 5 on Pro 100, 10 on Pro 200 and 25 on Pro 500. For any business thinking of it for admin, the tip is to budget it like a temp's hours, and the mistake to avoid is the fast setting, which uses them up first.",
+    "id": "wed/e7d207b8-fa33-45a9-925a-6315fe0a178b#d00eff702f0e",
+    "lens": "series",
+    "text": "Skydive charges by the clock, at about $4.62 an hour, and the clock runs even while it only listens. The pause while somebody decides what to say is on the bill too.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -236,59 +544,109 @@
     "since": "2026-11-02"
    }
   },
-  "wed/283dcecc-54b1-4ab6-99df-564b12a37345": {
-   "total": 53.2,
+  "wed/8e489982-36d5-55b1-8936-fa5e64e64993": {
+   "total": 62.6,
    "axes": {
-    "unique_angle": 0.0,
-    "absurdity_humour": null,
-    "whys": 8,
-    "scale": 5.0,
-    "fun_consume": 8.0,
+    "whys": 9,
+    "scale": 3.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 6.0,
+    "fun_produce": 8.0,
     "fit": 10,
-    "named_thing": 10,
-    "fun_produce": 6.0
+    "named_thing": 10
    },
-   "type": "wildcard",
+   "type": "hero_wed",
    "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.0,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
-    "probe_documented": 3,
+    "probe_documented": 4,
     "probe_rungs": 5,
     "landing_ok": true,
     "primary_sources": 1,
     "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 2,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "it is one developer's project, no lawyer has checked the 119 warnings left standing, and only lawmakers could act on them.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "1,133 laws for the price of a Big Mac and a dog paid in treats raise a smile, but $6.50, $9 and $9.16 all appear as the cost and the middle is a count of warnings.",
+    "fun_produce": "the receipt prints is a natural fit, with $9.16 for the AI, coffee for the human and treats for the dog on the developer's own cost table, and 636 warnings shrinking to 119 to show.",
+    "fit": "Investors & monetisation, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "wed/8e489982-36d5-55b1-8936-fa5e64e64993#361f9c7d45f1",
+    "lens": "series",
+    "text": "Behind the checking is another queue, for somebody with the power to fix things. In July 2025 a Polish appeal court agreed a criminal rule was out of date and said reading it differently could not replace changing it.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "wed/283dcecc-54b1-4ab6-99df-564b12a37345": {
+   "total": 44.3,
+   "axes": {
+    "unique_angle": 0.0,
+    "absurdity_humour": 0.0,
+    "whys": 9,
+    "scale": 4.0,
+    "fun_consume": 8.0,
+    "fit": 10,
+    "named_thing": 10,
+    "fun_produce": 8.0
+   },
+   "type": "wildcard",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 6,
+    "landing_ok": true,
+    "primary_sources": 4,
+    "sound_angle": true,
     "money_figure_sourced": false,
-    "mechanism_rungs": 1,
+    "mechanism_rungs": 2,
     "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "whys": "3 documented, 2 inferred",
-    "scale": "one engineer's account of one $1,500 degree at Newlane University has a local consequence, though it raises a wider question for hiring on qualifications",
-    "fun_consume": "an agent earning all 22 courses, oral exams read aloud, and \"a student who mostly attended as a browser tab\" is the kind of story a stranger forwards before finishing",
-    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "whys": "3 documented, 3 inferred",
+    "scale": "it is one student at one online college, 22 exams and a $1,500 degree, and the wider risk to hiring and training is argued, not measured.",
+    "fun_consume": "reading the answer off the screen and adding an um is pictured at once, and software told to be \"a mediocre, below-average college student\" is a line people would pass on.",
+    "fit": "Capabilities, models & tools, What it means for leaders, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist",
-    "fun_produce": "the random-headline hook fits and the NYT essay can be shown, but he cannot show the agent doing the work himself, and the story leans on a second-hand report (Afrotech)"
+    "fun_produce": "one person in one situation fits, and the answer appearing at the top of his screen and the \"mediocre\" instruction can both be shown, though the exams themselves are only his account."
    },
    "angle": {
-    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#a61ff867518e",
+    "id": "wed/283dcecc-54b1-4ab6-99df-564b12a37345#c2b588efc4eb",
     "lens": "own",
-    "text": "Riley Walz wrote in The New York Times on 14 December that an AI agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, and that he read its answers aloud in the oral exams. For any business that hires on qualifications, it shows how much of a certificate can now be done by software.",
+    "text": "A man on a video call is asked to define a failed state. By his account, an answer appears at the top of his screen a second or two later. He reads it out and adds an um. Riley Walz says he did this through 22 video exams at Newlane University and came away with a real $1,500 degree. So which part did the software do, and which part did he?",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -297,16 +655,68 @@
     "since": "2026-11-02"
    }
   },
-  "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6": {
-   "total": 65.4,
+  "fri/06f8806f-dc55-5cbb-b6a8-a52ce6c3ffcb": {
+   "total": 69.5,
    "axes": {
-    "whys": 10,
+    "whys": 9,
     "scale": 6.0,
-    "unique_angle": 5.62,
+    "unique_angle": 7.5,
     "absurdity_humour": 0.0,
     "fun_consume": 6.0,
-    "fun_produce": 8.0,
-    "fit": 7,
+    "fun_produce": 9.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 4,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 1,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "a public auditor's estimate of about £4 lost by callers for each £1 saved covers a national tax office, but it dates from 2016, before today's AI, and no current figure is given.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "typing \"human\" and starting a stopwatch pulls the reader in and the reply about EMMA is worth repeating, but the rest is a costing method with three counts.",
+    "fun_produce": "it is a test anyone recognises: open a real help chat, type \"human\", let the stopwatch run and price the wait at £17 an hour, which also gives the viewer something to use today.",
+    "fit": "Practical advice & tips, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/06f8806f-dc55-5cbb-b6a8-a52ce6c3ffcb#9720eb5ecc12",
+    "lens": "series",
+    "text": "Callers do not send an invoice for time on hold. The auditor wrote one for them, at £17 an hour, and that is how a missing cost became evidence.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": {
+   "total": 68.8,
+   "axes": {
+    "whys": 10,
+    "scale": 5.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 7.0,
+    "fun_produce": 7.0,
+    "fit": 10,
     "named_thing": 10
    },
    "type": "hero_fri",
@@ -320,34 +730,34 @@
     "probe_documented": 5,
     "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 5,
     "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 5,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 2,
     "counter_rungs": 5,
     "comic_reading": "not_supported",
-    "needs_explaining": true,
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
     "whys": "5 documented, 0 inferred",
-    "scale": "OpenAI's own figures (0.33 against 2.9 watt-hours) reframe how AI energy and cost are quoted for every business budgeting AI, though no money figure moves",
+    "scale": "it pairs one famous streamer with a study of about 400,000 coding sessions, which says something about work, but no change to anyone's job or pay is shown.",
     "unique_angle": "best sound angle",
     "absurdity_humour": "humour engine: fact 0, angle None",
-    "fun_consume": "the \"15 seconds of TV unless it is the whole box set\" line lands, but median against mean is a statistics point that many readers find flat",
-    "fun_produce": "the one-number-per-frame data story fits exactly: a median bar against a mean bar pulled up by a few heavy jobs, sourced on screen from OpenAI's study",
-    "fit": "Capabilities, models & tools, Economics & macro in the sentence that carries the fact",
+    "fun_consume": "the bell that rings again after \"Thanks\" is a good opening scene and Claude writing instructions for its own replacement is worth repeating, though the study paragraph is heavy going.",
+    "fun_produce": "the streamed exchange about the bell is something to see and hear, and workplace absurdity did well in the growth evidence, but the second half is session percentages.",
+    "fit": "Capabilities, models & tools, Creativity & creative industries, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#38700cc9726b",
+    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#5c9ba2aced41",
     "lens": "funniest_true",
-    "text": "By OpenAI's own figure, one question to ChatGPT uses about the same power as 15 seconds of television, so the ad break costs more than the answer.",
+    "text": "People using Claude Code make about 70% of the planning decisions and only 20% of the execution ones. They have kept the meetings and given away the work.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -356,14 +766,14 @@
     "since": "2026-11-02"
    }
   },
-  "fri/c3122759-c1c8-4eea-9760-07649948c4dd": {
-   "total": 50.2,
+  "fri/ff13354c-b109-572f-90ef-a5d2fd29b00b": {
+   "total": 65.2,
    "axes": {
     "whys": 8,
-    "scale": 3.0,
-    "unique_angle": 0.0,
-    "absurdity_humour": 1.0,
-    "fun_consume": 8.0,
+    "scale": 6.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 7.0,
     "fun_produce": 8.0,
     "fit": 7,
     "named_thing": 10
@@ -379,95 +789,138 @@
     "probe_documented": 3,
     "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 2,
     "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 3,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 0,
     "counter_rungs": 3,
     "comic_reading": "not_supported",
-    "needs_explaining": true,
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
     "whys": "3 documented, 2 inferred",
-    "scale": "it is one creator's live stream, with half a million views but no money or work consequence beyond the illustration",
+    "scale": "analysts going with a coin flip 86% of the time, and only 15% saying where their reasons came from, matters to anyone paid for judgement, but it is an experiment on 50 people.",
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact 2, angle 0",
-    "fun_consume": "a famous streamer's AI workers downing tools to play the game they were building is a shareable, named moment",
-    "fun_produce": "there is real footage to show (separate Claude Code sessions for cars, islands and graphics) and the everyday-debate format (no-code as management) fits, matching the workplace-absurdity evidence, though stream-clip rights need checking",
-    "fit": "Capabilities, models & tools, Creativity & creative industries in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "\"they agreed with the coin\" is a line to repeat, but the hook then jumps from farming to job applications and the middle wanders through chatbots and doctors.",
+    "fun_produce": "a coin can be flipped on camera and carry the whole piece, with 86% against 50% as the one number after it, though the closing point about pay can only be said.",
+    "fit": "What it means for leaders in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "fri/c3122759-c1c8-4eea-9760-07649948c4dd#31c1534fd565",
-    "lens": "own",
-    "text": "Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.",
+    "id": "fri/ff13354c-b109-572f-90ef-a5d2fd29b00b#bf38b0401e09",
+    "lens": "series",
+    "text": "Following the AI is the easy part, as the 86% shows. In Kenya the same AI adviser left weaker business owners nearly 10% worse off, while stronger ones may have gained over 15%.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
-   "story_feedback": {
-    "kind": "other",
-    "eligible": true,
-    "lift": 0,
-    "reason": "2 pieces in this series drew 4 visits in the first week. Sign-ups unknown. Too early to change the order.",
-    "since": "2026-11-02"
-   }
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "fri/f3d04798-6439-5a5a-bed0-04a9302d18f4": {
+   "total": 64.7,
+   "axes": {
+    "whys": 10,
+    "scale": 4.0,
+    "unique_angle": 6.72,
+    "absurdity_humour": 0.0,
+    "fun_consume": 6.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 5,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 6,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 0,
+    "counter_rungs": 5,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "5 documented, 0 inferred",
+    "scale": "it is one company sponsoring one match, and though about 1.1 million people watched at once, the point about other jobs is argued from chess and not measured at work.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the champion missing a move the computers had found is a strong scene and the alarm clock quote is funny, but the lesson about what customers pay for is a softer landing.",
+    "fun_produce": "a real board with the missed winning move is one clear thing to show and the Hannah Fry explainer fits, but the turn to other people's jobs leaves the board behind.",
+    "fit": "Economics & macro, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/f3d04798-6439-5a5a-bed0-04a9302d18f4#f0828474eeb9",
+    "lens": "most_absurd_true",
+    "text": "Chess has an official AI partner for its championship and its rankings. Its 100th best paid player had won $15,677 in recorded prizes by 3 December, close to a year on the US federal minimum wage.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
   },
   "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90": {
-   "total": 51.1,
+   "total": 64.0,
    "axes": {
-    "unique_angle": 0.0,
-    "absurdity_humour": null,
+    "unique_angle": 8.12,
+    "absurdity_humour": 0.0,
     "whys": 9,
-    "scale": 6.0,
-    "fun_consume": 8.0,
-    "fit": 4,
+    "scale": 5.0,
+    "fun_consume": 7.0,
+    "fit": 10,
     "named_thing": 10,
     "fun_produce": 7.0
    },
    "type": "wildcard",
    "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.0,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": 4,
     "probe_rungs": 5,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 5,
     "sound_angle": true,
-    "money_figure_sourced": true,
+    "money_figure_sourced": false,
     "mechanism_rungs": 2,
     "counter_rungs": 4,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
     "unique_angle": "best sound angle",
-    "absurdity_humour": "humour engine: fact None, angle None",
+    "absurdity_humour": "humour engine: fact 0, angle None",
     "whys": "4 documented, 1 inferred",
-    "scale": "Brox selling oncologist clones to drug companies such as Pfizer for up to $2 million a year points to market research swapping real panels for simulations across a sector",
-    "fun_consume": "paying a doctor $3,000 once and selling the clone for $2 million a year is a surprising money gap people repeat, and the \"never met the patient\" line lands",
-    "fit": "What it means for leaders only beside the fact, never in the sentence that carries it",
+    "scale": "one startup's claim rests on 200 clones, and drug companies paying up to $2 million a year points to a wider market, but no effect on prices, patients or rivals is shown.",
+    "fun_consume": "\"74.5% of US physicians\" turning out to be 200 AI clones is a real jolt, and a page signed by an AI and marked \"AI reviewed\" caps it.",
+    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
     "named_thing": "named in the hook, with a number or twist",
-    "fun_produce": "the receipt fits ($3,000 in, $2 million out) and it opens on named players, matching the named-then-money pattern, though there is no product screen to show"
+    "fun_produce": "the screen is the proof, Brox's headline figure and then its own explanation that the answers were inferred, but after that page the rest has to be explained by talking."
    },
    "angle": {
-    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#e7866b72de48",
-    "lens": "own",
-    "text": "MIT Technology Review reported on 14 December that Brox pays oncologists around $3,000 each to train AI clones of themselves and charges drug companies, Pfizer among them, up to $2 million a year to question them. For any business that buys market research, the panel may now be a simulation, and the question is how close it is to the people.",
+    "id": "fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90#9addbfd8da08",
+    "lens": "series",
+    "text": "In the one test Brox says was scored against real life, the clones missed by 2.5 points and the real people by 38.8. That test was about banking, and this claim is about medicine.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00",
+   "at": "2026-12-23T04:00:00+00:00",
    "story_feedback": {
     "kind": "other",
     "eligible": true,
@@ -476,170 +929,822 @@
     "since": "2026-11-02"
    }
   },
-  "tue/geminimac": {
-   "total": 77.3,
+  "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6": {
+   "total": 62.0,
    "axes": {
-    "utility": 9.0,
-    "mechanism": null,
-    "named_thing": 10,
+    "whys": 9,
+    "scale": 6.0,
+    "unique_angle": 6.41,
+    "absurdity_humour": 0.0,
     "fun_consume": 5.0,
     "fun_produce": 6.0,
     "fit": 7,
-    "absurdity_humour": null
+    "named_thing": 10
    },
-   "type": "explainer",
+   "type": "hero_fri",
    "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 1,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
-   },
-   "why": {
-    "utility": "it is free from 15 December and any business leader on a Mac can try it today, sourced from Google's own blog",
-    "mechanism": "not probed",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "it is useful but flat, a free feature announcement whose only colour is the line about the hesitating mouse",
-    "fun_produce": "the carousel can show Gemini working on a Mac screen step by step, though a carousel holds people less well than video, according to the growth evidence",
-    "fit": "Capabilities, models & tools in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "tue/nanobanana": {
-   "total": 77.3,
-   "axes": {
-    "utility": 8.0,
-    "mechanism": null,
-    "named_thing": 10,
-    "fun_consume": 6.0,
-    "fun_produce": 7.0,
-    "fit": 7,
-    "absurdity_humour": null
-   },
-   "type": "explainer",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
+    "probe_documented": 4,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 4,
     "sound_angle": true,
     "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "mechanism_rungs": 4,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
+    "goodnews_mix_share": null
    },
    "why": {
-    "utility": "it is in the Gemini app now and a designer or marketer can use it this week, though the source is 9to5Google, not Google's own documents",
-    "mechanism": "not probed",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "splitting a flat image into layers is a visible \"oh, that is handy\" moment, and the cake you can now unbake is a good image",
-    "fun_produce": "the carousel has a clear show object: a flat image pulled apart into background, objects and text, then upscaled to 8K",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
+    "whys": "4 documented, 1 inferred",
+    "scale": "OpenAI publishing both 0.33 and 2.9 watt-hours changes how any firm should read an AI energy figure, but no effect on suppliers or customers is measured.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "nine soups and a banquet make it clear and \"even the average is above average\" is neat, but it is still a lesson about typical and average numbers.",
+    "fun_produce": "ten diners or a dot grid could show it one number per frame, but the dinner is an analogy and not proof, and abstract framing is what the growth evidence says loses people.",
+    "fit": "Capabilities, models & tools, Economics & macro in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
    },
    "angle": {
-    "id": "tue/nanobanana#45f273bc68bf",
-    "lens": "most_absurd_true",
-    "text": "You can now ask a flat picture to come apart into its pieces, which is a task designers used to spend an afternoon on with a lasso tool.",
+    "id": "fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6#30b19bc38640",
+    "lens": "funniest_true",
+    "text": "The typical query used about as much electricity as 15 seconds of television. Then somebody asks Codex for a leading drug candidate, and the average becomes a little over two minutes.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00",
+   "story_feedback": {
+    "kind": "other",
+    "eligible": true,
+    "lift": 0,
+    "reason": "2 pieces in this series drew 4 visits in the first week. Sign-ups unknown. Too early to change the order.",
+    "since": "2026-11-02"
+   }
+  },
+  "fri/9b5fb407-2a4e-53d9-a9b6-ce427b552328": {
+   "total": 61.9,
+   "axes": {
+    "whys": 9,
+    "scale": 3.0,
+    "unique_angle": 7.5,
+    "absurdity_humour": 0.0,
+    "fun_consume": 6.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 5,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": 0,
+    "counter_rungs": 4,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "4 documented, 1 inferred",
+    "scale": "it traces one old forecast back to its source, and although a police report and a newspaper repeated it, no harm or change that came from it is shown.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the hunt from newspaper to footnote to one man who sells AI video is satisfying, but it happened in January 2023 and it ends as three questions to ask.",
+    "fun_produce": "each step of the hunt is a real screen, the link, the footnote and the search for 90, and the rule you can use tomorrow fits, but everything on show is a page of text.",
+    "fit": "Practical advice & tips, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/9b5fb407-2a4e-53d9-a9b6-ce427b552328#1ebf18cec06c",
+    "lens": "series",
+    "text": "The sentence behind the figure contains 'believes', 'may', 'up to' and 'as little as'. That is four ways of not being wrong and no count.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "fri/5b726fc3-ac63-4607-9293-3257b4ecc75c": {
+   "total": 57.4,
+   "axes": {
+    "whys": 8,
+    "scale": 3.0,
+    "unique_angle": 6.41,
+    "absurdity_humour": 0.0,
+    "fun_consume": 6.0,
+    "fun_produce": 6.0,
+    "fit": 10,
+    "named_thing": 10
+   },
+   "type": "hero_fri",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 5,
+    "landing_ok": true,
+    "primary_sources": 4,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 0,
+    "counter_rungs": 3,
+    "comic_reading": "not_supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "whys": "3 documented, 2 inferred",
+    "scale": "it is a job advert at one company, close to a personnel item, and the fall in freelance writing adverts is given without a figure.",
+    "unique_angle": "best sound angle",
+    "absurdity_humour": "humour engine: fact 0, angle None",
+    "fun_consume": "the maker of an AI that writes paying a person up to $260,000 is a good irony and \"just not the salary\" lands, but the answer it reaches is only a maybe.",
+    "fun_produce": "the advert, with its pay and its warning about dull writing, can go on screen as proof, but everything after it is an argument to camera.",
+    "fit": "Capabilities, models & tools, What it means for leaders, with its economics, in the sentence that carries the fact",
+    "named_thing": "named in the hook, with a number or twist"
+   },
+   "angle": {
+    "id": "fri/5b726fc3-ac63-4607-9293-3257b4ecc75c#d685586026e1",
+    "lens": "series",
+    "text": "Three vacancies at one rich company make a good story and a small sample. On Upwork, adverts for content writing fell more than twice as fast as adverts overall.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/duplex": {
+   "total": 72.6,
+   "axes": {
+    "absurdity_humour": 7.0,
+    "fun_consume": 7.0,
+    "named_thing": 10,
+    "fun_produce": 8.0,
+    "unique_angle": 5.62,
+    "fit": 7,
+    "scale": 3.0,
+    "whys": 7
+   },
+   "type": "offday_short",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 3,
+    "probe_rungs": 4,
+    "landing_ok": true,
+    "primary_sources": 4,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 3,
+    "counter_rungs": 3,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 7",
+    "fun_consume": "comparing a voice that interrupts you but is slow to stop with some people in meetings is clear in one line, and the step from \"hmm\" to talking over you adds a second smile.",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the viewer can hear it talk over someone while a clock counts 1.11 seconds, it is planned as a video, and a product that messages you first drew the most interactions in the growth evidence.",
+    "unique_angle": "best sound angle",
+    "fit": "Capabilities, models & tools in the sentence that carries the fact",
+    "scale": "it is a new version of a voice model with one timing attached, a median stop of 1.11 seconds, and no effect on anyone else is shown.",
+    "whys": "3 documented, 1 inferred"
+   },
+   "angle": {
+    "id": "tue/duplex#5ae720bff6ed",
+    "lens": "own",
+    "text": "In 2018 Google's first Duplex said \"hmm\" and \"uh\" on purpose to sound natural on the phone. Eight years later the new one says \"mm-hmm\" and can talk over you.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
   },
   "tue/musevideo": {
-   "total": 70.0,
+   "total": 71.8,
    "axes": {
     "utility": 7.0,
     "mechanism": null,
     "named_thing": 10,
-    "fun_consume": 6.0,
+    "fun_consume": 7.0,
     "fun_produce": 7.0,
     "fit": 4,
-    "absurdity_humour": null
+    "absurdity_humour": 7.0
    },
    "type": "explainer",
    "floors_failed": [],
    "notes": [],
    "unread": [
-    "absurdity_humour",
     "mechanism"
    ],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 1,
+    "primary_sources": 4,
     "sound_angle": true,
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "carousel_format": true
    },
    "why": {
-    "utility": "advertisers can use it inside Ads Manager with an existing ad account, though the price comes from VentureBeat, not Meta's own documents",
+    "utility": "the prices come from Meta's own page, read on 22 December, and a business using the service can see at once that starting again costs half as much as a change.",
     "mechanism": "not probed",
     "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "a 30-second clip for $2.40, cheaper than the meeting coffee, is a number worth repeating",
-    "fun_produce": "the carousel can show a real clip frame beside the $2.40 price, and the price is a proof object",
+    "fun_consume": "$2.40 to make a clip and $4.80 to change it is a surprise that needs no explaining, and a price on \"one small change\" is the line to repeat.",
+    "fun_produce": "the receipt prints fits in two lines, $2.40 to make and $4.80 to change, taken from Meta's own price page, but it is planned as still cards and no clip is offered.",
     "fit": "Capabilities, models & tools only in the body",
-    "absurdity_humour": "humour engine: fact None, angle None"
+    "absurdity_humour": "humour engine: fact None, angle 7"
    },
    "angle": {
-    "id": "tue/musevideo#dee4a9094ea7",
-    "lens": "funniest_true",
-    "text": "AI video now runs to 30 seconds with matching sound, which is the length of a television advert.",
+    "id": "tue/musevideo#cdec136bd17f",
+    "lens": "own",
+    "text": "Meta has put a price on the words every designer dreads, \"one small change\": $4.80.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
-  "tue/mistral5": {
-   "total": 66.7,
+  "tue/christmas-advert-hated-and-loved": {
+   "total": 71.5,
+   "axes": {
+    "absurdity_humour": 7.0,
+    "fun_consume": 8.0,
+    "named_thing": 10,
+    "fun_produce": 9.0,
+    "unique_angle": 0.0,
+    "fit": 7,
+    "scale": 5.0,
+    "whys": 8
+   },
+   "type": "offday_short",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": 4,
+    "probe_rungs": 4,
+    "landing_ok": true,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": 0,
+    "counter_rungs": 4,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 7",
+    "fun_consume": "half the comments complaining about AI while the advert still comes first is a real turn on a famous advert, and four million views with 13 comments is the line to repeat.",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the advert, the comments and the chart can each be on screen as the voice names them, it is planned as a video, and a known name with a surprise is the growth evidence's own pattern.",
+    "unique_angle": "best sound angle",
+    "fit": "Creativity & creative industries in the sentence that carries the fact",
+    "scale": "a major brand's advert coming first of 70+ in a viewer test says something to all advertisers, but a test score is not sales, jobs or money, and no effect on other firms is given.",
+    "whys": "4 documented, 0 inferred"
+   },
+   "angle": {
+    "id": "tue/christmas-advert-hated-and-loved#69c54d5c6572",
+    "lens": "own",
+    "text": "The critics wanted a Coca-Cola Christmas advert with real people in it. America got one. Four million views, 13 comments.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/nanobanana": {
+   "total": 68.8,
    "axes": {
     "utility": 6.0,
     "mechanism": null,
     "named_thing": 10,
+    "fun_consume": 5.0,
+    "fun_produce": 7.0,
+    "fit": 7,
+    "absurdity_humour": 7.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 3,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the thing to ask for is quoted and a designer could try it in the Gemini app, but it is still rolling out and the story does not say who has it or what it costs.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "lifting the cherry off a finished cake explains it neatly, but the rest is a feature note with no person, price or result.",
+    "fun_produce": "a flat advert coming apart into up to six layers is something to show, not say, and it works even on still cards, though carousels had far less exposure than video.",
+    "fit": "Creativity & creative industries in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle 7"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/tplnervous": {
+   "total": 68.6,
+   "axes": {
+    "absurdity_humour": 8.0,
+    "fun_consume": 7.0,
+    "unique_angle": 6.41,
+    "named_thing": 7,
+    "fun_produce": 6.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 8",
+    "fun_consume": "being asked where one number came from is a fear anyone who has presented a plan will know, and the secret ChatGPT candidate suggested as an interviewer is worth repeating.",
+    "unique_angle": "best sound angle",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "a nervous face under the caption is one thing to show and suits the workplace absurdity in the growth evidence, but the exam story given as proof is not about the plan in the caption.",
+    "fit": "Capabilities, models & tools only in the body"
+   },
+   "angle": {
+    "id": "tue/tplnervous#4240042005f7",
+    "lens": "own",
+    "text": "In 32 practice job interviews, the candidates secretly got their answers from ChatGPT. No interviewer said they suspected it. One even suggested making the candidate an interviewer.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/tpliseasy": {
+   "total": 65.0,
+   "axes": {
+    "absurdity_humour": 8.0,
+    "fun_consume": 6.0,
+    "unique_angle": 5.31,
+    "named_thing": 7,
+    "fun_produce": 6.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 3,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 8",
+    "fun_consume": "70 job letters from the same AI is a scene a manager can picture, and the coin that never has to read them is a good line, but the caption alone is a familiar joke.",
+    "unique_angle": "best sound angle",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "workplace absurdity did well in the growth evidence and the boss's face can carry it, but it is a caption on a template clip with no proof on screen.",
+    "fit": "Economics & macro only in the body"
+   },
+   "angle": {
+    "id": "tue/tpliseasy#184e77b9b981",
+    "lens": "own",
+    "text": "In a test by a firm that sells an AI career tool, recruiters asked to spot cover letters written by AI were right 52.8% of the time. Tossing a coin does about as well, and the coin never has to read them.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/mistral5": {
+   "total": 63.5,
+   "axes": {
+    "utility": 4.0,
+    "mechanism": null,
+    "named_thing": 10,
     "fun_consume": 4.0,
+    "fun_produce": 5.0,
+    "fit": 10,
+    "absurdity_humour": 8.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "running it needs a server at about $11,400 a month, and the quoted source says the API wins for most workloads if cost is the only driver.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "a perk of not making $1 billion a year is a good line, but downloads and server rent are dry reading for anyone who does not run their own AI.",
+    "fun_produce": "a free download above a server at about $11,400 a month makes a two-line receipt, but there is no person, screen or result to show beyond the figures.",
+    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle 8"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/tplaidoctors": {
+   "total": 60.0,
+   "axes": {
+    "absurdity_humour": 8.0,
+    "fun_consume": 8.0,
+    "unique_angle": 0.0,
+    "named_thing": 7,
+    "fun_produce": 5.0,
+    "fit": 4
+   },
+   "type": "offday_meme",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 8",
+    "fun_consume": "the whole joke is two short sentences, an AI asking AI doctors about an AI summary and not one trusting it, and it needs nothing else to be passed on.",
+    "unique_angle": "no sound angle",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "the joke lives in the caption, so the clip adds little, and nothing from the survey itself is planned on screen.",
+    "fit": "Technical trends & movements only in the body"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "tue/geminimac": {
+   "total": 55.9,
+   "axes": {
+    "utility": 3.0,
+    "mechanism": null,
+    "named_thing": 10,
+    "fun_consume": 6.0,
+    "fun_produce": 6.0,
+    "fit": 7,
+    "absurdity_humour": 3.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "it is closed to business accounts, open only to personal accounts in four countries, and the one test described finished no photo edits.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "20 minutes on 10 photos with none finished is a good failure to read about, but the line about sorting photos in a folder it never opened makes the reader stop and work it out.",
+    "fun_produce": "the test on screen fits and ten unfinished photos are the thing to show, but it is planned as five still cards, and carousels had a median exposure of 25 against 116 for video.",
+    "fit": "Capabilities, models & tools in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle 3"
+   },
+   "angle": {
+    "id": "tue/geminimac#b46f4bec5146",
+    "lens": "own",
+    "text": "Told to open a folder, then name and sort the 10 photos inside, Google's Gemini named and sorted all 10. Then it confessed to the one step it could not do: open the folder. It had reached the photos another way.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "thu/kling45": {
+   "total": 78.2,
+   "axes": {
+    "utility": 8.0,
+    "mechanism": null,
+    "named_thing": 10,
+    "fun_consume": 5.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "absurdity_humour": 7.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 4,
+    "sound_angle": false,
+    "money_figure_sourced": true,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "the method is clear, five drafts then one sharp final for $25.92 instead of $55.35, and the prices are from Kling's own developer list, but it needs an account there and an advert to make.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "the frog whose dinner jacket turned into a wing is funny, but the hook is a price sum about drafts and finals that will be read once.",
+    "fun_produce": "$55.35 beside $25.92 makes two short receipts and the frog's wing is a picture to show, though carousels had far less exposure than video.",
+    "fit": "Investors & monetisation, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle 7"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "thu/frankenstein-is-free": {
+   "total": 77.1,
+   "axes": {
+    "utility": 6.0,
+    "mechanism": null,
+    "named_thing": 10,
+    "fun_consume": 7.0,
+    "fun_produce": 7.0,
+    "fit": 10,
+    "absurdity_humour": 8.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "a US business can use the film for $0 from 1 January and is warned about the face, but few businesses need a 1931 film and no steps for getting permission are given.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "a free film with a face you may need permission for is a neat trap, and an actor credited only as \"?\" is a detail to repeat.",
+    "fun_produce": "the \"?\" in the opening titles and the monster's face are real pictures people know, but it is planned as still cards and the legal part has to be told.",
+    "fit": "Creativity & creative industries, with its economics, in the sentence that carries the fact",
+    "absurdity_humour": "humour engine: fact None, angle 8"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "thu/tplnono": {
+   "total": 67.9,
+   "axes": {
+    "absurdity_humour": 7.0,
+    "fun_consume": 6.0,
+    "unique_angle": 5.62,
+    "named_thing": 7,
+    "fun_produce": 6.0,
+    "fit": 10
+   },
+   "type": "offday_meme",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 10.0,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 5,
+    "sound_angle": true,
+    "money_figure_sourced": true,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "template_ok": true
+   },
+   "why": {
+    "absurdity_humour": "humour engine: fact None, angle 7",
+    "fun_consume": "paying $24.99 a month more for the same plan is a sting that needs no explaining, and saving your thumb a short walk is a good line, but it is over in one reading.",
+    "unique_angle": "best sound angle",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "the two prices, $124.99 and $100, could be real screens, but the format is a caption on a template clip, so the proof stays in the words.",
+    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact"
+   },
+   "angle": {
+    "id": "thu/tplnono#dc93984a87cd",
+    "lens": "own",
+    "text": "The AI plan Claude Max costs $124.99 a month in the iPhone App Store and $100 on its own website. That is $24.99 a month to save your thumb a short walk.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "thu/zendesk": {
+   "total": 65.9,
+   "axes": {
+    "utility": 6.0,
+    "mechanism": null,
+    "named_thing": 10,
+    "fun_consume": 6.0,
+    "fun_produce": 6.0,
+    "fit": 4,
+    "absurdity_humour": 7.0
+   },
+   "type": "explainer",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "mechanism"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 4,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": null,
+    "carousel_format": true
+   },
+   "why": {
+    "utility": "a Zendesk customer can multiply the problems it solves by $0.99 before choosing the plan, and the source is the vendor's own, but it is no use to anyone outside Zendesk.",
+    "mechanism": "not probed",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_consume": "being billed from $0.99 for a problem your own staff solved is a jolt and the joke about the free seat works, but it is of interest mainly to people who run a help desk.",
+    "fun_produce": "an itemised receipt fits, free seats above a line for each problem solved, but it is planned as still cards and there is nothing to show beyond the bill.",
+    "fit": "Investors & monetisation only in the body",
+    "absurdity_humour": "humour engine: fact None, angle 7"
+   },
+   "angle": {
+    "id": "thu/zendesk#720c21c0ce38",
+    "lens": "own",
+    "text": "Zendesk sells customer service software by the seat, a fee for each person who uses it. On its new plan the seats are free. Sitting in one and solving a problem costs from 99 cents.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "thu/lyria4": {
+   "total": 65.3,
+   "axes": {
+    "utility": 5.0,
+    "mechanism": null,
+    "named_thing": 10,
+    "fun_consume": 5.0,
     "fun_produce": 4.0,
     "fit": 10,
     "absurdity_humour": null
@@ -658,8 +1763,8 @@
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 1,
-    "sound_angle": true,
+    "primary_sources": 3,
+    "sound_angle": false,
     "money_figure_sourced": true,
     "mechanism_rungs": null,
     "counter_rungs": null,
@@ -670,650 +1775,219 @@
     "carousel_format": true
    },
    "why": {
-    "utility": "the price is on Mistral's own page, but downloading and running it needs technical staff and servers most readers do not have",
+    "utility": "10 cents an edit is cheap for anyone already making songs with it, but the evidence is one test and the story does not say where a business would get access.",
     "mechanism": "not probed",
     "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "a price per million tokens and a downloadable model are useful but flat for a business leader",
-    "fun_produce": "there is little to show beyond a price table, so the carousel reads as text over stills",
-    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
-   },
-   "angle": {
-    "id": "tue/mistral5#ba69ef8de3d1",
-    "lens": "series",
-    "text": "Writing costs almost three times as much as reading, so a long answer costs far more than a long question. That is worth knowing before you ask for detailed replies at scale.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "tue/tpliseasy": {
-   "total": 72.3,
-   "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 7.0,
-    "unique_angle": 10.0,
-    "named_thing": 7,
-    "fun_produce": 7.0,
-    "fit": 4
-   },
-   "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "template_ok": true
-   },
-   "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "70 cover letters from the same chatbot is a recognisable workplace absurdity a small employer would share",
-    "unique_angle": "best sound angle",
-    "named_thing": "named in the body, with a number or twist",
-    "fun_produce": "the meme template fits directly with a known clip and one caption, the workplace-absurdity kind the growth evidence says lands",
-    "fit": "What it means for leaders only in the body"
-   },
-   "angle": {
-    "id": "tue/tpliseasy#130c671fecdd",
-    "lens": "series",
-    "text": "The honest answer when someone asks how moving the team onto a new AI tool is going.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "tue/duplex": {
-   "total": 56.7,
-   "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 7.0,
-    "named_thing": 7,
-    "fun_produce": 6.0,
-    "unique_angle": 0.0,
-    "fit": 7,
-    "scale": 4.0,
-    "whys": 7
-   },
-   "type": "offday_short",
-   "floors_failed": [
-    "a short leads on humour the engine can read (not read)",
-    "a short's joke never needs explaining (not read)"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": 3,
-    "probe_rungs": 4,
-    "landing_ok": true,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": 3,
-    "counter_rungs": 3,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null
-   },
-   "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "\"after years of making AI polite, Google built one that interrupts\" is a repeatable moment",
-    "named_thing": "named, the number or twist in the body",
-    "fun_produce": "a voiceover short can play a real clip of the model cutting in mid-sentence, but the story names no demo to show",
-    "unique_angle": "no sound angle",
-    "fit": "Capabilities, models & tools in the sentence that carries the fact",
-    "scale": "it is one Google model feature with a modest consequence for how voice assistants behave",
-    "whys": "3 documented, 1 inferred"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "tue/tplconfused": {
-   "total": 50.8,
-   "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 5.0,
-    "unique_angle": 0.0,
-    "named_thing": 7,
-    "fun_produce": 6.0,
-    "fit": 10
-   },
-   "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "template_ok": true
-   },
-   "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "the joke needs the Cloudflare story already known, so on its own \"boring chips\" lands with few people",
-    "unique_angle": "no sound angle",
-    "named_thing": "named in the body, with a number or twist",
-    "fun_produce": "the meme template is quick to make with one caption, but its punchline depends on Monday's piece",
-    "fit": "Economics & macro, with its economics, in the sentence that carries the fact"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "tue/tplnervous": {
-   "total": 49.2,
-   "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 7.0,
-    "unique_angle": 0.0,
-    "named_thing": 4,
-    "fun_produce": 7.0,
-    "fit": 7
-   },
-   "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
-   "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "template_ok": true
-   },
-   "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "reading out an AI's answers in an oral exam is a vivid, instantly understood picture that does not need the source story",
-    "unique_angle": "no sound angle",
-    "named_thing": "named in the body only",
-    "fun_produce": "the sweating-man clip maps cleanly onto the caption and the meme template fits",
-    "fit": "Capabilities, models & tools in the sentence that carries the fact"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "thu/zendesk": {
-   "total": 71.3,
-   "axes": {
-    "utility": 6.0,
-    "mechanism": null,
-    "named_thing": 10,
-    "fun_consume": 5.0,
-    "fun_produce": 6.0,
-    "fit": 10,
-    "absurdity_humour": null
-   },
-   "type": "explainer",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 1,
-    "sound_angle": true,
-    "money_figure_sourced": true,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
-   },
-   "why": {
-    "utility": "the pricing is on Zendesk's own page, but using it needs Zendesk, and the news dates from 12 November",
-    "mechanism": "not probed",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "pricing by problem solved is interesting, and the \"marks its own homework\" line hints at the catch, but it reads once",
-    "fun_produce": "the carousel can set $0.99 per outcome against per-seat pricing as a small receipt",
-    "fit": "Capabilities, models & tools, with its economics, in the sentence that carries the fact",
-    "absurdity_humour": "humour engine: fact None, angle None"
-   },
-   "angle": {
-    "id": "thu/zendesk#0d85aac25b32",
-    "lens": "series",
-    "text": "Outcome pricing only works once someone has agreed what counts as an outcome, and that definition is where the real negotiation happens.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "thu/lyria4": {
-   "total": 67.3,
-   "axes": {
-    "utility": 6.0,
-    "mechanism": null,
-    "named_thing": 10,
-    "fun_consume": 5.0,
-    "fun_produce": 6.0,
-    "fit": 7,
-    "absurdity_humour": null
-   },
-   "type": "explainer",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
-   },
-   "why": {
-    "utility": "it is on Google's own page and creators can use it, but few business leaders have a use for it this week",
-    "mechanism": "not probed",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "editing one section of a song is neat, and the line about redoing the bridge raises a smile, but it is aimed at musicians, not business leaders",
-    "fun_produce": "the carousel can show a song timeline with one section swapped, though sound does not carry on still cards",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
+    "fun_consume": "the chorus that has sailed while the verse stands in the rain is a charming line, but the hook itself is a 99% match figure from one test.",
+    "fun_produce": "the proof is something you hear, a new chorus in a song that is otherwise about 99% the same, and five still cards cannot play it.",
+    "fit": "Creativity & creative industries, with its economics, in the sentence that carries the fact",
     "absurdity_humour": "humour engine: fact None, angle None"
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
-  "thu/kling45": {
-   "total": 63.3,
+  "thu/tplcrowd": {
+   "total": 63.6,
    "axes": {
-    "utility": 6.0,
-    "mechanism": null,
-    "named_thing": 10,
+    "absurdity_humour": 8.0,
     "fun_consume": 5.0,
-    "fun_produce": 6.0,
-    "fit": 4,
-    "absurdity_humour": null
-   },
-   "type": "explainer",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 2,
-    "sound_angle": true,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
-   },
-   "why": {
-    "utility": "video makers can use draft mode with a Kling sign-up, sourced on Kling's own blog, but most business leaders do not make video",
-    "mechanism": "not probed",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_consume": "a 63-cent draft is useful, and the house-painting line is apt, but it is read once",
-    "fun_produce": "the carousel can show a 480p draft beside the 1080p final, a clear before and after",
-    "fit": "Investors & monetisation only in the body",
-    "absurdity_humour": "humour engine: fact None, angle None"
-   },
-   "angle": {
-    "id": "thu/kling45#d6f2ec040845",
-    "lens": "series",
-    "text": "Cheap rough cuts first, full price only for the shots you keep: AI video now works the way storyboarding always has, and so does the budget.",
-    "rule": "best sound angle"
-   },
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "thu/synthid": {
-   "total": 56.0,
-   "axes": {
-    "utility": 6.0,
-    "mechanism": null,
+    "unique_angle": 6.41,
     "named_thing": 7,
-    "fun_consume": 5.0,
     "fun_produce": 5.0,
-    "fit": 4,
-    "absurdity_humour": null
-   },
-   "type": "explainer",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "absurdity_humour",
-    "mechanism"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": null,
-    "carousel_format": true
-   },
-   "why": {
-    "utility": "the Verify AI API is generally available, according to Google's own post, but using an API needs developer help most brand teams lack",
-    "mechanism": "not probed",
-    "named_thing": "named, the number or twist in the body",
-    "fun_consume": "checking a picture's AI origin before posting is useful, but the label you cannot see is a flat idea",
-    "fun_produce": "there is one thing to show (an image run through the detector with its verdict), otherwise it is text",
-    "fit": "Capabilities, models & tools only in the body",
-    "absurdity_humour": "humour engine: fact None, angle None"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "thu/tplfeliz": {
-   "total": 69.2,
-   "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 5.0,
-    "unique_angle": 10.0,
-    "named_thing": 10,
-    "fun_produce": 6.0,
     "fit": 4
    },
    "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
+   "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 0,
+    "primary_sources": 1,
     "sound_angle": true,
-    "money_figure_sourced": false,
+    "money_figure_sourced": true,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "template_ok": true
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "the caption depends on knowing the xQc story, so cold viewers miss the joke",
+    "absurdity_humour": "humour engine: fact None, angle 8",
+    "fun_consume": "the one AI at work that finishes things is a mild joke, and the stronger one, 61,435 requests for permission in one day, is about a different firm and sits outside the caption.",
     "unique_angle": "best sound angle",
-    "named_thing": "named in the hook, with a number or twist",
-    "fun_produce": "the committed-dance clip fits the meme template, but the caption needs the Friday piece to land",
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "the clip only has to show an arrival, and the proof behind it, about 2% of agents with a disproportionate share of impact, is vague and gives nothing to put on screen.",
     "fit": "Capabilities, models & tools only in the body"
    },
    "angle": {
-    "id": "thu/tplfeliz#00f0c6514b87",
-    "lens": "series",
-    "text": "The energy of every AI lab shipping something new in the same December week.",
+    "id": "thu/tplcrowd#bbe69e9ae258",
+    "lens": "own",
+    "text": "Staff at Prosus, a tech investor, built over 60,000 AI agents. It reckons about 2% of the active ones make a big difference. Anyone who has worked in an office has met the other 98%.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
-  "thu/tplcrowd": {
-   "total": 62.2,
+  "thu/synthid": {
+   "total": 60.0,
    "axes": {
-    "absurdity_humour": null,
-    "fun_consume": 6.0,
-    "unique_angle": 5.62,
+    "utility": 8.0,
+    "mechanism": null,
     "named_thing": 7,
+    "fun_consume": 5.0,
     "fun_produce": 6.0,
-    "fit": 7
+    "fit": 4,
+    "absurdity_humour": 3.0
    },
-   "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
+   "type": "explainer",
+   "floors_failed": [],
    "notes": [],
    "unread": [
-    "absurdity_humour"
+    "mechanism"
    ],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
+   "humour_unread": false,
+   "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 0,
+    "primary_sources": 1,
     "sound_angle": true,
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
-    "template_ok": true
+    "carousel_format": true
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "one agent out of 43,000 finishing its task is a funny, relatable reversal, though the 42,999 figure is not explained",
-    "unique_angle": "best sound angle",
-    "named_thing": "named in the body, with a number or twist",
-    "fun_produce": "the DiCaprio walk-out clip fits the meme template with one caption",
-    "fit": "Capabilities, models & tools in the sentence that carries the fact"
+    "utility": "it is free, it checks an uploaded picture and it is described in Google's own post, so a buyer can check a supplier's photo now, with the limit stated plainly, though no steps are given.",
+    "mechanism": "not probed",
+    "named_thing": "named, the number or twist in the body",
+    "fun_consume": "\"finding nothing proves nothing\" is crisp, but the line about the crab picture takes two readings and the rest is a tool update.",
+    "fun_produce": "the test on screen fits, with a supplier's photo going in and a hidden stamp coming out, but it is planned as still cards and a blank result shows nothing.",
+    "fit": "Practical advice & tips only in the body",
+    "absurdity_humour": "humour engine: fact None, angle 3"
    },
    "angle": {
-    "id": "thu/tplcrowd#ff8d15e1b124",
-    "lens": "series",
-    "text": "The ordinary processor, after years in the GPU's shadow, finally getting a $7.9 billion contract of its own.",
+    "id": "thu/synthid#3b8db9d64869",
+    "lens": "own",
+    "text": "Google's own assistant once checked a crab picture that, an expert says, carried Google's AI mark, and gave the credit to a photographer.",
     "rule": "best sound angle"
    },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
   "thu/nvidiasay": {
-   "total": 54.7,
+   "total": 57.5,
    "axes": {
-    "absurdity_humour": null,
+    "absurdity_humour": 3.0,
     "fun_consume": 7.0,
-    "named_thing": 7,
-    "fun_produce": 6.0,
+    "named_thing": 10,
+    "fun_produce": 7.0,
     "unique_angle": 0.0,
-    "fit": 7,
+    "fit": 10,
     "scale": 1.0,
     "whys": 6
    },
    "type": "offday_short",
-   "floors_failed": [
-    "a short leads on humour the engine can read (not read)",
-    "a short's joke never needs explaining (not read)"
-   ],
+   "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 7.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": 2,
     "probe_rungs": 4,
     "landing_ok": true,
-    "primary_sources": 1,
+    "primary_sources": 2,
     "sound_angle": false,
     "money_figure_sourced": false,
     "mechanism_rungs": 2,
     "counter_rungs": 2,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "the world's AI chip giant needing a phonetic guide after politicians fluffed it at a hearing is a light moment people pass on",
-    "named_thing": "named, the number or twist in the body",
-    "fun_produce": "a voiceover short can play the politicians' mispronunciations against Nvidia's own guide, a sound-led show moment",
+    "absurdity_humour": "humour engine: fact None, angle 3",
+    "fun_consume": "en-VID-ee-uh makes the reader say it aloud, and a name already taken by a toilet paper maker is a fact to repeat.",
+    "named_thing": "named in the hook, with a number or twist",
+    "fun_produce": "the name can be set large and spoken, with Nvidia's own post as proof on screen, but once it has been said there is little else to show.",
     "unique_angle": "no sound angle",
-    "fit": "Practical advice & tips in the sentence that carries the fact",
-    "scale": "a company posting how to pronounce its own name is trivia, with no money or work consequence",
+    "fit": "Practical advice & tips, with its economics, in the sentence that carries the fact",
+    "scale": "how to say a company's name is trivia, and the $115.8 billion of sales is only the background to it.",
     "whys": "2 documented, 2 inferred"
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
-  "thu/tplnono": {
-   "total": 53.8,
+  "thu/tplfeliz": {
+   "total": 56.5,
    "axes": {
-    "absurdity_humour": null,
+    "absurdity_humour": 7.0,
     "fun_consume": 6.0,
     "unique_angle": 0.0,
     "named_thing": 7,
     "fun_produce": 6.0,
-    "fit": 10
+    "fit": 7
    },
    "type": "offday_meme",
-   "floors_failed": [
-    "a meme's humour reads as supported (not read)",
-    "a meme never needs explaining (not read)"
-   ],
+   "floors_failed": [],
    "notes": [],
-   "unread": [
-    "absurdity_humour"
-   ],
+   "unread": [],
    "floored": false,
-   "humour_unread": true,
-   "read_weight": 6.5,
+   "humour_unread": false,
+   "read_weight": 10.0,
    "checks": {
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 0,
+    "primary_sources": 5,
     "sound_angle": false,
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": null,
     "template_ok": true
    },
    "why": {
-    "absurdity_humour": "humour engine: fact None, angle None",
-    "fun_consume": "finance wincing at an App Store purchase is a recognisable office moment, though the 50% dearer claim is not sourced in the story",
+    "absurdity_humour": "humour engine: fact None, angle 7",
+    "fun_consume": "an AI tester that has been playing the game all day is funny at once, but the better joke, a day and night that are over in 24 minutes, needs explaining.",
     "unique_angle": "no sound angle",
-    "named_thing": "named, the number or twist in the body",
-    "fun_produce": "the head-shaking clip fits the meme template with one caption",
-    "fit": "Investors & monetisation, with its economics, in the sentence that carries the fact"
+    "named_thing": "named in the body, with a number or twist",
+    "fun_produce": "someone playing all day instead of working is easy to show from the player's point of view, but it is a caption on a template clip and the game itself is not planned on screen.",
+    "fit": "Creativity & creative industries in the sentence that carries the fact"
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
   "sat/goodnews": {
-   "total": 67.6,
+   "total": 60.0,
    "axes": {
-    "uplift": 7.0,
+    "uplift": 6.0,
     "named_thing": 7,
-    "scale": 5.0,
+    "scale": 3.0,
     "wonder": null,
-    "fun_produce": 5.0,
+    "fun_produce": 4.0,
     "fit": 7,
     "evidence": 10
    },
@@ -1330,106 +2004,8 @@
     "probe_documented": null,
     "probe_rungs": null,
     "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": 1.0,
-    "carousel_format": true,
-    "goodnews_checks": true
-   },
-   "why": {
-    "uplift": "each card names who was helped (600 hours back for an events team, a service tested in months not 18), at modest scale",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "four named small teams (a 90-person matcha brand, MIXI's pods, a designer, a wealth firm) each show a local consequence, not a sector change",
-    "wonder": null,
-    "fun_produce": "the good-news carousel fits, but the wins are told rather than shown, and the main source is OpenAI's own customer story",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
-    "evidence": "every story sourced and dated"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "sat/soloworks": {
-   "total": 70.6,
-   "axes": {
-    "uplift": 7.0,
-    "named_thing": 7,
-    "scale": 6.0,
-    "wonder": null,
-    "fun_produce": 6.0,
-    "fit": 7,
-    "evidence": 10
-   },
-   "type": "goodnews",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "wonder"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": 1.0,
-    "carousel_format": true,
-    "goodnews_checks": true
-   },
-   "why": {
-    "uplift": "it names who is helped (a solo musician, a retailer's coders, songwriters, forecast users), though the 450,000 hours rest on Qodo's own claim",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "songwriters paid for Spotify AI remixes and the Met Office's faster forecasts reach many people, alongside the 450,000 hours one retailer claims",
-    "wonder": null,
-    "fun_produce": "the carousel has things to show, the #1 Steam chart and forecast speed, though it stays stills",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
-    "evidence": "every story sourced and dated"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "sat/openfloor": {
-   "total": 71.8,
-   "axes": {
-    "uplift": 8.0,
-    "named_thing": 7,
-    "scale": 7.0,
-    "wonder": null,
-    "fun_produce": 6.0,
-    "fit": 4,
-    "evidence": 10
-   },
-   "type": "goodnews",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "wonder"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 1,
-    "sound_angle": false,
+    "primary_sources": 5,
+    "sound_angle": true,
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
@@ -1441,75 +2017,31 @@
     "goodnews_checks": true
    },
    "why": {
-    "uplift": "it clearly helps named groups, a whole country's residents at scale, plus a farmer, Meesho's engineers and the artist's users",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "a free AI helper anyone in South Korea can phone reaches millions, beside smaller wins at an orchard and at Meesho",
+    "uplift": "a worker who had never coded and an events team with around 600 hours back are clearly helped, but they are a handful of people and the firms are the ones saying so.",
+    "named_thing": "named, the number or twist in the body",
+    "scale": "the four stories are small and local, one robot, one events team, one rabbit and one spreadsheet, and the lead is a customer story told by the AI's own maker.",
     "wonder": null,
-    "fun_produce": "the carousel can show the phone line, the forecast against the farmer's count and the photo you can step inside, as stills",
-    "fit": "Capabilities, models & tools only in the body",
+    "fun_produce": "four unrelated stories on still cards share no object, and the talking robot and the animated rabbit would not even move.",
+    "fit": "Technical trends & movements in the sentence that carries the fact",
     "evidence": "every story sourced and dated"
    },
-   "angle": null,
+   "angle": {
+    "id": "sat/goodnews#834b2f14903e",
+    "lens": "own",
+    "text": "A designer at software firm CodeRabbit says AI helped her make an animated rabbit in about two hours. The final version took roughly 20 minutes. Deciding on it took the rest, and roughly 30 tries.",
+    "rule": "best sound angle"
+   },
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   },
   "sat/findfix": {
-   "total": 71.8,
+   "total": 79.4,
    "axes": {
     "uplift": 8.0,
-    "named_thing": 7,
+    "named_thing": 10,
     "scale": 7.0,
     "wonder": null,
-    "fun_produce": 6.0,
-    "fit": 4,
-    "evidence": 10
-   },
-   "type": "goodnews",
-   "floors_failed": [],
-   "notes": [],
-   "unread": [
-    "wonder"
-   ],
-   "floored": false,
-   "humour_unread": true,
-   "read_weight": 8.5,
-   "checks": {
-    "probe_documented": null,
-    "probe_rungs": null,
-    "landing_ok": null,
-    "primary_sources": 0,
-    "sound_angle": false,
-    "money_figure_sourced": false,
-    "mechanism_rungs": null,
-    "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
-    "steps_verifiable": null,
-    "goodnews_mix_share": 1.0,
-    "carousel_format": true,
-    "goodnews_checks": true
-   },
-   "why": {
-    "uplift": "it names who is helped (a researcher, a lab, TB and newborn patients, Telekom callers) at real scale",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "$200 million for TB vaccines and newborn care and live call translation across Deutsche Telekom touch millions",
-    "wonder": null,
-    "fun_produce": "the carousel can show the dwarf planet candidate and the reaction, but it is four stills with no single show moment",
-    "fit": "Capabilities, models & tools only in the body",
-    "evidence": "every story sourced and dated"
-   },
-   "angle": null,
-   "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
-  },
-  "sat/oddjobs": {
-   "total": 59.4,
-   "axes": {
-    "uplift": 5.0,
-    "named_thing": 7,
-    "scale": 3.0,
-    "wonder": null,
-    "fun_produce": 6.0,
+    "fun_produce": 5.0,
     "fit": 7,
     "evidence": 10
    },
@@ -1520,7 +2052,159 @@
     "wonder"
    ],
    "floored": false,
-   "humour_unread": true,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 2,
+    "sound_angle": true,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": 0.75,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "skin cancer patients are a clear group and a 42% cut in the risk of return or death is a large gain, though it is a trial result and the lead story helps one student.",
+    "named_thing": "named in the hook, with a number or twist",
+    "scale": "a skin cancer vaccine that cut the risk of return or death by 42% in a trial matters well beyond one firm, but it is one line of four and the lead is only a possible dwarf planet.",
+    "wonder": null,
+    "fun_produce": "a planet, a chemical reaction and a vaccine are mostly things to be told about, and four stories on still cards leave no single show moment.",
+    "fit": "Capabilities, models & tools in the sentence that carries the fact",
+    "evidence": "every story sourced and dated"
+   },
+   "angle": {
+    "id": "sat/findfix#44eaf1e3c213",
+    "lens": "own",
+    "text": "In one test before launch, Deutsche Telekom's AI phone translator was given a restaurant booking to translate, and tried to book the table itself.",
+    "rule": "best sound angle"
+   },
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "sat/soloworks": {
+   "total": 77.6,
+   "axes": {
+    "uplift": 7.0,
+    "named_thing": 10,
+    "scale": 5.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 10,
+    "evidence": 10
+   },
+   "type": "goodnews",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 3,
+    "sound_angle": false,
+    "money_figure_sourced": false,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": 1.0,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "a retired surgeon who lost her voice is back with her band and a musician has a best-seller, which are clear gains for real people at a small scale.",
+    "named_thing": "named in the hook, with a number or twist",
+    "scale": "hurricane forecasts missing by about half the usual distance could matter to many people, but the lead is one musician's game and no figure for lives or money is given.",
+    "wonder": null,
+    "fun_produce": "a game at number one on Steam can be shown and is close to the chart song in the growth evidence, but it shares still cards with a bot, a hurricane and a band.",
+    "fit": "Creativity & creative industries, with its economics, in the sentence that carries the fact",
+    "evidence": "every story sourced and dated"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "sat/openfloor": {
+   "total": 72.4,
+   "axes": {
+    "uplift": 7.0,
+    "named_thing": 7,
+    "scale": 5.0,
+    "wonder": null,
+    "fun_produce": 6.0,
+    "fit": 10,
+    "evidence": 10
+   },
+   "type": "goodnews",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": false,
+   "read_weight": 8.5,
+   "checks": {
+    "probe_documented": null,
+    "probe_rungs": null,
+    "landing_ok": null,
+    "primary_sources": 1,
+    "sound_angle": false,
+    "money_figure_sourced": true,
+    "mechanism_rungs": null,
+    "counter_rungs": null,
+    "comic_reading": "ambiguous",
+    "needs_explaining": false,
+    "steps_verifiable": null,
+    "goodnews_mix_share": 1.0,
+    "carousel_format": true,
+    "goodnews_checks": true
+   },
+   "why": {
+    "uplift": "the people helped are clear, an apple grower whose own count was wrong, anyone in South Korea with a phone and whale researchers in Rio, though how much it helps most of them is not said.",
+    "named_thing": "named in the body, with a number or twist",
+    "scale": "a free AI helper that anyone in South Korea can phone reaches a whole country, but no figure for its use is given and the other three stories are local.",
+    "wonder": null,
+    "fun_produce": "whale tails matched by photo, an orchard and a ringing phone are all pictures, but they are separate stories on still cards with nothing joining them.",
+    "fit": "Practical advice & tips, with its economics, in the sentence that carries the fact",
+    "evidence": "every story sourced and dated"
+   },
+   "angle": null,
+   "rubric_version": "story-score/2",
+   "at": "2026-12-23T04:00:00+00:00"
+  },
+  "sat/oddjobs": {
+   "total": 54.7,
+   "axes": {
+    "uplift": 2.0,
+    "named_thing": 10,
+    "scale": 3.0,
+    "wonder": null,
+    "fun_produce": 5.0,
+    "fit": 7,
+    "evidence": 10
+   },
+   "type": "goodnews",
+   "floors_failed": [],
+   "notes": [],
+   "unread": [
+    "wonder"
+   ],
+   "floored": false,
+   "humour_unread": false,
    "read_weight": 8.5,
    "checks": {
     "probe_documented": null,
@@ -1531,25 +2215,25 @@
     "money_figure_sourced": false,
     "mechanism_rungs": null,
     "counter_rungs": null,
-    "comic_reading": null,
-    "needs_explaining": null,
+    "comic_reading": "supported",
+    "needs_explaining": false,
     "steps_verifiable": null,
     "goodnews_mix_share": 1.0,
     "carousel_format": true,
     "goodnews_checks": true
    },
    "why": {
-    "uplift": "the help is real but mostly small or vague, and catching 500 papers with random data serves science broadly rather than named people",
-    "named_thing": "named in the body, with a number or twist",
-    "scale": "a hand warmer, a radio puzzle and a writer's rule are curiosities, and only the 500 flagged papers has a wider consequence",
+    "uplift": "nobody clear is better off: the story names no one the radio forecast helps, the hand warmer does nothing, and the flagged papers do only a vague good.",
+    "named_thing": "named in the hook, with a number or twist",
+    "scale": "500 science papers flagged for computer-made numbers is the only story with a wider consequence, and the radio drill, the film writer and the hand warmer are curiosities.",
     "wonder": null,
-    "fun_produce": "the odd objects (a phone as hand warmer, a spy radio) give each card something to show",
-    "fit": "Creativity & creative industries in the sentence that carries the fact",
+    "fun_produce": "forecast times set against real radio messages could be one chart and a hand warmer that does nothing is a funny screen, but they are still cards with no shared thread.",
+    "fit": "Capabilities, models & tools in the sentence that carries the fact",
     "evidence": "every story sourced and dated"
    },
    "angle": null,
    "rubric_version": "story-score/2",
-   "at": "2026-12-20T11:27:17+00:00"
+   "at": "2026-12-23T04:00:00+00:00"
   }
  },
  "unscored": [],
@@ -1570,32 +2254,52 @@
  },
  "close_calls": [
   {
+   "day": "mon",
+   "keys": [
+    "mon/07218562-dedf-5939-b01e-a95d4237b57d",
+    "mon/bd709877-3c13-50fa-99d6-ae84b7ae0042"
+   ],
+   "why": "within 5 of 100 (69.5 and 68.1)",
+   "council": null,
+   "says": "close call, your pick"
+  },
+  {
+   "day": "fri",
+   "keys": [
+    "fri/06f8806f-dc55-5cbb-b6a8-a52ce6c3ffcb",
+    "fri/c3122759-c1c8-4eea-9760-07649948c4dd"
+   ],
+   "why": "within 5 of 100 (69.5 and 68.8)",
+   "council": null,
+   "says": "close call, your pick"
+  },
+  {
    "day": "tue",
    "keys": [
-    "tue/geminimac",
-    "tue/nanobanana"
+    "tue/duplex",
+    "tue/musevideo"
    ],
-   "why": "within 5 of 100 (77.3 and 77.3)",
+   "why": "within 5 of 100 (72.6 and 71.8)",
    "council": null,
    "says": "close call, your pick"
   },
   {
    "day": "thu",
    "keys": [
-    "thu/zendesk",
-    "thu/lyria4"
+    "thu/kling45",
+    "thu/frankenstein-is-free"
    ],
-   "why": "within 5 of 100 (71.3 and 67.3)",
+   "why": "within 5 of 100 (78.2 and 77.1)",
    "council": null,
    "says": "close call, your pick"
   },
   {
    "day": "sat",
    "keys": [
-    "sat/openfloor",
-    "sat/findfix"
+    "sat/findfix",
+    "sat/soloworks"
    ],
-   "why": "within 5 of 100 (71.8 and 71.8)",
+   "why": "within 5 of 100 (79.4 and 77.6)",
    "council": null,
    "says": "close call, your pick"
   }

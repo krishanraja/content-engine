@@ -1,0 +1,11 @@
+Passages round the quotes used from this page; the whole page is at its link.
+
+ce, but that haven’t been confirmed by experiment. They’re more developed than hypotheses (especially in the everyday sense of that term), and each has been refined by our human scientists. Each Claude Conjecture puts forth a specific claim, describes the evidence for it, explains why it could be important, and suggests ideas for further research. Experiments will be critical in pursuing these conjectures—and we’re offering grants to researchers with the relevant expertise to design and conduct them. Scientists can apply for these grants with a form found alongside each conjecture on the catalog website (see below for more on how to apply). We’ve also begun testing some of the conjectures in our own lab. We have preliminary evidence supporting four
+
+[...]
+
+re. Scientists can apply for these grants with a form found alongside each conjecture on the catalog website. Applicants must be affiliated with an academic or nonprofit institution and must have its approval to apply. They must also have access to Claude through either Claude Enterprise or Team Plan, including the Claude Team plan for scientists. Each accepted project will get an initial award of $120,000 in cash—which includes up to $20,000 for indirect costs. On top of that, each project will receive an additional $100,000 in Claude credits through our AI for Science program. Grantees who share their progress publicly within six months (for example, in a paper, preprint, or publicly available dataset) can apply for additional funding. If a grantee’s inst
+
+[...]
+
+belong to them. We have no say over what they publish, although we ask that grantees share their results publicly—including null results—within six months. Researchers who have already been working on a closely related idea, or have related unpublished data, are also encouraged to apply. Applications are open today, and there’s no fixed deadline. One grant will be awarded per conjecture. Labs can apply for more than one award, but Anthropic may limit the number of applications per researcher or organization. We’ll start reviewing applications in the first week of January and aim to respond quickly. For full details, read the grant program terms. Researchers who want Claude’s help with these conjectures should also apply to our Lif

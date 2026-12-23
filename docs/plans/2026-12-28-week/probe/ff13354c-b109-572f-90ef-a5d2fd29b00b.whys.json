@@ -1,0 +1,171 @@
+{
+ "schema": "why-ladder/1",
+ "question": "When AI can copy what people are praised for at work, which human qualities are still worth paying extra for?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did employers stop paying extra for a polished, tailored job application?",
+   "answer": "Because it stopped telling them much. A tailored letter used to take effort, so it hinted at who would do the job well. Once AI could write one for anybody, employers on Freelancer.com no longer paid more for it.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/abs/2511.08785",
+     "domain": "arxiv.org",
+     "date": "2025-11-11",
+     "quote": "employers have a high willingness to pay for workers with more customized applications in the period before LLMs are introduced, but not after"
+    },
+    {
+     "url": "https://ide.mit.edu/insights/can-costly-signals-fix-hiring/",
+     "domain": "ide.mit.edu",
+     "date": "2026-07-29",
+     "quote": "generative AI has completely eroded that signal"
+    },
+    {
+     "url": "https://arxiv.org/html/2509.25054v2",
+     "domain": "arxiv.org",
+     "date": "2025-11-12",
+     "quote": "employers shifted toward alternative signals, including workers’ prior work histories"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "One freelance site and one kind of work, coding jobs. Danish pay records rule out effects on earnings or hours larger than 2% in the first two years after ChatGPT."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why is being warm and polite not a safe quality to fall back on?",
+   "answer": "Because warm words in writing can be copied too: health workers rated far more of a chatbot's replies empathetic than doctors'. And in records of small thank-you awards between colleagues, listening and empathy earned the least of 12 skills. Neither is a measure of wages, and no pay cut for warmth has been shown.",
+   "evidence": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148230/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2023-04-28",
+     "quote": "The proportion of responses rated empathetic or very empathetic (≥4) was higher for chatbot than for physicians (physicians: 4.6%, 95% CI, 2.1%-7.7%; chatbot: 45.1%"
+    },
+    {
+     "url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+     "domain": "reports.weforum.org",
+     "date": "2026-12-03",
+     "quote": "Active listening and empathy, 8 pairs, median award $45.7"
+    },
+    {
+     "url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf",
+     "domain": "reports.weforum.org",
+     "date": "2026-12-03",
+     "quote": "Leadership and social influence, 10 pairs, median award $66"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The doctors were volunteers writing short replies on a forum. In person, social skill has paid for decades: US jobs needing a lot of it grew by nearly 12 points as a share of work from 1980 to 2012."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why is good judgement not automatically safe either?",
+   "answer": "Because people lean on an AI that argues well, often without saying so. In one test, 50 trained analysts went with an AI's coin-flip preference 86% of the time, when 50% would mean no effect. Across 106 experiments, people working with AI did worse on average than the better of the two alone.",
+   "evidence": [
+    {
+     "url": "https://www.anthropic.com/research/agents-judgment-calls",
+     "domain": "anthropic.com",
+     "date": "2026-10-27",
+     "quote": "analysts went with their agent’s lean 86% of the time"
+    },
+    {
+     "url": "https://www.anthropic.com/research/agents-judgment-calls",
+     "domain": "anthropic.com",
+     "date": "2026-10-27",
+     "quote": "Experience and expertise did not predict who deferred."
+    },
+    {
+     "url": "https://www.nature.com/articles/s41562-024-02024-1",
+     "domain": "nature.com",
+     "date": "2024-10-28",
+     "quote": "on average, human–AI combinations performed significantly worse than the best of humans or AI alone"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The AI was told to argue for its view, both options were reasonable, the analysts were new to the subject, and the effect on their final advice was weaker. In the 106 experiments, pairs did better where the person started out ahead of the machine."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why, then, do some people still come out ahead with the same AI?",
+   "answer": "Perhaps because they choose better which advice to use, and know their own limits. In a Kenyan trial weaker business owners did nearly 10% worse with an AI adviser, while stronger ones may have done over 15% better. That reason is the authors' reading, not a separate test.",
+   "evidence": [
+    {
+     "url": "https://www.hbs.edu/ris/Publication%20Files/24-042_9ebd2f26-e292-404c-b858-3e883f0e11c0.pdf",
+     "domain": "hbs.edu",
+     "date": "2026-12-22",
+     "quote": "from which pieces of AI advice entrepreneurs selected and implemented"
+    },
+    {
+     "url": "https://www.nber.org/papers/w33021",
+     "domain": "nber.org",
+     "date": "2026-12-22",
+     "quote": "People who know they have low ability gain the most from working with AI."
+    },
+    {
+     "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+     "domain": "digitaleconomy.stanford.edu",
+     "date": "2026-08-12",
+     "quote": "Experienced workers show no comparable gap"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "There was no clear average effect in Kenya, and the stronger owners' gain is less certain. No study has yet shown either quality raising anyone's pay."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why don't more employers pay for that skill and grow it?",
+   "answer": "Probably because it is hard to see in a rehearsed interview, and the beginner jobs where it is learned are easy to stop funding. Each part has a source; joining them is an inference.",
+   "evidence": [
+    {
+     "url": "https://www.cityam.com/ai-enters-the-interview-room-as-mckinsey-ditches-rehearsed-graduate-answers/",
+     "domain": "cityam.com",
+     "date": "2026-12-16",
+     "quote": "There’s a vast preparation industry out there that helps candidates be best prepared for the process. So a lot of these stories are very prepared"
+    },
+    {
+     "url": "https://arxiv.org/abs/2611.31083",
+     "domain": "arxiv.org",
+     "date": "2026-11-23",
+     "quote": "After one year, GitHub Copilot adoption reduces quarterly technical hiring by 29% among review-induced adopters, with no effect on separations, overall technical headcount, or vacancy duration."
+    },
+    {
+     "url": "https://www.dallasfed.org/research/economics/2026/0224",
+     "domain": "dallasfed.org",
+     "date": "2026-02-24",
+     "quote": "Firms are going to find that AI is making this method of employee development cost-ineffective, at least in the short run."
+    },
+    {
+     "url": "https://www.theguardian.com/technology/2026/dec/21/ai-changes-work-jobs",
+     "domain": "theguardian.com",
+     "date": "2026-12-22",
+     "quote": "how do they get that judgment?"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Some already do. The chief economist of the payroll firm ADP says companies are paying more for skills such as judgement, and PwC is putting more than $100 million into teaching it."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Polish has lost its price on at least one hiring site, and neither warm words nor trained judgement is safe just for being human. Choosing which AI advice to use looks promising, but only in experiments so far, not in anyone's pay.",
+  "open_question": "If your best people were quietly following a machine's coin flip, how would you know?"
+ }
+}

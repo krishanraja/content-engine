@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "If AI can read every rule in a country for the price of a sandwich, what is left to pay for?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why were the errors there?",
+   "answer": "Law is a web of pointers, and each change moves something that other laws point at. The pointers elsewhere stay where they were.",
+   "evidence": [
+    {
+     "url": "https://mkardas.com/blog/reading-all-of-polish-law/",
+     "domain": "mkardas.com",
+     "date": "2026-12-11",
+     "quote": "Text moves, numbers change, and the references elsewhere stay where they were."
+    },
+    {
+     "url": "https://grantthornton.pl/publikacja/barometr-prawa-2026/",
+     "domain": "grantthornton.pl",
+     "date": "2026-04-16",
+     "quote": "W życie weszły 405 nowych przepisów dla firm, a 772 zmieniło swoje brzmienie."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Lexifina's US list has 5,915 of about 65,200 faults as pointers whose target later moved or went. It counts only that kind, so it is partial evidence against."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did nobody look?",
+   "answer": "Nobody was rewarded for tidying the law, and courts and officials quietly read a bad line the way it was meant. That nobody owned the whole is our reading.",
+   "evidence": [
+    {
+     "url": "https://www.gov.uk/government/publications/when-laws-become-too-complex/when-laws-become-too-complex",
+     "domain": "gov.uk",
+     "date": "2016-10-20",
+     "quote": "there is no compelling incentive to create simplicity or to avoid making an intricate web of laws even more complex"
+    },
+    {
+     "url": "https://mkardas.com/blog/reading-all-of-polish-law/",
+     "domain": "mkardas.com",
+     "date": "2026-12-11",
+     "quote": "Courts and officials often read a provision the way it was meant, not the way it was written."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Judges did look. The project counts about 1,030 rulings that call something a lawmaker's slip. The evidence on rewards is British, from 2013."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did reading everything cost too much?",
+   "answer": "Every page needed a paid person to read it. In American lawsuits, reading was most of the cost of handing over files.",
+   "evidence": [
+    {
+     "url": "https://www.rand.org/pubs/monographs/MG1208.html",
+     "domain": "rand.org",
+     "date": "2012-04-11",
+     "quote": "Review typically consumed about 73 percent of all production costs."
+    },
+    {
+     "url": "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/",
+     "domain": "wired.com",
+     "date": "2026-12-09",
+     "quote": "that staff would take anywhere from five to seven years"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A plain program could have found many dead pointers without AI, so price was not the only brake."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why is it cheap now?",
+   "answer": "The price of AI reading fell very fast, and one model can now take in a whole law at once, so it can compare a line with a definition many pages away.",
+   "evidence": [
+    {
+     "url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+     "domain": "epoch.ai",
+     "date": "2025-03-12",
+     "quote": "fell by 40x per year"
+    },
+    {
+     "url": "https://openai.com/index/gpt-4-research/",
+     "domain": "openai.com",
+     "date": "2023-03-14",
+     "quote": "Pricing is $0.03 per 1k prompt tokens"
+    },
+    {
+     "url": "https://mkardas.com/blog/reading-all-of-polish-law/",
+     "domain": "mkardas.com",
+     "date": "2026-12-11",
+     "quote": "SubQ Savant takes 4 million tokens in one request."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Launch offers flatter the price, but the $6.50 is worked out at the full rate. A rival says searching first beats holding everything in view, in its own test."
+   },
+   "mechanism_type": "economics",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does checking stay dear?",
+   "answer": "A warning is a question. Somebody must know what was meant, answer for the verdict and have the power to change the words. That holds today; whether AI takes over more of the checking is open.",
+   "evidence": [
+    {
+     "url": "https://mkardas.com/blog/reading-all-of-polish-law/",
+     "domain": "mkardas.com",
+     "date": "2026-12-11",
+     "quote": "Reading everything is now cheap. Checking it is the bottleneck."
+    },
+    {
+     "url": "https://www.saos.org.pl/judgments/533127",
+     "domain": "saos.org.pl",
+     "date": "2025-07-24",
+     "quote": "Nie można jednak koniecznej zmiany zastępować wykładnią."
+    },
+    {
+     "url": "https://daniel.haxx.se/blog/2026/05/26/the-pressure/",
+     "domain": "daniel.haxx.se",
+     "date": "2026-05-26",
+     "quote": "I spend almost all my days right now working through the list"
+    },
+    {
+     "url": "https://www.siliconrepublic.com/enterprise/dont-just-rearrange-the-deck-chairs-dentons-david-kirton-on-legal-ai-economics",
+     "domain": "siliconrepublic.com",
+     "date": "2026-12-22",
+     "quote": "In some cases, it’s often gone up because they’re still having to use legal to verify and correct and train"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some questions check well: 515 of 585 sure dead-pointer warnings held up in Nomystria. But only 1,017 of 6,186 doubtful ones did, and all the checking was by AI."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "An AI read 1,133 Polish laws for $6.50 at list price, but by a second AI's count only 119 of its 636 warnings held up. No lawyer has checked them, and only lawmakers can change a broken rule, so judgement and authority are the parts the $6.50 did not buy.",
+  "open_question": "If AI read everything your company has written tonight, whose job would the list be in the morning?"
+ }
+}

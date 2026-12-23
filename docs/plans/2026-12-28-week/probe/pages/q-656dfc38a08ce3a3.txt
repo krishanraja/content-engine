@@ -1,0 +1,7 @@
+Passages round the quotes used from this page; the whole page is at its link.
+
+Gemini platform pricing | Google Cloud Page Contents Gemini 3.8 Flash, Gemini 3.7 Flash, and CodeMender using these models are offered with introductory pricing of $0.75 / $3.75 per 1M tokens input / output through December 31, 2026. Starting January 1, 2027, standard pricing of $1.5 / $7.5 per 1M tokens input / output will apply. Gemini platform model pricing This page covers pricing for first-party Google generative AI models in Model Garden. Prices are listed in US Dollars (USD). If you pay in a currency other than USD, the prices listed in your currency on Cloud Platform
+
+[...]
+
+Global $4.00 $0.20 N/A Non-global $4.40 $0.22 N/A Text output (response and reasoning) Global $20.00 $20.00 N/A Non-global $22.00 $22.00 N/A Gemini Titanium Input (text, image, video, audio) Global $6.00 $0.30 $7.50 *** Non-global $6.60 $0.33 $8.25 *** Text output (response and reasoning) Global $30.00 $30.00 $30.00 Non-global $33.00 $33.00 $33.00 * Promotional pricing provided through 50% credits back on net spend on select models within a given period. Promotional pricing does not apply to Gemini 4 Argon Cyber Permissive, Gemini 4 Carbon Cyber Permissive and Gemini 4 Neon Cyber Permissive. ** Gemini 4 can generate completions up to 1 million tokens in length. When a completion exceeds 32K tokens in length, users will be charged for retrievable token usage even if the request ultimately fails due

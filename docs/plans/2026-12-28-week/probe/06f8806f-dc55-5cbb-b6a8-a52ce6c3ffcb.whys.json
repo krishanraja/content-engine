@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How do you tell if your AI help desk saved money, or just moved the waiting to your customers?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why can't the money saved tell you on its own?",
+   "answer": "It is one side of the sum. The saving is the firm's, and the lost time is the customers'. When the UK's public auditor counted both at the tax office, before today's AI, it estimated about £4 of extra cost to callers for each £1 saved.",
+   "evidence": [
+    {
+     "url": "https://www.nao.org.uk/wp-content/uploads/2016/05/The-quality-of-service-for-personal-taxpayers.pdf",
+     "domain": "nao.org.uk",
+     "date": "2016-05-25",
+     "quote": "for every £1 reduction in HMRC’s annual telephone transaction costs there has been approximately a £4 increase in the time and money cost to customers"
+    },
+    {
+     "url": "https://sjud.senate.ca.gov/system/files/2026-06/ab-1609-zbur-sjud-analysis.pdf",
+     "domain": "sjud.senate.ca.gov",
+     "date": "2026-06-30",
+     "quote": "Deploying a chatbot instead of hiring a human being saves money for the company"
+    },
+    {
+     "url": "https://www.nytimes.com/wirecutter/advice/bad-ai-customer-service/",
+     "domain": "nytimes.com",
+     "date": "2026-10-09",
+     "quote": "Finally, after spending over an hour attempting to get help from a human, I deleted my account."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The £4 prices a caller's hour at £17 and catches the worst months, and the auditor says it later improved. It covers automated phones and websites, so it is weak proof about today's AI help desks."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why doesn't the help desk's own score show the other side?",
+   "answer": "The score many help desks put first counts contacts that never reach a person, and one bot maker counts a customer who leaves without asking for more help as solved. Neither times a wait. In IKEA's live test a newer phone bot scored 148% higher than the old one, yet repeat calls within 30 minutes were 20% higher.",
+   "evidence": [
+    {
+     "url": "https://cxm.world/customer-experience/customers-would-pay-more-to-reach-a-human-agent/",
+     "domain": "cxm.world",
+     "date": "2026-10-01",
+     "quote": "contact centres still rank improving the handoff to human agents last among the priorities they set for their AI agents, and they put issue containment first"
+    },
+    {
+     "url": "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes",
+     "domain": "intercom.com",
+     "date": "2026-12-22",
+     "quote": "exits the conversation without requesting further assistance (assumed resolution)"
+    },
+    {
+     "url": "https://arxiv.org/abs/2612.30628",
+     "domain": "arxiv.org",
+     "date": "2026-12-18",
+     "quote": "by +148% overall"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A contact that never reaches a person can be a real success. New York utilities say many of these calls are simple payments the machine handles well, and callers can press 0 or say agent."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why count it as a win when nobody reaches a person?",
+   "answer": "A person costs dollars per contact and a machine costs far less. A second, thinner reason is that hassle can also cut refunds.",
+   "evidence": [
+    {
+     "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/",
+     "domain": "consumerfinance.gov",
+     "date": "2023-06-06",
+     "quote": "introduced in large part to reduce the costs of human customer service agents"
+    },
+    {
+     "url": "https://pricinginnovation.substack.com/p/zendesks-pricing-journey",
+     "domain": "pricinginnovation.substack.com",
+     "date": "2026-11-26",
+     "quote": "median cost of an assisted support contact at $13.50, against $1.84 for self-service"
+    },
+    {
+     "url": "https://hbr.org/2019/02/why-is-customer-service-so-bad-because-its-profitable",
+     "domain": "hbr.org",
+     "date": "2019-02-28",
+     "quote": "by forcing customers to jump through hoops, the organization helps curb its redress payouts"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "No source proves a named firm hid its exit to avoid refunds, and some hoops stop false claims."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why doesn't the work shrink as fast as the number of calls?",
+   "answer": "The easy questions go to the machine first, and the ones left for people take longer. The auditor found it at the UK tax office, and call centre firm Concentrix reports it across its clients. How much of the saving this eats at other firms is not known.",
+   "evidence": [
+    {
+     "url": "https://www.nao.org.uk/wp-content/uploads/2024/05/hmrc-customer-service.pdf",
+     "domain": "nao.org.uk",
+     "date": "2024-05-15",
+     "quote": "but these took 21% more time to handle on average"
+    },
+    {
+     "url": "https://www.nao.org.uk/wp-content/uploads/2024/05/hmrc-customer-service.pdf",
+     "domain": "nao.org.uk",
+     "date": "2024-05-15",
+     "quote": "of simpler queries to digital channels has contributed to an increase in average"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1803599/000180359926000027/cnxc-20251130.htm",
+     "domain": "sec.gov",
+     "date": "2026-01-28",
+     "quote": "Contacts in the voice and chat channels are increasingly complex and driving a trend of longer customer engagements"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "At Taobao time per chat still fell 3.2% across all chats, and the auditor offers other causes for HMRC's longer calls, such as falling efficiency."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do some firms cut the people before the machine has proved itself?",
+   "answer": "The saving shows in the firm's own budget at once, while the customer's lost time shows in nobody's. Documented for HMRC, inferred for companies in general.",
+   "evidence": [
+    {
+     "url": "https://www.nao.org.uk/wp-content/uploads/2016/05/The-quality-of-service-for-personal-taxpayers.pdf",
+     "domain": "nao.org.uk",
+     "date": "2016-05-25",
+     "quote": "released too many customer service staff before completing changes to its service"
+    },
+    {
+     "url": "https://www.nao.org.uk/wp-content/uploads/2024/05/hmrc-customer-service.pdf",
+     "domain": "nao.org.uk",
+     "date": "2024-05-15",
+     "quote": "proposals for reducing telephone services did not quantify the impact on customers"
+    },
+    {
+     "url": "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/",
+     "domain": "consumerfinance.gov",
+     "date": "2023-06-06",
+     "quote": "customers are only exposed to those features after they have selected the provider and are, therefore, somewhat locked into them"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Most have not cut: only 21% of service leaders told Gartner they had reduced human agents because of AI. Adam Levitin also argues that lost customers already punish poor service, though he gives no data."
+   },
+   "mechanism_type": "incentive",
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "The saving alone cannot tell you, because the customers' waiting is in no company account we read. When a public auditor counted both sides at the UK tax office, for automated phones and websites before today's AI, it estimated the callers' extra cost at about four times the saving.",
+  "open_question": "How long did your customers wait for a person before the bot arrived, and how long do they wait now?"
+ }
+}
