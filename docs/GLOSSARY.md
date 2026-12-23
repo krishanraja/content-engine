@@ -141,6 +141,9 @@ this repository start with a retired name.
   gate <Monday>`, the codes in `idea_checks.GATE_CODES`), among them `repeat` (no option repeats what went out in the
   last three weeks, or an earlier board's option he did not send back) and `aim` (from the 23 Nov board, every option says its
   shape, its aim, its funny line and its lookalike pattern).
+- **Head start.** A week of the ideas board researched before its own Sunday ideas run, so he can judge it early
+  (`ideas.json` `head_start`; plan-week `references/head-start.md`). That run finishes it, keeping what is on it, and
+  never starts it again. `python3 scripts/post-pack/board_feed.py head-start <Monday>` holds both to that.
 - **Lookalike step, the Instagram inspo sheet.** In the Sunday ideas run, the patterns read from the newest posts of
   Krish's Instagram inspo sheet (`python3 scripts/post-pack/lookalike.py`, through `GET
   /api/inspiration/instagram-sheet`), used to find similar or better stories on the web. A pattern from carousels
