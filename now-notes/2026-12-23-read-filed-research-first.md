@@ -1,0 +1,4 @@
+Status: The weekly ideas run now reads the research already filed on its week before it looks for anything new. The gather lists every filed document no idea on the board shows yet (`sources.json` `filed_research`: its id, day, short name, size and where to read it), and the run reads each one whole. Until now work filed ahead of a week sat unread, because the run never looked.
+Next: The Saturday 26 December run (week of 4 January) and the Saturday 2 January run (week of 11 January, which has filed research and no board yet) are the first to use it. Check that each names the documents it used and the ones it left.
+Changed: `board_feed.py gather` (the list, and NOT READ when the week's board cannot be read, so an empty list is never a guess), plan-week step 1 and `references/sources.md`, the Sunday ideas prompt, `docs/PUBLISH_BOARDS.md`. A document's title and note stay out of `sources.json`, because this repository is public.
+North Star check (2026-12-23): holds.
