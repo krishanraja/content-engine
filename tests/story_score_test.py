@@ -1008,11 +1008,17 @@ class HumourPass(unittest.TestCase):
         left = said['unread']
         self.assertGreater(len(left), 0)
         self.assertTrue(all(' angle ' in u for u in left), left[:3])
-        # The next day reads only what is left.
-        code, said = self.run_humour(200, today='2026-12-20')
-        self.assertEqual((code, said['reads'], said['unread']), (0, len(left), []))
-        self.assertEqual(said['kept'], 200)
-        self.assertEqual(self.run_humour(200, today='2026-12-21')[1]['reads'], 0, 'nothing is read twice')
+        # Each next day reads only what is left, for as many days as this real board takes: it is the live week's file, and
+        # a week with more ideas holds more angles than two days of the cap can read.
+        day, kept, rest = 20, 200, len(left)
+        while rest > 200:
+            code, said = self.run_humour(200, today=f'2026-12-{day}')
+            self.assertEqual((code, said['reads'], len(said['unread']), said['kept']), (2, 201, rest - 200, kept))
+            day, kept, rest = day + 1, kept + 200, rest - 200
+        code, said = self.run_humour(200, today=f'2026-12-{day}')
+        self.assertEqual((code, said['reads'], said['unread']), (0, rest, []))
+        self.assertEqual(said['kept'], kept)
+        self.assertEqual(self.run_humour(200, today=f'2026-12-{day + 1}')[1]['reads'], 0, 'nothing is read twice')
 
     def test_a_board_where_every_line_needs_explaining_blames_the_checker(self):
         """38 of 38 readings said so for a month, plain jokes among them, and nothing but a person could have noticed."""
