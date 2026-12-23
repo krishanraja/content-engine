@@ -308,6 +308,20 @@ class ImageLedCoversTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "size or format"):
                 pack_entries(receipt)
 
+    def test_individual_library_images_cannot_skip_the_cover_repeat_check_after_cutover(self):
+        out, _, _ = self.render_set()
+        spec = spec_from_file_location('post_pack_builder', ROOT / 'scripts/post-pack/build.py')
+        builder = module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        for entry in pack_entries(out / 'covers.json')[:4]:
+            with self.subTest(image=entry['file']):
+                post = dict(subject='Local review', subchannel='mind_the_gap', files=[entry])
+                _, planned = builder.plan(dict(post, date='2026-12-07'), self.base)
+                self.assertEqual(planned[0]['source'], Path(entry['file']))
+                for day in ('2026-12-08', '2026-12-21'):
+                    with self.assertRaisesRegex(builder.PackError, 'repeat check.*cover_set'):
+                        builder.plan(dict(post, date=day), self.base)
+
     def test_cover_warnings_survive_the_handoff_and_a_changed_run_cannot_replace_it(self):
         import pack_review
         import repeat_gate

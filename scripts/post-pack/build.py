@@ -305,6 +305,16 @@ def plan(post, base):
             name = source.name
         planned.append({'kind': kind, 'logos': [l for l in (entry.get('logos') or []) if isinstance(l, str)], 'evidence': entry.get('evidence') if isinstance(entry.get('evidence'), dict) else None, 'section': section, 'name': safe_name(name), 'purpose': purpose, 'source': source})
 
+    # A direct thumbnail or cover can have valid dimensions and a matching Library receipt while
+    # still missing the piece's repeat check. Only the complete run carries that evidence.
+    for image in planned:
+        if image.get('kind') not in ('thumbnail', 'substack-cover', 'vertical-cover') or 'source' not in image:
+            continue
+        sibling = image['source'].with_name('covers.json')
+        if sibling.is_file() and (not cover_run or sibling != cover_run.path):
+            import repeat_gate
+            if repeat_gate.binds(folder[:10]):
+                raise PackError('An individual Library image has no pack repeat check. ' + COVER_ROUTE)
     if cover_run:
         # Attach only the locally verified record, never a value supplied by post.json.
         for item in planned:
@@ -349,10 +359,7 @@ COVER_SET = (
 )
 SUBSTACK_COVER_FILE = COVER_SET[0][1]
 # Covers and thumbnails come only from the v5 Library's cover systems (Ruling, Krish, 2026-11-26; config/asset-routes.json):
-# make_covers.py writes covers.json, which a post's cover_set names. Until the Library is on the checkout, say so.
-COVER_ROUTE = ('Make the covers with python scripts/covers/make_covers.py <piece> --out <folder> and name its covers.json '
-               'as the post cover_set (config/asset-routes.json); if that script is not on this checkout, the v5 Library '
-               'is not on this checkout yet, and no other drawer stands in for it')
+COVER_ROUTE = visual_gate.COVER_ROUTE
 
 
 def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
@@ -538,7 +545,7 @@ def fact_checked_body(post, base):
 def visual_gate_or_refuse(post, planned, base):
     """Krish, 2026-10-10: every picture and video carries the real logos of
     the companies the piece names, a piece about volume shows real pages
-    piled up, and the cover comes from the house drawer with his face. Only
+    piled up, and the cover matches its production receipt. Only
     his own words in "visual_gate_override" let a pack through without."""
     found = visual_gate.problems(post, planned, fact_checked_body(post, base), base)
     override = post.get('visual_gate_override')
