@@ -20,6 +20,20 @@ def command(*args):
         return ''
 
 
+def ffmpeg_cores():
+    """Ask FFmpeg what it sees. No input bytes, rendered frames or output files."""
+    try:
+        run = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-loglevel', 'debug',
+                              '-f', 'rawvideo', '-s', '16x16', '-i', 'pipe:0', '-frames:v', '0', '-f', 'null', '-'],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                             encoding='utf-8', errors='replace', check=True, timeout=3)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    # Do not save the diagnostic stream. It can include local build details.
+    counts = re.findall(r'^detected ([1-9][0-9]{0,5}) logical cores?\r?$', run.stderr, re.MULTILINE)
+    return int(counts[0]) if len(counts) == 1 else None
+
+
 def runtime():
     info = dict(system=platform.system(), release=platform.release(), machine=platform.machine(),
                 python=platform.python_version())
@@ -31,6 +45,7 @@ def runtime():
     for name in ('ffmpeg', 'ffprobe'):
         match = re.match(name + r' version ([a-zA-Z0-9.+_-]+)', command(name, '-version'))
         info[name] = match[1] if match else None
+    info['ffmpeg_logical_cores'] = ffmpeg_cores() if info['ffmpeg'] else None
     return info
 
 
