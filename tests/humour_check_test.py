@@ -223,6 +223,25 @@ class SuppliedFacts(unittest.TestCase):
         self.assertTrue(hc.rejected(r['reason']) and not hc.capped(r['reason']), r)
 
 
+class MissingContext(unittest.TestCase):
+    """A line needs explaining when the reply lists anything missing (humour_check._needs_explaining). Until the pin of 23
+    Dec 2026 the engine never told the model what that list was for, so replies filled it with "speaker, setting and
+    audience" and every line on three boards needed explaining. This holds the pin to it, through the real package."""
+
+    def test_the_pinned_engine_tells_the_model_what_the_list_is_for(self):
+        try:
+            from humour_engine.analysis.prompt import candidate_tool_schema
+        except ImportError:
+            self.skipTest('humour-engine is not installed')
+        fields = candidate_tool_schema()['input_schema']['properties']
+        self.assertIn('before this reading works', fields['missing_context'].get('description') or '')
+        self.assertIn('go in limitations', fields['missing_context'].get('description') or '')
+
+    def test_a_reply_that_does_list_something_still_needs_explaining(self):
+        self.assertTrue(hc.labels(analysis(missing=['Who Dave is, which the joke turns on.']))['needs_explaining'])
+        self.assertFalse(hc.labels(analysis())['needs_explaining'])
+
+
 class Target(unittest.TestCase):
     def test_the_target_is_read_from_the_readings_own_field(self):
         own = {'labels_by_axis': {'mechanism': ['irony'], 'target': ['self'], 'register': []}, 'target_and_subject': {'target': 'institution'}}

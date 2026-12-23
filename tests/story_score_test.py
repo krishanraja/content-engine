@@ -973,20 +973,20 @@ class HumourPass(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.plans, ignore_errors=True)
 
-    def reader(self, allowed):
+    def reader(self, allowed, missing=()):
         def read(req):
             self.asked.append(req['request_id'])
             if len(self.asked) > allowed:
                 raise RuntimeError(self.CAPPED)
-            return analysis()
+            return {**analysis(), 'missing_context': list(missing)}
         return read
 
-    def run_humour(self, allowed, *argv, today='2026-12-19'):
+    def run_humour(self, allowed, *argv, today='2026-12-19', missing=()):
         self.asked = []
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             code = ss.main(['humour', self.WEEK, '--plans', str(self.plans), '--ledger', str(self.plans / f'{today}.jsonl'), *argv],
-                           kill=CLEAN, today=today, read=self.reader(allowed))
+                           kill=CLEAN, today=today, read=self.reader(allowed, missing))
         return code, json.loads(out.getvalue())
 
     def reads(self):
@@ -1013,6 +1013,19 @@ class HumourPass(unittest.TestCase):
         self.assertEqual((code, said['reads'], said['unread']), (0, len(left), []))
         self.assertEqual(said['kept'], 200)
         self.assertEqual(self.run_humour(200, today='2026-12-21')[1]['reads'], 0, 'nothing is read twice')
+
+    def test_a_board_where_every_line_needs_explaining_blames_the_checker(self):
+        """38 of 38 readings said so for a month, plain jokes among them, and nothing but a person could have noticed."""
+        needs, fine = {'needs_explaining': True}, {'needs_explaining': False}
+        board = lambda n, *also: {f'tue/{i}': {'line': x, 'fact': None} for i, x in enumerate([needs] * n + list(also))}  # noqa: E731
+        self.assertIn('all 8 readings', ss.same_answer(board(8)))
+        self.assertIsNone(ss.same_answer(board(8, fine)), 'one line that works proves the check still tells them apart')
+        self.assertIsNone(ss.same_answer(board(7)), 'seven can all agree by chance')
+        self.assertIsNone(ss.same_answer({'tue/a': {'line': None, 'fact': None, 'angles': {}}, 'tue/b': None}), 'nothing read says nothing')
+        self.assertNotIn('suspect_checker', self.run_humour(200, '--slots', 'fact,line')[1])
+        (self.folder / 'story' / 'reads.json').unlink()
+        said = self.run_humour(200, '--slots', 'fact,line', missing=['Speaker, setting and audience.'])[1]
+        self.assertIn('Suspect the checker', said['suspect_checker'])
 
     def test_a_refused_rerun_wipes_nothing_and_is_not_retried(self):
         self.run_humour(200, '--slots', 'fact,line')
