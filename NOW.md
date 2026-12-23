@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-22
-head: 41d9db9
+as_of: 2026-12-23
+head: 582f864
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,7 +32,7 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-22)
+## Where it is right now (as of 2026-12-23)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
@@ -44,14 +44,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - the weekly gather no longer stops on a plain notice. The engine's `empty` list holds two shapes, a {source, why} pair and a whole line, and `board_feed.py gather` read only the first, so a week with nothing published in the eight weeks before it (the week of 11 January, from 2 January) would have had no ideas run. Its self-test now carries both shapes. (2026-12-22)
 - The humour reads install working code again. humour-engine deleted an old build folder on 22 December, and pip then packaged the old copy still sitting in the commit this repository pinned, so the reader could not load. The pin is now ec752c3, which has no build folder. The Sunday ideas run now checks that the reader itself loads before it spends anything, not only that the package is there. (2026-12-22)
 - GitHub sometimes leaves a finished check saying it is still in progress. Auto-merge and the hourly stray guard now treat a check run that has a result and an end time as finished, and judge it by that result, so a fully green pull request is no longer held for ever. A failed one still holds the merge, and one with no result yet is still running. (2026-12-22)
-- A pull request here now merges itself only when every check on its exact last commit has finished and none failed, whatever the check is called, and both CI and the closeout check have run on it. Before, auto-merge and the hourly stray guard counted only the runs named CI, so a pull request could merge past a red closeout check. The guard now also merges only the commit it checked, and both leave a pull request labelled keep for Krish. Pull requests opened by GitHub's own token still wait, as they did before: GitHub holds their checks until a person presses Approve and run. (2026-12-22) (2026-12-22)
+- A pull request here now merges itself only when every check on its exact last commit has finished and none failed, whatever the check is called, and both CI and the closeout check have run on it. Before, auto-merge and the hourly stray guard counted only the runs named CI, so a pull request could merge past a red closeout check. The guard now also merges only the commit it checked, and both leave a pull request labelled keep for Krish. Pull requests opened by GitHub's own token still wait, as they did before: GitHub holds their checks until a person presses Approve and run. (2026-12-22)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-22 Build, inspection and restore share one output path. The board test reads UTF-8 input on Windows. See docs/CHECKED_PACKS.md for recovery.
 - 2026-12-22 The private review compares edits, saved source passages, file hashes and recovery points. Older checked packs need rebuilding. See docs/CHECKED_PACKS.md for the drill and docs/CAROUSEL-STANDARD.md for the slide refusals.
-- 2026-12-22 Seen on #1065, where now-md-untouched ended in success on 1 December and still says in_progress. Both rules read that commit as still running before this change and as green after it.
+- 2026-12-22 Auto-merge and the stray guard read a check run with a result and an end time as finished. Seen on #1065, where now-md-untouched ended in success on 1 December and still says in_progress. Both rules read that commit as still running before this change and as green after it.
 Older lines: `docs/history/2026-12-22-NOW-moved-5.md` (it names every earlier move) and `LOG.md`.
 
 
