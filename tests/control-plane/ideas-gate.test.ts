@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
@@ -8,7 +8,9 @@ import { validBody, hisOnlyRefusal } from '../../apps/control-plane/api/board/_c
 import { HELD_CHANGED, HELD_TITLE, OUTCOMES, approvedWhen, asSentence, optionSha } from '../../apps/control-plane/api/board/_gate'
 import { afterPress, ideaReport, placePick, preparePress, PressError } from '../../apps/control-plane/api/board/_presses'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler'
+import { approvedOption, newWords, recordWords } from '../../apps/control-plane/api/board/_ideaRecord'
 import { approval } from './_approvals'
+import { ideaRow, ideasDb } from './_ideasDb'
 
 // The ideas gate (docs/PUBLISH_BOARDS.md, "The ideas gate"). Krish, 2026-11-11: "Once I've completed it, ideas should
 // either be: filed away for later, rejected and learnt from, saved as a trend for a wider piece, improved for a future
@@ -224,7 +226,7 @@ describe('only his press approves, and his Approve puts exactly that idea on its
     const q: any = { select: () => q, eq: () => q, maybeSingle: async () => ({ data: { id: MON, state: 'seeded', scheduled_for: null, updated_at: 'u' }, error: null }),
       update: (u: Body) => { placed.push(u); const w: any = { eq: () => w, select: async () => ({ data: [{ id: MON }], error: null }) }; return w } }
     const fake = { from: () => q, rpc: async (_n: string, a: Body) => ({ data: { ok: true, revision: 1, body: a.p_body }, error: null }) }
-    const handler = createBoardHandler(async () => fake as never, { now: () => '2026-11-12T10:00:00Z' })
+    const handler = createBoardHandler(async () => fake as never, { now: () => '2026-11-12T10:00:00Z', ideas: async () => null })
     const put = async (who: 'krish' | 'operator') => {
       let status = 0; let out: any
       const res = { setHeader() {}, status(c: number) { status = c; return this }, json(v: unknown) { out = v } } as unknown as VercelResponse
@@ -254,6 +256,187 @@ describe('only his press approves, and his Approve puts exactly that idea on its
     expect(out).toMatchObject({ taste: 'filed' })
     expect(filed[0].body).toBe('We did this last month.')
     expect(await afterPress(db as never, { week: WEEK, collection: 'queue', id: 'mon-2', body, who: 'engine_operator', saved: { ok: true } })).toBeNull()
+  })
+})
+
+describe('his Approve on an idea the engine holds no record of, or one that says something else', () => {
+  // An idea may be proposed under a fresh UUID: nothing is written until he approves it, and then only by his own press.
+  const FRESH = '5b0c9a4e-6d5e-4b7e-9c53-1f0a2f6f7a11'
+  const OPTION = { id: FRESH, slug: 'rail-fares', so_what: 'Commuters pay for the delay.', story: 'A rail firm moved its fares and nobody noticed for a month.',
+    why_now: 'It was filed on 9 November.', source: { label: 'The filing', url: 'https://example.com/filing' }, pitch: { question: 'Who pays when the train is late?', headline: 'The fare rise nobody saw' } }
+  const PLAN = { days: { mon: [MON_OPTION, OPTION] } }
+  const NOW = '2026-11-12T10:00:00Z'
+  const ideas = async (week: string) => (week === WEEK ? PLAN : null)
+  /** The press as the board gives it to him, filled and prepared as the route does. */
+  const press = async (use: string | null = null) => {
+    const o = day(buildView(inputs({ pieces: [], approvals: [], ideas: PLAN })), 'mon').options.find(x => x.id === FRESH)!
+    const a = o.actions.find(x => (use ? x.kind === 'press' && x.body.use === use : x.kind === 'press' && x.outcome === 'approved')) as PressAction
+    const { id, body } = fillPress(a, a.words?.required ? 'His words.' : '', NOW)
+    return { collection: a.collection!, id, body: await preparePress(a.collection!, id, body) }
+  }
+  const after = async (f: ReturnType<typeof ideasDb>, over: Body = {}) =>
+    afterPress(f.db, { week: WEEK, who: 'Krish', saved: { ok: true, revision: 1 }, ...(await press()), ...over } as never, { now: () => NOW, ideas })
+  const place = (f: ReturnType<typeof ideasDb>, over: Body = {}) =>
+    placePick(f.db, { week: WEEK, day: 'mon', body: { idea_id: FRESH, series: 'follow_the_money', so_what: OPTION.so_what, story: OPTION.story }, now: NOW, option: OPTION, ...over } as never)
+  const AS_BEFORE = ['lane_slot', 'protected_at', 'scheduled_for', 'state', 'updated_at']
+
+  it('shows the idea with its five presses, and none but his Approve writes a row', async () => {
+    const o = day(buildView(inputs({ pieces: [], approvals: [], ideas: PLAN })), 'mon').options.find(x => x.id === FRESH)!
+    expect(o.held).toBeUndefined()
+    expect(o.actions.map(a => (a as PressAction).outcome)).toEqual(['approved', 'filed', 'rejected', 'trend', 'improved'])
+    const f = ideasDb()
+    for (const use of ['next_week', 'not_for_us', 'wider_piece_context', 'improve']) {
+      const p = await press(use)
+      expect(validBody(p.collection, p.id, p.body), use).toBe(true)
+      await after(f, p)
+    }
+    expect([f.rows, f.inserts, f.updates]).toEqual([[], [], []])
+  })
+
+  it('makes the record once from the option\'s own words, on no day, then puts it on its day as any other', async () => {
+    const f = ideasDb()
+    const out = await after(f)
+    expect(out!.placed).toEqual({ status: 'placed', date: '2026-11-16', record: 'made' })
+    expect(f.inserts).toHaveLength(1)
+    expect(f.inserts[0]).toMatchObject({ id: FRESH, idea: 'The fare rise nobody saw', thesis: OPTION.so_what, source_url: 'https://example.com/filing', source_snippet: OPTION.so_what,
+      source_type: 'week_research', origin: 'agent', state: 'seeded', source_captured_at: NOW, confidence: 0, distribution: [], title_norm: expect.any(String), content_hash: expect.any(String),
+      meta: { curation: expect.objectContaining({ classified_at: expect.any(String) }) } })
+    // No day (the gate decides that, on the update), no address another idea may already hold, and nothing a model made.
+    for (const k of ['scheduled_for', 'lane_slot', 'canonical_url', 'embedding']) expect(f.inserts[0]).not.toHaveProperty(k)
+    // The write that places it is the one every idea gets: a row just made already says these words.
+    expect(f.updates).toHaveLength(1)
+    expect(Object.keys(f.updates[0]).sort()).toEqual(AS_BEFORE)
+    expect(f.rows[0]).toMatchObject({ scheduled_for: '2026-11-16', state: 'drafting', lane_slot: 'follow_the_money', protected_at: NOW })
+    // The same press again finds it there.
+    expect((await after(f))!.placed).toEqual({ status: 'already', date: '2026-11-16' })
+    expect([f.inserts.length, f.updates.length]).toEqual([1, 1])
+  })
+
+  it('uses the words his press carried when the board\'s file cannot be read or no longer has them', async () => {
+    for (const read of [async () => null, async () => { throw new Error('down') }, async () => ({ days: { mon: [{ ...OPTION, story: 'Other words now.' }] } })]) {
+      const f = ideasDb()
+      const out = await afterPress(f.db, { week: WEEK, who: 'Krish', saved: { ok: true, revision: 1 }, ...(await press()) } as never, { now: () => NOW, ideas: read as never })
+      expect(out!.placed).toMatchObject({ status: 'placed', record: 'made' })
+      expect(f.inserts[0]).toMatchObject({ id: FRESH, idea: OPTION.so_what, thesis: OPTION.so_what })
+      expect(f.inserts[0]).not.toHaveProperty('source_url')
+    }
+    // An older board's story leads with its headline.
+    expect(recordWords(MON_OPTION)).toEqual({ idea: 'Oracle borrows to build.', thesis: MON_OPTION.so_what, source_url: null })
+    expect(recordWords({ story: 'Only a story.' })).toEqual({ idea: 'Only a story.', thesis: null, source_url: null })
+  })
+
+  it('makes one row when he presses twice at once', async () => {
+    const f = ideasDb()
+    const both = await Promise.all([place(f), place(f)])
+    expect(f.inserts).toHaveLength(1)
+    expect(f.rows).toHaveLength(1)
+    expect(both.map(b => b.status).sort()).toEqual(['already', 'placed'])
+    expect(f.updates).toHaveLength(1)
+  })
+
+  it('makes nothing for a press that carries no words, and says why', async () => {
+    const f = ideasDb()
+    const got = await place(f, { option: null, body: { idea_id: FRESH, series: 'follow_the_money', so_what: ' ', story: '' } })
+    expect(got).toEqual({ status: 'refused', date: '2026-11-16', error: 'the idea is not in the engine, and this Approve carries no words to record it with' })
+    expect(await place(f, { body: { idea_id: 'mon-2', so_what: 'Words.', story: 'Words.' } })).toMatchObject({ status: 'refused', error: 'the idea has no id of its own, so it cannot go on a day' })
+    expect(f.rows).toEqual([])
+    expect(await place(ideasDb([], { insertFails: true }))).toMatchObject({ status: 'refused', error: 'the idea is not in the engine, and its record could not be made' })
+  })
+
+  it('makes nothing for anyone else, nor for a save the board refused', async () => {
+    const f = ideasDb()
+    for (const who of ['engine_operator', 'growth', 'Claude Code', '']) expect(await after(f, { who })).toBeNull()
+    expect(await after(f, { saved: { ok: false } })).toBeNull()
+    process.env.ACCESS_CODE = 'synthetic-board-test'
+    process.env.ENGINE_OPERATOR_TOKEN = 'synthetic-operator'
+    const cookie = `cc_access=${createHash('sha256').update(process.env.ACCESS_CODE).digest('hex')}`
+    const handler = createBoardHandler(async () => f.db, { now: () => NOW, ideas })
+    const put = async (headers: Body) => {
+      const p = await press()
+      let status = 0, out: any
+      const res = { setHeader() {}, status(c: number) { status = c; return this }, json(v: unknown) { out = v } } as unknown as VercelResponse
+      await handler({ method: 'PUT', headers, query: { week: WEEK, collection: p.collection, id: p.id }, body: { body: p.body, revision: 0 } } as unknown as VercelRequest, res)
+      return { status, out }
+    }
+    expect(await put({ authorization: 'Bearer synthetic-operator' })).toMatchObject({ status: 403, out: { error: 'pick_is_his' } })
+    expect([f.rows, f.inserts, f.updates]).toEqual([[], [], []])
+    expect((await put({ cookie, origin: 'https://controlcenter.krishraja.com' })).out.placed).toEqual({ status: 'placed', date: '2026-11-16', record: 'made' })
+    expect(f.inserts).toHaveLength(1)
+  })
+
+  it('leaves the day to the gate: with no approval standing, the row waits on no day', async () => {
+    const f = ideasDb([], { approved: false })
+    expect(await place(f)).toEqual({ status: 'refused', date: '2026-11-16', error: 'the database found no approval of yours for it on this day' })
+    expect(f.rows[0]).toMatchObject({ state: 'seeded', scheduled_for: null })
+  })
+
+  it('brings a record on no day up to the words he approved, in the same write, and keeps the old ones with their date', async () => {
+    const was = { idea: 'The fare rise that never was', thesis: 'Nobody paid.', source_url: 'https://example.com/wrong', canonical_url: 'https://example.com/wrong', source_snippet: 'Nobody paid.' }
+    const f = ideasDb([ideaRow(FRESH, { ...was, meta: { week_option: { rank: 2 }, curation: { bucket: 'x' }, words_were: [{ at: '2026-11-10T08:00:00Z', idea: 'The first try' }] } })])
+    expect((await after(f))!.placed).toEqual({ status: 'placed', date: '2026-11-16', record: 'words' })
+    expect(f.inserts).toEqual([])
+    expect(f.updates).toHaveLength(1)
+    expect(f.updates[0]).toMatchObject({ scheduled_for: '2026-11-16', state: 'drafting', idea: 'The fare rise nobody saw', thesis: OPTION.so_what, source_url: 'https://example.com/filing', canonical_url: null, source_snippet: OPTION.so_what })
+    expect(f.rows[0].meta.week_option).toEqual({ rank: 2 })
+    expect(f.rows[0].meta.words_were).toEqual([{ at: '2026-11-10T08:00:00Z', idea: 'The first try' }, { at: NOW, ...was, curation: { bucket: 'x' } }])
+    // A thing the option does not give is left as it is.
+    expect(newWords(ideaRow(FRESH, was), { story: 'Headline: A new line. Hook: x' }, NOW)).toMatchObject({ idea: 'A new line.', thesis: 'Nobody paid.' })
+    expect(newWords(ideaRow(FRESH, was), { story: 'Headline: A new line. Hook: x' }, NOW)).not.toHaveProperty('source_url')
+  })
+
+  it('writes no words when the record already says them, or the option is not found: the same write as always', async () => {
+    const same = { idea: 'The fare rise nobody saw', thesis: OPTION.so_what }
+    for (const row of [{ ...same, source_url: 'https://www.example.com/filing/?utm_source=x' }, { idea: `${OPTION.so_what}\n\n${OPTION.story}`, thesis: 'A line a model wrote.' }]) {
+      const f = ideasDb([ideaRow(FRESH, row)])
+      expect(await place(f)).toEqual({ status: 'placed', date: '2026-11-16' })
+      expect(f.updates.map(u => Object.keys(u).sort())).toEqual([AS_BEFORE])
+      expect(f.rows[0]).toMatchObject(row)
+    }
+    // A long one, cut where the ideas run's own recording cuts it.
+    const long = { ...OPTION, story: 'It ran on. '.repeat(80).trim() }
+    expect(newWords(ideaRow(FRESH, { idea: `${long.so_what} ${long.story}`.slice(0, 500) }), long, NOW)).toBeNull()
+    for (const option of [null, undefined]) {
+      const f = ideasDb([ideaRow(FRESH, { idea: 'Something else' })])
+      expect(await place(f, { option })).toEqual({ status: 'placed', date: '2026-11-16' })
+      expect(f.updates.map(u => Object.keys(u).sort())).toEqual([AS_BEFORE])
+      expect(f.rows[0].idea).toBe('Something else')
+    }
+  })
+
+  it('never rewords a piece on a day, one being made, or one that is out, buried or dropped', async () => {
+    const wrong = { idea: 'Something else' }
+    const go = async (over: Body) => { const f = ideasDb([ideaRow(FRESH, { ...wrong, ...over })]); const got = await place(f); return { got, f } }
+    for (const [name, over, status, keys] of [
+      ['on that day', { state: 'drafting', scheduled_for: '2026-11-16' }, 'already', []],
+      ['on another day', { scheduled_for: '2026-11-18' }, 'refused', []],
+      ['a draft on no day', { state: 'drafting' }, 'placed', [AS_BEFORE]],
+      ['its text begun', { body: 'The first line of the piece.' }, 'placed', [AS_BEFORE]],
+      ['written, in review', { state: 'review', body: 'The piece.' }, 'placed', [['scheduled_for', 'updated_at']]],
+      ['buried', { buried_at: NOW }, 'refused', []],
+      ['dropped', { state: 'dropped' }, 'refused', []],
+      ['published', { state: 'published', published_at: NOW }, 'refused', []],
+    ] as Array<[string, Body, string, string[][]]>) {
+      const { got, f } = await go(over)
+      expect(got.status, name).toBe(status)
+      expect(got, name).not.toHaveProperty('record')
+      expect(f.updates.map(u => Object.keys(u).sort()), name).toEqual(keys)
+      expect(f.rows[0].idea, name).toBe('Something else')
+      expect(f.rows[0].meta, name).toEqual({})
+    }
+  })
+
+  it('finds the option by its id and the words he approved, and never waits long for the file', async () => {
+    const { body } = await press()
+    expect(await approvedOption(ideas, WEEK, body)).toBe(OPTION)
+    expect(await approvedOption(async () => ({ days: { fri: [{ ...OPTION, id: FRESH.toUpperCase() }] } }), WEEK, body)).toMatchObject({ slug: 'rail-fares' })
+    expect(await approvedOption(async () => ({ days: { mon: [{ ...OPTION, so_what: 'Corrected since.' }], tue: 'junk' } }), WEEK, body)).toBeNull()
+    expect(await approvedOption(async () => ({ days: { mon: [{ ...OPTION, id: OTHER }] } }), WEEK, body)).toBeNull()
+    vi.useFakeTimers()
+    try {
+      const slow = approvedOption(() => new Promise(() => {}), WEEK, body)
+      await vi.advanceTimersByTimeAsync(6000)
+      expect(await slow).toBeNull()
+    } finally { vi.useRealTimers() }
   })
 })
 

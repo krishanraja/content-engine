@@ -327,6 +327,37 @@ describe('his Approve takes the research with it onto the piece', () => {
     expect(db.ideas[0].meta.making).toBeTruthy()
   })
 
+  it('does the same for a publishing day\'s idea that had no record until he approved it, and once however often he presses', async () => {
+    const FRESH = '5b0c9a4e-6d5e-4b7e-9c53-1f0a2f6f7a11'
+    const option = { id: FRESH, slug: 'rail-fares', so_what: 'Commuters pay for the delay.', story: 'A rail firm moved its fares.', pitch: { headline: 'The fare rise nobody saw' } }
+    const plan = { ...PLAN, days: { ...PLAN.days, mon: [...PLAN.days.mon, option] } }
+    const db = store()
+    // Filed while it had no record, on its day or its week: by its id, its place on the board, or its short name.
+    await file(db, 'mon', 'Dossier: fares', '# Fares\n\nWho pays.', `idea: ${FRESH}\n6 sources.`)
+    await file(db, 'mon', 'Counter-case', 'What would change our mind.', 'idea: mon-2')
+    await file(db, null, 'Dossier: the week', '# Week\n\nWhat moved.', 'idea: rail-fares, off-tue-layers')
+    await file(db, 'mon', 'Dossier: another', 'Not this one.', 'idea: mon-1')
+    // Until he approves it there is no record, so nothing is carried, and its card on the ideas board lists its research.
+    expect(await carryResearch(db, FRESH, { item: 'mon-2', weeks: [WEEK] })).toMatchObject({ carried: 0 })
+    expect(db.ideas).toEqual([])
+    const card = buildView(inputs(db.rows, { ideas: plan })).model!.ideas.find(i => i.doc_id === 'mon-2')!
+    expect(card.piece_id).toBe(FRESH)
+    expect(titles(card)!.sort()).toEqual(['Counter-case', 'Dossier: fares', 'Dossier: the week'])
+    const press = (who: string) => preparePress('picks', 'mon', { day: 'mon', pick: 'mon-2', idea_id: FRESH, series: 'follow_the_money', story: option.story, so_what: option.so_what, at: NOW.toISOString() })
+      .then(body => afterPress(db, { week: WEEK, collection: 'picks', id: 'mon', body, who, saved: { ok: true, revision: 1 } }, { now: () => NOW.toISOString(), ideas: async () => plan }))
+    expect(await press('engine_operator')).toBeNull()
+    expect(db.ideas).toEqual([])
+    expect((await press('Krish'))!.placed).toMatchObject({ status: 'placed', date: WEEK, record: 'made' })
+    expect(db.ideas).toHaveLength(1)
+    expect(db.ideas[0]).toMatchObject({ id: FRESH, idea: 'The fare rise nobody saw', scheduled_for: WEEK })
+    const carried = ['Counter-case', 'Dossier: fares', 'Dossier: the week']
+    expect(readMaterials(db.ideas[0].meta).map(m => m.title).sort()).toEqual(carried)
+    expect(own(db, FRESH).map((r: Body) => r.title).sort()).toEqual(carried)
+    expect((await press('Krish'))!.placed).toMatchObject({ status: 'already' })
+    expect(readMaterials(db.ideas[0].meta)).toHaveLength(3)
+    expect(own(db, FRESH)).toHaveLength(3)
+  })
+
   it('changes nothing the second time, and carries what was filed after he approved', async () => {
     const db = store()
     await file(db, 'tue', 'Dossier: mac', 'First text.', 'idea: off-tue-macdesk')

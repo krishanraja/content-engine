@@ -158,6 +158,30 @@ await save(W, 'wed', { ...pick('wed', WED), again: true })
 await save(W, 'wed', pick('wed', WED))
 assert.ok((await stood(W)).includes(`wed:${WED.slice(0, 4)}:pick`), 'the same pick pressed again after a move stands again')
 
+// ── his replacing Approve of an idea the engine holds no record of ──────────────────────────────────────────────────
+// The transaction places a row, so his Approve makes the row first, on no day (_seriesMoves.ts replacePick); with none,
+// all of it is refused. The words brought up afterwards leave the day alone, so the gate lets them through.
+const mondays = '33333333-4444-4555-8666-777777777777', fresh = '5b0c9a4e-6d5e-4b7e-9c53-1f0a2f6f7a11'
+await db.exec(`insert into content_ideas (id, idea, state) values ('${mondays}', 'Monday', 'drafting')`)
+await save(W2, 'mon', pick('mon', mondays))
+await db.exec(`update content_ideas set scheduled_for = '2026-11-23' where id = '${mondays}'`)
+const over = async updatedAt => ({ actor: 'Krish', kind: 'replace', writes: [
+  { week: W2, id: 'mon', body: pick('mon', fresh), revision: await revOf(W2, 'mon') },
+  { week: W2, id: `place-mon-${mondays}`, body: { kind: 'place_piece', piece_id: mondays, placed: false, later: true, replaced_by: fresh }, revision: 0 },
+], pieces: [
+  { id: mondays, updated_at: (await at(mondays)).u, scheduled_for: null, kind: 'replaced', from_date: '2026-11-23', to_place: 'later' },
+  { id: fresh, updated_at: updatedAt, scheduled_for: '2026-11-23', state: 'drafting', lane_slot: 'follow_the_money', protect: true, kind: 'replace', to_place: 'day' },
+] })
+const movesBefore = (await rows(`select 1 from series_moves`)).length
+await assert.rejects(over(new Date().toISOString()).then(place), /stale_piece/, 'with no row there is nothing to place')
+assert.deepEqual([(await at(mondays)).d, await stood(W2), (await rows(`select 1 from series_moves`)).length], ['2026-11-23', [`mon:${mondays.slice(0, 4)}:pick`], movesBefore], 'and nothing of it landed')
+await db.exec(`insert into content_ideas (id, idea, state) values ('${fresh}', 'As it was', 'seeded')`)
+assert.equal((await at(fresh)).d, null)
+await place(await over((await at(fresh)).u))
+assert.deepEqual([(await at(fresh)).d, (await at(fresh)).state, (await at(mondays)).d, await stood(W2)], ['2026-11-23', 'drafting', null, [`mon:${fresh.slice(0, 4)}:pick`]])
+await db.query(`update content_ideas set idea = 'The approved words', meta = '{"words_were": [{"idea": "As it was"}]}' where id = $1`, [fresh])
+assert.equal((await at(fresh)).d, '2026-11-23')
+
 // ── his moves are kept append only ─────────────────────────────────────────────────────────────────────────────────
 await db.exec('reset role')
 await assert.rejects(db.query(`delete from series_moves`), /append only/)

@@ -5,6 +5,8 @@ import { validBody } from '../../apps/control-plane/api/board/_contracts'
 import { offdaySides } from '../../apps/control-plane/api/board/_offdaySides'
 import { fillPress, offdayList } from '../../apps/control-plane/api/board/_viewExtras'
 import { buildView } from '../../apps/control-plane/api/board/_view'
+import { afterPress, preparePress } from '../../apps/control-plane/api/board/_presses'
+import { ideasDb } from './_ideasDb'
 
 // Ideas for later (Krish, 2026-11-12: "Does my 'Ideas for Later' tab contain everything I've not approved but not
 // rejected in all the previous ideas boards?"): every option on every ideas board he neither approved nor rejected,
@@ -128,9 +130,34 @@ describe('ideas for later: the five presses', () => {
     expect((trend.actions[0].body.idea as Body).sha256).toBe(offdaySides(off('trendy')).idea_sha256)
   })
 
-  it('says why an idea has no Approve: no record, a Sunday, or a week\'s good news', () => {
+  it('shows an idea the engine holds no record of, with its five presses, and his Approve makes the record from its own board', async () => {
+    // F is on next week's board and in no row: he sent it back with "Simpler.", so it waits here.
+    const i = inputs()
+    expect(i.pieces.some(p => p.id === F)).toBe(false)
+    const { group, x } = items(buildLater(i))['Slate, improved.']
+    expect([group, x.held ?? null]).toEqual(['improved', null])
+    expect(x.actions.map(a => a.outcome)).toEqual(['approved', 'filed', 'rejected', 'trend', 'improved'])
+    const approve = x.actions[0]
+    expect(approve.body).toMatchObject({ idea_id: F, pick: `later-${F.slice(0, 8)}`, from_week: '2026-11-16', from_pick: 'fri-2' })
+    const { id, body } = fillPress(approve, '', '2026-11-12T15:00:00Z')
+    expect(validBody('picks', id, body)).toBe(true)
+    const f = ideasDb(), asked: string[] = []
+    const board = { days: { fri: [series(E, 'Slate, unanswered.'), { ...series(F, 'Slate, improved.'), pitch: { headline: 'The plain line' } }] } }
+    const press = { week: approve.week!, collection: 'picks', id, body: await preparePress('picks', id, body), saved: { ok: true, revision: 1 } }
+    const deps = { now: () => '2026-11-12T15:00:00Z', ideas: async (w: string) => { asked.push(w); return w === '2026-11-16' ? board : null } }
+    expect(await afterPress(f.db, { ...press, who: 'engine_operator' }, deps)).toBeNull()
+    expect([asked, f.rows]).toEqual([[], []])
+    const out = await afterPress(f.db, { ...press, who: 'Krish' }, deps)
+    expect(out!.placed).toMatchObject({ status: 'placed', record: 'made' })
+    expect(asked).toEqual(['2026-11-16'])
+    expect(f.inserts).toHaveLength(1)
+    expect(f.inserts[0]).toMatchObject({ id: F, idea: 'The plain line', thesis: 'Slate, improved.', state: 'seeded' })
+    expect(f.rows[0]).toMatchObject({ lane_slot: 'mind_the_gap', state: 'drafting', scheduled_for: (out!.placed as Body).date })
+  })
+
+  it('says why an idea has no Approve: no id of its own, a Sunday, or a week\'s good news', () => {
     const v = items(buildLater(inputs()))
-    expect(v['Old queued.'].x.held).toMatch(/no record in the engine/)
+    expect(v['Old queued.'].x.held).toMatch(/no id of its own/)
     expect(v['Sunday cards.'].x.held).toMatch(/Sunday is a rest day/)
     expect(v['Hook goodnews.'].x.held).toMatch(/good news is made of that week's stories/)
     for (const t of ['Old queued.', 'Sunday cards.', 'Hook goodnews.']) expect(v[t].x.actions.some(a => a.outcome === 'approved')).toBe(false)

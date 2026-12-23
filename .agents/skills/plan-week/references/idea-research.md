@@ -3,7 +3,8 @@
 Every idea on the ideas board lists its research (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the
 research"), so file each document where its idea finds it: kind and role `research`, one document per call.
 
-- **A publishing day's idea** has a piece: file on the piece.
+- **A publishing day's idea** has a piece: file on the piece. One the engine holds no record of yet (a fresh `id`, which
+  his Approve turns into a record): file on its week and day, with the first line of the note `idea: <its id>`.
 - **An off-day idea** has none until he approves it: file on its week and day, with the first line of the note exactly
   `idea: off-tue-<id>` (`--idea off-tue-<id>` on `board_session.py <day> add` writes it). It goes onto the piece with his
   Approve.
