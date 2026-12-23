@@ -4855,6 +4855,32 @@
           "test": "python3 tests/edition_test.py -k test_the_workflow_fires_twice_on_friday_writes_records_only_and_is_fenced"
         }
       ]
+    },
+    {
+      "id": "humour-check-flagged-every-line",
+      "on": "2026-12-23",
+      "krish": "Not his words: found on 23 Dec 2026 while finishing the week of 28 December, after the Sunday ideas runs since 29 November had all failed.",
+      "what": "The humour check answered \"needs explaining\" to every line it read: 38 of 38 line readings on the boards of 7, 14 and 28 December, plain jokes among them. A meme or a spoken short may not need explaining, so none could ever pass, however it was rewritten.",
+      "symptom": "Each run rewrote its jokes, paid to have them read again and was refused again. The floor looked strict and was stuck.",
+      "cause": "humour_check.py reads anything in the reply's missing_context as needing explaining, and the humour engine's tool schema described that field only as a list of strings, so replies filled it with whatever they had not been told (\"speaker, setting and audience\"). Nothing compared the answers with each other.",
+      "status": "guarded",
+      "mode": "checker-that-gives-one-answer",
+      "guard_level": "gate",
+      "surface": "the humour reads of the Sunday ideas run (story_score.py humour, humour_resume.py) and humour_check.py on scripts and jokes",
+      "guards": [
+        {
+          "file": "requirements-humour-engine.txt",
+          "contains": "humour-engine @ git+https://github.com/krishanraja/humour-engine@",
+          "how": "The pinned engine tells the model that missing_context holds only what the audience needs and has not been told; the test asks the installed package for those words",
+          "test": "python3 tests/humour_check_test.py MissingContext"
+        },
+        {
+          "file": "scripts/post-pack/story_score.py",
+          "contains": "def same_answer(reads)",
+          "how": "When eight or more readings of a board all say the line needs explaining, the read step says to suspect the checker before the lines, and to stop paying for reads until one plain line passes",
+          "test": "python3 tests/story_score_test.py HumourPass"
+        }
+      ]
     }
   ]
 }

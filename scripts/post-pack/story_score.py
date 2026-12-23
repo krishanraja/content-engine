@@ -1553,6 +1553,21 @@ def humour_jobs(ideas, pooled, keys, slots, cfg):
     return [j for j in lines + off + hero + angles if not slots or j[1] in slots]
 
 
+SAME_ANSWER = 8  # fewer readings than this can all agree by chance
+
+
+def same_answer(reads):
+    """What to say when every line and fact read on a board came back as needing explaining, or None. The check had stopped
+    telling lines apart for a month before anyone saw it (failure humour-check-flagged-every-line): each run rewrote its
+    jokes, paid to read them again and was refused again. A warning about the checker, never a pass for the lines."""
+    said = [x['needs_explaining'] for r in reads.values() for x in ((r or {}).get('line'), (r or {}).get('fact'))
+            if isinstance(x, dict) and 'needs_explaining' in x]
+    if len(said) < SAME_ANSWER or not all(said):
+        return None
+    return (f'all {len(said)} readings say the line needs explaining. Suspect the checker before the lines: read one line that '
+            'plainly works, and do not rewrite or pay to read these again until it passes')
+
+
 def cmd_humour(a, ideas, plans, ledger, read, cfg):
     """Read each option's plain fact (surface fact), an off day's funny line, and every pooled angle.
 
@@ -1600,8 +1615,9 @@ def cmd_humour(a, ideas, plans, ledger, read, cfg):
         at[name], of[name] = labels, words
         save(path, reads)  # each reading was paid for: a run stopped halfway keeps what it read
     save(path, reads)
-    print(json.dumps({'reads': n, 'kept': kept, 'unread': unread, 'capped': humour_check.capped(stopped), 'ledger': ledger.summary()},
-                     indent=1, ensure_ascii=False))
+    warn = same_answer(reads)
+    print(json.dumps({'reads': n, 'kept': kept, 'unread': unread, 'capped': humour_check.capped(stopped),
+                      **({'suspect_checker': warn} if warn else {}), 'ledger': ledger.summary()}, indent=1, ensure_ascii=False))
     return 2 if unread else 0
 
 
