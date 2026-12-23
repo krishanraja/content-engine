@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- Both signed endings still differ before encoding on Linux. Keep the production carousel on hold. (2026-12-23)
 - Private inspection can find an earlier quantity in a rewritten caption, slide copy, channel text, title or alt text. It leaves decisions unchanged. (2026-12-23)
 - The board ownership test uses its own empty ideas list. An operator's refused pick cannot fetch the week's ideas. (2026-12-23)
 - The weekly ideas run now reads the research already filed on its week before it looks for anything new. The gather lists every filed document no idea on the board shows yet (`sources.json` `filed_research`: its id, day, short name, size and where to read it), and the run reads each one whole. Until now work filed ahead of a week sat unread, because the run never looked. (2026-12-23)
@@ -48,20 +49,17 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - The local register drill verified 24 distinct IDs in 42 rows, held changed evidence and stale approvals, and restored one current package. Production artwork remains held on the tested Linux host. No publication was recorded. (2026-12-22)
 - A research document's note reaches the ideas board whole (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research"). The first version, merged an hour earlier, cut a note at 300 characters; the documents filed tonight carry about 600, and end on where the research is weakest, so the cut took off the part a reader most needs. `noteWords` in `apps/control-plane/api/board/_ideaResearch.ts`; the view contract stays at 1.41.0. (2026-12-22)
 - Every idea on the ideas board now carries every research document on file for it (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research"; view contract 1.41.0, `read.research_docs`). A publishing day's idea reads its piece; an off-day idea, which has no piece until he approves it, finds its documents on its day or week by one line in the document's note, `idea: off-tue-<id>`, which `board_session.py add --idea` writes. A document no card shows is listed under its day, never lost. His Approve takes an off-day idea's research onto its record, where every writer grounds on it, and a document too long for a writer's limit gives its short answer, numbers, whys and sources. The rule is in docs/PUBLISH_BOARDS.md, "Research on an idea". Control Centre draws the list in its own change. Tested here; not yet seen on a live week. (2026-12-22)
-- The humour reads no longer lose a sound reading to how the reply cites the line's format. Every read here gives the humour engine that format as a fact, and the engine pinned until today threw the whole reading away when the reply cited it as `provided_facts[0]`, named no number, or put a target among the labels: three of eight real replies. The pin is now f23129a, which accepts all eight and still refuses a fact that was not supplied or a quote that is not in the text. `humour_resume.py` now says what stopped each unread line, the daily cap or the engine's validator, and waits for midnight UTC only for the cap. Not yet proven on a live run. (2026-12-22)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
-- 2026-12-23 The register exercise found all five old counts and kept 42 rows intact. See docs/CHECKED_PACKS.md for the line references and limits.
-- 2026-12-23 The local board test checks both authorised lookups and refused attempts without depending on GitHub response time.
-- 2026-12-23 `board_feed.py gather` (the list, and NOT READ when the week's board cannot be read, so an empty list is never a guess), plan-week step 1 and `references/sources.md`, the Sunday ideas prompt, `docs/PUBLISH_BOARDS.md`. A document's title and note stay out of `sources.json`, because this repository is public.
-Older lines: `docs/history/2026-12-23-NOW-moved-3.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-23 Private lock reports include the CPU count FFmpeg detects. The two-beat composition test now exercises the pinned Linux encoder.
+Older lines: `docs/history/2026-12-23-NOW-moved-4.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): The Library maintainer should compare both signed endings on the original signing machine before the next production carousel.
+- Next (2026-12-23): The Library maintainer should compare both endings on the original signing machine using docs/ve/cards/library/LOCKING.md.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
