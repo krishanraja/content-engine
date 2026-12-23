@@ -219,7 +219,7 @@ print(view_has_ideas(v)); print('|'.join(missing(v)) or 'none')
     expect(steps.find((s) => s.block.includes('humour_resume.py "${args[@]}"'))!.block).toMatch(
       /if \[ "\$HEAD_START" = "true" \]; then args\+=\(--status "\$RUNNER_TEMP\/status\.json" "\$RUNNER_TEMP\/status-after\.json" --before "\$RUNNER_TEMP\/ideas-before\.json"\); fi/)
     // The public log: counts and dates only. The check's findings go to a file beside the ideas, never to the log.
-    const gate = read('scripts/post-pack/ideas_gate.sh')
+    const gate = read('scripts/post-pack/ideas_gate.sh').replace(/\r\n/g, '\n')  // a Windows checkout ends its lines in CRLF
     expect(gate).toMatch(/board_feed\.py head-start "\$MONDAY"[^\n]*\\\n[^\n]*> "\$folder\/gate\.txt" 2>&1; then/)
     expect(gate).not.toMatch(/\b(?:cat|tail|head) "\$folder/)
   })
