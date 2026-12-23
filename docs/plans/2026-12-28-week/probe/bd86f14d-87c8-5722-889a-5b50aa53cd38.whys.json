@@ -1,0 +1,147 @@
+{
+ "schema": "why-ladder/1",
+ "question": "What happens to prices when rival shops both let AI set them?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why do prices rise when both shops use the AI?",
+   "answer": "In tests, neither program undercuts for long, so both sit near the top price. When researchers planted a worry about price wars in one AI's plan, its prices went up a little, which points to a cause and not just a pattern. This has not been shown in real shops.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2404.00806",
+     "domain": "arxiv.org",
+     "date": "2026-08-31",
+     "quote": "our LLM-based pricing agents maintain elevated prices in part due to price-war concerns"
+    },
+    {
+     "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20190623",
+     "domain": "aeaweb.org",
+     "date": "2020-10-01",
+     "quote": "the algorithms consistently learn to charge supracompetitive prices, without communicating with one another"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "In the Munich test longer cuts were punished every time yet paid in 16 of 18 tries, and the authors say the deterrent effect remains open."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why does the AI not undercut its rival?",
+   "answer": "It can see its rival's recent prices, and a cut usually gets matched. Given only averages, Gemini missed the cuts and prices stayed much lower. Older learning programs also answered cuts. Seeing prices mattered for people too: Danish concrete prices rose after makers' real prices were published.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2612.15329",
+     "domain": "arxiv.org",
+     "date": "2026-12-09",
+     "quote": "GR typically matches a cut once and returns to the monopoly price"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2612.15329",
+     "domain": "arxiv.org",
+     "date": "2026-12-09",
+     "quote": "agents reading summaries neither identify nor match isolated cuts"
+    },
+    {
+     "url": "https://www.aeaweb.org/articles?id=10.1257/aer.20190623",
+     "domain": "aeaweb.org",
+     "date": "2020-10-01",
+     "quote": "The high prices are sustained by collusive strategies with a finite phase of punishment followed by a gradual return to cooperation."
+    },
+    {
+     "url": "https://ideas.repec.org/a/bla/jindec/v45y1997i4p429-443.html",
+     "domain": "ideas.repec.org",
+     "date": "2026-12-22",
+     "quote": "average prices of reported grades increased by 15-20 percent within one year"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A pair with one averages-only Gemini still reached the top price in eight of ten runs, so less information does not reliably lower prices."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why would a shop choose such an AI?",
+   "answer": "In the test, once the rival has it, having it too pays best. It is no better than most programs in general, but it does well against its own twin, which older tools did not. That real owners choose for this reason is our inference.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2612.15329",
+     "domain": "arxiv.org",
+     "date": "2026-12-09",
+     "quote": "GR is a best reply to itself, and mutual adoption is the unique equilibrium of the estimated game"
+    },
+    {
+     "url": "https://lmusolff.github.io/papers/Algorithmic_Pricing.pdf",
+     "domain": "lmusolff.github.io",
+     "date": "2025-12-16",
+     "quote": "none of the observed algorithms performs well when playing against itself"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The next best choice earned only $1.45 less a round, inside the run-to-run noise. Mutual adoption was a stable outcome in 56% of re-draws and the only one in 43%."
+   },
+   "mechanism_type": "incentive",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does another rival not spoil it?",
+   "answer": "When only two or three sellers matter, there may be no other rival to do it. German petrol margins rose where both of two stations automated, and did not move when only one did. In one AI test, five sellers could not keep prices up.",
+   "evidence": [
+    {
+     "url": "https://ideas.repec.org/p/ces/ceswps/_8521.html",
+     "domain": "ideas.repec.org",
+     "date": "2026-12-22",
+     "quote": "market-level margins do not change when only one of the two stations adopts, but increase by 28% in markets where both do"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2603.20281",
+     "domain": "arxiv.org",
+     "date": "2026-03-18",
+     "quote": "With five sellers, sustained collusion fails to emerge"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Three AIs priced higher than two in the same test, and another study found mixing brands does not reduce it by itself."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does nobody stop it?",
+   "answer": "In the United States the law mostly looks for a threat or an agreement, and programs that only watch each other's public prices have made none. Pooling rivals' private data is different, and the US government has acted on that.",
+   "evidence": [
+    {
+     "url": "https://www.ftc.gov/system/files/documents/public_statements/1220893/ohlhausen_-_concurrences_5-23-17.pdf",
+     "domain": "ftc.gov",
+     "date": "2017-05-23",
+     "quote": "the antitrust laws do not condemn this behavior"
+    },
+    {
+     "url": "https://www.quantamagazine.org/the-game-theory-of-how-algorithms-can-drive-up-prices-20251022/",
+     "domain": "quantamagazine.org",
+     "date": "2025-10-22",
+     "quote": "Without some notion of a threat or an agreement, it's very hard for a regulator to come in"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The UK regulator says it is actively screening for algorithmic collusion, and California now restricts common pricing algorithms used in an agreement."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "In one computer test, two shops using the same Gemini set-up priced close to the most buyers would pay with no deal between them, while Claude Haiku 5.5 kept prices lower. We found nobody who has measured chatbot-style pricing in real rival shops, and evidence from older software points both ways.",
+  "open_question": "Do AI pricing agents raise prices when real rival shops use them?"
+ }
+}

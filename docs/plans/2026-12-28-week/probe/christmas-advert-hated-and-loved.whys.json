@@ -1,0 +1,147 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Do customers really mind if your advert was made with AI?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did the AI-made advert score top?",
+   "answer": "People already knew the trucks, the song and the red. The testing firm, and an agency that used its scores, both say that familiar idea carries the advert, whatever made the pictures.",
+   "evidence": [
+    {
+     "url": "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts",
+     "domain": "system1group.com",
+     "date": "2026-12-09",
+     "quote": "Viewers know whose ad they’re watching within seconds, regardless of how it was made."
+    },
+    {
+     "url": "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade",
+     "domain": "inbeat.agency",
+     "date": "2026-12-22",
+     "quote": "A 30-year-old asset (the trucks, the jingle, the red) carries the ad"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "No published like-for-like test of the 1995 film against the AI version this year."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did the comments say the opposite?",
+   "answer": "Commenters choose themselves. A test panel is picked to look like ordinary viewers, and in the early test only 5% felt contempt for the advert.",
+   "evidence": [
+    {
+     "url": "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade",
+     "domain": "inbeat.agency",
+     "date": "2026-12-22",
+     "quote": "Comments come from people who chose to comment, which is the opposite of a representative sample"
+    },
+    {
+     "url": "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade",
+     "domain": "inbeat.agency",
+     "date": "2026-12-22",
+     "quote": "contempt sat at 5%, the UK average for TV ads"
+    },
+    {
+     "url": "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love",
+     "domain": "system1group.com",
+     "date": "2025-11-20",
+     "quote": "There are a few negative comments criticising it, but the vast majority of viewers simply take the commercial on its own terms"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "5% of a very large audience is still many real people."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why are the commenters so cross?",
+   "answer": "Often fairness. They ask why such a rich company will not pay artists and actors.",
+   "evidence": [
+    {
+     "url": "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade",
+     "domain": "inbeat.agency",
+     "date": "2026-12-22",
+     "quote": "Many complaints are about money more than technology: why a company this size won't pay people."
+    },
+    {
+     "url": "https://www.adweek.com/creativity/ai-is-off-the-festive-dinner-menu-in-cokes-2026-holiday-ad/",
+     "domain": "adweek.com",
+     "date": "2026-11-20",
+     "quote": "Pay REAL animators"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some complaints are about how it looks, or about the environment."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why did ordinary viewers not raise it?",
+   "answer": "They judged how the advert felt. AI barely came up in the 2025 test, and in a large field study AI adverts did best when they did not look like AI.",
+   "evidence": [
+    {
+     "url": "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love",
+     "domain": "system1group.com",
+     "date": "2025-11-20",
+     "quote": "it’s clear that AI hasn’t made much of an impact"
+    },
+    {
+     "url": "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade",
+     "domain": "inbeat.agency",
+     "date": "2026-12-22",
+     "quote": "test audiences don't punish the production method when they aren't told about it"
+    },
+    {
+     "url": "https://ppc.land/ai-ads-perform-as-well-as-humans-if-they-dont-look-ai-made/",
+     "domain": "ppc.land",
+     "date": "2026-02-03",
+     "quote": "AI-generated ads that did not \"look like AI\" significantly outperformed"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "NielsenIQ found in 2024 that people spotted most AI adverts and found them more annoying."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do marketers misjudge viewers?",
+   "answer": "Not known. One survey found them too gloomy about viewers and another too cheerful. Our guess is that they mostly hear each other.",
+   "evidence": [
+    {
+     "url": "https://ppc.land/freewheel-finds-48-of-buyers-overrate-viewer-dislike-of-ai-ads/",
+     "domain": "ppc.land",
+     "date": "2026-09-05",
+     "quote": "both overestimated the backlash by a wide margin"
+    },
+    {
+     "url": "https://www.iab.com/insights/the-ai-gap-widens/",
+     "domain": "iab.com",
+     "date": "2026-01-15",
+     "quote": "Advertiser perceptions of AI don’t align with consumer attitudes."
+    }
+   ],
+   "strength": "open",
+   "counter": {
+    "text": "The surveys asked different people different questions, so they may not conflict."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "Test viewers scored it highly, though we do not know if they were told: Coca-Cola's AI-made trucks came first in System1's 2026 UK Christmas ranking, on a tiebreak, while half the comments on its TikTok post complained about AI. Younger adults mind more, and no sales figures are public.",
+  "open_question": "Did the AI advert sell more drinks?"
+ }
+}

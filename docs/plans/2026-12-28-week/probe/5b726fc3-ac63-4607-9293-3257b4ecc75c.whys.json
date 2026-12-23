@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "If AI can write almost anything, why would a firm still pay a person to write?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would anyone expect companies to stop paying for writing?",
+   "answer": "Probably because the cost of making fluent text collapsed, and people who sold plain text by the piece did lose some work. Both facts are documented. That they caused the expectation is our reading.",
+   "evidence": [
+    {
+     "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report",
+     "domain": "hai.stanford.edu",
+     "date": "2026-12-22",
+     "quote": "the inference cost for a system performing at the level of GPT-3.5 dropped over 280-fold between November 2022 and October 2024"
+    },
+    {
+     "url": "https://cdn.openai.com/pdf/openai-upwork-full-report.pdf",
+     "domain": "cdn.openai.com",
+     "date": "2026-11-10",
+     "quote": "Content writing was particularly prominent in ChatGPT use, while freelance postings for it declined"
+    },
+    {
+     "url": "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market",
+     "domain": "brookings.edu",
+     "date": "2025-07-08",
+     "quote": "a decline of approximately 2% in the number of new monthly contracts"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The best early study found small losses, and US media adverts were already falling before ChatGPT."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why was nearly free text a problem and not just a saving?",
+   "answer": "Because readers used effort as proof of care and ability. Once anyone could make a careful-looking text in seconds, the proof got much weaker and the reader had to do the checking.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/html/2509.25054v2",
+     "domain": "arxiv.org",
+     "date": "2026-12-22",
+     "quote": "The correlation between cover-letter tailoring and receiving a callback fell by 51% after the launch of the AI tool, and the correlation with receiving an offer fell by 79%."
+    },
+    {
+     "url": "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/",
+     "domain": "daniel.haxx.se",
+     "date": "2026-01-26",
+     "quote": "Starting 2025, the confirmed-rate plummeted to below 5%. Not even one in twenty was real."
+    },
+    {
+     "url": "https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity",
+     "domain": "hbr.org",
+     "date": "2025-09-22",
+     "quote": "it transfers the effort from creator to receiver"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Strong: this makes good writing worth less as proof of ability. Employers turned to past work, not better letters. The flood can also pass: by April 2026 the share of real reports at curl had recovered."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why, then, are some companies asking for people who write clearly?",
+   "answer": "At companies that build software, AI now does much of the typing of code. What is left is deciding what to build, saying so exactly and checking the result.",
+   "evidence": [
+    {
+     "url": "https://www.theregister.com/software/2026/10/21/the-spec-is-the-new-code-so-brush-up-on-your-prose-says-kaseya-cto/5304002",
+     "domain": "theregister.com",
+     "date": "2026-10-21",
+     "quote": "The skills that will be extremely important are critical thinking and writing."
+    },
+    {
+     "url": "https://job-boards.greenhouse.io/anthropic/jobs/5505465008",
+     "domain": "job-boards.greenhouse.io",
+     "date": "2026-12-08",
+     "quote": "Strong written communication skills, including writing clear specifications for both people and models"
+    },
+    {
+     "url": "https://openai.com/index/harness-engineering/",
+     "domain": "openai.com",
+     "date": "2026-02-11",
+     "quote": "what changes when a software engineering team’s primary job is no longer to write code, but to design environments, specify intent, and build feedback loops"
+    },
+    {
+     "url": "https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/",
+     "domain": "github.blog",
+     "date": "2025-09-02",
+     "quote": "This isn’t because documentation became more important. It’s because AI makes specifications executable."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "AI writes much of the spec too, the loudest voices sell or run AI tools, and no pay rise has been shown. In our rough search, about 18% of Anthropic's engineering adverts and 4% of OpenAI's name clear or written communication."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why can't the AI just work out what you meant?",
+   "answer": "Because what you left out is in your head and not on the page. The AI fills the gap with a guess and does not reliably notice.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/abs/2505.13360",
+     "domain": "arxiv.org",
+     "date": "2025-05-19",
+     "quote": "while LLMs can often infer unspecified requirements by default (41.1%), such behavior is fragile"
+    },
+    {
+     "url": "https://arxiv.org/abs/2502.13069",
+     "domain": "arxiv.org",
+     "date": "2025-02-18",
+     "quote": "models struggle to distinguish between well-specified and underspecified instructions"
+    },
+    {
+     "url": "https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/",
+     "domain": "github.blog",
+     "date": "2025-09-02",
+     "quote": "they’re exceptional at pattern completion, but not at mind reading"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Stronger models guess better, listing every requirement does not consistently help, and agents that could ask questions did much better in one test."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why hasn't that made most writers richer?",
+   "answer": "Because the scarce part was the deciding, which often belongs to someone with another job title. If a machine takes your easy tasks, pay rises and jobs shrink. If it takes your expert tasks, pay falls.",
+   "evidence": [
+    {
+     "url": "https://thecomputerboys.com/?p=868",
+     "domain": "thecomputerboys.com",
+     "date": "2026-11-09",
+     "quote": "But in those tasks the difficulty was never the writing. It was the deciding"
+    },
+    {
+     "url": "https://www.nber.org/papers/w33941",
+     "domain": "nber.org",
+     "date": "2025-06-01",
+     "quote": "automation has raised wages and reduced employment in occupations where it eliminated inexpert tasks, but lowered wages and increased employment in occupations where it eliminated expert tasks"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "UK payroll pay for writers rose faster than average from 2022 to 2026, on a sample too small to be sure, and the economists' rule comes mostly from before today's AI."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI made readable text nearly free, but it cannot see what you left out, so deciding what to say and saying it exactly may have gained value. A few posts at one AI maker pay very well for it. It has not clearly shown up as higher pay for most writers, and in a test of 100 students knowing the subject mattered more.",
+  "open_question": "When anyone can produce the words, how would you spot who did the thinking?"
+ }
+}

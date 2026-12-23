@@ -1,0 +1,147 @@
+{
+ "schema": "why-ladder/1",
+ "question": "If a machine does your job better than you, does your job disappear?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did chess not die when machines won?",
+   "answer": "The best explanation is that the best move was not the product. People come to watch, play and learn from a person who might get it wrong.",
+   "evidence": [
+    {
+     "url": "https://link.springer.com/article/10.1007/s00146-025-02465-w",
+     "domain": "link.springer.com",
+     "date": "2025-07-12",
+     "quote": "Human players are valued for their capacity to fight, to suffer, to make mistakes, to live through tragedies"
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/02/27/1133624/ai-is-rewiring-how-the-worlds-best-go-players-think/",
+     "domain": "technologyreview.com",
+     "date": "2026-02-27",
+     "quote": "Although AI has mastered Go far better than any player, fans continue to prefer watching people play."
+    },
+    {
+     "url": "https://worldchess.com/news/kramnik-gukesh-sindarov-world-championship-game-9-quiet-horror",
+     "domain": "worldchess.com",
+     "date": "2026-12-05",
+     "quote": "So the audience prefers mistakes."
+    },
+    {
+     "url": "https://www.chessdom.com/komodo-houdini-is-the-superfinal-of-tcec-season-10/",
+     "domain": "chessdom.com",
+     "date": "2017-11-20",
+     "quote": "making the peak users online at any given moment at ~4000 people"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "This is an expert reading, not a tested cause. There is also a technical reason: engines found no perfect line that players could memorise. Engine contests have fans too, though far fewer."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did it then grow so much?",
+   "answer": "Mostly lockdown, a Netflix series, streamers and a scandal. The jumps in play fit those dates. AI made games easier to follow, but nobody has measured its share.",
+   "evidence": [
+    {
+     "url": "https://techcrunch.com/2025/04/24/chess-com-reaches-200-million-members/",
+     "domain": "techcrunch.com",
+     "date": "2025-04-24",
+     "quote": "Chess, along with many other games, gained a lot of popularity during the pandemic as people looked for online ways to entertain themselves through COVID-19 lockdowns."
+    },
+    {
+     "url": "https://kotaku.com/chess-server-magnus-carlsen-cheating-scandal-netflix-1850025575",
+     "domain": "kotaku.com",
+     "date": "2023-01-24",
+     "quote": "Chess.com says the games' popularity is the result of the pandemic, streamers, and the Magnus Carlsen scandal"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The main academic study credits AI with helping the audience grow, and a chess program with a kitten's face drew huge crowds in January 2023."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why could beginners suddenly follow it?",
+   "answer": "Because a bar on the screen, driven by an engine, shows who is winning and jumps when someone gets it wrong. A beginner can now see a champion's mistake as it happens.",
+   "evidence": [
+    {
+     "url": "https://link.springer.com/article/10.1007/s00146-025-02465-w",
+     "domain": "link.springer.com",
+     "date": "2025-07-12",
+     "quote": "that may swing violently when mistakes are made"
+    },
+    {
+     "url": "https://www.theguardian.com/sport/ng-interactive/2026/nov/23/chess-world-championship-ai",
+     "domain": "theguardian.com",
+     "date": "2026-11-23",
+     "quote": "Even lowly players like myself, with access to the technology, know the correct next move, so we sit around watching the superstars make mistakes."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The bar can make sensible human moves look foolish, and the size of its effect on audiences is unknown."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why is there still a human contest to watch?",
+   "answer": "Because the machine is banned during play. In correspondence chess, where engines are allowed, 126 of 136 games in the last finished world final were draws.",
+   "evidence": [
+    {
+     "url": "https://handbook.fide.com/chapter/E012023",
+     "domain": "handbook.fide.com",
+     "date": "2023-01-01",
+     "quote": "During play the players are forbidden to use any notes, sources of information or advice, or analyse any game on another chessboard."
+    },
+    {
+     "url": "https://www.nytimes.com/2022/11/09/crosswords/correspondence-chess.html",
+     "domain": "nytimes.com",
+     "date": "2022-11-09",
+     "quote": "a majority of correspondence games end in a draw because it is nearly impossible to beat an opponent who has access to the defensive resources of a chess engine."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Days per move also cut mistakes, 41% of games were already draws in the 1983 final, and leading players say their game is not dying."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does this not promise the same for every job?",
+   "answer": "Because it turns on what the customer is buying. Where they want only the result, a cheaper machine can win, as some translators found.",
+   "evidence": [
+    {
+     "url": "https://link.springer.com/article/10.1007/s00146-025-02465-w",
+     "domain": "link.springer.com",
+     "date": "2025-07-12",
+     "quote": "The key distinction appears to be whether human participation in a practice is valued for its own sake rather than for producing an outcome or product."
+    },
+    {
+     "url": "https://edition.cnn.com/2026/01/23/tech/translation-language-jobs-ai-automation-intl",
+     "domain": "edition.cnn.com",
+     "date": "2026-01-23",
+     "quote": "He says he lost about 70% of his income when the EU translation work dried up."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The study's own author says the chess finding should not be stretched to other fields. And jobs bought for the answer can grow too: US training places in reading scans hit a record in 2025."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "Top human chess is still here long after machines won, most likely because fans wanted the person and because a rule keeps the machine off the board. That is no promise for work customers buy only for the answer, and most recorded chess prize money goes to a few players.",
+  "open_question": "Which part of your work would customers still want from a person if a machine did it just as well?"
+ }
+}

@@ -1,159 +1,202 @@
 {
-  "schema": "why-ladder/1",
-  "question": "Why did a US AI company agree to pay Cloudflare $7.9 billion over seven years for plain CPU servers?",
-  "rungs": [
+ "schema": "why-ladder/1",
+ "question": "Why would an AI company pay billions for ordinary computer chips as well as the famous ones?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does an AI company need ordinary chips at all?",
+   "answer": "Because its products now act as well as answer. Reading the AI's output, running code, calling tools and carrying back results is work for ordinary chips.",
+   "evidence": [
     {
-      "n": 1,
-      "question": "Why would an AI company pay billions for CPUs rather than graphics chips?",
-      "answer": "Cloudflare's account is that running AI agents is a different job from training models. Each agent does constant, high-volume routine work, and that work runs on CPUs, the general-purpose processors in ordinary servers. The buyer itself has said nothing in public.",
-      "evidence": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "CPUs are the general-purpose processors found in most servers, and they handle the constant, high-volume work of executing AI-powered workflows at scale."
-        },
-        {
-          "url": "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/",
-          "domain": "helpnetsecurity.com",
-          "date": "2026-12-15",
-          "quote": "there is a massive need for CPUs to power agentic workflows"
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Every site carries one voice: Help Net Security and DCD reprint Cloudflare's release, and the buyer is unnamed and silent. The filing calls the deal \"single-tenant CPU compute infrastructure services\", and PPC Land notes neither document says whether the buyer's work will run on Workers. No source measures how much agent work runs on CPUs versus graphics chips."
-      },
-      "mechanism_type": "model",
-      "stop": null
+     "url": "https://spectrum.ieee.org/ai-cpu-comeback",
+     "domain": "spectrum.ieee.org",
+     "date": "2026-08-16",
+     "quote": "The CPU does the job of parsing output, figuring out which tool to invoke, making the API call or running the code, collecting the result, and feeding it back."
     },
     {
-      "n": 2,
-      "question": "Why buy CPU capacity from an outside supplier instead of simply adding servers?",
-      "answer": "Because Cloudflare says CPUs are scarce: demand for the processors that run agents is outpacing what the industry can build, and there are too few to give every agent its own virtual machine or container. It also predicts agents will outnumber people online 1,000 to 1 within five years.",
-      "evidence": [
-        {
-          "url": "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603",
-          "domain": "theregister.com",
-          "date": "2026-12-15",
-          "quote": "Demand for the processors (CPUs) that power agents is outpacing what the industry can build"
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "Cloudflare estimates agents will outnumber humans online within the next five years by 1,000 to 1"
-        },
-        {
-          "url": "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/",
-          "domain": "datacenterdynamics.com",
-          "date": "2026-12-15",
-          "quote": "Agentic workloads rely on CPU compute, meaning the rapid growth of agents will drive up the need for CPUs."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The Register and DCD report the shortage as Cloudflare's assertion, on the day it launched a product built on that claim, and the 1,000 to 1 figure is its own estimate. One sign it is more than one company's pitch: PPC Land reports Akamai signed an $11.6 billion CPU deal with Anthropic in September 2026 (Akamai's own release would not load)."
-      },
-      "mechanism_type": "market",
-      "stop": null
+     "url": "https://arxiv.org/abs/2602.09345",
+     "domain": "arxiv.org",
+     "date": "2026-07-22",
+     "quote": "OS-level execution (tool calls, container and agent initialization) accounts for 55-60% of end-to-end task latency"
     },
     {
-      "n": 3,
-      "question": "Why Cloudflare in particular?",
-      "answer": "The sources point to efficiency rather than a stated reason from the buyer. Cloudflare designs its own servers in more than 340 cities and runs code in lightweight isolates (Workers) instead of a full machine per task, so it claims it can pack more work onto each CPU.",
-      "evidence": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "Cloudflare designs and operates its own servers across a network that spans more than 340 cities in more than 130 countries."
-        },
-        {
-          "url": "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603",
-          "domain": "theregister.com",
-          "date": "2026-12-15",
-          "quote": "Cloudflare’s preferred lighter way is its serverless “Workers” and “Durable Objects”"
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "Nothing read says why the buyer chose Cloudflare; this is Cloudflare's own pitch. Its filing admits it has \"limited experience delivering large-scale infrastructure for a single customer under a long term arrangement like the CPU compute infrastructure agreement\", and will not control the data centres used. The Register prices one comparable server at around $110,000."
-      },
-      "mechanism_type": "model",
-      "stop": null
-    },
-    {
-      "n": 4,
-      "question": "Why does Cloudflare spend $2.3 billion of its own money up front?",
-      "answer": "Because the contract is a long rental, not a sale. Cloudflare buys and runs the servers, paid from its $5.1 billion of cash and securities, with about half the spend in late 2026. The customer pays more than $1.2 billion a year on average for seven years, and Cloudflare says the margins beat its long-term targets.",
-      "evidence": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "Total incremental capital expenditures are estimated to be approximately $2.3 billion"
-        },
-        {
-          "url": "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/",
-          "domain": "helpnetsecurity.com",
-          "date": "2026-12-15",
-          "quote": "Today’s agreement equates to more than $1.2 billion in average annual contract value over a seven-year period."
-        },
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "we expect to incur a substantial portion of these expenditures before the related services are delivered and accepted and Customer begins paying fees for them."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "Cloudflare says the deal adds only a de minimis benefit to its 2026 outlook, and its filing warns that a termination could leave it with \"underutilized infrastructure and impairment charges\". The customer may also walk away without liability if Cloudflare is bought by certain unnamed companies."
-      },
-      "mechanism_type": "contract",
-      "stop": null
-    },
-    {
-      "n": 5,
-      "question": "Why would the buyer lock in seven years of CPU capacity rather than rent it as needed?",
-      "answer": "The terms suggest a lock-in that costs the buyer little risk. It pays nothing until each tranche is delivered and accepted, gets discounts if delivery is late and can drop undelivered capacity, while its price moves with the cost of certain hardware parts. Cloudflare carries the spending and most other cost rises. The buyer's own reason is not stated.",
-      "evidence": [
-        {
-          "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm",
-          "domain": "sec.gov",
-          "date": "2026-12-14",
-          "quote": "the price customer pays for the CPU compute infrastructure services will be adjusted up or down based on changes in the cost of certain hardware components."
-        },
-        {
-          "url": "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/",
-          "domain": "ppc.land",
-          "date": "2026-12-15",
-          "quote": "The customer owes nothing for capacity until it has been delivered and accepted, and the first block, about 45% of the total, is due at the end of the second quarter of 2027."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "The terms are documented but the motive is not: the buyer is unnamed and said nothing. The thresholds, delay periods and discount rates are undisclosed, and PPC Land notes the buyer \"has a number of other significant liabilities and obligations to other parties\", so the seven-year commitment may weigh on it more than the terms suggest."
-      },
-      "mechanism_type": "contract",
-      "stop": null
-    },
-    {
-      "n": 6,
-      "question": "Why does this buyer need seven years of dedicated CPUs, and for what work?",
-      "answer": "Nothing read answers this. The buyer is unnamed, the filing does not say what the CPUs will run or which CPU vendor supplies them, and the full agreement is not yet public.",
-      "evidence": [],
-      "strength": "open",
-      "counter": {
-        "text": "none found; scope: the Cloudflare Form 8-K and its Exhibit 99.1 on sec.gov, Help Net Security, The Register, DCD and PPC Land (Analytics India Magazine, Finimize and Akamai's release would not load)"
-      },
-      "mechanism_type": null,
-      "stop": "evidence_exhausted"
+     "url": "https://arxiv.org/html/2511.00739v3",
+     "domain": "arxiv.org",
+     "date": "2026-04-16",
+     "quote": "Bash/Python execution accounts for 38% and 25% of E2E latency"
     }
-  ],
-  "landing": {
-    "shows": "Above the plain facts the ladder rests on Cloudflare's own claims: agents run on CPUs, CPUs are scarce, and its servers use them well. The contract is firm and checkable. Cloudflare spends about $2.3 billion first and is paid only on delivery, over seven years, and the price moves with certain hardware part costs, so the buyer carries that swing. If agent work really is CPU-hungry, more long CPU contracts with price-linked terms should follow, as Akamai's reported Anthropic deal hints; if this is one buyer's hedge, it stays rare. The signal that separates them is whether Cloudflare reports about 45% of the capacity delivered and accepted at the end of the second quarter of fiscal 2027, and whether it or its peers file further single-customer CPU agreements.",
-    "open_question": "If the biggest AI buyers now sign CPU contracts whose price rises when server parts cost more, how much of your own AI bill is tied to the price of ordinary servers?"
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "It depends on the job: one agent spent about 88% of its time in the model. Waiting time is not the same as cost."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why so many of them?",
+   "answer": "Because each agent gets its own small, sealed workspace, and training agents needs crowds of them too.",
+   "evidence": [
+    {
+     "url": "https://openai.com/index/introducing-codex/",
+     "domain": "openai.com",
+     "date": "2025-05-16",
+     "quote": "each task runs in its own cloud sandbox environment, preloaded with your repository."
+    },
+    {
+     "url": "https://blog.cloudflare.com/welcome-to-agents-week/",
+     "domain": "blog.cloudflare.com",
+     "date": "2026-04-12",
+     "quote": "Each agent is a unique instance. Serving one user, running one task."
+    },
+    {
+     "url": "https://newsletter.semianalysis.com/p/cpus-are-back-the-datacenter-cpu",
+     "domain": "newsletter.semianalysis.com",
+     "date": "2026-02-09",
+     "quote": "lots of CPUs are needed in parallel to perform code compilation, verification, interpretation, and tool use"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Lighter workspaces could cut the need. Cloudflare's own estimate of US need rose at least tenfold in two months because it changed its assumptions, so the big sums are soft."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does running short of something so cheap hurt so much?",
+   "answer": "Because a missing cheap chip can leave a very expensive one waiting. That is shown in engineering studies. That this buyer reasoned so is our inference.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/abs/2603.22774",
+     "domain": "arxiv.org",
+     "date": "2026-03-24",
+     "quote": "multi-GPU performance often degrades not because GPUs are saturated, but because CPUs fail to keep them busy"
+    },
+    {
+     "url": "https://newsletter.semianalysis.com/p/cpus-are-back-the-datacenter-cpu",
+     "domain": "newsletter.semianalysis.com",
+     "date": "2026-02-09",
+     "quote": "to keep them busy and minimize GPU idle time"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "It fits chips in the same building. Cloudflare's will probably be elsewhere, so they are more likely to run agents."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why not simply buy more when needed?",
+   "answer": "Because Intel, by its own account, and the giant buyers it talked to expected stronger chips, not many more of them. Supply ran short, and Intel expects that to last into 2028.",
+   "evidence": [
+    {
+     "url": "https://stockanalysis.com/stocks/intc/transcripts/396566-q4-2025/",
+     "domain": "stockanalysis.com",
+     "date": "2026-01-22",
+     "quote": "core count was absolutely looking like it would increase, but the units were not expected to increase. And every hyperscaler customer we talked to was signaling that."
+    },
+    {
+     "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders",
+     "domain": "aboutamazon.com",
+     "date": "2026-04-09",
+     "quote": "two large AWS customers have already asked if they could buy *all* of our Graviton instance capacity in 2026"
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/intc/transcripts/714242-q3-2026/",
+     "domain": "stockanalysis.com",
+     "date": "2026-10-29",
+     "quote": "We expect the industry to remain supply constrained throughout 2027 and into 2028."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "This is Intel's own account. It sold only 10% more server chips; most of its price rise came from customers choosing dearer models."
+   },
+   "mechanism_type": "market",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does Cloudflare pay for the machines first, after turning such deals down?",
+   "answer": "It buys the machines in return for what it calls a take-or-pay promise: about $2.05 billion goes out before the chips bring in revenue, then about $1.125 billion a year is planned. Its chief executive says earlier offers were low margin, while this customer also wants its software and agreed better terms.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/cloud-20261210.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-14",
+     "quote": "we expect to incur a substantial portion of these expenditures before the related services are delivered and accepted and Customer begins paying fees for them"
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/net/transcripts/837534-status-update/",
+     "domain": "stockanalysis.com",
+     "date": "2026-12-14",
+     "quote": "They were basically just wanting us to buy the hardware and then lease it back to them, and they were low margin and not particularly interesting."
+    },
+    {
+     "url": "https://finance.yahoo.com/markets/stocks/articles/cloudflare-net-q3-2026-earnings-074900653.html",
+     "domain": "finance.yahoo.com",
+     "date": "2026-11-05",
+     "quote": "Those just are not the sorts of deals that we would ever do."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The explanation is Cloudflare's own. The filing does not say how much of the work will use its software. The sums assume the machines last seven years, while its other network servers are written off over five; Bernstein, read second-hand, puts the gross margin at about 66% over seven years and 54% over five."
+   },
+   "mechanism_type": "contract",
+   "stop": null
+  },
+  {
+   "n": 6,
+   "question": "Why would the buyer sign for seven years rather than rent as needed?",
+   "answer": "The terms suggest a promise that costs the buyer little until machines arrive. It owes nothing for a batch until it is delivered and accepted, can cancel very late ones, and its price moves with the cost of certain parts. Ordinary chips also stay useful for years. The buyer has not given its own reason.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/cloud-20261210.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-14",
+     "quote": "the price customer pays for the CPU compute infrastructure services will be adjusted up or down based on changes in the cost of certain hardware components"
+    },
+    {
+     "url": "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/",
+     "domain": "ppc.land",
+     "date": "2026-12-15",
+     "quote": "The customer owes nothing for capacity until it has been delivered and accepted, and the first block, about 45% of the total, is due at the end of the second quarter of 2027."
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/akam/transcripts/726736-q3-2026/",
+     "domain": "stockanalysis.com",
+     "date": "2026-11-05",
+     "quote": "The CPUs we've deployed in the past are continuing to provide value across our platform, even seven to 10 years later."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The terms are on paper but the motive is not. The filing says the buyer has \"a number of other significant liabilities and obligations to other parties\", so a seven-year promise may weigh on it more than the terms suggest."
+   },
+   "mechanism_type": "contract",
+   "stop": null
+  },
+  {
+   "n": 7,
+   "question": "Who is the buyer, and what exactly will the chips run?",
+   "answer": "Nothing read answers this. Cloudflare will not name the customer, the filing does not say how many chips, whose or where, and the full contract is not yet public. Bernstein guesses OpenAI, but the article reporting it calls that an inference.",
+   "evidence": [],
+   "strength": "open",
+   "counter": {
+    "text": "none found; scope: Cloudflare's Form 8-K, press release, slides and investor call of 14 December 2026, and reports by PPC Land, TIRIAS Research, TIKR on Yahoo Finance and Longbridge"
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
   }
+ ],
+ "landing": {
+  "shows": "AI that does jobs needs many ordinary chips as well as the famous ones, and Intel and Amazon both describe demand running past supply. One unnamed US AI company has reserved about $7.9 billion of them over seven years while Cloudflare pays for the machines first; the buyer itself has not said why.",
+  "open_question": "If a very big buyer can have a price that falls when hardware gets cheaper, what does your own contract say?"
+ }
 }

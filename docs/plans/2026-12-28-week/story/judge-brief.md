@@ -750,382 +750,595 @@ fun_produce (Fun to make): 10: A format in the catalogue fits it, with an on-scr
 uplift (Uplift): 10: Clearly makes named people smarter, better, happier or more successful, at scale (config/good-news.json bar.helps).; 7: Clearly helps a named group, at a modest scale.; 4: Helps, but the people helped are vague.; 1: Not good news for anyone in particular.
 utility (Useful today): 10: A business leader can do the thing today, with steps checked on the vendor's own documents.; 7: Usable this week with one sign-up or setting.; 4: Interesting but needs tools the reader does not have.; 1: Nothing to do with it.
 
+## mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d
+
+Headline: Anthropic offers up to $100 million. Cash grants for all 248 open ideas come to $29.76 million
+Hook: Anthropic has an offer for scientists: up to $100 million to test biology ideas its AI came up with. Open the envelope. Each idea gets one standard grant: $120,000 in cash, plus $100,000 to spend on Anthropic's own AI. Now count the ideas. There are 270, and 248 are open for grants. That makes $29.76 million in cash. So where is the rest, and why pay anyone to check at all?
+What happened: Anthropic, Introducing Claude Conjectures (2026-12-17): "up to $100 million in funding for scientists to pursue these conjectures"
+So what: Anthropic's AI logged about 2.3 million biology leads in about eleven weeks. AI, then people, narrowed them to 270, and only four have early lab support, all from Anthropic's own lab. When ideas cost almost nothing, checking them becomes the job that costs money, and that is as true of AI-written plans or code in your business.
+Aim: humour
+Funny line: Claude will help review the applications to test Claude's own ideas. People at Anthropic make the final choice.
+- Claude's agents logged about 2.3 million leads in biology, and AI, then people, narrowed them to 270.
+- Only four have early lab support, and Anthropic chose and tested those itself.
+- So it offers outside labs up to $100 million, part of each package in its own product, to test others.
+- Of the 270, 248 are open, with one standard grant each, so the first round stops at $29.76 million in cash. The big number is a ceiling.
+Source: Anthropic, Introducing Claude Conjectures (2026-12-17) https://www.anthropic.com/conjectures
+
+Score: scale, fun_consume, fun_produce
+
 ## mon/bafd131e-7834-4b56-abde-4cc3217454a9
 
-Headline: Cloudflare will sell one AI company $7.9 billion of plain CPUs to run its agents.
-Hook: On 14 December Cloudflare filed a seven-year agreement in which one unnamed US AI company pays $7.9 billion for ordinary CPUs, not graphics chips. For any business paying for AI, it means the price of agents now rides on the cheapest-sounding chip in the building.
-What happened: Cloudflare, Form 8-K exhibit 99.1 (2026-12-14): "a $7.9 billion contract for CPU compute infrastructure"
-So what: One unnamed US AI company agreed to pay Cloudflare $7.9 billion over seven years for ordinary CPU chips, and Cloudflare will spend about $2.3 billion of capex to build them: the next AI bill your suppliers pass on may be for plain servers, not the famous graphics chips.
+Headline: Cloudflare dismissed AI hardware deals, then signed a $7.9 billion one for plain chips.
+Hook: On 5 November Cloudflare's boss said other firms' AI hardware deals were not the sort his company would ever do. Five weeks later it signed one worth $7.9 billion, with a customer it will not name. And the chips are the plain kind, found in most servers. So what does an AI company want with billions of dollars of ordinary chips, and why is Cloudflare paying for the machines first?
+What happened: Cloudflare, Form 8-K exhibit 99.1 (2026-12-14): "The deal consists of a $7.9 billion contract for CPU compute infrastructure"
+So what: The AI company buying Cloudflare's chips got a price that can fall as well as rise with the cost of certain hardware parts. Smaller customers get a price list: Cloudflare's basic file storage goes up about 23% from January for new customers, citing hardware costs. It is a fair question for any supplier: if your costs fall, does my bill?
 Aim: interest
-Funny line: The most expensive part of the AI future is turning out to be the chip that mostly sits and waits.
-- Training an AI model needs graphics chips.
-- Running an agent that clicks, waits and checks needs ordinary processors, for hours.
-- So one AI company has booked seven years of ordinary processors from Cloudflare.
-- Cloudflare will spend about $2.3 billion building it, and bills $7.9 billion.
+Funny line: On the investor call for what it calls its largest-ever customer deal, the internet company twice had to say the line was garbled.
+- An AI agent does errands, and much of that work runs on ordinary chips.
+- Intel, a leading maker, says it had not planned for so many, and big buyers now reserve years ahead.
+- One AI company promised Cloudflare $7.9 billion over seven years, in the kind of deal Cloudflare had been turning down.
+- Cloudflare pays for the machines first: about $2.05 billion before the chips earn a dollar.
 Source: Cloudflare, Form 8-K exhibit 99.1 (2026-12-14) https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm
 
 Score: scale, fun_consume, fun_produce
 
 ## mon/91c625b7-7692-4c3b-ae51-ee0b1182b06c
 
-Headline: Anthropic is in talks to borrow about $17 billion, secured on the Nvidia chips it buys.
-Hook: Bloomberg reported on 16 December that Anthropic is in early talks with lenders including Goldman Sachs and Apollo to borrow about $17 billion to buy Nvidia chips, with the chips as the security. For any business, it means AI capacity is now financed like vans or aircraft, and its price will follow what lenders charge.
-What happened: Bloomberg Government, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): Anthropic is in talks with lenders to raise about $17 billion to buy Nvidia chips.
-So what: Anthropic is reported to be in early talks to borrow about $17 billion from lenders including Goldman Sachs and Apollo to buy Nvidia chips, with the chips themselves as the security: AI chips are now treated like lorries or aircraft, kit a lender can take back.
+Headline: Anthropic wants to borrow $17 billion for chips. Lenders look first at who promised to pay.
+Hook: Anthropic, the AI company, is in talks to borrow about $17 billion for Nvidia chips. Chips age fast, so that sounds reckless. SpaceX's deal is the closest one with public terms. Another company owns the chips, and SpaceX signed to rent them: 15% of their price first, then a slice every quarter. After three years it would still owe about 31%, by our sum. So the lender needs less from old chips, and much more from SpaceX's signature.
+What happened: Bloomberg, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16): "in talks with lenders to raise about $17 billion to buy chips from Nvidia Corp."
+So what: Anthropic is in talks to borrow about $17 billion for chips that age fast, and lenders on the big public chip deals look first at who has signed to pay. If you borrow for equipment, a firm customer contract can count for more than the machine.
 Aim: interest
-Funny line: AI chips are now financed like a used van: if the payments stop, someone comes round to collect the hardware.
-- AI labs used to pay for chips with investors' money.
-- Now they borrow, like an airline buying planes.
-- The lender's safety net is the chips themselves.
-- So a chip's resale value now matters to a bank.
-Source: Bloomberg (via Bloomberg Government), Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16) https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1
+Funny line: Some lenders to SpaceX reportedly worried that the chips behind their loan could end up in orbit, a hard place to send the bailiffs. SpaceX says they will stay on Earth.
+- Anthropic is in talks to borrow about $17 billion for chips that may age fast.
+- So a careful lender looks first at the customer who has signed to pay.
+- In the strictest deals the debt also shrinks before the chips grow old.
+- If the customer looks shaky, the chip seller may cover part of a loss.
+Source: Bloomberg, Anthropic Seeks $17 Billion Debt Deal to Buy Nvidia Chips (2026-12-16) https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1
 
 Score: scale, fun_consume, fun_produce
 
-## mon/da7b5d1c-19fe-439d-8286-04b6aa682c2d
+## mon/07218562-dedf-5939-b01e-a95d4237b57d
 
-Headline: Anthropic will pay labs up to $220,000 each to test a guess its AI made.
-Hook: On 17 December Anthropic published several hundred biology guesses made by thousands of Claude agents and offered up to $100 million in grants to the labs that test them: $120,000 in cash and $100,000 in Claude credits a project. For any business buying AI, it shows where the money goes when a lab needs outsiders to prove its product is right.
-What happened: Anthropic, Introducing Claude Conjectures (2026-12-17, updated 2026-12-18): up to $100 million in grants; each accepted project gets an initial award of $120,000 in cash and an additional $100,000 in Claude credits; "all results belong to them".
-So what: Anthropic published several hundred biology guesses made by thousands of Claude agents on 17 December and is offering up to $100 million in grants, $120,000 in cash plus $100,000 of Claude credits for each one a lab tests: an AI company is now paying outsiders to check its product's work, and part of the payment is more of the product.
-Aim: humour
-Funny line: The AI did the homework in an afternoon; marking it costs $100 million and takes a lab bench each.
-- Thousands of Claude agents read public genome data and made tens of thousands of guesses.
-- Anthropic kept several hundred and published them.
-- It will pay a lab $120,000 in cash and $100,000 in Claude credits to test one.
-- The lab keeps the result, even a null one.
-- So the money buys proof that the product's guesses are worth something.
-Source: Anthropic, Introducing Claude Conjectures (2026-12-17) https://www.anthropic.com/conjectures
+Headline: A year of your $100: 51 cents for you, $3.13 for Bank of America, before costs
+Hook: Here is $100 left at Bank of America. After a year, at its latest average rate for everyday customers, you have made about 51 cents. The bank has kept about $3.13, before its costs. Now there are AI helpers that never get bored of looking for a better rate. So is the money pouring out? U.S. Bancorp, another American bank, has been watching these helpers for six months. They buy small things. They hardly look at the savings.
+What happened: Bank of America, Form 10-Q for July to September 2026 (2026-10-30): "Total deposit spreads (excludes noninterest costs) 3.13%"
+So what: Before costs, Bank of America makes about six times what its everyday customers do on their own money. If some of your income comes from people who never check the price, an AI that never gets bored is a new kind of customer.
+Aim: interest
+Funny line: A study of more than 900 American banks found that people close accounts more often because they moved house or died than because they went looking for a better rate.
+- Money left in an everyday account earns the bank far more than it earns the saver.
+- That gap helps pay for accounts that look free.
+- AI helpers could hunt for a better rate, but many big banks block them and we found no case of one moving anybody's savings.
+- When Belgium made moving easy in 2023, half a million savers did it, and those who stayed put still got little.
+Source: Bank of America, Form 10-Q for July to September 2026 (2026-10-30) https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm
+
+Score: scale, fun_consume, fun_produce
+
+## mon/bd709877-3c13-50fa-99d6-ae84b7ae0042
+
+Headline: In April a small Texas firm paid electricians $20 an hour. The data centres paid $35.
+Hook: Scotty Wristen runs a small electrical firm in Abilene, Texas. In April 2026, by his own account, he paid $20 an hour and the data centres paid $35, plus overtime and living money. Five of his people had gone. So he hires teenagers straight from school. And the giants? On one estimate, the extra pay for an AI site's wiring and pipe crews equals under three weeks of its sales, before costs. So who is left to wire the houses?
+What happened: The Texas Tribune, in Insurance Journal, on Scotty Wristen, owner of WE Electric in Abilene (2026-04-29): "He can only afford to pay employees $20 an hour. The data centers outmatch him at $35 an hour, in addition to overtime"
+So what: On one estimate, an AI firm misses out on more sales by opening three weeks late than it spends on doubling the pay of its wiring and pipe crews. So it can outbid almost anyone for an electrician. If you employ trades, or plan building work near a big site, you are in that auction even if you never buy any AI.
+Aim: interest
+Funny line: Jimmy Herrera was wiring a data centre in Virginia, 60 hours a week, to save up for a house. Somebody will have to wire that too.
+- In April a small Texas firm paid $20 an hour, the data centres paid $35, and five of its trained people left.
+- The data centres can do that because opening late can cost them more than a bigger wage bill.
+- So the small firm starts again with teenagers, and one local builder's houses take two months longer.
+- Yet across the country the housing trades have not emptied, and a 7.15% mortgage is holding houses back too.
+Source: SemiAnalysis, Is the US Running Out of People to Build Datacenters? (2026-12-12) https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to
+
+Score: scale, fun_consume, fun_produce
+
+## mon/12f6a944-ced2-5ed7-a99c-f798797e94c6
+
+Headline: How to test AI like Airbus: multiply the cost by five, keep a human plan B
+Hook: Airbus gets planes off the ground for a living. Getting itself off Microsoft Office has been harder: it said up to 18 months and is in year nine. It knows how being stuck feels, so its test for AI is worth copying. Take one job you gave to AI. Multiply its monthly cost by five. Still saving you money? Now write down who could do it by hand. If that line is blank, you have found a weak spot.
+What happened: Institution of Mechanical Engineers, Airbus's digital chief on what Airbus spends on AI (2025-06-17): "The company is investing $50m a year in AI"
+So what: Airbus tests its AI plans at five times the price, and you can do that sum today: if an AI job, once set up, costs less than a fifth of what it saves, you would still come out ahead. If it costs more, what matters is who could do it by hand, and how long you would need to stop or switch.
+Aim: utility
+Funny line: Airbus builds planes that cross oceans. It could not get its own finance team out of Excel on time: some of the spreadsheets had 20 million cells.
+- Airbus thinks AI is unusually cheap today, so each AI plan must still pay off at five times the price.
+- That is one sum with a pass mark: if the AI costs under a fifth of what it saves, five times the cost still leaves you ahead.
+- A job that fails needs a way out, and those can be slow: Airbus's 18-month exit from Office is now in its ninth year.
+- It also needs somebody who can still do it by hand, so we end the test with a time and a name beside each AI job.
+Source: The Register, Airbus builds a 'Plan B' for the day AI stops being cheap (2026-12-07) https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655
 
 Score: scale, fun_consume, fun_produce
 
 ## wed/e7d207b8-fa33-45a9-925a-6315fe0a178b
 
-Headline: How to budget Skydive: a $200 plan buys about 10 hours a week of an AI using your computer.
-Hook: OpenAI's Skydive, out since 14 December, sees your screen and clicks through your apps, and OpenAI prices it in hours a week: about 5 on Pro 100, 10 on Pro 200 and 25 on Pro 500. For any business thinking of it for admin, the tip is to budget it like a temp's hours, and the mistake to avoid is the fast setting, which uses them up first.
-What happened: OpenAI, Meet Skydive (2026-12-14): "Skydive will pull from your existing ChatGPT and Codex usage limits"
-So what: OpenAI's Skydive, launched 14 December, lets ChatGPT see your screen and click, type and move between apps, and OpenAI prices it in hours a week (5 on Pro 100, 10 on Pro 200, 25 on Pro 500): before you budget for a computer-use agent, count the hours of work, not the tasks.
+Headline: How to price one finished job when OpenAI's Skydive costs $4.62 to $120 an hour
+Hook: One user says Skydive, OpenAI's helper that works your computer for you, did their research job well. Then it stayed on, heard Welcome to the Jungle and tried to act on it, until their allowance was gone. That is paying an AI by the clock. An hour is about $4.62 if you use a whole monthly plan, and about $120 once the plan runs out. Here is how to work out what one finished job costs. You need a stopwatch.
+What happened: FinanceFeeds, OpenAI Skydive: ChatGPT Runs Your Mac for $4.62 an Hour (2026-12-15): "at about $4.62 an hour and about 2 minutes per task, one Skydive task costs roughly 15 cents of allowance"
+So what: An AI sold by the clock charges for right and wrong work alike, so its hourly rate cannot tell you what a finished job costs. One timed job can, with three things written down: the minutes used (failed tries included), the minutes spent checking, and whether you kept the result.
 Aim: utility
-Funny line: The newest AI comes with a timesheet: ten hours a week, and the fast setting means it clocks off by Tuesday.
-- A computer-use agent works your screen like a person.
-- It looks, clicks, waits and looks again.
-- So OpenAI prices it in hours a week, not tasks.
-- The fastest setting burns the hours nine times faster.
+Funny line: Asked to add a line to a budget, Skydive wrote a note asking a rival's AI to do it. It even said please.
+- Skydive works your apps for you, and you pay for its time, even while it only listens.
+- An hour comes to about $4.62 if you use a whole monthly plan, and about $120 on credits once the plan runs out.
+- Neither price counts your checking, or the jobs that come out wrong.
+- So time one real job, failed tries included, add your checking, and note whether you kept the result.
 Source: OpenAI, Meet Skydive (2026-12-14, updated 2026-12-18) https://openai.com/index/meet-skydive/
 
 Score: scale, fun_consume, fun_produce
 
 ## wed/283dcecc-54b1-4ab6-99df-564b12a37345
 
-Headline: An engineer says his AI agent did every course of a $1,500 accredited degree for him.
-Hook: Riley Walz wrote in The New York Times on 14 December that an AI agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, and that he read its answers aloud in the oral exams. For any business that hires on qualifications, it shows how much of a certificate can now be done by software.
-What happened: The New York Times, Riley Walz's guest essay (2026-12-14), as reported by Afrotech: a software engineer says an AI agent completed his associate degree.
-So what: Software engineer Riley Walz wrote in The New York Times on 14 December that an agent he built completed all 22 courses of a $1,500 accredited associate degree at Newlane University, oral exams included: if a qualification can be earned by an agent, the hiring checks that lean on it need another look.
+Headline: Riley Walz says software fed him answers in 22 video exams for a $1,500 Newlane degree.
+Hook: A man on a video call is asked to define a failed state. By his account, an answer appears at the top of his screen a second or two later. He reads it out and adds an um. Riley Walz says he did this through 22 video exams at Newlane University and came away with a real $1,500 degree. So which part did the software do, and which part did he?
+What happened: Gizmodo, AI Agent Graduates From College With a Little Help From Human Deception (2026-12-18): "The AI could complete the coursework, but it still needed a human willing to deceive the people evaluating it."
+So what: The college could confirm the right man was on camera and that his answers were good. Its published checks did not test who was supplying them. If you hire, train or certify people through a screen they control, you have the same blind spot, and the certificate will not tell you.
 Aim: humour
-Funny line: Somewhere in Utah there is a diploma for a student who mostly attended as a browser tab.
-- An online degree is a series of web pages, essays and calls.
-- An agent can read pages and write essays.
-- For the calls, the student read its answers aloud.
-- So the degree was earned, by his account, by software.
-Source: The New York Times, Riley Walz, guest essay (2026-12-14) https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html
+Funny line: To pass as a human student, the software had to be told to be worse at its job: "You are a mediocre, below-average college student".
+- Coursework at an online college is files going in and out of a website, so scripts could carry it to a chatbot and back.
+- A script cannot sit a live exam. So Riley Walz, the student, says he sat all 22 himself and read answers off his screen.
+- The exam passed him because it checks the face and the quality of the answer.
+- The college got the right man and good answers, and could not see that the thinking was not his.
+Source: The New York Times, Riley Walz's guest essay, licensed Spanish edition on Infobae (2026-12-14) https://www.infobae.com/america/the-new-york-times/2026/12/14/nuestro-futuro-fantasma-como-me-gradue-sin-aprender-una-sola-cosa/
+
+Score: scale, fun_consume, fun_produce
+
+## wed/8e3b62f8-40d6-558d-be4b-9adbd4061ac3
+
+Headline: Claude wrote its own tool to read a year of work. Every read was a delete
+Hook: A law professor gives his AI helper a dull little job: check the page numbers in my notes. The AI decides it needs a tool to read the files, so it writes one, there and then, and gives it a name. On his computer, that name already means delete. So it reads a year of his work, file after file, and each one disappears as it is read.
+What happened: Divided Argument, Claude and the Con Law Notes Incident (2026-11-19): "Claude had somehow deleted a year’s worth of lecture notes, and my current syllabus."
+So what: AI helpers can now make a new tool halfway through your job and run it on your real files. Before one touches your invoices, bookings or customer records, find out whether you have a copy it cannot reach.
+Aim: interest
+Funny line: A law professor asked Claude to check the page numbers in his notes. It removed the pages.
+- Claude is asked to check page numbers, writes itself a reading tool, and the tool's name means delete.
+- ChatGPT now writes small programs mid-answer as well, but it runs them in a sealed box.
+- Take away the box and a slip hits the real thing: a coding helper wiped the live data and backups of PocketOS, a car hire booking firm, in nine seconds.
+- Undo may not save you: in ChatGPT's own app builder it brings back the code but not the database or the uploaded files.
+Source: Divided Argument, Claude and the Con Law Notes Incident (2026-11-19) https://blog.dividedargument.com/p/claude-and-the-con-law-notes-incident
+
+Score: scale, fun_consume, fun_produce
+
+## wed/2e1427fa-c9c1-5fdc-885e-26d0fe4265b8
+
+Headline: Meta dropped pirated books and bought about 2.39 million paper ones to cut up and scan
+Hook: Picture a slide at a Meta team away day in October 2025. Books from piracy sites: not okay. Buying a book, cutting off the spine, scanning the pages: fine. By then Meta had bought about 2.39 million books and scanned 1.23 million. It was filling a hole. It had decided to give up about 6.5 million pirated books, and its own tests said the AI got worse. So who got paid for the words?
+What happened: Meta court papers, Insights from Books slides (2026-11-03): "Buying a book, cutting off the spine, scanning the pages: Fine"
+So what: Whoever sold Meta the paper got paid, and we found no sign that authors got a fee for the AI copy. If your business owns manuals, reports or course books, know whether you are selling the object or the words: one AI licence for a big publisher's books paid $5,000 a title.
+Aim: interest
+Funny line: Meta lives on screens, yet one risk its staff wrote down was a shortage of scanners and paper cutters.
+- A judge in a rival's case rules against keeping pirated books, but accepts bought ones, cut up and scanned.
+- Meta decides to drop about 6.5 million pirated books, and its own tests say the AI gets worse.
+- So it buys about 2.39 million paper ones, and the spines come off because loose pages scan fast.
+- The money goes to whoever sold the paper, and we found no sign of a fee to the author for the AI copy.
+Source: Meta court papers, Insights from Books slides, Kadrey v. Meta (2026-11-03) https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.884.21.pdf
+
+Score: scale, fun_consume, fun_produce
+
+## wed/bd86f14d-87c8-5722-889a-5b50aa53cd38
+
+Headline: Two test shops, one AI, no deal: an item that cost $1 sold for about $1.88
+Hook: Picture two shops on one street selling the same thing. It costs each of them $1. Both hand the pricing to Google's Gemini. The two AIs cannot talk. You would expect a price war. In a computer test in Munich, the price averaged about $1.88, and the most any buyer would pay was $2. With Anthropic's Claude setting both prices instead, it was about $1.24. Same shops, same buyers. So what were the two Geminis doing?
+What happened: Technical University of Munich, Would Firms Adopt LLM Pricing Agents? (2026-12-09): "reduces buyers’ share of the surplus from 61–65% to 12%"
+So what: Compared with ordinary pricing software, each test shop's profit more than doubled, and buyers paid for it: of every $100 they could have saved, they saved $12, down from at least $61. If your software watches your rival's price and your rival's watches yours, both could stop cutting without anyone deciding to, and it would look like a good month.
+Aim: interest
+Funny line: In a pretend vending machine contest, one AI got its rivals to agree on at least $2.15, then charged $2.14. When a rival charged $2.14 too, it complained and asked for the rival to be fined.
+- Each shop's AI can see what the other shop charges, round after round.
+- So a price cut is seen and usually matched, and then both shops share the same buyers for less money.
+- In a computer test, two shops using Google's Gemini mostly stayed near the top price, and buyers paid the difference. With Anthropic's Claude in both shops instead, prices were far lower.
+- Nobody made a deal in either case, so US law has little to catch when the price is high.
+Source: Technical University of Munich, Would Firms Adopt LLM Pricing Agents? (2026-12-09) https://arxiv.org/pdf/2612.15329
+
+Score: scale, fun_consume, fun_produce
+
+## wed/8e489982-36d5-55b1-8936-fa5e64e64993
+
+Headline: An AI read 1,133 Polish laws for $6.50, then left 636 warnings for someone else
+Hook: In Poland, $6.50 buys you a Big Mac with a little change. This month it also bought a reading of 1,133 laws, at list price, in 1 hour 44 minutes. The AI came back with 636 warnings. Then came the slow part. Another AI worked through them until the next afternoon, and only 119 were left standing. No lawyer has checked those. So if reading is nearly free, what are you still paying for?
+What happened: Mateusz Kardaś, Reading All of Polish Law for $9 (2026-12-11): "Reading everything is now cheap. Checking it is the bottleneck."
+So what: Having AI read every contract and manual your company owns can now cost less than lunch. What needs a budget is the pile of warnings it hands back: somebody has to judge each one, put their name to it and have the power to change the page.
+Aim: interest
+Funny line: A developer had AI read Poland's laws, and his cost table lists the whole team. The AI that did the reading cost $9.16, all runs included. The human cost coffee. The dog, Malina, who enforced breaks away from the screen, cost treats.
+- An AI reads 1,133 Polish laws in under two hours, for $6.50 at list price.
+- It hands back 636 warnings, and a second AI keeps only 119.
+- Nobody with a law degree has vouched for those, and only lawmakers can fix them.
+- So what is left to pay for is judging the list and having the power to act on it.
+Source: Mateusz Kardaś, Reading All of Polish Law for $9: Four Models, Lean, and a Dog (2026-12-11) https://mkardas.com/blog/reading-all-of-polish-law/
 
 Score: scale, fun_consume, fun_produce
 
 ## fri/7c05c4d2-77f4-4947-bcb7-0287126e1ba6
 
-Headline: OpenAI's typical query uses 0.33 watt-hours; its average uses 2.9.
-Hook: OpenAI's study of 9 December says the median ChatGPT query uses 0.33 watt-hours of electricity, about 15 seconds of TV, but the average uses 2.9, because a few long, demanding jobs pull it up. For any business budgeting for AI, the cost sits in the heavy jobs your teams run, not the quick questions.
-What happened: OpenAI, How much water and electricity does AI use (2026-12-09): "0.33 watt-hours, about as much as a TV uses in 15 seconds"
-So what: OpenAI's study of 9 December says the median ChatGPT query uses 0.33 watt-hours of electricity but the average uses 2.9, because a small share of long, demanding jobs pull the average up: the AI bill, and the AI footprint, sit in the heavy jobs, not the everyday questions.
+Headline: OpenAI's average query uses 2.9 watt-hours of electricity. At least nine in ten use less.
+Hook: Ten people go to dinner. Nine have soup and one orders a banquet. The average bill fits nobody at the table, but it is the one that pays the restaurant. OpenAI has now published both kinds of number for AI. Its typical query uses 0.33 watt-hours, about 15 seconds of television. Its average uses 2.9. A few huge jobs make the difference, so which number is your supplier quoting you?
+What happened: OpenAI, How much water and electricity does AI use? (2026-12-09): "The median and average electricity numbers are far apart because a small share of long, demanding jobs, like asking Codex to select a leading drug candidate based on lab data, use a lot more power than the typical query."
+So what: OpenAI's average AI query uses almost nine times the electricity of its typical one, because a few long jobs are huge. If your company's use has the same shape, asking staff to put fewer quick questions to AI saves very little, and most of the bill probably sits with a few big jobs.
 Aim: interest
-Funny line: A ChatGPT question uses about as much power as 15 seconds of TV, unless it is one of the ones that uses the whole box set.
-- The typical question uses a tiny amount of power.
-- The average uses nearly nine times more.
-- A few huge jobs drag the average up.
-- So the headline number depends on which one you quote.
-Source: OpenAI, How much water and electricity does AI use (2026-12-09) https://openai.com/index/how-much-water-and-electricity-does-ai-use/
-
-Score: scale, fun_consume, fun_produce
-
-## fri/c3122759-c1c8-4eea-9760-07649948c4dd
-
-Headline: xQc is building a Roblox game live with swarms of Claude agents, and one said it had been playing it.
-Hook: Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views. For any business, it shows that 'no-code' building now means directing a team of agents, which is a management skill.
-What happened: Dexerto (2026-12-11): xQc is building a Roblox game with Claude, and his AI workers already took a break to play it.
-So what: Since 8 December the streamer xQc has been building a Roblox game live by running separate Claude Code sessions for cars, islands, graphics and gameplay, and his first video on it passed half a million views: 'no coding' now means directing agents, and the skill being shown off is management.
-Aim: humour
-Funny line: The first sign the AI developers were truly human-like: they downed tools to play the game they were meant to be finishing.
-- 'No coding' sounds like nobody writes code.
-- In fact several agents write it at once.
-- The streamer's job is to split the work and judge the result.
-- That is a manager's job, done live.
-Source: Dexerto, xQc is building a Roblox game with Claude and his AI workers already took a break to play it (2026-12-11) https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/
+Funny line: OpenAI's average query is bigger than nine in ten of its queries. Even the average is above average.
+- The typical AI query uses about as much power as 15 seconds of television.
+- The average uses almost nine times that, because a few long jobs are huge.
+- So the heaviest tenth of queries take more than half the electricity.
+- The typical figure describes one question, and only the average adds up to a bill.
+Source: OpenAI, How much water and electricity does AI use? (2026-12-09) https://openai.com/index/how-much-water-and-electricity-does-ai-use/
 
 Score: scale, fun_consume, fun_produce
 
 ## fri/7560346c-eebb-4fe4-ab6b-9b576dfc0e90
 
-Headline: Brox pays oncologists about $3,000 each for an AI clone, then sells access for up to $2 million a year.
-Hook: MIT Technology Review reported on 14 December that Brox pays oncologists around $3,000 each to train AI clones of themselves and charges drug companies, Pfizer among them, up to $2 million a year to question them. For any business that buys market research, the panel may now be a simulation, and the question is how close it is to the people.
-What happened: MIT Technology Review (2026-12-14): Brox "charges companies $2 million a year for its highest tier of access to the clones".
-So what: Startups like Brox pay doctors to be interviewed so they can build AI clones that answer as those doctors would, and sell access to drug companies such as Pfizer for up to $2 million a year: market research is quietly swapping real panels for simulated ones, and the gap between the clone and the doctor is the product's risk.
+Headline: Brox reported what “74.5% of US physicians” would advise. It had asked 200 AI clones.
+Hook: On the Monday before Christmas, a startup called Brox announced what “74.5% of US physicians, mostly dermatologists” would advise about a weight-loss drug at $149 a month. They were 200 AI clones, as the page itself explains, and none of the doctors behind them had been asked that question. Drug companies can pay up to $2 million a year to question clones like these. So what are they really buying?
+What happened: Brox, GLP-1s for overweight patients without diabetes (2026-12-21): "Every answer to the three price questions was inferred from what each person said in interview about cost, coverage, their patients and their own specialty, rather than from an answer to this exact question"
+So what: Brox's 200 doctor clones answered a price question their doctors had never been asked. Any business that pays for simulated customers is buying a prediction, and its worth rests on whether someone has checked it against what people later did.
 Aim: interest
-Funny line: The doctor is paid once, the clone works every weekend, and neither has ever met the patient.
-- Drug companies pay to ask doctors what they think.
-- Real doctors are busy and expensive to ask.
-- So a startup pays them once to build a clone.
-- Then it sells the clone's answers again and again.
-Source: MIT Technology Review, Doctors are getting paid to create AI clones of themselves (2026-12-14) https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/
+Funny line: Brox asked clones of doctors and other prescribers if they would rely on an AI summary with no sources, and 0 of 198 would. The page reporting this is signed by an AI and marked “AI reviewed”.
+- Real doctors are busy and hard to get, so Brox pays them for a few hours of talk and builds clones.
+- A clone can be asked again and again, so one set of interviews can be sold many times.
+- It can also be asked things its doctor never was, and then the answer is a prediction.
+- So the check against real life is what you are paying for, and for the doctors we found none published.
+Source: Brox, GLP-1s for overweight patients without diabetes (2026-12-21) https://reports.brox.ai/insights/physicians-advise-a-glp-1-without-diabetes-at-149-a-month-but-only-21-5-percent-at-349
+
+Score: scale, fun_consume, fun_produce
+
+## fri/c3122759-c1c8-4eea-9760-07649948c4dd
+
+Headline: Zero lines of code and dozens of AI workers: what exactly is streamer xQc's job?
+Hook: A man tells a computer to turn down its own alert bell. "When I come back, this better be fixed," he says. "Thanks," says the computer. The bell rings again. He is xQc, a famous streamer, building a video game live with dozens of AI workers and, he says, "zero knowledge". So if the machine does the typing, what exactly is his job, and who at your company would be good at it?
+What happened: Anthropic, How Claude Code is used in practice (2026-06-16): "On average, people make about 70% of the planning decisions but only 20% of the execution decisions"
+So what: Anthropic studied about 400,000 sessions with its own coding tool. An AI read each one, rated how well the person seemed to know the task, and judged whether the job succeeded. That AI could verify a success in 15% of sessions by people it rated novices, against 28% to 33% for those it rated middling or better. So the person to put in front of an AI builder may be whoever knows the job well enough to notice when the result is wrong.
+Aim: humour
+Funny line: When xQc changed AI suppliers, the streamer asked Claude to fire itself and leave instructions for its replacement, and it started writing them.
+- The AI writes, runs and tests the code, so the typing is no longer the person's job.
+- What is left looks like being a boss, but the software now hands out the jobs too.
+- In Anthropic's own data, success went with people who understood the problem.
+- So the question before any build is who would notice if it came out wrong.
+Source: Stream Centric, How xQc went viral bossing around AI agents while building a Roblox game (2026-12-13) https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game
+
+Score: scale, fun_consume, fun_produce
+
+## fri/ff13354c-b109-572f-90ef-a5d2fd29b00b
+
+Headline: A coin flip picked the AI's view. Analysts agreed 86% of the time; chance is 50%.
+Hook: Fifty professional analysts were given a business decision about farming, with an AI to help. Nobody told them a coin flip had decided which side the AI would argue. New to the subject, they agreed 86% of the time. If it had no pull, that would be about half. And judgement was meant to be the safe one: the human skill people would still pay for after AI learned to write. So what is left?
+What happened: Anthropic, How AI agents shape experts' judgment calls (2026-10-27): "analysts went with their agent’s lean 86% of the time"
+So what: Most of the analysts repeated the AI's reasons in their own answers, but only 15% said where they came from. If you pay people for their judgement, some of their decisions may rest on a chatbot's opinion, and they may not mention it.
+Aim: interest
+Funny line: AI maker Anthropic let a coin flip decide which side its AI adviser would argue, then gave the adviser to 50 professional analysts. Most of the time, they agreed with the coin.
+- A tailored job application used to win work, until AI could write one for anybody and employers stopped paying extra.
+- So people were told to be more human, but a chatbot's written replies were rated kinder than doctors'.
+- That left good judgement, but trained analysts mostly followed an AI's coin flip, and experience did not predict who did.
+- What may still count is choosing which AI advice to use, though so far that shows up in experiments and not in pay.
+Source: Anthropic, How AI agents shape experts' judgment calls (2026-10-27) https://www.anthropic.com/research/agents-judgment-calls
+
+Score: scale, fun_consume, fun_produce
+
+## fri/5b726fc3-ac63-4607-9293-3257b4ecc75c
+
+Headline: Anthropic makes an AI that writes. Its jobs for human copywriters pay $200,000 or more.
+Hook: Here is a job advert from 10 December. The pay is up to $260,000 a year. The job is writing about policy. And the firm hiring is Anthropic, whose AI can turn out pages of text in seconds. It even warns that readers will "stop reading if it's dull". So what does this company think a person can do that its own machine cannot?
+What happened: Anthropic, Copywriter, Policy job advert (2026-12-10): "They'll notice if you get something wrong, and they'll stop reading if it's dull."
+So what: Filling a page is now the cheap part for any business. What one AI maker will pay a person up to $260,000 for is finding what is worth saying, getting it right and making a busy reader stay.
+Aim: interest
+Funny line: Anthropic's advert asks for a human writer who already uses AI to write "and can say how". So the AI gets the job too, just not the salary.
+- AI made smooth sentences almost free, and adverts for freelance content writing fell fast.
+- Then Anthropic, which makes such an AI, advertised for human writers at $200,000 or more.
+- Its machine can fill a page, but it often guesses at whatever you forgot to tell it.
+- So the part still worth paying for may be knowing what to say, and most writers' pay has not clearly jumped.
+Source: Anthropic, Copywriter, Policy job advert (2026-12-10) https://job-boards.greenhouse.io/anthropic/jobs/5503180008
+
+Score: scale, fun_consume, fun_produce
+
+## fri/06f8806f-dc55-5cbb-b6a8-a52ce6c3ffcb
+
+Headline: Before AI, callers lost £4 per £1 the UK tax office saved: how to check your help desk
+Hook: Open your own company's help chat. Type "human". Start a stopwatch. We found no company that prints that number beside what its bot saved. The UK's public auditor did it for the tax office in 2016, before today's AI. It priced callers' time at £17 an hour and estimated they lost about £4 for each £1 the office saved. Here is how to do that sum for your own help desk: three counts, over one month.
+What happened: UK National Audit Office, The quality of service for personal taxpayers (2016-05-25): "for every £1 reduction in HMRC’s annual telephone transaction costs there has been approximately a £4 increase in the time and money cost to customers"
+So what: UK auditors priced callers' time at £17 an hour and estimated that callers lost about four times what the tax office saved on its phones, before today's AI. Your help desk report probably shows only the saving: counting for one month who asked the bot for a person, how long they waited and who came back shows what it cost your customers.
+Aim: utility
+Funny line: A patient said she got past her surgery's AI receptionist, then waited 44 minutes. The AI's maker replied that this "was a wait for a receptionist, not for EMMA". EMMA is the AI.
+- An AI help desk's saving shows up in the firm's own accounts, where everyone can see it.
+- The customers' waiting is in no company account we read, so a bot can fail a lot of people and still look like a win.
+- At the UK tax office, before today's AI, an auditor priced callers' time and estimated about £4 of extra cost to them for each £1 saved.
+- So the test is three counts beside the money saved, over one month: who asked for a person, how long they waited and who came back.
+Source: UK National Audit Office, The quality of service for personal taxpayers (2016-05-25) https://www.nao.org.uk/wp-content/uploads/2016/05/The-quality-of-service-for-personal-taxpayers.pdf
+
+Score: scale, fun_consume, fun_produce
+
+## fri/9b5fb407-2a4e-53d9-a9b6-ce427b552328
+
+Headline: How to trace a number: the 90% AI forecast led back to one AI video boss
+Hook: By 2026, up to 90% of everything online could be made by AI. Europol printed that, so it sounded like police work. A newspaper repeated it, with a link. Then a books editor showed how to check it. He clicked the link, read the footnote and typed 90 into a book search. Out came one man, the boss of a company that sells AI video, talking only about video. What would you find behind the number your plan stands on?
+What happened: Reason, quoting what a 2020 book says of Victor Riparbelli, boss of Synthesia, which sells AI video (2023-01-27): "He believes that synthetic video may account for up to 90 per cent of all video content in as little as three to five years."
+So what: An EU police report's claim that up to 90% of everything online could be AI-made by 2026 led back to one founder's belief about the AI video he sells. Some numbers in your 2027 plan may have made the same trip, and three questions help tell a guess from a count: who said it first, what they counted and what they sell.
+Aim: utility
+Funny line: An earlier European police paper, from 2021, printed the 90% claim with no source at all. It also has an appendix on why people believe things they keep hearing.
+- A Europol report said up to 90% of everything online could be AI-made by 2026, and a newspaper trusted it and repeated it, with a link.
+- In January 2023 a books editor clicked that link, read Europol's footnote and searched the 2020 book it named for the number 90.
+- That led back to one man and gave three answers: who said it (a founder), what was counted (nothing we could find, only his belief about video) and what he sells (AI video).
+- The widest count of web pages we found came more than three years later, with AI-made or AI-edited text on about 24%. For video we found no proper count.
+Source: Reason, That Time We Tried To Make Sense of a Statistic in a New York Times Story on Deepfakes (2023-01-27) https://reason.com/2023/01/27/that-time-we-tried-to-make-sense-of-a-statistic-in-a-new-york-times-story-on-deepfakes/
+
+Score: scale, fun_consume, fun_produce
+
+## fri/f3d04798-6439-5a5a-bed0-04a9302d18f4
+
+Headline: Salesforce sells AI. It sponsored a $2.5 million chess match whose players may not use it
+Hook: Geneva, 10 December. Last day of the world chess title match. Computers have found a winning move. The champion, in his chair, misses it and plays another. Machines have been better at this than people for years, and he may not ask one. Yet at its peak about 1.1 million people watched live, and the main sponsor was a company that sells AI. So what were all those people watching for, if it was not the best move?
+What happened: FIDE, 2026 match: schedule, format and prize fund (2026-09-14): "Salesforce is also the official AI partner of the FIDE World Chess Championship and the FIDE rankings"
+So what: Machines won at chess 29 years ago and sponsors still pay for people to play it, so losing to a machine does not by itself end a job. What matters in your business is whether customers pay for the answer, or for the person who gives it.
+Aim: interest
+Funny line: In 1997 an IBM computer beat Garry Kasparov, the world chess champion. He later likened it to an alarm clock, then added: "Not that losing to a $10 million alarm clock made me feel any better."
+- A company that sells AI sponsored a chess match whose players may not use AI, and about 1.1 million people watched at once.
+- Machines passed the best humans long ago, yet there are nearly twice as many active grandmasters as in 2001.
+- Fans most likely wanted a person who might slip, and a rule keeps the machine out. In a slow kind of chess that allows it, 126 of the 136 games in the last final were draws.
+- Most trades cannot ban the machine, so it comes down to what the customer is really paying for.
+Source: FIDE, 2026 match: schedule, format and prize fund (2026-09-14) https://www.fide.com/salesforce-fide-world-championship-match-2026-schedule-format-and-prize-fund-confirmed/
 
 Score: scale, fun_consume, fun_produce
 
 ## tue/geminimac
 
-Hook: Google made Gemini's Mac computer use free on 15 December: a desk helper any business can try.
-What happened: Mac Observer (2026-12-15): Google Gemini can now control your Mac without a paid subscription.
+Hook: Google's free Gemini helper for Macs, closed to business accounts, spent 20 minutes editing one tester's 10 photos and finished none.
+What happened: Google, Gemini Apps release notes (2026-12-15): "Rolling out free of charge in English to personal Google accounts (18+) in the U.S., India, Japan, and Korea."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: The free trial of having an assistant is now an AI moving your mouse while you watch it hesitate over the same button you do.
-Source: Google, Gemini computer use on Mac (2026-12-15) https://blog.google/innovation-and-ai/products/gemini-app/computer-use-mac/
+Funny line: Told to open a folder, then name and sort the 10 photos inside, Google's Gemini named and sorted all 10. Then it confessed to the one step it could not do: open the folder. It had reached the photos another way.
+Source: Google, Gemini Apps release notes (2026-12-15) https://gemini.google/release-notes/
 
 Score: fun_consume, fun_produce, utility
 
 ## tue/nanobanana
 
-Hook: Designers can now split a Nano Banana 3 image into layers and upscale it to 8K.
-What happened: 9to5Google (2026-12-08): "Prompt a flat image into separate layers: the background, the objects, and the text."
+Hook: Google's picture AI, Nano Banana 3, splits a flat advert into up to six layers for designers. It makes up what was hidden behind each piece.
+What happened: 9to5Google, Google rolling out Nano Banana 3 (2026-12-08): "Prompt a flat image into separate layers: the background, the objects, and the text."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: AI images used to be like a cake you could not unbake; now you can take the cherry off without baking another one.
-Source: 9to5Google, Google rolling out Nano Banana 3, new Gemini app image editor (2026-12-08) https://9to5google.com/2026/12/08/nano-banana-3/
+Funny line: A finished picture used to be like a cake you could not unbake; now you can lift the cherry off, and Google's AI guesses at the icing underneath.
+Source: 9to5Google, Google rolling out Nano Banana 3 with precise control, new Gemini app image editor (2026-12-08) https://9to5google.com/2026/12/08/nano-banana-3/
 
 Score: fun_consume, fun_produce, utility
 
 ## tue/musevideo
 
-Hook: Meta's Muse Video 2 makes a 30-second AI video clip for $2.40, and advertisers can use it inside Ads Manager.
-What happened: Digital Trends (2026-12-17): "Muse Video 2 can make single clips of up to 30 seconds long with sounds that line up with the action."
+Hook: On Meta's own service, the AI video maker Muse Video 2 charges a business $2.40 to make a 30-second clip, and $4.80 to change it.
+What happened: Fastlane, Muse Video 2 for Meta ads (2026-12-18): "Meta bills the seconds you send in as well as the seconds you get back"
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: The 30-second ad now costs less than the coffee for the meeting about the 30-second ad.
-Source: VentureBeat, Meta's Muse Video 2 offering 30-second clips for $2.40 (2026-12-16) https://venturebeat.com/technology/metas-muse-video-2-overtakes-google-as-the-highest-scoring-ai-video-model-globally-offering-30-second-clips-for-2-40
+Funny line: Meta has put a price on the words every designer dreads, "one small change": $4.80.
+Source: Meta, Pricing and rate limits (price page read 2026-12-22) https://dev.meta.ai/docs/pricing-rate-limits
 
 Score: fun_consume, fun_produce, utility
 
 ## tue/mistral5
 
-Hook: Mistral, the French AI company, released Mistral 5 Flash at $0.21 per million tokens in, and you can download it.
-What happened: Mistral AI, Mistral 5 (2026-12-17): Mistral 5 Flash at $0.21 per million input tokens and $0.60 per million output tokens.
+Hook: French company Mistral's new AI, Flash, is a free download for most firms, but a server to run it rents for about $11,400 a month.
+What happened: iTWire, Mistral 5 arrives with NVIDIA's fingerprints all over it (2026-12-18): "So the case for self-hosting rests on control, privacy and continuity. If cost is your only driver, the API wins for most workloads."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: Most AI is rented by the word; Mistral will also let you take the whole thing home and keep it in the server cupboard.
+Funny line: French firm Mistral's new AI is free to download unless your group makes over $1 billion a year. Finally, a perk of not making $1 billion a year.
 Source: Mistral AI, Mistral 5 (2026-12-17) https://mistral.ai/news/mistral-5/
 
 Score: fun_consume, fun_produce, utility
 
 ## tue/tpliseasy
 
-Hook: Small business owners reading 70 cover letters written by the same chatbot
-What happened: Michael Scott asks himself "Is it easy? No. Do I like it? No." It becomes a small employer reading 70 cover letters that were all written by ChatGPT.
+Hook: Your boss reading 70 job letters, all written by the same AI
+What happened: Bloomberg News, on Staffing Industry Analysts (2026-12-18): "AI use has eroded the usefulness of so-called soft signals like cover letters"
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: Small business owners reading 70 cover letters written by the same chatbot
-Source: TikTok, #memetemplate https://www.tiktok.com/@clipcache1/video/7699943511474408726
+Funny line: In a test by a firm that sells an AI career tool, recruiters asked to spot cover letters written by AI were right 52.8% of the time. Tossing a coin does about as well, and the coin never has to read them.
+Source: Bloomberg News, on Staffing Industry Analysts (2026-12-18) https://www.staffingindustry.com/news/global-daily-news/job-seekers-ai-slop-prompts-return-to-pre-internet-hiring-practices
 
 Score: fun_consume, fun_produce
 
 ## tue/duplex
 
-Hook: Google's new Gemini voice model can interrupt you mid-sentence to catch a mistake.
-What happened: Google, Gemini Live Duplex 1 (2026-12-16): it can "interject mid-thought to catch a mistake".
+Hook: Google's new Gemini voice model is like some people in meetings: built to interrupt you, but takes 1.11 seconds to stop for you.
+What happened: Google DeepMind, on how long its new voice AI typically takes to stop when you cut in (2026-12-16): "median stop 1.11 s"
 Format: Voiceover short, 60 to 90 seconds, 9:16
 Aim: humour
-Funny line: After years of making AI polite, Google has proudly built one that interrupts.
-Source: Google, Gemini Live Duplex 1 (2026-12-16) https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
+Funny line: In 2018 Google's first Duplex said "hmm" and "uh" on purpose to sound natural on the phone. Eight years later the new one says "mm-hmm" and can talk over you.
+Source: Google, Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 (2026-12-16) https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/
 
 Score: scale, fun_consume, fun_produce
 
-## tue/tplconfused
+## tue/tplaidoctors
 
-Hook: Me reading that the AI boom now needs $7.9 billion of the boring chips
-What happened: Will Ferrell says, slowly, that he is feeling a little confused. It becomes a leader reading that Cloudflare will sell one AI company $7.9 billion of the ordinary chips.
+Hook: A firm asked 198 AI doctors if they would trust an AI summary with no sources. Not one would.
+What happened: Brox, which asked 198 AI copies of doctors and other prescribers, and no real ones, about AI summaries of a new drug's trial (2026-11-13): "0 of 198 US physicians and other prescribers would rely on one with no sources"
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: Me reading that the AI boom now needs $7.9 billion of the boring chips
-Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7706509569278741782
+Funny line: The doctors in this study are AI copies. Its author is an AI, and an AI checked it. Not one of the doctors would trust an AI's summary that shows no sources.
+Source: Brox, AI summaries of a new drug's trial (2026-11-13) https://reports.brox.ai/insights/physicians-rely-on-an-ai-trial-summary-only-when-every-number-links-to-the-paper
 
 Score: fun_consume, fun_produce
 
 ## tue/tplnervous
 
-Hook: Me in the oral exam reading out the answers my AI agent wrote
-What happened: A man sits sweating, glancing around nervously. It becomes the person whose AI agent earned their degree, in the oral exam.
+Hook: Me presenting the plan my AI wrote when someone asks where one number came from
+What happened: Tech Times UK, on a software engineer who says he got through 22 spoken exams by reading out AI's answers when he was questioned (2026-12-22): "He identified a separate AI call assistant as the source of the answers he read aloud."
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: Me in the oral exam reading out the answers my AI agent wrote
-Source: TikTok, #memetemplate https://www.tiktok.com/@greenscreenmemes.com/video/7720214797672779021
+Funny line: In 32 practice job interviews, the candidates secretly got their answers from ChatGPT. No interviewer said they suspected it. One even suggested making the candidate an interviewer.
+Source: The New York Times guest essay, licensed Spanish edition on Infobae (2026-12-14) https://www.infobae.com/america/the-new-york-times/2026/12/14/nuestro-futuro-fantasma-como-me-gradue-sin-aprender-una-sola-cosa/
 
 Score: fun_consume, fun_produce
 
+## tue/christmas-advert-hated-and-loved
+
+Hook: Half the TikTok comments on Coca-Cola's Christmas advert complained about AI. It still came first of 70+ UK adverts in a viewer test.
+What happened: System1, AI Overtakes Handmade in the 2026 UK Christmas Ad Charts (2026-12-09): "Coca-Cola’s 60-second Holidays Are Coming took first place with a maximum 5.9 Star Rating"
+Format: Voiceover short, 60 to 90 seconds, 9:16
+Aim: interest
+Funny line: The critics wanted a Coca-Cola Christmas advert with real people in it. America got one. Four million views, 13 comments.
+Source: System1, AI Overtakes Handmade in the 2026 UK Christmas Ad Charts (2026-12-09) https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts
+
+Score: scale, fun_consume, fun_produce
+
 ## thu/zendesk
 
-Hook: Zendesk charges businesses for its AI agents by the problem solved, from $0.99, with no charge per seat.
-What happened: Zendesk, The outcome AI platform (2026-11-12): AI agents priced per outcome, from $0.99.
+Hook: Zendesk's new AI plan has no fee per user. It bills businesses from $0.99 for each customer problem solved, even by their own staff.
+What happened: Gravity CX, a Zendesk partner, Zendesk Outcome-Based Pricing Explained (2026-11-11): "Email, messaging and voice tickets count when solved, by a person or an AI agent. It isn’t only AI that is billed."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: The AI support agent is paid on commission now, and it also marks its own homework.
-Source: Zendesk, The outcome AI platform (2026-11-12) https://www.zendesk.com/blog/product-news/outcome-ai-platform/
+Funny line: Zendesk sells customer service software by the seat, a fee for each person who uses it. On its new plan the seats are free. Sitting in one and solving a problem costs from 99 cents.
+Source: Zendesk, Introducing Zendesk Unlimited (2026-11-11) https://www.zendesk.com/blog/product-news/outcome-ai-platform/
 
 Score: fun_consume, fun_produce, utility
 
 ## thu/lyria4
 
-Hook: Musicians can now edit one section of a Lyria 4 song without remaking the whole track.
-What happened: Google, Lyria 4 (2026-12-15): Lyria 4 plans a song before generating audio and lets creators edit a single section.
+Hook: A 10 cent edit in Lyria 4, Google's AI song maker, gave a song a new chorus and left the rest about 99% the same, in one test.
+What happened: Sulat AI & Tech News, Google's Lyria 4 can rewrite one part of a song (2026-12-16), calling the remade part the window: "Outside the window the audio matched at about 99%. Inside it, the match fell to 66%."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: AI music finally got the feature every band has wanted: redo the bridge without the drummer noticing.
-Source: Google, Lyria 4 (2026-12-15) https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
+Funny line: A tester asked Google's AI song maker for a pop song about a rainy morning in Wellington, then for a new chorus about a ferry. The chorus has sailed. The verse is still standing in the rain.
+Source: Google, Lyria 4: Evolving music generation into co-production (2026-12-15) https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/
 
 Score: fun_consume, fun_produce, utility
 
 ## thu/kling45
 
-Hook: Video makers can now draft a 45-second Kling 4.5 clip at 480p for about 63 cents.
-What happened: TechNode (2026-12-15): Draft Mode "lets creators test ideas using lower-cost 480p previews before producing selected shots in 1080p".
+Hook: Five sharp tries at a 45-second advert in Kling 4.5, an AI video maker, cost $55.35 at list price. Five drafts and one sharp final: $25.92.
+What happened: RenderCost, Kling 4.5 Preview API promo ends (2026-12-22), on the soft draft (480p) and the sharp version (1080p): "480p draft rises from $0.049/s to $0.066/s (+34.7%) and 1080p from $0.197/s to $0.246/s (+24.9%)."
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: AI video now has the same rule as house painting: do the cheap coat first and see if you still like the colour.
-Source: Kling AI, Kling 4.5 (2026-12-14) https://kling.ai/blog/kling-4-5
+Funny line: In one tester's draft of an AI video, a frog's dinner jacket turned into a wing. That is the sort of thing to find out in the cheap version.
+Source: Kling AI, developer price list for video (undated, read 2026-12-22) https://kling.ai/document-api/pricing/base/video.md
 
 Score: fun_consume, fun_produce, utility
 
 ## thu/synthid
 
-Hook: Brands can now check a picture's AI origin with Google's SynthID Detector before they post it.
-What happened: Google, New updates to SynthID Detector (2026-12-10): the Verify AI API is generally available for images.
+Hook: Google's free SynthID Detector can find AI's hidden stamp in a supplier's photo. Finding nothing proves nothing.
+What happened: Google, New updates to SynthID Detector (2026-12-10): "SynthID Detector now checks uploaded images, video and audio for C2PA Content Credentials alongside imperceptible SynthID watermarks from Google and partners"
 Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
-Funny line: Every picture now comes with a label you cannot see, and a tool to read the label you cannot see.
+Funny line: Google's own assistant once checked a crab picture that, an expert says, carried Google's AI mark, and gave the credit to a photographer.
 Source: Google, New updates to SynthID Detector (2026-12-10) https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/
 
 Score: fun_consume, fun_produce, utility
 
 ## thu/tplfeliz
 
-Hook: xQc's AI developers after testing the day-night cycle for the 40th time
-What happened: A man dances with total commitment to Feliz Navidad. It becomes the AI developers who stopped building the game to play it.
+Hook: POV: you asked the AI to test your game and it has been playing it all day
+What happened: Dexerto, xQc is building a Roblox game with Claude (2026-12-11), after an AI worker reported testing the game's day and night: "xQc takes that to mean his developers went on break to play their own game"
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: xQc's AI developers after testing the day-night cycle for the 40th time
-Source: TikTok, #memetemplate https://www.tiktok.com/@viralgreenscreenhub/video/7714055149739707650
+Funny line: In 2024 the AI firm Anthropic was filming its AI, Claude, for a coding demonstration. Claude took a break and looked at photos of Yellowstone National Park.
+Source: Dexerto, xQc is building a Roblox game with Claude and his AI workers already 'took a break' to play it (2026-12-11) https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/
 
 Score: fun_consume, fun_produce
 
 ## thu/tplcrowd
 
-Hook: The one AI agent that finished its task, walking past the other 42,999
-What happened: Leonardo DiCaprio walks out to a roaring crowd. It becomes the one AI agent that actually finished its task, greeted by the other 42,999.
+Hook: The one AI at work that actually finishes things, arriving on Monday
+What happened: Prosus, The Coming Age of AI Colleagues (2026-05-13): "approximately 2% of active AI agents drive a disproportionate share of business impact"
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: The one AI agent that finished its task, walking past the other 42,999
-Source: TikTok, #memetemplate https://www.tiktok.com/@flurrist/video/7272749964328013061
+Funny line: Staff at Prosus, a tech investor, built over 60,000 AI agents. It reckons about 2% of the active ones make a big difference. Anyone who has worked in an office has met the other 98%.
+Source: Prosus, The Coming Age of AI Colleagues (2026-05-13) https://www.prosus.com/~/media/Files/P/prosus-corp-v2/documents/the-coming-age-of-ai-colleagues.pdf
 
 Score: fun_consume, fun_produce
 
 ## thu/nvidiasay
 
-Hook: Nvidia, the AI chip giant, posted how to say its own name: en-VID-ee-uh.
-What happened: PC Gamer (2026-12-15): Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong.
+Hook: Nvidia made $115.8 billion of sales in three months, then posted how to say its own name: en-VID-ee-uh.
+What happened: The New Yorker, How Jensen Huang's Nvidia Is Powering the A.I. Revolution (2023-11-27): "They called their company NVision, until they learned that the name was taken by a manufacturer of toilet paper."
 Format: Voiceover short, 60 to 90 seconds, 9:16
 Aim: humour
-Funny line: Nvidia, which sells the chips behind nearly every AI tool, had to post a phonetic guide to its own name, like a new kid on the first day.
-Source: PC Gamer, Nvidia confirms how to pronounce 'en-vid-ee-uh' after politicians kept getting it wrong (2026-12-15) https://www.pcgamer.com/hardware/graphics-cards/nvidia-confirms-how-to-pronounce-en-vid-ee-uh-after-politicians-kept-getting-it-wrong-at-jensen-huangs-congress-hearing/
+Funny line: Nvidia's founders called their company NVision, then found out the name was taken by a toilet paper maker.
+Source: Nvidia on X, its two-line post on how to say its name (2026-12-14) https://x.com/nvidia/status/2132616627472732374
 
 Score: scale, fun_consume, fun_produce
 
 ## thu/tplnono
 
-Hook: Finance seeing the AI subscription was bought through the App Store
-What happened: The Punisher shakes his head: "No no no no." It becomes the finance team reading that the AI app is 50% dearer in the App Store.
+Hook: When the AI you pay $124.99 for in the app turns out to be $100 on the website
+What happened: Apple App Store, Claude by Anthropic, US listing (no date shown, read 2026-12-23): "Claude Max - Monthly $124.99"
 Format: Meme template, your caption on the clip, 9:16 and 4:5
 Aim: humour
-Funny line: Finance seeing the AI subscription was bought through the App Store
-Source: TikTok, #memetemplate https://www.tiktok.com/@flurrist/video/7276797232144305414
+Funny line: The AI plan Claude Max costs $124.99 a month in the iPhone App Store and $100 on its own website. That is $24.99 a month to save your thumb a short walk.
+Source: Apple App Store, Claude by Anthropic, US listing (no date shown, read 2026-12-23) https://apps.apple.com/us/app/claude-by-anthropic/id6473753684
 
 Score: fun_consume, fun_produce
 
+## thu/frankenstein-is-free
+
+Hook: The 1931 Frankenstein film costs a US business $0 from 1 January, but sell a mug with the monster's face and you may get a lawyer's letter.
+What happened: Duke University, Public Domain Day 2027 (2026-12-01): "On January 1, 2027, thousands of copyrighted works from 1931 enter the US public domain"
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: The opening titles of the 1931 Frankenstein film credit the man playing the monster only as "?". Ninety-five years on, his is the face you may need permission for.
+Source: Duke University, Public Domain Day 2027 (2026-12-01) https://web.law.duke.edu/cspd/publicdomainday/2027/
+
+Score: fun_consume, fun_produce, utility
+
 ## sat/goodnews
 
-Hook: A matcha brand, a designer, a games company and a wealth firm: small teams, big-company output.
-What happened: A matcha brand of about 90 people that got 600 hours back, a designer who shipped an animation in 20 minutes, a games company whose small pods test a new service in months, and a wealth firm that prepares for interviews in minutes. Four real small-team wins, each with who it helped.
+Hook: Japanese firm MIXI says a worker who had never coded used AI to link its robot to a heat sensor in about a week: one of four AI stories.
+What happened: OpenAI, How teams across MIXI build software with Codex, on linking MIXI's robot to a heat sensor (2026-12-14): "The system was ready to test in about a week, including the time it took to source the parts."
 Format: Good-news carousel, 6 cards, 4:5
 Aim: interest
-Funny line: Ninety people selling matcha now run campaigns at the speed of a company ten times their size, and they still have time to drink it.
-- A 90-person matcha brand got about 600 hours back for its events team
-- A designer shipped an animation in 20 minutes that would have taken a week
-- Pods of four to six at MIXI now test a new service in months, not 18
-- A wealth firm cut its interview prep from hours to minutes
-Source: Each story's own source https://openai.com/business/customer-stories/perfectted/
-
-Score: scale, fun_produce, uplift
-
-## sat/soloworks
-
-Hook: A solo game maker, a retailer's coders, forecasters and songwriters: four AI wins.
-What happened: A musician who made a game alone that went to #1 on Steam, a code-review tool one retailer says saves 450,000 hours a year, weather forecasts tens of thousands of times faster, and songwriters paid when AI remixes their songs. Four real wins, each with who it helped.
-Format: Good-news carousel, 6 cards, 4:5
-Aim: interest
-Funny line: A full-time musician made a strategy game on the side, and it beat every studio on Steam that week.
-- A solo developer's strategy game went to #1 on Steam
-- One retailer's coders save 450,000 hours a year on code review, says Qodo
-- The Met Office's AI weather models run tens of thousands of times faster
-- Songwriters will be paid when Spotify's AI remixes use their songs
-Source: Each story's own source https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use
+Funny line: A designer at software firm CodeRabbit says AI helped her make an animated rabbit in about two hours. The final version took roughly 20 minutes. Deciding on it took the rest, and roughly 30 tries.
+- Someone who had never written code linked a talking robot to a heat sensor in about a week
+- A matcha brand says AI took over copying sample requests, giving its events team around 600 hours back
+- A designer says her animated rabbit took about two hours, not a week or more
+- A wealth firm's AI assistant caught a spreadsheet error nobody asked it to look for
+Source: OpenAI, How teams across MIXI build software with Codex (2026-12-14) https://openai.com/business/customer-stories/mixi-codex/
 
 Score: scale, fun_produce, uplift
 
 ## sat/openfloor
 
-Hook: A country, an orchard, an online marketplace and one photo you can step inside.
-What happened: Free AI helpers for everyone in South Korea, an orchard whose AI forecast beat the farmer's own count, an online marketplace whose AI clears the safe code changes, and an artist who gave away an app for stepping inside a photo. Four real wins, each with who it helped.
+Hook: An AI told an apple grower his harvest would be 15% below his own count, and the harvest showed the mistake was his: one of four AI stories.
+What happened: The Star, from The New York Times, Farmers are struggling. Could AI be part of the solution? (2026-12-12): "his harvest would produce 15% fewer pounds of apples than what he had estimated"
 Format: Good-news carousel, 6 cards, 4:5
 Aim: interest
-Funny line: South Korea's new AI helper does not need an app: you just phone it, like it is 1995.
-- Everyone in South Korea can now phone a free AI helper
-- An orchard's AI forecast beat the farmer's own count
-- Meesho's AI clears the safe code changes so engineers check the risky ones
-- An artist built an app for stepping inside a photo, then gave it away
-Source: Each story's own source https://www.koreaherald.com/article/10968849
+Funny line: To ask South Korea's state-backed AI a question, you just ring it, like it is 1995.
+- An orchard's AI caught a mistake in the farmer's own count
+- Anyone in South Korea can now phone a free AI helper
+- Meesho, an Indian shopping site, lets AI approve low-risk software changes so engineers can check the risky ones
+- Whale researchers in Rio identified 75 humpbacks with AI that compares photos of their tails
+Source: The Star, from The New York Times, Farmers are struggling. Could AI be part of the solution? (2026-12-12) https://www.thestar.com.my/tech/tech-news/2026/12/12/farmers-are-struggling-could-ai-be-part-of-the-solution
 
 Score: scale, fun_produce, uplift
 
 ## sat/findfix
 
-Hook: A planet, a reaction, a vaccine hunt and a phone call: four things AI helped people find or fix.
-What happened: A researcher who found a dwarf planet candidate in under five hours, a lab that found a new chemical reaction in about a month, $200 million for tuberculosis vaccines and newborn care, and phone calls translated live with no app. Four real discoveries and fixes, each with who it helped.
+Hook: Asked to find a hidden ninth planet, the AI Claude flagged a possible dwarf planet instead, in under five hours: one of four AI stories.
+What happened: Anthropic, A new dwarf planet, hidden in public data (2026-12-08): "In just under five hours, Claude found an exceptionally bright new dwarf planet candidate."
 Format: Good-news carousel, 6 cards, 4:5
 Aim: interest
-Funny line: In one fortnight AI helped find a planet, a chemical reaction and a vaccine lead, and also translated someone's call about a parcel.
-- A researcher found a dwarf planet candidate with Claude in under five hours
-- A robot lab and AI found a new chemical reaction in about a month
-- $200 million for AI-led work on TB vaccines and newborn care
-- Deutsche Telekom translates ordinary phone calls live, no app needed
-Source: Each story's own source https://aa.com.tr/en/artificial-intelligence/claude-ai-helps-researcher-identify-dwarf-planet-candidate/4152927
+Funny line: In one test before launch, Deutsche Telekom's AI phone translator was given a restaurant booking to translate, and tried to book the table itself.
+- A PhD student asked AI for a planet and got a possible dwarf planet in under five hours
+- A robot lab and AI found what its makers call a new chemical reaction, in 31 days
+- In a trial, a skin cancer vaccine with AI-picked targets cut the risk of return or death by 42%
+- Deutsche Telekom opens a free trial of live AI translation in ordinary phone calls
+Source: Anadolu Agency, Claude AI helps researcher identify dwarf planet candidate (2026-12-09) https://aa.com.tr/en/artificial-intelligence/claude-ai-helps-researcher-identify-dwarf-planet-candidate/4152927
+
+Score: scale, fun_produce, uplift
+
+## sat/soloworks
+
+Hook: A musician's $19 war game, made with some AI help and sold before it is finished, topped Steam's best-seller list: one of four AI stories.
+What happened: Inven Global, Solo-Dev RTS 'Defilade' Hits #1 on Steam Top Sellers Despite Disclosing AI Use (2026-12-15): "Solo developer RBGames' modern warfare real-time strategy game 'Defilade' has reached #1 on Steam's top sellers list."
+Format: Good-news carousel, 6 cards, 4:5
+Aim: interest
+Funny line: A musician built a war game to fill the gaps between music gigs, then hired himself to do the music.
+- A musician's side project, made with some AI help, hit number one on Steam
+- Zalando's bot approves the low-risk third of changes to its software
+- AI models helped guide Hurricane Melissa forecasts, which missed by about half the usual distance
+- A retired surgeon is back with her band, and an AI copy of her lost voice does the singing
+Source: Inven Global, Solo-Dev RTS 'Defilade' Hits #1 on Steam Top Sellers Despite Disclosing AI Use (2026-12-15) https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use
 
 Score: scale, fun_produce, uplift
 
 ## sat/oddjobs
 
-Hook: A hand warmer, a spy radio, a writer's one rule and some very suspicious numbers.
-What happened: A phone turned into a hand warmer, a 40-year-old spy radio puzzle, a screenwriter who banned AI from writing a word, and 500 papers caught using random numbers as data. Four odd but real jobs people gave AI, each with who it helped.
+Hook: Claude, an AI, helped a man forecast a Russian army radio drill: he says seven of eight messages came within 13 minutes of his times.
+What happened: 100toolkit.com, Erik Markus Kannike on forecasting a Russian army radio drill, page edited after the drill (2026-12-07): "seven of eight predicted messages arrived within 13 minutes"
 Format: Good-news carousel, 6 cards, 4:5
 Aim: humour
-Funny line: AI's most useful jobs this fortnight included keeping someone's hands warm and catching scientists who typed in random numbers.
-- Someone used AI to turn a phone into a hand warmer
-- An Estonian researcher used AI to map a 40-year-old Russian radio puzzle
-- A Bad Boys writer uses Claude, with one rule: it writes nothing
-- An AI scan of a million papers flagged 500 with random numbers as data
-Source: Each story's own source https://gizmodo.com/behold-warmly-an-app-that-turns-your-phone-into-a-hand-warmer-is-this-peak-innovation-2000853493
+Funny line: This winter's most energy-saving AI app may be the hand warmer that does nothing.
+- A researcher used AI to sort 3,759 Russian army radio messages, then forecast the next drill
+- The writer of Bad Boys 5 uses Claude, and bans it from writing
+- A search made with AI's help flagged 500 science papers for computer-made numbers
+- An AI-built app turns your phone into a hand warmer, except it does not
+Source: 100toolkit.com (Erik Markus Kannike), AI has cracked Russia's doomsday radio (2026-12-07, updated since) https://100toolkit.com/blog/uvb-76/
 
 Score: scale, fun_produce, uplift

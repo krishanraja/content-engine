@@ -17,12 +17,47 @@
    "reasons": []
   },
   {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-6",
+   "floored": false,
+   "reasons": []
+  },
+  {
    "ref": "wed-1",
    "floored": false,
    "reasons": []
   },
   {
    "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-6",
    "floored": false,
    "reasons": []
   },
@@ -38,6 +73,31 @@
   },
   {
    "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-6",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-7",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-8",
    "floored": false,
    "reasons": []
   },
@@ -72,12 +132,17 @@
    "reasons": []
   },
   {
-   "ref": "off-tue-tplconfused",
+   "ref": "off-tue-tplaidoctors",
    "floored": false,
    "reasons": []
   },
   {
    "ref": "off-tue-tplnervous",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-christmas-advert-hated-and-loved",
    "floored": false,
    "reasons": []
   },
@@ -122,12 +187,12 @@
    "reasons": []
   },
   {
-   "ref": "off-sat-goodnews",
+   "ref": "off-thu-frankenstein-is-free",
    "floored": false,
    "reasons": []
   },
   {
-   "ref": "off-sat-soloworks",
+   "ref": "off-sat-goodnews",
    "floored": false,
    "reasons": []
   },
@@ -138,6 +203,11 @@
   },
   {
    "ref": "off-sat-findfix",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-soloworks",
    "floored": false,
    "reasons": []
   },

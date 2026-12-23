@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why would one of the richest software companies on earth buy millions of paper books and cut off their spines?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would a software company cut up books?",
+   "answer": "To replace about 6.5 million pirated books it was giving up. Its own plan says the goal was to make good that loss, because its AI scored worse on science and reasoning tests without them.",
+   "evidence": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.889.20_2.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2026-11-25",
+     "quote": "In general, the goal of Project Vellum has been to mitigate the loss from the impacted book datasets."
+    },
+    {
+     "url": "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/",
+     "domain": "404media.co",
+     "date": "2026-12-14",
+     "quote": "We know that losing this data results in regressions across all major STEM and reasoning benchmarks."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Staff said they had struggled to get their small tests to work correctly, and a possible goal of 20 million books goes far beyond the hole."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did it give the pirated books up?",
+   "answer": "Most likely because a judge in a rival's case said keeping pirated copies was not allowed, but bought, cut and scanned books were. Meta's own slide sums up that ruling in two lines. Meta's official reason is kept secret as legal advice.",
+   "evidence": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.884.21.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2026-11-03",
+     "quote": "Training on books from piracy sites: Not okay"
+    },
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.884.21.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2026-11-03",
+     "quote": "Buying a book, cutting off the spine, scanning the pages: Fine"
+    },
+    {
+     "url": "https://www.theguardian.com/technology/2026/dec/16/meta-planned-to-scan-and-destroy-books-to-train-ai-systems-documents-show",
+     "domain": "theguardian.com",
+     "date": "2026-12-16",
+     "quote": "suggest the move to print was driven by a 2025 ruling"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Meta says a non-lawyer wrote the slide, two witnesses would not say why the buying began, a Vellum file is dated the very day of the ruling, the same judge said training itself was fair use, and the authors' motion also links the stop to the order in Meta's own case two days later."
+   },
+   "mechanism_type": "rule",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why not just pay for permission?",
+   "answer": "In 2023 the rights were scattered among authors, so nobody could sell them in bulk; staff feared that licensing one book would weaken the claim that no licence was needed; and a pirate library already held most of what was on offer.",
+   "evidence": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.598.0.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2025-06-25",
+     "quote": "publishers generally do not hold the subsidiary rights to license books for AI training"
+    },
+    {
+     "url": "https://www.vanityfair.com/news/story/meta-ai-lawsuit",
+     "domain": "vanityfair.com",
+     "date": "2025-04-15",
+     "quote": "if we license one single book, we won’t be able to lean into fair use strategy."
+    },
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.598.0.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2025-06-25",
+     "quote": "certain publishers with which it had been negotiating, Meta abandoned its licensing efforts"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "By 2025 Meta was licensing and scanning at once, and publishers say paper was simply cheaper than licences."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why paper, and why cut the spine off?",
+   "answer": "A paper book is yours to use up, while an e-book is usually only licensed. Loose pages run through a fast scanner by themselves. And if the paper is destroyed, the scan replaces it and there is no extra copy, which the judge stressed. That Meta wanted that last part is our inference.",
+   "evidence": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2025-06-23",
+     "quote": "The print original was destroyed. One replaced the other."
+    },
+    {
+     "url": "https://www.law.cornell.edu/uscode/text/17/109",
+     "domain": "law.cornell.edu",
+     "date": "2026-12-22",
+     "quote": "is entitled, without the authority of the copyright owner, to sell or otherwise dispose of the possession of that copy"
+    },
+    {
+     "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=201014950",
+     "domain": "amazon.com",
+     "date": "2026-12-22",
+     "quote": "Kindle Content is licensed, not sold, to you by the Content Provider."
+    },
+    {
+     "url": "https://en.wikipedia.org/wiki/Destructive_book_scanning",
+     "domain": "en.wikipedia.org",
+     "date": "2026-12-22",
+     "quote": "the least expensive way to scan a book or magazine is to cut off the binding"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "No Meta paper we read says books were destroyed for legal reasons, the judge did not say it was the only lawful way, and Google scanned 40 million without cutting."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why books at all, when the web is free?",
+   "answer": "Books are long, checked, and often not online. Meta's plan said the web could not fill much of the gap, and a study found that training on a book makes more difference for less popular ones. That made the used-book trade, with millions of cheap titles, a supplier.",
+   "evidence": [
+    {
+     "url": "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.889.20_2.pdf",
+     "domain": "storage.courtlistener.com",
+     "date": "2026-11-25",
+     "quote": "Some of this we can make up for with web data, but much we cannot."
+    },
+    {
+     "url": "https://www.nber.org/papers/w33598",
+     "domain": "nber.org",
+     "date": "2026-12-22",
+     "quote": "These effects are more pronounced for less popular books"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41586-024-07566-y",
+     "domain": "nature.com",
+     "date": "2024-07-24",
+     "quote": "causes irreversible defects in the resulting models"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Researchers matched small, older models using only free and openly licensed text, so the need for books is not proven for everyone."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Meta bought and scanned paper books to replace about 6.5 million pirated ones it had decided to stop using, soon after a judge in a rival's case ruled against keeping pirated copies but accepted bought books, cut up and scanned. The spine comes off because loose pages scan fast; that it also suited the law is our inference.",
+  "open_question": "When an AI company buys the paper, who gets paid for the words?"
+ }
+}

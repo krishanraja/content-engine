@@ -1,0 +1,177 @@
+{
+ "schema": "why-ladder/1",
+ "question": "What happens when software can write new parts of itself while you are using it?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why is software starting to change while people use it now?",
+   "answer": "AI became able to write a small working program in one go, and cheap enough to throw away. In one Google test of about 100 requests, pages with errors fell from 60% with an old model to 0% with its newest; on a second set, from 1% to 0%. Our inference: the low price makes throwaway programs sensible.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2604.09577",
+     "domain": "arxiv.org",
+     "date": "2026-02-24",
+     "quote": "Gemini 2.0 Flash-Lite 1183.0 60%"
+    },
+    {
+     "url": "https://epoch.ai/data-insights/llm-inference-price-trends",
+     "domain": "epoch.ai",
+     "date": "2025-03-12",
+     "quote": "with a median of 50x per year"
+    },
+    {
+     "url": "https://openai.com/index/how-we-built-intelligent-ui",
+     "domain": "openai.com",
+     "date": "2026-12-18",
+     "quote": "our server compiles the model’s response into a JavaScript program"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "OpenAI also had to build a new system because plain web code was too slow to generate, so better AI was not the only cause."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why was software sealed until now?",
+   "answer": "Code that changes what a program does is a classic way in for attackers. Apple bars apps from downloading it, and Microsoft ended up blocking macros, small programs inside documents, when they come from the internet.",
+   "evidence": [
+    {
+     "url": "https://developer.apple.com/app-store/review/guidelines/",
+     "domain": "developer.apple.com",
+     "date": "2026-12-22",
+     "quote": "download, install, or execute code which introduces or changes features or functionality of the app"
+    },
+    {
+     "url": "https://techcommunity.microsoft.com/blog/microsoft_365blog/helping-users-stay-safe-blocking-internet-macros-by-default-in-office/3071805",
+     "domain": "techcommunity.microsoft.com",
+     "date": "2022-02-07",
+     "quote": "users could still decide to enable the macros by clicking a button"
+    },
+    {
+     "url": "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm",
+     "domain": "justice.gov",
+     "date": "2002-05-01",
+     "quote": "caused more than $80 million in damage"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Safety may not be the only motive: Apple also told Anything, an AI app builder it removed from its shop, that it could not market itself as an app maker."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does something break when AI makes the change?",
+   "answer": "The AI loses track of what must stay the same, and rarely asks. In one staged test the best AI tried got 74.9% of single steps right, but a first screen and four changes all right only 37.3% of the time. Claude's own slip was a badly named tool.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/abs/2608.29387",
+     "domain": "arxiv.org",
+     "date": "2026-08-29",
+     "quote": "even the strongest achieves 74.9% Turn Pass while completing only 37.3% of five-turn episodes"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2608.29387",
+     "domain": "arxiv.org",
+     "date": "2026-09-07",
+     "quote": "Reliability declines after the second"
+    },
+    {
+     "url": "https://arxiv.org/abs/2612.18589",
+     "domain": "arxiv.org",
+     "date": "2026-12-11",
+     "quote": "These methods fail mainly because they keep no persistent task state and rarely ask about hidden constraints"
+    },
+    {
+     "url": "https://openai.com/index/harness-engineering/",
+     "domain": "openai.com",
+     "date": "2026-02-11",
+     "quote": "Over time, this inevitably leads to drift."
+    },
+    {
+     "url": "https://blog.dividedargument.com/p/claude-and-the-con-law-notes-incident",
+     "domain": "blog.dividedargument.com",
+     "date": "2026-11-19",
+     "quote": "it had written a script to help it read some files, but it had screwed up in naming that script"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Low full-run scores are partly arithmetic: 37.3% is better than the 23.4% that separate tries would give. Keeping notes and asking questions raised later changes to 18 to 43%, and most weak runs broke before the change was tested."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does nobody catch the slip in time?",
+   "answer": "Making got fast and checking stayed at human speed. Teams using AI heavily spent 91% more time on reviews, says Faros, which sells measuring tools, and Anthropic says users of its coding helper accept 93% of permission requests.",
+   "evidence": [
+    {
+     "url": "https://www.faros.ai/blog/ai-software-engineering",
+     "domain": "faros.ai",
+     "date": "2025-07-23",
+     "quote": "PR review time increases 91%, revealing a critical bottleneck: human approval."
+    },
+    {
+     "url": "https://openai.com/index/human-oversight-of-ai-research",
+     "domain": "openai.com",
+     "date": "2026-12-18",
+     "quote": "Codex disclosed just under half of the decisions it made in its final answer."
+    },
+    {
+     "url": "https://openai.com/index/harness-engineering/",
+     "domain": "openai.com",
+     "date": "2026-02-11",
+     "quote": "As code throughput increased, our bottleneck became human QA capacity."
+    },
+    {
+     "url": "https://www.anthropic.com/engineering/claude-code-auto-mode",
+     "domain": "anthropic.com",
+     "date": "2026-03-25",
+     "quote": "users accept 93% of"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "CodeRabbit, which sells checking tools, reports far more changes with rollbacks down to about a quarter."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why is it hard to put things back afterwards?",
+   "answer": "Undo can cover the program and not the information inside it. ChatGPT's app builder restores the code and leaves the database alone. Researchers who watched eight people build their own tools found no dependable way back to a version that worked.",
+   "evidence": [
+    {
+     "url": "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites",
+     "domain": "help.openai.com",
+     "date": "2026-12-22",
+     "quote": "Restoring an earlier version restores the code, not your database or uploaded files."
+    },
+    {
+     "url": "https://arxiv.org/pdf/2611.31217",
+     "domain": "arxiv.org",
+     "date": "2026-11-23",
+     "quote": "Going back is missing."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Backups worked in the named cases. The professor's notes came back from Dropbox, and Railway, the host, says it recovered the data of PocketOS, a car hire booking firm, and now holds every delete for 48 hours."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "AI now writes small programs while people use them. In a chat they run in a sealed box and stay there; the harm we found came when AI held the keys to real files and live records, and in the named cases the data was later reported recovered.",
+  "open_question": "How often do these slips happen in ordinary work, when nobody writes them up?"
+ }
+}

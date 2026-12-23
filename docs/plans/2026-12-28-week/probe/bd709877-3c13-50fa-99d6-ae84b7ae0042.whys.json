@@ -1,0 +1,147 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Who wires the houses when AI firms can outbid everyone for an electrician?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why is it getting harder to get a house built?",
+   "answer": "Many builders report short crews, and at the same time buyers cannot afford the loans. Both hold houses back, and weak demand explains much of the fall in jobs.",
+   "evidence": [
+    {
+     "url": "https://eyeonhousing.org/2026/10/labor-shortages-a-growing-problem/",
+     "domain": "eyeonhousing.org",
+     "date": "2026-10-14",
+     "quote": "the shortage percentage was 47% in September 2026"
+    },
+    {
+     "url": "https://kpmg.com/us/en/articles/2026/ais-hidden-costs-november-2026.html",
+     "domain": "kpmg.com",
+     "date": "2026-11-03",
+     "quote": "Weak housing demand explains much of the slide in residential construction jobs"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "KB Home says it has had few problems getting labour. Lennar says it built homes faster and cheaper over the full year to November 2026, though its last quarter turned the other way."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why are the crews missing?",
+   "answer": "Data centres pull some workers away, and immigration enforcement removes or frightens off others. No source says how much comes from each.",
+   "evidence": [
+    {
+     "url": "https://www.minneapolisfed.org/beige-book-reports/2026/2026-11-ri",
+     "domain": "minneapolisfed.org",
+     "date": "2026-12-22",
+     "quote": "reductions in the immigrant workforce in addition to trades workers' willingness to travel out of state to work on data center projects"
+    },
+    {
+     "url": "https://investors.lennar.com/~/media/Files/L/Lennar-IR-V3/reports-and-presentations/q3-2026-len-earnings-call-transcript.pdf",
+     "domain": "investors.lennar.com",
+     "date": "2026-09-17",
+     "quote": "Immigration enforcement and enthusiastic data center construction continue to create tightness in certain geographies."
+    },
+    {
+     "url": "https://abfer.org/media/abfer-events-2025/annual-conference/papers-real-estate/AC25P6011_Cracking-Down-Pricing-Up_Housing-Supply-in-the-Wake-of-Mass-Deportation.pdf",
+     "domain": "abfer.org",
+     "date": "2024-10-01",
+     "quote": "net job loss for US-born workers, especially in higher-skilled occupations"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Ken Simonson doubts that data centre electricians would otherwise be building homes, and says the skills differ. Oxford Economics says the skills transfer directly."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why do electricians go to data centres?",
+   "answer": "The money is better: a higher rate, with longer hours and living allowances on top. Pay at firms wiring everything except homes is also rising faster than at firms wiring homes.",
+   "evidence": [
+    {
+     "url": "https://www.insurancejournal.com/news/southcentral/2026/04/29/867616.htm",
+     "domain": "insurancejournal.com",
+     "date": "2026-04-29",
+     "quote": "The data centers outmatch him at $35 an hour, in addition to overtime and per diem benefits"
+    },
+    {
+     "url": "https://kpmg.com/us/en/articles/2026/ais-hidden-costs-november-2026.html",
+     "domain": "kpmg.com",
+     "date": "2026-11-03",
+     "quote": "rose 6.7 percent in the year to the first quarter of 2026, compared with 2.6 percent at residential electrical contractors"
+    },
+    {
+     "url": "https://finance.yahoo.com/technology/article/the-ai-data-center-boom-is-making-it-harder-to-build-anything-else-150014473.html",
+     "domain": "finance.yahoo.com",
+     "date": "2026-12-09",
+     "quote": "Some electricians are packing up and living in RV parks near data center job sites to stretch their per diems."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "KPMG finds the effect is no longer statistically significant once five states with chip and clean energy projects are left out, though it holds when seven chip plant states are left out."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why can a data centre pay so much more than a housebuilder?",
+   "answer": "Because waiting costs an AI firm more than wages do. On one estimate, the extra crew pay on a site equals 6 to 19 days of its sales once it is open. A house has no such prize for speed.",
+   "evidence": [
+    {
+     "url": "https://fortune.com/2026/12/05/housing-data-centers-skilled-workers-shortage/",
+     "domain": "fortune.com",
+     "date": "2026-12-05",
+     "quote": "Those labor costs are a minor factor relative to the income potential that they see from having that data center operating as quickly as possible"
+    },
+    {
+     "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to",
+     "domain": "newsletter.semianalysis.com",
+     "date": "2026-12-12",
+     "quote": "that premium is an easy toll to pay"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The income is an assumption about future demand, and a landlord earns far less than the AI firm inside."
+   },
+   "mechanism_type": "incentive",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why don't high wages quickly make more electricians?",
+   "answer": "Training takes four or five years and there are about ten applicants for each union place. The queue is long but the door is narrow.",
+   "evidence": [
+    {
+     "url": "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm",
+     "domain": "bls.gov",
+     "date": "2026-12-22",
+     "quote": "Most electricians learn their trade in a 4- or 5-year apprenticeship program."
+    },
+    {
+     "url": "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to",
+     "domain": "newsletter.semianalysis.com",
+     "date": "2026-12-12",
+     "quote": "took more than 137k applications in 2025"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "SemiAnalysis says America has enough electricians in total and the problem is getting them to the right places."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Some small firms near big data centres are losing trained electricians to pay they cannot match. Across America, though, firms that wire homes lost only about 2% of their people in a year, California accounts for the whole fall, and dear loans weigh on housebuilding too.",
+  "open_question": "If a giant opened next to you tomorrow, what would make your best people stay?"
+ }
+}

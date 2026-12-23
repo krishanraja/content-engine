@@ -1,159 +1,196 @@
 {
-  "schema": "why-ladder/1",
-  "question": "Why does OpenAI sell Skydive, its computer-use agent, by hours a week rather than by the task?",
-  "rungs": [
+ "schema": "why-ladder/1",
+ "question": "How do you work out what one finished job costs when an AI charges by the clock?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why can't you know the price of a job before you start?",
+   "answer": "Because the meter is a clock, not a count of finished jobs. It runs while Skydive acts and while it only listens, so a slow or idle session costs more for the same result.",
+   "evidence": [
     {
-      "n": 1,
-      "question": "Why does OpenAI tell buyers how many hours of Skydive a week each plan gets, rather than a price per task?",
-      "answer": "Skydive has no price of its own. It spends the same weekly allowance as ChatGPT and Codex whenever it acts or listens, so OpenAI turned that allowance into hours: 5 a week on Pro 100, 10 on Pro 200, 25 on Pro 500, if nothing else uses it.",
-      "evidence": [
-        {
-          "url": "https://openai.com/index/meet-skydive/",
-          "domain": "openai.com",
-          "date": "2026-12-14",
-          "quote": "Skydive will pull from your existing ChatGPT and Codex usage limits when taking an action or while it’s listening"
-        },
-        {
-          "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
-          "domain": "betanews.com",
-          "date": "2026-12-17",
-          "quote": "Spent entirely on Skydive, a week's quota lasts about 5 hours for Pro 100 subscribers, doubling to 10 with Pro 200 and reaching 25 for Pro 500 users at Default speed, OpenAI estimates."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The hours are estimates, not a quota. OpenAI's own Pro help page says: \"The percentage you see doesn’t translate to a fixed number of images, reports, messages, or minutes of Voice.\" QCode says OpenAI \"publishes no token conversion, so treat the hours as a planning guide\"."
-      },
-      "mechanism_type": "the money: a shared usage allowance across ChatGPT, Codex and Skydive",
-      "stop": null
+     "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+     "domain": "help.openai.com",
+     "date": "2026-12-22",
+     "quote": "The longer Skydive listens or takes action, the more of your allowance you use."
     },
     {
-      "n": 2,
-      "question": "Why does the allowance drain with time rather than with each finished job?",
-      "answer": "Because Skydive runs on a live stream. It watches a continuous video feed of the desktop and takes your voice as streaming audio, and it keeps drawing while it listens, even in silence. Past the allowance, credits are charged by the second. The sources say both things; that the stream is why time is the unit is our inference.",
-      "evidence": [
-        {
-          "url": "https://openai.com/index/meet-skydive/",
-          "domain": "openai.com",
-          "date": "2026-12-14",
-          "quote": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."
-        },
-        {
-          "url": "https://help.openai.com/articles/20001745",
-          "domain": "help.openai.com",
-          "date": "2026-12-19",
-          "quote": "Listening in the background counts even when you’re not speaking."
-        },
-        {
-          "url": "https://help.openai.com/articles/20001745",
-          "domain": "help.openai.com",
-          "date": "2026-12-19",
-          "quote": "Skydive charges by the second when you use credits. At"
-        },
-        {
-          "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
-          "domain": "betanews.com",
-          "date": "2026-12-17",
-          "quote": "Silent background listening still counts toward it."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "Usage is metered in tokens, not minutes, so time is only a proxy. BetaNews says OpenAI \"now measures consumption in tokens\", and OpenAI's Pro help page says \"The model, reasoning level, speed, and amount of information ChatGPT processes all affect usage.\" A busy screen may cost more per minute than a quiet one."
-      },
-      "mechanism_type": "the model: continuous video and audio streaming metered while the session is open",
-      "stop": null
+     "url": "https://help.openai.com/articles/12642688",
+     "domain": "help.openai.com",
+     "date": "2026-12-22",
+     "quote": "Skydive charges by the second when you use credits."
     },
     {
-      "n": 3,
-      "question": "Why can a buyer not simply count tasks and multiply?",
-      "answer": "Because a task has no fixed length. OpenAI's only per-task figure is a benchmark average of about 2 minutes, Skydive still waits for slow apps and pages, and OpenAI published no accuracy score, so retries and detours are unknown. The same job can take two minutes or twenty.",
-      "evidence": [
-        {
-          "url": "https://openai.com/index/meet-skydive/",
-          "domain": "openai.com",
-          "date": "2026-12-14",
-          "quote": "Skydive still has to wait for apps and websites to respond just as you do. If a page is slow to load or an app takes a while to render a preview, that may limit how fast Skydive can go."
-        },
-        {
-          "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
-          "domain": "betanews.com",
-          "date": "2026-12-17",
-          "quote": "Slow-loading pages and apps still hold it back, the company acknowledged, and certain programs cap how fast anyone can operate them."
-        },
-        {
-          "url": "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/",
-          "domain": "financefeeds.com",
-          "date": "2026-12-15",
-          "quote": "Accuracy is the missing number. OpenAI said Skydive’s accuracy on those tasks was similar to the older tool but did not publish a score."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "FinanceFeeds does price a task: \"one Skydive task costs roughly 15 cents of allowance, if OpenAI’s test timings hold on real work.\" That works only if real work matches OpenAI's OSWorld 2.1 timings, which no source tested."
-      },
-      "mechanism_type": "the model: task time set by app response and the model's route, not by the task count",
-      "stop": null
+     "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
+     "domain": "betanews.com",
+     "date": "2026-12-17",
+     "quote": "Every minute Skydive listens or acts comes out of the same usage pool that covers ChatGPT and Codex."
     },
     {
-      "n": 4,
-      "question": "Why does an hour of Skydive cost more than its sticker suggests?",
-      "answer": "Because the hour comes out of the pool that also pays for Codex and higher-reasoning chats. Use up one and all three stop. And every Pro tier works out at about $4.62 an hour, so a dearer plan buys more hours, not cheaper ones.",
-      "evidence": [
-        {
-          "url": "https://help.openai.com/articles/20001745",
-          "domain": "help.openai.com",
-          "date": "2026-12-19",
-          "quote": "If you use up your allowance in ChatGPT Work or Codex, you’ve also reached your limit for Skydive."
-        },
-        {
-          "url": "https://qcode.cc/en/openai-skydive-usage-limits.md",
-          "domain": "qcode.cc",
-          "date": "2026-12-15",
-          "quote": "None of these numbers is a separate Skydive bucket, so time spent on Skydive is time that Codex, ChatGPT higher-reasoning steps and image generation no longer have that week."
-        },
-        {
-          "url": "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/",
-          "domain": "financefeeds.com",
-          "date": "2026-12-15",
-          "quote": "First, the $500 plan does not buy a cheaper hour, only more of them."
-        }
-      ],
-      "strength": "documented",
-      "counter": {
-        "text": "The allowance is not a hard wall. OpenAI's help page says: \"If you run out of included usage, your task can keep running and use available credits.\" The flat $4.62 rate is FinanceFeeds' own arithmetic from OpenAI's figures, \"our calculation, not an OpenAI figure\", and OpenAI has not published a dollar price for credits."
-      },
-      "mechanism_type": "the money: one shared pool and a flat hourly rate across tiers",
-      "stop": null
+     "url": "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/",
+     "domain": "betanews.com",
+     "date": "2026-12-17",
+     "quote": "Silent background listening still counts toward it."
     },
     {
-      "n": 5,
-      "question": "Why would OpenAI tie Skydive to its dearest plans and a shared pool?",
-      "answer": "One outlet reads it as a push towards higher-paying plans: Skydive sits only on Pro and Business Premium, and its heaviest users hit the shared limit first. That is an analyst's reading of motive. OpenAI has not said why, so the ladder stops here.",
-      "evidence": [
-        {
-          "url": "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/",
-          "domain": "financefeeds.com",
-          "date": "2026-12-15",
-          "quote": "Skydive pushes in the direction OpenAI needs: toward higher-paying plans."
-        },
-        {
-          "url": "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/",
-          "domain": "financefeeds.com",
-          "date": "2026-12-15",
-          "quote": "Because it spends the same allowance as Codex, the people who use it most will run into their limits fastest."
-        }
-      ],
-      "strength": "inferred",
-      "counter": {
-        "text": "Rivals are giving computer use away. MacObserver reports Google \"has started rolling out Computer Use to free users of the Gemini Mac app\", and OpenAI's own help page offers a holiday trial of \"60 minutes each week\" to Plus users, which cuts against a purely top-tier strategy."
-      },
-      "mechanism_type": null,
-      "stop": "motive_not_mechanism"
+     "url": "https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/",
+     "domain": "9to5mac.com",
+     "date": "2026-12-21",
+     "quote": "it burned through my entire subscription usage"
     }
-  ],
-  "landing": {
-    "shows": "Skydive is billed like a taxi meter, not a fixed fare: it runs on a live screen and audio stream that costs while it watches and listens, out of the same pool as Codex. The unit a buyer controls is the hours the agent is open, and the task count tells you little until you time real jobs on your own apps. Two futures split on one assumption: if OpenAI publishes a dollar price per credit, tasks become costable; if it keeps only hour estimates, timing your own runs stays the only measure. The signal is a published credit price.",
-    "open_question": "If you timed the agent on one of your own weekly chores, would it beat the hour it takes from everything else in the pool?"
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Inside a plan the hours are only a translation of an unpublished allowance: OpenAI says the percentage does not convert to a fixed number of minutes."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why sell it by the clock at all?",
+   "answer": "Probably because Skydive watches a live video of the whole screen, and that video runs whether or not anything useful is happening. Looking uses a lot of tokens, the unit AI firms count by.",
+   "evidence": [
+    {
+     "url": "https://openai.com/index/meet-skydive/",
+     "domain": "openai.com",
+     "date": "2026-12-14",
+     "quote": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."
+    },
+    {
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+     "domain": "techcrunch.com",
+     "date": "2026-12-14",
+     "quote": "it takes a lot of tokens"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "OpenAI gives no reason for pricing by time, and one hour sold at both about $4.62 and about $120 cannot be explained by cost alone."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why must it look at the screen, like a person?",
+   "answer": "Because it can then work with programs that offer no direct link for another program. Building such a link costs money, so firms let the AI look instead. Makers of these tools say this in general; OpenAI has not said it about Skydive.",
+   "evidence": [
+    {
+     "url": "https://openai.com/index/computer-using-agent/",
+     "domain": "openai.com",
+     "date": "2025-01-23",
+     "quote": "This gives it the flexibility to perform digital tasks without using OS-or web-specific APIs."
+    },
+    {
+     "url": "https://reflex.dev/blog/computer-use-is-45x-more-expensive-than-structured-apis/",
+     "domain": "reflex.dev",
+     "date": "2026-04-27",
+     "quote": "Most teams default to vision agents not because they are better, but because the alternative is too expensive to build."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Often a direct link exists already; Anthropic's help page calls it the fastest and most reliable path, and PCMag's tester says most software can now connect. Reflex sells the direct-link kind."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why not charge only when the job is done?",
+   "answer": "Because done is hard to agree on. Long jobs are often left unfinished, and a person still has to judge the result. That this is OpenAI's reason is our inference.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/abs/2606.29537",
+     "domain": "arxiv.org",
+     "date": "2026-06-28",
+     "quote": "they lose track of constraints, miss information that arrives mid-task, guess rather than ask the user, and skip verification"
+    },
+    {
+     "url": "https://trilogyai.substack.com/p/tokenomics-part-3-the-subsidy-ledger",
+     "domain": "trilogyai.substack.com",
+     "date": "2026-07-17",
+     "quote": "It won't generalize soon, most agentic outcomes are too hard to adjudicate"
+    },
+    {
+     "url": "https://www.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621",
+     "domain": "theregister.com",
+     "date": "2026-12-09",
+     "quote": "verifying the work completed by AI agents wastes more effort than just doing the task themselves"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Intercom already charges $0.99 per result in customer service, though a customer who simply leaves can count as a success."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why can the same hour cost about $4.62 or about $120?",
+   "answer": "Because there are two meters. Inside a plan, the monthly fee spread over OpenAI's stated weekly hours works out at about $4.62 an hour on every Pro plan, if all of it goes to Skydive. Past that, Skydive uses 50 credits a minute, which is about $120 an hour at Apple's US price of 4 cents a credit.",
+   "evidence": [
+    {
+     "url": "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/",
+     "domain": "financefeeds.com",
+     "date": "2026-12-15",
+     "quote": "That works out to about $4.62 an hour."
+    },
+    {
+     "url": "https://www.thepricer.org/how-much-does-chatgpt-skydive-cost/",
+     "domain": "thepricer.org",
+     "date": "2026-12-15",
+     "quote": "The expense changes dramatically once included usage runs out."
+    },
+    {
+     "url": "https://www.thepricer.org/how-much-does-chatgpt-skydive-cost/",
+     "domain": "thepricer.org",
+     "date": "2026-12-15",
+     "quote": "those rates translate into $120 and $1,200 per hour, respectively, assuming the same credit purchase rate applies."
+    },
+    {
+     "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+     "domain": "help.openai.com",
+     "date": "2026-12-22",
+     "quote": "At Default speed, you use 50 credits per minute."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Both dollar figures are sums, not OpenAI's own hourly prices. The biggest credit pack brings the extra hour down to about $108, OpenAI says credit prices vary by account, region and plan, and the $4.62 holds only if the whole allowance is spent on Skydive."
+   },
+   "mechanism_type": "incentive",
+   "stop": null
+  },
+  {
+   "n": 6,
+   "question": "Why put a weekly limit on it, with a steep price beyond?",
+   "answer": "Because a flat fee breaks when a tireless machine does the using. OpenAI said it lost money on its $200 plan when people used it more than expected, and GitHub gave a similar reason for moving to usage-based billing.",
+   "evidence": [
+    {
+     "url": "https://techcrunch.com/2025/01/05/openai-is-losing-money-on-its-pricey-chatgpt-pro-plan-ceo-sam-altman-says/",
+     "domain": "techcrunch.com",
+     "date": "2025-01-05",
+     "quote": "currently losing money on its $200-per-month ChatGPT Pro plan because people are using it more than the company expected"
+    },
+    {
+     "url": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/",
+     "domain": "github.blog",
+     "date": "2026-04-27",
+     "quote": "the current premium request model is no longer sustainable"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "It may be about selling bigger plans: sales were reported as nearly 20% below target, and $100 more a month equals only 50 minutes of credits."
+   },
+   "mechanism_type": null,
+   "stop": null
   }
+ ],
+ "landing": {
+  "shows": "One finished job costs the minutes used plus the minutes spent checking, shared over the results kept. A minute is about 8 cents inside a monthly plan and about $2 on credits, but OpenAI has not published what share of jobs Skydive finishes, so the last number comes only from a buyer's own count.",
+  "open_question": "If you timed it on one of your own weekly jobs, how many of the results would you keep?"
+ }
 }

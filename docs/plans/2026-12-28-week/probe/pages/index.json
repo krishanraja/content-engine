@@ -1,367 +1,1187 @@
 {
-  "https://www.a16z.news/p/charts-of-the-break-peering-into": {
-    "file": "a16z-charts-of-the-break.txt"
-  },
-  "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm": {
-    "file": "cloudflare-sec-ex991.txt"
-  },
-  "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/": {
-    "file": "helpnetsecurity-cloudflare-8-6bn.txt"
-  },
-  "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/": {
-    "file": "dcd-cloudflare-8-6bn.txt"
-  },
-  "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603": {
-    "file": "theregister-cloudflare-cpus.txt"
-  },
-  "https://openai.com/signals/enterprise-data/": {
-    "file": "openai-enterprise-signals.txt"
-  },
-  "https://www.instagram.com/therundownai/p/DhA-AvqkmRN/": {
-    "file": "rundown-instagram-enterprise-signals.txt"
-  },
-  "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html": {
-    "unreadable": "bot check and 403, paywalled site"
-  },
-  "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/": {
-    "file": "outpost-walz-degree.txt"
-  },
-  "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree": {
-    "file": "afrotech-walz-degree.txt"
-  },
-  "https://www.instagram.com/therundownai/p/DhBPZbSkvTo/": {
-    "unreadable": "login wall, caption not in fetched page"
-  },
-  "https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1": {
-    "file": "bgov-anthropic-17bn.txt"
-  },
-  "https://oodaloop.com/briefs/cyber/goldman-sachs-apollo-and-blackstone-weigh-17-billion-chip-debt-deal-for-anthropic/": {
-    "unreadable": "HTTP 403 forbidden to automated fetch"
-  },
-  "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips": {
-    "file": "yourstory-anthropic-17bn.txt"
-  },
-  "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/": {
-    "file": "xqc-dexerto.txt"
-  },
-  "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead": {
-    "file": "xqc-decrypt.txt"
-  },
-  "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/": {
-    "file": "xqc-netinfluencer.txt"
-  },
-  "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/": {
-    "unreadable": "login wall, page returned no post text"
-  },
-  "https://openai.com/index/how-much-water-and-electricity-does-ai-use/": {
-    "file": "openai-water-electricity.txt"
-  },
-  "https://interestingengineering.com/ai-robotics/openai-chatgpt-energy-data-center-water-consumption": {
-    "file": "ie-openai-energy.txt"
-  },
-  "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures": {
-    "file": "verge-openai-disclosures.txt"
-  },
-  "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf": {
-    "file": "openai-inference-report.txt"
-  },
-  "https://www.anthropic.com/institute/scaling-agents": {
-    "file": "anthropic-scaling-agents.txt"
-  },
-  "https://www.instagram.com/therundownai/p/Dg_FjgAEuNh/": {
-    "file": "rundown-instagram-scaling-agents.txt"
-  },
-  "https://www.pcgamer.com/hardware/graphics-cards/nvidia-confirms-how-to-pronounce-en-vid-ee-uh-after-politicians-kept-getting-it-wrong-at-jensen-huangs-congress-hearing/": {
-    "file": "pcgamer-nvidia-pronounce.txt"
-  },
-  "https://x.com/nvidia/status/2132616627472732374": {
-    "file": "nvidia-x-post-oembed.txt"
-  },
-  "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/": {
-    "file": "techreview-doctor-clones.txt"
-  },
-  "https://fourweekmba.com/ai-brox-pays-oncologists-3000-per-ai-clone-top-plan-is-2m/": {
-    "unreadable": "403, JavaScript browser challenge"
-  },
-  "https://www.aiexpertmagazine.com/pfizer-backed-startup-clones-doctors-ai-market-research/": {
-    "file": "aiexpertmag-doctor-clones.txt"
-  },
-  "https://pubsonline.informs.org/doi/full/10.1287/mksc.2025.0262": {
-    "unreadable": "403 forbidden"
-  },
-  "https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really": {
-    "unreadable": "403, JavaScript browser challenge"
-  },
-  "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank": {
-    "file": "pharmexec-brocklebank-qa.txt"
-  },
-  "https://openai.com/index/meet-skydive/": {
-    "file": "openai-skydive.txt"
-  },
-  "https://www.instagram.com/evolving.ai/p/Dg8TTSygKru/": {
-    "unreadable": "login wall; served an unrelated Rundown AI post"
-  },
-  "https://www.macobserver.com/news/google-gemini-can-now-control-your-mac-without-a-paid-subscription/": {
-    "file": "macobserver-gemini-mac.txt"
-  },
-  "https://help.openai.com/articles/20001745": {
-    "file": "openai-help-skydive.txt"
-  },
-  "https://gemini.google/release-notes/": {
-    "file": "gemini-release-notes.txt"
-  },
-  "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf": {
-    "file": "lse-nowhere-to-hide.txt"
-  },
-  "https://aiblmedia.com/posts/ai-generated-applications-hiring-smes/": {
-    "file": "aibl-ai-applications.txt"
-  },
-  "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/": {
-    "file": "decoder-hermes-mobile.txt"
-  },
-  "https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627": {
-    "file": "hermes-appstore-us.txt"
-  },
-  "https://hermesagent.com/docs/user-guide/mobile": {
-    "file": "hermes-docs-mobile.txt"
-  },
-  "https://hermesagent.com/mobile": {
-    "file": "hermesagent-mobile.txt"
-  },
-  "https://portal.nousresearch.com/manage-subscription": {
-    "unreadable": "Vercel security checkpoint, HTTP 429"
-  },
-  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": {
-    "file": "duplex-google-blog.txt"
-  },
-  "https://9to5google.com/2026/12/16/gemini-live-duplex-1/": {
-    "file": "duplex-9to5google.txt"
-  },
-  "https://deepmind.google/models/model-cards/gemini-live-duplex-1": {
-    "file": "duplex-model-card.txt"
-  },
-  "https://arxiv.org/abs/2507.23159": {
-    "file": "duplex-arxiv-2507.23159.txt"
-  },
-  "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf": {
-    "file": "duplex-liveav-bench-paper.txt"
-  },
-  "https://www.lse.ac.uk/ai-assisted-job-applications-make-it-harder-for-small-firms-to-find-the-personal-skills-they-need": {
-    "file": "lse-press-release-ai-applications.txt"
-  },
-  "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees": {
-    "file": "tnw-anthropic-43000-agents.txt"
-  },
-  "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/": {
-    "file": "techcrunch-agents-busywork.txt"
-  },
-  "https://theoutpost.ai/news-story/anthropic-now-runs-eight-ai-agents-for-every-employee-and-admits-its-own-numbers-flatter-them-35192/": {
-    "file": "outpost-anthropic-eight-agents.txt"
-  },
-  "https://officechai.com/ai/anthropic-says-it-now-has-43000-ai-agents-and-5300-human-employees/": {
-    "file": "officechai-anthropic-43000-agents.txt"
-  },
-  "https://cryptobriefing.com/openai-chatgpt-query-energy-water-use": {
-    "file": "cryptobriefing-openai-energy.txt"
-  },
-  "https://yourstory.com/ai-story/chatgpt-energy-bill-openai-query-energy-use": {
-    "file": "yourstory-chatgpt-energy-bill.txt"
-  },
-  "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/": {
-    "file": "6abc-chatgpt-energy-water.txt"
-  },
-  "https://apps.apple.com/app/id6807440627": {
-    "file": "hermes-appstore-short.txt"
-  },
-  "https://hermes-agent.nousresearch.com/": {
-    "file": "hermesagent-home.txt"
-  },
-  "https://cryptobriefing.com/nous-research-hermes-mobile-app-launch/": {
-    "file": "cryptobriefing-hermes.txt"
-  },
-  "https://openai.com/index/enterprise-ai-in-2027/": {
-    "file": "openai-enterprise-ai-2027.txt"
-  },
-  "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/": {
-    "file": "unite-enterprise-gap.txt"
-  },
-  "https://cryptobriefing.com/openai-ai-usage-gap-frontier-firms/": {
-    "file": "cryptobriefing-enterprise-gap.txt"
-  },
-  "https://fourweekmba.com/ai-openai-top-firms-now-use-8-1x-the-ai-of-typical-firms/": {
-    "file": "fourweekmba-8-1x.txt"
-  },
-  "https://letsdatascience.com/news/openai-report-agentic-tools-reach-76-of-enterprise-output-to-1af486e7": {
-    "unreadable": "403, browser challenge page (Just a moment...)"
-  },
-  "https://aiweekly.co/alerts/anthropic-in-talks-to-raise-17b-from-goldman-apollo-and-blackstone-for-nvidia": {
-    "file": "aiweekly-anthropic-17bn.txt"
-  },
-  "https://cryptobriefing.com/goldman-apollo-anthropic-17-billion-chip-debt/": {
-    "file": "cryptobriefing-anthropic-17bn.txt"
-  },
-  "https://fourweekmba.com/ai-anthropic-seeks-17b-from-lenders-to-buy-nvidia-chips/": {
-    "unreadable": "HTTP 403 forbidden to automated fetch"
-  },
-  "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/": {
-    "file": "citybiz-anthropic-17bn.txt"
-  },
-  "https://letsdatascience.com/news/anthropic-reportedly-in-talks-for-17b-nvidia-chip-debt-bloom-0bc44f4d": {
-    "unreadable": "HTTP 403 forbidden to automated fetch"
-  },
-  "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators": {
-    "file": "digitaltoday-nvidia-pronounce.txt"
-  },
-  "https://www.bluewin.ch/en/news/nvidia-clarifies-the-correct-pronunciation-of-its-company-name-li.3711769": {
-    "file": "bluewin-nvidia-pronounce.txt"
-  },
-  "https://longbridge.com/news/308783323": {
-    "file": "longbridge-nvidia-pronounce.txt"
-  },
-  "https://www.gadgetreview.com/doctors-are-earning-500-an-hour-to-train-ai-versions-of-themselves": {
-    "file": "gadgetreview-doctor-clones.txt"
-  },
-  "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven": {
-    "file": "welcomeai-brox-clones.txt"
-  },
-  "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/": {
-    "file": "forklog-doctor-clones.txt"
-  },
-  "https://cryptobriefing.com/brox-ai-doctor-clones-pharma-research/": {
-    "file": "cryptobriefing-brox-clones.txt"
-  },
-  "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/": {
-    "file": "ppcland-cloudflare-8-6bn.txt"
-  },
-  "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm": {
-    "file": "cloudflare-sec-8k.txt"
-  },
-  "https://analyticsindiamag.com/ai-news/cloudflare-signs-ai-deal-worth-86-billion-to-supply-dedicated-cpu-infrastructure": {
-    "unreadable": "bot challenge page, HTTP 403 twice"
-  },
-  "https://finimize.com/content/cloudflare-landed-an-86-billion-ai-deal": {
-    "unreadable": "empty 202 then HTTP 405"
-  },
-  "https://www.akamai.com/newsroom/press-release/2026/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand": {
-    "unreadable": "HTTP 403 to automated fetch"
-  },
-  "https://help-lb.openai.com/en/articles/9793128-what-is-chatgpt-pro": {
-    "file": "openai-help-pro-tiers.txt"
-  },
-  "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/": {
-    "file": "financefeeds-skydive-cost.txt"
-  },
-  "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/": {
-    "file": "betanews-skydive.txt"
-  },
-  "https://aicatchup.com/news/openai-skydive-chatgpt-mac-computer-use": {
-    "file": "aicatchup-skydive.txt"
-  },
-  "https://qcode.cc/en/openai-skydive-usage-limits.md": {
-    "file": "qcode-skydive-limits.txt"
-  },
-  "https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash": {
-    "file": "tnw-gemini-prices.txt"
-  },
-  "https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/": {
-    "file": "techrepublic-gemini-prices.txt"
-  },
-  "https://www.techzine.eu/news/applications/146381/google-doubles-rates-for-gemini-4-carbon-and-argon-apis/": {
-    "unreadable": "HTTP 403, bot challenge page"
-  },
-  "https://cryptobriefing.com/google-doubles-gemini-coding-api-prices/": {
-    "file": "cryptobriefing-gemini-prices.txt"
-  },
-  "https://cloud.google.com/vertex-ai/generative-ai/pricing": {
-    "file": "vertex-pricing-gemini.txt"
-  },
-  "https://aistudio.google.com/docs/changelog": {
-    "file": "gemprice-aistudio-changelog.txt"
-  },
-  "https://aistudio.google.com/docs/pricing": {
-    "file": "gemprice-aistudio-pricing.txt"
-  },
-  "https://ai.google.dev/gemini-api/docs/pricing": {
-    "unreadable": "redirects to AI Studio app shell, no text"
-  },
-  "https://www.gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges": {
-    "unreadable": "HTTP 403, bot challenge page only"
-  },
-  "https://theoutpost.ai/news-story/google-doubles-gemini-api-prices-as-launch-discounts-run-out-34730/": {
-    "file": "outpost-gemini-prices.txt"
-  },
-  "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-": {
-    "file": "techtimes-gemini-prices.txt"
-  },
-  "https://discuss.ai.google.dev/t/gemini-api-costs-skyrocketed-overnight-x4-in-3-days/134107": {
-    "file": "googleforum-gemini-costs-x4.txt"
-  },
-  "https://www.promptzone.com/dalia_delgado/google-gemini-4-price-increase-user-impact-and-cache-trade-offs-3ag6": {
-    "file": "promptzone-gemini-price.txt"
-  },
-  "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/": {
-    "file": "googleblog-gemini4-carbon.txt"
-  },
-  "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december": {
-    "file": "github-copilot-deprecation-dec.txt"
-  },
-  "https://blog.google/intl/en-in/products/gemini-4-argon-our-next-era-of-frontier-intelligence/": {
-    "file": "googleblog-gemini4-argon.txt"
-  },
-  "https://www.goodfire.com/blog/our-series-c": {"file": "goodfire-series-c.txt"},
-  "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability": {"file": "tnw-goodfire.txt"},
-  "https://www.unite.ai/goodfire-raises-200m-series-c-to-solve-ai-interpretability/": {"file": "unite-goodfire.txt"},
-  "https://fourweekmba.com/ai-goodfire-raises-200m-at-2-1b-up-68-since-february/": {"unreadable": "HTTP 403, access refused"},
-  "https://www.newsquawk.com/headlines/goodfire-will-soon-spend-at-least-usd-10mln-to-fully-reverse-engineer-an-open-weight-model-from-alibabas-baba-qwen-semafor-reports": {"file": "newsquawk-goodfire-qwen.txt"},
-  "https://www.goodfire.com/blog/our-series-b": {"file": "goodfire-series-b.txt"},
-  "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai": {"file": "goodfire-openai-collab.txt"},
-  "https://www.goodfire.com/blog/accelerating-interpretability": {"file": "goodfire-accelerating-interp.txt"},
-  "https://www.goodfire.com/research/kimi-k3-1-monitors": {"file": "goodfire-kimi-monitors.txt"},
-  "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model": {"file": "925e5320-hf.txt"},
-  "https://arxiv.org/abs/2612.11190": {"file": "925e5320-arxiv.txt"},
-  "https://arxiv.org/html/2612.11190": {"file": "925e5320-arxivhtml.txt"},
-  "https://www.unite.ai/nvidia-releases-kumo-labs-tlp-for-language-guided-table-prediction/": {"unreadable": "Cloudflare error 520 on two tries"},
-  "https://www.startuphub.ai/ai-news/ai-research/2026/nvidia-melds-tables-and-text-for-few-shot-calls": {"unreadable": "HTTP 403 bot challenge on two tries"},
-  "https://nvidia.github.io/structured-data-models/api/generated/sdm.models.KumoLabsTLP": {"file": "925e5320-sdmdocs.txt"},
-  "https://www.aboutamazon.com/news/aws/amazon-ergo": {"file": "ergo2-amazon.txt"},
-  "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/": {"file": "ergo2-geekwire.txt"},
-  "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/": {"file": "ergo2-techcrunch.txt"},
-  "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775": {"file": "ergo2-nextplatform.txt"},
-  "https://www.tradingview.com/news/gurufocus:f7b311ac4094b:0-amazon-says-bedrock-now-mostly-runs-on-trainium": {"file": "ergo2-tradingview.txt"},
-  "https://www.constellationr.com/insights/news/aws-enters-open-model-game-launch-ergo": {"unreadable": "HTTP 403, access denied"},
-  "https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/": {"unreadable": "HTTP 403, access denied"},
-  "https://www.cio.de/article/4260282/telekom-kontert-whatsapp-ki-assistent-uebersetzt-direkt-im-netz.html": {"file": "tk2-cio.txt"},
-  "https://www.channelpartner.de/article/4260300/telekom-startet-ki-assistenten-fur-handytelefonate.html": {"file": "tk2-channelpartner.txt"},
-  "https://www.horizont.net/tech/telekom-fuehrt-ki-assistenten-fuer-smartphone-telefonate-ein-674589": {"file": "tk2-horizont.txt"},
-  "https://tecknexus.com/deutsche-telekom-magenta-ai-assistant/": {"file": "tk2-tecknexus.txt"},
-  "https://retail-news.de/telekom-magenta-ai-assistant-live-uebersetzung/": {"file": "tk2-retailnews.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm": {"file": "fa497-8k.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm": {"file": "fa497-pr1.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/exhibit992pr.htm": {"file": "fa497-pr2.txt"},
-  "https://cryptobriefing.com/anthropic-subsidize-terawulf-junk-bond/": {"file": "fa497-cryptobriefing.txt"},
-  "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/": {"file": "fa497-investinglive.txt"},
-  "https://www.zerohedge.com/markets/tenant-pays-coupon-anthropic-agrees-subsidize-landlords-525-billion-junk-bond-data-center": {"file": "fa497-zerohedge.txt"},
-  "https://secwatch.observer/filing/0001628280-26-079803": {"file": "fa497-secwatch.txt"},
-  "https://newsghana.com.gh/ai-debt-now-demands-more-than-a-big-name-tenant/": {"file": "fa497-newsghana.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm": {"file": "fa497-8k14.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm": {"file": "fa497-rf14.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx993pressrelease.htm": {"file": "fa497-pr14.txt"},
-  "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm": {"file": "fa497-slides.txt"},
-  "https://data.sec.gov/submissions/CIK0001083301.json": {"file": "fa497-edgar-submissions.txt"},
-  "https://www.deeplearning.ai/the-batch/ergo-turbocharges-u-s-open-models/": {"unreadable": "HTTP 403, access refused"},
-  "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding": {"file": "ergo2-decrypt.txt"},
-  "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/": {"unreadable": "HTTP 520, server error, twice"},
-  "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet": {"file": "ergo2-hackernoon.txt"},
-  "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls": {"file": "tk2-telekom-dec.txt"},
-  "https://openai.com/business/customer-stories/deutsche-telekom-iaw": {"file": "tk2-openai.txt"},
-  "https://www.telecomtv.com/content/ai/deutsche-telekoms-magenta-ai-assistant-revolutionises-phone-calls-56878/": {"file": "f535-telecomtv.txt"},
-  "https://www.mobileworldlive.com/deutsche-telekom/deutsche-telekom-embeds-ai-agent-into-mobile-calls/": {"unreadable": "HTTP 403 bot challenge page"},
-  "https://elevenlabs.io/blog/deutsche-telekom-ai-call-assistant": {"file": "tk2-elevenlabs.txt"},
-  "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the": {"file": "tk2-telekom-mar.txt"},
-  "https://www.anthropic.com/conjectures": {"file": "anthropic-claude-conjectures.txt"},
-  "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/": {"file": "unite-claude-conjectures.txt"},
-  "https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c": {"unreadable": "HTTP 403 Cloudflare bot check; no verbatim text"},
-  "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena": {"file": "anthropic-scaling-agentic-discovery-paper.txt"},
-  "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1": {"unreadable": "HTTP 429 rate limited"},
-  "https://conjectures.claude.com/grant-terms": {"unreadable": "JavaScript-only page, empty without a browser"}
+ "https://www.a16z.news/p/charts-of-the-break-peering-into": {
+  "file": "a16z-charts-of-the-break.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm": {
+  "file": "cloudflare-sec-ex991.txt"
+ },
+ "https://www.helpnetsecurity.com/2026/12/15/cloudflare-8-6-billion-agreement/": {
+  "file": "helpnetsecurity-cloudflare-8-6bn.txt"
+ },
+ "https://www.datacenterdynamics.com/en/news/cloudflare-secures-86bn-customer-agreement-with-ai-company/": {
+  "file": "dcd-cloudflare-8-6bn.txt"
+ },
+ "https://www.theregister.com/systems/2026/12/15/cloudflare-says-the-world-doesnt-have-enough-cpus-to-run-agents-so-it-wants-to-use-yours/5316603": {
+  "file": "theregister-cloudflare-cpus.txt"
+ },
+ "https://openai.com/signals/enterprise-data/": {
+  "file": "openai-enterprise-signals.txt"
+ },
+ "https://www.instagram.com/therundownai/p/DhA-AvqkmRN/": {
+  "file": "rundown-instagram-enterprise-signals.txt"
+ },
+ "https://www.nytimes.com/interactive/2026/12/14/opinion/ai-college-education.html": {
+  "unreadable": "bot check and 403, paywalled site"
+ },
+ "https://theoutpost.ai/news-story/he-says-an-ai-agent-earned-him-a-degree-his-professor-says-he-missed-the-point-35206/": {
+  "file": "outpost-walz-degree.txt"
+ },
+ "https://afrotech.com/software-engineer-says-ai-agent-completed-his-associate-degree": {
+  "file": "afrotech-walz-degree.txt"
+ },
+ "https://www.instagram.com/therundownai/p/DhBPZbSkvTo/": {
+  "unreadable": "login wall, caption not in fetched page"
+ },
+ "https://news.bgov.com/delaware-brief/anthropic-seeks-17-billion-debt-deal-to-buy-nvidia-chips-1": {
+  "file": "bgov-anthropic-17bn.txt"
+ },
+ "https://oodaloop.com/briefs/cyber/goldman-sachs-apollo-and-blackstone-weigh-17-billion-chip-debt-deal-for-anthropic/": {
+  "unreadable": "HTTP 403 forbidden to automated fetch"
+ },
+ "https://yourstory.com/ai-story/anthropic-may-borrow-17-billion-to-buy-nvidia-ai-chips": {
+  "file": "yourstory-anthropic-17bn.txt"
+ },
+ "https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/": {
+  "file": "q-017bb1c54b6ebe46.txt"
+ },
+ "https://decrypt.co/385215/xqc-rage-coding-ai-prompt-engineering-officially-dead": {
+  "file": "q-864b0d8314acf96c.txt"
+ },
+ "https://www.netinfluencer.com/xqc-vibe-coding-live-show-ai-companies-join-stream/": {
+  "file": "xqc-netinfluencer.txt"
+ },
+ "https://www.instagram.com/getintoai/p/DhDmUUOGFA1/": {
+  "unreadable": "login wall, page returned no post text"
+ },
+ "https://openai.com/index/how-much-water-and-electricity-does-ai-use/": {
+  "file": "q-a4efc965a73762d7.txt"
+ },
+ "https://interestingengineering.com/ai-robotics/openai-chatgpt-energy-data-center-water-consumption": {
+  "file": "ie-openai-energy.txt"
+ },
+ "https://www.theverge.com/report/1055225/openai-chatgpt-water-electricity-disclosures": {
+  "file": "q-be3cd8a1227feda5.txt"
+ },
+ "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf": {
+  "file": "q-9991f641a0bdd24a.txt"
+ },
+ "https://www.anthropic.com/institute/scaling-agents": {
+  "file": "anthropic-scaling-agents.txt"
+ },
+ "https://www.instagram.com/therundownai/p/Dg_FjgAEuNh/": {
+  "file": "rundown-instagram-scaling-agents.txt"
+ },
+ "https://www.pcgamer.com/hardware/graphics-cards/nvidia-confirms-how-to-pronounce-en-vid-ee-uh-after-politicians-kept-getting-it-wrong-at-jensen-huangs-congress-hearing/": {
+  "file": "pcgamer-nvidia-pronounce.txt"
+ },
+ "https://x.com/nvidia/status/2132616627472732374": {
+  "file": "nvidia-x-post-oembed.txt"
+ },
+ "https://www.technologyreview.com/2026/12/14/1152751/doctors-are-getting-paid-500-an-hour-to-create-ai-clones-of-themselves/": {
+  "file": "q-8dac99fb3516b556.txt"
+ },
+ "https://fourweekmba.com/ai-brox-pays-oncologists-3000-per-ai-clone-top-plan-is-2m/": {
+  "unreadable": "403, JavaScript browser challenge"
+ },
+ "https://www.aiexpertmagazine.com/pfizer-backed-startup-clones-doctors-ai-market-research/": {
+  "file": "aiexpertmag-doctor-clones.txt"
+ },
+ "https://pubsonline.informs.org/doi/full/10.1287/mksc.2025.0262": {
+  "unreadable": "403 forbidden"
+ },
+ "https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really": {
+  "unreadable": "403, JavaScript browser challenge"
+ },
+ "https://www.pharmexec.com/view/three-levels-digital-clone-use-cases-hamish-brocklebank": {
+  "file": "q-bfe817a3b05590d9.txt"
+ },
+ "https://openai.com/index/meet-skydive/": {
+  "file": "q-a05cb07b4c061c31.txt"
+ },
+ "https://www.instagram.com/evolving.ai/p/Dg8TTSygKru/": {
+  "unreadable": "login wall; served an unrelated Rundown AI post"
+ },
+ "https://www.macobserver.com/news/google-gemini-can-now-control-your-mac-without-a-paid-subscription/": {
+  "file": "macobserver-gemini-mac.txt"
+ },
+ "https://help.openai.com/articles/20001745": {
+  "file": "openai-help-skydive.txt"
+ },
+ "https://gemini.google/release-notes/": {
+  "file": "gemini-release-notes.txt"
+ },
+ "https://www.lse.ac.uk/asset-library/tii/reach-nowhere-to-hide.pdf": {
+  "file": "lse-nowhere-to-hide.txt"
+ },
+ "https://aiblmedia.com/posts/ai-generated-applications-hiring-smes/": {
+  "file": "aibl-ai-applications.txt"
+ },
+ "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/": {
+  "file": "decoder-hermes-mobile.txt"
+ },
+ "https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627": {
+  "file": "hermes-appstore-us.txt"
+ },
+ "https://hermesagent.com/docs/user-guide/mobile": {
+  "file": "hermes-docs-mobile.txt"
+ },
+ "https://hermesagent.com/mobile": {
+  "file": "hermesagent-mobile.txt"
+ },
+ "https://portal.nousresearch.com/manage-subscription": {
+  "unreadable": "Vercel security checkpoint, HTTP 429"
+ },
+ "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/": {
+  "file": "duplex-google-blog.txt"
+ },
+ "https://9to5google.com/2026/12/16/gemini-live-duplex-1/": {
+  "file": "duplex-9to5google.txt"
+ },
+ "https://deepmind.google/models/model-cards/gemini-live-duplex-1": {
+  "file": "duplex-model-card.txt"
+ },
+ "https://arxiv.org/abs/2507.23159": {
+  "file": "duplex-arxiv-2507.23159.txt"
+ },
+ "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf": {
+  "file": "duplex-liveav-bench-paper.txt"
+ },
+ "https://www.lse.ac.uk/ai-assisted-job-applications-make-it-harder-for-small-firms-to-find-the-personal-skills-they-need": {
+  "file": "lse-press-release-ai-applications.txt"
+ },
+ "https://thenextweb.com/news/anthropic-ai-agents-43000-outnumber-employees": {
+  "file": "tnw-anthropic-43000-agents.txt"
+ },
+ "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/": {
+  "file": "techcrunch-agents-busywork.txt"
+ },
+ "https://theoutpost.ai/news-story/anthropic-now-runs-eight-ai-agents-for-every-employee-and-admits-its-own-numbers-flatter-them-35192/": {
+  "file": "outpost-anthropic-eight-agents.txt"
+ },
+ "https://officechai.com/ai/anthropic-says-it-now-has-43000-ai-agents-and-5300-human-employees/": {
+  "file": "officechai-anthropic-43000-agents.txt"
+ },
+ "https://cryptobriefing.com/openai-chatgpt-query-energy-water-use": {
+  "file": "cryptobriefing-openai-energy.txt"
+ },
+ "https://yourstory.com/ai-story/chatgpt-energy-bill-openai-query-energy-use": {
+  "file": "yourstory-chatgpt-energy-bill.txt"
+ },
+ "https://6abc.com/story/how-energy-water-does-chatgpt-answer-use-openai-says-depends-heavily-request/20146369/": {
+  "file": "6abc-chatgpt-energy-water.txt"
+ },
+ "https://apps.apple.com/app/id6807440627": {
+  "file": "hermes-appstore-short.txt"
+ },
+ "https://hermes-agent.nousresearch.com/": {
+  "file": "hermesagent-home.txt"
+ },
+ "https://cryptobriefing.com/nous-research-hermes-mobile-app-launch/": {
+  "file": "cryptobriefing-hermes.txt"
+ },
+ "https://openai.com/index/enterprise-ai-in-2027/": {
+  "file": "openai-enterprise-ai-2027.txt"
+ },
+ "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/": {
+  "file": "unite-enterprise-gap.txt"
+ },
+ "https://cryptobriefing.com/openai-ai-usage-gap-frontier-firms/": {
+  "file": "cryptobriefing-enterprise-gap.txt"
+ },
+ "https://fourweekmba.com/ai-openai-top-firms-now-use-8-1x-the-ai-of-typical-firms/": {
+  "file": "fourweekmba-8-1x.txt"
+ },
+ "https://letsdatascience.com/news/openai-report-agentic-tools-reach-76-of-enterprise-output-to-1af486e7": {
+  "unreadable": "403, browser challenge page (Just a moment...)"
+ },
+ "https://aiweekly.co/alerts/anthropic-in-talks-to-raise-17b-from-goldman-apollo-and-blackstone-for-nvidia": {
+  "file": "aiweekly-anthropic-17bn.txt"
+ },
+ "https://cryptobriefing.com/goldman-apollo-anthropic-17-billion-chip-debt/": {
+  "file": "cryptobriefing-anthropic-17bn.txt"
+ },
+ "https://fourweekmba.com/ai-anthropic-seeks-17b-from-lenders-to-buy-nvidia-chips/": {
+  "unreadable": "HTTP 403 forbidden to automated fetch"
+ },
+ "https://www.citybiz.co/article/948207/anthropic-weighs-17b-loan-to-buy-nvidia-chips/": {
+  "file": "citybiz-anthropic-17bn.txt"
+ },
+ "https://letsdatascience.com/news/anthropic-reportedly-in-talks-for-17b-nvidia-chip-debt-bloom-0bc44f4d": {
+  "unreadable": "HTTP 403 forbidden to automated fetch"
+ },
+ "https://www.digitaltoday.co.kr/en/view/139833/nvidia-corrects-official-pronunciation-after-mispronunciations-by-hosts-and-us-senators": {
+  "file": "digitaltoday-nvidia-pronounce.txt"
+ },
+ "https://www.bluewin.ch/en/news/nvidia-clarifies-the-correct-pronunciation-of-its-company-name-li.3711769": {
+  "file": "bluewin-nvidia-pronounce.txt"
+ },
+ "https://longbridge.com/news/308783323": {
+  "file": "longbridge-nvidia-pronounce.txt"
+ },
+ "https://www.gadgetreview.com/doctors-are-earning-500-an-hour-to-train-ai-versions-of-themselves": {
+  "file": "gadgetreview-doctor-clones.txt"
+ },
+ "https://welcome.ai/content/broxs-ai-doctor-clones-promise-faster-pharma-research-but-accuracy-remains-unproven": {
+  "file": "welcomeai-brox-clones.txt"
+ },
+ "https://forklog.com/en/startups-pay-doctors-to-train-their-ai-clones-for-pharma-research/": {
+  "file": "forklog-doctor-clones.txt"
+ },
+ "https://cryptobriefing.com/brox-ai-doctor-clones-pharma-research/": {
+  "file": "cryptobriefing-brox-clones.txt"
+ },
+ "https://ppc.land/cloudflare-wins-8-6bn-compute-deal-from-one-unnamed-ai-company/": {
+  "file": "q-1bd48e14e9b68e36.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm": {
+  "file": "cloudflare-sec-8k.txt"
+ },
+ "https://analyticsindiamag.com/ai-news/cloudflare-signs-ai-deal-worth-86-billion-to-supply-dedicated-cpu-infrastructure": {
+  "unreadable": "bot challenge page, HTTP 403 twice"
+ },
+ "https://finimize.com/content/cloudflare-landed-an-86-billion-ai-deal": {
+  "unreadable": "empty 202 then HTTP 405"
+ },
+ "https://www.akamai.com/newsroom/press-release/2026/akamai-announces-11-6-billion-multi-year-agreement-with-anthropic-to-support-growing-demand": {
+  "unreadable": "HTTP 403 to automated fetch"
+ },
+ "https://help-lb.openai.com/en/articles/9793128-what-is-chatgpt-pro": {
+  "file": "openai-help-pro-tiers.txt"
+ },
+ "https://financefeeds.com/openai-skydive-chatgpt-mac-voice-cost-per-hour/": {
+  "file": "q-2b53ea6bcf41b29d.txt"
+ },
+ "https://betanews.com/article/openai-skydive-chatgpt-mac-voice-control/": {
+  "file": "q-3694c54071e44e04.txt"
+ },
+ "https://aicatchup.com/news/openai-skydive-chatgpt-mac-computer-use": {
+  "file": "aicatchup-skydive.txt"
+ },
+ "https://qcode.cc/en/openai-skydive-usage-limits.md": {
+  "file": "qcode-skydive-limits.txt"
+ },
+ "https://thenextweb.com/news/gemini-api-prices-double-carbon-argon-flash": {
+  "file": "tnw-gemini-prices.txt"
+ },
+ "https://www.techrepublic.com/article/news-gemini-4-carbon-argon-api-prices/": {
+  "file": "techrepublic-gemini-prices.txt"
+ },
+ "https://www.techzine.eu/news/applications/146381/google-doubles-rates-for-gemini-4-carbon-and-argon-apis/": {
+  "unreadable": "HTTP 403, bot challenge page"
+ },
+ "https://cryptobriefing.com/google-doubles-gemini-coding-api-prices/": {
+  "file": "cryptobriefing-gemini-prices.txt"
+ },
+ "https://cloud.google.com/vertex-ai/generative-ai/pricing": {
+  "file": "q-656dfc38a08ce3a3.txt"
+ },
+ "https://aistudio.google.com/docs/changelog": {
+  "file": "gemprice-aistudio-changelog.txt"
+ },
+ "https://aistudio.google.com/docs/pricing": {
+  "file": "gemprice-aistudio-pricing.txt"
+ },
+ "https://ai.google.dev/gemini-api/docs/pricing": {
+  "unreadable": "redirects to AI Studio app shell, no text"
+ },
+ "https://www.gartner.com/en/newsroom/press-releases/2026-06-24-gartner-predicts-ai-coding-costs-will-surpass-average-developer-salary-by-2028-as-token-consumption-surges": {
+  "unreadable": "HTTP 403, bot challenge page only"
+ },
+ "https://theoutpost.ai/news-story/google-doubles-gemini-api-prices-as-launch-discounts-run-out-34730/": {
+  "file": "outpost-gemini-prices.txt"
+ },
+ "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-": {
+  "file": "techtimes-gemini-prices.txt"
+ },
+ "https://discuss.ai.google.dev/t/gemini-api-costs-skyrocketed-overnight-x4-in-3-days/134107": {
+  "file": "googleforum-gemini-costs-x4.txt"
+ },
+ "https://www.promptzone.com/dalia_delgado/google-gemini-4-price-increase-user-impact-and-cache-trade-offs-3ag6": {
+  "file": "promptzone-gemini-price.txt"
+ },
+ "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/": {
+  "file": "googleblog-gemini4-carbon.txt"
+ },
+ "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december": {
+  "file": "github-copilot-deprecation-dec.txt"
+ },
+ "https://blog.google/intl/en-in/products/gemini-4-argon-our-next-era-of-frontier-intelligence/": {
+  "file": "googleblog-gemini4-argon.txt"
+ },
+ "https://www.goodfire.com/blog/our-series-c": {
+  "file": "goodfire-series-c.txt"
+ },
+ "https://thenextweb.com/news/goodfire-200m-series-c-2-1b-valuation-interpretability": {
+  "file": "tnw-goodfire.txt"
+ },
+ "https://www.unite.ai/goodfire-raises-200m-series-c-to-solve-ai-interpretability/": {
+  "file": "unite-goodfire.txt"
+ },
+ "https://fourweekmba.com/ai-goodfire-raises-200m-at-2-1b-up-68-since-february/": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.newsquawk.com/headlines/goodfire-will-soon-spend-at-least-usd-10mln-to-fully-reverse-engineer-an-open-weight-model-from-alibabas-baba-qwen-semafor-reports": {
+  "file": "newsquawk-goodfire-qwen.txt"
+ },
+ "https://www.goodfire.com/blog/our-series-b": {
+  "file": "goodfire-series-b.txt"
+ },
+ "https://www.goodfire.com/blog/announcing-our-collaboration-with-openai": {
+  "file": "goodfire-openai-collab.txt"
+ },
+ "https://www.goodfire.com/blog/accelerating-interpretability": {
+  "file": "goodfire-accelerating-interp.txt"
+ },
+ "https://www.goodfire.com/research/kimi-k3-1-monitors": {
+  "file": "goodfire-kimi-monitors.txt"
+ },
+ "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model": {
+  "file": "925e5320-hf.txt"
+ },
+ "https://arxiv.org/abs/2612.11190": {
+  "file": "925e5320-arxiv.txt"
+ },
+ "https://arxiv.org/html/2612.11190": {
+  "file": "925e5320-arxivhtml.txt"
+ },
+ "https://www.unite.ai/nvidia-releases-kumo-labs-tlp-for-language-guided-table-prediction/": {
+  "unreadable": "Cloudflare error 520 on two tries"
+ },
+ "https://www.startuphub.ai/ai-news/ai-research/2026/nvidia-melds-tables-and-text-for-few-shot-calls": {
+  "unreadable": "HTTP 403 bot challenge on two tries"
+ },
+ "https://nvidia.github.io/structured-data-models/api/generated/sdm.models.KumoLabsTLP": {
+  "file": "925e5320-sdmdocs.txt"
+ },
+ "https://www.aboutamazon.com/news/aws/amazon-ergo": {
+  "file": "ergo2-amazon.txt"
+ },
+ "https://www.geekwire.com/2026/12/01/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/": {
+  "file": "ergo2-geekwire.txt"
+ },
+ "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/": {
+  "file": "ergo2-techcrunch.txt"
+ },
+ "https://www.nextplatform.com/ai/2026/12/04/aws-takes-a-different-tack-with-ergo-open-weight-ai-models/5314775": {
+  "file": "ergo2-nextplatform.txt"
+ },
+ "https://www.tradingview.com/news/gurufocus:f7b311ac4094b:0-amazon-says-bedrock-now-mostly-runs-on-trainium": {
+  "file": "ergo2-tradingview.txt"
+ },
+ "https://www.constellationr.com/insights/news/aws-enters-open-model-game-launch-ergo": {
+  "unreadable": "HTTP 403, access denied"
+ },
+ "https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/": {
+  "unreadable": "HTTP 403, access denied"
+ },
+ "https://www.cio.de/article/4260282/telekom-kontert-whatsapp-ki-assistent-uebersetzt-direkt-im-netz.html": {
+  "file": "tk2-cio.txt"
+ },
+ "https://www.channelpartner.de/article/4260300/telekom-startet-ki-assistenten-fur-handytelefonate.html": {
+  "file": "tk2-channelpartner.txt"
+ },
+ "https://www.horizont.net/tech/telekom-fuehrt-ki-assistenten-fuer-smartphone-telefonate-ein-674589": {
+  "file": "tk2-horizont.txt"
+ },
+ "https://tecknexus.com/deutsche-telekom-magenta-ai-assistant/": {
+  "file": "tk2-tecknexus.txt"
+ },
+ "https://retail-news.de/telekom-magenta-ai-assistant-live-uebersetzung/": {
+  "file": "tk2-retailnews.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/wulf-20261216.htm": {
+  "file": "fa497-8k.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/tectonic-exx991pressreleas.htm": {
+  "file": "fa497-pr1.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026079803/exhibit992pr.htm": {
+  "file": "fa497-pr2.txt"
+ },
+ "https://cryptobriefing.com/anthropic-subsidize-terawulf-junk-bond/": {
+  "file": "fa497-cryptobriefing.txt"
+ },
+ "https://investinglive.com/stocks/anthropic-to-help-pay-interest-on-5-25-billion-data-centre-bond-as-yield-nears-11/": {
+  "file": "fa497-investinglive.txt"
+ },
+ "https://www.zerohedge.com/markets/tenant-pays-coupon-anthropic-agrees-subsidize-landlords-525-billion-junk-bond-data-center": {
+  "file": "fa497-zerohedge.txt"
+ },
+ "https://secwatch.observer/filing/0001628280-26-079803": {
+  "file": "fa497-secwatch.txt"
+ },
+ "https://newsghana.com.gh/ai-debt-now-demands-more-than-a-big-name-tenant/": {
+  "file": "fa497-newsghana.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf-20261214.htm": {
+  "file": "fa497-8k14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx992riskfactors.htm": {
+  "file": "fa497-rf14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/tectonic-exx993pressrelease.htm": {
+  "file": "fa497-pr14.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1083301/000162828026078720/wulf_consolidatedfinanci.htm": {
+  "file": "fa497-slides.txt"
+ },
+ "https://data.sec.gov/submissions/CIK0001083301.json": {
+  "file": "fa497-edgar-submissions.txt"
+ },
+ "https://www.deeplearning.ai/the-batch/ergo-turbocharges-u-s-open-models/": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://decrypt.co/384382/amazon-unveils-ergo-massive-open-ai-model-agentic-coding": {
+  "file": "ergo2-decrypt.txt"
+ },
+ "https://www.marktechpost.com/2026/12/01/amazon-ergo-open-weight-coding-model/": {
+  "unreadable": "HTTP 520, server error, twice"
+ },
+ "https://hackernoon.com/amazon-ergo-inside-the-11-trillion-parameter-open-model-and-amazons-foundation-model-bet": {
+  "file": "ergo2-hackernoon.txt"
+ },
+ "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls": {
+  "file": "tk2-telekom-dec.txt"
+ },
+ "https://openai.com/business/customer-stories/deutsche-telekom-iaw": {
+  "file": "tk2-openai.txt"
+ },
+ "https://www.telecomtv.com/content/ai/deutsche-telekoms-magenta-ai-assistant-revolutionises-phone-calls-56878/": {
+  "file": "f535-telecomtv.txt"
+ },
+ "https://www.mobileworldlive.com/deutsche-telekom/deutsche-telekom-embeds-ai-agent-into-mobile-calls/": {
+  "unreadable": "HTTP 403 bot challenge page"
+ },
+ "https://elevenlabs.io/blog/deutsche-telekom-ai-call-assistant": {
+  "file": "tk2-elevenlabs.txt"
+ },
+ "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/3/deutsche-telekom-reimagines-phone-calls-with-ai-embedded-in-the": {
+  "file": "tk2-telekom-mar.txt"
+ },
+ "https://www.anthropic.com/conjectures": {
+  "file": "q-98485e87b11cdb2c.txt"
+ },
+ "https://www.unite.ai/anthropic-launches-claude-conjectures-with-grants-for-lab-testing/": {
+  "file": "unite-claude-conjectures.txt"
+ },
+ "https://letsdatascience.com/news/anthropic-releases-claude-conjectures-catalog-with-up-to-100-5ac7bf0c": {
+  "unreadable": "HTTP 403 Cloudflare bot check; no verbatim text"
+ },
+ "https://www.anthropic.com/document/scaling-agentic-discovery-reveals-anomalous-biological-phenomena": {
+  "file": "q-bc36462e693d3d90.txt"
+ },
+ "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1": {
+  "unreadable": "HTTP 429 rate limited"
+ },
+ "https://conjectures.claude.com/grant-terms": {
+  "unreadable": "JavaScript-only page, empty without a browser"
+ },
+ "https://www.wired.com/story/anthropic-wants-to-solve-biology-it-needs-scientists-help/": {
+  "file": "q-813c7fa8e92ea880.txt"
+ },
+ "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead": {
+  "file": "q-ca72581ccdc929a4.txt"
+ },
+ "https://www.nature.com/articles/d41586-026-04156-y": {
+  "file": "q-dabc47483c240f38.txt"
+ },
+ "https://www.nature.com/articles/d41586-026-04177-7": {
+  "file": "q-82dc2eb4035e9fc1.txt"
+ },
+ "https://casrai.org/news/anthropic-claude-conjectures-research-grants-2026": {
+  "file": "q-fc73221679a128f7.txt"
+ },
+ "https://grants.nih.gov/news-events/nih-extramural-nexus-news/2026/03/fiscal-year-2025-by-the-numbers-extramural-grant-investments-in-research": {
+  "file": "q-ca284bd264b53277.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm": {
+  "file": "q-836ccfc1a040903e.txt"
+ },
+ "https://www.anthropic.com/news/expanding-support-for-scientists": {
+  "file": "q-d575f18cfc606442.txt"
+ },
+ "https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program": {
+  "file": "q-bc0bf4588280b1f3.txt"
+ },
+ "https://fortune.com/2026/12/17/anthropic-claude-ai-agents-biology-discoveries-conjectures-100-million-grants/": {
+  "file": "q-26a82d166f369d10.txt"
+ },
+ "https://www.anthropic.com/news/public-benefit-fund": {
+  "file": "q-4c6c987b65345788.txt"
+ },
+ "https://spectrum.ieee.org/ai-cpu-comeback": {
+  "file": "q-f77bec8eea30aa27.txt"
+ },
+ "https://arxiv.org/abs/2602.09345": {
+  "file": "q-aec8e5b7308f3960.txt"
+ },
+ "https://arxiv.org/html/2511.00739v3": {
+  "file": "q-513b276dc1830948.txt"
+ },
+ "https://openai.com/index/introducing-codex/": {
+  "file": "q-305143ec3bc2fd86.txt"
+ },
+ "https://blog.cloudflare.com/welcome-to-agents-week/": {
+  "file": "q-bcb42625601639ab.txt"
+ },
+ "https://newsletter.semianalysis.com/p/cpus-are-back-the-datacenter-cpu": {
+  "file": "q-68c5af1ff0c69ab9.txt"
+ },
+ "https://arxiv.org/abs/2603.22774": {
+  "file": "q-a3be6107a23c77f7.txt"
+ },
+ "https://stockanalysis.com/stocks/intc/transcripts/396566-q4-2025/": {
+  "file": "q-5912ce755b8e5dcb.txt"
+ },
+ "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-2025-letter-to-shareholders": {
+  "file": "q-0ce379d76d11114d.txt"
+ },
+ "https://stockanalysis.com/stocks/intc/transcripts/714242-q3-2026/": {
+  "file": "q-e3ee2e4edc2a2303.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/cloud-20261210.htm": {
+  "file": "q-7f3540fb1d5c771c.txt"
+ },
+ "https://stockanalysis.com/stocks/net/transcripts/837534-status-update/": {
+  "file": "q-963ada9e5cc549e7.txt"
+ },
+ "https://finance.yahoo.com/markets/stocks/articles/cloudflare-net-q3-2026-earnings-074900653.html": {
+  "file": "q-3d6e239aa4d84a89.txt"
+ },
+ "https://stockanalysis.com/stocks/akam/transcripts/726736-q3-2026/": {
+  "file": "q-44e1031d05f4b4ea.txt"
+ },
+ "https://www.fool.com/earnings/call-transcripts/2026/10/22/blackstone-bx-q3-2026-earnings-call-transcript/": {
+  "file": "q-fde2a68a2842939b.txt"
+ },
+ "https://www.thestar.com.my/tech/tech-news/2026/10/01/nvidia039s-bet-that-its-chips-can-finance-the-ai-boom-gets-a-wall-street-reality-check": {
+  "file": "q-6ad5f5200c49efaa.txt"
+ },
+ "https://capefearadvisors.substack.com/p/the-rating-and-the-price": {
+  "file": "q-bdb632192708a540.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm": {
+  "file": "q-c9ff00cea98fa2d8.txt"
+ },
+ "https://www.fool.com/earnings/call-transcripts/2026/11/03/apollo-apo-q3-2026-earnings-call-transcript/": {
+  "file": "q-48111f5ce87567ca.txt"
+ },
+ "https://www.wing.vc/content/how-the-gpu-became-collateral": {
+  "file": "q-200fbc8887cec863.txt"
+ },
+ "https://businessmodelanalyst.com/anthropic-17-billion-nvidia-chip-loan-quarter-backstop/": {
+  "file": "q-b910500689b931d6.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm": {
+  "file": "q-2635c559c2cf7b7a.txt"
+ },
+ "https://blogs.nvidia.com/blog/nvidia-ai-factory-compute/": {
+  "file": "q-b0169fd78a22ca01.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm": {
+  "file": "q-7bb8c1df82644159.txt"
+ },
+ "https://www.semafor.com/article/12/17/2026/anthropics-17b-chip-deal-takes-shape": {
+  "file": "q-e8a7c16503852cc5.txt"
+ },
+ "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows": {
+  "file": "q-0037c76ce282d222.txt"
+ },
+ "https://help.openai.com/articles/12642688": {
+  "file": "q-16a84baa7087a960.txt"
+ },
+ "https://9to5mac.com/2026/12/21/openais-skydive-gives-great-demo-on-iphone-and-mac-as-steve-might-have-said/": {
+  "file": "q-548414fd960e0908.txt"
+ },
+ "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/": {
+  "file": "q-dd0a1ccf9ed935bc.txt"
+ },
+ "https://openai.com/index/computer-using-agent/": {
+  "file": "q-440bf7456409c222.txt"
+ },
+ "https://reflex.dev/blog/computer-use-is-45x-more-expensive-than-structured-apis/": {
+  "file": "q-0d64aab2f17ff698.txt"
+ },
+ "https://arxiv.org/abs/2606.29537": {
+  "file": "q-3eef4b104b004fbf.txt"
+ },
+ "https://trilogyai.substack.com/p/tokenomics-part-3-the-subsidy-ledger": {
+  "file": "q-13d23ddb619a3bd1.txt"
+ },
+ "https://www.theregister.com/ai-and-ml/2026/12/09/most-workers-say-babysitting-ai-agents-is-more-hassle-than-just-doing-the-job/5315621": {
+  "file": "q-05e5c6d0ad18ff98.txt"
+ },
+ "https://www.thepricer.org/how-much-does-chatgpt-skydive-cost/": {
+  "file": "q-d946199dc1ddfe56.txt"
+ },
+ "https://techcrunch.com/2025/01/05/openai-is-losing-money-on-its-pricey-chatgpt-pro-plan-ceo-sam-altman-says/": {
+  "file": "q-e468749d054692f4.txt"
+ },
+ "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/": {
+  "file": "q-cf9076c75b218a11.txt"
+ },
+ "https://newlane.edu/academic-integrity-policy/": {
+  "file": "q-ca5de5603d71be4b.txt"
+ },
+ "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0305354": {
+  "file": "q-b1e2a3d6df3120f7.txt"
+ },
+ "https://qz.com/newlane-university-review-degree-ai-agent-software-engineer-121526": {
+  "file": "q-d80d05bf416d1bb4.txt"
+ },
+ "https://www.techtimes.co.uk/student-used-ai-22-live-oral-exams-1811356": {
+  "file": "q-b750d673e5499e58.txt"
+ },
+ "https://gizmodo.com/ai-agent-graduates-from-college-with-a-little-help-from-human-deception-2000854163": {
+  "file": "q-b75f203bf0b64c73.txt"
+ },
+ "https://newlane.edu/student-identity-verification/": {
+  "file": "q-822e07b1646f7040.txt"
+ },
+ "https://newlane.edu/wp-content/uploads/2026/10/September-2026-Newlane-University-Program-Catalog.pdf": {
+  "file": "q-9c7b332448585312.txt"
+ },
+ "https://newlane.edu/wp-content/uploads/2025/08/2024-2025-Newlane-Student-Handbook.pdf": {
+  "file": "q-76d1a4ab34a8625b.txt"
+ },
+ "https://i10x.ai/news/ai-agent-online-college-degree-newlane-oral-exams-identity-checks": {
+  "file": "q-8329d5d45e7c2ec3.txt"
+ },
+ "https://www.law.cornell.edu/cfr/text/34/602.17": {
+  "file": "q-03052bf973147ef0.txt"
+ },
+ "https://www.law.cornell.edu/uscode/text/20/1099b": {
+  "file": "q-074d1c737898091f.txt"
+ },
+ "https://designmom.com/introducing-newlane-university/": {
+  "file": "q-65f1d1a7a57a32f6.txt"
+ },
+ "https://susanrayphd.substack.com/p/a-frustrated-community-college-professors": {
+  "file": "q-82f5df6e0ca9d5b3.txt"
+ },
+ "https://www.insidehighered.com/news/tech-innovation/artificial-intelligence/2026/12/18/professor-discusses-ai-agent-passed-her": {
+  "file": "q-311db1abdecb9996.txt"
+ },
+ "https://newlane.edu/associate-of-arts/": {
+  "file": "q-195e724cd413acdc.txt"
+ },
+ "https://www.insidehighered.com/opinion/views/2026/12/18/walz-essay-makes-ai-cheating-harder-ignore-opinion": {
+  "file": "q-b5cf63201580e790.txt"
+ },
+ "https://www.studentclearinghouse.org/solutions/ed-verification/": {
+  "file": "q-c2647e0a09dbd9c8.txt"
+ },
+ "https://arxiv.org/html/2508.15734v1": {
+  "file": "q-2179a654461ad2a5.txt"
+ },
+ "https://arxiv.org/pdf/2611.31960": {
+  "file": "q-68e3590d77091b56.txt"
+ },
+ "https://arxiv.org/pdf/2509.20241": {
+  "file": "q-aa9dcd1743cf9bc1.txt"
+ },
+ "https://openai.com/index/enterprise-ai-in-2027": {
+  "file": "q-6276ecf02783ca15.txt"
+ },
+ "https://www.anthropic.com/engineering/multi-agent-research-system": {
+  "file": "q-37ed91c908e50e6f.txt"
+ },
+ "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf": {
+  "file": "q-713c8c406df846d1.txt"
+ },
+ "https://www.wired.com/story/openai-power-users-water-and-energy-use/": {
+  "file": "q-c29e0437a52cadaa.txt"
+ },
+ "https://www.brox.ai/simulations": {
+  "file": "q-e94c89c208973a39.txt"
+ },
+ "https://reports.brox.ai/en/case-studies/the-say-do-gap": {
+  "file": "q-ecd6e06b6e0719cb.txt"
+ },
+ "https://arxiv.org/pdf/2509.19088": {
+  "file": "q-42a83e4cacb8794d.txt"
+ },
+ "https://techcrunch.com/2025/12/05/ai-synthetic-research-startup-aaru-raised-a-series-a-at-a-1b-headline-valuation/": {
+  "file": "q-64074c4dd132dee4.txt"
+ },
+ "https://www.anthropic.com/research/claude-code-expertise": {
+  "file": "q-6bbeb682cdf99290.txt"
+ },
+ "https://arxiv.org/pdf/2410.19792": {
+  "file": "q-1729a5f4b87c4088.txt"
+ },
+ "https://simonwillison.net/2025/Oct/7/vibe-engineering/": {
+  "file": "q-27f63c7dfeae2f4c.txt"
+ },
+ "https://www.nber.org/papers/w33662": {
+  "file": "q-e7f12228656cc42e.txt"
+ },
+ "https://www.anthropic.com/research/ai-changing-ai-research": {
+  "file": "q-2c9a7b41a611c361.txt"
+ },
+ "https://arxiv.org/pdf/2512.08296": {
+  "file": "q-06e7c976b6454094.txt"
+ },
+ "https://www.anthropic.com/research/multi-agent-governance": {
+  "file": "q-9567689201fd88c1.txt"
+ },
+ "https://streamcentric.co/news/how-xqc-went-viral-bossing-around-ai-agents-while-building-a-roblox-game": {
+  "file": "q-2d9995f06ef3584b.txt"
+ },
+ "https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf": {
+  "file": "q-6e9ec9c5a65e5c20.txt"
+ },
+ "https://thecomputerboys.com/?p=864": {
+  "file": "q-add9611e21e98ebd.txt"
+ },
+ "https://arxiv.org/abs/2602.23905": {
+  "file": "q-f258e2d04d2b0dc6.txt"
+ },
+ "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/3q26-earnings-transcript.pdf": {
+  "file": "q-30c3e756b32c0882.txt"
+ },
+ "https://www.theguardian.com/business/2026/dec/17/hsbc-prevents-ai-agents-from-accessing-customer-accounts": {
+  "file": "q-fcb1ec913b066d28.txt"
+ },
+ "https://plaid.com/blog/agent-detection-agentic-finance/": {
+  "file": "q-a972e382253d18ae.txt"
+ },
+ "https://stockanalysis.com/stocks/pnc/transcripts/812489-goldman-sachs-2026-u-s-financial-services-conference/": {
+  "file": "q-a42d30efb62e77eb.txt"
+ },
+ "https://finxtech.com/whos-responsible-when-an-ai-agent-screws-up/": {
+  "file": "q-59e7dd68d0b2eb07.txt"
+ },
+ "https://www.consumerfinance.gov/rules-policy/regulations/1026/12/": {
+  "file": "q-77f384f0cbf98a55.txt"
+ },
+ "https://www.consumerfinance.gov/rules-policy/regulations/1005/2/": {
+  "file": "q-e2c6e07f78a1fcd3.txt"
+ },
+ "https://www.theclearinghouse.org/payment-systems/rtp": {
+  "file": "q-e6bf329241e24d79.txt"
+ },
+ "https://www.consumerfinance.gov/rules-policy/regulations/1005/6/": {
+  "file": "q-e4e7f77c215d3b78.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/70858/000007085826000548/bac-20260930.htm": {
+  "file": "q-fa717454a9e39e94.txt"
+ },
+ "https://stockanalysis.com/stocks/jpm/transcripts/799364-goldman-sachs-2026-u-s-financial-services-conference/": {
+  "file": "q-161d7b0b22ee5459.txt"
+ },
+ "https://thefinancialbrand.com/news/artificial-intelligence-banking/why-agentic-ai-could-trigger-a-deposit-exodus-and-what-banks-can-do-about-it-200453": {
+  "file": "q-9e2a2735355ab90f.txt"
+ },
+ "https://www.nber.org/papers/w34267": {
+  "file": "q-f0eb2ac8c95c8bdb.txt"
+ },
+ "https://assets.publishing.service.gov.uk/media/57ac9667e5274a0f6c00007a/retail-banking-market-investigation-full-final-report.pdf": {
+  "file": "q-d2a25db4a3222755.txt"
+ },
+ "https://eyeonhousing.org/2026/10/labor-shortages-a-growing-problem/": {
+  "file": "q-81e891e582dc4906.txt"
+ },
+ "https://kpmg.com/us/en/articles/2026/ais-hidden-costs-november-2026.html": {
+  "file": "q-21305eea67286dce.txt"
+ },
+ "https://www.minneapolisfed.org/beige-book-reports/2026/2026-11-ri": {
+  "file": "q-8f1644420cb890e7.txt"
+ },
+ "https://investors.lennar.com/~/media/Files/L/Lennar-IR-V3/reports-and-presentations/q3-2026-len-earnings-call-transcript.pdf": {
+  "file": "q-009f8022e86f83e4.txt"
+ },
+ "https://abfer.org/media/abfer-events-2025/annual-conference/papers-real-estate/AC25P6011_Cracking-Down-Pricing-Up_Housing-Supply-in-the-Wake-of-Mass-Deportation.pdf": {
+  "file": "q-6073d61e26c8f1b6.txt"
+ },
+ "https://www.insurancejournal.com/news/southcentral/2026/04/29/867616.htm": {
+  "file": "q-20d3d97da526b24d.txt"
+ },
+ "https://finance.yahoo.com/technology/article/the-ai-data-center-boom-is-making-it-harder-to-build-anything-else-150014473.html": {
+  "file": "q-318917b0a06fb6c3.txt"
+ },
+ "https://fortune.com/2026/12/05/housing-data-centers-skilled-workers-shortage/": {
+  "file": "q-5ff021c7c3686d47.txt"
+ },
+ "https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to": {
+  "file": "q-875abf7820976c03.txt"
+ },
+ "https://www.bls.gov/ooh/construction-and-extraction/electricians.htm": {
+  "file": "q-a2a23457b3884f1c.txt"
+ },
+ "https://www.theregister.com/ai-and-ml/2026/12/07/airbus-builds-a-plan-b-for-the-day-ai-stops-being-cheap/5314655": {
+  "file": "q-56070dc33ff76b9c.txt"
+ },
+ "https://hbr.org/2026/08/how-to-respond-to-the-coming-ai-cost-shock": {
+  "file": "q-0aefb3c62f46b73e.txt"
+ },
+ "https://qz.com/openai-leaked-financials-losses-revenue-ipo-061626": {
+  "file": "q-fb425824bf0e933e.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074338/anthropicpbc-sx1ax3.htm": {
+  "file": "q-2d0a9793fdfd85d9.txt"
+ },
+ "https://www.theregister.com/2025/12/15/salesforce_ai_monetization/": {
+  "file": "q-2f867acfdecb68ba.txt"
+ },
+ "https://regmedia.co.uk/2024/10/01/att_broadcom_filing.pdf": {
+  "file": "q-1f5aa6494d47ae01.txt"
+ },
+ "https://www.theregister.com/off-prem/2025/11/26/microsoft-habit-proves-hard-to-kick-for-airbus/2224071": {
+  "file": "q-06e540272f261abe.txt"
+ },
+ "https://www.theregister.com/software/2025/01/21/gartner-vmware-migrations-will-be-long-costly-risky/1435740": {
+  "file": "q-4826754ff7d274fc.txt"
+ },
+ "https://www.imeche.org/news/news-article/ai-won-t-take-your-job-but-someone-who-knows-ai-will-airbus-boss-warns-paris-air-show-audience": {
+  "file": "q-3bf9e3f51ffec58c.txt"
+ },
+ "https://arxiv.org/pdf/2611.31083": {
+  "file": "q-2f986b6830bd5235.txt"
+ },
+ "https://www.faa.gov/sites/faa.gov/files/other_visit/aviation_industry/airline_operators/airline_safety/SAFO13002.pdf": {
+  "file": "q-b35e5a9969bbd80f.txt"
+ },
+ "https://time.com/7309274/ai-lancet-study-artificial-intelligence-colonoscopy-cancer-detection-medicine-deskilling/": {
+  "file": "q-dfbf8b569ac0d86c.txt"
+ },
+ "https://arxiv.org/pdf/2604.09577": {
+  "file": "q-ecdfefd203b8a2c8.txt"
+ },
+ "https://epoch.ai/data-insights/llm-inference-price-trends": {
+  "file": "q-e22ce539e3e75b92.txt"
+ },
+ "https://openai.com/index/how-we-built-intelligent-ui": {
+  "file": "q-d7e1ba763c15f50e.txt"
+ },
+ "https://developer.apple.com/app-store/review/guidelines/": {
+  "file": "q-7cb534fbc3529d70.txt"
+ },
+ "https://techcommunity.microsoft.com/blog/microsoft_365blog/helping-users-stay-safe-blocking-internet-macros-by-default-in-office/3071805": {
+  "file": "q-4582ca20f2cb5c68.txt"
+ },
+ "https://www.justice.gov/archive/criminal/cybercrime/press-releases/2002/melissaSent.htm": {
+  "file": "q-65d22f13dc2c1176.txt"
+ },
+ "https://arxiv.org/abs/2608.29387": {
+  "file": "q-ca24de7ddd35addd.txt"
+ },
+ "https://arxiv.org/pdf/2608.29387": {
+  "file": "q-1b610aaccd4a9911.txt"
+ },
+ "https://arxiv.org/abs/2612.18589": {
+  "file": "q-4a703c424d43377b.txt"
+ },
+ "https://openai.com/index/harness-engineering/": {
+  "file": "q-61d16fda463f885e.txt"
+ },
+ "https://blog.dividedargument.com/p/claude-and-the-con-law-notes-incident": {
+  "file": "q-8c0bc3d4e5f708b6.txt"
+ },
+ "https://www.faros.ai/blog/ai-software-engineering": {
+  "file": "q-3dce65697fcd4d32.txt"
+ },
+ "https://openai.com/index/human-oversight-of-ai-research": {
+  "file": "q-7937d54a3be5daec.txt"
+ },
+ "https://www.anthropic.com/engineering/claude-code-auto-mode": {
+  "file": "q-b4c065a13b0cb9ae.txt"
+ },
+ "https://help.openai.com/en/articles/20001339-creating-and-managing-chatgpt-sites": {
+  "file": "q-6f73972f4e747b62.txt"
+ },
+ "https://arxiv.org/pdf/2611.31217": {
+  "file": "q-c2513ee6b2a41fea.txt"
+ },
+ "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.889.20_2.pdf": {
+  "file": "q-7180d351d8c9c602.txt"
+ },
+ "https://www.404media.co/this-is-how-meta-planned-to-buy-and-destroy-millions-of-books-to-train-ai/": {
+  "file": "q-69fc90d25d530aa5.txt"
+ },
+ "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.884.21.pdf": {
+  "file": "q-7cd7401393c97a7a.txt"
+ },
+ "https://www.theguardian.com/technology/2026/dec/16/meta-planned-to-scan-and-destroy-books-to-train-ai-systems-documents-show": {
+  "file": "q-89e5c34f5b2b599d.txt"
+ },
+ "https://storage.courtlistener.com/recap/gov.uscourts.cand.415175/gov.uscourts.cand.415175.598.0.pdf": {
+  "file": "q-600b86bd22527fe1.txt"
+ },
+ "https://www.vanityfair.com/news/story/meta-ai-lawsuit": {
+  "file": "q-cd8b536102ca8902.txt"
+ },
+ "https://storage.courtlistener.com/recap/gov.uscourts.cand.434709/gov.uscourts.cand.434709.231.0_4.pdf": {
+  "file": "q-c1db617b4878af07.txt"
+ },
+ "https://www.law.cornell.edu/uscode/text/17/109": {
+  "file": "q-74931908cfdfdd03.txt"
+ },
+ "https://www.amazon.com/gp/help/customer/display.html?nodeId=201014950": {
+  "file": "q-8702878c7f108069.txt"
+ },
+ "https://en.wikipedia.org/wiki/Destructive_book_scanning": {
+  "file": "q-c62796b3a6d53926.txt"
+ },
+ "https://www.nber.org/papers/w33598": {
+  "file": "q-7aad1a56e166e73e.txt"
+ },
+ "https://www.nature.com/articles/s41586-024-07566-y": {
+  "file": "q-cc8942718b61c4fe.txt"
+ },
+ "https://arxiv.org/pdf/2404.00806": {
+  "file": "q-4820b2a6c4492920.txt"
+ },
+ "https://www.aeaweb.org/articles?id=10.1257/aer.20190623": {
+  "file": "q-65480882369eb860.txt"
+ },
+ "https://arxiv.org/pdf/2612.15329": {
+  "file": "q-17334088d5409ae6.txt"
+ },
+ "https://ideas.repec.org/a/bla/jindec/v45y1997i4p429-443.html": {
+  "file": "q-4215acd210bdccfb.txt"
+ },
+ "https://lmusolff.github.io/papers/Algorithmic_Pricing.pdf": {
+  "file": "q-a28daa9e46f2d0b0.txt"
+ },
+ "https://ideas.repec.org/p/ces/ceswps/_8521.html": {
+  "file": "q-a92cf793da3da556.txt"
+ },
+ "https://arxiv.org/pdf/2603.20281": {
+  "file": "q-731bb1992a0e1fe4.txt"
+ },
+ "https://www.ftc.gov/system/files/documents/public_statements/1220893/ohlhausen_-_concurrences_5-23-17.pdf": {
+  "file": "q-2c93c90ddaa1017e.txt"
+ },
+ "https://www.quantamagazine.org/the-game-theory-of-how-algorithms-can-drive-up-prices-20251022/": {
+  "file": "q-17ecf1f6b3897d80.txt"
+ },
+ "https://mkardas.com/blog/reading-all-of-polish-law/": {
+  "file": "q-a6be9b5cdd98e129.txt"
+ },
+ "https://grantthornton.pl/publikacja/barometr-prawa-2026/": {
+  "file": "q-40705d48b085634a.txt"
+ },
+ "https://www.gov.uk/government/publications/when-laws-become-too-complex/when-laws-become-too-complex": {
+  "file": "q-b453469d5ca64695.txt"
+ },
+ "https://www.rand.org/pubs/monographs/MG1208.html": {
+  "file": "q-f3bf269aec704684.txt"
+ },
+ "https://www.wired.com/story/new-york-is-using-ai-to-clean-up-policy-sludge/": {
+  "file": "q-ae0b678839f29b58.txt"
+ },
+ "https://openai.com/index/gpt-4-research/": {
+  "file": "q-e594f9160e131be1.txt"
+ },
+ "https://www.saos.org.pl/judgments/533127": {
+  "file": "q-89bb7547a3ee8943.txt"
+ },
+ "https://daniel.haxx.se/blog/2026/05/26/the-pressure/": {
+  "file": "q-c046ad449e6c83b1.txt"
+ },
+ "https://www.siliconrepublic.com/enterprise/dont-just-rearrange-the-deck-chairs-dentons-david-kirton-on-legal-ai-economics": {
+  "file": "q-dc733eeb221513bb.txt"
+ },
+ "https://arxiv.org/abs/2511.08785": {
+  "file": "q-bad1c18e37e22844.txt"
+ },
+ "https://ide.mit.edu/insights/can-costly-signals-fix-hiring/": {
+  "file": "q-672f345bab88d9c5.txt"
+ },
+ "https://arxiv.org/html/2509.25054v2": {
+  "file": "q-a15febbd3341ae50.txt"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC10148230/": {
+  "file": "q-aeb54d27cc284970.txt"
+ },
+ "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf": {
+  "file": "q-a0e6e2d9cc58f7f4.txt"
+ },
+ "https://www.anthropic.com/research/agents-judgment-calls": {
+  "file": "q-543233bf7b252649.txt"
+ },
+ "https://www.nature.com/articles/s41562-024-02024-1": {
+  "file": "q-77d6835b2ac9a58d.txt"
+ },
+ "https://www.hbs.edu/ris/Publication%20Files/24-042_9ebd2f26-e292-404c-b858-3e883f0e11c0.pdf": {
+  "file": "q-e6470947cfffbdae.txt"
+ },
+ "https://www.nber.org/papers/w33021": {
+  "file": "q-cf5950ea383ba74d.txt"
+ },
+ "https://digitaleconomy.stanford.edu/news/canariesaug26/": {
+  "file": "q-22fd9c86e86a3075.txt"
+ },
+ "https://www.cityam.com/ai-enters-the-interview-room-as-mckinsey-ditches-rehearsed-graduate-answers/": {
+  "file": "q-78469fdb12405a33.txt"
+ },
+ "https://arxiv.org/abs/2611.31083": {
+  "file": "q-06a83f8516a433b1.txt"
+ },
+ "https://www.dallasfed.org/research/economics/2026/0224": {
+  "file": "q-2e84e7ec28bbf4c2.txt"
+ },
+ "https://www.theguardian.com/technology/2026/dec/21/ai-changes-work-jobs": {
+  "file": "q-32d0850393166b95.txt"
+ },
+ "https://hai.stanford.edu/ai-index/2025-ai-index-report": {
+  "file": "q-3dbc5718bd70e0de.txt"
+ },
+ "https://cdn.openai.com/pdf/openai-upwork-full-report.pdf": {
+  "file": "q-fa1fba9f98c9df38.txt"
+ },
+ "https://www.brookings.edu/articles/is-generative-ai-a-job-killer-evidence-from-the-freelance-market": {
+  "file": "q-7dc2512c97951d0f.txt"
+ },
+ "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/": {
+  "file": "q-e39a849c384cacef.txt"
+ },
+ "https://hbr.org/2025/09/ai-generated-workslop-is-destroying-productivity": {
+  "file": "q-43abd62790045ae7.txt"
+ },
+ "https://www.theregister.com/software/2026/10/21/the-spec-is-the-new-code-so-brush-up-on-your-prose-says-kaseya-cto/5304002": {
+  "file": "q-5c91ab1c0e477d79.txt"
+ },
+ "https://job-boards.greenhouse.io/anthropic/jobs/5505465008": {
+  "file": "q-29e7a120ce27261d.txt"
+ },
+ "https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/": {
+  "file": "q-c9e4973493f818c8.txt"
+ },
+ "https://arxiv.org/abs/2505.13360": {
+  "file": "q-8433a62e5ba0277d.txt"
+ },
+ "https://arxiv.org/abs/2502.13069": {
+  "file": "q-fc9ec0f1c7c675ce.txt"
+ },
+ "https://thecomputerboys.com/?p=868": {
+  "file": "q-cd9571145a3b6acd.txt"
+ },
+ "https://www.nber.org/papers/w33941": {
+  "file": "q-77f45403dca36636.txt"
+ },
+ "https://www.nao.org.uk/wp-content/uploads/2016/05/The-quality-of-service-for-personal-taxpayers.pdf": {
+  "file": "q-f4d75cee247d8f91.txt"
+ },
+ "https://sjud.senate.ca.gov/system/files/2026-06/ab-1609-zbur-sjud-analysis.pdf": {
+  "file": "q-afc3f36152c61b1c.txt"
+ },
+ "https://www.nytimes.com/wirecutter/advice/bad-ai-customer-service/": {
+  "file": "q-a67f5baf367feae8.txt"
+ },
+ "https://cxm.world/customer-experience/customers-would-pay-more-to-reach-a-human-agent/": {
+  "file": "q-7b7ae776bf8b7aa3.txt"
+ },
+ "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes": {
+  "file": "q-f58a05b98cae378e.txt"
+ },
+ "https://arxiv.org/abs/2612.30628": {
+  "file": "q-eb6524d3742d58e6.txt"
+ },
+ "https://www.consumerfinance.gov/data-research/research-reports/chatbots-in-consumer-finance/chatbots-in-consumer-finance/": {
+  "file": "q-7f65013faa82207e.txt"
+ },
+ "https://pricinginnovation.substack.com/p/zendesks-pricing-journey": {
+  "file": "q-3492f703b5a1629c.txt"
+ },
+ "https://hbr.org/2019/02/why-is-customer-service-so-bad-because-its-profitable": {
+  "file": "q-2e64d8fdc5221152.txt"
+ },
+ "https://www.nao.org.uk/wp-content/uploads/2024/05/hmrc-customer-service.pdf": {
+  "file": "q-5e6f5b9125c8e4e2.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1803599/000180359926000027/cnxc-20251130.htm": {
+  "file": "q-6f3b400cb9d64497.txt"
+ },
+ "https://reason.com/2023/01/27/that-time-we-tried-to-make-sense-of-a-statistic-in-a-new-york-times-story-on-deepfakes/": {
+  "file": "q-d8b866f30fe21d92.txt"
+ },
+ "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2714656/": {
+  "file": "q-8881eb66eaa7066b.txt"
+ },
+ "http://publications.europa.eu/resource/cellar/b844aa2b-dbd4-11ec-a534-01aa75ed71a1.0001.01/DOC_1": {
+  "file": "q-93ed8e92b0cf44d4.txt"
+ },
+ "https://www.markstudios.com/research/ai-video-editing-statistics": {
+  "file": "q-b3d18e6b21c2fe7e.txt"
+ },
+ "https://80000hours.org/podcast/episodes/nina-schick-disinformation-synthetic-media/": {
+  "file": "q-60bd1d67b9c92af8.txt"
+ },
+ "https://enlets.eu/wp-content/uploads/2021/11/Final-Synthetic-Reality-Deep-fakes-Impact-on-Police-Work-04.11.21.pdf": {
+  "file": "q-bd35b075a18f89fd.txt"
+ },
+ "https://www.europol.europa.eu/cms/sites/default/files/documents/Europol_Innovation_Lab_Facing_Reality_Law_Enforcement_And_The_Challenge_Of_Deepfakes.pdf": {
+  "file": "q-e307bd2d864a28fc.txt"
+ },
+ "https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/775855/EPRS_BRI(2025)775855_EN.pdf": {
+  "file": "q-09ac2b31342e161c.txt"
+ },
+ "https://www.seoexpert.sg/blog/ai-content-flood-what-it-means": {
+  "file": "q-572f0bf222a016da.txt"
+ },
+ "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8116821/": {
+  "file": "q-777abe6125790105.txt"
+ },
+ "https://arxiv.org/pdf/2604.26965": {
+  "file": "q-6f685482a24bc991.txt"
+ },
+ "https://doi.org/10.17645/mac.12085": {
+  "file": "q-4ed1330b7e3a67fe.txt"
+ },
+ "https://arxiv.org/pdf/2610.36631": {
+  "file": "q-3f8b988a0af5b76b.txt"
+ },
+ "https://link.springer.com/article/10.1007/s00146-025-02465-w": {
+  "file": "q-06c1c44108090f9e.txt"
+ },
+ "https://www.technologyreview.com/2026/02/27/1133624/ai-is-rewiring-how-the-worlds-best-go-players-think/": {
+  "file": "q-54dafa5694fdfc5d.txt"
+ },
+ "https://worldchess.com/news/kramnik-gukesh-sindarov-world-championship-game-9-quiet-horror": {
+  "file": "q-12ac36e6aa3cb05d.txt"
+ },
+ "https://www.chessdom.com/komodo-houdini-is-the-superfinal-of-tcec-season-10/": {
+  "file": "q-4f710663979b9dd6.txt"
+ },
+ "https://techcrunch.com/2025/04/24/chess-com-reaches-200-million-members/": {
+  "file": "q-a374a491b660eb35.txt"
+ },
+ "https://kotaku.com/chess-server-magnus-carlsen-cheating-scandal-netflix-1850025575": {
+  "file": "q-0bda31e58a2ea42e.txt"
+ },
+ "https://www.theguardian.com/sport/ng-interactive/2026/nov/23/chess-world-championship-ai": {
+  "file": "q-a44d3770aa7f06b4.txt"
+ },
+ "https://handbook.fide.com/chapter/E012023": {
+  "file": "q-8916c2a8552b4da7.txt"
+ },
+ "https://www.nytimes.com/2022/11/09/crosswords/correspondence-chess.html": {
+  "file": "q-12bd44b76f2400cd.txt"
+ },
+ "https://edition.cnn.com/2026/01/23/tech/translation-language-jobs-ai-automation-intl": {
+  "file": "q-ed22392c6a231fa7.txt"
+ },
+ "https://system1group.com/blog/ai-overtakes-handmade-in-the-2026-uk-christmas-ad-charts": {
+  "file": "q-8b8c0b575b8e5cf8.txt"
+ },
+ "https://inbeat.agency/reports/christmas-ads-2026-ai-vs-handmade": {
+  "file": "q-757a0b59c02cae76.txt"
+ },
+ "https://system1group.com/ad-of-the-week/ai-or-no-ai-coke-gets-the-christmas-love": {
+  "file": "q-da7a2d2dc04e77b9.txt"
+ },
+ "https://www.adweek.com/creativity/ai-is-off-the-festive-dinner-menu-in-cokes-2026-holiday-ad/": {
+  "file": "q-07fe674dd4eb7514.txt"
+ },
+ "https://ppc.land/ai-ads-perform-as-well-as-humans-if-they-dont-look-ai-made/": {
+  "file": "q-56e5b40561ec2462.txt"
+ },
+ "https://ppc.land/freewheel-finds-48-of-buyers-overrate-viewer-dislike-of-ai-ads/": {
+  "file": "q-165dae70183708c7.txt"
+ },
+ "https://www.iab.com/insights/the-ai-gap-widens/": {
+  "file": "q-f66e11e929f5942c.txt"
+ }
 }
