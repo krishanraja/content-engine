@@ -29,9 +29,9 @@ built, so its own run finishes it. No run starts it again.
    `lookalike.beats` at a post still in the feed.
 4. Make what `left` names, inside the run's own budgets: the readings (`references/story-score.md`), then Saturday's good
    news (`references/offdays.md`).
-5. Fill a day that is short, beside what is there, and never with an idea another week's board already carries
-   (`docs/plans/*-week/ideas.json`). Post a publishing day again (step 4 of the skill) with every option on it that he has
-   not rejected: the call takes off the ones it does not carry.
+5. Fill a day that is short, and add any idea of his that came in since (`must_cover`), beside what is there. Never an
+   idea another week's board already carries (`docs/plans/*-week/ideas.json`). Post a publishing day again (step 4 of the
+   skill) with every option on it that he has not rejected: the call takes off the ones it does not carry.
 6. Score. Read his answers again, then order with every status read, `--before` and `--head-start`. Then the touches.
 7. Write `finished_on`, today's date. Write it even when Control Center's daily cap refused some humour reads: the
    workflow finishes those by itself. Then run `board_feed.py head-start`, the gate for this week, and fix what it names.

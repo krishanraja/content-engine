@@ -140,6 +140,22 @@ class AsItIsMade(Weeks):
             'a hero holds at least three documented whys before he picks (not read)'))
         self.assertTrue(any('three documented whys before he picks (not read)' in line for line in got['now']), 'a probe costs nothing, so it does not wait')
 
+    def test_what_more_options_cannot_mend_is_put_right_first(self):
+        # The run may take no option off for a full bucket, so a week over its share would be refused every Saturday.
+        plans = self.week('early')
+        sources = json.loads((plans / f'{WEEK}-week' / 'sources.json').read_text(encoding='utf-8'))
+        sources['curation_mix']['shares'] = {b: 10 if b == 'capabilities' else 15 for b in sources['curation_mix']['shares']}
+        (plans / f'{WEEK}-week' / 'sources.json').write_text(json.dumps(sources), encoding='utf-8')
+        got = bf.head_start_made(WEEK, plans=plans)
+        self.assertRegex(' '.join(got['now']), r'^mix: [^;]* over by \d \(more than 1 away\); swap one')
+        self.assertFalse(any(line.startswith('mix:') and 'over by' in line for line in got['fills']))
+        line = lambda text, ref='templates': bf.adding_mends({'ref': ref, 'line': text})
+        few, many = (f'template: the week offers {n} meme templates; it offers 6 to 10 on Tuesday and Thursday' for n in (4, 11))
+        self.assertEqual([line(few), line(many)], [True, False])
+        self.assertFalse(line("mix: 3 of the week's 9 hero options carry no bucket, so they fill no share", 'bucket:none'))
+        self.assertFalse(line('repeat: sources.json has no recent_posts (the gather predates them); gather again', 'sources'))
+        self.assertTrue(line('mix: Trends (trends) has 0 of the week\'s 9 hero options and the mix wants 2, short by 2 (more than 1 away); add options', 'bucket:trends'))
+
     def test_the_command_says_ready_or_what_to_put_right(self):
         plans = self.week('early')
         out = io.StringIO()

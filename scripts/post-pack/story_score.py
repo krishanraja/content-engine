@@ -1538,7 +1538,7 @@ def words_of(text):
 
 def humour_jobs(ideas, pooled, keys, slots, cfg):
     """Every read the board wants, the ones a floor rests on first: each off day's funny line, then each off day's fact
-    (story_floor refuses a meme or short with neither), then the hero days' facts, then every pooled angle. Angles are
+    (the floor refuses a meme or short with neither), then the hero days' facts, then every pooled angle. Angles are
     four reads in five of a full board and Control Center reads 200 a day, so in board order the memes, which come last,
     were never reached (the weeks of 14, 21 and 28 Dec 2026). -> [(key, slot, angle id or None, text, surface)]."""
     lines, off, hero, angles = [], [], [], []

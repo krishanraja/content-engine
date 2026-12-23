@@ -116,7 +116,7 @@ def head_start(monday: str, root: Path | None = None) -> dict | None:
     root = root or ROOT
     file = f'docs/plans/{monday}-week/ideas.json'
     texts = [(root / file).read_text(encoding='utf-8')] if (root / file).is_file() else []
-    branch = subprocess.run(['git', 'show', f'refs/remotes/origin/offday-revise/{monday}:{file}'], cwd=root, capture_output=True, text=True)
+    branch = subprocess.run(['git', 'show', f'refs/remotes/origin/offday-revise/{monday}:{file}'], cwd=root, capture_output=True, text=True, encoding='utf-8')
     texts += [branch.stdout] if branch.returncode == 0 else []
     marks = []
     for ideas in map(json.loads, texts):

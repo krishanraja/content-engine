@@ -1501,12 +1501,21 @@ def head_start_mark_problems(ideas):
     return out
 
 
+def adding_mends(finding):
+    """Whether a gate line about a day or the week is one more options can put right. A bucket over its share of the mix,
+    options that carry no bucket and too many templates are not: one already there has to go or change, and the run takes
+    none off for that. Nor is a gather with no recent posts in it, which left every option unchecked against them."""
+    many = re.search(r'the week offers (\d+) meme templates; it offers \d+ to (\d+)', finding['line'])
+    return not (finding['ref'] in ('sources', 'bucket:none') or re.search(r', over by \d+ ', finding['line']) or (many and int(many[1]) > int(many[2])))
+
+
 def head_start_made(week, ideas_path=None, plans=None):
     """A head start read as it is made, before it goes on main: {now, fills, waits}, each the gate's own lines. waits: what
     `left` names (a paid reading not made, Saturday's good news) and the touches, which are the run's own. fills: a day or
-    the week still short of something, which the run fills. now: the mark, or an option with anything else wrong with it,
-    for no run was told of that. A reading that waits is taken as one that will pass, so an option with no total, or a day
-    with none that pass, waits when that reading is all it lacks."""
+    the week still short of something, which the run fills by adding (adding_mends). now: the mark, an option with anything
+    else wrong with it, for no run was told of that, or a week that holds too many of something, for no run takes one off.
+    A reading that waits is taken as one that will pass, so an option with no total, or a day with none that pass, waits
+    when that reading is all it lacks."""
     wk = monday(week).isoformat()
     folder = Path(plans or ROOT / 'docs' / 'plans') / f'{wk}-week'
     ideas = json.loads(Path(ideas_path or folder / 'ideas.json').read_text(encoding='utf-8'))
@@ -1535,7 +1544,8 @@ def head_start_made(week, ideas_path=None, plans=None):
     names = {key(f) for f in found}
     still = [f for f in wave1(read, sources, plans) if f['code'] in GATE_CODES and f['code'] != 'touch' and f['ref'] not in saturday and key(f) in names]
     keys = {key(f) for f in still}
-    return {'now': faults + [f['line'] for f in still if f['ref'] in options], 'fills': [f['line'] for f in still if f['ref'] not in options],
+    fills = [f for f in still if f['ref'] not in options and adding_mends(f)]
+    return {'now': faults + [f['line'] for f in still if f not in fills], 'fills': [f['line'] for f in fills],
             'waits': [f['line'] for f in found if key(f) not in keys]}
 
 
