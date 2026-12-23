@@ -1,5 +1,7 @@
 """Keyboard, no-script and reflow checks for the editor's private review."""
 from datetime import date
+import hashlib
+import json
 import os
 from pathlib import Path
 import sys
@@ -7,6 +9,7 @@ import tempfile
 import unittest
 
 from playwright.sync_api import sync_playwright
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from post_pack_recovery_test import rehearse, ROOT  # noqa: E402
@@ -99,6 +102,71 @@ class ReviewBrowser(unittest.TestCase):
                     self.assertEqual(file_status, state)
                 self.assertEqual([], self.requests)
 
+    def test_cover_views_work_without_scripts_or_network(self):
+        # A small fixture exercises the same report path without the Library or any external assets.
+        folder = self.root / 'preview'
+        images = folder / pack_review.library.COVERS
+        images.mkdir(parents=True)
+        png = images / 'substack-cover-1200x630.png'
+        tall = images / 'tall.jpg'
+        vertical = images / 'vertical.png'
+        Image.new('RGB', (1200, 630), '#15524c').save(png)
+        Image.new('RGB', (1080, 1920), '#15524c').save(tall)
+        Image.new('RGB', (1080, 1920), '#7ef0c0').save(vertical)
+        receipt = images / 'covers.json'
+        receipt.write_text(json.dumps({'inputs': {'cover': ['Different', 'title']}, 'files': [
+            {'format': 'substack', 'headline': {'words': 'One figure'}, 'sha256': pack_review.sha256_of(png)},
+            {'format': 'vertical', 'sha256': pack_review.sha256_of(vertical)},
+            {'format': 'tall', 'sha256': pack_review.sha256_of(tall)}]}))
+        zones = ROOT / 'config/channel-safe-zones.json'
+        checks = dict(repeat='unread', repeat_sha256='a' * 64, flags=1, crop=True, other_day=False,
+                      zones_sha256=pack_review.sha256_of(zones), channel_hits={'tall': 1, 'vertical': None})
+        rows = [dict(path=p.relative_to(folder).as_posix(), bytes=p.stat().st_size, purpose='Preview',
+                     sha256=pack_review.sha256_of(p)) for p in (png, receipt, vertical, tall)]
+        info = dict(post_folder='Preview', files=rows, cover_checks=checks, packed_on='2026-12-21')
+        version = pack_review.Version(folder, info, hashlib.sha256(receipt.read_bytes()).hexdigest())
+        doc = pack_review.render(pack_review.Review(folder, current=version))
+        self.documents.append(doc)
+        self.addCleanup(self.documents.pop)
+        page = self.open(-1, scripts=False)
+        self.assertIn('No repeated corrections were checked', page.locator('main').inner_text())
+        page.locator('.crop summary').focus()
+        page.keyboard.press('Space')
+        page.keyboard.press('Tab')
+        image = page.locator('.crop img')
+        self.assertEqual(image.get_attribute('alt'), 'Substack cover. One figure')
+        self.assertEqual(1200, image.evaluate('i=>i.naturalWidth'))
+        for width, size in [(390, 100), (1280, 100), (320, 200)]:
+            page.set_viewport_size({'width': width, 'height': 860})
+            page.evaluate("n=>document.documentElement.style.fontSize=n+'%'", size)
+            for view in ('edges', 'trim', 'full'):
+                self.assertEqual(page.locator(':focus:checked').input_value(), view)
+                box = image.bounding_box()
+                self.assertAlmostEqual(box['width'] / box['height'], 1.5 if view == 'trim' else 1200 / 630, places=2)
+                shaded = page.locator('.frame').evaluate("f=>getComputedStyle(f,'::before').content !== 'none'")
+                self.assertEqual(shaded, view == 'edges')
+                self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+                page.keyboard.press('ArrowRight')
+        page.locator('.channels summary').focus()
+        page.keyboard.press('Space')
+        page.keyboard.press('Tab')
+        self.assertTrue(page.locator('.channels .tall').is_visible())
+        self.assertIn('1 possible text overlap', page.locator('.channels .tall').inner_text())
+        for channel in ('instagram_grid', 'instagram_profile', 'instagram_reels', 'tiktok', 'youtube_shorts', 'full'):
+            self.assertEqual(channel, page.locator(':focus:checked').input_value())
+            box = page.locator('.phone img:visible').bounding_box()
+            self.assertAlmostEqual(box['width'] / box['height'], .75 if channel == 'instagram_grid' else 9/16, places=2)
+            areas = json.loads(zones.read_bytes())['channels']
+            expected = 0 if channel in ('instagram_grid', 'full') else len(areas[channel]['zones'])
+            self.assertEqual(expected, page.locator('.zone:visible').count())
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            page.keyboard.press('ArrowRight')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Space')
+        self.assertIn('Text scan unavailable', page.locator('.channels .vertical').inner_text())
+        self.assertTrue(page.locator('.phone img:visible').get_attribute('alt').startswith('Vertical cover'))
+        self.assertEqual([], self.requests)
+
     def test_all_states_and_disclosures_at_double_text(self):
         for i, state in enumerate(('Edit on hold', 'Checksums match', 'Check needed', 'Check needed', 'On hold')):
             page = self.open(i)
@@ -127,6 +195,50 @@ class ReviewBrowser(unittest.TestCase):
                         self.assertEqual([], clipped)
                         self.assertEqual(0, page.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth'))
             self.assertEqual([], self.requests)
+
+    def test_jump_to_a_held_card_and_check_its_guides_without_scripts(self):
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import carousel_review
+        group = self.root / 'slides'
+        group.mkdir()
+        paths = [group / f'{i}.png' for i in range(4)]
+        for path in paths:
+            Image.new('RGB', (1080, 1350), '#15524c').save(path)
+        summary = {'deck_sha256': 'b' * 64, 'slides': [dict(sha256=pack_review.sha256_of(p)) for p in paths]}
+        card = dict(size=[1080, 1350], headline_px=70, picture_pct=16, empty_rows_pct=23, smallest_body_ink_px=34)
+        slide = dict(template='carousel-body', text={'glance': {'words': 'A <script> tag & a number'}})
+        report = carousel_review.save(self.root / 'slides.html', paths, dict(set='synthetic', slides=[slide] * 4),
+                                      summary, [card] * 4, ['card 2: type outside the margin'])
+        self.documents.append(report.read_text(encoding='utf-8'))
+        self.addCleanup(self.documents.pop)
+        page = self.open(-1, scripts=False)
+        self.assertEqual(page.locator('script').count(), 0)
+        self.assertIn('A <script> tag', page.locator('.copy').first.inner_text())
+        self.assertEqual('On hold', page.locator('.status').text_content())
+        page.focus('#guides')
+        page.keyboard.press('Space')
+        for width in (320, 1280):
+            page.set_viewport_size({'width': width, 'height': 720})
+            page.evaluate("document.documentElement.style.fontSize='200%'")
+            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+            self.assertEqual(page.locator('.margin').count(), 3)
+            image = page.locator('#card-2 img').bounding_box()
+            box = page.locator('#card-2 .margin').bounding_box()
+            self.assertAlmostEqual((box['x'] - image['x']) / image['width'], 80 / 1080, places=3)
+            self.assertAlmostEqual((box['y'] - image['y']) / image['height'], 80 / 1350, places=3)
+        page.focus('#larger')
+        page.keyboard.press('Space')
+        self.assertGreater(page.locator('#card-2 img').bounding_box()['width'], image['width'])
+        page.locator('nav a').nth(1).focus()
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'card-2')
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        self.assertTrue(page.locator('#card-2 details').evaluate('e=>e.open'))
+        page.keyboard.press('Tab')
+        page.keyboard.press('Enter')
+        self.assertEqual(page.locator(':focus').get_attribute('id'), 'overview')
+        self.assertEqual([], self.requests)
 
 
 if __name__ == '__main__':

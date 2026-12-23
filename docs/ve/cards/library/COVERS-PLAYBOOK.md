@@ -36,7 +36,58 @@ Read the immediately preceding **published** piece's `families` from its packed 
 | Shorts, Reels and TikTok | `cover-1080x1920.png` and `thumb-tall-1080x1920.jpg` |
 | Carousel | `carousel/slide-01.png` at 1080 by 1350 |
 
-The renderer writes `covers.json` with the families, facts, sources, credits, hashes and gate results. A passing run releases the files. Set the post's `cover_set` to the relative path to that receipt to pack all five. Partial shape runs are for individual exports. Inspect both wides at 160 px and the verticals at phone size. Check the rendered credit and source crop. A held set belongs in review.
+The renderer writes `covers.json` with the families, facts, sources, credits, hashes and gate results.
+Partial runs produce individual exports. Only a complete passing set can enter the pack. Inspect both wides
+at 160 px and the verticals at phone size. Check the rendered credit and source crop.
+
+### Hand off five files
+
+From the repository root, use the piece folder or its facts file for `piece` and the same piece ID in
+the facts, post and repeat check. Use separate fresh directories for the covers, private review and
+carousel. The carousel has its own `repeat-gate.json` and its own slide one.
+
+```sh
+covers=$(mktemp -d)
+review=$(mktemp -d)
+python3 scripts/covers/make_covers.py "$piece" --out "$covers" --review-dir "$review"
+```
+
+Stop on a hold. Read `issues` and inspect the private candidates. After a pass, run the following
+during authorised production. This check can read the live list of corrections and log its results.
+`--no-log` suppresses logging only. Use `python3 scripts/repeat_gate.py --self-test` for an offline exercise.
+
+```sh
+python3 scripts/repeat_gate.py --format cover --venture publication --piece "$piece_id" \
+  --files "$covers/thumb-wide-1280x720.jpg" "$covers/cover-1200x630.png" \
+  "$covers/cover-1080x1920.png" "$covers/thumb-tall-1080x1920.jpg" "$covers/carousel/slide-01.png" \
+  --receipt "$covers/repeat-gate.json"
+```
+
+| Exit | Action |
+| --- | --- |
+| 0 | Check any flags and give the critic `repeat-judge.md` if produced. |
+| 1 | A repeated correction blocks handoff. Correct the source and repeat the run. |
+| 2 | Fix the arguments or missing inputs. |
+| 3 | The correction list was unreadable. Keep the flag visible and retry when available. This result gives no evidence that the corrections passed. |
+
+Set `cover_set` in the post to the path to the original `covers.json` relative to the post file.
+Keep both receipts with the five files. From 8 December 2026 the repeat receipt must identify this
+venture, piece, format and all five file hashes. A blocked receipt always stops the pack. The build
+checks for changed inputs again before installation. Use the [private review](../../../CHECKED_PACKS.md#inspect-the-artwork)
+to see the centred Substack crop and channel guides. The 3:2 crop warning and tall-image scans are advisory.
+
+The `vertical` row records `regions` in the 1,080 × 1,920 source. Its JPEG uses the same layout.
+Check the wordmark, each text box, the evidence panel and the picture. For a cropped picture
+the measurement covers the selected focal point. A warning can mean just the paper edge touches
+a control. Conversely, a chart at the bottom can be hidden even with a clean text scan. Put key
+figures and their source in the main evidence panel. Keep the story legible without the lower image.
+
+**After an interrupted run.** A writer holds `.covers-running` and marks the set as rendering.
+It saves the last passing record as `covers-previous.json` and installs a fresh passing receipt last.
+An installation error attempts to restore the old files. A second error can leave a
+`.cover-backup-*` directory for recovery. Wait for the writer to stop. Preserve the whole directory,
+including any backup, and render again into an empty directory. Never rename the previous receipt or
+mix files across attempts to obtain a pass. Recheck the repeat receipt against the new bytes.
 
 ### The 160 px gate
 
@@ -45,6 +96,11 @@ On 26 November 2026 Krish approved the artwork with “I approve the new cover t
 For YouTube and Substack, the fitted headline must have a cap height of at least 7 px at 160 px wide and at least 4.5:1 contrast against its local background. The number-led family uses the lead figure. After saving the final artwork, Playwright renders an H in each fitted face and a copy of the scene with the hook ink hidden. The gate measures the smallest cap height and the lowest local contrast. It samples the interior of every letter, digit and symbol against the underlying pixels, using the strongest pixel where a thin glyph has no solid interior. That includes the marked clause and any photograph beneath the hook.
 
 Read `gate_160` on each of the five file entries in `covers.json`. Wide entries include `cap_height_px` and `local_contrast`. To recheck an exported wide with `python docs/ve/cards/library/thumb_gate.py PATH`, keep its matching receipt beside it. A wide without render evidence holds for a fresh render.
+
+The renderer enforces the two type thresholds for the YouTube sidebar and records them for Substack
+with `sidebar=False`. Check both values on Substack even when the receipt passes. For the vertical
+`receipt` and `portrait` families, the ink background exempts colour and light in `thumb_gate.py`.
+The luminance spread and edge density checks still apply.
 
 <details>
 <summary>Archived v5 research and earlier cover proposals</summary>

@@ -34,18 +34,10 @@ The five checks:
      after another" or the like), the pack holds a picture of kind
      "evidence" built from at least six real pages, each with its URL and
      date, and the screenshots exist.
-  3. COVER. cover.png was drawn by scripts/pages/build.py --cover: its
-     cover.json receipt matches the PNG byte for byte (and each cover for
-     another place, cover-1200x630.png, cover-1200x675.png,
-     cover-1080x1080.png and cover-1080x1920.png, its own receipt), it carries Krish's
-     the Receipt (a real proof, no face), and its logos follow the cover standard (check 1).
-  4. THUMBNAILS. Each video thumbnail (Krish, 2026-10-12: "I always want a
-     video thumbnail for all video sizes produced as an asset every time")
-     was drawn by scripts/pages/build.py --thumbs: its thumbs.json receipt
-     holds a file of its shape that matches it byte for byte, it carries
-     the Receipt (a real proof, no face), and every logo its entry declares is one the drawer
-     drew, in a row or the strip. So a thumbnail cannot claim a logo it
-     does not show.
+  3. COVER. The Library's covers.json identifies each rendered file, its shape, checks and logos.
+     The older cover.json and size-specific receipts are checked for historical packs.
+  4. THUMBNAILS. Each wide and tall thumbnail matches its shape and recorded bytes. Older packs
+     carry thumbs.json. The receipt must account for the declared logos.
   5. REAL THINGS. From posts dated 16 October 2026, every article and
      video picture says what real thing it shows ("shows": screenshot,
      chart, photo, evidence, quote or logos), and a chart names its
@@ -72,6 +64,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from covers import cover_outputs
+
+COVER_ROUTE = ('Run python3 scripts/covers/make_covers.py <piece> --out <folder>, check the five images '
+               'with scripts/repeat_gate.py --format cover and set cover_set to the original covers.json. '
+               'See docs/ve/cards/library/COVERS-PLAYBOOK.md.')
 
 REGISTRY = ROOT / 'config' / 'logo-registry.json'
 VOLUME = re.compile(r"\b(so many|every few (?:weeks|months)|keeps? growing|more than a dozen|a flood of|pile[sd]? up|one after another|"
@@ -273,12 +269,9 @@ def not_skinned(r, post=None):
     tried = {t.get('skin') for t in r.get('skin_tried') or [] if isinstance(t, dict)}
     if skin is None and 'skin' in r and tried >= set(order):
         return None   # none of the nine could be drawn on every shape: the plain series Receipt, as the drawer said
-    flag = '--thumbs' if kind == 'thumbnail' else '--cover'
     if 'skin' not in r:
-        return (f'is a weekly series piece\'s {kind} drawn before the series skins (its record names no "skin"): '
-                f'redraw it with scripts/pages/build.py {flag}, which puts on the week\'s skin (one of {", ".join(order)})')
-    return (f'is a weekly series piece\'s {kind} but wears no series skin ({skin!r}): redraw it with scripts/pages/build.py {flag}, '
-            f'which puts on the week\'s skin (one of {", ".join(order)})')
+        return f'is a weekly series piece\'s {kind} drawn before the series skins (its record names no "skin"). ' + COVER_ROUTE
+    return f'is a weekly series piece\'s {kind} but wears no series skin ({skin!r}). ' + COVER_ROUTE
 
 
 def before_rotation(date, first_week):
@@ -361,8 +354,7 @@ def problems(post, planned, body, base, reg=None):
         what, name = COVER_RECEIPTS[c['kind']]
         receipt = src.with_name(name)
         if not receipt.is_file():
-            found.append(f'{what} was not drawn by the house drawer (no {receipt.name} beside it): draw it with scripts/pages/build.py --cover, '
-                         'with "proof" and logo rows, so it is the Receipt: the wordmark, a real proof and the real logos')
+            found.append(f'{what} was not drawn by the house drawer (no {receipt.name} beside it). ' + COVER_ROUTE)
             continue
         try:
             r = json.loads(receipt.read_text(encoding='utf-8'))
@@ -387,8 +379,7 @@ def problems(post, planned, body, base, reg=None):
             continue
         receipt = src.with_name('thumbs.json')
         if not receipt.is_file():
-            found.append(f'the {shape} thumbnail {src.name} was not drawn by the house drawer (no thumbs.json beside it): draw it with '
-                         'scripts/pages/build.py COVER_FACTS --thumbs, so it is the Receipt: the wordmark, a real proof and the real logos')
+            found.append(f'the {shape} thumbnail {src.name} was not drawn by the house drawer (no thumbs.json beside it). ' + COVER_ROUTE)
             continue
         try:
             r = json.loads(receipt.read_text(encoding='utf-8'))
@@ -415,7 +406,7 @@ def problems(post, planned, body, base, reg=None):
     # so a series piece looks the same everywhere; the drawer moves the whole piece on together).
     if len(set(worn.values())) > 1:
         found.append('the covers and thumbnails wear different series skins (' + ', '.join(f'{k}: {v}' for k, v in worn.items()) +
-                     '): draw them again with scripts/pages/build.py --cover --thumbs, which puts one skin on every shape of the piece')
+                     '). ' + COVER_ROUTE)
     # 5. REAL THINGS
     found += real_thing_problems(post)
     return found
@@ -627,7 +618,8 @@ def self_test():
                 ('a weekly series piece\'s thumbnails in the week\'s skin pass', {}, series | {'skin': order[0]}, None),
                 ('a weekly series piece\'s thumbnails in no skin fail', {}, series | {'skin': None}, 'wears no series skin'),
                 ('a weekly series piece\'s thumbnails in an unknown skin fail', {}, series | {'skin': 'glitter'}, 'wears no series skin'),
-                ('a weekly series piece\'s thumbnails drawn before the skins fail, asking for a redraw', {}, series, 'redraw it with scripts/pages/build.py'),
+                ('a weekly series piece\'s thumbnails drawn before the skins fail, asking for a Library render', {}, series,
+                 'its record names no "skin"). Run python3 scripts/covers/make_covers.py'),
                 ('anything that is not a weekly series piece in a skin fails', {}, {'series_look': {'series': False}, 'skin': order[0]}, 'is not a weekly series piece'),
                 ('anything that is not a weekly series piece, in no skin, passes', {}, {'series_look': {'series': False}, 'skin': None}, None),
                 # Records from before the drawer wrote series_look: the piece itself says whether they are a series piece's.
@@ -650,8 +642,8 @@ def self_test():
         for label, post_, record, want in [
                 ('a weekly series piece\'s 3:2 cover from 9 Nov in the week\'s skin passes', monday, series | {'shape': 'cover', 'skin': order[0]}, None),
                 ('a weekly series piece\'s 3:2 cover from 9 Nov in no skin fails', monday, series | {'shape': 'cover', 'skin': None}, 'cover but wears no series skin'),
-                ('a weekly series piece\'s cover from 9 Nov drawn before the cover skins (no "skin") fails, asking for a --cover redraw', monday,
-                 series | {'shape': 'cover'}, 'redraw it with scripts/pages/build.py --cover'),
+                ('a weekly series piece\'s cover from 9 Nov drawn before the cover skins fails, asking for a Library render', monday,
+                 series | {'shape': 'cover'}, 'its record names no "skin"). Run python3 scripts/covers/make_covers.py'),
                 ('a weekly series piece\'s cover dated before 9 Nov passes in no skin', early, series | {'shape': 'cover', 'skin': None}, None),
                 ('a weekly series piece\'s cover in a retired weekly skin fails', monday, series | {'shape': 'cover', 'skin': retired}, 'cover but wears no series skin'),
                 ('a cover that tried all nine skins and wore the plain series Receipt passes', monday, series | {'shape': 'cover'} | none_drew, None),

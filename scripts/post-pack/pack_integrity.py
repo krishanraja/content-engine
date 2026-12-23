@@ -29,6 +29,78 @@ def sha256_of(path):
         return hashlib.file_digest(handle, 'sha256').hexdigest()
 
 
+def private_review(path):
+    """Both report writers put this marker before the embedded fonts. A rename must not hide it."""
+    with path.open('rb') as stream:
+        return PRIVATE_MARKER.encode() in stream.read(512)
+
+
+def cover_reference(checks):
+    """Bind the check summary to the saved instructions independently of later wording changes."""
+    raw = json.dumps(checks, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return 'Cover review reference ' + hashlib.sha256(raw).hexdigest()[:16]
+
+
+CHANNEL_NAMES = {'instagram_grid': 'Grid', 'instagram_profile': 'Profile', 'instagram_reels': 'Reels',
+                 'tiktok': 'TikTok', 'youtube_shorts': 'Shorts'}
+REGIONS = {'text': 'text area', 'mark': 'wordmark', 'proof': 'evidence panel', 'subject': 'picture or its focal point'}
+
+
+def cover_notes(checks):
+    """Only fixed, public-safe guidance travels with the files. Keep critic notes and errors private."""
+    if not isinstance(checks, dict):
+        raise PackError('Unreadable cover checks. Rebuild this pack from the original covers.')
+    repeat, flags, digest = (checks.get(key) for key in ('repeat', 'flags', 'repeat_sha256'))
+    if (repeat not in ('live', 'fallback', 'earlier', 'unread') or type(flags) is not int or flags < 0
+            or 'crop' not in checks or type(checks['crop']) not in (bool, type(None)) or type(checks.get('other_day')) is not bool
+            or (repeat == 'unread' and flags != 1)
+            or ((digest is not None or repeat != 'earlier') and
+                (not isinstance(digest, str) or not re.fullmatch(r'[0-9a-f]{64}', digest)))):
+        raise PackError('Incomplete cover checks. Inspect both receipts and rebuild this pack.')
+    notes = []
+    if repeat == 'unread':
+        notes.append('The corrections list was unavailable. No repeated corrections were checked. Recheck these covers when the list returns.')
+    elif flags:
+        notes.append(f'The cover check flagged {flags} item{"s" if flags != 1 else ""}. Review the repeat receipt with the thumbnail critic.')
+    if repeat == 'fallback':
+        notes.append('The cover check used the saved corrections list. Check for newer corrections.')
+    if checks['crop'] is None:
+        notes.append('This render has no Substack crop measurement. Check the 3:2 view at phone size.')
+    elif checks['crop']:
+        notes.append('The centred 3:2 Substack crop cuts into the text or mark area. Inspect both edges at phone size.')
+    if checks['other_day']:
+        notes.append('The cover date differs from the post date. Check the visible date and the previous published design.')
+    if any(key in checks for key in ('channel_hits', 'zones_sha256', 'placement')):
+        hits = checks.get('channel_hits')
+        if (not isinstance(hits, dict) or set(hits) != {'tall', 'vertical'}
+                or not re.fullmatch('[0-9a-f]{64}', str(checks.get('zones_sha256')))
+                or any(n is not None and (type(n) is not int or n < 0) for n in hits.values())):
+            raise PackError('Incomplete channel checks. Inspect the tall images and rebuild this pack.')
+        for key, name in [('tall', 'tall thumbnail'), ('vertical', 'vertical cover')]:
+            n = hits[key]
+            if n is None:
+                notes.append(f'The text scan did not run on the {name}. Inspect its edges and run channel_safe.py with --shape cover_tall.')
+            elif n:
+                notes.append(f'The {name} has {n} possible text overlap{"s" if n != 1 else ""}. Check the grid crop and channel controls.')
+        placement = checks.get('placement')
+        if placement is None:
+            notes.append('No placement measurements for the tall images. Check the text and graphics against each channel guide.')
+        elif not isinstance(placement, dict) or not placement.keys() <= REGIONS.keys():
+            raise PackError('Unreadable artwork placement. Rebuild the pack from the original covers.')
+        else:
+            for role, label in REGIONS.items():
+                if role not in placement:
+                    continue
+                channels = placement[role]
+                if (not isinstance(channels, list) or not channels
+                        or any(not isinstance(k, str) or k not in CHANNEL_NAMES for k in channels)
+                        or len(set(channels)) != len(channels)):
+                    raise PackError('Unknown placement guide. Rebuild the pack from the original covers.')
+                names = ', '.join(name for key, name in CHANNEL_NAMES.items() if key in channels)
+                notes.append(f'Check the {label} on the tall images. It touches a crop or control area ({names}).')
+    return notes
+
+
 def is_link(path):
     """A Windows directory junction can redirect a pack just like a symlink."""
     return path.is_symlink() or (hasattr(path, 'is_junction') and path.is_junction())
@@ -156,6 +228,8 @@ def verify_files(folder, data, marker=MANIFEST):
         if (type(item.get('bytes')) is not int or item['bytes'] < 1 or path.stat().st_size != item['bytes']
                 or sha256_of(path) != item.get('sha256')):
             raise PackError(f'Changed file: {relative}. Rebuild or restore a verified version.')
+        if private_review(path):
+            raise PackError('Keep private review reports outside the files for delivery.')
         paths.add(relative)
     if library.POST_README not in paths or len(paths) < 3:
         raise PackError('The pack needs a READ ME and its files. Rebuild the pack.')
@@ -167,6 +241,14 @@ def verify_files(folder, data, marker=MANIFEST):
             found.add(path.relative_to(folder).as_posix())
     if found != paths:
         raise PackError('The list of files differs from the manifest. Leave extra files outside the pack.')
+    if 'cover_checks' in data or f'{library.COVERS}/covers.json' in paths:
+        expected = []
+        if 'cover_checks' in data:
+            cover_notes(data['cover_checks'])
+            expected.append(cover_reference(data['cover_checks']))
+        instructions = (folder / library.POST_README).read_text(encoding='utf-8')
+        if re.findall(r'^Cover review reference [0-9a-f]{16}$', instructions, re.M) != expected:
+            raise PackError('The cover notes disagree with the pack. Restore a verified version or rebuild it.')
     checked_article(folder, data)
     if 'checked_parent_sha256' in data and (not data.get('checked_text_sha256') or not re.fullmatch(
             '[0-9a-f]{64}', str(data['checked_parent_sha256']))):

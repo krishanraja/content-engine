@@ -234,6 +234,43 @@ class EveryHandOffRefuses(Cards):
                 with self.assertRaisesRegex(build.PackError, 'the repeat gate stopped it'):
                     build.cover_repeat_gate_or_refuse(covers, day)
 
+    def test_the_same_picture_does_not_let_another_check_clear_the_covers(self):
+        import build
+        from covers import cover_outputs
+        with tempfile.TemporaryDirectory() as tmp:
+            covers = Path(tmp) / 'covers.json'
+            covers.write_text(json.dumps({'piece_id': 'p1'}))
+            file = covers.parent / cover_outputs.OUTPUTS['youtube'][0]
+            file.write_bytes(self.cards['clean'].read_bytes())
+            receipt = covers.with_name('repeat-gate.json')
+            good = repeat_gate.run_gate('cover', 'publication', 'p1', [file], [row('graphics.clarity')])
+            receipt.write_text(json.dumps(good))
+            build.cover_repeat_gate_or_refuse(covers, '2026-12-21')
+            slug = good['slugs'][0]
+            asset = slug['assets'][0]
+            for wrong in (dict(asset, blocked=True), dict(asset, verdict='pass', checks=[]),
+                          dict(asset, checks=[None]), dict(asset, checks=[dict(check='blur', result='fail', detail='wrong')])):
+                receipt.write_text(json.dumps(dict(good, slugs=[dict(slug, assets=[wrong])])))
+                with self.assertRaises(build.PackError):
+                    build.cover_repeat_gate_or_refuse(covers, '2026-12-21')
+            receipt.write_text(json.dumps(dict(good, slugs=[dict(slug, assets=[dict(asset, blocked=True)])])))
+            with self.assertRaises(build.PackError):
+                build.cover_repeat_gate_or_refuse(covers, '2026-10-01')
+            for field, value in [('piece', 'p2'), ('format', 'carousel'), ('venture', 'somewhere_else'),
+                                 ('made_by', 'another_checker'), ('assets', good['assets'] * 2),
+                                 ('assets', [dict(good['assets'][0], file='other.jpg')]), ('assets', [None]),
+                                 ('slugs', [dict(good['slugs'][0], blocked=True)]),
+                                 ('slugs', [dict(good['slugs'][0], assets=[])]),
+                                 ('flags', 'broken'), ('passed', 1)]:
+                with self.subTest(field=field, value=value):
+                    receipt.write_text(json.dumps({**good, field: value}))
+                    with self.assertRaises(build.PackError):
+                        build.cover_repeat_gate_or_refuse(covers, '2026-12-21')
+            for malformed in ('[]', '{"schema":"repeat-gate/1","assets":[null]}', '{"piece":"a","piece":"p1"}'):
+                receipt.write_text(malformed)
+                with self.assertRaises(build.PackError):
+                    build.cover_repeat_gate_or_refuse(covers, '2026-12-21')
+
     def test_the_thumbnail_verdict(self):
         import thumb_options
         record = {'options': [{'id': 'a', 'files': [{'file': 'blurred.png',

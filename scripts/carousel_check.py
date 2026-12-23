@@ -11,6 +11,8 @@ their old checks stay below as legacy_problems() for the history only (no route 
     python3 scripts/carousel_check.py DECK.json         exit 0 the deck may be made, 1 with every reason
     python3 scripts/carousel_check.py --cards [--deck DECK.json] [--receipt OUT.json] slide-01.png ... slide-NN.png
                                                         the drawn slides: 4 to 7, as many as the deck, and the layout bars
+    python3 scripts/carousel_check.py --cards --deck DECK.json --report PRIVATE.html slide-01.png ... slide-NN.png
+                                                        keep a local review, even on a layout refusal
 
 The history (the ten-second swipe this replaced; Krish, 2026-11-13).
 
@@ -68,6 +70,7 @@ What it refuses (each is what a Git deck of 12 or 13 Nov got wrong; docs/CAROUSE
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -366,41 +369,64 @@ def receipt(paths: list, deck_path: str | None = None, found: list | None = None
     """What the make route and the manifest read: passed, the slides' sha256s in order, the deck's sha256, who made it
     (made_by: carousel_make, the one route) and the first slide's sha256 as make_covers.py's covers.json records it.
     The manifest refuses a receipt with no deck, no set or made by anything but carousel_make."""
-    import hashlib
-
-    def sha(p):
-        return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    deck = json.loads(Path(deck_path).read_text(encoding='utf-8')) if deck_path else {}
+    raw = Path(deck_path).read_bytes() if deck_path else None
+    deck = json.loads(raw.decode('utf-8')) if raw is not None else {}
     return {'schema': 'carousel-receipt/1', 'passed': not found, 'problems': list(found or []),
             'format': 'config/carousel-format.json', 'set': deck.get('set'), 'piece': deck.get('piece'),
-            'deck_sha256': sha(deck_path) if deck_path else None, 'made_by': made_by,
+            'deck_sha256': hashlib.sha256(raw).hexdigest() if raw is not None else None, 'made_by': made_by,
             'first_slide_sha256': first_slide_sha256,
-            'slides': [{'file': Path(p).name, 'sha256': sha(p)} for p in paths]}
+            'slides': [{'file': Path(p).name, 'sha256': hashlib.sha256(Path(p).read_bytes()).hexdigest()} for p in paths]}
 
 
 def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     if argv[:1] == ['--cards']:
-        rest, deck_path, out_path = list(argv[1:]), None, None
-        for flag in ('--deck', '--receipt'):
+        rest, deck_path, out_path, report = list(argv[1:]), None, None, None
+        for flag in ('--deck', '--receipt', '--report'):
             if flag in rest:
                 i = rest.index(flag)
+                if rest.count(flag) != 1 or i + 1 == len(rest) or rest[i + 1].startswith('--'):
+                    print(f'carousel_check: REFUSED {flag} needs one file')
+                    return 2
                 value = rest[i + 1]
                 del rest[i:i + 2]
                 if flag == '--deck':
                     deck_path = value
+                elif flag == '--report':
+                    report = value
                 else:
                     out_path = value
+        if report and (not deck_path or out_path):
+            print('carousel_check: REFUSED use --report with --deck in a separate check without --receipt')
+            return 2
         if out_path and not deck_path:
             # A receipt names the deck it checked: without one, slides from any renderer would pass on their count and
             # layout alone, never checked for the set, the word limits or a make_covers first slide.
             print('carousel_check: REFUSED --receipt needs --deck: a receipt is written only for slides checked against their '
                   'deck (python3 scripts/carousel_make.py writes the one the manifest reads)')
             return 2
-        deck = json.loads(Path(deck_path).read_text(encoding='utf-8')) if deck_path else None
-        found, cards = cards_problems(rest, deck)
-        if deck is not None:
-            found = problems(deck) + found
+        try:
+            raw = Path(deck_path).read_bytes() if deck_path else None
+            deck = json.loads(raw) if deck_path else None
+            issues = problems(deck) if deck is not None else []
+            if report:
+                import carousel_review
+                if not deck or issues:
+                    raise ValueError('Check the deck before requesting a layout report. ' + ' '.join(issues))
+                carousel_review.check_sources(rest, deck)
+                inputs = receipt(rest, deck_path)
+                if inputs['deck_sha256'] != hashlib.sha256(raw).hexdigest():
+                    raise ValueError('The deck changed before the layout check. Run it again.')
+            found, cards = cards_problems(rest, deck)
+            found = issues + found
+            if report:
+                if Path(deck_path).read_bytes() != raw:
+                    raise ValueError('The deck changed during the layout check. Run it again.')
+                saved = carousel_review.save(report, rest, deck, inputs, cards, found)
+                print(f'Private layout review saved to {saved}')
+        except (OSError, ValueError) as error:
+            print(f'carousel_check: REFUSED {error}')
+            return 2
         for p in found:
             print(f'carousel_check: REFUSED {p}')
         if out_path:

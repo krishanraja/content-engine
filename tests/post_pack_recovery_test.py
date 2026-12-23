@@ -567,6 +567,9 @@ class PackRecovery(unittest.TestCase):
         pack_review.write_report(pack_review.review(self.pack), folder / 'review.html')
         with self.assertRaisesRegex(send.SendError, 'private review'):
             send.plan(folder, **args)
+        (folder / 'review.html').rename(folder / 'slide-copy.txt')
+        with self.assertRaisesRegex(send.SendError, 'private review'):
+            send.plan(folder, **args)
 
     def test_first_rename_fails_without_an_empty_archive_or_lost_work(self):
         marker = self.pack / build.MANIFEST

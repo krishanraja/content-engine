@@ -88,11 +88,14 @@ def main():
     mode.add_argument('--lock', metavar='ID', help='Record approval for this template and its exact frames')
     mode.add_argument('--unlock', metavar='ID', help='Withdraw an approval and retain the reason')
     mode.add_argument('--check-locks', action='store_true', help='Verify only approved templates')
+    parser.add_argument('--report', type=Path, help='With --check-locks, write a new private JSON report outside this checkout')
     mode.add_argument('--changed', action='store_true', help='Render missing or changed item exports')
     parser.add_argument('--approved-by', help='Name of the person who approved the template')
     parser.add_argument('--words', help='Verbatim approval')
     parser.add_argument('--reason', help='Withdrawal reason or path to a brief naming the template')
     args = parser.parse_args()
+    if args.report and not args.check_locks:
+        parser.error('--report requires --check-locks')
     if any(key is not None and not key.strip() for key in (args.lock,args.unlock)):
         parser.error('Supply the template ID for the approval or withdrawal')
     if args.lock and not all(v and v.strip() for v in (args.approved_by,args.words)):
@@ -116,6 +119,10 @@ def main():
     from frame_capture import native_frames, browser_frames
     access = nullcontext() if args.check_locks else guard(HERE)
     with access, ExitStack() as stack:
+        report = None
+        if args.report:
+            from lock_report import recording
+            report = stack.enter_context(recording(HERE, args.report))
         page = None
         def capture(backend):
             nonlocal page
@@ -123,8 +130,12 @@ def main():
                 return partial(native_frames,HERE)
             if page is None:
                 page = stack.enter_context(capture_page())
+                if report:
+                    report.browser = page.context.browser.version
             return partial(browser_frames,page,HERE)
         book = ledger(HERE)
+        if report:
+            report.count = len(book['locked'])
         if args.check_locks and not book['locked']:
             print('Lock check passed (0 locked templates).')
             return
@@ -139,7 +150,7 @@ def main():
         if args.lock or args.unlock:
             change_lock(args,HERE,items,book,capture)
         elif args.check_locks:
-            verify(book['locked'],items,capture,HERE/'.scratch/library')
+            verify(book['locked'],items,capture,HERE/'.scratch/library', observe=report.record if report else None)
             if ledger(HERE)!=book:
                 raise ValueError('Approvals changed during verification. Rerun --check-locks.')
         elif args.changed:

@@ -347,16 +347,20 @@ def fake_run(out, slides=6, cover_bytes=None, record_sha=None, kind='good', head
             for n in range(2, slides + 1):
                 layouts.card(folder / f'slide-{n:02d}.png', kind)
         else:
+            with mock.patch.object(sys, 'path', [str(ROOT / 'docs/ve/cards/library'), *sys.path]):
+                from thumb_gate import measure
             first = folder / 'slide-01.png'
             if cover_bytes is None:
                 layouts.card(first, 'cover')
             else:
                 first.write_bytes(cover_bytes)
             sha = record_sha or hashlib.sha256(first.read_bytes()).hexdigest()
+            # A corrupt file can still arrive with a plausible passing receipt.
+            metrics, fails = measure(first) if cover_bytes is None else (
+                {'colour': .1, 'contrast': .7, 'light': .1, 'busy': .2}, [])
             row = {'file': 'carousel/slide-01.png', 'sha256': sha, 'format': 'carousel', 'logos': [],
                    'headline': headline or piece_deck()['slides'][0]['text']['headline'],
-                   'dimensions': [1080, 1350], 'safe_area': [], 'gate_160': {'fails': [], 'metrics':
-                   {'colour': .1, 'contrast': .7, 'light': .1, 'busy': .2}}}
+                   'dimensions': [1080, 1350], 'safe_area': [], 'gate_160': {'fails': fails, 'metrics': metrics}}
             (stage / 'covers.json').write_text(json.dumps({'files': [row], 'renderer': 'scripts/covers/make_covers.py',
                                                            'status': 'passed', 'issues': []}))
         return SimpleNamespace(returncode=0, stdout='', stderr='')
@@ -364,6 +368,112 @@ def fake_run(out, slides=6, cover_bytes=None, record_sha=None, kind='good', head
 
 
 class TheOneMakeRoute(unittest.TestCase):
+    def test_inspect_staged_slides_on_a_layout_hold_without_installing_them(self):
+        import send
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            copy = Path(tmp) / 'private'
+            copy.mkdir()
+            report = copy / 'held.html'
+            draw, _ = fake_run(out, kind='plain')
+            with self.assertRaisesRegex(carousel_make.Refused, 'off centre'):
+                carousel_make.make('docs/plans/2026-11-27', 'piece', self.deck_file(tmp), out, run=draw,
+                                   root=fake_root(tmp), report=report, gate=mock.Mock(side_effect=AssertionError))
+            held = json.loads((out / 'carousel-receipt.json').read_bytes())
+            self.assertFalse(held['passed'])
+            self.assertFalse((out / 'carousel').exists())
+            html = report.read_text(encoding='utf-8')
+            self.assertIn('On hold', html)
+            self.assertIn('off centre', html)
+            self.assertIn(held['deck_sha256'], html)
+            self.assertEqual(html.count('src="data:image/png;base64,'), 6)
+            self.assertNotIn('<script', html)
+            self.assertNotIn(str(out), html)
+            for row in held['slides']:
+                self.assertIn(row['sha256'], html)
+            with self.assertRaisesRegex(send.SendError, 'private review'):
+                send.walk(copy)
+
+    def test_private_report_cannot_enter_the_run_or_replace_a_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'out'
+            out.mkdir()
+            report = Path(tmp) / 'kept.html'
+            report.write_text('preserve')
+            draw, calls = fake_run(out)
+            for path in (report, out / 'bad.html', out / 'slides.json'):
+                with self.assertRaises(carousel_make.Refused):
+                    carousel_make.make('x', 'piece', self.deck_file(tmp), out, run=draw, report=path)
+            self.assertEqual(report.read_text(), 'preserve')
+            self.assertFalse(calls)
+            self.assertFalse(list(out.iterdir()))
+
+    def test_standalone_review_refuses_oversized_input_and_a_temporary_deck_swap_before_analysis(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            out = root / 'cards'
+            out.mkdir()
+            report = root / 'review.html'
+            deck = self.deck_file(tmp)
+            paths = [out / f'slide-{i:02d}.png' for i in range(1, 7)]
+            for path in paths:
+                path.write_bytes(b'test')
+            args = ['--cards', '--deck', str(deck), '--report', str(report), *map(str, paths)]
+            original = deck.read_bytes()
+            read = carousel_check.receipt
+
+            def swapped(*args):
+                deck.write_bytes(original + b' ')
+                try:
+                    return read(*args)
+                finally:
+                    deck.write_bytes(original)
+
+            with mock.patch.object(carousel_check, 'cards_problems') as analyse:
+                with mock.patch.object(carousel_check, 'receipt', side_effect=swapped) as snapshot:
+                    self.assertEqual(carousel_check.main(args), 2)
+                    snapshot.assert_called_once()
+                with paths[-1].open('wb') as stream:
+                    stream.truncate(8 * 1024 * 1024 + 1)
+                with mock.patch.object(carousel_check, 'receipt') as snapshot:
+                    self.assertEqual(carousel_check.main(args), 2)
+                    snapshot.assert_not_called()
+                analyse.assert_not_called()
+            self.assertEqual(deck.read_bytes(), original)
+            self.assertFalse(report.exists())
+
+    def test_standalone_layout_check_is_a_snapshot_without_a_maker_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp).resolve() / 'cards'
+            out.mkdir()
+            report = out.parent / 'layout.html'
+            deck = self.deck_file(tmp)
+            paths = [out / f'slide-{i:02d}.png' for i in range(1, 7)]
+            for i, path in enumerate(paths):
+                layouts.card(path, 'good' if i else 'cover')
+            options = ['--cards', '--deck', str(deck), '--report', str(report)]
+            args = [*options, *map(str, paths)]
+            self.assertEqual(carousel_check.main(['--cards', '--report']), 2)
+            self.assertEqual(carousel_check.main(['--cards', '--report', str(report)]), 2)
+            self.assertEqual(carousel_check.main([*args, '--receipt', 'other.json']), 2)
+            self.assertFalse(report.exists())
+            self.assertEqual(carousel_check.main(args), 0)
+            html = report.read_text(encoding='utf-8')
+            self.assertIn('Review only', html)
+            self.assertIn('Review all 6 cards', html)
+            self.assertFalse(list(out.rglob('*.json')))
+            self.assertEqual(carousel_check.main(args), 2)
+            self.assertEqual(report.read_text(encoding='utf-8'), html)
+            report.unlink()
+            check = carousel_check.cards_problems
+            def swap(*a):
+                result = check(*a)
+                paths[-1].write_bytes(paths[0].read_bytes())
+                return result
+            with mock.patch.object(carousel_check, 'cards_problems', side_effect=swap):
+                self.assertEqual(carousel_check.main(args), 2)
+            self.assertFalse(report.exists())
+
     def deck_file(self, tmp, deck=None):
         p = Path(tmp) / 'deck.json'
         p.write_text(json.dumps(deck or piece_deck()), encoding='utf-8')

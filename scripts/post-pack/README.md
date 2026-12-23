@@ -128,7 +128,22 @@ a sent receipt.
 
 `example-who-gets-paid.json` is the first post's facts.
 
-`post.json`:
+### Add a cover set
+
+Use the [Library cover playbook](../../docs/ve/cards/library/COVERS-PLAYBOOK.md#hand-off-five-files)
+for new artwork. In `post.json` add `"cover_set": "art/covers.json"` if the render folder is `art`
+beside this post. Keep its own `repeat-gate.json` there. The post and the facts must identify the
+same piece. Do not repeat the images in `files`. An individual Library thumbnail or cover cannot
+stand in for a checked set from 8 December 2026.
+
+The builder reads both receipts and installs the wide and tall thumbnails, Substack and vertical
+covers, slide one and `covers.json`. It records a summary in `.pack.json` under `cover_checks`.
+The repeat receipt and judge notes stay with the source files. A blocked correction stops the build.
+For an unread list, a crop warning or a possible text overlap, see
+[Inspect the artwork](../../docs/CHECKED_PACKS.md#inspect-the-artwork). Keep the private review HTML
+outside the pack.
+
+### Post fields and file names
 
 | Field | What it does |
 |---|---|
@@ -140,6 +155,7 @@ a sent receipt.
 | `headline` | Optional. The headline, shown in `READ ME.txt`. |
 | `links` | Where it is published: `{"Substack": "https://...", "YouTube": "https://..."}`. |
 | `piece_id` | The `content_ideas` UUID. A checked pack needs it for filing. Builds with an ID can read and update the making record. Omit it for a local example. |
+| `cover_set` | Path to the original `covers.json` relative to `post.json`. Adds the complete five-image set and its Library receipt. |
 | `files` | Every file, each with a `kind` (below), or a `category` (`publish`, `article`, `covers`, `video` or `social`) and a `purpose`. Paths are relative to `post.json`. `name` renames a file; `purpose` replaces the usual words. |
 
 | `kind` | Goes to | Named | What it is |
@@ -150,18 +166,15 @@ a sent receipt.
 | `web-page` | 1 Article | `web-page.html` | `scripts/pages`' `page.html` |
 | `fact-checked-text` | 1 Article | `text-that-passed-the-fact-check.md` | the body whose fact check passed (or `"text"`) |
 | `email-pictures-off` | 1 Article | `email-pictures-off.html` | `scripts/pages`' email with pictures hidden |
-| `cover` | 2 Covers and images | `substack-feed-1200x800.png` | `scripts/pages --cover`'s `cover.png`, the 3:2 cover. Never uploaded to Substack, whose upload box crops it |
+| `cover` | 2 Covers and images | `substack-feed-1200x800.png` | Legacy 3:2 feed cover. Keep out of the Substack upload box. |
 | `substack-cover` | 2 Covers and images | `substack-cover-1200x630.png` | `cover-1200x630.png`: upload it in Substack's post settings |
 | `share-card-cover` | 2 Covers and images | `share-card-1200x675.png` | `cover-1200x675.png`: LinkedIn and link previews |
 | `square-cover` | 2 Covers and images | `square-1080x1080.png` | `cover-1080x1080.png`: the Instagram feed and the archive |
 | `vertical-cover` | 2 Covers and images | `vertical-cover-1080x1920-shorts-tiktok-reels.png` | `cover-1080x1920.png`: the cover on Shorts, TikTok and Reels |
 
-Every pack with a `cover` carries all four of the others (Krish, 2026-10-12:
-"the cover crops need to be all individual images, a vertical cover thumbnail
-for the shorts/tiktok etc as well, every post moving forward"). Each is added
-by itself from beside `cover.png`, where `scripts/pages --cover` draws it;
-a pack missing any, or holding one of the wrong size, is refused, and the
-visual gate holds each to its own receipt (`cover-WxH.json`).
+For historical packs with a `cover`, the four companion crops above still come from beside
+`cover.png`. A missing crop, wrong size or unmatched `cover-WxH.json` can fail that check.
+The current Library route uses `cover_set` and the five images listed in the playbook.
 
 | `kind` | Goes to | Named | What it is |
 |---|---|---|---|
@@ -260,13 +273,9 @@ static asset form or video."
   releases) and no picture is built from real pages: an `image` entry with
   `"evidence": {"pages": [{"url", "date", "shot"}, ...]}` of at least six
   real, dated pages, screenshotted and piled up;
-- a cover did not come from `scripts/pages/build.py --cover` (its receipt,
-  such as `cover.json`, must match the PNG), is not the Receipt (a real proof
-  and no face, house rule THE_RECEIPT since 2 November 2026), or has no logo
-  rows when the piece names companies;
-- a video thumbnail did not come from `scripts/pages/build.py --thumbs` (its
-  `thumbs.json` must match it), is not the Receipt, or declares a logo the
-  drawer did not draw;
+- a Library cover or thumbnail differs from its recorded file, shape, measurements
+  or logos in `covers.json`. Historical files still need their original cover
+  or `thumbs.json` receipts and the corresponding proof and logo checks;
 - from posts dated 16 October 2026, an `image` entry does not say what real
   thing it `shows` (screenshot, chart, photo, evidence, quote or logos), or a
   chart does not name its `data_source` and what it `measures`.
