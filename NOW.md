@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- Private comparisons link changed figures to their sentences and saved excerpts to the original fact-check record. Production decisions remain separate. (2026-12-23)
 - A week researched before its own Sunday ideas run is now finished by that run and never started again. Its `ideas.json` carries a `head_start` mark. The run keeps every option with its day and its words, makes the paid readings, finds Saturday's good news and writes the day it finished. (2026-12-23)
 - Private artwork reviews show the channel crops and held slides. Both signed video endings still differ before encoding on Linux. The production carousel remains held. (2026-12-23)
 - His Approve now works on a publishing day's idea the engine holds no record of. The press makes the record from the idea's own words, on an empty day, a taken day and from Ideas for Later. (2026-12-23)
@@ -50,13 +51,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-23 The offline drill now includes a £105.00 to £60.00 example. Use docs/CHECKED_PACKS.md to check the changed lines, claim and receipt positions.
 - 2026-12-23 `board_feed.py head-start` checks a week before it goes on main, and keeps a version that lost or reworded an option without a real reason off the live board (plan-week `references/head-start.md`). The board now counts four good-news stories as this week's, as every run has found since 30 November; it asked for five, so a full week never read as built. His Improve on an off-day option now starts from the version he sees, never from a run the gate refused. The feed's query moved from the plan-week core to `references/sources.md`, word for word, so the core stays under its cap.
 Older lines: `docs/history/2026-12-23-NOW-moved-2.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): The Saturday 26 December run finishes the week of 4 January. Check that the week reads as built and that every option is still there.
+- Next (2026-12-23): The Library maintainer should compare both signed endings on the original signing machine before the next production carousel.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
