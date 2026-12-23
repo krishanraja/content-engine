@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The ideas board for the week of 28 December passes its gate and is on the live board: 43 open ideas (20 main, 23 for the off days), each held to its own checked research, which its card opens. Nothing on it is approved, placed or scheduled. (2026-12-23)
 - The week of 4 January is on the live board as a head start: 35 researched ideas (15 main, 20 for the off days), with Saturday left empty for that week's own good news. Its paid humour and angle readings wait for its own run on Saturday 26 December, the first run that will begin from a head start. (2026-12-23)
 - A meme can pass its humour check again. Every line the check had read on the boards of 7, 14 and 28 December came back as needing explaining, 38 of 38, which refuses any meme or spoken short however it is rewritten. The humour engine never told the model what its `missing_context` list was for; its pin of 23 December does, and on ten test lines it passed the three that work and still flagged five of seven that need explaining. The floor is as strict as before. When eight or more readings of a board all say a line needs explaining, `story_score.py humour` now says to suspect the checker before the lines. Not proven yet: a whole Sunday run. (2026-12-23)
 - Both signed endings still differ before encoding on Linux. Keep the production carousel on hold. (2026-12-23)
@@ -54,13 +55,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-23 `docs/plans/2026-12-28-week/`, and the seven carried-over memes in `docs/plans/2026-12-21-week/ideas.json`.
 - 2026-12-23 `docs/plans/2027-01-04-week/`, the first section of `WORKBENCH.md`.
 Older lines: `docs/history/2026-12-23-NOW-moved-5.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): On Saturday 26 December, check that the Sunday ideas run finished the week of 4 January and did not start it over; if the gate refuses it, `gate.txt` on the run's branch says why and the board keeps the head start.
+- Next (2026-12-23): Krish approves ideas for the week of 28 December on the live board, starting with Monday's; the first finished piece since 13 November can be made from the first one he approves.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
