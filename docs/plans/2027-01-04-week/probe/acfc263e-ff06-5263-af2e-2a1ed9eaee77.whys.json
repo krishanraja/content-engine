@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How did AI spot what experts had missed for decades, and what is your business missing for the same reason?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did a machine see what people had missed for decades?",
+   "answer": "In both maths cases, experts say most effort went into proving the accepted answer and little into breaking it. For other fields that is our reading.",
+   "evidence": [
+    {
+     "url": "https://www.newscientist.com/article/2580374-ais-solution-to-87-year-old-riddle-takes-mathematicians-by-surprise/",
+     "domain": "newscientist.com",
+     "date": "2026-07-20",
+     "quote": "I don't think that many people have been trying to disprove it."
+    },
+    {
+     "url": "https://arxiv.org/pdf/2605.20695",
+     "domain": "arxiv.org",
+     "date": "2026-05-20",
+     "quote": "it never occurred to me to try to disprove it"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2605.20695",
+     "domain": "arxiv.org",
+     "date": "2026-05-20",
+     "quote": "it is likely that the most of the human efforts spent on this problem have been on trying to prove the upper bound"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Some experts doubted the general Jacobian conjecture by 2004, one group had closely related work online from January 2025, and one checker says people could have found the unit distance answer had they looked."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why were so few trying to break it?",
+   "answer": "Because a claim repeated by respected people starts to feel like a fact, and evidence against it gets overlooked.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2605.20695",
+     "domain": "arxiv.org",
+     "date": "2026-05-20",
+     "quote": "despite the oft-repeated belief of Erdős that it is true"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2714656/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2009-07-20",
+     "quote": "conversion of hypothesis into fact through citation alone"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2714656/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2009-07-20",
+     "quote": "the data were just ignored"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "People overturn accepted views without AI: one review found 396 medical reversals."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did nobody check?",
+   "answer": "Because checking is slow and mostly unpaid, and reviewers tend to trust that the sums were done properly.",
+   "evidence": [
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003655/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2018-05-24",
+     "quote": "Our default assumption when reviewing a paper tends to be that the authors did the calculations correctly"
+    },
+    {
+     "url": "https://metascienceobservatory.org/scaling-forensic-metascience",
+     "domain": "metascienceobservatory.org",
+     "date": "2026-12-22",
+     "quote": "a handful of largely unpaid image sleuths appear to be responsible for most detections of image issues"
+    },
+    {
+     "url": "https://retractionwatch.com/2026/12/09/michela-giorcelli-ucla-economist-american-economic-review-journal-political-economy-retraction/",
+     "domain": "retractionwatch.com",
+     "date": "2026-12-09",
+     "quote": "historically been low, while the costs have been high"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "People with sharp eyes still catch large errors for nothing, as with the black plastic sum."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why can a machine do it now?",
+   "answer": "Because patient attention became cheap, and one system can draw on many fields at once.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/pdf/2605.20695",
+     "domain": "arxiv.org",
+     "date": "2026-05-20",
+     "quote": "combining superhuman levels of patience with familiarity with a vast array of technical machinery"
+    },
+    {
+     "url": "https://retractionwatch.com/2026/12/09/michela-giorcelli-ucla-economist-american-economic-review-journal-political-economy-retraction/",
+     "domain": "retractionwatch.com",
+     "date": "2026-12-09",
+     "quote": "essentially free"
+    },
+    {
+     "url": "https://dho.stanford.edu/wp-content/uploads/Covenants.pdf",
+     "domain": "dho.stanford.edu",
+     "date": "2026-12-22",
+     "quote": "Our Custom LM (Finetuned Mistral) 7.25 days $356"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Flagging is cheap but settling is not: 500 papers is too many for one person to cover in depth."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why do some corrections stand while others collapse?",
+   "answer": "Because some come with a cheap check that does not need the machine. The pattern is our reading of cases picked by hand, and nobody has counted.",
+   "evidence": [
+    {
+     "url": "https://www.newscientist.com/article/2580374-ais-solution-to-87-year-old-riddle-takes-mathematicians-by-surprise/",
+     "domain": "newscientist.com",
+     "date": "2026-07-20",
+     "quote": "once a solution is there, they are relatively easy to check"
+    },
+    {
+     "url": "https://theconversation.com/hello-there-the-jacobian-conjecture-is-false-thanx-why-a-tiny-social-media-post-has-mathematicians-rethinking-ai-283883",
+     "domain": "theconversation.com",
+     "date": "2026-07-22",
+     "quote": "The brevity of the counterexample made it easy for other mathematicians to verify."
+    },
+    {
+     "url": "https://www.nature.com/articles/s41586-025-09992-y",
+     "domain": "nature.com",
+     "date": "2026-01-19",
+     "quote": "new to the prediction platform, not necessarily new to science"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "A cheap check does not help if nobody acts: one scan lists 417 findings and one withdrawn paper. No study follows a full list of AI corrections."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "In two maths cases AI broke a belief that experts had mostly tried to prove, and other people checked the answer and agreed. Outside maths the examples are fewer and less settled, and some AI claims collapsed once outsiders looked.",
+  "open_question": "Which belief in your business has nobody ever tried to prove wrong?"
+ }
+}

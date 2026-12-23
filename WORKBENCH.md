@@ -1,33 +1,28 @@
 # Workbench: where we are and what's next
 
-## Start here: get the week of 28 Dec onto Krish's board (21 Dec 2026)
+## Start here: two weeks of ideas are waiting for Krish's Approve (23 Dec 2026)
 
-Nothing has been published since 13 Nov 2026, and an ideas board Krish cannot see is where the number stops. The gate for
-the week of 28 Dec refuses on one cause: eight off-day memes and shorts never had their humour read, because Control
-Center's daily humour cap refused the retry (`docs/plans/2026-12-28-week/run-report.md` and `gate.txt` beside it).
+Nothing has been published since 13 Nov 2026. What moves that number now is his Approve on the ideas board, then one
+finished piece. No session approves for him.
 
-One press does it: Actions, "Sunday ideas", Run workflow, week `2026-12-28`, the other boxes empty. The run sees the week
-is held only for those lines, runs no Claude step, reads what is unread, asks the gate again and puts the week on the
-live board. That is about 50 reads, not eight: the gate names eight options, and the other options' unread lines are read
-in the same pass (counted with a stubbed reader on 22 Dec; about $0.25 at $0.005 a read, and never more than $3). Or, in a session that holds the engine key, after the cap resets (midnight UTC):
+- **28 Dec is finished and live.** 43 open ideas, each with its checked research in the library and shown on its card.
+  The gate passes. Do not start "Sunday ideas" for this week again: a new run would build it over.
+- **4 Jan is live as a head start** (`head_start` in its `ideas.json`; the rules are in
+  `.agents/skills/plan-week/references/head-start.md`). 35 ideas, all researched. Still to do, and left for its own run on
+  Saturday 26 Dec: the paid humour and angle readings, and Saturday's good-news stories, which have to be fresh.
+- **Check on Saturday 26 Dec that the run finished the week and did not start it over.** It reads `head_start` first.
+  No Sunday ideas run has finished a week since 29 Nov, and this is the first to begin from a head start. If the gate
+  refuses it, the board keeps the head start as it is now, and `gate.txt` on the run's branch says why.
+- **11 Jan has research but no board.** 12 research files and 8 clip records are on that week in the library; its run
+  reads them first.
 
-```
-python3 scripts/post-pack/lookalike.py prepare 2026-12-28
-python3 scripts/post-pack/humour_resume.py 2026-12-28
-python3 scripts/post-pack/board_feed.py gate 2026-12-28
-```
+Two faults in the humour check are fixed: on 22 Dec it stopped throwing away usable replies, and on 23 Dec it stopped
+marking every line it read as unclear (`config/failures.json`, `humour-check-flagged-every-line`). The floor is as strict
+as before: a meme that is not funny, or that needs explaining, is replaced.
 
-The first reads his inspo sheet again (its file is never committed, and the gate needs it). When it says
-`feed_fallback` the sheet could not be read: the second then reads nothing and leaves the week held, so run it again. The second reads what the
-floor needs first, keeps every reading already made, stops when the cap refuses, then scores and orders the week again;
-its reads cost at most $3. Then commit `docs/plans/2026-12-28-week/` through a pull request. It is done when the gate
-passes and the live board shows that week's options for his Approve. If a read comes back unsupported, replace that
-option; a meme is never waved through. The cap is Control Center's to change, never one to work around.
-
-From 22 Dec a run whose reads the cap refused waits for midnight UTC when that is at most 150 minutes away, which most
-runs are not near. Otherwise the next firing for that week (Saturday's second, or Control Center's on Sunday at 11:00
-UTC) finishes the held week instead of building another. A person is still needed when the gate refuses something else, or
-when every firing of a weekend falls on the UTC day whose cap is already spent. Neither route has run live yet.
+When Control Center's daily humour cap refuses a run's readings, the run waits for midnight UTC if that is at most 150
+minutes away. Otherwise the next firing for that week reads what is left and does not build another. The cap is Control
+Center's to change, never one to work around. Neither route has run live yet.
 
 ## Story engine v5: on main, two decisions still open (26 Nov 2026)
 

@@ -1,0 +1,165 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Who is teaching robots to do the housework, and what do they get for it?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why is anyone paid to film themselves doing housework?",
+   "answer": "Because robots learn from examples, and there was never a written or filmed record of how hands grip, fold and press. Chatbots could learn from the internet. Robots need somebody to perform the job.",
+   "evidence": [
+    {
+     "url": "https://www.mecka.ai/news/series-b",
+     "domain": "mecka.ai",
+     "date": "2026-10-07",
+     "quote": "No one ever wrote down how a hand grips, folds or pours, how hard to press, or when to let go."
+    },
+    {
+     "url": "https://news.berkeley.edu/2025/08/27/are-we-truly-on-the-verge-of-the-humanoid-robot-revolution/",
+     "domain": "news.berkeley.edu",
+     "date": "2025-08-27",
+     "quote": "We don't have anywhere near that amount of data to train robots"
+    },
+    {
+     "url": "https://stockanalysis.com/stocks/task/transcripts/725407-q3-2026/",
+     "domain": "stockanalysis.com",
+     "date": "2026-11-04",
+     "quote": "There's not an equivalent for physical AI."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Boston Dynamics says more raw data is not today's bottleneck. It was talking about reliable factory work, and the same post still calls the amount of data a key piece."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why not use online video or a computer simulation instead?",
+   "answer": "Because ordinary video does not show the exact movements, and simulations are poor at teaching a robot to grasp and move things. Backflips yes, plates no.",
+   "evidence": [
+    {
+     "url": "https://news.berkeley.edu/2025/08/27/are-we-truly-on-the-verge-of-the-humanoid-robot-revolution/",
+     "domain": "news.berkeley.edu",
+     "date": "2025-08-27",
+     "quote": "looking at pictures of humans doing things doesn't tell you the actual detailed motions that the humans are performing"
+    },
+    {
+     "url": "https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/",
+     "domain": "technologyreview.com",
+     "date": "2026-04-01",
+     "quote": "Virtual simulations can train robots to perform acrobatics, but not how to grasp and move objects"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "For one Nvidia robot model, only about 1% of the training material came from the real world. And film from a head camera also misses how hard a hand is gripping."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why film a person instead of steering a robot by hand?",
+   "answer": "Because film is far cheaper and can cover many different homes. One supplier puts it at $2 to $5 an hour, against $50 to $200 when a robot is steered. A steered robot also gives only one hour of data for each hour of work.",
+   "evidence": [
+    {
+     "url": "https://finance.yahoo.com/technology/ai/articles/figure-launches-gig-platform-humans-174059209.html",
+     "domain": "finance.yahoo.com",
+     "date": "2026-08-26",
+     "quote": "Teleoperated data costs $50 to $200 an hour, Flikforge CEO Jeff Allen estimates, while egocentric human capture trades at $2 to $5."
+    },
+    {
+     "url": "https://news.berkeley.edu/2025/08/27/are-we-truly-on-the-verge-of-the-humanoid-robot-revolution/",
+     "domain": "news.berkeley.edu",
+     "date": "2025-08-27",
+     "quote": "every eight hours of work gives you just eight more hours of data"
+    },
+    {
+     "url": "https://arxiv.org/abs/2410.24221",
+     "domain": "arxiv.org",
+     "date": "2024-10-31",
+     "quote": "1 hour of additional hand data is significantly more valuable than 1 hour of additional robot data"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Cheaper may also mean weaker: 10,000 hours of steered robot data might be worth more than a million hours of looser video. Dyna, which learned from over a million hours of film, still adds robot practice for each task."
+   },
+   "mechanism_type": "cost",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does so much of the filming happen in India and nearby countries?",
+   "answer": "Because wages are low and many people there do many kinds of handwork. One technology founder, who would not be named, said similar work can often be done in India for less than a sixth of the American cost.",
+   "evidence": [
+    {
+     "url": "https://www.npr.org/2026/10/14/g-s1-146907/these-workers-help-train-robots-who-could-one-day-steal-their-jobs",
+     "domain": "npr.org",
+     "date": "2026-10-14",
+     "quote": "because of its large population, relatively low wages and relative openness to new tech"
+    },
+    {
+     "url": "https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots",
+     "domain": "theguardian.com",
+     "date": "2026-06-24",
+     "quote": "can often get similar work done in India for less than a sixth of that cost"
+    },
+    {
+     "url": "https://www.chinatalk.media/p/take-ten-thousand-egocentric-data",
+     "domain": "chinatalk.media",
+     "date": "2026-10-22",
+     "quote": "Labor costs are quite low in Asia"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Cheap places can have the wrong kitchens. A robot that learned to grip steel plates in India could smash a china one, so Objectways pays Americans to film their housework too."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does the teacher get so little, and why will the robot not come to live with her?",
+   "answer": "Because data firms undercut each other, so little reaches the worker; and where a person costs so little, a robot looks dear. Each half has its sources. That both come from the same low wages is our inference.",
+   "evidence": [
+    {
+     "url": "https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots",
+     "domain": "theguardian.com",
+     "date": "2026-06-24",
+     "quote": "the pressure to undercut competitors keeps pushing costs downward"
+    },
+    {
+     "url": "https://www.businessinsider.com/ai-companies-human-workers-robot-training-data-2026-10",
+     "domain": "businessinsider.com",
+     "date": "2026-10-15",
+     "quote": "There is a clear arbitrage opportunity to make money if you're willing to race and race to the bottom"
+    },
+    {
+     "url": "https://www.npr.org/2026/10/14/g-s1-146907/these-workers-help-train-robots-who-could-one-day-steal-their-jobs",
+     "domain": "npr.org",
+     "date": "2026-10-14",
+     "quote": "I don't think it's going to be cheaper."
+    },
+    {
+     "url": "https://www.anthropic.com/research/what-work-can-robots-do",
+     "domain": "anthropic.com",
+     "date": "2026-09-30",
+     "quote": "Robots are cost-competitive for just 0.3% of job tasks."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Robot prices are falling, and in the United States robots are already close to matching the cost of packers. For some home filmers the pay beats local work, and some Indian firms want robots for jobs they cannot fill."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "Ordinary people wearing cameras, many of them in India, are teaching robots by hand. In the cases reporters found, they got anything from nothing extra to about $40 for an hour of film, and some were not told what it was for.",
+  "open_question": "If a machine learned a job from your own staff, what would you owe them?"
+ }
+}

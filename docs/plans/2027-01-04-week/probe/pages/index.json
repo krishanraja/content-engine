@@ -1,0 +1,539 @@
+{
+ "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm": {
+  "file": "q-823e0ec9d64d809d.txt"
+ },
+ "https://www.brookings.edu/wp-content/uploads/2026/09/4c_Van-Nieuwerburgh.pdf": {
+  "file": "q-c2abb03cc266a9d1.txt"
+ },
+ "https://abc.xyz/2024-q2-earnings-call/": {
+  "file": "q-d7da05e8268647d1.txt"
+ },
+ "https://fortune.com/2025/09/19/zuckerberg-ai-bubble-definitely-possibility-sam-altman-collapse/": {
+  "file": "q-031e882c7fc952ea.txt"
+ },
+ "https://www.bis.org/publ/work1367.pdf": {
+  "file": "q-387c184404187937.txt"
+ },
+ "https://www.bis.org/publications/bulletin-143-who-funding-ai-build-out-and-who-bears-risk.pdf": {
+  "file": "q-c20a1abcec30c87e.txt"
+ },
+ "https://www.bankofengland.co.uk/financial-stability-report/2026/november-2026": {
+  "file": "q-8713e684dcd18c0c.txt"
+ },
+ "https://www.bis.org/publications/bulletin-140-building-ai-credit-structures-and-spillovers.pdf": {
+  "file": "q-5f23adc9b76ae0f0.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm": {
+  "file": "q-7bb8c1df82644159.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm": {
+  "file": "q-836ccfc1a040903e.txt"
+ },
+ "https://www.anthropic.com/news/claude-opus-4-5": {
+  "file": "q-3c1a80a7da089d78.txt"
+ },
+ "https://www.anthropic.com/news/claude-opus-5-5": {
+  "file": "q-1dd367fe039a98fa.txt"
+ },
+ "https://ppc.land/anthropic-swings-to-567m-q3-operating-loss-on-5bn-of-short-term-compute/": {
+  "file": "q-ed6a9889a4d9513e.txt"
+ },
+ "https://finance.yahoo.com/technology/ai/articles/anthropics-gross-margin-rocketed-85-110500052.html": {
+  "file": "q-2c7d75b6fa408f46.txt"
+ },
+ "https://newsletter.semianalysis.com/p/the-great-gpu-shortage-rental-capacity": {
+  "file": "q-aecf099b571cc4e9.txt"
+ },
+ "https://www.dwarkesh.com/p/dario-amodei-2": {
+  "file": "q-bb7fb810cf2aeb84.txt"
+ },
+ "https://fortune.com/2026/10/26/anthropics-s-1-makes-clear-its-on-the-hook-for-billions-in-compute-its-customers-can-walk-at-any-time-2/": {
+  "file": "q-00110a7541dbc008.txt"
+ },
+ "https://au.finance.yahoo.com/news/google-buying-spirit-airlines-data-011239397.html": {
+  "file": "q-42aa153ee2c2bccf.txt"
+ },
+ "https://therecord.media/judge-signs-off-google-purchase-spirit-airlines-data": {
+  "file": "q-33f8f6aa43e26574.txt"
+ },
+ "https://finance.yahoo.com/technology/ai/articles/google-wants-spirit-airlines-data-130649663.html": {
+  "file": "q-595f4bb3d9f910a2.txt"
+ },
+ "https://stockanalysis.com/stocks/inod/transcripts/726845-q3-2026/": {
+  "file": "q-b5850c95304d0697.txt"
+ },
+ "https://www.mercor.com/blog/your-company-is-sitting-on-a-new-asset-its-data/": {
+  "file": "q-f7e9e3d62d31041c.txt"
+ },
+ "https://epoch.ai/blog/will-we-run-out-of-data-limits-of-llm-scaling-based-on-human-generated-data": {
+  "file": "q-be3b6dcc759dc4c7.txt"
+ },
+ "https://www.wired.com/story/ai-companies-really-really-want-to-buy-your-work-files-and-emails/": {
+  "file": "q-0667fe3d9844f0e4.txt"
+ },
+ "https://www.technologyreview.com/2026/10/13/1145755/ai-labs-buying-data-from-dead-startups-to-train-models/": {
+  "file": "q-7c431d9eeb01b7e3.txt"
+ },
+ "https://arstechnica.com/tech-policy/2026/12/ai-vultures-devour-remains-of-bankrupt-companies-and-feast-on-employee-data/": {
+  "file": "q-c1ef8c1715ffda79.txt"
+ },
+ "https://www.law.cornell.edu/uscode/text/11/363": {
+  "file": "q-a18391e81f8cef96.txt"
+ },
+ "https://www.law.cornell.edu/uscode/text/11/101": {
+  "file": "q-c70dd649a15cc371.txt"
+ },
+ "https://www.techpolicy.press/spirit-airlines-is-selling-its-workers-data-that-cant-fly/": {
+  "file": "q-5d4b3a0558bac0c7.txt"
+ },
+ "https://storage.courtlistener.com/recap/gov.uscourts.nysb.331039/gov.uscourts.nysb.331039.1489.0.pdf": {
+  "file": "q-407da2668bfa10bc.txt"
+ },
+ "https://ssl4.eir-parts.net/doc/5332/tdnet/2905530/00.pdf": {
+  "file": "q-68ed45c9ec20d76d.txt"
+ },
+ "https://president.jp/articles/-/118140": {
+  "file": "q-de3635443330ff09.txt"
+ },
+ "https://toyokeizai.net/articles/-/912317": {
+  "file": "q-918b8c6a5ea6ff21.txt"
+ },
+ "https://jp.toto.com/en/company/profile/message/": {
+  "file": "q-fbf52058677127eb.txt"
+ },
+ "https://www.businessinsider.jp/article/2604-toto-why-semiconductor-business": {
+  "file": "q-c0d6a226b38a7383.txt"
+ },
+ "https://ssl4.eir-parts.net/doc/5332/tdnet/2797826/00.pdf": {
+  "file": "q-38ea9f85d52e53d4.txt"
+ },
+ "https://www.mdpi.com/2075-4442/13/9/374": {
+  "file": "q-de99a2405fe840cc.txt"
+ },
+ "https://www.tomshardware.com/tech-industry/from-toilets-to-chips-totos-electrostatic-chucks-are-becoming-a-crucial-element-of-modern-fabs": {
+  "file": "q-caee5bffd2c10422.txt"
+ },
+ "https://www.businessinsider.jp/article/2604-toto-why-semiconductor-business/?page=2": {
+  "file": "q-32f9560c49b68971.txt"
+ },
+ "https://ssl4.eir-parts.net/doc/5332/ir_material_for_fiscal_ym2/77783/00.pdf": {
+  "file": "q-4d2852fdc920b5a2.txt"
+ },
+ "https://digiday.com/future-of-tv/future-of-tv-briefing-qa-with-wpp-productions-richard-glasson-on-how-much-ai-is-really-taking-out-of-production-costs/": {
+  "file": "q-2f0dbfafe1fefa56.txt"
+ },
+ "https://www.npr.org/2025/06/23/nx-s1-5432712/ai-video-ad-kalshi-advertising-nba-finals": {
+  "file": "q-1df9e27d926ef76c.txt"
+ },
+ "https://www.theverge.com/news/686474/kalshi-ai-generated-ad-nba-finals-google-veo-3": {
+  "file": "q-64996fb04beb8ea6.txt"
+ },
+ "https://www.nbcnews.com/world/europe/mcdonalds-ai-generated-christmas-advert-social-media-backlash-rcna248590": {
+  "file": "q-362d17d7f46a7d61.txt"
+ },
+ "https://www.scmp.com/tech/tech-trends/article/3377792/cant-beat-retry-tax-real-economics-cheap-chinese-ai-video-generators": {
+  "file": "q-89c6f612b5c3c161.txt"
+ },
+ "https://arxiv.org/abs/2501.09038": {
+  "file": "q-a9fc373c4e116209.txt"
+ },
+ "https://dev.meta.ai/docs/muse-video": {
+  "file": "q-0b8ec91f2de86ddf.txt"
+ },
+ "https://www.law.cornell.edu/supremecourt/text/380/374": {
+  "file": "q-9c9b77e548276570.txt"
+ },
+ "https://www.asa.org.uk/news/generative-ai-advertising-decoding-ai-regulation.html": {
+  "file": "q-c0a2aba31364d4c9.txt"
+ },
+ "https://www.thebrandbeat.com/news/elizabeth-schmidt-llumina-studios-ai-creative-studio-beauty-brands": {
+  "file": "q-c29be11a2ed9c799.txt"
+ },
+ "https://digiday.com/marketing/ai-is-giving-in-house-marketing-teams-a-bigger-role-and-agency-fees-are-paying-the-price/": {
+  "file": "q-7442b548d144724a.txt"
+ },
+ "https://choosemuse.com/pages/privacy": {
+  "file": "q-7eba4d3eed678bda.txt"
+ },
+ "https://dcode.ai/docs": {
+  "file": "q-e1d27a292c219561.txt"
+ },
+ "https://arxiv.org/html/2510.21585": {
+  "file": "q-51eade40ddabce92.txt"
+ },
+ "https://choosemuse.com/blogs/news/consumer-brain-health-wearables-eeg": {
+  "file": "q-46f49fce1d23bee8.txt"
+ },
+ "https://pulitzercenter.org/stories/scramble-your-brain-data": {
+  "file": "q-9a0f6b170d4c23e0.txt"
+ },
+ "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html": {
+  "file": "q-42d8657d6fb1f0d1.txt"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC11951885/": {
+  "file": "q-1c93a6a2b5f84023.txt"
+ },
+ "https://arxiv.org/html/2612.32939": {
+  "file": "q-74149784484ac806.txt"
+ },
+ "https://www.neurofounders.co/articles/can-eeg-data-ever-be-truly-anonymous": {
+  "file": "q-5780a594656575b0.txt"
+ },
+ "https://id.emotiv.com/privacy/privacy_policy/": {
+  "file": "q-df5b4ce4b2137ce0.txt"
+ },
+ "https://www.caqh.org/hubfs/Index/2024%20Index%20Report/CAQH_IndexReport_2024_FINAL.pdf": {
+  "file": "q-43c3cca310ff1585.txt"
+ },
+ "https://www.superdial.com/blog/agent-to-agent-rcm-white-paper": {
+  "file": "q-1afb1ab208278145.txt"
+ },
+ "https://www.fiercehealthcare.com/health-tech/superdial-secures-385m-advance-agent-agent-communication-between-providers-and-payers": {
+  "file": "q-11152a853616afca.txt"
+ },
+ "https://www.infinitus.ai/blog/payors-are-blocking-ai-agent-calls-what-does-that-mean-for-infinitus/": {
+  "file": "q-48d87fd0402c6a7e.txt"
+ },
+ "https://www.govinfo.gov/content/pkg/FR-2011-07-08/html/2011-16834.htm": {
+  "file": "q-d250c56f565bfeff.txt"
+ },
+ "https://www.dataspring.com/hubfs/drupal/CAQH%20CORE%20Claim%20Status%20(276_277)%20Infrastructure%20Rule%20vCS2.0.pdf": {
+  "file": "q-23b600389423c7fe.txt"
+ },
+ "https://www.hamiltonproject.org/assets/files/Cutler_PP_LO.pdf": {
+  "file": "q-dada1fd194c655f1.txt"
+ },
+ "https://www.stedi.com/blog/replace-payer-phone-calls-with-stedi": {
+  "file": "q-42db15f9a5680e71.txt"
+ },
+ "https://sierra.ai/blog/ai-agent-call-detection": {
+  "file": "q-cc3942a10b10c655.txt"
+ },
+ "https://www.stedi.com/docs/healthcare/check-claim-status": {
+  "file": "q-2e9885de4b2e70aa.txt"
+ },
+ "https://www.anthropic.com/institute/scaling-agents": {
+  "file": "q-ba69678fc758ae86.txt"
+ },
+ "https://metr.org/blog/2026-11-20-q4-2026-capability-update/": {
+  "file": "q-5fc49c0ebd94be6a.txt"
+ },
+ "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/": {
+  "file": "q-22f9f44777183301.txt"
+ },
+ "https://www.anthropic.com/research/multi-agent-governance": {
+  "file": "q-9567689201fd88c1.txt"
+ },
+ "https://arxiv.org/pdf/2511.12884": {
+  "file": "q-7f1eb0b06931774c.txt"
+ },
+ "https://www.nature.com/articles/s41586-021-03380-y": {
+  "file": "q-c47b210554f7c546.txt"
+ },
+ "https://openai.com/index/harness-engineering/": {
+  "file": "q-61d16fda463f885e.txt"
+ },
+ "https://www.mecka.ai/news/series-b": {
+  "file": "q-f66d24e4d67a9194.txt"
+ },
+ "https://news.berkeley.edu/2025/08/27/are-we-truly-on-the-verge-of-the-humanoid-robot-revolution/": {
+  "file": "q-621634f22c4d8735.txt"
+ },
+ "https://stockanalysis.com/stocks/task/transcripts/725407-q3-2026/": {
+  "file": "q-a359903417354ca1.txt"
+ },
+ "https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/": {
+  "file": "q-d7398070eb547e46.txt"
+ },
+ "https://finance.yahoo.com/technology/ai/articles/figure-launches-gig-platform-humans-174059209.html": {
+  "file": "q-bd3d5617098cafcc.txt"
+ },
+ "https://arxiv.org/abs/2410.24221": {
+  "file": "q-ff60e90a999a821e.txt"
+ },
+ "https://www.npr.org/2026/10/14/g-s1-146907/these-workers-help-train-robots-who-could-one-day-steal-their-jobs": {
+  "file": "q-e41ef7b858673a1f.txt"
+ },
+ "https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots": {
+  "file": "q-09390fcbc14da6c7.txt"
+ },
+ "https://www.chinatalk.media/p/take-ten-thousand-egocentric-data": {
+  "file": "q-2528743e0207159e.txt"
+ },
+ "https://www.businessinsider.com/ai-companies-human-workers-robot-training-data-2026-10": {
+  "file": "q-67220f52157ab0e3.txt"
+ },
+ "https://www.anthropic.com/research/what-work-can-robots-do": {
+  "file": "q-fb6067b5bbd7a750.txt"
+ },
+ "https://www.archives.gov/education/lessons/barbed-wire": {
+  "file": "q-46ea17b36ac07475.txt"
+ },
+ "https://www.law.cornell.edu/supremecourt/text/143/275": {
+  "file": "q-032088238ed854d8.txt"
+ },
+ "https://ideas.repec.org/a/oup/qjecon/v125y2010i2p767-810..html": {
+  "file": "q-5efaf6ab400a9088.txt"
+ },
+ "https://www.bbc.com/news/business-40448594": {
+  "file": "q-c67cf0fae98c0b56.txt"
+ },
+ "https://www.nps.gov/grko/learn/historyculture/cowboys.htm": {
+  "file": "q-515b550b9bf96e3a.txt"
+ },
+ "https://www.blm.gov/blog/2025-05-07/schrodingers-fence-how-invisible-fences-corral-cows": {
+  "file": "q-e6f47d7ab5e085d2.txt"
+ },
+ "https://www.ndsu.edu/agriculture/extension/publications/grazing-virtual-fence": {
+  "file": "q-8f728c00e59efeed.txt"
+ },
+ "https://www.halterhq.com/animal-welfare-charter/system-overview": {
+  "file": "q-ba006eebd3eac47a.txt"
+ },
+ "https://www.halterhq.com/legal/terms-of-service": {
+  "file": "q-00641044b1e0984d.txt"
+ },
+ "https://www.nofence.com/en-gb/product-and-subscription-terms-2026-10-23/": {
+  "file": "q-07639eefec42e2a3.txt"
+ },
+ "https://dairynews.today/news/halter_replaces_virtual_fencing_collars_and_compensates_dairy_farmers_7040096.html": {
+  "file": "q-fa5bf5f75d9f368f.txt"
+ },
+ "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/": {
+  "file": "q-505afecbf67af08e.txt"
+ },
+ "https://openai.com/index/research-acceleration-jagged-frontier/": {
+  "file": "q-45d1c40451dbb572.txt"
+ },
+ "https://www.anthropic.com/dec-2026-aird-risk-update": {
+  "file": "q-604408a6a8104ba8.txt"
+ },
+ "https://openai.com/index/perplexity-and-intelligence/": {
+  "file": "q-b0ef78d25e983c42.txt"
+ },
+ "https://www.siliconcontinent.com/p/are-we-approaching-an-intelligence": {
+  "file": "q-2415454b9b1e084d.txt"
+ },
+ "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai": {
+  "file": "q-8e2fe3173dc240c0.txt"
+ },
+ "https://www.anthropic.com/research/automated-alignment-researchers": {
+  "file": "q-60d9c4aaedfc9ccc.txt"
+ },
+ "https://www.anthropic.com/research/ai-changing-ai-research": {
+  "file": "q-2c9a7b41a611c361.txt"
+ },
+ "https://time.com/article/2026/08/07/ai-recursive-self-improvement-anthropic-openai/": {
+  "file": "q-0b7c4e4cdb85a1ec.txt"
+ },
+ "https://www.bankofengland.co.uk/financial-stability-report/2026/july-2026": {
+  "file": "q-fbf545e0b8376044.txt"
+ },
+ "https://ec.europa.eu/newsroom/dae/redirection/document/136793": {
+  "file": "q-a6ca64e2bf683483.txt"
+ },
+ "https://www.newscientist.com/article/2580374-ais-solution-to-87-year-old-riddle-takes-mathematicians-by-surprise/": {
+  "file": "q-7f33ceaa4d05905a.txt"
+ },
+ "https://arxiv.org/pdf/2605.20695": {
+  "file": "q-80e72826dd997abe.txt"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC2714656/": {
+  "file": "q-7d81809655dcae06.txt"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003655/": {
+  "file": "q-849124fa2a7771ed.txt"
+ },
+ "https://metascienceobservatory.org/scaling-forensic-metascience": {
+  "file": "q-4af70c87c6fd0664.txt"
+ },
+ "https://retractionwatch.com/2026/12/09/michela-giorcelli-ucla-economist-american-economic-review-journal-political-economy-retraction/": {
+  "file": "q-9963df9ebf79ed5a.txt"
+ },
+ "https://dho.stanford.edu/wp-content/uploads/Covenants.pdf": {
+  "file": "q-cb5dab699e9c442e.txt"
+ },
+ "https://theconversation.com/hello-there-the-jacobian-conjecture-is-false-thanx-why-a-tiny-social-media-post-has-mathematicians-rethinking-ai-283883": {
+  "file": "q-7fff9dcea5eb7a24.txt"
+ },
+ "https://www.nature.com/articles/s41586-025-09992-y": {
+  "file": "q-18ea2797a1154d55.txt"
+ },
+ "https://ramp.com/blog/how-to-set-an-ai-budget": {
+  "file": "q-2591ac6d23b1646e.txt"
+ },
+ "https://www.nber.org/papers/w34836": {
+  "file": "q-2a642b53bd742035.txt"
+ },
+ "https://www.atlantafed.org/research-and-data/publications/policy-hub-macroblog/2026/05/06/how-much-firms-spending-on-ai-and-what-will-happen-to-headcounts": {
+  "file": "q-8f1db3b2a448fd60.txt"
+ },
+ "https://ramp.com/data/ai-index-nov-2026": {
+  "file": "q-39a863b402a3a141.txt"
+ },
+ "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html": {
+  "file": "q-95f09a160dffb125.txt"
+ },
+ "https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/": {
+  "file": "q-d275be2a1267c8e7.txt"
+ },
+ "https://www.databricks.com/blog/introducing-databricks-ai-index-state-enterprise-ai-tokenomics": {
+  "file": "q-0447cd44cd3fa84d.txt"
+ },
+ "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf": {
+  "file": "q-713c8c406df846d1.txt"
+ },
+ "https://leanopstech.com/blog/ai-spend-per-employee/": {
+  "file": "q-e3837e8dec2b4a4c.txt"
+ },
+ "https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-ration-premium-ai-as-company-budgets-hold/": {
+  "file": "q-c5dc86a12522be24.txt"
+ },
+ "https://www.workday.com/en-us/perspectives/ai/ai-at-work-november.html": {
+  "file": "q-c69d419e02c46979.txt"
+ },
+ "https://www.workday.com/en-us/perspectives/ai/ai-at-work-october.html": {
+  "file": "q-88af10f6924b2f6f.txt"
+ },
+ "https://www.gallup.com/workplace/713063/ai-workplace-productivity.aspx": {
+  "file": "q-404408f5b61a7304.txt"
+ },
+ "https://www.gallup.com/workplace/701195/frequent-workplace-continued-rise.aspx": {
+  "file": "q-855e2f0127e40d1a.txt"
+ },
+ "https://cdn.openai.com/pdf/a253471f-8260-40c6-a2cc-aa93fe9f142e/economic-research-chatgpt-usage-paper.pdf": {
+  "file": "q-a29ba593f4ad88c1.txt"
+ },
+ "https://www.sciencedaily.com/releases/2025/08/250811104226.htm": {
+  "file": "q-332331cfdb686792.txt"
+ },
+ "https://news.arizona.edu/news/disclosing-ai-use-can-backfire-research-shows": {
+  "file": "q-d03aa5bab70b8b9d.txt"
+ },
+ "https://www.leadwithai.co/article/charter-ai-pulse-agency-workflow-redesign": {
+  "file": "q-ddeb6d767a8b3173.txt"
+ },
+ "https://sloanreview.mit.edu/article/why-showing-your-face-at-work-matters/": {
+  "file": "q-8d98ee38cf70bdf6.txt"
+ },
+ "https://www.microsoft.com/en-us/worklab/work-trend-index/hybrid-work-is-just-work": {
+  "file": "q-b0c7e4f9f1bc0642.txt"
+ },
+ "https://arxiv.org/html/2612.00544v1": {
+  "file": "q-b7b91244807ddf1c.txt"
+ },
+ "https://pmc.ncbi.nlm.nih.gov/articles/PMC12088386/": {
+  "file": "q-789e1c5451da0623.txt"
+ },
+ "https://about.roblox.com/newsroom/2026/12/scaling-build-for-the-us-and-beyond": {
+  "file": "q-a71e9b08e42f4914.txt"
+ },
+ "https://kr-asia.com/chinas-short-drama-producers-go-abroad-and-find-familiar-rivals-waiting": {
+  "file": "q-6a24e7bb68b9b95e.txt"
+ },
+ "https://www.bls.gov/news.release/atus.nr0.htm": {
+  "file": "q-bb20ea6a1f7edbe3.txt"
+ },
+ "https://www.bls.gov/news.release/archives/atus_06242016.htm": {
+  "file": "q-150c783c79698f74.txt"
+ },
+ "https://www.gamesindustry.biz/they-cut-off-everyone-elses-legs-instead-of-dealing-with-the-actual-problem-the-industry-reacts-to-valve-cancelling-steam-next-fest": {
+  "file": "q-883203b445b76c59.txt"
+ },
+ "https://www.bloomberglinea.com/tecnologia/roblox-apuesta-por-la-ia-para-crear-videojuegos-pero-enfrenta-un-reto-de-calidad/": {
+  "file": "q-1d120e314931ec64.txt"
+ },
+ "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf": {
+  "file": "q-1d45e419e2981bff.txt"
+ },
+ "https://howtomarketagame.com/2026/10/28/ai-cloners-are-here-are-indie-devs-cooked/": {
+  "file": "q-110dcde15a8f0623.txt"
+ },
+ "https://fragwyz.substack.com/p/half-of-new-steam-games-now-disclose": {
+  "file": "q-d675edf2ce4a5cca.txt"
+ },
+ "https://arxiv.org/html/2607.20349v3": {
+  "file": "q-2fd73a8a1dc281de.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm": {
+  "file": "q-e474e2c996f2f11a.txt"
+ },
+ "https://openai.com/index/introducing-gpt-5/": {
+  "file": "q-1eafef0d9ac23a93.txt"
+ },
+ "https://transluce.org/investigating-o3-truthfulness": {
+  "file": "q-1940c60651128d29.txt"
+ },
+ "https://code.claude.com/docs/en/best-practices": {
+  "file": "q-fb8dc53be93530a2.txt"
+ },
+ "https://karimfanous.substack.com/p/covering-the-area-how-agents-verify": {
+  "file": "q-0f63fad2ffb7f581.txt"
+ },
+ "https://www.einpresswire.com/article/929051289": {
+  "file": "q-e85bddf0480ed196.txt"
+ },
+ "https://about.roblox.com/newsroom/2026/12/how-roblox-uses-ai-to-review-30000-code-changes-a-week": {
+  "file": "q-bc1d876a8509b8a8.txt"
+ },
+ "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/": {
+  "file": "q-7f632ad446ed2f4f.txt"
+ },
+ "https://www.wired.com/story/postmates-delivery-robot-serve/": {
+  "file": "q-ca93e0d6b587c2ed.txt"
+ },
+ "https://www.aol.com/articles/humans-robots-peacefully-co-exist-081101253.html": {
+  "file": "q-8d6817d8d0c875f5.txt"
+ },
+ "https://www.thebolditalic.com/why-do-i-want-to-kick-those-cute-little-food-delivery-robots/": {
+  "file": "q-0628ad455e8d08f8.txt"
+ },
+ "https://www.starship.xyz/faq/": {
+  "file": "q-7d1a5a637a6b56c3.txt"
+ },
+ "https://arxiv.org/pdf/2404.09844": {
+  "file": "q-8159f975021be53c.txt"
+ },
+ "https://www.nature.com/articles/s41598-026-74160-9": {
+  "file": "q-6f04df29d59de1a4.txt"
+ },
+ "https://6abc.com/post/woman-arrested-blocking-delivery-robot-center-city-philadelphia-confrontation/19941323/": {
+  "file": "q-7246f5a09c7a8905.txt"
+ },
+ "https://www.aol.com/articles/had-way-backlash-over-delivery-230210224.html": {
+  "file": "q-c4864422631aa067.txt"
+ },
+ "https://www.aol.co.uk/articles/trial-using-robots-deliver-uber-162539000.html": {
+  "file": "q-c7d5d827a6d4c2c3.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1832483/000183248326000010/patr-20251231.htm": {
+  "file": "q-24cd39a4384e9ca5.txt"
+ },
+ "https://www.koreajoongangdaily.com/korea/gotcha-trick-question-catches-120-korea-university-students-cheating-with-ai/13034856": {
+  "file": "q-bdec3220a7585d7d.txt"
+ },
+ "https://www.koreaherald.com/article/10977370": {
+  "file": "q-b383d2844694a05a.txt"
+ },
+ "https://openai.com/index/why-language-models-hallucinate/": {
+  "file": "q-b0110fd5f48d337e.txt"
+ },
+ "https://arxiv.org/abs/2506.09038": {
+  "file": "q-541de258368a1a6d.txt"
+ },
+ "https://www.huffpost.com/entry/history-professor-ai-cheating-students_n_69178150e4b0781acfd62540": {
+  "file": "q-cdf2c203df5ad788.txt"
+ },
+ "https://www.anthropic.com/research/agents-judgment-calls": {
+  "file": "q-543233bf7b252649.txt"
+ },
+ "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/": {
+  "file": "q-027fd09d12ee96ff.txt"
+ },
+ "https://arxiv.org/abs/2304.02819": {
+  "file": "q-06d6228cfab5d183.txt"
+ },
+ "https://www.hani.co.kr/arti/society/society_general/1293018.html": {
+  "file": "q-5e7f0de26ec7eb19.txt"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "schema": "why-ladder/1",
+ "question": "What gives away AI use faster than any detector?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why did 164 people answer something they were never taught?",
+   "answer": "The exam was online and the item was outside the course, so an AI could fill the gap. About 120 admitted using AI; that they used it on this item is implied.",
+   "evidence": [
+    {
+     "url": "https://www.koreajoongangdaily.com/korea/gotcha-trick-question-catches-120-korea-university-students-cheating-with-ai/13034856",
+     "domain": "koreajoongangdaily.com",
+     "date": "2026-12-22",
+     "quote": "it concerned information that was not in the course materials for the exam"
+    },
+    {
+     "url": "https://www.koreaherald.com/article/10977370",
+     "domain": "koreaherald.com",
+     "date": "2026-12-22",
+     "quote": "Of them, 120 admitted to cheating during interviews with the professor."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "44 have not admitted it; some may have read widely, searched the web or guessed."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why would a chatbot answer when a student would stop?",
+   "answer": "Training rewards a guess over saying I do not know. This is a general habit, not shown for this exam, where the AI may simply have known.",
+   "evidence": [
+    {
+     "url": "https://openai.com/index/why-language-models-hallucinate/",
+     "domain": "openai.com",
+     "date": "2025-09-05",
+     "quote": "standard training and evaluation procedures reward guessing over acknowledging uncertainty"
+    },
+    {
+     "url": "https://arxiv.org/abs/2506.09038",
+     "domain": "arxiv.org",
+     "date": "2025-06-10",
+     "quote": "abstention is an unsolved problem, and one where scaling models is of little use"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Newer models decline more: 52 percent against 1 percent in OpenAI's example."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did nobody using it notice the trap?",
+   "answer": "If you skipped the lesson you cannot see what is odd, and even experts tend to follow what the AI suggests.",
+   "evidence": [
+    {
+     "url": "https://www.huffpost.com/entry/history-professor-ai-cheating-students_n_69178150e4b0781acfd62540",
+     "domain": "huffpost.com",
+     "date": "2025-11-20",
+     "quote": "students do not know what they do not know"
+    },
+    {
+     "url": "https://www.anthropic.com/research/agents-judgment-calls",
+     "domain": "anthropic.com",
+     "date": "2026-10-27",
+     "quote": "analysts went with their agent’s lean 86% of the time"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Some may have noticed and answered anyway; no one has reported asking them."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why not just use AI-detecting software?",
+   "answer": "Early detectors missed most AI text and wrongly accused some people, especially those writing in a second language.",
+   "evidence": [
+    {
+     "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/",
+     "domain": "openai.com",
+     "date": "2023-01-31",
+     "quote": "the AI classifier is no longer available due to its low rate of accuracy"
+    },
+    {
+     "url": "https://arxiv.org/abs/2304.02819",
+     "domain": "arxiv.org",
+     "date": "2023-04-06",
+     "quote": "these detectors consistently misclassify non-native English writing samples as AI-generated"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Tools have improved: Pangram says its own test found zero false positives across nine sets of essays."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why did so many confess?",
+   "answer": "The first message offered what looked like a softer landing: a spoken exam that could earn marks, against the discipline committee. The motive is our inference.",
+   "evidence": [
+    {
+     "url": "https://www.hani.co.kr/arti/society/society_general/1293018.html",
+     "domain": "hani.co.kr",
+     "date": "2026-12-21",
+     "quote": "부정행위를 인정하고 구술시험에 응시할 경우 구술시험 결과에 따라 추가 점수를 부여한다"
+    },
+    {
+     "url": "https://www.huffpost.com/entry/history-professor-ai-cheating-students_n_69178150e4b0781acfd62540",
+     "domain": "huffpost.com",
+     "date": "2025-11-20",
+     "quote": "gave them the opportunity to admit to using AI before they were locked into failing the class"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "The university says those who admitted it face discipline, so the landing may not be soft. Such an offer can also push a frightened innocent person to admit it."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "A trap the course never taught, followed by a conversation. At Korea University 164 of 956 students were flagged and about 120 then admitted using AI, but the trap alone was not proof and nobody has compared it with a detector.",
+  "open_question": "What was the question?"
+ }
+}

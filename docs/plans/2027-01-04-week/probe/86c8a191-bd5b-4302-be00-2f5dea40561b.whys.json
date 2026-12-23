@@ -1,0 +1,160 @@
+{
+ "schema": "why-ladder/1",
+ "question": "When a gadget reads your brain, what does the company that sold it get to keep?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does the company keep your readings at all?",
+   "answer": "What you buy is a guess about sleep or focus, made from a faint hum picked up by a few pads. Heads differ, even in the thickness of the skull, so the software that guesses has to learn from many people's readings.",
+   "evidence": [
+    {
+     "url": "https://choosemuse.com/pages/privacy",
+     "domain": "choosemuse.com",
+     "date": "2026-09-29",
+     "quote": "that power Muse features such as sleep staging and brain-health metrics"
+    },
+    {
+     "url": "https://dcode.ai/docs",
+     "domain": "dcode.ai",
+     "date": "2026-12-22",
+     "quote": "often overwhelm the neural signatures researchers seek to measure"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "A December 2026 preprint found trained models beat untrained copies by a median of only 1.00 percentage point on useful tasks. Meta reported the same month that its model improved with size and training."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why learn from customers and not from recordings that already exist?",
+   "answer": "Public recordings from the scalp are fewer: the largest pile we found holds 61,415 hours, while Muse says its wearers have given it over 1 billion minutes. The sizes are documented. That this is the motive is our inference.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/html/2510.21585",
+     "domain": "arxiv.org",
+     "date": "2026-12-22",
+     "quote": "61,415 hours of recordings drawn from 92 different sources"
+    },
+    {
+     "url": "https://choosemuse.com/blogs/news/consumer-brain-health-wearables-eeg",
+     "domain": "choosemuse.com",
+     "date": "2026-06-23",
+     "quote": "over 1 billion minutes of at-home EEG data"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Meta trained on 113,000 hours of public recordings of five kinds and Piramidal on more than 4 million hours from hospitals and public sets; Emotiv says its pile was gathered largely by researchers."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does the company want more than the sale of the headband?",
+   "answer": "A headband is sold once. An AI trained on many heads can be rented to other firms for years, in a business where the hardware is costly. The offers are documented; how much they matter to the makers is our inference.",
+   "evidence": [
+    {
+     "url": "https://dcode.ai/docs",
+     "domain": "dcode.ai",
+     "date": "2026-12-22",
+     "quote": "Per-unit licensing that scales with shipment volume"
+    },
+    {
+     "url": "https://pulitzercenter.org/stories/scramble-your-brain-data",
+     "domain": "pulitzercenter.org",
+     "date": "2026-11-04",
+     "quote": "Neurotech is not cheap"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "No maker found reports its income from models or data, so it may be small."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why is the company allowed to do this?",
+   "answer": "In the United States, medical privacy law does not cover firms outside health care, and firms often need no consent once names are removed or readings are grouped.",
+   "evidence": [
+    {
+     "url": "https://www.hhs.gov/hipaa/for-professionals/covered-entities/index.html",
+     "domain": "hhs.gov",
+     "date": "2024-08-21",
+     "quote": "it does not have to comply with the HIPAA Rules"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11951885/",
+     "domain": "pmc.ncbi.nlm.nih.gov",
+     "date": "2025-03-28",
+     "quote": "For de-identified and aggregate data, companies often do not need to obtain consumer consent"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The FTC, state privacy laws and EU law still apply in places; California adds a workplace ban in 2027."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does taking the name off not settle it?",
+   "answer": "A brain recording can carry a pattern that belongs to one person, a bit like a fingerprint. In a December 2026 paper, training on recordings made five AI models much better at telling who someone was.",
+   "evidence": [
+    {
+     "url": "https://arxiv.org/html/2612.32939",
+     "domain": "arxiv.org",
+     "date": "2026-12-20",
+     "quote": "subject BA increases in 24 of the 25 pairs, with a median increase of 16.52 percentage points."
+    },
+    {
+     "url": "https://www.neurofounders.co/articles/can-eeg-data-ever-be-truly-anonymous",
+     "domain": "neurofounders.co",
+     "date": "2026-09-08",
+     "quote": "EEG recordings can contain stable patterns unique to individuals."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The paper has not been checked by other scientists, matched people only inside a known group and did not test Muse or Emotiv. Nobody is shown to have picked a person out of either firm's recordings."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 6,
+   "question": "Why can a customer not just ask for the reading back?",
+   "answer": "Once a reading has trained an AI, it is mixed in with everybody else's. Emotiv's policy says one person's share cannot be separated out afterwards, and Science says removal is near impossible.",
+   "evidence": [
+    {
+     "url": "https://id.emotiv.com/privacy/privacy_policy/",
+     "domain": "id.emotiv.com",
+     "date": "2026-12-01",
+     "quote": "individual contributions cannot be isolated from model weights once training is complete"
+    },
+    {
+     "url": "https://pulitzercenter.org/stories/scramble-your-brain-data",
+     "domain": "pulitzercenter.org",
+     "date": "2026-11-04",
+     "quote": "When user data get embedded into an AI system they are near-impossible to remove."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Emotiv says it asks people to opt in before their readings train its model, and that by default recordings stay on the user's device. Muse's policy gives a general right to object."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "The maker gets a recording it can learn from and an AI that keeps what it learned. Muse, Emotiv and Neurable all now say in writing that readings can help train their AI, and no published price for those readings was found.",
+  "open_question": "If your staff's readings had already trained a supplier's AI, what would you want that supplier to be able to show you?"
+ }
+}
