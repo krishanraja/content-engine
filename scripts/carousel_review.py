@@ -12,6 +12,17 @@ import carousel_layout
 sys.path.insert(0, str(Path(__file__).resolve().parent / 'post-pack'))
 from pack_review import PRIVATE_MARKER, private_path, stylesheet, write_private_html  # noqa: E402
 
+IMAGE_LIMIT = 8 * 1024 * 1024
+
+
+def check_sources(paths, deck):
+    """Bound a standalone review before reading images into memory or running the detector."""
+    if carousel_format.drawn_problems(paths, deck=deck):
+        raise ValueError('Give every slide once in deck order.')
+    for i, path in enumerate(map(Path, paths), 1):
+        if not path.is_file() or not 0 < path.stat().st_size <= IMAGE_LIMIT:
+            raise ValueError(f'Card {i} needs a PNG of at most 8 MiB.')
+
 
 def destination(target, exclude):
     try:
@@ -23,10 +34,10 @@ def destination(target, exclude):
 def picture(path, digest, card, number, margin):
     # Bind the pixels shown to the same candidate measured before any installation.
     with path.open('rb') as source:
-        raw = source.read(8 * 1024 * 1024 + 1)
-    if (len(raw) > 8 * 1024 * 1024 or not raw.startswith(b'\x89PNG\r\n\x1a\n')
+        raw = source.read(IMAGE_LIMIT + 1)
+    if (len(raw) > IMAGE_LIMIT or not raw.startswith(b'\x89PNG\r\n\x1a\n')
             or hashlib.sha256(raw).hexdigest() != digest):
-        raise ValueError(f'Card {number} changed or is not a PNG under 8 MiB. Check the set again.')
+        raise ValueError(f'Card {number} changed or is not a PNG of at most 8 MiB. Check the set again.')
     width, height = card['size']
     guides = ''
     if number > 1:

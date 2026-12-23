@@ -408,6 +408,40 @@ class TheOneMakeRoute(unittest.TestCase):
             self.assertFalse(calls)
             self.assertFalse(list(out.iterdir()))
 
+    def test_standalone_review_refuses_oversized_input_and_a_temporary_deck_swap_before_analysis(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            out = root / 'cards'
+            out.mkdir()
+            report = root / 'review.html'
+            deck = self.deck_file(tmp)
+            paths = [out / f'slide-{i:02d}.png' for i in range(1, 7)]
+            for path in paths:
+                path.write_bytes(b'test')
+            args = ['--cards', '--deck', str(deck), '--report', str(report), *map(str, paths)]
+            original = deck.read_bytes()
+            read = carousel_check.receipt
+
+            def swapped(*args):
+                deck.write_bytes(original + b' ')
+                try:
+                    return read(*args)
+                finally:
+                    deck.write_bytes(original)
+
+            with mock.patch.object(carousel_check, 'cards_problems') as analyse:
+                with mock.patch.object(carousel_check, 'receipt', side_effect=swapped) as snapshot:
+                    self.assertEqual(carousel_check.main(args), 2)
+                    snapshot.assert_called_once()
+                with paths[-1].open('wb') as stream:
+                    stream.truncate(8 * 1024 * 1024 + 1)
+                with mock.patch.object(carousel_check, 'receipt') as snapshot:
+                    self.assertEqual(carousel_check.main(args), 2)
+                    snapshot.assert_not_called()
+                analyse.assert_not_called()
+            self.assertEqual(deck.read_bytes(), original)
+            self.assertFalse(report.exists())
+
     def test_standalone_layout_check_is_a_snapshot_without_a_maker_receipt(self):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp).resolve() / 'cards'

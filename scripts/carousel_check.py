@@ -70,6 +70,7 @@ What it refuses (each is what a Git deck of 12 or 13 Nov got wrong; docs/CAROUSE
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -368,16 +369,13 @@ def receipt(paths: list, deck_path: str | None = None, found: list | None = None
     """What the make route and the manifest read: passed, the slides' sha256s in order, the deck's sha256, who made it
     (made_by: carousel_make, the one route) and the first slide's sha256 as make_covers.py's covers.json records it.
     The manifest refuses a receipt with no deck, no set or made by anything but carousel_make."""
-    import hashlib
-
-    def sha(p):
-        return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-    deck = json.loads(Path(deck_path).read_text(encoding='utf-8')) if deck_path else {}
+    raw = Path(deck_path).read_bytes() if deck_path else None
+    deck = json.loads(raw.decode('utf-8')) if raw is not None else {}
     return {'schema': 'carousel-receipt/1', 'passed': not found, 'problems': list(found or []),
             'format': 'config/carousel-format.json', 'set': deck.get('set'), 'piece': deck.get('piece'),
-            'deck_sha256': sha(deck_path) if deck_path else None, 'made_by': made_by,
+            'deck_sha256': hashlib.sha256(raw).hexdigest() if raw is not None else None, 'made_by': made_by,
             'first_slide_sha256': first_slide_sha256,
-            'slides': [{'file': Path(p).name, 'sha256': sha(p)} for p in paths]}
+            'slides': [{'file': Path(p).name, 'sha256': hashlib.sha256(Path(p).read_bytes()).hexdigest()} for p in paths]}
 
 
 def main(argv=None) -> int:
@@ -415,7 +413,10 @@ def main(argv=None) -> int:
                 import carousel_review
                 if not deck or issues:
                     raise ValueError('Check the deck before requesting a layout report. ' + ' '.join(issues))
+                carousel_review.check_sources(rest, deck)
                 inputs = receipt(rest, deck_path)
+                if inputs['deck_sha256'] != hashlib.sha256(raw).hexdigest():
+                    raise ValueError('The deck changed before the layout check. Run it again.')
             found, cards = cards_problems(rest, deck)
             found = issues + found
             if report:
