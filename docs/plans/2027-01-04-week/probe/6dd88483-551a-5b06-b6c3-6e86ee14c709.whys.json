@@ -1,0 +1,171 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How do you work out whether your AI bill is normal, and which part of it could suddenly jump?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why can you not just compare your AI bill with the average?",
+   "answer": "Because the spending is bunched at the top, and a few giants drag the average up. On Ramp, 1% of the firms buying AI pay 85% of the bill. A survey of executives in seven countries, which does not use Ramp's data, finds the same shape: 2% of firms account for over half of the AI spending.",
+   "evidence": [
+    {
+     "url": "https://ramp.com/blog/how-to-set-an-ai-budget",
+     "domain": "ramp.com",
+     "date": "2026-12-01",
+     "quote": "Dollars are concentrated: 1% of AI-buying businesses contribute 85% of AI spend."
+    },
+    {
+     "url": "https://www.nber.org/papers/w34836",
+     "domain": "nber.org",
+     "date": "2026-10-01",
+     "quote": "This AI spending is highly concentrated, with just 2% of firms accounting for over 50% of total spending."
+    },
+    {
+     "url": "https://www.atlantafed.org/research-and-data/publications/policy-hub-macroblog/2026/05/06/how-much-firms-spending-on-ai-and-what-will-happen-to-headcounts",
+     "domain": "atlantafed.org",
+     "date": "2026-05-06",
+     "quote": "This 14-fold gap between leading adopters and the median firm highlights a highly skewed distribution of AI investment intensity."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The size of the gap depends on who is asked. The Atlanta Fed's survey puts the start of the top tenth at 14 times the middle firm, so about 600 to 1 describes the far tip of Ramp's customers, not America. Ordinary software and adverts are lopsided too."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why do only some firms run up the big bills?",
+   "answer": "Because the biggest use sits in engineering teams, and the heaviest buyers are mostly technology, finance and technical firms with investors' money behind them. So normal depends on the trade: on Ramp's chart, $6.92 a worker in construction and $102.11 in software and media. Who they are is documented; that this is the reason is a fair reading.",
+   "evidence": [
+    {
+     "url": "https://ramp.com/data/ai-index-nov-2026",
+     "domain": "ramp.com",
+     "date": "2026-11-11",
+     "quote": "That top 1% is also highly correlated, largely made up of VC-backed companies in tech, finance, and technical services."
+    },
+    {
+     "url": "https://ramp.com/data/ai-index-nov-2026",
+     "domain": "ramp.com",
+     "date": "2026-11-11",
+     "quote": "In October, Engineering teams drove 72% of all classified spend"
+    },
+    {
+     "url": "https://www.census.gov/library/working-papers/2026/adrm/CES-WP-26-25.html",
+     "domain": "census.gov",
+     "date": "2026-04-15",
+     "quote": "AI use is substantially higher in large firms and knowledge-intensive sectors"
+    },
+    {
+     "url": "https://techcrunch.com/2026/11/06/ramp-data-shows-ai-spending-stalling-just-as-anthropic-nears-its-ipo/",
+     "domain": "techcrunch.com",
+     "date": "2026-11-06",
+     "quote": "it's not necessarily true that a doctor's office or a car dealership will need to spend that much on AI"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The middle venture-backed firm spends about $105 a head, far below $9,656, so backing alone does not explain the top. Ramp's description is of the 1% that bring in most money, not strictly the top 1% per worker. Size matters too: the middle bill is $28.57 a worker in the smallest firms and $4.90 in mid-market ones."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does engineering work cost so much more to do with AI?",
+   "answer": "Because a coding helper can work through the day and one person can run several at once, while someone asking a few questions cannot spend like that. This is true of heavy users, not of everyone.",
+   "evidence": [
+    {
+     "url": "https://www.databricks.com/blog/introducing-databricks-ai-index-state-enterprise-ai-tokenomics",
+     "domain": "databricks.com",
+     "date": "2026-11-16",
+     "quote": "A developer running coding agents throughout the day has very different consumption patterns from those of an employee who asks an AI assistant a few questions a day."
+    },
+    {
+     "url": "https://cdn.openai.com/pdf/5d1e1489-21c0-43e4-9d42-f87efdbf0082/the-shift-to-agentic-ai-evidence-from-codex.pdf",
+     "domain": "cdn.openai.com",
+     "date": "2026-12-22",
+     "quote": "They delegate tasks, run work in parallel, reuse codified workflows"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Strong: Ramp finds most use is still started and supervised by staff in working hours, and about two thirds of organisational users in OpenAI's study never ran two jobs at once in the week measured."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why does all that use push up one firm's bill and not another's?",
+   "answer": "Because there are two ways to pay. A seat is a flat price per person, so it costs the same however hard it is worked. A meter charges for every use, so the bill follows the work. How each is charged is documented; which of the two the middle firm mostly buys is not published.",
+   "evidence": [
+    {
+     "url": "https://leanopstech.com/blog/ai-spend-per-employee/",
+     "domain": "leanopstech.com",
+     "date": "2026-11-22",
+     "quote": "So a 50-person company with 10 people on a $20 chat seat shows up as $4 per employee, not $20."
+    },
+    {
+     "url": "https://ramp.com/blog/how-to-set-an-ai-budget",
+     "domain": "ramp.com",
+     "date": "2026-12-01",
+     "quote": "over 9 in 10 haven't paid for API or inference spend"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+     "domain": "sec.gov",
+     "date": "2026-11-18",
+     "quote": "customers pay for usage, which is metered in tokens and priced according to the model selected"
+    },
+    {
+     "url": "https://leanopstech.com/blog/ai-spend-per-employee/",
+     "domain": "leanopstech.com",
+     "date": "2026-11-22",
+     "quote": "A chat seat is capped by design."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "What either group buys is not published, so this explains how a bill can jump, not what the middle firm has bought. Free tools, private accounts and AI bundled into other bills are missed, so its true figure is probably somewhat higher."
+   },
+   "mechanism_type": "pricing: flat seat or meter",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does a meter need a limit when a seat does not?",
+   "answer": "Because a meter follows use, and use can jump inside a month. One support team on Ramp went from $260 a month to $1,830 in a single month, because its helper bot was charged for each request. Firms with heavy users now set limits: Uber allows each employee $1,500 a month for each AI coding tool.",
+   "evidence": [
+    {
+     "url": "https://ramp.com/blog/how-to-set-an-ai-budget",
+     "domain": "ramp.com",
+     "date": "2026-12-01",
+     "quote": "A support team paid $260 a month"
+    },
+    {
+     "url": "https://ramp.com/blog/how-to-set-an-ai-budget",
+     "domain": "ramp.com",
+     "date": "2026-12-01",
+     "quote": "the bill was $1,830"
+    },
+    {
+     "url": "https://www.pymnts.com/news/artificial-intelligence/2026/tech-giants-ration-premium-ai-as-company-budgets-hold/",
+     "domain": "pymnts.com",
+     "date": "2026-11-06",
+     "quote": "Uber now limits each employee to $1,500 in monthly token spending per AI coding tool, such as Anthropic's Claude Code or Cursor"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Not every jump is waste. One Ramp engineer ran about $100,000 of security scans in a week, and it was approved. Nothing in the research tests whether limits save money."
+   },
+   "mechanism_type": null,
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "On Ramp, the middle firm paying for AI spent $16.10 per worker in November 2026; in healthcare it was $3.56, and in software and media $102.11. The part of a bill that can jump is the part charged by use: one support team went from $260 one month to $1,830 the next.",
+  "open_question": "Which lines of your own AI bill are on a meter, and who would hear about it first if one of them jumped?"
+ }
+}

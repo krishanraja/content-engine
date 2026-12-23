@@ -1,0 +1,153 @@
+{
+ "schema": "why-ladder/1",
+ "question": "If everyone at work is using AI, how would you know it is actually helping?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why can't you tell from how much people use it?",
+   "answer": "Because once people know they are counted, some work to the count. A target of 200 questions a month produced a crowd at exactly 200, and a staff-built league table at Amazon produced padding.",
+   "evidence": [
+    {
+     "url": "https://camo.hku.hk/nano-case-2medtech/",
+     "domain": "camo.hku.hk",
+     "date": "2026-01-14",
+     "quote": "a large share of employees recorded exactly 200 queries, just enough to avoid penalties."
+    },
+    {
+     "url": "https://www.hcamag.com/us/specialization/hr-technology/amazon-shuts-down-ai-leaderboard-after-tokenmaxxing/577189",
+     "domain": "hcamag.com",
+     "date": "2026-06-01",
+     "quote": "the leaderboard had pushed up costs as workers padded their token consumption"
+    },
+    {
+     "url": "https://blog.pragmaticengineer.com/the-pulse-tokenmaxxing-as-a-weird-new-trend/",
+     "domain": "blog.pragmaticengineer.com",
+     "date": "2026-04-23",
+     "quote": "Prompt it a few more times, then throw the whole thing away"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The quota did get people using the tool, and Amazon still says usage tracks outputs that matter."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Then why do firms count use and not results?",
+   "answer": "Because use is easy to see, while the results of office work are hard to see and harder still to credit to one tool.",
+   "evidence": [
+    {
+     "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf",
+     "domain": "web.mit.edu",
+     "date": "1975-12-01",
+     "quote": "some parts of the task are highly visible while other parts are not."
+    },
+    {
+     "url": "https://martinfowler.com/bliki/CannotMeasureProductivity.html",
+     "domain": "martinfowler.com",
+     "date": "2003-08-29",
+     "quote": "the reason we can't measure productivity is because we can't measure output."
+    },
+    {
+     "url": "https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/",
+     "domain": "fortune.com",
+     "date": "2026-05-26",
+     "quote": "it’s very hard to draw a line between one of those stats and"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Support desks and developer trials did count finished work, so it is hard but not impossible."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why not simply ask people whether it helps?",
+   "answer": "Because feelings are not a clock. In one trial 16 programmers misjudged AI's effect on their time by 40 points on average. In a very small British test, three civil servants did worse at spreadsheets than diaries had suggested.",
+   "evidence": [
+    {
+     "url": "https://metr.org/blog/2026-05-11-ai-usage-survey/",
+     "domain": "metr.org",
+     "date": "2026-05-11",
+     "quote": "people overestimated AI’s effect on their time spent on tasks by 40 percentage points on average."
+    },
+    {
+     "url": "https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf",
+     "domain": "assets.publishing.service.gov.uk",
+     "date": "2025-08-31",
+     "quote": "more slowly and to a worse quality and accuracy than non-users, conflicting time savings reported in the diary study for data analysis."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Asking does not always flatter: Anthropic's index got a smaller US productivity gain from workers' reports than from industry data."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why do bosses settle for a quick number?",
+   "answer": "Because many feel their job rides on AI, and sellers supply a ready-made figure that multiplies clicks by a set time and a wage. Each half is documented; that one leads to the other is our reading.",
+   "evidence": [
+    {
+     "url": "https://www.bcg.com/publications/2026/as-ai-investments-surge-ceos-take-the-lead",
+     "domain": "bcg.com",
+     "date": "2026-01-12",
+     "quote": "half of CEOs believe that their job is on the line if AI does not pay off."
+    },
+    {
+     "url": "https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles",
+     "domain": "newsroom.ibm.com",
+     "date": "2025-05-06",
+     "quote": "the risk of falling behind drives investment in some technologies before they have a clear understanding of the value"
+    },
+    {
+     "url": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard",
+     "domain": "learn.microsoft.com",
+     "date": "2026-12-22",
+     "quote": "These are broad approximations based on the best available research rather than precise calculations."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "In a research survey, executives candidly reported a gain of only 0.2% a year. No named firm was found misusing the dashboard."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why not run a fair test instead?",
+   "answer": "Because it needs a before picture and a group without the tool. The Home Office had no before picture, and one research group found more programmers refusing to work without AI.",
+   "evidence": [
+    {
+     "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+     "domain": "metr.org",
+     "date": "2026-02-24",
+     "quote": "a significant increase in developers choosing not to participate in the study because they do not wish to work without AI"
+    },
+    {
+     "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report",
+     "domain": "gov.uk",
+     "date": "2026-12-15",
+     "quote": "with no baseline output measures, it was not possible to determine whether time saved translated into productivity gains."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Microsoft, Accenture and a third firm did run fair trials on 4,867 developers, so not testing is often a choice. The research group also says cutting its pay from $150 to $50 an hour probably put some people off."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "A count of AI use can be a fair early sign that people have tried it, and stops saying much once a fine or a prize hangs on it. Several studies that counted finished work against a comparison group did find real gains.",
+  "open_question": "If your AI number doubled tomorrow, what else in the business would you expect to change?"
+ }
+}

@@ -1,0 +1,1394 @@
+{
+ "0e8a3855-9d61-5a02-a5f7-7d8f9798ff19": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 7,
+  "mechanism_rungs": 2,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "eir-parts.net",
+     "president.jp",
+     "toyokeizai.net"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "businessinsider.jp",
+     "toto.com"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "eir-parts.net",
+     "mdpi.com",
+     "toyokeizai.net"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "businessinsider.jp",
+     "tomshardware.com",
+     "toto.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "businessinsider.jp",
+     "eir-parts.net",
+     "toto.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "32efd76f-4eaf-58dc-b5a6-e1df83f3f19e": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 11,
+  "mechanism_rungs": 2,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "berkeley.edu",
+     "mecka.ai",
+     "stockanalysis.com"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "berkeley.edu",
+     "technologyreview.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "berkeley.edu",
+     "yahoo.com"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "chinatalk.media",
+     "npr.org",
+     "theguardian.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "anthropic.com",
+     "businessinsider.com",
+     "npr.org",
+     "theguardian.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "36a5de8a-6be1-4db4-a554-71629c243a1f": {
+  "schema": "whys-probe/1",
+  "documented": 5,
+  "inferred": 0,
+  "sites": 10,
+  "mechanism_rungs": 1,
+  "counter_rungs": 5,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "digiday.com",
+     "npr.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "nbcnews.com",
+     "scmp.com",
+     "theverge.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "meta.ai",
+     "scmp.com"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "asa.org.uk",
+     "cornell.edu",
+     "thebrandbeat.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "digiday.com",
+     "thebrandbeat.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "388c764e-318d-4225-a931-d117a47f13ad": {
+  "schema": "whys-probe/1",
+  "documented": 5,
+  "inferred": 0,
+  "sites": 9,
+  "mechanism_rungs": 0,
+  "counter_rungs": 5,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "metr.org",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "openai.com",
+     "siliconcontinent.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "aisi.gov.uk",
+     "anthropic.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "bankofengland.co.uk",
+     "time.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "europa.eu",
+     "metr.org",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "3af5ca7f-d773-5e09-824c-1c85a26ca025": {
+  "schema": "whys-probe/1",
+  "documented": 5,
+  "inferred": 0,
+  "sites": 11,
+  "mechanism_rungs": 0,
+  "counter_rungs": 5,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "therecord.media",
+     "yahoo.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "mercor.com",
+     "stockanalysis.com",
+     "yahoo.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "epoch.ai",
+     "technologyreview.com",
+     "wired.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arstechnica.com",
+     "cornell.edu",
+     "technologyreview.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "cornell.edu",
+     "courtlistener.com",
+     "techpolicy.press"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "3f223293-f590-5620-aeae-fd75fb042e94": {
+  "schema": "whys-probe/1",
+  "documented": 5,
+  "inferred": 0,
+  "sites": 10,
+  "mechanism_rungs": 1,
+  "counter_rungs": 5,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "archives.gov",
+     "cornell.edu"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "bbc.com",
+     "repec.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "archives.gov",
+     "nps.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "blm.gov",
+     "halterhq.com",
+     "ndsu.edu"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "dairynews.today",
+     "halterhq.com",
+     "nofence.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "41f3a946-2596-4b39-ad96-e21651009f17": {
+  "schema": "whys-probe/1",
+  "documented": 0,
+  "inferred": 0,
+  "sites": 0,
+  "mechanism_rungs": 0,
+  "counter_rungs": 0,
+  "landing_ok": true,
+  "unreadable": [
+   {
+    "url": "https://camo.hku.hk/nano-case-2medtech/",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://www.hcamag.com/us/specialization/hr-technology/amazon-shuts-down-ai-leaderboard-after-tokenmaxxing/577189",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://blog.pragmaticengineer.com/the-pulse-tokenmaxxing-as-a-weird-new-trend/",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://martinfowler.com/bliki/CannotMeasureProductivity.html",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://metr.org/blog/2026-05-11-ai-usage-survey/",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://assets.publishing.service.gov.uk/media/68adbe409e1cebdd2c96a19d/dbt-microsoft-365-copilot-evaluation.pdf",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://www.bcg.com/publications/2026/as-ai-investments-surge-ceos-take-the-lead",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://newsroom.ibm.com/2025-05-06-ibm-study-ceos-double-down-on-ai-while-navigating-enterprise-hurdles",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/viva/insights/org-team-insights/copilot-dashboard",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+    "reason": "not cached"
+   },
+   {
+    "url": "https://www.gov.uk/government/publications/m365-copilot-evaluation-report/m365-copilot-evaluation-report",
+    "reason": "not cached"
+   }
+  ],
+  "problems": [
+   "The ladder stands on no verified site: verbatim quotes on two sites at least"
+  ],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "unread",
+    "verified_sites": [],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "unread",
+    "verified_sites": [],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "unread",
+    "verified_sites": [],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "inferred",
+    "counted": "unread",
+    "verified_sites": [],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "unread",
+    "verified_sites": [],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "6dd88483-551a-5b06-b6c3-6e86ee14c709": {
+  "schema": "whys-probe/1",
+  "documented": 5,
+  "inferred": 0,
+  "sites": 10,
+  "mechanism_rungs": 1,
+  "counter_rungs": 5,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "atlantafed.org",
+     "nber.org",
+     "ramp.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "census.gov",
+     "ramp.com",
+     "techcrunch.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "databricks.com",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "leanopstech.com",
+     "ramp.com",
+     "sec.gov"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "pymnts.com",
+     "ramp.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "756e9e20-e57f-51f2-a370-4b0d2e67e308": {
+  "schema": "whys-probe/1",
+  "documented": 3,
+  "inferred": 2,
+  "sites": 10,
+  "mechanism_rungs": 0,
+  "counter_rungs": 3,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "gallup.com",
+     "workday.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "gallup.com",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arizona.edu",
+     "leadwithai.co",
+     "sciencedaily.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "microsoft.com",
+     "mit.edu"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "nih.gov",
+     "workday.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "8287846b-6618-4a19-9fb8-23ad4eca2718": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 6,
+  "mechanism_rungs": 0,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "brookings.edu",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "abc.xyz",
+     "bis.org",
+     "fortune.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "bankofengland.co.uk",
+     "bis.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "bis.org",
+     "brookings.edu"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "bis.org",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "86c8a191-bd5b-4302-be00-2f5dea40561b": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 2,
+  "sites": 8,
+  "mechanism_rungs": 1,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "choosemuse.com",
+     "dcode.ai"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "arxiv.org",
+     "choosemuse.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "dcode.ai",
+     "pulitzercenter.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "hhs.gov",
+     "nih.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "neurofounders.co"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 6,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "emotiv.com",
+     "pulitzercenter.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "93197682-e741-5ae8-b197-f444c5720730": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 10,
+  "mechanism_rungs": 1,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "kr-asia.com",
+     "roblox.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "bloomberglinea.com",
+     "bls.gov",
+     "gamesindustry.biz"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "howtomarketagame.com",
+     "princeton.edu"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "kr-asia.com",
+     "substack.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "kr-asia.com",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "972ee60c-541f-5460-b18b-048f4cc8661e": {
+  "schema": "whys-probe/1",
+  "documented": 3,
+  "inferred": 2,
+  "sites": 9,
+  "mechanism_rungs": 1,
+  "counter_rungs": 3,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "caqh.org",
+     "fiercehealthcare.com",
+     "infinitus.ai",
+     "superdial.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "dataspring.com",
+     "govinfo.gov"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "caqh.org",
+     "govinfo.gov",
+     "hamiltonproject.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "sierra.ai",
+     "stedi.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "caqh.org",
+     "superdial.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "acfc263e-ff06-5263-af2e-2a1ed9eaee77": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 8,
+  "mechanism_rungs": 0,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "newscientist.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "nih.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "metascienceobservatory.org",
+     "nih.gov",
+     "retractionwatch.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "retractionwatch.com",
+     "stanford.edu"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "nature.com",
+     "newscientist.com",
+     "theconversation.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "be4f72fe-189a-539e-af28-1e06c360bcd1": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 2,
+  "sites": 6,
+  "mechanism_rungs": 1,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "metr.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "claude.dev",
+     "metr.org"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "arxiv.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "anthropic.com",
+     "nature.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 6,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "anthropic.com",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "e8e94638-7d01-5dd6-9271-c9e10aa1a14b": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 2,
+  "sites": 7,
+  "mechanism_rungs": 1,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "anthropic.com",
+     "sec.gov"
+    ],
+    "mechanism": true,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "ppc.land",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "sec.gov",
+     "yahoo.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "sec.gov",
+     "semianalysis.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "dwarkesh.com",
+     "fortune.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 6,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "dwarkesh.com",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "forty-three-tests-it-never-ran": {
+  "schema": "whys-probe/1",
+  "documented": 3,
+  "inferred": 1,
+  "sites": 7,
+  "mechanism_rungs": 0,
+  "counter_rungs": 3,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "openai.com",
+     "transluce.org"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "claude.com",
+     "substack.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "einpresswire.com",
+     "roblox.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "metr.org",
+     "substack.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "googly-eyes": {
+  "schema": "whys-probe/1",
+  "documented": 4,
+  "inferred": 1,
+  "sites": 9,
+  "mechanism_rungs": 0,
+  "counter_rungs": 4,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "aol.com",
+     "thebolditalic.com",
+     "wired.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "aol.com",
+     "starship.xyz"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "aol.com",
+     "arxiv.org",
+     "nature.com",
+     "thebolditalic.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "6abc.com",
+     "aol.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "aol.co.uk",
+     "sec.gov"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ },
+ "the-question-with-no-answer": {
+  "schema": "whys-probe/1",
+  "documented": 3,
+  "inferred": 2,
+  "sites": 7,
+  "mechanism_rungs": 0,
+  "counter_rungs": 3,
+  "landing_ok": true,
+  "unreadable": [],
+  "problems": [],
+  "rungs": [
+   {
+    "n": 1,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "koreaherald.com",
+     "koreajoongangdaily.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 2,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 3,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "anthropic.com",
+     "huffpost.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 4,
+    "claimed": "documented",
+    "counted": "documented",
+    "verified_sites": [
+     "arxiv.org",
+     "openai.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   },
+   {
+    "n": 5,
+    "claimed": "inferred",
+    "counted": "inferred",
+    "verified_sites": [
+     "hani.co.kr",
+     "huffpost.com"
+    ],
+    "mechanism": false,
+    "counter": true
+   }
+  ]
+ }
+}

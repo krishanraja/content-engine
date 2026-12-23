@@ -1,0 +1,159 @@
+{
+ "schema": "why-ladder/1",
+ "question": "What happens when a fence becomes software, and what do you still own when you stop paying?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why was barbed wire such a big change?",
+   "answer": "The prairie had grass but few trees, so wooden fences cost too much. Cheap steel wire let a farmer draw a line on treeless land for the first time.",
+   "evidence": [
+    {
+     "url": "https://www.archives.gov/education/lessons/barbed-wire",
+     "domain": "archives.gov",
+     "date": "2016-08-15",
+     "quote": "Wooden fences were costly and difficult to acquire on the prairie and plains, where few trees grew."
+    },
+    {
+     "url": "https://www.law.cornell.edu/supremecourt/text/143/275",
+     "domain": "law.cornell.edu",
+     "date": "2026-12-22",
+     "quote": "otherwise, owing to the great scarcity of wood, would have to be left unprotected."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Wire was not wanted everywhere. One owner of the patent told his salesmen not to expect much demand where farmers could still build brush and pole fences."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why did a cheap line matter so much?",
+   "answer": "Without a fence, other people's cattle could eat the crop and the farmer might get nothing for it. A cheap line made land safe to farm. Settlement and land values rose most in the counties with the least wood.",
+   "evidence": [
+    {
+     "url": "https://ideas.repec.org/a/oup/qjecon/v125y2010i2p767-810..html",
+     "domain": "ideas.repec.org",
+     "date": "2010-05-01",
+     "quote": "Without a fence, farmers risked uncompensated damage by others' livestock."
+    },
+    {
+     "url": "https://www.bbc.com/news/business-40448594",
+     "domain": "bbc.com",
+     "date": "2017-08-06",
+     "quote": "what the law says sometimes matters less than matters of simple practicality"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The leading study finds fencing had relatively little effect on how secure ownership was. What it made safer was using the land."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why did the cowboy lose his old job?",
+   "answer": "The fence did the holding that riders had done. Those who stayed on became ranch hands who tended the fence, made hay and fed the stock through the winter.",
+   "evidence": [
+    {
+     "url": "https://www.archives.gov/education/lessons/barbed-wire",
+     "domain": "archives.gov",
+     "date": "2016-08-15",
+     "quote": "meant the end of both the open range and the freedom of the rancher and cowboy"
+    },
+    {
+     "url": "https://www.nps.gov/grko/learn/historyculture/cowboys.htm",
+     "domain": "nps.gov",
+     "date": "2015-02-24",
+     "quote": "as ranch hands--tending a barbed wire fence"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Wire was not the only cause. The killing winter of 1886 to 1887 is put at more than $20 million of losses in Wyoming alone, and railways probably played a part."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why would a farmer swap wire for a line on a phone?",
+   "answer": "Because the line can move without posts, wire or a crew. The collar knows where the cow is. Near the line it makes a sound, then buzzes, then gives a pulse she feels as a shock. Moving the herd often lets grass recover, which is where much of the hoped-for gain lies.",
+   "evidence": [
+    {
+     "url": "https://www.blm.gov/blog/2025-05-07/schrodingers-fence-how-invisible-fences-corral-cows",
+     "domain": "blm.gov",
+     "date": "2025-05-07",
+     "quote": "we can increase fences at no extra cost"
+    },
+    {
+     "url": "https://www.ndsu.edu/agriculture/extension/publications/grazing-virtual-fence",
+     "domain": "ndsu.edu",
+     "date": "2026-03-17",
+     "quote": "without any additional materials or labor"
+    },
+    {
+     "url": "https://www.halterhq.com/animal-welfare-charter/system-overview",
+     "domain": "halterhq.com",
+     "date": "2026-12-22",
+     "quote": "The low-energy electric pulse is an aversive cue that cows experience as a shock if they choose to ignore the primary sound and vibration cues."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "It may not pay. A University of Arizona model found payback took nine years or more, and a 2026 UK study found collars unlikely to compete with electric fencing on intensive lowland beef farms."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does the new fence come with an ending?",
+   "answer": "Because the farmer owns the collar but rents what makes it work. Once bought, a wire fence owes nobody a fee. A drawn one stops when the account stops or the collar dies, and the price is set again at each renewal.",
+   "evidence": [
+    {
+     "url": "https://www.halterhq.com/legal/terms-of-service",
+     "domain": "halterhq.com",
+     "date": "2026-12-22",
+     "quote": "If you pay late, we can disable your account and charge interest."
+    },
+    {
+     "url": "https://www.halterhq.com/legal/terms-of-service",
+     "domain": "halterhq.com",
+     "date": "2026-12-22",
+     "quote": "these will only work while you have a subscription for the Services."
+    },
+    {
+     "url": "https://www.nofence.com/en-gb/product-and-subscription-terms-2026-10-23/",
+     "domain": "nofence.com",
+     "date": "2026-10-23",
+     "quote": "the Subscriber shall cease any further use of the Solution"
+    },
+    {
+     "url": "https://www.halterhq.com/legal/terms-of-service",
+     "domain": "halterhq.com",
+     "date": "2026-12-22",
+     "quote": "we will restrict access to the Services on your Hardware"
+    },
+    {
+     "url": "https://dairynews.today/news/halter_replaces_virtual_fencing_collars_and_compensates_dairy_farmers_7040096.html",
+     "domain": "dairynews.today",
+     "date": "2026-08-20",
+     "quote": "In some herds, many collars lost power at the same time, leaving cows without active virtual-boundary signals."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "No farmer switched off for not paying was found; the failures found were flat batteries and worn parts. Fees can be locked for a term, and Halter's New Zealand starting price was cut by 37% in 2024."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "A fence made of software can move every day at almost no cost, but it holds only while the collar works and somebody pays. The farmer owns the collar and rents the thing that makes it a fence.",
+  "open_question": "Which of the things your business relies on would still be standing the day after you stopped paying for them?"
+ }
+}

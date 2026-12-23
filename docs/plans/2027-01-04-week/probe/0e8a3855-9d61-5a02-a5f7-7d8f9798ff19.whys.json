@@ -1,0 +1,159 @@
+{
+ "schema": "why-ladder/1",
+ "question": "How did a toilet company end up earning most of its profit from parts for chip machines?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why does so small an arm bring in most of the profit?",
+   "answer": "It keeps about 46 yen of every 100 yen of sales, while bathrooms keep about 2.6 (our sums, April to September 2026). Bathrooms in Japan and China earn much less than they once did, which makes the share look bigger.",
+   "evidence": [
+    {
+     "url": "https://ssl4.eir-parts.net/doc/5332/tdnet/2905530/00.pdf",
+     "domain": "ssl4.eir-parts.net",
+     "date": "2026-11-05",
+     "quote": "39.6 billion yen 18.2 billion yen"
+    },
+    {
+     "url": "https://president.jp/articles/-/118140",
+     "domain": "president.jp",
+     "date": "2026-08-28",
+     "quote": "売上高1056億円に対して営業利益6億円、つまり利益率は0.6％"
+    },
+    {
+     "url": "https://toyokeizai.net/articles/-/912317",
+     "domain": "toyokeizai.net",
+     "date": "2025-10-22",
+     "quote": "2021年度の中国大陸事業は営業利益158億円と、全社営業利益の3割を稼いでいた。"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The share would be about 38%, not 54%, for the year to March 2026 if China had earned what it once did. A weak yen helped too. In April to June 2026 ceramics profit would have fallen 12% without the exchange rate. China is recovering."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why does it keep so much of each sale?",
+   "answer": "TOTO narrowed ceramics down to chip parts and moved its chucks into an automated factory in 2020, just as chip orders arrived. The head of the arm credits both the factory and the boom.",
+   "evidence": [
+    {
+     "url": "https://jp.toto.com/en/company/profile/message/",
+     "domain": "jp.toto.com",
+     "date": "2026-12-23",
+     "quote": "reached a historic turning point when, thanks to the shift to smart factory operations in 2020"
+    },
+    {
+     "url": "https://www.businessinsider.jp/article/2604-toto-why-semiconductor-business",
+     "domain": "businessinsider.jp",
+     "date": "2026-04-27",
+     "quote": "AIを中心とした半導体市況の活況という外的要因と、スマートファクトリー化による事業体質の改善という内的要因があります"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The market did much of the work: TOTO credited rising chip demand in the year of the jump, and nobody has measured the split. The narrowing was partly forced: the 2011 earthquake closed two plants that made fibre-optic parts."
+   },
+   "mechanism_type": "process",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why do chip makers keep buying the plates?",
+   "answer": "An electrically charged gas, used to carve the chips, wears the plates out. Taller memory chips need harsher gas, so TOTO says parts are being replaced more often.",
+   "evidence": [
+    {
+     "url": "https://ssl4.eir-parts.net/doc/5332/tdnet/2797826/00.pdf",
+     "domain": "ssl4.eir-parts.net",
+     "date": "2026-04-30",
+     "quote": "to harsher chamber environments, driving a trend toward more frequent component replacement."
+    },
+    {
+     "url": "https://toyokeizai.net/articles/-/912317",
+     "domain": "toyokeizai.net",
+     "date": "2025-10-22",
+     "quote": "静電チャックの交換需要が高まっているのだ"
+    },
+    {
+     "url": "https://www.mdpi.com/2075-4442/13/9/374",
+     "domain": "mdpi.com",
+     "date": "2025-08-22",
+     "quote": "Energetic ion bombardment from the plasma physically erodes fluorinated surface layers"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "In April 2026 TOTO said new orders had slowed because memory makers put DRAM first. It will not give the replacement share. Claims of a one-year life come from a business school and a shareholder, not from TOTO."
+   },
+   "mechanism_type": "physics",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why could a toilet maker make this part?",
+   "answer": "Both products need ceramic to be shaped, fired evenly and polished exactly, with few rejects.",
+   "evidence": [
+    {
+     "url": "https://jp.toto.com/en/company/profile/message/",
+     "domain": "jp.toto.com",
+     "date": "2026-12-23",
+     "quote": "originally emerged from the process of creating innovative production technology for sanitary ware, such as improving yields and heat control"
+    },
+    {
+     "url": "https://www.businessinsider.jp/article/2604-toto-why-semiconductor-business",
+     "domain": "businessinsider.jp",
+     "date": "2026-04-27",
+     "quote": "一見すると畑違いに見えますが、便器はかなり複雑な形をしています。"
+    },
+    {
+     "url": "https://www.tomshardware.com/tech-industry/from-toilets-to-chips-totos-electrostatic-chucks-are-becoming-a-crucial-element-of-modern-fabs",
+     "domain": "tomshardware.com",
+     "date": "2025-02-04",
+     "quote": "applying its expertise in molding and firing from its long history in toilet manufacturing"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Others do it without toilets: TOTO ranks itself second, and NGK and Shinko make chucks too."
+   },
+   "mechanism_type": null,
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why was the arm still alive when its moment came?",
+   "answer": "Its head says customers wanted the parts and stopping would have let them down. The president says each arm has at times paid for the other. No record from the time was found.",
+   "evidence": [
+    {
+     "url": "https://www.businessinsider.jp/article/2604-toto-why-semiconductor-business/?page=2",
+     "domain": "businessinsider.jp",
+     "date": "2026-04-27",
+     "quote": "苦しくてもここでやめたら、お客様に迷惑がかかる。だったら事業が継続できるように、自分たちが変わればいい。"
+    },
+    {
+     "url": "https://jp.toto.com/en/company/profile/message/",
+     "domain": "jp.toto.com",
+     "date": "2026-12-23",
+     "quote": "there have also been times when the opposite was true"
+    },
+    {
+     "url": "https://ssl4.eir-parts.net/doc/5332/ir_material_for_fiscal_ym2/77783/00.pdf",
+     "domain": "ssl4.eir-parts.net",
+     "date": "2009-04-30",
+     "quote": "To strengthen new businesses so that they become future profit centers for the TOTO Group"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "These are winners explaining a win. In 2009 ceramics was one of three bets, and we hear about the one that worked."
+   },
+   "mechanism_type": null,
+   "stop": null
+  }
+ ],
+ "landing": {
+  "shows": "TOTO kept a ceramics arm that lost money or made almost nothing for about 30 years, then narrowed it and automated it as chip orders surged. By April to September 2026 it made about 72% of the company's operating profit (our sum), helped by weak bathroom earnings.",
+  "open_question": "If the boom and the new factory arrived together, how much of the profit belongs to each?"
+ }
+}
