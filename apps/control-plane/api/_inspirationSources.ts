@@ -26,7 +26,9 @@
 //                ask may be answered by an idea's style_from. Krish, 2026-10-31: the Sunday run ignored his asks (a
 //                card dismissed on 26 Oct never reached it; one routed to study_style named its topic in his words).
 //   recent       pieces scheduled in the RECENT_DAYS before the week, with the must_cover ids each answered: the
-//                board may not offer them again (board_feed.py cover, no-repeat).
+//                board may not offer them again (board_feed.py cover, no-repeat). A piece he recorded that has not gone
+//                out is here however old it is, marked `waiting`: his four recordings of 17 Nov 2026 fell out of the 21
+//                days while nothing was published, and the January board was about to offer one of their stories again.
 //   style        on any card: the engine's read of it in this repository's style vocabulary (inspirationhouse tag-v4,
 //                facets.style; labelled origin 'engine_read'): the caption, motion, transition, camera, energy, script
 //                and production format, series and teaches ids it points to, `grounded` when built on his own words on
@@ -138,7 +140,8 @@ export interface Ask {
   url: string | null
 }
 
-export interface RecentPiece { id: string; idea: string; state: string | null; scheduled_for: string | null; series: string | null; covers: string[] }
+/** `waiting`: he recorded it (meta.takes_in) and it has not gone out, so its story is taken however old it is. */
+export interface RecentPiece { id: string; idea: string; state: string | null; scheduled_for: string | null; series: string | null; covers: string[]; waiting?: true }
 
 export interface InspirationBlock {
   routed: InspoCard[]
@@ -205,15 +208,22 @@ export function buildAsks(weekStart: string, items: Row[], skip: (r: Row) => boo
   return out.sort((a, b) => String(b.words_at).localeCompare(String(a.words_at)))
 }
 
-/** Pieces scheduled in the RECENT_DAYS before the week, with the must_cover ids each answered (meta.covers). */
+/** He recorded the piece and it has not gone out. */
+const waitingToGoOut = (r: Row): boolean => Boolean(r.meta?.takes_in) && !r.published_at && r.state !== 'published'
+
+/** Pieces scheduled in the RECENT_DAYS before the week, and every recorded piece still waiting to go out, with the
+ *  must_cover ids each answered (meta.covers). A piece read twice is listed once. */
 export function buildRecent(weekStart: string, rows: Row[]): RecentPiece[] {
   const start = Date.parse(`${weekStart}T00:00:00Z`)
   const since = new Date(start - RECENT_DAYS * 86_400_000).toISOString().slice(0, 10)
-  return rows.filter(r => r.scheduled_for && String(r.scheduled_for).slice(0, 10) >= since && String(r.scheduled_for).slice(0, 10) < weekStart)
+  const before = rows.filter(r => r.scheduled_for && String(r.scheduled_for).slice(0, 10) < weekStart)
+  return [...new Map(before.map(r => [String(r.id), r])).values()]
+    .filter(r => String(r.scheduled_for).slice(0, 10) >= since || waitingToGoOut(r))
     .map(r => {
       const held = r.meta?.covers && typeof r.meta.covers === 'object' && !Array.isArray(r.meta.covers) ? Object.values(r.meta.covers) : []
       const covers = [...new Set(held.flatMap(v => (Array.isArray(v) ? v : [])).filter((x): x is string => typeof x === 'string'))]
-      return { id: String(r.id), idea: String(r.idea || ''), state: r.state || null, scheduled_for: String(r.scheduled_for).slice(0, 10), series: r.lane_slot || null, covers }
+      return { id: String(r.id), idea: String(r.idea || ''), state: r.state || null, scheduled_for: String(r.scheduled_for).slice(0, 10), series: r.lane_slot || null, covers,
+        ...(waitingToGoOut(r) ? { waiting: true as const } : {}) }
     })
     .sort((a, b) => String(b.scheduled_for).localeCompare(String(a.scheduled_for)))
 }

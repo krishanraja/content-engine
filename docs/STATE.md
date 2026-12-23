@@ -78,8 +78,8 @@ The 36 known static shrink-limit findings did not increase.
   sign-off card; it writes the configs his presses name). `board-rebuild.yml` was removed with the old boards on 13 Nov.
 - **The publish board.** The one live board is Control Centre's Content tab (`config/boards.json`,
   `live_board.url`; `python3 scripts/post-pack/live_board.py <Monday> [day]`), drawn from this engine's view
-  (`GET /api/board/<Monday>/view`, `apps/control-plane/api/board/_view.ts`). The view's contract is 1.40.0
-  (`VIEW_CONTRACT_VERSION`, `_viewContract.ts`, read 21 Dec 2026; which version Control Centre pins was not rechecked that
+  (`GET /api/board/<Monday>/view`, `apps/control-plane/api/board/_view.ts`). The view's contract is 1.41.0
+  (`VIEW_CONTRACT_VERSION`, `_viewContract.ts`, read 23 Dec 2026; 1.41.0 adds each idea's `read.research_docs`; which version Control Centre pins was not rechecked that
   day). As it stood at 1.17.0 (pull request #745, 16 Nov 2026: a prompt's notes and an open in Claude
   Code, a press's `after`, stills on style options and `model.repeats`; the live view answered 1.17.0 on 16 Nov 2026).
   Control Centre pinned 1.17.0 from its pull request #926 (merged 16 Nov; its `tests/fixtures/board-view/PIN.json`, the
