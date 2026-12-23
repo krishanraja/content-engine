@@ -402,12 +402,13 @@ class CoverRun:
         crop = wide.get('crop_3x2')
         self.summary = dict(repeat=state, flags=count, repeat_sha256=self.inputs.get('repeat-gate.json'),
                             crop=bool(crop) if isinstance(crop, list) else None, other_day=data.get('date') != day)
-        self.summary.update(self.check_channels())
+        vertical = next(row for row in data['files'] if row['format'] == 'vertical')
+        self.summary.update(self.check_channels(vertical.get('regions')))
         self.check()
         for note in cover_notes(self.summary):
             warn(note)
 
-    def check_channels(self):
+    def check_channels(self, regions):
         # F43 is advisory. Retain the counts and the exact guide version, never OCR text or tool errors.
         import channel_safe
         raw = channel_safe.CONFIG.read_bytes()
@@ -420,7 +421,8 @@ class CoverRun:
                 check = channel_safe.frame_violations(self.path.parent / name, 'cover_tall', table=zones)
                 if check['pass'] is not None:
                     hits[fmt] = check['value']['count']
-        return dict(channel_hits=hits, zones_sha256=hashlib.sha256(raw).hexdigest())
+        return dict(channel_hits=hits, zones_sha256=hashlib.sha256(raw).hexdigest(),
+                    placement=channel_safe.cover_overlaps(regions, zones))
 
     def snapshot(self):
         folder = self.path.parent

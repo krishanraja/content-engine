@@ -93,6 +93,9 @@ def screenshot(browser, html, fmt, output):
         if fitted is not None:
             fitted["words"] = pg.evaluate("""() => (document.querySelector('.hl.fit') ||
                 document.querySelector('.fit'))?.innerText || ''""")
+        if fmt == "vertical":
+            fitted = {"words": pg.evaluate("""() => Array.from(document.querySelectorAll('.fit'),
+                e => e.innerText).join(' ')""")}
         if fmt == "carousel":
             # Read the selected, fitted headline from this very frame. The figure family also has a number.
             fitted = pg.evaluate("""() => {
@@ -193,7 +196,10 @@ def build(facts_path, out, systems, assets=None, review=None):
                     if channel == "substack":
                         # Measured always; it holds only once SUBSTACK_3X2_HOLDS is on (cover_outputs.py).
                         item["crop_3x2"] = cover_outputs.crop_3x2(regions)
-                    if channel in ("youtube", "substack") and fitted.get("words"):
+                    if channel == "vertical":
+                        # The tall JPEG is encoded directly from this PNG and shares its geometry.
+                        item["regions"] = regions
+                    if channel != "carousel" and fitted and fitted.get("words"):
                         item["headline"] = {"words": fitted["words"]}
                     vertical_family = families.get("vertical") if fmt in ("vertical", "carousel") else None
                     if channel == "carousel":

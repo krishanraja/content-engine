@@ -40,6 +40,7 @@
 .channels:has([name="vertical"]:checked) :is(img:first-child, .tall) { display: none }
 .channels:has([name="vertical"]:checked) :is(img + img, .vertical) { display: block }
 .channels:has([value="instagram_grid"]:checked) img { aspect-ratio: 3/4; object-fit: cover }
+.channels:has([value="instagram_profile"]:checked) .instagram_profile,
 .channels:has([value="instagram_reels"]:checked) .instagram_reels,
 .channels:has([value="tiktok"]:checked) .tiktok,
 .channels:has([value="youtube_shorts"]:checked) .youtube_shorts {

@@ -19,6 +19,23 @@ from ocr_guard import real_ocr  # noqa: E402
 
 
 class Zones(unittest.TestCase):
+    def test_tall_guide_checks_a_paper_edge_a_focus_point_and_text_separately(self):
+        table = channel_safe.load()
+        panel = dict(role='proof', left=90, top=710, right=913, bottom=1100)
+        focus = dict(role='subject', left=540, right=540, top=1580, bottom=1580)
+        title = dict(role='text', left=90, right=880, top=450, bottom=550)
+        self.assertEqual(channel_safe.cover_overlaps([panel, panel, focus, title], table), {
+            'proof': ['instagram_reels', 'tiktok'],
+            'subject': ['instagram_reels', 'tiktok', 'youtube_shorts']})
+        self.assertEqual(channel_safe.cover_overlaps([title], table), {})
+        self.assertEqual(channel_safe.cover_overlaps([dict(title, right=880.25)], table),
+                         {'text': ['instagram_reels']})
+        self.assertIsNone(channel_safe.cover_overlaps(None, table))
+        for bad in ([], [None], [dict(title, right=float('nan'))], [dict(title, left=True)],
+                    [dict(title, top=900)], [dict(title, role='source words')]):
+            with self.assertRaises(ValueError):
+                channel_safe.cover_overlaps(bad, table)
+
     def test_the_zone_table_is_never_looser_than_studio_config(self):
         # config/studio.json is bound into the signed media standard's hash, so its numbers change only with Krish;
         # the measured table may be stricter, never looser.

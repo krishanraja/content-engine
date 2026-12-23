@@ -152,7 +152,7 @@ class ReviewBrowser(unittest.TestCase):
         page.keyboard.press('Tab')
         self.assertTrue(page.locator('.channels .tall').is_visible())
         self.assertIn('1 possible text overlap', page.locator('.channels .tall').inner_text())
-        for channel in ('instagram_grid', 'instagram_reels', 'tiktok', 'youtube_shorts', 'full'):
+        for channel in ('instagram_grid', 'instagram_profile', 'instagram_reels', 'tiktok', 'youtube_shorts', 'full'):
             self.assertEqual(channel, page.locator(':focus:checked').input_value())
             box = page.locator('.phone img:visible').bounding_box()
             self.assertAlmostEqual(box['width'] / box['height'], .75 if channel == 'instagram_grid' else 9/16, places=2)

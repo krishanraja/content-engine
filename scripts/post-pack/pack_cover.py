@@ -6,6 +6,7 @@ import json
 import struct
 
 import library
+from pack_integrity import CHANNEL_NAMES
 
 
 def _preview_bytes(current, relative, limit):
@@ -49,8 +50,7 @@ def _tall(current, data):
     tall = _image(current, data, 'tall', 'Tall thumbnail')
     vertical = _image(current, data, 'vertical', 'Vertical cover')
     buttons, masks = [], []
-    for key, label in [('full', 'Full image'), ('instagram_grid', 'Grid'), ('instagram_reels', 'Reels'),
-                       ('tiktok', 'TikTok'), ('youtube_shorts', 'Shorts')]:
+    for key, label in [('full', 'Full image'), *CHANNEL_NAMES.items()]:
         checked = ' checked' if key == 'instagram_grid' else ''
         buttons.append(f'<label><input type="radio" name="platform" value="{key}"{checked}>{label}</label>')
         if key in ('full', 'instagram_grid'):
@@ -66,8 +66,9 @@ def _tall(current, data):
         return f'<p class="note {key}">{name} · {result}</p>'
 
     return f'''<details class="channels"><summary>Check the tall images</summary>
-<p>The grid shows the middle 3:4. Shading marks where controls or captions can hide the picture.
-Check graphics by eye. Positions can vary by device.</p>
+<p>Grid shows the middle 3:4. Profile shows the account row when a viewer opens a Reel from a profile.
+Shading marks where controls or captions can hide the picture. Check graphics by eye, even with zero
+text overlaps. A panel edge can cross a guide while the words remain clear. Positions vary by device.</p>
 <fieldset><legend class="label">Channel view</legend>
 <div class="views">{''.join(buttons)}</div>
 <label><input type="checkbox" name="vertical">Show vertical cover</label>

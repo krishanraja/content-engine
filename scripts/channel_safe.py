@@ -54,6 +54,38 @@ def overlap(a, b) -> int:
     return max(0, min(ax + aw, bx + bw) - max(ax, bx)) * max(0, min(ay + ah, by + bh) - max(ay, by))
 
 
+def cover_overlaps(regions, table):
+    """Advisory intersections in the tall render, including graphics OCR cannot see.
+
+    The Library records a photo's focal point for a cropped image and its whole box for
+    a contained image. A paper edge can cross a rail while its contents stay legible.
+    """
+    if regions is None:
+        return None  # No coordinates in older cover receipts.
+    if not isinstance(regions, list) or not regions:
+        raise ValueError('Missing tall image measurements. Render the cover set again.')
+    width, height = table['canvas']
+    guides = zones('cover_tall', table)
+    hits = {}
+    for row in regions:
+        if not isinstance(row, dict) or row.get('role') not in ('proof', 'text', 'mark', 'subject'):
+            raise ValueError('Unknown tall image region. Render the cover set again.')
+        role = row['role']
+        left, top, right, bottom = (row.get(k) for k in ('left', 'top', 'right', 'bottom'))
+        if (not all(type(n) in (int, float) for n in (left, top, right, bottom))
+                or not (-.5 <= left <= right <= width + .5 and -.5 <= top <= bottom <= height + .5)):
+            raise ValueError('Invalid tall image coordinates. Render the cover set again.')
+        for zone in guides:
+            x, y, w, h = zone['box']
+            if left == right and top == bottom and role == 'subject':
+                hit = x <= left < x + w and y <= top < y + h
+            else:
+                hit = overlap((left, top, right - left, bottom - top), zone['box']) > 0
+            if hit:
+                hits.setdefault(role, set()).add(zone['channel'])
+    return {role: sorted(channels) for role, channels in hits.items()}
+
+
 def box_violations(boxes, shape: str = 'tall', table: dict | None = None) -> list[dict]:
     """boxes: [(what, (x, y, w, h))] on the 1080x1920 canvas. One row per box per zone it enters."""
     hits = []

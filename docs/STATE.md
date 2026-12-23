@@ -24,8 +24,11 @@ When this page and the code disagree, the code wins: fix this page.
 
 Local checks based on `582f8642` used the synthetic register. A [private pack review](CHECKED_PACKS.md#inspect-the-artwork)
 shows the Substack crop, both tall images and the versioned channel guides. In the example,
-the grid of 24 IDs and 18 repeated rows cleared the nine possible text overlaps on the tall
-thumbnail. A reviewer could understand “42 rows. 24 IDs.” with the title hidden. The question
+the chart of 24 IDs and 18 repeats cleared nine possible text overlaps on the tall thumbnail.
+The Reels caption still covered the bottom chart. A further study placed its labelled copy in
+the existing evidence panel. The data and credit cleared all five guides. The panel border
+and the lower image still touched controls. An independent critic preferred
+“42 rows. 24 IDs.” with the title hidden. The question
 “42 or 24?” lacked the units. Nobody chose a production title. The repeat list was unavailable.
 
 The [carousel inspection](CAROUSEL-STANDARD.md#review-a-held-layout) found 19 layout issues on

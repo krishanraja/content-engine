@@ -43,13 +43,16 @@ An unavailable preview is a reason to open the original. Older packs can lack th
 1. Open **Compare the Substack crop**. Use the arrow keys to switch between the whole cover, shaded edges
    and a centred 3:2 crop. Check the first and last letters, the figure and the credit. At 1,200 × 630
    the crop removes 127.5 pixels from each side. A feed can place it differently.
-2. Open **Check the tall images**. Compare the tall JPEG with **Show vertical cover** selected and cleared.
-   Check the middle 3:4 in **Grid**, then the areas shaded for **Reels**, **TikTok** and **Shorts**.
-   Read the art at phone size. A chart or a logo can sit behind a control even when the scan found no words.
+2. Open **Check the tall images**. Select **Show vertical cover** to switch from the tall JPEG to the PNG.
+   Check the middle 3:4 in **Grid**, the account row in **Profile**, then **Reels**, **TikTok** and **Shorts**.
+   A chart can sit behind a control even when the scan found no words. Read the image at phone size.
+   A placement warning names the affected area and channels. If only the paper border is covered, check
+   the figures and credit inside. If the picture is cropped, check its focal point.
 3. Read the warnings in `READ ME.txt`, inspection and the dry run. A different cover date needs a human check.
    An unread corrections list is still unread. Check the list and any judge card before a real decision.
    A skipped text scan needs a manual check or a fresh build with FFmpeg and Tesseract available.
-   The pack stores possible overlap counts and the guide version. It discards the recognised words.
+   The pack stores possible text overlap counts, affected regions and the guide version. It discards
+   the recognised words. Older receipts without placement measurements need a visual check.
    If the channel guide changed, review a fresh build against the new guide.
 
 Only an authorised production build can replace the dated package. Keep the HTML private. It contains

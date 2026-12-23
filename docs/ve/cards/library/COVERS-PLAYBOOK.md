@@ -76,6 +76,12 @@ venture, piece, format and all five file hashes. A blocked receipt always stops 
 checks for changed inputs again before installation. Use the [private review](../../../CHECKED_PACKS.md#inspect-the-artwork)
 to see the centred Substack crop and channel guides. The 3:2 crop warning and tall-image scans are advisory.
 
+The `vertical` row records `regions` in the 1,080 × 1,920 source. Its JPEG uses the same layout.
+Check the wordmark, each text box, the evidence panel and the picture. For a cropped picture
+the measurement covers the selected focal point. A warning can mean just the paper edge touches
+a control. Conversely, a chart at the bottom can be hidden even with a clean text scan. Put key
+figures and their source in the main evidence panel. Keep the story legible without the lower image.
+
 **After an interrupted run.** A writer holds `.covers-running` and marks the set as rendering.
 It saves the last passing record as `covers-previous.json` and installs a fresh passing receipt last.
 An installation error attempts to restore the old files. A second error can leave a

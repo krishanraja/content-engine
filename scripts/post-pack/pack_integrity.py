@@ -41,6 +41,11 @@ def cover_reference(checks):
     return 'Cover review reference ' + hashlib.sha256(raw).hexdigest()[:16]
 
 
+CHANNEL_NAMES = {'instagram_grid': 'Grid', 'instagram_profile': 'Profile', 'instagram_reels': 'Reels',
+                 'tiktok': 'TikTok', 'youtube_shorts': 'Shorts'}
+REGIONS = {'text': 'text area', 'mark': 'wordmark', 'proof': 'evidence panel', 'subject': 'picture or its focal point'}
+
+
 def cover_notes(checks):
     """Only fixed, public-safe guidance travels with the files. Keep critic notes and errors private."""
     if not isinstance(checks, dict):
@@ -65,7 +70,7 @@ def cover_notes(checks):
         notes.append('The centred 3:2 Substack crop cuts into the text or mark area. Inspect both edges at phone size.')
     if checks['other_day']:
         notes.append('The cover date differs from the post date. Check the visible date and the previous published design.')
-    if 'channel_hits' in checks or 'zones_sha256' in checks:
+    if any(key in checks for key in ('channel_hits', 'zones_sha256', 'placement')):
         hits = checks.get('channel_hits')
         if (not isinstance(hits, dict) or set(hits) != {'tall', 'vertical'}
                 or not re.fullmatch('[0-9a-f]{64}', str(checks.get('zones_sha256')))
@@ -77,6 +82,22 @@ def cover_notes(checks):
                 notes.append(f'The text scan did not run on the {name}. Inspect its edges and run channel_safe.py with --shape cover_tall.')
             elif n:
                 notes.append(f'The {name} has {n} possible text overlap{"s" if n != 1 else ""}. Check the grid crop and channel controls.')
+        placement = checks.get('placement')
+        if placement is None:
+            notes.append('No placement measurements for the tall images. Check the text and graphics against each channel guide.')
+        elif not isinstance(placement, dict) or not placement.keys() <= REGIONS.keys():
+            raise PackError('Unreadable artwork placement. Rebuild the pack from the original covers.')
+        else:
+            for role, label in REGIONS.items():
+                if role not in placement:
+                    continue
+                channels = placement[role]
+                if (not isinstance(channels, list) or not channels
+                        or any(not isinstance(k, str) or k not in CHANNEL_NAMES for k in channels)
+                        or len(set(channels)) != len(channels)):
+                    raise PackError('Unknown placement guide. Rebuild the pack from the original covers.')
+                names = ', '.join(name for key, name in CHANNEL_NAMES.items() if key in channels)
+                notes.append(f'Check the {label} on the tall images. It touches a crop or control area ({names}).')
     return notes
 
 

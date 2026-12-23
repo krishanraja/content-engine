@@ -268,6 +268,9 @@ class ImageLedCoversTest(unittest.TestCase):
             wide = {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
             # Words from x 60, as every wide template sets them today: outside Substack's 3:2 crop.
             fitted = {"words": "The fitted title", "px": 121} if fmt == "carousel" else wide
+            if fmt == "vertical":
+                return [], fitted, [dict(role='proof', left=90, top=700, right=910, bottom=980),
+                                    dict(role='subject', left=540, right=540, top=1580, bottom=1580)]
             return [], fitted, [{"role": "text", "left": 60, "top": 100, "right": 600, "bottom": 200}]
 
         with patch.object(make_covers, "browser_session", return_value=nullcontext(object())), patch.object(make_covers, "screenshot", side_effect=shot):
@@ -350,11 +353,21 @@ class ImageLedCoversTest(unittest.TestCase):
         checks = json.loads(previous)['cover_checks']
         self.assertEqual(checks['repeat'], 'unread')
         self.assertEqual(checks['channel_hits'], {'tall': 9, 'vertical': None})
+        self.assertEqual(checks['placement'], {'proof': ['instagram_reels', 'tiktok'],
+                                               'subject': ['instagram_reels', 'tiktok', 'youtube_shorts']})
+        from pack_integrity import CHANNEL_NAMES, PackError, cover_notes
+        self.assertEqual(set(CHANNEL_NAMES), set(channel_safe.load()['shapes']['cover_tall']))
+        for bad in ([], {'ocr word': []}, {'proof': ['secret']}, {'mark': [False]}, {'text': []}):
+            with self.assertRaises(PackError):
+                cover_notes(dict(checks, placement=bad))
+        self.assertIn('No placement measurements', ' '.join(cover_notes(dict(checks, placement=None))))
         self.assertEqual(checks['repeat_sha256'], hashlib.sha256(repeat.read_bytes()).hexdigest())
         review = pack_review.review(path)
         self.assertEqual(review.status, 0)  # advisory, not an approval
         for view in (pack_review.render(review), '\n'.join(review.lines()), (path / 'READ ME.txt').read_text(encoding='utf-8')):
             self.assertIn('No repeated corrections were checked', view)
+            self.assertIn('Check the evidence panel', view)
+            self.assertIn('Reels, TikTok, Shorts', view)
             self.assertIn('3:2 Substack crop', view)
             self.assertIn('cover date differs', view)
             self.assertIn('9 possible text overlaps', view)
