@@ -79,6 +79,30 @@ summary:focus-visible { outline: 3px solid #15524c; outline-offset: 3px }
 .passages summary { font-size: 1rem }
 .passages .label { margin-bottom: .25rem }
 .passage { white-space: pre-wrap }
+.figures, .edit-block { padding: 1rem 0; border-top: 1px solid var(--rule) }
+.figures h3, .edit-block h3 { font-size: 1.125rem; margin: 0 0 .8rem; line-height: 1.3 }
+.figures .values { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; padding-bottom: 1rem }
+.values > div { flex: 1 1 16rem; min-width: 0 }
+.figures .targets { display: flex; flex-wrap: wrap; gap: .6rem }
+.figures .label, .edit-block .label { margin: 0 0 .4rem }
+.targets a, .figure { color: var(--ink); text-underline-offset: .14em; scroll-margin-top: 25vh }
+.targets a { display: inline-flex; gap: .4rem; flex-wrap: wrap; align-items: center;
+  padding: .5rem .65rem; min-height: 2.75rem; max-width: 100%; border: 1px solid #547066;
+  font-weight: 580; line-height: 1.35; text-decoration: none }
+.targets a bdi { text-decoration: underline; min-width: 0 }
+.targets a span { color: var(--muted); font-size: .93rem; font-weight: 440 }
+.figure { background: #fff0b7; font-weight: 570 }
+.targets a:is(:target,:focus,:hover), .figure:is(:target,:focus,:hover) {
+  background: var(--highlight); outline: 3px solid #15524c; outline-offset: 2px
+}
+.edit-block .passage { text-wrap: wrap; line-height: 1.64 }
+.passage-list a, .back { display: flex; align-items: center; padding: .6rem .12rem; min-height: 2.75rem;
+  color: var(--ink); font-size: 1rem; text-underline-offset: .17em; scroll-margin-top: 20vh }
+.passage-list a { border-top: 1px solid var(--rule) }
+.passage-list a:is(:target,:focus-visible), .back:focus-visible, [id^="passage-"]:target {
+  outline: 3px solid #15524c; outline-offset: 2px
+}
+[id^="passage-"] { scroll-margin-top: 15vh }
 .saved { font-family: Fraunces, Georgia, serif; font-weight: 470 }
 details p, details dl { margin-bottom: 1rem }
 header p, footer p, .row p { margin: 0; max-width: none; text-wrap: wrap }
