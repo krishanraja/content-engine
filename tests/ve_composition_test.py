@@ -184,14 +184,15 @@ class Composition(unittest.TestCase):
             comp.composition_checks('unused', {'beats': []}, self.lock)
 
     def test_two_beat_video(self):
-        if not PIN.is_file():
-            print(f'SKIP synthetic video: pinned ffmpeg missing: {PIN}')
-            self.skipTest('pinned ffmpeg missing')
+        # Full verification installs the pinned build on PATH outside the Windows workspace.
+        encoder = str(PIN) if PIN.is_file() else shutil.which('ffmpeg')
+        if not encoder:
+            self.skipTest('ffmpeg is unavailable')
         folder = Path(tempfile.gettempdir()) / ('ve-comp-' + uuid.uuid4().hex)
         folder.mkdir()
         self.addCleanup(shutil.rmtree, folder)
         video = folder / 'two.mkv'
-        subprocess.run([str(PIN), '-nostdin', '-v', 'error', '-f', 'lavfi', '-i',
+        subprocess.run([encoder, '-nostdin', '-v', 'error', '-f', 'lavfi', '-i',
                         'color=white:s=1080x1920:r=30:d=2', '-c:v', 'ffv1', str(video)],
                        capture_output=True, check=True)
         props = {'aspect': '9:16', 'beats': [dict(id='one', fromFrame=0, toFrame=30, keyFrame=7),
@@ -204,7 +205,7 @@ class Composition(unittest.TestCase):
             calls.append(kwargs)
             return original(image, lock, ocr_words=[], **kwargs)
 
-        with patch('velib.qc_keyframes.ffmpeg', return_value=str(PIN)), patch.object(comp, 'measure', side_effect=measured):
+        with patch('velib.qc_keyframes.ffmpeg', return_value=encoder), patch.object(comp, 'measure', side_effect=measured):
             report = comp.composition_checks(video, props, self.lock)
         self.assertEqual([row['frame'] for row in report['beats'].values()], [7, 54])
         self.assertEqual(calls[0]['caption_words'], {'hello'})

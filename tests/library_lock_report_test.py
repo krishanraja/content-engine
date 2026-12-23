@@ -3,6 +3,7 @@ from contextlib import nullcontext, redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
@@ -14,6 +15,27 @@ sys.path.insert(0, str(LIBRARY))
 import lock_report
 import render
 import render_lock
+
+
+class EncoderEnvironment(unittest.TestCase):
+    def test_only_the_number_detected_by_ffmpeg_is_kept(self):
+        reply = SimpleNamespace(stderr='private diagnostic\r\ndetected 5 logical cores\r\nmore text')
+        with patch.object(subprocess, 'run', return_value=reply) as probe:
+            self.assertEqual(lock_report.ffmpeg_cores(), 5)
+        args, = probe.call_args.args
+        self.assertEqual(args[args.index('-i') + 1], 'pipe:0')
+        self.assertEqual(args[args.index('-frames:v') + 1], '0')
+        self.assertEqual(probe.call_args.kwargs['stdin'], subprocess.DEVNULL)
+        self.assertGreater(probe.call_args.kwargs['timeout'], 0)
+
+    def test_missing_or_ambiguous_diagnostic_never_guesses(self):
+        for output in ('', 'detected 0 logical cores', 'path detected 7 logical cores',
+                       'detected 4 logical cores\ndetected 5 logical cores'):
+            with self.subTest(output=output), patch.object(subprocess, 'run', return_value=SimpleNamespace(stderr=output)):
+                self.assertIsNone(lock_report.ffmpeg_cores())
+        for failure in (FileNotFoundError(), subprocess.TimeoutExpired('ffmpeg', 3), subprocess.CalledProcessError(1, 'ffmpeg')):
+            with self.subTest(failure=failure), patch.object(subprocess, 'run', side_effect=failure):
+                self.assertIsNone(lock_report.ffmpeg_cores())
 
 
 class CheckReport(unittest.TestCase):
@@ -33,6 +55,7 @@ class CheckReport(unittest.TestCase):
         self.book(self.rows)
         self.enterContext(patch.object(render, 'HERE', self.here))
         self.enterContext(patch.object(lock_report, 'command', return_value=''))
+        self.probe = self.enterContext(patch.object(lock_report, 'ffmpeg_cores', return_value=5))
         page = SimpleNamespace(context=SimpleNamespace(browser=SimpleNamespace(version='141.0')))
         self.enterContext(patch.object(render, 'capture_page', return_value=nullcontext(page)))
         self.enterContext(redirect_stdout(io.StringIO()))
@@ -55,11 +78,15 @@ class CheckReport(unittest.TestCase):
 
     def test_pass_and_no_second_capture(self):
         prior = self.lock.read_bytes()
-        with patch.object(render_lock, 'fingerprint', return_value=self.fp) as capture:
+        with patch.object(render_lock, 'fingerprint', return_value=self.fp) as capture, \
+                patch.object(lock_report, 'command', return_value='ffmpeg version 7.1.5'):
             self.run_check()
             self.assertEqual(capture.call_count, 2)
         data = self.result('match')
         self.assertEqual(data['runtime']['chromium'], '141.0')
+        self.assertEqual(data['runtime']['ffmpeg'], '7.1.5')
+        self.assertEqual(data['runtime']['ffmpeg_logical_cores'], 5)
+        self.probe.assert_called_once_with()
         self.assertEqual(data['locked'], 2)
         self.assertEqual(data['changed_inputs'], [])
         self.assertEqual(data['templates'][0]['observed'], self.fp)
@@ -69,7 +96,10 @@ class CheckReport(unittest.TestCase):
         bad = [dict(self.fp, source_rgb24_sha256='a' * 64), dict(self.fp, decoded_yuv420p_sha256='b' * 64)]
         with patch.object(render_lock, 'fingerprint', side_effect=bad), self.assertRaisesRegex(ValueError, 'one, two'):
             self.run_check()
-        rows = self.result('mismatch')['templates']
+        report = self.result('mismatch')
+        self.assertIsNone(report['runtime']['ffmpeg_logical_cores'])
+        self.probe.assert_not_called()
+        rows = report['templates']
         self.assertEqual([r['stage'] for r in rows], ['before-encoding', 'decoded-video'])
         self.assertEqual([r['observed'] for r in rows], bad)
         self.assertEqual(rows[0]['different'], ['source_rgb24_sha256'])

@@ -52,9 +52,20 @@ earliest difference. It cannot identify a cause on its own.
 | --- | --- |
 | `geometry-or-timing` | Canvas, frame count and rate. |
 | `before-encoding` | Source RGB, including the opening and settled frames. Compare browser build, OS, Playwright, fonts and Library inputs before investigating the encoder. |
-| `decoded-video` | Source RGB matched. Compare FFmpeg builds, encoding and decoding. |
+| `decoded-video` | Source RGB matched. Compare the FFmpeg build, its available logical processors, encoding and decoding. |
 | `capture-incomplete` | Check the capture error. Treat this run as unverified. |
 | `other` | Compare all reported fields with the signed entry. |
+
+Compare `runtime.ffmpeg` and `runtime.ffmpeg_logical_cores` together. The latter is the number of
+logical processors FFmpeg detected for a separate, zero-frame check on this machine. It can be lower
+than the host total when a process runs under a CPU limit. A missing field or `null` means unknown.
+It does not tell you how many threads the encoder used.
+
+For example, a private Linux check encoded the same 150 wide frames twice at each of five CPU limits.
+FFmpeg 7.1.5 produced three different decoded pixel sequences. Changing the limit only for playback
+left each sequence intact. Compare the source frames first. If `source_rgb24_sha256` differs, an
+encoder setting cannot explain that earlier difference. Keep the same approved renderer and encoder
+settings throughout the check.
 
 Keep the evidence private. Preserve the ledger and saved exports. Identical repeated failures on a
 second machine do not authorise replacing a hash. The Library maintainer must establish a reproducible
