@@ -51,7 +51,7 @@ Commands, outputs and 55-minute envelope: RUNBOOK.md. Batch questions; end sessi
 | S7 | QC --props, <=2 fix loops, fresh Critic, final packet; Gate 3: watch cuts/hear joins reel | scripts, Claude, Krish |
 | S8 | file READY cuts to the archive and the post's `3 Video` folder, bound to piece_id; stop clock | script/Claude |
 
-In `config/ve/formats/*.json` face-with-proof is `proven`; hand-held-screen, two-passports, scoreboard-test and voice-led-pictures are `trial`. `config/ve/devices.json` registers 43 devices (18 Nov 2026: `photo_plate` added), the same 43 the renderer's `devices/registry.ts` draws; format lists also name future devices. Compile refuses device verbs absent from devices.json. test_grid draws carry with a dashed box and ANSWER DELETED outline text.
+In `config/ve/formats/*.json` face-with-proof is `proven`; hand-held-screen, two-passports, scoreboard-test, voice-led-pictures and why-ladder-v5 are `trial`. `config/ve/devices.json` registers the devices, the same ones the renderer's `devices/registry.ts` draws (63 on 24 Dec 2026); format lists also name future devices. Compile refuses device verbs absent from devices.json. test_grid draws carry with a dashed box and ANSWER DELETED outline text.
 
 ## CLI
 
@@ -127,7 +127,7 @@ folder used to compile it, so lint and asset hashes are checked before rendering
 
 Compile/render lint first: findings print, exit 1, no new output. Words need unique indexes, text, ordered onset_s and finite numeric end_s >= onset_s. The onset-only 19-second fixture needs real aligned ends; synthetic test ends are not alignment. Compile refuses unapplied source edits and includes only objects in the cut's beat `uses`. Phase 1 refuses asset plates and used generated-asset references, in compile.py's own words: "asset plates arrive in Phase 2". Media paths must be relative and contained under assets, never URLs/absolute paths.
 
-Captions use exact Archivo-heavy widths, aspect geometry/swipe padding. Pages: 2-5 words, <=2 lines, prefer punctuation; a single word only if it fills a line. With `brand.captions: "word"` (face-with-proof's default) the renderer shows each page one word at a time. With `style.captions.theme` (or, older, `brand.caption_theme`) set, a caption style draws the same pages instead of the house caption, in the placement `style.captions.placement` names; all 27 are listed in [INGREDIENTS.md](INGREDIENTS.md), inside every platform's safe area (`apps/renderer/src/engine/captions/`). `art-directed` is the one Krish picked (Anton phrases that build as he speaks, the key word alone at 168 px, phrases alternating sides, a faint echo behind; card instagram_DfkCOCLt7KZ; `chrome/ArtDirectedCaption.tsx`). `cinematic` is Audrey's cinematic caption system (github.com/audrey-560/hyperframes-cinematic-caption, MIT, rebuilt for ve): mixed-case support words in a cascade, one scored hero per page in silver tinted glass at hero scale, layout states rotating between pages, no fake depth. The other 13 (`pop`, `karaoke`, `kinetic-01`, `kinetic-02`, `hustle`, `grape`, `beast`, `poppin`, `aarit`, `soft-ai`, `gaming-stream`, `simple-one-word`, `podcast`) keep the ideas of vshukla7/remotion-captions-themes but are the house's own builds in the house faces and tokens (Krish, 2026-11-11: "None of other styles are amazing you need to improve them all 10X"); each is described where it is drawn, `captions/themes.tsx`. Oversize words are refused by name. Dialogue: `round(last end_s * 30) + 12` frames. Whole cuts with a call add a 105-frame ending; captions stop at its start. Excerpts have no ending.
+Captions use exact Archivo-heavy widths, aspect geometry/swipe padding. Pages: 2-5 words, <=2 lines, prefer punctuation; a single word only if it fills a line. With `brand.captions: "word"` (face-with-proof's default) the renderer shows each page one word at a time. With `style.captions.theme` (or, older, `brand.caption_theme`) set, a caption style draws the same pages instead of the house caption, in the placement `style.captions.placement` names; all of them are listed in [INGREDIENTS.md](INGREDIENTS.md), inside every platform's safe area (`apps/renderer/src/engine/captions/`). `art-directed` is the one Krish picked (Anton phrases that build as he speaks, the key word alone at 168 px, phrases alternating sides, a faint echo behind; card instagram_DfkCOCLt7KZ; `chrome/ArtDirectedCaption.tsx`). `cinematic` is Audrey's cinematic caption system (github.com/audrey-560/hyperframes-cinematic-caption, MIT, rebuilt for ve): mixed-case support words in a cascade, one scored hero per page in silver tinted glass at hero scale, layout states rotating between pages, no fake depth. The other 13 (`pop`, `karaoke`, `kinetic-01`, `kinetic-02`, `hustle`, `grape`, `beast`, `poppin`, `aarit`, `soft-ai`, `gaming-stream`, `simple-one-word`, `podcast`) keep the ideas of vshukla7/remotion-captions-themes but are the house's own builds in the house faces and tokens (Krish, 2026-11-11: "None of other styles are amazing you need to improve them all 10X"); each is described where it is drawn, `captions/themes.tsx`. Oversize words are refused by name. Dialogue: `round(last end_s * 30) + 12` frames. Whole cuts with a call add a 105-frame ending; captions stop at its start. Excerpts have no ending.
 
 SFX kits: `config/ve/sfx-kits/<audio.sfx_kit>.json`, names mapped to `{ "path": "sfx/name.wav", "gain_db": -6 }` under assets. Kits are absent today; referenced sounds are omitted/reported, as are unknown names in present kits. Compile writes `props.<cut>.json` and `compile.<cut>.json` in the piece's ve folder; report: lint clean, sfx_missing event ids, props_sha256. Non-empty sfx_missing blocks status. Never mark intended sounds silent to hide gaps. Staged spec assets with declared SHA-256 must match; mismatches name the asset/refuse render.
 
@@ -178,13 +178,13 @@ on stand-in words and stand-in reports only; neither has heard a real take yet.
   refuses canvas and the finish on any other recipe. `ve lab looks` renders a 5-second mock of every look from his newest take
   and `ve looks` prints the whole catalogue with each look's status and his verdict.
 
-## New capabilities: ingredients, 27 caption styles (31 since 29 Nov), three styles from his cuts, `ve pace` (13 Nov 2026)
+## New capabilities: ingredients, caption styles, three styles from his cuts, `ve pace` (13 Nov 2026)
 
 **Read [INGREDIENTS.md](INGREDIENTS.md); it is the one reference.**
 - A spec now chooses its caption style and placement (`style.captions`), transitions (`style.transitions`), camera
   (`style.camera`) and energy (`style.energy`), each apart from the motion style. With none chosen, a cut renders
   exactly as before.
-- There are 27 caption styles.
+- The caption styles are listed in INGREDIENTS.md, "All 32 caption styles".
 - Three motion styles come from his own cuts: `character-ai-receipts`, `eating-jobs-ladder` and `ai-music-slam`.
 - `ve pace CUT.mp4` measures pace and frame use beside his references and those cuts.
 - The motion floor widened the same day (Ruling, Krish, 2026-11-13: "yes it should"): an entrance settles in 4 to 10
@@ -209,9 +209,9 @@ Krish's; his words are in the commits and in `docs/ve/STATUS.md`.
   mark tile and no header logo either (Ruling, Krish, 2026-11-17: the logo only on the animated title frame and the
   close; `docs/production/BRAND_PALETTE.md`, compile's `bodyLogo: false`, and `ve qc` then proves the mark absent).
   Before that date it keeps its mark tile, and nothing may overlap it.
-- **Caption styles.** A spec sets `brand.caption_theme` to one of 15 names (`captions/names.ts`); with none, the house
-  caption draws. Since 13 Nov there are 27, picked with `style.captions`, which wins over `brand.caption_theme` (above). `art-directed` is the one Krish picked; `cinematic` is Audrey's system (one scored hero word per page
-  in silver tinted glass, support words in a cascade, layout states rotating); the other 13 are house rebuilds. Every
+- **Caption styles.** A spec picks one with `style.captions`, which wins over the older `brand.caption_theme` (names in
+  `captions/names.ts`); with neither, the house caption draws. `art-directed` is the one Krish picked; `cinematic` is Audrey's system (one scored hero word per page
+  in silver tinted glass, support words in a cascade, layout states rotating); the other 13 of the first 15 are house rebuilds. Every
   style takes ve's caption pages and timing, the house faces and tokens, and stays in the safe area. Not yet proved on
   his take: prove a style on one before a cut ships with it, by setting `brand.caption_theme` in the spec and running
   `ve proof` (the hardest beat on his real take, through the one render path) for his Approve proof press. Every

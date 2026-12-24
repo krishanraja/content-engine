@@ -167,8 +167,8 @@ frames 600 and 990 of each reel.
 ## Engine notes (not part of the signed text; audit, 3 Nov 2026)
 
 - **Where the per-piece style comes from.** This standard is the floor every cut holds. Each piece also names one
-  motion style from the bank, the `motion` layer of `config/style-references.json` (23 styles on 16 Nov 2026, 14 of
-  them drawable), as `style.motion`
+  motion style from the bank, the `motion` layer of `config/style-references.json` ([INGREDIENTS.md](INGREDIENTS.md)
+  says which are drawable), as `style.motion`
   `{module, reason}` in its spec. ve lint refuses a spec without it from `creative_direction.MOTION_FROM` (9 Nov 2026,
   `motion.required`), and a Codex card written for that piece carries the style as its own `## Motion style` section
   (`scripts/velib/cards.py`). The format's own motion notes (`docs/ve/design/formats/*-motion.md`) hold its frame;

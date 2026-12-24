@@ -327,6 +327,37 @@ class CalibrationTests(unittest.TestCase):
         del judged['fri23-short-camera-v10']
         self.assertIn('fri23-short-camera-v10: no verdict', critic.calibrate(self.manifest, judged, self.media))
 
+    def test_a_record_holds_for_the_cases_it_judged_and_not_for_others(self):
+        record = {'schema': 'critic-calibrated/1', 'cases_sha256': critic.cases_sha(self.manifest)}
+        self.assertTrue(critic.record_holds(record))
+        self.assertTrue(critic.record_holds(record, {**self.manifest, 'about': 'reworded'}))
+        changed = copy.deepcopy(self.manifest)
+        changed['cases'][0]['expect'] = 'pass'
+        self.assertFalse(critic.record_holds(record, changed))
+        self.assertFalse(critic.record_holds({**record, 'schema': 'other'}))
+        self.assertFalse(critic.record_holds(None))
+        self.assertFalse(critic.record_holds({'schema': 'critic-calibrated/1'}))
+
+    def test_a_record_bound_to_the_file_of_30_october_holds_until_a_case_changes(self):
+        for sha in critic.FILE_CASES:
+            record = {'schema': 'critic-calibrated/1', 'manifest_sha256': sha, 'cases': 10}
+            changed = copy.deepcopy(self.manifest)
+            changed['cases'].pop()
+            self.assertTrue(critic.record_holds(record, self.manifest))
+            self.assertFalse(critic.record_holds(record, changed))
+        self.assertFalse(critic.record_holds({'schema': 'critic-calibrated/1', 'manifest_sha256': 'c' * 64}))
+
+    def test_the_record_calibrate_writes_is_the_one_the_run_reads(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for cid, v in self.judged().items():
+                Path(tmp, f'verdict.{cid}.json').write_text(json.dumps(v))
+            state = Path(tmp, 'state')
+            with mock.patch.object(overnight, 'state_root', return_value=state), mock.patch('builtins.print'):
+                self.assertFalse(overnight.calibrated())
+                self.assertEqual(critic.main(['calibrate', '--verdicts', tmp, '--media-root', str(self.media),
+                                              '--record', str(state / 'critic-calibrated.json')]), 0)
+                self.assertTrue(overnight.calibrated())
+
 
 class CriticRouteTests(unittest.TestCase):
     """scripts/overnight/critic_run.py with a fake Codex: the verdict is written around the Critic's findings."""

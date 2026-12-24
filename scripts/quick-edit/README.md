@@ -618,7 +618,11 @@ faster-whisper model) can be handed to the gates by name.
 
 Calibration: `python3 scripts/cutgates/calibrate.py` on his computer runs every
 gate on the five cuts in `config/gate-calibration.json` and prints expected
-against actual; `--synthetic` is what CI runs. Tests: `tests/cutgates_test.py`.
+against actual; `--synthetic` is what CI runs. A cut whose file is not there
+says "not proven: media not on this machine". Add
+`--record config/gate-calibrated.json` and commit that file: it holds each
+cut's hash and what each gate said, and no path. Tests: `tests/cutgates_test.py`,
+which also reads the two pieces of real evidence in this repository.
 
 ## Evidence-backed caption repairs
 

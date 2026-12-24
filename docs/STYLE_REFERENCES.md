@@ -188,13 +188,13 @@ front end experience should be uniform". Creago styles are motion entries like a
   which any credited style carries (view contract 1.38.0).
 - A card for a piece on a Creago style names the Creago id, its example request and the credit; the home computer
   draws silent plates per beat, and `ve render` composes them with the brand open and close, his captions and the bed.
-- The home computer is Lorimer (Krish, 2026-12-03: "this PC lorimer"). Its board still is cut from Creago's own render
+- The home computer is the one named in `config/ve/tools.json` `creago.host` since 3 Dec 2026 (Krish's choice that day). A style's board still is cut from Creago's own render
   of the style there, never a frame of his recordings: `python scripts/ve/creago_bank.py still <creago-cNNN> <render.mp4>`
   writes a 540x960 JPEG and `stills.json` (source creago) under `.cache/ve/creago/stills`; it is watched, filed in Inbox
   from My AI as "Style still - motion - <id>.jpg", read back, then recorded with `python scripts/ve.py lab still --layer
   motion --module <id> --drive-id <its Drive id> --file <the jpg>` (or `lab still motion <id> --drive ...`), which checks
   the file against `stills.json`.
-- How the 15 stills of 3 Dec 2026 were made: on Lorimer, one 6 s silent 9:16 sample per style through Creago's own
+- How the 15 stills of 3 Dec 2026 were made: on that computer, one 6 s silent 9:16 sample per style through Creago's own
   sample path (`~/.creago/content/<version>/SKILL.md`), from the style's example request reworded for a makeyourmindup
   idea, with no voice, music, captions, logos or real faces; each still cut at its hero time. They skipped Creago's
   fresh film judge (`capture.py render --no-judge`, board stills only) and were looked at full size instead. A home

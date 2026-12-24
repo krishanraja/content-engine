@@ -395,7 +395,7 @@ strip or a 4-second clip, never a master), live in `taste_rejections` and
 `taste_rejection_media`.
 He decides the standards at `/board/standards` (also `/standards`; Krish,
 2026-11-04: "group the 215 floor standards for my approval"): the groups in
-`config/floor-groups.json` (20 at first, 43 since 15 Nov), each one proposal he approves, rewords in his
+`config/floor-groups.json`, each one proposal he approves, rewords in his
 own words or rejects, and every member standard takes that decision in
 `public.taste_floor` (`group_key`, `group_title`, `group_statement`). The
 session-process standards sit in its `operating` list and are never put to him
@@ -497,7 +497,7 @@ refuses. Every other retired name is in `docs/GLOSSARY.md`.
 - Every route that writes or spends is guarded: `guardEngine` for the idea,
   ledger and judge routes, the cron guards for scheduled jobs, the runner and
   MCP guards for the Studio. A new route never uses `preamble`, which checks
-  nothing. The routes that still do are a known risk (`docs/STATE.md`).
+  nothing. No handler has called it since 2026-10-03 (`docs/CONTENT_ENGINE.md`, "The guards").
 - `content_edit_events` is append-only, enforced by a trigger. A wrong row is
   corrected by a new row or a note in the walk log, never by an update.
 - Most routes read a row, call a model, then write the whole `meta` back. Run

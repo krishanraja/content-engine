@@ -276,7 +276,8 @@ additive.
 ## What is retired
 
 Gone from published content and its pipeline (Ruling, Krish, 2026-11-24:
-"Remove all; rename, don't kill"):
+"Remove all; rename, don't kill"). The rule of 17 December 2026 at the top of
+this page brought back one thing, the optional forecast in its testable form:
 
 - Calls, dated calls, predictions, forecasts, odds, confidence numbers ("How
   sure we are"), scoring and track records, and the scoreboard that showed

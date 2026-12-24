@@ -190,10 +190,7 @@ def default_runner(argv):
 
 
 def calibrated() -> bool:
-    record = read_json(state_root() / 'critic-calibrated.json')
-    if not isinstance(record, dict) or record.get('schema') != 'critic-calibrated/1':
-        return False
-    return record.get('manifest_sha256') == critic._sha(critic.CALIBRATION)
+    return critic.record_holds(read_json(state_root() / 'critic-calibrated.json'))
 
 
 def make_cut(job: dict, config: dict, runner, codex_ok: bool, is_calibrated: bool) -> dict:

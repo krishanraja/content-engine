@@ -2,6 +2,7 @@
 """The calibration harness: every cut gate on the five calibration cuts, expected against actual.
 
     python3 scripts/cutgates/calibrate.py [--manifest config/gate-calibration.json] [--root DIR ...] [--out report.json]
+                                          [--record config/gate-calibrated.json]
     python3 scripts/cutgates/calibrate.py --synthetic
 
 On Krish's computer it finds each cut's files under the roots (any --root, MINDMAKE_LIBRARY_ROOT, MINDMAKE_ARCHIVE_ROOT,
@@ -10,6 +11,9 @@ second aligner) unless its heard words are already beside it, and runs the words
 captions gates. Monday 26's two cuts must pass; Wednesday 21's published long cut, Friday 23's rejected join reel
 and Friday 16's 90-second cut must fail, on a gate the manifest names. A cut whose files are not found is
 "incomplete", never a pass, unless Krish accepted that gate missing (the case's accepted_missing, his words quoted). Exit 0 only when every cut behaves as listed.
+A cut whose finished file is not here says "not proven: media not on this machine". --out holds paths on the computer
+that ran it and stays there; --record writes the reading that can be committed: each cut's file hash and what each gate
+said, the commit and the hash of the gate code and thresholds it was read on, and no path.
 
 --synthetic runs the same gates on stand-ins made here (ffmpeg tones, a mocked aligner and OCR): what CI runs.
 It proves the harness and the gates' logic, not the calibration, which only the real files can.
@@ -18,10 +22,13 @@ from __future__ import annotations
 
 import argparse
 import glob
+import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -113,7 +120,6 @@ def pages_from(spec, where, fps) -> tuple[list | None, str]:
 
 
 def fps_of(video) -> float:
-    import subprocess
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=avg_frame_rate',
                           '-of', 'default=nw=1:nk=1', str(video)], capture_output=True, text=True).stdout.strip()
     if '/' in out:
@@ -176,6 +182,47 @@ def verdict(case, gates) -> dict:
             'as_listed': ok, 'gates': gates}
 
 
+NO_MEDIA = 'media not on this machine'
+
+
+def proof(row) -> str:
+    """What one cut proves: the gates it was read on, or why it proves nothing."""
+    read = {g: r['status'] for g, r in row['gates'].items() if r['status'] in ('pass', 'fail')}
+    if row['as_listed']:
+        by = [g for g, s in read.items() if s == row['expect'] and (row['expect'] == 'pass' or g in (row['caught_by_expected'] or read))]
+        word = 'stand-in read by' if 'synthetic' in (row.get('inputs') or {}) else 'proven on'
+        return f'{word} {", ".join(by)}' + (f' ({", ".join(row["accepted_missing"])} accepted missing)' if row['accepted_missing'] else '')
+    if (row.get('inputs') or {}).get('final', '') is None:
+        return f'not proven: {NO_MEDIA}'
+    if row['actual'] == 'incomplete':
+        return 'not proven: ' + '; '.join(f'{g} could not run, {row["gates"][g]["reason"]}' for g in row['missing_gates'])
+    held = f'held by {", ".join(row["failed_gates"])}' if row['failed_gates'] else 'let through'
+    return f'WRONG: {held}, and it must {row["expect"]}'
+
+
+def gates_sha() -> str:
+    """The sha256 of the gate code and its thresholds, so a reading shows whether they changed after it."""
+    digest = hashlib.sha256()
+    for path in [*sorted(HERE.glob('*.py')), HERE.parent / 'quick-edit' / 'words_gate.py', settings.ROOT / 'config' / 'gates.json']:
+        digest.update(path.name.encode() + b'\0' + path.read_bytes().replace(b'\r\n', b'\n') + b'\0')
+    return digest.hexdigest()
+
+
+def reading(rows, model) -> dict:
+    """The run without a path on his computers in it."""
+    def sha(video):
+        if not video:
+            return None
+        with open(video, 'rb') as handle:
+            return hashlib.file_digest(handle, 'sha256').hexdigest()
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=settings.ROOT, capture_output=True, text=True).stdout.strip()
+    return {'schema': 'gate-calibrated/1', 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'commit': commit,
+            'gates_sha256': gates_sha(), 'model': model, 'all_as_listed': all(r['as_listed'] for r in rows),
+            'cuts': [{'id': r['id'], 'expect': r['expect'], 'actual': r['actual'], 'as_listed': r['as_listed'],
+                      'file_sha256': sha(r['inputs'].get('final')),
+                      'gates': {g: v['status'] for g, v in r['gates'].items()}} for r in rows]}
+
+
 def run_case(case, where, *, model='small.en') -> dict:
     video = find(case.get('final'), where)
     if video is None:
@@ -224,21 +271,28 @@ def main(argv=None):
     ap.add_argument('--root', action='append', default=[])
     ap.add_argument('--synthetic', action='store_true', help='stand-ins made here, a mocked aligner and OCR (CI)')
     ap.add_argument('--model', default='small.en')
-    ap.add_argument('--out')
+    ap.add_argument('--out', help='the whole report, with paths on this computer: never commit it')
+    ap.add_argument('--record', help='the reading without paths, to commit as config/gate-calibrated.json')
     a = ap.parse_args(argv)
+    if a.synthetic and a.record:
+        ap.error('--record is for a run on the real files; stand-ins calibrate nothing')
     cases = json.loads(Path(a.manifest).read_text(encoding='utf-8'))['cuts']
     rows = run_synthetic(cases) if a.synthetic else [run_case(c, roots(a.root), model=a.model) for c in cases]
     report = {'mode': 'synthetic' if a.synthetic else 'real', 'all_as_listed': all(r['as_listed'] for r in rows),
               'second_aligner': settings.second_aligner(), 'cuts': rows}
     if a.out:
         Path(a.out).write_text(json.dumps(report, indent=1), encoding='utf-8')
+    if a.record:
+        Path(a.record).write_text(json.dumps(reading(rows, a.model), indent=1) + '\n', encoding='utf-8')
     for r in rows:
-        mark = 'as listed' if r['as_listed'] else 'NOT AS LISTED'
-        print(f'{r["id"]:16} expect {r["expect"]:4}  actual {r["actual"]:10} {mark}'
-              + (f'  failed: {", ".join(r["failed_gates"])}' if r['failed_gates'] else '')
-              + (f'  missing: {", ".join(r["missing_gates"])}' if r['missing_gates'] else '')
-              + (f'  accepted missing: {", ".join(r["accepted_missing"])}' if r.get('accepted_missing') else ''))
-    print(f'calibration ({report["mode"]}): ' + ('every cut behaves as listed' if report['all_as_listed'] else 'NOT calibrated'))
+        print(f'{r["id"]:16} expect {r["expect"]:4}  actual {r["actual"]:10} {proof(r)}')
+    if report['all_as_listed']:
+        said = 'every cut behaves as listed'
+    else:
+        absent = [r['id'] for r in rows if proof(r).endswith(NO_MEDIA)]
+        said = f'NOT calibrated, {sum(r["as_listed"] for r in rows)} of {len(rows)} cuts proven'
+        said += f'\nnot proven: {NO_MEDIA}: {", ".join(absent)}' if absent else ''
+    print(f'calibration ({report["mode"]}): {said}')
     return 0 if report['all_as_listed'] else 1
 
 

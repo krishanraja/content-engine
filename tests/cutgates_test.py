@@ -4,7 +4,9 @@ Floor never 3, Krish 19 Oct: "my words randomly chop out, making the video incom
 few seconds of ffmpeg tones with caption boxes drawn in a caption zone; the aligner and the OCR are fixtures, so
 no model runs and no paid service is ever called (there is none). These prove the gates fail as they should on
 each mutation and pass the intact cut; the calibration on the real cuts stays open (config/gate-calibration.json).
+RealEvidenceTests, at the end, is the exception: the little of the real cuts this repository holds.
 """
+import hashlib
 import io
 import json
 import os
@@ -12,7 +14,7 @@ import re
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -353,6 +355,38 @@ class CalibrationTests(unittest.TestCase):
         row = calibrate.run_case(case, [ROOT])
         self.assertEqual(row['actual'], 'incomplete')
         self.assertFalse(row['as_listed'])
+        self.assertEqual(calibrate.proof(row), 'not proven: media not on this machine')
+
+    def test_a_machine_without_the_media_says_so_and_fails(self):
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, patch.object(calibrate, 'roots', return_value=[Path(tmp)]), redirect_stdout(out):
+            code = calibrate.main([])
+        self.assertEqual(code, 1)
+        self.assertEqual(out.getvalue().count('not proven: media not on this machine'), 6)  # each cut, and the last line
+        self.assertIn('0 of 5 cuts proven', out.getvalue())
+        self.assertNotIn('proven on', out.getvalue())
+
+    def test_what_a_cut_proves_names_the_gates_it_was_read_on(self):
+        case = {'id': 'x', 'expect': 'pass', 'accepted_missing': {'gates': ['joins']}}
+        row = calibrate.verdict(case, {'words': {'status': 'pass'}, 'joins': {'status': 'missing', 'reason': 'no joins'}})
+        self.assertEqual(calibrate.proof(row), 'proven on words (joins accepted missing)')
+        case = {'id': 'x', 'expect': 'fail', 'caught_by': ['words']}
+        self.assertEqual(calibrate.proof(calibrate.verdict(case, {'words': {'status': 'pass'}})), 'WRONG: let through, and it must fail')
+        row = calibrate.verdict({'id': 'x', 'expect': 'pass'}, {'words': {'status': 'missing', 'reason': 'no take words'}})
+        self.assertEqual(calibrate.proof(row), 'not proven: words could not run, no take words')
+
+    def test_the_reading_to_commit_holds_no_path_and_never_comes_from_stand_ins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video = Path(tmp, 'cut.mp4')
+            video.write_bytes(b'cut')
+            row = {**calibrate.verdict({'id': 'x', 'expect': 'pass'}, {'words': {'status': 'pass', 'summary': 'his words'}}), 'inputs': {'final': str(video)}}
+            made = calibrate.reading([row], 'small.en')
+            self.assertEqual(made['cuts'][0]['file_sha256'], hashlib.sha256(b'cut').hexdigest())
+            self.assertEqual(made['gates_sha256'], calibrate.gates_sha())
+            self.assertNotIn(tmp, json.dumps(made))
+            self.assertNotIn('his words', json.dumps(made))
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                calibrate.main(['--synthetic', '--record', str(Path(tmp, 'r.json'))])
 
     def test_a_gate_krish_accepted_missing_does_not_make_the_cut_incomplete_but_a_fail_still_fails(self):
         case = {'id': 'x', 'expect': 'pass', 'gates': ['words', 'joins'],
@@ -416,6 +450,45 @@ class CalibrationTests(unittest.TestCase):
     def test_the_join_reel_is_read_from_drive_where_it_is_filed(self):
         reel = next(c for c in json.loads(calibrate.MANIFEST.read_text(encoding='utf-8'))['cuts'] if c['id'] == 'fri23-join-reel')
         self.assertTrue(reel['final'][0].endswith('3 Video/quality evidence/Friday-join-candidates.wav'))
+
+
+class RealEvidenceTests(unittest.TestCase):
+    """What the repository itself holds of the five cuts. No finished video, heard words or caption file of any of them
+    is committed, so this is one join of one rejected cut and one accepted repair; the rest is calibrate.py on his
+    computer."""
+
+    REEL = ROOT / 'docs/plans/2026-10-23-friday/revisions/motion-v6'
+    REPAIR = ROOT / 'docs/plans/2026-10-09-friday/repair-evidence-19oct'
+
+    def test_the_first_join_of_the_rejected_friday_reel_is_held(self):
+        # The only join whose fault still stands: audio-diagnosis-correction.md withdraws the claims about joins 2 and 3.
+        diagnosis = json.loads((self.REEL / 'audio-diagnosis.json').read_text(encoding='utf-8'))['findings'][0]
+        start, end = diagnosis['source_the']
+        by_asr = {'the transcriber': [{'w': 'the', 's': start, 'e': end}]}
+        r = gaps.joins_in_gaps([diagnosis['cut']], by_asr)
+        self.assertEqual(r['status'], 'fail')
+        self.assertIn('sits inside "the"', r['failed'][0]['message'])
+        # The second measurement of the same words, a forced alignment: 20 ms between "all" and "the", quoted in the proposal.
+        proposal = (self.REEL / 'audio-repair-proposal-2026-10-26.json').read_text(encoding='utf-8')
+        self.assertIn('CTC ALL27.5501-27.6303, THE27.6503-27.7105', proposal)
+        aligned = {'the aligner': [{'w': 'all', 's': 27.5501, 'e': 27.6303}, {'w': 'the', 's': 27.6503, 'e': 27.7105}]}
+        r = gaps.joins_in_gaps([diagnosis['cut']], aligned)
+        self.assertEqual((r['status'], r['joins'][0]['gap_ms']), ('fail', 20.0))
+
+    def test_the_words_gate_wrongly_holds_the_repair_krish_accepted(self):
+        # A known fault, measured. He accepted short v8 on 19 Oct ("Looks good"); its sound is the sound of v3, sample for
+        # sample, and the words heard in v3 are filed. On that one hearing the gate holds the cut for three mishearings.
+        # When a change to the gate clears one of them, this list gets shorter. It must never get longer.
+        def filed(name):
+            return json.loads((self.REPAIR / name).read_text(encoding='utf-8'))
+        review, heard, same = filed('short-v8-human-review.json'), filed('short-v3-finished-medium.json'), filed('short-v3-v6-audio-identity.json')
+        v8 = filed('short-v8-audio-identity.json')
+        self.assertEqual((review['status'], review['video_sha256']), ('accepted', v8['video_sha256']))
+        self.assertEqual(same['reference']['sha256'], heard['identity']['video_sha256'])
+        self.assertEqual({same['reference']['decoded_audio'], same['video']['decoded_audio']}, {'SHA256=' + v8['decoded_pcm_sha256']})
+        script = (ROOT / 'docs/plans/2026-10-09-friday/script-90s-v6-cut.md').read_text(encoding='utf-8')
+        r = words_gate.check(script, filed('short.adjudicated.words.json')['words'], heard['words'])
+        self.assertEqual([x['message'].split('the final has "')[1].split('"')[0] for x in r['lost']], ['again,', 'short,', 'clawed'])
 
 
 if __name__ == '__main__':

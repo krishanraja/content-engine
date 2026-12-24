@@ -16,12 +16,13 @@ this file.
 Read the one document for the task, then the files it names. Never scan the repository, never
 open a whole directory, and never read a file to find out what is in it: find it in
 `docs/REPO_MAP.md` first, by searching it (`grep -n -A12 "### \`path"` or a name), never by
-reading it whole. It is about 335 KB (some 80k tokens).
+reading it whole: it is over 400 KB.
 
 | Task | Read |
 |---|---|
 | Pick up where the last session stopped | `WORKBENCH.md` |
 | Find a file, a function, a route or a station | `docs/REPO_MAP.md` (search it) |
+| Raise the quality of one part, or see its bar, check, judge and last result | `docs/QUALITY_MANUAL.md` |
 | Ideas, judging, drafting, rewriting, channel copy, the ledger | `docs/CONTENT_ENGINE.md` |
 | Video | `docs/ve/ENGINE.md`, then `docs/ve/RUNBOOK.md` (`docs/ve/STATUS.md` says what ve can do today; `docs/ve/INGREDIENTS.md` for caption styles, motion styles, transitions, camera, energy and `ve pace`; `docs/ve/TREATMENTS.md` for the effects applied by rule, video and stills) |
 | The week's publish board | `docs/PUBLISH_BOARDS.md` |

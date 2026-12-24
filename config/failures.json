@@ -963,7 +963,7 @@
         ],
         "qc_row": "Clipart look, illegible visuals (R07, R12, F01)",
         "ref": "Library devices only; Creative director decision engine; Motion designer reading-time lint; Critic lens 'Clipart or PowerPoint?'; Krish picks stills at Gate 1",
-        "test": "tests/ve/fixtures/friday-*.json fails ve lint; the Critic counts only once it fails Friday v7-v11 and passes Monday 19",
+        "test": "to build: the four Friday specs kept as fixtures that ve lint must refuse; the Critic counts only once it fails Friday v7-v11 and passes Monday 19",
         "status": "planned in the ve plan (27 Oct); not built on main, so no guard yet"
       }
     },

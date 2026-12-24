@@ -162,7 +162,7 @@
   {
    "id": "style-bank",
    "name": "Style bank",
-   "purpose": "58 reusable modules in 11 layers (opening to motion); 55 untested",
+   "purpose": "73 reusable modules in 11 layers (opening to motion): 4 liked, 10 marked not for us, 59 untested",
    "stage": "direction",
    "decided": "pre-script",
    "location": "config/style-references.json",
@@ -230,7 +230,7 @@
   {
    "id": "ve-formats",
    "name": "ve format files",
-   "purpose": "Five buildable formats with layers, devices, beats and QC",
+   "purpose": "Six buildable formats with layers, devices, beats and QC",
    "stage": "direction",
    "decided": "pre-record",
    "location": "config/ve/formats",
@@ -256,7 +256,7 @@
   {
    "id": "ve-recipe-data-story",
    "name": "Recipe: data-story Ladder",
-   "purpose": "The one complete saved style, from the Mon 2 Nov cut",
+   "purpose": "The first saved recipe, from the Mon 2 Nov cut; config/ve/recipes holds 15, 12 of them approved by Krish",
    "stage": "direction",
    "decided": "pre-script",
    "location": "config/ve/recipes/data-story.json",
@@ -386,7 +386,7 @@
   {
    "id": "music-library",
    "name": "Music library ledger",
-   "purpose": "Approved tracks for beds (4 approved, 4 proposed)",
+   "purpose": "Tracks for beds (15 approved, 3 proposed, 2 retired)",
    "stage": "sound",
    "decided": "pre-script",
    "location": "config/music-library.json",
@@ -542,7 +542,7 @@
   {
    "id": "motion-styles",
    "name": "Motion style bank",
-   "purpose": "One motion style per piece, from the motion layer; apps/renderer/src/engine/kit/motion-profiles.json says how each is drawn, and a style whose device is not built yet (needs_device: The Ladder, The Living Screen and seven more) renders in house motion until its card lands",
+   "purpose": "One motion style per piece, from the motion layer; apps/renderer/src/engine/kit/motion-profiles.json says how each is drawn, and ve lint refuses a style still marked needs_device (The Ladder, The Living Screen and seven more) until Krish says yes to its test render",
    "stage": "motion",
    "decided": "pre-record",
    "location": "config/style-references.json",
@@ -580,7 +580,7 @@
   {
    "id": "devices",
    "name": "Device library",
-   "purpose": "The verbs FormatMaster draws (42)",
+   "purpose": "The verbs FormatMaster draws (63 devices)",
    "stage": "artwork",
    "decided": "pre-record",
    "location": "config/ve/devices.json",
@@ -690,11 +690,11 @@
   },
   {
    "id": "thumbnails",
-   "name": "Thumbnails (The Receipt)",
-   "purpose": "Wide and tall covers",
+   "name": "Covers and thumbnails",
+   "purpose": "Wide and tall covers from the v5 Library",
    "stage": "cover",
    "decided": "post-record",
-   "location": "scripts/pages/build.py",
+   "location": "scripts/covers/make_covers.py",
    "status": "partial",
    "proposal": "keep",
    "overlaps": [
@@ -843,7 +843,7 @@
   {
    "id": "caption-styles",
    "name": "Caption styles",
-   "purpose": "31 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
+   "purpose": "32 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
    "stage": "captions",
    "decided": "pre-record",
    "location": "apps/renderer/src/engine/captions/themes.tsx",

@@ -18,8 +18,9 @@
 //   npm run verify:quick -- --plan          # print what it would run, run nothing
 //   npm run verify:quick -- --python        # only the Python tests no vitest test starts, all of them (full-verify.yml)
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { basename, join } from 'node:path'
+import { browserOnly, CARD_ONLY_PY, pythonAlone, pythonTests, read, vitestFiles } from './check-tests-run.mjs'
 
 const ROOT = process.cwd()
 const PLAN = process.argv.includes('--plan')
@@ -81,39 +82,9 @@ function changedFiles() {
   return [...files].map((f) => f.replace(/\\/g, '/'))
 }
 
-function walk(dir, keep, out = []) {
-  if (!existsSync(dir)) return out
-  for (const name of readdirSync(dir)) {
-    if (name === 'node_modules' || name.startsWith('.')) continue
-    const p = `${dir}/${name}`
-    if (statSync(p).isDirectory()) walk(p, keep, out)
-    else if (keep(p)) out.push(p)
-  }
-  return out
-}
-
-const TS_TESTS = [
-  ...walk('tests', (p) => p.endsWith('.test.ts')),
-  ...walk('apps/renderer/src/engine', (p) => p.endsWith('.test.ts')),
-]
-// A card's own acceptance runs only with its device named (`python tests/ve_port_acceptance_test.py <device>`), by the
-// card and by `ve verify-card`; run bare it fails by design, so it is never picked by name.
-const CARD_ONLY_PY = new Set(['tests/ve_port_acceptance_test.py'])
-const text = new Map()
-const read = (p) => { if (!text.has(p)) text.set(p, readFileSync(p, 'utf8')); return text.get(p) }
-// A Python test that imports Playwright belongs to the browser job, which installs it and runs after merge
-// (full-verify.yml). Such a test skips without Playwright and fails on purpose when CI is set, so the quick job, which
-// installs no browser, never picks it (series_skins_test.py did on 14 Nov 2026 and turned a green change red).
-const BROWSER_PY = /^\s*(?:from\s+playwright[.\s]|import\s+playwright\b)/m
-const browserOnly = (f) => BROWSER_PY.test(read(f))
-const PY_TESTS = readdirSync('tests').filter((n) => n.endsWith('_test.py')).map((n) => `tests/${n}`)
-  .filter((f) => !CARD_ONLY_PY.has(f) && !browserOnly(f))
+const TS_TESTS = vitestFiles()
+const PY_TESTS = pythonTests()
 const names = (file, body) => body.includes(file) || (!GENERIC.has(basename(file)) && basename(file).length >= 6 && body.includes(basename(file)))
-
-// The Python tests that nothing else starts: `npm run test` runs vitest alone, and some vitest tests run a Python test
-// themselves. Until 23 Dec 2026 a whole-suite run left these out, and so did the full verify after merge: a pull request
-// that moved the pinned Python broke tests/story_wall_test.py and both stayed green.
-const pythonAlone = () => PY_TESTS.filter((f) => !TS_TESTS.some((t) => read(t).includes(basename(f))))
 
 function packageMoved() {
   let before

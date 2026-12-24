@@ -52,10 +52,16 @@ A manual post can be recorded separately on the live board.
 | pick up the work where the last session left it, in any tool (Claude Code, Codex) | `WORKBENCH.md` |
 | compare an edit, check the package or restore a previous version | [Checked packs](docs/CHECKED_PACKS.md), then [post-pack](scripts/post-pack/README.md) |
 | work on ideas, judging, drafting, rewriting, channel copy or the ledger | `docs/CONTENT_ENGINE.md` |
-| work on video | `docs/ve/ENGINE.md`, then `docs/ve/RUNBOOK.md` (quick-edit is the fallback until ve passes Phase 3) |
+| find the full wording of a rule that `AGENTS.md` gives in short | `docs/AGENTS-REFERENCE.md` |
+| work on the daily news hub | `docs/HUB-PIPELINE.md` |
+| work on video | `docs/ve/ENGINE.md`, then `docs/ve/RUNBOOK.md` (quick-edit is the fallback until ve passes Phase 3); `docs/ve/STATUS.md` says what ve can and cannot do today, `docs/ve/WORLD_CLASS.md` how to bring a short up to its references |
+| review a piece's production plan, or change how one is made | `docs/production/PRODUCTION_PLAN.md` |
+| check a video or carousel against the production contract, or a picture that has to be understood in three seconds | `docs/MEDIA_STANDARD.md`, `docs/VISUAL_CLARITY.md` |
+| record so he looks at the viewer, or correct his eye line | `docs/ve/EYE_CONTACT.md` |
+| add an effect by rule, or run the weekly device sprint | `docs/ve/TREATMENTS.md`, `docs/ve/SPRINT.md` |
 | work on the Studio runner or renderer | `docs/STUDIO.md`, then `docs/ENGINE_SESSION.md` |
 | understand how the pieces fit, or who owns what | `docs/SYSTEM_MAP.md` |
-| design how a piece looks, sounds or moves, on any surface | `docs/production/THE_BAR.md`, the brand tokens (`config/ve/brand-tokens.json`), the signed motion standard (`docs/ve/MOTION_STANDARD.md`) and the style bank (the `motion` layer of `config/style-references.json`); each piece renders from the direction Krish signs (`docs/CREATIVE_DIRECTION.md`). `docs/CREATIVE_IDENTITY_UPGRADE.md` is the plan of 25 September and his decisions on it |
+| design how a piece looks, sounds or moves, on any surface | `docs/production/THE_BAR.md`, the brand tokens (`config/ve/brand-tokens.json`), the signed motion standard (`docs/ve/MOTION_STANDARD.md`) and the style bank (the `motion` layer of `config/style-references.json`); each piece renders from the direction Krish signs (`docs/CREATIVE_DIRECTION.md`) |
 | make a piece's web page, the copy that pastes into Substack and its cover image, or check that its artwork can be read on a phone | `scripts/pages/README.md` |
 | find the YouTube banner, the profile pictures, the Facebook cover, the X header, the Substack art or each profile's bio and description | Drive, `1 Brand kit (permanent) > Channel art` (built by krishanraja/makeyourmindup `scripts/brand-kit-v5/build.py`; `scripts/channel-kit/` is retired and refuses to run) |
 | see what each social profile carries (YouTube, Instagram, Facebook, Krish's TikTok and X) and what is left on them | `docs/AMPLIFICATION.md`, "The profiles every link lands on" |
@@ -71,16 +77,18 @@ A manual post can be recorded separately on the live board.
 | read a free public signal: news velocity, Hacker News, SEC filings | `scripts/signals/README.md` |
 | build a piece as a why-ladder, the signature format (no calls, odds or scores since 24 Nov 2026) | `docs/FIVE-WHYS.md` |
 | treat Spotify as a channel: the show, the audio editions, the sizes | `docs/SPOTIFY.md` |
-| learn from the videos Krish likes, or apply a style recipe to a piece | `docs/STYLE_REFERENCES.md` |
+| learn from the videos Krish likes, or apply a style recipe to a piece | `docs/STYLE_REFERENCES.md`; the study of one voiceover he sent is `docs/REFERENCE_VOICEOVER_JESSERURKA.md` |
+| read the material Krish supplied or had tested | `docs/production/one-shot-episode-corpus.md` (long episodes), `docs/production/SOCIAL-BEST-PRACTICES-2026.md` (platform sizes and safe areas, checked 12 November 2026), `docs/production/HYPERFRAMES.md` (an optional film backend, off by default) |
 | design or prove a new video look, use a lab style (The Ladder, The Living Screen and three more) or a move | `lab/styles/README.md`, `lab/moves/README.md`; how a look reaches ve: `lab/styles/README.md`, "From the lab to ve" |
 | pick a piece's caption style, transitions, camera or energy, or check what the tall frame may hold (safe zones, no wordmark over content) | `docs/ve/INGREDIENTS.md` (all 32 caption styles, the canvas staging and the depth captions); `docs/ve/MOTION_STANDARD.md`, Channels |
 | feed, report to or file on the week's publish board (the one live board, in Control Centre's Content tab) | `docs/PUBLISH_BOARDS.md` |
 | make or check any intro, outro, icon, wordmark, sting or end card | `docs/production/BRAND_PALETTE.md` (the rules are `config/brand-palette.json` only) |
 | make or check a cover or thumbnail | `docs/production/COVER-STANDARD.md`; a recorded piece's thumbnails: `.agents/skills/thumbnail-designer/SKILL.md` |
-| read the carousel standard, or make a carousel, meme or Notes image (content-engine makes them in a Claude session from the v5 Library, `config/asset-routes.json`; Growth posts them) | `docs/CAROUSEL-STANDARD.md`, "How a carousel is made" |
+| read the carousel standard, or make a carousel, meme or Notes image (content-engine makes them in a Claude session from the v5 Library, `config/asset-routes.json`; Growth posts them) | `docs/CAROUSEL-STANDARD.md`, "How a carousel is made"; for a meme, `docs/MEME-STANDARD.md` |
 | run anything that costs tokens or money | `docs/COST_GUARDS.md` |
 | consult divergence-engine at will (a piece's angle, an off-day idea, a shoot's wildest version, a familiar title, what published) | `docs/DIVERGENT.md` |
 | refresh the weekly standards check-in | `docs/STANDARDS-CHECKIN.md` |
+| raise the quality of one part, or see its bar, check, judge and last result | `docs/QUALITY_MANUAL.md` |
 | see how failures are recorded and how the weekly loop strengthens the guard on a repeat | `docs/learning/README.md` |
 | see what every capability is for and whether it works | `docs/CAPABILITIES.md` (rendered from `config/capabilities.json`) |
 | see every failure Krish has raised and the guard that now stops it | `python3 scripts/check_failures.py` (`config/failures.json`) |
@@ -173,13 +181,12 @@ document; code outranks prose about what the code does.
 3. `docs/STATE.md` and `NOW.md`: where it is right now.
 4. `docs/SYSTEM_MAP.md`: how the parts fit and who owns what.
 5. `docs/CONTENT_ENGINE.md`: the content engine, route by route.
-6. `docs/CREATIVE_IDENTITY_UPGRADE.md`: the plan of 25 September for how
-   every piece looks, sounds and moves (the Signature Pack, never built as
-   such), with the decisions Krish made on it. Today `docs/production/THE_BAR.md`,
-   the brand tokens, `docs/ve/MOTION_STANDARD.md` and the style bank hold that.
-7. `docs/STUDIO.md`: the Studio, and the index of its detailed documents
-   (`docs/ENGINE_SESSION.md`, `docs/ARCHITECTURE.md`, `docs/OPERATIONS.md`,
-   `docs/DEPLOYMENT.md` and the calibration records).
+6. `docs/production/THE_BAR.md`, `docs/production/BRAND_PALETTE.md` and
+   `docs/ve/MOTION_STANDARD.md`: how every piece looks, sounds and moves.
+7. `docs/ve/ENGINE.md`: the video engine, and `docs/STUDIO.md`: the Studio
+   and the index of its detailed documents (`docs/ENGINE_SESSION.md`,
+   `docs/ARCHITECTURE.md`, `docs/OPERATIONS.md`, `docs/DEPLOYMENT.md` and
+   the calibration records).
 8. `docs/GLOSSARY.md`: every term and every retired name.
 9. `docs/walks/`: live engineering records. They explain why things are as
    they are; they are not instructions.

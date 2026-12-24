@@ -327,7 +327,8 @@ For source or visual calibration, create the V2 job with `--purpose calibration`
 
 ## Cloud engine recovery
 
-The control plane runs 25 scheduled jobs from `apps/control-plane/vercel.json`.
+The control plane runs its scheduled jobs from `apps/control-plane/vercel.json`
+(listed in `docs/CONTENT_ENGINE.md`, "Crons").
 Everything here works with the Windows machine off. Only the job-based Studio runner's rendering, packaging
 and upload need it, and those wait rather than fail; ve rendering is a separate CLI path.
 
@@ -472,7 +473,7 @@ one folder, carried out by his own machine, and it covers that folder only.
   It runs `scripts\library-sync.ps1 -Check` first, which writes nothing, and
   installs nothing if the library folder, the runner key or the engine is
   missing.
-- **What it touches.** Only the library folder, under its three top folders.
+- **What it touches.** Only the library folder, under its two top folders.
   It never deletes or renames a file in Drive, never touches the Video Engine
   Inbox or Archive (it refuses to run if the library root overlaps them), and
   checks every file's sha256 before it reaches Drive. It reads the runner's
@@ -489,7 +490,7 @@ one folder, carried out by his own machine, and it covers that folder only.
 ## The Saturday overnight preflight
 
 The plan of 28 October 2026 (Wave 1, the clock's "Sat 18:00 Preflight" row, checkpoint `preflight_ok`) has a home
-computer produce the week's final assets overnight after Krish records on Sunday. Wave 2 builds that runner. The
+computer produce the week's final assets overnight after Krish records on Sunday (`scripts/overnight/overnight.py`). The
 preflight proves a week early whether each machine could run it unattended.
 
 - **What it checks.** `scripts/overnight/preflight.ps1` checks the following:

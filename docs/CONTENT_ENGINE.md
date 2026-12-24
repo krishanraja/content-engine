@@ -10,7 +10,9 @@ limits were checked again against `main`; the run ledger was not read. On
 `vercel.json` and `_jobs.ts`. On 2026-11-26 the reader, the judges' roster
 version, the Sunday story engine and the ownership split were added against
 `46bb11bc` (landed on `main` in pull request #1005, 26 Nov 2026). On 2026-12-04 the reader,
-the curation mix and the crons were rewritten against the curation mix build (on `main` since).
+the curation mix and the crons were rewritten against the curation mix build (on `main` since). On
+2026-12-24 every route path, the crons, the replay registry, the guards and the variable names were
+checked again against `main` at `50c9d7da`; the database and the run ledger were not read.
 
 Scope: the editorial half of this repository, everything under
 `apps/control-plane/`. The Studio half is in `docs/STUDIO.md`. Why either
@@ -55,7 +57,7 @@ The counts are left out because they went stale within days.
 | A Postgres trigger (autoscore) | `POST /api/content-ideas/:id/score` with exactly `{model:'haiku'}` | none, by a narrow exception that refuses anything else |
 
 Not every path is rewritten by Control Center: `/api/judge/*`, `/api/learning/*`,
-`/api/inspiration/*`, `/api/trends/*`, `/api/claims/*` and `/api/library/*` are
+`/api/inspiration/*`, `/api/trends/*` and `/api/library/*` are
 reachable only on this project's own URL.
 
 ### The guards (`api/_auth.ts`, `api/_videoStudioAuth.ts`, `api/_videoStudioMcpAuth.ts`)
@@ -78,8 +80,9 @@ a new `preamble(req, ...)` call fails the suite, and it invokes each of the
 thirteen former openings with no credentials to prove it returns 401 before a
 database read, model call or factory push. That fix is on `main`. `discover-lens-radar` is closed too since 2026-11-14:
 the dashboard's cookie or the `CRON_SECRET` bearer (`guardOperatorOrCron`),
-never a secret in the query string; the remaining fail-open guards are recorded
-in `docs/STATE.md`.
+never a secret in the query string. Two guards still open when `ACCESS_CODE` is
+unset: `guard`, which only `/api/aeo/run` and `/api/purge/restore` use, and the
+POST arm of `guardCronRoute`.
 
 ## The pipeline, stage by stage
 
@@ -102,6 +105,8 @@ Models are named by constant (`api/_models.ts`): `SYNTHESIS_MODEL` and
 | `/api/inspiration/drive-scan` (cron) | reads screenshots and documents from a Drive folder with a vision model; upserts seeds | Google Drive, Sonnet [`inspiration_scan`] |
 | `GET /api/content-seed-candidates` | the composer's seed rail | none |
 | `/api/aeo/ingest`, `/api/aeo/context` | the AEO engine lands packets and reads context; recommendations become `aeo_signal` ideas | none |
+| `/api/aeo/subjects`, `queries`, `digest`, `run` | what the AEO engine studies, the queries Krish keeps or drops, a digest recommendation he dismisses, and Run now | none |
+| `/api/content-creators` | the list of creators `discover-creator-posts` reads: add one, edit one, or switch one off | none |
 | `GET /api/aeo/context` AI crawler counts | each venture's `search_signals.ai_crawlers` (`{bot, page, hits, from, to}`, page `https://<host><path>`) over the last 28 days, read from Control Center's `growth_crawler_visits_window` on the same database for each subject host and its www form; left out when no row exists or the read fails, so it reads unknown, never zero (Ruling, Krish, 2026-12-15). The context also lists `off_site_routes`, so a kit's off-site places may carry `url`, `route` and `why`, checked against `docs/AEO-PACKET.schema.json` | none |
 | `/api/investigations/run` (cron), `anchor`, `[run_id]/draft-check`, `[run_id]/trace` | the weekly investigation: anchor, decompose, climb the why-ladder, run budgeted harnesses, gates G1 to G6; attaches an evidence manifest. Its calls run with thinking off and read the first text block; a split that gives no claims is aborted for its own reason (the call failed, no text, cut off at its limit, or the model found no checkable claim), never as "100% unfound", and logs one G2 row saying which | Sonnet and Opus [`investigations`], Perplexity `sonar` |
 
@@ -120,7 +125,7 @@ Models are named by constant (`api/_models.ts`): `SYNTHESIS_MODEL` and
 | `/api/content-ideas/archive-stale` (cron) | archives idle ideas | none |
 | `/api/shifts/detect` (cron), `/api/shifts/[id]` | proposes shifts over a 21-day corpus through a deterministic gate; Krish's rulings on them | Sonnet [`shifts-*`] |
 | `/api/signals/news` (cron) | news velocity for the pieces in play: what GDELT saw about each subject in two days and what Hacker News said, every headline to `trend_observations` (origin `gdelt` or `hn`, story key the piece's id, `gathered_not_selected`); a subject that doubles in a day turns the board's "News velocity" signal to warn (`api/_signals.ts`, docs/ENGINE_100X.md) | none, keyless |
-| `/api/signals/odds` (cron), `/api/content-ideas/[id]/call-market`, `/api/calls` | retired on 24 Nov 2026 with every call, odds reading and scoreboard (Ruling, Krish, 2026-11-24: the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores); a piece is a why-ladder (`docs/FIVE-WHYS.md`) | none |
+| `/api/signals/odds`, `/api/content-ideas/[id]/call-market`, `/api/calls`, `/api/claims/*` | gone since 24 Nov 2026 with every call, odds reading and scoreboard (Ruling, Krish, 2026-11-24: the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores); a piece is a why-ladder (`docs/FIVE-WHYS.md`) | none |
 | `/api/content-ideas/[id]/making` | where the piece is between the workroom and every channel (`meta.making`: workroom and publish page links, visual gate, script check, pack, recordings, video assets, channels posted, the session making it); GET reads it with the steps, POST merges a patch. Written by Claude Code sessions (`scripts/post-pack/making.py`) and by Krish's cookie when he ticks a channel off; read by Control Center over its realtime subscription on `content_ideas`, and by its done-check sweep for each piece's steps. After a write lands it asks that sweep to look at the piece's open board items (`POST /api/done-checks {keys}` with the access cookie, `_controlCenter.ts`; the write waits up to 3 s for it before it answers); it closes none itself | none, keyless |
 | `/api/week/options` | the week's options (Krish, 2026-10-11: one Sunday decision for Monday, Wednesday and Friday). GET `?week_start=<Monday>` hands a session each series' mandate, the options written for that week, what is in flight, the judges' best and the ideas Krish dropped in; POST `{week_start, series, options:[{id, rank, pitch, why_now, recommended}]}` writes `meta.week_option` on each row and clears it from rows the day no longer offers. Read live by Control Center's week page. Picks nothing | none, keyless |
 | `/api/publish/watch` | hourly: marks a piece published from the publication's public archive (the Substack archive) and records its YouTube video and Short from the @makeyourmind-up channel feed, matched to the piece by address, then title, then day (and ticks Substack on its making record, when it has one), asks the done-check sweep to look at its board items, and holds a fresh post that matches no piece as one `post_matched` question for a session (`_publishWatch.ts`). It closes no board item: Control Center's done-check sweep does (step 4) | none, keyless |
@@ -276,6 +281,7 @@ skill's own, and never a bucket chosen by a model at run time.
 | `POST /api/content-ideas/[id]/draft` | writes a 700 to 1000 word draft to the subchannel's mandate from everything curation left on the row (`api/_curation.ts`); refuses an unrouted idea (409 `no_subchannel`); moves `seeded` or `researching` to `drafting`; keeps the last 10 drafts. Self-checked before it is written (below) | Sonnet [`cleo-draft`; the self-check's retry `cleo-draft-retry`] |
 | `POST /api/content-ideas/[id]/revise` | streams a rewrite preview (tone, length, zoom, feedback, humour; in place when given a selection). Reads the mandate. Never writes `body`; the caller saves an accepted rewrite. Self-checked before `done` (below) | Sonnet, or Opus for humour [`cleo-revise`; the self-check's retry `cleo-revise-retry`], prompt caching on |
 | `POST /api/content-ideas/[id]/final-pass` | the ship-moment rubric: instant fails, autofixes, suggestions, a verify list; judged against the subchannel's mandate, or the investigation rubric when an evidence manifest is attached | Sonnet [`cleo-final-pass`] |
+| `POST /api/content-ideas/[id]/spine-check` (`GET` reads the last result) | judges every section of the body against the one question the piece answers and stores it as `meta.spine_check`, bound to the body's hash | `SYNTHESIS_MODEL` [`spine-check`] |
 | `POST /api/content-ideas/[id]/fact-check` (`GET` reads the last result) | the fact gate (`api/_factGate.ts`). Lists checkable claims and sweeps the body, including counts and prices in headings. A missing figure goes back for checking. Each claim has two checks, against the sources on file (the model must quote up to three passages verbatim that carry the claim's numbers, and code confirms them) and independently on the web (Perplexity `sonar-pro`, else Exa or Brave judged), where supporting evidence must have a usable citation, carry the figures and pass a second reading. The [private review](CHECKED_PACKS.md#compare-the-claim-with-its-evidence) binds each on-file passage to its source title and link. One source is enough only when it is a verbatim excerpt (a material filed with `verbatim: true` and its URL); a claim found only in a summary needs the web to agree. Stores `meta.fact_check`, pinned to a hash of the exact body. A sentence an earlier run passed or set aside keeps that result while its words and the sources are unchanged (`meta.fact_ledger`, walk log F52); a failed sentence is always checked again, and any change to the sources starts the ledger again. `GET` reports how many exact sentences the next run can reuse, and `precheck.numbers_not_on_file`: every stated number no filed source carries, read without a model (2026-10-15). `scripts/engine.py` reads that `GET` before every `POST` and refuses the paid run while the list is not empty, unless `--despite-precheck`. A paid rerun may send `max_fresh_sentences`; when the current body exceeds that hard scope, the route refuses before its first model or web call (`rerun_scope`, walk log F55). `{ action: 'sign_off', decided_by: 'Krish', lines: [{ sentence, said }] }` records Krish passing named blocking lines in his own words (`meta.fact_check.signed_off`, guard G9 in `docs/COST_GUARDS.md`); no model is called, and the gate opens when every blocking line is signed off and none is left unchecked. Every paid run's calls, Perplexity's included, are stamped with the piece and the run in `meter_events` (cost guard G12) once that migration is applied | Sonnet [`fact-gate-*`], Perplexity |
 | `POST /api/content-ideas/[id]/dive-deeper` | suggests research questions or runs one scoped dive and files it as a material | Perplexity `sonar-pro`, Sonnet [`cleo-dive-deeper`] |
 | `POST /api/content-ideas/[id]/challenge` | steelman, counter-case, sharper take | Perplexity, NewsAPI, Apify, Sonnet [`cleo-challenge`] |
@@ -368,7 +374,7 @@ of its 409 `changed_during_draft`) and of revise's `done`:
 **No confidence number** (since 24 Nov 2026). The writers once kept a
 "How sure we are" number in place for Krish to set (`guardConfidence`,
 walk log F43, and `self_check.confidence_restored`). A piece carries no
-prediction and no confidence number at all now (Ruling, Krish, 2026-11-24: the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores), so there is nothing to
+confidence number and no odds now (Ruling, Krish, 2026-11-24), so there is nothing to
 keep: a confidence the model writes is a fault the checks name, never a value
 to protect. The piece's structure is its why-ladder (`docs/FIVE-WHYS.md`).
 
@@ -393,8 +399,9 @@ that paid call.
 **The fact gate, in practice.** A second model reads every sentence the
 claim lister did not cover (twelve at a time, with its section heading), and
 a sentence is set aside as a joke, scenario or guess only when both readings
-agree; a sentence with a number is never set aside. A piece makes no
-forecast (since 24 Nov 2026), so no sentence is set aside as one. Sources are strongest filed word for
+agree; a sentence with a number is never set aside. A
+forecast is optional and only in the testable form (`docs/FIVE-WHYS.md`,
+"Current rule, 17 December 2026"). Sources are strongest filed word for
 word: `apps/control-plane/scripts/file-verbatim-source.ts` files a page's own
 words (title, dates, matching passages) with its URL, link text as plain words
 without the markdown link syntax (walk log F34). The word-for-word
@@ -480,11 +487,12 @@ on trial, and the stages that enforce it. Writers read them through
 `VOICE_GUARDRAILS` (the joke pass included), the drafter and rewriter add the
 rules scoped to their subchannel, both judge gates put the rules for their
 gate in every judge's context, and the final pass builds its absolutes from
-them. House rules win over a mandate where they disagree. No piece makes a
-prediction, a call, a forecast, odds or a confidence number, even on request
-(Ruling, Krish, 2026-11-24; the 19 Nov opt-in path, `meta.prediction`, is gone): every piece is a
-why-ladder that lands on what it shows and an open question
-(`docs/FIVE-WHYS.md`). They also require every sentence to have one
+them. House rules win over a mandate where they disagree. No piece carries a
+call, odds or a confidence number, and the 19 Nov opt-in path, `meta.prediction`,
+is gone (Ruling, Krish, 2026-11-24): every piece is a
+why-ladder that lands on what it shows and an open question. A forecast is
+optional and only in the testable form (`FORECAST_RULE` in
+`packages/contracts/src/whys.ts`; `docs/FIVE-WHYS.md`). They also require every sentence to have one
 clear reading, and ask unfamiliar mechanisms to use a factual historical
 parallel, familiar analogy or clearly signposted comic exaggeration when that
 makes the idea easier to grasp. Every visual must make one critical point
@@ -508,7 +516,7 @@ and names, a reading age of 13 at most (12 to 13 warns), and the why-ladder:
 `WHY_LADDER` reads the piece's ladder (`meta.whys`) with `checkWhyLadder`
 (`packages/contracts/src/whys.ts`): 3 to 7 rungs (fewer only with a stop
 reason), every rung that is not open backed by at least 2 sources on at least
-2 domains, each answer 60 words or fewer, and a landing with no forecast,
+2 domains, each answer 60 words or fewer, and a landing with no forecast outside the testable form,
 odds, confidence or preaching wording. A failing rung is named ("Why 3 needs a
 second source"), never dropped. The old CALL, CALL_HORIZON and CLEAR_STANCE
 checks are retired (Ruling, Krish, 2026-11-24). Anything else is a 409 `publish_gate` naming what is
@@ -667,8 +675,9 @@ records that Krish published a piece (and a ship); it does not post anything.
 | `GET /api/content-ideas?id=<uuid>` | one piece as it stands, `{ ok: true, piece: { id, state, lane_slot, idea, thesis, body, updated_at } }`; 400 without a uuid, 404 when there is no such row; the cookie or the operator bearer, like the writes. Records nothing |
 | `PATCH /api/content-ideas` | the single choke point for body edits and state moves; writes `manual_edit`, `approved`, `binned` and `published` events |
 | `/api/learning/compile` (cron, Sundays) | the weekly compiler. Proposes, never changes config: presets he never keeps, judges that never change an outcome, hand rewrites after an accepted machine edit. Reads only `actor = 'Krish'` rows that are not `observation_only` |
+| `/api/learning/incidents`, `spoken-rules`, `script-audit` | the failure loop's incidents and its proposals; the read-aloud rules Krish kept; the ledger that compares each script with what he approved and what he said |
 | `judge_calibration` (a view) | joins each judge's verdict to Krish's decision on the same panel run (`panel_run_id`) |
-| `/api/trends/entities`, `/api/trends/metrics`, `/api/claims/resolve`, `/api/claims/rule` | trend tagging and weekly snapshots; claims coming due, and Krish's ruling on each |
+| `/api/trends/entities`, `/api/trends/metrics` (crons) | trend tagging and weekly snapshots |
 
 **Whose event it is.** A request on the operator bearer acts as itself: its
 rows carry `surface 'api'`, its agent client, `actor = <client>` and
@@ -762,10 +771,9 @@ with or without it, so it can be applied before or after the deploy.
 
 ## Crons (`apps/control-plane/vercel.json`, all UTC)
 
-`vercel.json` schedules 27 crons for 26 jobs (`hub_edition` runs twice a day, at 06:00 and 08:30); the table has one
-row a job, 26 rows (2026-12-04, read from `vercel.json`: the curation sweep added, the hub's two jobs, three crons, that
-this table had missed added, and `claims_resolve`, which `vercel.json` no longer schedules, taken out). On 2026-09-25 all 20 scheduled then had run-ledger
-rows in the last seven days.
+`vercel.json` schedules 28 crons for 26 jobs (read 2026-12-24): `hub_edition` runs twice a day, and `briefs_assemble`
+has a Saturday retry. Whether each one is running is in the run ledger (`content_engine_runs`); `docs/STATE.md` holds the
+last reading.
 
 | Schedule | Job | Route |
 |---|---|---|
@@ -797,9 +805,8 @@ rows in the last seven days.
 | daily 06:00 and 08:30 | `hub_edition` | `/api/hub/edition` |
 | daily 15:00 | `hub_prices` | `/api/hub/prices` |
 
-The replay registry (`api/content-engine/_jobs.ts`) has 28 entries (2026-12-04): the 26
-cron jobs, `judge_ladder` (manual only) and `aeo_ingest`. `check-run-recovery`
-passed on 2026-11-04. The dashboard's copy of the schedule is `apps/control-plane/lib/contentEngineSchedule.ts`,
+The replay registry (`api/content-engine/_jobs.ts`) has 28 entries (2026-12-24): the 26
+cron jobs, `judge_ladder` and `aeo_ingest`. Those two and `purge` are manual only. The dashboard's copy of the schedule is `apps/control-plane/lib/contentEngineSchedule.ts`,
 checked against `vercel.json` by `check-content-engine-schedule`.
 
 ## Models and spend
@@ -906,7 +913,7 @@ service account, `GOOGLE_DRIVE_FOLDER_ID`); the factory
 - `npm run check:control-plane` runs 28 guards in `apps/control-plane/scripts/`
   (supply, judging, content lifecycle, operations, security and the Studio
   bridge); it is part of `npm run verify` and skipped on Windows. All pass
-  (run again 2026-11-04).
+  (run again 2026-12-24).
 - `npm run typecheck:control-plane` typechecks the app and its scripts.
 - `tests/control-plane/` holds the engine's vitest files, run by the root `npm test`.
   A test that imports engine code belongs here: the root typecheck covers
