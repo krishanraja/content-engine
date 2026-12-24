@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The standards check-in of 2026-12-24 grouped the new floor standards; config/floor-groups.json holds 145 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-24)
 - The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
 - The standards check-in of 2026-12-23 grouped the new floor standards; config/floor-groups.json holds 135 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-23)
 - Every Python test now runs after each merge, and before one when the pinned Python changes. Until 23 December a pull request that changed the pinned Python ran no Python test at all, and the full verify after merge left out the 124 that no vitest test starts, so #1209 broke `tests/story_wall_test.py` on main while both stayed green. All of them pass now. (2026-12-23)
@@ -50,25 +51,21 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - A week researched before its own Sunday ideas run is now finished by that run and never started again. Its `ideas.json` carries a `head_start` mark. The run keeps every option with its day and its words, makes the paid readings, finds Saturday's good news and writes the day it finished. (2026-12-23)
 - Private artwork reviews show the channel crops and held slides. Both signed video endings still differ before encoding on Linux. The production carousel remains held. (2026-12-23)
 - His Approve now works on a publishing day's idea the engine holds no record of. The press makes the record from the idea's own words, on an empty day, a taken day and from Ideas for Later. (2026-12-23)
-- A piece Krish recorded that has not gone out now counts as recent however old it is, so the ideas run can see that its story is taken. The four recordings of 17 November had dropped out after 21 days, and an idea made for 4 January told one of their stories again; it was kept off that board. (2026-12-23)
-- The local pack checks now distinguish Windows short names from redirected directories. A redirected inspection keeps saved versions private. (2026-12-22)
-- The local register drill verified 24 distinct IDs in 42 rows, held changed evidence and stale approvals, and restored one current package. Production artwork remains held on the tested Linux host. No publication was recorded. (2026-12-22)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-23 A pull request that adds a font Krish banned now fails CI, through a check whose list and exceptions live in ai-harness (`font-rule.json`, #1216). A banned font already in use stays until its replacement is approved, so no look changes here. Ruling (Krish, 2026-12-23): the commonplace AI fonts are banned in every repository, unless one is used in a way that does not look cliched; each venture keeps its own look.
-- 2026-12-23 Every Python test runs after each merge, and before one when the pinned Python moves (`scripts/verify-quick.mjs --python`, `.github/workflows/full-verify.yml`, #1212), because #1209 broke `tests/story_wall_test.py` on main while both checks stayed green.
-Older lines: `docs/history/2026-12-23-NOW-moved-6.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-24-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-23): Krish answers the new items on the standards check-in page.
+- Next (2026-12-24): Krish answers the new items on the standards check-in page.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-23): holds.
+- North Star check (2026-12-24): holds.
 
 ## Read next
 
