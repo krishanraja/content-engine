@@ -5,6 +5,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-24
+
+- reconciled at `03849b9`: NOW.md re-stamped from `582f864` (78 non-steward commits, their closeout notes already folded on main: the ideas boards for 28 December and 4 January, the humour engine pin, every Python test after merge, the steward pin to ai-harness #424, the standards check-in grouping and the banned-font check, #1216). The "What changed recently" line that only listed files is rewritten with its reason.
+- rolled from NOW.md, verbatim (rewritten as a bullet with its why):
+  2026-12-23 `scripts/verify-quick.mjs` (`--python`), `.github/workflows/full-verify.yml`, `docs/AGENTS-REFERENCE.md`, one test.
+
 ## 2026-12-22
 
 - reconciled at `41d9db9`: NOW.md re-stamped from `9d0d69e` (25 non-steward commits: the fleet sweep's content-engine fixes, #1183; the weekly edition run's bot-fix guard, #1164; the rejection floor, #1179; the new North Star deadline of 1 March 2027, #1182; the outcome sweep's document fixes, #1180 and #1181; the failure loop's week to 2026-12-20, #1177). Every session's closeout note was already folded on main, none was left to fold, and the NOW.md audit passed. NOW.md contradicted itself on the reader: "Who it is for" still named the creative-industries reader of 26 Nov while a bullet said that reader is retired. `config/beat.json` and `docs/NORTH_STAR.md` hold business leaders broadly (Ruling, Krish, 2026-12-04), so "Who it is for" now says that and the bullet no longer points at a contradiction. No other document was rechecked against its code, so no stamp was bumped.

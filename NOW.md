@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-23
-head: 582f864
+as_of: 2026-12-24
+head: 03849b9
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,7 +32,7 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-23)
+## Where it is right now (as of 2026-12-24)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
@@ -57,7 +57,8 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
-- 2026-12-23 `scripts/verify-quick.mjs` (`--python`), `.github/workflows/full-verify.yml`, `docs/AGENTS-REFERENCE.md`, one test.
+- 2026-12-23 A pull request that adds a font Krish banned now fails CI, through a check whose list and exceptions live in ai-harness (`font-rule.json`, #1216). A banned font already in use stays until its replacement is approved, so no look changes here. Ruling (Krish, 2026-12-23): the commonplace AI fonts are banned in every repository, unless one is used in a way that does not look cliched; each venture keeps its own look.
+- 2026-12-23 Every Python test runs after each merge, and before one when the pinned Python moves (`scripts/verify-quick.mjs --python`, `.github/workflows/full-verify.yml`, #1212), because #1209 broke `tests/story_wall_test.py` on main while both checks stayed green.
 Older lines: `docs/history/2026-12-23-NOW-moved-6.md` (it names every earlier move) and `LOG.md`.
 
 
