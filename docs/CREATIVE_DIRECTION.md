@@ -37,14 +37,14 @@ python3 scripts/post-pack/creative_direction.py hash SCRIPT.md        # what his
 ```
 
 - `style`: the script and production format he picked, from the bank, and from 9 November `style.motion` (held on the ve route by `ve lint` `motion.required`, under the signed [motion standard](ve/MOTION_STANDARD.md))
-  (`{"module", "reason"}`): the piece's one motion system from the bank's `motion` layer, 23 styles: 17 studied from
+  (`{"module", "reason"}`): the piece's one motion system from the bank's `motion` layer, 38 styles: 17 studied from
   awesomeclaude.ai/claude-motion-graphics and rewritten on the house base, two built in the style lab, one from
-  keyframes and three from Krish's own cuts (brand tokens and the design lock always win).
+  keyframes, three from Krish's own cuts and 15 Creago styles (brand tokens and the design lock always win).
   `creative_direction.py motion --points number,comparison --format long_video` gives a ranked shortlist: only styles
   made for that format, never one he marked not for us, his liked ones first. Each style enters `untested` and becomes
   a default only once he rates a trial on his own footage.
 - `brand`: the series, a `reference` (an approved earlier frame or board, a path or a link), the captions module
-  (`captions`, house or word, or a caption style in `caption_theme`: one of the 27 in
+  (`captions`, house or word, or a caption style in `caption_theme`: one of those in
   `apps/renderer/src/engine/captions/names.ts`, with `art-directed` the style Krish picked on 11 Nov 2026; on ve,
   `style.captions.theme` wins over it, `docs/ve/INGREDIENTS.md`) and
   `intro_sting`, always the no-sting sentence `none: this piece opens on its hook, and nothing goes before it`

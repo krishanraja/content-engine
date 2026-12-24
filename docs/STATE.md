@@ -9,8 +9,9 @@ Krish rechecked against `main` at `3064e769`, the live view and the database bet
 workflows, the board's contract, the full verify and the week of 9 Nov's ideas rechecked on 16 Nov against `main` at
 `4fcf48fb` (the code), GitHub's run and issue records and the live view between 08:30 and 09:30 UTC; the crons, the
 workflow list, the view contract's version, the house rule count, `content_ideas`, the run ledger's failures, the story
-engine's landing and what waits on Krish rechecked on 21 Dec 2026 against `main` at `6e5975cc` and the database. Lines
-that carry an older date were not rechecked on 21 Dec
+engine's landing and what waits on Krish rechecked on 21 Dec 2026 against `main` at `6e5975cc` and the database; the crons, the
+workflows, the ideas board, the reader and the story engine's dates rechecked on 24 Dec against `main` at `50c9d7da`
+(files only: no database, live view or run record was read). Lines that carry an older date were not rechecked
 
 The number all of this serves is finished assets published through the engine per week (`docs/NORTH_STAR.md`).
 `NOW.md` is the short version: it holds the reading and says what is next. This page holds only what was checked on the
@@ -77,7 +78,7 @@ The 36 known static shrink-limit findings did not increase.
 
 ## What runs
 
-- **The content engine** (`apps/control-plane`) runs on the Vercel project `content-engine` with 27 crons
+- **The content engine** (`apps/control-plane`) runs on the Vercel project `content-engine` with 28 crons
   (`apps/control-plane/vercel.json`), each recording its runs in `content_engine_runs`. In the eight days to
   12 Nov every cron job wrote run rows. Their last results are under "Broken or risky".
 - **GitHub Actions** (`.github/workflows/`, 26 workflows) holds this repository's scheduled jobs outside Vercel; no
@@ -105,8 +106,9 @@ The 36 known static shrink-limit findings did not increase.
   board at the same week (`apps/control-plane/api/board/_handler.ts`, `OLD_PAGES`). How to use the board:
   `docs/PUBLISH_BOARDS.md`.
 - **Video.** `scripts/ve.py` (ve) is the video engine and `scripts/quick-edit/` the fallback until ve passes
-  Phase 3 (`docs/ve/STATUS.md` says what ve can do today). ve's design lock (`config/ve/design-lock.json`) is
-  frozen for face-with-proof at 9:16; its 16:9 draft is "awaiting Gate 2".
+  Phase 3 (`docs/ve/STATUS.md` says what ve can do today). ve's design lock (`config/ve/design-lock.json`)
+  is frozen for hand-held-screen and two-passports, holds face-with-proof at 9:16 by its rules only (no key frames
+  since 18 November), and has face-with-proof at 16:9 as a draft "awaiting Gate 2".
 - **The Studio's job route** (`packages/`, `apps/runner`, `/api/video-studio/*`) is not how videos are made today.
   Its database holds two `video_studio_jobs`, both retired on 7 September as a synthetic validation, and twelve
   `video_studio_commands`, the newest from 5 September. The runner's latest heartbeat (12 Nov, 11:51 UTC) reports
@@ -127,20 +129,16 @@ The 36 known static shrink-limit findings did not increase.
 
 Landed in pull request #1005. Each line names the commit or file it was checked in, on 26 Nov unless it carries another date.
 
-- **The reader.** `config/beat.json` carries sports as a focus sector (25 Nov) and the `reader` row with the North Star
-  line Krish approved on 26 Nov ("I approve the lines"; `docs/NORTH_STAR.md`). `_relevance.ts`, the reader and buyer
-  judges (`panel-v3`) and `humour_check.py` read it (`5ca87d1b`).
-- **The reader and the curation mix (4 Dec; on `main`).** Ruling (Krish, 2026-12-04):
-  sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him
-  and versioned, steers every stage. The creative industries reader above and the focus sectors are retired;
-  `config/beat.json` `reader` is business leaders in any sector, and the mix (`config/curation-mix.json`,
-  `curation_mix_versions`) fills the board from 7 Dec (`docs/CONTENT_ENGINE.md`, "The curation mix"). The
-  ledger is applied: `curation_mix_versions` exists in the live database (21 Dec), and the 20 Dec ideas run read version 0,
-  the engine's defaults, so Krish has not set a mix yet. Whether the tag migration is applied was not checked. The reader's
-  wording is `config/beat.json`; the North Star's is `docs/NORTH_STAR.md`, which only Krish changes.
+- **The reader and the curation mix (4 Dec).** Ruling (Krish, 2026-12-04): sliders replace the bans; the reader is
+  business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage. The
+  reader's wording is `config/beat.json` `reader`, read by `_relevance.ts`, the reader and buyer judges (`panel-v4`,
+  `api/_judges/roster.ts`) and `humour_check.py`; `docs/NORTH_STAR.md` states the same reader. The mix
+  (`config/curation-mix.json`, `curation_mix_versions`) fills the board from 7 Dec (`docs/CONTENT_ENGINE.md`, "The
+  curation mix"). The mix's table is live (21 Dec), and the 20 Dec ideas run read version 0, the engine's defaults, so
+  Krish had not set a mix by then. Whether the tag migration is applied was not checked: read the database.
 - **The story engine.** The floor (`1c89d076`), the blind score's rubric and core (`b5646db0`, `ac1c1411`, `a8089bd9`),
-  the pre-pick whys probe check (`f0c6ee1d`), the Sunday gate's `story` and `story_floor` codes from the rubric's `from`
-  date, 2026-12-07 (`18602a2a`), close calls on the option card (`76d1a43a`), the off days on the reader's beat
+  the pre-pick whys probe check (`f0c6ee1d`), the Sunday gate's `story` and `story_floor` codes since the board of 30 Nov
+  (`config/story-score.json` `from`; `18602a2a`, `baa60451`), close calls on the option card (`76d1a43a`), the off days on the reader's beat
   (`4a027b9d`, `7976f8ab`) and a checked wildcard on every Monday, Wednesday and Friday (`5a36cb70`). The procedure is
   `.agents/skills/plan-week/references/story-score.md`, wired into `sunday-ideas.yml`.
 - **The blind proof.** Harness and protocol committed before any paid call (`e42ab3cd`;
@@ -161,18 +159,13 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
 
 ## Broken or risky
 
-- **The ideas board does not reach Krish.** `sunday-ideas.yml` failed on 13, 19 and 20 Dec. The gate for the week of
-  28 Dec refuses on eight off-day memes and shorts whose humour was never read, because Control Center's daily humour cap
-  refused the retry (`docs/plans/2026-12-28-week/run-report.md`). The commands that clear it: `WORKBENCH.md`, first section.
-  Fixed for later weeks on 22 Dec, unproven until the next run: the reads the floor needs go first, a refused re-run keeps
-  what was read, and a week still held is finished by the run itself when midnight UTC is within 150 minutes, else by the
-  next firing for that week (`humour_resume.py --find`), which runs no Claude step. When his inspo sheet cannot
-  be read in that firing (three tries), nothing is read and the week stays held for the one after. The cap was not the only
-  cause: the humour engine also threw away about three sound readings in eight for how the reply cited the format every
-  read supplies (fixed in its pin of 22 Dec), and the resume now says which of the two stopped a line. A third cause sat
-  under both: every line that was read came back as needing explaining, which refuses any meme, because the engine never
-  said what its `missing_context` list was for (fixed in its pin of 23 Dec; failure `humour-check-flagged-every-line`).
-- **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live (`NOW.md`).
+- **No Sunday ideas run has finished a week since 29 Nov.** `sunday-ideas.yml` failed on 13, 19 and 20 Dec. Sessions
+  finished the board by hand: the week of 28 Dec passes its gate and is on the live board with 43 open ideas, and the week
+  of 4 Jan is there as a head start of 35, left for the run of Saturday 26 Dec to finish (`WORKBENCH.md`, first section,
+  23 Dec). Three causes in the humour readings are fixed and unproven until that run: the daily cap refused the retry, the
+  humour engine threw away usable readings, and every line it read came back as needing explaining
+  (`config/failures.json`, `humour-check-flagged-every-line`).
+- **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live.
 - **`hub_edition`** failed 4 runs in the eight days to 21 Dec ("invalid_snapshot" three times, "snapshot_write_failed"
   once) and passed 7. The write failures were false: the edition was live and the check that reads it back took minus
   zero and an empty field for a difference (fixed 22 Dec). Why an edition is sometimes invalid is not known: from 22 Dec
@@ -188,24 +181,12 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
 - **Cleared since the last check:** the full verify is green on `main` (21 Dec; issue #746 closed 16 Nov), the failure loop's
   pull request #743 merged on 16 Nov, the standards check-in passed on 20 Dec, and the rejection floor merges again (#1124 on
   20 Dec, #1179 on 21 Dec).
-- **`claims_resolve` failed every day** (5 to 12 Nov, every run): "there is no unique or exclusion constraint
-  matching the ON CONFLICT specification". Its upsert named `onConflict: 'claim_id'`, and the only unique index on
-  `claim_resolutions.claim_id` is partial (`claim_resolutions_one_due`, `WHERE event = 'came_due'`), which an
-  `ON CONFLICT (claim_id)` cannot use, so no claim that came due was noticed. Fixed in code on 12 Nov with a plain
-  insert. Since then the claims route and its cron are gone from `main` with the calls themselves (no calls, odds or
-  scores since 24 Nov 2026, `docs/FIVE-WHYS.md`; checked 29 Nov: no `claims` route or cron in `apps/control-plane`).
 - **`learning_compile`** skipped its last weekly run (20 Dec): "only 0 edit events in 28 days: too thin to propose
   anything". It learns again once Krish edits drafts, which needs pieces reaching him.
-- **`editorial_radar`** (`/api/content-opportunities/refresh`, scheduled daily) wrote three run rows in the eight
-  days to 12 Nov, the last at 12:00 UTC on 12 Nov (ok).
 - **The Studio runner** is silent (`runner_watch`, 21 Dec: "runner silent, nothing waiting for it").
 
 The `taste_*` rows in the same run ledger are taste-engine's runs (`krishanraja/taste-engine`, formerly inspirationhouse;
 `src/runs.ts`), not this engine's.
-
-The 21 December [North Star update](NORTH_STAR.md) replaced the missed November deadline.
-The current target is 30 qualifying published assets a week by 1 March 2027, with 15 by
-1 February. The date decision is closed.
 
 ## Waiting on Krish
 
@@ -218,8 +199,6 @@ Each is checked in the record that holds it; only his own words or presses close
 - **The blind proof:** his yes to the paid run (at most $10) once its frozen SHA is moved to the current engine files,
   then his answers on the sheet (`A++`, `A+`, `=`, `B+` or `B++` per pair) before the reveal.
 - **The buyer judge** (`config/beat.json` `reader.judges.buyer.flag`): keep its rewrite, or retire it.
-- **Not waiting any more:** the `CC_HARNESS_KEY` secret (above) and merging the story engine (#1005). The open answers on
-  the week of 9 Nov's board and 13 Nov's unsigned creative sheet belong to weeks that have passed; nothing starts from them.
 
 ## Where the history is
 

@@ -52,8 +52,8 @@ So a cut, wide or tall, shows the logo in two places only: the one full-frame ti
 piece's title, with the stacked logo underneath it (the AI music piece, Wed 11 Nov), and the close card. No mark tile,
 no header logo and no wordmark anywhere else in the body. It binds every piece published from Mon 23 Nov
 (`config/brand-palette.json` `logo_rule`); the pieces in production in the week of 16 Nov keep the engine their
-storyboard was signed on (F33). ve draws it from compile's `bodyLogo: false`; ve has no built title frame yet, so
-until it does the logo appears on the close alone.
+storyboard was signed on (F33). ve draws it from compile's `bodyLogo: false`, and its title frame is built
+(`titleMoment`).
 
 From 26 Nov the title lockup carries no wordmark. The stacked V10 it carried is retired (S3h replaced V10 and V6), and
 the cut's one wordmark is S3h on its v5 outro (Krish, 2026-11-25, `docs/ve/cards/library/ONE-MARK.md`: "there should

@@ -24,7 +24,7 @@ measurement, learning, `mix.json` and experiments) and reports performance back.
   `config/carousel-format.json` first (`docs/CAROUSEL-STANDARD.md`, "How a carousel is made"). Every asset kind Growth
   used to make is a row in `config/asset-routes.json`: a Library route, fixed artwork, retired (the Canva lane: quote,
   receipt, scorecard, poll and story-frame cards) or a named gap. `python3 scripts/post-pack/asset_routes.py command
-  KIND` prints the command; until the Library lands on main it refuses with "the v5 Library is not on this checkout
+  KIND` prints the command; on a checkout without the Library it refuses with "the v5 Library is not on this checkout
   yet" (exit 2) and never falls back to another renderer. Growth's renderer, templates, fonts, kits, `kits.py`,
   `tall_meme.py`, `video_cover.py`'s compositing and `canva.py` are deleted on Growth's side (growth-makeyourmindup
   pull request 145), not moved here.

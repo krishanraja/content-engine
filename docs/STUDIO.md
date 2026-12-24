@@ -143,7 +143,9 @@ What the job-based Studio renderer draws (ve uses `apps/renderer/src/engine/`):
   content, and no animation passes over a wordmark; its closing outro card
   keeps the wordmark (Ruling, Krish, 2026-11-11: "I don't have a no-word-mark rule for tall videos entirely. I just have a no-word-mark rule during the animated content, not the closing outro card."). The wide
   cut keeps the mark on an ink tile with a 10 px hard shadow in the
-  channel's colour, top left on every beat.
+  channel's colour, top left on every beat. That is this renderer only: a
+  cut published since 23 November 2026 carries no logo in its body
+  (`docs/production/BRAND_PALETTE.md`, "The logo on a cut").
   Captions on an ink block with grain, cream Archivo 900 at width 112, a 12
   px shadow in the channel's colour, and one loud word on the mint swipe
   (the first emphasis word; sentence case, at most one loud word, Krish,

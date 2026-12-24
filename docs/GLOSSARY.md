@@ -251,8 +251,7 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   stage). The row every reader of it reads is `config/beat.json` `reader`
   (`audience_short`, `about`, `intro`, `keep_line`, `buyer_test`). The creative
   industries reader of 26 Nov and the consultancy buyer before it are retired
-  for this publication; `docs/NORTH_STAR.md` still states the 26 Nov reader
-  until Krish changes it.
+  for this publication. `docs/NORTH_STAR.md` states the same reader.
 - **The beat.** `config/beat.json`: the reader, the tone, the off-day lines
   (`offdays`), the model piece and the economics keywords. It refuses no topic
   since 4 Dec 2026: the avoid list, the enterprise rule and the focus sectors
@@ -360,8 +359,7 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
 - **v5 Library.** The locked set of templates that is the only artwork for every
   still (covers, thumbnails, carousels, memes, Notes images), drawn by
   `scripts/covers/make_covers.py` and `scripts/library/make_piece.py --set <set>`.
-  It lands on `main` separately; until then every route refuses with "the v5
-  Library is not on this checkout yet".
+  It lives in `docs/ve/cards/library/`.
 - **Asset routes.** `config/asset-routes.json`: every asset kind mapped to its
   Library command, fixed artwork, retired (the Canva lane) or a named gap;
   `scripts/post-pack/asset_routes.py` prints or runs the command.

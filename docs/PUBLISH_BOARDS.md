@@ -135,7 +135,7 @@ Publish Board draws `model` and nothing else on a day.
   session to report back to the board as it works (`writeBack`). Never a page of the archive, never the old look
   picker or review. A live item has none; a scheduled one waits on Growth. An off-day post's prompt also says how it is
   made (`makeRoute` and `routeLine`, `apps/control-plane/api/board/_makeRoute.ts`; Rulings, Krish, 2026-11-13): a
-  carousel, a meme or a Notes image in that Claude session, with the Codex plugin building it
+  carousel, a meme or a Notes image in that Claude session, from the locked v5 Library since 26 Nov 2026
   (`docs/CAROUSEL-STANDARD.md`, "How a carousel is made"), and a voiceover short or a meme video on the ve route from a
   Claude session (`docs/ve/ENGINE.md`). Never a scheduled job, a headless model run or a template engine
   (`tests/control-plane/make-route.test.ts`).
@@ -146,7 +146,8 @@ Publish Board draws `model` and nothing else on a day.
   found"). One that holds fewer has as its next action "Find
   the other N stories", `saturday-goodnews.yml` with `fill: off-<day>-<id>`, which fills that approved post to four (config/carousel-format.json good_news)
   on its own topic and changes none of the words his Approve is bound to (plan-week `references/offdays.md`, "Filling
-  an approved post to four").
+  an approved post to four"). The board's own count is still five (`GOOD_NEWS_STORIES` in `_weekModel.ts`), so a post
+  filled to four keeps asking for one more until it is made.
 - **The read sheet** (`read` on every item and idea): its story, why now, the fact, its sources and the research on
   file, read-only, with its one action. Control Centre opens it from a card, and `#/content?idea=<id>` opens it for
   that idea; the old content composer is never reached from the board.
@@ -940,7 +941,7 @@ Control Centre draws the week from one feed, `GET /api/board/<Monday>/view`. Its
 - **1.41.0 (22 Dec 2026)** adds **`research_docs`** to every idea's and item's `read` (each research document on file for it: `id`, `title`, `kind`, `note`, `at`, `by`, `size`, `where`, `day`, `ideas`, newest first; `[]` when there is none, absent when the store could not be read) and **`model.research_loose`** (what is filed on the week or its days that no card shows). `read.research` keeps its titles ("Research on an idea", below; Krish, 2026-12-22).
 - **1.40.0 (8 Dec 2026)** adds **`model.week_schedule`** (`_weekSchedule.ts`; the Buffer plan Krish approved on 8 Dec 2026, B1 to B3), absent while `config/week-schedule.json` is off, its default until he rules: every made, approved post line of the week's day pieces, QA passed, for Growth's kept and trial channels (`lines`: channel, `due_at` with its offset, `caption_sha256`, files, Growth's `link` field), the Saturday Note from Brain Food's format 2 question, the `payload_sha256` of the set his one press, Schedule the week (`picks/week-schedule`, kind `schedule_week`), binds through the board press route (409 `schedule_changed`, `schedule_held`, `schedule_off`), the `supply` count per kept channel and the edition-sent `gate`. See "The week's schedule".
 - **1.39.0 (4 Dec 2026)** adds **`mix`** to the view (`{ version, decided_by, decided_at, rev, shares, sectors, note, stamped }`, or null when it cannot be read): the curation mix the week's options were made under (`meta.week_option.curation_version`), else the version in force; and **`bucket`**, **`bucket_label`** and **`sectors`** to each model idea, from its curation tag (Ruling, Krish, 2026-12-04: sliders replace the bans; the reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers every stage). "The curation mix" above.
-- **1.38.0 (3 Dec 2026)** adds `credit` ({maker, handle, url}) to a motion style option in `path.style.motion.options` and to its option in the Pick the motion style press (`choose.options`): who a style is credited to when it came from someone else's work. The Creago styles (`renderer: "creago"` in the bank, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry one; the house styles none. A Creago style is `ready: false` ("Coming soon") while its route says `needs_host`, until the Creago home computer is registered.
+- **1.38.0 (3 Dec 2026)** adds `credit` ({maker, handle, url}) to a motion style option in `path.style.motion.options` and to its option in the Pick the motion style press (`choose.options`): who a style is credited to when it came from someone else's work. The Creago styles (`renderer: "creago"` in the bank, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry one; the house styles none. A Creago style is `ready: false` ("Coming soon") while its route says `needs_host`; the Creago home computer is registered since 3 Dec 2026, so none is.
 - **1.37.0 (1 Dec 2026)** adds `model.week_prompt` (`weekPrompt` in `_weekModel.ts`): the whole week's Claude production prompt (`action`), every item whose next action is its Claude production prompt with that PromptAction itself, in the order it is due (`order`), and what is not a session's to do (`waiting`: his presses, Growth's posting). Null when no item waits on a Claude session.
 - **1.36.0 (1 Dec 2026)** adds `path.style.recipe`: the video template (a ve recipe Krish rated or approved, `config/ve/recipe-bank.json`) that `ve match` picked from the piece's video type and its takes, recommended with its reason, and every other rated template. Its pick press is `op: style` with `choose.path: recipe` (`{piece_id, recipe}` saved to `meta.style.recipe`); it stays on the piece after a take is recorded, when the other picks have gone. ve match keeps his pick.
 - **1.35.1 (26 Nov 2026)** changes only a description: the post folder's, which says content-engine makes every asset
@@ -1291,7 +1292,7 @@ and `presses`) and what is picked now (`picked`, `picked_by`, `picked_at`).
 
   **Stills** are the picture he sees when he hovers a look, a motion style or a caption style (Krish, 16 Nov 2026: "No
   need for a video, just a still."). They sit in the same file, in a `stills` map by layer (`treatment` for the seven
-  looks of `formats.production`, `motion` for the 14 drawable styles, `captions` for the 32 caption styles), each value
+  looks of `formats.production`, `motion` for the 29 drawable styles, Creago's 15 among them, `captions` for the 32 caption styles), each value
   the same Drive file route as a sample, `/api/board/sign-offs?file=<drive id>`, with its Drive id in a `stills_drive`
   map by layer. An empty value is a still not recorded yet: no picture, never a placeholder. `python3 scripts/ve.py lab
   stills` cuts one 540x960 JPEG per motion and caption style from the lab's renders, all at the same frame, into
@@ -1753,7 +1754,7 @@ writes them; a document whose `updated_by` is not Krish is never his.
 | Titles | Record | `picks/<day>-titles` `{kind: "titles", day, piece_id?, picks: {long_title?, short_title?, long_thumbnail?, short_thumbnail?}}` | writes the long_title pick to `content_ideas.title`, the title of record the board shows over the pitch, and answers `title` `{recorded, waits_on_migration or failed}` (2026-10-31) | produce-video's Sunday-night run and the title round (the `titles` view); the home computers' overnight run starts once every picked day has one (`overnight.py due`). The press itself starts nothing |
 | Approve for publish | Publish, after Download first | `picks/<day>-publish` `{kind: "approve_publish", day, piece_id, approved, manifest_sha256?}` | nothing on the server | `piece_manifest.py seal` (W2.8): only this press, bound to the draft manifest's sha256, seals `0 Publish/manifest.json` for Growth, whose go-live dispatch then names it with every slot `per_item_review` (one decision per post). Growth and Control Center read the go-live. It holds no fact sign-off: a go-live reader must also require the article's fact sign-off for the piece (the Article press, not built yet, and the fact gate), so a day never counts as approved with its facts unsigned |
 | Scores (layout v3) | Publish, last on a made day; and each Archive row | `picks/score-<piece>` `{kind: "scores", piece_id, narrative, production, basis: at_publish or hindsight, note?}`, each mark 1 to 10 | one `piece_scores` row, `scored_by` krish, history kept (a new score is a new row; the same marks saved again file nothing twice); answers `scores: filed`, or `waits_on_migration` until the Wave 2 migration batch is applied | the Archive, Control Center's #/week and the retrospective (W3.6), through `piece_scores_current`, which counts his scores only |
-| Reject asset | Publish, beside each ready file | `picks/<day>-reject-<asset>` `{kind: "reject_asset", day, piece_id, asset, label, reason, drive_id?, at_ms?, formats?}`; the reason is required | one `taste_rejection_inbox` row: his reason, where and when, the piece, the formats, and the file's Drive id with the moment (`at_ms`) or as the whole cut; the file itself is never copied | the inspirationhouse rejections job; the next session's repair round |
+| Reject asset | Publish, beside each ready file | `picks/<day>-reject-<asset>` `{kind: "reject_asset", day, piece_id, asset, label, reason, drive_id?, at_ms?, formats?}`; the reason is required | one `taste_rejection_inbox` row: his reason, where and when, the piece, the formats, and the file's Drive id with the moment (`at_ms`) or as the whole cut; the file itself is never copied | taste-engine's rejections job; the next session's repair round |
 
 Of these presses only a rejected asset files an inbox row (a Not this on a cut
 files one too: "His answer on each cut", above). Each row's `client_report_id` is the
@@ -1857,13 +1858,10 @@ run); before the Saturday post is made (by content-engine since 26 Nov 2026), th
 its source again.
 `.github/workflows/saturday-goodnews.yml` stays, by hand only (the board's "Find the stories now" press, or Run
 workflow), to find them again for a week; it has no schedule. The Monday final board is no built page: the live board
-reads the week's records, and the overnight runner reports each cut made or held on its piece (Wave 2; until then the
-first session on Monday), never Claude on a timer (`docs/CADENCE.md`). Every other write is a session he started or a
+reads the week's records, and the overnight run reports each cut made or held on its piece (where it is not switched on, the
+first session on Monday does), never Claude on a timer (`docs/CADENCE.md`). Every other write is a session he started or a
 `make-piece.yml` run for a piece he signed. All of them write through the engine API (`ENGINE_OPERATOR_TOKEN`) and the
 week's files the live view reads.
-
-Videos: every piece is a 90-second and a 5-minute video. A 15-minute feature appears as a third cut only on a piece
-Krish called one for (`config/features.json`, house rule FEATURE).
 
 ## The standards page
 
@@ -1952,7 +1950,7 @@ Every idea on the ideas board, a publishing day's and an off day's alike, lists 
 
 Ruling (Krish, 2026-11-24): the signature format is the 5 Whys; get rid of everything that suggests predictions, calls, dated, odds or scores.
 
-- **One research prompt:** the Perplexity research prompt beside the Claude production prompt and the day card's brief (Copy Perplexity prompt, Research it now) are the same prompt, `whysResearchPrompt` in `apps/control-plane/api/board/_researchPrompt.ts`. It asks for one sourced answer per Why (two primary sources on different domains, dated, with a verbatim quote), the strongest counter-evidence or "none found" with the scope searched, a branch when sources split, a stop where the evidence runs out (never padded to five), and a landing: what this shows and an open question for the viewer, never a forecast. Why 1 starts by series: who pays (follow.the.money), how it is built (under.the.hood), where the claim and the reality part (mind.the.gap). The answer opens with the `piece_id:` line, then a fenced `why-ladder` JSON block (`packages/contracts/src/whys.ts`, `why-ladder/1`), then the narrative.
+- **One research prompt:** the Perplexity research prompt beside the Claude production prompt and the day card's brief (Copy Perplexity prompt, Research it now) are the same prompt, `whysResearchPrompt` in `apps/control-plane/api/board/_researchPrompt.ts`. It asks for one sourced answer per Why (two primary sources on different domains, dated, with a verbatim quote), the strongest counter-evidence or "none found" with the scope searched, a branch when sources split, a stop where the evidence runs out (never padded to five), and a landing: what this shows and an open question for the viewer, with a forecast only in the testable form (`docs/FIVE-WHYS.md`). Why 1 starts by series: who pays (follow.the.money), how it is built (under.the.hood), where the claim and the reality part (mind.the.gap). The answer opens with the `piece_id:` line, then a fenced `why-ladder` JSON block (`packages/contracts/src/whys.ts`, `why-ladder/1`), then the narrative.
 - **Kept on the piece:** Paste research and Research it now read the block (`parseWhyLadder`), check it rung by rung (`checkWhyLadder`) and keep it as `meta.whys = { ladder, problems, checked_at, material_id }` beside the Markdown material (`_whys.ts`). A rung that falls short is kept and named ("Why 3 needs a second source"); research with no block is filed as Markdown as before and leaves `meta.whys` alone. The press answers `whys: { rungs, problems, saved }`.
 - **On the read sheet:** `read.whys` (`modelRead.whys`): the question, each rung's `n`, `question`, `strength`, `status` (`ok` or `needs_work`) with its problems and stop, the landing, and the ladder-wide problems. Absent for a piece with no ladder.
 - **The lock:** the story prompt and `corpusLines` ask for "## The Whys", one Why per beat, each citing its evidence; `scripts/post-pack/making.py` refuses a lock signed from 2026-11-25 whose Whys are missing or unsourced.
@@ -1962,6 +1960,7 @@ Ruling (Krish, 2026-11-24): the signature format is the 5 Whys; get rid of every
 
 Krish, 2026-11-25 (growth-makeyourmindup `docs/plans/2026-11-25-weekly-edition/DESIGN.md`, approved with every
 recommendation): one email a week, **makeyourmindup weekly**, every Saturday at 08:00 New York, sent only on his press.
+Subscribers have known it as Brain Food since 1 Dec 2026 (`docs/GROWTH-HANDOFF.md`).
 The Friday run (`.github/workflows/weekly-edition.yml`, `.agents/skills/weekly-edition/SKILL.md`) drafts it and files
 the package in the library like a post: `3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/
 edition.draft.json` (`content-engine-edition/2`, `scripts/edition/edition.py package`) with `edition.preview.html` beside

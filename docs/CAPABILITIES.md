@@ -48,12 +48,12 @@ and a keep, merge or retire proposal that is Krish's to decide.
 
 | Capability | For | Decided | Status | Proposal | Where | Overlaps |
 |---|---|---|---|---|---|---|
-| Style bank (`style-bank`) | 58 reusable modules in 11 layers (opening to motion); 55 untested | pre-script | partial | keep | `config/style-references.json` | techniques, devices |
+| Style bank (`style-bank`) | 73 reusable modules in 11 layers (opening to motion): 4 liked, 10 marked not for us, 59 untested | pre-script | partial | keep | `config/style-references.json` | techniques, devices |
 | Technique registry (`techniques`) | The Studio runner's technique registry and the renderer's device adapter map | pre-script | working | decide | `config/techniques.json` | style-bank, devices, studio-v2 |
 | Production formats (`production-formats`) | 7 production treatments (face-with-proof is the only one liked) | pre-script | partial | keep | `config/style-references.json` | ve-formats |
-| ve format files (`ve-formats`) | Five buildable formats with layers, devices, beats and QC | pre-record | partial | keep | `config/ve/formats` | production-formats |
+| ve format files (`ve-formats`) | Six buildable formats with layers, devices, beats and QC | pre-record | partial | keep | `config/ve/formats` | production-formats |
 | Production brief treatments (`production-brief`) | Production approval hash and the brief bridge from a routed piece to a Studio job; editorial formats by series (live subchannels plus the retired pair) | pre-record | partial | keep | `apps/control-plane/api/_productionBrief.ts` | ve-formats |
-| Recipe: data-story Ladder (`ve-recipe-data-story`) | The one complete saved style, from the Mon 2 Nov cut | pre-script | working | keep | `config/ve/recipes/data-story.json` | video-styles |
+| Recipe: data-story Ladder (`ve-recipe-data-story`) | The first saved recipe, from the Mon 2 Nov cut; config/ve/recipes holds 15, 12 of them approved by Krish | pre-script | working | keep | `config/ve/recipes/data-story.json` | video-styles |
 | Style catalogue and the style lab (`video-styles`) | Looks only, each a full style folder (essence, rendering, colour, type, motion, layout, sound, native moves, demo film on the house test script), picked separately from the story format and the moves. Five of the twelve are built in the style lab and render whole cuts tall and wide on his take (The Ladder, The Living Screen, The Evidence Desk, Swiss Kinetic Type, Dark Keynote); a style reaches ve through a bank entry, Codex cards and a device | pre-script | partial | keep | `lab/styles/README.md` | style-bank, ve-recipe-data-story, motion-styles |
 | Golden frames (`golden-frames`) | 5 to 10 moments Krish names from Production Inspo that the Critic ranks against; none named yet | pre-record | partial | keep | `config/ve/golden-frames.json` | design-lock |
 | creative-direction.json (legacy) (`creative-direction-legacy`) | Per-beat picture, on-screen text and modules | pre-record | partial | merge | `scripts/post-pack/creative_direction.py` | ve-spec |
@@ -87,7 +87,7 @@ and a keep, merge or retire proposal that is Krish's to decide.
 
 | Capability | For | Decided | Status | Proposal | Where | Overlaps |
 |---|---|---|---|---|---|---|
-| Motion style bank (`motion-styles`) | One motion style per piece, from the motion layer; apps/renderer/src/engine/kit/motion-profiles.json says how each is drawn, and a style whose device is not built yet (needs_device: The Ladder, The Living Screen and seven more) renders in house motion until its card lands | pre-record | partial | keep | `config/style-references.json` | ve-styles |
+| Motion style bank (`motion-styles`) | One motion style per piece, from the motion layer; apps/renderer/src/engine/kit/motion-profiles.json says how each is drawn, and ve lint refuses a style still marked needs_device (The Ladder, The Living Screen and seven more) until Krish says yes to its test render | pre-record | partial | keep | `config/style-references.json` | ve-styles |
 | ve styles and Pick a style (`ve-styles`) | Mocks of the top motion styles on his take, then the Pick a style press | post-record | partial | merge | `scripts/ve.py` | video-styles, motion-styles |
 | ve lab (`ve-lab`) | A reel of motion styles for comparison | any | working | keep | `docs/ve/lab` |  |
 | Moves library (`lab-moves`) | The house moves (count on a part, street drop, live chart, freeze-circle-magnify and the rest), each a deterministic draw from t, kept once in packages/moves (@mymu/moves) and imported by the style lab and ve; lab/moves keeps the gallery, the check and re-exports | pre-record | working | keep | `packages/moves/README.md` | video-styles |
@@ -97,21 +97,21 @@ and a keep, merge or retire proposal that is Krish's to decide.
 | Capability | For | Decided | Status | Proposal | Where | Overlaps |
 |---|---|---|---|---|---|---|
 | Design lock and brand tokens (`design-lock`) | Grid, zones, type, colour and frozen key frames | pre-record | partial | keep | `config/ve/design-lock.json` |  |
-| Device library (`devices`) | The verbs FormatMaster draws (42) | pre-record | partial | keep | `config/ve/devices.json` | techniques |
+| Device library (`devices`) | The verbs FormatMaster draws (63 devices) | pre-record | partial | keep | `config/ve/devices.json` | techniques |
 | Codex cards (`codex-cards`) | Device and plate briefs Codex builds from | pre-record | partial | keep | `scripts/velib/cards.py` |  |
 
 ## captions
 
 | Capability | For | Decided | Status | Proposal | Where | Overlaps |
 |---|---|---|---|---|---|---|
-| Caption styles (`caption-styles`) | 31 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take | pre-record | partial | keep | `apps/renderer/src/engine/captions/themes.tsx` |  |
+| Caption styles (`caption-styles`) | 32 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take | pre-record | partial | keep | `apps/renderer/src/engine/captions/themes.tsx` |  |
 | Canvas staging and the looks bank (`canvas-staging`) | His wall cut away by the subject matte (RVM local or MediaPipe, ve matte --engine) and him over a type wall or an echo grid of his own frames, at 9:16 and 16:9; with the depth captions and the classy finish, each reaches a piece only through a recipe Krish rated; ve lab looks renders a 5-second mock of every look from his newest take (docs/ve/INGREDIENTS.md, Canvas and depth captions) | pre-record | partial | keep | `apps/renderer/src/engine/kit/staging.ts` | caption-styles, ve-lab |
 
 ## sound
 
 | Capability | For | Decided | Status | Proposal | Where | Overlaps |
 |---|---|---|---|---|---|---|
-| Music library ledger (`music-library`) | Approved tracks for beds (4 approved, 4 proposed) | pre-script | partial | keep | `config/music-library.json` |  |
+| Music library ledger (`music-library`) | Tracks for beds (15 approved, 3 proposed, 2 retired) | pre-script | partial | keep | `config/music-library.json` |  |
 | Music bed shape (`music-bed`) | One bed shape: loud open, steady under voice, louder end | any | working | keep | `config/music-bed.json` |  |
 | Approved sound effects (`sfx-approved`) | The gate that refuses any sound not listed by id and sha256; the set is empty until Krish approves sounds by ear | post-record | partial | keep | `config/sfx-approved.json` |  |
 
@@ -122,7 +122,7 @@ and a keep, merge or retire proposal that is Krish's to decide.
 | Title verdicts (`title-verdicts`) | Krish's verdicts on titles | post-record | working | keep | `config/title-verdicts.json` | hook-playbook |
 | Visual gate cover (`visual-gate`) | Working-headline cover and thumbnails | pre-record | working | merge | `scripts/post-pack/visual_gate.py` | thumbnails, creative-sheet |
 | Titles round (`titles-round`) | Words for titles and thumbnails, after recording | post-record | working | keep | `scripts/post-pack/title_check.py` |  |
-| Thumbnails (The Receipt) (`thumbnails`) | Wide and tall covers | post-record | partial | keep | `scripts/pages/build.py` | visual-gate |
+| Covers and thumbnails (`thumbnails`) | Wide and tall covers from the v5 Library | post-record | partial | keep | `scripts/covers/make_covers.py` | visual-gate |
 
 ## qc
 

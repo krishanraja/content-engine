@@ -1,7 +1,7 @@
 # AGENTS.md
 
 **Every session here moves one number:** finished assets published through the engine per week, each passing the 10/10
-judges (target and deadline: `docs/NORTH_STAR.md`; the deadline was missed). Read the reading and the one `Next` in `NOW.md`,
+judges (target and deadline: `docs/NORTH_STAR.md`). Read the reading and the one `Next` in `NOW.md`,
 do that first, and leave the proof it asks for. If the `Next` is blocked, name whose move it is in your closeout note, then
 take the nearest step that gets a piece published.
 
@@ -195,6 +195,7 @@ Original domain paragraphs under the North Star heading are linked individually 
 - [Studio invariants](docs/AGENTS-REFERENCE.md#studio-invariants)
 - [Portable engine sessions (the Studio)](docs/AGENTS-REFERENCE.md#portable-engine-sessions-the-studio): `docs/ENGINE_SESSION.md`.
 - [Documentation](docs/AGENTS-REFERENCE.md#documentation)
+- [Quality manual](docs/QUALITY_MANUAL.md): read it before raising the quality of any part; it gives each part's bar, check, judge and last result.
 - [Krish canon](docs/AGENTS-REFERENCE.md#krish-canon)
 
 ## Verification

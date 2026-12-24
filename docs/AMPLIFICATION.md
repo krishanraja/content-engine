@@ -95,17 +95,15 @@ carries it; its self-test fails without it.
 
 **A thumbnail for every video size.** Krish, 2026-10-12: "I always want a
 video thumbnail for all video sizes produced as an asset every time".
-`python scripts/pages/build.py COVER_FACTS --thumbs` draws both from the
-cover facts, as the Receipt (house rule THE_RECEIPT: a real proof, the
-wordmark and the real logos, never his face); for a recorded piece the
-thumbnail-designer skill draws two or three options with `--options` and he
-picks one (`docs/PUBLISH_BOARDS.md`, "Thumbnail options and his pick").
+`python scripts/covers/make_covers.py <piece> --out <folder>` draws both
+from the v5 Library (`docs/production/COVER-STANDARD.md`); for a recorded
+piece he picks one of two or three options (`docs/PUBLISH_BOARDS.md`,
+"Thumbnail options and his pick").
 The wide one (1280 x 720,
 `<Subject> - wide 16x9 - thumbnail.jpg` in `3 Video`) goes on YouTube and
 the Substack video post, and the tall one (1080 x 1920, `<Subject> - tall
 9x16 - thumbnail.jpg`) is the cover on Reels and TikTok. The 1200 x 630
-cover is the Substack post's cover image, and the 1200 x 675 share card the
-LinkedIn picture (`--cover`). A pack with a video
+cover is the Substack post's cover image. A pack with a video
 and no thumbnail of its shape is refused. Still to confirm in the apps:
 whether TikTok takes an uploaded cover picture or only a frame of the video,
 and whether YouTube lets a Short take a thumbnail at all; until then Shorts
@@ -119,8 +117,7 @@ the publication to someone who has never heard of it.
 **The v5 profile set (since 26 November 2026).** Krish locked the v5 look on
 25 November. Every profile image and the bios and descriptions for each
 profile are in Drive, `makeyourmindup > 1 Brand kit (permanent) > Channel art`
-(folder id `1FVfcoSMT3DCzvyvsq0KHdSgr8JTzRBIe`; the copy is in
-`bios-and-descriptions.txt`). They are built by krishanraja/makeyourmindup
+(the copy is in `bios-and-descriptions.txt`). They are built by krishanraja/makeyourmindup
 `scripts/brand-kit-v5/build.py`, the same build as
 `brand-kit/makeyourmindup-brand-kit.zip`. The live profiles do not show them
 yet: a worker session uploads them, and this section is updated, with each
@@ -181,7 +178,7 @@ why-ladder's landing instead (`docs/FIVE-WHYS.md`). your.call keeps its
 mechanic, a two-option poll the reader answers the day a piece goes out,
 under a new name Krish will choose ("rename, don't kill"); until he names it,
 it is not built. None of these is a ruling; the standing five above
-are what the engine enforces. Ask Krish before building any of them. Since
+are what the engine enforces. Ask Krish before building any of them. From
 28 October to 26 November the derived carousels were Growth's to make; since 26 November content-engine makes every
 asset and Growth posts it (Ruling, Krish, 2026-11-26; `docs/GROWTH-HANDOFF.md`).
 

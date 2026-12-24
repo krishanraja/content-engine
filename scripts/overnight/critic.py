@@ -27,7 +27,8 @@ Calibration (config/critic-calibration.json): the cases the Critic must block an
 
 calibrate reads verdict.<case>.json for every case in DIR, refuses any verdict for a file other than the case's own
 (sha256), and passes only when every block case is blocked and every pass case passes. With --record it writes the
-calibration record the overnight run reads before it lets a Critic's verdict hold or pass a cut.
+calibration record the overnight run reads before it lets a Critic's verdict hold or pass a cut. The record is bound to
+the cases the Critic judged: any change to a case voids it, a change to the words around the cases does not.
 """
 from __future__ import annotations
 
@@ -43,6 +44,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CALIBRATION = ROOT / 'config' / 'critic-calibration.json'
 SCHEMA = 'overnight-critic/1'
+# Records made before 24 Dec 2026 were bound to the whole manifest file. These are the file of commit c3bc418d (30 Oct
+# 2026) with LF and with CRLF line endings, against the cases it held, so correcting its description did not void them.
+FILE_CASES = {
+    '3e82028cb9db92a0fe594a5e80f6b2a6ca59bcbf7ab8bd40c936d25e780fcafe': '4d78a07a110ab9beb49516f9f5b2e0779a049dc21420b9022e43602c73411b5f',
+    '7ce91a4af591daa9d0beffd2bf68c0ad2f9f2edfa48e4bc90b4ba4effb9283c4': '4d78a07a110ab9beb49516f9f5b2e0779a049dc21420b9022e43602c73411b5f',
+}
 AREAS = ('composition', 'brand', 'motion', 'evidence', 'copy', 'captions', 'other')
 NEEDS = ('spec', 'plates', 'take')
 VERDICT_KEYS = {'schema', 'critic_id', 'round', 'day', 'cut', 'file_sha256', 'scale', 'viewed', 'findings', 'blocking'}
@@ -141,6 +148,20 @@ def _sha(path: Path) -> str:
         for block in iter(lambda: handle.read(1 << 20), b''):
             digest.update(block)
     return digest.hexdigest()
+
+
+def cases_sha(manifest) -> str:
+    """The sha256 of the cases alone, however the file is spaced or its line endings are written."""
+    cases = json.dumps(manifest.get('cases'), sort_keys=True, ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(cases.encode('utf-8')).hexdigest()
+
+
+def record_holds(record, manifest=None) -> bool:
+    """Whether a calibration record is for the cases the manifest holds now."""
+    if not isinstance(record, dict) or record.get('schema') != 'critic-calibrated/1':
+        return False
+    judged = record.get('cases_sha256') or FILE_CASES.get(record.get('manifest_sha256'))
+    return judged == cases_sha(load_manifest() if manifest is None else manifest)
 
 
 def _roots(media_root) -> list[Path]:
@@ -243,7 +264,8 @@ def main(argv=None) -> int:
     problems = calibrate(manifest, read_verdicts(args.verdicts), args.media_root)
     if not problems and args.record:
         record = {'schema': 'critic-calibrated/1', 'at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                  'manifest_sha256': _sha(Path(args.manifest or CALIBRATION)), 'cases': len(manifest['cases'])}
+                  'manifest_sha256': _sha(Path(args.manifest or CALIBRATION)), 'cases_sha256': cases_sha(manifest),
+                  'cases': len(manifest['cases'])}
         Path(args.record).parent.mkdir(parents=True, exist_ok=True)
         Path(args.record).write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'ok': not problems, 'problems': problems}))

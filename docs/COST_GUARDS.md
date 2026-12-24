@@ -58,12 +58,13 @@ meter showed $0.40 of spend in 60 days and no retries, so it would only have add
 
 ## Scheduled Claude runs and the $15 a week
 
-Three scheduled jobs run Claude Code, each inside GitHub Actions on Krish's subscription (`CLAUDE_CODE_OAUTH_TOKEN`),
-never an API key, so none adds API spend (`tests/no-claude-routines.test.ts` refuses any other):
+Four scheduled jobs run Claude Code, each inside GitHub Actions on Krish's subscription (`CLAUDE_CODE_OAUTH_TOKEN`),
+never an API key, so none adds API spend (`tests/no-claude-routines.test.ts` refuses a claude.ai routine or an API key):
 
 | Workflow | When (UTC) | What it does |
 |---|---|---|
 | Sunday ideas (`sunday-ideas.yml`) | Saturday 12:17, and 20:47 as the second try | the week's ideas, Saturday's five good-news stories included (Ruling, Krish, 2026-11-11: the ideas board fills once a week in full, Saturday's good news included; the Thursday good-news schedule is retired); its guard does nothing once the week is built |
+| Weekly edition (`weekly-edition.yml`) | Friday 20:17, and 23:47 as the second try | the draft of Saturday's email (`docs/CADENCE.md`); its guard does nothing once the week's draft is on the board |
 | Engine learning weekly (`engine-learning-weekly.yml`) | Sunday 19:37 | the self-improving failure loop: the week's incidents clustered into failure modes by code first, then Claude Code only for what the fields could not explain and the ladder's work orders (`docs/learning/README.md`) |
 | Docs steward (`docs-steward.yml`) | every day 20:30 | the fleet's docs steward, ai-harness's reusable workflow pinned by commit |
 
@@ -79,7 +80,7 @@ crons, the fact gate, and divergence-engine's calls for the ideas board, which C
 `divergent-content-engine` (Ruling, Krish, 2026-11-18: content-engine's divergent calls count inside its $15 weekly chain
 cap; `scripts/post-pack/divergent.py` refuses its paid calls, the wildcard and the at-will `map`, `provoke`, `challenge`, `diverge` and an unanchored or judged `score` (`docs/DIVERGENT.md`), once the week is over); `unit_kind` agent only), and `chainWeekSpend()` in `apps/control-plane/api/_meter.ts` sums them
 for the week from Monday 00:00 UTC (`tests/control-plane/chain-cap.test.ts`). Left out, each with its reason in that
-file: `aeo-*`, Apify actors, Control Center's own agents and Claude Code on his subscription. The daily news hub has an allowance of its own, outside the chain (Ruling, Krish, 2026-11-28: $15 a week, at most $2.50 an edition; `own_allowances.hub` in that file): its editions are metered by run id in `meter_events`, and `chainWeekSpend()` takes them out of the chain (`docs/HUB-PIPELINE.md`). Its "What people are saying" stage (`lib/hub/voices.ts`) adds two small judge calls a topic, at most ten topics a run, inside that allowance; its YouTube reads cost quota, not money. Measured on 14 Nov 2026:
+file: `aeo-*`, Apify actors, Control Center's own agents and Claude Code on his subscription. The daily news hub has an allowance of its own, outside the chain (Ruling, Krish, 2026-12-01: $30 a week, at most $3.50 an edition; `own_allowances.hub` in that file): its editions are metered by run id in `meter_events`, and `chainWeekSpend()` takes them out of the chain (`docs/HUB-PIPELINE.md`). Its "What people are saying" stage (`lib/hub/voices.ts`) adds two small judge calls a topic, at most ten topics a run, inside that allowance; its YouTube reads cost quota, not money. Measured on 14 Nov 2026:
 $15.45 (week of 26 Oct), $14.53 (2 Nov), $19.64 (9 Nov, to 14 Nov).
 
 The weekly meme-template read (Ruling, Krish, 2026-11-17: "run Apify weekly in the Sunday ideas run") is one Apify run a
