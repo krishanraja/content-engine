@@ -4,9 +4,9 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-12-21
 
-Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it Make Your Mind Up and the Ikigai's mission.
+Serves: the goal "Leaders name Mindmake first when asked who helps with AI", which is one of Krish's goals (they are kept in ai-harness `state/goals.yaml`). It makes the articles, posts and videos for Krish's publication, Make Your Mind Up. The goal comes from this line of his Ikigai, which is his written purpose, in his own words: "I see what is coming before it is obvious and make it legible to people while it still counts."
 
-Job: turn Krish's weekly sitting into finished pieces while he spends under an hour deciding.
+Job: turn one sitting with Krish each week into finished articles, posts and videos, while he spends less than an hour deciding what goes out.
 
 Read this before changing anything in this repository. Every other document
 here describes a part of the system; this one says what the whole system is
