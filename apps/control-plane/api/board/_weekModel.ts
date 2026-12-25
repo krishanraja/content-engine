@@ -674,7 +674,7 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   const publish = d.manifest?.press && d.manifest.state !== 'approved' ? d.manifest.press as unknown as PressAction : null
   const yes = d.actions.find(a => a.kind === 'press' && a.collection === 'picks' && isObj(a.body) && (a.body as Body).kind === 'yes')
   const decision = publish ?? yes ?? null
-  const line = missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.` : `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${label}. ${d.next.replace(/[.\s]+$/, '')}.`
+  const line = missed ? `Missed: ${d.label} has passed. If you posted it, press It's live and add its link.` : `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${label}. ${d.next.replace(/[.\s]+$/, '')}.`
   if (decision && !missed) return { ...base, line, next: decision, decision: true }
   // His pick of the thumbnail (contract 1.16.0, _thumbs.ts): while a judged set waits on him, it is his decision for the
   // day; the board opens the options at their own shapes, and the choice is the fallback a board that cannot draw them
@@ -795,7 +795,7 @@ function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number
     read: withResearch(withWork(withLock(readOf(null, { row }), said), m, [p.id]), m, { doc_id: null, pieces: [p.id] }), piece_id: p.id, item: null, supports: null, move: p.move ?? null, links: p.stage?.links ?? [], stories: null,
     stories_planned: null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
   const step = decided?.next_step ?? (branded ? 'look' : 'next')
-  const line = out ? 'Live.' : missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.`
+  const line = out ? 'Live.' : missed ? `Missed: ${d.label} has passed. If you posted it, press It's live and add its link.`
     : `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${branded ? 'Its story is agreed and it is planned' : 'Approved'} for ${d.label}. ${branded && decided?.next_step ? `${PLACED_NEXT[decided.next_step]}.` : 'Nothing already done on it is lost.'}`
   const picks = out || missed ? [] : lookPresses(p.id, m.placedStyles?.[p.id])
   const toSign = !out && !missed && !branded ? m.locksToSign?.[p.id] : undefined
@@ -1094,7 +1094,7 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   if (state === 'live') return { ...base, line: o.stage!.label, next: null, decision: false }
   const where = `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${o.stage?.label ?? 'Approved by you'}`
   // How many of its five stories good news holds is said by its stories (`stories`, `stories_planned`), never twice.
-  const line = (missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.` : `${where}.`).replace(/\.\./g, '.')
+  const line = (missed ? `Missed: ${d.label} has passed. If you posted it, press It's live and add its link.` : `${where}.`).replace(/\.\./g, '.')
   // A choice the approved post is still missing: its direction (the look), offered as his presses after his Approve.
   const choice = (o.actions || []).filter(a => /direction/i.test(a.label))
   if (choice.length && !missed) {

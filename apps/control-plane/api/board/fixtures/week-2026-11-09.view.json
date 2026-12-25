@@ -8632,7 +8632,7 @@
       "stories": null,
       "stories_planned": null,
       "others": [],
-      "line": "Missed: Tue 10 has passed and this is not marked as posted. If it was posted, press It's live and add its link.",
+      "line": "Missed: Tue 10 has passed. If you posted it, press It's live and add its link.",
       "next": {
        "kind": "press",
        "label": "It's live",
@@ -8814,7 +8814,7 @@
       "stories": null,
       "stories_planned": null,
       "others": [],
-      "line": "Missed: Tue 10 has passed and this is not marked as posted. If it was posted, press It's live and add its link.",
+      "line": "Missed: Tue 10 has passed. If you posted it, press It's live and add its link.",
       "next": {
        "kind": "press",
        "label": "It's live",
