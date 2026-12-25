@@ -70,17 +70,17 @@ describe('the sign-off cards on the view', () => {
     const sfx = v.cards[0]
     // A sound is called by what it is for; the provider's own tag list is said once, as theirs.
     expect(sfx.items[0]).toMatchObject({ id: 'thud', title: 'A card slams in', kind: 'audio', src: '/api/board/sign-offs?file=1SyntheticDriveIdA', verdict: null, written: false,
-      lines: ['2.1 seconds long, from Epidemic Sound', 'Epidemic Sound files it as: A thud'] })
+      lines: ['2.1 seconds long, from Epidemic Sound', 'Epidemic Sound calls it: A thud'] })
     expect(sfx.items[0].presses!.approve).toMatchObject({ kind: 'press', label: 'Approve', op: 'sign-off', body: { card: 'sfx', item: 'thud', verdict: 'approve', sha256: h('thud') } })
     expect(sfx.items[0].presses!.approve.words).toBeUndefined()
     expect(sfx.items[0].presses!.not_this.words).toEqual({ path: 'words', ask: 'What is not right about this sound? (optional)', required: false })
-    expect(sfx.line).toBe('0 approved, 0 not this, 2 waiting on you of 2.')
+    expect(sfx.line).toBe('0 approved, 0 turned down, 2 waiting for you, out of 2.')
     const gate2 = v.cards[2]
     expect(gate2.items.every(i => i.presses === null)).toBe(true)
     expect(gate2.sha256).toBe(cardSha256(manifest().cards[2]))
     expect(gate2.presses!.approve.body).toEqual({ card: 'gate2', item: CARD_ITEM, verdict: 'approve', sha256: gate2.sha256 })
     expect(gate2.presses!.approve.words?.required).toBe(false)
-    expect(gate2.line).toBe('Waiting on you: one Approve or Not this for all 4 frames.')
+    expect(gate2.line).toBe('Waiting for you: press Approve or Not this once, for all 4 pictures together.')
   })
 
   it('binds Gate 2 to the canonical map of its stills, the same digest velib/signoffs.py card_sha256 makes', () => {
@@ -103,14 +103,14 @@ describe('the sign-off cards on the view', () => {
     const [sfx, golden, gate2] = v.cards
     expect(sfx.items.map(i => [i.id, i.verdict?.said, i.verdict?.words, i.written])).toEqual([['thud', 'approve', null, true], ['ding', 'not_this', 'Too cute.', false]])
     expect(sfx.state).toBe('answered')
-    expect(sfx.line).toBe('1 approved, 1 not this of 2. The engine is writing it in.')
+    expect(sfx.line).toBe('1 approved, 1 turned down, out of 2. Your answers are being passed to the content program.')
     expect(golden.items[0].verdict).toBeNull()
     expect(gate2.verdict).toBeNull()
     expect(v.waiting).toBe(2)
     // Once his no is in the config too, the card says so.
     const both = signOffsView(manifest(), presses, { ...configs, sfx: { approved: [{ id: 'thud', sha256: h('thud') }], declined: [{ id: 'ding', sha256: h('ding') }] } })!
     expect(both.cards[0].state).toBe('written')
-    expect(both.cards[0].line).toBe('1 approved, 1 not this of 2. Written to the engine.')
+    expect(both.cards[0].line).toBe('1 approved, 1 turned down, out of 2. The content program is using your answers.')
   })
 
   it('reads Gate 2 as written once the lock is frozen from his approved stills', () => {
@@ -118,7 +118,7 @@ describe('the sign-off cards on the view', () => {
     const presses = pressesOf([doc('gate2', [press('gate2', CARD_ITEM, 'approve', sha, '2026-11-13T11:00:00Z')])])
     const lock = { formats: { 'face-with-proof@16:9': { approved: { by: 'Krish', sha256: sha } } }, drafts: {} }
     const card = signOffsView(manifest(), presses, { ...NONE, lock })!.cards[2]
-    expect([card.state, card.verdict?.said, card.line]).toEqual(['written', 'approve', 'Approved, Fri 13 Nov. Written to the engine.'])
+    expect([card.state, card.verdict?.said, card.line]).toEqual(['written', 'approve', 'Approved, Fri 13 Nov. The content program is using your answer.'])
   })
 
   it('serves only the samples a card shows', () => {
@@ -300,10 +300,10 @@ describe('the routes', () => {
     const p = signOffPresses(manifest().cards[1], manifest().cards[1].items[0])
     // Each press says what it changed (Krish, 2026-11-27: "what am I actually approving, and what happens if I press
     // that button?").
-    expect(p.approve.done).toBe('Approved. Once five frames are approved, new cuts are judged against them before they reach you. The card says when the engine has it.')
-    expect(signOffPresses(manifest().cards[2], null).not_this.done).toBe('Saved as your no: these frames are never used.')
-    expect(p.not_this.done).toBe('Saved as your no: this frame is never used.')
-    expect(signOffPresses(manifest().cards[0], manifest().cards[0].items[0]).approve.done).toMatch(/^Approved\. This sound joins the short list/)
+    expect(p.approve.done).toBe('Approved. Once five pictures are approved, every new video is compared with them before it reaches you. This page tells you when your answer is in use.')
+    expect(signOffPresses(manifest().cards[2], null).not_this.done).toBe('Saved. You said no, so these pictures will never be used.')
+    expect(p.not_this.done).toBe('Saved. You said no, so this picture will never be used.')
+    expect(signOffPresses(manifest().cards[0], manifest().cards[0].items[0]).approve.done).toMatch(/^Approved\. This sound can be used at the big moment in a video/)
   })
 
   it('draws no card whose samples were all retired, and never counts it as waiting', () => {

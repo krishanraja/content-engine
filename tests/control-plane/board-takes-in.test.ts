@@ -84,13 +84,13 @@ describe('the production plan on the card (contract 1.25.0; Krish, 2026-11-17: "
     const run = (at: string, sent = true) => ({ ...PICKED, takes_in: { ...TAKES, plan_run: { sent, at, reason: sent ? null : 'not_configured' } } })
     expect((card(inputs(run('2026-11-17T11:00:00Z'))).plan as Body).status).toBe('making')
     // Never "being made" forever: a run that did not start, or filed nothing in two hours, says so.
-    expect(card(inputs(run('2026-11-17T11:00:00Z', false))).plan).toMatchObject({ status: 'not_made', line: expect.stringContaining('the plan run did not start') })
-    expect(card(inputs(run('2026-11-17T09:00:00Z'))).plan).toMatchObject({ status: 'not_made', line: expect.stringContaining('filed nothing in two hours') })
+    expect(card(inputs(run('2026-11-17T11:00:00Z', false))).plan).toMatchObject({ status: 'not_made', line: expect.stringContaining('the program did not start') })
+    expect(card(inputs(run('2026-11-17T09:00:00Z'))).plan).toMatchObject({ status: 'not_made', line: expect.stringContaining('nothing arrived within two hours') })
     expect(card(inputs({ ...PICKED, takes_in: TAKES })).plan).toBeUndefined()
     const it = card(withPlan())
     const p = it.plan as Body
     expect(p.status).toBe('ready')
-    expect(it.line).toContain('Your production plan is ready: Your take runs 1:41, 1 restarted sentence clipped, 9 silences cut, 1:33 kept, sped up 6% to 1:28, under the 90-second limit.')
+    expect(it.line).toContain('Your production plan is ready: Your recording is 1:41 long, 1 sentence you started again removed, 9 silences removed, 1:33 kept, sped up 6% to 1:28, under the 90-second limit.')
     expect(p.scenes[0]).toMatchObject({ beat: 'b1', src: `/api/content-ideas/store?op=read&id=${STILL}`, picture: { kind: 'face', label: 'You on camera' } })
     const use = p.beats[0].options[0].press
     expect(use).toMatchObject({ kind: 'press', label: 'Use this', collection: 'picks', id: `plan-${TUE.slice(0, 8)}`, body: { kind: 'plan_swaps', piece_id: TUE, plan_sha256: sha, swaps: { b1: 'post' } } })
@@ -128,7 +128,7 @@ describe('the production plan on the card (contract 1.25.0; Krish, 2026-11-17: "
   it('never claims a cut fits when even 1.25x leaves it over the limit', () => {
     const over = parsePlan(JSON.stringify({ ...PLAN, edit: { ...PLAN.edit, kept_seconds: 120, speed: 1.25, final_seconds: 96, over_cap: true } }), TUE, sha)!
     const it = card({ ...inputs({ ...PICKED, takes_in: TAKES }), productionPlans: { [TUE]: over } } as unknown as ViewInputs)
-    expect(it.line).toContain('even sped up 25% it runs 1:36, 6 seconds over the 90-second limit, so lines must come out')
+    expect(it.line).toContain('even sped up 25% it runs 1:36, 6 seconds over the 90-second limit, so some lines must be removed')
     expect(it.line).not.toContain('under the 90-second limit')
   })
 
@@ -182,13 +182,13 @@ describe('after his Approve scripts, every card waits on his takes, then makes o
     const it = card(inputs())
     expect(it.next).toEqual(expect.objectContaining({ kind: 'press', op: TAKES_OP, label: 'My takes are in the Inbox', body: { piece_id: TUE } }))
     expect(it.decision).toBe(true)
-    expect(it.line).toBe('Scripts approved Tue 17 Nov, sent to your Teleprompter at 14:57 UTC. Record both cuts from your Teleprompter, drop the takes in the Video Engine Inbox, then press My takes are in the Inbox.')
+    expect(it.line).toBe('Scripts approved Tue 17 Nov, sent to your Teleprompter at 14:57 UTC. Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.')
     expect(it.others.some((a: Body) => a.kind === 'prompt' && /step record\)/.test(a.prompt))).toBe(true)
   })
 
   it('his takes on the piece: the card names them, and the next action is the one-shot production prompt with everything decided', () => {
     const it = card(inputs({ ...PICKED, takes_in: TAKES }))
-    expect(it.line).toBe('Your takes are on the piece: "2026-11-17 openai long.mp4", "2026-11-17 openai short.mp4". Next: one Claude production session makes the finished cut from them.')
+    expect(it.line).toBe('Your recordings are in: "2026-11-17 openai long.mp4", "2026-11-17 openai short.mp4". Next: one AI session makes the finished video from them.')
     expect(it.decision).toBe(false)
     const p = String((it.next as Body).prompt)
     for (const words of [`piece_id ${TUE}`, 'in one go', 'never ask him for one again', 'The motion style: The unwanted neighbour (eating-jobs-ladder), picked by Krish',
@@ -216,7 +216,7 @@ describe('after his Approve scripts, every card waits on his takes, then makes o
     const it = card(inputs(noCaptions))
     expect(it.next).toMatchObject({ kind: 'press', op: 'style', label: 'Pick the captions' })
     expect(it.decision).toBe(true)
-    expect(it.line).toMatch(/First, pick the captions, so the cut is fully decided\.$/)
+    expect(it.line).toMatch(/First, pick the captions, so that everything is decided before the video is edited\.$/)
   })
 
   it('a take already recorded is never sent back to a pick: the prompt names what is not picked', () => {
@@ -345,7 +345,7 @@ describe('POST /api/board/<Monday>/takes-in', () => {
     expect(await press({ picks: [] })).toMatchObject({ status: 409, out: { error: 'scripts_not_approved' } })
     const none = await press({ inbox: { ok: true, folderName: 'x', files: [INBOX[2]], truncated: false } })
     expect(none).toMatchObject({ status: 409, out: { error: 'no_new_takes' } })
-    expect(none.out.line).toMatch(/^No recording is in the Video Engine Inbox since you approved the scripts on Tue 17 Nov\./)
+    expect(none.out.line).toMatch(/^There is no new recording in the Google Drive folder called Video Engine Inbox since you approved the scripts on Tue 17 Nov\./)
     expect(none.state.row.meta.takes_in).toBeUndefined()
     expect(await press({ inbox: { ok: false, reason: 'not shared', fix: 'share it' } })).toMatchObject({ status: 503, out: { error: 'inbox_unreadable', fix: 'share it' } })
     const held = await press({ others: [{ id: 'other', meta: { takes_in: { confirmed_at: 'x', files: [{ name: 'openai long.mp4', drive_id: 'drv1' }, { name: 'openai short.mp4', drive_id: 'drv2' }] } } }] })

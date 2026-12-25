@@ -92,7 +92,7 @@ describe('the Saturday carries the edition and his Approve for send, bound to it
       `edition:${SATURDAY}`, 'post', 'Weekly edition', e.draft.subject, 'drafted', true, sat.edition!.press])
     expect(it.path.map(s => `${s.key}:${s.state}`)).toEqual(['drafted:done', 'approved:current', 'scheduled:todo', 'sent:todo'])
     expect(it.links.map(l => l.href)).toEqual([`https://controlcenter.krishraja.com/api/board/${WEEK}/edition/preview`, `https://controlcenter.krishraja.com/api/board/${WEEK}/edition/draft`])
-    expect(it.line).toBe('Drafted: 3 pieces and 8 claims, each checked against its primary source. Read the preview, then Approve for send; nothing is sent until you do.')
+    expect(it.line).toBe('The draft is ready: 3 pieces and 8 claims, each checked against its original source. Read the preview, then press Approve for send. Nothing is sent until you do.')
     expect(it.read.sources).toHaveLength(8)
     expect(modelProblems(v.model!, v.days)).toEqual([])
     expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })))).toEqual([])

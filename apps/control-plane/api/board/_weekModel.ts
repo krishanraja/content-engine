@@ -38,7 +38,7 @@ import type { Draft } from './_manifest.js'
 // content_ideas through the gate, the off-day items in offday_items, his presses, Growth's records) and nothing else:
 //
 // 1. The three pieces, Mon, Wed and Fri: on the board only once his approval holds them (the ideas gate), each on one
-//    fixed path, Branded, Fleshed out, Production planned, Produced, Live (PIECE_PATH maps the engine's own steps onto
+//    fixed path, Story agreed, Look chosen, Scripts approved, Filmed and edited, Live (PIECE_PATH maps the engine's own steps onto
 //    those words, here and nowhere else).
 // 2. The off-day posts he approved: each of one fixed kind (OFFDAY_KINDS, one plain name each), on one day, on one
 //    fixed path, Approved, Made, Scheduled, Live.
@@ -72,10 +72,10 @@ export const PIECE_KIND = { key: 'piece', label: 'The piece' } as const
 
 /** A series piece's path, and which of the engine's own steps (_view.ts PATH and STAGES) each word stands for. */
 export const PIECE_PATH = [
-  { key: 'branded', label: 'Branded', from: 'story: his Approve put it in its series and the narrative lock is signed' },
-  { key: 'fleshed_out', label: 'Fleshed out', from: 'research and look: the evidence is on file and the look is picked' },
-  { key: 'production_planned', label: 'Production planned', from: 'board: the storyboard and both scripts are approved' },
-  { key: 'produced', label: 'Produced', from: 'record and video: both cuts are recorded and cut' },
+  { key: 'branded', label: 'Story agreed', from: 'story: his Approve put it in its series and the narrative lock is signed' },
+  { key: 'fleshed_out', label: 'Look chosen', from: 'research and look: the evidence is on file and the look is picked' },
+  { key: 'production_planned', label: 'Scripts approved', from: 'board: the storyboard and both scripts are approved' },
+  { key: 'produced', label: 'Filmed and edited', from: 'record and video: both cuts are recorded and cut' },
   { key: 'live', label: 'Live', from: 'cut and publish: it is out on its channels' },
 ] as const
 /** An off-day post's path: its stage from Growth's records and his presses (_stage.ts). */
@@ -308,14 +308,14 @@ const boardAt = (week: string, day: string) => `https://controlcenter.krishraja.
 /** His "Signed." on a piece's narrative lock, as one press on the board: his typed approval of the lock as it stands
  *  (picks/<day>-lock-words, bound to the lock's words by their hash), on whatever day the piece is placed. */
 export function signPress(week: string, pieceId: string, lock: LockToSign): PressAction {
-  return { kind: 'press', label: 'Sign the lock', collection: 'picks', id: wordsDocId(lock.day, 'lock', pieceId), revision: lock.revision,
+  return { kind: 'press', label: 'Sign off the story', collection: 'picks', id: wordsDocId(lock.day, 'lock', pieceId), revision: lock.revision,
     body: { kind: 'sign_lock', day: lock.day, via: 'words', approved: true, piece_id: pieceId, lock_path: lock.path, lock_sha256: lock.sha256,
       said_where: 'the Publish Board in Control Centre', session_ref: boardAt(week, lock.day) },
-    words: { path: 'words', ask: 'Your words to sign it ("Signed.")', required: true }, stamp: ['at', 'said_at'],
-    goes: `Signs ${lock.path} as it stands now: the piece's story, in your words.`,
-    done: 'Signed in your words. The lock is this piece\'s story.' } as PressAction
+    words: { path: 'words', ask: 'Say yes in your own words, for example "Signed."', required: true }, stamp: ['at', 'said_at'],
+    goes: 'Agrees the story exactly as it is written now. Your words are saved with it.',
+    done: 'Signed off. This is now the agreed story for this piece.' } as PressAction
 }
-const lockSource = (path: string): ModelSource => ({ label: `The narrative lock (${path.split('/').pop()})`, href: `https://github.com/krishanraja/content-engine/blob/main/${path}` })
+const lockSource = (path: string): ModelSource => ({ label: `The story as it is written (${path.split('/').pop()})`, href: `https://github.com/krishanraja/content-engine/blob/main/${path}` })
 
 /** One layer of his production pick as one press: the options with the recommended first and marked, the one he picked
  *  marked, nothing he said Not this to. Treatment posts to the look route, motion and captions to the style route. */
@@ -345,7 +345,7 @@ function layerPress(pieceId: string, style: DayStyle, layer: 'treatment' | 'moti
   delete body[path]
   return { kind: 'press', label: `${L.picked ? 'Change' : 'Pick'} ${word}`, op, body, stamp: [],
     choose: { path, ask: layer === 'treatment' ? 'Which look?' : layer === 'motion' ? 'Which motion style?' : layer === 'recipe' ? 'Which template?' : 'Which captions?', multi: false, required: true, options },
-    done: `Picked. It is ${word} for this piece.` } as PressAction
+    done: 'Chosen. Your choice is saved for this piece.' } as PressAction
 }
 /** His production pick for a piece, before a take is recorded: the look, the motion style and the captions, each one
  *  press through the engine's own look and style routes (Krish, 2026-11-13: "just need to pick and lock down the rest
@@ -371,16 +371,16 @@ export function recipePresses(pieceId: string, style: DayStyle | null | undefine
  *  words; on, a press to change the idea and one to take the experiment off. Saved through the style route. */
 function experimentPresses(pieceId: string, style: DayStyle): PressAction[] {
   const on = style.experiment ?? null
-  const ask = 'What do you want to experiment with, and how? Say it in your own words: the idea, what happens to you on camera, and the point it should land.'
+  const ask = 'What do you want to experiment with, and how? Say it in your own words: the idea, what happens to you on camera, and the point it should make.'
   const tick = (label: string, goes: string): PressAction => ({ kind: 'press', label, op: 'style',
     body: { piece_id: pieceId, experiment: [EXPERIMENTS[0].id] }, stamp: [],
     words: { path: 'experiment_idea', ask, required: true }, goes,
-    done: 'Saved. The Claude production prompt now carries your idea, and the session brings you mocks to keep or drop.' } as PressAction)
-  if (!on) return [tick('Add an experiment (optional)', `Optional. ${EXPERIMENTS[0].name}: ${EXPERIMENTS[0].line} The production session fleshes out your idea and shows you mocks before anything is made.`)]
+    done: 'Saved. The Claude production prompt now includes your idea. The AI session will show you sample pictures, and you decide whether to keep the idea.' } as PressAction)
+  if (!on) return [tick('Add an experiment (optional)', `Optional. ${EXPERIMENTS[0].name}: ${EXPERIMENTS[0].line} The AI session works out the details of your idea and shows you sample pictures before anything is made.`)]
   return [
     tick('Change the experiment', `Your idea now: "${cut(style.experiment_idea ?? '', 400)}". Saving replaces it.`),
     { kind: 'press', label: 'Remove the experiment', op: 'style', body: { piece_id: pieceId, experiment: [] }, stamp: [],
-      done: 'Removed. The piece is made from your three picks alone.' } as PressAction,
+      done: 'Removed. The piece is made from your three choices only.' } as PressAction,
   ]
 }
 
@@ -508,7 +508,7 @@ function routeFor(kind: string, raw: Body | null | undefined, format: unknown): 
  *  Never a caption idea he did not choose. (Krish, 2026-11-18: "the meme template prompt does not pull through if I choose my own
  *  caption instead of selecting one of the choices".) */
 export function captionOf(o: ViewOption, raw: Body | null | undefined): string | null {
-  const said = typeof o.said === 'string' && !/^Said in a session, not pressed here/i.test(o.said) ? o.said : null
+  const said = typeof o.said === 'string' && !/^(Noted by an AI session, but you have not approved it here|Said in a session, not pressed here)/i.test(o.said) ? o.said : null
   return str(o.outcome?.words) ?? str(said) ?? str(raw?.note)
 }
 /** A meme template's head for the prompt: the clip, where it was found and his caption; null for anything else. */
@@ -550,7 +550,7 @@ export function itemPrompt(week: string, it: { day: PostedDay; date: string; tit
     + (NOT_WRITING.has(step) || (story?.corpus?.length && !story.approved) ? '' : researchLines(it.read?.research_docs))
     + writeBack({ pieceId: it.piece_id ?? reportAs, week, day: it.day, step, decisions, schedule, item: it.piece_id ? null : it.key })
   const base = thoughtPress(it.day, stepAnchor(step))
-  const save: PressAction = { ...base, label: 'Your notes for Claude', done: 'Saved on the board, and in the prompt.',
+  const save: PressAction = { ...base, label: 'Your notes for Claude', done: 'Saved here and in the prompt.',
     body: { ...base.body, use: 'claude_notes', title: cut(it.title, 300), ...(it.piece_id ? { piece_id: it.piece_id } : { item: it.key }) },
     words: { path: 'text', ask: 'Your notes for Claude', required: true } }
   const action: PromptAction = { kind: 'prompt', label: CLAUDE_LABEL, tool: 'claude', prompt,
@@ -643,14 +643,14 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   const isDone = (k: string) => d.path?.steps.find(s => s.key === k)?.state === 'done'
   const stage = (k: string) => d.path?.stages.find(s => s.key === k)
   const out = d.who === 'done' || p.stage?.state === 'live'
-  // Scripts approved but never in his Teleprompter leave Production planned current, his words to Approve: the same rule a
+  // Scripts approved but never in his Teleprompter leave Scripts approved current, his words to Approve: the same rule a
   // placed piece follows (F50; review of 17 Nov).
   const unsent = !out && isDone('board') && Boolean(heldSend(m, d.piece_id))
   const flags = [isDone('story'), isDone('look'), isDone('board') && !unsent, stage('after_recording')?.state === 'done' || isDone('cut'), out]
   // A later step done means the ones before are too, except that scripts agreed (board) never mark the look picked: the
   // view's own steps already carry that (_view.ts), so only a take recorded or a piece out reaches back past the look.
   for (let k = flags.length - 1; k > 0; k--) if (flags[k] && k !== 2) flags[k - 1] = true
-  // A path is a prefix: scripts agreed before the look leave the piece at Fleshed out until he picks it (_view.ts).
+  // A path is a prefix: scripts agreed before the look leave the piece at Look chosen until he picks it (_view.ts).
   const done = Math.max(0, flags.findIndex(f => !f)) || (flags.every(Boolean) ? flags.length : 0)
   const when = [stage('agreed')?.when ?? null, stage('flesh_out')?.when ?? null, null, stage('after_recording')?.when ?? null, out ? (p.stage?.at?.slice(0, 10) ?? d.date) : null]
   const path = steps(PIECE_PATH, done, when)
@@ -674,7 +674,7 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   const publish = d.manifest?.press && d.manifest.state !== 'approved' ? d.manifest.press as unknown as PressAction : null
   const yes = d.actions.find(a => a.kind === 'press' && a.collection === 'picks' && isObj(a.body) && (a.body as Body).kind === 'yes')
   const decision = publish ?? yes ?? null
-  const line = missed ? `Missed: ${d.label} passed and it is not marked live. If it went out, press It's live with its link.` : `${passed ? `Its day, ${d.label}, has passed and it is still being made: ${making!.line}. ` : ''}${label}. ${d.next.replace(/[.\s]+$/, '')}.`
+  const line = missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.` : `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${label}. ${d.next.replace(/[.\s]+$/, '')}.`
   if (decision && !missed) return { ...base, line, next: decision, decision: true }
   // His pick of the thumbnail (contract 1.16.0, _thumbs.ts): while a judged set waits on him, it is his decision for the
   // day; the board opens the options at their own shapes, and the choice is the fallback a board that cannot draw them
@@ -754,34 +754,34 @@ export function stillBeingMade(m: Pick<ModelInputs, 'work' | 'pieces'>, pieceIds
     const gates = meta && isObj(meta.making) && isObj((meta.making as Body).gates) ? (meta.making as Body).gates as Body : null
     const gate = gates && isObj(gates.proof) ? gates.proof as Body : null
     const answered = Boolean(gate) && (!proof.sha256 || gate!.sha256 === proof.sha256)
-    if (!answered) return { why: 'proof', line: `${cut(proof.title, 120)} is waiting on your Approve proof` }
+    if (!answered) return { why: 'proof', line: `the sample video "${cut(proof.title, 120)}" is waiting for you to approve it` }
   }
-  if (work.some(w => w.sessions.some(x => x.state === 'working' || x.state === 'blocked'))) return { why: 'session', line: 'a production session is working on it' }
-  if (finalWaits) return { why: 'final', line: 'its final files are filed and wait on your Approve for publish' }
+  if (work.some(w => w.sessions.some(x => x.state === 'working' || x.state === 'blocked'))) return { why: 'session', line: 'an AI session is working on it' }
+  if (finalWaits) return { why: 'final', line: 'its final files are ready and waiting for you to press Approve for publish' }
   return null
 }
 
 /** A piece his approval holds on a day that is not the day's own piece (moved there, or kept alongside). */
 /** What a placed piece waits on next, by the step his decisions leave (_decisions.ts). */
 const PLACED_NEXT: Record<'story' | 'look' | 'board' | 'record', string> = {
-  story: 'Next: sign the narrative lock',
-  look: 'Next: the production picks not made yet (look, motion style, captions)',
-  board: 'Your production picks are in. Next: the storyboard and both scripts, for your Approve',
-  record: 'Scripts approved. Next: record both cuts from your Teleprompter',
+  story: 'Next: sign off the story',
+  look: 'Next: choose the look, the motion style and the captions, if any of them is not chosen yet',
+  board: 'You have chosen the look, the motion style and the captions. Next: the storyboard (the plan for the pictures) and both scripts, for you to approve',
+  record: 'You have approved the scripts. Next: record the long video and the short video from your Teleprompter',
 }
 
 function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number]): ModelItem {
   const row = m.pieces.find(x => String(x.id).toLowerCase() === p.id) ?? null
   const out = p.published || p.stage?.state === 'live'
   // Its signed narrative lock comes with it (a lock follows its piece, not its day), so a piece moved to another day
-  // keeps Branded; and a day that passed with it not out says it was missed, like every other item.
+  // keeps Story agreed; and a day that passed with it not out says it was missed, like every other item.
   const branded = (m.signedLocks || []).includes(p.id)
-  // His decisions on it (F46): the look he picked moves it on to Fleshed out, and its step is the first one he has not
+  // His decisions on it (F46): the look he picked moves it on to Look chosen, and its step is the first one he has not
   // made, never a step he has already pressed (Tue 17 Nov: "step look" after his three picks at 11:09).
   const decided = m.decisions?.[p.id] ?? null
   const lookPicked = Boolean(m.placedStyles?.[p.id]?.treatment.picked)
   const scriptsOk = decided?.items.find(x => x.key === 'scripts')?.made === true
-  // An approval whose send never reached his Teleprompter leaves Production planned the current step, his words to Approve (F50).
+  // An approval whose send never reached his Teleprompter leaves Scripts approved the current step, his words to Approve (F50).
   const unsent = !out && scriptsOk && Boolean(heldSend(m, p.id))
   const done = out ? PIECE_PATH.length : branded ? (lookPicked ? (scriptsOk && !unsent ? 3 : 2) : 1) : 0
   // What it says now: the signed lock, never the idea row it started from (F47).
@@ -795,12 +795,12 @@ function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number
     read: withResearch(withWork(withLock(readOf(null, { row }), said), m, [p.id]), m, { doc_id: null, pieces: [p.id] }), piece_id: p.id, item: null, supports: null, move: p.move ?? null, links: p.stage?.links ?? [], stories: null,
     stories_planned: null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
   const step = decided?.next_step ?? (branded ? 'look' : 'next')
-  const line = out ? 'Live.' : missed ? `Missed: ${d.label} passed and it is not marked live. If it went out, press It's live with its link.`
-    : `${passed ? `Its day, ${d.label}, has passed and it is still being made: ${making!.line}. ` : ''}${branded ? 'Branded: its narrative lock is signed' : 'Approved'} for ${d.label}. ${branded && decided?.next_step ? `${PLACED_NEXT[decided.next_step]}.` : 'It carries on from where it is.'}`
+  const line = out ? 'Live.' : missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.`
+    : `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${branded ? 'Its story is agreed and it is planned' : 'Approved'} for ${d.label}. ${branded && decided?.next_step ? `${PLACED_NEXT[decided.next_step]}.` : 'Nothing already done on it is lost.'}`
   const picks = out || missed ? [] : lookPresses(p.id, m.placedStyles?.[p.id])
   const toSign = !out && !missed && !branded ? m.locksToSign?.[p.id] : undefined
   if (toSign) {
-    const signLine = `Approved for ${d.label}. Read the narrative lock and sign it, or say what to change.`
+    const signLine = `Approved for ${d.label}. Read the story and sign it off, or say what to change.`
     return { ...base, read: { ...base.read, sources: [lockSource(toSign.path), ...base.read.sources] }, line: signLine,
       next: signPress(m.week, p.id, toSign) as Action, decision: true,
       others: [itemPrompt(m.week, { ...base, line: signLine }, 'story', null, { approved: false, path: toSign.path, corpus: pieceCorpus(m, [p.id]) }, decided) as unknown as PressAction, ...picks] }
@@ -808,13 +808,13 @@ function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number
   // Signed and its look not picked: his production pick leads, as on a series day (Tue 17's piece is still a piece).
   const lookPress = picks.find(a => a.op === 'look')
   if (branded && !lookPicked && lookPress) {
-    const brandedLine = `Branded for ${d.label}. Pick the look: the recommended one, another, or fold in your inspiration.`
+    const brandedLine = `Its story is agreed and it is planned for ${d.label}. Pick how the video will look: the recommended look, another one, or one that uses your saved inspiration.`
     return { ...base, line: brandedLine, next: lookPress as Action, decision: true,
       others: [itemPrompt(m.week, { ...base, line: brandedLine }, 'look', null, { approved: true }, decided) as unknown as PressAction, ...picks.filter(a => a !== lookPress)] }
   }
   // His production picks in and the scripts filed for his Approve: his Approve scripts leads, in his words, bound to the
   // exact words filed (F47). Only his press approves; a session filing them only puts the press in front of him.
-  const ready = branded && lookPicked && !scriptsOk && step === 'board' && !missed ? scriptsReady(m, d.day, p.id, p.title, `Branded for ${d.label}. Your production picks are in`) : null
+  const ready = branded && lookPicked && !scriptsOk && step === 'board' && !missed ? scriptsReady(m, d.day, p.id, p.title, `Its story is agreed and it is planned for ${d.label}. You have chosen the look, the motion style and the captions`) : null
   if (ready) {
     const { press, line: readyLine } = ready
     return { ...base, line: readyLine, next: press as Action, decision: true,
@@ -843,7 +843,7 @@ export function scriptsReady(m: Pick<ModelInputs, 'week' | 'scripts' | 'decision
   const press = scriptsPress(m.week, day, pieceId, cut(title, 150), filed, m.picks || [], recorded)
   // An approval of earlier words says so, so he knows why the press is back (pieceDecisions, scriptsChanged).
   const note = m.decisions?.[pieceId]?.items.find(x => x.key === 'scripts')?.note
-  const line = `${where.replace(/[.\s]+$/, '')}. ${note ? 'Rewritten since you approved them, so they need your Approve again' : `${filed.length > 1 ? 'Both scripts are' : 'The script is'} ready for your Approve`}: ${filed.map(f => f.title).join('; ')}.`
+  const line = `${where.replace(/[.\s]+$/, '')}. ${note ? 'The words were rewritten after you approved them, so please read and approve them again' : `${filed.length > 1 ? 'Both scripts are' : 'The script is'} ready for you to approve`}: ${filed.map(f => f.title).join('; ')}.`
   return { press, line }
 }
 
@@ -903,17 +903,17 @@ export function scriptsPress(week: string, day: string, pieceId: string, title: 
     body: { kind: 'approve_scripts', day, via: 'words', approved: true, piece_id: pieceId, texts, titles, folder_title: cut(named, 200),
       said_where: 'the Publish Board in Control Centre', session_ref: boardAt(week, day), ...(recorded ? {} : { teleprompter: false }) },
     // A board before contract 1.21.0 still asks his words this way; a board that knows `scripts` shows the review instead.
-    words: { path: 'words', ask: `Your words to approve ${both ? 'both scripts' : 'the script'} as filed ("Approved.")`, required: true }, stamp: ['at', 'said_at'],
+    words: { path: 'words', ask: `Say yes to ${both ? 'both scripts' : 'the script'} in your own words, for example "Approved."`, required: true }, stamp: ['at', 'said_at'],
     scripts: {
       path: 'texts', approve: both ? 'Approve both scripts' : 'Approve the script', approve_edited: both ? 'Approve both scripts, with my edits' : 'Approve the script, with my edits',
-      edited_note: recorded ? 'Your edits are saved with your approval and become the scripts. Approve sends them to your Teleprompter straight away; the checks run after and report to you, and never change or hold your words.'
-        : 'Your edits are saved with your approval and become the words. This is copy for a post you do not record, so it never goes to your Teleprompter.',
-      cuts: ordered.map(f => ({ cut: f.cut, label: f.cut === 'long' ? 'Long cut' : 'Short cut', text: f.text, words: words(f.text),
+      edited_note: recorded ? 'Your edits are saved when you approve, and they become the scripts. They go to your Teleprompter straight away. The checks run afterwards and tell you what they find. They never change your words or stop them being sent.'
+        : 'Your edits are saved when you approve, and they become the final words. You do not record this post, so they never go to your Teleprompter.',
+      cuts: ordered.map(f => ({ cut: f.cut, label: f.cut === 'long' ? 'Long video' : 'Short video', text: f.text, words: words(f.text),
         minutes: Math.round((words(f.text) / 150) * 10) / 10, filed_at: f.at, material_id: f.id })),
     },
     goes: recorded ? `Approves ${both ? 'both scripts' : 'the script'} exactly as shown, with any edits you made, and sends ${both ? 'them' : 'it'} to your Teleprompter now.`
-      : 'Approves the words exactly as shown, with any edits you made. They do not go to your Teleprompter: only scripts you record do.',
-    done: recorded ? 'Approved and sent to your Teleprompter. The card moves on to recording.' : 'Approved. Your Teleprompter is only for scripts you record.' } as PressAction
+      : 'Approves the words exactly as shown, with any edits you made. They do not go to your Teleprompter, because only scripts you record go there.',
+    done: recorded ? 'Approved and sent to your Teleprompter. The next step is to record.' : 'Approved. Your Teleprompter is only for scripts you record.' } as PressAction
 }
 
 /** The scripts on every card that holds them, every day (Ruling, Krish, 2026-11-17: "I want the board in a state where I
@@ -937,7 +937,7 @@ export function scriptsOnCard(m: ModelInputs, d: DayView, it: ModelItem): ModelI
   if (!approval) {
     if (it.type !== 'post') return it
     const press = scriptsPress(m.week, d.day, pid, title, filed, m.picks || [], recorded)
-    const line = `${it.line.replace(/[.\s]+$/, '')}. ${filed.length > 1 ? 'Both scripts are' : 'The script is'} on the card: read it, edit it if you like, and approve it.`
+    const line = `${it.line.replace(/[.\s]+$/, '')}. ${filed.length > 1 ? 'Both scripts are ready. Read them, edit them if you like, and approve them.' : 'The script is ready. Read it, edit it if you like, and approve it.'}`
     return { ...it, line, next: press as Action, decision: true, others: [...(it.next ? [it.next as unknown as PressAction] : []), ...(it.others || [])] }
   }
   // Once his takes are in, the scripts are what he said: no edit or take-back that would hide the takes (review of 17 Nov).
@@ -948,8 +948,8 @@ export function scriptsOnCard(m: ModelInputs, d: DayView, it: ModelItem): ModelI
   // Edit opens the words he approved, never older filed words (review of 17 Nov, F49).
   const again = approveAgainPress(m, d.day, pid, title, recorded)
   const edit = { ...(again ?? scriptsPress(m.week, d.day, pid, title, filed, m.picks || [], recorded)), label: filed.length > 1 ? 'Edit the scripts' : 'Edit the script',
-    goes: recorded ? 'Opens the words you approved to read and edit. Approve at the end sends the words you leave to your Teleprompter straight away; the checks run after and report to you.'
-      : 'Opens the words you approved to read and edit. Approve at the end keeps the words you leave; copy for a post you do not record never goes to your Teleprompter.' } as PressAction
+    goes: recorded ? 'Opens the words you approved, so you can read and edit them. When you approve at the end, they go to your Teleprompter straight away. The checks run afterwards and tell you what they find.'
+      : 'Opens the words you approved, so you can read and edit them. When you approve at the end, your words are saved. You do not record this post, so they never go to your Teleprompter.' } as PressAction
   const back = takeBackPress(m, d.day, pid)
   return { ...it, others: [...(it.others || []), edit, back] }
 }
@@ -958,8 +958,8 @@ export function takeBackPress(m: Pick<ModelInputs, 'picks'>, day: string, pieceI
   const doc = backDocId(day, 'scripts', pieceId)
   return { kind: 'press', label: 'Take back my approval', collection: 'picks', id: doc, revision: (m.picks || []).find(x => x.doc_id === doc)?.revision ?? 0,
     body: { kind: 'take_back', what: 'scripts', day, piece_id: pieceId, approved: false }, stamp: ['at'],
-    goes: 'Your approval of these scripts stops counting, and the card asks for your Approve again. Nothing in your Teleprompter is deleted.',
-    done: 'Taken back. The scripts wait on your Approve again.' } as PressAction
+    goes: 'Cancels your approval of these scripts and asks you to approve them again. Nothing in your Teleprompter is deleted.',
+    done: 'Your approval is cancelled. The scripts are waiting for you to approve them again.' } as PressAction
 }
 /** The engine record of an off-day post on the card, once it exists: the piece id its option names or the one derived
  *  from the week and the option (_offdayPiece.ts). */
@@ -1092,14 +1092,14 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
     stage: stageOf(POST_PATH, done), path, missed, read, piece_id: null, ...(filed.length ? { assets: filed } : {}),
     item: o.item?.key ?? null, supports, move: o.move ?? null, links: o.stage?.links ?? [], stories, stories_planned: kind === 'good_news' ? GOOD_NEWS_STORIES : null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
   if (state === 'live') return { ...base, line: o.stage!.label, next: null, decision: false }
-  const where = `${passed ? `Its day, ${d.label}, has passed and it is still being made: ${making!.line}. ` : ''}${o.stage?.label ?? 'Approved by you'}`
+  const where = `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${o.stage?.label ?? 'Approved by you'}`
   // How many of its five stories good news holds is said by its stories (`stories`, `stories_planned`), never twice.
-  const line = (missed ? `Missed: ${d.label} passed and it is not marked live. If it went out, press It's live with its link.` : `${where}.`).replace(/\.\./g, '.')
+  const line = (missed ? `Missed: ${d.label} has passed and this is not marked as posted. If it was posted, press It's live and add its link.` : `${where}.`).replace(/\.\./g, '.')
   // A choice the approved post is still missing: its direction (the look), offered as his presses after his Approve.
   const choice = (o.actions || []).filter(a => /direction/i.test(a.label))
   if (choice.length && !missed) {
     const yes = choice.find(a => /^Approve/.test(a.label)) ?? choice[0]
-    return { ...base, line: `${where}. Its direction waits on your answer.`, next: yes, decision: true, others: choice.filter(a => a !== yes) }
+    return { ...base, line: `${where}. The plan for how it will look (its visual direction) is waiting for your answer.`, next: yes, decision: true, others: choice.filter(a => a !== yes) }
   }
   const live = d.actions.find(a => isLive(a, { option: o.doc_id }))
   if (live && (missed || state === 'scheduled')) return { ...base, line, next: { ...live, label: "It's live" } as Action, decision: false }
@@ -1117,13 +1117,13 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   const sealed = own && !missed && d.piece_id && String(d.piece_id).toLowerCase() === own && d.manifest?.press && d.manifest.state !== 'approved'
     ? d.manifest.press as unknown as PressAction : null
   if (sealed) {
-    const filed = `${where}. Its final files are in its post folder (${d.manifest!.assets.length}): approve them for publish and Growth schedules every post.`.replace(/\.\./g, '.')
+    const filed = `${where}. Its final files (${d.manifest!.assets.length}) are in its Google Drive folder. Press Approve for publish, and the posting program schedules every post.`.replace(/\.\./g, '.')
     return { ...base, line: d.manifest!.why ? `${filed} ${d.manifest!.why}` : filed, next: sealed as Action, decision: true }
   }
   // A made post with its final files filed: the Publish step, with every file listed (the cut, slides, covers, thumbnails, captions).
   const files = made && !missed && !scheduled ? filed : []
   if (files.length) {
-    const lineMade = `${where}. Its ${files.length} file${files.length === 1 ? ' is' : 's are'} made and filed. Check each one, then publish: it goes to ${(() => { const pl = placementFor(kind); return pl ? channelWords(pl) : 'its channels' })()} in Growth's next free slot, exactly as listed.`.replace(/\.\./g, '.')
+    const lineMade = `${where}. Check ${files.length === 1 ? 'the 1 file' : `each of the ${files.length} files`}, then press ${PUBLISH_LABEL}. It goes to ${(() => { const pl = placementFor(kind); return pl ? channelWords(pl) : 'its usual places' })()} at the next free posting time, exactly as listed.`.replace(/\.\./g, '.')
     // A channel the week's schedule card carries this post on is Growth's release's, never this session's (B1).
     const released = releasedChannels(m, d, own)
     const pl = placementFor(kind)
@@ -1224,8 +1224,8 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   const promptOf = (line: string, head: string | null) => itemPrompt(m.week, { ...p.base, line }, 'produce', p.offday ? 'motion' : null, null, p.decided, p.reportAs, head) as unknown as PressAction
   if (!takes || !takes.files.length) {
     const sent = sentNote(scriptsApproval(m.picks || [], p.pieceId))
-    const line = (p.offday ? 'Your script is approved. Record it from your Teleprompter, drop the take in the Video Engine Inbox, then press My takes are in the Inbox.'
-      : 'Your scripts are approved. Record both cuts from your Teleprompter, drop the takes in the Video Engine Inbox, then press My takes are in the Inbox.')
+    const line = (p.offday ? 'Your script is approved. Record it from your Teleprompter and put the recording in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.'
+      : 'Your scripts are approved. Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.')
       .replace(/^Your scripts? (is|are) approved\. /, sent ? `${sent} ` : '$&')
     // His own press sent words no check has seen yet (F49): the next session runs those checks first and reports them to
     // him, so the card's promise is kept (review of F49).
@@ -1240,7 +1240,7 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   const layers = (['treatment', 'motion', 'captions'] as const).filter(l => p.style && !p.style[l].picked)
   const missing = lookPresses(p.pieceId, p.style).filter(a => /^Pick /.test(a.label)).map(a => (p.item ? { ...a, body: { ...(a.body as Body), item: p.item } } as PressAction : a))
   if (layers.length && missing.length && !placed.length) {
-    const line = `${takesLine(takes)} First, ${missing[0].label.toLowerCase()}, so the cut is fully decided.`
+    const line = `${takesLine(takes)} First, ${missing[0].label.toLowerCase()}, so that everything is decided before the video is edited.`
     return { line, next: missing[0] as unknown as Action, decision: true, others: missing.slice(1) }
   }
   const picked = (l: 'treatment' | 'motion' | 'captions', word: string) => {
@@ -1285,7 +1285,7 @@ export function sentNote(a: OffdayScripts | null): string | null {
   const t = a.send_at && Number.isFinite(Date.parse(a.send_at)) ? new Date(a.send_at).toISOString().slice(11, 16) : null
   const n = Object.keys(a.texts).length
   return `${n > 1 ? 'Scripts' : 'Script'} approved${a.on ? ` ${a.on}` : ''}, sent to your Teleprompter${t ? ` at ${t} UTC` : ''}.`
-    + (a.checks ? ' The checks on your words run next and report to you; they never hold or change them.' : '')
+    + (a.checks ? ' The checks on your words run next and tell you what they find. They never change your words or stop them being sent.' : '')
 }
 
 /** The first job of the session after his own press sent unchecked words (F49): run the checks on exactly those words
@@ -1344,9 +1344,9 @@ export function heldSend(m: Pick<ModelInputs, 'picks' | 'pieces'>, pieceId: stri
   // In his words, never the engine's (Krish, 2026-11-17: "I cannot see or edit the scripts"; F50): why they are not in
   // his Teleprompter, and that the scripts are below to read, edit and send.
   const n = cuts.length > 1
-  const why = a.send === 'held' ? 'the send waited on checks'
-    : a.send === 'no_key' ? 'the engine has no Teleprompter key yet'
-    : `the send did not go through${plainReason(a.send_error)}`
+  const why = a.send === 'held' ? 'they were waiting for checks'
+    : a.send === 'no_key' ? 'the program is not connected to it'
+    : `the sending did not work${plainReason(a.send_error)}`
   const line = `Your approved ${n ? 'scripts are' : 'script is'} saved${a.on ? ` (${a.on})` : ''} but never reached your Teleprompter: ${why}. `
     + `Read or edit ${n ? 'them' : 'it'}, then press Approve to send exactly ${n ? 'those words' : 'those words'} to your Teleprompter.`
   return { line, approval: a }
@@ -1386,24 +1386,24 @@ export function recordedPiece(m: Pick<ModelInputs, 'pieces'>, raw: Body | null):
 
 /** Why an idea is on the ideas board, in one line. */
 function ideaLine(o: ViewOption): { why: ModelIdea['why']; line: string } | null {
-  if (o.status === 'held') return { why: 'held', line: o.held ?? 'Held: not approved by you.' }
-  if (o.status === 'revised') return { why: 'revised', line: 'Revised from your words: waiting on your answer.' }
-  if (o.status === 'open' && !o.outcome) return { why: 'open', line: 'Waiting on your answer.' }
+  if (o.status === 'held') return { why: 'held', line: o.held ?? 'Waiting: you have not approved it.' }
+  if (o.status === 'revised') return { why: 'revised', line: 'A new version, made after your note, is waiting for your answer.' }
+  if (o.status === 'open' && !o.outcome) return { why: 'open', line: 'Waiting for your answer.' }
   return null
 }
 
 /** A day's one line. Done only when every item on it is live: on Fri 13 Nov the piece was out and the day said "Done:
  *  everything on it is live" while two approved posts on it were not. */
 export function dayLine(d: Pick<ModelDay, 'label' | 'items' | 'decisions' | 'ideas'>): string {
-  if (!d.items.length) return d.ideas ? `Nothing approved for ${d.label} yet. Its ideas are on the ideas board.` : `Nothing approved for ${d.label}.`
+  if (!d.items.length) return d.ideas ? `Nothing approved for ${d.label} yet. Its ideas are on the Ideas board.` : `Nothing approved for ${d.label}.`
   if (d.decisions) return `${d.decisions === 1 ? 'One decision' : `${d.decisions} decisions`} for you.`
-  if (d.items.some(i => i.missed)) return `Missed: ${d.label} passed and not everything on it is marked live.`
-  if (d.items.some(i => /^Late:/.test(i.line))) return `Late: ${d.label} passed and not everything on it is marked live. It stays open one more day.`
+  if (d.items.some(i => i.missed)) return `Missed: ${d.label} has passed and not everything on it is marked as posted.`
+  if (d.items.some(i => /^Late:/.test(i.line))) return `Late: ${d.label} has passed and not everything on it is marked as posted. You have one more day to finish it.`
   const live = d.items.filter(i => i.stage.key === 'live').length
-  if (live === d.items.length) return 'Done: everything on it is live.'
+  if (live === d.items.length) return 'Done: everything on it is posted.'
   const rest = d.items.length - live
   const going = `${rest === 1 ? 'One item' : `${rest} items`} in progress.`
-  return live ? `${live} of ${d.items.length} live. ${going}` : going
+  return live ? `${live} of ${d.items.length} posted. ${going}` : going
 }
 
 const DAY_MS = 86_400_000
@@ -1450,7 +1450,7 @@ export function repeatOf(own: { keys: string[]; week: string; date: string; url:
   const why = (r: RecentOut): string | null => {
     if (own.url && (r.url === own.url || (r.cites?.urls || []).includes(own.url))) return 'Same source as'
     if (r.url && (own.cites?.urls || []).includes(r.url)) return 'Same source as'
-    if (own.hook && r.hook === own.hook && !own.recurring && !r.recurring) return 'Same hook as'
+    if (own.hook && r.hook === own.hook && !own.recurring && !r.recurring) return 'Same opening line as'
     const mine = new Set(own.cites?.parts || [])
     const shared = (r.cites?.parts || []).filter(x => mine.has(x)).length
     return shared >= 2 ? `Shares ${shared} sources with` : null
@@ -1462,7 +1462,7 @@ export function repeatOf(own: { keys: string[]; week: string; date: string; url:
     if (same(r)) return Boolean(own.idea) && inWork(r) && (r.week < own.week || r.date < own.week || r.date > end)
     if (own.idea && inWork(r)) return r.week < own.week || r.date > end
     return r.week < own.week && daysBetween(own.date, r.date) <= 14 && r.date <= end
-  }).map(r => ({ r, how: same(r) ? 'Already in work:' : why(r) })).filter((x): x is { r: RecentOut; how: string } => Boolean(x.how))
+  }).map(r => ({ r, how: same(r) ? 'You are already working on' : why(r) })).filter((x): x is { r: RecentOut; how: string } => Boolean(x.how))
     .sort((a, b) => ['live', 'scheduled', 'approved'].indexOf(a.r.stage) - ['live', 'scheduled', 'approved'].indexOf(b.r.stage) || b.r.date.localeCompare(a.r.date))
   const hit = hits[0]
   if (!hit) return null
@@ -1540,7 +1540,7 @@ export function weekModel(days: DayView[], given: ModelInputs): WeekModel {
     for (const h of (m.heldPieces || []).filter(x => x.day === d.day)) {
       const id = String(h.piece.id).toLowerCase()
       ideas.push({ doc_id: `piece-${id}`, piece_id: id, day: d.day, date: d.date, kind: PIECE_KIND.key, kind_label: d.series, title: cut(h.piece.idea ?? h.piece.thesis, 200),
-        why: 'held_piece', line: 'Held: on this day with no Approve of yours.', read: withResearch(readOf(null, { row: h.piece }), m, { doc_id: null, pieces: [id] }), actions: [h.press], stories: null, move: null,
+        why: 'held_piece', line: 'Waiting: it is on this day, but you have not approved it.', read: withResearch(readOf(null, { row: h.piece }), m, { doc_id: null, pieces: [id] }), actions: [h.press], stories: null, move: null,
         ...ideaCuration({ row: h.piece })})
     }
     // The scripts on every card that holds them (scriptsOnCard; Krish, 2026-11-17).
@@ -1640,14 +1640,14 @@ function editionItem(d: DayView, e: ViewEdition): ModelItem {
     when: k === 1 && approved && e.approved_at ? e.approved_at.slice(0, 10) : null }))
   // Format 2 (Ruling, Krish, 2026-12-02): the question's evidence and the week in numbers are checked as the news is, so
   // the line counts every claim he approves, not only the news section's items.
-  const counts = `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${e.sources.length} ${e.sources.length === 1 ? 'claim' : 'claims'}, each checked against its primary source`
+  const counts = `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${e.sources.length} ${e.sources.length === 1 ? 'claim' : 'claims'}, each checked against its original source`
   const line = approved
-    ? `Approved for send. Growth's Substack step schedules it for 08:00 New York on ${d.label} and reads it back; nothing else is sent.`
-    : e.state === 'changed' ? (e.why || 'The edition changed after you approved it: approve again.')
-      : `Drafted: ${counts}. Read the preview, then Approve for send; nothing is sent until you do.`
+    ? `Approved for send. The posting program schedules it on Substack for 08:00 New York time on ${d.label}, then checks that it is scheduled correctly. Nothing else is sent.`
+    : e.state === 'changed' ? (e.why || 'The newsletter changed after you approved it, so please read it and approve it again.')
+      : `The draft is ready: ${counts}. Read the preview, then press Approve for send. Nothing is sent until you do.`
   const origin = new URL(LIVE_BOARD_URL).origin
   const links = [...(e.files.preview ? [{ label: 'Read the preview', href: `${origin}${e.files.preview}` }] : []),
-    { label: 'The draft, its exact words', href: `${origin}${e.files.draft}` }]
+    { label: 'The draft, word for word', href: `${origin}${e.files.draft}` }]
   return {
     key: `edition:${e.edition_date}`, type: 'post', day: d.day, date: d.date, kind: EDITION_ITEM_KIND, kind_label: EDITION_ITEM_LABEL, title: e.subject,
     approved: editionApprovedLabel(e), stage: { key: stage.key, label: stage.label },

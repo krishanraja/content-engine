@@ -29,7 +29,7 @@ describe('the presses on each cut', () => {
     expect(long.presses!.yes).toMatchObject({ kind: 'press', label: 'Yes', op: 'cut-verdict', body: { piece_id: PIECE, media_id: LONG, verdict: 'yes' }, stamp: [] })
     expect(long.presses!.yes.words).toBeUndefined()
     expect(long.presses!.not_this).toMatchObject({ label: 'Not this', op: 'cut-verdict', body: { piece_id: PIECE, media_id: LONG, verdict: 'not_this' },
-      words: { path: 'words', ask: 'What is not right about the long cut?', required: true } })
+      words: { path: 'words', ask: 'What is not right about the long video?', required: true } })
     expect(long.verdict).toBeNull()
     const thumb = media.find(m => m.kind === 'thumbnail')!
     expect(thumb.id).toBe(THUMB)

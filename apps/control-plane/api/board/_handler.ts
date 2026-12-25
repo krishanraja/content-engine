@@ -559,7 +559,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
             if (!pick.named && pick.groups.length > 1) return res.status(409).json({ ok: false, error: 'takes_unclear', line: unclearLine(pick.groups) })
             const files = pick.files
             if (!files.length) return res.status(409).json({ ok: false, error: 'no_new_takes',
-              line: `No recording is in the Video Engine Inbox since you approved the scripts${approval.on ? ` on ${approval.on}` : ''}. If you have just dropped it, give Drive a minute and press again.` })
+              line: `There is no new recording in the Google Drive folder called Video Engine Inbox since you approved the scripts${approval.on ? ` on ${approval.on}` : ''}. If you have just added it, wait a minute for Google Drive, then press again.` })
             const now = (deps.now ?? (() => new Date().toISOString()))()
             const { patchMeta } = await import('../_pieceStore.js')
             const saved = await patchMeta(db as never, pieceId, meta => ({ ...meta, takes_in: { confirmed_at: now, by: 'Krish', since: approval.at, files } }))

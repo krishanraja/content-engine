@@ -7,7 +7,7 @@
 // Every way a series piece could reach a day without his press is tried and refused: a session re-dating it, a move by
 // anyone but Krish, a placement saved by another writer, a move that carries no approval for the new day, a stale
 // piece. Then his presses land whole: the replacing Approve puts the new idea on the day and the old piece where he
-// chose, a moved piece's old pick no longer holds it anywhere, back to later is his File for later, alongside keeps
+// chose, a moved piece's old pick no longer holds it anywhere, back to later is his Save for later, alongside keeps
 // both, and every move is kept append only.
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -123,7 +123,7 @@ await place({ actor: 'Krish', kind: 'move', writes: [
 ], pieces: [{ id: OLD, updated_at: (await at(OLD)).u, scheduled_for: null, kind: 'move', from_date: '2026-11-24', to_place: 'later' }] })
 assert.equal((await at(OLD)).d, null)
 assert.equal((await one(`select outcome from idea_outcomes where doc = $1 and week = $2 order by id desc limit 1`, [`picks/place-tue-${OLD}`, W2])).outcome, 'filed',
-  'back to his Ideas for Later is his File for later')
+  'back to his Ideas for Later is his Save for later')
 assert.deepEqual(await stood(W2), [])
 // Alongside: his Approve of another idea on Fri 20 keeps The Great Recount there beside it, both approved.
 const third = '11111111-2222-4333-8444-555555555555'

@@ -129,7 +129,7 @@ describe('an off-day post he records shows its script on its card for his Approv
     expect(it.next).toMatchObject({ kind: 'press', label: 'Read and approve the script', id: wordsDocId('tue', 'scripts', HABITS), body: { piece_id: HABITS } })
     expect((it.next as Body).scripts.cuts[0].text).toBe('You can\'t sack an AI.')
     // Built by the off-day card's own scripts section (#804, scriptsReady); scriptsOnCard leaves a card that offers it.
-    expect(it.line).toMatch(/The script is ready for your Approve: 90-second cut script, Tue 17 voiceover \(for your Approve\)\.$/)
+    expect(it.line).toMatch(/The script is ready for you to approve: 90-second cut script, Tue 17 voiceover \(for your Approve\)\.$/)
     expect(it.others.some((a: Body) => a.kind === 'prompt')).toBe(true)
   })
   it('the real Tue 17 document does not count, so his Approve is still asked; one in his approval words moves the card on', () => {
@@ -161,8 +161,8 @@ describe('every off-day kind with copy on its record keeps Edit and Take back on
     // teleprompter"): a meme's copy is approved and kept, and its press says it never goes there.
     const edit = meme.others.find((a: Body) => a.label === 'Edit the script') as Body
     expect(edit.body).toMatchObject({ teleprompter: false })
-    expect(String(edit.goes)).toMatch(/never goes to your Teleprompter/)
-    expect(String(edit.scripts.edited_note)).toMatch(/never goes to your Teleprompter/)
+    expect(String(edit.goes)).toMatch(/never go to your Teleprompter/)
+    expect(String(edit.scripts.edited_note)).toMatch(/never go to your Teleprompter/)
     // can fail: no record, so no copy on file to show
     expect(build(false).others.some((a: Body) => a.label === 'Take back my approval')).toBe(false)
   })

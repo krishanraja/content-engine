@@ -8,7 +8,7 @@ publish board. ... I shouldn't end up seeing random ideas in the publish board t
 didn't approve to move to the publish board."
 
 - **Every idea ends in one of five outcomes**, each his press on the live board, each saying where it sends the idea:
-  Approve for <day> (onto the publish board on that day), File for later (back on a later board, or when he asks),
+  Approve for <day> (onto the publish board on that day), Save for later (back on a later board, or when he asks),
   Reject (his reason, required, is a cue the next ideas run reads and goes to his taste ledger), Save as a trend (the
   trend he names, for a wider piece) and Improve for a future piece (his note, a cue on that idea for a future
   slate). The full table is `docs/PUBLISH_BOARDS.md`, "The ideas gate".
@@ -26,7 +26,7 @@ didn't approve to move to the publish board."
 - **What he refused stays refused, in code** (the ideas quality plan, Wave 1; the skill's "What he refused stays
   refused"): `python3 scripts/post-pack/board_feed.py gate <Monday>` fails on a subject he refused offered again, a
   warned option placed first or shown without his words, and a return that came back no deeper; the Sunday workflow
-  keeps the week off the live board while it fails. "Offer it again" on a "Not offered again" line is his press alone.
+  keeps the week off the live board while it fails. "Offer it again" on a "No longer offered" line is his press alone.
 
 ## The idea's pitch, and test 6
 

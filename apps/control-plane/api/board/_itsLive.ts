@@ -132,7 +132,7 @@ export function liveWhen(at: string): string {
 /** The day's line once he marked it live. */
 export function liveLine(posts: LivePost[]): string {
   const last = posts[posts.length - 1]
-  return `Live on ${channelWords(posts)}. You marked it live, ${liveWhen(last.at)}`
+  return `Live on ${channelWords(posts)}. You marked it as posted, ${liveWhen(last.at)}`
 }
 
 /** Today in New York, YYYY-MM-DD: a day is due once its date is today or before. */
@@ -151,7 +151,7 @@ export function livePress(day: PostedDay, subject: { piece_id?: string | null; o
     choose: { path: 'channels', ask: 'Where did it go out?', multi: true, required: true, from_link: true,
       options: channels.map(c => ({ value: c, label: POSTED_CHANNELS[c].split(':')[0], ...(hostsOf(c).length ? { hosts: hostsOf(c) } : {}) })) },
     stamp: ['at'],
-    done: 'Recorded as live. The day is done, and Growth learns from the post.',
+    done: 'Saved as posted. This is done, and the program will learn from how the post does.',
   }
 }
 

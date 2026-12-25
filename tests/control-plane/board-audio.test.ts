@@ -26,15 +26,15 @@ describe('the options he hears', () => {
     const [voice] = audioPresses({ key: ITEM, kind: 'voiceover' }, [])
     const opts = voice.choose!.options
     expect(defaultVoice()).toBe(RECORD_MYSELF)
-    expect(opts[0]).toMatchObject({ value: RECORD_MYSELF, label: 'Record it myself (default)' })
+    expect(opts[0]).toMatchObject({ value: RECORD_MYSELF, label: 'Record it myself (used unless you choose another)' })
     expect(opts[0].audio).toBeUndefined()
     expect(opts[1]).toMatchObject({ value: 'krish-v2', label: 'Krish v2 (your voice)' })
     expect(opts[2]).toMatchObject({ value: 'krish-remix', label: 'Krish Remix (backup) (your voice)' })
     expect(opts.length).toBe(bankVoices().length + 1)
-    expect(opts.slice(3).every(o => o.label.endsWith('(proposed)'))).toBe(true)
+    expect(opts.slice(3).every(o => o.label.endsWith('(suggested)'))).toBe(true)
     for (const o of opts.slice(1)) expect(o.audio).toBe(`/api/board/sign-offs?voice=${o.value}`)
     // A voice not proven on a whole script says so first (Tue 17 Nov: Krish v2 drifted on the full script).
-    expect(opts[1].line).toMatch(/^Not yet proven on a whole script\./)
+    expect(opts[1].line).toMatch(/^It has not been tested on a whole script yet\./)
     expect(voice).toMatchObject({ collection: 'picks', id: `audio-voice-${ITEM}`, body: { kind: 'audio_pick', layer: 'voice', item: ITEM }, stamp: ['at'] })
   })
 
@@ -42,7 +42,7 @@ describe('the options he hears', () => {
     const proven = { ...voiceBank, voices: voiceBank.voices.map(v => (v.id === 'krish-v2' ? { ...v, whole_script: { passed: true, on: '2026-11-20', note: 'held' } } : v)) }
     expect(defaultVoice(proven)).toBe('krish-v2')
     const [voice] = audioPresses({ key: ITEM, kind: 'voiceover' }, [], proven)
-    expect(voice.choose!.options[0]).toMatchObject({ value: 'krish-v2', label: 'Krish v2 (your voice) (default)' })
+    expect(voice.choose!.options[0]).toMatchObject({ value: 'krish-v2', label: 'Krish v2 (your voice) (used unless you choose another)' })
   })
 
   it('the tracks are the off-day rotation, each played from its brand-kit file', () => {

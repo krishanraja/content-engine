@@ -197,7 +197,7 @@ and names it, and no page is published.
 
 **His presses.** On each option he presses the idea, the direction and, once
 content-engine has made it, the mock: Approve, Improve (his words) or Reject (his
-reason); the idea also takes File for later (Next week until 11 November) and
+reason); the idea also takes Save for later (Next week until 11 November) and
 Save as a trend (his words name the trend), so every idea ends in one of the
 five outcomes of the ideas gate (`docs/PUBLISH_BOARDS.md`, "The ideas gate"),
 and only his Approve puts it on the publish board. Every option also has an open box for

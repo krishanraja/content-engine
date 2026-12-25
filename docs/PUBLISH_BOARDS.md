@@ -12,7 +12,7 @@ Krish, 2026-11-17: "distill the workflow i want to be in place down to its simpl
 single element of the content tab is stable, consistent, predictable and delivers on this at every step of the way".
 Every card on every day follows this page. A change to the board that breaks a line here is wrong, whatever else it fixes.
 
-**A piece:** Idea → Approve (ideas board) → Sign the lock → Production picks (look, motion, captions) → Scripts (read,
+**A piece:** Idea → Approve (ideas board) → Sign off the story → Production picks (look, motion, captions) → Scripts (read,
 edit, Approve: they go to his Teleprompter at once) → Record (My takes are in the Inbox) → Production plan (open, review,
 swap; docs/production/PRODUCTION_PLAN.md) → Produce (the Claude production prompt) → Approve to publish →
 Live. An off-day post follows the same rules on its own path.
@@ -118,7 +118,7 @@ Publish Board draws `model` and nothing else on a day.
 
   | Path | Its steps | Read from (one place: `PIECE_PATH`, `POST_PATH`) |
   |---|---|---|
-  | A piece | Branded, Fleshed out, Production planned, Produced, Live | Branded: his Approve and the signed narrative lock (`story`). Fleshed out: the research on file and the look picked (`research`, `look`). Production planned: the storyboard and both scripts approved (`board`). Produced: both cuts recorded and cut (`after_recording`). Live: out on its channels |
+  | A piece | Story agreed, Look chosen, Scripts approved, Filmed and edited, Live | Story agreed (id `branded`): his Approve and the signed narrative lock (`story`). Look chosen: the research on file and the look picked (`research`, `look`). Scripts approved: the storyboard and both scripts approved (`board`). Filmed and edited: both cuts recorded and cut (`after_recording`). Live: out on its channels |
   | An off-day post | Approved, Made, Scheduled, Live | Its stage (`_stage.ts`): his Approve, Growth's made, scheduled and live records, his It's live |
 
   The kinds are one short list (`OFFDAY_KINDS`), each with one plain name the board uses everywhere: Supporting
@@ -172,10 +172,10 @@ sends the idea before he presses (`goes`, contract 1.3.0), and its label says th
 | Outcome | His press | Where it goes | Stored as | His words |
 |---|---|---|---|---|
 | Approved | Approve for <day and date> | Onto the publish board on that day: the server places it (`placePick`, or `placeOffday` for a piece he records) | `picks/<day>` with `idea_id`, `so_what`, `story`, `option_sha256`; an off-day option's `idea.verdict: approve` | optional note: what the story must do |
-| Filed for later | File for later | Kept with the date; it comes back on a later ideas board, or when he asks | `use: next_week` with `target_week`; off day `verdict: next_week` | optional note |
-| Rejected and learnt from | Reject | Kept as a cue the next ideas run reads, and sent to his taste ledger in his words (`ideaReport`, `offdayReports`) | `use: not_for_us` with `reason`; off day `verdict: reject` | his reason, required |
-| Saved as a trend for a wider piece | Save as a trend | Kept with the trend he names, for a wider piece | `use: wider_piece_context` with `note` (the older Track it over time, `track_over_time`, reads as a trend); off day `verdict: trend` | the trend, required |
-| Improved for a future piece | Improve for a future piece | His note kept as a cue on that idea for a future slate; on an off day the revise run also brings a revised version back to approve | `use: improve` with `note`; off day `verdict: improve` | his note, required |
+| Saved for later | Save for later | Kept with the date; it comes back on a later ideas board, or when he asks | `use: next_week` with `target_week`; off day `verdict: next_week` | optional note |
+| Rejected, and your reason was saved | Reject | Kept as a cue the next ideas run reads, and sent to his taste ledger in his words (`ideaReport`, `offdayReports`) | `use: not_for_us` with `reason`; off day `verdict: reject` | his reason, required |
+| Saved for a bigger piece about a trend | Save as a trend | Kept with the trend he names, for a wider piece | `use: wider_piece_context` with `note` (the older Track it over time, `track_over_time`, reads as a trend); off day `verdict: trend` | the trend, required |
+| Saved to improve for a future piece | Improve for a future piece | His note kept as a cue on that idea for a future slate; on an off day the revise run also brings a revised version back to approve | `use: improve` with `note`; off day `verdict: improve` | his note, required |
 
 An idea he approved carries no other press: one idea, one outcome. A day that already has its approved piece offers
 every other idea an Approve that says what it replaces and asks where that piece goes (contract 1.13.0, "Replacing a
@@ -211,8 +211,8 @@ out of `POST /api/week/options`, which refuses the whole day for it.
    migration.
 2. *The view* draws only the pieces his approval holds (`_gate.ts`, `gatePieces`), each with "Approved by you" and
    when (`pieces[].approval`, and the day's first detail line), and lists every other piece on the day as a held
-   line (`held`), never hiding it: "Held: not approved by you" when nothing he pressed put it there, "Held: changed
-   since you approved it" when the option's words on the ideas board changed after his Approve (the approval binds
+   line (`held`), never hiding it: "Waiting: you have not approved it" when nothing he pressed put it there,
+   "Waiting: it changed after you approved it" when the option's words on the ideas board changed after his Approve (the approval binds
    the words he saw). A held piece that is not one of the day's options carries its own Approve press. Since 1.12.0
    (Ruling, Krish, 2026-11-13) a held line and its Approve are the ideas board's (`model.ideas`), never drawn on the day
    ("The week model", above). An off-day
@@ -241,7 +241,7 @@ anywhere" (2026-11-02) for these two decisions and adds nothing else.
 
 - **What a session carries.** His exact typed words, verbatim, with when and where he typed them and the session's link,
   as one board document per day the piece is on (Monday to Saturday, since 14 Nov: a piece he places on an off day is
-  still a piece), or his own "Signed." press on the board (Sign the lock): `picks/<day>-lock-words-<piece>` (kind `sign_lock`, bound to the lock he approved by
+  still a piece), or his own "Signed." press on the board (Sign off the story): `picks/<day>-lock-words-<piece>` (kind `sign_lock`, bound to the lock he approved by
   `lock_path` and `lock_sha256`, `making.py lock_body_hash`) or `picks/<day>-scripts-words-<piece>` (kind `approve_scripts`, the
   exact words of each cut as the Approve scripts press carries them, with their Teleprompter titles and folder). Written
   only with `python3 scripts/post-pack/board_session.py <uuid> approve lock|scripts ...` (the board session tools, on the
@@ -382,7 +382,7 @@ transaction:
 
 1. takes his approval off the day it leaves: the same `queue/off-<day>-<option>` document saved again with no verdict
    on its idea and `moved` saying where it went, which `idea_outcome_record` reads as `withdrawn`; back to his Ideas for
-   Later it is his File for later (`verdict: next_week`, outcome `filed`);
+   Later it is his Save for later (`verdict: next_week`, outcome `filed`);
 2. saves his Approve for the new day: `queue/off-<newday>-<option>` in the new week, bound to the words shown
    (`idea.sha256`, `idea.shown`), his direction, mock and note on it carried over, and `moved` saying where it came
    from. Moving an idea he never pressed onto a day **is** his Approve for that day;
@@ -405,7 +405,7 @@ a day now past, and only the one the move before took it from) and `followed`.
 | Growth's read of what to make and post on which day | `GET /api/board/<Monday>/pieces` hands an approved option over only on the day its row says (`placedHere`), with `item`, `version`, `date` and `moved_from`; 503 `items_unavailable` when the rows cannot be read, never a day that may be stale. Growth binds each approved option to the board's day, not the day it first planned |
 | The post's folder in Drive (3 Posts) | Renamed by its ID to the new date and day ("2026-11-12 Thu off.day - AI agent not set up" moved to the 19th becomes "2026-11-19 Thu off.day - ..."), so every reader that reads it by ID keeps it and the board files it under its new week (`followDrive`, as the owner of his Drive with the `drive` scope); never moved to another folder, never one outside 3 Posts, kept as it is when the item goes back to later. `followed.drive` says what happened |
 | The research library's index | Every `00 Index` row naming a piece he records takes its new Week, Day and Piece cells, under the library's one lease (`_offdayLibrary.ts`). An off-day post with no piece has no research rows of its own |
-| A post Growth already scheduled on a platform | This engine never moves a post on a platform. Growth reports what it has scheduled for each item (`POST /api/board/<Monday>/offday-posts`, below), and until Growth's approved route moves it, the item says so plainly: "Still scheduled for Tue 17 on Instagram: move it there too" (`options[].elsewhere`, and the move's answer) |
+| A post Growth already scheduled on a platform | This engine never moves a post on a platform. Growth reports what it has scheduled for each item (`POST /api/board/<Monday>/offday-posts`, below), and until Growth's approved route moves it, the item says so plainly: "It is still scheduled for Tue 17 on Instagram, so move it there too" (`options[].elsewhere`, and the move's answer) |
 
 **Growth's options come in through the same place** (`POST /api/board/<Monday>/offdays` on Growth's key, the
 `growth-offdays/1` file `growth.py mix offdays` writes, or `growth-offdays/2` `{week, options: [{id, day, copy, format,
@@ -424,7 +424,7 @@ the item has none yet), `scheduled` on a channel for a time, `live` on a channel
 (a scheduled post taken back). It is merged into the item's record (`posts`): one made, and per channel its latest
 scheduled or live post; a live post is never undone by a later scheduled report. Live needs the channel and the link,
 and Growth never reports a post it did not post. The board shows it: the option's `posts` (contract 1.9.0), the day's
-`posted` (`by: growth`, with each link), the day's line ("Ready to post: Growth posts it on the day", "Growth scheduled it on Instagram,
+`posted` (`by: growth`, with each link), the day's line ("Ready to post. The posting program posts it on the day", "Growth scheduled it on Instagram,
 TikTok"), and an approved option Growth reports live makes the day done ("Live on Instagram, TikTok. Growth posted it,
 Tue 10 Nov, 13:25") with no It's live left to press.
 
@@ -470,7 +470,7 @@ post.
    Nothing is copied and nothing of his is deleted: both presses stay in `board_history`, the carry in `offday_moves`.
 3. *The view draws the post once.* A plan option that is the same post as an item on its own day is not drawn beside
    it; on another day it is that item (`options[].item` is the item's, `same_post` says where it is and its Approve's
-   `goes` says "Moves the one post here from Tue 17 Nov ... It is never on two days"), and the day the item is on says
+   `goes` says "Moves the post here from Tue 17 Nov ... It is never on two days"), and the day the item is on says
    where else it is up as an idea ("Thu 12 Nov also has this post up as an idea (agentnotsetup). Your Approve there
    moves it there, so it is only ever on one day."). Growth's posts on an item show on the day the item is on only.
 4. *The week plans* carry no post twice under two ids (`duplicatePosts`, `tests/control-plane/board-truth.test.ts`,
@@ -497,7 +497,7 @@ showed that day (`tests/control-plane/board-state-truth.test.ts`):
   keeps every one; only the board stops asking.
 - **A narrative lock follows its piece, never its day** (`lockOf`, the lock's `piece_id:` line). On 13 Nov Fri 20's piece
   was replaced and moved to Tue 17 (his words, in the session: "chose Tue 17 Nov for the data-centre piece"); the new Fri
-  20 piece read as Branded from the lock he signed for the one that left, and the moved piece lost it. A piece moved to
+  20 piece read as Story agreed from the lock he signed for the one that left, and the moved piece lost it. A piece moved to
   another day keeps its lock and says it was missed when its day passes. Every day's `narrative-lock-<day>.md` is read
   (`LOCK_DAYS`), so the data-centres piece's lock on Tue 17 counts there.
 - **A send Buffer recorded closes its item by itself.** Control Centre's done-check sweep (`DONE_CHECKS.buffer_sent`,
@@ -505,7 +505,7 @@ showed that day (`tests/control-plane/board-state-truth.test.ts`):
   to an approved off-day item to `POST /api/board/<Monday>/offday-posts` as `client: done_check, check: buffer_sent`.
   Each post keeps `check: buffer_sent` and its Buffer post id as the proof (the public link where Buffer gives one; a live
   post with no link is taken from a check only by its Buffer id), Growth's own entry on a channel always wins, a replay
-  writes nothing, and the day says "Live on Instagram, Facebook. Buffer shows it sent, Tue 10 Nov, 12:34". Until then a
+  writes nothing, and the day says "Live on Instagram, Facebook. Buffer, which sends the posts, shows it was sent, Tue 10 Nov, 12:34". Until then a
   post a session scheduled by hand in Buffer never reached the board: Growth's `board posts` reports only the posts its own
   derived slots made (it reported 0 on 13 Nov while Buffer had sent four of the week's posts).
 - **Scripts agreed before the production pick never skip it** (Krish, 2026-11-13: "I've already agreed the scripts for
@@ -525,7 +525,7 @@ showed that day (`tests/control-plane/board-state-truth.test.ts`):
   `captions`): named there, it is the one recommended, first, in place of the channel's own three. When it cannot be
   recommended (he said Not this to it, called it not for us, or ve cannot draw it yet), the plan's next choices
   (`motion_alternatives`, `captions_alternatives`, `production_alternatives`) are tried in order, and the one that stands
-  says why ("its first, Living screen, is one you said Not this to"); only when none stands are the channel's own shown.
+  says why ("its first, Living screen, is one you turned down"); only when none stands are the channel's own shown.
   A session writes the row on main as usual: the board reads main and the week branch together (below), so its write
   reaches the card at the next read (Ruling, Krish, 2026-11-17: "Why do recommendations in my UI never adapt to the
   piece?").
@@ -534,7 +534,7 @@ showed that day (`tests/control-plane/board-state-truth.test.ts`):
   day (Fri 13 Nov)". Its day on the board moves only with his Move to…. A schedule whose time passed with no send is
   missed, as before.
 - **His "Signed." is one press on the board, on any day the piece is placed.** A piece whose narrative lock is written
-  under the day it is on and not signed offers **Sign the lock** (his words, "Signed.", saved as his typed approval of the
+  under the day it is on and not signed offers **Sign off the story** (his words, "Signed.", saved as his typed approval of the
   lock as it stands, `picks/<day>-lock-words-<piece>`, bound by the lock's hash), with the lock to read in its read sheet. The
   typed-approval route takes any day from Monday to Saturday (`WORDS_ID`): a piece he moved to an off day with
   `place_piece` (Tue 17's data-centres piece) is still a piece. His words there sign it on the board; the producing
@@ -572,7 +572,7 @@ once every one of those checks has passed ("The ideas gate", above), so a refuse
    records as `approved` via `pick`;
 2. writes the old piece's placements: alongside, `picks/place-<day>-<id>` `{kind: place_piece, placed: true}` on the
    same day; another day, `placed: false` on the day it leaves and `placed: true` on the day it goes to; later,
-   `placed: false, later: true`, his File for later on it (outcome `filed`);
+   `placed: false, later: true`, his Save for later on it (outcome `filed`);
 3. moves both pieces' `scheduled_for` (the new one into the series and in flight, as `placePick` does), each guarded
    on the `updated_at` the board read; the content_ideas gate checks his approval for every new day;
 4. keeps the move, append only, in `series_moves`.
@@ -615,25 +615,25 @@ Every off-day option and every piece on a day carries exactly one `stage` (`_sta
 by hand: `idea` (on the ideas board, with his answer when he gave one; with no outcome on record, its status in his words:
 rejected, filed, saved as a trend, improved or revised), `approved`, `made` (Growth's record, its post
 folder holding files, or its cuts), `scheduled` (Growth's record, with when), `live` (Growth's record, his It's live or
-the piece's own record, with each post's link) or `missed` (its day passed and it is not marked live). Back in his Ideas
+the piece's own record, with each post's link) or `missed` (its day has passed and it is not marked as posted). Back in his Ideas
 for Later is the sixth: such an item is not on a day, so `GET /api/board/later` draws it.
 
 A publishing day's approved option is the day's piece, so it carries the piece's one stage (Wed 11's approved option
 read "Missed" while the day was published on every channel, until 12 Nov). A day before today that is not out is never
 "with Growth" or "ready": its `who` is `missed`, its line says "Missed: Tue
-10 has passed and nothing on it is marked live. If it went out, press It's live with its link", It's live leads, and its
+10 has passed and nothing on it is marked as posted. If it was posted, press It's live and add its link", It's live leads, and its
 line from before is kept in `detail` ("Before its day passed"). Carrying a missed item to today is today's To approve.
 
 **Late, for one day** (Ruling, Krish, 2026-11-18: an item not posted on its day goes back to its step, My takes are in
 the Inbox, and is marked late for a maximum of one day; Missed had blocked him from moving forward with anything). The
 day after its own (`LATE_DAYS`, `lateOn` in `_stage.ts`), a day or item not out keeps its own stage, `who` and next
-step, and its line leads "Late: Tue 17 passed. It stays on its next step until the end of Wed 18 Nov, then it is marked
+step, and its line leads "Late: Tue 17 has passed. You can still finish it until the end of Wed 18 Nov, then it is marked
 missed." A scheduled or live item never says Late. From the second day after (`missedOn`) it is Missed, as above.
 
 **A piece's scheduled posts.** `POST /api/board/<Monday>/offday-posts` (Growth's key) also takes a piece's own entries,
 `{piece_id, day, state: scheduled | cancelled, channel, due_at, buffer_post_id}`, each kept on the day's box for its
 channel (`board_ticks` `<day>-<channel>`, `done` stays false, `scheduled`); a box already out is never touched, and the
-piece must be on that day. A series day approved for publish then says "Approved in your words. Scheduled: Substack
+piece must be on that day. A series day approved for publish then says "You approved this in your own words. Scheduled: Substack
 Notes, from Fri 13 Nov, 12:40" in place of "Ready to post", and its piece's stage is `scheduled`.
 
 **What is not filed yet is said, never guessed.** A series day's detail carries Scripts (approved by him on the board,
@@ -670,7 +670,7 @@ live board while `gate` fails). Each check enforces a rule already live or his o
   the lookalike pattern it draws on from his Instagram inspo sheet (code `aim`, plan-week `references/lookalike.md`).
 
 **On the board** (`_viewExtras.ts ideaLines`, after a day's options, no new contract field): each subject not offered
-again is a line "Not offered again: <subject>" with his words and one press, "Offer it again" (`queue/veto-<subject>`,
+again is a line "No longer offered: <subject>" with his words and one press, "Offer it again" (`queue/veto-<subject>`,
 `unveto`, his alone: `press_is_his`); each return or ask held back is a line "Held back: ..." with its reason. Status
 `not offered again`, `given back` or `held back`.
 
@@ -683,7 +683,8 @@ option's question starting "Wildcard: "), an option or an off-day option in a cu
 longer refuses a topic: Ruling, Krish, 2026-12-04, sliders replace the bans), hero options that miss his bucket shares by
 more than `selection.tolerance_slots` (`mix`), a carousel deck that breaks the format (`carousel_format`) or a required
 stage 2 touch missing (`touch`). A close call no council decided is
-said first on its option card, "close call, your pick" (`_viewExtras.ts` `closeCall`); the gate refuses one whose card
+said first on its option card, "The top two ideas scored almost the same, so the choice is yours" (`_viewExtras.ts`
+`closeCall`; the record keeps "close call, your pick"); the gate refuses one whose card
 does not carry it. The procedure: `.agents/skills/plan-week/references/story-score.md`.
 
 **The scorecard**: `python3 scripts/post-pack/board_feed.py scorecard <Monday>` reads his presses on that board
@@ -1220,11 +1221,11 @@ neither approved nor rejected:
   approved; `queued_at` means filed. An option with no record id is linked to the piece the old queue made of it by
   `meta.queue.from_week` and `from_pick`, never by its words. The latest answer across every board an idea was on is the
   one that counts; an Approve that still stands, anywhere, takes it off the list.
-- **The groups**, newest board first: Filed for later; Saved as trends; To improve (an off-day option's Improve or Reject
-  on its direction counts as his answer on it); Answered on an older board (a verdict from before the five outcomes,
+- **The groups**, newest board first: Saved for later; Saved as trends; To improve (an off-day option's Improve or Reject
+  on its direction counts as his answer on it); Answered on an older page (a verdict from before the five outcomes,
   Curious, Cute, Story or Angle, kept in his words and never read as one of the five); Never answered. What he has not
   answered on a board whose week has not begun waits on the Sunday slate (`counts.on_slate`), not here.
-- **The presses**: each item carries the five presses of the ideas gate, each with the `week` it saves into: File for
+- **The presses**: each item carries the five presses of the ideas gate, each with the `week` it saves into: Save for
   later, Reject, Save as a trend and Improve on the board it was last on; Approve for the next free date of its own
   weekday within four weeks (`picks/<day>`, or `queue/off-<day>-<id>` bound to the words it showed). A publishing day's
   Approve also says where the idea was last on a board (`from_week`, `from_pick`), so its option and its research are
@@ -1422,7 +1423,7 @@ words below; `docs/GROWTH-HANDOFF.md`). Growth still places the post: its channe
 Krish, 2026-11-18: "when a piece is complete [...] Everything's there, ready to publish, with a button that just says
 'Publish.' Which would then schedule in Buffer directly, ideally, or produce a prompt that I could do it in a session";
 "we need to ensure all the assets are visible in the board including the covers, thumbnails, captions etc". Before this a
-post made and filed in its Drive folder stopped at "Made: its files are made and filed" with only the Claude production
+post made and filed in its Drive folder stopped at "Made: its files are ready" with only the Claude production
 prompt, and no session could move it on.
 
 - **The card.** A made, unscheduled, not missed off-day post whose files are in its post folder (the view's `posts[].assets`)
@@ -1742,7 +1743,7 @@ writes them; a document whose `updated_by` is not Krish is never his.
 | Approve for the day (Pick until 11 Nov), with a note | Ideas, the pick box | `picks/<day>` `{pick, idea_id, series, story, so_what, option_sha256, day, at, note?}` | works out `option_sha256` from the words he saw (refused as `approval_hash_mismatch` when the press brings another), records the approval (`idea_outcomes`), and puts that idea on its day (`placePick`), answering `placed` `{status: placed, already or refused, date, record?, error?}` (`record`: `made` or `words`, "The ideas gate"); only his press does, and the database refuses any other placement ("The ideas gate") | plan-week: the note is his words for the brief |
 | Save as a trend (Wider piece until 11 Nov) | Ideas | `queue/<pick>` `{use: "wider_piece_context", note}`, the trend his words name | records the outcome (trend) | the Inspiration House cue run reads it from the board (`src/collect/feedbackCues.ts`, documents Krish wrote) and files a `wider_piece_context` cue, his note as said (a theme when he named one); plan-week reads the cue. Never relayed to the idea queue |
 | Future trend (until 11 Nov; reads as Save as a trend) | Ideas | `queue/<pick>` `{use: "track_over_time", note?}` | records the outcome (trend) | the cue run files a `track_over_time` cue; plan-week reads it. Never relayed to the idea queue |
-| File for later (Next week until 11 Nov) | Ideas | `queue/<pick>` `{use: "next_week", target_week: <the Monday after>, queued: true, note?}` | records the outcome (filed) | plan-week relays it to the idea queue (`action: queue`, no verdict) and offers it first on the day it fits the week of `target_week`; the cue run files a `future_piece` cue |
+| Save for later (File for later until 25 Dec, Next week until 11 Nov) | Ideas | `queue/<pick>` `{use: "next_week", target_week: <the Monday after>, queued: true, note?}` | records the outcome (filed) | plan-week relays it to the idea queue (`action: queue`, no verdict) and offers it first on the day it fits the week of `target_week`; the cue run files a `future_piece` cue |
 | Reject | Ideas | `queue/<pick>` `{use: "not_for_us", reason}`; the reason is required (the board asks for it before it saves) | records the outcome (rejected) and files his reason to his taste ledger as his words (`taste_reports`, `ideaReport`); no rejection inbox row, since an idea is a subject and the rejection floor holds rules of form and process only | the cue run files a `not_for_us` cue, his reason as said, so the idea is never offered again. Never relayed to the idea queue |
 | Improve for a future piece (11 Nov) | Ideas | `queue/<pick>` `{use: "improve", note}`, his note required | records the outcome (improved) and files his note to his taste ledger as his words | the next ideas run reads it as a cue on that idea (`sources.json`, `outcomes`) |
 | Take a press back | Ideas, the same press again | `queue/<pick>` `{use: null}` | records the answer as withdrawn | nothing reads it as a press |
@@ -1901,7 +1902,7 @@ with every section on the old pages: `docs/history/2026-11-13-PUBLISH_BOARDS-bef
 
 - **Saturday is good-news carousels only** (Krish: "We should find good news that's not medical stuff"; "Sat should just be good news carousels - 5 great things AI is doing for people (ideally things that make people smarter or better or happier or more successful)"; "Can mix if no1 is implemented properly"): the Sunday run's gate refuses a Saturday option that is not a good-news carousel, a story that does not say who it helps and how, two options led by one theme or carrying one story, a lead of the four Saturdays before, a medicine-led carousel after a month of medical stories, and any other carousel with more than one medical story (`config/good-news.json`, `idea_checks.goodnews_findings`, code `goodnews`). The board holds one that slips through, with the reason (`apps/control-plane/api/board/_goodNews.ts`); his approval is never held.
 - **Every week carries the meme templates** (Krish: "every week's ideas board should include the meme templates feature as well"): a template he has not answered on last week's board is carried onto this week's Tuesday and Thursday, marked `carried_from`, until he answers it; one he answered, one approved into an item and one this week already offers by its clip's page is never carried (`_carryTemplates.ts`). From 30 Nov the Sunday run writes 6 to 10 of its own each week (`TEMPLATE_FROM`).
-- **Nothing approved or in work is offered again** (Krish: "no suggestions approved duplicated. right now I seem to get pieces I am already working on show up as suggestions for following weeks"): an idea that is a piece or post already approved, in production or scheduled, on any earlier board or dated on any later week, leaves the ideas board, said once in its repeats line ("Already in work: ..."), matched by its piece id, its item, its source or its hook, never a title alone (`repeatOf`, `recentOutOf` in `_weekModel.ts`; the view reads pieces in work up to nine weeks ahead). What went out still counts within its 14 days.
+- **Nothing approved or in work is offered again** (Krish: "no suggestions approved duplicated. right now I seem to get pieces I am already working on show up as suggestions for following weeks"): an idea that is a piece or post already approved, in production or scheduled, on any earlier board or dated on any later week, leaves the ideas board, said once in its repeats line ("You are already working on ..."), matched by its piece id, its item, its source or its hook, never a title alone (`repeatOf`, `recentOutOf` in `_weekModel.ts`; the view reads pieces in work up to nine weeks ahead). What went out still counts within its 14 days.
 
 ## His notes at any stage, for the Perplexity or the Claude prompt, never lost (contract 1.33.0)
 

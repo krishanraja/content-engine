@@ -86,7 +86,7 @@ export function criticLine(v: MakingThumbVerdictOption | undefined): string {
   const passed = THUMB_CHECKS.filter(k => v.checks[k] === 'pass').length
   const lead = v.blocking ? v.findings.find(f => /^block:/i.test(f)) ?? v.findings[0] : v.findings.find(f => /^fix:/i.test(f)) ?? v.findings[0]
   const why = lead ? findingWords(lead) : ''
-  if (v.blocking) return `Held by the critic. ${why || 'It falls below the bar.'}`.slice(0, 240)
+  if (v.blocking) return `Not good enough to use. ${why || 'It did not pass the quality check.'}`.slice(0, 240)
   if (passed === THUMB_CHECKS.length && !why) return `Passes all ${THUMB_CHECKS.length} checks.`
   return `Passes ${passed} of ${THUMB_CHECKS.length} checks.${why ? ` ${why}` : ''}`.slice(0, 240)
 }
@@ -126,14 +126,14 @@ export function dayThumbs(week: string, piece: Body | undefined): DayThumbs | nu
       }),
       critic: { line: criticLine(v), blocking, best: verdict.best === o.id },
       press: open && !blocking ? { kind: 'press', label: 'Pick', op: THUMB_OP, body: body({ verdict: 'pick', option: o.id }), stamp: [],
-        done: `Picked. Option ${IDS(o)} is the thumbnail; it goes out with the cuts.` } : null,
+        done: `Chosen. Option ${IDS(o)} is now the thumbnail, and it goes out with the videos.` } : null,
     }
   })
   const names = t.options.map(IDS)
-  const line = state === 'picked' ? `You picked option ${pick!.option.toUpperCase()}${pick!.decision === BOARD_PICK ? ' on the board' : ''}. A session files it with the cuts.`
-    : state === 'redraw' ? 'You said Not this to all of them. A session draws a new set.'
-      : state === 'not_in_drive' ? 'The options are not in Drive yet, so the board cannot show them. A session files their review copies (thumb_options.py drive).'
-        : `${names.length} options, each in a mock of your grid${verdict.best ? `. The critic's pick is ${verdict.best.toUpperCase()}` : ''}. Pick one, or say Not this to have them drawn again.`
+  const line = state === 'picked' ? `You picked option ${pick!.option.toUpperCase()}${pick!.decision === BOARD_PICK ? ' here' : ''}. An AI session adds it to the videos.`
+    : state === 'redraw' ? 'You said Not this to all of them. An AI session is asked to make a new set.'
+      : state === 'not_in_drive' ? 'The options are not in Google Drive yet, so they cannot be shown here. An AI session needs to add them.'
+        : `${names.length} options, each shown as it would look on your profile${verdict.best ? `. The AI reviewer likes ${verdict.best.toUpperCase()} best` : ''}. Pick one, or press Not this to have new ones made.`
   return {
     set_sha256: t.set_sha256, headline: t.headline, state, line, options,
     grid_mock: { src: src(week, t.grid_mock?.drive_id), drive: drive(t.grid_mock?.drive_id), note: t.grid_mock?.note ?? '', past_read: Number(t.grid_mock?.past_read) || 0 },
@@ -142,7 +142,7 @@ export function dayThumbs(week: string, piece: Body | undefined): DayThumbs | nu
       : redraw ? { said: 'not_this', option: null, how: redraw.decision, words: redraw.words, at: redraw.at } : null,
     not_this: open ? { kind: 'press', label: 'Not this', op: THUMB_OP, body: body({ verdict: 'not_this' }),
       words: { path: 'words', ask: 'What should the new ones do differently? (optional)', required: false }, stamp: [],
-      done: 'Noted. A session draws a new set of options.' } : null,
+      done: 'Saved. An AI session is asked to make a new set of options.' } : null,
   }
 }
 
@@ -156,8 +156,8 @@ export function thumbsPress(t: DayThumbs | null): ThumbPress | null {
   return {
     kind: 'press', label: 'Pick the thumbnail', op: THUMB_OP, body,
     choose: { path: 'option', ask: 'Which thumbnail?', multi: false, required: true,
-      options: pickable.map(o => ({ value: o.id, label: `Option ${IDS(o)}${o.critic.best ? " (the critic's pick)" : ''}` })) },
-    stamp: [], done: 'Picked. A session files it with the cuts.',
+      options: pickable.map(o => ({ value: o.id, label: `Option ${IDS(o)}${o.critic.best ? " (the AI reviewer's favourite)" : ''}` })) },
+    stamp: [], done: 'Chosen. An AI session adds it to the videos.',
   }
 }
 

@@ -315,7 +315,8 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   (`docs/FIVE-WHYS.md`, "Before the pick").
 - **Close call, council.** When a slot's top two are within the margin, a blind
   council (ai-harness `skills/council`) reads A against B; when it cannot, the
-  card says "close call, your pick".
+  record keeps "close call, your pick" and the card says "The top two ideas
+  scored almost the same, so the choice is yours".
 - **Wildcard.** On every Monday, Wednesday and Friday, at least one option that
   is completely divergent, strange, obscure or unexpected, labelled "Wildcard: ",
   scored as its own type and checked for distance (Ruling, Krish, 2026-11-26).

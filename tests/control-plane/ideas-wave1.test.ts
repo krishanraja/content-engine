@@ -57,9 +57,9 @@ describe('the board shows what the run will not offer, and why', () => {
   it('a warned option says his words first', () => {
     const o = { id: '22222222-3333-4444-8555-666666666666', so_what: 'Who keeps the AI saving.', story: 'Headline: who keeps it.',
       warning: { subject: 'Acme', said: 'Acme is boring', at: '2026-11-17' } }
-    expect(warned(o)).toBe('Warned: you said "Acme is boring" (17 Nov). ')
+    expect(warned(o)).toBe('Before you decide: you said "Acme is boring" on 17 Nov. ')
     const [option] = seriesOptions(inputs({ days: { mon: [o] } }), 'mon', false)
-    expect(option.text.startsWith('Warned: you said "Acme is boring" (17 Nov). Who keeps')).toBe(true)
+    expect(option.text.startsWith('Before you decide: you said "Acme is boring" on 17 Nov. Who keeps')).toBe(true)
     expect(warned({ so_what: 'x' })).toBe('')
   })
 
@@ -67,7 +67,7 @@ describe('the board shows what the run will not offer, and why', () => {
     const tick = { action_id: '44444444-5555-4666-8777-888888888888', card_id: '66666666-7777-4888-8999-aaaaaaaaaaaa', card_name: 'a-reel.mp4' }
     const refused_before = [{ subject: 'Acme', said: 'Acme is boring.', at: '2026-11-17', via: 'reject', ref: '2026-11-16/queue/fri-3' }]
     const o = { id: '55555555-6666-4777-8888-999999999999', so_what: 'Acme staff who ask questions keep their jobs.', story: 'Headline: x.', from_inspiration: tick, refused_before }
-    const note = 'Turned down before: on 17 Nov you said "Acme is boring." It is here because you ticked this card, and your Approve decides. '
+    const note = 'Turned down before: on 17 Nov you said "Acme is boring." It is here because you ticked it on your Inspiration board. It is only used if you approve it. '
     expect(tickNote(o)).toBe(note)
     const [, option] = seriesOptions(inputs({ days: { mon: [{ id: '22222222-3333-4444-8555-666666666666', so_what: 'Other.', story: 'Headline: y.' }, o] } }), 'mon', false)
     expect(option.text).toBe(`${note}Acme staff who ask questions keep their jobs.`)
@@ -76,7 +76,7 @@ describe('the board shows what the run will not offer, and why', () => {
     const off = { id: o.id, kind: 'recorded', hook: 'The good employee is the one AI replaces', copy: 'Acme staff who ask questions keep their jobs.', from_inspiration: tick,
       refused_before: [{ subject: 'Acme', said: null, at: '2026-11-17' }] }
     const [shown] = offdayOptions({ week: WEEK, pieces: [], picks: [], queue: [], approvals: [], ideas: { offdays: { tue: [off] } } }, 'tue')
-    expect(shown.text.startsWith('Turned down before: on 17 Nov you turned down Acme. It is here because you ticked this card, and your Approve decides. Acme staff')).toBe(true)
+    expect(shown.text.startsWith('Turned down before: on 17 Nov you turned down Acme. It is here because you ticked it on your Inspiration board. It is only used if you approve it. Acme staff')).toBe(true)
     expect(shown.actions.map(a => a.label)[0]).toMatch(/^Approve for /)
     expect(tickNote({ so_what: 'x' })).toBe('')
   })
@@ -85,8 +85,8 @@ describe('the board shows what the run will not offer, and why', () => {
     const ideas = { vetoes: [{ subject: 'Acme', said: 'Told you, Acme is boring.', at: '2026-11-16', day: 'mon' }],
       held: [{ ref: '2026-11-16/queue/off-tue-acme', day: 'tue', title: 'Acme clients took the savings', reason: 'It came back unchanged, with no source newer than your press.' }] }
     const [line] = ideaLines(inputs(ideas), 'mon')
-    expect(line.title).toBe('Not offered again: Acme')
-    expect(line.text).toBe('You said on 16 Nov: "Told you, Acme is boring." The ideas run will not offer it until you raise it again.')
+    expect(line.title).toBe('No longer offered: Acme')
+    expect(line.text).toBe('You said on 16 Nov: "Told you, Acme is boring." The program will not offer this subject again until you ask for it.')
     expect(line.status).toBe('not offered again')
     const press = line.actions[0] as { label: string; collection: string; id: string; body: Record<string, unknown> }
     expect(press.label).toBe('Offer it again')
@@ -159,6 +159,6 @@ describe('the run reads fuller sources, and the good news shows its mix (items 9
     expect(mixOf(stories)).toBe('2 health, 1 lab, 1 money, 1 work')
     const [o] = offdayOptions({ week: WEEK, pieces: [], picks: [], queue: [], approvals: [], ideas: { offdays: { sat: [{ id: 'goodnews', weekly: 'good_news',
       hook: 'Good things AI did this week.', copy: 'Five stories.', stories_due: '2026-11-14', stories }] } } }, 'sat')
-    expect(o.text.startsWith('The mix: 2 health, 1 lab, 1 money, 1 work. ')).toBe(true)
+    expect(o.text.startsWith('Story topics: 2 health, 1 lab, 1 money, 1 work. ')).toBe(true)
   })
 })

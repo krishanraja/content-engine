@@ -39,9 +39,9 @@ interface MediaFile { id: string; path: string; sha256: string | null; folder: s
 
 const idOf = (path: string, sha: unknown) => (typeof sha === 'string' && SHA.test(sha) ? sha : createHash('sha256').update(`path:${path}`).digest('hex'))
 const time = (v: unknown) => (typeof v === 'string' && Number.isFinite(Date.parse(v)) ? v : null)
-const CUT_TITLE: Record<string, string> = { long: 'Long cut', short: 'Short cut' }
+const CUT_TITLE: Record<string, string> = { long: 'Long video', short: 'Short video' }
 /** Why a file has no Drive link, in his words. */
-export const NO_DRIVE_LINK = 'Not in Drive yet: the making record has no Drive link for this file. A session records it with making.py PIECE drive-link.'
+export const NO_DRIVE_LINK = 'This file has no Google Drive link yet, so it cannot be opened from here. An AI session needs to add the link.'
 const driveOf = (id: string | null): Pick<MediaItem, 'drive' | 'drive_why'> => (id ? { drive: { file_id: id, url: driveFileUrl(id) } } : { drive: null, drive_why: NO_DRIVE_LINK })
 
 /** Every rendered file on one piece's making record: the newest asset of each cut first, then its thumbnail. */

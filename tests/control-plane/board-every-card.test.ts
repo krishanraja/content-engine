@@ -70,10 +70,10 @@ describe('a script material holding both cuts (Wed 18, 17 Nov)', () => {
 describe('the shared rules', () => {
   const filed = [{ cut: 'long' as const, id: 'a', title: 'Long', text: 'Long words.', at: null }, { cut: 'short' as const, id: 'b', title: 'Short', text: 'Short words.', at: null }]
   it('scripts filed and not approved make his Approve scripts the next action', () => {
-    const ready = scriptsReady({ week: '2026-11-16', scripts: { p1: filed }, picks: [] }, 'wed', 'p1', 'Build or buy', 'Fleshed out')
+    const ready = scriptsReady({ week: '2026-11-16', scripts: { p1: filed }, picks: [] }, 'wed', 'p1', 'Build or buy', 'Look chosen')
     expect(ready?.press.label).toBe('Read and approve the scripts')
     expect((ready?.press.body as Record<string, unknown>).piece_id).toBe('p1')
-    expect(ready?.line).toMatch(/^Fleshed out\. Both scripts are ready for your Approve/)
+    expect(ready?.line).toMatch(/^Look chosen\. Both scripts are ready for you to approve/)
   })
   it('scripts he approved, or none filed, offer nothing', () => {
     const approved = { p1: { items: [{ key: 'scripts', made: true }] } } as never
@@ -183,8 +183,8 @@ describe('an approval counts only for the words it approved (Krish, 17 Nov: "tie
   })
   it('the card says the scripts were rewritten since he approved them, and offers the Approve on the new words', () => {
     const dec = pieceDecisions({ meta: {}, lock: undefined, scripts: scriptsStateOf(typed(v1), 'wed', P), filed: v2 })
-    const ready = scriptsReady({ week: '2026-11-16', scripts: { [P]: v2 }, picks: [], decisions: { [P]: dec } }, 'wed', P, 'Build or buy', 'Fleshed out')
-    expect(ready?.line).toMatch(/^Fleshed out\. Rewritten since you approved them, so they need your Approve again: /)
+    const ready = scriptsReady({ week: '2026-11-16', scripts: { [P]: v2 }, picks: [], decisions: { [P]: dec } }, 'wed', P, 'Build or buy', 'Look chosen')
+    expect(ready?.line).toMatch(/^Look chosen\. The words were rewritten after you approved them, so please read and approve them again: /)
     expect((ready?.press.body as Record<string, any>).texts).toEqual({ long: v2[0].text, short: v2[1].text })
   })
 })

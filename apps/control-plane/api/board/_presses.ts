@@ -112,6 +112,9 @@ export const TONE_FLOOR_REFERENCE: Record<string, string> = {
 }
 const THEN = 'so nothing was sent: a session checks them (making.py scripts), has two fresh readers read them back, then '
   + 'sends exactly these words (teleprompter_send.py plan)'
+// How the comparison with his AI Music take is made, for the session that runs it; he reads only what stands before "so
+// nothing was sent" (sendLine).
+const TONE_HOW = 'the tone floor is a fresh reader comparing it with his AI Music take (config/script-floor.json; making.py tone-floor)'
 // His own press is his approval, and it sends (Ruling, Krish, 2026-11-17: "you need to fix every instance of this workflow
 // everywhere - I need to see the board state change and my edits get saved, and the approve scripts button auto sends to
 // teleprompter"; F49). The checks a session's send waits on (heldBecause) still run, after his send, and report to him;
@@ -124,9 +127,10 @@ const hisPress = (who: string) => who === 'Krish'
 export function sendLine(send: Body): string {
   const at = typeof send.at === 'string' && Number.isFinite(Date.parse(send.at)) ? new Date(send.at).toISOString().slice(11, 16) : null
   if (send.status === 'sent') return `Approved and sent to your Teleprompter${at ? ` at ${at} UTC` : ''}.`
-    + (send.checks ? ' The checks on your words run next and report to you; they never hold or change them.' : '')
-  const why = String(send.error || send.status || 'the send did not answer').split(/,\s*so nothing was sent/)[0].slice(0, 220)
-  return `Approved, and your words are saved, but they are not in your Teleprompter yet: ${why}. The card says what happens next.`
+    + (send.checks ? ' The checks on your words run next and tell you what they find. They never change your words or stop them being sent.' : '')
+  const why = send.status === 'no_key' ? 'the program is not connected to it'
+    : String(send.error || send.status || 'Teleprompter did not answer').split(/,\s*so nothing was sent/)[0].slice(0, 220)
+  return `Approved, and your words are saved, but they are not in your Teleprompter yet: ${why}. This page shows what happens next.`
 }
 
 /** His Approve scripts body with the hash of each cut's words worked out here (scripts), or refused when the hashes it
@@ -165,21 +169,21 @@ export async function preparePress(collection: string, id: string, body: Body): 
 export async function heldBecause(making: unknown, texts: Record<string, string>): Promise<string | null> {
   const { scriptHash, spokenText } = await import('../_teleprompter.js')
   const check = isObj(making) && isObj(making.script_check) ? making.script_check : null
-  if (!check || check.passed !== true) return `these words have not passed the scripts' check, ${THEN}`
+  if (!check || check.passed !== true) return `these words have not passed the script check yet, ${THEN}`
   const hashes = isObj(check.hashes) ? check.hashes : {}, reads = isObj(check.read_back) ? check.read_back : {}
   for (const [cut, text] of Object.entries(texts)) {
     const name = `the ${CUT_NAME[cut] || cut} script`, sha = hashes[cut], read = reads[cut]
-    if (typeof sha !== 'string' || !SHA256.test(sha)) return `${name} has no checked words on the piece's record, ${THEN}`
-    if (scriptHash(text) !== sha && scriptHash(spokenText(text)) !== sha) return `${name} is not the words the scripts' check passed (were they changed since?), ${THEN}`
+    if (typeof sha !== 'string' || !SHA256.test(sha)) return `${name} has not been checked yet, ${THEN}`
+    if (scriptHash(text) !== sha && scriptHash(spokenText(text)) !== sha) return `${name} is not the same as the words that were checked, ${THEN}`
     const heard = isObj(read) && read.script_sha256 === sha && (read.found === READ_BACK_FOUND
       || (read.found === READ_BACK_KRISH && typeof read.krish_words === 'string' && read.krish_words.trim().toLowerCase().startsWith('krish')
         // His sign-off records his approval and never stands in for the readers, unless his words skipped them (F45).
         && ((Array.isArray(read.readers) && read.readers.length >= 2) || read.readers_skipped === true)))
-    if (!heard) return `${name} has not been read back by two fresh readers, ${THEN}`
+    if (!heard) return `${name} has not been read by two new readers yet, ${THEN}`
     // The tone floor (making.py tone_floor_of): a separate reader found these exact words at or above his AI Music take.
     const tones = isObj(check.tone_floor) ? check.tone_floor : {}, tone = tones[cut]
     const toned = isObj(tone) && tone.script_sha256 === sha && tone.reference_sha256 === (TONE_FLOOR_REFERENCE[cut] ?? TONE_FLOOR_REFERENCE.long) && tone.verdict === 'pass'
-    if (!toned) return `${name} has not passed the tone floor (a fresh reader comparing it with his AI Music take, config/script-floor.json; making.py tone-floor), ${THEN}`
+    if (!toned) return `${name} has not been compared yet with the script that sets the standard (AI Music), ${THEN}; ${TONE_HOW}`
   }
   return null
 }
@@ -687,7 +691,7 @@ async function offdayRecorded(db: SupabaseClient, ctx: { week: string; id: strin
     // The same tone floor the day cuts hold to (heldBecause): a pass against his AI Music short, for these exact words (Ruling, Krish, 2026-11-17).
     const tone = (placed.making?.script_check as { tone_floor?: Body } | undefined)?.tone_floor?.short as Body | undefined
     const toned = isObj(tone) && tone.script_sha256 === scriptHash(text) && tone.reference_sha256 === TONE_FLOOR_REFERENCE.short && tone.verdict === 'pass'
-    const untoned = `the 90-second script has not passed the tone floor (a fresh reader comparing it with his AI Music take, config/script-floor.json; making.py tone-floor), ${THEN}`
+    const untoned = `the 90-second script has not been compared yet with the script that sets the standard (AI Music), ${THEN}; ${TONE_HOW}`
     // His own press sends at once (F49); the tone floor runs after it and reports to him. A session's send waits on it.
     const checks = toned ? null : hisPress(who) ? AFTER(untoned) : null
     if (!toned && !hisPress(who)) {

@@ -130,7 +130,8 @@ says why; `.agents/skills/plan-week/references/story-score.md` is the procedure)
    and divergence-engine `provoke`, scored blind. The whys come from the pre-pick probe (`scripts/whys-probe-check.ts`,
    `docs/FIVE-WHYS.md`, "Before the pick").
 3. **Close calls**: when the top two are within the margin, a blind council reads A against B; if it cannot, the
-   option card says "close call, your pick".
+   record keeps "close call, your pick" and the option card says "The top two ideas scored almost the same, so the
+   choice is yours".
 
 The board's gate (`scripts/post-pack/board_feed.py gate`, codes in its `GATE_CODES`) has held the order and the
 scores since the board of 30 Nov (`config/story-score.json` `from`) and the mix since 7 Dec: `story`, `story_floor`, `wildcard`, `off_beat` (an option in a bucket at 0),

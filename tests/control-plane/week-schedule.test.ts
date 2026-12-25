@@ -106,7 +106,7 @@ describe('the lines: every made, approved post on the kept channels, and the Sat
       description: 'Three stories, one question. Brain Food, free every Saturday.',
       url: 'https://makeyourmindup.ai/go/subscribe?from=sn&src=note-1219&utm_content=note-1219-substack-notes' })
     expect(s.note_gate).toEqual({ edition_date: SAT, state: 'unknown', sent_at: null })
-    expect(s.says).toContain('Saturday Note held: Brain Food has not sent yet.')
+    expect(s.says).toContain('Saturday\'s Substack Note is waiting, because the Brain Food email has not been sent yet.')
     // No question (a format 1 draft, or none filed) means no Note; neither does a set without Notes.
     expect(noteLine({ edition: { ...EDITION, question: null } }, s.channels, ON)).toBeNull()
     expect(noteLine({ edition: EDITION }, ['instagram', 'youtube'], ON)).toBeNull()
@@ -209,7 +209,7 @@ describe('the edition-sent gate', () => {
   it('holds the week, with no press, until Brain Food sent the Saturday before; unknown holds too', () => {
     for (const editionSent of [null, {}, sent(null)]) {
       const s = weekSchedule(inputs({ editionSent }), ON)!
-      expect([s.state, s.press, s.others, s.line]).toEqual(['held', null, [], 'Held: Brain Food has not sent this Saturday, so no social post promises it.'])
+      expect([s.state, s.press, s.others, s.line]).toEqual(['held', null, [], 'Waiting: this Saturday\'s Brain Food email has not been sent, so no post can promise it yet.'])
     }
     expect(editionGate(SAT_BEFORE, null).state).toBe('unknown')
     expect(editionGate(SAT_BEFORE, sent(null)).state).toBe('not_sent')
@@ -252,7 +252,7 @@ describe('the supply count and his one press', () => {
     expect(s.press).toMatchObject({ kind: 'press', label: 'Schedule the week', collection: 'picks', id: 'week-schedule', revision: 0, stamp: ['at'],
       body: { kind: 'schedule_week', week: WEEK, approved: true, payload_sha256: s.payload_sha256, lines: 7 } })
     expect(s.others[0]).toMatchObject({ label: 'Not this week', body: { kind: 'schedule_week', week: WEEK, approved: false },
-      choose: { path: 'reason', multi: false, required: true, options: [{ value: 'wrong_post', label: 'wrong post' }, { value: 'wrong_time', label: 'wrong time' }, { value: 'hold_channel', label: 'hold a channel' }] } })
+      choose: { path: 'reason', multi: false, required: true, options: [{ value: 'wrong_post', label: 'wrong post' }, { value: 'wrong_time', label: 'wrong time' }, { value: 'hold_channel', label: 'leave one place out' }] } })
     // The press bodies are the ones the board route accepts.
     expect(validBody('picks', 'week-schedule', { ...s.press!.body, at: '2026-12-14T09:00:00Z' })).toBe(true)
     expect(validBody('picks', 'week-schedule', { ...s.others[0].body, reason: 'wrong_time', at: '2026-12-14T09:00:00Z' })).toBe(true)
@@ -269,7 +269,7 @@ describe('the supply count and his one press', () => {
     expect(weekSchedule(inputs({ picks: [{ ...his({ approved: true, payload_sha256: s.payload_sha256 }), updated_by: 'engine_operator' }] }), ON)!.state).toBe('waiting')
     expect(weekSchedule(inputs({ picks: [his({ approved: true, payload_sha256: s.payload_sha256, week: '2026-12-07' })] }), ON)!.state).toBe('waiting')
     const declined = weekSchedule(inputs({ picks: [his({ approved: false, reason: 'wrong_time' })] }), ON)!
-    expect([declined.state, declined.line]).toEqual(['declined', 'Not this week: wrong time. Nothing posts from this card.'])
+    expect([declined.state, declined.line]).toEqual(['declined', 'Not this week: wrong time. Nothing on this page will be posted.'])
   })
 
   it('says from Wednesday what the silence costs, and never sends on its own', () => {

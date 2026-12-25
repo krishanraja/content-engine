@@ -48,7 +48,7 @@ describe('the view draws only what his approval holds, and names every other pie
     // Wednesday's piece is on its day in the database, but nothing he pressed put it there.
     expect(wed.piece_id).toBeNull()
     expect(wed.pieces).toEqual([])
-    expect(wed.held).toEqual([{ piece_id: WED, option: null, title: HELD_TITLE, text: 'Piece db9f. It says one thing. Nothing you pressed on the ideas board put it on this day.' }])
+    expect(wed.held).toEqual([{ piece_id: WED, option: null, title: HELD_TITLE, text: 'Piece db9f. It says one thing. You have not approved it for this day on the Ideas board.' }])
     // The held piece is an idea, on the ideas board with the one press that approves exactly that piece for exactly that
     // day; the day itself never leads with it (Ruling, Krish, 2026-11-13: the publish board shows only what he approved).
     expect(wed.actions.some(a => a.kind === 'press' && a.collection === 'picks' && a.id === 'wed')).toBe(false)
@@ -65,7 +65,7 @@ describe('the view draws only what his approval holds, and names every other pie
   it('holds every piece when his approvals cannot be read: nothing is shown as approved on a guess', () => {
     const v = buildView(inputs({ approvals: null }))
     expect(v.days.flatMap(d => d.pieces)).toEqual([])
-    expect(day(v, 'mon').held[0].text).toMatch(/could not be read/)
+    expect(day(v, 'mon').held[0].text).toMatch(/could not be loaded/)
     expect(v.sources.approvals).toBe(false)
   })
 
@@ -124,7 +124,7 @@ describe('the view draws only what his approval holds, and names every other pie
     for (const ideas of [null, { days: { mon: { error: 'incomplete' } } }]) {
       const v = buildView(inputs({ ideas }))
       expect(day(v, 'mon').piece_id).toBeNull()
-      expect(day(v, 'mon').held[0].text).toMatch(/read/)
+      expect(day(v, 'mon').held[0].text).toMatch(/ideas for this day could not be loaded/)
       expect(v.model!.ideas.some(o => o.piece_id === MON)).toBe(false)
       expect(viewProblems(v)).toEqual([])
     }
@@ -138,13 +138,13 @@ describe('the view draws only what his approval holds, and names every other pie
     expect(opt.status).toBe('open')
     expect(opt.outcome).toBeNull()
     expect(opt.actions.map(a => [a.outcome, a.label])).toEqual([
-      ['approved', 'Approve for Monday 16 Nov'], ['filed', 'File for later'], ['rejected', 'Reject'], ['trend', 'Save as a trend'], ['improved', 'Improve for a future piece']])
+      ['approved', 'Approve for Monday 16 Nov'], ['filed', 'Save for later'], ['rejected', 'Reject'], ['trend', 'Save as a trend'], ['improved', 'Improve for a future piece']])
     expect(opt.actions.map(a => a.goes)).toEqual([
-      "Goes onto the publish board for Monday 16 November as the day's piece.",
-      "Filed with today's date. It comes back on a later ideas board, or when you ask for it.",
-      'Rejected. Your reason is kept as a cue the next ideas run reads, and goes to your taste ledger in your words.',
-      'Kept with the trend you name, for a wider piece.',
-      'Kept with your note as a cue for a future piece.'])
+      "Plans it for Monday 16 November as that day's main piece.",
+      "Saves it with today's date. It comes back on the Ideas board in a later week, or when you ask for it.",
+      'Rejects it. Your reason is saved in your own words, with your other likes and dislikes. The program reads it the next time it looks for ideas.',
+      'Saves it with the trend you name, to use in a bigger piece about that trend.',
+      'Saves it with your note, to use in a future piece.'])
     // A reason is required to reject, a trend's name to save it as one, a note to improve it.
     expect(opt.actions.map(a => a.words?.required ?? null)).toEqual([false, false, true, true, true])
     for (const a of opt.actions) {
@@ -161,7 +161,7 @@ describe('the view draws only what his approval holds, and names every other pie
     // His earlier answers read as the outcome they became: Track it over time is a trend.
     const queued = day(buildView(inputs({ queue: [{ doc_id: 'mon-2', updated_by: 'Krish', body: { pick: 'mon-2', use: 'track_over_time', queued: true, at: '2026-11-09T13:06:22Z' } }] })), 'mon').options[1]
     expect(queued.outcome).toMatchObject({ id: 'trend', label: OUTCOMES.trend })
-    expect(Object.values(OUTCOMES)).toEqual(['Approved', 'Filed for later', 'Rejected and learnt from', 'Saved as a trend for a wider piece', 'Improved for a future piece'])
+    expect(Object.values(OUTCOMES)).toEqual(['Approved', 'Saved for later', 'Rejected, and your reason was saved', 'Saved for a bigger piece about a trend', 'Saved to improve for a future piece'])
   })
 
   it('ends a held line\'s title with one full stop, never two', () => {

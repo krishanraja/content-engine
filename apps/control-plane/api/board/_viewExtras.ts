@@ -308,20 +308,20 @@ export function seriesOptions(i: ExtrasInputs, day: string, placed: boolean, onD
           actions.push({ kind: 'press', label: `Approve for ${dayShort(i.week, day)}`, collection: 'picks', id: day, revision: rev(i.picks, day),
             body: { day, pick, idea_id: ideaId, series: SERIES_SLOT[day], story, so_what, option_sha256: card.option_sha256 }, stamp: ['at'],
             words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
-            done: `Approved. It is on the publish board for ${dayWords(i.week, day)}.`, outcome: 'approved', goes: goes('approved', i.week, day) })
+            done: `Approved. It is planned for ${dayWords(i.week, day)}.`, outcome: 'approved', goes: goes('approved', i.week, day) })
         } else {
-          held = 'This idea has no id of its own yet, so it cannot be approved: the ideas run gives every idea one.'
+          held = 'This idea has no saved record yet, so it cannot be approved. The program makes the record the next time it looks for ideas.'
         }
       }
       actions.push(
-        use('next_week', 'filed', 'File for later', 'Filed for later. It comes back on a later ideas board.',
+        use('next_week', 'filed', 'Save for later', 'Saved for later. It comes back on the Ideas board in a later week.',
           { path: 'note', ask: 'Anything to remember when it comes back? (optional)', required: false }, { target_week: nextMonday(i.week) }),
-        use('not_for_us', 'rejected', 'Reject', 'Rejected, with your reason. The next ideas run learns from it.',
-          { path: 'reason', ask: 'Why not? The next ideas run learns from your reason.', required: true }),
-        use('wider_piece_context', 'trend', 'Save as a trend', 'Saved with its trend, for a wider piece.',
+        use('not_for_us', 'rejected', 'Reject', 'Rejected. The program reads your reason the next time it looks for ideas.',
+          { path: 'reason', ask: 'Why not? The program reads your reason the next time it looks for ideas.', required: true }),
+        use('wider_piece_context', 'trend', 'Save as a trend', 'Saved with the trend you named, to use in a bigger piece.',
           { path: 'note', ask: 'Which trend is it part of?', required: true }),
-        use('improve', 'improved', 'Improve for a future piece', 'Kept with your note for a future piece.',
-          { path: 'note', ask: 'What would make it a piece later?', required: true }),
+        use('improve', 'improved', 'Improve for a future piece', 'Saved with your note, for a future piece.',
+          { path: 'note', ask: 'What would make it good enough to use later?', required: true }),
       )
     }
     const outcome = approved
@@ -335,12 +335,23 @@ export function seriesOptions(i: ExtrasInputs, day: string, placed: boolean, onD
   })
 }
 
+/** The two notes story_score.py writes on an option, as the page says them. The record keeps its own words
+ *  (config/story-score.json), which the ideas gate checks; any other note is shown as it was written. */
+const SCORE_NOTE: Readonly<Record<string, string>> = {
+  'close call, your pick': 'The top two ideas scored almost the same, so the choice is yours',
+  'a thin week: only two options passed every floor after a second gather': 'Only two ideas were good enough for this day, even after a second search',
+}
+const scoreNote = (v: unknown): string => {
+  const says = typeof v === 'string' ? v.trim().replace(/[.\s]+$/, '') : ''
+  return says ? SCORE_NOTE[says] ?? says : ''
+}
+
 /** The story score's close call on an option (ideas.json `story_score.close_call`, written by story_score.py order when
  *  a slot's top two scored within its margin and no council read decided them; config/story-score.json council): said
  *  first, so a close call is his pick and never a silent pass. Empty when there is none. */
 export function closeCall(o: Body): string {
   const s = isObj(o.story_score) ? o.story_score : null
-  const says = s && typeof s.close_call === 'string' ? s.close_call.trim().replace(/[.\s]+$/, '') : ''
+  const says = scoreNote(s?.close_call)
   return says ? `${says[0]!.toUpperCase()}${says.slice(1)}. ` : ''
 }
 
@@ -349,7 +360,7 @@ export function closeCall(o: Body): string {
  *  the card, plainly, so a short day is never silent. The floors are never relaxed. Empty when there is none. */
 export function thinWeek(o: Body): string {
   const s = isObj(o.story_score) ? o.story_score : null
-  const says = s && typeof s.thin_week === 'string' ? s.thin_week.trim().replace(/[.\s]+$/, '') : ''
+  const says = scoreNote(s?.thin_week)
   return says ? `${says[0]!.toUpperCase()}${says.slice(1)}. ` : ''
 }
 
@@ -358,7 +369,7 @@ export function thinWeek(o: Body): string {
 export function warned(o: Body): string {
   const w = isObj(o.warning) ? o.warning : null
   const said = w ? cut(w.said, 300) : ''
-  return said ? `Warned: you said "${said}"${typeof w!.at === 'string' ? ` (${dayLabel(w!.at)})` : ''}. ` : ''
+  return said ? `Before you decide: you said "${said}"${typeof w!.at === 'string' ? ` on ${dayLabel(w!.at)}` : ''}. ` : ''
 }
 
 /** What an idea from his ticked Inspiration card says first when it is on a subject he refused before (ideas.json
@@ -374,7 +385,7 @@ export function tickNote(o: Body): string {
     return said ? `Turned down before: ${when}you said "${said}"${/[.!?]$/.test(said) ? '' : '.'}`
       : `Turned down before: ${when}you turned down ${cut(n.subject, 120) || 'this idea'}.`
   }
-  return `${notes.map(one).join(' ')} It is here because you ticked this card, and your Approve decides. `
+  return `${notes.map(one).join(' ')} It is here because you ticked it on your Inspiration board. It is only used if you approve it. `
 }
 
 const dayLabel = (at: string) => {
@@ -396,11 +407,11 @@ export function ideaLines(i: ExtrasInputs, day: string): ViewOption[] {
     if (!subject || !slug || !on(v.day)) continue
     const id = `veto-${slug}`
     const back = his(i.queue).find(q => q.doc_id === id && isObj(q.body) && typeof q.body.unveto === 'string')
-    out.push({ id, doc_id: id, title: `Not offered again: ${subject}`, format: null, source: null, said: cut(v.said, 600) || null, outcome: null,
-      text: `You said${typeof v.at === 'string' ? ` on ${dayLabel(v.at)}` : ''}: "${cut(v.said, 400)}" The ideas run will not offer it until you raise it again.`,
+    out.push({ id, doc_id: id, title: `No longer offered: ${subject}`, format: null, source: null, said: cut(v.said, 600) || null, outcome: null,
+      text: `You said${typeof v.at === 'string' ? ` on ${dayLabel(v.at)}` : ''}: "${cut(v.said, 400)}" The program will not offer this subject again until you ask for it.`,
       status: back ? 'given back' : 'not offered again',
       actions: back ? [] : [{ kind: 'press', label: 'Offer it again', collection: 'queue', id, revision: rev(i.queue, id),
-        body: { pick: id, queued: false, unveto: subject }, stamp: ['at'], done: 'Given back. The next ideas run may offer it again.' }] })
+        body: { pick: id, queued: false, unveto: subject }, stamp: ['at'], done: 'Done. The program may offer it again the next time it looks for ideas.' }] })
   }
   for (const h of (Array.isArray(plan.held) ? plan.held : []).filter(isObj)) {
     const ref = cut(h.ref, 160)
@@ -473,8 +484,8 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
     const pressed = iv && iv !== 'approve' ? OUTCOME_OF_VERDICT[iv] : undefined
     const satHold = saturdayHold(i.week, day, o as Body, Boolean(approval))
     const held = satHold ? satHold : changed ? 'Its words changed after you approved it, so your approval does not cover the new words.'
-      : !approval && decided ? 'Words from a session say it was decided, but you have not pressed Approve on it here, so it is not on the publish board.'
-        : !approval && iv === 'approve' ? 'Your approval of it could not be read just now, so it is not shown as approved.' : undefined
+      : !approval && decided ? 'An AI session noted that you decided on this, but you have not pressed Approve here, so it is not planned yet.'
+        : !approval && iv === 'approve' ? 'Your approval could not be loaded just now, so it is not shown as approved.' : undefined
     const status = approval ? 'approved' : held ? 'held' : s.revised && !verdictOf(s.revised.side === 'direction' ? direction : idea) ? 'revised'
       : dv === 'improve' || iv === 'improve' ? 'improved'
         : iv === 'reject' || dv === 'reject' ? 'rejected'
@@ -492,7 +503,7 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
     }
     if (isObj(prev?.note)) base.note = prev!.note
     if (isObj(prev?.mock)) base.mock = prev!.mock
-    const ASK: Record<string, string> = { improve: 'What would make it a piece later?', reject: 'Why not? The next ideas run learns from your reason.', trend: 'Which trend is it part of?' }
+    const ASK: Record<string, string> = { improve: 'What would make it good enough to use later?', reject: 'Why not? The program reads your reason the next time it looks for ideas.', trend: 'Which trend is it part of?' }
     const press = (side: 'idea' | 'direction', verdict: string, label: string, done: string, outcome?: Outcome): PressAction => {
       const sha = side === 'idea' ? s.idea_sha256 : s.direction_sha256!
       const shown = verdict === 'approve' ? { shown: side === 'idea' ? s.shown_idea : s.direction } : {}
@@ -509,23 +520,23 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
     const twin = placed.twin && placed.row ? placed.twin : null
     const twinWhere = twin ? (twin.date ? dateLabel(twin.date) : 'your Ideas for Later') : ''
     const approveIt = press('idea', 'approve', `Approve for ${dayShort(i.week, day)}`,
-      twin ? `Approved. The one post moved here from ${twinWhere}; it is on the publish board for ${dayWords(i.week, day)} only.`
-        : `Approved. It is on the publish board for ${dayWords(i.week, day)}; content-engine makes it and Growth posts it.`, 'approved')
-    if (twin) approveIt.goes = `Moves the one post here from ${twinWhere}, onto the publish board for ${dayWords(i.week, day)}. It is never on two days.`
+      twin ? `Approved. The post moved here from ${twinWhere}. It is now planned for ${dayWords(i.week, day)} only.`
+        : `Approved. It is planned for ${dayWords(i.week, day)}. The content program makes it, and the posting program posts it.`, 'approved')
+    if (twin) approveIt.goes = `Moves the post here from ${twinWhere} and plans it for ${dayWords(i.week, day)}. The same post is never on two days.`
     if (!approval || ideaOpen) {
       actions.push(
         approveIt,
-        press('idea', 'improve', 'Improve for a future piece', 'Kept with your note. The revise run also brings a new version back here.', 'improved'),
-        press('idea', 'reject', 'Reject', 'Rejected, with your reason. The next ideas run learns from it.', 'rejected'),
-        press('idea', 'trend', 'Save as a trend', 'Saved with its trend, for a wider piece.', 'trend'),
-        press('idea', 'next_week', 'File for later', 'Filed for later. It comes back on a later ideas board.', 'filed'))
+        press('idea', 'improve', 'Improve for a future piece', 'Saved with your note. The program also writes a new version and brings it back here.', 'improved'),
+        press('idea', 'reject', 'Reject', 'Rejected. The program reads your reason the next time it looks for ideas.', 'rejected'),
+        press('idea', 'trend', 'Save as a trend', 'Saved with the trend you named, to use in a bigger piece.', 'trend'),
+        press('idea', 'next_week', 'Save for later', 'Saved for later. It comes back on the Ideas board in a later week.', 'filed'))
     } else if (s.direction_sha256 && (!direction || s.revised?.side === 'direction')) {
-      actions.push(press('direction', 'approve', 'Approve the direction', 'Approved. content-engine makes it; Growth posts it.'), press('direction', 'improve', 'Improve the direction', 'Saved. The revise run brings the new version back here.'),
-        press('direction', 'reject', 'Reject the direction', 'Rejected, with your reason.'))
+      actions.push(press('direction', 'approve', 'Approve the visual direction', 'Approved. The content program makes it, and the posting program posts it.'), press('direction', 'improve', 'Improve the visual direction', 'Saved. The program writes a new version and brings it back here.'),
+        press('direction', 'reject', 'Reject the visual direction', 'Rejected, and your reason was saved.'))
     }
     const pitch = s.pitch ? [s.pitch.see, s.pitch.lands].filter(Boolean).join(' ') : ''
-    const ownWords = typeof words === 'string' ? cut(words, 600) : s.revised ? `Revised from your words: ${cut(s.revised.words, 400)}` : null
-    const said = !approval && decided ? `Said in a session, not pressed here: ${decided}` : approval ? approval.words || ownWords : ownWords
+    const ownWords = typeof words === 'string' ? cut(words, 600) : s.revised ? `This is a new version, made after your note: ${cut(s.revised.words, 400)}` : null
+    const said = !approval && decided ? `Noted by an AI session, but you have not approved it here: ${decided}` : approval ? approval.words || ownWords : ownWords
     const outcome = approval ? { id: 'approved' as const, label: approvedLabel(approval), at: approval.decided_at, words: approval.words }
       : pressed ? { id: pressed, label: OUTCOMES[pressed], at: typeof (idea as Body | null)?.at === 'string' ? String((idea as Body).at) : null, words: typeof idea?.words === 'string' ? idea.words : null } : null
     const out: ViewOption = { id: s.id, doc_id: docId, title: s.hook || cut(s.copy, 200) || s.id, text: closeCall(o) + tickNote(o) + cut(pitch || s.copy, 600), format: s.format || null,
@@ -536,8 +547,8 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
       // Growth's posts are the item's own only where the item is: a twin's posts belong to the day it is on.
       const away = twin ? [] : [...elsewhereLines(placed.row, i.now ?? new Date()), ...twinLines(placed.row, plans)]
       if (twin && placed.row) {
-        const line = twin.state === 'later' ? `This is one post with an idea in your Ideas for Later (${placed.row.option_id}). Your Approve here puts that one post on ${dayWords(i.week, day)}.`
-          : `This is one post with the one ${twin.state === 'approved' ? 'approved' : 'offered'} for ${twinWhere} (${placed.row.option_id}). Your Approve here moves it here, so it is only ever on one day.`
+        const line = twin.state === 'later' ? `This is the same post as one in your Ideas for Later (${placed.row.option_id}). If you approve it here, it is planned for ${dayWords(i.week, day)}.`
+          : `This is the same post as the one ${twin.state === 'approved' ? 'approved' : 'offered'} for ${twinWhere} (${placed.row.option_id}). If you approve it here, it moves here, so it is only ever on one day.`
         out.same_post = { item: placed.key, week: twin.week, day: twin.day, date: twin.date, state: twin.state, line }
         away.unshift(line)
       }
@@ -562,7 +573,7 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
       out.stories_fresh = storiesFresh(i.week, o)
       // The week's mix of good news, said before he presses (the ideas quality plan, item 12).
       const mix = mixOf(stories)
-      if (mix) out.text = cut(`The mix: ${mix}. ${out.text}`, 700)
+      if (mix) out.text = cut(`Story topics: ${mix}. ${out.text}`, 700)
     }
     return out
   })
@@ -606,20 +617,20 @@ export function mixOf(stories: Body[]): string {
 export function thoughtPress(day: string, step: string): PressAction {
   return { kind: 'press', label: 'Add your thoughts', collection: 'comments', id: `desk-${day}-${step}-{t}`, revision: 0,
     body: { thread_id: '{id}', anchor: `desk:${day}:${step}` }, words: { path: 'text', ask: 'Your thoughts on this step', required: true }, stamp: ['at'],
-    done: 'Saved on the board, pinned to this step.' }
+    done: 'Saved with this step.' }
 }
 
 /** His research pasted onto the piece (POST /api/board/<Monday>/material): filed as the desk filed a dropped file. */
 export function materialPress(pieceId: string): PressAction {
   return { kind: 'press', label: 'Paste research', op: 'material', body: { piece_id: pieceId, title: 'Research' },
-    words: { path: 'content', ask: 'Paste your research (Markdown is fine)', required: true }, stamp: [], done: 'Filed on the piece. Every later step reads it.' }
+    words: { path: 'content', ask: 'Paste your research here', required: true }, stamp: [], done: 'Saved with this piece. Every later step reads it.' }
 }
 
 /** His yes for a series day on the board (picks/yes-<day>-board): one yes anywhere (Ruling, Krish, 2026-11-02). */
 export function yesPress(i: ExtrasInputs, day: string): PressAction {
   const id = `yes-${day}-board`
   return { kind: 'press', label: 'Yes, post it', collection: 'picks', id, revision: rev(i.picks, id),
-    body: { kind: 'yes', day, via: 'board', approved: true }, stamp: ['at'], done: 'Approved. Growth posts it on the day.' }
+    body: { kind: 'yes', day, via: 'board', approved: true }, stamp: ['at'], done: 'Approved. The posting program posts it on the day.' }
 }
 
 /** Every press on a view, for the tests: each must be a body the board accepts once filled in. */

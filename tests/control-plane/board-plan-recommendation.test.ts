@@ -71,16 +71,16 @@ describe('the plan\'s next choices, before the channel\'s own', () => {
 
   it('recommends the plan\'s first ready alternative when its motion was rejected on this piece, saying why', () => {
     const s = dayStyle(inputs({ meta: { style: { rejected: { motion: ['living-screen'] } } }, recommendedMotion: 'living-screen', motionAlternatives: ['ladder', 'dark-keynote'] }))
-    expect(rec(s.motion.options)).toEqual([['dark-keynote', 'The production pick\'s next choice for this piece: its first, The living-screen style, is one you said Not this to.']])
+    expect(rec(s.motion.options)).toEqual([['dark-keynote', 'The next best choice for this piece, because the first choice, The living-screen style, is one you turned down.']])
     expect(s.motion.options[0]!.id).toBe('dark-keynote')
   })
 
   it('does the same for a motion ve cannot draw or one he called not for us, and the channel\'s three only when none stands', () => {
     expect(rec(dayStyle(inputs({ recommendedMotion: 'living-screen', motionAlternatives: ['eating-jobs-ladder'] })).motion.options))
-      .toEqual([['eating-jobs-ladder', 'The production pick\'s next choice for this piece: its first, The living-screen style, cannot be drawn yet.']])
-    expect(rec(dayStyle(inputs({ recommendedMotion: 'retro', motionAlternatives: ['swiss'] })).motion.options)[0]![1]).toMatch(/called not for us/)
+      .toEqual([['eating-jobs-ladder', 'The next best choice for this piece, because the first choice, The living-screen style, is not ready to use yet.']])
+    expect(rec(dayStyle(inputs({ recommendedMotion: 'retro', motionAlternatives: ['swiss'] })).motion.options)[0]![1]).toMatch(/is one you said is not right for you/)
     expect(rec(dayStyle(inputs({ recommendedMotion: 'dark-keynote', motionAlternatives: ['swiss'] })).motion.options))
-      .toEqual([['dark-keynote', 'The production pick recommended for this piece.']])
+      .toEqual([['dark-keynote', 'Recommended for this piece.']])
     expect(rec(dayStyle(inputs({ recommendedMotion: 'living-screen', motionAlternatives: ['ladder'] })).motion.options).map(x => x[0]))
       .toEqual(['swiss', 'dark-keynote', 'eating-jobs-ladder'])
   })
@@ -88,12 +88,12 @@ describe('the plan\'s next choices, before the channel\'s own', () => {
   it('recommends the plan\'s next caption style when he said Not this to its first', () => {
     const [first, next] = [CAPTIONS[0]!, CAPTIONS[1]!]
     const s = dayStyle(inputs({ meta: { style: { rejected: { captions: [first.id] } } }, recommendedCaptions: first.id, captionsAlternatives: [next.id] }))
-    expect(rec(s.captions.options)).toEqual([[next.id, `The production pick's next choice for this piece: its first, ${first.name}, is one you said Not this to.`]])
+    expect(rec(s.captions.options)).toEqual([[next.id, `The next best choice for this piece, because the first choice, ${first.name}, is one you turned down.`]])
   })
 
   it('recommends the plan\'s next look when he said Not this to its first, before the proven one', () => {
     const s = dayStyle(inputs({ meta: { style: { rejected: { treatment: ['why-ladder-v5'] } } }, recommendedLook: 'why-ladder-v5', lookAlternatives: ['data-story'] }))
-    expect(rec(s.treatment.options)).toEqual([['data-story', 'The production pick\'s next choice for this piece: its first, Why ladder, is one you said Not this to.']])
-    expect(rec(dayStyle(inputs({ recommendedLook: 'why-ladder-v5' })).treatment.options)).toEqual([['why-ladder-v5', 'The Sunday room recommends it for this idea.']])
+    expect(rec(s.treatment.options)).toEqual([['data-story', 'The next best choice for this piece, because the first choice, Why ladder, is one you turned down.']])
+    expect(rec(dayStyle(inputs({ recommendedLook: 'why-ladder-v5' })).treatment.options)).toEqual([['why-ladder-v5', 'It was recommended for this idea when the week\'s ideas were chosen on Sunday.']])
   })
 })
