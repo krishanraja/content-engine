@@ -95,6 +95,17 @@
   src: url('../../../../assets/fonts/makeyourmindup/Outfit-Variable.ttf') format('truetype');
 }
 
+/* The News Bill look's text face (Ruling, Krish, 2026-12-25: "The rest you can upgrade"): every line that is not an
+   Anton headline, emphasis by weight (850), never a slant or a colour. Opt-in (config/look.json; the default is v5),
+   so no cut selects it until its spec says so. The full upstream file, SIL OFL 1.1 (OFL-Epunda-Slab.txt). */
+@font-face {
+  font-family: 'MYMU Epunda Slab';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: block;
+  src: url('../../../../assets/fonts/makeyourmindup/EpundaSlab-Variable.ttf') format('truetype');
+}
+
 /* Pre-v5 compiled cuts select this family on their composition root. */
 @font-face {
   font-family: 'MYMU Plex Mono';
