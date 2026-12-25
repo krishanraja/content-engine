@@ -120,30 +120,30 @@ export function audioPresses(item: { key: string; kind: string }, picks: Array<{
     const revision = picks.find(p => p.doc_id === id)?.revision ?? 0
     const options = layer === 'voice'
       ? [...bankVoices(bank).map(v => ({ value: v.id,
-        label: `${v.name}${v.id === picked ? ' (picked)' : v.kind === 'krish' ? ' (your voice)' : v.status === 'proposed' ? ' (proposed)' : ''}`,
+        label: `${v.name}${v.id === picked ? ' (picked)' : v.kind === 'krish' ? ' (your voice)' : v.status === 'proposed' ? ' (suggested)' : ''}`,
         // Whether it has held on a whole script, said first (the Tue 17 habits voiceover: Krish v2 drifted to an accent he does
         // not have on the full script).
-        line: cut(`${v.wholeScript ? '' : 'Not yet proven on a whole script. '}${v.line} ${v.why}`, 240), audio: `/api/board/sign-offs?voice=${v.id}` } as { value: string; label: string; line: string; audio?: string })),
+        line: cut(`${v.wholeScript ? '' : 'It has not been tested on a whole script yet. '}${v.line} ${v.why}`, 240), audio: `/api/board/sign-offs?voice=${v.id}` } as { value: string; label: string; line: string; audio?: string })),
         { value: RECORD_MYSELF, label: `Record it myself${picked === RECORD_MYSELF ? ' (picked)' : ''}`,
-          line: 'Your own take, not ElevenLabs: the script goes to your Teleprompter once you approve its words, and the cut is made from your recording.' }]
+          line: 'You record it yourself, instead of using a computer voice. The script goes to your Teleprompter once you approve its words, and the video is made from your recording.' }]
       : offdayTracks(library, trackGroup(item.kind)).map(t => ({ value: t.id, label: `${t.title}${t.artist ? `, ${t.artist}` : ''}${t.id === picked ? ' (picked)' : ''}`,
-        line: layer === 'bed' && item.kind === 'voiceover' ? 'Light under the voice: loud open, low and steady under it, louder end (the one bed shape).'
-          : item.kind === 'good_news' ? 'Over the carousel: funky house, uplifting (Epidemic Sound, licensed).'
-          : 'Over the carousel: a gym-energy track (Epidemic Sound, licensed).',
+        line: layer === 'bed' && item.kind === 'voiceover' ? 'It starts loud, stays low under the voice, and gets louder again at the end.'
+          : item.kind === 'good_news' ? 'It plays with the slides. Uplifting funky house music from Epidemic Sound, which we are licensed to use.'
+          : 'It plays with the slides. Energetic gym music from Epidemic Sound, which we are licensed to use.',
         ...(t.drive_file_id ? { audio: `/api/board/sign-offs?file=${t.drive_file_id}` } : {}) }))
     if (!options.length) return []
     // His pick first, else the default (Record it myself until a voice holds on a whole script), then the rest in order.
     const lead = picked ?? (layer === 'voice' ? defaultVoice(bank) : null)
     if (layer === 'voice' && !picked) {
       const d = options.find(o => o.value === lead)
-      if (d) d.label = `${d.label} (default)`
+      if (d) d.label = `${d.label} (used unless you choose another)`
     }
     options.sort((a, b) => Number(b.value === lead) - Number(a.value === lead))
     const word = layer === 'voice' ? 'the voice' : item.kind === 'voiceover' ? 'the music under the voice' : 'the track'
     return [{ kind: 'press', label: `${picked ? 'Change' : 'Pick'} ${word}`, collection: 'picks', id, revision,
       body: { kind: 'audio_pick', layer, item: item.key },
-      choose: { path: 'pick', ask: layer === 'voice' ? 'Which voice? Play each first.' : 'Which track? Play each first.', multi: false, required: true, options },
-      stamp: ['at'], done: `Picked. It is ${word} for this post.` } as PressAction]
+      choose: { path: 'pick', ask: layer === 'voice' ? 'Which voice? Listen to each one first.' : 'Which track? Listen to each one first.', multi: false, required: true, options },
+      stamp: ['at'], done: 'Chosen. Your choice is saved for this post.' } as PressAction]
   })
 }
 

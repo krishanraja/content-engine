@@ -170,14 +170,14 @@ function linesOf(card: SignOffCardId, i: SignOffSample): string[] {
     // The title is what the sound is for (titleOf); the provider's own tag list is said once, as theirs.
     const secs = typeof i.seconds === 'number' ? `${(i.seconds as number).toFixed(1)} seconds long` : null
     return [[secs, s('provider') ? `from ${s('provider')}` : null].filter(Boolean).join(', '),
-      s('use') && s('provider') ? `${s('provider')} files it as: ${i.title}` : null].filter((x): x is string => Boolean(x))
+      s('use') && s('provider') ? `${s('provider')} calls it: ${i.title}` : null].filter((x): x is string => Boolean(x))
   }
   if (card === 'golden') {
     const day = s('date') ? DATE(`${s('date')}T12:00:00Z`) : null
-    return [[s('piece'), day].filter(Boolean).join(', '), [s('shape') ? `${s('shape')} cut` : null, s('at') ? `at ${s('at')}` : null].filter(Boolean).join(' ')]
+    return [[s('piece'), day].filter(Boolean).join(', '), [s('shape') ? `${s('shape')} video` : null, s('at') ? `at ${s('at')}` : null].filter(Boolean).join(' ')]
       .filter(x => x)
   }
-  return [s('at') ? `Beat: ${s('beat') || i.id}, at ${s('at')} of the cut` : `Beat: ${s('beat') || i.id}`]
+  return [s('at') ? `Scene: ${s('beat') || i.id}, at ${s('at')} in the video` : `Scene: ${s('beat') || i.id}`]
 }
 
 /** What a sample is called on the card: a sound by what it is for, in plain words, never the provider's tag list. */
@@ -196,15 +196,15 @@ export function signOffPresses(card: SignOffManifestCard, item: SignOffSample | 
   const whole = card.presses === 'card'
   const sha = whole ? cardSha256(card) : item!.sha256
   const body = (verdict: SignOffSaid) => ({ card: card.id, item: whole ? CARD_ITEM : item!.id, verdict, sha256: sha })
-  const what = whole ? 'these frames' : card.id === 'sfx' ? 'this sound' : 'this frame'
+  const what = whole ? 'these pictures' : card.id === 'sfx' ? 'this sound' : 'this picture'
   // What his press changes, said the moment he presses (Krish, 2026-11-27: "what am I actually approving, and what
   // happens if I press that button? It's all so cryptic.").
-  const yes = card.id === 'sfx' ? 'Approved. This sound joins the short list a cut may use on its big moment.'
-    : card.id === 'golden' ? 'Approved. Once five frames are approved, new cuts are judged against them before they reach you.'
-    : 'Approved. These frames become the layout every wide cut is checked against.'
+  const yes = card.id === 'sfx' ? 'Approved. This sound can be used at the big moment in a video.'
+    : card.id === 'golden' ? 'Approved. Once five pictures are approved, every new video is compared with them before it reaches you.'
+    : 'Approved. Every wide video will be checked against the layout in these pictures.'
   const done = (verdict: SignOffSaid) => (verdict === 'approve'
-    ? `${yes} The card says when the engine has it.`
-    : `Saved as your no: ${what} ${whole ? 'are' : 'is'} never used.`)
+    ? `${yes} This page tells you when your answer is in use.`
+    : `Saved. You said no, so ${what} will never be used.`)
   return {
     approve: action('Approve', body('approve'), done('approve'), whole ? 'Anything to add? (optional)' : null),
     not_this: action('Not this', body('not_this'), done('not_this'), `What is not right about ${what}? (optional)`),
@@ -244,16 +244,16 @@ export function signOffsView(manifest: SignOffManifest | null, presses: SignOffP
 }
 
 function cardLine(card: SignOffManifestCard, n: SignOffCardView['counts'], state: SignOffCardView['state'], verdict: SignOffAnswer | null): string {
-  if (!n.total) return 'The samples are being made. This card fills in when they are in Drive.'
+  if (!n.total) return 'The samples are being made. They will appear here when they are ready.'
   if (card.presses === 'card') {
-    if (!verdict) return `Waiting on you: one Approve or Not this for all ${n.total} frames.`
+    if (!verdict) return `Waiting for you: press Approve or Not this once, for all ${n.total} pictures together.`
     const said = verdict.said === 'approve' ? 'Approved' : 'Not this'
-    return `${said}, ${DATE(verdict.at)}. ${state === 'written' ? 'Written to the engine.' : 'The engine is writing it in.'}`
+    return `${said}, ${DATE(verdict.at)}. ${state === 'written' ? 'The content program is using your answer.' : 'Your answer is being passed to the content program.'}`
   }
-  const parts = [`${n.approved} approved`, `${n.declined} not this`, ...(n.waiting ? [`${n.waiting} waiting on you`] : [])]
-  const want = card.want && n.approved < card.want.min ? ` At least ${card.want.min} are wanted.` : card.want && n.approved > card.want.max ? ` The engine keeps ${card.want.max}.` : ''
-  const tail = state === 'written' ? ' Written to the engine.' : state === 'answered' ? ' The engine is writing it in.' : ''
-  return `${parts.join(', ')} of ${n.total}.${want}${tail}`
+  const parts = [`${n.approved} approved`, `${n.declined} turned down`, ...(n.waiting ? [`${n.waiting} waiting for you`] : [])]
+  const want = card.want && n.approved < card.want.min ? ` At least ${card.want.min} approved are needed.` : card.want && n.approved > card.want.max ? ` The content program keeps ${card.want.max} of them.` : ''
+  const tail = state === 'written' ? ' The content program is using your answers.' : state === 'answered' ? ' Your answers are being passed to the content program.' : ''
+  return `${parts.join(', ')}, out of ${n.total}.${want}${tail}`
 }
 
 // ---------------------------------------------------------------- the sources (main, at the commit it points at now)

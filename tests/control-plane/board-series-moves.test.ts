@@ -110,7 +110,7 @@ describe('Move to… on a series piece', () => {
     expect(spec.days.some(d => d.day === 'sun')).toBe(false)
     expect(spec.days.some(d => d.day === 'mon')).toBe(true) // the Tue/Thu/Sat limit does not apply to a series piece
     expect(spec.days.find(d => d.date === '2026-11-20')?.current).toBe(true)
-    expect(SERIES_MOVE_NOTE).toMatch(/Tuesday, Thursday and Saturday limit is for a piece recorded on an off day/)
+    expect(SERIES_MOVE_NOTE).toMatch(/This is a main piece, so it is not limited to Tuesday, Thursday and Saturday/)
     // A piece that is out, buried or an off-day post does not move here.
     expect(seriesMoveSpec(piece(OLD, { state: 'published' }), NOW)).toBeNull()
     expect(seriesMoveSpec(piece(OLD, { meta: { offday: { doc: 'queue/off-thu-x' } } }), NOW)).toBeNull()
@@ -122,14 +122,14 @@ describe('Move to… on a series piece', () => {
     const { db, t, calls } = fakeDb([piece(OLD, { scheduled_for: '2026-11-20' })], [fri20Pick])
     const out = await moveSeriesPiece(db, { item: `piece:${OLD}`, version: Date.parse(T1), from: { week: W, day: 'fri' }, to: { date: '2026-11-17' } }, deps)
     expect(out.status).toBe(200)
-    expect(out.body).toMatchObject({ ok: true, state: 'approved', date: '2026-11-17', line: 'Moved to Tue 17 Nov. Approved for that day.', undo: { to: { date: '2026-11-20' }, undo: true } })
+    expect(out.body).toMatchObject({ ok: true, state: 'approved', date: '2026-11-17', line: 'Moved to Tue 17 Nov. It is approved for that day.', undo: { to: { date: '2026-11-20' }, undo: true } })
     expect(t.content_ideas[0].scheduled_for).toBe('2026-11-17')
     expect(calls[0].writes.map((w: Body) => [w.id, w.body.placed])).toEqual([[`place-fri-${OLD}`, false], [`place-tue-${OLD}`, true]])
     expect(t.series_moves).toMatchObject([{ piece_id: OLD, kind: 'move', from_date: '2026-11-20', to_date: '2026-11-17', to_place: 'day' }])
     expect(followed).toEqual([OLD])
   })
 
-  it('refuses a past day, a Sunday, past four weeks, a stale version and the day it is on; back to later is his File for later', async () => {
+  it('refuses a past day, a Sunday, past four weeks, a stale version and the day it is on; back to later is his Save for later', async () => {
     const { db, t } = fakeDb([piece(OLD, { scheduled_for: '2026-11-20' })])
     const go = (to: Body | 'later', version = Date.parse(T1)) => moveSeriesPiece(db, { item: `piece:${OLD}`, version, from: null, to: to as never }, deps)
     expect((await go({ date: '2026-11-12' })).body.error).toBe('out_of_window')
@@ -155,7 +155,7 @@ describe('Approve on a day that already holds a piece', () => {
     expect(values).toContain('2026-11-17')
     expect(values).not.toContain('2026-11-20')
     expect(values.slice(-2)).toEqual(['later', 'alongside'])
-    expect(press.choose!.options.at(-1)!.label).toBe('Alongside it on Fri 20 Nov')
+    expect(press.choose!.options.at(-1)!.label).toBe('Keep both on Fri 20 Nov')
     expect(replaceInput({ ...press.body, current_to: ['2026-11-17'] }).input?.current_to).toEqual({ date: '2026-11-17' })
     expect(replaceInput({ ...press.body, current_to: 'later' }).input?.current_to).toBe('later')
     expect(replaceInput({ ...press.body }).problem).toBe('invalid_current_to')
@@ -277,7 +277,7 @@ describe('that Approve on an idea the engine holds no record of, or one that say
     down.fail.words = true
     const stood = await go(down)
     expect(stood.body).toMatchObject({ ok: true, record: 'old_words' })
-    expect(stood.body.line).toMatch(/approved for that day\. Its record in the engine still has its earlier words\.$/)
+    expect(stood.body.line).toMatch(/approved for that day\. Its saved record still has the older words\.$/)
     expect(down.t.content_ideas.find(c => c.id === NEW)).toMatchObject({ scheduled_for: '2026-11-20', idea: 'What we thought it was' })
   })
 

@@ -75,10 +75,10 @@ export function answerOn(meta: unknown, mediaId: string): CutAnswer | null {
 export function cutPresses(pieceId: string, item: Pick<MediaItem, 'id' | 'title'>): CutPresses {
   const body = (verdict: CutSaid) => ({ piece_id: pieceId, media_id: item.id, verdict })
   return {
-    yes: { kind: 'press', label: 'Yes', op: CUT_OP, body: body('yes'), stamp: [], done: 'Saved on the piece: this cut is right.' },
+    yes: { kind: 'press', label: 'Yes', op: CUT_OP, body: body('yes'), stamp: [], done: 'Saved. You said this video is right.' },
     not_this: { kind: 'press', label: 'Not this', op: CUT_OP, body: body('not_this'),
       words: { path: 'words', ask: `What is not right about the ${item.title.toLowerCase()}?`, required: true }, stamp: [],
-      done: 'Saved on the piece with your words. The cut itself is unchanged.' },
+      done: 'Saved with your words. The video itself has not changed.' },
   }
 }
 

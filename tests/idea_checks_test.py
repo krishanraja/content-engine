@@ -633,7 +633,7 @@ class RepeatTest(unittest.TestCase):
         plan = {'week_start': '2026-11-23', 'days': {'mon': [main_option(id=IDEA)]}, 'offdays': {'tue': [off('acme', 'https://example.com/acme')]}}
         self.assertEqual(sorted(f['ref'] for f in ic.repeat_findings(plan, {}, earlier)), ['mon-1', 'off-tue-acme'])
         filed = sources(('filed', outcome('filed', None, idea=None, doc='queue/off-sat-acme')), ('trend', outcome('trend', 'Keep an eye on this.')))
-        self.assertEqual(ic.repeat_findings(plan, filed, earlier), [], 'his File for later and Save as a trend send them back')
+        self.assertEqual(ic.repeat_findings(plan, filed, earlier), [], 'his Save for later and Save as a trend send them back')
         mine = {'must_cover': [{'id': IDEA, 'kind': 'his_idea'}]}
         self.assertEqual([f['ref'] for f in ic.repeat_findings(plan, mine, earlier)], ['off-tue-acme'], 'his own open idea is owed a place')
         queued = {'queue': [{'id': IDEA}]}

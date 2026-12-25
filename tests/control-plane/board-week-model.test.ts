@@ -229,7 +229,7 @@ describe('the week model (contract 1.12.0)', () => {
       const it1 = friOf(v2)
       expect(it1.missed).toBe(false)
       expect(it1.passed).toBe(true)
-      expect(it1.line).toMatch(/Its day, .*, has passed and it is still being made: Proof v9.* is waiting on your Approve proof/)
+      expect(it1.line).toMatch(/Its day, .*, has passed, but it is still being made: the sample video "Proof v9.*" is waiting for you to approve it/)
       expect(it1.line).not.toMatch(/^Missed/)
       expect(it1.move?.label).toBe('Move to…')
       // The day does not read Missed either while the piece is being made.
@@ -255,7 +255,7 @@ describe('the week model (contract 1.12.0)', () => {
       const held = postOf(buildView({ ...withPiece, now: AFTER, overlay: { sessions: [], materials: [{ ...proofFile(9), piece_id: id, scope: id }] } }))
       expect(held.missed).toBe(false)
       expect(held.passed).toBe(true)
-      expect(held.line).toMatch(/^Its day, .*, has passed and it is still being made: Proof v9/)
+      expect(held.line).toMatch(/^Its day, .*, has passed, but it is still being made: the sample video "Proof v9/)
       expect(held.move?.label).toBe('Move to…')
     })
     it('a production session working on it counts, a finished one does not', () => {
@@ -303,8 +303,8 @@ describe('the week model (contract 1.12.0)', () => {
     const thu = dayOf(v, 'thu')
     expect(thu.items.map(i => [i.key, i.kind_label])).toEqual([['off-thu-gitbroke', 'Explainer'], ['off-thu-agentnotsetup', 'Meme']])
     // Fri 13 is the day after Thu 12: Late on their own next step, not Missed (Ruling, Krish, 2026-11-18).
-    expect(thu.items.every(i => !i.missed && /^Late: Thu 12 passed\./.test(i.line) && i.path.map(s => s.key).join() === POST_PATH.map(s => s.key).join())).toBe(true)
-    expect(thu.line).toMatch(/^Late: Thu 12 passed/)
+    expect(thu.items.every(i => !i.missed && /^Late: Thu 12 has passed\./.test(i.line) && i.path.map(s => s.key).join() === POST_PATH.map(s => s.key).join())).toBe(true)
+    expect(thu.line).toMatch(/^Late: Thu 12 has passed/)
     const sat = dayOf(buildView({ ...thisWeek(), now: new Date('2026-11-14T12:00:00Z') }), 'thu')
     expect(sat.items.every(i => i.missed)).toBe(true)
     expect(sat.items[0].next).toMatchObject({ kind: 'press', op: 'live' })
@@ -332,11 +332,11 @@ describe('the week model (contract 1.12.0)', () => {
   })
 
   it('the three pieces are on the piece path, mapped from the engine\'s own steps', () => {
-    expect(PIECE_PATH.map(s => s.label)).toEqual(['Branded', 'Fleshed out', 'Production planned', 'Produced', 'Live'])
+    expect(PIECE_PATH.map(s => s.label)).toEqual(['Story agreed', 'Look chosen', 'Scripts approved', 'Filmed and edited', 'Live'])
     const mon = dayOf(v, 'mon').items[0], fri = dayOf(v, 'fri').items[0]
     expect(mon).toMatchObject({ type: 'piece', stage: { key: 'live' }, next: null })
     expect(mon.path.every(s => s.state === 'done')).toBe(true)
-    expect(fri).toMatchObject({ type: 'piece', key: `piece:${FRI}`, stage: { key: 'produced', label: 'Produced' }, missed: false })
+    expect(fri).toMatchObject({ type: 'piece', key: `piece:${FRI}`, stage: { key: 'produced', label: 'Filmed and edited' }, missed: false })
     expect(fri.path.map(s => s.state)).toEqual(['done', 'done', 'done', 'done', 'current'])
     expect(fri.read).toMatchObject({ so_what: expect.stringContaining('Meta staff'), why_now: 'Reported 6 Nov 2026.', sources: [{ label: 'The report', href: 'https://example.org/meta' }] })
     // Friday's other Sunday idea is an idea, never on the day.

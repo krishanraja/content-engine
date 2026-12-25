@@ -51,7 +51,7 @@ describe('F46: a board prompt never asks Krish for a decision he has already mad
       expect(p).toContain('- Scripts approved: not made yet')
       expect(p).toContain(DECISIONS_RULE)
     }
-    expect(it.line).toBe('Branded: its narrative lock is signed for Tue 17. Your production picks are in. Next: the storyboard and both scripts, for your Approve.')
+    expect(it.line).toBe('Its story is agreed and it is planned for Tue 17. You have chosen the look, the motion style and the captions. Next: the storyboard (the plan for the pictures) and both scripts, for you to approve.')
     expect(it.stage.key).toBe('fleshed_out')
   })
   it('before his picks the step is still look, and the prompt says the three are not made', () => {
@@ -131,7 +131,7 @@ describe('F46: the piece\'s own read (get_piece_board) carries his decisions', (
 })
 
 // F47-card-never-moved-on (config/failures.json). Tue 17 Nov, about 11:35 UTC, after the script session filed both scripts
-// for his Approve: the card still showed Fleshed out current, "Its make picks up from where it is", the idea row's old
+// for his Approve: the card still showed Look chosen current, "Its make picks up from where it is", the idea row's old
 // summary, and no way to approve the scripts. Krish: "Why does this never actually update the board and move to
 // Production Planned? This should happen automatically when sessions like this get to this point."
 describe('F47: the card moves on when a session reaches a milestone, and offers his next press', () => {
@@ -142,10 +142,10 @@ describe('F47: the card moves on when a session reaches a milestone, and offers 
   ]
   const at17 = (extra: Body = {}) => ({ ...inputs(PICKED), locks: { tue: LOCK17 }, pieces: [{ ...inputs(PICKED).pieces[0], thesis: 'OpenAI pledged to solicit community input.' }], ...extra }) as ViewInputs
 
-  it('17 Nov reproduced: look picked and both scripts filed, so the card is past Fleshed out, says the scripts are ready and offers Approve scripts', () => {
+  it('17 Nov reproduced: look picked and both scripts filed, so the card is past Look chosen, says the scripts are ready and offers Approve scripts', () => {
     const it = item(buildView(at17({ scripts: { [TUE]: filed } })))
     expect(it.path.map(s => s.state)).toEqual(['done', 'done', 'current', 'todo', 'todo'])
-    expect(it.line).toMatch(/^Branded for Tue 17\. Your production picks are in\. Both scripts are ready for your Approve: Tue 17 script, 5-minute cut/)
+    expect(it.line).toMatch(/^Its story is agreed and it is planned for Tue 17\. You have chosen the look, the motion style and the captions\. Both scripts are ready for you to approve: Tue 17 script, 5-minute cut/)
     expect(it.decision).toBe(true)
     expect(it.next).toMatchObject({ kind: 'press', label: 'Read and approve the scripts', collection: 'picks', id: 'tue-scripts-words-b019dbf8',
       body: { kind: 'approve_scripts', day: 'tue', via: 'words', approved: true, piece_id: TUE, texts: { long: filed[0].text, short: filed[1].text } },
@@ -157,7 +157,7 @@ describe('F47: the card moves on when a session reaches a milestone, and offers 
     // shitty links to awful looking text").
     expect(it.read.research).not.toEqual(expect.arrayContaining([filed[0].title]))
     expect((it.next as any).scripts).toMatchObject({ path: 'texts', approve: 'Approve both scripts', approve_edited: 'Approve both scripts, with my edits',
-      cuts: [{ cut: 'long', label: 'Long cut', text: filed[0].text, words: 7, material_id: filed[0].id }, { cut: 'short', label: 'Short cut', text: filed[1].text, words: 4 }] })
+      cuts: [{ cut: 'long', label: 'Long video', text: filed[0].text, words: 7, material_id: filed[0].id }, { cut: 'short', label: 'Short video', text: filed[1].text, words: 4 }] })
   })
   it('his press, as the board saves it, is a body the engine accepts; only his words approve', async () => {
     const { validBody } = await import('../../apps/control-plane/api/board/_contracts')
@@ -180,7 +180,7 @@ describe('F47: the card moves on when a session reaches a milestone, and offers 
     expect(it.read.so_what).toBe('The midterms turned AI into a vote about the electricity bill.')
     expect(it.next).toMatchObject({ label: 'Read and approve the scripts' })
   })
-  it('after his approval the card is at Production planned and asks him to record', () => {
+  it('after his approval the card is at Scripts approved and asks him to record', () => {
     // His approval carries the words filed: an approval counts only for the words it approved (Krish, 17 Nov).
     const words = { doc_id: 'tue-scripts-words', updated_by: 'Krish', body: { kind: 'approve_scripts', day: 'tue', via: 'words', approved: true, piece_id: TUE,
       texts: { long: filed[0].text, short: filed[1].text }, titles: { long: 'a', short: 'b' }, folder_title: 'x', words: 'Approved.', at: '2026-11-17T12:00:00Z',
@@ -190,15 +190,15 @@ describe('F47: the card moves on when a session reaches a milestone, and offers 
     expect(it.next).not.toMatchObject({ label: 'Read and approve the scripts' })
     // Approved: the card waits on his My takes are in the Inbox (Krish, 2026-11-17: "whenever I press approve script, the
     // new board state should be waiting for me to confirm the videos are in the Inbox").
-    expect(it.line).toMatch(/^Your scripts are approved\. Record both cuts from your Teleprompter, drop the takes in the Video Engine Inbox, then press My takes are in the Inbox\.$/)
+    expect(it.line).toMatch(/^Your scripts are approved\. Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox\. Then press My takes are in the Inbox\.$/)
     expect(it.next).toMatchObject({ kind: 'press', op: 'takes-in', label: 'My takes are in the Inbox', body: { piece_id: TUE } })
     expect(it.decision).toBe(true)
   })
-  it('no scripts filed yet: past Fleshed out, and the card says the scripts are next, with no press to approve', () => {
+  it('no scripts filed yet: past Look chosen, and the card says the scripts are next, with no press to approve', () => {
     const it = item(buildView(at17()))
     expect(it.path.map(s => s.state)).toEqual(['done', 'done', 'current', 'todo', 'todo'])
     expect(it.next).not.toMatchObject({ label: 'Read and approve the scripts' })
-    expect(it.line).toMatch(/Next: the storyboard and both scripts/)
+    expect(it.line).toMatch(/Next: the storyboard \(the plan for the pictures\) and both scripts/)
   })
 })
 
@@ -228,14 +228,14 @@ describe('F49: his Approve scripts with his own edits moves the card on, keeps h
     ...(send ? { send } : {}) } })
   const at17 = (picks: Body[], more: Body[] = filed) => ({ ...inputs(PICKED), now: new Date('2026-11-17T16:21:00Z'), locks: { tue: LOCK17 }, scripts: { [TUE]: more }, picks }) as ViewInputs
 
-  it('16:20 reproduced: his edited words count as approved, the card is at Production planned and says it was sent, and the old press is gone', () => {
+  it('16:20 reproduced: his edited words count as approved, the card is at Scripts approved and says it was sent, and the old press is gone', () => {
     const sent = { status: 'sent', at: '2026-11-17T16:20:17.095Z', by: 'content-engine server', folder_id: 'A08795EC', recorded: true,
       checks: 'sent on his own press; still to run after it: these words have not passed the scripts\' check' }
     const it = item(buildView(at17([his(sent)])))
     expect(it.path.map(s => s.state)).toEqual(['done', 'done', 'done', 'current', 'todo'])
     expect(it.next).not.toMatchObject({ label: 'Read and approve the scripts' })
-    expect(it.line).toBe('Scripts approved Tue 17 Nov, sent to your Teleprompter at 16:20 UTC. The checks on your words run next and report to you; they never hold or change them. '
-      + 'Record both cuts from your Teleprompter, drop the takes in the Video Engine Inbox, then press My takes are in the Inbox.')
+    expect(it.line).toBe('Scripts approved Tue 17 Nov, sent to your Teleprompter at 16:20 UTC. The checks on your words run next and tell you what they find. They never change your words or stop them being sent. '
+      + 'Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.')
     expect(it.next).toMatchObject({ kind: 'press', op: 'takes-in' })
     // The working title is the one his scripts speak, not the idea's headline.
     expect(it.title).toBe('Where does AI get built when towns say no?')
@@ -258,8 +258,8 @@ describe('F49: his Approve scripts with his own edits moves the card on, keeps h
   // F50, Tue 17 Nov 17:40, Krish: "now the board has gone back a step to the production brainstorming, and I cannot see or
   // edit the scripts"; then "I want the [...] piece to be at the stage where it has my hand edited scripts in there, and
   // the board is at the stage where i can edit the scripts and then press appove".
-  it('17:40 reproduced: a send that never reached his Teleprompter puts his own edited words back to edit and Approve, at Production planned', () => {
-    const held = { status: 'held', at: '2026-11-17T16:20:17.095Z', by: 'content-engine server', error: 'these words have not passed the scripts\' check, so nothing was sent' }
+  it('17:40 reproduced: a send that never reached his Teleprompter puts his own edited words back to edit and Approve, at Scripts approved', () => {
+    const held = { status: 'held', at: '2026-11-17T16:20:17.095Z', by: 'content-engine server', error: 'these words have not passed the script check yet, so nothing was sent' }
     // The scripts filed since are his own edits (the session filed them at 17:35), so nothing is stale.
     const his17 = [{ ...filed[0], text: EDITED.long, at: '2026-11-17T17:35:00Z' }, { ...filed[1], text: EDITED.short, at: '2026-11-17T17:35:02Z' }]
     const it = item(buildView(at17([his(held)], his17)))
@@ -277,12 +277,12 @@ describe('F49: his Approve scripts with his own edits moves the card on, keeps h
     const later = [{ ...filed[0], text: 'Rewritten after he approved. Where do the servers go when a town votes no? Let\'s find out.\n\nMore.', at: '2026-11-17T17:00:00Z' }, filed[1]]
     const it = item(buildView(at17([his(null)], later)))
     expect(it.next).toMatchObject({ label: 'Read and approve the scripts' })
-    expect(it.line).toMatch(/Rewritten since you approved them/)
+    expect(it.line).toMatch(/The words were rewritten after you approved them/)
     const press = it.next as any
     // The Teleprompter folder keeps the piece's own title, so a send never makes a second folder.
     expect(press.body.folder_title).toBe('OpenAI pledges to pay for data center power')
     expect(press.goes).toMatch(/sends them to your Teleprompter now\.$/)
-    expect(press.scripts.edited_note).toMatch(/Approve sends them to your Teleprompter straight away/)
+    expect(press.scripts.edited_note).toMatch(/They go to your Teleprompter straight away/)
   })
 })
 
@@ -342,10 +342,10 @@ describe('the workflow in one page: one rule, the same result on every card', ()
   })
   it('R2, R6: a send that did not go through says its own reason in plain words, never engine steps', () => {
     const refused = { status: 'refused', at: '2026-11-17T16:20:17.095Z', by: 'content-engine server', error: 'Folder quota reached' }
-    expect(item(view([approvalOn('tue', refused)])).line).toMatch(/never reached your Teleprompter: the send did not go through \(folder quota reached\)\./)
+    expect(item(view([approvalOn('tue', refused)])).line).toMatch(/never reached your Teleprompter: the sending did not work \(folder quota reached\)\./)
     const technical = { ...refused, error: 'the piece\'s making record could not be read, so nothing was sent: a session checks them (making.py scripts)' }
     const line = item(view([approvalOn('tue', technical)])).line
-    expect(line).toMatch(/the send did not go through\. Read or edit them/)
+    expect(line).toMatch(/the sending did not work\. Read or edit them/)
     expect(line).not.toMatch(/\.py|making record|a session/)
   })
   it('R6: no card on the week speaks engine words to him', () => {

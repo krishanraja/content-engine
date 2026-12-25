@@ -148,7 +148,7 @@ not gone out, however old (`sources.json` `recent`; those carry `waiting`).
 
 ## The ideas gate (Ruling, Krish, 2026-11-11)
 
-Every idea ends in one of five outcomes, each his press: Approve for <day>, File for later, Reject, Save as a trend,
+Every idea ends in one of five outcomes, each his press: Approve for <day>, Save for later, Reject, Save as a trend,
 Improve for a future piece. Only his Approve puts an idea on a publish board: you propose and never place. Read
 `references/ideas-gate.md` and `.agents/skills/plan-week/references/refused.md` (his refusals) before step 1; a card
 he ticks: `references/inspiration-piece.md`.
@@ -522,7 +522,7 @@ after his presses, by 10:00.
    into the store that holds it: Approve for the day (`picks/<day>`, with his
    optional `note`; it puts its idea on its day itself), Save as a trend
    (`queue/<idea_id>` with `use: wider_piece_context` and the trend he names;
-   an older `use: track_over_time` reads as a trend), File for later
+   an older `use: track_over_time` reads as a trend), Save for later
    (`use: next_week` with `target_week`), Reject (`use: not_for_us`, with
    his `reason`) and Improve for a future piece (`use: improve`, with his
    note), and on each off-day option his verdict on the idea, the

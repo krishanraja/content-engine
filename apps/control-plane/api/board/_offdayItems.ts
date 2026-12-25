@@ -272,8 +272,8 @@ export function twinLines(r: OffdayItem | null, plans: Record<string, Body | nul
         const own = itemKey('engine', week, o.id)
         if (own === r.item || (week === r.week && day === r.day)) continue
         if (!samePost(postKeys(o, { item: own, week }), mine)) continue
-        const said = typeof o.decided === 'string' && o.decided.trim() ? ' A session wrote that it is for that day; only your press moves it.' : ''
-        out.push(`${dayLabel(dayDate(week, day as PostedDay))} also has this post up as an idea (${o.id}). Your Approve there moves it there, so it is only ever on one day.${said}`)
+        const said = typeof o.decided === 'string' && o.decided.trim() ? ' An AI session noted that it is for that day, but it only moves if you press Approve.' : ''
+        out.push(`${dayLabel(dayDate(week, day as PostedDay))} also has this post as an idea (${o.id}). If you approve it there, it moves there, so it is only ever on one day.${said}`)
       }
     }
   }
@@ -336,7 +336,7 @@ export function moveSpec(placed: Placed, o: Body, week: string, day: string, now
   const weekly = Boolean(o.weekly)
   const recorded = o.kind === 'recorded'
   const days = moveDays(now, { current: date, onlyWeek: weekly ? week : null, recorded })
-  const note = weekly ? 'This week\'s good news stays in its week: its stories are this week\'s.'
+  const note = weekly ? 'This week\'s good news cannot move to another week, because its stories are from this week.'
     : recorded ? 'A piece you record goes out on a Tuesday, Thursday or Saturday.' : 'Sunday is a rest day, so it is not offered.'
   return { op: 'move', label: 'Move to…', item: placed.key, version: placed.version, state: placed.state as MoveSpec['state'], from: { week, day, date },
     days, later: !weekly, note, body: { item: placed.key, version: placed.version, from: { week, day } } }
@@ -359,7 +359,7 @@ export function elsewhereLines(r: OffdayItem | null, now: Date): string[] {
     if (r.state === 'approved' && on === r.date) continue
     if (on < todayIn(now)) continue
     const where = `${DAY_ABBR[dayKeyOf(on)]} ${new Date(`${on}T00:00:00Z`).getUTCDate()} on ${channelWord(s.channel)}`
-    out.push(r.state === 'approved' ? `Still scheduled for ${where}: move it there too` : `Still scheduled for ${where}: take it off there too`)
+    out.push(r.state === 'approved' ? `It is still scheduled for ${where}, so move it there too` : `It is still scheduled for ${where}, so remove it there too`)
   }
   return [...new Set(out)]
 }
@@ -474,15 +474,15 @@ export function leaveBody(o: Body, week: string, day: string, prev: Body | null,
 }
 
 const SAY: Record<string, string> = {
-  stale: 'It moved elsewhere a moment ago. The board has the new day; press again.',
+  stale: 'It was moved a moment ago. This page now shows the new day. Please press again.',
   day_has_it: 'That day already has this idea.',
   out_of_window: 'Pick a day from today through the next four weeks.',
   rest_day: 'Sunday is a rest day.',
-  weekly_stays: 'This week\'s good news stays in its week.',
+  weekly_stays: 'This week\'s good news cannot move to another week.',
   recorded_days: 'A piece you record goes out on a Tuesday, Thursday or Saturday.',
   already_there: 'It is already on that day.',
-  item_not_found: 'That idea is no longer on the board. The board has reloaded.',
-  same_post: 'That post is already on another day. It is one post: move it from there.',
+  item_not_found: 'That idea is no longer here. The page has reloaded.',
+  same_post: 'That post is already on another day. Move it from that day instead.',
 }
 
 /** Move one item, his press only (the route checks who): the one write, then every place that names the day. */
@@ -579,7 +579,7 @@ export async function moveItem(db: SupabaseClient, req: MoveRequest, deps: MoveD
   const arriving = to.state === 'approved' ? { week: to.week!, id: `off-${to.day}-${optionId}` } : null
   const sameDoc = leaving && arriving && leaving.week === arriving.week && leaving.id === arriving.id
   // A row approved where it is takes his approval off that day; an option he never approved has nothing to take off,
-  // unless it goes to his Ideas for Later, which is his File for later on it.
+  // unless it goes to his Ideas for Later, which is his Save for later on it.
   const writeLeave = leaving && !sameDoc && (cur.state === 'approved' || to.state === 'later')
   try {
     if (writeLeave) {
@@ -626,7 +626,7 @@ export async function moveItem(db: SupabaseClient, req: MoveRequest, deps: MoveD
       : cur.state === 'later' ? 'later' : { date: dayDate(cur.week!, cur.day as PostedDay) } }
   return { status: 200, body: {
     ok: true, item: req.item, version: Number(done.version), state: to.state, week: to.week, day: to.day, date: to.date,
-    line: to.state === 'later' ? 'Back in your Ideas for Later.' : to.state === 'offered' ? `Back as an idea for ${DAY_NAME[to.day!]}.` : `Moved to ${dayLabel(to.date!)}. Approved for that day.`,
+    line: to.state === 'later' ? 'Back in your Ideas for Later.' : to.state === 'offered' ? `Back as an idea for ${DAY_NAME[to.day!]}.` : `Moved to ${dayLabel(to.date!)}. It is approved for that day.`,
     weeks: [...new Set([cur.week, to.week].filter(Boolean))], followed, elsewhere: elsewhereLines(after, deps.now), undo,
   } }
 }

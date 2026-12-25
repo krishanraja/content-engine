@@ -201,10 +201,10 @@ export function editionView(found: EditionRead | null | undefined, picks: PickDo
     revision: his?.revision ?? picks.find(p => p.doc_id === EDITION_DOC)?.revision ?? 0,
     body: { kind: EDITION_KIND, day: EDITION_DAY, edition_date: e.edition_date, approved: true, edition_sha256: e.sha256 },
     stamp: ['at'],
-    done: `Approved for send: exactly this edition ("${e.subject}"). Growth's Substack step schedules it for 08:00 New York on Saturday; nothing else is sent.`,
+    done: `Approved for send: exactly this newsletter ("${e.subject}"). The posting program schedules it on Substack for 08:00 New York time on Saturday. Nothing else is sent.`,
   }
   const why = state === 'changed'
-    ? 'The edition changed after you approved it, so your approval does not cover it. Read the new one and approve again; nothing is sent until you do.'
+    ? 'The newsletter changed after you approved it, so your approval does not cover it. Read the new one and approve again. Nothing is sent until you do.'
     : null
   const paths = editionPaths(e.edition_date)
   const at = bound && typeof his!.body.at === 'string' ? his!.body.at : null
@@ -336,10 +336,10 @@ export interface EditionSteer { keep: string[]; leave_out: string[]; at: string 
  *  path of its own (control-center check-one-gate, one-press). */
 export function steerPress(week: string, steer: EditionSteer) {
   return {
-    kind: 'press' as const, label: 'Save your steer', collection: 'picks' as const, id: STEER_DOC, revision: steer.revision,
+    kind: 'press' as const, label: 'Save your notes', collection: 'picks' as const, id: STEER_DOC, revision: steer.revision,
     body: { kind: STEER_KIND, day: EDITION_DAY, edition_date: editionDate(week), keep: steer.keep, leave_out: steer.leave_out },
     stamp: ['at'], max: STEER_MAX,
-    done: 'Saved. The Friday run drafts Brain Food with your steer: what you keep goes in first, what you leave out stays out.',
+    done: 'Saved. On Friday the program writes your newsletter, Brain Food, from your choices. What you keep goes in first, and what you leave out stays out.',
   }
 }
 

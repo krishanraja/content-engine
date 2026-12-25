@@ -134,21 +134,21 @@ export function boardNames(view: unknown): Map<string, string[]> {
 
 /** The line when the Inbox holds takes for more than one piece and none of their names says which is this one's. */
 export function unclearLine(groups: string[]): string {
-  return `Your Video Engine Inbox has takes for ${groups.length} different recordings (${groups.map(g => `"${g}"`).join(', ')}) and none of their names says which is this piece's. `
-    + 'Rename this piece\'s files with words from its title (or move the others out), then press again.'
+  return `The Google Drive folder called Video Engine Inbox has recordings for ${groups.length} different pieces (${groups.map(g => `"${g}"`).join(', ')}), and none of the file names says which ones belong to this piece. `
+    + 'Put words from this piece\'s title in its file names, or move the other files out. Then press again.'
 }
 
 /** The press on a card: his only, one tap, no words. `item` names an off-day post, whose record the press may link. */
 export function takesPress(pieceId: string, item: string | null = null): Body {
   return { kind: 'press', label: 'My takes are in the Inbox', op: TAKES_OP, body: { piece_id: pieceId, ...(item ? { item } : {}) }, stamp: [],
-    goes: 'Reads the Video Engine Inbox, puts the takes you recorded since approving the scripts on this piece by name, has them placed on their cuts by their words, and starts your production plan.',
-    done: 'Your takes are on the piece. Your production plan is being made from them; open it on the card when it is ready.' }
+    goes: 'Looks in the Google Drive folder called Video Engine Inbox for what you have recorded since you approved the scripts. It adds those recordings to this piece, matches each one to the right video by the words you say, and starts your production plan.',
+    done: 'Your recordings are now with this piece. Your production plan is being made from them. You can open it here when it is ready.' }
 }
 
 /** The card's line once his takes are on the piece. */
 export function takesLine(t: TakesIn): string {
   const names = t.files.map(f => `"${f.name}"`)
-  return `Your take${t.files.length > 1 ? 's are' : ' is'} on the piece: ${names.join(', ')}. Next: one Claude production session makes the finished cut from ${t.files.length > 1 ? 'them' : 'it'}.`
+  return `Your recording${t.files.length > 1 ? 's are' : ' is'} in: ${names.join(', ')}. Next: one AI session makes the finished video from ${t.files.length > 1 ? 'them' : 'it'}.`
 }
 
 export interface BriefInputs {

@@ -66,7 +66,7 @@ describe('an idea or item that retells what an earlier board put out', () => {
     expect(recent.find(r => r.keys.includes('item-goodnews'))?.recurring).toBe(true)
     // The same hook on anything else is a repeat.
     const hooked = recent.map(r => (r.keys.includes('item-goodnews') ? { ...r, recurring: false } : r))
-    expect(repeatOf(own(option(w16, 'offdays', 'sat', 'goodnews'), '2026-11-21'), hooked)).toMatchObject({ line: expect.stringMatching(/^Same hook as /) })
+    expect(repeatOf(own(option(w16, 'offdays', 'sat', 'goodnews'), '2026-11-21'), hooked)).toMatchObject({ line: expect.stringMatching(/^Same opening line as /) })
   })
 
   it('an item carried into this week is never its own repeat, and a fresh story passes', () => {

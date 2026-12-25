@@ -215,11 +215,11 @@ export function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: str
     kind: 'press', label: state === 'changed' ? 'Approve the new files for publish' : 'Approve for publish', collection: 'picks', id,
     revision: his?.revision ?? picks.find(p => p.doc_id === id)?.revision ?? 0,
     body: { kind: 'approve_publish', day, piece_id: draft.piece_id, approved: true, manifest_sha256: draft.sha256 },
-    stamp: ['at'], done: `Approved for publish: exactly these ${draft.assets.length} files and their words. Growth posts them; nothing else.`,
+    stamp: ['at'], done: `Approved for publish: exactly these ${draft.assets.length} files and their words. The posting program posts these and nothing else.`,
   }
-  const why = withdrawn ? 'Approval for this day was withdrawn. Review the files before approving again.' : yes && !pressTimeCovers(his!.body.at, draft) ? 'The saved press has no valid time after the draft check. Review this version again.' : state === 'changed'
-    ? 'The files or words changed after you approved them, so your approval does not cover them. Look at them and approve again; nothing is posted until you do.'
-    : draft.qa !== 'passed' ? `QA is ${draft.qa}: Growth holds every post until QA has passed, even after your Approve.` : null
+  const why = withdrawn ? 'The approval for this day was taken back. Look at the files before you approve again.' : yes && !pressTimeCovers(his!.body.at, draft) ? 'Your earlier approval was not made after the last check of these files, so it does not count. Look at this version and approve it again.' : state === 'changed'
+    ? 'The files or words changed after you approved them, so your approval does not cover them. Look at them and approve again. Nothing is posted until you do.'
+    : draft.qa !== 'passed' ? `The final checks have not passed yet (${draft.qa === 'failed' ? 'they failed' : 'they are on hold'}). Nothing is posted until they pass, even after you approve.` : null
   return { sha256: draft.sha256, qa: draft.qa, assets: draft.assets, channels: draft.channels, state,
     approved_at: bound && typeof his!.body.at === 'string' ? his!.body.at : null, press, why }
 }

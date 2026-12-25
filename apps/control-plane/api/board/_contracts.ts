@@ -643,7 +643,7 @@ export function hisOnlyRefusal(collection: string, body: unknown, who: string | 
   // without a note.
   if (collection === 'picks' && object(body) && 'pick' in body) return 'pick_is_his'
   if (collection === 'queue' && object(body) && 'use' in body) return 'press_is_his'
-  // "Offer it again" on a "Not offered again" line gives a subject he refused back to the next ideas run: his alone.
+  // "Offer it again" on a "No longer offered" line gives a subject he refused back to the next ideas run: his alone.
   if (collection === 'queue' && object(body) && 'unveto' in body) return 'press_is_his'
   return null
 }

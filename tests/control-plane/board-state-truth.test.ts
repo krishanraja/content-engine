@@ -64,8 +64,8 @@ describe('a day says Done only when everything on it is live', () => {
   const item = (key: string, stage: string) => ({ key, missed: false, stage: { key: stage, label: stage }, decision: false }) as never
   it('says how many are live and how many are still in progress (Fri 13 Nov: the piece out, two posts not)', () => {
     expect(dayLine({ label: 'Fri 13', items: [item('piece:x', 'live'), item('off-fri-a', 'approved'), item('off-fri-b', 'approved')], decisions: 0, ideas: 0 }))
-      .toBe('1 of 3 live. 2 items in progress.')
-    expect(dayLine({ label: 'Fri 13', items: [item('piece:x', 'live'), item('off-fri-a', 'live')], decisions: 0, ideas: 0 })).toBe('Done: everything on it is live.')
+      .toBe('1 of 3 posted. 2 items in progress.')
+    expect(dayLine({ label: 'Fri 13', items: [item('piece:x', 'live'), item('off-fri-a', 'live')], decisions: 0, ideas: 0 })).toBe('Done: everything on it is posted.')
     expect(dayLine({ label: 'Fri 13', items: [item('off-fri-a', 'scheduled')], decisions: 0, ideas: 0 })).toBe('One item in progress.')
   })
   it('on the board itself: a post out beside one not out is never Done', () => {
@@ -75,12 +75,12 @@ describe('a day says Done only when everything on it is live', () => {
     const fri = model(v, 'fri')
     expect(fri.items.map(i => i.stage.key).sort()).toEqual(['approved', 'live'])
     expect(fri.line).not.toMatch(/^Done/)
-    expect(fri.line).toBe('1 of 2 live. One item in progress.')
+    expect(fri.line).toBe('1 of 2 posted. One item in progress.')
   })
 })
 
 describe('the Buffer send the done-check saw is the post going out, said as Buffer\'s', () => {
-  it('draws the item live with "Buffer shows it sent", and its day done', () => {
+  it('draws the item live with "Buffer, which sends the posts, shows it was sent", and its day done', () => {
     // Thu 12's Git carousel: Buffer sent it on Fri 13.
     const git = { id: 'gitbroke', format: 'Explainer carousel, 5 cards, 4:5', hook: "Anthropic's AI wrote so much code Git could not keep up.", copy: 'Git broke.' }
     const items = [row(git, W09, 'thu', '2026-11-12', { posts: [live('instagram', '2026-11-13T18:46:00Z', 'b1', 'https://www.instagram.com/p/abc/'), live('substack-notes', '2026-11-13T18:45:00Z', 'b2')] })]
@@ -89,8 +89,8 @@ describe('the Buffer send the done-check saw is the post going out, said as Buff
     expect(thu.items[0]).toMatchObject({ stage: { key: 'live' }, next: null, missed: false })
     expect(thu.items[0].links).toEqual([{ label: 'Instagram', href: 'https://www.instagram.com/p/abc/' }])
     const day = v.days.find(d => d.day === 'thu')!
-    expect(day.next).toMatch(/^Live on Substack Notes, Instagram\. Buffer shows it sent, Fri 13 Nov/)
-    expect(thu.line).toBe('Done: everything on it is live.')
+    expect(day.next).toMatch(/^Live on Substack Notes, Instagram\. Buffer, which sends the posts, shows it was sent, Fri 13 Nov/)
+    expect(thu.line).toBe('Done: everything on it is posted.')
   })
 })
 
@@ -150,13 +150,13 @@ describe('a narrative lock follows its piece, never its day', () => {
     expect(v.days.find(d => d.day === 'fri')!.detail.find(x => x.h === 'Narrative lock')!.p).toBe('Not written yet')
     const tue = model(v, 'tue').items.find(x => x.piece_id === FRI_OLD)!
     expect(tue).toMatchObject({ stage: { key: 'branded' }, missed: false })
-    expect(tue.line).toMatch(/^Branded: its narrative lock is signed for Tue 17/)
+    expect(tue.line).toMatch(/^Its story is agreed and it is planned for Tue 17/)
     // The day after, it is Late on its own step, still Branded (Ruling, Krish, 2026-11-18); the day after that, Missed.
     const next = buildView({ ...i, now: new Date('2026-11-18T15:00:00Z') })
-    expect(model(next, 'tue').items.find(x => x.piece_id === FRI_OLD)).toMatchObject({ missed: false, stage: { key: 'branded' }, line: expect.stringMatching(/^Late: Tue 17 passed\. It stays on its next step until the end of Wed 18.* Branded: its narrative lock is signed for Tue 17/) })
-    expect(model(next, 'tue').line).toMatch(/^Late: Tue 17 passed/)
+    expect(model(next, 'tue').items.find(x => x.piece_id === FRI_OLD)).toMatchObject({ missed: false, stage: { key: 'branded' }, line: expect.stringMatching(/^Late: Tue 17 has passed\. You can still finish it until the end of Wed 18.* Its story is agreed and it is planned for Tue 17/) })
+    expect(model(next, 'tue').line).toMatch(/^Late: Tue 17 has passed/)
     const later = buildView({ ...i, now: new Date('2026-11-19T15:00:00Z') })
-    expect(model(later, 'tue').items.find(x => x.piece_id === FRI_OLD)).toMatchObject({ missed: true, line: expect.stringMatching(/^Missed: Tue 17 passed/) })
+    expect(model(later, 'tue').items.find(x => x.piece_id === FRI_OLD)).toMatchObject({ missed: true, line: expect.stringMatching(/^Missed: Tue 17 has passed/) })
   })
 })
 
@@ -271,7 +271,7 @@ describe('scripts agreed before the production pick: the look is his next press,
     const it = mon.items[0]
     expect(it.stage.key).toBe('branded')
     expect(it.path.map(s => s.state)).toEqual(['done', 'current', 'todo', 'todo', 'todo'])
-    expect(it.line).toMatch(/^Branded\. Scripts approved\. Pick the look/)
+    expect(it.line).toMatch(/^Story agreed\. You have approved the scripts\. Pick how the video will look/)
     expect(it.decision).toBe(true)
     expect(it.next).toMatchObject({ kind: 'press', op: 'look', label: 'Pick the look', body: { piece_id: MON },
       choose: { path: 'production', required: true, options: [{ value: 'face-with-proof', label: 'Face with proof (recommended)' }, { value: 'explainer-board', label: 'Explainer board' }] } })
@@ -454,15 +454,15 @@ describe('his "Signed." is one press on the piece whose lock is written and not 
     locks: { tue: lockText(TUE, 'tue'), wed: lockText(WED, 'wed') }, research_files: { wed: true },
     formats: { production: [{ id: 'face-with-proof', name: 'Face with proof', pitch: 'x', status: 'live' }], script: [] }, approvals: [approval(W16, 'tue', TUE), approval(W16, 'wed', WED)], items: [], all_items: [], plans: {},
   } as unknown as ViewInputs)
-  it('Tue 17 and Wed 18: Sign the lock is the card\'s press, bound to the lock as it stands, with the lock to read', () => {
+  it('Tue 17 and Wed 18: Sign off the story is the card\'s press, bound to the lock as it stands, with the lock to read', () => {
     const v = buildView(inputs())
     for (const [day, id] of [['tue', TUE], ['wed', WED]] as const) {
       const it = model(v, day).items.find(x => x.piece_id === id)!
-      expect(it.next, day).toMatchObject({ kind: 'press', label: 'Sign the lock', collection: 'picks', id: `${day}-lock-words-${id.slice(0, 8)}`,
+      expect(it.next, day).toMatchObject({ kind: 'press', label: 'Sign off the story', collection: 'picks', id: `${day}-lock-words-${id.slice(0, 8)}`,
         body: { kind: 'sign_lock', day, via: 'words', approved: true, piece_id: id, lock_path: `docs/plans/${W16}-week/narrative-lock-${day}.md` },
         words: { path: 'words', required: true } })
       expect(it.decision).toBe(true)
-      expect(it.read.sources[0]).toMatchObject({ label: `The narrative lock (narrative-lock-${day}.md)` })
+      expect(it.read.sources[0]).toMatchObject({ label: `The story as it is written (narrative-lock-${day}.md)` })
     }
   })
   it('his words saved there sign it: Tue 17\'s piece is Branded and the press is gone', () => {
@@ -472,7 +472,7 @@ describe('his "Signed." is one press on the piece whose lock is written and not 
       said_where: 'the Publish Board in Control Centre', session_ref: 'https://controlcenter.krishraja.com/#/content?week=2026-11-16&day=tue' } }
     const it = model(buildView(inputs([doc])), 'tue').items[0]
     expect(it.stage.key).toBe('branded')
-    expect(it.next).not.toMatchObject({ label: 'Sign the lock' })
+    expect(it.next).not.toMatchObject({ label: 'Sign off the story' })
     // Then his production pick leads, as on a series day.
     expect(it.next).toMatchObject({ kind: 'press', op: 'look', label: 'Pick the look' })
     expect(it.decision).toBe(true)
@@ -480,7 +480,7 @@ describe('his "Signed." is one press on the piece whose lock is written and not 
     expect(it.others.map(a => a.label)).not.toContain('Pick the look')
     // A lock changed after his words is not signed by them.
     const changed = { ...inputs([doc]), locks: { tue: `${lockText(TUE, 'tue')}\nOne more line.` } } as ViewInputs
-    expect(model(buildView(changed), 'tue').items[0].next).toMatchObject({ label: 'Sign the lock' })
+    expect(model(buildView(changed), 'tue').items[0].next).toMatchObject({ label: 'Sign off the story' })
   })
 })
 
@@ -492,9 +492,9 @@ describe('the live check on a sent post (Krish, 2026-11-19)', () => {
     const bad = growthPost({ ...sent, verify: { at: '2026-11-19T17:20:00.000Z', ok: false, passed: 4, failed: ['a carousel went out with no audio track: only pictures, no video and no music'] } }, 'buffer_sent')!
     const good = growthPost({ ...sent, verify: { at: '2026-11-19T17:20:00.000Z', ok: true, passed: 6, failed: [] } }, 'buffer_sent')!
     const none = growthPost(sent, 'buffer_sent')!
-    expect(growthLiveLine([bad])).toMatch(/did not all go out right: Instagram: a carousel went out with no audio track/)
-    expect(growthLiveLine([good])).toMatch(/Checked live: every post matches how it was made/)
-    expect(growthLiveLine([none])).not.toMatch(/Checked/)
+    expect(growthLiveLine([bad])).toMatch(/Something is wrong with what went out: Instagram: a carousel went out with no audio track/)
+    expect(growthLiveLine([good])).toMatch(/Every post was checked after it went out, and each one is right/)
+    expect(growthLiveLine([none])).not.toMatch(/was checked/)
     // Only a check may report a verdict: Growth's own record cannot claim one.
     expect(growthPost({ ...sent, verify: { at: '2026-11-19T17:20:00.000Z', ok: true, passed: 6, failed: [] } })!.verify).toBeUndefined()
   })

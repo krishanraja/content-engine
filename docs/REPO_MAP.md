@@ -3322,6 +3322,15 @@ The one state every item on a day is in (docs/PUBLISH_BOARDS.md, "Where everythi
 - `function nextStyle(meta: Body, pick: StylePick, at: string): SavedStyle`
 - `async function saveStyle(db: SupabaseClient, pieceId: string, pick: StylePick, now = new Date()): Promise<SavedStyle>`
 
+### `apps/control-plane/api/board/_styleWords.ts`
+
+What each style, caption, look and template looks like, in words anyone can follow (Ruling, Krish, 2026-12-25:
+
+- `const MOTION_LINES: Lines`
+- `const CAPTION_LINES: Lines`
+- `const LOOK_LINES: Lines`
+- `const TEMPLATE_LINES: Lines`
+
 ### `apps/control-plane/api/board/_takesIn.ts`
 
 His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I press approve script, the new board

@@ -113,12 +113,12 @@ describe('his Approve scripts counts the moment he presses it; a held send is sa
   const said = { words: 'Approve', said_at: '2026-11-17T14:57:28Z', said_where: 'the Publish Board in Control Centre', session_ref: 'https://controlcenter.krishraja.com/#/content', at: '2026-11-17T14:57:28Z' }
   const approval = (send: Body | null) => ({ kind: 'approve_scripts', day: 'tue', via: 'words', approved: true, piece_id: FRI, texts: { long: 'Long words.', short: 'Short words.' },
     titles: { long: 'L', short: 'S' }, folder_title: 'F', ...said, ...(send ? { send } : {}) })
-  const HELD = { at: 'x', by: 'content-engine server', status: 'held', error: "these words have not passed the scripts' check, so nothing was sent: a session checks them" }
+  const HELD = { at: 'x', by: 'content-engine server', status: 'held', error: "these words have not passed the script check yet, so nothing was sent: a session checks them" }
 
   // F50 (Krish, 2026-11-17): in his words, never the engine's, and his Approve is the way on.
   it('says in plain words that his scripts never reached his Teleprompter, and that Approve sends them', () => {
     const h = heldSend({ pieces: [], picks: [{ doc_id: wordsDocId('tue', 'scripts', FRI), body: approval(HELD) }] }, FRI)!
-    expect(h.line).toBe('Your approved scripts are saved (Tue 17 Nov) but never reached your Teleprompter: the send waited on checks. '
+    expect(h.line).toBe('Your approved scripts are saved (Tue 17 Nov) but never reached your Teleprompter: they were waiting for checks. '
       + 'Read or edit them, then press Approve to send exactly those words to your Teleprompter.')
     expect(h.line).not.toMatch(/\.py|making|session/)
   })

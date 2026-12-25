@@ -118,8 +118,8 @@ INK = '#0B0B0F'
 DRAWN_CAPTIONS = ('art-directed',)
 # Motion styles this file draws a statement for; any other motion style is not drawn.
 DRAWN_MOTION = ('ai-music-slam',)
-KIND_WORDS = {'face': 'You on camera', 'logo': 'Logo or wordmark', 'real_image': 'Real photo or footage', 'screenshot': 'Screenshot of the real page',
-              'social_post': 'A real social post', 'motion': 'Motion design', 'generated': 'Generated scene', 'humour': 'A gag'}
+KIND_WORDS = {'face': 'You on camera', 'logo': 'A logo', 'real_image': 'Real photo or footage', 'screenshot': 'Screenshot of the real page',
+              'social_post': 'A real social post', 'motion': 'Animated graphics', 'generated': 'A scene made by AI', 'humour': 'A funny picture'}
 
 
 def key_word(words, mark):

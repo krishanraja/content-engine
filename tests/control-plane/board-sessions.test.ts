@@ -49,7 +49,7 @@ describe('every copied prompt carries how to report back, with no key in it', ()
   })
 
   it('is added once however often it is applied, and says the day for a day with no piece', () => {
-    const days = [{ day: 'tue', date: '2026-11-17', piece_id: null, who: 'growth', actions: [{ kind: 'prompt', label: 'Copy prompt for Growth', prompt: 'Post it.' }] }]
+    const days = [{ day: 'tue', date: '2026-11-17', piece_id: null, who: 'growth', actions: [{ kind: 'prompt', label: 'Copy the prompt for the posting program (Growth)', prompt: 'Post it.' }] }]
     withWriteBack(WEEK, days); withWriteBack(WEEK, days)
     const p = String(days[0].actions[0].prompt)
     expect(p.split(WRITE_BACK_HEAD).length - 1).toBe(1)

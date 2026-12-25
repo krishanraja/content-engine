@@ -39,9 +39,9 @@ describe('the view: thumbs on a day', () => {
     expect(t.options.map(o => [o.id, o.files.map(f => f.shape), o.critic.best, o.critic.blocking, Boolean(o.press)])).toEqual([
       ['a', ['tall', 'wide'], false, false, true], ['b', ['tall', 'wide'], true, false, true], ['c', ['tall', 'wide'], false, true, false]])
     expect(t.options[0].files[0]).toEqual({ shape: 'tall', src: `/api/board/${WEEK}/drive/${did('atall')}`, drive: { file_id: did('atall'), url: `https://drive.google.com/file/d/${did('atall')}/view` }, sha256: sha('atall') })
-    expect(t.options[2].critic.line).toBe('Held by the critic. A logo the headline does not name.')
+    expect(t.options[2].critic.line).toBe('Not good enough to use. A logo the headline does not name.')
     expect(t.options[1].press).toEqual({ kind: 'press', label: 'Pick', op: 'thumb-pick', body: { piece_id: PIECE, set_sha256: SET.set_sha256, verdict: 'pick', option: 'b' }, stamp: [],
-      done: 'Picked. Option B is the thumbnail; it goes out with the cuts.' })
+      done: 'Chosen. Option B is now the thumbnail, and it goes out with the videos.' })
     expect(t.not_this).toMatchObject({ label: 'Not this', op: 'thumb-pick', body: { piece_id: PIECE, set_sha256: SET.set_sha256, verdict: 'not_this' }, words: { path: 'words', required: false } })
     expect(t.grid_mock).toMatchObject({ src: `/api/board/${WEEK}/drive/${did('mock')}`, past_read: 5 })
     expect(t.answer).toBeNull()
@@ -51,7 +51,7 @@ describe('the view: thumbs on a day', () => {
     const p = thumbsPress(dayThumbs(WEEK, ROW))!
     expect(p).toMatchObject({ label: 'Pick the thumbnail', op: 'thumb-pick', body: { piece_id: PIECE, set_sha256: SET.set_sha256, verdict: 'pick' } })
     expect(p.body.option).toBeUndefined()
-    expect(p.choose).toEqual({ path: 'option', ask: 'Which thumbnail?', multi: false, required: true, options: [{ value: 'b', label: "Option B (the critic's pick)" }, { value: 'a', label: 'Option A' }] })
+    expect(p.choose).toEqual({ path: 'option', ask: 'Which thumbnail?', multi: false, required: true, options: [{ value: 'b', label: "Option B (the AI reviewer's favourite)" }, { value: 'a', label: 'Option A' }] })
   })
 
   it('carries no press until every file is in Drive, and none of a set the critic has not judged or holds back whole', () => {
@@ -66,7 +66,7 @@ describe('the view: thumbs on a day', () => {
 
   it('says his answer once it is there, with no press', () => {
     const picked = dayThumbs(WEEK, withSet({ ...SET, pick: { option: 'b', files: OPTIONS[1].files, decision: 'picked on the board', at: NOW, by: 'Krish' } }))!
-    expect([picked.state, picked.line, picked.answer, picked.not_this, picked.options.some(o => o.press)]).toEqual(['picked', 'You picked option B on the board. A session files it with the cuts.',
+    expect([picked.state, picked.line, picked.answer, picked.not_this, picked.options.some(o => o.press)]).toEqual(['picked', 'You picked option B here. An AI session adds it to the videos.',
       { said: 'picked', option: 'b', how: 'picked on the board', words: null, at: NOW }, null, false])
     const redraw = dayThumbs(WEEK, withSet({ ...SET, redraw: { decision: 'not this: draw them again', words: 'Too busy.', at: NOW, by: 'Krish' } }))!
     expect([redraw.state, redraw.answer?.words]).toEqual(['redraw', 'Too busy.'])

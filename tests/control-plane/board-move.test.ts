@@ -153,7 +153,7 @@ describe('a move, the one write', () => {
     const { db, t, calls } = fakeDb()
     const out = await moveItem(db, { item: `engine:${W1}:fuelgauge`, version: 0, from: { week: W1, day: 'tue' }, to: { date: '2026-11-25' } }, deps())
     expect(out.status).toBe(200)
-    expect(out.body).toMatchObject({ ok: true, state: 'approved', week: W2, day: 'wed', date: '2026-11-25', line: 'Moved to Wed 25 Nov. Approved for that day.' })
+    expect(out.body).toMatchObject({ ok: true, state: 'approved', week: W2, day: 'wed', date: '2026-11-25', line: 'Moved to Wed 25 Nov. It is approved for that day.' })
     const move = calls.find(c => c.fn === 'offday_item_move')!.p
     // Nothing to take off Tuesday (he never approved it there); his Approve for Wednesday, bound to the words shown.
     expect(move.writes.map((w: Body) => [w.week, w.id])).toEqual([[W2, 'off-wed-fuelgauge']])
@@ -202,7 +202,7 @@ describe('a move, the one write', () => {
     expect((await moveItem(gn.db, { item: `engine:${W1}:goodnews`, version: 0, from: { week: W1, day: 'sat' }, to: { date: '2026-11-20' } }, deps())).status).toBe(200)
   })
 
-  it('goes back to his Ideas for Later as his File for later, and from there onto any day', async () => {
+  it('goes back to his Ideas for Later as his Save for later, and from there onto any day', async () => {
     const { db, t } = fakeDb({ offday_items: [row({})], board_documents: [approveDoc(W1, 'tue', 'burntokens')] })
     const later = await moveItem(db, { item: `engine:${W1}:burntokens`, version: 1, from: { week: W1, day: 'tue' }, to: 'later' }, deps())
     expect(later.body).toMatchObject({ ok: true, state: 'later', week: null, line: 'Back in your Ideas for Later.' })
@@ -264,8 +264,8 @@ describe('every place that names the day follows the one place', () => {
     // 5. The research library follows a piece he records; this post has none.
     expect(followed).toEqual([])
     // 6. What Growth already scheduled for Tuesday is said plainly until Growth moves it.
-    expect(out.body.elsewhere).toEqual(['Still scheduled for Tue 17 on Instagram: move it there too'])
-    expect(moved.elsewhere).toEqual(['Still scheduled for Tue 17 on Instagram: move it there too'])
+    expect(out.body.elsewhere).toEqual(['It is still scheduled for Tue 17 on Instagram, so move it there too'])
+    expect(moved.elsewhere).toEqual(['It is still scheduled for Tue 17 on Instagram, so move it there too'])
   })
 
   it('a piece he records moves its research rows in the library index too', async () => {
@@ -303,9 +303,9 @@ describe('every place that names the day follows the one place', () => {
   it('says a post Growth scheduled for a day it left, and nothing once Growth moved it', () => {
     const sched = (channel: string, due: string) => ({ state: 'scheduled' as const, channel, due_at: due, url: null, at: 'x', buffer_post_id: null })
     const r = row({ week: W2, day: 'thu', date: '2026-11-26', posts: [sched('tiktok', '2026-11-17T22:30:00.000Z'), sched('instagram', '2026-11-26T17:30:00.000Z')] })
-    expect(elsewhereLines(r, NOW)).toEqual(['Still scheduled for Tue 17 on TikTok: move it there too'])
+    expect(elsewhereLines(r, NOW)).toEqual(['It is still scheduled for Tue 17 on TikTok, so move it there too'])
     expect(elsewhereLines({ ...r, posts: [sched('tiktok', '2026-11-26T22:30:00.000Z')] }, NOW)).toEqual([])
-    expect(elsewhereLines({ ...r, state: 'later', week: null, day: null, date: null }, NOW)).toEqual(['Still scheduled for Tue 17 on TikTok: take it off there too', 'Still scheduled for Thu 26 on Instagram: take it off there too'])
+    expect(elsewhereLines({ ...r, state: 'later', week: null, day: null, date: null }, NOW)).toEqual(['It is still scheduled for Tue 17 on TikTok, so remove it there too', 'It is still scheduled for Thu 26 on Instagram, so remove it there too'])
   })
 })
 
@@ -369,17 +369,17 @@ describe('Growth marks its own off-day posts on the board, from its own record',
     const { db, t } = fakeDb({ offday_items: [shell], board_documents: [shellDoc] })
     const report = (posts: Body[]) => reportPosts(db, W, { posts }, now)
     expect((await report([{ option: 'off-tue-shell', state: 'made', at: '2026-11-09T20:00:00Z' }])).body).toEqual({ ok: true, items: 1, unknown: 0 })
-    expect(viewOf(t).days.find(d => d.day === 'tue')!.next).toMatch(/^Approved\. It is made and with Growth, which schedules it for the day/)
+    expect(viewOf(t).days.find(d => d.day === 'tue')!.next).toMatch(/^Approved\. It is made, and the posting program schedules it for the day/)
     const channels = ['instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x']
     await report(channels.map((c, k) => ({ option: 'off-tue-shell', state: 'scheduled', channel: c, due_at: `2026-11-10T17:${30 + k}:00Z`, buffer_post_id: `b${k}` })))
     const scheduled = viewOf(t).days.find(d => d.day === 'tue')!
-    expect(scheduled.next).toMatch(/^Approved\. Growth scheduled it on Instagram, Facebook, TikTok, YouTube, Threads, X/)
+    expect(scheduled.next).toMatch(/^Approved\. It is scheduled on Instagram, Facebook, TikTok, YouTube, Threads, X/)
     // Until Growth's record says it went out, his It's live stays one press away.
     expect(scheduled.actions.some(a => a.kind === 'press' && /^It's live/.test(a.label))).toBe(true)
     expect(scheduled.who).toBe('growth')
     await report(channels.map((c, k) => ({ option: 'off-tue-shell', state: 'live', channel: c, url: `https://example.org/${c}/1`, at: `2026-11-10T${k < 3 ? '17' : '18'}:${k < 3 ? 34 + k : 20 + k}:00Z`, buffer_post_id: `b${k}` })))
     const tue = viewOf(t).days.find(d => d.day === 'tue')!
-    expect([tue.who, tue.next]).toEqual(['done', 'Live on Instagram, Facebook, TikTok, YouTube, Threads, X. Growth posted it, Tue 10 Nov, 13:25'])
+    expect([tue.who, tue.next]).toEqual(['done', 'Live on Instagram, Facebook, TikTok, YouTube, Threads, X. The posting program posted it, Tue 10 Nov, 13:25'])
     // Out by Growth's own record: nothing left for him to press.
     expect(tue.actions.some(a => a.kind === 'press' && /^It's live/.test(a.label))).toBe(false)
     expect(tue.posted.filter(p => p.by === 'growth').map(p => [p.label, p.href])).toEqual(channels.map(c => [expect.any(String), `https://example.org/${c}/1`]))

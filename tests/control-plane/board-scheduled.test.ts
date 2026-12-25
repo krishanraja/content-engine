@@ -33,7 +33,7 @@ describe('a piece Growth has scheduled', () => {
     expect(viewProblems(view)).toEqual([])
     const friday = view.days.find(d => d.day === 'fri')!
     expect(friday.who).toBe('stuck')
-    expect(friday.next).toMatch(/rebuild/)
+    expect(friday.next).toMatch(/make the files again/)
     expect(friday.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
     expect(friday.actions.some(a => a.kind === 'press' && ['yes-fri-board', 'fri-publish'].includes(a.id))).toBe(false)
   })
@@ -48,10 +48,10 @@ describe('a piece Growth has scheduled', () => {
 
   it('says when it goes out, from Growth\'s record, and the piece is Scheduled', () => {
     const before = buildView(inputs()).days.find(d => d.day === 'fri')!
-    expect(before.next).toBe('Approved in your words. Ready to post: Growth posts it on the day')
+    expect(before.next).toBe('You approved this in your own words. Ready to post. The posting program posts it on the day')
     const v = buildView(inputs({ ticks: [notes] }))
     const fri = v.days.find(d => d.day === 'fri')!
-    expect(fri.next).toBe('Approved in your words. Scheduled: Substack Notes, from Fri 13 Nov, 12:40')
+    expect(fri.next).toBe('You approved this in your own words. Scheduled: Substack Notes, from Fri 13 Nov, 12:40')
     expect(fri.pieces[0].stage).toEqual({ state: 'scheduled', label: 'Scheduled on Substack Notes for Fri 13 Nov, 12:40', at: '2026-11-13T17:40:00.000Z', links: [] })
     // The day's approved option is the day's piece: one stage, never two (Wed 11 read "Missed" on its option while the day
     // was published on every channel).
@@ -76,7 +76,7 @@ describe('a piece Growth has scheduled', () => {
     expect(viewProblems(saturday)).toEqual([])
     const fri = saturday.days.find(d => d.day === 'fri')!
     expect(fri.next).toMatch(/^Late:/)
-    expect(fri.next).toContain('without a post link')
+    expect(fri.next).toContain('there is no link to the post yet')
     expect(fri.actions.some(a => a.kind === 'prompt' && a.label.includes('Growth'))).toBe(false)
     expect(fri.pieces[0].stage?.state).toBe('made')
     expect(fri.posted).toEqual([])
@@ -142,10 +142,10 @@ describe('what is not filed yet is said, never guessed', () => {
   it('names a missing lock and missing scripts, and never shows them as done', () => {
     const fresh = { ...piece, meta: { materials: [{ id: 'r', title: 'research.md', kind: 'paste', content: 'x', at: AT }] } }
     const story = buildView(inputs({ pieces: [fresh], picks: [], locks: {}, research_files: { fri: true } })).days.find(d => d.day === 'fri')!
-    expect(story.next).toBe('No narrative lock and no approved scripts are filed yet. If you settled them in a session, file them from that session; if not, settle the story in a short session and sign the narrative lock')
+    expect(story.next).toBe('The agreed story and the approved scripts are not saved here yet. If you agreed them in an AI session, ask that session to save them here. If not, agree the story in a short AI session, then sign it off')
     expect(story.detail.find(x => x.h === 'Scripts')?.p).toBe("Not filed yet: none on the piece's record and none sent to your Teleprompter")
     const look = buildView(inputs({ pieces: [fresh], picks: [] })).days.find(d => d.day === 'fri')!
-    expect(look.next).toBe('Pick the look: the recommended one, another, or fold in your inspiration. No approved scripts are filed yet: if you approved them in a session, file them from that session')
+    expect(look.next).toBe('Pick how the video will look: the recommended look, another one, or one that uses your saved inspiration. No approved scripts are saved here yet. If you approved them in an AI session, ask that session to save them here')
     expect(look.detail.find(x => x.h === 'Narrative lock')?.p).toBe('Approved in your words: "yes", Sat 7 Nov')
   })
 })

@@ -17,8 +17,8 @@
       "title": "Sound effects",
       "presses": "each",
       "writes": "config/sfx-approved.json",
-      "ask": "Twelve sound effects, each a second or two long, for the one big moment in a video: a word slamming in, a stamp landing, a ding as a number counts up. Play each one and say whether you would want to hear it in one of your cuts.",
-      "why": "Approve puts that sound on the short list a cut may use, and a cut uses at most one sound, on its big moment. Not this keeps it out for good. Neither press publishes anything. Until you approve one, every cut goes out with no sound effect.",
+      "ask": "Twelve sound effects, each a second or two long, for the one big moment in a video. For example: a thud when a word lands, a stamp, or a ding while a number counts up. Play each one, then say if you would want to hear it in one of your videos.",
+      "why": "If you press Approve, your videos can use that sound. Each video uses one sound at most. If you press Not this, the sound is never used. Neither button posts anything. Until you approve a sound, your videos have no sound effects.",
       "from": "Epidemic Sound, on your plan, which covers sound effects in published video (29 Oct 2026)",
       "items": [
         {
@@ -262,23 +262,23 @@
           "bytes": 395306
         }
       ],
-      "note": "Still current: checked on 27 Nov 2026. Nothing about sound effects has changed since these were chosen on 13 Nov, and none is approved yet."
+      "note": "Checked on 27 Nov 2026. These sounds were chosen on 13 Nov and are still the right ones to choose from. None is approved yet."
     },
     {
       "id": "golden",
-      "title": "Golden frames",
+      "title": "Pictures that show your standard (golden frames)",
       "presses": "each",
       "writes": "config/ve/golden-frames.json",
       "want": {
         "min": 5,
         "max": 10
       },
-      "ask": "Frames from your own published cuts. Approve each one that looks the way every new cut should look.",
-      "why": "An approved frame becomes a reference picture: the engine's reviewer judges every new cut against these frames before the cut reaches you. Not this keeps a frame out. Until five are approved, the reviewer compares new cuts with your Mon 26 Oct cut only.",
+      "ask": "These are still pictures from videos you have already posted. Approve each one that looks the way every new video should look.",
+      "why": "Every new video is compared with the pictures you approve before it reaches you. If you press Not this, that picture is not used. Until five are approved, new videos are compared only with your video from Mon 26 Oct.",
       "items": [
         {
           "id": "mon26-tall-00047",
-          "title": "MILLIONS MADE FRIENDS arrives word by word as you say it",
+          "title": "The words MILLIONS MADE FRIENDS appear one by one as you say them",
           "kind": "image",
           "mime": "image/jpeg",
           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
@@ -300,7 +300,7 @@
         },
         {
           "id": "mon26-tall-00200",
-          "title": "A torn receipt whose mint figure matches the caption's mint chip",
+          "title": "A torn receipt. Its green number matches the green box in the caption",
           "kind": "image",
           "mime": "image/jpeg",
           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
@@ -322,7 +322,7 @@
         },
         {
           "id": "mon26-tall-00275",
-          "title": "An article blurred except the phrase you quote",
+          "title": "A blurred article, with only the words you quote in focus",
           "kind": "image",
           "mime": "image/jpeg",
           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
@@ -344,7 +344,7 @@
         },
         {
           "id": "mon26-wide-01651",
-          "title": "Comparison receipts beside you: proof that sums up",
+          "title": "Receipts beside you, compared side by side, with totals that add up",
           "kind": "image",
           "mime": "image/jpeg",
           "piece_id": "b358e788-209f-427b-a84d-1f79a8ebb430",
@@ -575,17 +575,17 @@
           }
         }
       ],
-      "note": "Checked on 27 Nov 2026 against today's video standards: 4 of the 12 frames chosen on 13 Nov still meet them. 8 were taken off because they show the corner logo, the series label or a prediction, none of which a cut carries now. Five are wanted, so more frames are added from your next approved cuts."
+      "note": "Checked on 27 Nov 2026. 12 pictures were chosen on 13 Nov, and 4 of them still match how your videos look today. 8 were taken off because they show the corner logo, the series name or a prediction, and your videos no longer have those. Five are needed, so more pictures will be added from the next videos you approve."
     },
     {
       "id": "gate2",
-      "title": "Gate 2: face-with-proof at 16:9",
+      "title": "Layout for wide videos (Gate 2)",
       "presses": "card",
       "lock": "face-with-proof@16:9",
       "writes": "config/ve/design-lock.json",
-      "ask": "Four frames, one for each beat of the wide layout (hook, face, proof, close), from your published Mon 2 Nov wide cut. Approve them and they become the 16:9 lock every wide cut is checked against.",
-      "why": "The 9:16 lock is frozen; the 16:9 one is still a draft, so no wide cut has key frames to match.",
-      "note": "Taken off your board on 27 Nov 2026: its four frames show a look the cuts no longer use. It comes back with frames in today's look once ve draws wide cuts.",
+      "ask": "Four pictures from the wide video you posted on Mon 2 Nov: the opening, you talking, the evidence, and the ending. If you approve them, the layout of every wide video is checked against them.",
+      "why": "The layout for tall videos is already agreed. The one for wide videos is not, so there is nothing to check wide videos against yet.",
+      "note": "Taken off this page on 27 Nov 2026, because the four pictures show an old look. It comes back with new pictures once the program can make wide videos in today's look.",
       "from": {
         "piece_id": "9a0c97af-f0d6-4d12-a7ce-773c622d4b67",
         "piece": "Who trains your 2030 seniors",

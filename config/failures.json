@@ -2921,7 +2921,7 @@
         },
         {
           "file": "apps/control-plane/api/board/_presses.ts",
-          "contains": "has not passed the tone floor",
+          "contains": "has not been compared yet with the script that sets the standard (AI Music)",
           "how": "the Approve scripts press and his typed approval hold the send until the tone floor passed for those exact words"
         },
         {
@@ -4177,7 +4177,7 @@
       "guards": [
         {
           "file": "apps/control-plane/api/board/_weekModel.ts",
-          "contains": "Already in work:",
+          "contains": "You are already working on",
           "how": "an idea that is a piece or post approved or in work, on an earlier board or dated later, leaves the board, said in its repeats line",
           "test": "npx vitest run tests/control-plane/board-ideas-system.test.ts"
         },

@@ -173,7 +173,7 @@ export function withSavedNotes(model: WeekModel, rows: ViewInputs['comments']): 
     // Every card, at every stage, keeps his notes box and every note he saved on it (contract 1.33.0): the save press of
     // its prompts, or the same press made for it when it carries no prompt (a post that is scheduled or live).
     const own = [it.next, ...it.others].map(a => (a && a.kind === 'prompt' ? (a.notes?.save as PressAction | undefined) : undefined)).find(Boolean)
-    const save: PressAction = own ?? { ...thoughtPress(it.day, 'notes'), label: 'Save your note', done: 'Saved on the board, with the piece for good.',
+    const save: PressAction = own ?? { ...thoughtPress(it.day, 'notes'), label: 'Save your note', done: 'Saved here, and kept with this piece.',
       body: { ...thoughtPress(it.day, 'notes').body, use: 'claude_notes', title: it.title.slice(0, 300), ...(it.piece_id ? { piece_id: it.piece_id } : { item: it.key }) },
       words: { path: 'text', ask: 'Your note', required: true } }
     it.notes = { save, saved: savedNotesFor(rows, save.body) }
@@ -219,7 +219,7 @@ export interface DayView {
    *  /api/content-ideas/store?op=read&id=<id> (api/_pieceStore.ts; contract 1.1.0). */
   materials: ViewMaterial[]
   /** Contract 1.3.0, the ideas gate: every piece or option on the day that his approval does not hold there, and why.
-   *  Never hidden: "Held: not approved by you". */
+   *  Never hidden: "Waiting: you have not approved it". */
   held: Held[]
   /** Contract 1.7.0 (_drivePosts.ts): every post folder of the day in Drive's 3 Posts with everything made in it, each
    *  asset with its Drive file, a carousel's slides in order and its older versions; the post bound to an option says
@@ -242,7 +242,7 @@ export type DayCore = Omit<DayView, 'media' | 'thumbs' | 'pieces' | 'options' | 
 export type PathKey = 'research' | 'story' | 'look' | 'board' | 'record' | 'cut'
 export const PATH: Array<{ key: PathKey; label: string }> = [
   { key: 'research', label: 'Research' }, { key: 'story', label: 'Story' }, { key: 'look', label: 'Look' },
-  { key: 'board', label: 'Storyboard and script' }, { key: 'record', label: 'Record' }, { key: 'cut', label: 'Cut and publish' },
+  { key: 'board', label: 'Storyboard and script' }, { key: 'record', label: 'Record' }, { key: 'cut', label: 'Edit and publish' },
 ]
 /**
  * The steps from idea to publish (contract 1.5.0; approved mock M5: "Steps from idea to publish: Ideas, Agreed, Flesh
@@ -482,7 +482,7 @@ export function lockPieceId(text: string | null | undefined): string | null {
 }
 /** A piece's narrative lock: the week's lock that names it, wherever it is filed, else the day's own lock when that names
  *  no piece. A lock follows its piece, never its day: on 13 Nov Fri 20's piece was replaced and moved to Tue 17, and the
- *  new Fri 20 piece read as Branded from the lock Krish signed for the piece that left (narrative-lock-fri.md names
+ *  new Fri 20 piece read as Story agreed from the lock Krish signed for the piece that left (narrative-lock-fri.md names
  *  b019dbf8). */
 export function lockOf(locks: ViewInputs['locks'], day: PostedDay, pieceId: string): { text: string; day: PostedDay } | null {
   const id = pieceId.toLowerCase()
@@ -593,9 +593,9 @@ export function postingStarted(live: Pick<LiveDay, 'steps'>): boolean {
 /** One series day (Mon, Wed, Fri): its piece's next step from the record, the lock and the runs. */
 function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore {
   const week = i.week, date = dayDate(week, day)
-  const base = { day, date, label: short(week, day), kind: 'Essay and two cuts', series: SERIES[day], detail: [] as DayView['detail'] }
+  const base = { day, date, label: short(week, day), kind: 'Essay and two videos', series: SERIES[day], detail: [] as DayView['detail'] }
   if (!piece) {
-    return { ...base, title: 'No piece picked yet', piece_id: null, stop: 0, who: 'you', runs_on: 'A press on the board',
+    return { ...base, title: 'No idea picked yet', piece_id: null, stop: 0, who: 'you', runs_on: 'A press on the board',
       next: `Pick ${DAY_NAME[day]}'s idea from the options`, actions: [{ kind: 'open', label: 'Pick the idea', href: optionsTab(week, day) }] }
   }
   const id = String(piece.id).toLowerCase()
@@ -700,26 +700,26 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
   ]
   // A step a session settled with him somewhere the engine cannot see is never shown as done; the line says plainly
   // what is not on file yet, so it can be filed from that session.
-  const notFiled = [!signed ? 'your locked story' : '', !scriptsApproved && stepState(live, 'scripts') !== 'done' ? 'your approved scripts' : ''].filter(Boolean)
+  const notFiled = [!signed ? 'the agreed story' : '', !scriptsApproved && stepState(live, 'scripts') !== 'done' ? 'your approved scripts' : ''].filter(Boolean)
   const v = { ...base, title, piece_id: id, detail, path }
   const conversation = 'A conversation with you in a new Claude session'
   if (live.verdict === 'done') return { ...v, stop: 4, who: 'done', next: 'Published on every channel', runs_on: '', actions: [] }
   if (essayOut) return { ...v, stop: 4, who: 'done', next: liveLine(said), runs_on: '', actions: [] }
   if (current === 'research') {
     return { ...v, stop: 1, who: 'you', runs_on: 'Perplexity sonar-pro on the engine, or your own research dropped here',
-      next: 'Bring the evidence: research it now, or drop your Perplexity file on this day',
+      next: 'This piece needs its facts. Press Research it now, or add your own Perplexity research to this day',
       actions: [{ kind: 'research', label: 'Research it now', piece_id: id }, { kind: 'prompt', label: 'Copy Perplexity prompt', prompt: path.prompts.research }, materialPress(id)] }
   }
   if (current === 'story') {
     return { ...v, stop: 1, who: 'you', runs_on: conversation,
-      next: lock ? 'Read the narrative lock and sign it, or say what to change'
-        : `No narrative lock${notFiled.length > 1 ? ' and no approved scripts are' : ' is'} filed yet. If you settled ${notFiled.length > 1 ? 'them' : 'the story'} in a session, file ${notFiled.length > 1 ? 'them' : 'the lock'} from that session; if not, settle the story in a short session and sign the narrative lock`,
+      next: lock ? 'Read the story and sign it off, or say what to change'
+        : `${notFiled.length > 1 ? 'The agreed story and the approved scripts are' : 'The agreed story is'} not saved here yet. If you agreed ${notFiled.length > 1 ? 'them' : 'it'} in an AI session, ask that session to save ${notFiled.length > 1 ? 'them' : 'it'} here. If not, agree the story in a short AI session, then sign it off`,
       actions: [{ kind: 'prompt', label: 'Copy Claude prompt', prompt: path.prompts.story }] }
   }
   if (current === 'look') {
     return { ...v, stop: 2, who: 'you', runs_on: 'Your pick, here; a mock on your own footage if you want one',
-      next: `${scriptsApproved ? 'Scripts approved. ' : ''}Pick the look: the recommended one, another, or fold in your inspiration${notFiled.includes('your approved scripts') ? '. No approved scripts are filed yet: if you approved them in a session, file them from that session' : ''}`,
-      actions: [{ kind: 'look', label: 'Pick the look', piece_id: id }, { kind: 'prompt', label: 'Copy mock prompt', prompt: path.prompts.mock }] }
+      next: `${scriptsApproved ? 'You have approved the scripts. ' : ''}Pick how the video will look: the recommended look, another one, or one that uses your saved inspiration${notFiled.includes('your approved scripts') ? '. No approved scripts are saved here yet. If you approved them in an AI session, ask that session to save them here' : ''}`,
+      actions: [{ kind: 'look', label: 'Pick the look', piece_id: id }, { kind: 'prompt', label: 'Copy the prompt for a sample picture (mock)', prompt: path.prompts.mock }] }
   }
   if (current === 'board') {
     const made = ['workroom', 'draft', 'scripts'].every(k => stepState(live, k) === 'done')
@@ -727,23 +727,23 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
     if (made) {
       return { ...v, stop: 3, who: 'you', runs_on: 'Your press on the board, then the server sends them to your Teleprompter',
         // Remind, never refuse (Krish, 2026-11-09: "Remind"): no storyboard on file is said where he approves.
-        next: path.storyboard ? 'Read the storyboard and both scripts, and approve them as one'
-          : 'Approve the scripts. Reminder: no storyboard is on file yet; drop the session\'s storyboard here first, or approve anyway', actions: [{ kind: 'open', label: 'Read and approve', href: boardTab(week, day) }, { kind: 'prompt', label: 'Copy Claude prompt', prompt: path.prompts.storyboard }] }
+        next: path.storyboard ? 'Read the storyboard (the plan for the pictures) and both scripts, then approve them together'
+          : 'Approve the scripts. There is no storyboard (the plan for the pictures) saved here yet. You can add it first, or approve without it', actions: [{ kind: 'open', label: 'Read and approve', href: boardTab(week, day) }, { kind: 'prompt', label: 'Copy Claude prompt', prompt: path.prompts.storyboard }] }
     }
     return { ...v, stop: 2, who: failed ? 'stuck' : 'you', runs_on: `${conversation}, or ${GH('make-piece')}`, ...(make ? { run: make } : {}),
-      next: failed ? `${failed.key} failed${failed.note ? `: ${failed.note}` : ''}. Make it again` : 'Make the storyboard and the script together, before you record',
+      next: failed ? `The "${failed.key}" step did not work${failed.note ? `: ${failed.note}` : ''}. Make it again` : 'Make the storyboard (the plan for the pictures) and the scripts together, before you record',
       actions: [{ kind: 'prompt', label: 'Copy Claude prompt', prompt: path.prompts.storyboard },
-        { kind: 'run', label: 'Run the make on GitHub', job: 'make-piece', input: { piece_id: id }, runs_on: GH('make-piece') }] }
+        { kind: 'run', label: 'Make them now on GitHub', job: 'make-piece', input: { piece_id: id }, runs_on: GH('make-piece') }] }
   }
   if (current === 'record') {
     return { ...v, stop: 3, who: 'you', runs_on: 'You, then your home computer places each take on its piece',
-      next: 'Record both cuts from your Teleprompter; each take files itself', actions: [{ kind: 'open', label: 'Open Teleprompter', href: 'https://app.teleprompter.com' }] }
+      next: 'Record the long video and the short video from your Teleprompter. Each recording is saved for you', actions: [{ kind: 'open', label: 'Open Teleprompter', href: 'https://app.teleprompter.com' }] }
   }
   if (vid !== 'done') {
     const cut = i.runs['produce-day']
     return { ...v, stop: 3, who: 'you', ...(cut ? { run: cut } : {}), runs_on: `Your home computer overnight, or ${GH('produce-day')}`,
-      next: 'Both takes are in. Cut the videos now, or let tonight\'s overnight run do it',
-      actions: [{ kind: 'run', label: 'Cut the videos now', job: 'produce-day', input: { date, piece: id }, runs_on: GH('produce-day') }] }
+      next: 'Both recordings are in. Edit the videos now, or leave them and they are edited overnight',
+      actions: [{ kind: 'run', label: 'Edit the videos now', job: 'produce-day', input: { date, piece: id }, runs_on: GH('produce-day') }] }
   }
   const posting = postingStarted(live) || i.ticks?.some(t => t.updated_by === 'growth' && isObj(t.body)
     && t.body.done === true && t.body.day === day && String(t.body.piece_id || '').toLowerCase() === id)
@@ -757,15 +757,15 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
   if (!posting && yes?.approved) {
     if (reported.length && !queued.length) {
       return { ...v, stop: 4, who: 'growth', runs_on: 'Growth records the post link',
-        next: 'The scheduled time passed without a post link. Check the channel before retrying.', actions: [] }
+        next: 'The scheduled time has passed, but there is no link to the post yet. Check whether it was posted before you try again.', actions: [] }
     }
-    const when = queued.length ? `Scheduled: ${[...new Set(queued.map(q => q.label))].join(', ')}, from ${approvedWhen(queued[0].due_at)}` : 'Ready to post: Growth posts it on the day'
+    const when = queued.length ? `Scheduled: ${[...new Set(queued.map(q => q.label))].join(', ')}, from ${approvedWhen(queued[0].due_at)}` : 'Ready to post. The posting program posts it on the day'
     return { ...v, stop: 4, who: 'growth', runs_on: 'Growth posts it on the day',
-      next: `Approved${yes.via === 'words' ? ' in your words' : ''}. ${when}`,
-      actions: [{ kind: 'prompt', label: 'Copy prompt for Growth', prompt: `Post the ${DAY_NAME[day]} ${date} piece ${id} that Krish approved on the content-engine board (week of ${week}), from its 3 Posts folder.` }] }
+      next: `${yes.via === 'words' ? 'You approved this in your own words' : 'Approved'}. ${when}`,
+      actions: [{ kind: 'prompt', label: 'Copy the prompt for the posting program (Growth)', prompt: `Post the ${DAY_NAME[day]} ${date} piece ${id} that Krish approved on the content-engine board (week of ${week}), from its 3 Posts folder.` }] }
   }
   return { ...v, stop: posting ? 4 : 3, who: 'growth', runs_on: 'Growth posts it, after your Approve for publish',
-    next: posting ? 'Posting: some channels are out' : 'Watch both cuts and press Approve for publish',
+    next: posting ? 'It is being posted now. It is out in some places and not yet in others' : 'Watch both videos, then press Approve for publish',
     actions: [{ kind: 'open', label: 'Watch and approve', href: boardTab(week, day) }, ...(posting ? [] : [yesPress(i, day)])] }
 }
 
@@ -804,14 +804,14 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
   const marked = liveByDay(i.picks)[day]
   if (piece) {
     const live = liveDay(piece, date)
-    const title = String(piece.idea || 'Off-day piece').slice(0, 140)
-    if (live.verdict === 'done') return { ...base, kind: 'Off-day piece', title, stop: 4, who: 'done', next: 'Published', runs_on: '', actions: [] }
+    const title = String(piece.idea || 'Short post').slice(0, 140)
+    if (live.verdict === 'done') return { ...base, kind: 'Short post', title, stop: 4, who: 'done', next: 'Published', runs_on: '', actions: [] }
     // An off-day piece is out once any of its posts is: his "It's live", or a post Growth recorded (its tick, with its
     // link, which needs no press of his).
     const mine = postsFor(marked, { piece_id: String(piece.id).toLowerCase() })
-    if (mine.length) return { ...base, kind: 'Off-day piece', title, stop: 4, who: 'done', next: liveLine(mine), runs_on: '', actions: [] }
+    if (mine.length) return { ...base, kind: 'Short post', title, stop: 4, who: 'done', next: liveLine(mine), runs_on: '', actions: [] }
     const ticked = (i.ticks || []).filter(t => t.updated_by === 'growth' && isObj(t.body) && t.body.done === true && t.body.day === day)
-    if (ticked.length) return { ...base, kind: 'Off-day piece', title, stop: 4, who: 'done', next: `Live: Growth posted it on ${ticked.map(t => String(t.body.label || t.body.step)).join(', ')}`, runs_on: '', actions: [] }
+    if (ticked.length) return { ...base, kind: 'Short post', title, stop: 4, who: 'done', next: `Live: it was posted on ${ticked.map(t => String(t.body.label || t.body.step)).join(', ')}`, runs_on: '', actions: [] }
   }
   // An off-day option his Approve stands on, marked live by him: the day is out, led by the option that went out. An
   // approved option not marked live keeps its own It's live press on the day (buildView).
@@ -834,17 +834,17 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
       const gn = i.runs['saturday-goodnews']
       return { ...base, kind: 'Good news', title: "This week's good news", stop: 0, who: 'engine', ...(gn ? { run: gn } : {}),
         runs_on: `${GH('sunday-ideas')}, with the week's ideas; ${GH('saturday-goodnews')} by hand`,
-        next: running(gn) ? 'Finding the stories now' : 'The weekly ideas run brings the good news stories with the rest of the ideas; find them now if you want them sooner',
+        next: running(gn) ? 'Finding the stories now' : 'The good news stories come with the rest of the week\'s ideas. Press Find the stories now if you want them sooner',
         actions: [{ kind: 'run', label: 'Find the stories now', job: 'saturday-goodnews', input: { week }, runs_on: GH('saturday-goodnews') }] }
     }
     const si = i.runs['sunday-ideas']
-    return { ...base, kind: 'Off day', title: 'No options yet', stop: 0, who: 'engine', ...(si ? { run: si } : {}), runs_on: GH('sunday-ideas'),
-      next: 'The Sunday ideas run writes the off-day options', actions: [{ kind: 'run', label: 'Write the options now', job: 'sunday-ideas', input: { week }, runs_on: GH('sunday-ideas') }] }
+    return { ...base, kind: 'Off day', title: 'No ideas yet', stop: 0, who: 'engine', ...(si ? { run: si } : {}), runs_on: GH('sunday-ideas'),
+      next: 'The program writes the ideas for this day on Sunday', actions: [{ kind: 'run', label: 'Write the ideas now', job: 'sunday-ideas', input: { week }, runs_on: GH('sunday-ideas') }] }
   }
   const lead = chosen[0]
   if (!lead) {
-    return { ...base, kind: 'Off day', title: `${options.length} options to judge`, stop: 0, who: 'you', runs_on: 'Your presses on the board',
-      next: 'Approve, improve or reject each option', actions: [{ kind: 'open', label: `Judge the ${options.length} options`, href: optionsTab(week, day) }] }
+    return { ...base, kind: 'Off day', title: `${options.length} ideas to answer`, stop: 0, who: 'you', runs_on: 'Your presses on the board',
+      next: 'Approve, improve or reject each idea', actions: [{ kind: 'open', label: `Answer the ${options.length} ideas`, href: optionsTab(week, day) }] }
   }
   // The weekly good news (plan-week references/offdays.md, "The Saturday good news"): the weekly ideas run finds its
   // stories with the rest of the week's ideas (Ruling, Krish, 2026-11-11: the ideas board fills once a week in full,
@@ -856,14 +856,14 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
       const gn = i.runs['saturday-goodnews']
       return { ...base, kind: gnKind, title: String(weekly.o.hook || "This week's good news").slice(0, 140), stop: 1, who: 'engine', ...(gn ? { run: gn } : {}),
         runs_on: `${GH('sunday-ideas')}, with the week's ideas; ${GH('saturday-goodnews')} by hand`,
-        next: running(gn) ? 'Finding this week\'s good news stories now; they come back here' : 'This week\'s good news stories are not in yet: find them now and they come back here',
+        next: running(gn) ? 'Finding this week\'s good news stories now. They will appear here' : 'This week\'s good news stories are not here yet. Press Find the stories now, and they will appear here',
         actions: [{ kind: 'run', label: 'Find the stories now', job: 'saturday-goodnews', input: { week }, runs_on: GH('saturday-goodnews') }] }
     }
     const n = Array.isArray(weekly.o.stories) ? weekly.o.stories.length : 0
     return { ...base, kind: gnKind, title: String(weekly.o.hook || "This week's good news").slice(0, 140), stop: 2, who: date <= todayNY(i.now) ? 'growth' : 'engine', runs_on: 'content-engine makes the post from the stories shown, in a Claude session from the v5 Library',
-      next: `This week's good news is in: ${n} stories. content-engine makes the post, and its mock comes back for your yes`,
+      next: `This week's good news stories are here (${n}). The content program makes the post, and a sample comes back for you to approve`,
       actions: [{ kind: 'open', label: 'Read the stories', href: optionsTab(week, day) },
-        { kind: 'prompt', label: 'Copy the make prompt', prompt: `Make the ${DAY_NAME[day]} ${date} good-news post ${String(weekly.o.id)} from the ${n} stories on the content-engine board (week of ${week}).\n\n${offdayHead(makeRoute('good_news', String(weekly.o.format || ''))).trimEnd()}` }] }
+        { kind: 'prompt', label: 'Copy the prompt that makes this post', prompt: `Make the ${DAY_NAME[day]} ${date} good-news post ${String(weekly.o.id)} from the ${n} stories on the content-engine board (week of ${week}).\n\n${offdayHead(makeRoute('good_news', String(weekly.o.format || ''))).trimEnd()}` }] }
   }
   // An Improve still waits on its revision, unless his words in a session settled the option (`decided`): that settles
   // what it waits on, never whether it is approved (Thu 12 Nov showed "Your Improve has not come back" on a card he had
@@ -871,13 +871,13 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
   const improving = (x: { o: Body; b?: Body }) => !decided(x.o) && (sideVerdict(x.b, 'idea') === 'improve' || sideVerdict(x.b, 'direction') === 'improve')
   const waiting = chosen.filter(x => improving(x) && !x.o.revised)
   const o = lead.o, kind = `Off day: ${String(o.format || 'option').split(',')[0]}`
-  const title = waiting.length > 1 ? `${waiting.length} options waiting on your Improve: ${waiting.map(x => String(x.o.id)).join(', ')}` : String(o.hook || o.copy || o.id).slice(0, 140)
+  const title = waiting.length > 1 ? `${waiting.length} ideas waiting for the changes you asked for: ${waiting.map(x => String(x.o.id)).join(', ')}` : String(o.hook || o.copy || o.id).slice(0, 140)
   const improve = improving(lead)
   const rev = i.runs['offday-revise']
   if (improve && !o.revised) {
     return { ...base, kind, title, stop: 2, who: 'stuck', ...(rev ? { run: rev } : {}), runs_on: GH('offday-revise'),
-      next: running(rev) ? 'A revise run is going on GitHub now; the revised version comes back here when it ends' : 'Your Improve has not come back as a revision yet. Run it, and the revised version comes back here',
-      actions: [{ kind: 'run', label: 'Run my Improve', job: 'offday-revise', input: { week, option: `off-${day}-${String(o.id)}` }, runs_on: GH('offday-revise') }] }
+      next: running(rev) ? 'The program is making the changes you asked for now. The new version will appear here when it is ready' : 'The changes you asked for have not been made yet. Press Make my changes, and the new version will appear here',
+      actions: [{ kind: 'run', label: 'Make my changes', job: 'offday-revise', input: { week, option: `off-${day}-${String(o.id)}` }, runs_on: GH('offday-revise') }] }
   }
   // A revised mock is judged on the full board, where the mock plays; the page judges the idea and the direction.
   const back = chosen.filter(x => improving(x) && x.o.revised && (x.o.revised as Body).side !== 'mock')
@@ -886,10 +886,10 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
       const docId = `off-${day}-${String(x.o.id)}`, row = i.queue.find(q => q.doc_id === docId), sides = offdaySides(x.o)
       return { doc_id: docId, revision: row && Number.isInteger(row.revision) ? Number(row.revision) : null, side: sides.revised?.side || 'idea', option: sides, prev: row ? row.body : null }
     })
-    return { ...base, kind, title: back.length > 1 ? `${back.length} revised options: ${back.map(x => String(x.o.id)).join(', ')}` : title, stop: 3, who: 'you',
+    return { ...base, kind, title: back.length > 1 ? `${back.length} new versions: ${back.map(x => String(x.o.id)).join(', ')}` : title, stop: 3, who: 'you',
       runs_on: 'Your press, here: the same record as the full board',
-      next: back.length > 1 ? `${back.length} revised versions are back. Approve, improve again or reject each` : 'The revised version is back. Approve it, improve it again or reject it',
-      reviews, actions: [{ kind: 'review', label: back.length > 1 ? `Review the ${back.length} revised versions` : 'Review the revised version' }] }
+      next: back.length > 1 ? `${back.length} new versions are ready. Approve each one, improve it again or reject it` : 'The new version is ready. Approve it, improve it again or reject it',
+      reviews, actions: [{ kind: 'review', label: back.length > 1 ? `Review the ${back.length} new versions` : 'Review the new version' }] }
   }
   // Where it is, from Growth's own record: scheduled (with when and where), ready to post, or still to make (content-engine
   // makes it; Growth posts it: Ruling, Krish, 2026-11-26).
@@ -897,9 +897,9 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
   const queued = record.filter(p => p.state === 'scheduled' && p.due_at && p.due_at.slice(0, 10) >= date.slice(0, 10))
   const made = record.some(p => p.state === 'made')
   return { ...base, kind, title, stop: queued.length ? 3 : 2, who: queued.length || made || date <= todayNY(i.now) ? 'growth' : 'engine', runs_on: 'content-engine makes the approved off-day post; Growth posts it',
-    next: queued.length ? `Approved. Growth scheduled it on ${[...new Set(queued.map(p => channelWord(p.channel)))].join(', ')}`
-      : made ? 'Approved. It is made and with Growth, which schedules it for the day' : 'Approved. content-engine makes it, and Growth posts it on the day',
-    actions: [{ kind: 'prompt', label: 'Copy the make prompt', prompt: `Make the ${DAY_NAME[day]} ${date} off-day post ${String(o.id)} that Krish approved on the content-engine board (week of ${week}).\n\n${offdayHead(makeRoute(offdayKind(o).kind, String(o.format || ''))).trimEnd()}` }] }
+    next: queued.length ? `Approved. It is scheduled on ${[...new Set(queued.map(p => channelWord(p.channel)))].join(', ')}`
+      : made ? 'Approved. It is made, and the posting program schedules it for the day' : 'Approved. The content program makes it, and the posting program posts it on the day',
+    actions: [{ kind: 'prompt', label: 'Copy the prompt that makes this post', prompt: `Make the ${DAY_NAME[day]} ${date} off-day post ${String(o.id)} that Krish approved on the content-engine board (week of ${week}).\n\n${offdayHead(makeRoute(offdayKind(o).kind, String(o.format || ''))).trimEnd()}` }] }
 }
 
 /** The Claude prompt for a day's next step (Krish, 2026-11-09: "every next action needs to have a Claude prompt as at
@@ -935,7 +935,7 @@ function approveHeldPress(i: ViewInputs, day: PostedDay, piece: Body): PressActi
   return { kind: 'press', label: `Approve "${title}" for ${dayShort(i.week, day)}`, collection: 'picks', id: day, revision: Number.isInteger(revision) ? Number(revision) : 0,
     body: { day, pick: `held-${id.slice(0, 8)}`, idea_id: id, series: SERIES[day]?.replace(/\./g, '_') || '', story, so_what, option_sha256: optionSha({ so_what, story }) },
     stamp: ['at'], words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
-    done: `Approved. It is on the publish board for ${dayWords(i.week, day)}.`, outcome: 'approved', goes: goes('approved', i.week, day) }
+    done: `Approved. It is planned for ${dayWords(i.week, day)}.`, outcome: 'approved', goes: goes('approved', i.week, day) }
 }
 
 /** The whole week's view from its inputs. Pure: the tests build every state from here. */
@@ -981,10 +981,10 @@ export function buildView(i: ViewInputs): WeekView {
     const stale = piece && !currentParent(piece)
     if ((stale || (checked && !manifest)) && core.who !== 'done') {
       const evidence = checked ? gateStatus(piece.meta as Body, String(piece.body ?? '')).reason : null
-      const next = evidence ? 'Check the evidence and rebuild the package.'
-        : !draftPath(piece) ? 'Build the package from the checked article.'
-        : stale ? 'Rebuild the files from the latest fact check.'
-        : 'Verify the current draft, its files and its QA record before review.'
+      const next = evidence ? 'Check the facts again, then make the files again.'
+        : !draftPath(piece) ? 'Make the files from the checked article.'
+        : stale ? 'Make the files again, using the latest fact check.'
+        : 'Check the draft, its files and its final checks before you review it.'
       core.detail.unshift({ h: 'Package on hold', p: [evidence, next, 'Earlier decisions stay on record.'].filter(Boolean).join(' ') })
       core.actions = core.actions.filter(a => !(a.kind === 'press' && (a.id === d + '-publish' || a.id === 'yes-' + d + '-board')))
       if (core.who === 'growth') {
@@ -995,7 +995,7 @@ export function buildView(i: ViewInputs): WeekView {
       }
     } else if (manifest && core.who === 'growth' && (manifest.state !== 'approved' || manifest.qa !== 'passed')) {
       core.who = manifest.qa === 'passed' ? 'you' : 'stuck'
-      core.next = manifest.qa === 'passed' ? 'Review the files and approve this package.' : 'Check the files again. QA has not passed.'
+      core.next = manifest.qa === 'passed' ? 'Look at the files, then approve them.' : 'The final checks have not passed. Check the files again.'
       core.runs_on = 'A conversation with the editor in Content Engine'
       core.actions = []
     }
@@ -1033,7 +1033,7 @@ export function buildView(i: ViewInputs): WeekView {
     if (d.who === 'done') d.actions = [...d.actions, ...presses]
     else if (d.who === 'growth' && d.date <= today && !his) {
       d.actions = [...presses, ...d.actions]
-      d.next = `${d.next.replace(/[.\s]+$/, '')}. Once it is out, press It's live with the post's link`
+      d.next = `${d.next.replace(/[.\s]+$/, '')}. Once it is posted, press It's live and add the link to the post`
     } else d.actions = [...d.actions, ...presses]
   }
   // Where everything is (contract 1.10.0; Ruling, Krish, 2026-11-12: the board shows exactly where everything is, and
@@ -1051,7 +1051,7 @@ export function buildView(i: ViewInputs): WeekView {
         o.stage = postedStage({ date: d.date, today, approvedAt: o.outcome.at, approvedLabel: o.outcome.label, growth: o.posts || [], out: marks, scheduled: [], made: folderMade(o.id) })
       } else {
         const sp = o.same_post
-        o.stage = ideaStage(o.outcome, o.status, sp ? `one post with ${sp.date ? `${dayLabel(sp.date)}'s, ${sp.state === 'approved' ? 'approved there' : 'offered there'}` : 'an idea in your Ideas for Later'}` : null)
+        o.stage = ideaStage(o.outcome, o.status, sp ? `the same post as ${sp.date ? `the one for ${dayLabel(sp.date)}, which is ${sp.state === 'approved' ? 'approved' : 'still an idea'}` : 'one in your Ideas for Later'}` : null)
       }
     }
     for (const p of d.pieces) {
@@ -1068,7 +1068,7 @@ export function buildView(i: ViewInputs): WeekView {
       if (d.piece_id && o.id.toLowerCase() === d.piece_id) o.stage = pieceStages.get(d.piece_id) ?? ideaStage(o.outcome, o.status)
     }
     // The same post up as an idea on another day: said on the day it is on, so it is never on two days unseen.
-    const twins = d.options.filter(o => o.stage && o.stage.state !== 'idea').flatMap(o => (o.elsewhere || []).filter(l => /also has this post up as an idea/.test(l)))
+    const twins = d.options.filter(o => o.stage && o.stage.state !== 'idea').flatMap(o => (o.elsewhere || []).filter(l => /also has this post as an idea/.test(l)))
     if (twins.length && d.who !== 'done') d.next = `${d.next.replace(/[.\s]+$/, '')}. ${twins[0]}`
   }
   for (const d of days) {
@@ -1077,7 +1077,7 @@ export function buildView(i: ViewInputs): WeekView {
     if (lateOn(d.date, today)) { d.next = `${lateLine(d.label, today)} ${d.next}`; continue }
     const was = d.next
     d.who = 'missed'
-    d.next = `Missed: ${d.label} has passed and nothing on it is marked live. If it went out, press It's live with its link`
+    d.next = `Missed: ${d.label} has passed and nothing on it is marked as posted. If it was posted, press It's live and add its link`
     d.detail = [...d.detail, { h: 'Before its day passed', p: was }]
     const live = d.actions.filter(a => a.kind === 'press' && (a as { op?: string }).op === 'live')
     d.actions = [...live, ...d.actions.filter(a => !live.includes(a))]
@@ -1527,20 +1527,20 @@ export async function readWeekIdeas(week: string, env: Record<string, string | u
   try { const v = text ? JSON.parse(text) : null; return isObj(v) ? v : null } catch { return null }
 }
 
-/** "Live on Instagram, TikTok. Growth posted it, Tue 10 Nov, 12:34", from Growth's own record of the posts; "Buffer
- *  shows it sent" when only the done-check sweep saw the send in Buffer (check buffer_sent). */
+/** "Live on Instagram, TikTok. The posting program posted it, Tue 10 Nov, 12:34", from Growth's own record of the posts;
+ *  "Buffer, which sends the posts, shows it was sent" when only the done-check sweep saw the send (check buffer_sent). */
 export function growthLiveLine(posts: GrowthPost[]): string {
   const sorted = [...posts].sort((a, b) => a.at.localeCompare(b.at))
   const channels = [...new Set(sorted.map(p => channelWord(p.channel)))]
   const last = sorted[sorted.length - 1]
-  const who = sorted.length && sorted.every(p => p.check === 'buffer_sent') ? 'Buffer shows it sent' : 'Growth posted it'
+  const who = sorted.length && sorted.every(p => p.check === 'buffer_sent') ? 'Buffer, which sends the posts, shows it was sent' : 'The posting program posted it'
   const live = `Live on ${channels.join(', ')}. ${who}${last?.at ? `, ${approvedWhen(last.at)}` : ''}`
   // The live check (Krish, 2026-11-19): what each send was checked for, and what went out wrong, said plainly. A post Buffer
   // could not be read for says nothing: never "checked".
   const checked = sorted.filter(p => p.verify)
   const wrong = checked.flatMap(p => (p.verify!.ok ? [] : p.verify!.failed.map(f => `${channelWord(p.channel)}: ${f}`)))
-  if (wrong.length) return `${live}. It did not all go out right: ${wrong.join('; ')}`
-  if (checked.length && checked.length === sorted.length) return `${live}. Checked live: every post matches how it was made`
+  if (wrong.length) return `${live}. Something is wrong with what went out: ${wrong.join('; ')}`
+  if (checked.length && checked.length === sorted.length) return `${live}. Every post was checked after it went out, and each one is right`
   return live
 }
 
