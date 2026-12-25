@@ -4,7 +4,9 @@ Status: Current
 Owner: Krish Raja
 Last verified: 2026-12-21
 
-Serves: Make Your Mind Up's rung on the priority ladder, and through it the Ikigai's mission.
+Serves: the goal "The first name leaders say" in Krish's goals (ai-harness `state/goals.yaml`), and through it Make Your Mind Up and the Ikigai's mission.
+
+Job: turn Krish's weekly sitting into finished pieces while he spends under an hour deciding.
 
 Read this before changing anything in this repository. Every other document
 here describes a part of the system; this one says what the whole system is
