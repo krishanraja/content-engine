@@ -64,7 +64,13 @@ def wide_headline(facts, fmt, family, text):
     return text
 
 
-def document(facts, base, fmt, family, still=None, proof=None):
+def document(facts, base, fmt, family, still=None, proof=None, look="v5"):
+    if look == "news-bill":
+        # The opt-in look beside v5 (config/look.json). Its templates and fit live in templates/news-bill.
+        import news_bill
+        return news_bill.document(facts, base, fmt, family, still, proof)
+    if look != "v5":
+        raise ValueError(f"No cover templates for the look {look!r}.")
     width, height = OUTPUTS[fmt][1]
     art = facts.get("image_led", {})
     cover, thumbs = facts["cover"], facts["thumbs"]

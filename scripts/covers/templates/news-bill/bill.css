@@ -1,0 +1,16 @@
+@font-face{font-family:"Anton";src:url("$fonts/Anton-Regular.ttf")}
+@font-face{font-family:"Epunda Slab";src:url("$fonts/EpundaSlab-Variable.ttf");font-weight:300 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--W);height:var(--H);overflow:hidden}
+body{--block:var(--series);position:relative;background:var(--series);color:#0C1512;font-family:"Epunda Slab",serif;font-weight:480;word-spacing:-.06em;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.paper{background:#F4EFE4}
+.onseries{--block:#F4EFE4}
+b{font-weight:850}
+.bill{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;word-spacing:0;white-space:nowrap}
+.bill .ln{display:block;position:relative;width:max-content}
+.slab{overflow:hidden}
+.mk{background:linear-gradient(var(--block),var(--block)) 0 60%/100% 72% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .05em;margin:0 -.05em}
+img.ph{display:block;width:100%;height:100%;object-fit:cover}
+.wm{display:block;width:100%;height:auto}
+.logo{background:#0C1512;-webkit-mask:var(--logo) right center/contain no-repeat;mask:var(--logo) right center/contain no-repeat}
