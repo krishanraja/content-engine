@@ -47,7 +47,8 @@ and the repository, never from the chat that started it.
 Report as a board prompt says (`apps/control-plane/api/board/_writeBack.ts`): `get_piece_board` (Control
 Center's connector) or `scripts/post-pack/board_session.py <piece_id> show`; then `report_board_session` start,
 progress, done or blocked (`board_session.py <piece_id> start|progress|done|blocked "one line" --session <id> --step
-<step>`); and file all you make or draw on with `add_piece_material` (`board_session.py <piece_id> add <file or
+<step>`); he reads that line, your titles and your notes on the board, so write them in short everyday words for someone
+with no context (Ruling, Krish, 2026-12-25); and file all you make or draw on with `add_piece_material` (`board_session.py <piece_id> add <file or
 text>`). A day with no piece is `day:<Monday>/<day>`. Add, never replace. Research is never left in scratch or a chat:
 file each research document on the piece as you write it, and when Krish sends a Markdown file, file it on the piece
 first. Each is copied into his Research library in Drive. (Ruling, Krish, 2026-11-11)
