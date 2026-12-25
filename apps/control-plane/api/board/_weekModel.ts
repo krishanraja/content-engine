@@ -1397,8 +1397,8 @@ function ideaLine(o: ViewOption): { why: ModelIdea['why']; line: string } | null
 export function dayLine(d: Pick<ModelDay, 'label' | 'items' | 'decisions' | 'ideas'>): string {
   if (!d.items.length) return d.ideas ? `Nothing approved for ${d.label} yet. Its ideas are on the Ideas board.` : `Nothing approved for ${d.label}.`
   if (d.decisions) return `${d.decisions === 1 ? 'One decision' : `${d.decisions} decisions`} for you.`
-  if (d.items.some(i => i.missed)) return `Missed: ${d.label} has passed and not everything on it is marked as posted.`
-  if (d.items.some(i => /^Late:/.test(i.line))) return `Late: ${d.label} has passed and not everything on it is marked as posted. You have one more day to finish it.`
+  if (d.items.some(i => i.missed)) return `Missed: some posts for ${d.label} are not marked as posted.`
+  if (d.items.some(i => /^Late:/.test(i.line))) return `Late: some posts for ${d.label} are not marked as posted. You have one more day to finish them.`
   const live = d.items.filter(i => i.stage.key === 'live').length
   if (live === d.items.length) return 'Done: everything on it is posted.'
   const rest = d.items.length - live

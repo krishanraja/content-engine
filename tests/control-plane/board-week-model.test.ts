@@ -304,7 +304,7 @@ describe('the week model (contract 1.12.0)', () => {
     expect(thu.items.map(i => [i.key, i.kind_label])).toEqual([['off-thu-gitbroke', 'Explainer'], ['off-thu-agentnotsetup', 'Meme']])
     // Fri 13 is the day after Thu 12: Late on their own next step, not Missed (Ruling, Krish, 2026-11-18).
     expect(thu.items.every(i => !i.missed && /^Late: Thu 12 has passed\./.test(i.line) && i.path.map(s => s.key).join() === POST_PATH.map(s => s.key).join())).toBe(true)
-    expect(thu.line).toMatch(/^Late: Thu 12 has passed/)
+    expect(thu.line).toMatch(/^Late: some posts for Thu 12 are not marked as posted/)
     const sat = dayOf(buildView({ ...thisWeek(), now: new Date('2026-11-14T12:00:00Z') }), 'thu')
     expect(sat.items.every(i => i.missed)).toBe(true)
     expect(sat.items[0].next).toMatchObject({ kind: 'press', op: 'live' })
