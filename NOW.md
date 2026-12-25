@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The North Star file now names the goal of Krish's that this repository serves, and says in one line what the repository is there to do. Its North Star, number, target and date are unchanged. (2026-12-25)
 - docs/QUALITY_MANUAL.md now gives every live part of the engine its bar, check, judge, last result and the next way to raise it. Pull requests also fail when a test file is started by nothing, when a gate record names a missing file, or when the manual names a missing file or a merge check no pull request starts. The five real cuts are still unproven: their videos are not in the repository, and the calibration now says so and fails. The repaired humour check passed all 41 facts and lines it read on the 28 December board, so it needs trying on lines known to need explaining. The current documents were read in full against the code on 2026-12-24 and corrected. README.md reaches every one of them, and facts only a live system holds are marked to be read there. (2026-12-24)
 - The standards check-in of 2026-12-24 grouped the new floor standards; config/floor-groups.json holds 145 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-24)
 - The ideas board for the week of 28 December passes its gate and is on the live board: 43 open ideas (20 main, 23 for the off days), each held to its own checked research, which its card opens. Nothing on it is approved, placed or scheduled. (2026-12-23)
@@ -52,11 +53,11 @@ Older lines: `docs/history/2026-12-24-NOW-moved-2.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-24): Krish answers the new items on the standards check-in page. The step after that is on the primary home computer: run `python3 scripts/cutgates/calibrate.py --record config/gate-calibrated.json` and commit the reading.
+- Next (2026-12-25): Krish answers the new items on the standards check-in page. The step after that is on the primary home computer: run `python3 scripts/cutgates/calibrate.py --record config/gate-calibrated.json` and commit the reading.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-24): holds.
+- North Star check (2026-12-25): holds.
 
 ## Read next
 
