@@ -6,16 +6,17 @@ In a claude.ai chat, or any session with Control Centre's connector, the same is
 (get_piece_board, report_board_session, add_piece_material, read_piece_material). Both land on the same engine routes
 (/api/content-ideas/sessions and /api/content-ideas/store) and the same database rules: a report is appended and lands
 once however often it is sent; nothing on file is deleted or overwritten. docs/PUBLISH_BOARDS.md, "Sessions and
-materials".
+materials". Krish reads each report line, title and note on the board, so write them for someone with no context: short
+everyday words, with no names of checks, stages, files or scripts (Ruling, Krish, 2026-12-25).
 
 Usage (PIECE is the piece id; for a day with no piece yet it is day:MONDAY/mon..sun, for example day:2026-11-16/tue):
   python3 scripts/post-pack/board_session.py PIECE show
       what is on file for the piece, its day and its week, and who else is working on it
-  python3 scripts/post-pack/board_session.py PIECE start "Reading the lock" --step board
+  python3 scripts/post-pack/board_session.py PIECE start "Reading the story you agreed" --step board
       prints the session id it chose; pass it as --session on every later call
-  python3 scripts/post-pack/board_session.py PIECE progress "Script one drafted" --session ID --step board
-  python3 scripts/post-pack/board_session.py PIECE done "Storyboard and both scripts filed" --session ID --step board
-  python3 scripts/post-pack/board_session.py PIECE blocked "Need Krish to pick the opening" --session ID --step board
+  python3 scripts/post-pack/board_session.py PIECE progress "The first script is written" --session ID --step board
+  python3 scripts/post-pack/board_session.py PIECE done "Both scripts and the picture plan are ready for you" --session ID --step board
+  python3 scripts/post-pack/board_session.py PIECE blocked "I need you to choose the opening line" --session ID --step board
   python3 scripts/post-pack/board_session.py PIECE add FILE_OR_TEXT_OR_URL [--title T] [--role R] [--kind K] [--note N] [--session ID]
       a file (a screenshot, a PDF, a Markdown corpus), a link, or text; files are hashed, uploaded and read back
   python3 scripts/post-pack/board_session.py day:MONDAY/tue add DOSSIER.md --kind research --title T --idea off-tue-ID

@@ -122,7 +122,8 @@ export function writeBack(t: WriteBackTarget): string {
     + `In a checkout of krishanraja/content-engine: python3 scripts/post-pack/board_session.py ${cli} show\n`
     + `2. Choose a session id once (for example ${step}- and four random letters) and report with it: report_board_session with ${where}, `
     + `your session_id, step "${step}" and one plain line, as kind start when you begin, progress at each milestone, and done when you finish `
-    + `(blocked, saying what you need, if you stop). The script: board_session.py ${cli} start|progress|done|blocked "one line" --session <your id> --step ${step}\n`
+    + `(blocked, saying what you need, if you stop). The script: board_session.py ${cli} start|progress|done|blocked "one line" --session <your id> --step ${step}. `
+    + `He reads that line on the board, so write it for someone with no context: short everyday words, no names of checks, stages, files or scripts\n`
     + `3. File everything you make or draw on (research, scripts, storyboards, screenshots, links) on the piece with add_piece_material, `
     + `or board_session.py ${cli} add <file or text>. Never leave it only in this chat. Read a material with read_piece_material or board_session.py ${cli} read <id>.\n`
     + `4. ${RESEARCH_RULE} The script: board_session.py ${cli} add <file> --kind research${!t.pieceId && t.item ? ` --idea ${t.item}` : ''}\n`
