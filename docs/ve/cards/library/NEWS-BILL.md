@@ -82,3 +82,67 @@ Nothing was loosened. The same parts were moved:
 A cover can still hold on `busy` when its words are long or its photo is busy: the gate is doing its job, and the
 receipt says which file failed. The pictures a piece supplies decide `light` on coral and lilac, whose own
 luminance is under the gate's floor.
+
+## Carousels
+
+`python3 scripts/carousel_make.py <piece> --set piece --deck DECK.json --out <folder> --look news-bill` is still
+the one route. In this look `--set piece` is drawn as `piece-nb`, `good-news` as `good-news-nb` and `how-to` as
+`how-to-nb`; the deck names that twin set and its `carousel-nb-*` templates. The sets Krish was shown no picture of
+(simple advice, explainer, quiz, meme) have no twin and are refused by name in this look. They stay v5.
+
+Where it lives. The templates, their stylesheet and their registry are `docs/ve/cards/library/news-bill/`, a folder
+the v5 renderer never reads: `library.json`, `library.html` and `lock.json` are untouched, so the two locked endings
+cannot move. `scripts/carousel_format.py` reads that registry with `library.json` as one (no name is shared), the
+twins and the look's own rows are in `config/carousel-format.json` (`sets`, `set_slides`, `library_slots`, `looks`)
+and `config/asset-routes.json` (`commands.carousel.looks`), and `scripts/library/bill_carousel.py` draws the slides
+with the covers' own `bill.css` and `bill-fit.js`. Every template is status `proposed`.
+
+**No carousel ships in this look while the carousel hold in NOW.md stands.** The v5 renderer checks the signed
+frames before any carousel; `carousel_make.py` runs the same check (`render.py --check-locks`) before it draws in
+this look, and stops at "signed frames" when it fails. `make_piece.py --look news-bill` alone draws the slides for
+review and gives them no receipt, and a carousel without a passing receipt cannot be approved.
+
+What the piece supplies, in `cover-facts.json` under `library` (nothing is invented, no template carries a word):
+
+- `order`: the inside templates in order, the set's own list repeated whole.
+- `<template id>`: its slots. A template used twice takes a list, one object for each use.
+- Evidence (`carousel-nb-document`, `carousel-nb-howto-step`): the piece's checked proof as covers set it
+  (`cover_facts.source_quote`, the clause in `image_led.proof_mark`), or the slide's own
+  `quote: {"words", "source", "mark"}`. The source must be one of the piece's `sources`.
+- Bars (`data: {"rows": [{"n", "label"}], "of", "source"}`): one block is one real unit, 60 blocks at most. The
+  source must be one of the piece's sources, and each number must be one the slide's own words state. A number
+  with no source is refused, and so is one the words do not say.
+- The meter on a why slide (`why: {"n", "of"}`) is which why of the piece's ladder this is. A piece with no ladder
+  in its facts gets the slide's place among this carousel's why slides (1 of 2, 2 of 2).
+- `mark` on a slide: the words of its support line that take the heavier weight.
+- Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample.
+
+### How the slides differ from the pictures he approved, and why
+
+`config/carousel-layout.json` (his ruling of 15 Nov 2026) is unchanged. As drawn, the approved slides failed it: the
+cover was 1.23 times the inside headlines where 1.3 is asked and differed from them in 0 of 3 ways, type sat in a
+60 px margin, body ink was 29 px, lines were set off centre, and the document slide had no picture. The same parts
+were moved until the check passes on the real files:
+
+| Slide | Approved picture | Drawn here | Why |
+|---|---|---|---|
+| Every inside slide | headline from y 60, measure 60 to 1020 | nothing headline-sized above y 231, ink inside x 86 to 994 | the cover's headline starts at y 96, and a cover must sit somewhere the inside slides do not; type stays 80 px in |
+| Every inside slide | bills up to 257 px tall | bill capitals capped at 132 px | the cover's headline must be 1.3 times the inside ones |
+| Every inside slide | text set from the left margin | every line centred; a bill line that is capped is centred | each line's centre within 24 px of the middle |
+| Every inside slide | labels of 42 px | no line under 74 px | 35 px of ink in a body line, and a line with no tall letter is only its x-height, half its size |
+| Number | all on ink | the figure on a series-colour band, the unit, the blocks and the caption on ink | thin blocks are not read as picture, so the slide needs a block of colour as its anchor |
+| Evidence | all cream, quote from the left | a cream band across a series-colour page, the source and the bill under it | a picture on 12% of the card, and a ground that stays the same whatever the length of the quote |
+| Why | the number top left, a question as the headline | the meter at the left of the ink band and its number at the right; the headline is a statement | his rules: no number in the top-left corner, and an inside slide never asks a question |
+| Close | the mark and the takeaway recoloured in the series colour | the locked S3h mark as it is, the site above it, the whole takeaway in ink on one mint block | the mark and its colours are locked; the close's payoff is mint; this look never colours half a line |
+| Good-news item | cut-out object at the right, text at the left | the story's photograph across the top, the bill and one line under it | centred lines, and the headline below y 231 |
+| How-to step | bill at the top, tool marks at the foot | the cream band first, then the step, then the words to type | the headline below y 231; tool marks are not built yet |
+
+The slack on a slide (short words) is always taken up by a part that cannot be read as empty: the ink band and its
+meter, the photograph, the cream band, the mint block, the blocks of the bars. `tests/news_bill_carousel_browser_test.py`
+draws a piece carousel, a good-news roundup and a how-to behind their covers and passes all three through
+`carousel_layout.problems`.
+
+Still his to rule (listed for him, nothing here decides them): the takeaway on mint where the picture showed the
+series colour; a how-to step showing the source's words in type where his format asks for the real screenshot
+(`config/carousel-format.json`, `looks.news-bill.how_to`); each template approved by name before it can be locked.
+

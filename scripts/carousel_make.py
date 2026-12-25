@@ -40,8 +40,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE / 'library'))
+import bill_carousel  # noqa: E402
 import carousel_check  # noqa: E402
 import carousel_format  # noqa: E402
+import look as looks  # noqa: E402
 from covers import cover_outputs  # noqa: E402
 
 ROOT = HERE.parent
@@ -125,10 +128,16 @@ def repeat_gate(piece, slides, out):
     return code, receipt
 
 
-def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate, *, report=None):
-    """Make the carousel, or Refused. Returns the receipt."""
+def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate, *, report=None, look=None):
+    """Make the carousel, or Refused. Returns the receipt. `look` is a look asked for by name (scripts/look.py);
+    without one the piece keeps the look its cover or its last carousel here was made in, else the default."""
     fmt = carousel_format.rules()
     out = Path(out).resolve()
+    try:
+        look = looks.look_for(look, [out / 'covers.json', out / fmt['route']['receipt']])
+        set_name = bill_carousel.twin(set_name, look)
+    except (looks.LookError, bill_carousel.BillError) as error:
+        raise Refused(str(error)) from error
     if report:
         import carousel_review
         try:
@@ -144,6 +153,8 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
     target = out / fmt['route']['receipt']
     held = {'schema': 'carousel-receipt/1', 'made_by': 'carousel_make', 'passed': False, 'piece': str(piece),
             'set': set_name, 'problems': ['render interrupted or still running']}
+    if look != 'v5':
+        held['look'] = look
     try:
         if target.is_file():
             try:
@@ -159,7 +170,7 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
             raise Refused(refusal, 2)
         with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
             stage = Path(folder)
-            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report)
+            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report, look)
             held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
@@ -177,7 +188,7 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         lock.unlink()
 
 
-def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
+def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, look='v5'):
     held['stage'] = 'deck'
     raw = deck_path.read_bytes()
     deck = json.loads(raw.decode('utf-8'))
@@ -193,9 +204,14 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
         raise Refused('the deck does not hold the carousel format, so nothing is drawn:\n  ' + '\n  '.join(found))
     route = fmt['route']
     held['stage'] = 'library'
-    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)], run)
+    asked = [] if look == 'v5' else ['--look', look]
+    if asked:
+        # The v5 renderer checks the signed frames before any carousel. A set drawn beside it is held to the same
+        # check, so a carousel hold on the signed frames holds every look.
+        _run([sys.executable, '-B', 'docs/ve/cards/library/render.py', '--check-locks'], run)
+    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)] + asked, run)
     held['stage'] = 'cover'
-    _run(_argv(route['covers'], piece=piece, out=stage), run)
+    _run(_argv(route['covers'], piece=piece, out=stage) + asked, run)
     held['stage'] = 'slide set'
     slides = sorted(stage.glob(route['slides_glob']))
     paths = [str(p) for p in slides]
@@ -211,6 +227,8 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
     want = _cover_sha(stage, route['first_slide'], deck['slides'][0]['text']['headline']['words'],
                       fmt['cover']['headline_px_min'])
     rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
+    if look != 'v5':
+        rec['look'] = look
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)
@@ -246,13 +264,14 @@ def main(argv=None, run=subprocess.run):
     ap.add_argument('--deck', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--report', help='New private layout review HTML outside the output folder')
+    looks.add_argument(ap)
     a = ap.parse_args(argv)
     try:
-        rec = make(a.piece, a.set_name, a.deck, a.out, run, report=a.report)
+        rec = make(a.piece, a.set_name, a.deck, a.out, run, report=a.report, look=a.look)
     except Refused as r:
         print(f'carousel_make: REFUSED {r}', file=sys.stderr)
         return r.code
-    print(f'carousel_make: {len(rec["slides"])} slides made from the Library set {a.set_name}; receipt '
+    print(f'carousel_make: {len(rec["slides"])} slides made from the Library set {rec.get("set", a.set_name)}; receipt '
           f'{Path(a.out) / carousel_format.rules()["route"]["receipt"]}. Look at every slide at full size and at phone '
           'size, then ask the judges (scripts/post-pack/judge_assets.py).')
     return 0

@@ -1,0 +1,486 @@
+{
+ "about": "The News Bill carousel templates, beside the locked v5 Library and never inside it (docs/ve/cards/library/NEWS-BILL.md). Ruling (Krish, 2026-12-25): \"The rest you can upgrade\". Every item is status proposed: he has seen pictures, not these recomposed renders, and no carousel ships while the carousel hold in NOW.md stands. scripts/carousel_format.py reads this file with library.json as one registry; scripts/library/bill_carousel.py draws the items; library.json, library.html and lock.json are not touched, so the two locked endings cannot move.",
+ "schema": "content-engine-news-bill-registry/1",
+ "look": "news-bill",
+ "twins": {
+  "piece": "piece-nb",
+  "good-news": "good-news-nb",
+  "how-to": "how-to-nb"
+ },
+ "carousel_sets": {
+  "piece-nb": {
+   "cover": "carousel-nb-cover",
+   "inside": [
+    "carousel-nb-chart",
+    "carousel-nb-document",
+    "carousel-nb-why",
+    "carousel-nb-why"
+   ],
+   "close": "carousel-nb-close"
+  },
+  "good-news-nb": {
+   "cover": "carousel-nb-cover",
+   "inside": [
+    "carousel-nb-news-item"
+   ],
+   "close": "carousel-nb-close"
+  },
+  "how-to-nb": {
+   "cover": "carousel-nb-cover",
+   "inside": [
+    "carousel-nb-howto-step"
+   ],
+   "close": "carousel-nb-close"
+  }
+ },
+ "not_yet": [
+  "simple-advice",
+  "explainer",
+  "quiz",
+  "meme"
+ ],
+ "not_yet_why": "Krish was shown no picture of these sets in this look. They stay on v5; asking for one in this look is refused by name.",
+ "items": [
+  {
+   "id": "carousel-nb-cover",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill cover",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "The first slide. Drawn only by scripts/covers/make_covers.py --look news-bill (figure-carousel or receipt-carousel); this row records its headline slot for the deck check.",
+   "status": "proposed",
+   "ground": "series",
+   "template": null,
+   "slots": {
+    "headline_1": {
+     "role": "headline",
+     "deck": "headline",
+     "max_chars": 50,
+     "max_lines": 3,
+     "min_size_px": 120,
+     "fit": "measured, shrink to the floor, refuse"
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup",
+   "made_with": "scripts/covers/make_covers.py"
+  },
+  {
+   "id": "carousel-nb-chart",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill number",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "One number as a bill, on ink in the series colour, with solid blocks under it: one block is one real unit of the number the slide states.",
+   "status": "proposed",
+   "ground": "ink",
+   "template": "chart.html",
+   "slots": {
+    "headline_1": {
+     "role": "headline",
+     "deck": "glance",
+     "max_chars": 16,
+     "max_lines": 2,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "data": {
+     "role": "data",
+     "required": true,
+     "max_blocks": 60
+    },
+    "body_1": {
+     "role": "body",
+     "deck": "support",
+     "max_chars": 70,
+     "max_lines": 2,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "source": {
+     "role": "label",
+     "deck": "source",
+     "max_chars": 32,
+     "max_lines": 1,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse",
+     "optional": true
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup"
+  },
+  {
+   "id": "carousel-nb-document",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill evidence",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "The source's own words set in type on a cream band, a solid block behind the key clause; under it the source and the one glance line as a bill on the series colour.",
+   "status": "proposed",
+   "ground": "series",
+   "template": "document.html",
+   "slots": {
+    "quote": {
+     "role": "document",
+     "max_chars": 120
+    },
+    "source": {
+     "role": "label",
+     "deck": "source",
+     "max_chars": 32,
+     "max_lines": 1,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "headline_1": {
+     "role": "headline",
+     "deck": "glance",
+     "max_chars": 40,
+     "max_lines": 3,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup"
+  },
+  {
+   "id": "carousel-nb-why",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill why",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "One why: an ink band with the meter (which why this is, of how many) and its number at the right, the glance line as a bill, then one support line or the piece's own sourced bars.",
+   "status": "proposed",
+   "ground": "series",
+   "template": "why.html",
+   "slots": {
+    "headline_1": {
+     "role": "headline",
+     "deck": "glance",
+     "max_chars": 44,
+     "max_lines": 3,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "body_1": {
+     "role": "body",
+     "deck": "support",
+     "max_chars": 60,
+     "max_lines": 2,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse",
+     "optional": true
+    },
+    "data": {
+     "role": "data",
+     "required": false,
+     "max_blocks": 60
+    },
+    "why": {
+     "role": "meter",
+     "min": 2,
+     "max": 7
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup"
+  },
+  {
+   "id": "carousel-nb-close",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill close",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "The close on ink: the locked S3h mark as it is, the takeaway as a bill in one colour (mint), and the site.",
+   "status": "proposed",
+   "ground": "ink",
+   "template": "close.html",
+   "slots": {
+    "body_1": {
+     "role": "headline",
+     "deck": "takeaway",
+     "max_chars": 44,
+     "max_lines": 2,
+     "min_size_px": 84,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "label_1": {
+     "role": "label",
+     "deck": "site",
+     "max_chars": 32,
+     "max_lines": 1,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse"
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup",
+   "wordmarks": 1
+  },
+  {
+   "id": "carousel-nb-news-item",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill good-news item",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "One story: its own credited photograph across the top, the glance line as a bill, one support line. Grounds alternate down the roundup.",
+   "status": "proposed",
+   "ground": "alternate",
+   "template": "news-item.html",
+   "slots": {
+    "photo_1": {
+     "role": "photo"
+    },
+    "headline_1": {
+     "role": "headline",
+     "deck": "glance",
+     "max_chars": 40,
+     "max_lines": 3,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "body_1": {
+     "role": "body",
+     "deck": "support",
+     "max_chars": 70,
+     "max_lines": 3,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "credit": {
+     "role": "label",
+     "deck": "credit",
+     "max_chars": 40,
+     "max_lines": 1,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse",
+     "optional": true
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup"
+  },
+  {
+   "id": "carousel-nb-howto-step",
+   "family": "carousel",
+   "look": "news-bill",
+   "name": "News Bill how-to step",
+   "platform": "Instagram / TikTok / Threads / Facebook",
+   "width": 1080,
+   "height": 1350,
+   "safe_zones": {
+    "safe": {
+     "grid_crop_3x4": [
+      34,
+      0,
+      1012,
+      1350
+     ],
+     "centre_1x1": [
+      0,
+      135,
+      1080,
+      1080
+     ],
+     "margin": 80
+    },
+    "content_box": [
+     86,
+     80,
+     908,
+     1190
+    ]
+   },
+   "use": "One step: the source's own words on cream with a solid block behind the key clause, the step as a bill, and the words to type, five at most.",
+   "status": "proposed",
+   "ground": "series",
+   "template": "howto-step.html",
+   "slots": {
+    "quote": {
+     "role": "document",
+     "max_chars": 80
+    },
+    "counter": {
+     "role": "label",
+     "deck": "counter",
+     "max_chars": 12,
+     "max_lines": 1,
+     "min_size_px": 74,
+     "fit": "measured, shrink to the floor, refuse",
+     "optional": true
+    },
+    "step_1": {
+     "role": "headline",
+     "deck": "glance",
+     "max_chars": 40,
+     "max_lines": 2,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    },
+    "prompt": {
+     "role": "body",
+     "deck": "prompt",
+     "max_chars": 40,
+     "max_lines": 2,
+     "min_size_px": 96,
+     "fit": "measured, shrink to the floor, refuse"
+    }
+   },
+   "made_by": "content-engine",
+   "posted_by": "growth-makeyourmindup"
+  }
+ ],
+ "type_floor_why": "Every line that is not a bill is set at 74 px or more. The layout check asks for 35 px of ink in a line of body type, and a line with no tall letter is only as tall as the face's x-height, half its size: at 74 px any words pass with 2 px to spare, not only words with tall letters."
+}

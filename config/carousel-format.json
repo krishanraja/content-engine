@@ -36,11 +36,23 @@
     "how-to": {"cover": "carousel-howto-cover", "inside": ["carousel-howto-step"], "close": "carousel-simple-advice-close"},
     "explainer": {"cover": "carousel-cover", "inside": ["carousel-body", "carousel-explainer-step", "carousel-versus"], "close": "carousel-close"},
     "quiz": {"cover": "carousel-simple-advice-cover", "inside": ["carousel-quiz-question", "carousel-quiz-answer"], "close": "carousel-simple-advice-close"},
-    "meme": {"cover": "carousel-cover", "inside": ["carousel-meme"], "close": "carousel-close"}
+    "meme": {"cover": "carousel-cover", "inside": ["carousel-meme"], "close": "carousel-close"},
+    "piece-nb": {"cover": "carousel-nb-cover", "inside": ["carousel-nb-chart", "carousel-nb-document", "carousel-nb-why", "carousel-nb-why"], "close": "carousel-nb-close"},
+    "good-news-nb": {"cover": "carousel-nb-cover", "inside": ["carousel-nb-news-item"], "close": "carousel-nb-close"},
+    "how-to-nb": {"cover": "carousel-nb-cover", "inside": ["carousel-nb-howto-step"], "close": "carousel-nb-close"}
+  },
+  "looks": {
+    "_about": "The News Bill look's own rows (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\"; docs/ve/cards/library/NEWS-BILL.md). Opt-in: config/look.json keeps the default v5. `sets` names the twin a v5 set is drawn as in this look; a twin is held to every count and size of its v5 set (the six slides of a piece, the four good-news items, one step a slide). Only the rows below differ, each because the look he approved draws that part differently.",
+    "news-bill": {
+      "sets": {"piece": "piece-nb", "good-news": "good-news-nb", "how-to": "how-to-nb"},
+      "cover": {"wordmark": "one-line", "wordmark_why": "The News Bill cover carries the locked one-line mark in ink (scripts/covers/news_bill.py), where v5 carries V4."},
+      "close": {"payoff_colour": "mint", "payoff_how": "The whole takeaway sits on one solid mint block in ink: this look never colours half a line, so the payoff names the takeaway's own words and the block carries the mint.", "wordmark": "S3h"},
+      "how_to": {"visual_kind": "document", "visual_says": "the source's own words set in type (\"document\")", "visual_why": "This look sets evidence from the source's own words with a solid block behind the key clause, never a screenshot (the picture he approved)."}
+    }
   },
   "sets_note": "The registry's carousel_sets at b0cf8943, mirrored so the checker works before the Library lands. The inside slides are the set's inside list in order, repeated whole (a one-template list repeats), 3 to 5 of them. tests/carousel_format_test.py fails when library.json is on the checkout and these differ.",
   "slides": {"min": 4, "max": 7, "inside_min": 3, "inside_max": 5, "why": "4 to 7 slides: the cover, 3 to 5 inside, the close (CAROUSEL-FORMAT.md section 3, Hard numbers)."},
-  "set_slides": {"piece": 6},
+  "set_slides": {"piece": 6, "piece-nb": 6},
   "set_slides_why": "The piece carousel is 6 slides: cover, chart (slide 2 carries the answer on its own), document, why-3, why-1, close (CAROUSEL-FORMAT.md section 4; PRODUCTION-PLAYBOOK.md).",
   "good_news": {"items": 4, "found_max": 5, "why": "The good-news roundup defaults to 4 items: five break the 50-word ceiling (CAROUSEL-FORMAT.md worked example B), and the registry's good-news set holds four item templates. A weekly good news may find a fifth story as a spare; the carousel carries four."},
   "type_floor_px": 34,
@@ -110,9 +122,9 @@
   ],
   "library_slots": {
     "_about": "Which Library slot carries each role, by template, so the checker reads the slot's max_chars, max_lines and min_size_px when library.json is here, and the agreement test compares them with the rows above.",
-    "headline": {"carousel-cover": "headline_1", "carousel-good-news-cover": "headline_1", "carousel-simple-advice-cover": "headline_1", "carousel-howto-cover": "headline_1"},
-    "glance": {"carousel-chart": "headline_1", "carousel-document": "headline_1", "carousel-why-1": "headline_1", "carousel-why-3": "headline_1", "carousel-good-news-item": "headline_1", "carousel-good-news-item-2": "headline_1", "carousel-good-news-item-3": "headline_1", "carousel-good-news-item-4": "headline_1", "carousel-simple-advice-item": "headline_1", "carousel-body": "headline_1", "carousel-explainer-step": "headline_1", "carousel-quiz-question": "headline_1", "carousel-quiz-answer": "headline_1", "carousel-howto-step": "step_1", "carousel-meme": "headline_1", "carousel-versus": "headline_1"},
-    "takeaway": {"carousel-close": "body_1", "carousel-good-news-close": "body_1", "carousel-simple-advice-close": "body_1"}
+    "headline": {"carousel-cover": "headline_1", "carousel-good-news-cover": "headline_1", "carousel-simple-advice-cover": "headline_1", "carousel-howto-cover": "headline_1", "carousel-nb-cover": "headline_1"},
+    "glance": {"carousel-chart": "headline_1", "carousel-document": "headline_1", "carousel-why-1": "headline_1", "carousel-why-3": "headline_1", "carousel-good-news-item": "headline_1", "carousel-good-news-item-2": "headline_1", "carousel-good-news-item-3": "headline_1", "carousel-good-news-item-4": "headline_1", "carousel-simple-advice-item": "headline_1", "carousel-body": "headline_1", "carousel-explainer-step": "headline_1", "carousel-quiz-question": "headline_1", "carousel-quiz-answer": "headline_1", "carousel-howto-step": "step_1", "carousel-meme": "headline_1", "carousel-versus": "headline_1", "carousel-nb-chart": "headline_1", "carousel-nb-document": "headline_1", "carousel-nb-why": "headline_1", "carousel-nb-news-item": "headline_1", "carousel-nb-howto-step": "step_1"},
+    "takeaway": {"carousel-close": "body_1", "carousel-good-news-close": "body_1", "carousel-simple-advice-close": "body_1", "carousel-nb-close": "body_1"}
   },
   "library_shrink_known": {
       "_why": "Found on 26 Nov 2026 when origin/main (the locked v5 Library, b0cf8943 via #984) was merged into story/engine-v5: these Library slots may shrink-to-fit below the format floor (96 px for a glance, 34 px for any text). The deck check holds every glance, headline and takeaway to its slot's max_chars and the format's word limits, so a slot rarely needs to shrink, and the floor stays the rule. Raising each slot's min_size_px in library.json is the Library's change, not this file's: it waits on Krish (the Library is locked). tests/carousel_format_test.py fails on any disagreement not listed here, and on a listed one that no longer holds, so the list only shrinks.",

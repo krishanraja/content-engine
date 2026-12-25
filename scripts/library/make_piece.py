@@ -36,6 +36,11 @@ What it reads from the piece's cover-facts.json:
                                                        and "proof_ink_px", the painted height in source pixels
                                                        of the proof's key line, so the reading floor is checked
 
+The look (config/look.json, scripts/look.py): v5 unless the piece's own cover or carousel record says otherwise, or
+`--look news-bill` asks. In the News Bill a set is drawn as its twin (piece as piece-nb, good-news as good-news-nb,
+how-to as how-to-nb) by scripts/library/bill_carousel.py from docs/ve/cards/library/news-bill/, under the same output
+names; the sets with no twin stay v5 (docs/ve/cards/library/NEWS-BILL.md).
+
 It never invents words: every text slot of every template it renders must come from the piece, or it refuses
 and names the slot. A template's refusal (a red REFUSED stamp in review) stops it too, in the renderer's own
 words (PRODUCTION-PLAYBOOK.md section 5 says how to fix each). Data devices whose numbers live in the template
@@ -55,6 +60,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'scripts'), str(Path(__file__).resolve().parent)]
+import bill_carousel  # noqa: E402  (the News Bill sets, drawn beside the v5 Library)
+import look as looks  # noqa: E402  (which look a piece takes)
+
 LIBRARY = ROOT / 'docs' / 've' / 'cards' / 'library'
 PACKS = ROOT / '.scratch' / 'library' / 'out' / 'packs'
 COVER_ROUTE = ('covers and thumbnails come from the approved cover systems: python scripts/covers/make_covers.py '
@@ -72,7 +81,8 @@ class PieceError(Exception):
 
 
 def registry():
-    return json.loads((LIBRARY / 'library.json').read_text(encoding='utf-8'))
+    """The v5 registry with the News Bill's beside it (scripts/library/bill_carousel.py): one list of sets and items."""
+    return bill_carousel.merged(json.loads((LIBRARY / 'library.json').read_text(encoding='utf-8')))
 
 
 def facts_path(target):
@@ -331,6 +341,7 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, help='where the files go (default .cache/library/<piece folder>/<set>)')
     parser.add_argument('--deck', type=Path, help='bind the interior and close to this checked deck, reserving slide 1 for make_covers')
     parser.add_argument('--pack-only', action='store_true', help='write the pack and stop, rendering nothing')
+    looks.add_argument(parser)
     args = parser.parse_args(argv)
     try:
         facts_file = facts_path(args.piece)
@@ -344,6 +355,14 @@ def main(argv=None):
             deck = json.loads(args.deck.read_text(encoding='utf-8'))
             if not isinstance(deck, dict) or deck.get('piece') != args.piece:
                 raise PieceError('give the deck for this piece')
+        if args.set_name:
+            # A piece keeps the look its own cover or carousel was made in; --look asks for another by name.
+            look = looks.look_for(args.look, [out_dir / 'carousel-receipt.json', out_dir / 'covers.json'])
+            args.set_name = bill_carousel.twin(args.set_name, look)
+            if bill_carousel.is_set(args.set_name):
+                return news_bill(facts_file, args.set_name, out_dir, deck, args.pack_only)
+        elif args.look and looks.canonical(args.look) != 'v5':
+            raise PieceError('the single cards are v5 templates: the News Bill has none yet')
         pack, outputs, extra = build_pack(facts_file, args.set_name, out_dir, card=args.card, deck=deck)
         set_name = pack['piece']['set']
         pack_file = out_dir / 'library-pack.json'
@@ -362,9 +381,33 @@ def main(argv=None):
         print(f'post.json "files" entries: {out_dir / "post-pack-files.json"}')
         print('Next: look at every ' + ('card' if args.card else 'slide') + ' at full and phone size.')
         return 0
-    except (PieceError, OSError, ValueError) as error:
+    except (PieceError, bill_carousel.BillError, OSError, ValueError) as error:
         print(f'make_piece: {error}', file=sys.stderr)
         return 1
+
+
+def news_bill(facts_file, set_name, out_dir, deck, pack_only):
+    """A News Bill set: the same facts, the same deck check and the same output names, drawn by bill_carousel."""
+    if deck is not None:
+        import carousel_format
+        problems = carousel_format.deck_problems(deck, carousel_format.rules(), carousel_format.library())
+        if problems:
+            raise PieceError('the deck does not hold the format: ' + '; '.join(problems))
+    _, records = bill_carousel.build(facts_file, set_name, out_dir, deck=deck, pack_only=pack_only)
+    print(f'Pack: {out_dir / "library-pack.json"}')
+    if pack_only:
+        return 0
+    written = [out_dir / record['file'] for record in records]
+    ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
+    (out_dir / 'post-pack-files.json').write_text(json.dumps(post_pack_entries(set_name, ordered, out_dir, []), indent=1), encoding='utf-8')
+    (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records}, indent=1) + '\n', encoding='utf-8')
+    for path in written:
+        print(f'Wrote {path}')
+    print('The first slide comes from scripts/covers/make_covers.py --look news-bill. These slides have no receipt: a '
+          'carousel is made, checked and given its receipt only by scripts/carousel_make.py, which checks the signed '
+          'frames first.')
+    print('Next: look at every slide at full and phone size.')
+    return 0
 
 
 if __name__ == '__main__':

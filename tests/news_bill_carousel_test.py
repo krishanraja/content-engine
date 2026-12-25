@@ -1,0 +1,339 @@
+"""The News Bill carousels (scripts/library/bill_carousel.py, docs/ve/cards/library/news-bill): the opt-in look
+beside the locked v5 Library.
+
+Ruling (Krish, 2026-12-25): "The rest you can upgrade". What these hold: the look's templates and sets sit beside
+v5's in their own folder and share no name with them; the registry, config/carousel-format.json and
+config/asset-routes.json agree; a set is drawn in this look only when asked or when the piece's own records say so;
+every word is the piece's own and escaped; evidence names a source of the piece; bars draw only a sourced number the
+slide states; the templates carry none of the things the look bans; and the one route checks the signed frames
+before it draws in any look. The drawn pixels are checked in tests/news_bill_carousel_browser_test.py."""
+import copy
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT / 'scripts/post-pack')]
+import asset_routes
+import bill_carousel as bc
+import carousel_format as cf
+import carousel_make
+import make_piece
+
+HOME = ROOT / 'docs/ve/cards/library/news-bill'
+QUOTE = 'A worker built a board so the team can compete <to be> the top user'
+
+
+def facts():
+    return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story',
+            'sources': {'s1': ['The Journal, 9 April 2026', 'https://example.org/a']},
+            'cover': {'proof': {'source': 's1', 'tag': 'Journal', 'alt': 'The Journal, 9 April 2026: ' + QUOTE}},
+            'image_led': {'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete <to be> the top user'},
+            'library': {
+                'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+                'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one <board>',
+                                      'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks', 'body_1': 'Only the tokens & the chart'},
+                                    {'headline_1': 'Three firms backed down', 'body_1': 'One, two and three.'}],
+                'carousel-nb-close': {'body_1': 'Whatever you count, people learn to make.', 'label_1': 'makeyourmindup.ai'}}}
+
+
+def deck(piece='docs/plans/x'):
+    f = facts()['library']
+    return {'schema': 'carousel-deck/3', 'piece': piece, 'set': 'piece-nb', 'slides': [
+        {'template': 'carousel-nb-cover', 'made_by': 'make_covers.py', 'title_shape': 'who_did_what',
+         'text': {'headline': {'words': 'They faked the use'}}, 'visual': {'kind': 'photo', 'share': .6}, 'wordmark': 'one-line'},
+        {'template': 'carousel-nb-chart', 'text': {'glance': {'words': '60 trillion'},
+                                                   'support': {'words': f['carousel-nb-chart']['body_1'], 'slot': 'body_1'}},
+         'visual': {'kind': 'number', 'share': .6}},
+        {'template': 'carousel-nb-document', 'text': {'glance': {'words': 'They gamed it.'},
+                                                      'source': {'words': 'The Journal, 9 April 2026', 'slot': 'source'}},
+         'visual': {'kind': 'document', 'share': .5}},
+        *[{'template': 'carousel-nb-why', 'text': {'glance': {'words': row['headline_1']},
+                                                   'support': {'words': row['body_1'], 'slot': 'body_1'}},
+           'visual': {'kind': 'meter', 'share': .5}} for row in f['carousel-nb-why']],
+        {'template': 'carousel-nb-close', 'text': {'takeaway': {'words': f['carousel-nb-close']['body_1'], 'lines': 2},
+                                                   'site': {'words': 'makeyourmindup.ai', 'slot': 'label_1'}},
+         'payoff': 'people learn to make', 'wordmark': 'S3h'}]}
+
+
+class RegistryTest(unittest.TestCase):
+    def setUp(self):
+        self.reg = bc.registry()
+        self.v5 = json.loads((ROOT / 'docs/ve/cards/library/library.json').read_text(encoding='utf-8'))
+        self.fmt = cf.rules()
+
+    def test_the_look_sits_beside_v5_and_shares_no_name_with_it(self):
+        ids = {item['id'] for item in self.v5['items']}
+        self.assertFalse(ids & {item['id'] for item in self.reg['items']})
+        self.assertFalse(set(self.v5['carousel_sets']) & set(self.reg['carousel_sets']))
+        merged = bc.merged(self.v5)
+        self.assertEqual(len(merged['items']), len(self.v5['items']) + len(self.reg['items']))
+        self.assertEqual(self.v5['carousel_sets'], {k: v for k, v in merged['carousel_sets'].items() if k in self.v5['carousel_sets']})
+        clash = copy.deepcopy(self.v5)
+        clash['items'].append({'id': 'carousel-nb-why'})
+        with self.assertRaisesRegex(bc.BillError, 'repeats a v5 name'):
+            bc.merged(clash)
+
+    def test_every_template_is_proposed_and_has_its_file(self):
+        for item in self.reg['items']:
+            self.assertEqual(item['status'], 'proposed', item['id'])
+            self.assertEqual(item['look'], 'news-bill')
+            if item['id'] != 'carousel-nb-cover':
+                self.assertTrue((HOME / item['template']).is_file(), item['id'])
+        used = {t for s in self.reg['carousel_sets'].values() for t in [s['cover'], s['close'], *s['inside']]}
+        self.assertEqual(used, {item['id'] for item in self.reg['items']})
+
+    def test_the_registry_the_format_rows_and_the_routes_agree(self):
+        self.assertEqual(cf.library_disagreements(self.fmt, bc.merged(self.v5)),
+                         self.fmt['library_shrink_known']['lines'])
+        twins = self.fmt['looks']['news-bill']['sets']
+        self.assertEqual(twins, self.reg['twins'])
+        self.assertEqual({k: self.fmt['sets'][k] for k in twins.values()}, self.reg['carousel_sets'])
+        routes = asset_routes.load()
+        look = routes['commands']['carousel']['looks']['news-bill']
+        self.assertEqual(look['sets'], twins)
+        self.assertEqual(set(look['templates']), {item['id'] for item in self.reg['items']})
+        self.assertEqual(asset_routes.problems(routes, asset_routes.checkout_registry(self.v5)), [])
+
+    def test_a_twin_is_held_to_its_v5_sets_counts(self):
+        self.assertEqual(cf.look_of(self.fmt, 'piece-nb'), ('piece', 'news-bill'))
+        self.assertEqual(cf.look_of(self.fmt, 'piece'), ('piece', None))
+        self.assertEqual(cf.deck_problems(deck(), self.fmt, cf.library()), [])
+        five = deck()
+        del five['slides'][4]
+        self.assertTrue(any('piece-nb carousel is 6' in p for p in cf.deck_problems(five, self.fmt, cf.library())))
+        v5_mark = deck()
+        v5_mark['slides'][0]['wordmark'] = 'V4'
+        self.assertTrue(any('one-line wordmark' in p for p in cf.deck_problems(v5_mark, self.fmt, cf.library())))
+        asks = deck()
+        asks['slides'][3]['text']['glance']['words'] = 'Who needed the tasks?'
+        self.assertTrue(any('asks a question' in p for p in cf.deck_problems(asks, self.fmt, cf.library())))
+
+    def test_no_text_slot_may_go_below_the_floors(self):
+        for item in self.reg['items']:
+            for name, slot in item['slots'].items():
+                if 'min_size_px' in slot:
+                    self.assertGreaterEqual(slot['min_size_px'], 74, f'{item["id"]}.{name}')
+                if slot.get('deck') == 'glance':
+                    self.assertGreaterEqual(slot['min_size_px'], self.fmt['inside']['glance_px_min'])
+
+
+class SwitchTest(unittest.TestCase):
+    def test_a_set_is_drawn_in_this_look_only_when_asked(self):
+        self.assertEqual(bc.twin('piece', 'v5'), 'piece')
+        self.assertEqual(bc.twin('piece', 'news-bill'), 'piece-nb')
+        self.assertEqual(bc.twin('good-news-nb', 'news-bill'), 'good-news-nb')
+        with self.assertRaisesRegex(bc.BillError, 'no quiz carousel yet'):
+            bc.twin('quiz', 'news-bill')
+        with self.assertRaisesRegex(bc.BillError, 'ask for it with --look news-bill'):
+            bc.twin('piece-nb', 'v5')
+
+    def test_the_one_route_checks_the_signed_frames_before_it_draws_in_this_look(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            deck_file = tmp / 'deck.json'
+            deck_file.write_text(json.dumps(deck()), encoding='utf-8')
+            calls = []
+
+            def run(argv, **_):
+                calls.append([str(part) for part in argv])
+                held = any('--check-locks' in part for part in calls[-1])
+                return type('Done', (), {'returncode': 1 if held else 0, 'stdout': '', 'stderr': 'LOCK FAILED video-wide-outro'})()
+
+            with self.assertRaises(carousel_make.Refused) as refused:
+                carousel_make.make('docs/plans/x', 'piece', deck_file, tmp / 'out', run=run, look='news-bill')
+            self.assertEqual(len(calls), 1)
+            self.assertIn('docs/ve/cards/library/render.py', calls[0])
+            self.assertIn('Stopped at signed frames', str(refused.exception))
+            receipt = json.loads((tmp / 'out/carousel-receipt.json').read_text(encoding='utf-8'))
+            self.assertFalse(receipt['passed'])
+            self.assertEqual((receipt['look'], receipt['set']), ('news-bill', 'piece-nb'))
+
+    def test_the_route_passes_the_look_to_both_makers(self):
+        fmt = cf.rules()
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            deck_file = tmp / 'deck.json'
+            deck_file.write_text(json.dumps(deck()), encoding='utf-8')
+            calls = []
+
+            def run(argv, **_):
+                calls.append([str(part) for part in argv])
+                return type('Done', (), {'returncode': 1 if len(calls) == 3 else 0, 'stdout': '', 'stderr': 'stop'})()
+
+            with self.assertRaises(carousel_make.Refused):
+                carousel_make.make('docs/plans/x', 'piece', deck_file, tmp / 'out', run=run, look='news-bill')
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(calls[1][1], fmt['route']['carousel'][1])
+            self.assertIn('piece-nb', calls[1])
+            self.assertEqual(calls[2][1], fmt['route']['covers'][1])
+            for call in calls[1:]:
+                self.assertEqual(call[-2:], ['--look', 'news-bill'])
+
+    def test_make_piece_refuses_a_look_for_a_single_card(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / 'cover-facts.json').write_text(json.dumps(facts()), encoding='utf-8')
+            self.assertEqual(make_piece.main([tmp, '--card', 'social-quote', '--look', 'news-bill', '--out', tmp + '/o']), 1)
+
+
+class FillTest(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory()))
+
+    def refused(self, change, pattern, set_name='piece-nb'):
+        f = facts()
+        change(f)
+        with self.assertRaisesRegex(bc.BillError, pattern):
+            bc.slides(f, self.base, set_name)
+
+    def test_the_whole_set_fills_from_the_pieces_own_words(self):
+        drawn = bc.slides(facts(), self.base, 'piece-nb')
+        self.assertEqual([s['template'] for s in drawn], ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why',
+                                                          'carousel-nb-why', 'carousel-nb-close'])
+        self.assertEqual(drawn[1]['quote'], {'words': QUOTE, 'mark': 'compete <to be> the top user', 'source': 's1'})
+        # With no ladder in the facts, the meter says which why of this carousel's whys.
+        self.assertEqual([s['why'] for s in drawn[2:4]], [{'n': 1, 'of': 2}, {'n': 2, 'of': 2}])
+        self.assertEqual(bc.binding_problems(deck(), drawn), [])
+
+    def test_a_missing_word_a_long_word_or_an_unknown_slot_is_refused_by_name(self):
+        self.refused(lambda f: f['library']['carousel-nb-close'].pop('body_1'), 'carousel-nb-close needs its body_1')
+        self.refused(lambda f: f['library']['carousel-nb-chart'].update(headline_1='x' * 17), 'the slot holds 16')
+        self.refused(lambda f: f['library']['carousel-nb-chart'].update(kicker='News'), 'unknown slots kicker')
+        self.refused(lambda f: f['library'].update({'carousel-nb-why': f['library']['carousel-nb-why'][0]}), 'a list of 2 objects')
+        self.refused(lambda f: f['library'].update(order=['carousel-nb-why']), 'in that order, repeated whole')
+        self.refused(lambda f: f['library']['carousel-nb-why'][0].pop('body_1'), 'a support line .body_1. or the piece')
+
+    def test_bars_draw_only_a_sourced_number_the_slide_states(self):
+        self.refused(lambda f: f['library']['carousel-nb-chart'].pop('data'), 'needs its number from the piece')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].pop('source'), 'a number with no source')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(source='s9'), 'a number with no source')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 61}]), 'a whole number from 1 to 60')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 59}]), 'do not state')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(of=59), 'the whole the bars are out of')
+        f = facts()
+        f['library']['carousel-nb-why'][0].update(data={'rows': [{'n': 20, 'label': '1985, about 20 seconds'}, {'n': 5, 'label': '2015, about 5'}],
+                                                      'source': 's1'})
+        f['library']['carousel-nb-why'][0].pop('body_1')
+        drawn = bc.slides(f, self.base, 'piece-nb')
+        self.assertEqual(drawn[2]['data']['of'], 20)
+        self.assertEqual(bc.deck_roles(drawn[2])['label'], '1985, about 20 seconds 2015, about 5')
+
+    def test_evidence_is_the_sources_own_words_and_names_a_source_of_the_piece(self):
+        self.refused(lambda f: f['cover']['proof'].update(alt='A screenshot of a dashboard'), 'this piece records none')
+        self.refused(lambda f: f['library']['carousel-nb-document'].update(quote={'words': 'A line', 'source': 's9'}),
+                     'names no source of the piece')
+        self.refused(lambda f: f['image_led'].update(proof_mark='words not in it'), 'must be words from the quote')
+        self.refused(lambda f: f['library']['carousel-nb-document'].update(quote={'words': 'w' * 121, 'source': 's1'}),
+                     'the slide holds 120')
+
+    def test_the_meter_takes_the_pieces_ladder_when_it_gives_one(self):
+        f = facts()
+        f['library']['carousel-nb-why'][0]['why'] = {'n': 3, 'of': 5}
+        self.assertEqual(bc.slides(f, self.base, 'piece-nb')[2]['why'], {'n': 3, 'of': 5})
+        self.refused(lambda g: g['library']['carousel-nb-why'][0].update(why={'n': 6, 'of': 5}), 'which why this is')
+        self.refused(lambda g: g['library']['carousel-nb-why'][0].update(why={'n': 1, 'of': 8}), 'which why this is')
+
+    def test_a_good_news_item_takes_the_storys_own_picture_never_a_sample(self):
+        f = facts()
+        f['library'] = {'order': ['carousel-nb-news-item'], 'carousel-nb-close': f['library']['carousel-nb-close'],
+                        'carousel-nb-news-item': {'headline_1': 'Half the target', 'body_1': 'Sales went up by 7%', 'mark': 'up by 7%'}}
+        with self.assertRaisesRegex(bc.BillError, "the story's own picture"):
+            bc.slides(f, self.base, 'good-news-nb')
+        f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png'}}}
+        with self.assertRaisesRegex(bc.BillError, 'the picture is missing'):
+            bc.slides(f, self.base, 'good-news-nb')
+        (self.base / 'photo.png').write_bytes(b'png')
+        self.assertEqual(bc.slides(f, self.base, 'good-news-nb')[0]['mark'], 'up by 7%')
+        f['library']['carousel-nb-news-item']['mark'] = 'words not in it'
+        with self.assertRaisesRegex(bc.BillError, 'take the heavier weight'):
+            bc.slides(f, self.base, 'good-news-nb')
+
+    def test_a_deck_is_a_receipt_for_these_words_only(self):
+        drawn = bc.slides(facts(), self.base, 'piece-nb')
+        other = deck()
+        other['slides'][3]['text']['support']['words'] = 'Different words'
+        self.assertEqual(bc.binding_problems(other, drawn), ["slide 4: support in the deck differs from the piece's facts for carousel-nb-why"])
+        extra = deck()
+        extra['slides'][1]['text']['source'] = {'words': 'A source the facts do not set'}
+        self.assertTrue(bc.binding_problems(extra, drawn))
+
+
+class PagesTest(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.drawn = bc.slides(facts(), self.base, 'piece-nb')
+
+    def page(self, index):
+        return bc.document(self.drawn[index], facts(), '#FF6A4D')
+
+    def body(self, index):
+        return self.page(index).split('</style>', 1)[1].split('<script>', 1)[0]
+
+    def test_every_word_is_escaped_and_set_as_html_text(self):
+        chart, quote, why = self.body(0), self.body(1), self.body(2)
+        self.assertIn('tokens in 30 days on one &lt;board&gt;', chart)
+        self.assertIn('<span class="mk">compete &lt;to be&gt; the top user</span>', quote)
+        self.assertIn('Only the tokens &amp; the chart', why)
+        for body in (chart, quote, why):
+            self.assertNotIn('<board>', body)
+            self.assertNotIn('<text', body)  # a headline in SVG text would be invisible to the checks
+        self.assertIn('<span class="ln">60</span>', chart)
+        self.assertIn('<span class="ln">trillion</span>', chart)
+
+    def test_one_block_is_one_real_unit(self):
+        chart = self.body(0)
+        self.assertEqual(chart.count('<rect '), 60)
+        self.assertNotIn('opacity=".3"', chart)
+        part = bc.bars(3, 5)
+        self.assertEqual((part.count('<rect '), part.count('opacity=".3"')), (5, 2))
+        meter = bc.meter(3, 5)
+        self.assertEqual((meter.count('<polygon '), meter.count('opacity=".22"')), (5, 2))
+        self.assertIn('aria-label="1 of 2"', self.body(2))
+
+    def test_the_close_is_the_locked_mark_untouched_on_one_mint_block(self):
+        close = self.body(4)
+        source = (ROOT / 'assets/brand/makeyourmindup/v5/s3h.svg').read_text(encoding='utf-8')
+        mark = close[close.index('<svg class="s3h"'):close.index('</svg>') + 6]
+        for kept in re.findall(r'<symbol.*?</symbol>', source, re.S):
+            self.assertIn(kept, mark)
+        self.assertNotIn('url(#grain)" opacity', mark)
+        self.assertIn('class="grow onmint', close)
+        self.assertIn('Whatever you count, people learn to make.', close)
+        self.assertNotIn('<b>', close)  # the takeaway is one colour and one weight: never half a line
+
+    def test_the_templates_carry_none_of_the_things_the_look_bans(self):
+        sheet = (HOME / 'carousel.css').read_text(encoding='utf-8')
+        templates = {path.name: path.read_text(encoding='utf-8') for path in HOME.glob('*.html')}
+        self.assertEqual(len(templates), 6)
+        for name, text in {**templates, 'carousel.css': sheet}.items():
+            for banned in ('italic', 'oblique', 'text-transform', 'border-left', 'border-radius', 'box-shadow', 'blur(',
+                           'backdrop-filter', 'rotate(', 'skew', 'mono', 'grain', 'gradient'):
+                self.assertNotIn(banned, text, f'{name}: {banned}')
+            for spacing in re.findall(r'letter-spacing:([^;"}]+)', text):
+                self.assertTrue(spacing.strip().startswith('-'), f'{name}: letter-spacing {spacing}')
+            for colour in re.findall(r'#[0-9A-Fa-f]{6}', text):
+                self.assertIn(colour.upper(), ('#0C1512', '#F4EFE4', '#7EF0C0'), f'{name}: {colour} is not a v5 token')
+            self.assertNotIn('\u2014', text)
+        # No template carries words of its own: every letter in one comes from a $slot.
+        for name, text in templates.items():
+            bare = re.sub(r'<[^>]+>|\$\w+', '', text)
+            self.assertEqual(bare.strip(), '', f'{name} carries its own words')
+
+    def test_words_that_do_not_fit_are_refused_at_a_floor_no_template_lowers(self):
+        fit = (ROOT / 'scripts/covers/templates/news-bill/bill-fit.js').read_text(encoding='utf-8')
+        self.assertIn('throw new Error', fit)
+        for name in ('chart.html', 'document.html', 'why.html', 'news-item.html', 'howto-step.html', 'close.html'):
+            text = (HOME / name).read_text(encoding='utf-8')
+            for floor in re.findall(r'data-bill[^>]*data-min="(\d+)"', text):
+                self.assertGreaterEqual(int(floor), 72, name)  # 84 px of Anton or more: a capital of 72 px
+            for floor in re.findall(r'data-fit="\d+" data-min="(\d+)"', text):
+                self.assertGreaterEqual(int(floor), 74, name)  # x-height 37 px: any words pass the body floor
+
+
+if __name__ == '__main__':
+    unittest.main()
