@@ -5,6 +5,24 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-25
+
+- reconciled at `d813fc1`: NOW.md re-stamped from `03849b9` (7 non-steward commits: the quality manual and its checks, #1219; the rejection floor and the standards check-in grouping of 2026-12-24, #1218; their closeout notes already folded on main, none left to fold). The NOW.md audit flagged `where_too_many` (12 bullets in "Where it is right now", limit 8), so seven bullets of 2026-12-23 that describe how things got here, or that a later bullet supersedes, are rolled here verbatim. No other document was rechecked against its code, so no stamp was bumped.
+- rolled from NOW.md, verbatim (where_too_many):
+  The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  The standards check-in of 2026-12-23 grouped the new floor standards; config/floor-groups.json holds 135 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  Private inspection can find an earlier quantity in a rewritten caption, slide copy, channel text, title or alt text. It leaves decisions unchanged. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  The board ownership test uses its own empty ideas list. An operator's refused pick cannot fetch the week's ideas. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  Private comparisons link changed figures to their sentences and saved excerpts to the original fact-check record. Production decisions remain separate. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  Every Python test now runs after each merge, and before one when the pinned Python changes. Until 23 December a pull request that changed the pinned Python ran no Python test at all, and the full verify after merge left out the 124 that no vitest test starts, so #1209 broke `tests/story_wall_test.py` on main while both stayed green. All of them pass now. (2026-12-23)
+- rolled from NOW.md, verbatim (where_too_many):
+  The weekly ideas run now reads the research already filed on its week before it looks for anything new. The gather lists every filed document no idea on the board shows yet (`sources.json` `filed_research`: its id, day, short name, size and where to read it), and the run reads each one whole. Until now work filed ahead of a week sat unread, because the run never looked. (2026-12-23)
+
 ## 2026-12-24
 
 - reconciled at `03849b9`: NOW.md re-stamped from `582f864` (78 non-steward commits, their closeout notes already folded on main: the ideas boards for 28 December and 4 January, the humour engine pin, every Python test after merge, the steward pin to ai-harness #424, the standards check-in grouping and the banned-font check, #1216). The "What changed recently" line that only listed files is rewritten with its reason.

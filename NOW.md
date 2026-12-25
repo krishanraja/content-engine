@@ -1,8 +1,8 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-24
-head: 03849b9
+as_of: 2026-12-25
+head: d813fc1
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -32,23 +32,16 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-24)
+## Where it is right now (as of 2026-12-25)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, stalled.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
 - docs/QUALITY_MANUAL.md now gives every live part of the engine its bar, check, judge, last result and the next way to raise it. Pull requests also fail when a test file is started by nothing, when a gate record names a missing file, or when the manual names a missing file or a merge check no pull request starts. The five real cuts are still unproven: their videos are not in the repository, and the calibration now says so and fails. The repaired humour check passed all 41 facts and lines it read on the 28 December board, so it needs trying on lines known to need explaining. The current documents were read in full against the code on 2026-12-24 and corrected. README.md reaches every one of them, and facts only a live system holds are marked to be read there. (2026-12-24)
 - The standards check-in of 2026-12-24 grouped the new floor standards; config/floor-groups.json holds 145 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-24)
-- The nightly docs steward is pinned to ai-harness #424, so its work lands even when main moves while it writes. Before, such a night went to a fallback branch. (2026-12-23)
-- The standards check-in of 2026-12-23 grouped the new floor standards; config/floor-groups.json holds 135 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-23)
-- Every Python test now runs after each merge, and before one when the pinned Python changes. Until 23 December a pull request that changed the pinned Python ran no Python test at all, and the full verify after merge left out the 124 that no vitest test starts, so #1209 broke `tests/story_wall_test.py` on main while both stayed green. All of them pass now. (2026-12-23)
 - The ideas board for the week of 28 December passes its gate and is on the live board: 43 open ideas (20 main, 23 for the off days), each held to its own checked research, which its card opens. Nothing on it is approved, placed or scheduled. (2026-12-23)
 - The week of 4 January is on the live board as a head start: 35 researched ideas (15 main, 20 for the off days), with Saturday left empty for that week's own good news. Its paid humour and angle readings wait for its own run on Saturday 26 December, the first run that will begin from a head start. (2026-12-23)
 - A meme can pass its humour check again. Every line the check had read on the boards of 7, 14 and 28 December came back as needing explaining, 38 of 38, which refuses any meme or spoken short however it is rewritten. The humour engine never told the model what its `missing_context` list was for; its pin of 23 December does, and on ten test lines it passed the three that work and still flagged five of seven that need explaining. The floor is as strict as before. When eight or more readings of a board all say a line needs explaining, `story_score.py humour` now says to suspect the checker before the lines. Not proven yet: a whole Sunday run. (2026-12-23)
 - Both signed endings still differ before encoding on Linux. Keep the production carousel on hold. (2026-12-23)
-- Private inspection can find an earlier quantity in a rewritten caption, slide copy, channel text, title or alt text. It leaves decisions unchanged. (2026-12-23)
-- The board ownership test uses its own empty ideas list. An operator's refused pick cannot fetch the week's ideas. (2026-12-23)
-- The weekly ideas run now reads the research already filed on its week before it looks for anything new. The gather lists every filed document no idea on the board shows yet (`sources.json` `filed_research`: its id, day, short name, size and where to read it), and the run reads each one whole. Until now work filed ahead of a week sat unread, because the run never looked. (2026-12-23)
-- Private comparisons link changed figures to their sentences and saved excerpts to the original fact-check record. Production decisions remain separate. (2026-12-23)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
