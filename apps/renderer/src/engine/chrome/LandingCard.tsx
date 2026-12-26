@@ -1,6 +1,6 @@
 import React from 'react'
 import { HOUSE, HOUSE_FONTS, SLAB_FONT, houseLandingFrame, houseLandingHeight, type HouseSafeZones } from '../../house/geometry'
-import { wrapWords } from '../../house/metrics'
+import { balanceWords, typeset } from '../../house/metrics'
 import { MOTION, progress } from '../clock'
 import type { EngineBeat, EngineRenderProps } from '../props'
 
@@ -79,8 +79,8 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
   const preferred = tall ? bottom - HOUSE.landing.top - c.paddingTop : room
   const at = ([q, s]: readonly [number, number]) => {
     const questionSize = Math.round(c.questionSize * q), showsSize = Math.round(c.showsSize * s)
-    const questionLines = wrapWords('anton', openQuestion.toUpperCase(), questionSize, width, c.questionLetterSpacingEm).map((line) => line.join(' '))
-    const showsLines = wrapWords('epunda480', shows, showsSize, width, c.showsLetterSpacingEm).map((line) => line.join(' '))
+    const questionLines = balanceWords('anton', openQuestion.toUpperCase(), questionSize, width, c.questionLetterSpacingEm).map((line) => line.join(' '))
+    const showsLines = balanceWords('epunda480', shows, showsSize, width, c.showsLetterSpacingEm).map((line) => line.join(' '))
     const height = questionLines.length * questionSize * c.questionLineHeight + c.gap + showsLines.length * showsSize * c.showsLineHeight
     return { questionSize, showsSize, questionLines, showsLines, height }
   }
@@ -150,11 +150,11 @@ function BillLanding({ props, shows, openQuestion, arrival }: { props: EngineRen
       transform: `translateY(${(arrival - 1) * 40}px)`, opacity: arrival, pointerEvents: 'none' }}>
       <p data-open-question="" style={{ margin: 0, width: layout.width, fontFamily: HOUSE_FONTS.display, fontWeight: 400, fontSize: layout.questionSize,
         lineHeight: c.questionLineHeight, letterSpacing: `${c.questionLetterSpacingEm}em`, textTransform: 'uppercase' }}>
-        {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{line}</span>)}
+        {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{typeset(line)}</span>)}
       </p>
       <p data-shows="" style={{ margin: `${c.gap}px 0 0`, width: layout.width, fontFamily: SLAB_FONT, fontWeight: c.showsWeight, fontSize: layout.showsSize,
         lineHeight: c.showsLineHeight, letterSpacing: `${c.showsLetterSpacingEm}em`, wordSpacing: `${c.showsWordSpacingEm}em`, fontVariantNumeric: 'lining-nums' }}>
-        {layout.showsLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{line}</span>)}
+        {layout.showsLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{typeset(line)}</span>)}
       </p>
     </div>
   )

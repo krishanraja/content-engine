@@ -1,5 +1,5 @@
 import { HOUSE, SLAB_FONT } from '../../../house/geometry'
-import { textWidth } from '../../../house/metrics'
+import { textWidth, typeset } from '../../../house/metrics'
 import type { EngineRenderProps } from '../../props'
 import { band, livePage, outCubic, scale, since, type Box } from '../kit'
 import { root, type Draw } from '../draw'
@@ -128,7 +128,7 @@ export const newsBillQuiet: Draw = (props, frame) => {
             top: px(b.top + PAD.top * size), width: px(wide), height: size, whiteSpace: 'nowrap', fontFamily: SLAB_FONT, fontSize: size,
             lineHeight: 1, fontWeight: key ? BILL_KEY_WEIGHT : BILL_WEIGHT, letterSpacing: `${BILL_TRACKING_EM}em`,
             fontVariantNumeric: 'lining-nums', color: t.ink, visibility: shown ? 'visible' : 'hidden', opacity: shown ? 1 : 0,
-            transform: `translateY(${rise.toFixed(2)}px)` }}>{words[i]}</span>
+            transform: `translateY(${rise.toFixed(2)}px)` }}>{typeset(words[i]!)}</span>
         }))}
       </div>
     </div>))

@@ -121,9 +121,13 @@ function creditOf(c: unknown): { maker: string; handle: string; url: string } | 
 export interface Look { id: string; name: string; pitch: string; status: string }
 
 interface CaptionTheme { name: string; line: string; rules: string[]; recommended_why?: string }
+/** A style that belongs to one look (its `look`) is drawn when a spec names that look and is not offered here: the News
+ *  Bill is opt-in until Krish has seen it recomposed (config/look.json, docs/ve/cards/library/NEWS-BILL.md). */
+const ofALook = (t: unknown) => isObj(t) && typeof t.look === 'string'
+const LOOK_CAPTIONS = new Set(Object.entries(captionThemes as Record<string, unknown>).filter(([, t]) => ofALook(t)).map(([id]) => id))
 /** The caption styles, in names.ts order. */
 export const CAPTIONS: Array<{ id: string } & CaptionTheme> = Object.entries(captionThemes as Record<string, unknown>)
-  .filter((e): e is [string, CaptionTheme] => !e[0].startsWith('_') && !retiredStyle('caption_theme', e[0]) && isObj(e[1]))
+  .filter((e): e is [string, CaptionTheme] => !e[0].startsWith('_') && !retiredStyle('caption_theme', e[0]) && isObj(e[1]) && !ofALook(e[1]))
   .map(([id, t]) => ({ id, name: String(t.name), line: String(t.line), rules: strings(t.rules), ...(typeof t.recommended_why === 'string' ? { recommended_why: t.recommended_why } : {}) }))
 const CAPTION_IDS = new Set(CAPTIONS.map(c => c.id))
 
@@ -319,7 +323,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
 
   // Captions: the one with his reason recommended, unless he said "Not this" to it here.
   const specCaption = signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
-  const recordedCaption = (id: string) => CAPTION_IDS.has(id) || retiredStyle('caption_theme', id)
+  const recordedCaption = (id: string) => CAPTION_IDS.has(id) || LOOK_CAPTIONS.has(id) || retiredStyle('caption_theme', id)
   const captionPick: Pick<StyleLayer, 'picked' | 'picked_by' | 'picked_at'> = mine.captions && recordedCaption(mine.captions) ? { picked: mine.captions, picked_by: 'Krish', picked_at: mine.at }
     : specCaption && recordedCaption(specCaption) && !mine.rejected.captions.includes(specCaption) ? { picked: specCaption, picked_by: 'spec', picked_at: signedOn }
     : { picked: null, picked_by: null, picked_at: null }

@@ -74,6 +74,39 @@ export function wrapWords(face: HouseFace, text: string, sizePx: number, maxWidt
   return lines
 }
 
+/** The same words in the same number of lines as wrapWords, broken where the lines come out most even, so a line never
+ *  ends up holding one stray word. Used by the News Bill look; v5 breaks as it always did. */
+export function balanceWords(face: HouseFace, text: string, sizePx: number, maxWidthPx: number, letterSpacingEm = 0): string[][] {
+  const greedy = wrapWords(face, text, sizePx, maxWidthPx, letterSpacingEm)
+  const words = greedy.flat(), n = words.length, space = textWidth(face, ' ', sizePx, letterSpacingEm)
+  if (greedy.length < 2) return greedy
+  const ends = [0]
+  for (const word of words) ends.push(ends.at(-1)! + textWidth(face, word, sizePx, letterSpacingEm) + space)
+  const slack = (from: number, to: number) => maxWidthPx - (ends[to]! - ends[from]! - space)
+  // best[k][i]: the least sum of squared slack over the first i words set in k lines.
+  let best: { cost: number; cuts: number[] }[] = Array.from({ length: n + 1 }, (_, i) => ({ cost: i ? Infinity : 0, cuts: [] }))
+  for (let k = 1; k <= greedy.length; k++) {
+    best = Array.from({ length: n + 1 }, (_, i) => {
+      let found = { cost: Infinity, cuts: [] as number[] }
+      for (let from = k - 1; from < i; from++) {
+        const left = slack(from, i)
+        if (left < 0 || best[from]!.cost === Infinity) continue
+        const cost = best[from]!.cost + left * left
+        if (cost < found.cost) found = { cost, cuts: [...best[from]!.cuts, i] }
+      }
+      return found
+    })
+  }
+  const cuts = best[n]!.cuts
+  return cuts.length ? cuts.map((to, i) => words.slice(i ? cuts[i - 1] : 0, to)) : greedy
+}
+
+/** The words with printer's quotes and apostrophes, as the News Bill sets them. No other character changes. */
+export function typeset(text: string): string {
+  return text.replace(/(^|[\s([])"/g, '$1\u201c').replace(/"/g, '\u201d')
+    .replace(/(^|[\s([\u201c])'(?!\d\ds?\b)/g, '$1\u2018').replace(/'/g, '\u2019')
+}
+
 export function widestLine(face: HouseFace, lines: string[][], sizePx: number, letterSpacingEm = 0): number {
   return Math.max(0, ...lines.map((line) => textWidth(face, line.join(' '), sizePx, letterSpacingEm)))
 }

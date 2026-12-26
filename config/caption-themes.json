@@ -417,12 +417,13 @@
     ]
   },
   "news-bill-quiet": {
+    "look": "news-bill",
     "name": "Quiet, on a block",
     "line": "Two or three words at a time, lower case, in ink on one flat block of the series colour under his chin; the key word is set heavier.",
     "rules": [
-      "The News Bill look's caption (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\", approved from the caption-quiet pictures); offered here, never the default, until he has seen the recomposed look",
+      "The News Bill look's caption (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\", approved from the caption-quiet pictures); drawn when a spec names the look, and kept off the publish board until config/look.json makes the look the default",
       "One family: Epunda Slab 560 for the line and 850 for the one key word; the emphasis is weight, never a slant or a colour",
-      "The block is flat, with no shadow, border or rounded corner, and it is whole from the page's first word, so nothing moves while a page is up",
+      "The block is flat, with no shadow, border or rounded corner; it reaches out to each word on the frame the word is said, and no word already on screen moves",
       "Inside the locked caption zone (y 1090 to 1320), higher than the pictures' y 1250, which runs under the platforms' bottom band"
     ]
   }

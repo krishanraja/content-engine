@@ -68,6 +68,13 @@ describe.each(['9:16', '16:9'] as const)('%s landing in the News Bill look', (as
     }
   })
 
+  it('leaves no stray word alone on the last line, and sets the printer apostrophe', () => {
+    const layout = billLandingLayout(aspect, 'Spotify counts a play after 30 seconds.', "What wouldn't you count?")
+    for (const lines of [layout.questionLines, layout.showsLines]) if (lines.length > 1) expect(lines.at(-1)!.split(' ').length).toBeGreaterThan(1)
+    const markup = renderToStaticMarkup(React.createElement(LandingCard, { props: fixture(aspect, true, SHOWS, "What wouldn't you count?"), frame: 140 }))
+    expect(markup).toContain('WOULDN\u2019T')
+  })
+
   it('sets the question larger than the support line by half again at least, both within their sizes', () => {
     for (const [shows, question] of CASES) {
       const layout = billLandingLayout(aspect, shows, question)
