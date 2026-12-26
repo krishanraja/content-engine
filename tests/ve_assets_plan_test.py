@@ -3,10 +3,12 @@
 a spec's plate slots, and the record of what came back.
 
 What these hold: each job type names the media it needs and the exact sentence when one is missing; every setting the
-chosen tool cannot take as asked is listed from and to; a paid request needs the provider's own quote for exactly its
-settings; a plan that holds a spend is refused without Control Center's credit read, as velib/credits.py refuses a
+chosen tool cannot take as asked is listed from and to; a reframe's length is measured from its source clip and never
+taken from the slot; a paid request needs the provider's own quote, read recently, for exactly its settings and the
+files it starts from; a plan that holds a spend is refused without Control Center's credit read, as velib/credits.py refuses a
 reservation; each kind has a poll limit and a fallback; and an answer becomes a spec asset with its tool, job id and
-sha256, and a line in the generation ledger, only when its staged file is there.
+sha256, and a line in the generation ledger, only when its staged file is there, only into the spec the plan was
+written for, and never with a different file under a job id that is already recorded.
 
 Synthetic specs, synthetic credit reads and made-up bytes only, in a temporary folder. Nothing here calls a provider."""
 import copy
@@ -105,19 +107,31 @@ class Piece(unittest.TestCase):
         kwargs.setdefault('assets_dir', self.assets)
         kwargs.setdefault('budget_path', self.budget)
         kwargs.setdefault('today', MONDAY)
+        # As the command does: the plan is bound to the spec file as it stands on disk.
+        kwargs.setdefault('spec_sha256', assets_plan.sha256_file(self.spec_file))
         return assets_plan.plan(self.spec, self.ve, **kwargs)
 
     def request(self, doc, asset_id):
         return next(r for r in doc['requests'] if r['id'] == asset_id)
 
-    def quote(self, credits_n=12):
+    def quote(self, credits_n=12, read_at='2026-11-16T09:00:00Z'):
         """Plan once to learn the fingerprint of the settings, then save a quote bound to it, as a session would after
         reading the provider's own estimate."""
         (self.ve / assets_plan.ESTIMATES_FILE).unlink(missing_ok=True)
         sha = self.request(self.plan(), 'cotton-push')['estimate']['arguments_sha256']
-        self.estimates([{'asset_id': 'cotton-push', 'credits': credits_n, 'read_at': '2026-11-16T09:00:00Z',
-                         'arguments_sha256': sha}])
+        self.estimates([{'asset_id': 'cotton-push', 'credits': credits_n, 'read_at': read_at, 'arguments_sha256': sha}])
         return sha
+
+    def reframe(self, seconds, *, settings=None, name='clips/ours.mp4'):
+        """Ask for a reframe of a staged clip of made-up bytes; its length is what the measure is told to read."""
+        (self.assets / name).parent.mkdir(exist_ok=True)
+        (self.assets / name).write_bytes(b'a made-up clip of ours')
+        self.wanted([{'asset_id': 'cotton-push', 'tool': 'higgsfield', 'job': 'reframe', 'depicts': 'metaphor',
+                      'media': {'video': name}, **({'settings': settings} if settings else {})},
+                     {'asset_id': 'dust-layer', 'tool': 'hyperframes', 'depicts': 'metaphor', 'media': {'page': 'dust'}}])
+        with mock.patch.object(ve_compile, 'media_seconds', return_value=seconds) as probe:
+            request = self.request(self.plan(), 'cotton-push')
+        return request, probe
 
 
 class SlotsTest(Piece):
@@ -266,6 +280,169 @@ class ChangesTest(Piece):
             beat['uses'] = beat['uses'] + ['dust']
         r = self.request(self.plan(), 'dust-layer')
         self.assertTrue(any('it is used in two shapes (16:9 and 9:16)' in b for b in r['blocked_by']))
+
+
+class MeasuredTest(Piece):
+    """A reframe's duration_seconds is the length of the source clip and sets the price, so it is measured from the
+    staged clip and never taken from the beat or object the result sits in."""
+
+    def test_a_reframe_takes_the_length_of_the_clip_itself_and_never_the_slots(self):
+        request, probe = self.reframe(40.0)
+        slot = request['slots'][0]
+        self.assertTrue(slot['duration_estimated'], 'the fixture has no words file, so the slot length is a guess')
+        self.assertNotEqual(slot['duration_s'], 40.0)
+        self.assertEqual(probe.call_args.args[0], self.assets / 'clips' / 'ours.mp4')
+        self.assertEqual(request['settings']['duration_s'], 40.0)
+        self.assertEqual(request['arguments']['params']['duration_seconds'], 40.0)
+        self.assertEqual(request['estimate']['arguments']['params'],
+                         {'aspect_ratio': '9:16', 'resolution': '1080p', 'duration_seconds': 40.0, 'get_cost': True})
+        self.assertEqual(request['changes'], [], 'a measured length is not a change; it is listed as measured')
+        self.assertEqual(request['measured'], [{
+            'setting': 'duration_s', 'media': 'video', 'path': 'clips/ours.mp4',
+            'sha256': assets_plan.sha256_file(self.assets / 'clips' / 'ours.mp4'), 'value': 40.0,
+            'by': 'ffprobe, the length of the staged clip'}])
+        self.assertFalse(any('duration' in b for b in request['blocked_by']), request['blocked_by'])
+
+    def test_a_clip_that_cannot_be_measured_blocks_and_no_length_is_sent(self):
+        request, _ = self.reframe(None)
+        self.assertNotIn('duration_seconds', request['arguments']['params'])
+        self.assertNotIn('duration_seconds', request['estimate']['arguments']['params'])
+        self.assertTrue(any('could not be measured here' in b and 'never guessed from the beat' in b
+                            for b in request['blocked_by']), request['blocked_by'])
+        self.assertFalse(request['ready'])
+        # A length written by hand does not stand in for the measurement either.
+        request, _ = self.reframe(None, settings={'duration_s': 40})
+        self.assertNotIn('duration_seconds', request['arguments']['params'])
+        self.assertTrue(any('could not be measured here' in b for b in request['blocked_by']))
+        # Without the assets folder the clip cannot be read at all.
+        with mock.patch.object(ve_compile, 'media_seconds', return_value=40.0):
+            request = self.request(self.plan(assets_dir=None), 'cotton-push')
+        self.assertNotIn('duration_seconds', request['arguments']['params'])
+
+    def test_a_written_length_must_agree_with_the_clip(self):
+        request, _ = self.reframe(40.0, settings={'duration_s': 7.31})
+        self.assertTrue(any('is written as 7.31 in assets.wanted.json, but the video clip clips/ours.mp4 is 40 seconds long'
+                            in b for b in request['blocked_by']), request['blocked_by'])
+        self.assertNotIn('duration_seconds', request['arguments']['params'])
+        request, _ = self.reframe(40.04, settings={'duration_s': 40})
+        self.assertEqual(request['settings']['duration_s'], 40.04, 'the measured length is the one sent')
+        self.assertFalse(any('is written as' in b for b in request['blocked_by']))
+
+    def test_a_clip_too_long_for_the_tool_blocks_and_is_never_shortened_to_fit(self):
+        request, _ = self.reframe(75.2)
+        self.assertTrue(any('is 75.2 seconds long' in b and 'from 0.1 to 60 seconds' in b and 'never shortened' in b
+                            for b in request['blocked_by']), request['blocked_by'])
+        self.assertNotIn('duration_seconds', request['arguments']['params'])
+        self.assertEqual(request['changes'], [])
+
+    def test_the_summary_says_what_was_measured(self):
+        self.reframe(12.5)
+        with mock.patch.object(ve_compile, 'media_seconds', return_value=12.5):
+            lines = assets_plan.summary(self.plan())
+        self.assertIn('  measured: duration_s is 12.5, the length of clips/ours.mp4', lines)
+
+    def test_made_up_bytes_have_no_length_and_a_missing_file_has_none(self):
+        (self.assets / 'not-a-clip.mp4').write_bytes(b'made-up bytes')
+        self.assertIsNone(ve_compile.media_seconds(self.assets / 'not-a-clip.mp4'))
+        self.assertIsNone(ve_compile.media_seconds(self.assets / 'nowhere.mp4'))
+        with mock.patch.object(ve_compile.shutil, 'which', return_value=None):
+            self.assertIsNone(ve_compile.media_seconds(self.assets / 'not-a-clip.mp4'))
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'needs ffmpeg and ffprobe to make and read a clip')
+    def test_a_real_clip_is_measured_by_ffprobe(self):
+        import subprocess  # noqa: PLC0415 - only this test makes a file
+        (self.assets / 'clips').mkdir()
+        clip = self.assets / 'clips' / 'ours.mp4'
+        made = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=gray:s=64x36:r=10', '-t', '2',
+                               '-pix_fmt', 'yuv420p', str(clip)], capture_output=True, text=True, timeout=120)
+        if made.returncode or not clip.is_file():
+            self.skipTest(f'this ffmpeg could not make the clip: {made.stderr.strip()[:200]}')
+        self.assertAlmostEqual(ve_compile.media_seconds(clip), 2.0, delta=0.2)
+        self.wanted([{'asset_id': 'cotton-push', 'tool': 'higgsfield', 'job': 'reframe', 'depicts': 'metaphor',
+                      'media': {'video': 'clips/ours.mp4'}},
+                     {'asset_id': 'dust-layer', 'tool': 'hyperframes', 'depicts': 'metaphor', 'media': {'page': 'dust'}}])
+        request = self.request(self.plan(), 'cotton-push')
+        self.assertAlmostEqual(request['arguments']['params']['duration_seconds'], 2.0, delta=0.2)
+        self.assertNotEqual(request['arguments']['params']['duration_seconds'], request['slots'][0]['duration_s'])
+
+    def test_only_a_setting_that_says_so_is_measured(self):
+        table = assets_plan.jobs()
+        measured = {(tool, job, name) for tool, entry in table['tools'].items() for job, body in entry['jobs'].items()
+                    for name, rule in body['settings'].items() if rule.get('measures')}
+        self.assertEqual(measured, {('higgsfield', 'reframe', 'duration_s')})
+        rule = table['tools']['higgsfield']['jobs']['reframe']['settings']['duration_s']
+        self.assertIn(rule['measures'], [m['slot'] for m in table['tools']['higgsfield']['jobs']['reframe']['media']])
+        # The movement of a still still takes the slot's length, listed as a change when the tool cannot take it.
+        r = self.request(self.plan(), 'cotton-push')
+        self.assertEqual(r['measured'], [])
+        self.assertEqual(r['changes'][0]['setting'], 'duration_s')
+
+
+class QuoteTest(Piece):
+    """A quote stands only for the settings and the files it was read for, and only while it is recent."""
+
+    def test_a_quote_read_for_one_still_does_not_stand_for_another(self):
+        sha = self.quote(12)
+        first = self.request(self.plan(), 'cotton-push')
+        self.assertTrue(first['ready'], first['blocked_by'])
+        self.assertEqual(first['estimate']['media'], [{'slot': 'start_image', 'role': 'start_image',
+                                                       'sha256': self.spec['assets'][-1]['sha256']}])
+        (self.assets / 'plates' / 'other.png').write_bytes(b'another made-up still')
+        self.wanted([{'asset_id': 'cotton-push', 'tool': 'higgsfield', 'job': 'motion_of_still', 'depicts': 'metaphor',
+                      'prompt': 'one slow push toward the cotton boll', 'media': {'start_image': 'plates/other.png'}},
+                     {'asset_id': 'dust-layer', 'tool': 'hyperframes', 'depicts': 'metaphor', 'media': {'page': 'dust'}}])
+        second = self.request(self.plan(), 'cotton-push')
+        self.assertEqual(second['estimate']['arguments'], first['estimate']['arguments'], 'the estimate call is the same')
+        self.assertNotEqual(second['estimate']['arguments_sha256'], sha)
+        self.assertFalse(second['ready'])
+        self.assertIsNone(second['estimated_credits'])
+        self.assertTrue(any('for a different media file' in b for b in second['blocked_by']), second['blocked_by'])
+
+    def test_the_same_file_under_an_upload_id_keeps_its_quote(self):
+        sha = self.quote(12)
+        self.wanted([{'asset_id': 'cotton-push', 'tool': 'higgsfield', 'job': 'motion_of_still', 'depicts': 'metaphor',
+                      'prompt': 'one slow push toward the cotton boll', 'media': {'start_image': 'asset:cotton-still'},
+                      'media_ids': {'start_image': 'media-uuid-1'}},
+                     {'asset_id': 'dust-layer', 'tool': 'hyperframes', 'depicts': 'metaphor', 'media': {'page': 'dust'}}])
+        r = self.request(self.plan(), 'cotton-push')
+        self.assertEqual(r['estimate']['arguments_sha256'], sha, 'uploading the same still does not undo its quote')
+        self.assertTrue(r['ready'], r['blocked_by'])
+
+    def test_a_quote_that_does_not_say_when_it_was_read_is_not_used(self):
+        sha = self.quote(12)
+        for read_at in (None, '', 'yesterday', '2026-11-16T09:00:00', 12):
+            self.estimates([{'asset_id': 'cotton-push', 'credits': 12, 'arguments_sha256': sha,
+                             **({} if read_at is None else {'read_at': read_at})}])
+            r = self.request(self.plan(), 'cotton-push')
+            self.assertFalse(r['ready'], read_at)
+            self.assertIsNone(r['estimated_credits'])
+            self.assertTrue(any('does not say when it was read' in b for b in r['blocked_by']), (read_at, r['blocked_by']))
+
+    def test_an_old_quote_and_one_from_the_future_are_read_again(self):
+        sha = self.quote(12)
+        now = dt.datetime(2026, 11, 16, 12, 0, tzinfo=dt.timezone.utc)
+        hours = assets_plan.jobs()['estimate']['max_age_hours']
+
+        def planned(read_at):
+            self.estimates([{'asset_id': 'cotton-push', 'credits': 12, 'arguments_sha256': sha, 'read_at': read_at}])
+            return self.request(self.plan(now=now), 'cotton-push')
+
+        fresh = planned((now - dt.timedelta(hours=hours - 1)).isoformat())
+        self.assertTrue(fresh['ready'], fresh['blocked_by'])
+        self.assertEqual(fresh['estimate']['max_age_hours'], hours)
+        old = planned((now - dt.timedelta(hours=hours + 1)).isoformat())
+        self.assertFalse(old['ready'])
+        self.assertTrue(any(f'more than {hours:g} hours ago' in b for b in old['blocked_by']), old['blocked_by'])
+        ahead = planned((now + dt.timedelta(hours=2)).isoformat())
+        self.assertTrue(any('has not happened yet' in b for b in ahead['blocked_by']), ahead['blocked_by'])
+        # Another zone is read as the same moment.
+        zoned = planned('2026-11-16T06:00:00-05:00')
+        self.assertTrue(zoned['ready'], zoned['blocked_by'])
+        # An old quote is not counted against the cap as if it stood.
+        self.estimates([{'asset_id': 'cotton-push', 'credits': 12, 'arguments_sha256': sha, 'read_at': '2026-11-01T09:00:00Z'}])
+        doc = self.plan(now=now)
+        self.assertEqual(doc['totals']['not_quoted'], ['cotton-push'])
+        self.assertEqual(doc['totals']['estimated_credits'], {})
 
 
 class DrawTest(Piece):
@@ -617,6 +794,105 @@ class RecordTest(Piece):
         doc = assets_plan.record(self.spec_file, self.ve, assets_dir=self.assets, add_credits=lambda *row: None)
         self.assertTrue(doc['spec_written'], 'velib.lint.schema accepted the spec with both assets in it')
 
+    def test_a_plan_is_recorded_only_into_the_spec_it_was_written_for(self):
+        self.assertEqual(self.doc['spec_sha256'], assets_plan.sha256_file(self.spec_file))
+        # The object that draws the asset becomes a device that may not draw a generated asset.
+        spec = json.loads(self.spec_file.read_text(encoding='utf-8'))
+        next(o for o in spec['objects'] if o['obj'] == 'scene')['device'] = 'lower_third'
+        self.spec_file.write_text(json.dumps(spec, indent=2), encoding='utf-8')
+        before = self.spec_file.read_text(encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'changed after the plan was written.*not recorded into\\s+another: run ve '
+                                                'assets plan again'):
+            self.record()
+        self.assertEqual(self.spec_file.read_text(encoding='utf-8'), before)
+        self.assertFalse((self.ve / assets_plan.LEDGER_FILE).exists())
+        self.assertFalse((self.ve / assets_plan.RECORDED_FILE).exists())
+        # Any other edit to the spec is refused the same way, and so is --no-spec: the ledger is tied to the plan too.
+        self.save_spec()
+        self.spec['title'] = 'a different piece now'
+        self.save_spec()
+        with self.assertRaisesRegex(ValueError, 'changed after the plan was written'):
+            self.record(write_spec=False)
+        self.assertFalse((self.ve / assets_plan.LEDGER_FILE).exists())
+
+    def test_a_plan_that_names_no_spec_is_not_recorded(self):
+        doc = self.plan(spec_sha256=None)
+        self.assertIsNone(doc['spec_sha256'])
+        assets_plan.write_plan(doc, self.ve)
+        with self.assertRaisesRegex(ValueError, 'does not say which spec it was written for'):
+            self.record()
+        self.assertFalse((self.ve / assets_plan.LEDGER_FILE).exists())
+
+    def test_recording_again_and_a_late_answer_still_fit_the_spec_this_plan_left(self):
+        both = json.loads((self.ve / assets_plan.RESPONSES_FILE).read_text(encoding='utf-8'))
+        self.answers(both[:1])
+        first = self.record()
+        self.assertEqual(first['spec_sha256_planned'], self.doc['spec_sha256'])
+        self.assertEqual(first['spec_sha256_after'], assets_plan.sha256_file(self.spec_file))
+        self.assertNotEqual(first['spec_sha256_after'], first['spec_sha256_planned'], 'the record changed the spec')
+        self.assertEqual(first['not_answered'], ['dust-layer'])
+        self.answers(both)
+        second = self.record()
+        self.assertEqual([a['id'] for a in second['assets']], ['cotton-push', 'dust-layer'])
+        self.assertEqual(second['ledger_lines'], 1)
+        # A change made by hand after that record is not this plan's.
+        spec = json.loads(self.spec_file.read_text(encoding='utf-8'))
+        spec['title'] = 'edited by hand'
+        self.spec_file.write_text(json.dumps(spec, indent=2), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'changed after the plan was written'):
+            self.record()
+        # Nor does the record of another plan vouch for this spec.
+        done = json.loads((self.ve / assets_plan.RECORDED_FILE).read_text(encoding='utf-8'))
+        done.update(plan_sha256='0' * 64, spec_sha256_after=assets_plan.sha256_file(self.spec_file))
+        (self.ve / assets_plan.RECORDED_FILE).write_text(json.dumps(done), encoding='utf-8')
+        with self.assertRaisesRegex(ValueError, 'changed after the plan was written'):
+            self.record()
+
+    def test_a_recorded_job_is_never_given_a_different_file(self):
+        self.record()
+        spec_before = self.spec_file.read_text(encoding='utf-8')
+        ledger_before = (self.ve / assets_plan.LEDGER_FILE).read_text(encoding='utf-8')
+        recorded_sha = assets_plan.sha256_file(self.clip)
+        self.clip.write_bytes(b'a different made-up clip')
+        with self.assertRaisesRegex(ValueError, 'cotton-push: job job-123 is already recorded in the spec with the file '
+                                                f'whose sha256 is {recorded_sha[:12]}') as caught:
+            self.record()
+        self.assertIn('generation-ledger.jsonl', str(caught.exception), 'the ledger holds the same job too')
+        self.assertIn('--remake', str(caught.exception))
+        self.assertEqual(self.spec_file.read_text(encoding='utf-8'), spec_before, 'the spec keeps the recorded sha256')
+        self.assertEqual((self.ve / assets_plan.LEDGER_FILE).read_text(encoding='utf-8'), ledger_before)
+        self.assertEqual(len(self.added), 1)
+        # With the recorded file back, recording again changes nothing and adds nothing.
+        self.clip.write_bytes(b'a made-up clip')
+        again = self.record()
+        self.assertEqual(again['ledger_lines'], 0)
+        self.assertEqual(self.spec_file.read_text(encoding='utf-8'), spec_before)
+
+    def test_the_ledger_alone_holds_a_job_to_its_file_when_the_spec_was_left_alone(self):
+        self.record(write_spec=False)
+        self.clip.write_bytes(b'a different made-up clip')
+        with self.assertRaisesRegex(ValueError, 'job job-123 is already recorded in generation-ledger.jsonl'):
+            self.record(write_spec=False)
+        with self.assertRaisesRegex(ValueError, 'job job-123 is already recorded in generation-ledger.jsonl'):
+            self.record()
+        spec = json.loads(self.spec_file.read_text(encoding='utf-8'))
+        self.assertNotIn('cotton-push', [a['id'] for a in spec['assets']])
+
+    def test_a_new_job_for_the_same_asset_takes_its_new_file(self):
+        self.record()
+        # Planned again with --remake against the spec as it now stands, then run as a new job with a new file.
+        self.spec = json.loads(self.spec_file.read_text(encoding='utf-8'))
+        doc = self.plan(remake=['cotton-push'])
+        self.assertEqual([r['id'] for r in doc['requests']], ['cotton-push'])
+        assets_plan.write_plan(doc, self.ve)
+        self.clip.write_bytes(b'the remade clip')
+        self.answers([{'asset_id': 'cotton-push', 'status': 'completed', 'job_id': 'job-456', 'url_or_path': 'https://example.invalid/y.mp4',
+                       'credits_used': 10, 'error': None}])
+        again = self.record()
+        self.assertEqual(again['ledger_lines'], 1)
+        asset = next(a for a in json.loads(self.spec_file.read_text(encoding='utf-8'))['assets'] if a['id'] == 'cotton-push')
+        self.assertEqual((asset['job_id'], asset['sha256']), ('job-456', assets_plan.sha256_file(self.clip)))
+
     def test_no_spec_writes_the_record_and_the_ledger_only(self):
         before = self.spec_file.read_text(encoding='utf-8')
         doc = self.record(write_spec=False)
@@ -633,7 +909,8 @@ class CommandTest(Piece):
         return code, out.getvalue(), err.getvalue()
 
     def test_plan_writes_the_request_file_and_says_nothing_was_spent(self):
-        self.quote(12)
+        # The command measures a quote's age from now, so this one is read now.
+        self.quote(12, read_at=dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds'))
         code, out, err = self.run_ve('plan', str(self.piece), '--assets-dir', str(self.assets), '--budget', str(self.budget))
         # The credit read is a week old on any real day, so the paid request is refused here unless the read is fresh.
         if code:
@@ -690,6 +967,22 @@ class CommandTest(Piece):
         self.assertIn('the result is not staged at generated/dust-layer.mov', err)
         self.assertIn('nothing was written', out)
         self.assertFalse((self.ve / assets_plan.LEDGER_FILE).exists())
+
+    def test_record_dry_run_names_a_spec_that_changed_since_the_plan(self):
+        self.wanted([{'asset_id': 'dust-layer', 'tool': 'hyperframes', 'depicts': 'metaphor', 'media': {'page': 'dust'}}])
+        self.spec['objects'] = [o for o in self.spec['objects'] if o['obj'] != 'scene']
+        self.save_spec()
+        self.assertEqual(self.run_ve('plan', str(self.piece), '--assets-dir', str(self.assets))[0], 0)
+        (self.ve / assets_plan.RESPONSES_FILE).write_text(json.dumps(
+            [{'asset_id': 'dust-layer', 'status': 'not_run', 'job_id': None, 'url_or_path': None, 'credits_used': 0}]), encoding='utf-8')
+        self.assertEqual(self.run_ve('record', str(self.piece), '--assets-dir', str(self.assets), '--dry-run')[0], 0)
+        self.spec['title'] = 'edited after the plan'
+        self.save_spec()
+        for flags in (['--dry-run'], []):
+            code, _out, err = self.run_ve('record', str(self.piece), '--assets-dir', str(self.assets), *flags)
+            self.assertEqual(code, 1, flags)
+            self.assertIn('changed after the plan was written', err)
+        self.assertFalse((self.ve / assets_plan.RECORDED_FILE).exists())
 
 
 if __name__ == '__main__':

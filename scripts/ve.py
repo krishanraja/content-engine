@@ -1938,10 +1938,10 @@ def cmd_assets(args) -> int:
             print(f've assets plan: wrote {path} (plan_sha256 {doc["plan_sha256"][:12]}). Nothing was generated, sent or spent.')
             return 0
         if args.dry_run:
-            rows, problems = assets_plan.check_responses(
+            rows, problems = assets_plan.check_record(
                 load_json(directory / assets_plan.REQUESTS_FILE),
                 load_json(Path(args.responses) if args.responses else directory / assets_plan.RESPONSES_FILE),
-                assets_dir=args.assets_dir)
+                spec_file, directory, assets_dir=args.assets_dir)
             for problem in problems:
                 print(f've assets record: {problem}', file=sys.stderr)
             print(f've assets record: {len(rows)} answer(s) read, {len(problems)} problem(s); nothing was written.')

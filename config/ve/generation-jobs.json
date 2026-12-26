@@ -23,6 +23,10 @@
       "poll": {"interval_s": 60, "max_polls": 60, "max_wait_s": 3600}
     }
   },
+  "estimate": {
+    "max_age_hours": 24,
+    "why": "A paid request is ready only with the provider's own quote, read for exactly its settings and for the files it starts from. A quote older than this is read again, because a provider's prices and default model move. 24 hours is a working choice, not a measured one."
+  },
   "poll_rules": {
     "stop_at_once_on": ["failed", "nsfw", "ip_detected", "cancelled"],
     "on_failure": "Stop waiting, write the response with status failed, the job id and the reason in words, then use the fallback once. Never start the same job again.",
@@ -108,7 +112,8 @@
             },
             "duration_s": {
               "argument": "duration_seconds", "type": "number", "min": 0.1, "max": 60,
-              "from": "the provider's schema for reframe, which takes a source of at most 60 seconds"
+              "measures": "video", "tolerance_s": 0.1,
+              "from": "the provider's schema for reframe, where duration_seconds is the length of the source clip, sets the price with the resolution, and is at most 60 seconds"
             }
           },
           "fixed": {},

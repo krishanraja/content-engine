@@ -638,6 +638,22 @@ def _pix_fmt(path: Path) -> str | None:
     return out.strip().splitlines()[0].strip() if out.strip() else ''
 
 
+def media_seconds(path: str | Path) -> float | None:
+    """How long a staged clip runs, in seconds, as ffprobe reads its container; None when there is no ffprobe on this
+    machine or it cannot read a length from the file. `ve assets plan` uses it for a setting that is the source clip's
+    own length (a reframe), so that length is measured and never guessed from the beat the clip sits in."""
+    ffprobe = shutil.which('ffprobe')
+    if not ffprobe:
+        return None
+    try:
+        out = subprocess.run([ffprobe, '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1',
+                              str(path)], capture_output=True, text=True, timeout=60).stdout
+        seconds = float(out.strip().splitlines()[0])
+    except (OSError, subprocess.SubprocessError, ValueError, IndexError):
+        return None
+    return seconds if math.isfinite(seconds) and seconds > 0 else None
+
+
 def layer_receipt_problem(asset: dict, staged: str | Path) -> str:
     """Why a moving layer may not be drawn, read from its staged file and the receipt beside it (`<file>.receipt.json`,
     written by scripts/quick-edit/hyperframes_film.py layer); '' when it may. The file must be staged and match the

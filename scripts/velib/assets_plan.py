@@ -14,13 +14,17 @@ home computer, runs the requests. So nothing here can spend. What it does is mak
            blocked, with the sentence that says which one and where to name it.
   changes  every setting the chosen tool cannot take as asked (a length, a shape, a size) is listed as from and to
            before anything is spent. Nothing is altered quietly.
-  quote    a paid request is ready only with the provider's own estimate, read for exactly these settings.
+  measure  a setting that is the source clip's own length (a reframe) is measured from the staged clip, never taken
+           from the beat it sits in; a clip that cannot be measured, or is too long for the tool, blocks the request.
+  quote    a paid request is ready only with the provider's own estimate, read for exactly these settings and for
+           the very files the job starts from, and read recently (config/ve/generation-jobs.json, estimate).
   caps     a plan that holds a paid request is refused without Control Center's credit read, exactly as
            velib/credits.py refuses a reservation (credits.standing, credits.cap), and refused over the week's cap or
            over the piece's own budget (the spec's budget.credits).
   waiting  each kind has a poll limit; waiting stops at once on a real failure and the job id is kept, so a job that
            was paid for is never lost.
-  record   the result is kept with its job id, model, credits and file fingerprint.
+  record   the result is kept with its job id, model, credits and file fingerprint. An answer is recorded only into
+           the spec the plan was written for, and a recorded job's file is never swapped for another.
 
 One route serves Higgsfield, HyperFrames layers, Creago plates and Codex stills. The patterns for media slots, shown
 changes and poll limits follow docs/production/HYPERFRAMES.md, "The pattern worth keeping"; the code is written here.
@@ -33,7 +37,8 @@ docs/plans/<piece>/ve/assets.wanted.json, written by the session that proposes t
       {"asset_id": "cotton-push", "tool": "higgsfield", "job": "motion_of_still", "depicts": "metaphor",
        "prompt": "one slow push toward the cotton boll", "media": {"start_image": "asset:cotton-plate"}}]}
 
-The provider's quotes go in assets.estimates.json, each bound to the settings it was read for:
+The provider's quotes go in assets.estimates.json, each bound to the settings it was read for and to the media the
+job starts from (arguments_sha256 covers both), with the time it was read:
 
     {"schema": "ve-assets-estimates/1", "estimates": [
       {"asset_id": "cotton-push", "credits": 12, "read_at": "2026-12-26T10:00:00Z", "arguments_sha256": "..."}]}
@@ -45,11 +50,12 @@ import hashlib
 import json
 import math
 import re
-from datetime import datetime, timezone
+from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 
 from . import brief
 from .common import CONFIG, ROOT, load_json, sha256_file, write_json
+from . import compile as ve_compile
 from .compile import (GENERATED_PLATE_DEVICES, LAYER_DEVICES, generated_plate_problem, is_layer,
                       layer_receipt_problem, source)
 
@@ -210,6 +216,71 @@ def _asked(name: str, slot: dict, given: dict):
     return None
 
 
+def measured(name: str, rule: dict, declared, row: dict | None, assets_dir, tool: str, job: str
+             ) -> tuple[object, dict | None, str | None]:
+    """A setting that is the length of one of the job's own media: (value, how it was read or None, why it cannot be
+    used or None).
+
+    The rule names the media slot it measures (config/ve/generation-jobs.json, measures). The value is read from the
+    staged file with ffprobe. It is never the length of the beat or object the result will sit in, which is a
+    different thing and, without a words file, only a guess from a word count. A length the session wrote in
+    assets.wanted.json must agree with the file. A length outside what the tool takes is never moved to fit: the
+    source is what it is, so the request is blocked."""
+    where, slot = f'{tool} {job}', rule['measures']
+    if row is None or not row.get('present'):
+        return None, None, None  # the missing media already blocks the request, in its own sentence
+    file = None
+    if assets_dir is not None and row.get('path'):
+        try:
+            file = Path(source(row['path'], assets_dir))
+        except ValueError:
+            file = None
+    seconds = ve_compile.media_seconds(file) if file is not None and file.is_file() else None
+    if seconds is None:
+        return None, None, (f'{name} is the length of the {slot} clip itself, and that length could not be measured here '
+                            f'({"ffprobe could not read one from " + row["path"] if file is not None else "give --assets-dir so the clip can be read"}). '
+                            'It sets the price, so it is never guessed from the beat the clip sits in')
+    seconds = round(seconds, 3)
+    if declared is not None:
+        if isinstance(declared, bool) or not isinstance(declared, (int, float)) or not math.isfinite(declared):
+            return None, None, f'{name} {declared!r} is not a number'
+        if abs(declared - seconds) > rule.get('tolerance_s', 0.1):
+            return None, None, (f'{name} is written as {declared:g} in {WANTED_FILE}, but the {slot} clip {row["path"]} '
+                                f'is {seconds:g} seconds long. Correct it or leave it out; the measured length is used')
+    if not rule['min'] <= seconds <= rule['max']:
+        return None, None, (f'the {slot} clip {row["path"]} is {seconds:g} seconds long, and {where} takes a source from '
+                            f'{rule["min"]:g} to {rule["max"]:g} seconds ({rule["from"]}). A source is never shortened or '
+                            'stretched to fit, so cut the clip first')
+    return seconds, {'setting': name, 'media': slot, 'path': row['path'], 'sha256': row.get('sha256'), 'value': seconds,
+                     'by': 'ffprobe, the length of the staged clip'}, None
+
+
+def _when(text) -> datetime | None:
+    """A time with its zone, read from an ISO 8601 string; None when it is not one."""
+    if not isinstance(text, str) or not text.strip():
+        return None
+    try:
+        moment = datetime.fromisoformat(text.strip().replace('Z', '+00:00').replace('z', '+00:00'))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo is not None else None
+
+
+def quote_age_problem(read_at, now: datetime, max_age_hours: float) -> str | None:
+    """Why an estimate may not be used for its age, or None: it says when it was read, that time is not ahead of now,
+    and it is no older than the limit."""
+    moment = _when(read_at)
+    if moment is None:
+        return ('does not say when it was read (read_at, a time with its zone such as 2026-12-26T10:00:00Z); read it '
+                'again and save the time')
+    if moment - now > timedelta(minutes=5):
+        return f'says it was read at {read_at}, which has not happened yet; read it again and save the real time'
+    if now - moment > timedelta(hours=max_age_hours):
+        return (f'was read at {read_at}, more than {max_age_hours:g} hours ago; a provider\'s prices move, so read it '
+                'again')
+    return None
+
+
 # -------------------------------------------------------------------------------------------------------------- media
 
 def _media(entry: dict, given, spec: dict, assets_dir, ve_dir: Path, asset_id: str) -> tuple[dict, str | None]:
@@ -295,7 +366,8 @@ def _depicts_problem(asset_id: str, kind: str, depicts, tool: str | None = None)
 
 
 def build_request(spec: dict, asset_id: str, places: list[dict], want: dict, *, table: dict, ve_dir: Path,
-                  assets_dir=None, estimates: dict | None = None, approval: str = '') -> dict:
+                  assets_dir=None, estimates: dict | None = None, approval: str = '',
+                  now: datetime | None = None) -> dict:
     """One request: the call or command exactly as the runner will make it, or the reasons it is blocked."""
     tools = load_json(CONFIG / 'tools.json')['tools']
     tool, job = want.get('tool'), want.get('job')
@@ -353,27 +425,7 @@ def build_request(spec: dict, asset_id: str, places: list[dict], want: dict, *, 
     if problem:
         blocked.append(problem)
 
-    # Settings: asked, as the tool takes them, and every difference listed.
-    slot = places[0]
-    given = dict(want.get('settings') or {})
-    unknown = sorted(set(given) - set(spec_job['settings']))
-    if unknown:
-        blocked.append(f'{asset_id}: {tool} {job} has no setting {", ".join(unknown)} (it has '
-                       f'{", ".join(spec_job["settings"]) or "none"})')
-    settings, changes = {}, []
-    for name, rule in spec_job['settings'].items():
-        value, change, problem = fit(name, rule, _asked(name, slot, given), tool, job)
-        if problem:
-            blocked.append(f'{asset_id}: {problem}')
-            continue
-        settings[name] = value
-        if change:
-            changes.append(change)
-    request.update(settings=settings, changes=changes)
-
-    prompt = want.get('prompt')
-    if spec_job['prompt'].get('required') and not (isinstance(prompt, str) and prompt.strip()):
-        blocked.append(spec_job['prompt']['missing'].format(asset=asset_id))
+    # The media first: a setting may be the length of one of them.
     media, uploads = [], []
     extra = sorted(set(want.get('media') or {}) - {m['slot'] for m in spec_job['media']})
     if extra:
@@ -385,6 +437,38 @@ def build_request(spec: dict, asset_id: str, places: list[dict], want: dict, *, 
         if problem:
             blocked.append(problem)
     request['media'] = media
+
+    # Settings: asked, as the tool takes them, and every difference listed. A setting that is the length of the
+    # job's own media is measured from the staged file and never taken from the place the result will sit in.
+    slot = places[0]
+    given = dict(want.get('settings') or {})
+    unknown = sorted(set(given) - set(spec_job['settings']))
+    if unknown:
+        blocked.append(f'{asset_id}: {tool} {job} has no setting {", ".join(unknown)} (it has '
+                       f'{", ".join(spec_job["settings"]) or "none"})')
+    settings, changes, readings = {}, [], []
+    for name, rule in spec_job['settings'].items():
+        if rule.get('measures'):
+            row = next((m for m in media if m['slot'] == rule['measures']), None)
+            value, reading, problem = measured(name, rule, given.get(name), row, assets_dir, tool, job)
+            if problem:
+                blocked.append(f'{asset_id}: {problem}')
+            if value is not None:
+                settings[name] = value
+                readings.append(reading)
+            continue
+        value, change, problem = fit(name, rule, _asked(name, slot, given), tool, job)
+        if problem:
+            blocked.append(f'{asset_id}: {problem}')
+            continue
+        settings[name] = value
+        if change:
+            changes.append(change)
+    request.update(settings=settings, changes=changes, measured=readings)
+
+    prompt = want.get('prompt')
+    if spec_job['prompt'].get('required') and not (isinstance(prompt, str) and prompt.strip()):
+        blocked.append(spec_job['prompt']['missing'].format(asset=asset_id))
 
     extension = kind['extensions'][0]
     result_path = f'{RESULT_FOLDER}/{asset_id}{extension}'
@@ -435,22 +519,32 @@ def build_request(spec: dict, asset_id: str, places: list[dict], want: dict, *, 
         request.update(route='command' if tool == 'hyperframes' else 'card', command=command,
                        arguments={'out': out_file} if tool == 'hyperframes' else {'card': page})
 
-    # The quote: a paid request is ready only with the provider's own estimate for exactly these settings.
+    # The quote: a paid request is ready only with the provider's own estimate, read recently, for exactly these
+    # settings and for the very files the job starts from. The estimate call itself may take no media (a quote needs
+    # no upload), so the fingerprint covers the call's arguments and, beside them, each media file's own sha256: a
+    # quote read for one still does not stand for another.
     if entry['provider']:
-        want_sha = digest(arguments_for_estimate)
+        bound_media = [{'slot': row['slot'], 'role': row['role'],
+                        **({'sha256': row['sha256']} if row.get('sha256') else {'path': row.get('path')})}
+                       for row in media if row['present']]
+        want_sha = digest({'arguments': arguments_for_estimate, 'media': bound_media})
+        max_age = float(table['estimate']['max_age_hours'])
         quote = (estimates or {}).get(asset_id)
-        estimate = {'call': spec_job['estimate_call'], 'arguments': arguments_for_estimate, 'arguments_sha256': want_sha,
-                    'credits': None, 'read_at': None}
+        estimate = {'call': spec_job['estimate_call'], 'arguments': arguments_for_estimate, 'media': bound_media,
+                    'arguments_sha256': want_sha, 'max_age_hours': max_age, 'credits': None, 'read_at': None}
+        age_problem = quote_age_problem(quote.get('read_at'), now or datetime.now(timezone.utc), max_age) if quote else None
         if quote is None:
             blocked.append(f'{asset_id}: no estimate yet. Read {entry["connector"]} {spec_job["estimate_call"]} with the '
                            f'arguments in this request and save its answer in {ESTIMATES_FILE} (asset_id, credits, read_at, '
                            f'arguments_sha256 {want_sha}). An estimate spends nothing.')
         elif quote.get('arguments_sha256') != want_sha:
-            blocked.append(f'{asset_id}: the estimate in {ESTIMATES_FILE} was read for different settings (its '
-                           f'arguments_sha256 is not {want_sha}); read it again for this request')
+            blocked.append(f'{asset_id}: the estimate in {ESTIMATES_FILE} was read for different settings or for a '
+                           f'different media file (its arguments_sha256 is not {want_sha}); read it again for this request')
         elif isinstance(quote.get('credits'), bool) or not isinstance(quote.get('credits'), (int, float)) \
                 or not math.isfinite(quote['credits']) or quote['credits'] < 0:
             blocked.append(f'{asset_id}: the estimate in {ESTIMATES_FILE} has no credits figure that can be used')
+        elif age_problem:
+            blocked.append(f'{asset_id}: the estimate in {ESTIMATES_FILE} {age_problem}')
         else:
             estimate.update(credits=quote['credits'], read_at=quote.get('read_at'))
         request.update(estimate=estimate, estimated_credits=estimate['credits'], approval=approval)
@@ -555,10 +649,17 @@ def credit_gate(requests: list[dict], spec: dict, *, budget_path=None, today=Non
 
 
 def plan(spec: dict, ve_dir: Path, *, cut=None, beats=None, tool=None, remake=(), assets_dir=None, wanted_path=None,
-         estimates_path=None, budget_path=None, today=None, spec_sha256: str | None = None) -> dict:
+         estimates_path=None, budget_path=None, today=None, spec_sha256: str | None = None,
+         now: datetime | None = None) -> dict:
     """The plan document for a piece. Raises ValueError on an input it cannot read and SystemExit when a spend may not
-    be planned; it writes nothing (write_plan does)."""
+    be planned; it writes nothing (write_plan does).
+
+    now is the moment an estimate's age is measured from. Given today and no now, it is the end of that day, so a
+    quote read on the day of the plan stands. spec_sha256 is the fingerprint of the spec file the plan is for; record
+    refuses a plan without it."""
     table = jobs()
+    if now is None:
+        now = datetime.combine(today, time.max, tzinfo=timezone.utc) if today else datetime.now(timezone.utc)
     wanted = _wanted(ve_dir, wanted_path)
     words = {}
     for cut_id in spec.get('cuts', {}):
@@ -587,7 +688,7 @@ def plan(spec: dict, ve_dir: Path, *, cut=None, beats=None, tool=None, remake=()
         if tool and not want.get('tool'):
             want['tool'] = tool
         requests.append(build_request(spec, asset_id, found[asset_id], want, table=table, ve_dir=ve_dir,
-                                      assets_dir=assets_dir, estimates=estimates, approval=approval))
+                                      assets_dir=assets_dir, estimates=estimates, approval=approval, now=now))
     gate = credit_gate(requests, spec, budget_path=budget_path, today=today)
     totals: dict[str, float] = {}
     for r in requests:
@@ -628,6 +729,8 @@ def summary(doc: dict) -> list[str]:
                      f'{"ready" if r["ready"] else "blocked"}')
         for change in r.get('changes') or []:
             lines.append(f'  change: {change["setting"]} from {change["from"]} to {change["to"]}, because {change["why"]}')
+        for reading in r.get('measured') or []:
+            lines.append(f'  measured: {reading["setting"]} is {reading["value"]:g}, the length of {reading["path"]}')
         for reason in r.get('blocked_by') or []:
             lines.append(f'  blocked: {reason}')
         for reason in (r.get('draws') or {}).get('why') or []:
@@ -757,6 +860,76 @@ def check_responses(plan_doc: dict, responses, *, assets_dir) -> tuple[list[dict
     return rows, problems
 
 
+def binding_problem(plan_doc: dict, spec_file: Path, ve_dir: Path) -> str | None:
+    """Why the answers may not be recorded into this spec, or None: the spec file is the one the plan was written for.
+
+    A plan is approved against one spec. The spec's sha256 must be the one the plan holds, or, after an earlier
+    record of this same plan, the one that record left behind (assets.recorded.json, spec_sha256_after), so recording
+    twice, or recording a late answer, still works. Any other change to the spec means the plan is for a spec that no
+    longer exists, and it is planned again."""
+    bound = plan_doc.get('spec_sha256') if isinstance(plan_doc, dict) else None
+    if not bound:
+        return (f'{REQUESTS_FILE} does not say which spec it was written for (spec_sha256), so its answers cannot be '
+                'tied to this one. Write the plan with python scripts/ve.py assets plan <piece>')
+    current = sha256_file(spec_file)
+    if current == bound:
+        return None
+    last = Path(ve_dir) / RECORDED_FILE
+    if last.is_file():
+        try:
+            done = load_json(last)
+        except (OSError, ValueError):
+            done = None
+        if isinstance(done, dict) and done.get('plan_sha256') == plan_doc.get('plan_sha256') \
+                and done.get('spec_sha256_after') == current:
+            return None
+    return (f'{Path(spec_file).name} changed after the plan was written (the plan is for the spec with sha256 '
+            f'{bound[:12]}, and the file is now {current[:12]}). A plan approved against one spec is not recorded into '
+            'another: run ve assets plan again, then record')
+
+
+def swap_problems(rows: list[dict], spec: dict, ledger_rows: list[dict]) -> list[str]:
+    """A finished job that is already recorded keeps the file it was recorded with.
+
+    When the spec, or a completed line of the generation ledger, already holds this asset under this job id with one
+    sha256, and the staged file now has another, the file was replaced after it was recorded. That is refused: the
+    same job id never comes to stand for a different file. A new file is a new job (ve assets plan --remake)."""
+    problems = []
+    assets = {a.get('id'): a for a in spec.get('assets', [])}
+    for row in rows:
+        asset = row.get('asset')
+        if not asset:
+            continue
+        held = []
+        prior = assets.get(asset['id'])
+        if recorded(prior) and prior['job_id'] == asset['job_id']:
+            held.append(('the spec', prior['sha256']))
+        held += [(LEDGER_FILE, line['sha256']) for line in ledger_rows
+                 if line.get('asset_id') == asset['id'] and line.get('job_id') == asset['job_id']
+                 and line.get('status') == 'completed' and line.get('sha256')]
+        for where, sha in dict.fromkeys(held):
+            if sha != asset['sha256']:
+                problems.append(f'{asset["id"]}: job {asset["job_id"]} is already recorded in {where} with the file whose '
+                                f'sha256 is {sha[:12]}, and the staged file at {asset["path"]} is now a different one '
+                                f'({asset["sha256"][:12]}). A recorded job never comes to stand for another file: put '
+                                'the recorded file back, or plan the asset again with --remake and record the new job')
+    return problems
+
+
+def check_record(plan_doc: dict, responses, spec_file: Path, ve_dir: Path, *, assets_dir) -> tuple[list[dict], list[str]]:
+    """Everything record checks before it writes, with nothing written: the plan is for this spec (binding_problem),
+    each answer fits its request and its staged file (check_responses), and no recorded job's file was replaced
+    (swap_problems). Returns (rows, problems)."""
+    problems = []
+    bound = binding_problem(plan_doc, spec_file, ve_dir)
+    if bound:
+        problems.append(bound)
+    rows, found = check_responses(plan_doc, responses, assets_dir=assets_dir)
+    problems += found
+    problems += swap_problems(rows, load_json(spec_file), _ledger_rows(ve_dir))
+    return rows, problems
+
+
 def merge_assets(spec: dict, new: list[dict]) -> dict:
     """The spec with each recorded asset added, or put in place of the generated asset of the same id. An asset that
     is not generated is never replaced."""
@@ -779,7 +952,8 @@ def record(spec_file: Path, ve_dir: Path, *, assets_dir, responses_path=None, wr
            add_credits=None, now: str | None = None) -> dict:
     """Check the answers and record them: the spec's assets, assets.recorded.json and the generation ledger.
 
-    All or nothing: any problem raises ValueError naming every one, and nothing is written. validate is the spec's
+    The spec must be the one the plan was written for (binding_problem), and a job already recorded keeps its file
+    (swap_problems). All or nothing: any problem raises ValueError naming every one, and nothing is written. validate is the spec's
     schema check (velib.lint.schema by default), run on the changed spec before it replaces the file. add_credits is
     ledger.add by default, called once for each paid job newly entered in the generation ledger."""
     ve_dir = Path(ve_dir)
@@ -790,7 +964,7 @@ def record(spec_file: Path, ve_dir: Path, *, assets_dir, responses_path=None, wr
     if not answers_file.is_file():
         raise ValueError(f'no {answers_file.name} in {answers_file.parent}: the runner writes it as it runs the plan')
     plan_doc = load_json(plan_file)
-    rows, problems = check_responses(plan_doc, load_json(answers_file), assets_dir=assets_dir)
+    rows, problems = check_record(plan_doc, load_json(answers_file), spec_file, ve_dir, assets_dir=assets_dir)
     if problems:
         raise ValueError('the answers cannot be recorded: ' + '; '.join(problems))
     spec = load_json(spec_file)
@@ -846,6 +1020,7 @@ def record(spec_file: Path, ve_dir: Path, *, assets_dir, responses_path=None, wr
     answered = {row['request']['id'] for row in rows}
     doc = {'schema': RECORDED_SCHEMA, 'piece': plan_doc['piece'], 'recorded_at': stamp,
            'plan_sha256': plan_doc['plan_sha256'], 'responses_sha256': sha256_file(answers_file),
+           'spec_sha256_planned': plan_doc['spec_sha256'], 'spec_sha256_after': sha256_file(spec_file),
            'assets': new, 'spec_written': bool(write_spec and new),
            'changed_by_provider': [{'asset_id': row['request']['asset_id'], 'adjustments': row['answer']['adjustments']}
                                    for row in rows if row['answer'].get('adjustments')],
