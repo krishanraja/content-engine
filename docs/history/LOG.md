@@ -7,6 +7,7 @@ Files moved here keep their body verbatim under a Historical banner.
 
 ## 2026-12-26
 
+- stamped at `bfe5f8f`: NOW.md re-stamped from `e863f6d` (50 non-steward commits: the canon sync to v2026.12.25.4, #1226; the rejection floor, #1227; the `ve qc` page and craft checks, the HyperFrames moving layers, the `ve assets` plan and record, the Library's single cards, chapter cards and cover in a cut, the device catalogue and eight data-device cards, #1230 and #1231; the daily Note and the news-only Saturday email, #1232; the weekly package for the growth repository and the off-day filing step, #1233; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
 - stamped at `e863f6d`: NOW.md re-stamped from `d813fc1` (20 non-steward commits: the rejection floor from what Krish rejected, #1220; the North Star file naming the goal this repository serves in plain sentences, #1221 and #1222; the Content page and board notes in plain words, #1223 to #1225; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. The state line's retired U5 name "stalled" is now "needs a new route", as the validator asks. No other document was rechecked against its code, so no stamp was bumped.
 
 ## 2026-12-25
