@@ -2698,7 +2698,9 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface ViewEdition`
 - `function editionView(found: EditionRead | null | undefined, picks: PickDoc[], week: string): ViewEdition | null`
 - `interface EditionState`
-- `function lastDraftRun(week: string): Date`
+- `function heldFrom(week: string): Date`
+- `function liveOfView(v: { sources: Record<string, boolean>; days: Parameters<typeof livePieces>[0] }): number | null`
+- `async function answerWithin<T>(read: Promise<T>, ms = 12_000): Promise<T | null>`
 - `function editionState(e: ViewEdition | null, week: string, live: number | null, now: Date, sentAt: string | null = null…`
 - `function livePieces(days: Array<{ day: string; piece_id?: string | null; pieces?: Array<{ id: string; stage?: { state?:…`
 - `function editionApprovedLabel(v: ViewEdition): string | null`
@@ -2965,11 +2967,13 @@ The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/bo
 - `const NOTE_ITEM_LABEL: string`
 - `const NOTE_PATH`
 - `interface NoteRead`
+- `function carriesAddress(words: string): boolean`
 - `function notePaths(day: PostedDay, date: string): { note: string; manifest: string }`
 - `function parseNote(record: Uint8Array, manifest: Uint8Array, day: PostedDay, date: string): NoteRead | null`
+- `async function sourceStands(db: SupabaseClient, source: NoteRead['source']): Promise<boolean | null>`
 - `async function readNote(db: SupabaseClient, week: string, day: PostedDay): Promise<NoteRead | null>`
 - `async function readNotes(db: SupabaseClient, week: string, on = NOTE_ON): Promise<Partial<Record<PostedDay, NoteRead>>>`
-- `function noteView(n: NoteRead, picks: PickDoc[]): { state: 'waiting' | 'approved' | 'changed'; press: PressAction | nul…`
+- `function noteView(n: NoteRead, picks: PickDoc[], now = new Date()): { state: 'waiting' | 'approved' | 'changed' | 'with…`
 - `class NoteBindError`
 - `async function checkNoteBind(db: SupabaseClient, week: string, body: Body, on = NOTE_ON): Promise<void>`
 

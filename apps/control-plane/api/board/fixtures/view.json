@@ -8488,7 +8488,10 @@
   "approvals": true,
   "drive": true,
   "items": true,
-  "sign_offs": true
+  "sign_offs": true,
+  "pieces": true,
+  "presses": true,
+  "posted": true
  },
  "revision": 7,
  "sign_offs": {
