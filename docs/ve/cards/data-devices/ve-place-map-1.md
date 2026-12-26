@@ -1,0 +1,52 @@
+---
+card: ve-place-map-1
+kind: device
+model: gpt-6.1-sol
+effort: medium
+max_minutes: 60
+max_calls: 60
+cwd: /root/dev/content-engine/.wt/ve-card/ve-place-map-1
+write_allow: [apps/renderer/src/engine/devices/place_map/**, apps/renderer/src/engine/devices/registry.ts, apps/renderer/src/engine/devices/verbs.test.ts, config/ve/devices.json, config/ve/device-catalogue.json, docs/ve/DEVICES.md]
+read: apps/renderer/src/engine/**, docs/ve/MOTION_STANDARD.md, config/ve/brand-tokens.json, docs/ve/cards/library/media/world-land.svg
+never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, publishing, new dependencies, raw hex colours, useCurrentFrame outside apps/renderer/src/engine/clock.ts, edits outside write_allow
+---
+
+# place_map: sourced places on a public-domain world outline
+
+## Goal
+Build device `place_map`. No registered device draws geography.
+
+The outline is the set already in the Library: docs/ve/cards/library/media/world-land.svg, Natural Earth land at 1:110 million, public domain (`geography` in docs/ve/cards/library/library.json; source blob 04811d72fff2701ec67587e30ad8942675b511e3). Copy only its land path into `land.ts` in the device folder with that source and blob in a comment. Its box is 0 0 360 180, so x = longitude + 180 and y = 90 - latitude. It has land only: no borders and no country names. Never shade, outline or name a country as an area.
+
+Params: `places` (1 to 12: id, label, lon, lat, optional dataset `row`), `views` (named boxes in degrees), `start` and `title`.
+
+1. `enter`: the land and the starting view settle within 12 frames.
+2. `add`: `toState` is a place id. Its dot, label and sourced figure land in 8 frames. This is the landing moment.
+3. `connect`: `toState` is `from>to`. A curved line between two places already shown draws in 18 frames.
+4. `move`: `toState` is a view. The camera arrives in 18 frames and dot and label sizes stay constant on screen.
+5. `highlight`: `toState` is a place id. It turns mint and the others dim within 5 frames.
+6. `exit`: gone in `MOTION.exitFrames`.
+
+When places carry figures, dot area is proportional to the value. Show `producerLabel` when a dataset is used, and always `Natural Earth 1:110m`.
+Refuse with a plain error: coordinates out of range, an unknown id, view or row, a figure without a source, or two labels that overlap at rest.
+Test: both aspects, a known longitude and latitude landing on its pixel, dot area against value, a line refused before both places exist, and seeking backwards.
+
+Fixed on purpose, whatever the motion style: the 8 frames of `add` and the 18 of `connect` and `move`, because cues are placed that many frames ahead of the spoken word and must still land on it. For everything else, the enter is `MOTION.enterFrames` and the highlight `MOTION.slapFrames`.
+
+Make index.tsx, schema.ts, state.ts, fixture.json and device.test.ts; add one line to registry.ts, the verbs to config/ve/devices.json and verbs.test.ts, and a full entry to config/ve/device-catalogue.json, then run `python scripts/ve/device_catalogue.py --render`.
+
+## Contract
+Device rules: apps/renderer/src/engine/devices/CONTRACT.md; motion: docs/ve/MOTION_STANDARD.md. The device is a pure function of its props and the frame: no useCurrentFrame, Math.random, wall clock, fetch or `f % N`. Timing comes from `progress` and `MOTION` in clock.ts, read at draw time, except the frame counts the goal calls fixed. Colours only from `tokens`; mint marks the one answer. Lay out 1080x1920 and 1920x1080 separately and fill a layout region (kit/layout.ts isRegion, kit/regionFit.tsx).
+Design idea from HyperFrames `registry/blocks/world-map` and `registry/blocks/us-map-flow`, commit 199c12c743425dcdbef7feecef6284c3b3998b9e, Apache-2.0 (github.com/heygen-com/hyperframes). Name it in the header comment of index.tsx. Rebuild the idea; copy no code, GSAP, link or demo number.
+Test values are round and labelled `TEST DATA`; they never reach a piece.
+
+## Acceptance (every command must exit 0 inside your sandbox)
+npx vitest run apps/renderer/src/engine/devices/place_map apps/renderer/src/engine/devices/verbs.test.ts
+python scripts/ve/device_catalogue.py --check
+python scripts/ve/check_route.py
+node node_modules/typescript/bin/tsc --noEmit --pretty false
+
+## Return
+Your final message is only JSON matching config/ve/task-result.schema.json:
+{"card": "ve-place-map-1", "files_changed": [...], "commands": [{"cmd": "...", "exit_code": 0}], "open_questions": [...]}
+Stop after two failed attempts at the same acceptance command and report the failure in open_questions.
