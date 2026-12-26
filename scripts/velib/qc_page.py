@@ -342,7 +342,8 @@ def contrast_row(audit: dict, shots: Path | str | None, check: dict) -> dict:
         shot = sample.get('contrast_shot')
         if shot and shots is not None and (Path(shots) / shot).is_file():
             from PIL import Image  # noqa: PLC0415
-            image = Image.open(Path(shots) / shot).convert('RGB')
+            with Image.open(Path(shots) / shot) as opened:
+                image = opened.convert('RGB')
         for candidate in sample.get('contrast') or []:
             got = measure_contrast(candidate, image)
             if got is None:
@@ -508,7 +509,7 @@ def text_size_row(audit: dict, check: dict) -> dict:
             if row.get('role') == 'ignored' or float(row.get('opacity', 1)) < visible:
                 continue
             px = round(float(row['drawn_px']) * scale, 2)
-            key = (row['key'], row['text'])
+            key = (row['key'], _digits_masked(row['text']))      # a number counting in place is one text
             if key not in best or px > best[key]['px_per_1080']:
                 best[key] = {'text': row['text'][:80], 'role': row.get('role'), 'device': row.get('device'), 'px_per_1080': px,
                              'drawn_px': row['drawn_px'], 'frame': sample['frame']}
