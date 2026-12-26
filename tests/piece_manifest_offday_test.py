@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from unittest import mock
+import urllib.parse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
@@ -22,6 +23,7 @@ import voice_gate  # noqa: E402
 
 WEEK, CLAIM = '2026-11-09', 'The made-up lamp turns itself off.'
 sha = lambda b: hashlib.sha256(b).hexdigest()
+NOT_THERE = (404, json.dumps({'ok': False, 'error': {'code': 'library_file_not_found'}}))
 PASSES = lambda *a, **k: (200, json.dumps({'ok': True, 'checked': True, 'hard': []}))
 
 
@@ -48,7 +50,7 @@ class Post:
         said = {c: {'words': CLAIM + ' Nobody has to get up.', 'title': ''} for c in facts['channels']}
         review = {c: {'would_send': True, 'receiver': 'a made-up reader', 'why': 'It is useful.'} for c in facts['channels']}
         self.spec, self.receipt = cc.record(facts, said, review, spec, PASSES, 'made-up-key')
-        self.extra = []
+        self.spec['repeat_gate'] = [{'schema': 'repeat-gate/1', 'passed': True, 'blocked': [], 'flags': [], 'slugs': [], 'assets': [{'sha256': a['sha256']} for a in assets]}]
 
     def carousel(self, **change):
         shas = [a['sha256'] for a in self.spec['assets']]
@@ -134,6 +136,24 @@ class Offday(unittest.TestCase):
         p.ideas['offdays']['tue'][0]['id'] = 'another'
         self.refused(p, 'holds no option lamp')
 
+    def test_it_files_an_option_the_growth_repository_offered_from_the_file_it_offered_it_with(self):
+        source, pitch = {'label': 'Source', 'url': 'https://example.com/lamp'}, {'see': 'A lamp', 'lands': 'It is dark'}
+        one = {'schema': 'growth-offdays/1', 'week_of': WEEK, 'days': {'2026-11-10': [{'concept_id': 'lamp', 'lane': 'meme', 'formats': ['instagram:image'],
+               'source_url': source['url'], 'draft': 'Made-up copy.', 'hook': 'A lamp', 'pitch': pitch, 'needs': [], 'ready': True, 'inspiration': 'any shape'}]}}
+        two = {'schema': 'growth-offdays/2', 'week': WEEK, 'options': [{'id': 'lamp', 'day': 'tue', 'copy': 'Made-up copy.', 'hook': 'A lamp', 'pitch': pitch, 'source': source, 'lane': 'meme', 'format': 'Meme'}]}
+        for offered in (one, two):
+            p = self.post(option={'pitch': pitch})
+            p.ideas = offered
+            code, said = p.run()
+            self.assertEqual(code, 0, said)
+            self.assertEqual(json.loads(p.made()['captions.json'])['offday']['idea_sha256'], p.body['idea']['sha256'])
+            p = self.post(option={'pitch': pitch, 'copy': 'Other copy.'})
+            p.ideas = offered
+            self.refused(p, 'changed since Krish approved it')
+            p = self.post(item='off-tue-other')
+            p.ideas = offered
+            self.refused(p, 'holds no option other')
+
     def test_it_refuses_a_missing_or_failing_receipt(self):
         def words(p): p.spec['channels']['x']['words'] += ' More.'
         def line(p):
@@ -150,8 +170,12 @@ class Offday(unittest.TestCase):
                 self.refused(p, why)
         self.refused(self.post(), 'breaks the voice rules', voice=1)
         self.refused(self.post(), 'could not be asked', voice=2, code=2)
-        # From 8 December 2026 every file also needs its passing repeat gate receipt.
-        self.refused(self.post(checked='2026-12-09T07:00:00Z'), 'repeat gate')
+        # Every file needs its passing repeat gate receipt, even when SPEC says it was checked before the gate began.
+        for checked in ('2026-11-06T07:00:00Z', '2026-12-09T07:00:00Z'):
+            for receipt in (None, [], [{'schema': 'repeat-gate/1', 'passed': False, 'blocked': []}], [{'schema': 'repeat-gate/1', 'passed': True, 'blocked': [], 'assets': [{'sha256': 'f' * 64}]}]):
+                p = self.post(checked=checked)
+                p.spec['repeat_gate'] = receipt
+                self.refused(p, 'repeat gate')
 
     def test_it_refuses_a_file_that_moved_or_is_not_there(self):
         p = self.post()
@@ -225,7 +249,7 @@ class Filing(unittest.TestCase):
         return call, asked
 
     def test_only_the_flag_files_and_it_sends_the_two_records_then_binds_the_folder(self):
-        with mock.patch.object(pm, 'file_offday') as filed:
+        with mock.patch.object(pm, 'file_offday') as filed, mock.patch.object(making, '_engine_call', return_value=NOT_THERE):
             self.p.run()
             filed.assert_not_called()
             self.p.run('--file')
@@ -236,6 +260,20 @@ class Filing(unittest.TestCase):
         self.assertEqual({sha(b) for b in library.objects.values()}, {sha(b) for b in self.p.made().values()})
         self.assertEqual([m for m, _ in asked], ['GET', 'POST'])
         self.assertEqual(asked[1][1]['post_folder'], {'folder': self.p.folder.name})
+
+    def test_a_record_sealed_in_the_library_or_a_library_that_cannot_be_asked_stops_it_before_anything_is_written(self):
+        path = f'/api/library/file?path=3%20Posts/{urllib.parse.quote(self.p.folder.name)}/0%20Publish/manifest.json'
+        before = self.p.made()
+        self.p.spec['qa']['checked_at'] = '2026-11-06T09:00:00Z'
+        answers = [((200, '{"ok": true}'), 'already holds a sealed'), ((503, '{"ok": false, "error": {"code": "library_index_unavailable"}}'), 'could not be asked'),
+                   ((404, 'Not found'), 'could not be asked'), ((404, '{"error": {"code": "another"}}'), 'could not be asked'), (making.MakingError('made-up outage'), 'could not be asked')]
+        for answer, why in answers:
+            with self.subTest(why), mock.patch.object(pm, 'file_offday') as filed, mock.patch.object(making, '_engine_call', side_effect=[answer]) as asked:
+                code, said = self.p.run('--file')
+                self.assertEqual((code, self.p.made()), (1, before))
+                self.assertIn(why, said)
+                filed.assert_not_called()
+                asked.assert_called_once_with('GET', path, None)
 
     def test_a_post_bound_to_another_folder_sends_nothing(self):
         library, (call, _) = send.FakeEngine(), self.engine('2026-11-10 Tue off.day - Another')

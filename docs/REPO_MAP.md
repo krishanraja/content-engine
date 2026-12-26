@@ -2981,10 +2981,11 @@ The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/bo
 ### `apps/control-plane/api/board/_offdayFinal.ts`
 
 - `interface Switch`
-- `const switchedOn = (s: Switch | null | undefined): boolean =>`
-- `const finalYesOn = (c: { offday_final_yes?: Switch } = CONFIG as { offday_final_yes: Switch }): boolean =>`
+- `function switchedOnFrom(s: Switch | null | undefined): string | null`
+- `const finalYesFrom = (c: { offday_final_yes?: Switch } = CONFIG as { offday_final_yes: Switch }): string | null =>`
 - `interface FilesYes`
-- `function filesYes(option: unknown, draft: Draft, picks: YesRow[], day: string): FilesYes`
+- `async function readUndos(db: SupabaseClient, week: string): Promise<YesRow[]>`
+- `function filesYes(option: unknown, draft: Draft, picks: YesRow[], day: string, from: string): FilesYes`
 - `const filesSide = (draft: Draft): Body =>`
 - `function filesVerdict(body: unknown): string | null`
 - `async function checkFilesBind(db: SupabaseClient, week: string, id: string, body: Body): Promise<void>`
@@ -3474,6 +3475,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `async function readProductionPlans(db: SupabaseClient, overlay: Overlay | null, pieceIds: string[], pieces: Body[] = []…`
 - `async function readView(db: SupabaseClient, week: string, env: Record<string, string | undefined> = process.env, fetche…`
 - `async function readWeekIdeas(week: string, env: Record<string, string | undefined> = process.env, fetcher: Fetcher = fe…`
+- `async function readWeekIdeasStrict(week: string, env: Record<string, string | undefined> = process.env, fetcher: Fetche…`
 - `function growthLiveLine(posts: GrowthPost[]): string`
 - `function growthPosted(items: OffdayItem[] | null | undefined, week: string, day: PostedDay): ViewPosted[]`
 

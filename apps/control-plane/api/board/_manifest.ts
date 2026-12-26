@@ -186,6 +186,8 @@ export async function readDrafts(db: SupabaseClient, pieces: Body[], strict = fa
     if (file.error || !file.data) { if (strict) throw new Error('drafts_unreadable'); continue }
     const bytes = new Uint8Array(await file.data.arrayBuffer())
     if (strict && sha256(bytes) !== row.sha256) throw new Error('drafts_unreadable')
+    // A filed draft that is not JSON is a broken record, never "no draft yet".
+    if (strict) try { JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) } catch { throw new Error('drafts_unreadable') }
     if (bytes.length > MAX_BYTES || sha256(bytes) !== row.sha256) continue
     const draft = parseDraft(bytes, w.id)
     if (!draft || !currentDraft(w.piece, draft)) continue

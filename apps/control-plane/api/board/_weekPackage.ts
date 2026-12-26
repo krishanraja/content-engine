@@ -5,9 +5,10 @@ import { canonical, digest } from './_contracts.js'
 import { dayManifest, draftPath, readDrafts, sha256, type Draft } from './_manifest.js'
 import { contentOf, readItems, type OffdayItem } from './_offdayItems.js'
 import { offdayPieceId } from './_offdayPiece.js'
-import { finalYesOn, filesYes, switchedOn, type Switch } from './_offdayFinal.js'
+import { finalYesFrom, filesYes, readUndos, switchedOnFrom, type Switch } from './_offdayFinal.js'
 import { offdaySides } from './_offdaySides.js'
 import { dayDate, readPieces, type PostedDay } from './_posted.js'
+import type { YesRow } from './_yes.js'
 
 // The weekly package krishanraja/growth-makeyourmindup lays a week out from (growth-week-package/1; its docs/MIX.md,
 // "Built by a job"; docs/GROWTH-HANDOFF.md, "The weekly package"), worked out from the board's own records each time
@@ -30,7 +31,7 @@ const list = (v: unknown): Body[] => (Array.isArray(v) ? v.filter(isObj) : [])
 export interface WeekPackageConfig { enabled: boolean; ruling: string | null; offday_final_yes?: Switch; lanes: Record<string, string>; subject_of_kind: Record<string, string>; subject_of_set: Record<string, string> }
 export const WEEK_PACKAGE_CONFIG = CONFIG as unknown as WeekPackageConfig
 /** On only with Krish's own words beside the switch. */
-export const packageOn = (c: WeekPackageConfig): boolean => switchedOn(c)
+export const packageOn = (c: WeekPackageConfig): boolean => switchedOnFrom(c) !== null
 
 /** Growth reads at most 1 MB. */
 export const MAX_PACKAGE_BYTES = 1_000_000
@@ -195,7 +196,10 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   if (docs.error || !Array.isArray(docs.data) || !items) return unread('board_store_unavailable')
   const rows = docs.data as Array<{ collection: string; doc_id: string; body: Body; updated_by: string }>
   const picks = rows.filter(r => r.collection === 'picks')
-  const ideasFile = await loadIdeas(week)
+  let ideasFile: Body | null, undos: YesRow[] = []
+  try { ideasFile = await loadIdeas(week) } catch { return unread('ideas_unavailable') }
+  const from = finalYesFrom({ offday_final_yes: config.offday_final_yes })
+  if (from) try { undos = await readUndos(db, week) } catch { return unread('board_store_unavailable') }
   // The week's own options came from this file, so a missing one is a file that could not be read.
   if (!ideasFile && items.some(i => i.source === 'engine' && i.origin_week === week)) return unread('ideas_unavailable')
 
@@ -218,12 +222,18 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   if (pieces.error || !Array.isArray(pieces.data)) return unread('board_store_unavailable')
   const records = new Map((pieces.data as Body[]).map(p => [String(p.id).toLowerCase(), p]))
   const drafts = await readDrafts(db, [...records.values()], true)
-  const folder = (id: string) => draftPath(records.get(id)!)!.replace(/manifest\.draft\.json$/, '')
-  const beside = await libraryJson(db, [...drafts.keys()].flatMap(id => ['manifest.draft.json', 'captions.json', 'choice.json'].map(f => folder(id) + f)))
-  /** What the filing step recorded, only when it filed this very post, approval and draft. */
+  const folder = (id: string) => (records.has(id) ? draftPath(records.get(id)!) : null)?.replace(/manifest\.draft\.json$/, '') ?? null
+  const beside = await libraryJson(db, ids.flatMap(id => (folder(id) ? (drafts.has(id) ? ['manifest.draft.json', 'captions.json', 'choice.json'] : ['captions.json']).map(f => folder(id) + f) : [])))
+  /** What the filing step recorded for this very post and approval. It says what the post is about, which stays true
+   *  while its files are being filed again. */
+  const about = (p: { id: string; doc: string; press: Body }): Body | null => {
+    const f = obj(obj(beside.get(`${folder(p.id)}captions.json`)).offday)
+    return f.week === week && f.item === p.doc && f.idea_sha256 === obj(p.press.idea).sha256 ? f : null
+  }
+  /** The same record, only when it was also written for the draft as it stands now: the one that covers files. */
   const filing = (p: { id: string; doc: string; press: Body }): Body | null => {
-    const draft = drafts.get(p.id), f = draft ? obj(obj(beside.get(`${folder(p.id)}captions.json`)).offday) : {}
-    return draft && f.week === week && f.item === p.doc && f.idea_sha256 === obj(p.press.idea).sha256 && f.draft_sha256 === draft.sha256 ? f : null
+    const f = about(p)
+    return f && f.draft_sha256 === drafts.get(p.id)?.sha256 ? f : null
   }
 
   // The approved ideas, in the order he approved them.
@@ -232,7 +242,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
     try {
       const { id, doc, day, press, then, item } = p
       const at = String(obj(press.idea).at ?? '')
-      const known = laneOf(then, item, config), filed = known ? null : filing(p)
+      const known = laneOf(then, item, config), filed = known ? null : about(p)
       const past = then.repurposes ?? filed?.repurposes
       if (past !== undefined) {
         // A carousel made from a past piece: Growth lists those itself, from its own backlog, so only its files go in.
@@ -245,8 +255,8 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
       if (!lane) throw new Out('lane_not_decided')
       const source = sourceOf(then, lane, week), shown = offdaySides(then)
       // A lane known only since the filing puts the idea after the ones already listed, so an earlier read keeps its order.
-      const from = known ? at : [at, String(filed!.recorded_at)].filter(x => Date.parse(x)).sort((x, y) => Date.parse(y) - Date.parse(x))[0] ?? at
-      posts.push({ id, doc, day, press, lane, cid: conceptId(lane, item.option_id), at: from, url: source.source_url as string | null,
+      const since = known ? at : [at, String(filed!.recorded_at)].filter(x => Date.parse(x)).sort((x, y) => Date.parse(y) - Date.parse(x))[0] ?? at
+      posts.push({ id, doc, day, press, lane, cid: conceptId(lane, item.option_id), at: since, url: source.source_url as string | null,
         idea: { idea_id: item.option_id, lane, idea: shown.hook || shown.copy, claim: null, ...source } })
     } catch (e) { drop(e) }
   }
@@ -262,7 +272,6 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   }
 
   const mocks: Body = {}, files: Record<string, string> = {}, covers: Record<string, number> = {}, captions: Body = {}, choices: Body = {}
-  const pressOn = finalYesOn({ offday_final_yes: config.offday_final_yes })
   kept.forEach(p => {
     try {
       const id = p.id, draft = drafts.get(id), verdict = obj(p.press.mock).verdict
@@ -271,7 +280,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
       if (draft.qa !== 'passed') throw new Out('checks_not_passed')
       // His final yes: on the option's files, or, for a piece placed on the day itself, his Approve for publish there.
       // The option's press counts only while it is switched on: until his words, no answer there is read as his yes on files.
-      const own = pressOn ? filesYes(p.press, draft, picks, p.day) : { state: 'off' as const }
+      const own = from ? filesYes(p.press, draft, [...picks, ...undos], p.day, from) : { state: 'off' as const }
       const placed = records.get(id)!.scheduled_for === dayDate(week, p.day as PostedDay) ? dayManifest(draft, picks, p.day)?.state : undefined
       if (own.state !== 'approved' && placed !== 'approved') throw new Out(own.state === 'changed' || placed === 'changed' ? 'files_changed_since_approved' : own.state === 'off' && !placed ? 'final_yes_off' : 'files_not_approved')
       // The draft and its receipt have to be the pair the filing step wrote for this post and this approval. A piece placed

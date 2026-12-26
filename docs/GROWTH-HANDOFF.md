@@ -380,16 +380,27 @@ by 14:00 UTC, and again on Monday after his press; the second answer replaces th
 | 404 | `week_package_not_found` | No approved idea of that week can be listed |
 | 405 | `method_not_allowed` | Anything but GET |
 | 500 | `week_package_too_large` | The package would reach 1,000,000 bytes. It is never cut short |
-| 503 | `board_store_unavailable`, `ideas_unavailable` or another code | A record could not be read. Try again; it never means there is nothing |
+| 503 | `board_store_unavailable`, `ideas_unavailable` or another code | A record could not be read: the database, a filed record that is not whole, or the week's newest plan. Try again; it never means there is nothing, and an older plan is never read in its place |
 
 The header `X-Week-Package-Left-Out` on a 200, on `week_package_not_found` and on `week_package_too_large` counts what
 was left out by reason, for example `{"not_finished":2}`. The codes are the type `Left` in `_weekPackage.ts`.
 
-**The ideas.** Every approved idea whose lane is decided is listed, finished or not, in the order he approved them. Its
-`idea_id` is the option's own id. Its `claim` is null: the claim is on the finished post, in `mocks`. The Sunday and
-Monday answers therefore name the same ideas, and a later approval is added at the end. An idea leaves the list only
-when he takes its approval back or when what it says is no longer what he approved. Its copy, hook, pitch, cards, kind,
-source and story dates are all held to that.
+**The ideas.** Every approved idea is listed, finished or not, in the order he approved them, unless one of the reasons
+below leaves it out. Its `idea_id` is the option's own id. Its `claim` is null: the claim is on the finished post, in
+`mocks`. Finishing a post never moves an idea, so the Sunday and Monday answers name the same ideas and a later approval
+is added at the end. An idea Krish took back, or moved to another week, is not in this week's list at all. An approved
+idea is left out, and counted under its code, when:
+
+| Code | Why the idea is left out |
+|---|---|
+| `item_not_on_record` | The board's record of the post, or Krish's own answer on it, is not there |
+| `changed_since_approved` | Its copy, hook, pitch, cards, kind, subject, source, story dates or past piece is no longer what he approved |
+| `lane_not_decided` | Nothing says which of the growth repository's lanes it belongs to ("Lanes", below) |
+| `source_missing` | It is good news with no https source, or a carousel whose past piece has an address the growth repository cannot name |
+| `source_date_missing` | It is good news, and the story its source tells has no recorded date, or more than one |
+| `source_old` | It is good news, and its source is dated more than 7 days before the week's Monday, or after the week's Sunday. This is the growth repository's own limit (`fresh_days` of `positive_news` in `vendor/makeyourmindup/mix.json`) |
+| `same_name` | Its name in the package is the same as one he approved earlier |
+| `too_many_ideas` | The package already lists 200 ideas, the most the growth repository reads |
 
 **A finished post** has its files in the package when all of this is on record:
 
@@ -397,7 +408,8 @@ source and story dates are all held to that.
 2. Krish pressed **Approve for publish** for exactly that draft. For a post he does not record, that press is built and
    switched off until he says yes to it (`docs/PUBLISH_BOARDS.md`, "The final yes on an off-day post"), and until then
    every such post is left out as `final_yes_off`. A newer draft, an Undo of the day, or an answer of Improve or Reject
-   leaves the post out too.
+   leaves the post out too, and after an Undo the files need a new press. The press counts only from the day of his
+   words in the switch's `ruling`.
 3. `0 Publish/captions.json`, the receipt that `channel_captions.py record` writes, names the claim, and every
    channel's words are the ones it checked and carry that claim word for word. Receipts written before 26 December
    2026 name no claim, so their words have to be recorded again.
@@ -417,11 +429,16 @@ python3 scripts/post-pack/piece_manifest.py offday SPEC.json --week <Monday> --i
 
 It writes `manifest.draft.json` and `captions.json` into the folder's `0 Publish`. It refuses, and writes nothing, when
 Krish has not approved the option as it reads now, when a receipt is missing or failing (the words, their voice check,
-blind review and subscribe line, the carousel, the repeat gate, a video's own checks), when a file's bytes are not the
-ones that were checked, or when the post already has a sealed `manifest.json`. It is local. Adding `--file` also sends the
-two records to the library through `send.py` and binds the folder to the post's record. `--subject` records what a
+blind review and subscribe line, the carousel, a video's own checks, and always the repeat gate, whatever day SPEC says
+the files were checked), when a file's bytes are not the ones that were checked, or when the post already has a sealed
+`manifest.json`. It writes only on this computer, but it asks Control Center for the voice check of the words, so it needs
+the engine key and stops when Control Center cannot answer. Adding `--file` also sends the two records to the library
+through `send.py` and binds the folder to the post's record. Before it writes anything, `--file` asks the library whether
+it holds a sealed `manifest.json` for the post, and stops when it does or cannot be asked. For an option the growth
+repository offered, which is in no plan of this repository, give `--ideas` the `growth-offdays` file it offered it with. `--subject` records what a
 voiceover is about, and `--repurposes` the address of the past piece a carousel is made from, when the option he approved
 says neither. They are kept in the receipt, because a change to the plan after his approval makes it another option.
+They stay true while the files are being filed again, so the idea keeps its place; give them again each time.
 
 `0 Publish/choice.json`, when there is one in Growth's shape, gives `mock_choices`. A malformed one drops only that
 choice. Nothing writes that file yet.
@@ -437,14 +454,22 @@ growth repository's own plan gives it: `carousel-` and the first 20 characters o
 address comes from the approved option (`repurposes`) or from the filing (`--repurposes`).
 
 **It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
-turning it on does. It needs Krish's own words in `ruling`, and an edit to that file goes to him in person
-(`.claude/hooks/taste-guard.mjs`). The `AGENTS.md` rule that any scheduled job other than the two board jobs only writes
+turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own
+edit tools change that file (`.claude/hooks/taste-guard.mjs`). It does not see an edit made through the shell or by
+Codex, so there only this rule holds: no session changes a switch without his words. The `AGENTS.md` rule that any scheduled job other than the two board jobs only writes
 records does not apply, because this has no scheduled job: it is a read, and it writes, sends and publishes nothing.
 
 **Still missing before a real post's files can be in it:**
 
 - Krish's words turning on each switch: `offday_final_yes` for the press, and `enabled` for the package.
 - A real post filed with the command above. It has been run only on made-up posts and a stand-in for the library.
+- Good news recent enough to list. All ten good-news options in the committed plans for the weeks of 21 and 28 December
+  2026 have sources older than the growth repository's 7-day limit, so none of them would be listed, approved or not.
+  That lasts until the ideas run finds fresher stories or the growth repository's limit changes, and changing the limit
+  is Krish's decision.
+- A record for a post Krish moved to another day. A post's engine record is named for its week and day and is made when
+  he approves it on that day. A move does not make one for the new day (`linkPostRecord` in
+  `apps/control-plane/api/board/_offdayItems.ts` is not called after a move), so a moved post cannot be filed yet.
 - Proof that Control Center draws the Approve for publish press on an off-day post. It draws every press the board's
   view offers, and this one has been seen only in this repository's tests.
 

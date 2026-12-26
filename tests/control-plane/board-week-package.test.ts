@@ -8,8 +8,9 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import vercel from '../../apps/control-plane/vercel.json'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
 import { validBody } from '../../apps/control-plane/api/board/_contracts.js'
-import { filesSide, filesYes, finalYesOn } from '../../apps/control-plane/api/board/_offdayFinal.js'
+import { filesSide, filesYes, finalYesFrom } from '../../apps/control-plane/api/board/_offdayFinal.js'
 import { parseDraft } from '../../apps/control-plane/api/board/_manifest.js'
+import { growthItems } from '../../apps/control-plane/api/board/_offdayItems.js'
 import { offdaySides } from '../../apps/control-plane/api/board/_offdaySides.js'
 import { offdayPieceId } from '../../apps/control-plane/api/board/_offdayPiece.js'
 import { offdayOptions, type ExtrasInputs } from '../../apps/control-plane/api/board/_viewExtras.js'
@@ -30,7 +31,7 @@ const FIXTURE = join(process.cwd(), 'tests/fixtures/growth-week-package.json')
 
 /** Rows held in memory, with the few filters the board's reads use. */
 function memory(t: Record<string, Body[]>, files: Map<string, Buffer>, broken = new Set<string>()) {
-  const col = (r: Body, c: string) => c.split(/->>?/).reduce<any>((v, k) => v?.[k], r)
+  const col = (r: Body, c: string) => { const v = c.split(/->>?/).reduce<any>((x, k) => x?.[k], r); return c.includes('->>') && v != null ? String(v) : v }
   const like = (v: unknown, p: string) => new RegExp(`^${p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*')}$`).test(String(v))
   const from = (name: string) => {
     let rows = [...(t[name] || [])]
@@ -95,7 +96,7 @@ function add(w: ReturnType<typeof world>, id: string, p: Post = {}) {
   return post
 }
 const world = () => ({ ideas: { offdays: {} as Record<string, Body[]> } as Body, files: new Map<string, Buffer>(), broken: new Set<string>(),
-  t: { board_documents: [], approvals: [], offday_items: [], content_ideas: [], content_library_files: [], saved: [] } as Record<string, Body[]> })
+  t: { board_documents: [], board_history: [], approvals: [], offday_items: [], content_ideas: [], content_library_files: [], saved: [] } as Record<string, Body[]> })
 
 const undo = (day: string, at: string) => ({ week: WEEK, collection: 'picks', doc_id: `yes-${day}-board`, updated_by: 'Krish', revision: 1, body: { kind: 'yes', day, via: 'board', approved: false, at } })
 
@@ -105,10 +106,17 @@ const before = Object.fromEntries(KEYS.map(k => [k, process.env[k]]))
 beforeEach(() => { process.env.GROWTH_WRITEBACK_TOKEN = 'synthetic-growth'; process.env.ENGINE_OPERATOR_TOKEN = 'synthetic-operator'; process.env.ACCESS_CODE = 'synthetic-board-test' })
 afterEach(() => { vi.useRealTimers(); for (const k of KEYS) if (before[k] === undefined) delete process.env[k]; else process.env[k] = before[k] })
 
-async function call(w: ReturnType<typeof world>, o: { auth?: string; as?: Body; method?: string; week?: string; config?: Body; query?: Body; body?: unknown } = {}) {
+/** A day answer saved by his press: the document holds the newest, the history every one. */
+function daily(w: ReturnType<typeof world>, row: Body) {
+  w.t.board_documents = w.t.board_documents.filter(d => d.doc_id !== row.doc_id)
+  w.t.board_documents.push(row)
+  w.t.board_history.push(row)
+}
+
+async function call(w: ReturnType<typeof world>, o: { ideas?: boolean; auth?: string; as?: Body; method?: string; week?: string; config?: Body; query?: Body; body?: unknown } = {}) {
   let status = 0, out: any
   const headers: Body = {}
-  const handler = createBoardHandler(async () => memory(w.t, w.files, w.broken) as never, { ideas: async () => w.ideas, weekPackage: (o.config ?? ON) as never })
+  const handler = createBoardHandler(async () => memory(w.t, w.files, w.broken) as never, { ...(o.ideas === false ? {} : { ideas: async () => w.ideas }), weekPackage: (o.config ?? ON) as never })
   const res = { setHeader(k: string, v: string) { headers[k] = v }, status(c: number) { status = c; return this }, json(v: unknown) { out = v; return this } } as unknown as VercelResponse
   await handler({ method: o.method ?? 'GET', headers: o.as ?? { authorization: o.auth ?? 'Bearer synthetic-growth' }, query: { week: o.week ?? WEEK, op: 'week-package', ...o.query }, body: o.body } as unknown as VercelRequest, res)
   return { status, out, headers, left: headers['X-Week-Package-Left-Out'] ? JSON.parse(headers['X-Week-Package-Left-Out']) : null }
@@ -149,10 +157,13 @@ describe('GET /api/board/<Monday>/week-package', () => {
     expect(WEEK_PACKAGE_CONFIG).toMatchObject({ enabled: false, ruling: null })
     const w = fullWeek()
     for (const t of Object.keys(w.t)) w.broken.add(t)
-    for (const config of [WEEK_PACKAGE_CONFIG, { ...ON, ruling: null }, { ...ON, ruling: 'yes' }]) {
+    for (const config of [WEEK_PACKAGE_CONFIG, { ...ON, ruling: null }, { ...ON, ruling: 'yes' }, { ...ON, ruling: 'Krish, 2026-11-01: ' }, { ...ON, ruling: 'Krish, 2026-13-01: yes' }]) {
       expect(packageOn(config)).toBe(false)
       expect(await call(w, { config })).toMatchObject({ status: 404, out: { ok: false, error: 'week_package_off' } })
     }
+    // His exact word can be one short one.
+    expect(packageOn({ ...ON, ruling: 'Krish, 2026-11-01: yes' })).toBe(true)
+    expect(finalYesFrom({ offday_final_yes: { enabled: true, ruling: 'Krish, 2026-11-01: ok' } })).toBe('2026-11-01')
   })
 
   it('answers the whole week in growth\'s shape, and this is the file growth\'s own code is tested on', async () => {
@@ -182,7 +193,7 @@ describe('GET /api/board/<Monday>/week-package', () => {
   })
 
   it('says 503 when any record cannot be read, never a package with something missing', async () => {
-    for (const t of ['board_documents', 'offday_items', 'content_ideas', 'content_library_files', 'storage', 'board_approvals_now']) {
+    for (const t of ['board_documents', 'offday_items', 'content_ideas', 'content_library_files', 'storage', 'board_approvals_now', 'board_history']) {
       const w = fullWeek()
       w.broken.add(t)
       const r = await call(w)
@@ -191,6 +202,35 @@ describe('GET /api/board/<Monday>/week-package', () => {
     const w = fullWeek()
     w.ideas = null as never
     expect(await call(w)).toMatchObject({ status: 503, out: { error: 'ideas_unavailable' } })
+    // A filed draft that is not JSON is a broken record, never a post that is not finished.
+    const torn = fullWeek()
+    add(torn, 'torn', { done: false }).file('manifest.draft.json', Buffer.from('{"schema": '))
+    expect(await call(torn)).toMatchObject({ status: 503, out: { ok: false } })
+  })
+
+  it('never reads main\'s older plan when the week\'s own branch is there and its file did not load', async () => {
+    const SHA = 'a'.repeat(40), w = world()
+    add(w, 'lamp', { done: false })
+    const ask = async (token: string, branch: number, file: number | 'fails') => {
+      vi.stubEnv('OFFDAY_REVISE_DISPATCH_TOKEN', token)
+      vi.stubEnv('PLACE_TAKES_DISPATCH_TOKEN', '')
+      vi.stubGlobal('fetch', async (url: unknown) => {
+        const u = String(url)
+        if (u.startsWith('https://api.github.com/')) return new Response(JSON.stringify({ object: { sha: u.endsWith('/main') ? 'b'.repeat(40) : SHA } }), { status: u.endsWith('/main') ? 200 : branch })
+        if (u.includes(SHA) || u.includes('/offday-revise/')) { if (file === 'fails') throw new Error('made-up outage'); return new Response(JSON.stringify(w.ideas), { status: file }) }
+        return new Response(JSON.stringify(w.ideas))
+      })
+      try { const r = await call(w, { ideas: false }); return [r.status, r.out.error ?? null] } finally { vi.unstubAllGlobals(); vi.unstubAllEnvs() }
+    }
+    const read = [200, null], unread = [503, 'ideas_unavailable']
+    expect(await ask('made-up', 200, 200)).toEqual(read)
+    for (const file of [404, 500, 'fails'] as const) expect(await ask('made-up', 200, file)).toEqual(unread)
+    // GitHub says the week has no branch: main is the newest plan. It does not say: nobody knows.
+    expect(await ask('made-up', 404, 500)).toEqual(read)
+    expect(await ask('made-up', 500, 200)).toEqual(unread)
+    // With no token the branch is asked for by its name.
+    expect(await ask('', 500, 404)).toEqual(read)
+    for (const file of [500, 'fails'] as const) expect(await ask('', 500, file)).toEqual(unread)
   })
 
   it('refuses a package over growth\'s 1 MB rather than cutting it', async () => {
@@ -219,6 +259,15 @@ describe('what Krish approved, and nothing else', () => {
     expect(await after({}, w => { w.t.board_documents.push(undo('tue', '2026-11-06T09:00:00Z')) })).toMatchObject(files('files_not_approved'))
     expect(await after({}, w => { w.t.board_documents.push(undo('tue', '2026-11-06T08:00:00Z')) })).toMatchObject({ mocks: 1 })
     expect(await after({ yes: { verdict: null } })).toMatchObject(files('files_not_approved'))
+    // A later yes for the day writes over the Undo in the board's documents, and does not bring the files' approval back.
+    for (const doc_id of ['yes-tue-board', 'tue-publish']) {
+      const again = undo('tue', '2026-11-06T11:00:00Z')
+      again.doc_id = doc_id
+      again.body = { ...again.body, approved: true, ...(doc_id === 'tue-publish' ? { kind: 'approve_publish' } : {}) }
+      const later = (w: ReturnType<typeof world>) => { daily(w, undo('tue', '2026-11-06T10:00:00Z')); daily(w, again) }
+      expect(await after({}, later)).toMatchObject(files('files_not_approved'))
+      expect(await after({ yes: { at: '2026-11-06T10:30:00Z' } }, later)).toMatchObject({ mocks: 1 })
+    }
     // His approval of the idea itself taken back: nothing of the post goes.
     expect(await after({}, w => { w.t.approvals = [] })).toMatchObject({ status: 404, ideas: 0 })
   })
@@ -312,6 +361,24 @@ describe('what Krish approved, and nothing else', () => {
     expect((await call(own)).out.ideas.map((i: Body) => i.lane).sort()).toEqual(['level_up', 'meme'])
   })
 
+  it('a voiceover and a carousel of a past piece stay what they are while their files are being filed again', async () => {
+    const w = world(), past = 'https://makeyourmindup.ai/p/made-up'
+    const voiced = add(w, 'lamp', { option: { kind: 'voiceover', format: 'Voiceover short' }, filed: { subject: 'practical_move' } })
+    const cards = add(w, 'orchard', { day: 'thu', option: { kind: 'explainer', format: 'Carousel' }, filed: { repurposes: past } })
+    expect(Object.keys((await call(w)).out.mocks)).toHaveLength(2)
+    // A newer draft is in the library and the receipt beside it is still the last one.
+    for (const post of [voiced, cards]) {
+      const draft = JSON.parse(String(w.files.get(w.t.content_library_files.find(f => f.path.includes(post.option.id) && f.path.endsWith('draft.json'))!.object_key)))
+      post.file('manifest.draft.json', { ...draft, qa: { state: 'passed', checked_at: '2026-11-07T07:00:00Z' } }, '2026-11-07T07:30:00Z')
+    }
+    const r = await call(w)
+    expect(r.out.ideas.map((i: Body) => [i.idea_id, i.lane])).toEqual([['lamp', 'level_up']])
+    expect([r.out.mocks, r.left]).toEqual([{}, { files_changed_since_approved: 2 }])
+    // The same when no draft can be read beside the receipt at all.
+    w.t.content_library_files = w.t.content_library_files.filter(f => !f.path.endsWith('draft.json'))
+    expect((await call(w)).left).toEqual({ not_finished: 2 })
+  })
+
   it('good news needs its source and a recent recorded date', async () => {
     expect(await after({ option: { ...news('lamp'), source: { label: 'No address' } } })).toMatchObject(idea('source_missing'))
     expect(await after({ option: news('lamp', null) })).toMatchObject(idea('source_date_missing'))
@@ -350,7 +417,7 @@ describe('what Krish approved, and nothing else', () => {
 
 describe('his final yes on an off-day post\'s files', () => {
   const inputs = (w: ReturnType<typeof world>, post: ReturnType<typeof add>): ExtrasInputs => ({ week: WEEK, pieces: w.t.content_ideas, picks: w.t.board_documents.filter(d => d.collection === 'picks') as never,
-    queue: w.t.board_documents.filter(d => d.collection === 'queue') as never, ideas: w.ideas, approvals: w.t.approvals as never, final_yes: true, drafts: post.draft ? { [post.piece]: post.draft } : {} })
+    queue: w.t.board_documents.filter(d => d.collection === 'queue') as never, ideas: w.ideas, approvals: w.t.approvals as never, final_yes: '2026-11-01', drafts: post.draft ? { [post.piece]: post.draft } : {} })
   const mine = (w: ReturnType<typeof world>, post: ReturnType<typeof add>) => offdayOptions(inputs(w, post), 'tue')[0].actions as Body[]
 
   it('is offered once the draft is filed, bound to it, and the press it makes is what the package takes', async () => {
@@ -372,7 +439,7 @@ describe('his final yes on an off-day post\'s files', () => {
   it('is asked again when a file or a word changes, and is not offered before files, the idea or on a placed piece', () => {
     const w = world(), post = add(w, 'lamp')
     const other = { ...post.draft!, sha256: sha('another draft') }
-    expect(filesYes(post.press, other, [], 'tue').state).toBe('changed')
+    expect(filesYes(post.press, other, [], 'tue', '2026-11-01').state).toBe('changed')
     expect(offdayOptions({ ...inputs(w, post), drafts: { [post.piece]: other } }, 'tue')[0].actions[0].label).toBe('Approve the new files for publish')
     expect(offdayOptions({ ...inputs(w, post), drafts: {} }, 'tue')[0].actions).toEqual([])
     expect(offdayOptions({ ...inputs(w, post), pieces: [{ id: post.piece, scheduled_for: '2026-11-10' }] }, 'tue')[0].actions).toEqual([])
@@ -382,7 +449,7 @@ describe('his final yes on an off-day post\'s files', () => {
   it('leads the post\'s card on the week\'s board until he gives it, then the Publish step does, with the way to take it back', () => {
     const w = world(), post = add(w, 'lamp', { yes: null })
     const card = (drafts: ViewInputs['drafts']) => buildView({ week: WEEK, now: new Date('2026-11-09T09:00:00Z'), pieces: w.t.content_ideas, picks: [], queue: w.t.board_documents, history: [], runs: {}, north_star: null, ideas: w.ideas, locks: {},
-      approvals: w.t.approvals, items: w.t.offday_items, final_yes: true, drafts } as unknown as ViewInputs).model.days.find(d => d.day === 'tue')!.items.find(x => x.key === post.doc)! as unknown as Body
+      approvals: w.t.approvals, items: w.t.offday_items, final_yes: '2026-11-01', drafts } as unknown as ViewInputs).model.days.find(d => d.day === 'tue')!.items.find(x => x.key === post.doc)! as unknown as Body
     const labels = (c: Body) => (c.others || []).map((a: Body) => a.label)
     const mine = { [post.piece]: post.draft! }
     expect(card(mine)).toMatchObject({ decision: true, next: { label: 'Approve for publish', collection: 'queue', id: post.doc } })
@@ -431,10 +498,10 @@ describe('the switch on that press', () => {
 
   it('ships off, needs his own words, and is apart from the package\'s switch', () => {
     expect(WEEK_PACKAGE_CONFIG.offday_final_yes).toMatchObject({ enabled: false, ruling: null })
-    expect(finalYesOn()).toBe(false)
-    for (const s of off) expect(finalYesOn(at(s) as never)).toBe(false)
-    expect(finalYesOn(ON)).toBe(true)
-    expect(finalYesOn({ ...WEEK_PACKAGE_CONFIG, enabled: true, ruling: HIS_WORDS } as never)).toBe(false)
+    expect(finalYesFrom()).toBeNull()
+    for (const s of off) expect(finalYesFrom(at(s) as never)).toBeNull()
+    expect(finalYesFrom(ON)).toBe('2026-11-01')
+    expect(finalYesFrom({ ...WEEK_PACKAGE_CONFIG, enabled: true, ruling: HIS_WORDS } as never)).toBeNull()
     expect(packageOn({ ...WEEK_PACKAGE_CONFIG, offday_final_yes: ON.offday_final_yes } as never)).toBe(false)
   })
 
@@ -455,6 +522,30 @@ describe('the switch on that press', () => {
       add(w, 'lamp')
       expect(await call(w, { config: at(s) })).toMatchObject({ status: 200, out: { mocks: {} }, left: { final_yes_off: 1 } })
     }
+  })
+
+  it('counts only a press made on or after the day of his words, in the package and on the card', async () => {
+    vi.useFakeTimers({ now: new Date('2026-11-09T09:00:00Z'), toFake: ['Date'] })
+    const on = (day: string) => at({ enabled: true, ruling: `Krish, ${day}: yes` })
+    for (const [day, counts] of [['2026-11-06', true], ['2026-11-07', false]] as const) {
+      const w = world()
+      add(w, 'lamp')
+      const r = await call(w, { config: on(day) }), view = JSON.stringify(await boardView(w, on(day)))
+      expect([Object.keys(r.out.mocks).length, r.left]).toEqual(counts ? [1, {}] : [0, { files_not_approved: 1 }])
+      expect(view.includes('Take back my approval of the files')).toBe(counts)
+      expect(view.includes('Improve the files')).toBe(!counts)
+    }
+  })
+
+  it('on, the card asks again after an Undo that a later yes for the day wrote over, and offers nothing when the Undos cannot be read', async () => {
+    vi.useFakeTimers({ now: new Date('2026-11-09T09:00:00Z'), toFake: ['Date'] })
+    const w = world()
+    add(w, 'lamp')
+    daily(w, undo('tue', '2026-11-06T10:00:00Z'))
+    daily(w, { ...undo('tue', '2026-11-06T11:00:00Z'), body: { ...undo('tue', '2026-11-06T11:00:00Z').body, approved: true } })
+    expect(JSON.stringify(await boardView(w))).toMatch(/Improve the files/)
+    w.broken.add('board_history')
+    expect(JSON.stringify(await boardView(w))).not.toMatch(/Improve the files|Take back my approval of the files/)
   })
 
   it('off, a press sent by hand is taken as any answer on the option always was, and covers nothing', async () => {
@@ -482,15 +573,20 @@ else:
 `
   const python = (args: string[], input = '') => execFileSync('python3', ['-c', TOOL, ...args], { input, encoding: 'utf8', stdio: ['pipe', 'pipe', 'pipe'], env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } })
 
-  it('an approved meme and a carousel of a past piece are filed, approved, answered and accepted; his approval taken back removes them', async () => {
+  it('an approved meme, a carousel of a past piece and an option the growth repository offered are filed, approved, answered and accepted; his approval taken back removes them', async () => {
     vi.useFakeTimers({ now: new Date('2026-11-09T09:00:00Z'), toFake: ['Date'] })
     const tmp = mkdtempSync(join(tmpdir(), 'offday-chain-'))
     try {
       const w = world(), past = 'https://makeyourmindup.ai/p/made-up'
       w.ideas.week_start = WEEK
       const posts = [add(w, 'lamp', { done: false }), add(w, 'maple', { done: false, at: '2026-11-05T11:00:00Z', option: { kind: 'explainer', format: 'Carousel, 5 slides' } })]
+      // One option the growth repository offered, kept by the board only as an item and never in the week's plan.
+      const offer = { schema: 'growth-offdays/1', week_of: WEEK, days: { '2026-11-10': [{ concept_id: 'birch', lane: 'level_up', formats: ['instagram:image'], source_url: 'https://example.com/birch', draft: 'Made-up copy birch.', hook: 'Hook birch', ready: true }] } }
+      posts.push(add(w, 'birch', { done: false, at: '2026-11-05T12:00:00Z', option: { kind: undefined, ...growthItems(WEEK, offer, w.ideas).items![0].option } }))
+      Object.assign(posts[2].item, { source: 'growth', item: `growth:${WEEK}:birch` })
+      w.ideas.offdays.tue.pop()
       const save = (name: string, value: unknown) => { const path = join(tmp, name); writeFileSync(path, JSON.stringify(value)); return path }
-      const queue = save('queue.json', { documents: w.t.board_documents.map(d => ({ id: d.doc_id, updated_by: d.updated_by, body: d.body })) }), ideas = save('ideas.json', w.ideas)
+      const queue = save('queue.json', { documents: w.t.board_documents.map(d => ({ id: d.doc_id, updated_by: d.updated_by, body: d.body })) }), ideas = save('ideas.json', w.ideas), growthFile = save('offer.json', offer)
       for (const post of posts) {
         // 1. The files are made, and the words step records their words.
         const id = post.option.id as string, home = join(tmp, id), folder = join(home, `2026-11-10 Tue off.day - ${id}`), slides = id === 'maple'
@@ -501,11 +597,11 @@ else:
         const claim = `The made-up ${id} turns itself off.`, each = (v: unknown) => ({ x: v, instagram: v })
         const [spec, receipt] = JSON.parse(python(['words'], JSON.stringify([{ piece_id: post.piece, item: post.doc, idea: id, claim, channels: each({ format: 'image', assets: names }) },
           each({ words: `${claim} Nobody has to get up.`, title: '' }), each({ would_send: true, receiver: 'a made-up reader', why: 'Useful.' }),
-          { piece_id: post.piece, qa: { state: 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, ...(slides ? { carousel_receipt } : {}) }])))
+          { piece_id: post.piece, qa: { state: 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, repeat_gate: [{ schema: 'repeat-gate/1', passed: true, blocked: [], flags: [], slugs: [], assets: assets.map(a => ({ sha256: a.sha256 })) }], ...(slides ? { carousel_receipt } : {}) }])))
         writeFileSync(join(home, 'spec.json'), JSON.stringify(spec))
         writeFileSync(join(home, 'captions.json'), JSON.stringify(receipt))
         // 2. The command writes the two records beside the files.
-        python(['offday', join(home, 'spec.json'), '--week', WEEK, '--item', post.doc, '--queue', queue, '--ideas', ideas, '--folder', folder, ...(slides ? ['--repurposes', past] : [])])
+        python(['offday', join(home, 'spec.json'), '--week', WEEK, '--item', post.doc, '--queue', queue, '--ideas', id === 'birch' ? growthFile : ideas, '--folder', folder, ...(slides ? ['--repurposes', past] : [])])
         // 3. The library holds them, in the folder the post's record is bound to.
         w.t.content_ideas.find(c => c.id === post.piece)!.meta.making = { post_folder: { folder: `2026-11-10 Tue off.day - ${id}` } }
         for (const name of ['captions.json', 'manifest.draft.json']) {
@@ -525,11 +621,11 @@ else:
         expect((await call(w, { method: 'PUT', as: HIS, query: { op: undefined, collection: 'queue', id: post.doc }, body: { body, revision: 2 } })).status).toBe(200)
         w.t.board_documents.find(d => d.doc_id === post.doc)!.body = body
       }
-      // 5. The answer holds both posts, and growth's own checker takes it.
+      // 5. The answer holds all three posts, and growth's own checker takes it.
       const r = await call(w)
       expect(r.status).toBe(200)
-      expect(r.out.ideas.map((i: Body) => i.idea_id)).toEqual(['lamp'])
-      expect(Object.keys(r.out.mocks).sort()).toEqual([carouselId(past), 'meme-lamp'].sort())
+      expect(r.out.ideas.map((i: Body) => [i.idea_id, i.lane])).toEqual([['lamp', 'meme'], ['birch', 'level_up']])
+      expect(Object.keys(r.out.mocks).sort()).toEqual([carouselId(past), 'meme-lamp', 'level-up-birch'].sort())
       expect(r.out.mocks['meme-lamp']).toEqual({ claim: 'The made-up lamp turns itself off.', mock_sha256: [sha('made-up lamp meme')] })
       if (process.env.GROWTH_CHECKOUT) {
         const said = execFileSync('python3', ['scripts/post-pack/growth_week_package.py', save('package.json', r.out), '--growth', process.env.GROWTH_CHECKOUT], { encoding: 'utf8' })
@@ -537,7 +633,7 @@ else:
       }
       // 6. His approval of the files taken back removes them; the idea's taken back removes the post.
       w.t.board_documents[0].body = { ...w.t.board_documents[0].body, mock: { ...w.t.board_documents[0].body.mock, verdict: null } }
-      expect(Object.keys((await call(w)).out.mocks)).toEqual([carouselId(past)])
+      expect(Object.keys((await call(w)).out.mocks)).toEqual([carouselId(past), 'level-up-birch'])
       w.t.approvals = []
       expect(await call(w)).toMatchObject({ status: 404, out: { error: 'week_package_not_found' } })
     } finally { rmSync(tmp, { recursive: true, force: true }) }

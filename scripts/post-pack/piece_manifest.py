@@ -53,11 +53,14 @@ Three steps, and nothing here sends anything unless Krish's yes is given for tha
             [--subject good_news|practical_move] [--repurposes URL] [--file]
         The draft of an approved off-day post, and beside it captions.json (channel_captions.py's receipt) with what
         this step checked under "offday": the option, his approval of it, the draft's sha256 and every file's sha256.
-        QUEUE.json is what `board_web.py read <Monday> queue` prints; --ideas is the week's ideas.json, or the plan of
-        the week the option came from when he moved it. Each SPEC asset also says where its file is, inside the post
-        folder ("file": "4 Social/meme.png"). Local unless --file is given: that sends the two records to the library
-        through send.py and binds the post's folder to its record. It never replaces a sealed manifest.json. --subject
-        is for a voiceover whose option says no subject; --repurposes is for a carousel made from a past piece.
+        QUEUE.json is what `board_web.py read <Monday> queue` prints; --ideas is the week's ideas.json, the plan of the
+        week the option came from when he moved it, or, for an option the growth repository offered, the growth-offdays
+        file it offered it with. Each SPEC asset also says where its file is, inside the post folder ("file":
+        "4 Social/meme.png"), and "repeat_gate" is always needed here. It asks Control Center for the voice check of the
+        words and writes only on this computer. --file also sends the two records to the library through send.py and
+        binds the post's folder to its record, after asking the library that it holds no sealed manifest.json. --subject
+        is for a voiceover whose option says no subject; --repurposes is for a carousel made from a past piece. Give
+        either one again each time the post is filed.
 
 SPEC.json (written by the session from the piece's record and its library folder):
 
@@ -87,6 +90,7 @@ import json
 import re
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -368,15 +372,16 @@ def carousel_problems(spec, base=Path('.')):
     return out
 
 
-def repeat_problems(spec, base=Path('.')):
+def repeat_problems(spec, base=Path('.'), always=False):
     """(problems, flags) from SPEC's repeat gate receipts (scripts/repeat_gate.py): a blocked receipt always refuses; from
-    the gate's start date (qa.checked_at) every asset's sha256 must be bound by a passing receipt; flags pass."""
+    the gate's start date (qa.checked_at), or `always`, every asset's sha256 must be bound by a passing receipt; flags
+    pass."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import repeat_gate
     given = spec.get('repeat_gate')
     given = given if isinstance(given, list) else ([given] if given else [])
     receipts = [repeat_gate.read_receipt(Path(base) / g if isinstance(g, str) else g) for g in given]
-    need = repeat_gate.binds(str((spec.get('qa') or {}).get('checked_at') or '') or None)
+    need = always or repeat_gate.binds(str((spec.get('qa') or {}).get('checked_at') or '') or None)
     shas = [a.get('sha256') for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')]
     problems, flags, bound = [], [], set()
     for r in receipts:
@@ -557,11 +562,37 @@ def write_manifest(path, data):
         staged.replace(dest)
 
 
+def _growth_options(ideas):
+    """The options the growth repository offered, from the file it offered them with, each as the board keeps it
+    (apps/control-plane/api/board/_offdayItems.ts growthItems)."""
+    if ideas['schema'] == 'growth-offdays/2':
+        return [o for o in ideas.get('options') or [] if isinstance(o, dict)]
+    days = ideas['days'].values() if isinstance(ideas.get('days'), dict) else []
+    out = []
+    for g in (g for rows in days if isinstance(rows, list) for g in rows if isinstance(g, dict)):
+        url, lane = g.get('source_url'), g.get('lane')
+        out.append({**{k: g[k] for k in ('hook', 'pitch', 'cards', 'direction', 'slides', 'video') if g.get(k) is not None},
+                    'id': g.get('concept_id'), 'format': ', '.join(map(str, g.get('formats') or [])) or lane or '', 'copy': g.get('draft') or '', 'lane': lane,
+                    'source': {'label': 'Source', 'url': url} if isinstance(url, str) and url.startswith('https://') else f'Growth: {lane}'})
+    return out
+
+
 def _option(ideas, day, option_id):
     """(the option as the board reads it, the option as the plan holds it). He may have moved it, so its own day is
     looked at first and then the others."""
     import offday_pending
     import week_plan
+    if ideas.get('schema') in ('growth-offdays/1', 'growth-offdays/2'):
+        raw = next((o for o in _growth_options(ideas) if str(o.get('id')) == option_id), None)
+        if raw is None:
+            raise ManifestError(f'the growth repository\'s file holds no option {option_id}')
+        try:
+            # Read alone, on a day that may hold one option: the board takes each of these however few a day has.
+            shown = {k: raw[k] for k in ('id', 'source', 'copy', 'hook', 'pitch', 'cards', 'direction') if raw.get(k)}
+            rows = week_plan.read_offdays({'mon': [{**shown, 'format': raw.get('format') or 'Post'}]}, 'the growth repository\'s file')
+            return rows['mon'][0], raw
+        except week_plan.BoardError as error:
+            raise ManifestError(f'the option cannot be read: {error}')
     try:
         shown = offday_pending.offdays_of(ideas)
     except week_plan.BoardError as error:
@@ -712,6 +743,10 @@ def offday(spec, receipt, queue, ideas, week, item, folder, base=Path('.'), subj
     option, raw = _option(ideas, m['day'], m['option'])
     approval = offday_approval(queue, week, item, option)
     made = draft(spec, base)
+    # An off-day post is filed only since this command exists, so its repeat gate receipt is asked for whatever date SPEC gives.
+    stopped, _ = repeat_problems(spec, base, always=True)
+    if stopped:
+        raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
     if made['piece_id'] != offday_record_id(week, item, raw):
         raise ManifestError(f'SPEC is for another post: the record of {item} is {offday_record_id(week, item, raw)}')
     if made['qa']['state'] != 'passed':
@@ -739,6 +774,25 @@ def offday(spec, receipt, queue, ideas, week, item, folder, base=Path('.'), subj
              **({'carousel_receipt_sha256': sha256((Path(base) / carousel).read_bytes() if isinstance(carousel, str) else canonical(carousel))} if carousel else {}),
              **extras}
     return data, encode({**{k: v for k, v in receipt.items() if k != 'offday'}, 'offday': bound})
+
+
+def check_not_sealed(folder, call=None):
+    """Refuse when the library already holds this post's sealed manifest.json, or could not be asked. A session's own copy
+    of the folder may not hold it."""
+    import making
+    path = f'3 Posts/{folder.name}/0 Publish/manifest.json'
+    try:
+        status, text = (call or making._engine_call)('GET', '/api/library/file?path=' + urllib.parse.quote(path), None)
+    except making.MakingError as error:
+        raise ManifestError(f'the library could not be asked for a sealed manifest.json, so nothing was written: {error}')
+    if status == 200:
+        raise ManifestError('the library already holds a sealed manifest.json for this post, and a sealed record is never written over')
+    try:
+        code = json.loads(text)['error']['code']
+    except (ValueError, KeyError, TypeError):
+        code = None
+    if status != 404 or code != 'library_file_not_found':
+        raise ManifestError(f'the library could not be asked for a sealed manifest.json (HTTP {status}), so nothing was written')
 
 
 def file_offday(piece_id, folder, engine_api=None, call=None, out=print):
@@ -930,7 +984,7 @@ def main(argv=None):
     o.add_argument('--item', required=True, help='off-<day>-<option>, as the board names it')
     o.add_argument('--queue', required=True, help='what `board_web.py read <Monday> queue` prints')
     o.add_argument('--folder', required=True, help='the post\'s own folder, with its finished files')
-    o.add_argument('--ideas', help='default: docs/plans/<Monday>-week/ideas.json')
+    o.add_argument('--ideas', help='default: docs/plans/<Monday>-week/ideas.json; for an option the growth repository offered, its growth-offdays file')
     o.add_argument('--captions', help='channel_captions.py\'s receipt; default: captions.json beside SPEC')
     o.add_argument('--subject', choices=SUBJECTS, help='a voiceover whose option says no subject')
     o.add_argument('--repurposes', help='a carousel of a past piece: that piece\'s address')
@@ -961,6 +1015,8 @@ def main(argv=None):
                 made = offday(spec, load(a.captions or base / 'captions.json', '--captions'), load(a.queue, '--queue'),
                               load(a.ideas or root / 'docs' / 'plans' / f'{a.week}-week' / 'ideas.json', '--ideas'),
                               a.week, a.item, folder, base, a.subject, a.repurposes)
+                if a.file:
+                    check_not_sealed(folder)
                 (folder / '0 Publish').mkdir(exist_ok=True)
                 # The receipt first: until the draft beside it is the one it names, nothing reads the pair as this post's.
                 for name, data in zip(OFFDAY_RECORDS, reversed(made)):

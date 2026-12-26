@@ -5,10 +5,10 @@ import { EDITION_DOC, LIVE_ID, NOTE_DOC, SCHEDULE_DOC, actor, growthWriter, coll
 import { PressError, afterPress, preparePress, type PressDeps } from './_presses.js'
 import { readPieces, recordPosted } from './_posted.js'
 import { carryDay } from './_carry.js'
-import { branchSha, readView, readWeekIdeas } from './_view.js'
+import { branchSha, readView, readWeekIdeas, readWeekIdeasStrict } from './_view.js'
 import { signMedia } from './_media.js'
 import { ManifestBindError, checkPublishBind } from './_manifest.js'
-import { checkFilesBind, finalYesOn } from './_offdayFinal.js'
+import { checkFilesBind, finalYesFrom } from './_offdayFinal.js'
 import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
 import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionState, editionView, answerWithin, heldFrom, liveOfView, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
@@ -124,8 +124,9 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
    *  so long to load when I hover over them"). Kept for less than the link lasts less the browser's own keep
    *  (STYLE_CACHE), so a link the browser still holds has never expired. */
   const styleLinks = new Map<string, { url: string; until: number }>()
-  /** Whether an off-day post he does not record offers and binds its final yes (config/growth-week-package.json). */
-  const finalYes = finalYesOn(deps.weekPackage)
+  /** The day from which an off-day post he does not record offers and binds its final yes, or null while that is off
+   *  (config/growth-week-package.json). */
+  const finalYes = finalYesFrom(deps.weekPackage)
   return async (req: VercelRequest, res: VercelResponse) => {
     res.setHeader('Cache-Control', 'private, no-store')
     res.setHeader('Vary', 'Cookie, Authorization')
@@ -225,7 +226,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         const { WEEK_PACKAGE_CONFIG, packageOn, weekPackage } = await import('./_weekPackage.js')
         const config = deps.weekPackage ?? WEEK_PACKAGE_CONFIG
         if (!packageOn(config)) return res.status(404).json({ ok: false, error: 'week_package_off' })
-        const result = await weekPackage(await getDb(), week, deps.ideas ?? readWeekIdeas, config)
+        const result = await weekPackage(await getDb(), week, deps.ideas ?? readWeekIdeasStrict, config)
         if (result.left) res.setHeader('X-Week-Package-Left-Out', JSON.stringify(result.left))
         return res.status(result.status).json(result.body)
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }

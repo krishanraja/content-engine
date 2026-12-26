@@ -185,8 +185,10 @@ export interface ExtrasInputs {
   now?: Date
   /** Each piece's draft manifest, by piece id (_manifest.ts readDrafts); left out, no off-day post offers its final yes. */
   drafts?: Record<string, Draft>
-  /** Whether an off-day post he does not record offers its final yes (_offdayFinal.ts finalYesOn); off unless said. */
-  final_yes?: boolean
+  /** The day from which an off-day post he does not record offers its final yes (_offdayFinal.ts finalYesFrom); off unless said. */
+  final_yes?: string | null
+  /** Every Undo of a day he pressed that week (_offdayFinal.ts readUndos). */
+  undos?: ExtrasInputs['picks']
 }
 
 const his = <T extends { updated_by: string }>(rows: T[]) => rows.filter(r => r.updated_by === 'Krish')
@@ -546,7 +548,7 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
     const record = offdayPieceId(i.week, docId, o)
     const draft = i.final_yes && approval && !twin && !actions.length && !i.pieces.some(p => String(p.id).toLowerCase() === record && p.scheduled_for) ? i.drafts?.[record] : undefined
     if (draft) {
-      const yes = filesYes(prev, draft, i.picks, day)
+      const yes = filesYes(prev, draft, [...i.picks, ...(i.undos ?? [])], day, i.final_yes!)
       const answer = (label: string, mock: Body, done: string, ask?: string): PressAction => ({ kind: 'press', label, collection: 'queue', id: docId, revision: rev(i.queue, docId),
         body: { ...base, mock }, ...(ask ? { words: { path: 'mock.words', ask, required: true } } : {}), stamp: [...stamp, 'mock.at'], done })
       const side = filesSide(draft)

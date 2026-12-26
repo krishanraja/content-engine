@@ -1464,8 +1464,9 @@ prompt, and no session could move it on.
 
 **This press is held for Krish's go, and no board shows it.** Its switch is `offday_final_yes` in
 `config/growth-week-package.json`. It turns on only with his own words in that key's `ruling`, apart from the weekly
-package's switch, and an edit to that file goes to him in person (`.claude/hooks/taste-guard.mjs`). While it is off, the
-board and every route answer as they did before it was built: an answer on an off-day post sent by hand is saved as any
+package's switch. A hook asks him in person before Claude's own edit tools change that file
+(`.claude/hooks/taste-guard.mjs`); it does not see an edit made through the shell or by Codex, where only this rule holds.
+While it is off, the board and every route answer as they did before it was built: an answer on an off-day post sent by hand is saved as any
 answer on the option always was, and nothing reads it as his yes on files. The rest of this section says what the board
 does once it is on.
 
@@ -1481,7 +1482,10 @@ it"). With the switch on, that yes is bound to the finished files (`apps/control
   holds (`manifest_changed`, `manifest_not_found`), when it was made before the final checks (`manifest_press_time`), when
   it names another post (`not_this_post`) or when the idea is not approved (`idea_not_approved`).
 - **After it.** The card goes on to its Publish step and offers Take back my approval of the files. A changed file or word
-  makes a new draft, and he is asked again. An Undo of the day takes the yes back too.
+  makes a new draft, and he is asked again. An Undo of the day takes the yes back too: after an Undo, files need a new
+  press, and a later yes for the day does not bring the old one back.
+- **From when.** Only a press made on or after the day of his words in the switch's `ruling` counts. An answer saved while
+  the switch was off never becomes a yes on files.
 - **Who reads it.** The weekly package (`docs/GROWTH-HANDOFF.md`, "The weekly package"). A `mock` answer with no
   `manifest_sha256` is the older answer on a sketch, and covers no files.
 - **Held by:** `tests/control-plane/board-week-package.test.ts`.

@@ -14,23 +14,40 @@ import { yesByDay, type YesRow } from './_yes.js'
 // draft and the piece. A mock side with no manifest in `shown` is the older answer on a sketch and covers no files.
 
 type Body = Record<string, unknown>
-/** One switch of config/growth-week-package.json: on only with Krish's own words beside it. */
+/** One switch of config/growth-week-package.json: on only with Krish's own words, however few, and their day beside it. */
 export interface Switch { enabled: boolean; ruling: string | null }
-export const switchedOn = (s: Switch | null | undefined): boolean => s?.enabled === true && /^Krish, \d{4}-\d{2}-\d{2}: \S.{3,}$/s.test(String(s.ruling ?? ''))
-/** Whether the board offers and binds this press. Built and switched off: docs/PUBLISH_BOARDS.md holds it for his go. */
-export const finalYesOn = (c: { offday_final_yes?: Switch } = CONFIG as { offday_final_yes: Switch }): boolean => switchedOn(c.offday_final_yes)
+/** The day of the words that turned a switch on, or null while it is off. */
+export function switchedOnFrom(s: Switch | null | undefined): string | null {
+  const day = s?.enabled === true ? /^Krish, (\d{4}-\d{2}-\d{2}): \s*\S/.exec(String(s.ruling ?? ''))?.[1] : undefined
+  return day && Number.isFinite(Date.parse(`${day}T00:00:00Z`)) ? day : null
+}
+/** The day from which this press counts, or null while the board neither offers nor binds it. Built and switched off:
+ *  docs/PUBLISH_BOARDS.md holds it for his go. */
+export const finalYesFrom = (c: { offday_final_yes?: Switch } = CONFIG as { offday_final_yes: Switch }): string | null => switchedOnFrom(c.offday_final_yes)
 
 const isObj = (v: unknown): v is Body => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
 
 export interface FilesYes { state: 'waiting' | 'approved' | 'changed'; at: string | null }
 
-/** Whether his press on the option covers exactly this draft. An Undo of the day, made at or after it, takes it back. */
-export function filesYes(option: unknown, draft: Draft, picks: YesRow[], day: string): FilesYes {
+/** Every Undo of a day of the week he ever pressed. A later yes on the same day writes over the Undo in the board's
+ *  documents, so they are read from its history, which keeps every press. Throws when it cannot be read. */
+export async function readUndos(db: SupabaseClient, week: string): Promise<YesRow[]> {
+  const r = await db.from('board_history').select('doc_id,body,updated_by').eq('week', week).eq('collection', 'picks').eq('body->>approved', 'false')
+    .order('updated_at', { ascending: false }).limit(500)
+  if (r.error || !Array.isArray(r.data)) throw new Error('board_history_unreadable')
+  return r.data as YesRow[]
+}
+
+/** Whether his press on the option covers exactly this draft. It counts only from the day the switch was turned on, so
+ *  an answer saved before he said yes to this press never becomes one. Any Undo of the day made at or after it takes it
+ *  back for good: a later yes for the day does not bring it back, and the files need a new press. `picks` holds the
+ *  week's day answers and its Undos (readUndos). */
+export function filesYes(option: unknown, draft: Draft, picks: YesRow[], day: string, from: string): FilesYes {
   const mock = isObj(option) && isObj(option.mock) ? option.mock : null
   const shown = mock && isObj(mock.shown) ? mock.shown : null
   if (!mock || mock.verdict !== 'approve' || !shown || typeof shown.manifest_sha256 !== 'string') return { state: 'waiting', at: null }
-  const undo = yesByDay(picks)[day]
-  if (undo?.approved === false && atOrAfter(undo.at, mock.at)) return { state: 'waiting', at: null }
+  if (!atOrAfter(mock.at, `${from}T00:00:00Z`)) return { state: 'waiting', at: null }
+  if (picks.some(row => { const answer = yesByDay([row])[day]; return answer?.approved === false && atOrAfter(answer.at, mock.at) })) return { state: 'waiting', at: null }
   const bound = mock.sha256 === draft.sha256 && shown.manifest_sha256 === draft.sha256 && shown.piece_id === draft.piece_id && pressTimeCovers(mock.at, draft)
   return bound ? { state: 'approved', at: String(mock.at) } : { state: 'changed', at: null }
 }
