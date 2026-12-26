@@ -78,6 +78,22 @@ class SaturdayNoteTest(unittest.TestCase):
                 sn.make(SAT, WORDS, EDITION, image=img, voice_call=voice(), voice_key='k')
         self.assertTrue(any('social-note-image' in x for x in r.exception.reasons), r.exception.reasons)
 
+    def test_the_library_card_is_taken_once_the_notes_image_has_a_command(self):
+        # The Notes image has a Library command since 26 Dec 2026 (config/asset-routes.json, notes-image). The picture
+        # is taken only when it is that command's own card; the test above still refuses any other picture.
+        with tempfile.TemporaryDirectory() as d:
+            card = Path(d) / 'card' / 'social-note-image.png'
+            card.parent.mkdir()
+            card.write_bytes(b'\x89PNG synthetic')
+            (Path(d) / 'library-pack.json').write_text(json.dumps({'piece': {'set': 'card:social-quote'}}), encoding='utf-8')
+            with self.assertRaises(sn.Refused):
+                sn.make(SAT, WORDS, EDITION, image=card, voice_call=voice(), voice_key='k')
+            (Path(d) / 'library-pack.json').write_text(json.dumps({'piece': {'set': 'card:social-note-image'}}), encoding='utf-8')
+            r = sn.make(SAT, WORDS, EDITION, image=card, voice_call=voice(), voice_key='k')
+        self.assertEqual(r['image']['file'], 'social-note-image.png')
+        self.assertEqual(r['image']['template'], 'social-note-image')
+        self.assertEqual(r['manifest_channel'][r['channel']]['assets'], ['social-note-image.png'])
+
     def test_the_brief_shows_the_edition_and_the_rules(self):
         b = sn.brief(SAT, EDITION)
         for words in ('The labels start charging', 'Monday: who gets paid: The catalogue is the product', 'Between 30 and 140 words',

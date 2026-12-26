@@ -115,13 +115,29 @@ def image_refusal(cfg):
     return asset_routes.library_present(routes, row['command'])
 
 
+def not_the_library_card(image, cfg):
+    """None when the image is the card scripts/library/make_piece.py made from the Notes template, else why not.
+    make_piece.py writes card/<template>.png beside library-pack.json, whose set names the card."""
+    template = cfg['image']['library_template']
+    image = Path(image)
+    pack = image.parent.parent / 'library-pack.json'
+    try:
+        made_as = json.loads(pack.read_text(encoding='utf-8'))['piece']['set']
+    except (OSError, ValueError, KeyError, TypeError):
+        made_as = None
+    if image.name != f'{template}.png' or image.parent.name != 'card' or made_as != f'card:{template}':
+        return (f'{cfg["image"]["rule"]} {image.name} is not that card: give card/{template}.png from '
+                f'python scripts/library/make_piece.py <piece> --card {template} --out <folder>.')
+    return None
+
+
 def make(saturday, words, edition=None, edition_url=None, image=None, voice_call=None, voice_key=None, cfg=None):
     """The Note's record, or Refused."""
     cfg = cfg or config()
     words = (words or '').strip()
     bad = words_findings(words, cfg)
     if image is not None:
-        why = image_refusal(cfg)
+        why = image_refusal(cfg) or not_the_library_card(image, cfg)
         if why:
             bad.append('the image: ' + why.strip())
     if bad:

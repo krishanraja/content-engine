@@ -13,7 +13,7 @@
     "optional": true,
     "asset_kind": "notes-image",
     "library_template": "social-note-image",
-    "rule": "An image comes only from the Library's social-note-image (config/asset-routes.json notes-image). While that kind is a gap it is refused, and the Note goes out as words only."
+    "rule": "An image comes only from the Library's social-note-image (config/asset-routes.json notes-image). Any other picture is refused, and the Note then goes out as words only."
   },
   "filed": "3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/saturday-note.json, beside the edition's draft",
   "writer": {
