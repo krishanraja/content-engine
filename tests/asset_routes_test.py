@@ -151,7 +151,8 @@ class RefusalTest(unittest.TestCase):
         rows = {row['kind']: row for row in self.routes['kinds']}
         never = {kind for kind, row in rows.items() if row.get('not_yet_made')}
         self.assertEqual(never, {'meme-square', 'meme-vertical', 'notes-image', 'versus-card', 'number-card', 'evidence-card',
-                                 'chapter-card', 'chapter-card-vertical', 'video-cover-in-cut'})
+                                 'chapter-card', 'chapter-card-vertical', 'video-cover-in-cut',
+                                 'sourced-news-card', 'sourced-news-card-wide'})
         for kind in never:
             said = asset_routes.not_yet_made(self.routes, rows[kind])
             self.assertIn('never' if kind != 'video-cover-in-cut' else 'only run on synthetic cuts', said)

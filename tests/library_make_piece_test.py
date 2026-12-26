@@ -168,7 +168,7 @@ class CardTest(unittest.TestCase):
                 self.assertRaisesRegex(make_piece.PieceError, 'needs its label_1 from the piece'):
             make_piece.build_pack(self.facts, None, self.dir / 'out', card='social-quote')
 
-    def test_every_card_template_is_live_and_carries_no_fixed_device(self):
+    def test_the_two_sourced_news_cards_are_live_and_carry_no_fixed_device(self):
         # The two sourced news cards, exactly as before the other cards joined CARD_TEMPLATES (NewCardsTest holds those).
         self.assertEqual(make_piece.CARD_TEMPLATES[:2], make_piece.HOUSE_PICTURE_CARDS)
         items = {i['id']: i for i in make_piece.registry()['items']}

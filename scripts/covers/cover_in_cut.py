@@ -157,7 +157,9 @@ def pick_cover(covers, width, height):
     if digest(path) != row.get('sha256'):
         raise Refused(f'{path.name} is not the file covers.json recorded: make the covers again')
     size = row.get('dimensions')
-    if not isinstance(size, list) or len(size) != 2 or size[0] * height != size[1] * width:
+    if not isinstance(size, list) or len(size) != 2 or not all(isinstance(n, int) and n > 0 for n in size):
+        raise Refused(f'covers.json does not say how large {path.name} is: make the covers again')
+    if size[0] * height != size[1] * width:
         raise Refused(f'the {wanted} cover is {size[0]} x {size[1]} and the cut is {width} x {height}: a cover of another '
                       'shape is never stretched or cropped onto a cut')
     return {'format': wanted, 'path': path, 'file': name.as_posix(), 'sha256': row['sha256'], 'dimensions': size}

@@ -40,6 +40,10 @@ class PureTest(unittest.TestCase):
                 cover_in_cut.pick_cover(folder, 1080, 1350)
             with self.assertRaisesRegex(cover_in_cut.Refused, 'names no youtube cover'):
                 cover_in_cut.pick_cover(folder, 1920, 1080)
+            for size in (None, [], ['1080', '1920'], [0, 0]):
+                receipt(files=[{**row, 'dimensions': size}])
+                with self.assertRaisesRegex(cover_in_cut.Refused, 'does not say how large'):
+                    cover_in_cut.pick_cover(folder, 1080, 1920)
             receipt(status='held')
             with self.assertRaisesRegex(cover_in_cut.Refused, 'did not pass'):
                 cover_in_cut.pick_cover(folder, 1080, 1920)
