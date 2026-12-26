@@ -73,7 +73,9 @@ def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None):
     if refusal:
         raise Refused(refusal, 2)
     fill = {'piece': str(piece), 'out': str(out), 'set': row.get('set') or '', 'deck': str(deck or '<DECK.json>'),
-            'template': row.get('template') or '', 'cut': str(cut or '<CUT.mp4>')}
+            'template': row.get('template') or '', 'cut': str(cut or '<CUT.mp4>'),
+            # A cut's new file is named after the cut, so a piece's tall cut and wide cut never meet in one folder.
+            'cut_name': Path(str(cut)).stem if cut else '<CUT>'}
     # A carousel goes through scripts/carousel_make.py ("via"), which checks the deck against the carousel format before
     # make_piece.py draws anything (Krish, 2026-11-26: enforce the carousel format); never make_piece.py alone.
     spec = routes['commands'][row['command']]

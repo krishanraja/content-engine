@@ -12,7 +12,18 @@ It reads covers.json, the receipt scripts/covers/make_covers.py wrote, and takes
 vertical cover for a tall cut, the wide thumbnail for a wide cut. It refuses a receipt that did not pass, a cover whose
 bytes differ from the receipt, a cover of another shape (a cover is never stretched or cropped) and an output that
 already exists (a cut is never overwritten). It then appends the cover as the closing second, checks that the frame at
-cover_offset_ms really is the cover, and writes cover-in-cut.json beside the new file.
+cover_offset_ms really is the cover, and writes the receipt beside the new file under the new file's own name:
+NEW.cover-in-cut.json. A piece with a tall cut and a wide cut therefore keeps one receipt for each, and a receipt
+that already exists is never overwritten either.
+
+Colour. A cover is an RGB picture and a cut stores its picture as luma and chroma, so the cover has to be converted
+with the same matrix a player will use to turn the cut back into colours. That matrix is the one the cut is tagged
+with (BT.709 for nearly every HD cut, BT.601 for standard definition). A cut with no tag is read the way players read
+it: BT.709 when it is 720 lines or taller or 1280 wide or wider, BT.601 otherwise. The new cut carries exactly the
+tags the old one carried. A cut tagged for high dynamic range or a wide gamut is refused, because an sRGB cover cannot
+be dropped into one without a conversion this command does not do. The check that reads the cover frame back does its
+own arithmetic from the stored luma and chroma with the tagged matrix, so it does not share FFmpeg's colour
+conversion with the step it is checking.
 
 The new file is a new encode of the whole cut, so its bytes differ from the cut that was reviewed. It goes back
 through that cut's own review before it is filed. Nothing here posts, sends, publishes or spends.
@@ -31,10 +42,25 @@ import subprocess
 import sys
 import tempfile
 
-RECEIPT = 'cover-in-cut.json'
+RECEIPT_SUFFIX = '.cover-in-cut.json'
 # The mean difference, out of 255, allowed between the cover and the frame read back at cover_offset_ms. The cut is
 # stored as YUV 4:2:0 video, so the frame is never bit for bit the picture; a wrong or missing cover differs by far more.
 COVER_MATCH = 6.0
+# The colour shift, out of 255, allowed between the cover and the frame read back. Both are cut into a grid of cells,
+# COLOUR_CELLS across, and each cell is averaged, so compression and resizing, which move single pixels both ways,
+# cancel out; what is left is how far whole areas of colour moved. Measured on synthetic covers (flat colour, fine
+# detail, a soft photograph with words) on BT.709, BT.601, untagged and full range cuts: 0.7 or less when the cover is
+# converted with the cut's matrix, 2.5 or more with the other matrix, even where the mean difference stays under
+# COVER_MATCH.
+COLOUR_SHIFT = 1.5
+COLOUR_CELLS = 16
+# The colour matrices this command converts a cover with, by the name FFprobe gives the cut's tag, each with the two
+# luma weights (red, blue) the readback check uses and the name FFmpeg's scale filter takes.
+MATRICES = {'bt709': ('bt709', 0.2126, 0.0722), 'smpte170m': ('smpte170m', 0.299, 0.114), 'bt470bg': ('bt470bg', 0.299, 0.114)}
+UNTAGGED = ('', 'unknown', 'unspecified', 'reserved', None)
+# Transfer curves and primaries of ordinary (standard dynamic range) video, which an sRGB cover sits in as it is.
+ORDINARY_TRANSFER = ('bt709', 'smpte170m', 'bt470bg', 'bt470m', 'iec61966-2-1', 'gamma22', 'gamma28')
+ORDINARY_PRIMARIES = ('bt709', 'smpte170m', 'bt470bg', 'bt470m', 'smpte240m')
 # covers.json formats, by the shape of the cut: the designed vertical cover for a tall cut, the wide thumbnail for a
 # wide one (COVER-STANDARD.md).
 FORMAT_FOR = {'tall': 'vertical', 'wide': 'youtube'}
@@ -60,6 +86,7 @@ def probe(cut):
     try:
         said = json.loads(run(['ffprobe', '-v', 'error', '-count_frames', '-show_entries',
                                'stream=codec_type,codec_name,width,height,r_frame_rate,nb_read_frames,pix_fmt,'
+                               'color_space,color_range,color_primaries,color_transfer,'
                                'sample_rate,channels,channel_layout,bit_rate', '-of', 'json', str(cut)],
                               'reading the cut'))
     except ValueError as error:
@@ -79,7 +106,32 @@ def probe(cut):
     if rate[0] <= 0 or rate[1] <= 0 or frames <= 0:
         raise Refused('the cut has no frames')
     return {'width': int(v['width']), 'height': int(v['height']), 'rate': rate, 'frames': frames,
-            'pix_fmt': v.get('pix_fmt') or 'yuv420p', 'audio': audio[0] if audio else None}
+            'pix_fmt': v.get('pix_fmt') or 'yuv420p', 'audio': audio[0] if audio else None,
+            'tags': {key: v.get(key) for key in ('color_space', 'color_range', 'color_primaries', 'color_transfer')
+                     if v.get(key) not in UNTAGGED}}
+
+
+def colour_of(shape):
+    """How the cut stores colour: the matrix and range a cover is converted with and read back with, and the tags the
+    new cut carries. An untagged cut is read as players read it, by its size; the new cut then stays untagged too."""
+    tags = shape.get('tags') or {}
+    space = tags.get('color_space')
+    transfer, primaries = tags.get('color_transfer'), tags.get('color_primaries')
+    if transfer and transfer not in ORDINARY_TRANSFER:
+        raise Refused(f'the cut is tagged with the transfer curve {transfer}, which is high dynamic range video: an sRGB '
+                      'cover cannot be appended to it without a conversion this command does not do')
+    if primaries and primaries not in ORDINARY_PRIMARIES:
+        raise Refused(f'the cut is tagged with the primaries {primaries}, a wider gamut than a cover is drawn in: an sRGB '
+                      'cover cannot be appended to it without a conversion this command does not do')
+    if space and space not in MATRICES:
+        raise Refused(f'the cut is tagged with the colour matrix {space}, which this command cannot convert a cover to '
+                      f'(it converts to {", ".join(sorted(MATRICES))})')
+    assumed = not space
+    if assumed:
+        space = 'bt709' if shape['height'] >= 720 or shape['width'] >= 1280 else 'smpte170m'
+    full = tags.get('color_range') == 'pc' or (not tags.get('color_range') and str(shape.get('pix_fmt') or '').startswith('yuvj'))
+    name, kr, kb = MATRICES[space]
+    return {'matrix': name, 'kr': kr, 'kb': kb, 'range': 'pc' if full else 'tv', 'assumed': assumed, 'tags': dict(tags)}
 
 
 def pick_cover(covers, width, height):
@@ -116,17 +168,49 @@ def offset_ms(frames, rate, seconds):
     return round((frames * rate[1] / rate[0] + seconds / 2) * 1000)
 
 
-def frame_at(video, at_ms, width, height):
-    """One frame of a video as raw RGB bytes."""
+def frame_at(video, at_ms, width, height, colour=None):
+    """One frame of a video as raw RGB bytes, turned from its stored luma and chroma into colours here, with the
+    matrix in `colour` (colour_of; worked out from the video itself when it is not given). FFmpeg only hands over the
+    stored planes at limited range, so the arithmetic that makes the colours is not FFmpeg's."""
+    from PIL import Image
+    if colour is None:
+        colour = colour_of(probe(video))
     data = run(['ffmpeg', '-v', 'error', '-ss', f'{at_ms / 1000:.3f}', '-i', str(video), '-frames:v', '1',
-                '-s', f'{width}x{height}', '-pix_fmt', 'rgb24', '-f', 'rawvideo', 'pipe:1'], 'reading a frame back')
-    if len(data) != width * height * 3:
+                '-vf', f'scale={width}:{height}:flags=bicubic:out_range=tv,format=yuv444p', '-f', 'rawvideo', 'pipe:1'],
+               'reading a frame back')
+    plane = width * height
+    if len(data) != plane * 3:
         raise Refused(f'no frame could be read back at {at_ms} ms')
-    return data
+    kr, kb = colour['kr'], colour['kb']
+    kg = 1 - kr - kb
+    y, c = 255 / 219, 255 / 224
+    cr_r, cb_b = 2 * (1 - kr) * c, 2 * (1 - kb) * c
+    cb_g, cr_g = -kb * cb_b / kg, -kr * cr_r / kg
+    # The three planes ride in a picture's three channels (luma, blue chroma, red chroma), and one 3 x 4 matrix turns
+    # them into red, green and blue: colour = luma scaled from 16..235, plus chroma scaled from 16..240 about 128.
+    planes = Image.merge('RGB', [Image.frombytes('L', (width, height), data[i * plane:(i + 1) * plane]) for i in range(3)])
+    return planes.convert('RGB', (y, 0, cr_r, -16 * y - 128 * cr_r,
+                                  y, cb_g, cr_g, -16 * y - 128 * (cb_g + cr_g),
+                                  y, cb_b, 0, -16 * y - 128 * cb_b)).tobytes()
 
 
 def mean_difference(a, b):
     return sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+
+
+def colour_shift(a, b, width, height):
+    """How far whole areas of colour moved between two RGB frames of one size, out of 255: the mean difference of
+    their cell averages."""
+    from PIL import Image
+    grid = (COLOUR_CELLS, max(1, round(COLOUR_CELLS * height / width)))
+    cells = [Image.frombytes('RGB', (width, height), frame).resize(grid, Image.Resampling.BOX).tobytes() for frame in (a, b)]
+    return mean_difference(*cells)
+
+
+def receipt_path(out):
+    """The receipt of a new cut: beside it, under its own name."""
+    out = Path(out)
+    return out.with_name(out.stem + RECEIPT_SUFFIX)
 
 
 def build(cut, covers, out, seconds=1.0):
@@ -140,15 +224,22 @@ def build(cut, covers, out, seconds=1.0):
         raise Refused(f'{out} already exists: a cut is never overwritten, so name a new file')
     if out.suffix.lower() != '.mp4' or not out.parent.is_dir():
         raise Refused('name the new cut as an .mp4 file in a folder that exists')
+    note = receipt_path(out)
+    if note.exists():
+        raise Refused(f'{note} already exists: a receipt is never overwritten, so name a new file')
     if not 0.5 <= seconds <= 3:
         raise Refused('the cover holds for between half a second and three seconds')
     shape = probe(cut)
     width, height, rate = shape['width'], shape['height'], shape['rate']
     cover = pick_cover(covers, width, height)
+    colour = colour_of(shape)
     fps = f'{rate[0]}/{rate[1]}'
     with tempfile.TemporaryDirectory(dir=out.parent, prefix='.cover-in-cut-') as work:
         staged = Path(work) / 'staged.mp4'
-        still = (f'[1:v]scale={width}:{height}:flags=lanczos,setsar=1,fps={fps},format={shape["pix_fmt"]}[cover];'
+        # The cover is converted to the cut's own matrix and range here, by name; FFmpeg's default is BT.601 whatever
+        # the cut is tagged with.
+        still = (f'[1:v]scale={width}:{height}:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix={colour["matrix"]}:'
+                 f'out_range={colour["range"]},format={shape["pix_fmt"]},setsar=1,fps={fps}[cover];'
                  f'[0:v]setsar=1,fps={fps},format={shape["pix_fmt"]}[film];')
         args = ['ffmpeg', '-v', 'error', '-y', '-i', str(cut), '-loop', '1', '-framerate', fps, '-t', f'{seconds}',
                 '-i', str(cover['path'])]
@@ -161,8 +252,12 @@ def build(cut, covers, out, seconds=1.0):
         else:
             graph = still + '[film][cover]concat=n=2:v=1:a=0[v]'
             maps = ['-map', '[v]']
+        # The new cut carries the tags the old one carried, and no tag the old one did not carry.
+        tags = [part for flag, key in (('-colorspace', 'color_space'), ('-color_range', 'color_range'),
+                                       ('-color_primaries', 'color_primaries'), ('-color_trc', 'color_transfer'))
+                if colour['tags'].get(key) for part in (flag, colour['tags'][key])]
         args += ['-filter_complex', graph, *maps, '-c:v', 'libx264', '-preset', 'slow', '-crf', '16',
-                 '-pix_fmt', shape['pix_fmt'], '-r', fps, '-movflags', '+faststart', str(staged)]
+                 '-pix_fmt', shape['pix_fmt'], *tags, '-r', fps, '-movflags', '+faststart', str(staged)]
         run(args, 'appending the cover')
         made = probe(staged)
         added = made['frames'] - shape['frames']
@@ -170,24 +265,34 @@ def build(cut, covers, out, seconds=1.0):
         if (made['width'], made['height'], made['rate']) != (width, height, rate) or abs(added - expected) > 1:
             raise Refused(f'the new cut is not the old one plus the cover: {made["frames"]} frames from {shape["frames"]}, '
                           f'expected about {expected} more')
+        if made['tags'] != shape['tags']:
+            raise Refused(f'the new cut is tagged {made["tags"] or "with no colour tags"} and the old one '
+                          f'{shape["tags"] or "with no colour tags"}: a player would show the film in other colours')
         at = offset_ms(shape['frames'], rate, seconds)
         from PIL import Image
         with Image.open(cover['path']) as picture:
             wanted = picture.convert('RGB').resize((width, height), Image.Resampling.LANCZOS).tobytes()
-        difference = mean_difference(frame_at(staged, at, width, height), wanted)
+        back = frame_at(staged, at, width, height, colour)
+        difference = mean_difference(back, wanted)
         if difference > COVER_MATCH:
             raise Refused(f'the frame at {at} ms is not the cover (it differs by {difference:.1f} of 255 on average)')
-        receipt = {'schema': 'content-engine-cover-in-cut/1',
+        shift = colour_shift(back, wanted, width, height)
+        if shift > COLOUR_SHIFT:
+            raise Refused(f'the frame at {at} ms shows the cover in other colours (whole areas of colour moved by {shift:.1f} of 255 '
+                          f'on average, read with the {colour["matrix"]} matrix)')
+        receipt = {'schema': 'content-engine-cover-in-cut/2',
                    'cut': {'file': cut.name, 'sha256': digest(cut), 'frames': shape['frames'], 'frame_rate': fps,
                            'width': width, 'height': height},
                    'cover': {'format': cover['format'], 'file': cover['file'], 'sha256': cover['sha256']},
                    'out': {'file': out.name, 'sha256': digest(staged), 'frames': made['frames']},
                    'seconds': seconds, 'cover_offset_ms': at,
-                   'check': {'frame_matches_cover': True, 'mean_difference_of_255': round(difference, 2), 'limit': COVER_MATCH},
+                   'colour': {'matrix': colour['matrix'], 'range': colour['range'], 'tags': colour['tags'],
+                              'matrix_assumed_from_size': colour['assumed']},
+                   'check': {'frame_matches_cover': True, 'mean_difference_of_255': round(difference, 2), 'limit': COVER_MATCH,
+                             'colour_shift_of_255': round(shift, 2), 'colour_shift_limit': COLOUR_SHIFT},
                    'new_encode': True,
                    'next': 'The new file is a new encode of the whole cut. Review it as the cut was reviewed before it is filed, '
                            'then set cover_offset_ms in the piece manifest.'}
-        note = out.with_name(RECEIPT)
         os.replace(staged, out)
         note.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     return receipt
@@ -207,7 +312,7 @@ def main(argv=None):
         return 1
     print(f'Wrote {args.out}')
     print(f'cover_offset_ms: {receipt["cover_offset_ms"]}')
-    print(f'Receipt: {args.out.with_name(RECEIPT)}')
+    print(f'Receipt: {receipt_path(args.out)}')
     print('Next: review the new file as the cut was reviewed, then set cover_offset_ms in the piece manifest.')
     return 0
 

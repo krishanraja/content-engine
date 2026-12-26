@@ -85,7 +85,7 @@ One command fills one template: `python scripts/library/make_piece.py <piece> --
 | Evidence post, sourced news cards | `social-receipt`, `social-quote` | The headline, the label naming who produced the evidence, and the piece's checked proof. |
 | Chapter card, wide and vertical | `video-wide-chapter`, `video-vertical-chapter` | The chapter label, the chapter headline and the story's own picture. It writes the settled frame and the template's own film at 25 frames a second. |
 
-A card after the two sourced news cards never draws the template's sample picture: a missing picture is refused by name. The designed cover is built into a delivered cut by `python scripts/covers/cover_in_cut.py <cut> --covers <folder make_covers.py wrote> --out <new cut>`, which gives `cover_offset_ms` for the piece manifest. A tall meme with its clip has no Library command yet: `config/asset-routes.json` says why.
+A card after the two sourced news cards never draws the template's sample picture: a missing picture is refused by name. The designed cover is built into a delivered cut by `python scripts/covers/cover_in_cut.py <cut> --covers <folder make_covers.py wrote> --out <new cut>`, which gives `cover_offset_ms` for the piece manifest in `<new cut's name>.cover-in-cut.json` beside the new cut, so a piece's tall cut and wide cut each keep their own receipt. The cover is converted with the colour matrix the cut is tagged with (BT.709 for an HD cut; an untagged cut is read as players read it, by its size), and a cut tagged for high dynamic range is refused. A tall meme with its clip has no Library command yet: `config/asset-routes.json` says why.
 
 ### Every surface carries
 - one wordmark (the template places it);

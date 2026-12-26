@@ -133,6 +133,10 @@ class RefusalTest(unittest.TestCase):
                                      ['python', 'scripts/library/make_piece.py', 'docs/plans/d', '--card', template, '--out', 'o'])
             self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'docs/plans/d', 'o', root=root, cut='cut.mp4'),
                              ['python', 'scripts/covers/cover_in_cut.py', 'cut.mp4', '--covers', 'o', '--out', 'o/cut-with-cover.mp4'])
+            self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=root, cut='cuts/tall.mp4')[-1],
+                             'o/tall-with-cover.mp4')
+            self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=root, cut='cuts/wide.mp4')[-1],
+                             'o/wide-with-cover.mp4')
         with tempfile.TemporaryDirectory() as empty:
             with self.assertRaises(asset_routes.Refused) as r:
                 asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=empty)

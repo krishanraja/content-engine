@@ -47,9 +47,9 @@
     },
     "cover-in-cut": {
       "script": "scripts/covers/cover_in_cut.py",
-      "argv": ["python", "scripts/covers/cover_in_cut.py", "{cut}", "--covers", "{out}", "--out", "{out}/cut-with-cover.mp4"],
-      "writes": "cut-with-cover.mp4 and cover-in-cut.json, which gives cover_offset_ms for the piece manifest",
-      "rule": "The designed cover from make_covers.py, checked against its covers.json receipt, is appended to a delivered cut as its closing second, and the middle of that second is cover_offset_ms (docs/production/COVER-STANDARD.md, \"Every posted video carries its designed cover\"). The cover is never stretched or cropped, the source cut is never overwritten, and the new file is a new encode, so it goes back through the cut's own review before it is filed."
+      "argv": ["python", "scripts/covers/cover_in_cut.py", "{cut}", "--covers", "{out}", "--out", "{out}/{cut_name}-with-cover.mp4"],
+      "writes": "<cut name>-with-cover.mp4 and, beside it, <cut name>-with-cover.cover-in-cut.json, which gives cover_offset_ms for the piece manifest. Each cut gets its own new file and its own receipt, so a piece's tall cut and wide cut can both be made into one folder",
+      "rule": "The designed cover from make_covers.py, checked against its covers.json receipt, is appended to a delivered cut as its closing second, and the middle of that second is cover_offset_ms (docs/production/COVER-STANDARD.md, \"Every posted video carries its designed cover\"). The cover is converted with the colour matrix the cut is tagged with (BT.709 for an HD cut), and the frame read back is checked for a colour shift as well as for being the cover. The cover is never stretched or cropped, the source cut, an earlier new cut and an earlier receipt are never overwritten, and the new file is a new encode, so it goes back through the cut's own review before it is filed."
     }
   },
   "statuses": {
