@@ -738,11 +738,20 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
 
 # ---------------------------------------------------------------- render
 
-def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> str:
+def render(pkg: dict, template: str | None = None, cfg: dict | None = None, look: str | None = None) -> str:
     """The preview page: plain HTML, real text throughout, structure only. A template is drawn only once it is wired in
     (config/weekly-edition.json template.approved) and registered in TEMPLATES; that is the hook the v5 Library's
     newsletter-weekly-edition plugs into with the v5 Substack branding, and nothing of it is copied or invented here."""
     cfg = cfg or config()
+    if look is not None:
+        # A look asked for by name (Ruling, Krish, 2026-12-25: "The rest you can upgrade"). It is opt-in: with none asked
+        # the preview is the plain one below, whatever config/look.json's default is, until he says otherwise.
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        import look as looks  # noqa: PLC0415
+        if looks.look_for(look) == 'news-bill':
+            sys.path.insert(0, str(ROOT / 'scripts' / 'edition'))
+            import template as bill  # noqa: PLC0415
+            return bill.weekly_edition(pkg, cfg)
     if template is not None:
         if not cfg['template']['approved'] or template != cfg['template']['name'] or template not in TEMPLATES:
             raise EditionError(f'the template {template!r} is not wired in (config/weekly-edition.json template); the preview '
@@ -1193,6 +1202,7 @@ def main(argv=None) -> int:
     r.add_argument('draft')
     r.add_argument('--out', required=True)
     r.add_argument('--template', help='a v5 Library template wired into render (none is yet)')
+    r.add_argument('--look', help='draw the preview in a look by name: news-bill (scripts/edition/template.py); left off, the plain preview')
     p = sub.add_parser('package')
     p.add_argument('draft')
     p.add_argument('--out', required=True)
@@ -1241,7 +1251,7 @@ def main(argv=None) -> int:
                 print(f'{len(result["problems"])} problem(s), {len(result["warnings"])} warning(s); checks {result["checks"]}')
             return 1 if result['problems'] else 0
         if args.command == 'render':
-            Path(args.out).write_text(render(draft, args.template), encoding='utf-8')
+            Path(args.out).write_text(render(draft, args.template, look=args.look), encoding='utf-8')
             print(f'preview written to {args.out}')
             return 0
         if args.command == 'package':

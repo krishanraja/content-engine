@@ -245,8 +245,9 @@ export async function readPreview(db: SupabaseClient, found: EditionRead): Promi
   return bytes.length <= EDITION_MAX_BYTES && sha256(bytes) === found.preview.sha256 ? bytes : null
 }
 
-/** The preview's content security policy: its own inline style and https pictures, nothing that runs. */
-export const PREVIEW_POLICY = "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+/** The preview's content security policy: its own inline style, https pictures and the fonts
+ *  inside the page itself (the News Bill preview, scripts/edition/template.py), nothing fetched and nothing that runs. */
+export const PREVIEW_POLICY = "default-src 'none'; img-src https: data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 
 // The week's daily hub items, for the edition's news (config/weekly-edition.json, news.from_hub; 26 Nov 2026: the
 // edition reads the hub's rows and runs no gathering of its own). The hub pipeline writes one snapshot a day to

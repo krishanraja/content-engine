@@ -1,0 +1,295 @@
+"""The weekly edition's preview in the News Bill look (Ruling, Krish, 2026-12-25: "The rest you can upgrade", approved
+from the rendered picture email-weekly-edition). Opt-in: edition.py render(look='news-bill') draws it; the default preview
+is unchanged (config/look.json, docs/ve/cards/library/NEWS-BILL.md).
+
+This is the page he approves from, never the email. Substack takes no pasted HTML and sets the email in its own type, so
+readers get these words, links and pictures plainer than they look here, and the page says so above the edition.
+
+What it keeps, the same as the plain preview:
+- Every word is the package's own, or one render() already prints (the section heads, the link words, the counts line).
+- Real text throughout: a headline is a heading in Anton, never a picture of one. Capitals are the stylesheet's.
+- Tables with inline styles and a bgcolor on every cell, as an email is built; no script, no background picture.
+Standard library only: the Friday run draws it.
+"""
+from __future__ import annotations
+
+import base64
+import datetime as dt
+import html
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+FONTS = ROOT / 'assets' / 'fonts' / 'makeyourmindup'
+MARK = ROOT / 'assets' / 'brand' / 'makeyourmindup' / 'v5' / 'oneline.svg'
+PALETTE = ROOT / 'config' / 'brand-palette.json'
+WEEKDAYS = {'mon': 'Monday', 'tue': 'Tuesday', 'wed': 'Wednesday', 'thu': 'Thursday', 'fri': 'Friday', 'sat': 'Saturday', 'sun': 'Sunday'}
+SLAB = "'Epunda Slab',Rockwell,'Courier New',serif"
+BILL = "Anton,Impact,'Arial Narrow Bold',sans-serif"
+WIDTH, PAD, LABEL = 600, 32, 118
+MEASURE = WIDTH - 2 * PAD
+# Anton's advance widths for the capitals, figures and points a title uses, in thousandths of its size, read from
+# assets/fonts/makeyourmindup/Anton-Regular.ttf: the renderer's own table (apps/renderer/src/house/metrics.ts anton), which
+# tests/edition_look_test.py compares it with.
+ADVANCE = dict(zip(' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ', (
+    234, 229, 429, 546, 462, 1057, 520, 214, 291, 291, 452, 355, 236, 311, 229, 405, 494, 331, 494, 494, 494, 494, 494, 494,
+    494, 494, 242, 245, 321, 311, 321, 492, 864, 485, 479, 474, 493, 412, 399, 485, 499, 227, 466, 472, 397, 746, 498, 486,
+    472, 494, 477, 461, 396, 474, 469, 712, 484, 446, 410)))
+# Words a line should not end on: the next line needs them.
+HANGING = {'a', 'an', 'the', 'of', 'to', 'and', 'or', 'in', 'on', 'by', 'for', 'with', 'at', 'is', 'are', 'were', 'was', 'no.'}
+
+
+def palette() -> dict:
+    v5 = json.loads(PALETTE.read_text(encoding='utf-8'))['colour']['v5']
+    coral, butter, lilac = v5['climb'][:3]
+    return {'ink': v5['ink'], 'cream': v5['cream'], 'mint': v5['mint'], 'mon': butter, 'wed': lilac, 'fri': coral}
+
+
+def _data(path: Path, kind: str) -> str:
+    return f'data:{kind};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+
+
+def mark(ink: str) -> str:
+    """The locked one-line mark with both its colours set to ink, as the look's covers carry it. Nothing is redrawn."""
+    svg = MARK.read_text(encoding='utf-8')
+    cream, mint = 'color="#F4EFE4"', 'fill="#7EF0C0"'
+    if svg.count(cream) != 1 or mint not in svg:
+        raise ValueError('the one-line mark changed: check how the edition sets it in one ink')
+    svg = svg.replace(cream, f'color="{ink}"', 1).replace(mint, f'fill="{ink}"', 1)
+    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode('ascii')
+
+
+def typeset(text) -> str:
+    """Escaped words with printer's quotes and apostrophes. No other character changes."""
+    out, before = [], ' '
+    for i, c in enumerate(str(text or '')):
+        if c in '"\'':
+            opens = before in ' ([\n\u201c\u2018' and not (c == "'" and str(text)[i + 1:i + 3].isdigit())
+            c = {'"': '\u201c' if opens else '\u201d', "'": '\u2018' if opens else '\u2019'}[c]
+        out.append(c)
+        before = c
+    return html.escape(''.join(out))
+
+
+def width(words: str) -> float:
+    return sum(ADVANCE.get(c, 494) for c in words.upper()) / 1000
+
+
+def bill(title: str, most: int = 74, measure: int = MEASURE, lines: int = 3) -> tuple[int, list[str]]:
+    """(size, lines): the largest size, `most` at the top, at which the title sets in `lines` lines or fewer, broken so
+    the lines are even and none ends on a word the next one needs. A very long title takes a fourth line."""
+    words = str(title).split()
+    best = None
+    for count in range(1, min(lines, len(words)) + 1):
+        for cut in _cuts(len(words), count):
+            rows = [' '.join(words[a:b]) for a, b in zip(cut, cut[1:])]
+            widest = max(width(r) for r in rows)
+            size = min(most, int(measure / widest))
+            even = min(width(r) for r in rows) / widest
+            hang = sum(r.split()[-1].casefold() in HANGING for r in rows[:-1])
+            stray = count > 1 and len(rows[-1].split()) == 1
+            score = size / most + .35 * even - .12 * hang - .3 * stray - .03 * count
+            if best is None or score > best[0]:
+                best = (score, size, rows)
+    if best and best[1] < 40 and lines < 5:
+        return bill(title, most, measure, lines + 1)
+    return (best[1], best[2]) if best else (most, [])
+
+
+def _cuts(n: int, count: int, start: int = 0):
+    if count == 1:
+        yield [start, n]
+        return
+    for at in range(start + 1, n - count + 2):
+        for rest in _cuts(n, count - 1, at):
+            yield [start, *rest]
+
+
+def weekly_edition(pkg: dict, cfg: dict) -> str:
+    c, heads = palette(), cfg['section_heads']
+    save_word = html.escape((cfg.get('save_links') or {}).get('word', 'Save'))
+    by_kind: dict = {}
+    for s in pkg.get('sections') or []:
+        by_kind.setdefault(s.get('kind'), []).append(s)
+    e, q = html.escape, '"'
+
+    def link(url, words, weight=700, size=17, colour=c['ink']):
+        address = str(url or '')
+        if not address.startswith(('https://', 'http://')):
+            return ''
+        return (f'<a href="{e(address)}" style="color:{colour};font-weight:{weight};font-size:{size}px;text-decoration:underline;'
+                f'text-decoration-thickness:2px;text-underline-offset:4px">{words}</a>')
+
+    def cell(body, ground, pad, extra='', cls=''):
+        return (f'<td{f" class={q}{cls}{q}" if cls else ""} bgcolor="{ground}" style="background-color:{ground};color:{c["ink"]};'
+                f'padding:{pad};font-family:{SLAB};{extra}" valign="top">{body}</td>')
+
+    def band(body, ground, pad=f'30px {PAD}px'):
+        return f'<tr>{cell(body, ground, pad, cls="pad")}</tr>'
+
+    def pair(left, right, top=14):
+        return ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
+                f'<td class="lab" width="{LABEL}" valign="top" style="width:{LABEL}px;padding:{top}px 14px 0 0;font-family:{SLAB};font-size:17px;line-height:1.35">{left}</td>'
+                f'<td valign="top" style="padding-top:{top}px;font-family:{SLAB};font-size:19px;line-height:1.42">{right}</td></tr></table>')
+
+    def title(words, tag, ident, most=74):
+        size, rows = bill(words, most)
+        # Sized for the 600 column, and in proportion on a phone, so the breaks chosen here hold at every width.
+        spans = ''.join(f'<span style="display:block;white-space:nowrap">{typeset(r)}</span>\n' for r in rows)
+        return (f'<{tag}{f" id={q}{ident}{q}" if ident else ""} class="an" style="margin:0;font-family:{BILL};font-weight:400;'
+                f'font-size:{size}px;font-size:min({size}px,{size / MEASURE * 89.7:.2f}vw);line-height:1.08;text-transform:uppercase;word-spacing:0">{spans}</{tag}>')
+
+    def picture(p, ground):
+        if not (isinstance(p, dict) and str(p.get('url', '')).startswith(('https://', 'http://', 'data:image/'))):
+            return ''
+        return (f'<img src="{e(p["url"])}" alt="{e(p.get("alt", ""))}" width="{MEASURE}" style="display:block;width:100%;max-width:{MEASURE}px;'
+                f'height:auto;margin:22px 0 0;border:0;background:{ground};font-size:15px;line-height:1.35">')
+
+    small = 'margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.016em'
+    para = 'margin:0 0 14px;font-size:18px;line-height:1.5'
+    rows: list[str] = []
+
+    date = _long_date(pkg.get('edition_date'))
+    subject = str(pkg.get('subject', ''))
+    size = 43 if len(subject) <= 50 else 36
+    head = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
+            f'<td class="mk" valign="middle"><img src="{mark(c["ink"])}" width="250" alt="Make Your Mind Up" style="display:block;width:250px;height:auto;margin-left:-1px;border:0"></td>'
+            f'<td class="date" align="right" valign="middle" style="font-family:{SLAB};font-size:15px;line-height:1.3">{e(date)}</td></tr></table>'
+            f'<h1 class="lead" style="margin:24px 0 0;font-family:{SLAB};font-size:{size}px;line-height:1.06;letter-spacing:-.028em;font-weight:620">{typeset(subject)}</h1>')
+    for s in by_kind.get('opener', []):
+        head += f'<p style="margin:18px 0 0;font-size:18px;line-height:1.5">{typeset(s.get("text", ""))}</p>'
+    contents = by_kind.get('contents', [])
+    rows.append(band(head, c['mint'], f'28px {PAD}px {30 if not contents else 28}px'))
+
+    pieces = by_kind.get('piece', [])
+    days = {str(s.get('day')) for s in pieces}
+    for s in contents:
+        lines = [str(line) for line in s.get('lines') or []]
+        body = []
+        named = []
+        for line in lines:
+            day, _, rest = line.partition(': ')
+            key = next((k for k, name in WEEKDAYS.items() if name == day and k in days), None)
+            named.append((key, day if rest and (key or len(day) < 9) else '', rest if rest and (key or len(day) < 9) else line))
+        coloured = any(key for key, _, _ in named)
+        if not coloured:   # no line opens on a day, so there is no left column: every line stays whole
+            named = [(None, '', line) for line in lines]
+        rows.append(f'<tr>{cell(f"<h2 id={q}contents{q} style={q}{small}{q}>{typeset(heads["contents"])}</h2>", c["cream"], f"22px {PAD}px 12px", cls="pad")}</tr>')
+        for i, (key, label, said) in enumerate(named):
+            ground = c.get(key, c['cream']) if key else c['cream']
+            last = i == len(named) - 1
+            pads = '9px 0 10px' if key else f'{12 if i and named[i - 1][0] else 7}px 0 {18 if last else 8}px'
+            top, _, foot = pads.split()
+            left = (f'<td class="lab first" width="{LABEL}" valign="top" bgcolor="{ground}" style="width:{LABEL}px;background-color:{ground};'
+                    f'padding:{top} 10px {foot} {PAD}px;font-family:{SLAB};font-size:17px;line-height:1.41">{typeset(label)}</td>' if coloured else '')
+            body.append(f'<tr>{left}<td class="{"end" if coloured else "pad"}" valign="top" bgcolor="{ground}" style="background-color:{ground};padding:{top} {PAD}px {foot} '
+                        f'{0 if coloured else PAD}px;font-family:{SLAB};font-size:20px;line-height:1.2;letter-spacing:-.01em">{typeset(said[:1].upper() + said[1:] if label else said)}</td></tr>')
+        rows.append('<tr><td><table role="list" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">' + ''.join(body) + '</table></td></tr>')
+
+    for s in by_kind.get('thread', []):
+        paras = [str(p) for p in s.get('paragraphs') or []]
+        fig = picture(s.get('figure'), c['cream'])
+        body = title(s.get('question', ''), 'h2', 'thread', 63) + '<div style="height:16px;line-height:16px">&nbsp;</div>'
+        for k, words in enumerate(paras):
+            body += f'<p style="{para}">{typeset(words)}</p>'
+            if k == 1 and fig:
+                body += f'<div style="margin:-8px 0 20px">{fig}</div>'
+                fig = ''
+        rows.append(band(body + fig, c['cream'], f'30px {PAD}px 18px'))
+
+    if pieces and heads.get('pieces'):
+        rows.append(f'<tr>{cell(f"<h2 id={q}pieces{q} style={q}{small}{q}>{typeset(heads["pieces"])}</h2>", c["cream"], f"16px {PAD}px 18px", cls="pad")}</tr>')
+    for s in pieces:
+        day = str(s.get('day'))
+        ground = c.get(day, c['cream']) if day in ('mon', 'wed', 'fri') else c['cream']
+        name, _, note = str(s.get('label', '')).partition(': ')
+        left = f'<span style="font-weight:700">{typeset(name)}</span>' + (f'<br><span style="font-size:15px;line-height:1.35">{typeset(note)}</span>' if note else '')
+        links = [link(s.get('url'), 'Read the full piece'), link(s.get('video_url'), 'Watch the 5-minute video'), link(s.get('save_url'), save_word)]
+        links = [x for x in links if x]
+        right = typeset(s.get('summary', '')) + (
+            '<div style="margin-top:12px;line-height:1.7">' + '<span style="display:inline-block;width:22px">&nbsp;</span> '.join(links) + '</div>' if links else '')
+        rows.append(f'<tr>{cell(f"<article aria-labelledby={q}piece-{e(day)}{q}>" + title(s.get("title", ""), "h3", "piece-" + e(day)) + pair(left, right) + (picture(s.get("figure"), ground) or picture(s.get("cover"), ground)) + "</article>", ground, f"28px {PAD}px 32px", cls="pad")}</tr>')
+
+    rule, mint = f'border-top:2px solid {c["ink"]};', c['mint']
+
+    def ruled(left, right, first=False):
+        return ('<tr>' f'<td class="lab" width="{LABEL}" valign="top" style="width:{LABEL}px;padding:{15 if first else 4}px 14px 14px 0;'
+                f'{rule if first else ""}font-family:{SLAB};font-size:15px;line-height:1.35">{left}</td>'
+                f'<td valign="top" style="padding:{12 if first else 1}px 0 14px;{rule if first else ""}font-family:{SLAB};font-size:18px;line-height:1.4">{right}</td></tr>')
+
+    def rules(body):
+        return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-top:14px">' + body + '</table>'
+
+    for s in by_kind.get('numbers', []):
+        body = title(heads['numbers'], 'h2', 'numbers', 63) + picture(s.get('card'), c['cream'])
+        items = [i for i in s.get('items') or [] if isinstance(i, dict)]
+        table = ''
+        for i in items:
+            figure = str(i.get('figure', ''))
+            big = min(54, int((LABEL - 12) / max(.4, width(figure))))
+            table += ruled(f'<b class="an" style="font-family:{BILL};font-weight:400;font-size:{big}px;line-height:1.1;white-space:nowrap">{typeset(figure)}</b>',
+                           f'{typeset(i.get("text", ""))} {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 18)}', True)
+        body += rules(table) if table else ''
+        counts = s.get('counts') or {}
+        if isinstance(counts.get('stories'), int):
+            by = [r for r in counts.get('by_industry') or [] if isinstance(r, dict) and r.get('stories')]
+            spread = ', '.join(f'{r["industry"]} {r["stories"]}' for r in by)
+            body += (f'<p style="margin:14px 0 0;font-size:18px;line-height:1.4">The daily editions carried {counts["stories"]} stories this week'
+                     + (f': {e(spread)}.' if spread else '.') + '</p>')
+        rows.append(band(body, c['cream'], f'30px {PAD}px 26px'))
+
+    for s in by_kind.get('news', []):
+        table = ''
+        for g in s.get('groups') or []:
+            for k, item in enumerate(g.get('items') or []):
+                topic = f'<h3 style="{small};margin-bottom:5px">{typeset(g.get("topic", ""))}</h3>' if not k else ''
+                save = f' {link(item.get("save_url"), save_word, 480, 18)}' if item.get('save_url') else ''
+                source = str(item.get('source_name', ''))
+                table += ruled(link(item.get('source_url'), typeset(source[:1].upper() + source[1:]), 480, 15), topic + typeset(item.get('text', '')) + save, not k)
+        rows.append(band(title(heads['news'], 'h2', 'news', 63) + rules(table), c['cream'], f'30px {PAD}px 24px'))
+
+    foot = ''
+    for s in by_kind.get('pass_it_on', []):
+        foot += (f'<h2 id="pass" style="{small};color:{c["mint"]}">{typeset(heads["pass_it_on"])}</h2>'
+                 f'<p style="margin:10px 0 0;font-size:28px;line-height:1.18;letter-spacing:-.02em;font-weight:620;color:{c["mint"]}">{typeset(s.get("text", ""))}</p>'
+                 f'<p style="margin:18px 0 0">{link(s.get("url"), "Subscribe", 700, 18, c["mint"])}</p>')
+    for s in by_kind.get('close', []):
+        foot += f'<p style="margin:{26 if foot else 0}px 0 0;font-size:18px;line-height:1.4;color:{c["mint"]}">{typeset(s.get("text", ""))}</p>'
+    if foot:
+        rows.append(f'<tr>{cell(foot, c["ink"], f"32px {PAD}px 34px", f"color:{mint};", cls="pad")}</tr>')
+
+    signed = any(s.get('signed') for s in by_kind.get('opener', []))
+    note = f'max-width:{WIDTH}px;margin:0 auto;padding:16px {PAD}px;box-sizing:border-box;font-family:{SLAB};font-size:15px;line-height:1.5'
+    evidence = [('The question', i) for s in by_kind.get('thread', []) for i in s.get('evidence') or []]
+    evidence += [('The week in numbers', i) for s in by_kind.get('numbers', []) for i in s.get('items') or []]
+    evidence += [(g.get('topic', ''), i) for s in by_kind.get('news', []) for g in s.get('groups') or [] for i in g.get('items') or []]
+    checked = ''
+    if evidence:
+        checked = (f'<aside class="pad" style="{note}" aria-labelledby="checked"><h2 id="checked" style="margin:12px 0 8px;font-size:20px;line-height:1.25">Checked against the source (not in the email)</h2><ol style="margin:0;padding-left:22px">'
+                   + ''.join(f'<li style="margin-bottom:8px">{typeset(topic)}: {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 15)}, checked {e(str(i.get("checked_at", "")))}: '
+                             f'<q>{html.escape(str(i.get("quote", "")))}</q></li>' for topic, i in evidence if isinstance(i, dict)) + '</ol></aside>')
+    style = (f"@font-face{{font-family:'Epunda Slab';src:url({_data(FONTS / 'EpundaSlab-latin.woff2', 'font/woff2')}) format('woff2');font-weight:300 900}}"
+             f"@font-face{{font-family:Anton;src:url({_data(FONTS / 'Anton-latin.woff2', 'font/woff2')}) format('woff2')}}"
+             'body{word-spacing:-.05em;font-variant-numeric:lining-nums;text-wrap:pretty;-webkit-text-size-adjust:100%}.an{word-spacing:0}'
+             'h1,h2,h3{text-wrap:balance}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}'
+             f'@media(max-width:480px){{.pad{{padding-left:20px!important;padding-right:20px!important}}.first{{padding-left:20px!important}}.end{{padding-right:20px!important}}'
+             '.lab{width:84px!important;padding-right:10px!important}.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
+    return '\n'.join([
+        '<!doctype html>', '<html lang="en-GB">', '<head>', '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="color-scheme" content="light only">',
+        f'<title>{e(subject)}</title>', f'<style>{style}</style>', '</head>',
+        f'<body style="margin:0;background-color:{c["cream"]};color:{c["ink"]};font-family:{SLAB};font-weight:460">',
+        f'<div style="display:none;max-height:0;overflow:hidden">{e(pkg.get("preview_text", ""))}</div>',
+        f'<div class="pad" style="{note}">Preview. Nothing here is sent until Krish presses Approve for send. Substack sets the sent email in its own '
+        'type on a plain page: the words, links and pictures are these, the colours and faces are not.'
+        + (' His signature block goes under the opener: placed by the Substack step from his private files, never part of the package.' if signed else '') + '</div>',
+        f'<main><table role="presentation" align="center" width="{WIDTH}" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:{WIDTH}px;margin:0 auto">',
+        *rows, '</table></main>', checked, '</body>', '</html>', ''])
+
+
+def _long_date(text) -> str:
+    try:
+        d = dt.date.fromisoformat(str(text))
+    except ValueError:
+        return str(text or '')
+    return f'{d.strftime("%A")} {d.day} {d.strftime("%B %Y")}'

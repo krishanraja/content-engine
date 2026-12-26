@@ -1,0 +1,128 @@
+"""The weekly edition's preview in the News Bill look (scripts/edition/template.py). Opt-in: the plain preview stays the
+default. Ruling (Krish, 2026-12-25): "The rest you can upgrade", approved from the picture email-weekly-edition."""
+import copy
+import html
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts' / 'edition'))
+import edition as ed
+import template
+
+FIXTURE = json.loads((ROOT / 'tests/fixtures/edition/week-2026-11-09/edition.json').read_text(encoding='utf-8'))
+FIXTURE.pop('_about', None)
+
+
+def words(page):
+    """The page's own words: no markup, no style, one space between them, plain quotes."""
+    text = html.unescape(re.sub(r'<style.*?</style>|<[^>]+>', ' ', page, flags=re.S))
+    return ' '.join(text.translate(str.maketrans('\u2018\u2019\u201c\u201d', '\'\'""')).split())
+
+
+class EditionLook(unittest.TestCase):
+    def setUp(self):
+        self.pkg = copy.deepcopy(FIXTURE)
+        self.page = ed.render(self.pkg, look='news-bill')
+
+    def section(self, kind, day=None):
+        return next(s for s in self.pkg['sections'] if s['kind'] == kind and day in (None, s.get('day')))
+
+    def test_it_is_drawn_only_when_asked(self):
+        plain = ed.render(self.pkg)
+        self.assertNotIn('Epunda', plain)
+        self.assertEqual(plain, ed.render(self.pkg, look='v5'))
+        self.assertFalse(ed.config()['template']['approved'])
+        with self.assertRaises(Exception):
+            ed.render(self.pkg, look='no such look')
+
+    def test_every_word_of_the_package_is_on_the_page_as_text(self):
+        said = words(self.page).casefold()
+        for s in self.pkg['sections']:
+            for key in ('text', 'question', 'title', 'summary'):
+                if s.get(key):
+                    self.assertIn(' '.join(s[key].split()).casefold(), said, key)
+            for line in s.get('paragraphs') or []:
+                self.assertIn(' '.join(line.split()).casefold(), said)
+            for line in s.get('lines') or []:
+                self.assertIn(' '.join(line.split()).casefold(), said)
+            for item in [*(s.get('items') or []), *(i for g in s.get('groups') or [] for i in g['items'])]:
+                self.assertIn(' '.join(item['text'].split()).casefold(), said)
+                self.assertIn(html.escape(item['source_url']), self.page)
+        for head in ed.config()['section_heads'].values():
+            self.assertIn(head.casefold(), said)
+        self.assertIn('the daily editions carried 9 stories this week: music 3', said)
+
+    def test_it_says_what_substack_will_not_carry(self):
+        self.assertIn('Nothing here is sent until Krish presses Approve for send.', words(self.page))
+        self.assertIn('Substack sets the sent email in its own type on a plain page', words(self.page))
+
+    def test_the_page_is_an_email_a_board_can_frame(self):
+        self.assertTrue(self.page.startswith('<!doctype html>\n<html lang="en-GB">'))
+        self.assertLess(len(self.page.encode('utf-8')), ed.config()['library']['max_bytes'])
+        body = re.sub(r'data:[^)"\']+', '', self.page)
+        for banned in ('<script', 'italic', 'border-left', 'border-radius', 'box-shadow', 'gradient', 'background-image', 'display:flex', 'display:grid',
+                       'Fraunces', 'Archivo', 'DM Mono', '\u2014'):
+            self.assertNotIn(banned, body, banned)
+        for spacing in re.findall(r'letter-spacing:([^;"}]+)', body):
+            self.assertTrue(spacing.startswith('-'), spacing)
+        for size in re.findall(r'font-size:(\d+)px', body):
+            self.assertGreaterEqual(int(size), 15)
+        self.assertEqual(len(re.findall(r'<h1', self.page)), 1)
+        for name in re.findall(r'src:url\(data:([^;]+)', self.page):
+            self.assertEqual(name, 'font/woff2')
+
+    def test_each_day_wears_its_colour_and_nothing_else_does(self):
+        colours = template.palette()
+        for day in ('mon', 'wed', 'fri'):
+            article = self.page.index(f'aria-labelledby="piece-{day}"')
+            self.assertIn(f'bgcolor="{colours[day]}"', self.page[article - 400:article])
+
+    def test_a_contents_line_that_opens_on_a_day_takes_that_days_row(self):
+        self.section('contents')['lines'] = ['Monday: why the app went bust', 'Friday: what a count does', 'Also: three more stories']
+        page = ed.render(self.pkg, look='news-bill')
+        said = words(page)
+        for label, line in (('Monday', 'Why the app went bust'), ('Friday', 'What a count does'), ('Also', 'Three more stories')):
+            self.assertIn(f'{label} {line}', said)
+        row = page.index('Why the app went bust')
+        self.assertIn(f'bgcolor="{template.palette()["mon"]}"', page[row - 330:row])
+
+    def test_words_are_escaped_and_only_web_addresses_are_links(self):
+        self.section('close')['text'] = 'Close <b>bold</b>.'
+        self.section('piece', 'wed')['url'] = 'javascript:alert(1)'
+        page = ed.render(self.pkg, look='news-bill')
+        self.assertIn('Close &lt;b&gt;bold&lt;/b&gt;.', page)
+        self.assertNotIn('javascript:', page)
+
+    def test_a_section_the_week_does_not_have_leaves_no_trace(self):
+        self.pkg['sections'] = [s for s in self.pkg['sections'] if s['kind'] in ('opener', 'piece', 'close')]
+        for s in self.pkg['sections']:
+            if s['kind'] == 'piece':
+                s['figure'] = s['cover'] = s['video_url'] = None
+        page = ed.render(self.pkg, look='news-bill')
+        self.assertNotIn('Watch the', page)
+        self.assertNotIn('alt=""', page)
+        self.assertEqual(page.count('<img'), 1)  # the mark
+
+    def test_titles_are_sized_by_the_faces_own_widths_and_break_at_sense(self):
+        # The renderer holds the same table, read from the font file; the two never drift.
+        metrics = (ROOT / 'apps/renderer/src/house/metrics.ts').read_text(encoding='utf-8')
+        order = re.search(r"const CHARACTERS = '((?:[^'\\]|\\.)*)'", metrics).group(1).replace("\\'", "'").replace('\\\\', '\\')
+        table = [int(n) for n in re.search(r'anton: \[([^\]]+)\]', metrics).group(1).split(',')]
+        held = dict(zip(order, table))
+        for c, advance in template.ADVANCE.items():
+            self.assertEqual(held[c], advance, c)
+        for title in ('How long is a hit?', 'Meta staff were ranked by AI use. They gamed it.', 'Why is Disney eating the scraps of bankrupt Character.AI?',
+                      'A very long title that somebody wrote on a Friday evening, with far more to say than any headline ought to hold, and then a little more'):
+            size, rows = template.bill(title)
+            self.assertEqual(' '.join(rows), title)
+            self.assertGreaterEqual(size, 34)
+            self.assertLessEqual(max(template.width(r) for r in rows) * size, template.MEASURE)
+            self.assertFalse(len(rows) > 1 and len(rows[-1].split()) == 1)
+
+
+if __name__ == '__main__':
+    unittest.main()

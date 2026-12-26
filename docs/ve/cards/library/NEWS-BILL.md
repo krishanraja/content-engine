@@ -165,3 +165,23 @@ Still his to rule (listed for him, nothing here decides them): the takeaway in m
 series colour; a how-to step showing the source's words in type where his format asks for the real screenshot
 (`config/carousel-format.json`, `looks.news-bill.how_to`); each template approved by name before it can be locked.
 
+## The weekly edition's preview
+
+`python3 scripts/edition/edition.py render <draft.json> --look news-bill --out <page.html>` draws the page he approves
+the Saturday edition from in this look (`scripts/edition/template.py`, approved from the picture email-weekly-edition).
+Left off, the preview is the plain one it was, and `config/weekly-edition.json` `template.approved` is still false:
+turning it on is his decision, with the look.
+
+**Substack sends a plainer email, and the page says so above the edition.** Our HTML never reaches an inbox: Growth's
+step types the approved words into Substack's own editor, which sets them in its type on a white page. The words, links
+and pictures readers get are these; the coloured bands, Anton and Epunda Slab are not.
+
+- Every word is the package's own or one the plain preview already prints. Headlines are real text, sized from Anton's
+  own widths so the breaks chosen at 600 px hold on a phone.
+- Monday is butter, Wednesday lilac, Friday coral, the series colours; every other section is cream, the opener mint,
+  the foot ink. A contents line that opens on a day ("Monday: ...") takes that day's row.
+- A piece shows its figure, else its cover. A cover drawn in the old look sits in a coloured band like a visitor, so
+  the look belongs to an edition whose pieces were made in it.
+- The fonts are latin subsets inside the page (`assets/fonts/makeyourmindup/*-latin.woff2`). The board's preview policy
+  allows fonts from the page's own bytes for this (`font-src data:`) and still allows nothing that runs or fetches.
+- `tests/edition_look_test.py` holds all of this.

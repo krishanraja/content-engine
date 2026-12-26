@@ -215,6 +215,9 @@ describe('the board refuses a press bound to anything but the edition as it stan
     const preview = await get('preview', growth)
     expect([preview.status, String(preview.out)]).toEqual([200, '<!doctype html><title>Preview</title>'])
     expect(preview.headers['content-security-policy']).toMatch(/default-src 'none'/)
+    // The fonts are the page's own bytes, never fetched, and nothing on it runs.
+    expect(preview.headers['content-security-policy']).toMatch(/font-src data:;/)
+    expect(preview.headers['content-security-policy']).not.toMatch(/script-src|connect-src|font-src[^;]*http/)
     expect((await get('draft', {})).status).toBe(401)
     expect((await get('cover', growth)).status).toBe(404)
     expect((await get('draft', growth, store(bytes, { none: true }))).out).toEqual({ ok: false, error: 'edition_not_found' })
