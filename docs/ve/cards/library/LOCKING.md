@@ -68,7 +68,8 @@ encoder setting cannot explain that earlier difference. Keep the same approved r
 settings throughout the check.
 
 [Why the two signed endings differ on Linux](LOCK-MISMATCH-LINUX.md) records one such comparison, the tests behind it
-(`python3 scripts/library/lock_probe.py --report <new file outside the checkout>` runs them again) and a proposed
+(`python3 scripts/library/lock_probe.py --report <new file outside the checkout>` runs them again, with
+`--launch-settings`, `--revision <commit>` and `--browser <path>` for the comparisons that page lists) and a proposed
 pinned render environment.
 
 Keep the evidence private. Preserve the ledger and saved exports. Identical repeated failures on a

@@ -1,8 +1,10 @@
 # Why the two signed endings differ on Linux, and a pinned render environment (proposed)
 
-Written on 26 December 2026 from tests run on one cloud Linux machine. It follows
-[Compare two machines](LOCKING.md#compare-two-machines). Nothing here changes a signed hash, a template or an
-approval. The second half is a proposal for Krish and the Library maintainer. None of it is applied.
+Written on 26 December 2026 from tests run on one cloud Linux machine, and revised the same day after a review: every
+result below was run again with one command, two results changed when they were, and one cause the first version
+called settled is open again (Finding 1). It follows [Compare two machines](LOCKING.md#compare-two-machines). Nothing
+here changes a signed hash, a template or an approval. The second half is a proposal for Krish and the Library
+maintainer. None of it is applied.
 
 ## What was asked
 
@@ -16,21 +18,44 @@ on a machine where they fail no carousel and no card can be made at all.
 
 ## What was tested, and what each test showed
 
-The machine: Linux 6.18 on x86-64, Python 3.13.18, Playwright 1.63.0, Pillow 13.0.0, Chrome for Testing
-159.0.8154.112 (the only browser the session could install), FFmpeg 6.1.1. Revision `411851c6`.
+The machine: Linux 6.18 on x86-64, Python 3.13.18, Playwright 1.63.0, Pillow 13.0.0, FFmpeg 6.1.1, and the browser the
+cloud container already holds, Chrome for Testing 159.0.8154.112. Revision `cd38627f`, whose Library page, registry,
+scripts and fonts draw the two endings as `411851c6` did.
 
-Every test can be run again with `python3 scripts/library/lock_probe.py --report <new file outside the checkout>`,
-adding `--revision 2bb5e5fb` and one `--browser <path>` for each other Chromium build. The probe captures frames with
-the Library's own capture code and only reads.
+The five other browser builds are not Chrome for Testing. They are the Linux Chromium builds that the npm package
+`@sparticuz/chromium` ships for serverless machines, versions 143.0.4, 149.0.0, 152.0.0, 153.0.0 and 158.0.1, which
+report themselves as Chromium 143.0.7499.0, 149.0.7827.0, 152.0.7977.0, 153.0.8010.0 and 158.0.8127.0. Each was
+installed with `npm install @sparticuz/chromium@<version>` and the compressed files in its `bin` folder
+(`chromium.br`, `al2023.tar.br`, `swiftshader.tar.br`) were unpacked into one folder, which gives the executable
+`chromium` with its `lib` folder beside it. So "another build" here always means two things at once: another version
+and another builder.
+
+Every row of the table comes from one command, and running it again on any machine repeats every test:
+
+```
+python3 scripts/library/lock_probe.py --report <a new .json file outside the checkout> \
+    --launch-settings \
+    --revision 2bb5e5fb --revision a9461b31 --revision ae2eda9d --revision 2811f9e6 \
+    --browser <folder>/v143.0.4/bin/chromium --browser <folder>/v149.0.0/bin/chromium \
+    --browser <folder>/v152.0.0/bin/chromium --browser <folder>/v153.0.0/bin/chromium \
+    --browser <folder>/v158.0.1/bin/chromium
+```
+
+`--launch-settings` starts the renderer's browser in the fifteen ways listed in `LAUNCH_SETTINGS` in that script.
+`--revision` draws the Library and its fonts as a commit held them. `--browser` draws with another build and counts the
+pixels that differ from this machine's own. The probe captures frames with the Library's own capture code and only
+reads. It took 52 seconds here. The first version of this page said every test could be run again with the probe; that
+was not true then, because the launch settings, the colour profiles and the pixel count had been measured with
+throwaway scripts. They are in the probe now, and the figures below are the ones the probe printed.
 
 | Test | Result | What it rules in or out |
 |---|---|---|
 | The lock check itself, with `--report` | `mismatch`, stage `before-encoding`, all four hashes differ on both endings. | The difference is in the browser's frames, so FFmpeg cannot be its cause. |
 | The same capture twice | The same pixels both times. | This machine repeats itself. The mismatch is not noise. |
-| Fifteen launch settings of the same browser, among them the renderer's own, the headless shell, GPU off, GPU raster asked for through SwiftShader, font hinting off and full, LCD text off, forced sRGB, a software compositor and one large raster tile | All fifteen gave the same pixels. | No launch setting tried on this machine moves the frames, and none gives the signed ones. |
-| A forced Display P3 colour profile | Different pixels, and still not the signed ones. | Colour management does change the frames, so the signing machine's colour profile stays a candidate. |
-| The Library and its fonts as they stood at the signing commit, `2bb5e5fb` (26 November 2026) | The same pixels as today's Library on this machine. | The Library inputs are ruled out: the page, the registry, the scripts and the fonts. `lock.json` itself has not changed since that commit, and the capture code has not either. |
-| Five other Chromium builds on this machine, 143, 149, 152, 153 and 158, with the same page, fonts and inputs | Opening frame: all six builds, 143 to 159, give the same pixels. Settled frame: the five builds agree with each other and differ from 159. | See the next two sections. |
+| Fifteen other ways to start the same browser (`--launch-settings`): the headless shell, the graphics card off, the graphics card imitated in software three ways, no accelerated canvas, a software compositor, one large raster tile, font hinting off and full, LCD text off, subpixel positioning off, and forced sRGB, linear scRGB and Display P3 colour profiles | Thirteen gave the same pixels as the renderer's own start. Two did not: Display P3 changed both frames, and one large raster tile left the opening frame alone and changed the settled frame. None gave the signed frames. | Colour management changes every frame, so the signing machine's colour profile stays a candidate. How the browser cuts the page into tiles changes the frames that set type, so the pinned environment must start the browser exactly as the renderer does. The first version of this page said all fifteen gave the same pixels; for the six settings it had compared on the opening frame only, that was not measured. |
+| The Library and its fonts as three commits held them (`--revision`): the signing commit `2bb5e5fb` (26 November 2026, 20:46 UTC), its parent `a9461b31` (19:49) and the last commit before it that changed the Library page, `ae2eda9d` (19:43) | All three draw the same pixels as today's Library on this machine. Three commits after the signing, `8bca65ef`, `b4cf3d16` and `d1b3fd69` (27 November), do too. | Every committed state of the Library on either side of the signing draws one set of pixels here, and they are not the signed ones. What this cannot show is in Finding 1: the signing was done from a working tree, not from a commit. |
+| The Library at an older commit, `2811f9e6` (26 November, 07:29) | It could not be drawn: the page of that day does not load from an unpacked copy, which `ae2eda9d` later fixed. | Nothing. It is listed so nobody reads its absence as a result. |
+| Five other Chromium builds on this machine (`--browser`), with the same page, fonts and inputs | Opening frame: all six builds give the same pixels. Settled frame: the five builds agree with each other and differ from Chrome 159 in 7,447 of 2,073,600 pixels on the wide ending and 5,852 on the vertical one. | See the next two sections. |
 | Whether the opening frame draws any type | It draws none: four colour fields and the grain. | The fonts cannot be the whole cause, because a frame with no letters in it already differs. |
 
 The hashes, shortened to twelve characters:
@@ -42,37 +67,51 @@ The hashes, shortened to twelve characters:
 | `video-wide-outro` opening | `325680bba7e0` | `0d250fb71298` | `0d250fb71298` |
 | `video-wide-outro` settled | `fbc217d5b7a5` | `4ea45afbc16f` | `72606f92ab37` |
 
-## Finding 1: the opening frame differs because of the machine, and a browser pin alone cannot fix it
+## Finding 1: the opening frame differs, a browser pin alone cannot fix it, and two causes are still open
 
 Proven on this machine:
 
 - The opening frame of each ending is four flat colour fields under the grain. It holds no type.
-- Six Chromium builds, sixteen major versions apart and from two different builders, draw that frame to the same
-  pixels here. So does the Library as it stood on the day of signing.
+- Six browser builds, sixteen major versions apart and from two different builders, draw that frame to the same
+  pixels here. So does every committed state of the Library from 19:43 UTC on the day of signing to the day after.
 - Those pixels are not the signed ones.
 
-So the browser version, the fonts and the Library inputs do not explain the opening frame. What is left is the machine
-the endings were signed on: its operating system and how its browser paints. The only thing in that frame that a
-platform can paint differently is the grain. The grain is a 64 pixel picture stretched to a 96 pixel tile and laid over
-each field at 7 percent strength (`library.html`, the `grain` pattern). Stretching a picture and blending it that
-faintly is where a graphics card, a different operating system's paint path or a different colour profile gives
-slightly different numbers.
+So the browser version, the fonts and every committed Library do not explain the opening frame. Two causes are left,
+and nothing in the repository tells them apart.
 
-Suspected, not proven: the endings were signed on a machine that paints with its graphics card or under a different
-colour profile, such as a Windows home computer. This cannot be proven here, because `lock.json` records only
-`"renderer": "browser"`. It does not record the browser build, the operating system or Playwright at signing, and the
-session that signed them left no report. No continuous integration job has ever run the lock check, because the quick
-job installs no browser.
+**The machine the endings were signed on.** Its operating system, how its browser paints, or its colour profile. The
+only thing in that frame that a platform can paint differently is the grain: a 64 pixel picture stretched to a 96 pixel
+tile and laid over each field at 7 percent strength (`library.html`, the `grain` pattern). Stretching a picture and
+blending it that faintly is where a graphics card, another operating system's paint path or another colour profile
+gives slightly different numbers. A forced Display P3 profile does move this frame here, though not to the signed
+pixels.
+
+**A working tree that no commit holds.** `lock.json` dates the two signatures 20:17 and 20:18 UTC on 26 November. The
+commit that carries them, `2bb5e5fb`, was made at 20:46, and the commit before it at 19:49. The endings were therefore
+signed from files on a disk, 28 minutes before those files were committed. In the Library folder that commit changed
+`lock.json` and nothing else. If the page, the registry, a script or a font on that disk differed from the commit at
+20:17, in a change that was later undone or never committed, the signed pixels belong to a Library that no longer
+exists anywhere. The probe cannot see that: it can only draw what was committed. There is no evidence that this
+happened. There is also none that it did not.
+
+What is not known about the signing: `lock.json` names the signer as "Rebrand session, on Krish's delegation" and
+records `"renderer": "browser"`. It does not record the machine, its operating system, the browser build or Playwright,
+and that session left no report. The first version of this page suggested a Windows home computer; nothing supports
+that guess, and a Linux session is as likely. No continuous integration job has ever run the lock check, because the
+quick job installs no browser.
 
 What follows from that: pinning the browser version on Linux would not make this machine, or any Linux machine like it,
-draw the signed opening frames.
+draw the signed opening frames. And if the second cause is the true one, no machine will draw them.
 
 ## Finding 2: the settled frame also depends on the browser build
 
 The settled frame adds two lines set from font files: "Follow for more" and "makeyourmindup.ai". On this machine Chrome
-159 and Chromium 143 to 158 draw those two lines differently. About 7,400 of 2,073,600 pixels differ on the wide
-ending, all inside the box that holds those two lines. The wordmark, the bars and the grain are the same to the pixel,
-because the wordmark is drawn from outlines stored in the page and uses no font file.
+159 and Chromium 143 to 158 draw those two lines differently. On the wide ending 7,447 of 2,073,600 pixels differ, all
+inside the box from (271, 611) to (808, 785). On the vertical ending 5,852 differ, all inside the box from (145, 1048)
+to (809, 1226). Each box is the one that holds those two lines. The wordmark, the bars and the grain are the same to
+the pixel, because the wordmark is drawn from outlines stored in the page and uses no font file. One launch setting,
+one large raster tile, also changes this frame and leaves the opening frame alone, which is one more sign that the
+settled frame depends on how the type is painted.
 
 The test cannot say whether the cause is the version, 159 against 158, or the builder, Chrome for Testing against a
 plain Chromium build. Either way, two Linux machines agree on any frame that sets type only when they run the same
@@ -81,8 +120,9 @@ signatures.
 
 ## Not tested, and why
 
-- **The signing machine.** It is not reachable from a cloud session and its settings are not recorded. This is the one
-  test that would turn "suspected" into "proven".
+- **The signing machine.** Which machine it was is not recorded, so it is not known whether a cloud session could ever
+  reach it. A lock check that passes on some machine would settle Finding 1 in favour of the machine.
+- **The working tree at the moment of signing.** It was never committed as it stood, so it cannot be drawn again.
 - **Windows and macOS.** Only Linux was available.
 - **FFmpeg.** The frames already differ before encoding, so the encoder was not examined. `LOCKING.md` already records
   that one FFmpeg build gave three different decoded results under different processor limits. That is a second,
@@ -129,7 +169,7 @@ What it pins and why:
 |---|---|---|
 | The operating system and its libraries | One base image, by digest | Finding 1: the machine changes the pixels. |
 | The browser | The build Playwright 1.62.0 installs | Finding 2: the build changes every frame that sets type. |
-| How the browser paints | Software, no graphics card | It is the only path tested, and it repeated itself across fifteen settings and six builds. |
+| How the browser paints | Software, no graphics card, started exactly as `render.py` starts it and with no other setting | It is the only path tested. Thirteen other ways of starting it gave the same pixels, and two (a forced Display P3 profile, one large raster tile) did not, so a start that adds settings is not the same environment. |
 | The fonts | The files in `assets/fonts/makeyourmindup`, which the page loads by path and the report already hashes | The page uses no system font, so the image needs none. |
 | FFmpeg, and the number of processors it may use | The repository's pinned build, run with one fixed processor limit | `LOCKING.md` records different decoded frames under different limits. |
 | Pillow and Python | The versions in `requirements-ci.txt` | They decode the frames that are hashed. |
@@ -155,13 +195,19 @@ the environment.
 The pinned environment draws the endings the same way every time, and the two existing signatures were made somewhere
 else. There are two honest ways to bring them together, and both are his to choose:
 
-1. **Find the signing machine first.** Run `python3 docs/ve/cards/library/render.py --check-locks --report <file>` and
-   `python3 scripts/library/lock_probe.py --report <file>` on the machine that signed on 26 November. If the locks pass
-   there, its report names the environment. If that environment is Linux, pin exactly that and nothing is signed again.
+1. **Look for the signing machine first, for a fixed time.** Run
+   `python3 docs/ve/cards/library/render.py --check-locks --report <file>` on each machine a rebrand session could
+   have used on 26 November. If the locks pass on one, its report names the environment, and
+   `python3 scripts/library/lock_probe.py --report <file>` on it records the rest. If that environment is Linux, pin
+   exactly that and nothing is signed again. This search can fail for a reason no machine can fix: if the endings
+   were signed from a working tree that was never committed (Finding 1), no machine draws the signed pixels. So it
+   needs an end he sets beforehand, such as one check on each of his machines. If none passes, the answer is the
+   second way.
 2. **Sign the two endings again inside the pinned environment.** This is the process `LOCKING.md` already gives: a
    brief that names both templates, `--unlock` with that brief, then `--lock` with his new words after he has looked at
    the two films drawn in the image. To the eye the endings are the same cards. Only the recorded pixels change, and
-   they change by his approval, never to make a machine pass.
+   they change by his approval, never to make a machine pass. This way works whichever cause is the true one, and it
+   is the only one that does.
 
 Until he chooses, the hold stays and no hash moves.
 
