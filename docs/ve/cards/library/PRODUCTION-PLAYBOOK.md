@@ -72,6 +72,21 @@ For content-engine production sessions. Read this, `LIBRARY-GUIDE.md` (every tem
 - **Explainer, quiz and meme:** their sets in `library.json` (`carousel_sets`).
 - **Notes:** `social-note-image` with `copy-substack-note`.
 
+### Single cards (one image, or a chapter card for a cut)
+
+One command fills one template: `python scripts/library/make_piece.py <piece> --card <template> --out <folder>`. `python3 scripts/post-pack/asset_routes.py list` names the template for each asset kind.
+
+| Card | Template | What the piece gives in its cover facts (`library`) |
+|---|---|---|
+| Square meme, tall meme | `social-meme`, `social-meme-tall` | The caption (`headline_1`) and the story's own picture with its source and credit (`images.<template>.photo_1`). |
+| Notes image | `social-note-image` | His thumbnail words (`headline_1`) and `logos`, the story's own company marks or `[]`. His approved headshot is a private file, so this card is made only on a machine that holds it. |
+| Versus post | `social-versus` | Seven short lines: the question, and a label, a headline and a line for each side. |
+| Number post | `social-number` | The measure, the number and the source line, plus the axis in `data` (see "Data devices"). |
+| Evidence post, sourced news cards | `social-receipt`, `social-quote` | The headline, the label naming who produced the evidence, and the piece's checked proof. |
+| Chapter card, wide and vertical | `video-wide-chapter`, `video-vertical-chapter` | The chapter label, the chapter headline and the story's own picture. It writes the settled frame and the template's own film at 25 frames a second. |
+
+A card after the two sourced news cards never draws the template's sample picture: a missing picture is refused by name. The designed cover is built into a delivered cut by `python scripts/covers/cover_in_cut.py <cut> --covers <folder make_covers.py wrote> --out <new cut>`, which gives `cover_offset_ms` for the piece manifest. A tall meme with its clip has no Library command yet: `config/asset-routes.json` says why.
+
 ### Every surface carries
 - one wordmark (the template places it);
 - the approved series colour treatment for its format;
@@ -103,6 +118,7 @@ Use the first supported family that differs from the last published piece. Wide 
 | No number in the story | Do not invent one. Follow the cover renderer’s automatic pick. Inside the cut, use evidence and footage beats and leave the devices out. |
 | A change between two amounts that are not durations | Use the timeline with its labels rewritten in the story's own unit. The bar counts stay proportional (20 against 5 means 4 to 1); round to whole bars and say "about" in the label. |
 | A threshold other than 30 | Set the meter `count` to the threshold (at most 40 bars) and light the threshold bar mint. |
+| The piece has its own number for a device | Give it in the cover facts under `library.data.<template>.<device>`, naming one of the piece's sources in `source`. A threshold axis or a scale takes `ticks`, four evenly spaced labels that end on the number the headline states. A timeline takes `start` and `end`, five characters each at most. A meter takes `count` (40 bars at most) and `played`, one entry for each meter in the template's order. An evidence card takes `crop` and `highlights` in the pixels of the piece's proof. Without these the template is refused, because it would draw the sample's numbers. A moving template is refused too, because its motion counts the sample's numbers. |
 | A device on a colour field (why cards) | Bars go ink and the answer bar mint. The house-colour palette is only for ink grounds, because coral on coral disappears. |
 | The spoken word for a beat is missing or mis-heard in the alignment | Fix the caption alignment first. A beat must land on a word that is actually spoken in that shot; `motion_check.py` refuses it otherwise. |
 
