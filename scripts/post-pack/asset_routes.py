@@ -16,6 +16,9 @@ Library (on content-engine main since #984, b0cf8943); on a checkout without the
     python3 scripts/post-pack/asset_routes.py run KIND --piece P --out O [--cut C]  run it (local render, no spend)
     python3 scripts/post-pack/asset_routes.py check [--library library.json]  the routes file, against the registry
 
+A kind can have a command and still never have been made: its row then carries "not_yet_made", and `list`, `command`
+and `run` say so, with the reason, so nobody promises an asset the route has not yet produced.
+
 Exit 0 done; 1 the routes file is wrong (check); 2 the Library is not on this checkout; 3 the kind has no Library
 command yet (a gap) or is retired. Nothing here posts, sends, publishes or spends.
 """
@@ -49,6 +52,12 @@ def kind_row(routes, kind):
         if row['kind'] == kind:
             return row
     raise Refused(f'no asset kind "{kind}" in config/asset-routes.json (python3 scripts/post-pack/asset_routes.py list)', 3)
+
+
+def not_yet_made(routes, row):
+    """The plain-words caution for a kind that has a command and has never been made through it, or None."""
+    key = row.get('not_yet_made')
+    return (routes.get('not_yet_made') or {}).get(key) if key else None
 
 
 def library_present(routes, command, root=ROOT):
@@ -110,6 +119,9 @@ def problems(routes, library=None):
                 out.append(f'{kind}: names cover outputs make_covers.py writes ({", ".join(sorted(outputs))})')
             elif command == 'card' and row.get('template') not in ((commands.get('card') or {}).get('templates') or []):
                 out.append(f'{kind}: names one of the card templates ({", ".join((commands.get("card") or {}).get("templates") or [])})')
+        if 'not_yet_made' in row and (status != 'route' or not isinstance((routes.get('not_yet_made') or {}).get(row['not_yet_made']), str)
+                                      or row['not_yet_made'].startswith('_')):
+            out.append(f'{kind}: "not_yet_made" is for a route and names a reason in the file\'s "not_yet_made"')
         if status == 'gap' and not row.get('gap'):
             out.append(f'{kind}: a gap says what is missing')
         if status == 'retired' and not row.get('reason'):
@@ -161,7 +173,10 @@ def main(argv=None):
         for row in routes['kinds']:
             how = (f'{row["command"]}' + (f' --set {row["set"]}' if row.get('set') else '')
                    + (f' --card {row["template"]}' if row.get('template') else '')) if row['status'] == 'route' else row['status']
-            print(f'{row["kind"]:<24} {how}')
+            print(f'{row["kind"]:<24} {how}' + ('   (has a command; never made through it yet)' if not_yet_made(routes, row) else ''))
+        if any(not_yet_made(routes, row) for row in routes['kinds']):
+            print('\nA kind marked "never made through it yet" has a command whose checks pass on synthetic facts, and no real asset '
+                  'of that kind has come out of the route. "command KIND" prints the reason.')
         return 0
     if a.cmd == 'check':
         lib_path = a.library or (ROOT / routes['library']['registry'])
@@ -183,6 +198,10 @@ def main(argv=None):
     except Refused as r:
         print(str(r), file=sys.stderr)
         return r.code
+    caution = not_yet_made(routes, kind_row(routes, a.kind))
+    if caution:
+        # Said on the error stream, so the command printed on the output stream can still be copied or piped.
+        print(f'{a.kind}: not made through this route yet. {caution}', file=sys.stderr)
     if a.cmd == 'command':
         print(' '.join(argv_out))
         return 0

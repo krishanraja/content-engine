@@ -115,19 +115,81 @@ def image_refusal(cfg):
     return asset_routes.library_present(routes, row['command'])
 
 
-def not_the_library_card(image, cfg):
-    """None when the image is the card scripts/library/make_piece.py made from the Notes template, else why not.
-    make_piece.py writes card/<template>.png beside library-pack.json, whose set names the card."""
+def not_the_library_card(image, cfg, saturday=None):
+    """None when the image is the card scripts/library/make_piece.py made from the Notes template for a piece of this
+    edition's week, else why not. make_piece.py writes card/<template>.png beside library-pack.json and
+    library-receipt.json. The receipt names the pack by its bytes and the card by its bytes, so the picture is taken
+    only when all of these hold: it has the card's name and folder; the pack fills the Notes template; the receipt is
+    for that very pack and for these very bytes; the picture opens at the template's own size; and the pack's piece is
+    dated inside the week the edition covers, Monday to Saturday. A card made for another week, a picture swapped in
+    after the run and a hand-made picture under the card's name are each refused.
+
+    This shows the picture is the one a make_piece.py run recorded. It cannot show that a receipt was not written by
+    hand to match a picture; the review of the Note before it is scheduled is what catches that."""
     template = cfg['image']['library_template']
     image = Path(image)
-    pack = image.parent.parent / 'library-pack.json'
+    folder = image.parent.parent
+    how = f'python scripts/library/make_piece.py <piece> --card {template} --out <folder>'
+
+    def refused(why):
+        return f'{cfg["image"]["rule"]} {image.name} is not that card: {why} Give card/{template}.png from {how}.'
+
+    def read(name):
+        try:
+            data = (folder / name).read_bytes()
+            return data, json.loads(data.decode('utf-8'))
+        except (OSError, ValueError):
+            return None, None
+
+    pack_bytes, pack = read('library-pack.json')
+    piece = pack.get('piece') if isinstance(pack, dict) else None
+    if (image.name != f'{template}.png' or image.parent.name != 'card' or not isinstance(piece, dict)
+            or piece.get('set') != f'card:{template}'):
+        return refused(f'it is not card/{template}.png beside a library-pack.json that fills {template}.')
+    _, receipt = read('library-receipt.json')
+    if not isinstance(receipt, dict) or receipt.get('set') != f'card:{template}':
+        return refused('no library-receipt.json beside its pack records it, so nothing shows a make_piece.py run wrote it.')
+    if (receipt.get('pack') or {}).get('sha256') != hashlib.sha256(pack_bytes).hexdigest():
+        return refused('its library-receipt.json is for another pack than the library-pack.json beside it.')
     try:
-        made_as = json.loads(pack.read_text(encoding='utf-8'))['piece']['set']
-    except (OSError, ValueError, KeyError, TypeError):
-        made_as = None
-    if image.name != f'{template}.png' or image.parent.name != 'card' or made_as != f'card:{template}':
-        return (f'{cfg["image"]["rule"]} {image.name} is not that card: give card/{template}.png from '
-                f'python scripts/library/make_piece.py <piece> --card {template} --out <folder>.')
+        data = image.read_bytes()
+    except OSError as error:
+        return refused(f'it could not be read ({error}).')
+    rows = [row for row in receipt.get('files') or [] if isinstance(row, dict) and row.get('file') == f'card/{template}.png']
+    if len(rows) != 1 or rows[0].get('sha256') != hashlib.sha256(data).hexdigest():
+        return refused('its bytes are not the ones library-receipt.json recorded, so the picture was changed or replaced after the run.')
+    size = card_size(template)
+    try:
+        from PIL import Image
+        import io
+        with Image.open(io.BytesIO(data)) as picture:
+            drawn = (picture.format, picture.size)
+    except Exception:  # not a picture at all
+        drawn = (None, None)
+    if drawn[0] != 'PNG' or (size and drawn[1] != size):
+        return refused(f'it is not a PNG picture of the template\'s own size ({size[0]} x {size[1]}).' if size
+                       else 'it is not a PNG picture.')
+    if saturday is not None:
+        try:
+            day = dt.date.fromisoformat(str(piece.get('date')))
+        except ValueError:
+            day = None
+        monday = saturday - dt.timedelta(days=5)
+        if day is None or not monday <= day <= saturday:
+            return refused(f'its pack is for a piece dated {piece.get("date") or "no day at all"}, and this Note is for the week of '
+                           f'{monday.isoformat()} to {saturday.isoformat()}.')
+    return None
+
+
+def card_size(template):
+    """(width, height) of a Library template from the registry, or None where the Library is not on the checkout."""
+    try:
+        registry = json.loads((ROOT / asset_routes.load()['library']['registry']).read_text(encoding='utf-8'))
+    except (OSError, ValueError, KeyError):
+        return None
+    for item in registry.get('items') or []:
+        if item.get('id') == template:
+            return (item['width'], item['height'])
     return None
 
 
@@ -137,7 +199,7 @@ def make(saturday, words, edition=None, edition_url=None, image=None, voice_call
     words = (words or '').strip()
     bad = words_findings(words, cfg)
     if image is not None:
-        why = image_refusal(cfg) or not_the_library_card(image, cfg)
+        why = image_refusal(cfg) or not_the_library_card(image, cfg, saturday)
         if why:
             bad.append('the image: ' + why.strip())
     if bad:
@@ -154,7 +216,11 @@ def make(saturday, words, edition=None, edition_url=None, image=None, voice_call
     image_row = None
     if image is not None:
         data = Path(image).read_bytes()
-        image_row = {'file': Path(image).name, 'sha256': hashlib.sha256(data).hexdigest(), 'template': cfg['image']['library_template']}
+        pack_bytes = (Path(image).parent.parent / 'library-pack.json').read_bytes()
+        image_row = {'file': Path(image).name, 'sha256': hashlib.sha256(data).hexdigest(), 'template': cfg['image']['library_template'],
+                     # Which make_piece.py run the card came from: its pack, by its bytes, and the day of its piece.
+                     'pack_sha256': hashlib.sha256(pack_bytes).hexdigest(),
+                     'piece_date': json.loads(pack_bytes.decode('utf-8'))['piece'].get('date')}
     week_of = saturday - dt.timedelta(days=5)
     record = {'schema': cfg['schema'], 'saturday': saturday.isoformat(), 'week_of': week_of.isoformat(),
               'channel': cfg['channel'], 'place': cfg['place'], 'account': cfg['account'], 'signed': cfg['signed'],

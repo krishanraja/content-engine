@@ -622,6 +622,22 @@ def sha256_of(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+RECEIPT = 'library-receipt.json'
+
+
+def write_receipt(out_dir, pack, pack_file, outputs, written, extra):
+    """library-receipt.json beside the pack: which files this run wrote, from which pack, for which piece. It binds
+    each file's bytes to the pack's bytes, so a later step (the Saturday Note) can tell this run's card from any other
+    picture of the same name. It is a record, not a signature: it shows what this command wrote, and a file somebody
+    wrote by hand with a matching receipt would read the same."""
+    receipt = {'schema': 'content-engine-library-receipt/1', 'set': pack['piece']['set'], 'piece': pack['piece'],
+               'pack': {'file': pack_file.name, 'sha256': sha256_of(pack_file)}, 'proof': extra.get('proof'),
+               'files': [{'file': relative(path, out_dir), 'template': template, 'sha256': sha256_of(path)}
+                         for (template, _), path in zip(outputs, written)]}
+    (out_dir / RECEIPT).write_text(json.dumps(receipt, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    return receipt
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n', 1)[0])
     parser.add_argument('piece', help='the piece folder (docs/plans/<day>) or its cover-facts.json')
@@ -658,9 +674,11 @@ def main(argv=None):
         ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
         entries = post_pack_entries(set_name, ordered, out_dir, extra.get('logos') or [])
         (out_dir / 'post-pack-files.json').write_text(json.dumps(entries, indent=1), encoding='utf-8')
+        write_receipt(out_dir, pack, pack_file, outputs, written, extra)
         for path in written:
             print(f'Wrote {path}')
         print(f'post.json "files" entries: {out_dir / "post-pack-files.json"}')
+        print(f'Receipt: {out_dir / RECEIPT}')
         print('Next: look at every ' + ('card' if args.card else 'slide') + ' at full and phone size.')
         return 0
     except (PieceError, OSError, ValueError) as error:

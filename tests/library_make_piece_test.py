@@ -382,6 +382,45 @@ class NewCardsTest(unittest.TestCase):
         outputs = [('video-wide-chapter', 'card/video-wide-chapter.png'), ('video-wide-chapter', 'card/video-wide-chapter.mp4')]
         written = make_piece.copy_outputs(got, outputs, self.dir / 'out', 'card:video-wide-chapter', {}, 'x')
         self.assertEqual([path.read_bytes() for path in written], [b'still', b'film'])
+        # The receipt binds each file's bytes to the pack's bytes, so a later step can tell this run's card from any
+        # other picture of the same name (the Saturday Note reads it).
+        pack = {'piece': {'set': 'card:video-wide-chapter', 'date': '2026-12-26'}}
+        receipt = make_piece.write_receipt(self.dir / 'out', pack, pack_file, outputs, written, {'proof': None})
+        self.assertEqual(json.loads((self.dir / 'out' / 'library-receipt.json').read_text(encoding='utf-8')), receipt)
+        self.assertEqual(receipt['set'], 'card:video-wide-chapter')
+        self.assertEqual(receipt['pack'], {'file': 'library-pack.json', 'sha256': make_piece.hashlib.sha256(b'{}').hexdigest()})
+        self.assertEqual(receipt['files'], [
+            {'file': 'card/video-wide-chapter.png', 'template': 'video-wide-chapter', 'sha256': make_piece.hashlib.sha256(b'still').hexdigest()},
+            {'file': 'card/video-wide-chapter.mp4', 'template': 'video-wide-chapter', 'sha256': make_piece.hashlib.sha256(b'film').hexdigest()}])
+
+    def test_a_whole_run_leaves_the_card_its_pack_and_a_receipt_the_saturday_note_takes(self):
+        """make_piece.py's own main, with only the renderer stood in for: what it leaves is what the Saturday Note asks for."""
+        import datetime as dt
+        from PIL import Image
+        sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
+        import saturday_note
+        self.library = {'social-versus': {'headline_1': 'Rent or buy?', 'label_1': 'Rent', 'headline_2': 'Move fast', 'body_1': 'No deposit.',
+                                          'label_2': 'Buy', 'headline_3': 'Stay put', 'body_2': 'Builds equity.'}}
+        facts = self.dir / 'cover-facts.json'
+        facts.write_text(json.dumps({'date': '2026-12-26', 'sources': self.sources, 'library': self.library}), encoding='utf-8')
+        out = self.dir / 'made'
+
+        def drawn(pack_file, templates, filmed=()):
+            folder = self.dir / 'packs'
+            (folder / 'items').mkdir(parents=True, exist_ok=True)
+            Image.new('RGB', (1080, 1350), 'white').save(folder / 'items' / 'social-versus.png')
+            return folder
+
+        with patch.object(make_piece, 'render', drawn):
+            self.assertEqual(make_piece.main([str(facts), '--card', 'social-versus', '--out', str(out)]), 0)
+        receipt = json.loads((out / 'library-receipt.json').read_text(encoding='utf-8'))
+        self.assertEqual(receipt['pack']['sha256'], make_piece.sha256_of(out / 'library-pack.json'))
+        self.assertEqual(receipt['files'][0]['sha256'], make_piece.sha256_of(out / 'card' / 'social-versus.png'))
+        cfg = {'image': {'library_template': 'social-versus', 'rule': 'Only the Library card.'}}
+        self.assertIsNone(saturday_note.not_the_library_card(out / 'card' / 'social-versus.png', cfg, dt.date(2026, 12, 26)))
+        (out / 'card' / 'social-versus.png').write_bytes(b'another picture')
+        self.assertIn('not the ones library-receipt.json recorded',
+                      saturday_note.not_the_library_card(out / 'card' / 'social-versus.png', cfg, dt.date(2026, 12, 26)))
 
 
 class DataDeviceTest(unittest.TestCase):

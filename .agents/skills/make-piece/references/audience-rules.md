@@ -98,8 +98,11 @@ artwork: fill the slots, never move the frame, no per-piece look, no second rend
 - Every asset kind Growth used to make, and the command and set that make it now: `config/asset-routes.json`.
   `python3 scripts/post-pack/asset_routes.py command <kind> --piece <piece> --out <folder>` prints it.
 - Not on this checkout (the Library is on main since #984; update the checkout): stop and say "the v5 Library is not on
-  this checkout yet". A kind the routes list as a gap (a single meme image, a tall meme with its clip, a Notes image,
-  a cover built into a cut) is not made another way: say so.
+  this checkout yet". A kind the routes list as a gap (today only a tall meme with its clip) is not made another way:
+  say so. A single meme image, a Notes image, a versus, number or evidence post, a chapter card and a cover built into a
+  cut each have a command, and `asset_routes.py command <kind>` prints it. When that command also prints "not made
+  through this route yet", no real asset of that kind has come out of it: say that to Krish with the reason it prints,
+  never promise the asset as if it had been made before, and never make it another way.
 - Imagery order: a licensed Commons photo of a named person in their own story (never beside an accusation against
   their company), then the real object, company or venue, then a photoreal still of the specific thing built by Codex
   (no generated people, no readable logos or text). No badges anywhere; sources as plain links, credits as quiet captions.

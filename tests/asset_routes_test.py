@@ -142,6 +142,39 @@ class RefusalTest(unittest.TestCase):
                 asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=empty)
             self.assertEqual(r.exception.code, 2)
 
+
+    def test_a_kind_with_a_command_that_was_never_made_says_so(self):
+        """A route is a command, not proof that the asset has been made. Every single card and the cover in a cut carry
+        the reason, and list, command and run print it."""
+        import contextlib
+        import io
+        rows = {row['kind']: row for row in self.routes['kinds']}
+        never = {kind for kind, row in rows.items() if row.get('not_yet_made')}
+        self.assertEqual(never, {'meme-square', 'meme-vertical', 'notes-image', 'versus-card', 'number-card', 'evidence-card',
+                                 'chapter-card', 'chapter-card-vertical', 'video-cover-in-cut'})
+        for kind in never:
+            said = asset_routes.not_yet_made(self.routes, rows[kind])
+            self.assertIn('never' if kind != 'video-cover-in-cut' else 'only run on synthetic cuts', said)
+        self.assertIn('private file', asset_routes.not_yet_made(self.routes, rows['notes-image']))
+        self.assertIsNone(asset_routes.not_yet_made(self.routes, rows['piece-carousel']))
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            self.assertEqual(asset_routes.main(['list']), 0)
+            self.assertEqual(asset_routes.main(['command', 'number-card', '--piece', 'p', '--out', 'o']), 0)
+        self.assertRegex(out.getvalue(), r'number-card +card --card social-number +\(has a command; never made through it yet\)')
+        self.assertNotRegex(out.getvalue(), r'piece-carousel[^\n]*never made')
+        # The command still prints alone on the output stream; the caution goes to the error stream.
+        self.assertEqual(out.getvalue().strip().splitlines()[-1], 'python scripts/library/make_piece.py p --card social-number --out o')
+        self.assertIn('number-card: not made through this route yet.', err.getvalue())
+        self.assertIn('LOCK-MISMATCH-LINUX.md', err.getvalue())
+        # The field is only for a route, and only names a reason the file gives.
+        wrong = json.loads(json.dumps(self.routes))
+        next(row for row in wrong['kinds'] if row['kind'] == 'number-card')['not_yet_made'] = 'no such reason'
+        next(row for row in wrong['kinds'] if row['kind'] == 'quote-card')['not_yet_made'] = 'card'
+        self.assertEqual([line for line in asset_routes.problems(wrong) if 'not_yet_made' in line],
+                         ['number-card: "not_yet_made" is for a route and names a reason in the file\'s "not_yet_made"',
+                          'quote-card: "not_yet_made" is for a route and names a reason in the file\'s "not_yet_made"'])
+
     def test_the_one_gap_left_says_exactly_why_and_the_card_list_is_make_pieces(self):
         gaps = [r for r in self.routes['kinds'] if r['status'] == 'gap']
         self.assertEqual([r['kind'] for r in gaps], ['tall-meme-with-clip'])
