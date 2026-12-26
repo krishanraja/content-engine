@@ -775,10 +775,159 @@ class TheFridayRun(unittest.TestCase):
         self.assertIn('python3 scripts/edition/edition.py check "$out/0 Publish/edition.draft.json" --date "$SATURDAY"', WORKFLOW)
         self.assertIn('python3 scripts/edition/edition.py render "$out/0 Publish/edition.draft.json"', WORKFLOW)
         self.assertIn('python3 scripts/post-pack/send.py "$out" --as "3 Posts/$FOLDER"', WORKFLOW)
+        self.assertIn('gather --monday "$MONDAY" --out "$RUNNER_TEMP/gathered.json" > /dev/null', WORKFLOW)
         tools = re.search(r'--allowedTools "([^"]+)"', WORKFLOW).group(1).split(',')
         self.assertIn('Bash(python3 scripts/edition/edition.py:*)', tools)
         self.assertIn('Bash(python3 scripts/engine.py GET:*)', tools)
         self.assertFalse([t for t in tools if 'send.py' in t], 'the run never files to the library itself')
+
+
+class NoPieceWeek(unittest.TestCase):
+    """A week with no live piece (config no_piece_week): hold by default, or news_only when Krish chooses it."""
+
+    NEWS_ONLY = {**CONFIG, 'no_piece_week': 'news_only'}
+
+    def gathered(self, cfg=CONFIG, approve=True, keep=()):
+        read = ed._fixture_reader(FIXTURE)
+        view = read('/view')
+        for d in view['days']:
+            for p in d['pieces']:
+                p['stage']['state'] = 'missed'
+            for o in d.get('options') or []:
+                if not approve:
+                    o['status'] = 'open'
+
+        def answer(path):
+            got = view if '/view' in path else read(path)
+            return dict(got, steer={'keep': list(keep), 'leave_out': []}) if path.endswith('/edition/news') else got
+        return ed.gather(MONDAY, answer, cfg, json.loads((FIXTURE / 'hub-sources.json').read_text(encoding='utf-8')))
+
+    def news_only_draft(self, g):
+        """The fixture's draft with its pieces taken out and its thread left on synthetic words that name none."""
+        d = draft()
+        d['sections'] = [s for s in d['sections'] if s['kind'] != 'piece']
+        section(d, 'opener')['text'] = 'This is a test. It has two sentences.'
+        section(d, 'contents')['lines'] = ['A question.', 'Some numbers.', 'Some news.']
+        thread = section(d, 'thread')
+        thread['pieces'] = []
+        thread['paragraphs'] = [' '.join(['The invented company paid its invented suppliers in the test.'] * 13), 'Who gets paid next?']
+        d['no_piece'] = {'piece_ran': False, 'drawn_from': [g['approved'][0]['id']]}
+        return d
+
+    def found(self, d, g, cfg=None):
+        return ed.check(d, cfg or self.NEWS_ONLY, kill=CLEAN, gathered=g)['problems']
+
+    def test_hold_is_the_default_and_the_week_holds_as_before(self):
+        self.assertEqual(CONFIG['no_piece_week'], 'hold')
+        self.assertEqual(CONFIG['no_piece_week_rules']['values'], ['hold', 'news_only'])
+        g = self.gathered()
+        self.assertEqual((g['send_holds'], g['news_only'], len(g['good_news'])), (True, False, 3))
+        self.assertTrue(any('no_piece_week is hold' in p for p in self.found(self.news_only_draft(g), g, CONFIG)))
+        with self.assertRaises(ed.EditionError):
+            ed.no_piece_setting({**CONFIG, 'no_piece_week': 'send'})
+
+    def test_news_only_offers_only_what_he_approved_and_holds_when_that_is_nothing(self):
+        g = self.gathered(self.NEWS_ONLY)
+        self.assertEqual((g['send_holds'], g['news_only'], g['candidates']), (False, True, []))
+        self.assertEqual({a['kind'] for a in g['approved']}, {'good_news'})
+        none = self.gathered(self.NEWS_ONLY, approve=False)
+        self.assertEqual((none['send_holds'], none['news_only'], none['approved']), (True, False, []))
+        first = self.gathered(CONFIG)['candidates'][0]['id']
+        kept = self.gathered(self.NEWS_ONLY, approve=False, keep=[first])
+        self.assertEqual((kept['news_only'], [c['id'] for c in kept['candidates']], kept['good_news']), (True, [first], []))
+
+    def test_a_week_with_a_piece_is_the_same_under_either_setting(self):
+        read = ed._fixture_reader(FIXTURE)
+        a, b = ed.gather(MONDAY, read, CONFIG), ed.gather(MONDAY, read, self.NEWS_ONLY)
+        self.assertEqual({k: v for k, v in a.items() if k != 'no_piece_week'}, {k: v for k, v in b.items() if k != 'no_piece_week'})
+        self.assertEqual(ed.check(draft(), self.NEWS_ONLY, kill=CLEAN), ed.check(draft(), CONFIG, kill=CLEAN))
+
+    def test_the_package_says_no_piece_ran_and_so_does_its_preview(self):
+        g = self.gathered(self.NEWS_ONLY)
+        d = self.news_only_draft(g)
+        self.assertEqual(self.found(d, g), [])
+        with tempfile.TemporaryDirectory() as t:
+            ed.package(d, Path(t), self.NEWS_ONLY, kill=CLEAN, gathered=g)
+            pkg = json.loads((Path(t) / '0 Publish' / 'edition.draft.json').read_text(encoding='utf-8'))
+            self.assertEqual(pkg['no_piece'], d['no_piece'])
+            self.assertIn('No Monday, Wednesday or Friday piece ran this week.', (Path(t) / '0 Publish' / 'edition.preview.html').read_text(encoding='utf-8'))
+        self.assertNotIn('No Monday', ed.render(draft()))
+
+    def test_it_never_implies_a_piece_or_an_approval_there_was_not(self):
+        g = self.gathered(self.NEWS_ONLY)
+        cases = [
+            (lambda d: section(d, 'opener').update(text='This is a test. Read this week\'s piece.'), 'implies a piece ran'),
+            (lambda d: section(d, 'close').update(text='We published it on Monday.'), 'implies a piece ran'),
+            (lambda d: d['no_piece'].update(drawn_from=['good:invented/9']), 'not on this week\'s approved list'),
+            (lambda d: d['no_piece'].update(drawn_from=[]), 'it reads'),
+            (lambda d: d['no_piece'].update(piece_ran=True), 'it reads'),
+            (lambda d: d['sections'].insert(3, section(draft(), 'piece')), 'says no piece ran'),
+            (lambda d: section(d, 'thread').update(pieces=['mon']), 'pieces is an empty list'),
+            (lambda d: section(d, 'thread').update(evidence=[]), 'at least one approved story'),
+            (lambda d: d.pop('no_piece'), '0 piece sections'),
+        ]
+        for change, why in cases:
+            d = self.news_only_draft(g)
+            change(d)
+            self.assertTrue(any(why in p for p in self.found(d, g)), why)
+        d = self.news_only_draft(g)
+        self.assertTrue(any('--gathered' in p for p in self.found(d, None)))
+        self.assertTrue(any('a piece did go live' in p for p in self.found(d, {**g, 'pieces': [{'day': 'mon'}]})))
+
+
+class TheHoldAsk(unittest.TestCase):
+    """One ask for each held Saturday, under one key, closed once the edition is filed (config hold_ask)."""
+
+    HELD = {'edition_date': SATURDAY, 'send_holds': True, 'no_piece_week': 'hold'}
+    AT = dt.datetime(2026, 11, 14, 0, 30, tzinfo=dt.timezone.utc)
+
+    def test_the_key_is_stable_and_a_second_run_updates_the_same_ask(self):
+        one = ed.hold_record(dt.date(2026, 11, 14), self.HELD, False, now=self.AT)
+        two = ed.hold_record(dt.date(2026, 11, 14), self.HELD, False, before=one, now=self.AT + dt.timedelta(hours=1))
+        self.assertEqual((one['key'], two['key']), ('brain-food-held-2026-11-14',) * 2)
+        self.assertEqual((two['state'], two['opened_at'], two['updated_at']), ('open', one['opened_at'], '2026-11-14T01:30:00Z'))
+        self.assertEqual((one['reason'], one['ask']['due'], one['ask']['due_timezone']), ('no_piece_ran', '2026-11-14T08:00', 'America/New_York'))
+        self.assertIn('Saturday 14 November 2026 is therefore held, and nothing will be sent', one['ask']['text'])
+
+    def test_it_closes_when_the_edition_is_filed(self):
+        one = ed.hold_record(dt.date(2026, 11, 14), self.HELD, False, now=self.AT)
+        done = ed.hold_record(dt.date(2026, 11, 14), None, True, before=one, now=self.AT)
+        self.assertEqual((done['key'], done['state'], done['ask'], done['reason']), (one['key'], 'closed', None, 'no_piece_ran'))
+        self.assertIsNotNone(done['closed_at'])
+
+    def test_it_says_why_and_never_claims_to_be_on_his_list(self):
+        texts = [ed.hold_record(dt.date(2026, 11, 14), g, False)['ask']['text'] for g in
+                 (self.HELD, {**self.HELD, 'no_piece_week': 'news_only'}, None, {**self.HELD, 'send_holds': False})]
+        self.assertIn('reply "news only"', texts[0])
+        self.assertIn('no story was approved', texts[1])
+        self.assertIn('ended without filing one', texts[2])
+        self.assertEqual(texts[2], texts[3])
+        one = ed.hold_record(dt.date(2026, 11, 14), self.HELD, False)
+        self.assertEqual((one['on_his_list'], one['store']), (False, None))
+        self.assertIn('This ask is not on his actions list.', ed.hold_words(one))
+        for t in texts:
+            self.assertNotIn(ed.EM_DASH, t)
+
+    def test_it_refuses_another_week(self):
+        with self.assertRaises(ed.EditionError):
+            ed.hold_record(dt.date(2026, 11, 13), None, False)
+        with self.assertRaises(ed.EditionError):
+            ed.hold_record(dt.date(2026, 11, 21), self.HELD, False)
+        with self.assertRaises(ed.EditionError):
+            ed.hold_record(dt.date(2026, 11, 14), None, False, before={'key': 'brain-food-held-2026-11-21'})
+
+    def test_the_command_writes_one_record_and_the_workflow_runs_it_without_claude(self):
+        with tempfile.TemporaryDirectory() as t:
+            out, summary = Path(t) / 'hold.json', Path(t) / 'summary.md'
+            for extra in ([], ['--filed']):
+                run = cli('hold', '--date', SATURDAY, '--gathered', str(Path(t) / 'missing.json'), '--out', str(out), '--summary', str(summary), *extra)
+                self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(json.loads(out.read_text(encoding='utf-8'))['state'], 'closed')
+            self.assertIn('One thing for Krish to decide', summary.read_text(encoding='utf-8'))
+        step = WORKFLOW.split('- name: The one ask for Krish when the edition is held')[1].split('- name:')[0]
+        self.assertIn('hold --date "$SATURDAY"', step)
+        self.assertIn("github.event.schedule != '17 20 * * 5'", step)
+        self.assertNotRegex(step, r'claude-code-action|send\.py|TOKEN')
 
 
 if __name__ == '__main__':

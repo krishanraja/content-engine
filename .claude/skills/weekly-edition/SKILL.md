@@ -44,9 +44,9 @@ how each section is written, the pictures and what to do when the week goes wron
    inside the news window (the seven days to Friday 12:00 New York), the same story once with its coverage, nothing
    left out for its topic, then filled by the curation mix, with big tech moves and his steer
    (`references/curation-mix.md`). Say the counts, the missing hub days, `left_out`,
-   `curation_mix`, `moves` and `steer`. When `send_holds` is true (no piece went live this
-   week), the edition holds: report `blocked` with "No piece went live this week, so the edition holds and waits for
-   Krish." and stop. A week with one or two live pieces sends with what went live. In the earlier scheduled run
+   `curation_mix`, `moves` and `steer`. When `send_holds` is true, the edition holds: report `blocked` with "No piece
+   went live this week, so the edition holds and waits for Krish." and stop. When `news_only` is true: `format-2.md`,
+   "A week with no piece". One or two live pieces send. In the earlier scheduled run
    (the prompt names it, `17 20 * * 5`) only: when `not_live` lists a day with a `piece_id` (a piece picked for this
    week that is not live yet, usually Friday's), report `blocked` with "The <day> piece is not live yet, so the 23:47
    UTC run drafts the edition with it." and stop without packaging. The later run, a run by hand, and any run where

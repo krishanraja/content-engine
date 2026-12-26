@@ -150,8 +150,8 @@ jobs:
             or blocked with the reason when the edition holds).
 
             The run is done when python3 scripts/edition/edition.py package has written
-            docs/plans/${{ steps.guard.outputs.monday }}-week/edition/pack with no problem, or when the edition holds (no
-            piece went live this week, or fewer than four news items survive their source check) and the Saturday card
+            docs/plans/${{ steps.guard.outputs.monday }}-week/edition/pack with no problem, or when the edition holds (gather's
+            send_holds is true because no piece went live this week, or fewer than four news items survive their source check) and the Saturday card
             says why. Never send, schedule, publish or post anything, never press anything for Krish, and never file to
             the library yourself: the next step of this workflow checks the package again and files it, and only his
             Approve for send lets growth's Substack step schedule it. Do not commit or push.
@@ -186,10 +186,32 @@ jobs:
           out="$RUNNER_TEMP/edition"
           mkdir -p "$out/0 Publish"
           cp "$draft" "$out/0 Publish/edition.draft.json"
-          python3 scripts/edition/edition.py check "$out/0 Publish/edition.draft.json" --date "$SATURDAY"
+          # An edition that says no piece ran (config no_piece_week, news_only) is checked against the week as this step
+          # gathers it itself, never against the file the run wrote.
+          with_gather=()
+          if python3 -c 'import json, sys; sys.exit("no_piece" not in json.load(open(sys.argv[1], encoding="utf-8")))' "$out/0 Publish/edition.draft.json"; then
+            python3 scripts/edition/edition.py gather --monday "$MONDAY" --out "$RUNNER_TEMP/gathered.json" > /dev/null
+            with_gather=(--gathered "$RUNNER_TEMP/gathered.json")
+          fi
+          python3 scripts/edition/edition.py check "$out/0 Publish/edition.draft.json" --date "$SATURDAY" "${with_gather[@]}"
           python3 scripts/edition/edition.py render "$out/0 Publish/edition.draft.json" --out "$out/0 Publish/edition.preview.html"
           python3 scripts/post-pack/send.py "$out" --as "3 Posts/$FOLDER" --purpose "The weekly edition for $SATURDAY (content-engine-edition/2) and its preview: what Krish approves for send, bound to the draft's sha256."
           echo "filed=true" >> "$GITHUB_OUTPUT"
+
+      - name: The one ask for Krish when the edition is held
+        # No Claude here, and nothing leaves the run: one ask a held Saturday, always under the same key, is written to
+        # this run's summary, and closed there once the edition is filed (config/weekly-edition.json hold_ask). This
+        # repository has no route to his actions list, which the record says. The earlier firing writes none, because
+        # the 23:47 UTC firing may still draft the edition.
+        if: always() && steps.guard.outputs.go == 'true' && (steps.file.outputs.filed == 'true' || github.event.schedule != '17 20 * * 5')
+        env:
+          MONDAY: ${{ steps.guard.outputs.monday }}
+          SATURDAY: ${{ steps.guard.outputs.saturday }}
+          FILED: ${{ steps.file.outputs.filed }}
+        run: |
+          set -- hold --date "$SATURDAY" --gathered "docs/plans/$MONDAY-week/edition/gathered.json" --out "$RUNNER_TEMP/edition-hold.json" --summary "$GITHUB_STEP_SUMMARY"
+          [ "$FILED" = "true" ] && set -- "$@" --filed
+          python3 scripts/edition/edition.py "$@" > /dev/null
 
       - name: The edition is on the Saturday card
         if: steps.file.outputs.filed == 'true'

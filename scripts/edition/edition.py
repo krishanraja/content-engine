@@ -27,6 +27,9 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
         the right place, no em dash or en dash used as a dash, no exclamation mark, British spelling, never naming
         Krish, mind/make or CTRL, the copy lint and the publication's kill list (vendor/makeyourmindup/kill-list/).
         Exit 0 clean, 1 with problems, 2 unreadable.
+    python3 scripts/edition/edition.py hold    --date YYYY-MM-DD [--gathered FILE] [--filed] --out FILE [--summary FILE]
+        The one ask for Krish when a Saturday's edition is held, under one key a Saturday (config hold_ask), or the same
+        ask closed once the edition is filed. It writes the record only: this repository has no route to his actions list.
     python3 scripts/edition/edition.py render  DRAFT --out preview.html
         A plain, accessible preview: real text throughout, structure only. The v5 Library's newsletter template is
         not wired into render yet (that is part of the v5 Substack branding, before anything sends), so nothing of it
@@ -37,6 +40,10 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
         with its checks filled in, its sha256 over those exact bytes, the preview beside it, and the library path
         (3 Posts/<edition_date> Sat edition - makeyourmindup weekly/0 Publish/edition.draft.json), laid out in DIR so
         scripts/post-pack/send.py DIR files it. Refused while check finds a problem.
+
+A week with no live piece follows config no_piece_week: hold (the default) drafts nothing; news_only drafts from approved
+stories only, and the package then carries no_piece {"piece_ran": false, "drawn_from": [...]}. check and package need
+--gathered for such a draft.
 
 Nothing here sends, schedules, publishes or spends: only Krish's Approve for send on the Saturday card lets growth's
 Substack step schedule the edition, and only for the draft whose sha256 his press binds.
@@ -79,6 +86,8 @@ EN_DASH_AS_DASH = re.compile(r'(?:^|\s)\u2013|\u2013(?:\s|$)')
 DOUBLE_HYPHEN = re.compile(r'(?<!-)--(?!-)')
 EXCLAMATION = re.compile(r'[!！ǃ]')
 TOP_KEYS = ('schema', 'edition_date', 'week_of', 'name', 'subject', 'preview_text', 'sections', 'checks')
+# Only in a week when no piece went live and no_piece_week is news_only: the package's own plain statement of that.
+NO_PIECE_KEY = 'no_piece'
 ITEM_KEYS = ('text', 'source_name', 'source_url', 'quote', 'checked_at')
 NUMBER_KEYS = ('figure',) + ITEM_KEYS
 # Format 2 (Ruling, Krish, 2026-12-02: "Go but switch over now"): one question a week runs through his pieces with the
@@ -451,7 +460,40 @@ def repeat_gate_check(draft_path, draft, gate=None) -> tuple[list[str], list[str
 
 # ---------------------------------------------------------------- check
 
-def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill_list_vetoes) -> dict:
+def no_piece_setting(cfg: dict) -> str:
+    """What a week with no live piece does: hold (the default) or news_only (config no_piece_week)."""
+    value = cfg.get('no_piece_week', 'hold')
+    if value not in cfg['no_piece_week_rules']['values']:
+        raise EditionError(f'no_piece_week is {value!r}; it is one of {", ".join(cfg["no_piece_week_rules"]["values"])}')
+    return value
+
+
+def no_piece_problems(pkg: dict, cfg: dict, gathered: dict | None) -> list[str]:
+    """An edition that says no piece ran: allowed only while the setting is news_only, in a week the gather itself found
+    without a live piece, drawn only from what that gather lists as approved, and with no line that implies a piece."""
+    if no_piece_setting(cfg) != 'news_only':
+        return [f'{NO_PIECE_KEY}: no piece ran, and no_piece_week is hold, so this week sends no edition']
+    said = pkg[NO_PIECE_KEY]
+    if not isinstance(said, dict) or set(said) != {'piece_ran', 'drawn_from'} or said['piece_ran'] is not False \
+            or not isinstance(said['drawn_from'], list) or not said['drawn_from'] or not all(isinstance(x, str) and x for x in said['drawn_from']):
+        return [f'{NO_PIECE_KEY}: it reads {{"piece_ran": false, "drawn_from": [the ids of the approved stories it uses]}}']
+    out = []
+    if not isinstance(gathered, dict) or gathered.get('week_of') != pkg.get('week_of'):
+        out.append(f'{NO_PIECE_KEY}: give this week\'s gathered.json (--gathered), which shows that no piece went live and what is approved')
+    else:
+        if gathered.get('pieces') != []:
+            out.append(f'{NO_PIECE_KEY}: a piece did go live this week, so the edition carries it')
+        approved = {a.get('id') for a in gathered.get('approved') or [] if isinstance(a, dict)}
+        out += [f'{NO_PIECE_KEY}: {x} is not on this week\'s approved list' for x in said['drawn_from'] if x not in approved]
+    patterns = [re.compile(x, re.I) for x in cfg['no_piece_week_rules']['never_implies']]
+    for where, text in [('subject', str(pkg.get('subject') or '')), ('preview_text', str(pkg.get('preview_text') or '')), *prose_fields(pkg)]:
+        hit = next((m.group(0) for m in (x.search(text) for x in patterns) if m), None)
+        if hit:
+            out.append(f'{where}: "{hit}" implies a piece ran this week, and none did')
+    return list(dict.fromkeys(out))
+
+
+def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill_list_vetoes, gathered: dict | None = None) -> dict:
     """The draft against the contract. {'problems': [...], 'warnings': [...], 'checks': {voice, kill_list, sources,
     words}}; a draft is ready when problems is empty. Pure but for the kill list, which tests can stand in for."""
     cfg = cfg or config()
@@ -460,11 +502,14 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
     if not isinstance(pkg, dict):
         return {'problems': ['the draft is not a JSON object'], 'warnings': [], 'checks': None}
     for k in pkg:
-        if k not in TOP_KEYS:
+        if k not in TOP_KEYS and k != NO_PIECE_KEY:
             problems.append(f'{k}: not a key of {cfg["package_schema"]}')
     for k in TOP_KEYS[:-1]:
         if k not in pkg:
             problems.append(f'{k}: missing')
+    no_piece = NO_PIECE_KEY in pkg
+    if no_piece:
+        problems += no_piece_problems(pkg, cfg, gathered)
     if pkg.get('schema') != cfg['package_schema']:
         problems.append(f'schema is {pkg.get("schema")!r}, not {cfg["package_schema"]!r}')
     if pkg.get('name') != cfg['name']:
@@ -512,7 +557,9 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
     for kind in order:
         count = kinds.count(kind)
         if kind == 'piece':
-            if not (cfg['pieces']['min'] <= count <= cfg['pieces']['max']):
+            if no_piece and count:
+                problems.append(f'{count} piece sections in an edition that says no piece ran')
+            elif not no_piece and not (cfg['pieces']['min'] <= count <= cfg['pieces']['max']):
                 problems.append(f'{count} piece sections; an edition carries {cfg["pieces"]["min"]} to {cfg["pieces"]["max"]} '
                                 '(a week with no live piece sends no edition)')
         elif kind in optional:
@@ -593,12 +640,16 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
         problems.append('thread: paragraphs missing')
     else:
         tw = sum(words_in(x) for x in paragraphs)
-        if not (t['min_words'] <= tw <= t['max_words']):
-            problems.append(f'thread: {tw} words; it is {t["min_words"]} to {t["max_words"]}')
+        least = cfg['no_piece_week_rules']['thread_min_words'] if no_piece else t['min_words']
+        if not (least <= tw <= t['max_words']):
+            problems.append(f'thread: {tw} words; it is {least} to {t["max_words"]}')
         if not paragraphs[-1].strip().endswith('?'):
             problems.append('thread: the last paragraph ends on an open question, never on advice or a lesson')
     through = thread.get('pieces')
-    if not isinstance(through, list) or not through:
+    if no_piece:
+        if through != []:
+            problems.append('thread: pieces is an empty list, because no piece ran this week')
+    elif not isinstance(through, list) or not through:
         problems.append('thread: pieces names the day of at least one of the week\'s pieces it runs through')
     elif any(d not in days for d in through):
         problems.append(f'thread: runs through {through}, but the edition\'s pieces are {days}')
@@ -608,6 +659,8 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
         evidence = []
     elif len(evidence) > t['max_evidence']:
         problems.append(f'thread: {len(evidence)} pieces of evidence; at most {t["max_evidence"]}')
+    if no_piece and not evidence:
+        problems.append('thread: with no piece, the question needs at least one approved story as its evidence')
     for i, item in enumerate(evidence):
         found = source_problems(item, f'thread evidence {i + 1}', cfg)
         problems += found
@@ -766,6 +819,8 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> s
            '<!-- The v5 Library newsletter template is not wired in yet (config/weekly-edition.json template): this preview is the '
            'edition\'s structure only, in plain HTML. edition.py render(template=...) is where the template plugs in. -->',
            '<p class="note">Preview of the weekly edition, structure only. Nothing here is sent until Krish presses Approve for send.</p>',
+           *(['<p class="note">No Monday, Wednesday or Friday piece ran this week. This edition carries news only, from stories Krish approved.</p>']
+             if NO_PIECE_KEY in pkg else []),
            '<header>', f'<p>{e(pkg.get("name", ""))}, {e(_long_date(pkg.get("edition_date")))}</p>',
            f'<h1>{e(pkg.get("subject", ""))}</h1>', f'<p><em>{e(pkg.get("preview_text", ""))}</em></p>', '</header>', '<main>']
     def picture(p, cls='fig'):
@@ -872,12 +927,12 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def package(draft: dict, out: Path, cfg: dict | None = None, kill=kill_list_vetoes) -> dict:
+def package(draft: dict, out: Path, cfg: dict | None = None, kill=kill_list_vetoes, gathered: dict | None = None) -> dict:
     """Writes the package and its preview into out, laid out as the library has them, with send.py's pack manifest,
     and returns what was written. Refused while the check finds a problem."""
     cfg = cfg or config()
     body = {k: v for k, v in draft.items() if k != 'checks'}
-    result = check(body, cfg, kill=kill)
+    result = check(body, cfg, kill=kill, gathered=gathered)
     if result['problems']:
         raise EditionError('the draft is not ready, so nothing was packaged:\n  ' + '\n  '.join(result['problems']))
     pkg = {**body, 'checks': result['checks']}
@@ -1140,9 +1195,11 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
     good = []
     for o in (days.get('sat') or {}).get('options') or []:
         if isinstance(o, dict) and isinstance(o.get('stories'), list) and o.get('stories'):
-            good += [{'headline': st.get('headline'), 'what': st.get('what'), 'date': st.get('date'), 'source': st.get('source'),
+            # Both say it where both are there: the option's status and the outcome Krish gave it.
+            yes = o.get('status') == 'approved' and (o.get('outcome') or {'id': 'approved'}).get('id') == 'approved'
+            good += [{'id': f'good:{o.get("id")}/{n + 1}', 'approved': yes, 'headline': st.get('headline'), 'what': st.get('what'), 'date': st.get('date'), 'source': st.get('source'),
                       'href': st.get('href'), 'option': o.get('id'), 'stories_fresh': o.get('stories_fresh')}
-                     for st in o['stories'] if isinstance(st, dict)]
+                     for n, st in enumerate(o['stories']) if isinstance(st, dict)]
     answer = read(f'/api/board/{monday.isoformat()}/edition/news')
     candidates, left_out, hub = hub_candidates(answer, start, end, cfg, heads_cfg, mix)
     if save_on(cfg):
@@ -1154,15 +1211,82 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
         for row in pieces + candidates:
             ok = isinstance(row.get('save_id'), str) and re.fullmatch(cfg['save_links']['id_pattern'], row['save_id'])
             row['save_url'] = save_link(row['save_id'], sat, cfg) if ok else None
+    # A week with no live piece (no_piece_week). hold: as ever. news_only: only what he approved is offered, and a week
+    # with nothing approved still holds.
+    setting = no_piece_setting(cfg)
+    approved = [{'id': g['id'], 'kind': 'good_news', 'title': g['headline'], 'href': g['href']} for g in good
+                if g['approved'] and str(g.get('href') or '').startswith('https://')]
+    approved += [{'id': c['id'], 'kind': 'news_he_kept', 'title': c.get('headline'), 'href': c.get('report_url')} for c in candidates
+                 if c['id'] in set(hub['steer']['keep'])]
+    news_only = not pieces and setting == 'news_only' and bool(approved)
+    if news_only:
+        ids = {a['id'] for a in approved}
+        good = [g for g in good if g['id'] in ids]
+        candidates = [c for c in candidates if c['id'] in ids]
     return {'week_of': monday.isoformat(), 'edition_date': sat.isoformat(), 'name': cfg['name'],
+            'no_piece_week': setting, 'news_only': news_only, 'approved': approved,
             'news_window': {'from': start.isoformat(), 'to': end.isoformat()},
             'pieces': pieces, 'not_live': not_live, 'good_news': good, 'candidates': candidates, 'left_out': left_out,
             'hub': hub, 'week_counts': hub['counts'], 'heads': head_labels(cfg, heads_cfg), 'per_topic_max': cfg['news']['per_topic_max'],
-            'library': library_paths(sat, cfg), 'send_holds': not pieces,
+            'library': library_paths(sat, cfg), 'send_holds': not pieces and not news_only,
             'rule': cfg['news']['from_hub']['rule'],
             'curation_mix': {k: mix.get(k) for k in ('version', 'decided_by', 'decided_at', 'shares', 'sectors', 'source')},
             'news_fill': hub['mix_fill'], 'moves': hub['moves'], 'steer': hub['steer'],
             'radar_rule': (cfg['news'].get('radar') or {}).get('rule'), 'steer_rule': (cfg['news'].get('steer') or {}).get('rule')}
+
+
+# ---------------------------------------------------------------- the ask when the week holds
+
+def hold_record(date: dt.date, gathered: dict | None, filed: bool, before: dict | None = None, cfg: dict | None = None,
+                now: dt.datetime | None = None) -> dict:
+    """The one ask for a held Saturday, under one stable key (config hold_ask). Run again it updates the same ask; once the
+    edition is filed it closes it. It writes to no list: `store` says where the ask is kept, and `missing` what is not there."""
+    cfg = cfg or config()
+    ask, day = cfg['hold_ask'], date.isoformat()
+    if date.weekday() != DAYS.index(cfg['send']['day']):
+        raise EditionError(f'{day} is not a Saturday, so it has no edition')
+    key = ask['key'].format(edition_date=day)
+    if before is not None and before.get('key') != key:
+        raise EditionError(f'the record there is for {before.get("key")!r}, not {key!r}')
+    if gathered is not None and gathered.get('edition_date') != day:
+        raise EditionError(f'the gathered week is for {gathered.get("edition_date")!r}, not {day}')
+    at = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    monday = date - dt.timedelta(days=date.weekday())
+    if gathered is not None and gathered.get('send_holds') is True:
+        reason = 'no_piece_ran'
+        why = f'No Monday, Wednesday or Friday piece went live in the week of {_long_date(monday)}'
+        if gathered.get('no_piece_week') == 'news_only':
+            why += ', and no story was approved for a news-only email.'
+            instead = 'To have one, approve the stories it should carry, then run the Weekly edition workflow by hand.'
+        else:
+            why += '.'
+            instead = ('To have one, reply "news only": a session then sets no_piece_week to news_only in config/weekly-edition.json, and the '
+                       'email is drafted only from stories you have approved.')
+    else:
+        reason, why = 'not_drafted', 'The run that drafts the email ended without filing one for you to approve.'
+        instead = 'To have one, run the Weekly edition workflow by hand.'
+    text = (f'{why} The Brain Food email for {_long_date(date)} is therefore held, and nothing will be sent. Please decide before '
+            f'{cfg["send"]["time"]} New York time that day whether to let this week go without an email. {instead}')
+    # A closed ask keeps the reason it was opened with; one that was never opened closes with none.
+    return {'schema': 'content-engine-edition-hold/1', 'key': key, 'edition_date': day, 'state': 'closed' if filed else 'open',
+            'reason': (before or {}).get('reason') if filed else reason, 'why': (before or {}).get('why') if filed else why,
+            'ask': None if filed else {'text': text, 'due': f'{day}T{cfg["send"]["time"]}', 'due_timezone': cfg['send']['timezone'],
+                                       'track': ask['track'], 'asked_by': ask['asked_by'], 'done_when': 'tick',
+                                       'links': [{'label': 'Open Saturday on the content board',
+                                                  'href': f'https://controlcenter.krishraja.com/#/content?week={monday.isoformat()}&day=sat'},
+                                                 {'label': 'Open the Weekly edition workflow',
+                                                  'href': 'https://github.com/krishanraja/content-engine/actions/workflows/weekly-edition.yml'}]},
+            'opened_at': (before or {}).get('opened_at') or (None if filed else at), 'updated_at': at, 'closed_at': at if filed else None,
+            'on_his_list': False, 'store': ask['store'], 'missing': ask['missing']}
+
+
+def hold_words(record: dict) -> str:
+    """The record as a person reads it, then its data. It never carries a word of the edition."""
+    if record['state'] == 'closed':
+        said = f'The Brain Food email for {_long_date(record["edition_date"])} is drafted and filed. Any ask under the key {record["key"]} is closed.'
+    else:
+        said = f'**One thing for Krish to decide.** {record["ask"]["text"]}\n\nThis ask is not on his actions list. {record["missing"]}'
+    return f'### Brain Food for {record["edition_date"]}\n\n{said}\n\n```json\n{json.dumps(record, ensure_ascii=False, indent=2)}\n```\n'
 
 
 # ---------------------------------------------------------------- the command line
@@ -1189,6 +1313,7 @@ def main(argv=None) -> int:
     c.add_argument('draft')
     c.add_argument('--date', help='the Saturday the draft must be for, YYYY-MM-DD')
     c.add_argument('--json', action='store_true')
+    c.add_argument('--gathered', help="this week's gathered.json, needed only by an edition that says no piece ran")
     r = sub.add_parser('render')
     r.add_argument('draft')
     r.add_argument('--out', required=True)
@@ -1196,6 +1321,13 @@ def main(argv=None) -> int:
     p = sub.add_parser('package')
     p.add_argument('draft')
     p.add_argument('--out', required=True)
+    p.add_argument('--gathered', help="this week's gathered.json, needed only by an edition that says no piece ran")
+    h = sub.add_parser('hold')
+    h.add_argument('--date', required=True, help='the edition date, the Saturday, YYYY-MM-DD')
+    h.add_argument('--gathered', help="this week's gathered.json; left out or missing, the reason is that no draft was made")
+    h.add_argument('--filed', action='store_true', help='the edition is drafted and filed, so the ask is closed')
+    h.add_argument('--out', required=True, help='the ask\'s record; one already there is updated, never added to')
+    h.add_argument('--summary', help='also append the ask in words to this file (a GitHub run\'s summary)')
     args = parser.parse_args(argv)
     try:
         if args.command == 'gather':
@@ -1209,10 +1341,25 @@ def main(argv=None) -> int:
                   f'edition(s) ({found["left_out"]}); written to {args.out}')
             if found['send_holds']:
                 print('No piece went live this week: the edition holds and asks Krish (DESIGN.md section 1).')
+            if found['news_only']:
+                print(f'No piece went live this week, and no_piece_week is news_only: the edition is drafted from the {len(found["approved"])} '
+                      'approved stories only, and says in its data that no piece ran.')
             return 0
         if args.command == 'link':
             as_date(args.date)
             print(tag(args.url, args.date, args.place))
+            return 0
+        if args.command == 'hold':
+            out = Path(args.out)
+            found = _load(args.gathered) if args.gathered and Path(args.gathered).is_file() else None
+            record = hold_record(as_date(args.date), found, args.filed, _load(args.out) if out.is_file() else None)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            words = hold_words(record)
+            if args.summary:
+                with open(args.summary, 'a', encoding='utf-8') as f:
+                    f.write(words)
+            print(words)
             return 0
         try:
             draft = _load(args.draft)
@@ -1220,7 +1367,7 @@ def main(argv=None) -> int:
             print(f'edition: {error}', file=sys.stderr)
             return 2
         if args.command == 'check':
-            result = check(draft)
+            result = check(draft, gathered=_load(args.gathered) if args.gathered else None)
             if args.date and str(draft.get('edition_date')) != as_date(args.date).isoformat():
                 result['problems'].append(f'edition_date is {draft.get("edition_date")!r}; this run drafts the edition of {args.date}')
             # A package (it carries its checks) is filed as the contract's exact bytes, which its sha256 is over.
@@ -1245,7 +1392,7 @@ def main(argv=None) -> int:
             print(f'preview written to {args.out}')
             return 0
         if args.command == 'package':
-            done = package(draft, Path(args.out))
+            done = package(draft, Path(args.out), gathered=_load(args.gathered) if args.gathered else None)
             print(json.dumps(done, indent=2))
             return 0
     except EditionError as error:

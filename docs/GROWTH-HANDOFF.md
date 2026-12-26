@@ -320,6 +320,10 @@ none of it.
    newline; its sha256 is over those exact bytes. Every claim (`thread.evidence`, `numbers.items`, news items) carries
    `source_name`, `source_url` (the primary source exactly as published, untagged), the `quote` that supports it and
    `checked_at`; the evidence is for checking and is not printed apart from the claim's own sentence.
+   In a week when no piece went live the edition is held, and the run's summary carries one ask for Krish. Only if he sets
+   `no_piece_week` to `news_only` does such a week make an edition: it has no `piece` section, and one more top-level key,
+   `no_piece` (`piece_ran`: false, and `drawn_from`, the approved stories it uses). A builder that meets that key must not
+   add or mention a piece.
    Written and checked by `scripts/edition/edition.py` (`check`, `package`); every setting is a row in
    `config/weekly-edition.json`.
 2. **Where it is.** The library, like a post: `3 Posts/<edition_date> Sat edition - makeyourmindup weekly/0 Publish/
@@ -330,7 +334,10 @@ none of it.
 3. **Reading it.** The week's view (`GET /api/board/<Monday>/view`) carries it on Saturday as `edition` (contract
    1.35.0), and `GET /api/board/<Monday>/edition` returns the same item on Growth's own key. The exact bytes are at
    `GET /api/board/<Monday>/edition/draft` (with `X-Content-SHA256`) and the preview at `/edition/preview`, on the same
-   key. Build from those bytes and hash what you got.
+   key. Build from those bytes and hash what you got. Beside `edition`, the same answer carries `edition_state` (26 Dec
+   2026): `state` is `not_made`, `held`, `made`, `approved` or `unknown`, with `why` in one sentence, `piece_ran`,
+   `approved_at` and `sent_at`. `edition` is unchanged, and scheduling still follows item 4 only. `sent_at` stays null and
+   the state `sent` is never claimed until Growth reports a send here (item 7).
 4. **His press.** **Approve for send** on the Saturday card, `picks/sat-edition` (kind `approve_send`), bound to
    `edition_sha256`. Schedule only when the item's `state` is `approved` and its `sha256` and `approved_sha256` both
    equal the sha256 of the bytes you built from. Anything else holds: no press, a changed edition (`state: changed`, his

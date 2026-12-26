@@ -2697,6 +2697,10 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface EditionPress`
 - `interface ViewEdition`
 - `function editionView(found: EditionRead | null | undefined, picks: PickDoc[], week: string): ViewEdition | null`
+- `interface EditionState`
+- `function lastDraftRun(week: string): Date`
+- `function editionState(e: ViewEdition | null, week: string, live: number | null, now: Date, sentAt: string | null = null…`
+- `function livePieces(days: Array<{ day: string; piece_id?: string | null; pieces?: Array<{ id: string; stage?: { state?:…`
 - `function editionApprovedLabel(v: ViewEdition): string | null`
 - `class EditionBindError`
 - `async function checkEditionBind(db: SupabaseClient, week: string, body: Body): Promise<void>`

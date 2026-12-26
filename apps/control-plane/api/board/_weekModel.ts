@@ -1647,7 +1647,10 @@ function editionItem(d: DayView, e: ViewEdition): ModelItem {
     when: k === 1 && approved && e.approved_at ? e.approved_at.slice(0, 10) : null }))
   // Format 2 (Ruling, Krish, 2026-12-02): the question's evidence and the week in numbers are checked as the news is, so
   // the line counts every claim he approves, not only the news section's items.
-  const counts = `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${e.sources.length} ${e.sources.length === 1 ? 'claim' : 'claims'}, each checked against its original source`
+  const claims = `${e.sources.length} ${e.sources.length === 1 ? 'claim' : 'claims'}, each checked against its original source`
+  // A week in which no piece ran says so (config/weekly-edition.json no_piece_week, news_only).
+  const counts = e.pieces.length ? `${e.pieces.length} ${e.pieces.length === 1 ? 'piece' : 'pieces'} and ${claims}`
+    : `no piece ran this week, so it carries news only, with ${claims}`
   const line = approved
     ? `Approved for send. The posting program schedules it on Substack for 08:00 New York time on ${d.label}, then checks that it is scheduled correctly. Nothing else is sent.`
     : e.state === 'changed' ? (e.why || 'The newsletter changed after you approved it, so please read it and approve it again.')
