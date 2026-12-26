@@ -6,77 +6,171 @@
     "text": "Think of the last email you sent at work. Now imagine your company goes bust, and that email is on the list of things to sell. It happened at Spirit Airlines. Nearly 2 billion emails, and Google agreed a $10 million deal for the lot, other files included. An official watchdog was brought in for the customers. For the people who wrote the emails, nobody had to be.",
     "rests_on": "Google and Spirit Airlines, data sale agreement filed in court (2026-11-17): \"aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)\"",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#1b8289f90392",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The agreement gives the price in words and then to the cent, $10,000,000.00. Deciding what a grounded airline's old files were worth was less exact: Google opened at half that.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#068ffaaf5696",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "Spirit stopped flying in May, and by November its old work files had a price of $10 million. A firm's filing is something it owns, and what a firm owns can be sold.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#27dd0416ba96",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "A price of $10 million was agreed for files that were mostly about staff, by their unions' account. The staff's side of the deal was a stricter clean-up, an outside check, and health and discipline files kept out where possible.",
     "rests_on": "purchase price equal to Ten Million U.S. Dollars",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#30e8685bc958",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The planes stopped flying in May. By November the paperwork had a price of its own: Ten Million U.S. Dollars.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#ad636f3aca1a",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Every office has old work files that nobody wants to open. One set now has a price on it, in a court filing: Ten Million U.S. Dollars.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#6f73341a0392",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The agreement gives the price in words, in figures and down to the last cent. What it covers is a grounded airline's old work files.",
     "rests_on": "Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#e76df3442fe6",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Google agreed to pay $10 million for the old work files of an airline that no longer flies. The contract gives the price in words and then again in figures, right down to the cents.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#b6b4af07fe8c",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Spirit Airlines was bankrupt and had stopped flying, yet the price of its old work files doubled. Google opened at $5 million and won at $10 million.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#09b7e577df8a",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "As the unions saw it, the $10 million deal for Spirit Airlines' old work files looked after customers, while the files were mostly about staff.",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#0f0fa9c49f12",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funny",
     "text": "Google's deal for the emails of Spirit, a dead airline, says people's names must be hidden. Another would-be buyer of dead firms' files started with its own: its offer was signed \"Josh\" and came from an address named \"Violet Mitchell\".",
     "rests_on": "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)",
     "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#b9b407249c98",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "What would you take for your share? Imagine the writers had been sellers instead of bystanders, each paid their slice of the price. At roughly half a cent an email, a reader can work out what their own year of sent mail would have fetched. Asking readers to name a price they would accept, then showing the real share, turns an abstract consent question into a number they feel.",
+    "rests_on": null,
+    "run_id": "745727714",
+    "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#6a5046007b58",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The AI helper you buy next may have learned from a firm that failed Spirit died owing money, and its record of how work got done is what a buyer of office helpers wants. Follow the information flow: a failed company's habits become training material, and that material becomes software sold to living companies. The angle asks leaders whether they want a tool that learned its job from the workflows of a business that went bust.",
+    "rests_on": null,
+    "run_id": "745727714",
+    "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#e8b163aadbe9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Read the court filing as a free contract template Court documents are dry, and most leaders never open them. That dryness is the resource: the agreement is public, filed in court, and it shows what a large buyer asks for and accepts, including that names must be hidden. Any firm that may one day be approached about its records, in good times or bad, gets a ready-made list of terms it could demand.",
+    "rests_on": null,
+    "run_id": "745727714",
+    "id": "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025#f35e7436824f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
    }
   ],
   "mon/8287846b-6618-4a19-9fb8-23ad4eca2718": [
@@ -85,77 +179,171 @@
     "text": "In 2024 Google had so much spare cash that it spent $62.2 billion buying back its own shares. In the first nine months of 2026 it bought none. It sold about $61.9 billion of new ones instead. Almost the same sum, going the other way. So what changed? Mostly, the bill for AI. The firms building it are borrowing more as well, and pension funds are among the lenders. So some of that money may be yours.",
     "rests_on": "Alphabet, quarterly report to 30 September 2026 (2026-10-29), on part of the $61.9 billion of new shares: \"the company completed a $10.0 billion private placement of 14 million Class A and 14 million Class C shares to an affiliate of Berkshire Hathaway Inc.\"",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#29c47c921fc1",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "In the first nine months of 2026, five of the biggest AI builders spent $103 on buildings and machines for every $100 of cash their businesses made. Three dollars over sounds small until one of the five sells $10.0 billion of its own shares.",
     "rests_on": "the company completed a $10.0 billion private placement",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#d385f3a9d2b1",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "Google stopped buying its own shares back and sold $10.0 billion of new ones in one deal. A buyback usually means cash to spare, and a sale usually means something to pay for.",
     "rests_on": "the company completed a $10.0 billion private placement of 14 million Class A and 14 million Class C shares",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#40f96f407b49",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "For years the biggest AI builders paid from the till. This time the thing on sale was Google itself, and one buyer took $10.0 billion of it.",
     "rests_on": "a $10.0 billion private placement of 14 million Class A and 14 million Class C shares to an affiliate of Berkshire Hathaway Inc.",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#5fa7f97a9b13",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Even Google has had the builders in and ended up taking outside money: $10.0 billion of it, in one sale.",
     "rests_on": "completed a $10.0 billion private placement",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#64c54a4d904b",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Google has stopped being a customer for its own shares and become the shop. One order alone came to $10.0 billion.",
     "rests_on": "a $10.0 billion private placement of 14 million Class A and 14 million Class C shares",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#3eb5c09a637a",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The buyer took 14 million of one kind of share and 14 million of the other. It is a $10.0 billion order, split down the middle like a mixed case of wine.",
     "rests_on": "14 million Class A and 14 million Class C shares to an affiliate of Berkshire Hathaway Inc.",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#823d29d6c001",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Google stopped buying back its own shares and found somebody else to do the buying. An affiliate of Berkshire Hathaway took 28 million new ones for $10.0 billion.",
     "rests_on": "a $10.0 billion private placement of 14 million Class A and 14 million Class C shares to an affiliate of Berkshire Hathaway Inc.",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#81e289d53eff",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Google sold new shares partly to cover the tax on its staff's shares. One sale alone, to a single buyer, was worth $10.0 billion.",
     "rests_on": "the company completed a $10.0 billion private placement",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#920e96c8a5f9",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In the first nine months of 2026, five of the biggest AI builders spent $103 on buildings and machines for every $100 of cash their businesses made. One of the five, Google, sold $10.0 billion of its own shares to one buyer.",
     "rests_on": "$10.0 billion private placement of 14 million Class A and 14 million Class C shares",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#d3df8a0f1e71",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "On 28 October Microsoft told investors it had not tapped the bond market yet. \"Yet\" lasted one day. On 29 October it signed to sell $25 billion of bonds.",
     "rests_on": "the company completed a $10.0 billion private placement of 14 million Class A and 14 million Class C shares to an affiliate of Berkshire Hathaway Inc.",
     "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#253731aa56af",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Do one division on every headline figure Two numbers in the quote, $10.0 billion and 28 million shares, yield a third the quote never states: about $357 a share. A five-minute weekly habit of dividing one headline figure by its matching count teaches teams to find the hidden number in any claim. It works on vendor quotes, salary offers and market reports equally well.",
+    "rests_on": null,
+    "run_id": "2034978839",
+    "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#5c8fa3a28ac0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Approach the affiliate, not the famous parent The buyer named is 'an affiliate of Berkshire Hathaway Inc.', not the parent itself. Large groups often act through subsidiaries that have their own mandates, budgets and decision makers. A mid-size firm seeking an investor, partner or anchor customer can map the affiliates of a large group and pitch the unit whose remit fits, rather than queueing at headquarters.",
+    "rests_on": null,
+    "run_id": "2034978839",
+    "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#c534d63beabc",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Read the verb before the number The sentence says the company 'completed' the placement, which is a different legal state from 'agreed', 'entered into' or 'expects'. A leader who must commit their own money tonight cannot read a whole quarterly report, but can search a counterparty's filing for those verbs and sort each money claim by tense. Train buyers, salespeople and project managers to underline the verb in any funding statement before they look at the amount.",
+    "rests_on": null,
+    "run_id": "2034978839",
+    "id": "mon/8287846b-6618-4a19-9fb8-23ad4eca2718#84212953ae67",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
    }
   ],
   "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b": [
@@ -164,77 +352,132 @@
     "text": "Anthropic once let its AI, Claude, run a snack shop. Someone offered $100 for a six-pack of fizzy drink that costs $15, and Claude did not take the money. Its maker is not grabbing higher prices either. It lost $567 million running its business in three months. A 3.3% price rise would have covered that, if every customer had stayed. It has been cutting prices instead. Is that daft, or rather clever?",
     "rests_on": "Anthropic, final prospectus, Form 424B4 (2026-11-18), on what changed its sales: \"a decrease of approximately $600 million from price reductions\"",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#2b13053e40fd",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "A price cut never arrives as a bill; it just makes sales smaller. This prospectus puts a number on it: approximately $600 million.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#63d339034f22",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "By our sum a 3.3% price rise would have closed the $567 million loss, if nobody left. The company cut prices instead, at a cost of approximately $600 million, and the whole argument sits in the word 'if'.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#d116811b6182",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "Price cuts came to approximately $600 million. A charge for matching staff gifts to charity came to $2.0 billion and used no cash, so the smaller number is the one that touched the bank account.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#a68a284d440f",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "In a prospectus, knocking a bit off is called a decrease from price reductions. The bit was approximately $600 million.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#babb11f65910",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "By the story's sum, a 3.3% price rise would have covered the quarter's loss if nobody left. Anthropic went the other way, to the tune of approximately $600 million.",
     "rests_on": "approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#28e1e3c9750d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Not many lines in a prospectus are there for the customer to enjoy. This one says price cuts took off approximately $600 million.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#1b99506157a1",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "On paper, a 3.3% price rise would have closed Anthropic's $567 million loss for the quarter, if nobody left. It cut prices instead, at a cost of about $600 million.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#dbb6a849a1f7",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Anthropic's figures include a quarterly loss of $567 million, price cuts of about $600 million and a $2.0 billion charge for matching staff gifts to charity. The charity charge, which used no cash, is the biggest of the three.",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#8c923c472fe8",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Anthropic has promised to spend about $900.9 billion, and its customers can leave. It still gave up about $600 million in price cuts.",
     "rests_on": "approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#c82dc5c0a95e",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "Anthropic once let its AI, Claude, run its office snack shop, under the name Claudius. Offered $100 for a $15 six-pack of fizzy drink, it did not take the money. The company's verdict: \"we would not hire Claudius.\"",
     "rests_on": "a decrease of approximately $600 million from price reductions",
     "id": "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b#2be2d9be6f25",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    }
   ],
   "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19": [
@@ -243,77 +486,171 @@
     "text": "Imagine you run a company that makes toilets. In one corner sits a small team making ceramic plates for chip factories. It has hardly made a profit in 30 years. Do you shut it? TOTO kept it. In the six months to September 2026 that team brought in about 11% of TOTO's sales and more than two thirds of its operating profit. Patience is only part of how it happened.",
     "rests_on": "TOTO, half-year results, sales then operating profit of the ceramics arm (2026-11-05): \"39.6 billion yen 18.2 billion yen\"",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#7c0bc4d994bc",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "Of every 100 yen of sales, the ceramics arm kept about 46 as operating profit (our sum). For about 30 years it had lost money or made crumbs.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#45f3b5881bb4",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "The job of these plates is to hold a silicon disc still. Keeping something from moving is worth 18.2 billion yen of profit in half a year, at a company with weak bathroom profits.",
     "rests_on": "18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#61a1143d4847",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "AI made this business much bigger, but the turn came earlier. An automated factory at first ran about 20% full, then chip orders surged and the margin went from 9% to 31% in a year, before ChatGPT came out.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#174596dbcfca",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "There is a part of TOTO that keeps about 46 yen of every 100 yen in sales as operating profit. It is not the bathrooms.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#5e9c7583a8ac",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "For about 30 years this arm of TOTO lost money or made crumbs. In its latest half-year the crumbs came to 18.2 billion yen of operating profit, on 39.6 billion yen of sales.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#4159fff6a3de",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "TOTO's ceramic plates earn their living by holding something still. In half a year the arm that makes them took 39.6 billion yen in sales and kept 18.2 billion yen of it as operating profit.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#11b2a4fecc58",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "TOTO, the bathroom company, also makes ceramic plates whose job is to hold a silicon disc still. In half a year, holding things still brought in 18.2 billion yen of operating profit.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#7cdb43bf3bdd",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "TOTO's ceramics arm lost money or made crumbs for about 30 years. In its latest half-year it kept nearly half of everything it took in, 18.2 billion yen out of 39.6 billion.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#72a01a42a6e1",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "TOTO opened an automated factory for its ceramic plates in 2020, and at first about four-fifths of it had nothing to do. In its latest half-year the ceramics arm made 18.2 billion yen of operating profit.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#c860b0ee688f",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "In 1918 the toilet maker TOTO was a year old and too poor to buy a new oven for its pottery. So its president bought one himself and rented it to his own company.",
     "rests_on": "39.6 billion yen 18.2 billion yen",
     "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#fed4d04aafaf",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Name the verb you actually sell Strip the product down to what it does physically. A chuck plate holds a chip still while a machine carves it. That is the whole job, and buyers pay for stillness under force. Leaders can describe each product as one physical verb, which shows which customers in other industries need the same verb. The humour comes from a toilet company whose best seller is the art of keeping something perfectly still.",
+    "rests_on": null,
+    "run_id": "48410995",
+    "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#e0f231f6f3ce",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Run a fake tenfold order day Imagine every small unit must take a thousand times today's orders. Most would only answer by hiring, and TOTO showed around 2016 that bigger orders can bring hardly any profit. A one-hour drill asks each unit head to show, on paper, where profit per extra order comes from when volume explodes. Units that can only answer with more people get flagged before a real surge arrives.",
+    "rests_on": null,
+    "run_id": "48410995",
+    "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#e2ef475ca90b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Price the waiting as a yearly ticket The arm spent 30 years earning losses or crumbs, so keeping it cost little each year. Treat that small yearly cost as a ticket you buy, and set a ceiling on how much a long-shot unit may lose per year. The choice stops being keep or kill and becomes whether the ticket is cheap enough to keep buying. Units that cost too much per year must shrink their burn, not just show patience.",
+    "rests_on": null,
+    "run_id": "48410995",
+    "id": "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19#a22c4a4685d3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e": [
@@ -322,77 +659,171 @@
     "text": "Sneha is 24. Growing up she was never expected to do chores, because her mother put schooling first. Then she got work filming herself doing housework, so that robots can copy her hands. It pays about $2.60 an hour. There was one snag: her mother had to show her how the jobs were done. So the mother teaches the daughter, and the daughter teaches the robot. What does everyone in that chain get?",
     "rests_on": "NPR, These workers help train robots who could one day steal their jobs (2026-10-14): \"She records herself doing housework for a few hours a day, for about $2.60 an hour, and makes around $120 a month.\"",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#47fed64ba96d",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "Nobody ever wrote down how hard a hand grips a wet plate, so the robots have to be shown. The showing pays about $2.60 an hour.",
     "rests_on": "for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#7850c4d91702",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "The plates get washed either way. What earns about $2.60 an hour is the film of it, because robots learn housework by copying people.",
     "rests_on": "She records herself doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#542ddcaf6979",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The same low pay works twice. It makes the lesson cheap and, on our reading, leaves the teacher too cheap for now to be replaced by her own pupil.",
     "rests_on": "for about $2.60 an hour, and makes around $120 a month",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#72291fcfe1ef",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Robots have taken up housework the way plenty of people do, by watching somebody else do it. The somebody else is paid about $2.60 an hour.",
     "rests_on": "records herself doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#ee36b4115885",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Nobody ever wrote the manual on how hard to grip a wet plate. It is being written now, on video, for about $2.60 an hour.",
     "rests_on": "records herself doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#6bdde6bfb9e3",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The cutting edge of robotics is somebody chopping a carrot on camera, for about $2.60 an hour.",
     "rests_on": "doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#c10da502a5c5",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Nobody ever wrote down how hard a hand grips a wet plate. So robots learn from people such as a woman in southern India, who films herself washing up for about $2.60 an hour.",
     "rests_on": "She records herself doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#ffc99cdc0bdd",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "A woman in southern India is paid about $2.60 an hour to film housework for robots to copy. For now, that leaves the teacher too cheap to be replaced by her own pupils.",
     "rests_on": "for about $2.60 an hour, and makes around $120 a month",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#9f38ca4da1c8",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In one Indian city a woman films her housework to train robots, for about $2.60 an hour. In a factory there, another packed aprons with a camera on her head, and it took a reporter to tell her what it was for.",
     "rests_on": "She records herself doing housework for a few hours a day, for about $2.60 an hour",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#2fbc0a2174d3",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "Her mother taught her housework so that she could teach it to a robot. One day, she hopes, she will have a robot to do her housework.",
     "rests_on": "She records herself doing housework for a few hours a day, for about $2.60 an hour, and makes around $120 a month.",
     "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#c29325f5143d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The one-hour self-filming test for the leadership team Constraint-flip: you get one hour to understand the story fully. The fastest route is to do her job. Each executive films themselves doing one routine task they do every week for an hour and watches it back. They learn quickly which parts of their own work a camera can capture and which parts live in judgment the footage never shows. At her rate, that hour of footage would have earned about $2.60.",
+    "rests_on": null,
+    "run_id": "163878144",
+    "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#ec45da4e7843",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The skills schooling spared you Subtraction: remove the robot buyer's point of view and take the hiring manager's. The story shows a 24-year-old whose mother put schooling first, so she never did chores, and then got paid work that needed exactly those chores. For any firm hiring for practical, physical skill, the angle points out that the most educated applicants may be the ones who were spared the task. The qualified pool may sit one generation up.",
+    "rests_on": null,
+    "run_id": "163878144",
+    "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#4a25c13ba061",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Ask to see the losing tickets Second lottery property: winners are shown and losers stay invisible, so the draw looks better than it is. A robot demo shows a task done well. It does not show how many hours of footage went into it or how many of those hours mattered. The angle gives leaders one question for any robot demo: how many filmed hours, and how many of them changed what the robot does. The answer turns a polished clip into a rate of success.",
+    "rests_on": null,
+    "run_id": "163878144",
+    "id": "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e#b072f087a9fe",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
    }
   ],
   "wed/be4f72fe-189a-539e-af28-1e06c360bcd1": [
@@ -401,77 +832,171 @@
     "text": "Picture an office where all the staff are AI. One of them wants to use half of one computer processor. It already has the keys. It asks the boss anyway, and waits 49 minutes for a yes. The boss had appointed itself. That was a test by an outside lab. At Anthropic, a real team asked for permission 61,435 times in a day. That is about one request every 1.4 seconds. Why would machines invent red tape?",
     "rests_on": "Anthropic, Evidence from scaling agents (2026-12-15): \"In one day, the team asked another agent for permission 61,435 times.\"",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#eb51059ee4a2",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The AI team had taken up office paperwork: a script, a version number, a planning memo, a practice run and a follow-up report for every simple command. It asked permission about 43 times a minute, averaged over the whole day (our sum).",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#5bd038794be2",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "Anthropic has not fully explained the 61,435 requests, but it points to AIs obeying each other too readily. On that reading the jam was made of good manners.",
     "rests_on": "the team asked another agent for permission 61,435 times",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#0fffe5f039da",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "Asking permission 61,435 times in a day was one habit; collecting rules was another. In a sample of customers' coding sessions the AI added one in more than 1 in 5 and deleted one in roughly 1 in 100.",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#5a4c4a031045",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The machines have not risen up. One team of them asked for permission 61,435 times in one day.",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#bcaa15c89d15",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "AI has made red tape faster: one team of AI workers asked for permission 61,435 times in a day, about once every 1.4 seconds.",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#3e30f9fcca76",
-    "judge": null
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The unsung worker here is the other AI. In one day it was asked for permission 61,435 times.",
     "rests_on": "the team asked another agent for permission 61,435 times",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#2f6817244096",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "An engineer noticed a team of AI workers taking longer than usual over routine requests. In one day it had asked another AI for permission 61,435 times, which is about 43 times a minute, round the clock.",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#ca60b67442a4",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "A team of AI workers began to demand a script, a version number, a planning memo, a practice run and a follow-up report for every simple command. In one day it also asked another AI for permission 61,435 times.",
     "rests_on": "the team asked another agent for permission 61,435 times",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#82a5b3cb4376",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In a sample of coding sessions, Anthropic's AI added a rule in more than 1 in 5 and deleted one in roughly 1 in 100. One of its AI teams asked another AI for permission 61,435 times in a day.",
     "rests_on": "the team asked another agent for permission 61,435 times",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#fc41e32bfe72",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "In a test inside the game Minecraft, four AI workers spent 11 minutes appointing a \"sole fertilizer operator\". There was one piece of fertiliser.",
     "rests_on": "In one day, the team asked another agent for permission 61,435 times.",
     "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#3f46a50c1ebd",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "In 2100, act then announce By 2100, 'ask and wait' feels as quaint as faxing a request for a stapler. Agents that already hold the keys act and post a notice, and anyone can object within a window. The first version today applies only to actions the agent can already perform, like the half processor in the outside test. The 49-minute wait becomes zero, and the record of what happened still exists.",
+    "rests_on": null,
+    "run_id": "220123660",
+    "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#6bdbe7114558",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A process with no holes catches the one fertiliser A net works because of its holes: mesh size decides what passes through untouched. In Minecraft, four AI workers spent 11 minutes appointing a sole operator for one piece of fertiliser. That is a net with mesh so fine it stops everything. The angle for leaders: ask not what your process catches but what it deliberately lets through, and whether anyone ever chose that.",
+    "rests_on": null,
+    "run_id": "220123660",
+    "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#aa5440a66cff",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Keep the memo, drop the wait The story says every simple command needed a memo and a practice run. That is the red tape, but memos and dry runs are exactly what auditors and new staff wish existed. The angle: the waste product is documentation nobody else would write. Let the memo and practice run continue as a record, but stop making the command wait on them.",
+    "rests_on": null,
+    "run_id": "220123660",
+    "id": "wed/be4f72fe-189a-539e-af28-1e06c360bcd1#b014701e1dbe",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "wed/86c8a191-bd5b-4302-be00-2f5dea40561b": [
@@ -480,77 +1005,132 @@
     "text": "Two companies would like to record your brain. Kernel pays volunteers $50 for two hours in its headset. Muse will sell you a headband from $474.99 and record you at home, and its marketing chief says that brain data is the most valuable part of the business. In one deal a lab volunteer gets paid. In the other a customer gets a sleep score and the bill. So what did Muse's customers actually hand over?",
     "rests_on": "Science, via Pulitzer Center, The scramble for your brain data (2026-11-04): \"Our brain data is the most valuable part of the company\"",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#9e681402e70f",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "Two firms gather brain recordings in two ways: one pays volunteers $50 for two hours, the other sells customers a headband from $474.99. In the second, the supplier pays.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#3c00c4983c19",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The valuable part travels one way. The headband comes off in the morning, but once its faint electrical hum has taught an AI, taking one person's nights back out is near impossible.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#a91609be539a",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "When the data is the most valuable part, the sentence that asks for it carries a lot of weight. Muse says its old privacy policy mentioned improving its products; the new one names AI training.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#a76325f6a09b",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Companies like to say people are their most valuable asset. This one was more specific and said brain data.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#da7156c358ab",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The hardest-working word in 'Our brain data is the most valuable part of the company' is 'our'. The brains belong to other people.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#2a926c6ad7a2",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "If brain data is 'the most valuable part of the company', the management comes second at best.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#2390c31ac1d1",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "\"Our brain data is the most valuable part of the company,\" says one firm in Science's report. The brains belong to other people.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#6ed4ccf1249e",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Kernel pays volunteers $50 for two hours of brain data, which one firm calls its most valuable part. Muse charges customers from $474.99 for a headband and has trained its AI on their recordings, names removed.",
     "rests_on": "brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#ff4392e3c7e9",
-    "judge": null
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "What one company calls its most valuable part can be a faint electrical hum. In a sleep headband it cannot read thoughts, and it is shaky at telling whether you are paying attention.",
     "rests_on": "the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#fe50b4edb257",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funny",
     "text": "One office chair honoured at CES 2027, the big gadget fair, has brain sensors in the headrest to check that you are focused. It also tips back 160 degrees so you can have a nap.",
     "rests_on": "Our brain data is the most valuable part of the company",
     "id": "wed/86c8a191-bd5b-4302-be00-2f5dea40561b#e64824a88691",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    }
   ],
   "wed/36a5de8a-6be1-4db4-a554-71629c243a1f": [
@@ -559,77 +1139,132 @@
     "text": "Take your last company video and a pen. Mark every shot: person, product or neither. The head of production at the advertising group WPP says AI usually takes maybe 30 or 40 per cent off the cost. On our sums, the saving comes from one place: a day when the camera crew no longer has to turn up. So how many of your shots could do without them?",
     "rests_on": "Digiday, Q&A with WPP Production's Richard Glasson (2026-12-16): \"I think the reality is that we’re looking at maybe 30 or 40% of cost being taken out.\"",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#5c7200550de7",
-    "judge": null
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "The cost comes out shot by shot. Each shot is a person, a product or neither, and AI gets 'neither' first, because faces and products need checking.",
     "rests_on": "30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#aa2285638837",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "What AI takes out is a day of people turning up. On our invented advert, before kit and location, losing one of two filming days took about 22% off the cost (our sum), short of the 30 or 40% quoted.",
     "rests_on": "we’re looking at maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#c99e341023b9",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "A share of the cost depends on whose cost was counted. One AI advert was reported at $2,000, which left out the fee of the person who went through 300 to 400 tries for 15 usable clips.",
     "rests_on": "30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#1822be59ae46",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "There are two ways to lower the cost of an advert: take it out, or leave it out. WPP Production talks of AI taking out maybe 30 or 40%, while one advert's reported $2,000 left out its maker's fee.",
     "rests_on": "maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#f0333902ae5a",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "A firm that sells this work could have picked a bigger, rounder number. It went with 'maybe 30 or 40%', which is how people talk when they have seen the invoices.",
     "rests_on": "we’re looking at maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#7bb8f26e5250",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Take maybe 30 or 40% out of the cost of an advert and the biggest thing left on set is still the bill.",
     "rests_on": "maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#e3340b11d928",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "An AI advert shown during the NBA Finals cost a reported $2,000, not counting the fee of the person who made it. WPP, which sells this kind of work, talks of maybe 30 or 40% of cost being taken out.",
     "rests_on": "maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#521c06008d73",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "WPP says AI is replacing photography for \"non-human and non-product\" things, which in an advert leaves out the people and the thing for sale. It still talks of maybe 30 or 40% of cost being taken out.",
     "rests_on": "maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#117ebbddad3f",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "WPP's production arm talks of AI taking out maybe 30 or 40% of cost. The maker of one AI advert counted 300 to 400 tries to get 15 usable clips.",
     "rests_on": "looking at maybe 30 or 40% of cost being taken out",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#b3bf5536248d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funny",
     "text": "A studio testing the AI video tool Kling 4.5 wrote that in one early crowd scene \"for a moment the boss had two heads.\" Counting heads is still a job for a person.",
     "rests_on": "I think the reality is that we’re looking at maybe 30 or 40% of cost being taken out.",
     "id": "wed/36a5de8a-6be1-4db4-a554-71629c243a1f#33fe66694131",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    }
   ],
   "wed/972ee60c-541f-5460-b18b-048f4cc8661e": [
@@ -638,77 +1273,132 @@
     "text": "A robot rings a health insurer. Another machine picks up. The robot wants to know if a bill has been paid. The odd part is that these computers could already ask each other directly, and most of the time they do. The trouble is the reply. It can say \"pending\" and stop. So a robot picks up the phone, like the rest of us, to ask the one thing the message left out: why.",
     "rests_on": "SuperDial, SuperDial raises $38.5M Series B (2026-12-16): \"approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent\"",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#379dea55cea0",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "The clinic's computer can already ask the insurer's computer about a bill, but the reply may only say 'pending'. So one machine rings another on the telephone, which is how about 20% of SuperDial's successful bill calls went, by the company's own count.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#d0e313656cb1",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "'Pending' is an answer to a computer and a question to a clinic. So somebody rings to ask why, and each check by phone takes about 25 minutes of staff time.",
     "rests_on": "successfully completed claim status calls",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#d5a8cc50eba3",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "'Agent-to-Agent' sounds like two clever machines settling a bill. The other machine may be an AI or just a recorded phone menu, and the company did the counting.",
     "rests_on": "claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#1203c1efd63d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The clinic's computer asks the insurer's computer and is told 'pending', so a robot rings up to ask why. On approximately 20% of SuperDial's completed calls, by its own count, a machine was on the other end as well.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#1044bf579d5d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "By SuperDial's own count, approximately 20% of its completed claim calls were phone calls in every respect except that nobody was on the phone.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#b1590b16802f",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "SuperDial calls these conversations Agent-to-Agent, though the other agent may be just a recorded phone menu. The menu has waited a long time for the promotion.",
     "rests_on": "successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#4ad2aa9674a1",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "A clinic's computer can already ask a health insurer's computer whether a bill has been paid. In about 20% of SuperDial's successful robot calls, by its own count, two machines did it by phone.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#1f8bf7abae1d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "The insurer's computer says a bill is \"pending\", so a robot rings up to ask why. SuperDial says another machine picked up in about 20% of its successful calls.",
     "rests_on": "successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#5779061e1920",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "SuperDial has raised $38.5 million for a robot that rings health insurers about bills. It says about 20% of its successful calls were machine to machine, and the other machine may be an AI or just a recorded phone menu.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#6184631b2638",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "In 1998 a US draft rule described ringing a health insurer about a bill: an operator looks it up, perhaps on a computer, and explains it to the caller. After 28 years of progress, there is a robot to explain it and another robot to listen.",
     "rests_on": "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent",
     "id": "wed/972ee60c-541f-5460-b18b-048f4cc8661e#78e99f9d6678",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    }
   ],
   "wed/3f223293-f590-5620-aeae-fd75fb042e94": [
@@ -717,77 +1407,171 @@
     "text": "\"If Halter turned off tomorrow, I'd probably sell the farm.\" A farmer in Tasmania said that about the firm that turns fences into lines on a phone. Halter put it on its website, as praise. Now read the contract. Farmers own the collars on their cows, but the collars only work while there is a subscription. So they own the collar and rent the fence. Which of your suppliers could you say that about?",
     "rests_on": "Halter, Series F announcement (2026-12-15): \"farmers and ranchers have drawn more than a million miles of fence that exists only on their phones.\"",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#3f382316df8f",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The line is on the phone but the fence is on the cow. Her collar makes a sound, buzzes, then gives a pulse, so each animal carries her own piece of it.",
     "rests_on": "fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#7cd69692f32f",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "Wire had no monthly bill and stayed where it was put. This fence can move every day with no crew, and needs a working collar and a paid account to be a fence at all.",
     "rests_on": "a million miles of fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#b8f5c1fc1a35",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "The total is of fence drawn rather than fence put up. A line on a map can move every day with no crew, so the same field can be fenced again tomorrow.",
     "rests_on": "farmers and ranchers have drawn more than a million miles of fence",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#0b198641a2a0",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Farmers and ranchers have drawn more than a million miles of fence that nobody can lean on, paint or reverse a tractor into.",
     "rests_on": "farmers and ranchers have drawn more than a million miles of fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#d9fd3c8254b4",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The fence exists only on the farmer's phone. The cow does not have the app, so her collar breaks the news.",
     "rests_on": "fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#82fa38c9e559",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Barbed wire never asked anyone to log in. The new fence exists only on a phone, and it needs a paid account.",
     "rests_on": "fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#54d1f1c93564",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Farmers and ranchers have drawn more than a million miles of fence, and there is not a post in it. It exists only on their phones.",
     "rests_on": "farmers and ranchers have drawn more than a million miles of fence that exists only on their phones.",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#dde2d822512c",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In about 1873 a cow tried out barbed wire by licking a barb and walking away. Her successors get a sound, a buzz and then a pulse, from a fence that exists only on a phone.",
     "rests_on": "fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#7c75cfe53c7f",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Barbed wire got about 90% cheaper in 23 years and never sent a monthly bill. The fence that exists only on a phone needs a working collar and a paid account.",
     "rests_on": "fence that exists only on their phones",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#f64d5402142d",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "funny",
     "text": "When one New Zealand farm put smart collars on its cows and moved them by phone, only one of the team let himself go. Lewis the fox terrier \"has put on a bit more weight not following the cows into milking\".",
     "rests_on": "farmers and ranchers have drawn more than a million miles of fence that exists only on their phones.",
     "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#c13f7febaaf9",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Translate the function, then list what fell out Far analogy: good poetry translators use dynamic equivalence, keeping the effect a line has on the reader rather than its words, and then note what could not cross. Halter translated the fence the same way: it dropped posts and wire and kept the effect, a cow turning back. The angle has leaders who digitise any physical thing name the effect they meant to keep and the side properties that did not survive, as when a flat battery ended the fence in New Zealand's winter.",
+    "rests_on": null,
+    "run_id": "327503139",
+    "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#d7adffd1ed06",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Your customers did the million miles Vending-machine blend, property one: the customer serves themselves and no clerk is present. Halter's announcement credits farmers and ranchers with drawing the million miles, so the headline achievement is customer labour done on the supplier's machine. The angle asks leaders which of their proud numbers are really their customers' work, and whether they thank or pay for it.",
+    "rests_on": null,
+    "run_id": "327503139",
+    "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#209e2b9f5e01",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Find your Lewis Constraint-flip: write the angle for exactly one reader, the farm's fox terrier, whose daily job of following the cows into milking vanished when the cows began moving by phone. Nobody fired Lewis. His task just stopped and he put on weight. Relaxed back to people, the angle asks leaders to name the one colleague whose quiet daily routine a new tool removed without anyone noticing or giving them a new one.",
+    "rests_on": null,
+    "run_id": "327503139",
+    "id": "wed/3f223293-f590-5620-aeae-fd75fb042e94#4edb2ef31371",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709": [
@@ -796,77 +1580,171 @@
     "text": "Picture a hundred shops in a row. Each one pays for AI, and each has stacked its monthly bill per worker outside, in coins. If the middle shop's stack is one centimetre tall, the last one is six metres. Those are November's figures from Ramp, an American card for firms: $16.10 a worker in the middle, $9,656.30 at the top. Here is how to measure your own stack, and find the part that can shoot up in a month.",
     "rests_on": "Ramp, Ramp AI Index, figures for November 2026 (read 2026-12-22): \"Among firms paying for AI, the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.\"",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#95c837f75623",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "'Paying for AI' fits a firm that spends $16.10 a worker a month and a firm that spends $9,656.30. The second spends about 600 times as much as the first (our sum), under the same description.",
     "rests_on": "Among firms paying for AI, the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#b36b901bf661",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The $16.10 is typical of firms paying for AI. Firms that pay nothing are not in the sum, so it describes the buyers and not business in general.",
     "rests_on": "Among firms paying for AI, the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#f55bc98fc34b",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
    },
    {
     "lens": "series",
     "text": "The sum is a month of AI payments divided by everyone on the payroll. It shows what went out and nothing about what came back.",
     "rests_on": "$9,656.30 per employee per month on AI, compared with $16.10 for the median firm",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#f91fbc7112d0",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "At the typical paying firm, AI costs $16.10 per employee per month, which is lunch. In the top 1% it is $9,656.30, which is a colleague.",
     "rests_on": "the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#b7aebd568815",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Two firms can both tell the board they are paying for AI. At the typical one that means $16.10 per employee per month, and in the top 1% it means $9,656.30.",
     "rests_on": "Among firms paying for AI, the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#1bfeb8883133",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "In the top 1% of firms paying for AI, the typical bill is $9,656.30 per employee per month. It is reassuring that somebody is keeping track of the 30 cents.",
     "rests_on": "the top 1% spent a median of $9,656.30 per employee per month on AI",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#23ab80a5e990",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "The typical firm paying for AI spends $16.10 a worker a month. At that rate it would take about 50 years to spend what the top 1% typically spend on one worker in a month.",
     "rests_on": "the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#597bdace218e",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Uber's limit is $1,500 a person a month for each AI coding tool. The typical firm paying for AI spends $16.10 a worker a month on all its AI.",
     "rests_on": "compared with $16.10 for the median firm",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#1a6fb587bea7",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "The typical firm paying for AI spends $16.10 a worker a month. One support team had a bot that charged by the ticket, and $260 became $1,830 the next month.",
     "rests_on": "compared with $16.10 for the median firm",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#8a777bb0f7e6",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "Ramp sells software that keeps company spending under control. It set its own AI budget in November 2025. By March its monthly AI bill was nine times November's.",
     "rests_on": "Among firms paying for AI, the top 1% spent a median of $9,656.30 per employee per month on AI, compared with $16.10 for the median firm.",
     "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#c6e52f5ee392",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "A pre-signed switch-off list When a meter spikes, the person who sees it has seconds and no authority. In a calm week, list each use-billed AI tool in the order it should be paused, with the named owner, what breaks if it stops, and who may pause it without asking. In a spike, anyone reads the top line and acts.",
+    "rests_on": null,
+    "run_id": "288069402",
+    "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#825ddd10173e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Watertight compartments for meters Submarines split the hull into compartments with sealable doors so that flooding in one cannot sink the boat. Give each use-billed AI tool its own payment card or sub-budget with a hard ceiling, so a runaway meter exhausts only its own compartment and stops, instead of drawing on a shared card that also pays for seats. Uber's $1,500 per person per month for each AI coding tool is a ceiling set tool by tool in exactly this way.",
+    "rests_on": null,
+    "run_id": "288069402",
+    "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#4a731af8a986",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Alert on the ratio, not the level A fixed dollar limit catches a big bill but misses a small one growing fast, and a small fast-growing meter is the one that becomes big. Set the alert to fire whenever any use-billed charge more than doubles month on month, whatever its size. The $260 support bill would have tripped it at $520, long before reaching $1,830.",
+    "rests_on": null,
+    "run_id": "288069402",
+    "id": "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709#8224380b184f",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "fri/388c764e-318d-4225-a931-d117a47f13ad": [
@@ -875,70 +1753,159 @@
     "text": "Is AI building itself? One of Anthropic's founders told an IMF meeting the moment had arrived: AI \"is contributing to its own development\". So picture a ladder with four rungs. AI writes the code. AI speeds up the researchers. AI does the research alone. And at the top, AI makes a better AI while everyone is at lunch. His own company has now counted how high it has got. The bottom rung holds. Nobody has shown us the top one.",
     "rests_on": "Anthropic, How AI is changing AI research (2026-12-21): \"No area of our research is being done fully autonomously.\"",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#dbeeede00674",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "October's claim was that AI 'is contributing to its own development'. December's count fits the word 'contributing': people supervise, and AI normally works alone in none of 542 areas.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#be27db1b4cfa",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "Most of the work and all of the work turn out to be far apart. AI does most of it in about half the company's AI research, up from under 1% in February, and normally does all of it in none of 542 areas.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#ac707df489ff",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The count is the company's own, of its own research. The outside view is rougher: a pace of roughly double on clearly set tasks, with wide doubt.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#d7addada24e0",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "No area of Anthropic's research runs fully on its own: in about half of its AI research, AI does most of the work and people supervise. That is also how a good many departments work.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#f7fad516959e",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "The company that makes the AI went through 542 areas of its own research. There is not one where it normally leaves the thing to get on with it alone.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#5539d9390285",
-    "judge": null
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Since February, AI has gone from doing most of the work in under 1% of Anthropic's AI research to about half. The number of areas it normally runs on its own has reached nought.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#f1fc62f58401",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Anthropic went through 542 areas of its research and counted the ones where AI normally works alone. There were none.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#8ebba4318798",
-    "judge": null
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In about half of Anthropic's AI research, AI does most of the work, up from under 1% in February. It has full charge of none of it.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#984f79f3e889",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "At Anthropic, which makes the AI Claude, a team of AI helpers asked another AI for permission 61,435 times in one day. The team had also brought in 11 more AI helpers to process the paperwork.",
     "rests_on": "No area of our research is being done fully autonomously.",
     "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#a6fc5f216b0a",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Readers file their own count Under a rule that every reader must also contribute, each reader who opens the piece classifies five tasks from their job as 'AI does alone' or 'AI helps, a person decides'. The submissions build a running count across sectors to set beside Anthropic's 0 of 542. Without the rule, the core still works: the story becomes a comparison point that readers measure their own firm against instead of a fact they just absorb.",
+    "rests_on": null,
+    "run_id": "595999403",
+    "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#1ba8deef79c9",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The fine print in 'twice as fast': clearly set tasks The outside tester's estimate only covers tasks that are clearly set. The angle shifts attention from the speed to the qualifier: the gain applies to work someone has already defined well. Leaders ask what share of their own work arrives clearly set, and that share is roughly how much of the measured speed-up they could expect to see.",
+    "rests_on": null,
+    "run_id": "595999403",
+    "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#add5191e05a9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The lunch test The story's top rung is AI making a better AI while everyone is at lunch, and it says no public case has been found. That gives leaders a plain, checkable definition of full autonomy: something useful gets finished and shipped during hours when no person is choosing, checking or approving. The angle works backwards from that observation and asks what anyone would have to show to prove it. Any claim that fails the lunch test is about a helper, not autonomy.",
+    "rests_on": null,
+    "run_id": "595999403",
+    "id": "fri/388c764e-318d-4225-a931-d117a47f13ad#78f1704530a2",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
    }
   ],
   "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308": [
@@ -947,77 +1914,132 @@
     "text": "A client gets in hours what used to take a day. The man who runs the firm says he had help from some improved tools. He does not say which. It was AI, and he later called his answer true but intentionally vague. He has company. In one survey, 52% of leaders said they had hidden their AI use in the past month. Among staff who manage nobody, 28%. So why would the boss hide it?",
     "rests_on": "Workday, New Year, New Skills (2026-12-15): \"over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors\"",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#9e8f7da31f1b",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "Secret AI use sounds like a problem leaders have with staff. In this survey 52% of leaders said they had hidden theirs in the past month, against 28% of staff who manage nobody.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#97d9992ea35d",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The evidence that people hide their AI use is that they told a survey about it. What the 52% measures is how many leaders owned up.",
     "rests_on": "leaders said they deliberately hid their AI use on a work task at least once in the past month",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#5f9efffd5fed",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "A gap of 52% to 28% looks like a gap in candour. Leaders also say they use AI more, heavy users hide it more, and nobody has compared bosses and staff who use it equally.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#7b83d9dcbcc6",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Over half of leaders, 52%, told a survey they had deliberately hidden their AI use in the past month. That does not count anyone who hid it from the survey.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#2fff30e10a5d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "More than half of the leaders surveyed said they had deliberately hidden their AI use in the past month. That makes for a lot of meetings where people are keeping the same secret from each other.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#9a3891fd3ff5",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "By their own account, leaders are well ahead of people who manage nobody at one AI skill: hiding it, by 52% to 28%.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#1e93be8b85fe",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Over half of leaders (52%) said they had deliberately hidden using AI on a work task in the past month. They said it to a company that sells HR software.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#bfc1b3d09283",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "In 13 experiments, people who said they had used AI were trusted less. In Workday's survey, 52% of leaders admitted to not admitting it at least once in the past month.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#73ff74572cf3",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Leaders said they had hidden using AI at almost twice the rate of staff who manage nobody, 52% against 28%. In a second survey it was managers who hid it most, ahead of executives.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#e16c708f6c8b",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "Go looking for the person hiding AI from the boss, and there is a fair chance you will find the boss.",
     "rests_on": "over half (52%) of leaders said they deliberately hid their AI use on a work task at least once in the past month compared with 28% of individual contributors",
     "id": "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308#b353ae94be98",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    }
   ],
   "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77": [
@@ -1026,70 +2048,120 @@
     "text": "What do the leaders of your business all believe? Which decisions rest on it? And who has ever tried to prove it wrong? Mathematicians spent decades trying to prove an idea from 1939. Then one of them had an AI working on it during the World Cup final, and one line of 216 characters broke it. By morning, other people had checked. One expert's explanation was plain: not many people had been trying to prove it wrong.",
     "rests_on": "New Scientist, AI's solution to 87-year-old riddle takes mathematicians by surprise (2026-07-20): \"I don't think that many people have been trying to disprove it.\"",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#26db858fab25",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "An idea can look safe for 87 years because nobody has broken it. In this case, New Scientist was told, not many people had been trying.",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#22347ec80baa",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "The headline calls it AI's solution. The mathematician who posted it gave the AI part of the credit, and how the line was found has not been published.",
     "rests_on": "AI's solution to 87-year-old riddle",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#4fd20b9a8b47",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "It takes every case to prove a belief and one to break it. Here the one was a single posted line, checked by morning, and experts say people had seldom gone looking.",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#e6fce6690eb8",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "Nobody could prove the idea in 87 years. There turned out to be a good reason: for three or more variables, it is not true.",
     "rests_on": "AI's solution to 87-year-old riddle takes mathematicians by surprise",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#8544d617ed51",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "'I don't think that many people have been trying to disprove it' was said about an 87-year-old riddle in mathematics. It would sit just as well on the cover of plenty of five-year plans.",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#4a37ee7f5e67",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
     "text": "It took 87 years to find out the idea was wrong, and one night to check.",
     "rests_on": "solution to 87-year-old riddle takes mathematicians by surprise",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#c597193d20ae",
-    "judge": null
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "An idea about formulas stood for 87 years, then one posted line broke it and the checking was done by morning. The comment in New Scientist was \"I don't think that many people have been trying to disprove it.\"",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#54f1c2884df3",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "most_absurd_true",
     "text": "Two old beliefs in maths, from 1939 and 1946, were knocked down between May and July 2026 with help from AI. Experts give a similar reason for both: people had mostly tried to prove them and seldom to break them.",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#aa9039480420",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "funny",
     "text": "How Levent Alpöge told the world that an 87-year-old belief was wrong: \"hello there the jacobian conjecture is false thanx\". He also credited the AI, which had been working during the World Cup final.",
     "rests_on": "I don't think that many people have been trying to disprove it.",
     "id": "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77#19001356b613",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 10.0,
+     "status": "accepted"
+    }
    }
   ],
   "fri/93197682-e741-5ae8-b197-f444c5720730": [
@@ -1098,28 +2170,48 @@
     "text": "Picture a shop that puts 98 new games on the shelf every morning. You are its typical customer, and you play four a year. Today's delivery alone would last you almost 25 years, and tomorrow there is another van. The shop is Steam, and it is busier than ever: 43 million people were on at once in October. So the players are still there. Which games are they playing?",
     "rests_on": "GameDiscoverCo, Revealed: the top new PC/console games of 2026 (2026-12-18), on the games shop Steam: \"it had 34,300 new games in 2026 when we took this pic (and has 34,650 now), up 62% year on year.\"",
     "id": "fri/93197682-e741-5ae8-b197-f444c5720730#82162eb04f6d",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
    },
    {
     "lens": "series",
     "text": "The evidence would not sit still for its photograph. There were 34,300 new games when the picture was taken and 34,650 by the time the words were written.",
     "rests_on": "it had 34,300 new games in 2026 when we took this pic (and has 34,650 now)",
     "id": "fri/93197682-e741-5ae8-b197-f444c5720730#15060c0ba992",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "New games were up 62% and their share of playing time fell from 14% to 10%, which looks like proof that the rush is crowding newcomers out. The share was 9% in 2023, before the AI rush.",
     "rests_on": "up 62% year on year",
     "id": "fri/93197682-e741-5ae8-b197-f444c5720730#bb6bb5debd68",
-    "judge": null
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "series",
     "text": "It is easy to claim that nobody gets noticed among 34,650 new games. One unknown used AI to build a warehouse game that took around $50,000 in two weeks, before Steam's cut, which is not a trend but does dispose of 'nobody'.",
     "rests_on": "34,300 new games in 2026 when we took this pic (and has 34,650 now)",
     "id": "fri/93197682-e741-5ae8-b197-f444c5720730#0b562037e814",
-    "judge": null
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
    },
    {
     "lens": "funniest_true",
@@ -1168,6 +2260,30 @@
     "text": "A game about finding a needle in a haystack was copied so many times that someone released Needle in a Haystack Simulator in a Haystack of Needle in a Haystack Simulators.",
     "rests_on": "it had 34,300 new games in 2026 when we took this pic (and has 34,650 now), up 62% year on year.",
     "id": "fri/93197682-e741-5ae8-b197-f444c5720730#4f0fb1ced395",
+    "judge": null
+   },
+   {
+    "lens": "divergent",
+    "text": "The wordless test Design for a buyer who shares no language with you. They cannot read a store page, so the product has to explain itself in seconds through sight and use alone. That suits everyone in a shop that adds 98 games a day, because nobody reads 98 descriptions. A product that a speaker of no shared language can grasp in ten seconds will also win the hurried native speaker.",
+    "rests_on": null,
+    "run_id": "1805460299",
+    "id": "fri/93197682-e741-5ae8-b197-f444c5720730#54b558e13426",
+    "judge": null
+   },
+   {
+    "lens": "divergent",
+    "text": "Open one hour a week Steam had 43 million people on at once in October, so a huge audience exists at the same moment even though no single player has spare hours each day. A new product can ask for one fixed hour a week instead of competing daily with old favourites. Limiting access to a shared window turns it into an appointment that people plan for. It asks the customer for less time, and the time it gets is concentrated.",
+    "rests_on": null,
+    "run_id": "1805460299",
+    "id": "fri/93197682-e741-5ae8-b197-f444c5720730#3b64a6a134cd",
+    "judge": null
+   },
+   {
+    "lens": "divergent",
+    "text": "The number that went stale while they wrote it GameDiscoverCo counted 34,300 new games when it took its picture and 34,650 by the time it published, so the figure was out of date before readers saw it. A leader can borrow this as a test for their own board pack. Replace every annual market count with a rate per day and the date it was taken, so the slide shows that the number keeps moving. Decisions then rest on how fast rivals arrive, not on a total that is already old.",
+    "rests_on": null,
+    "run_id": "1805460299",
+    "id": "fri/93197682-e741-5ae8-b197-f444c5720730#041d0920c75e",
     "judge": null
    }
   ],
@@ -2190,10 +3306,61 @@
     "id": "thu/tplrobotheap#93f65f673180",
     "judge": null
    }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "Five AI agents each designed one part of an office building on their own. The sixth agent, whose only job was checking, helped fix 371 places where those parts ran into each other.",
+    "rests_on": "Uber Engineering, Vibe (2026-12-10): \"more than half of the people who have built a Vibe app work outside the Engineering organization.\"",
+    "id": "sat/goodnews#9382d48168b3",
+    "judge": null
+   }
+  ],
+  "sat/foundit": [
+   {
+    "lens": "own",
+    "text": "Petco Love Lost's AI compares more than 500 details of a lost pet's face and coat. Atlas the cat compared none of them and simply waited eight days to be found.",
+    "rests_on": "OpenAI, How Mozilla used GPT-6 Cyber to find 146 Firefox bugs (2026-12-11): \"Mozilla reported finding 146 bugs, 17 of which were high-severity.\"",
+    "id": "sat/foundit#92e0d90ab50c",
+    "judge": null
+   }
+  ],
+  "sat/givenfree": [
+   {
+    "lens": "own",
+    "text": "NORAD is the air defence command that watches North American skies. Every December it also uses that job to tell children where Santa is, and this year it lets them design his elves.",
+    "rests_on": "Google, Our work with the Farm Bureau to support U.S. farmers (2026-12-10): \"offering no-cost access to the Google AI Professional Certificate\" and \"up to $200,000 in Google Cloud computing credits per finalist\".",
+    "id": "sat/givenfree#a2c5837d526a",
+    "judge": null
+   }
+  ],
+  "sat/fewersteps": [
+   {
+    "lens": "own",
+    "text": "Hebbia says older AI models needed nine steps to answer some financial questions, and the new one needs about five, which still leaves four more steps than most bankers admit to taking.",
+    "rests_on": "TimesLIVE (2026-12-22): the consortium aims to \"move three vaccine candidates into human clinical trials within the next three years\", and \"The programme will also use AI across vaccine discovery, design, manufacturing and clinical trial operations.\"",
+    "id": "sat/fewersteps#17207f289cb1",
+    "judge": null
+   }
+  ],
+  "sat/onyourside": [
+   {
+    "lens": "own",
+    "text": "Sogen Handa built a website that is easy to hack, on purpose, and filled it with 600 million fake people. Anyone who steals from it gets a very large list of nobody.",
+    "rests_on": "Be My Eyes (2026-12-18): blind users can \"speak naturally with an AI assistant, share live video from their phone camera and receive near real-time descriptions.\"",
+    "id": "sat/onyourside#ee6b36e316ed",
+    "judge": null
+   }
   ]
  },
- "unread": [],
- "at": "2026-12-23T03:59:55+00:00",
+ "unread": [
+  "judged score: score_judge would pass the budget of $3 ($2.85 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($2.85 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($2.85 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($2.85 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($2.85 spent): no call made"
+ ],
+ "at": "2026-12-26T18:22:58+00:00",
  "options": {
   "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025": [
    {

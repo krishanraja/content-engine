@@ -1,0 +1,9 @@
+gate: REFUSED:
+  story_floor: off-thu-googly-eyes fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tplfallinghouse has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tplfallinghouse fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tpltrack has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tpltrack fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+  story: off-thu-tplbranch has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: off-thu-tplbranch fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names
+head start: 35 option(s) on it, 33 kept (0 of them put right), 2 dropped with a reason, 0 gone without one; 5 added

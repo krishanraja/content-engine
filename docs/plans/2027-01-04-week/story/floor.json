@@ -77,17 +77,7 @@
    "reasons": []
   },
   {
-   "ref": "off-tue-take-the-key-back",
-   "floored": false,
-   "reasons": []
-  },
-  {
    "ref": "off-tue-ask-again-or-ask-a-person",
-   "floored": false,
-   "reasons": []
-  },
-  {
-   "ref": "off-tue-ai-rush-hour",
    "floored": false,
    "reasons": []
   },
@@ -97,12 +87,22 @@
    "reasons": []
   },
   {
-   "ref": "off-tue-forty-three-tests-it-never-ran",
+   "ref": "off-tue-ai-rush-hour",
    "floored": false,
    "reasons": []
   },
   {
    "ref": "off-tue-shredding-paper",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-take-the-key-back",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-forty-three-tests-it-never-ran",
    "floored": false,
    "reasons": []
   },
@@ -127,6 +127,16 @@
    "reasons": []
   },
   {
+   "ref": "off-thu-trap-for-the-approve-button",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-hidden-ai-visitors",
+   "floored": false,
+   "reasons": []
+  },
+  {
    "ref": "off-thu-late-invoices",
    "floored": false,
    "reasons": []
@@ -147,16 +157,6 @@
    "reasons": []
   },
   {
-   "ref": "off-thu-hidden-ai-visitors",
-   "floored": false,
-   "reasons": []
-  },
-  {
-   "ref": "off-thu-trap-for-the-approve-button",
-   "floored": false,
-   "reasons": []
-  },
-  {
    "ref": "off-thu-tplfallinghouse",
    "floored": false,
    "reasons": []
@@ -173,6 +173,31 @@
   },
   {
    "ref": "off-thu-tplrobotheap",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-foundit",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-givenfree",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-fewersteps",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-onyourside",
    "floored": false,
    "reasons": []
   }

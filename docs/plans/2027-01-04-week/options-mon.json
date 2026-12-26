@@ -1,0 +1,18 @@
+{
+ "week_start": "2027-01-04",
+ "series": "follow_the_money",
+ "options": [
+  {"id": "8287846b-6618-4a19-9fb8-23ad4eca2718", "rank": 1, "recommended": true, "covers": [],
+   "pitch": "Google spent $62.2 billion buying back its own shares in 2024. In the first nine months of 2026 it bought none and sold investors about $61.9 billion of new ones, while AI-driven spending on buildings and computers topped the cash it made by $4.8 billion.",
+   "why_now": "On 10 December 2026 Nscale said it was starting to wind down work in West Virginia until its finance is in place. On 16 December 2026 the Bank for International Settlements, the bank that central banks use, published a map of who holds AI debt."},
+  {"id": "e8e94638-7d01-5dd6-9271-c9e10aa1a14b", "rank": 2, "recommended": false, "covers": [],
+   "pitch": "Anthropic lost $567 million running its business from July to September 2026, while price cuts and discounts knocked about $600 million off its sales growth. Eight days before that quarter ended, it launched a new version of its AI, Claude, at a price 20% lower.",
+   "why_now": "On 21 December 2026 Anthropic launched Claude Opus 5.6 and kept September's lower price. It has not yet published any results as a public company, and no date is set."},
+  {"id": "3af5ca7f-d773-5e09-824c-1c85a26ca025", "rank": 3, "recommended": false, "covers": [],
+   "pitch": "Google agreed a $10 million deal for the old work files of Spirit, a dead airline, nearly 2 billion emails included. An official watchdog was brought in to look out for customers. Nobody had to be brought in for the staff who wrote them.",
+   "why_now": "On 14 December 2026 Ars Technica printed emails in which buyers ask bankruptcy lawyers for other dead companies' files. On 15 December 2026 a start-up called SourceX ran a paid article offering living companies up to $4 million for theirs; we found nobody who got that much."},
+  {"id": "0e8a3855-9d61-5a02-a5f7-7d8f9798ff19", "rank": 4, "recommended": false, "covers": [],
+   "pitch": "TOTO is famous for heated toilet seats, yet more than two thirds of its operating profit in the six months to September 2026 came from parts for chip machines. That small arm had lost money or made almost nothing for about 30 years.",
+   "why_now": "On 17 December 2026 Micron, which makes memory chips, said they would stay in short supply in 2027 and 2028. Yet the open-market price of one common kind fell 20.46% in the week of 7 December 2026, and fell again the week after. TOTO's plates go mainly into machines that make memory chips, and TOTO plans to spend about ¥93 billion more on chip parts."}
+ ]
+}

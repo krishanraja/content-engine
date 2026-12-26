@@ -1,0 +1,543 @@
+{
+ "tue/ask-again-or-ask-a-person": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "absurd_reasoning",
+    "understatement"
+   ],
+   "target": [
+    "behaviour"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "258f519c06ab426e",
+   "fact": "6410aae31bd5073a"
+  }
+ },
+ "tue/ai-switch-in-google-plan": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "c5fb469b81b54467",
+   "fact": "31134c2b6dc39d2a"
+  }
+ },
+ "tue/ai-rush-hour": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "personification",
+    "incongruity"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "8c0ee55d73260758",
+   "fact": "dcb589779e6c56d0"
+  }
+ },
+ "tue/shredding-paper": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": [
+    "none"
+   ]
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "e4259e8326d7bfd9"
+  }
+ },
+ "tue/take-the-key-back": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "literalisation"
+   ],
+   "target": [
+    "behaviour"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "419a95f841a300fb",
+   "fact": "8554d1404b9475b1"
+  }
+ },
+ "tue/forty-three-tests-it-never-ran": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "3f5319bdde4e59d1",
+   "fact": "7aaee39737405684"
+  }
+ },
+ "tue/tplsuitcase": {
+  "fact": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "literalisation"
+   ],
+   "target": [
+    "behaviour"
+   ]
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "absurd_reasoning",
+    "literalisation",
+    "exaggeration"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "711abb6b87b03149",
+   "fact": "7ec5d84c24be571d"
+  }
+ },
+ "tue/tplfishslap": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "insufficient_context",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "6fa6356dcf464ac5",
+   "fact": "02608246ad3d762a"
+  }
+ },
+ "tue/tplfirememo": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "34b037efebb690a6",
+   "fact": "cd97c943ed59596f"
+  }
+ },
+ "tue/tplsnowcat": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "6894d21352c1c7e2"
+  }
+ },
+ "thu/trap-for-the-approve-button": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "absurd_reasoning",
+    "self_defeating_logic"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "7d7467930c0eee51",
+   "fact": "778e6099d40419a8"
+  }
+ },
+ "thu/hidden-ai-visitors": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [
+    "absurd_reasoning",
+    "incongruity"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "69f5a354493e9889",
+   "fact": "51e6b5e74beb8de9"
+  }
+ },
+ "thu/late-invoices": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "literalisation"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "e4af65bef9851cd8"
+  }
+ },
+ "thu/model-who-does-not-exist": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "misdirection",
+    "understatement"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "97184ee9fed1a454"
+  }
+ },
+ "thu/googly-eyes": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "thu/the-question-with-no-answer": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "840ad12a54ed0a5f"
+  }
+ },
+ "thu/tplfallinghouse": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "thu/tpltrack": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "thu/tplbranch": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "thu/tplrobotheap": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "literalisation",
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "bd7ada716abd0a11"
+  }
+ },
+ "sat/goodnews": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "sat/foundit": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "understatement"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "218a53d44550539c"
+  }
+ },
+ "sat/givenfree": {
+  "fact": null,
+  "line": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "a1d198c968ee0c30"
+  }
+ },
+ "sat/fewersteps": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "irony"
+   ],
+   "target": [
+    "other_person"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "ef38c63aec675de6"
+  }
+ },
+ "sat/onyourside": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "dd06d8b0a3803992"
+  }
+ },
+ "mon/3af5ca7f-d773-5e09-824c-1c85a26ca025": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/8287846b-6618-4a19-9fb8-23ad4eca2718": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/e8e94638-7d01-5dd6-9271-c9e10aa1a14b": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/32efd76f-4eaf-58dc-b5a6-e1df83f3f19e": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/be4f72fe-189a-539e-af28-1e06c360bcd1": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/86c8a191-bd5b-4302-be00-2f5dea40561b": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/36a5de8a-6be1-4db4-a554-71629c243a1f": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/972ee60c-541f-5460-b18b-048f4cc8661e": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/3f223293-f590-5620-aeae-fd75fb042e94": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/6dd88483-551a-5b06-b6c3-6e86ee14c709": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/388c764e-318d-4225-a931-d117a47f13ad": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/756e9e20-e57f-51f2-a370-4b0d2e67e308": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/93197682-e741-5ae8-b197-f444c5720730": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ }
+}
