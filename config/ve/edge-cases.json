@@ -392,6 +392,15 @@
       "test": "tests/ve_backdrop_test.py::test_a_generated_scene_needs_the_tool_and_job_that_made_it"
     },
     {
+      "id": "assets.layer_receipt",
+      "category": "assets",
+      "case": "a clip from another generator named as a HyperFrames layer, or a layer with no receipt, a receipt for another file, or no alpha channel",
+      "behaviour": "refuse; compile reads the staged file and the receipt beside it, and a receipt written by hand to match is not caught",
+      "detector": "velib/compile.py layer_receipt_problem",
+      "status": "guarded",
+      "test": "tests/ve_compile_test.py::test_a_layer_is_drawn_only_with_its_own_file_and_the_receipt_its_maker_wrote"
+    },
+    {
       "id": "assets.credit",
       "category": "assets",
       "case": "a CC-BY photo without its credit",

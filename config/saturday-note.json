@@ -13,7 +13,8 @@
     "optional": true,
     "asset_kind": "notes-image",
     "library_template": "social-note-image",
-    "rule": "An image comes only from the Library's social-note-image (config/asset-routes.json notes-image). While that kind is a gap it is refused, and the Note goes out as words only."
+    "rule": "An image comes only from the Library's social-note-image (config/asset-routes.json notes-image). Any other picture is refused, and the Note then goes out as words only.",
+    "taken_when": "The picture is taken only when it is card/social-note-image.png beside the library-pack.json and library-receipt.json that scripts/library/make_piece.py wrote, the receipt is for that pack and for the picture's own bytes, the picture opens at the template's size, and the pack's piece is dated inside the week the edition covers (Monday to Saturday). That shows the picture is the one a make_piece.py run recorded. It does not show the run happened: a receipt written by hand to match a picture would read the same, which the review of the Note before it is scheduled has to catch."
   },
   "filed": "3 Posts/<Saturday> Sat edition - makeyourmindup weekly/0 Publish/saturday-note.json, beside the edition's draft",
   "writer": {

@@ -67,8 +67,9 @@ def carousel_pack_script(path):
     for asset in assets:
         source = (path.parent / asset['src']).resolve(strict=True)
         asset['src'] = source.as_uri()
+    # "data" holds the story's own sourced numbers for a data device (a meter, an axis, an evidence crop), by template.
     bindings = {'libraryContent': pack.get('content', {}), 'libraryImages': images,
-                'libraryEvidence': evidence}
+                'libraryEvidence': evidence, 'libraryData': pack.get('data', {})}
     return 'Object.assign(window,' + json.dumps(bindings) + ')'
 
 
@@ -223,7 +224,8 @@ def render_full(args, out=OUT):
         embedded = html.split("const registry=", 1)[1].split(";\n", 1)[0]
         assert json.loads(embedded) == registry, "Refresh the embedded offline library from library.json"
         if args.motion:
-            encode_motion(page, registry, HERE / "library.html", out / "motion")
+            # With --items, a story pack films only the templates it filled, never the sequences.
+            encode_motion(page, registry, HERE / "library.html", out / "motion", only=getattr(args, "items", None))
             browser.close()
             return
         records = [item for item in registry["items"] if item.get("status") != "retired"]

@@ -411,6 +411,127 @@ class CompileTest(unittest.TestCase):
         self.assertIn('job_id', generated_plate_problem(dict(asset, job_id=None), 'photo_plate'))
         self.assertEqual(generated_plate_problem(asset, 'scene_plate'), '')
 
+    def test_a_hyperframes_layer_may_also_be_drawn_by_the_clip_device_and_nothing_else_new(self):
+        from velib.compile import LAYER_DEVICES, LAYER_TOOLS, generated_plate_problem
+        layer = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video',
+                 'tool': 'hyperframes', 'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': 'b' * 64}
+        self.assertEqual(generated_plate_problem(layer, 'clip'), '')
+        self.assertEqual(generated_plate_problem(dict(layer, tool='HyperFrames'), 'clip'), '')
+        for device in ('evidence_card', 'headline', 'stat_strip', 'video_wall'):  # never evidence, never type
+            self.assertIn('Phase 2', generated_plate_problem(layer, device), device)
+        for missing in ('job_id', 'sha256'):  # the same record every generated clip needs
+            self.assertIn(missing, generated_plate_problem({**layer, missing: None}, 'clip'))
+        # A clip from any other generator is still refused in the clip device: only a registered layer maker's is drawn.
+        for tool in ('higgsfield', 'runway', 'codex.image_generation', '', None):
+            self.assertIn('Phase 2', generated_plate_problem(dict(layer, tool=tool), 'clip'), tool)
+        # Every layer tool is one config/ve/tools.json registers for layers only, with its rule written down.
+        tools = json.loads((ROOT / 'config' / 've' / 'tools.json').read_text(encoding='utf-8'))['tools']
+        for tool in LAYER_TOOLS:
+            self.assertIs(tools[tool].get('layers_only'), True, tool)
+            self.assertIn('Word-free, number-free moving layers only', tools[tool]['rule'])
+            self.assertIn('Never a second animation system inside a cut', tools[tool]['rule'])
+        self.assertEqual(sorted(t for t, entry in tools.items() if entry.get('layers_only')), sorted(LAYER_TOOLS))
+        self.assertEqual(LAYER_DEVICES, frozenset({'clip'}))
+
+    def _staged_layer(self, folder, data=b'a made-up layer file', **changes):
+        """A made-up layer file under `folder` with the receipt its maker writes beside it, and the spec record for it."""
+        path = Path(folder) / 'layers' / 'sweep.mov'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+        sha = hashlib.sha256(data).hexdigest()
+        asset = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes',
+                 'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': sha}
+        receipt = {'tool': 'hyperframes', 'version': '0.10.75', 'format': 'prores4444', 'sha256': sha, 'alpha_min': 0, 'alpha_max': 255,
+                   'words_found': 0, 'asset': {k: asset[k] for k in ('origin', 'kind', 'tool', 'job_id', 'sha256')}}
+        receipt.update(changes)
+        Path(str(path) + '.receipt.json').write_text(json.dumps(receipt), encoding='utf-8')
+        return asset, path
+
+    def test_a_layer_is_drawn_only_with_its_own_file_and_the_receipt_its_maker_wrote(self):
+        from velib.compile import layer_receipt_problem
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ve_compile, '_pix_fmt', return_value='yuva444p12le'):
+            asset, path = self._staged_layer(tmp)
+            self.assertEqual(layer_receipt_problem(asset, path), '')
+            # The tool name alone is not enough: each part of the record is read against the file and the receipt.
+            self.assertIn('not staged', layer_receipt_problem(asset, Path(tmp) / 'layers' / 'gone.mov'))
+            self.assertIn('does not match the sha256', layer_receipt_problem(dict(asset, sha256='b' * 64), path))
+            for changes, part in (({'tool': 'higgsfield'}, "names the tool 'higgsfield'"), ({'sha256': 'c' * 64}, 'is for a different file'),
+                                  ({'asset': {'job_id': 'another'}}, 'names a different job'), ({'asset': None}, 'names a different job'),
+                                  ({'words_found': 2}, 'does not say that no word or number was found'),
+                                  ({'words_found': None}, 'does not say that no word or number was found'),
+                                  ({'words_found': False}, 'does not say that no word or number was found'),
+                                  ({'alpha_min': 255}, 'clear somewhere and solid somewhere'), ({'alpha_max': 0}, 'clear somewhere and solid somewhere'),
+                                  ({'alpha_min': None}, 'clear somewhere and solid somewhere')):
+                with self.subTest(changes=changes):
+                    asset, path = self._staged_layer(tmp, **changes)
+                    self.assertIn(part, layer_receipt_problem(asset, path))
+            asset, path = self._staged_layer(tmp)
+            receipt = Path(str(path) + '.receipt.json')
+            receipt.write_text('[1, 2]', encoding='utf-8')
+            self.assertIn('cannot be read', layer_receipt_problem(asset, path))
+            receipt.write_text('{not json', encoding='utf-8')
+            self.assertIn('cannot be read', layer_receipt_problem(asset, path))
+            receipt.unlink()
+            self.assertIn('has no receipt beside it (sweep.mov.receipt.json)', layer_receipt_problem(asset, path))
+        # The file itself is read where ffprobe is on the machine: a clip with no alpha channel is not a transparent layer.
+        with tempfile.TemporaryDirectory() as tmp:
+            asset, path = self._staged_layer(tmp)
+            with patch.object(ve_compile, '_pix_fmt', return_value='yuv420p'):
+                self.assertIn('yuv420p, which has no alpha channel', layer_receipt_problem(asset, path))
+            with patch.object(ve_compile, '_pix_fmt', return_value=''):
+                self.assertIn('cannot be read as a video', layer_receipt_problem(asset, path))
+            with patch.object(ve_compile, '_pix_fmt', return_value=None):  # no ffprobe to ask: the receipt stands
+                self.assertEqual(layer_receipt_problem(asset, path), '')
+            with patch.object(ve_compile.shutil, 'which', return_value=None):
+                self.assertIsNone(ve_compile._pix_fmt(path))
+
+    @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'ffmpeg is not on the PATH')
+    def test_another_generators_clip_named_as_a_layer_is_refused_on_what_its_file_is(self):
+        from velib.compile import layer_receipt_problem
+        with tempfile.TemporaryDirectory() as tmp:
+            made = Path(tmp) / 'made'
+            made.mkdir()
+            base = ['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=30:d=0.2,format=rgba', '-vf',
+                    "geq=r=255:g=255:b=255:a='255*between(X,8+N,32+N)*between(Y,8,32)'"]
+            subprocess.run([*base, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', str(made / 'flat.mp4')], check=True)
+            subprocess.run([*base, '-c:v', 'prores_ks', '-profile:v', '4444', '-pix_fmt', 'yuva444p10le', str(made / 'clear.mov')], check=True)
+            # An ordinary clip with a receipt written by hand to match it: every field agrees, and the file gives it away.
+            asset, path = self._staged_layer(tmp, (made / 'flat.mp4').read_bytes())
+            self.assertIn('which has no alpha channel', layer_receipt_problem(asset, path))
+            asset, path = self._staged_layer(tmp, (made / 'clear.mov').read_bytes())
+            self.assertEqual(layer_receipt_problem(asset, path), '')
+            asset, path = self._staged_layer(tmp, b'not a video at all')
+            self.assertIn('cannot be read as a video', layer_receipt_problem(asset, path))
+
+    def test_compile_reads_the_layers_receipt_before_the_device_draws_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = Path(tmp) / 'assets'
+            shutil.copytree(FIXTURE, assets)
+            spec = load_json(assets / 'spec-v5.json')
+            spec['cuts']['proof-tall']['beats'][0]['plate']['source'] = 'take'
+            asset, path = self._staged_layer(assets)
+            spec['assets'].append(asset)
+            spec['objects'][0]['params']['extra'] = {'nested': ['layers/sweep.mov']}
+            # The clip device is not built yet, so the first object's own device stands in for it as the one that draws layers.
+            with patch.object(ve_compile, 'LAYER_DEVICES', frozenset({spec['objects'][0]['device']})), \
+                    patch.object(ve_compile, '_pix_fmt', return_value='yuva444p12le'):
+                compile_cut(spec, 'proof-tall', timed_words(), assets)
+                receipt = Path(str(path) + '.receipt.json')
+                held = receipt.read_text(encoding='utf-8')
+                receipt.unlink()
+                with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov: the layer has no receipt beside it'):
+                    compile_cut(spec, 'proof-tall', timed_words(), assets)
+                receipt.write_text(held.replace('"words_found": 0', '"words_found": 3'), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, 'does not say that no word or number was found'):
+                    compile_cut(spec, 'proof-tall', timed_words(), assets)
+                receipt.write_text(held, encoding='utf-8')
+                path.write_bytes(b'another file under the same name')
+                with self.assertRaisesRegex(ValueError, 'does not match the sha256 the spec declares'):
+                    compile_cut(spec, 'proof-tall', timed_words(), assets)
+            # Outside a layer device the same asset is still refused, receipt or no receipt.
+            with self.assertRaisesRegex(ValueError, 'generated assets pipeline arrives in Phase 2'):
+                compile_cut(spec, 'proof-tall', timed_words(), assets)
+
     def test_sfx_kit_present_and_absent(self):
         spec = load_json(FIXTURE / 'spec-v5.json')
         real_load = load_json

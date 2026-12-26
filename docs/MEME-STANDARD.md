@@ -56,5 +56,9 @@ wordmark in the bottom right corner").
 
 A static meme is no longer "the house two-panel drawn fresh": it meets the carousel standard. The same type, the same
 palette and the same picture quality as a carousel card (`docs/CAROUSEL-STANDARD.md`: sharp pictures, the brand mark
-rule, no subchannel colour), made as a Codex card of kind `meme` from a Claude session and verified at full size and
-at phone size before it is filed.
+rule, no subchannel colour), made from the Library's own meme templates in a Claude session with
+`python scripts/library/make_piece.py <piece> --card social-meme` (square) or `--card social-meme-tall` (tall), and
+verified at full size and at phone size before it is filed. It is no longer a Codex card: `ve card` refuses the kind
+`meme`. The command takes the caption and the story's own credited picture; `config/asset-routes.json` marks both kinds
+`not_yet_made` until the first real one has come out of the route, and
+`python3 scripts/post-pack/asset_routes.py command meme-square` says what has and has not been checked.

@@ -106,7 +106,8 @@ class RefusalTest(unittest.TestCase):
                              ['python', 'scripts/covers/make_covers.py', 'docs/plans/d', '--out', 'o'])
 
     def test_a_gap_or_a_retired_kind_is_never_made_another_way(self):
-        for kind in ('notes-image', 'meme-square', 'tall-meme-with-clip', 'quote-card', 'profile-art'):
+        # The kinds that still have no command on 26 Dec 2026: one gap, the retired lane and the fixed artwork.
+        for kind in ('tall-meme-with-clip', 'quote-card', 'receipt-card', 'scorecard', 'profile-art'):
             with self.assertRaises(asset_routes.Refused) as r:
                 asset_routes.command_for(self.routes, kind, 'p', 'o')
             self.assertEqual(r.exception.code, 3, kind)
@@ -115,7 +116,75 @@ class RefusalTest(unittest.TestCase):
         self.assertEqual(asset_routes.main(['check']), 0)
         if not (ROOT / 'scripts' / 'library' / 'make_piece.py').is_file():
             self.assertEqual(asset_routes.main(['command', 'meme-carousel', '--piece', 'p', '--out', 'o']), 2)
-        self.assertEqual(asset_routes.main(['command', 'notes-image', '--piece', 'p', '--out', 'o']), 3)
+        self.assertEqual(asset_routes.main(['command', 'tall-meme-with-clip', '--piece', 'p', '--out', 'o']), 3)
+        self.assertEqual(asset_routes.main(['run', 'video-cover-in-cut', '--piece', 'p', '--out', 'o']), 1)
+
+    def test_the_kinds_filled_on_26_dec_name_their_library_command(self):
+        cards = {'meme-square': 'social-meme', 'meme-vertical': 'social-meme-tall', 'notes-image': 'social-note-image',
+                 'versus-card': 'social-versus', 'number-card': 'social-number', 'evidence-card': 'social-receipt',
+                 'chapter-card': 'video-wide-chapter', 'chapter-card-vertical': 'video-vertical-chapter'}
+        with tempfile.TemporaryDirectory() as root:
+            for script in ('scripts/library/make_piece.py', 'scripts/covers/cover_in_cut.py'):
+                (Path(root) / script).parent.mkdir(parents=True, exist_ok=True)
+                (Path(root) / script).write_text('')
+            for kind, template in cards.items():
+                with self.subTest(kind=kind):
+                    self.assertEqual(asset_routes.command_for(self.routes, kind, 'docs/plans/d', 'o', root=root),
+                                     ['python', 'scripts/library/make_piece.py', 'docs/plans/d', '--card', template, '--out', 'o'])
+            self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'docs/plans/d', 'o', root=root, cut='cut.mp4'),
+                             ['python', 'scripts/covers/cover_in_cut.py', 'cut.mp4', '--covers', 'o', '--out', 'o/cut-with-cover.mp4'])
+            self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=root, cut='cuts/tall.mp4')[-1],
+                             'o/tall-with-cover.mp4')
+            self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=root, cut='cuts/wide.mp4')[-1],
+                             'o/wide-with-cover.mp4')
+        with tempfile.TemporaryDirectory() as empty:
+            with self.assertRaises(asset_routes.Refused) as r:
+                asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=empty)
+            self.assertEqual(r.exception.code, 2)
+
+
+    def test_a_kind_with_a_command_that_was_never_made_says_so(self):
+        """A route is a command, not proof that the asset has been made. Every single card and the cover in a cut carry
+        the reason, and list, command and run print it."""
+        import contextlib
+        import io
+        rows = {row['kind']: row for row in self.routes['kinds']}
+        never = {kind for kind, row in rows.items() if row.get('not_yet_made')}
+        self.assertEqual(never, {'meme-square', 'meme-vertical', 'notes-image', 'versus-card', 'number-card', 'evidence-card',
+                                 'chapter-card', 'chapter-card-vertical', 'video-cover-in-cut',
+                                 'sourced-news-card', 'sourced-news-card-wide'})
+        for kind in never:
+            said = asset_routes.not_yet_made(self.routes, rows[kind])
+            self.assertIn('never' if kind != 'video-cover-in-cut' else 'only run on synthetic cuts', said)
+        self.assertIn('private file', asset_routes.not_yet_made(self.routes, rows['notes-image']))
+        self.assertIsNone(asset_routes.not_yet_made(self.routes, rows['piece-carousel']))
+        out, err = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            self.assertEqual(asset_routes.main(['list']), 0)
+            self.assertEqual(asset_routes.main(['command', 'number-card', '--piece', 'p', '--out', 'o']), 0)
+        self.assertRegex(out.getvalue(), r'number-card +card --card social-number +\(has a command; never made through it yet\)')
+        self.assertNotRegex(out.getvalue(), r'piece-carousel[^\n]*never made')
+        # The command still prints alone on the output stream; the caution goes to the error stream.
+        self.assertEqual(out.getvalue().strip().splitlines()[-1], 'python scripts/library/make_piece.py p --card social-number --out o')
+        self.assertIn('number-card: not made through this route yet.', err.getvalue())
+        self.assertIn('LOCK-MISMATCH-LINUX.md', err.getvalue())
+        # The field is only for a route, and only names a reason the file gives.
+        wrong = json.loads(json.dumps(self.routes))
+        next(row for row in wrong['kinds'] if row['kind'] == 'number-card')['not_yet_made'] = 'no such reason'
+        next(row for row in wrong['kinds'] if row['kind'] == 'quote-card')['not_yet_made'] = 'card'
+        self.assertEqual([line for line in asset_routes.problems(wrong) if 'not_yet_made' in line],
+                         ['number-card: "not_yet_made" is for a route and names a reason in the file\'s "not_yet_made"',
+                          'quote-card: "not_yet_made" is for a route and names a reason in the file\'s "not_yet_made"'])
+
+    def test_the_one_gap_left_says_exactly_why_and_the_card_list_is_make_pieces(self):
+        gaps = [r for r in self.routes['kinds'] if r['status'] == 'gap']
+        self.assertEqual([r['kind'] for r in gaps], ['tall-meme-with-clip'])
+        for reason in ('never cropped at the sides', 'credit line', 'sample payoff', 'Krish\'s to approve'):
+            self.assertIn(reason, gaps[0]['gap'])
+        if (ROOT / 'scripts' / 'library' / 'make_piece.py').is_file():
+            sys.path.insert(0, str(ROOT / 'scripts' / 'library'))
+            import make_piece
+            self.assertEqual(self.routes['commands']['card']['templates'], list(make_piece.CARD_TEMPLATES))
 
 
 class CycleSplitTest(unittest.TestCase):

@@ -4,7 +4,10 @@ in CI (like the other device cards' tests). The visual behaviour is in the devic
 
     python tests/ve_port_acceptance_test.py <device>     # e.g. receipt_print
 """
+import hashlib
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -17,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'scripts' / 've'))
 from velib.compile import compile_cut  # noqa: E402
 import check_route as route  # noqa: E402
 
-PORTS = ('statement_wall', 'hazard_tape', 'receipt_print', 'chip_transfer', 'ringed_recording', 'logo_card')
+PORTS = ('statement_wall', 'hazard_tape', 'receipt_print', 'chip_transfer', 'ringed_recording', 'logo_card', 'clip')
 ALL_VERBS = ('enter', 'move', 'mark', 'fill', 'stamp', 'count_to', 'highlight', 'carry', 'exit', 'draw')
 KNOWN = {m['device'] for m in json.loads((ROOT / 'config/ve/moves.json').read_text())['moves']}
 DEVICE = sys.argv.pop(1) if len(sys.argv) > 1 and sys.argv[1] in KNOWN else None
@@ -63,7 +66,7 @@ class PortAcceptance(unittest.TestCase):
             self.assertNotRegex(code, r'ILLUSTRATION|\bKRISH\b', f'{path.name}: a tag or his name on screen')
 
     def spec_with(self, verb):
-        spec = json.loads((FIXTURE / 'spec.json').read_text(encoding='utf-8'))
+        spec = json.loads((FIXTURE / 'spec-v5.json').read_text(encoding='utf-8'))
         beat = spec['cuts']['proof-tall']['beats'][0]
         event = beat['events'][0]
         obj = next(o for o in spec['objects'] if o['obj'] == event['obj'])
@@ -98,6 +101,69 @@ class PortAcceptance(unittest.TestCase):
             found = route.check(root, [planted])
             self.assertTrue(found, f'check_route does not ban per-piece code for {self.move["id"]}')
         self.assertEqual(route.check(ROOT), [], 'the repository has per-piece code for a move that now has a device')
+
+
+@unittest.skipUnless(DEVICE == 'clip', 'only the clip device carries a transparent layer')
+class ClipTransparency(unittest.TestCase):
+    """The transparency the clip card asks for (docs/ve/cards/w11-clip/ref/transparent-layer.md), written by Claude on
+    26 Dec 2026 before the card is dispatched. The picture itself is proved by the device's own device.test.ts."""
+
+    def setUp(self):
+        self.folder = DEVICES_DIR / 'clip'
+        self.code = '\n'.join(p.read_text(encoding='utf-8') for p in sorted(self.folder.glob('*.ts*')) if not p.name.endswith('.test.ts'))
+
+    def test_the_params_declare_alpha_and_the_video_takes_transparent_only_with_it(self):
+        self.assertRegex((self.folder / 'schema.ts').read_text(encoding='utf-8'), r'\balpha\b', 'schema.ts does not declare `alpha`')
+        self.assertIn('OffthreadVideo', self.code)
+        self.assertRegex(self.code, r'\bmuted\b', 'the clip is always muted')
+        # The takeLayer pattern in FormatMaster.tsx: `transparent` is spread in only when the layer has alpha.
+        self.assertRegex(self.code, r'\?\s*\{\s*transparent:\s*true\s*\}\s*:\s*\{\s*\}', '`transparent` must be conditional on `alpha`, as takeLayer writes it')
+        self.assertNotRegex(self.code, r'<OffthreadVideo[^>]*\stransparent(?=[\s/>])(?!\s*=)', 'never a bare `transparent` on every clip')
+
+    def test_its_own_test_covers_both_cases(self):
+        test = (self.folder / 'device.test.ts').read_text(encoding='utf-8')
+        self.assertRegex(test, r'alpha:\s*true', 'device.test.ts has no case with `alpha: true`')
+        self.assertIn('transparent', test, 'device.test.ts never looks at `transparent`')
+
+    def test_a_hyperframes_layer_compiles_in_the_clip_and_another_generators_clip_does_not(self):
+        spec = json.loads((FIXTURE / 'spec-v5.json').read_text(encoding='utf-8'))
+        beat = spec['cuts']['proof-tall']['beats'][0]
+        event = beat['events'][0]
+        obj = next(o for o in spec['objects'] if o['obj'] == event['obj'])
+        obj['device'] = 'clip'
+        for b in spec['cuts']['proof-tall']['beats']:
+            b['events'] = [e for e in b['events'] if e is event or e['obj'] != obj['obj']]
+        event['verb'] = 'enter'
+        obj['params'] = {'src': 'layers/sweep.mov', 'alpha': True}
+        words = [dict(w, end_s=w['onset_s'] + 0.2) for w in json.loads((FIXTURE / 'words.frames.json').read_text(encoding='utf-8'))]
+        # compile reads the layer's own file and the receipt its maker wrote beside it (compile.py, layer_receipt_problem),
+        # so a made-up layer is staged the way `hyperframes_film.py layer` leaves one: a ProRes 4444 file with a real alpha
+        # channel and `<file>.receipt.json` beside it. Added 26 Dec 2026, after a review found compile trusted the tool name.
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = Path(tmp) / 'assets'
+            shutil.copytree(FIXTURE, assets)
+            staged = assets / 'layers' / 'sweep.mov'
+            staged.parent.mkdir()
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=30:d=0.2,format=rgba', '-vf',
+                            "geq=r=255:g=255:b=255:a='255*between(X,8+N,32+N)*between(Y,8,32)'", '-c:v', 'prores_ks', '-profile:v', '4444',
+                            '-pix_fmt', 'yuva444p10le', str(staged)], check=True)
+            sha = hashlib.sha256(staged.read_bytes()).hexdigest()
+            layer = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes',
+                     'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': sha}
+            receipt = Path(str(staged) + '.receipt.json')
+            receipt.write_text(json.dumps({'tool': 'hyperframes', 'sha256': sha, 'alpha_min': 0, 'alpha_max': 255, 'words_found': 0,
+                                           'asset': {'tool': 'hyperframes', 'job_id': layer['job_id'], 'sha256': sha}}), encoding='utf-8')
+            spec.setdefault('assets', []).append(layer)
+            props = compile_cut(spec, 'proof-tall', words, assets)
+            drawn = next(o for o in props['objects'] if o['obj'] == obj['obj'])
+            self.assertIs(drawn['params']['alpha'], True)
+            receipt.rename(receipt.with_name('kept.json'))
+            with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov: the layer has no receipt beside it'):
+                compile_cut(spec, 'proof-tall', words, assets)
+            receipt.with_name('kept.json').rename(receipt)
+            layer['tool'] = 'higgsfield'
+            with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov'):
+                compile_cut(spec, 'proof-tall', words, assets)
 
 
 if __name__ == '__main__':

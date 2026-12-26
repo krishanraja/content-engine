@@ -17,7 +17,8 @@ function carouselImageBrief(library, id, slot, scene) {
     prompt:house.styles[style]+'. '+moment+' '+house.directions[style]+' Cinematic, photoreal, lit from the side. The subject occupies the upper 60%; the lower 40% falls into near-black. Slight film grain, ink shadows, cream highlights and one mint accent. No lettering, logos or readable screens. Any people are fictional adults. Vertical 4:5.'};
 }
 function acceptCarouselImage(library, id, slot, record) {
-  const rule=library.items.find(i=>i.id===id && i.family==='carousel')?.slots[slot];
+  // Any live template a story pack fills (a carousel slide or a single card), by its slot's own rule.
+  const rule=library.items.find(i=>i.id===id && i.status!=='retired')?.slots[slot];
   if(rule?.source_only && rule.role==='photo'){
     if(!record?.src || !record.source || !record.credit)throw Error(id+' '+slot+' needs the original photograph and credit');
     return id+'/'+slot;

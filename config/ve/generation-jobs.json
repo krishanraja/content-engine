@@ -1,0 +1,237 @@
+{
+  "schema": "ve-generation-jobs/1",
+  "about": "What `ve assets plan` knows about each way a generated picture, clip or layer is made for a ve cut: which tool, which call, the media each job needs, the settings the tool accepts, how long to wait, and what to do when it fails. This file is data only. ve never calls a provider: a Claude session or the home computer runs the requests the plan writes (.claude/agents/ve-assets.md). A tool is here only when config/ve/tools.json registers it and gives it this slot.",
+  "kinds": {
+    "still": {
+      "asset_kind": "illustration",
+      "extensions": [".png", ".jpg", ".jpeg", ".webp"],
+      "poll": {"interval_s": 15, "max_polls": 40, "max_wait_s": 600}
+    },
+    "clip": {
+      "asset_kind": "broll",
+      "extensions": [".mp4", ".mov", ".webm"],
+      "poll": {"interval_s": 15, "max_polls": 120, "max_wait_s": 1800}
+    },
+    "layer": {
+      "asset_kind": "broll",
+      "extensions": [".mov"],
+      "poll": {"interval_s": 0, "max_polls": 1, "max_wait_s": 900}
+    },
+    "plate": {
+      "asset_kind": "broll",
+      "extensions": [".mp4", ".mov", ".webm"],
+      "poll": {"interval_s": 60, "max_polls": 60, "max_wait_s": 3600}
+    }
+  },
+  "estimate": {
+    "max_age_hours": 24,
+    "why": "A paid request is ready only with the provider's own quote, read for exactly its settings and for the files it starts from. A quote older than this is read again, because a provider's prices and default model move. 24 hours is a working choice, not a measured one."
+  },
+  "poll_rules": {
+    "stop_at_once_on": ["failed", "nsfw", "ip_detected", "cancelled"],
+    "on_failure": "Stop waiting, write the response with status failed, the job id and the reason in words, then use the fallback once. Never start the same job again.",
+    "on_timeout": "Stop waiting when the limit is reached, write the response with status timed_out and the job id, and start nothing new. The job may still finish and may already be paid for, so its id is what finds it later.",
+    "on_unknown_outcome": "When the call that starts a job is cut off, the job may have started. Do not start it again. Write the response with status timed_out, and the job id if one came back."
+  },
+  "response": {
+    "fields": ["asset_id", "status", "job_id", "url_or_path", "credits_used", "error"],
+    "optional": ["request_id", "sha256", "model", "adjustments", "used_fallback"],
+    "statuses": ["completed", "failed", "timed_out", "not_run"]
+  },
+  "tools": {
+    "higgsfield": {
+      "provider": "higgsfield_credits",
+      "connector": "Higgsfield",
+      "booking": "Before the call: Control Center reserve_credit_spend (engine growth-makeyourmindup, pool higgsfield, the estimated credits), then `ve ledger <piece> reserve higgsfield_credits <n>`. After it: settle_credit_spend with what Higgsfield charged, `ve ledger <piece> settle <id> <n>`, then record_credit_balance (config/cycle.json, s7-credits-reserve and s7-credits-settle).",
+      "jobs": {
+        "motion_of_still": {
+          "kind": "clip",
+          "what": "A short movement of one approved still, a few seconds long.",
+          "call": "generate_video",
+          "estimate_call": "estimate_video_cost",
+          "wait_call": "jobs_wait",
+          "wait_arguments": {"timeout_seconds": 15},
+          "prompt": {
+            "required": true,
+            "missing": "{asset}: this job has no prompt. Write the words that describe the movement in assets.wanted.json (prompt). ve never writes a prompt by itself."
+          },
+          "media": [
+            {
+              "slot": "start_image",
+              "role": "start_image",
+              "required": true,
+              "takes": "still",
+              "upload_call": "media_upload",
+              "missing": "{asset}: a movement of a still needs the approved still it starts on. Name it in assets.wanted.json (media.start_image) as a spec asset (asset:<id>) or a file under the assets folder. Higgsfield is registered for short animations of approved stills only (config/ve/tools.json)."
+            }
+          ],
+          "settings": {
+            "duration_s": {
+              "argument": "duration", "type": "integer", "min": 1, "max": 5,
+              "from": "config/ve/design-lock.json plates.animation.max_seconds and the provider's schema, which takes whole seconds"
+            },
+            "aspect": {
+              "argument": "aspect_ratio", "type": "enum", "values": ["9:16", "16:9"],
+              "from": "the two shapes a ve cut has"
+            }
+          },
+          "fixed": {"model": "auto", "count": 1},
+          "fixed_from": "One generation at a time, on the provider's default video model. Name another model in assets.wanted.json only after reading the provider's live model list.",
+          "fallback": {
+            "what": "Use the approved still with the engine's own still_drift move (config/ve/plate-moves.json). Nothing is generated and nothing is spent.",
+            "tool": "engine", "spend": 0
+          }
+        },
+        "reframe": {
+          "kind": "clip",
+          "what": "An existing clip of ours filled out to the shape of this cut.",
+          "call": "reframe",
+          "estimate_call": "reframe",
+          "estimate_arguments": {"get_cost": true},
+          "wait_call": "jobs_wait",
+          "wait_arguments": {"timeout_seconds": 15},
+          "prompt": {"required": false},
+          "media": [
+            {
+              "slot": "video",
+              "role": "video",
+              "required": true,
+              "takes": "clip",
+              "upload_call": "media_upload",
+              "missing": "{asset}: a reframe needs the clip it reframes. Name it in assets.wanted.json (media.video) as a spec asset (asset:<id>) or a file under the assets folder."
+            }
+          ],
+          "settings": {
+            "aspect": {
+              "argument": "aspect_ratio", "type": "enum", "values": ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9"],
+              "from": "the provider's schema for reframe"
+            },
+            "resolution": {
+              "argument": "resolution", "type": "enum", "values": ["480p", "720p", "1080p"], "default": "1080p",
+              "from": "the provider's schema for reframe"
+            },
+            "duration_s": {
+              "argument": "duration_seconds", "type": "number", "min": 0.1, "max": 60,
+              "measures": "video", "tolerance_s": 0.1,
+              "from": "the provider's schema for reframe, where duration_seconds is the length of the source clip, sets the price with the resolution, and is at most 60 seconds"
+            }
+          },
+          "fixed": {},
+          "fallback": {
+            "what": "Keep the clip in its own shape and let the cut's layout frame it. Nothing is generated and nothing is spent.",
+            "tool": "engine", "spend": 0
+          }
+        }
+      }
+    },
+    "hyperframes": {
+      "provider": null,
+      "connector": null,
+      "booking": "Nothing to book: a HyperFrames layer is rendered on this machine with no key and no spend.",
+      "jobs": {
+        "moving_layer": {
+          "kind": "layer",
+          "what": "A transparent moving layer with no words and no numbers, rendered from a web page on this machine.",
+          "command": ["python", "scripts/quick-edit/hyperframes_film.py", "layer"],
+          "prompt": {"required": false},
+          "media": [
+            {
+              "slot": "page",
+              "role": "page",
+              "required": true,
+              "takes": "page",
+              "missing": "{asset}: a moving layer needs the web page it is rendered from. Name it in assets.wanted.json (media.page): one .html file, or a folder with an index.html."
+            }
+          ],
+          "settings": {
+            "duration_s": {
+              "argument": "--seconds", "type": "number", "min": 0.5, "max": 30,
+              "from": "a layer lasts as long as the beat it sits over, and no longer than 30 seconds"
+            },
+            "size": {
+              "argument": "--size", "type": "enum", "values": ["1080x1920", "1920x1080"],
+              "from": "the two canvases a ve cut has"
+            },
+            "fps": {
+              "argument": "--fps", "type": "enum", "values": [30], "default": 30,
+              "from": "ve renders at 30 frames a second"
+            },
+            "format": {
+              "argument": "--format", "type": "enum", "values": ["prores4444", "rgba"], "default": "prores4444",
+              "from": "the two transparent formats scripts/quick-edit/hyperframes_film.py layer writes"
+            }
+          },
+          "fixed": {},
+          "fallback": {
+            "what": "Leave the layer out. The beat keeps the footage and the devices it already has. Nothing is spent.",
+            "tool": "engine", "spend": 0
+          }
+        }
+      }
+    },
+    "creago": {
+      "provider": null,
+      "connector": null,
+      "booking": "Nothing to book in credits: Creago is a one-time plan and each render is recorded at cost 0 (config/ve/tools.json).",
+      "jobs": {
+        "motion_plate": {
+          "kind": "plate",
+          "what": "A silent plate for one beat in a Creago style, rendered on the home computer that holds the Creago client.",
+          "command": null,
+          "prompt": {"required": false},
+          "media": [],
+          "settings": {
+            "duration_s": {
+              "argument": "seconds", "type": "number", "min": 0.5, "max": 60,
+              "from": "a plate lasts as long as its beat"
+            },
+            "aspect": {
+              "argument": "aspect", "type": "enum", "values": ["9:16", "16:9"],
+              "from": "the two shapes a ve cut has"
+            }
+          },
+          "fixed": {"voice": false, "music": false, "captions": false},
+          "fixed_from": "A Creago plate never carries a Creago voice, music or captions (config/ve/tools.json).",
+          "fallback": {
+            "what": "Pick a motion style the renderer draws by itself for this piece. Nothing is spent.",
+            "tool": "engine", "spend": 0
+          }
+        }
+      }
+    },
+    "chatgpt_images": {
+      "provider": null,
+      "connector": null,
+      "booking": "Nothing to book: a still is made by a Codex card, and Codex use is never counted, reserved or capped (Ruling, Krish, 2026-11-17).",
+      "jobs": {
+        "still": {
+          "kind": "still",
+          "what": "A still made by a Codex card from the plate's brief.",
+          "command": ["python", "scripts/ve.py", "dispatch"],
+          "prompt": {"required": false},
+          "media": [
+            {
+              "slot": "card",
+              "role": "card",
+              "required": true,
+              "takes": "card",
+              "missing": "{asset}: a still needs its Codex card. Run `python scripts/ve.py brief <piece>` and then `python scripts/ve.py card <the plate's .card.json>`, or name the card in assets.wanted.json (media.card)."
+            }
+          ],
+          "settings": {},
+          "fixed": {},
+          "fallback": {
+            "what": "Use a real photograph, screenshot or document for this beat in place of a generated picture. Nothing is spent.",
+            "tool": "engine", "spend": 0
+          }
+        }
+      }
+    },
+    "runway": {
+      "provider": "runway_credits",
+      "connector": null,
+      "unavailable": "Runway is registered in config/ve/tools.json, but no Runway connector call is recorded here, so the plan cannot write a request for it. Choose higgsfield, or read the Runway connector's own tool list and add its job to config/ve/generation-jobs.json.",
+      "jobs": {}
+    }
+  }
+}

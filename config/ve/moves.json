@@ -176,6 +176,22 @@
         "class=\"scene-plate"
       ],
       "example": "<div class=\"scene-plate ken-burns\"><img src=\"croc.png\"></div>"
+    },
+    {
+      "id": "outside-clip",
+      "name": "an outside video shown as itself, filling its slot or the whole frame, or a transparent moving layer laid over his footage",
+      "device": "clip",
+      "verbs": [
+        "enter",
+        "exit"
+      ],
+      "card": "docs/ve/cards/w11-clip/ve-w11-1-clip.md",
+      "source": "Wed 11 Nov opener mock v6 (the wedding toast and the dancing cat); 26 Dec 2026, a transparent layer over the take",
+      "signatures": [
+        "class=\"outside-clip",
+        "overlay_layer\\("
+      ],
+      "example": "<video class=\"outside-clip\" src=\"toast.mp4\" muted></video>"
     }
   ]
 }

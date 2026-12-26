@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- A test page with one planted fault for each page check of ve qc (tests/ve_page_browser_test.py).
+     Every word here is invented for the test. The clean headline is the control: no check may flag it. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;background:#101418;overflow:hidden;font-family:sans-serif}
+.card{position:absolute;left:80px;top:300px;width:900px;height:260px;background:#f4efe6;overflow:hidden}
+.good{position:absolute;left:40px;top:40px;font-size:96px;color:#101418;white-space:nowrap}
+.clip{position:absolute;left:80px;top:700px;width:300px;height:80px;overflow:hidden;background:#f4efe6}
+.clip span{font-size:64px;color:#101418;white-space:nowrap}
+.dim{position:absolute;left:80px;top:900px;font-size:60px;color:#2a3138}
+.tiny{position:absolute;left:80px;top:1100px;font-size:18px;color:#ffffff}
+.flash{position:absolute;left:80px;top:1300px;font-size:72px;color:#ffffff;opacity:0;animation:flash 4s linear forwards}
+@keyframes flash{0%{opacity:0}24%{opacity:0}25%{opacity:1}35%{opacity:1}36%{opacity:0}100%{opacity:0}}
+</style></head><body>
+<div class="card"><div class="good">Clear headline</div></div>
+<div class="clip"><span>This sentence is cut off by its box</span></div>
+<div class="dim">Dim words on a dark ground</div>
+<div class="tiny">Words far too small to read on a phone</div>
+<div class="flash">Seven words that vanish far too soon</div>
+</body></html>

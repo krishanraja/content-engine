@@ -350,15 +350,20 @@ def sheet(out: Path, frames: int = 6, width: int = 160) -> Path:
     return target
 
 
-def diff(out: Path, previous: Path, sample=None, moved_at: float | None = None) -> dict:
+def diff(out: Path, previous: Path, sample=None, moved_at: float | None = None, regions=None) -> dict:
     """Every look against the same look on the last lab render: mean absolute difference of sampled grey frames
-    (velib.styles). The house look moving is the regression; a style moving is listed for his eye."""
-    from . import styles  # noqa: PLC0415
+    (velib.styles). The house look moving is the regression; a style moving is listed for his eye.
+
+    A changed look also carries `regions`, the worst-region score of velib.regress: the picture cut into a grid and
+    each cell scored on its own, so one wrong element is caught where the mean hides it. `house_region_moved` says the
+    house look missed those thresholds (config/ve/lab.json regression); it is a warning until regression.enforce."""
+    from . import regress, styles  # noqa: PLC0415
     out, previous = Path(out), Path(previous)
     now, before = load_json(out / 'manifest.json'), load_json(previous / 'manifest.json')
     refuse_retired(manifest=now)
     refuse_retired(manifest=before)
     moved_at = config()['house_moves_at'] if moved_at is None else moved_at
+    rules = regress.settings()
     sample = sample or (lambda clip: styles.sample_frames(clip, now['seconds']))
     old = {look['id']: look for look in before['looks']}
     rows = []
@@ -368,10 +373,19 @@ def diff(out: Path, previous: Path, sample=None, moved_at: float | None = None) 
             continue
         same = look['sha256'] == old[look['id']]['sha256']
         score = 0.0 if same else styles.difference(sample(out / look['file']), sample(previous / old[look['id']]['file']))
-        rows.append({'id': look['id'], 'status': 'same' if same else 'changed', 'difference': round(score, 3)})
+        row = {'id': look['id'], 'status': 'same' if same else 'changed', 'difference': round(score, 3)}
+        if not same:
+            try:
+                row['regions'] = (regions or (lambda a, b: regress.compare(a, b, rules)))(out / look['file'],
+                                                                                         previous / old[look['id']]['file'])
+            except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+                row['regions'] = {'status': 'not_run', 'reason': str(error)[:200]}
+        rows.append(row)
     house = next((r for r in rows if r['id'] == 'house'), None)
     report = {'schema': 've-lab-diff/1', 'engine': now['engine'], 'against': before['engine'], 'looks': rows,
-              'house_moved': bool(house and house.get('difference', 0) > moved_at), 'moved_at': moved_at}
+              'house_moved': bool(house and house.get('difference', 0) > moved_at), 'moved_at': moved_at,
+              'house_region_moved': bool(house and (house.get('regions') or {}).get('pass') is False),
+              'regression_enforced': bool(rules.get('enforce'))}
     return report
 
 

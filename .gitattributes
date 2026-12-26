@@ -69,3 +69,7 @@ scripts/**/*.py text eol=lf
 
 # The Studio verifies the exact bytes of the v5 vector marks.
 assets/brand/makeyourmindup/v5/*.svg text eol=lf
+
+# The HyperFrames inspection scripts are held byte for byte by their hashes (vendor/hyperframes-audit/SOURCE.md,
+# config/ve/page-checks.json, tests/ve_page_checks_test.py): never convert their line endings.
+vendor/hyperframes-audit/** -text

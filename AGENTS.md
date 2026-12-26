@@ -49,7 +49,9 @@ a `covers.json` receipt that post-pack reads as `cover_set` (`docs/ve/cards/libr
 --carousel-pack` and writes the files under the names `scripts/post-pack/build.py` reads. Read
 `docs/ve/cards/library/ART-DIRECTION.md` first (variety and imagery rules), then `LIBRARY-GUIDE.md` and
 `PRODUCTION-PLAYBOOK.md`. Codex makes only the per-piece photoreal stills a slot takes (`docs/ve/cards/library/IMAGERY.md`);
-a single meme image and a Notes image are gaps in `config/asset-routes.json` and `ve card` refuses those kinds. The old
+a single meme image and a Notes image have a Library command (`make_piece.py --card`) that no real asset has come out
+of yet, which `python3 scripts/post-pack/asset_routes.py command <kind>` says with the reason; `ve card` refuses both
+kinds, and the tall meme with its clip is still a gap. The old
 drawer (`scripts/pages/build.py --cover`/`--thumbs`, the v5_feed skin) is retired in `config/retired-styles.json` and
 runs only with `--legacy`, for an archived piece.
 

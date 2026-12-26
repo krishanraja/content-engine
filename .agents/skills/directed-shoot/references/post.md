@@ -1,7 +1,9 @@
 # Post-production: from his take to the reveal
 
-ve cannot make this cut today. `docs/ve/STATUS.md` says "No generated assets pipeline: ChatGPT Images, Runway and
-Higgsfield are not wired", and "Compile still refuses generated plates". So an experiment is a hand-built composite
+ve cannot make this cut today. ve draws a generated still or clip only in a `photo_plate` or a `scene_plate`, and a
+HyperFrames layer only in a `clip`, once the spec asset names its tool, job id and sha256 (`docs/ve/STATUS.md`,
+"Generated assets are planned and recorded"). It has no device that transforms his own take, which is what an
+experiment needs. So an experiment is a hand-built composite
 (Ruling, Krish, 2026-11-10: "One-off composite"; `docs/ve/ENGINE.md`, "Hand-built composites"), and it carries that
 route's receipts itself. A known gap is never shipped with a caveat (F54). Where a step below cannot be done, stop and
 name the blocker and the smallest engine request.

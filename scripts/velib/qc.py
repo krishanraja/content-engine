@@ -401,7 +401,8 @@ def run_qc(path: str, format_id: str, targets: dict | None = None, *,
            caption_style: str = 'house', face_detector=None, plate_video: str | None = None,
            plate_offset: int = 0, opening: dict | None = None, publish_day: str | None = None,
            body_logo: bool = True,
-           onscreen_reader=None, frame_props: dict | None = None, kept_restarts: list | None = None) -> dict:
+           onscreen_reader=None, frame_props: dict | None = None, kept_restarts: list | None = None,
+           page_rows: dict | None = None) -> dict:
     fmt = load_json(CONFIG / 'formats' / f'{format_id}.json')['qc']
     targets = targets or {'lufs': -14, 'tp': -1}
     loud = loudness(path)
@@ -583,6 +584,17 @@ def run_qc(path: str, format_id: str, targets: dict | None = None, *,
     # A picture smeared into stripes (8 Nov, the proactive-AI opening's plate): every cut, advisory before its own date.
     checks['picture.smeared'] = picture_smeared(path, publish_day)
     checks['picture.smeared'] = without_title_bars(checks['picture.smeared'], frame_props)
+    # The craft and page checks (config/ve/page-checks.json; velib/qc_craft.py, velib/qc_page.py): the longest stretch
+    # with nothing changing and an empty first frame, measured on the file here; text cut off, overlapping or hidden,
+    # contrast on the real pixels, reading hold and text size, read from the cut's own page by `ve qc --page` and
+    # handed in as page_rows. Each is a warning (advisory, never counted) until its enforce switch is set.
+    from . import qc_craft, qc_page
+    ending = ((frame_props or composition_props or {}).get('ending') or {}).get('fromFrame')
+    checks.update(qc_craft.rows(path, diffs, SAMPLE_FPS, CHANGE_THRESHOLD,
+                                ending_from_s=(to_file(ending, frame_props or composition_props) / fps
+                                               if ending is not None else None),
+                                lead=opening_lead(frame_props or composition_props)))
+    checks.update(page_rows if page_rows is not None else qc_page.not_run())
     # A tall meme is centred on the screen (Ruling, Krish, 2026-11-15: tall memes are centred; scripts/layout_centre.py,
     # the bars in config/brand-palette.json formats.meme_tall).
     if 'meme' in str(format_id) and aspect == '9:16':

@@ -112,6 +112,9 @@ class VisualCardsTakeTheOneRoute(unittest.TestCase):
             self.assertIn(f'a {kind} card is retired', said)
             self.assertIn('not made another way', said)
             self.assertIn(f'kind {route}', said)
+            # Since 26 Dec 2026 both have a Library command, and the refusal names it in place of the gap.
+            self.assertIn('python scripts/library/make_piece.py <piece> --card social-', said)
+            self.assertNotIn('None', said)
 
     def test_the_board_prompt_names_no_second_renderer(self):
         text = (ROOT / 'apps' / 'control-plane' / 'api' / 'board' / '_writeBack.ts').read_text(encoding='utf-8')
