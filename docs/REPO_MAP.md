@@ -3606,6 +3606,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function carries(claim: string, words: string): boolean`
 - `interface WeekPackageResult`
 - `async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config:…`
+- `async function withConcepts(answer: Body, db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body |…`
 
 ### `apps/control-plane/api/board/_weekSchedule.ts`
 
