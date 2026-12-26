@@ -843,7 +843,7 @@
   {
    "id": "caption-styles",
    "name": "Caption styles",
-   "purpose": "32 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
+   "purpose": "33 caption styles a spec picks with style.captions.theme, chosen apart from the motion style since 13 Nov (art-directed, his pick; cinematic, Audrey's system; the rest house rebuilds; docs/ve/INGREDIENTS.md; three depth styles since 29 Nov put one line behind his head through the matte, on anchor or canvas), drawn from ve's caption pages in the house faces and tokens inside every channel's safe area; proved on stills, not yet on his take",
    "stage": "captions",
    "decided": "pre-record",
    "location": "apps/renderer/src/engine/captions/themes.tsx",
