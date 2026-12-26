@@ -31,6 +31,20 @@
     "word"
   ],
   "house_moves_at": 1.0,
+  "regression": {
+    "about": [
+      "The worst-region regression score (scripts/velib/regress.py; ve regress <new> <approved>; ve lab diff). Two renders of the same cut are compared frame for frame, and each compared frame is also cut into a grid and every cell scored on its own, because one wrong element changes one region and barely moves the average.",
+      "A render passes when the mean similarity is at least min_mean, the worst few frames (5th percentile) are at least min_p05, and the worst region of the worst few frames is at least min_cell. The three pass marks are HyperFrames' defaults for its diff command (commit 199c12c, packages/cli/src/measure/diff.ts); this repository had no number of its own for a region, and house_moves_at above still decides house_moved exactly as before.",
+      "enforce false: a miss is reported and changes no exit code. Set it to true once the score has been tried on real lab renders (an unchanged engine must pass; a deliberate change to one element must fail)."
+    ],
+    "grid": 4,
+    "frames": 24,
+    "width": 480,
+    "min_mean": 0.92,
+    "min_p05": 0.85,
+    "min_cell": 0.75,
+    "enforce": false
+  },
   "looks": {
     "about": [
       "ve lab looks (scripts/velib/lab.py render_looks): each look of the bank (every staging, the legacy split and window, the canvas, the depth captions and the classy finish) as a 5 second mock on his newest take, outside any piece (plan 2026-11-29). It is separate from the pinned regression take above, which stays retired.",

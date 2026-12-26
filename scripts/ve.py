@@ -4,7 +4,10 @@
   python scripts/ve.py doctor
   python scripts/ve.py start <piece>                 write the session pack
   python scripts/ve.py lint <spec.json>              schema + crew lints (blocks a render)
-  python scripts/ve.py qc <cut.mp4> --format <id> [--out qc.json]
+  python scripts/ve.py qc <cut.mp4> --format <id> [--out qc.json] [--props <props.json> --page]   --page also reads the cut's own page
+  python scripts/ve.py page <page.html> [--seconds 4]   the page checks on one HTML page (a Library template, a test page)
+  python scripts/ve.py strips <cut.mp4> --props <props.json>   five frames across the cut, and key frames at phone width
+  python scripts/ve.py regress <new.mp4> <approved.mp4>   worst-region regression score between two renders of one cut
   python scripts/ve.py study <reference.mp4>         grammar card: cuts, change density, stills, loops
   python scripts/ve.py pace <cut.mp4> [--out pace.json]   events a second, energy and frame use, beside his references
   python scripts/ve.py pace --refs [--dir .cache/references]   re-measure the references into config/ve/pace-references.json
@@ -421,8 +424,10 @@ def cmd_qc(args) -> int:
         inputs['kept_restarts'] = ((spec_doc.get('cuts') or {}).get((props or {}).get('cutId')) or {}).get('kept_restarts') or []
     if getattr(args, 'publish_day', None):
         inputs['publish_day'] = args.publish_day
-    report = run_qc(args.cut, args.format, **inputs)
     out = Path(args.out) if args.out else Path(args.cut).with_suffix('.qc.json')
+    if getattr(args, 'page', False):
+        inputs['page_rows'] = _page_rows(args, props, out)
+    report = run_qc(args.cut, args.format, **inputs)
     write_json(out, report)
     _bed_receipt(args.cut, inputs.get('dialogue_master'), report)
     for name, check in report['checks'].items():
@@ -430,6 +435,97 @@ def cmd_qc(args) -> int:
         print(f"{state:8} {name:24} {json.dumps(check['value'])[:80]}  target {check['target']}")
     print(f"ve qc: {'measured checks pass' if report['measured_pass'] else 'FAILS'}; {'complete' if report['complete'] else 'incomplete (not_run checks)'} -> {out}")
     return 0 if report['measured_pass'] else 1
+
+
+def _page_rows(args, props: dict | None, out: Path) -> dict:
+    """ve qc --page: open the cut's own composition in the browser Remotion renders with, read it at sampled moments
+    with the vendored HyperFrames audits (vendor/hyperframes-audit) and return the four page rows. The findings are
+    also written in full beside the QC record. A page that cannot be read gives rows that say why; it never stops QC."""
+    from velib import qc_page
+    cfg = qc_page.config()
+    if props is None:
+        print('ve qc: --page needs --props (the page is built from the cut\'s compiled props)', file=sys.stderr)
+        return qc_page.not_run(cfg, '--page was given without --props')
+    work = out.with_name(out.name.removesuffix('.json').removesuffix('.qc') + '.page')
+    try:
+        plan = qc_page.plan(props['durationFrames'], props.get('fps') or 30, cfg, props.get('beats'), props.get('events'))
+        audit = qc_page.read(args.props, plan, work, cfg=cfg, last_frame=int(props['durationFrames']) - 1)
+        rows = qc_page.rows(audit, work, cfg, props.get('captions'))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f've qc: the page could not be read: {error}', file=sys.stderr)
+        return qc_page.not_run(cfg, f'the page could not be read: {str(error)[:300]}')
+    findings = write_json(out.with_name(work.name + '-findings.json'), qc_page.findings_doc(audit, rows))
+    if not getattr(args, 'keep_page_shots', False):
+        qc_page.clear_shots(work)
+    print(f've qc: page read at {len(audit["samples"])} moment(s) -> {findings}')
+    return rows
+
+
+def cmd_page(args) -> int:
+    """Read one HTML page with the same audits and thresholds as ve qc --page: a Library template, an end card, or a
+    test page with planted faults. Nothing is rendered and nothing is filed."""
+    from velib import qc_page
+    try:
+        cfg = qc_page.config()
+        frames = max(1, round(args.seconds * args.fps))
+        plan = qc_page.plan(frames, args.fps, cfg, size=(args.width, args.height))
+        out = Path(args.out) if args.out else ROOT / '.cache' / 've' / 'page' / Path(args.page).stem
+        audit = qc_page.read(args.page, plan, out, html=True, cfg=cfg, last_frame=frames - 1)
+        rows = qc_page.rows(audit, out, cfg)
+        findings = write_json(out / 'page-findings.json', qc_page.findings_doc(audit, rows))
+        if not args.keep_page_shots:
+            qc_page.clear_shots(out)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f've page: {error}', file=sys.stderr)
+        return 2
+    failed = False
+    for name, row in rows.items():
+        state = 'pass' if row['pass'] else 'FAIL' if row['pass'] is False else 'not run'
+        failed = failed or (row['pass'] is False and row.get('status') != 'advisory')
+        print(f"{state:8} {name:20} {row.get('status', 'counted'):9} {json.dumps(row['value'])[:110]}  target {row['target']}")
+        for finding in row.get('findings', [])[:8]:
+            words = finding.get('text') or finding.get('selector') or ''
+            print(f"           {finding.get('grade', 'fails'):6} {finding.get('code', '')} {words[:70]}")
+    print(f've page: {len(audit["samples"])} moment(s) read, the page stopped by {audit.get("seek")} -> {findings}')
+    return 1 if failed else 0
+
+
+def cmd_strips(args) -> int:
+    """The two review strips for any cut and its props, outside a piece folder: five frames across the cut and each
+    beat's key frame at phone width (velib.review_strips). ve refs writes the same two beside the Critic's sheets."""
+    from velib import review_strips
+    try:
+        video = Path(args.cut)
+        out = Path(args.out) if args.out else video.parent
+        paths = review_strips.write(args.name or video.stem, out, video, load_json(args.props))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        print(f've strips: {error}', file=sys.stderr)
+        return 1
+    for path in paths:
+        print(f've strips: {path}')
+    return 0 if paths else 1
+
+
+def cmd_regress(args) -> int:
+    """A new render against the approved render of the same cut: mean, worst frames and worst region (velib.regress).
+    A warning unless config/ve/lab.json regression.enforce is true, when a miss returns 1."""
+    from velib import regress
+    try:
+        report = regress.report(args.new, args.approved)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        print(f've regress: {error}', file=sys.stderr)
+        return 2
+    out = write_json(Path(args.out) if args.out else Path(args.new).with_suffix('.regress.json'), report)
+    worst = report['worst']
+    print(f"ve regress: mean {report['mean']}, worst frames {report['p05']}, worst region {report['cell_p05']} over "
+          f"{report['frames']} frames; the worst cell is row {worst['row'] + 1}, column {worst['column'] + 1} of frame "
+          f"{worst['frame']} at {worst['ssim']}")
+    if report['pass']:
+        print(f've regress: the render matches the approved one within the thresholds -> {out}')
+        return 0
+    print(f"ve regress: moved on {', '.join(report['missed'])}"
+          + (' (refused)' if report['enforced'] else ' (a warning: config/ve/lab.json regression.enforce is false)') + f' -> {out}')
+    return 1 if report['enforced'] else 0
 
 
 def _bed_receipt(cut: str, stem: str | None, report: dict) -> None:
@@ -893,6 +989,11 @@ def cmd_refs(args) -> int:
             return 0
         props, edl = critic_inputs.load_for(directory, args.cut)
         for path in critic_inputs.write(args.cut, directory, video, props, qc, edl, spec):
+            print(f've refs: {path}')
+        # Two quick reads beside them (velib.review_strips): five frames across the cut, and each beat's key frame at
+        # phone width.
+        from velib import review_strips
+        for path in review_strips.write(args.cut, directory, video, props):
             print(f've refs: {path}')
         return 0
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
@@ -1598,7 +1699,10 @@ def cmd_lab(args) -> int:
             report = lab.diff(out, Path(args.against))
             print(json.dumps(report, indent=1))
             print(f've lab: {lab.record(load_json(out / "manifest.json"), report, shot=lab.as_shot(out))}')
-            return 1 if report['house_moved'] else 0
+            if report.get('house_region_moved'):
+                print('ve lab: one region of the house look moved more than config/ve/lab.json regression allows'
+                      + ('' if report['regression_enforced'] else ' (a warning: regression.enforce is false)'), file=sys.stderr)
+            return 1 if report['house_moved'] or (report.get('house_region_moved') and report['regression_enforced']) else 0
         if args.action == 'record':
             shot = lab.as_shot(out)
             moved = sorted(look for look, row in shot.items() if row['moved'])
@@ -2709,7 +2813,21 @@ def main() -> int:
     p.add_argument('--transcribe', action='store_true', help='hear the render here with faster-whisper (no paid aligner)')
     p.add_argument('--captions-drawn-by', default='faster-whisper', help='the aligner whose words drew the captions')
     p.add_argument('--edl', help='the EDL ve conform wrote: QC measures its joins')
+    p.add_argument('--page', action='store_true', help="also open the cut's own page in the browser and read it: text cut off, overlapping or "
+                   'hidden, contrast, reading time and text size (config/ve/page-checks.json; needs --props)')
+    p.add_argument('--keep-page-shots', action='store_true', help='keep the contrast screenshots the page read takes')
     p.set_defaults(fn=cmd_qc)
+    p = sub.add_parser('strips', help='two review strips of a cut: five frames across it, and each beat\'s key frame at phone width')
+    p.add_argument('cut'); p.add_argument('--props', required=True); p.add_argument('--out'); p.add_argument('--name', help='the cut id in the file names (default: the file stem)')
+    p.set_defaults(fn=cmd_strips)
+    p = sub.add_parser('regress', help='a new render against the approved render of the same cut: worst-region regression score')
+    p.add_argument('new'); p.add_argument('approved'); p.add_argument('--out')
+    p.set_defaults(fn=cmd_regress)
+    p = sub.add_parser('page', help='read one HTML page with the page checks of ve qc --page (a Library template, an end card, a test page)')
+    p.add_argument('page'); p.add_argument('--seconds', type=float, default=4.0, help='how long the page runs (default 4)')
+    p.add_argument('--fps', type=float, default=30.0); p.add_argument('--width', type=int, default=1080); p.add_argument('--height', type=int, default=1920)
+    p.add_argument('--out'); p.add_argument('--keep-page-shots', action='store_true')
+    p.set_defaults(fn=cmd_page)
     p = sub.add_parser('receipt', help="write a cut's validation receipt from its piece folder (velib/receipt.py)")
     p.add_argument('video'); p.add_argument('--piece', required=True, help='the plan folder (docs/plans/PIECE/ve)')
     p.add_argument('--cut', required=True); p.add_argument('--piece-id', required=True, help="the making record's piece id")
