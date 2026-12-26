@@ -136,3 +136,28 @@ Each Saturday one Note points at the weekly edition: `python3 scripts/post-pack/
 --saturday <date> --words words.txt --edition edition.draft.json --out <folder>`. It carries two links, "Read the week:"
 (the edition link, place note) and "Subscribe:" (the channel's own link), or Growth's subscribe gate refuses it. It is
 filed beside the edition's draft; Growth only schedules it in Buffer.
+
+### The daily Note (one written Substack Note on a weekday)
+
+A weekday whose own piece carries no Note can have a stand-alone one, drawn from something Krish has already approved.
+Settings and the switch: `config/daily-note.json`. While `enabled` is false every run is a rehearsal: it files nothing,
+the board shows nothing and Growth has nothing to post. Turning it on is Krish's decision.
+
+1. `python3 scripts/post-pack/daily_note.py pick --date <day> --used <folder of earlier Notes, or none> --out <folder>`
+   names one approved source: a published piece, an approved weekly email or an approved idea. When it says there is no
+   Note, stop. Never find a source by hand and never invent one.
+2. `daily_note.py brief --source <folder>/note-source.json --out <folder>` writes the brief. Read the source in full, then
+   read the krish-voice skill live (`get_skill`) and his approved taste rules (`get_approved_taste`). Write the words
+   yourself, in this session, into `words.txt`. They carry no web address.
+3. `daily_note.py voice --words words.txt --out <folder>` asks the voice check and records the pass against exactly those
+   words. A changed word needs the check again. Not checked means the Note holds.
+4. `python3 scripts/repeat_gate.py --format edition --venture publication --piece note:<day> --files words.txt --receipt
+   <folder>/repeat-gate.json`, then a separate reader who did not write the words checks each one against the source.
+5. `daily_note.py make --source <folder>/note-source.json --words words.txt --voice <folder>/note-voice.json
+   --repeat-receipt <folder>/repeat-gate.json --second-read passed --used <folder of earlier Notes, or none> --out <folder>`
+   reads the board and the earlier Notes again, then writes `daily-note.json` (the words, the source and the link in its
+   own field, for the Note's link card) and `manifest.draft.json`. When it answers not checked, the Note holds. File both at the library
+   paths the record names.
+6. Krish presses Approve this Note on the day's card (`picks/<day>-note`), and `piece_manifest.py seal --draft
+   <draft> --approval <his press> --note <folder>/daily-note.json --out <file>` then makes the file Growth reads. It
+   refuses when he has since taken back the day or what the Note was drawn from. Growth schedules it. This repository never posts.

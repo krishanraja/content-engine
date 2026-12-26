@@ -375,6 +375,9 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   that adds a per-channel `title`.
 - **Saturday Note.** The Substack Note that points at the weekly edition, made by
   `scripts/post-pack/saturday_note.py` with its two tagged links.
+- **Daily Note.** One written Substack Note on a weekday, drawn only from something
+  Krish approved, made by `scripts/post-pack/daily_note.py` and switched off in
+  `config/daily-note.json` until he turns it on.
 - **3 Posts.** The Drive folder that holds one folder per post, everything
   ready for posting.
 - **Run ledger.** `content_engine_runs`, one row per cron run.

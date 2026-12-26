@@ -1,6 +1,6 @@
 {
  "ok": true,
- "contract_version": "1.41.0",
+ "contract_version": "1.42.0",
  "week": "2026-11-16",
  "as_of": "2026-11-16T09:00:00.000Z",
  "days": [
@@ -8488,7 +8488,10 @@
   "approvals": true,
   "drive": true,
   "items": true,
-  "sign_offs": true
+  "sign_offs": true,
+  "pieces": true,
+  "presses": true,
+  "posted": true
  },
  "revision": 7,
  "sign_offs": {

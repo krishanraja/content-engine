@@ -2528,6 +2528,9 @@ Every week's ideas board carries the meme templates (Ruling, Krish, 2026-11-19: 
 - `const EDITION_KIND: string`
 - `const SCHEDULE_DOC: string`
 - `const SCHEDULE_KIND: string`
+- `const NOTE_KIND: string`
+- `const NOTE_DOC`
+- `function noteBody(id: string, body: Record<string, unknown>): boolean`
 - `const STEER_DOC: string`
 - `const STEER_KIND: string`
 - `function steerBody(id: string, body: Record<string, unknown>): boolean`
@@ -2689,10 +2692,17 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `interface EditionDraft`
 - `interface EditionRead`
 - `function parseEdition(bytes: Uint8Array, date: string): EditionDraft | null`
+- `async function newest(db: SupabaseClient, path: string): Promise<{ object_key: string; sha256: string; bytes: Uint8Arra…`
 - `async function readEdition(db: SupabaseClient, week: string): Promise<EditionRead | null>`
 - `interface EditionPress`
 - `interface ViewEdition`
 - `function editionView(found: EditionRead | null | undefined, picks: PickDoc[], week: string): ViewEdition | null`
+- `interface EditionState`
+- `function heldFrom(week: string): Date`
+- `function liveOfView(v: { sources: Record<string, boolean>; days: Parameters<typeof livePieces>[0] }): number | null`
+- `async function answerWithin<T>(read: Promise<T>, ms = 12_000): Promise<T | null>`
+- `function editionState(e: ViewEdition | null, week: string, live: number | null, now: Date, sentAt: string | null = null…`
+- `function livePieces(days: Array<{ day: string; piece_id?: string | null; pieces?: Array<{ id: string; stage?: { state?:…`
 - `function editionApprovedLabel(v: ViewEdition): string | null`
 - `class EditionBindError`
 - `async function checkEditionBind(db: SupabaseClient, week: string, body: Body): Promise<void>`
@@ -2948,6 +2958,24 @@ The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/bo
 - `interface ViewMix`
 - `function stampOf(options: unknown[]): number | undefined`
 - `async function readWeekMix(db: SupabaseClient, week: string, venture = 'publication'): Promise<ViewMix | null>`
+
+### `apps/control-plane/api/board/_note.ts`
+
+- `const NOTE_ON: boolean`
+- `const NOTE_DAYS`
+- `const NOTE_ITEM_KIND: string`
+- `const NOTE_ITEM_LABEL: string`
+- `const NOTE_PATH`
+- `interface NoteRead`
+- `function carriesAddress(words: string): boolean`
+- `function notePaths(day: PostedDay, date: string): { note: string; manifest: string }`
+- `function parseNote(record: Uint8Array, manifest: Uint8Array, day: PostedDay, date: string): NoteRead | null`
+- `async function sourceStands(db: SupabaseClient, source: NoteRead['source']): Promise<boolean | null>`
+- `async function readNote(db: SupabaseClient, week: string, day: PostedDay): Promise<NoteRead | null>`
+- `async function readNotes(db: SupabaseClient, week: string, on = NOTE_ON): Promise<Partial<Record<PostedDay, NoteRead>>>`
+- `function noteView(n: NoteRead, picks: PickDoc[], now = new Date()): { state: 'waiting' | 'approved' | 'changed' | 'with…`
+- `class NoteBindError`
+- `async function checkNoteBind(db: SupabaseClient, week: string, body: Body, on = NOTE_ON): Promise<void>`
 
 ### `apps/control-plane/api/board/_offdayItems.ts`
 

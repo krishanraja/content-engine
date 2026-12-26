@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync } from 'node:fs'
@@ -8,7 +8,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { withApprovals } from './_approvals'
 import { buildView, type ViewInputs } from '../../apps/control-plane/api/board/_view'
 import { modelProblems } from '../../apps/control-plane/api/board/_weekModel'
-import { checkEditionBind, editionDate, editionPaths, editionView, parseEdition, readEdition, sha256, type EditionRead } from '../../apps/control-plane/api/board/_edition'
+import { answerWithin, checkEditionBind, editionDate, editionPaths, editionState, editionView, heldFrom, liveOfView, livePieces, parseEdition, readEdition, sha256, type EditionRead } from '../../apps/control-plane/api/board/_edition'
 import { EDITION_DOC, hisOnlyRefusal, validBody } from '../../apps/control-plane/api/board/_contracts'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
 import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
@@ -68,6 +68,62 @@ describe('the edition the Friday run packages is the edition the board reads', (
     expect(parseEdition(Buffer.from(JSON.stringify({ ...pkg, schema: 'content-engine-piece-manifest/1' })), SATURDAY)).toBeNull()
     expect(parseEdition(Buffer.from(JSON.stringify({ ...pkg, checks: { ...pkg.checks, sources: 'fail' } })), SATURDAY)).toBeNull()
     expect(parseEdition(Buffer.from('not json'), SATURDAY)).toBeNull()
+  })
+})
+
+describe('a week with no piece, and the edition\'s state beside the edition', () => {
+  const bytes = packaged()
+  const without = (no_piece: unknown, keepPieces = false) => {
+    const pkg = JSON.parse(bytes.toString('utf8'))
+    return Buffer.from(JSON.stringify({ ...pkg, ...(no_piece === undefined ? {} : { no_piece }), sections: keepPieces ? pkg.sections : pkg.sections.filter((s: Body) => s.kind !== 'piece') }))
+  }
+  const says = { piece_ran: false, drawn_from: ['good:invented/1'] }
+
+  it('reads an edition with no piece only when the package itself says none ran', () => {
+    expect(parseEdition(without(says), SATURDAY)?.pieces).toEqual([])
+    for (const bad of [undefined, {}, { piece_ran: true, drawn_from: ['x'] }, { piece_ran: false, drawn_from: [] }]) expect(parseEdition(without(bad), SATURDAY)).toBeNull()
+    expect(parseEdition(without(says, true), SATURDAY)).toBeNull()
+  })
+
+  it('says on the Saturday card that no piece ran', () => {
+    const v = buildView(withApprovals({ week: WEEK, now: new Date('2026-11-13T22:00:00Z'), pieces: [], picks: [], queue: [], history: [], runs: {}, north_star: null, ideas: null, locks: {}, edition: read(without(says)) }))
+    const it = v.model!.days.find(d => d.day === 'sat')!.items.find(i => i.kind === 'edition')!
+    expect(it.line).toBe('The draft is ready: no piece ran this week, so it carries news only, with 8 claims, each checked against its original source. Read the preview, then press Approve for send. Nothing is sent until you do.')
+    expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })))).toEqual([])
+  })
+
+  it('names each state, and never claims a send nothing reported', () => {
+    const late = new Date('2026-11-14T13:00:00Z'), early = new Date('2026-11-14T12:59:59Z')
+    const e = read(bytes)
+    const at = (picks: Body[], now = late) => editionState(editionView(e, picks as never, WEEK), WEEK, null, now)
+    // Held from Saturday 08:00 New York, winter and summer: a run that started late may still be drafting until then.
+    expect([heldFrom(WEEK), heldFrom('2026-07-06')].map(d => d.toISOString())).toEqual(['2026-11-14T13:00:00.000Z', '2026-07-11T12:00:00.000Z'])
+    expect(editionState(null, WEEK, 2, new Date('2026-11-13T23:48:00Z')).state).toBe('not_made')
+    expect(at([])).toMatchObject({ state: 'made', piece_ran: true, sent_at: null })
+    expect(at([hisPress(e.draft.sha256)])).toMatchObject({ state: 'approved', approved_at: '2026-11-14T12:05:00Z' })
+    expect(at([hisPress('e'.repeat(64))])).toMatchObject({ state: 'made', why: expect.stringMatching(/waits for a new approval/) })
+    expect(editionState(null, WEEK, 0, early)).toMatchObject({ state: 'not_made', piece_ran: false })
+    expect(editionState(null, WEEK, 0, late)).toMatchObject({ state: 'held', piece_ran: false, why: 'No Monday, Wednesday or Friday piece went live this week, so the email is held and nothing will be sent.' })
+    expect(editionState(null, WEEK, 2, late)).toMatchObject({ state: 'held', piece_ran: true, why: expect.stringMatching(/no finished email was filed/) })
+    expect(editionState(null, WEEK, null, late)).toMatchObject({ state: 'unknown', piece_ran: null })
+    expect(editionState(editionView(read(without(says)), [], WEEK), WEEK, null, late).piece_ran).toBe(false)
+  })
+
+  it('counts a live piece as the Friday run does: the day\'s own piece, live', () => {
+    const day = (day: string, state: string, piece_id: string | null = 'A1') => ({ day, piece_id, pieces: [{ id: 'a1', stage: { state } }] })
+    expect(livePieces([day('mon', 'live'), day('wed', 'scheduled'), day('fri', 'live', null), day('tue', 'live')])).toBe(1)
+  })
+
+  it('never counts pieces in a week it could not read', () => {
+    const days = [{ day: 'mon', piece_id: 'a1', pieces: [{ id: 'a1', stage: { state: 'live' } }] }]
+    expect(liveOfView({ days, sources: { approvals: true, pieces: true, presses: true, posted: true } })).toBe(1)
+    for (const k of ['approvals', 'pieces', 'presses', 'posted']) expect(liveOfView({ days: [], sources: { approvals: true, [k]: false } })).toBeNull()
+  })
+
+  it('answers unknown, not late, when the week takes too long to read', async () => {
+    expect(await answerWithin(new Promise<number>(() => {}), 5)).toBeNull()
+    expect(await answerWithin(Promise.reject(new Error('down')), 50)).toBeNull()
+    expect(await answerWithin(Promise.resolve(2), 50)).toBe(2)
   })
 })
 
@@ -184,8 +240,8 @@ describe('the board refuses a press bound to anything but the edition as it stan
   afterEach(() => {
     for (const k of ['ACCESS_CODE', 'GROWTH_WRITEBACK_TOKEN']) { if (previous[k] === undefined) delete process.env[k]; else process.env[k] = previous[k] }
   })
-  const call = async (db: unknown, req: Body) => {
-    const handler = createBoardHandler(async () => db as never)
+  const call = async (db: unknown, req: Body, now?: string) => {
+    const handler = createBoardHandler(async () => db as never, now ? { now: () => Date.parse(now) } as never : undefined)
     let status = 0; let out: unknown = null; const headers: Record<string, string> = {}
     const res = { setHeader(k: string, v: string) { headers[k.toLowerCase()] = v }, status(code: number) { status = code; return this },
       json(v: unknown) { out = v }, send(v: unknown) { out = v }, end() {}, redirect() {} } as unknown as VercelResponse
@@ -205,11 +261,31 @@ describe('the board refuses a press bound to anything but the edition as it stan
   it('GET /api/board/<Monday>/edition serves the item, the draft\'s exact bytes and the preview, to him or to Growth\'s key only', async () => {
     process.env.ACCESS_CODE = 'synthetic-board-test'
     process.env.GROWTH_WRITEBACK_TOKEN = 'growth-key-x'
-    const get = (id: string, headers: Body, db = store(bytes, { press: hisPress(sha) })) => call(db, { method: 'GET', headers, query: { week: WEEK, op: 'edition', ...(id ? { id } : {}) } })
+    const get = (id: string, headers: Body, db = store(bytes, { press: hisPress(sha) }), now?: string) => call(db, { method: 'GET', headers, query: { week: WEEK, op: 'edition', ...(id ? { id } : {}) } }, now)
     const growth = { authorization: 'Bearer growth-key-x' }
     const item = await get('', growth)
     expect(item.status).toBe(200)
     expect((item.out as Body).edition).toMatchObject({ state: 'approved', sha256: sha, approved_sha256: sha, press: null })
+    // Its state sits beside it; the edition itself is as it was.
+    expect((item.out as Body).edition_state).toMatchObject({ edition_date: SATURDAY, state: 'approved', piece_ran: true, sent_at: null })
+    vi.stubGlobal('fetch', async () => { throw new Error('no network in this test') })
+    // A store that answers every read with nothing: no edition filed and no piece live, so the week is held.
+    const asked: string[] = []
+    const answers = (fails: string[] = [], approvals: unknown = []): Body => ({ from: (table: string) => { asked.push(table); const q: Body = new Proxy({}, { get: (_o, k) => k === 'then'
+      ? (r: (v: unknown) => void) => r(fails.includes(table) ? { error: { message: 'down' }, data: null } : { error: null, data: [] })
+      : k === 'maybeSingle' || k === 'single' ? async () => ({ error: null, data: null }) : () => q }); return q },
+    rpc: async () => ({ error: null, data: approvals }), storage: { from: () => ({ download: async () => ({ error: null, data: null }) }) } })
+    const after = '2026-11-14T13:00:00Z'
+    const none = await get('', growth, answers() as never, after)
+    // The same week when his approvals, its pieces or its ticks cannot be read: unknown, never "no piece went live".
+    for (const down of [answers([], null), answers(['content_ideas']), answers(['board_ticks'])])
+      expect((await get('', growth, down as never, after)).out).toMatchObject({ edition: null, edition_state: { state: 'unknown', piece_ran: null } })
+    // Before the send time the week is not read at all: not made says all there is to say.
+    asked.length = 0
+    expect((await get('', growth, answers() as never, '2026-11-14T00:30:00Z')).out).toMatchObject({ edition_state: { state: 'not_made', piece_ran: null } })
+    expect(asked).not.toContain('content_ideas')
+    vi.unstubAllGlobals()
+    expect(none).toMatchObject({ status: 200, out: { edition: null, edition_state: { edition_date: SATURDAY, state: 'held', piece_ran: false } } })
     const draft = await get('draft', { cookie: cookie() })
     expect([draft.status, sha256(draft.out as Buffer), draft.headers['x-content-sha256']]).toEqual([200, sha, sha])
     const preview = await get('preview', growth)
