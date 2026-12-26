@@ -19,9 +19,11 @@ change.
    renders a web page to ProRes 4444 with an alpha channel, or to a folder of RGBA PNG frames, so a moving layer can
    sit over footage. See "Transparent layers" below.
 2. **The layers carry no words and no numbers.** `config/ve/tools.json` registers HyperFrames as a maker of word-free,
-   number-free moving layers only, which is the rule generated clips already follow. The command refuses a page that
-   draws a letter or a digit. Words, figures, charts and captions in a cut are still drawn by ve's own devices from
-   the piece's sourced data.
+   number-free moving layers only, which is the rule generated clips already follow. The command reads the page's
+   files and then runs the page in Chrome, and refuses a page in which either finds a letter or a digit. That check
+   has limits, listed in "What the word check reads and what it cannot see" below, so a person still looks at every
+   layer. Words, figures, charts and captions in a cut are still drawn by ve's own devices from the piece's sourced
+   data.
 3. **It is not a second animation system inside a cut.** A layer is a file with a receipt. It reaches a cut only as a
    generated asset drawn by the `clip` device, which is specified in `docs/ve/cards/w11-clip/` and is not built yet.
    Devices are built by Codex from a card (AGENTS.md, "Video production"), so this change updated that card with the
@@ -79,8 +81,28 @@ Transparent layers, on a made-up page of one moving dot, 1080 by 1920, 2 seconds
 | `prores4444` | `.mov`, ProRes 4444, `yuva444p12le`, 60 frames | 0 where clear, 255 on the dot | 5.8 s |
 | `rgba` | 60 PNG frames, `rgba` | 0 where clear, 255 on the dot | 3.4 s |
 
-Two renders of the same page gave the same frames, frame for frame. A page that paints its own background was
-refused as opaque, and a page with words on it was refused before anything rendered.
+Two renders of the same page gave the same frames, frame for frame. A page whose root element covers the whole
+frame was refused as opaque, and a page with words in its markup was refused before anything rendered.
+
+### What a review found on 26 December 2026, and what was measured after the fixes
+
+A second reader ran the layer command against pages made to break it and found seven faults. Each was reproduced
+on this machine before it was fixed. These are the results after the fixes, with the pinned CLI and the same Chrome,
+on made-up pages of 540 by 960 and one second:
+
+| Page | Before | Now |
+|---|---|---|
+| A script writes "99%" into an empty element, with the text built from character codes | A layer was written, and its receipt said no words were found | Refused before rendering. Reading the file finds the script's text-writing calls. With the calls hidden from the file as well, running the page in Chrome finds the text "99" |
+| A script writes a number 0.7 seconds after the page loads | A layer was written | Refused: the page is also run for its whole length and every change is read |
+| A numbered list, a CSS counter, a rule a script adds with text in it, text a script draws on a canvas with the call hidden from the file | A layer was written | Refused, each named in the message |
+| A page that shows `sprite.png`, a 200 by 200 red picture beside it | A layer was written that showed Chrome's small grey broken-picture box (the review counted 1,029 pixels) | The picture is copied with the page: the first frame holds 40,000 red pixels. A picture that is missing, or is there and does not load, is refused |
+| An empty page | A layer was written with nothing on it | Refused: "the layer is clear in every frame: nothing was drawn" |
+| A page whose dot never moves | A layer was written | Refused: "the layer never moves" |
+| A full-frame coloured element | Refused, but the refused file stayed on disk and blocked the next run to the same name | Refused, and nothing is left behind; the corrected page renders to the same name |
+| A folder with its stylesheet in a file of its own | Refused, because the stylesheet's own text was read as words | Rendered: 30 frames, alpha from 0 to 255 |
+| A background colour on `<body>` | A layer was written without the background, so it did not match the page | Refused, with a sentence that says the renderer leaves a body background out |
+
+Running the page in Chrome took between 0.1 and 0.2 seconds for each of these pages.
 
 ## Transparent layers
 
@@ -93,19 +115,69 @@ python scripts/quick-edit/hyperframes_film.py layer PAGE --out FOLDER --format r
   single page needs `--size` and `--seconds`; its animation must be one the renderer can seek (CSS animations work).
 - `--format prores4444` (the default) writes one `.mov` in ProRes 4444 with alpha. `--format rgba` writes a folder of
   RGBA PNG frames. `--fps` is 30 unless given.
-- The page and its root must have a transparent background. The command reads the alpha that was really written and
-  refuses a layer that is opaque in every frame it reads.
-- The page may not draw a letter or a digit. Text, attributes a browser shows as text, CSS `content` strings and
-  canvas text calls are all found and refused. A picture of words inside an image file is not seen by this check;
-  that is for the look review to catch.
-- An existing output is never written over.
+- A single page takes the files it names with it. The pictures, stylesheets and other files named in its markup and
+  its stylesheets are copied beside it, each in the same place relative to the page, before it renders. A name that
+  points outside the page's folder, or at a file that is not there, is refused. A file that a script asks for by a
+  name it builds while it runs is not found this way, so give such a page as a folder.
+- The page, its root and every element that covers the whole frame must be clear. The command reads the alpha that
+  was really written and refuses a layer that is opaque in every frame it reads.
+- A background on `<html>` or `<body>` is refused. The renderer leaves it out of a transparent layer, so the layer
+  would not match what the page shows in a browser. Put what should show on an element inside the body.
+- A layer with nothing drawn on it is refused, and so is a layer in which no frame differs from another. HyperFrames
+  is registered for moving layers.
+- The page may not draw a letter or a digit. See "What the word check reads and what it cannot see" below.
+- An existing output is never written over. A layer is rendered under a working name and takes its real name only
+  after every check has passed, so a refused layer leaves no file behind.
 - A receipt is written beside the result, `<out>.receipt.json`: the tool and its pinned version, the format, the pixel
-  format, the size, the frame count, the lowest and highest alpha read, the file's sha256 and the page's sha256.
-- A layer is a file and nothing else. No cut draws it until the `clip` device is built, and compile lets a layer whose
-  asset names the tool `hyperframes` be drawn by that device only once the asset also names its job and its sha256
-  (`scripts/velib/compile.py`, `generated_plate_problem`).
+  format, the size, the frame count, the lowest and highest alpha read, how many frames differ, the file's sha256,
+  the page's sha256, the files that went with the page and their sha256, any address on another machine the page
+  names, and what the word check read and cannot see.
+- A layer is a file and nothing else. No cut draws it until the `clip` device is built. Before that device may draw
+  one, compile reads the layer's own file and the receipt beside it (`scripts/velib/compile.py`,
+  `generated_plate_problem` and `layer_receipt_problem`): the staged file must match the sha256 the spec declares;
+  the receipt must name the same tool, file and job, say that no word or number was found, and record an alpha that
+  is clear somewhere and solid somewhere; and, where ffprobe is on the machine, the file must be a video with an
+  alpha channel. This stops a clip from another generator from being drawn because a spec names the tool
+  `hyperframes`. It does not prove who wrote the receipt: a transparent clip from another tool with a receipt written
+  by hand to match would pass, which is one reason the look reaches Krish as stills first.
 - kit can make one from one of its own pages with `HyperFramesDrawer.layer`, which settles the page exactly as the
-  film route does before it renders.
+  film route does before it renders, and runs the settled page in Chrome in the same way. A kit page paints its
+  ground on `<body>`; that ground is left out of the layer on purpose, so it is not a refusal on this route.
+
+### What the word check reads and what it cannot see
+
+The check has two parts, and a page must pass both before anything is rendered.
+
+1. **The page's files are read, without running them.** Each file is read as what it is: a page or an SVG picture
+   for its text, the attributes a browser shows as text, and the elements that draw a label of their own (a submit
+   button, a date field, video controls, a `<details>` element) or whose inside cannot be read (an `<iframe>`); a
+   stylesheet for `content` strings, counters, `attr()` and counting list markers; a script for canvas text calls and
+   for the calls that write text into a page or build text from codes (`textContent`, `innerHTML`,
+   `String.fromCharCode` and the like). A stylesheet's own text and a script's own text are not words.
+2. **The page is run in Chrome** (`probe` in `hyperframes_film.py`), in a copy made in a temporary folder, with the
+   same Chrome and the same closed environment the render uses. Everything the page holds is read at rest, then
+   seeked to moments across its length (six a second, between four and sixty in all), then running by itself for its
+   whole length, with every change in between read as it happens. That finds text a script writes however the
+   script hides it, CSS content and counters as the browser computed them, list numbers, and text drawn on a canvas.
+   The same run refuses a page whose files did not load and a page that paints its `<body>`. If Chrome cannot read
+   the page, the page is refused: it is never called word-free without being read.
+
+What neither part can see, and the receipt says so in its `word_check.not_seen` line:
+
+- Words inside a picture or video file.
+- Words drawn by WebGL or a shader.
+- Words a script writes only at a moment between the ones read while the page is seeked, when nothing in the page
+  changes as it runs by itself.
+
+A script that fails with an error does not refuse the page by itself, because a page can lean on something only the
+renderer provides. The error is written in the receipt (`word_check.script_errors`), and a page whose animation never
+started is caught as a layer that never moves.
+
+The script reading is strict on purpose, so a library that draws text of its own (Lottie, three.js) is refused when
+its file is read. A library file is let past that one reading when its sha256 is listed under `hyperframes.libraries`
+in `config/ve/tools.json`, which a person does after reading what the library draws. None is listed today. GSAP's
+core file (3.12.5) holds none of the calls the reading looks for, so it needs no listing. What a page makes any
+library draw is still read when the page runs.
 
 ## The decision of 15 November 2026 (history)
 
@@ -217,8 +289,9 @@ MYMU_FILM=hyperframes python scripts/quick-edit/kit.py POST_JSON --cut short --r
   engine secret in the session reaches it.
 - A render past its time limit is stopped with every Chrome it started (the whole process group; `taskkill /T` on Windows),
   and every failure reaches kit's caller as a `KitError` naming the clip.
-- Tests: `python tests/hyperframes_film_test.py`. The tests that start the real CLI run only where it is installed and
-  never in CI; the transparent-layer tests that use made-up clips need only ffmpeg.
+- Tests: `python tests/hyperframes_film_test.py`. The tests that start the real CLI and the real Chrome run only where
+  both are installed and never in CI; the transparent-layer tests that use made-up clips need only ffmpeg, with a
+  fixed answer standing in for Chrome.
 
 ### Rules
 
@@ -246,7 +319,14 @@ is never called.
 - On 26 Dec 2026 the statement card reads under the SSIM floor (0.992666 wide, 0.99462 tall), with the old pin and the
   new one alike, so `check` fails as a whole until that one-pixel shift is found. The v5 outro card reads 1.0.
 - No cut can draw a transparent layer yet: the `clip` device is carded for Codex and not built.
-- The word check reads the page's text. It cannot see words that are inside an image file.
+- The word check reads the page's files and runs the page in Chrome. It cannot see words inside a picture or video
+  file, words drawn by WebGL, or words a script writes only at a moment between the ones read ("What the word check
+  reads and what it cannot see").
+- A single page's files are found from its markup and its stylesheets. A file a script asks for by a name it builds
+  while it runs is not copied; give such a page as a folder.
+- compile reads a layer's file and its receipt, and cannot tell a receipt written by hand from one the command wrote.
+- The page check starts Chrome by itself with `--dump-dom`. It was run on the cloud container's Chrome headless
+  shell only.
 - Not tried on the Windows home computers.
 
 ## Open Generative AI
