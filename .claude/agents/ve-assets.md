@@ -26,4 +26,4 @@ Write each answer to `assets.responses.json` as a list: `{asset_id, status, job_
 
 If a request fails, record the error and use its fallback once. If the fallback also fails, record that and move on. A fallback that says nothing is generated needs no call: say so in `error`.
 
-When the list is done, run `python scripts/ve.py assets record <piece> --assets-dir <assets>`. It checks each answer against its request and its staged file, writes the finished assets into the spec and adds the lines to the generation ledger. Report the totals in one line.
+When the list is done, run `python scripts/ve.py assets record <piece> --assets-dir <assets>`. It checks each answer against its request and its staged file, writes the finished assets into the spec and adds the lines to the generation ledger. It refuses when the spec changed after the plan was written, and when a file already recorded under a job id was replaced; report that refusal in its own words and change nothing to get past it. Report the totals in one line.
