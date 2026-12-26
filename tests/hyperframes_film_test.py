@@ -611,10 +611,13 @@ class Layers(unittest.TestCase):
         self.assertEqual((receipt['origin'], receipt['source'], receipt['words_found'], receipt['frames']), ('rendered', 'dot.html', 0, 30))
         self.assertEqual(receipt['source_sha256'], __import__('hashlib').sha256(CLEAR_PAGE.encode()).hexdigest())
         sys.path.insert(0, str(ROOT / 'scripts'))
-        from velib.compile import generated_plate_problem  # noqa: PLC0415
+        from velib.compile import generated_plate_problem, layer_receipt_problem  # noqa: PLC0415
         asset = dict(receipt['asset'], id='dot', path='layers/dot.mov')
         self.assertEqual((asset['tool'], asset['sha256'], asset['job_id']), ('hyperframes', receipt['sha256'], 'hyperframes:' + receipt['source_sha256'][:16]))
         self.assertEqual(generated_plate_problem(asset, 'clip'), '')  # the receipt's record is the one compile asks for
+        # compile then reads this very receipt beside this very file, and the file's own alpha channel.
+        self.assertEqual(layer_receipt_problem(asset, self.dir / 'dot.mov'), '')
+        self.assertIn('does not match the sha256', layer_receipt_problem(dict(asset, sha256='0' * 64), self.dir / 'dot.mov'))
 
     def test_the_receipt_says_what_the_word_check_read_and_what_it_cannot_see(self):
         page = self.dir / 'dot.html'

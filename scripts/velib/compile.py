@@ -609,14 +609,78 @@ GENERATED_PLATE_DEVICES = frozenset({'photo_plate', 'scene_plate'})
 # number-free layer rendered by a tool config/ve/tools.json registers as a layer maker may also be drawn by the clip
 # device, which lays it over his footage with its own alpha (docs/ve/cards/w11-clip). It keeps the same record every
 # generated clip needs. Until the clip device is built and registered, compile refuses it as an unknown device.
+# The tool name in a spec is a claim, so compile does not stop at it: the layer's own file and the receipt its maker
+# wrote beside it are read before the clip device may draw it (layer_receipt_problem). That shows the staged bytes are
+# the ones the receipt describes, that the file does carry an alpha channel, and that the maker's word check and alpha
+# check passed. It cannot show who wrote the receipt: a receipt written by hand to match a clip from somewhere else
+# would pass, as a hand-written `ve codex receipt` would, so the look still reaches Krish as stills first.
 LAYER_TOOLS = frozenset({'hyperframes'})
 LAYER_DEVICES = frozenset({'clip'})
+ALPHA_PIX_FMTS = ('yuva', 'rgba', 'bgra', 'argb', 'abgr', 'gbrap', 'ya')
+
+
+def is_layer(asset: dict, device: str) -> bool:
+    """True when this generated asset reaches this device as a moving layer from a registered layer maker."""
+    return str(asset.get('tool') or '').strip().lower() in LAYER_TOOLS and device in LAYER_DEVICES
+
+
+def _pix_fmt(path: Path) -> str | None:
+    """The pixel format of a video file's first video stream, '' when ffprobe cannot read one, None when there is no
+    ffprobe on this machine to ask."""
+    ffprobe = shutil.which('ffprobe')
+    if not ffprobe:
+        return None
+    try:
+        out = subprocess.run([ffprobe, '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=pix_fmt', '-of',
+                              'default=nw=1:nk=1', str(path)], capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return ''
+    return out.strip().splitlines()[0].strip() if out.strip() else ''
+
+
+def layer_receipt_problem(asset: dict, staged: str | Path) -> str:
+    """Why a moving layer may not be drawn, read from its staged file and the receipt beside it (`<file>.receipt.json`,
+    written by scripts/quick-edit/hyperframes_film.py layer); '' when it may. The file must be staged and match the
+    sha256 the spec declares; the receipt must be there, name the same tool, the same sha256 and the same job, say that
+    no word or number was found, and record an alpha that is clear somewhere and solid somewhere; and, where ffprobe is
+    on the machine, the file itself must be a video with an alpha channel."""
+    staged = Path(staged)
+    if not staged.is_file():
+        return f'the layer is not staged at {asset["path"]}'
+    if sha256_file(staged) != asset.get('sha256'):
+        return 'the staged layer does not match the sha256 the spec declares'
+    beside = Path(str(staged) + '.receipt.json')
+    if not beside.is_file():
+        return (f'the layer has no receipt beside it ({beside.name}); scripts/quick-edit/hyperframes_film.py layer writes '
+                'one when it makes a layer')
+    try:
+        receipt = json.loads(beside.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        receipt = None
+    if not isinstance(receipt, dict):
+        return f'the layer\'s receipt ({beside.name}) cannot be read'
+    tool = str(asset.get('tool') or '').strip().lower()
+    if str(receipt.get('tool') or '').strip().lower() != tool:
+        return f'the layer\'s receipt names the tool {receipt.get("tool")!r}, and the spec names {asset.get("tool")!r}'
+    if receipt.get('sha256') != asset.get('sha256'):
+        return 'the layer\'s receipt is for a different file: its sha256 is not the one the spec declares'
+    if (receipt.get('asset') or {}).get('job_id') != asset.get('job_id'):
+        return 'the layer\'s receipt names a different job from the one the spec declares'
+    if receipt.get('words_found') != 0 or isinstance(receipt.get('words_found'), bool):
+        return 'the layer\'s receipt does not say that no word or number was found on its page'
+    low, high = receipt.get('alpha_min'), receipt.get('alpha_max')
+    if not all(isinstance(n, int) and not isinstance(n, bool) for n in (low, high)) or not (low < 255 and high > 0):
+        return 'the layer\'s receipt does not record an alpha that is clear somewhere and solid somewhere'
+    pix_fmt = _pix_fmt(staged)
+    if pix_fmt is not None and not pix_fmt.lower().startswith(ALPHA_PIX_FMTS):
+        return ('the staged layer cannot be read as a video' if not pix_fmt
+                else f'the staged layer is {pix_fmt}, which has no alpha channel, so it is not a transparent layer')
+    return ''
 
 
 def generated_plate_problem(asset: dict, device: str) -> str:
     """Why a generated asset may not be drawn by this device, '' when it may."""
-    layer = str(asset.get('tool') or '').strip().lower() in LAYER_TOOLS and device in LAYER_DEVICES
-    if device not in GENERATED_PLATE_DEVICES and not layer:
+    if device not in GENERATED_PLATE_DEVICES and not is_layer(asset, device):
         return 'the generated assets pipeline arrives in Phase 2 (a generated picture fills a photo_plate only)'
     missing = [key for key in ('tool', 'job_id', 'sha256') if not asset.get(key)]
     if missing:
@@ -890,7 +954,10 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
             for value in node:
                 check_generated(value, device)
         elif isinstance(node, str) and node.replace('\\', '/').removeprefix('./') in generated:
-            problem = generated_plate_problem(generated[node.replace('\\', '/').removeprefix('./')], device)
+            asset = generated[node.replace('\\', '/').removeprefix('./')]
+            problem = generated_plate_problem(asset, device)
+            if not problem and is_layer(asset, device):
+                problem = layer_receipt_problem(asset, resolve_source(asset['path']))
             if problem:
                 raise ValueError(f'generated asset {node}: {problem}')
 

@@ -4,7 +4,10 @@ in CI (like the other device cards' tests). The visual behaviour is in the devic
 
     python tests/ve_port_acceptance_test.py <device>     # e.g. receipt_print
 """
+import hashlib
 import json
+import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -132,16 +135,35 @@ class ClipTransparency(unittest.TestCase):
             b['events'] = [e for e in b['events'] if e is event or e['obj'] != obj['obj']]
         event['verb'] = 'enter'
         obj['params'] = {'src': 'layers/sweep.mov', 'alpha': True}
-        layer = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes',
-                 'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': 'b' * 64}
         words = [dict(w, end_s=w['onset_s'] + 0.2) for w in json.loads((FIXTURE / 'words.frames.json').read_text(encoding='utf-8'))]
-        spec.setdefault('assets', []).append(layer)
-        props = compile_cut(spec, 'proof-tall', words, FIXTURE)
-        drawn = next(o for o in props['objects'] if o['obj'] == obj['obj'])
-        self.assertIs(drawn['params']['alpha'], True)
-        layer['tool'] = 'higgsfield'
-        with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov'):
-            compile_cut(spec, 'proof-tall', words, FIXTURE)
+        # compile reads the layer's own file and the receipt its maker wrote beside it (compile.py, layer_receipt_problem),
+        # so a made-up layer is staged the way `hyperframes_film.py layer` leaves one: a ProRes 4444 file with a real alpha
+        # channel and `<file>.receipt.json` beside it. Added 26 Dec 2026, after a review found compile trusted the tool name.
+        with tempfile.TemporaryDirectory() as tmp:
+            assets = Path(tmp) / 'assets'
+            shutil.copytree(FIXTURE, assets)
+            staged = assets / 'layers' / 'sweep.mov'
+            staged.parent.mkdir()
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=30:d=0.2,format=rgba', '-vf',
+                            "geq=r=255:g=255:b=255:a='255*between(X,8+N,32+N)*between(Y,8,32)'", '-c:v', 'prores_ks', '-profile:v', '4444',
+                            '-pix_fmt', 'yuva444p10le', str(staged)], check=True)
+            sha = hashlib.sha256(staged.read_bytes()).hexdigest()
+            layer = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes',
+                     'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': sha}
+            receipt = Path(str(staged) + '.receipt.json')
+            receipt.write_text(json.dumps({'tool': 'hyperframes', 'sha256': sha, 'alpha_min': 0, 'alpha_max': 255, 'words_found': 0,
+                                           'asset': {'tool': 'hyperframes', 'job_id': layer['job_id'], 'sha256': sha}}), encoding='utf-8')
+            spec.setdefault('assets', []).append(layer)
+            props = compile_cut(spec, 'proof-tall', words, assets)
+            drawn = next(o for o in props['objects'] if o['obj'] == obj['obj'])
+            self.assertIs(drawn['params']['alpha'], True)
+            receipt.rename(receipt.with_name('kept.json'))
+            with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov: the layer has no receipt beside it'):
+                compile_cut(spec, 'proof-tall', words, assets)
+            receipt.with_name('kept.json').rename(receipt)
+            layer['tool'] = 'higgsfield'
+            with self.assertRaisesRegex(ValueError, 'generated asset layers/sweep.mov'):
+                compile_cut(spec, 'proof-tall', words, assets)
 
 
 if __name__ == '__main__':
