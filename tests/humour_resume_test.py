@@ -36,6 +36,19 @@ class HeldForReads(unittest.TestCase):
         self.assertIsNone(hr.held_for_reads('gate: passed\n'))
         self.assertIsNone(hr.held_for_reads(''))
 
+    def test_a_meme_with_no_total_because_its_lines_are_unread_is_still_held_for_reads_alone(self):
+        # The gate of run 51984252943, word for word: four options, three named twice.
+        gate = (
+            'gate: REFUSED:\n'
+            "  story_floor: off-thu-googly-eyes fails its floor (a short leads on humour the engine can read (not read); a short's joke never needs explaining (not read)); replace it or fix what the floor names\n"
+            '  story: off-thu-tplfallinghouse has a story score with no total (too few axes read); read the missing axes or replace it\n'
+            "  story_floor: off-thu-tplfallinghouse fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read)); replace it or fix what the floor names\n"
+            'head start: 35 option(s) on it\n')
+        self.assertEqual(hr.held_for_reads(gate), 2)
+        alone = '  story: off-thu-tpltrack has a story score with no total (too few axes read); read the missing axes or replace it\n'
+        self.assertIsNone(hr.held_for_reads(gate + alone), 'no total with no unread floor line of its own is another refusal')
+        self.assertIsNone(hr.held_for_reads(alone))
+
 
 class Resume(unittest.TestCase):
     def setUp(self):
