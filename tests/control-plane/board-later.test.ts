@@ -83,7 +83,7 @@ describe('ideas for later: what is in it', () => {
   it('never reads a session\'s press as his, never makes an outcome up, and keeps his words beside each answer', () => {
     const v = items(buildLater(inputs()))
     expect(v['Untouched one.'].x.answer).toBeNull()
-    expect(v['Filed one.'].x.answer).toMatchObject({ said: 'filed', words: 'Later, with more.', label: 'Filed for later' })
+    expect(v['Filed one.'].x.answer).toMatchObject({ said: 'filed', words: 'Later, with more.', label: 'Saved for later' })
     expect(v['Old curious.'].x.answer).toMatchObject({ said: 'older', label: 'Curious, not convinced', words: 'Not sure who it helps.' })
     expect(v['Old queued.'].x.answer).toMatchObject({ said: 'filed', via: 'legacy_story' })
   })
@@ -113,7 +113,7 @@ describe('ideas for later: the five presses', () => {
         expect(validBody(a.collection!, id, body), `${x.title}: ${a.label}`).toBe(true)
         expect(a.week, a.label).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       }
-      expect(x.actions.filter(a => a.outcome !== 'approved').map(a => a.label)).toEqual(['File for later', 'Reject', 'Save as a trend', 'Improve for a future piece'])
+      expect(x.actions.filter(a => a.outcome !== 'approved').map(a => a.label)).toEqual(['Save for later', 'Reject', 'Save as a trend', 'Improve for a future piece'])
     }
   })
 
@@ -157,9 +157,9 @@ describe('ideas for later: the five presses', () => {
 
   it('says why an idea has no Approve: no id of its own, a Sunday, or a week\'s good news', () => {
     const v = items(buildLater(inputs()))
-    expect(v['Old queued.'].x.held).toMatch(/no id of its own/)
+    expect(v['Old queued.'].x.held).toMatch(/no saved record/)
     expect(v['Sunday cards.'].x.held).toMatch(/Sunday is a rest day/)
-    expect(v['Hook goodnews.'].x.held).toMatch(/good news is made of that week's stories/)
+    expect(v['Hook goodnews.'].x.held).toMatch(/good news post is made from one week's stories/)
     for (const t of ['Old queued.', 'Sunday cards.', 'Hook goodnews.']) expect(v[t].x.actions.some(a => a.outcome === 'approved')).toBe(false)
   })
 })
@@ -179,7 +179,7 @@ describe('an off-day option approved onto another board', () => {
     const tue = v.days.find(d => d.day === 'tue')!
     expect(tue.options.find(x => x.id === 'trendy')?.status).toBe('approved')
     expect(tue.who).toBe('engine')
-    expect(tue.next).toMatch(/content-engine makes it, and Growth posts it on the day/)
+    expect(tue.next).toMatch(/The content program makes it, and the posting program posts it on the day/)
   })
 })
 

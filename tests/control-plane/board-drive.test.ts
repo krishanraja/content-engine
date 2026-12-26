@@ -191,7 +191,7 @@ describe('the media route: a cut the library lacks plays from Drive (Friday 13 N
       ['cut', 'short', NO_DRIVE_LINK],
       ['cut', 'long', 'https://drive.google.com/file/d/1atdOZVwtSTdR5gnl5juP6_9U-ecCeeFe/view'],
       ['thumbnail', 'long', 'https://drive.google.com/file/d/1VgpEJ5nyzv4fOJUZ7ayWsAh-MUoInyGP/view']])
-    expect(NO_DRIVE_LINK).toMatch(/^Not in Drive yet: /)
+    expect(NO_DRIVE_LINK).toMatch(/^This file has no Google Drive link yet/)
   })
 
   it('looks for a relative path inside the post\'s own library folder, then serves the Drive copy', async () => {

@@ -27,8 +27,9 @@ A session started from this skill, not from a prompt copied off the board, repor
 ("Keep the board current as you work", `writeBack` in `apps/control-plane/api/board/_writeBack.ts`): first
 `get_piece_board` on the Control Center connector, or `python3 scripts/post-pack/board_session.py <piece_id> show`;
 then `report_board_session` (start, progress at each milestone, done, or blocked with what it needs), or
-`board_session.py <piece_id> start|progress|done|blocked "one line" --session <id> --step <step>`; and everything it
-makes or draws on goes on the piece with `add_piece_material`, or `board_session.py <piece_id> add <file or text>`. A
+`board_session.py <piece_id> start|progress|done|blocked "one line" --session <id> --step <step>`. Krish reads that
+line, and your titles and notes, on the board: write them for someone with no context, in short everyday words, never
+naming a check, stage, file or script (Ruling, Krish, 2026-12-25). Everything it makes or draws on goes on the piece with `add_piece_material`, or `board_session.py <piece_id> add <file or text>`. A
 day with no piece yet is `day:<Monday>/<day>`. Add, never replace.
 
 **Research (Ruling, Krish, 2026-11-11).** Research is never left in scratch or a chat: file each research document on
@@ -148,7 +149,7 @@ not gone out, however old (`sources.json` `recent`; those carry `waiting`).
 
 ## The ideas gate (Ruling, Krish, 2026-11-11)
 
-Every idea ends in one of five outcomes, each his press: Approve for <day>, File for later, Reject, Save as a trend,
+Every idea ends in one of five outcomes, each his press: Approve for <day>, Save for later, Reject, Save as a trend,
 Improve for a future piece. Only his Approve puts an idea on a publish board: you propose and never place. Read
 `references/ideas-gate.md` and `.agents/skills/plan-week/references/refused.md` (his refusals) before step 1; a card
 he ticks: `references/inspiration-piece.md`.
@@ -522,7 +523,7 @@ after his presses, by 10:00.
    into the store that holds it: Approve for the day (`picks/<day>`, with his
    optional `note`; it puts its idea on its day itself), Save as a trend
    (`queue/<idea_id>` with `use: wider_piece_context` and the trend he names;
-   an older `use: track_over_time` reads as a trend), File for later
+   an older `use: track_over_time` reads as a trend), Save for later
    (`use: next_week` with `target_week`), Reject (`use: not_for_us`, with
    his `reason`) and Improve for a future piece (`use: improve`, with his
    note), and on each off-day option his verdict on the idea, the

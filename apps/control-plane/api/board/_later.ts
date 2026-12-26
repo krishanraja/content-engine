@@ -12,7 +12,7 @@ import { headlineOf } from './_ideaRecord.js'
 // rejected in all the previous ideas boards?"). GET /api/board/later reads every option on every ideas board so far
 // and his answers on each from the engine's records, and keeps the ones he neither approved nor rejected:
 //
-//   - filed for later: File for later (use next_week, an off day's verdict next_week), a "Queue it for later" mark
+//   - filed for later: Save for later (use next_week, an off day's verdict next_week), a "Queue it for later" mark
 //     from the older boards (content_ideas.queued_at), or a future-piece cue filed from his words;
 //   - saved as trends: Save as a trend (wider_piece_context, the older track_over_time, an off day's trend);
 //   - to improve: Improve for a future piece (use improve, an off day's improve);
@@ -28,7 +28,7 @@ import { headlineOf } from './_ideaRecord.js'
 // idea was on, is the one that counts; nothing is inferred, and an idea with no answer stays never answered.
 //
 // Every item carries the five presses of the ideas gate, each saved into a week's own board through the same routes
-// and checks as the view's (_viewExtras.ts): File for later, Reject, Save as a trend and Improve on the board it was
+// and checks as the view's (_viewExtras.ts): Save for later, Reject, Save as a trend and Improve on the board it was
 // last on, and Approve for the next free date of its own weekday (picks/<day>, or queue/off-<day>-<id>, on that
 // week), the one press that puts an idea on the publish board.
 
@@ -47,11 +47,11 @@ const AHEAD = 4
 
 export type LaterGroup = 'filed' | 'trend' | 'improved' | 'older' | 'never'
 export const LATER_GROUPS: ReadonlyArray<{ id: LaterGroup; label: string; line: string }> = [
-  { id: 'filed', label: 'Filed for later', line: 'You filed it for later, or queued it on an older board.' },
-  { id: 'trend', label: 'Saved as trends', line: 'You kept it with a trend, for a wider piece.' },
-  { id: 'improved', label: 'To improve', line: 'You asked for it to be better before it runs.' },
-  { id: 'older', label: 'Answered on an older board', line: 'A verdict from before the five outcomes: not a pick, not a drop, not a queue mark.' },
-  { id: 'never', label: 'Never answered', line: 'It was on an ideas board and you never pressed anything on it.' },
+  { id: 'filed', label: 'Saved for later', line: 'You saved it to use later.' },
+  { id: 'trend', label: 'Saved as trends', line: 'You saved it with a trend, to use in a bigger piece.' },
+  { id: 'improved', label: 'To improve', line: 'You asked for it to be better before it is used.' },
+  { id: 'older', label: 'Answered on an older page', line: 'You gave an opinion on it before the five answers existed. You did not choose it, reject it or save it.' },
+  { id: 'never', label: 'Never answered', line: 'It was on the Ideas board and you never answered it.' },
 ]
 
 type Said = Outcome | 'older'
@@ -277,7 +277,7 @@ export function buildLater(i: LaterInputs): LaterView {
     if (piece && (piece.published_at || piece.state === 'published' || piece.scheduled_for)) { approved++; continue }
     if (piece && typeof piece.queued_at === 'string' && !answers.some(a => a.at >= iso(piece.queued_at))) {
       const q = isObj(piece.meta) && isObj(piece.meta.queue) && isObj(piece.meta.queue.triage) ? piece.meta.queue.triage : null
-      answers.push({ said: 'filed', at: iso(piece.queued_at), words: q && typeof q.said === 'string' ? cut(q.said, 600) : null, via: 'queue', week: last.week, label: 'Queued for later' })
+      answers.push({ said: 'filed', at: iso(piece.queued_at), words: q && typeof q.said === 'string' ? cut(q.said, 600) : null, via: 'queue', week: last.week, label: 'Saved for later' })
     }
     // An Approve anywhere put it on a publish board once: it is not an idea for later, whatever he said after.
     // Unless he sent it back to his Ideas for Later after (a series piece's move, contract 1.13.0).
@@ -359,9 +359,9 @@ export function laterPresses(i: LaterInputs, s: Shown, today: string): { actions
       actions.push({ kind: 'press', label: `Approve for ${dayShort(target, s.day)}`, week: target, collection: 'picks', id: s.day, revision: rev(i, target, 'picks', s.day),
         body: { day: s.day, pick: `later-${s.idea_id!.slice(0, 8)}`, idea_id: s.idea_id, series: SERIES_SLOT[s.day], story: s.story, so_what: s.so_what, option_sha256: card.option_sha256, ...from },
         stamp: ['at'], words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
-        done: `Approved. It is on the publish board for ${dayWords(target, s.day)}.`, outcome: 'approved', goes: goes('approved', target, s.day) })
-    } else held = s.idea_id ? `Every ${dayWords(weekOf(today), s.day).split(' ')[0]} in the next ${AHEAD} weeks has its piece, so it waits for a free one.`
-      : 'This idea has no id of its own, so it cannot go on a day: an ideas run that offers it again gives it one.'
+        done: `Approved. It is planned for ${dayWords(target, s.day)}.`, outcome: 'approved', goes: goes('approved', target, s.day) })
+    } else held = s.idea_id ? `Every ${dayWords(weekOf(today), s.day).split(' ')[0]} in the next ${AHEAD} weeks already has a main piece, so this one waits for a free day.`
+      : 'This idea has no saved record, so it cannot be planned for a day yet. The program makes the record if it offers the idea again.'
     // Every date of its weekday that already holds his piece: an Approve that says what it replaces and asks where that
     // piece goes (contract 1.13.0). Krish, 13 Nov 2026: "There is no approve button."
     if (s.idea_id && SERIES_SLOT[s.day]) {
@@ -375,12 +375,12 @@ export function laterPresses(i: LaterInputs, s: Shown, today: string): { actions
       kind: 'press', label, week: s.week, collection: 'queue', id: s.pick, revision: rev(i, s.week, 'queue', s.pick),
       body: { ...card, queued: true, use: u, ...extra }, words, stamp: ['at'], done, outcome, goes: goes(outcome, s.week, s.day) })
     actions.push(
-      use('next_week', 'filed', 'File for later', 'Filed for later. It comes back on a later ideas board.',
+      use('next_week', 'filed', 'Save for later', 'Saved for later. It comes back on the Ideas board in a later week.',
         { path: 'note', ask: 'Anything to remember when it comes back? (optional)', required: false }, { target_week: addDays(weekOf(today), 7) }),
-      use('not_for_us', 'rejected', 'Reject', 'Rejected, with your reason. The next ideas run learns from it.',
-        { path: 'reason', ask: 'Why not? The next ideas run learns from your reason.', required: true }),
-      use('wider_piece_context', 'trend', 'Save as a trend', 'Saved with its trend, for a wider piece.', { path: 'note', ask: 'Which trend is it part of?', required: true }),
-      use('improve', 'improved', 'Improve for a future piece', 'Kept with your note for a future piece.', { path: 'note', ask: 'What would make it a piece later?', required: true }))
+      use('not_for_us', 'rejected', 'Reject', 'Rejected. The program reads your reason the next time it looks for ideas.',
+        { path: 'reason', ask: 'Why not? The program reads your reason the next time it looks for ideas.', required: true }),
+      use('wider_piece_context', 'trend', 'Save as a trend', 'Saved with the trend you named, to use in a bigger piece.', { path: 'note', ask: 'Which trend is it part of?', required: true }),
+      use('improve', 'improved', 'Improve for a future piece', 'Saved with your note, for a future piece.', { path: 'note', ask: 'What would make it good enough to use later?', required: true }))
     return { actions, held }
   }
   const sides = offdaySides(s.o)
@@ -397,14 +397,14 @@ export function laterPresses(i: LaterInputs, s: Shown, today: string): { actions
     body: { ...base(week), idea: { verdict, words: null, sha256: sides.idea_sha256, ...(verdict === 'approve' ? { shown: sides.shown_idea } : {}) } },
     ...(ask ? { words: { path: 'idea.words', ask, required: true } } : {}), stamp: ['at', 'idea.at'], done, outcome, goes: goes(outcome, week, s.day, true) })
   const target = !s.weekly && s.day !== 'sun' ? freeDay(i, s.day, 'offday', today) : null
-  if (s.weekly) held = 'A week\'s good news is made of that week\'s stories, so it cannot go on another week; each ideas run brings a new one.'
-  else if (target) actions.push(press(target, 'approve', `Approve for ${dayShort(target, s.day)}`, `Approved. It is on the publish board for ${dayWords(target, s.day)}; content-engine makes it and Growth posts it.`, 'approved', null))
-  else held = s.day === 'sun' ? 'Sunday is a rest day now, so it cannot go on a Sunday.' : `Every ${dayWords(weekOf(today), s.day).split(' ')[0]} in the next ${AHEAD} weeks has an approved post, so it waits for a free one.`
+  if (s.weekly) held = 'The good news post is made from one week\'s stories, so it cannot move to another week. A new one comes with each week\'s ideas.'
+  else if (target) actions.push(press(target, 'approve', `Approve for ${dayShort(target, s.day)}`, `Approved. It is planned for ${dayWords(target, s.day)}. The content program makes it, and the posting program posts it.`, 'approved', null))
+  else held = s.day === 'sun' ? 'Sunday is a rest day now, so nothing can be planned for a Sunday.' : `Every ${dayWords(weekOf(today), s.day).split(' ')[0]} in the next ${AHEAD} weeks already has an approved post, so this one waits for a free day.`
   actions.push(
-    press(s.week, 'next_week', 'File for later', 'Filed for later. It comes back on a later ideas board.', 'filed', null),
-    press(s.week, 'reject', 'Reject', 'Rejected, with your reason. The next ideas run learns from it.', 'rejected', 'Why not? The next ideas run learns from your reason.'),
-    press(s.week, 'trend', 'Save as a trend', 'Saved with its trend, for a wider piece.', 'trend', 'Which trend is it part of?'),
-    press(s.week, 'improve', 'Improve for a future piece', 'Kept with your note. The revise run also brings a new version back here.', 'improved', 'What would make it a piece later?'))
+    press(s.week, 'next_week', 'Save for later', 'Saved for later. It comes back on the Ideas board in a later week.', 'filed', null),
+    press(s.week, 'reject', 'Reject', 'Rejected. The program reads your reason the next time it looks for ideas.', 'rejected', 'Why not? The program reads your reason the next time it looks for ideas.'),
+    press(s.week, 'trend', 'Save as a trend', 'Saved with the trend you named, to use in a bigger piece.', 'trend', 'Which trend is it part of?'),
+    press(s.week, 'improve', 'Improve for a future piece', 'Saved with your note. The program also writes a new version and brings it back here.', 'improved', 'What would make it good enough to use later?'))
   return { actions, held }
 }
 

@@ -231,7 +231,7 @@ describe('research he pastes on the board is research (17 Nov)', () => {
   })
 })
 
-// Krish, 2026-11-19, on Fri 20's piece at Production planned: "I should also be able to add notes at this point that either
+// Krish, 2026-11-19, on Fri 20's piece at Scripts approved: "I should also be able to add notes at this point that either
 // load into the Perplexity prompt or the Claude production prompt. ... I should be able to save that note to this board,
 // and it never disappears ever again."
 describe('notes for the Perplexity or the Claude prompt, never lost (contract 1.33.0)', () => {

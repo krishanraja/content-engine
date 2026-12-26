@@ -6,6 +6,7 @@ import recipeBank from '../../../../config/ve/recipe-bank.json' with { type: 'js
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { patchMeta, StoreError, type StoreDb } from '../_pieceStore.js'
 import type { LiveGate } from './_live.js'
+import { CAPTION_LINES, LOOK_LINES, MOTION_LINES, TEMPLATE_LINES } from './_styleWords.js'
 
 // The style choices on a piece (view contract 1.4.0, day.path.style; docs/PUBLISH_BOARDS.md, "The style choices"):
 // Krish picks the piece's motion style and caption style on the board, beside its treatment (the look, path.look), and
@@ -96,7 +97,7 @@ export interface DayStyle {
  *  session runs (.agents/skills/<id>). */
 export const EXPERIMENTS: ReadonlyArray<{ id: string; name: string; line: string }> = [
   { id: 'directed-shoot', name: 'Directed shoot',
-    line: 'An experiment you act out from a shot script, transformed with AI in post: space, clones, turning into someone else, anything. Stills and a price come to you before any spend.' },
+    line: 'You act out a short planned scene, and AI changes it afterwards. You could be in space, meet copies of yourself or turn into someone else. You see sample pictures and a price before any money is spent.' },
 ]
 const EXPERIMENT_IDS = new Set(EXPERIMENTS.map(e => e.id))
 
@@ -224,9 +225,9 @@ export function styleOf(meta: unknown): { motion: string | null; captions: strin
 function motionWhy(m: MotionModule, hits: string[]): string {
   const parts: string[] = []
   if (LIKED.has(m.krish_verdict)) parts.push('You liked it before')
-  if (hits.length) parts.push(`It draws the ${hits.join(' and ')} points this piece makes`)
-  if (m.fits === 'often') parts.push('It suits the channel often')
-  else if (m.fits) parts.push(`It suits the channel ${m.fits}`)
+  if (hits.length) parts.push(`It is good at showing the ${hits.join(' and ')} points in this piece`)
+  if (['often', 'sometimes', 'rarely'].includes(m.fits)) parts.push(`It ${m.fits} suits your channel`)
+  else if (m.fits) parts.push(`It suits these best: ${m.fits}`)
   return `${parts.join('. ')}.`
 }
 
@@ -259,8 +260,8 @@ export interface StyleInputs {
 
 /** The production pick's own words on an option: its first choice, or the next choice it named and why the earlier did not stand. */
 function plannedWhy(first: string, chosen: string, nameOf: (id: string) => string, why: (id: string) => string): string {
-  return chosen === first ? 'The production pick recommended for this piece.'
-    : `The production pick's next choice for this piece: its first, ${nameOf(first)}, ${why(first)}.`
+  return chosen === first ? 'Recommended for this piece.'
+    : `The next best choice for this piece, because the first choice, ${nameOf(first)}, ${why(first)}.`
 }
 
 /** The piece's style choices: motion, captions and treatment, each with every option and the press that answers it. */
@@ -287,8 +288,8 @@ export function dayStyle(i: StyleInputs): DayStyle {
   // the card fell back to the channel's three though the plan named ai-music-slam next).
   const motionNo = (id: string) => {
     const m = motionOptions.find(x => x.id === id)
-    return !m ? 'is not in the style bank' : mine.rejected.motion.includes(id) ? 'is one you said Not this to'
-      : NOT_FOR_US.has(m.krish_verdict) ? 'is one you called not for us' : !ready(m) ? 'cannot be drawn yet' : ''
+    return !m ? 'is not in the list of styles' : mine.rejected.motion.includes(id) ? 'is one you turned down'
+      : NOT_FOR_US.has(m.krish_verdict) ? 'is one you said is not right for you' : !ready(m) ? 'is not ready to use yet' : ''
   }
   const motionPlan = i.recommendedMotion ? [i.recommendedMotion, ...(i.motionAlternatives ?? [])] : []
   const planned = motionPlan.find(id => !motionNo(id)) ?? null
@@ -307,12 +308,12 @@ export function dayStyle(i: StyleInputs): DayStyle {
     : [...ranked.map(x => x.m), ...motionOptions.filter(m => !recommended.has(m.id))])
     .sort((a, b) => Number(a.id === LAST_MOTION) - Number(b.id === LAST_MOTION))
   const motion: StyleLayer = {
-    options: order.map(m => ({ id: m.id, name: m.name, line: m.how, rules: m.rules, point_types: m.point_types, formats: m.formats, ready: ready(m),
+    options: order.map(m => ({ id: m.id, name: m.name, line: MOTION_LINES[m.id] ?? m.how, rules: m.rules, point_types: m.point_types, formats: m.formats, ready: ready(m),
       recommended: recommended.has(m.id), why: recommended.get(m.id) ?? null, sample_url: sampleUrl('motion', m.id), sample_drive: sampleDrive('motion', m.id), still_url: stillUrl('motion', m.id),
       ...(m.credit ? { credit: m.credit } : {}),
       rejected: mine.rejected.motion.includes(m.id) || NOT_FOR_US.has(m.krish_verdict),
-      presses: { yes: press('Yes', 'style', { motion: m.id }, `Picked. ${m.name} is the motion style for this piece.`),
-        not_this: press('Not this', 'style', { reject: { layer: 'motion', id: m.id } }, 'Noted. It is not recommended for this piece any more.') } })),
+      presses: { yes: press('Yes', 'style', { motion: m.id }, `Chosen. ${m.name} is now the motion style for this piece.`),
+        not_this: press('Not this', 'style', { reject: { layer: 'motion', id: m.id } }, 'Saved. It will not be recommended for this piece again.') } })),
     ...motionPick,
   }
 
@@ -322,7 +323,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const captionPick: Pick<StyleLayer, 'picked' | 'picked_by' | 'picked_at'> = mine.captions && recordedCaption(mine.captions) ? { picked: mine.captions, picked_by: 'Krish', picked_at: mine.at }
     : specCaption && recordedCaption(specCaption) && !mine.rejected.captions.includes(specCaption) ? { picked: specCaption, picked_by: 'spec', picked_at: signedOn }
     : { picked: null, picked_by: null, picked_at: null }
-  const captionNo = (id: string) => !CAPTION_IDS.has(id) ? 'is not a caption style' : mine.rejected.captions.includes(id) ? 'is one you said Not this to' : ''
+  const captionNo = (id: string) => !CAPTION_IDS.has(id) ? 'is not a caption style' : mine.rejected.captions.includes(id) ? 'is one you turned down' : ''
   const captionPlan = i.recommendedCaptions ? [i.recommendedCaptions, ...(i.captionsAlternatives ?? [])] : []
   const plannedCaption = captionPlan.find(id => !captionNo(id)) ?? null
   const captionName = (id: string) => CAPTIONS.find(c => c.id === id)?.name ?? id
@@ -331,9 +332,9 @@ export function dayStyle(i: StyleInputs): DayStyle {
       const rejected = mine.rejected.captions.includes(c.id)
       const rec = plannedCaption ? c.id === plannedCaption : Boolean(c.recommended_why) && !rejected
       const why = plannedCaption ? (rec ? plannedWhy(captionPlan[0]!, plannedCaption, captionName, captionNo) : null) : rec ? c.recommended_why! : null
-      return { id: c.id, name: c.name, line: c.line, rules: c.rules, recommended: rec, why, sample_url: sampleUrl('captions', c.id), sample_drive: sampleDrive('captions', c.id), still_url: stillUrl('captions', c.id), rejected,
-        presses: { yes: press('Yes', 'style', { captions: c.id }, `Picked. ${c.name} is the caption style for this piece.`),
-          not_this: press('Not this', 'style', { reject: { layer: 'captions', id: c.id } }, 'Noted. It is not recommended for this piece any more.') } }
+      return { id: c.id, name: c.name, line: CAPTION_LINES[c.id] ?? c.line, rules: c.rules, recommended: rec, why, sample_url: sampleUrl('captions', c.id), sample_drive: sampleDrive('captions', c.id), still_url: stillUrl('captions', c.id), rejected,
+        presses: { yes: press('Yes', 'style', { captions: c.id }, `Chosen. ${c.name} is now the caption style for this piece.`),
+          not_this: press('Not this', 'style', { reject: { layer: 'captions', id: c.id } }, 'Saved. It will not be recommended for this piece again.') } }
     }),
     ...captionPick,
   }
@@ -347,7 +348,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
   // offer a whole recommended set (Krish, 2026-11-16: "or the system itself can considerately recommend the best
   // combination for me").
   const looks = i.looks.filter(l => !retiredStyle('format_look', l.id))
-  const lookNo = (id: string) => !looks.some(l => l.id === id) ? 'is not a look on offer' : mine.rejected.treatment.includes(id) ? 'is one you said Not this to' : ''
+  const lookNo = (id: string) => !looks.some(l => l.id === id) ? 'is not one of the looks you can choose' : mine.rejected.treatment.includes(id) ? 'is one you turned down' : ''
   const lookPlan = i.recommendedLook ? [i.recommendedLook, ...(i.lookAlternatives ?? [])] : []
   const roomLook = lookPlan.find(id => !lookNo(id)) ?? null
   const lookName = (id: string) => looks.find(l => l.id === id)?.name ?? id
@@ -357,13 +358,13 @@ export function dayStyle(i: StyleInputs): DayStyle {
       // A look he picked after saying "Not this" to it (the look op) is his pick, never also a no.
       const rejected = mine.rejected.treatment.includes(l.id) && !(look && look.production === l.id)
       const rec = (l.id === roomLook || l.id === provenLook) && !rejected
-      return { id: l.id, name: l.name, line: l.pitch, rules: [], recommended: rec,
-        why: rec ? (l.id === roomLook ? (roomLook === lookPlan[0] ? 'The Sunday room recommends it for this idea.' : plannedWhy(lookPlan[0]!, roomLook, lookName, lookNo))
-          : 'It is proven: every piece so far was made in it.') : null,
+      return { id: l.id, name: l.name, line: LOOK_LINES[l.id] ?? l.pitch, rules: [], recommended: rec,
+        why: rec ? (l.id === roomLook ? (roomLook === lookPlan[0] ? 'It was recommended for this idea when the week\'s ideas were chosen on Sunday.' : plannedWhy(lookPlan[0]!, roomLook, lookName, lookNo))
+          : 'It has worked before: every piece so far was made with this look.') : null,
         sample_url: null, sample_drive: null, still_url: stillUrl('treatment', l.id), rejected,
         // The picked look takes no "Not this": a no would leave it picked (the look op holds the pick); he picks another.
-        presses: { yes: press('Yes', 'look', { production: l.id, ...keep }, `Picked. ${l.name} is the look for this piece.`),
-          ...(look && look.production === l.id ? {} : { not_this: press('Not this', 'style', { reject: { layer: 'treatment', id: l.id } }, 'Noted. It is not recommended for this piece any more.') }) } }
+        presses: { yes: press('Yes', 'look', { production: l.id, ...keep }, `Chosen. ${l.name} is now the look for this piece.`),
+          ...(look && look.production === l.id ? {} : { not_this: press('Not this', 'style', { reject: { layer: 'treatment', id: l.id } }, 'Saved. It will not be recommended for this piece again.') }) } }
     }),
     picked: look ? String(look.production) : null, picked_by: look ? 'Krish' : null, picked_at: look && typeof look.at === 'string' ? look.at : null,
   }
@@ -372,11 +373,11 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const specStyle = isObj(i.spec) && isObj(i.spec.style) ? i.spec.style : {}
   const matched = typeof specStyle.recipe === 'string' && RECIPE_IDS.has(specStyle.recipe) ? specStyle.recipe : null
   const matchWhy = typeof specStyle.recipe_reason === 'string' && specStyle.recipe_reason.trim()
-    ? specStyle.recipe_reason.replace(/^ve match: /, '') : 've match picked it for this video and its takes.'
+    ? specStyle.recipe_reason.replace(/^ve match: /, '') : 'The program chose it to match this video and your recordings.'
   const recipe: StyleLayer | undefined = RECIPES.length ? {
-    options: RECIPES.map(r => ({ id: r.id, name: r.name, line: r.line, rules: [], ready: r.ready !== false, recommended: r.id === matched, why: r.id === matched ? matchWhy : null,
+    options: RECIPES.map(r => ({ id: r.id, name: r.name, line: TEMPLATE_LINES[r.id] ?? r.line, rules: [], ready: r.ready !== false, recommended: r.id === matched, why: r.id === matched ? matchWhy : null,
       sample_url: null, sample_drive: null, still_url: null, rejected: false,
-      presses: { yes: press('Yes', 'style', { recipe: r.id }, `Picked. ${r.name} is the template for this piece.`) } })),
+      presses: { yes: press('Yes', 'style', { recipe: r.id }, `Chosen. ${r.name} is now the template for this piece.`) } })),
     ...(mine.recipe ? { picked: mine.recipe, picked_by: 'Krish' as const, picked_at: mine.at }
       : matched ? { picked: matched, picked_by: 'spec' as const, picked_at: null } : { picked: null, picked_by: null, picked_at: null }),
   } : undefined

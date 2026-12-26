@@ -23,10 +23,10 @@ export const SHA256 = /^[a-f0-9]{64}$/
 /** The five outcomes, and the words the board uses for each. */
 export const OUTCOMES = {
   approved: 'Approved',
-  filed: 'Filed for later',
-  rejected: 'Rejected and learnt from',
-  trend: 'Saved as a trend for a wider piece',
-  improved: 'Improved for a future piece',
+  filed: 'Saved for later',
+  rejected: 'Rejected, and your reason was saved',
+  trend: 'Saved for a bigger piece about a trend',
+  improved: 'Saved to improve for a future piece',
 } as const
 export type Outcome = keyof typeof OUTCOMES
 
@@ -91,14 +91,14 @@ export function optionSha(o: { so_what?: unknown; story?: unknown }): string {
 export function goes(outcome: Outcome, week: string, day: string, offday = false): string {
   switch (outcome) {
     case 'approved': return offday
-      ? `Goes onto the publish board for ${dayWords(week, day)}. content-engine makes it from what you approved, and Growth posts it.`
-      : `Goes onto the publish board for ${dayWords(week, day)} as the day's piece.`
-    case 'filed': return 'Filed with today\'s date. It comes back on a later ideas board, or when you ask for it.'
-    case 'rejected': return 'Rejected. Your reason is kept as a cue the next ideas run reads, and goes to your taste ledger in your words.'
-    case 'trend': return 'Kept with the trend you name, for a wider piece.'
+      ? `Plans it for ${dayWords(week, day)}. The content program makes it from what you approved, and the posting program posts it.`
+      : `Plans it for ${dayWords(week, day)} as that day's main piece.`
+    case 'filed': return 'Saves it with today\'s date. It comes back on the Ideas board in a later week, or when you ask for it.'
+    case 'rejected': return 'Rejects it. Your reason is saved in your own words, with your other likes and dislikes. The program reads it the next time it looks for ideas.'
+    case 'trend': return 'Saves it with the trend you name, to use in a bigger piece about that trend.'
     case 'improved': return offday
-      ? 'Kept with your note as a cue for a future piece. A revised version also comes back here to approve.'
-      : 'Kept with your note as a cue for a future piece.'
+      ? 'Saves it with your note, to use in a future piece. A new version also comes back here for you to approve.'
+      : 'Saves it with your note, to use in a future piece.'
   }
 }
 
@@ -137,8 +137,8 @@ export function asSentence(title: string): string {
 
 /** A piece the board will not draw, and why. */
 export interface Held { piece_id: string | null; option: string | null; title: string; text: string }
-export const HELD_TITLE = 'Held: not approved by you'
-export const HELD_CHANGED = 'Held: changed since you approved it'
+export const HELD_TITLE = 'Waiting: you have not approved it'
+export const HELD_CHANGED = 'Waiting: it changed after you approved it'
 
 /** A missing option is normal for a moved piece or a pick from a held row. An unreadable list is different. */
 export function seriesChoices(ideas: Body | null, day: string): Body[] | null {
@@ -175,13 +175,13 @@ export function gatePieces(week: string, pieces: Body[], approvals: Approval[] |
     const title = String(p.idea || p.thesis || 'Untitled').trim().replace(/\s+/g, ' ').slice(0, 140)
     const a = approvalFor(approvals, p, date)
     let why: string | null = null, heading = HELD_TITLE
-    if (!approvals) why = 'Your approvals could not be read just now, so nothing is shown as approved until they can be.'
-    else if (!a) why = 'Nothing you pressed on the ideas board put it on this day.'
+    if (!approvals) why = 'Your approvals could not be loaded just now. Nothing shows as approved until they load.'
+    else if (!a) why = 'You have not approved it for this day on the Ideas board.'
     else if (a.via === 'pick' && a.option_sha256) {
       const opts = seriesChoices(ideas, day)
       if (!opts) {
         unreadable.add(a.idea_id)
-        why = 'The ideas for this day could not be read. Retry before checking the approval.'
+        why = 'The ideas for this day could not be loaded. Reload the page before you check this approval.'
       } else {
         why = pickHold(a, opts)?.reason ?? null
         if (why) heading = HELD_CHANGED

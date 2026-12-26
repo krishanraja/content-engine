@@ -63,7 +63,7 @@ export function movable(p: Body): boolean {
   return typeof p.id === 'string' && UUID.test(p.id) && !p.buried_at && p.state !== 'dropped' && p.state !== 'published' && !p.published_at && !offdayPiece(p)
 }
 
-export const SERIES_MOVE_NOTE = 'Any day from today through four weeks. Sunday is a rest day, so it is not offered. The Tuesday, Thursday and Saturday limit is for a piece recorded on an off day, so it does not apply to this one.'
+export const SERIES_MOVE_NOTE = 'You can choose any day from today to four weeks ahead, except Sunday, which is a rest day. This is a main piece, so it is not limited to Tuesday, Thursday and Saturday.'
 
 /** Move to… on a series piece (contract 1.13.0): the same shape as an off-day item's `move`. */
 export function seriesMoveSpec(p: Body, now: Date): MoveSpec | null {
@@ -82,7 +82,7 @@ export function seriesMoveSpec(p: Body, now: Date): MoveSpec | null {
 export function replaceChoices(now: Date, date: string, title: string): NonNullable<PressAction['choose']> {
   const days = moveDays(now).filter(d => d.date !== date)
   return { path: 'current_to', ask: `Where does "${cut(title, 80)}" go?`, multi: false, required: true,
-    options: [...days.map(d => ({ value: d.date, label: d.label })), { value: 'later', label: 'Ideas for Later' }, { value: 'alongside', label: `Alongside it on ${dayLabel(date)}` }] }
+    options: [...days.map(d => ({ value: d.date, label: d.label })), { value: 'later', label: 'Ideas for Later' }, { value: 'alongside', label: `Keep both on ${dayLabel(date)}` }] }
 }
 
 /** The pick a replacing Approve saves, as an Approve on that option would save it. From his Ideas for Later it says the
@@ -99,9 +99,9 @@ export function replacePress(o: { week: string; day: string; revision: number; c
     choose: replaceChoices(o.now, date, title),
     words: { path: 'note', ask: 'Anything the story must do? (optional)', required: false },
     stamp: ['at'],
-    done: `Approved. It is on the publish board for ${dayLabel(date)}, and "${cut(title, 80)}" has gone where you chose.`,
+    done: `Approved. It is planned for ${dayLabel(date)}, and "${cut(title, 80)}" is now where you chose.`,
     outcome: 'approved',
-    goes: `Goes onto the publish board for ${dayLabel(date)} as the day's piece, replacing "${cut(title, 80)}". You choose where that one goes: another day, Ideas for Later, or alongside it.` }
+    goes: `Plans it for ${dayLabel(date)} as that day's main piece, in place of "${cut(title, 80)}". You choose where the old one goes: another day, Ideas for Later, or the same day.` }
 }
 
 // ── The writes ───────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -115,19 +115,19 @@ export interface SeriesDeps {
 }
 
 const SAY: Record<string, string> = {
-  stale: 'It moved a moment ago. The board has the new day; press again.',
+  stale: 'It was moved a moment ago. This page now shows the new day. Please press again.',
   out_of_window: 'Pick a day from today through the next four weeks.',
   rest_day: 'Sunday is a rest day.',
   already_there: 'It is already on that day.',
-  item_not_found: 'That piece is no longer on the board. The board has reloaded.',
-  not_movable: 'That piece is out, buried or an off-day post, so it does not move here.',
-  not_on_day: 'That day no longer holds that piece. The board has reloaded.',
-  new_elsewhere: 'That idea is already on another day: move it from there.',
-  new_not_pickable: 'That idea cannot go on a day now (it is buried, dropped, published or past the draft).',
-  changed_words: 'Its words changed since the board was read. The board has reloaded.',
-  no_words: 'That idea is not in the engine, and this press carries no words to record it with, so nothing moved.',
-  record_not_made: 'That idea is not in the engine, and its record could not be made just now, so nothing moved. Press again.',
-  not_approved_by_krish: 'The database found no approval of yours for it on that day, so nothing moved.',
+  item_not_found: 'That piece is no longer here. The page has reloaded.',
+  not_movable: 'That piece cannot be moved here. It has already been posted, it was removed, or it is a short post, which moves from its own day.',
+  not_on_day: 'That day no longer has that piece. The page has reloaded.',
+  new_elsewhere: 'That idea is already on another day. Move it from that day instead.',
+  new_not_pickable: 'That idea cannot be planned for a day now, because it was removed, or it has already been made or posted.',
+  changed_words: 'Its words changed after this page loaded. The page has reloaded, so please read it again.',
+  no_words: 'That idea has no saved record, and its words did not come through with your press, so nothing moved.',
+  record_not_made: 'The record for that idea could not be saved just now, so nothing moved. Please press again.',
+  not_approved_by_krish: 'No approval of yours was found for it on that day, so nothing moved.',
 }
 const refuse = (status: number, error: string, extra: Body = {}): MoveResult => ({ status, body: { ok: false, error, line: SAY[error] || null, ...extra } })
 
@@ -209,7 +209,7 @@ export async function moveSeriesPiece(db: SupabaseClient, req: MoveRequest, deps
   const version = after && after !== 'error' ? pieceVersion(after) : 0
   const undo: Body = { item: req.item, version, from: to ? { week: mondayOf(to), day: dayKeyOf(to) } : null, undo: true, to: from ? { date: from } : 'later' }
   return { status: 200, body: { ok: true, item: req.item, version, state: to ? 'approved' : 'later', week: to ? mondayOf(to) : null, day: to ? dayKeyOf(to) : null, date: to,
-    line: to ? `Moved to ${dayLabel(to)}. Approved for that day.` : 'Back in your Ideas for Later.',
+    line: to ? `Moved to ${dayLabel(to)}. It is approved for that day.` : 'Back in your Ideas for Later.',
     weeks: [...new Set([from && mondayOf(from), to && mondayOf(to)].filter(Boolean))], followed, elsewhere: [], undo } }
 }
 /** The day his last move of the piece took it from (series_moves), for an Undo onto a day now past. */
@@ -345,9 +345,9 @@ export async function replacePick(db: SupabaseClient, week: string, req: Replace
   await takeResearch(db, week, pickBody, option)
   const followed = await follow(deps, goes === 'alongside' ? [req.pick.idea_id] : [req.pick.idea_id, req.replaces.piece])
   const title = titleOf(old)
-  const where = goes === 'alongside' ? `stays on ${dayLabel(date)} beside it` : goes === 'later' ? 'is back in your Ideas for Later' : `moved to ${dayLabel(goes.date)}, approved for that day`
+  const where = goes === 'alongside' ? `stays on ${dayLabel(date)} as well` : goes === 'later' ? 'is back in your Ideas for Later' : `moved to ${dayLabel(goes.date)}, approved for that day`
   return { status: 200, body: { ok: true, day: req.day, date, piece: req.pick.idea_id, replaced: { piece: req.replaces.piece, title, to: oldTo, place: typeof goes === 'object' ? 'day' : goes },
-    line: `Approved for ${dayLabel(date)}. "${cut(title, 80)}" ${where}.${record === 'old_words' ? ' Its record in the engine still has its earlier words.' : ''}`, ...(record ? { record } : {}),
+    line: `Approved for ${dayLabel(date)}. "${cut(title, 80)}" ${where}.${record === 'old_words' ? ' Its saved record still has the older words.' : ''}`, ...(record ? { record } : {}),
     weeks: [...new Set([week, oldTo ? mondayOf(oldTo) : null].filter(Boolean))], followed } }
 }
 

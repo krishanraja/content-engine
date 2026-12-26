@@ -115,7 +115,7 @@ describe('after his Approve the piece is on its day and the words go to Teleprom
         { send: async () => { calls++; return { status: 'sent' as const } }, now: () => '2026-11-01T09:00:05Z' })
       expect(calls, what).toBe(1)
       expect(out?.send, what).toMatchObject({ status: 'sent' })
-      expect(String(out?.send?.checks), what).toMatch(/^sent on his own press; still to run after it: the 90-second script has not passed the tone floor/)
+      expect(String(out?.send?.checks), what).toMatch(/^sent on his own press; still to run after it: the 90-second script has not been compared yet with the script that sets the standard/)
       expect(db.row.scheduled_for, what).toBe('2026-11-05')
     }
     // A session's press carrying his approval still waits on the tone floor.

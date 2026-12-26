@@ -239,7 +239,7 @@ describe('a meme template prompt carries his caption however he gave it', () => 
     expect(captionOf(opt({ said: typed }), null)).toBe(typed)
   })
   it('falls back to his words on the option, then a note on its record, and never a session\'s unpressed words', () => {
-    expect(captionOf(opt({ said: 'Said in a session, not pressed here: a caption' }), { note: 'POV: from the record' })).toBe('POV: from the record')
+    expect(captionOf(opt({ said: 'Noted by an AI session, but you have not approved it here: a caption' }), { note: 'POV: from the record' })).toBe('POV: from the record')
     expect(captionOf(opt({}), null)).toBeNull()
   })
   it('puts his caption in the prompt exactly, and asks for it once when there is none', () => {

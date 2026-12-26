@@ -108,7 +108,7 @@ options those boards offered into `earlier_options`, and `board_feed.py gate` fa
 - whose primary source is a recent post's (the same page: host without www, no tracking parameters, no fragment, no
   trailing slash);
 - whose hook or headline is a recent post's title or a recent piece's idea, word for word;
-- that re-offers an earlier board's option he did not send back (File for later, Save as a trend, Improve, or his idea
+- that re-offers an earlier board's option he did not send back (Save for later, Save as a trend, Improve, or his idea
   queue), unless it is his own open idea;
 - that cites two or more of the same works as one post (its whole evidence is that post's);
 - whose primary source another option on the board shares: one story is one option, unless one of them is a carousel

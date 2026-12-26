@@ -44,7 +44,7 @@ export function missedOn(date: string, today: string): boolean { return date < b
 export function lateOn(date: string, today: string): boolean { return date < today && !missedOn(date, today) }
 /** The line a Late item or day leads with. */
 export function lateLine(label: string, today: string): string {
-  return `Late: ${label} passed. It stays on its next step until the end of ${dayLabel(today)}, then it is marked missed.`
+  return `Late: ${label} has passed. You can still finish it until the end of ${dayLabel(today)}. After that it is marked as missed.`
 }
 
 /** What an approved item has reached, from the records it carries. Pure. */
@@ -72,26 +72,26 @@ export function postedStage(input: {
   // best" was scheduled in Buffer for Tue 17; only his Move to… changes its day on the board).
   const now = input.date < input.today ? scheduled.filter(s => todayNY(new Date(s.due_at)) >= input.today) : scheduled
   if (missedOn(input.date, input.today) && !now.length) {
-    return { state: 'missed', label: `Missed: ${dayLabel(input.date)} passed and it is not marked live`, at: null, links: [] }
+    return { state: 'missed', label: `Missed: ${dayLabel(input.date)} has passed and it is not marked as posted`, at: null, links: [] }
   }
   // Yesterday's last slot may have passed without a receipt. Keep the previous step open for the Late day.
   if (now.length) {
     const first = now[0].due_at
     return { state: 'scheduled', label: `Scheduled on ${list(now.map(s => s.label))} for ${approvedWhen(first)}${input.date < input.today ? `, after its day (${dayLabel(input.date)})` : ''}`, at: first, links: [] }
   }
-  if (input.made || input.growth.some(p => p.state === 'made')) return { state: 'made', label: 'Made: its files are made and filed', at: null, links: [] }
+  if (input.made || input.growth.some(p => p.state === 'made')) return { state: 'made', label: 'Made: its files are ready', at: null, links: [] }
   return { state: 'approved', label: input.approvedLabel, at: input.approvedAt, links: [] }
 }
 
 /** An idea's stage: on the ideas board, with his answer when he gave one. */
 /** An idea's answer in his words when the outcome is not on the record but the status is (a direction rejected, an
  *  answer from before the ideas gate). */
-const STATUS_WORD: Record<string, string> = { held: 'waiting on your Approve', revised: 'revised, waiting on your answer', rejected: 'Rejected and learnt from',
-  filed: 'Filed for later', trend: 'Saved as a trend for a wider piece', improved: 'Improved for a future piece' }
+const STATUS_WORD: Record<string, string> = { held: 'waiting for you to approve it', revised: 'a new version is waiting for your answer', rejected: 'Rejected, and your reason was saved',
+  filed: 'Saved for later', trend: 'Saved for a bigger piece about a trend', improved: 'Saved to improve for a future piece' }
 export function ideaStage(outcome: { label: string; at: string | null } | null | undefined, status: string, samePost?: string | null): ViewStage {
   const label = samePost ? `Idea: ${samePost}`
     : outcome ? `Idea: ${outcome.label.toLowerCase().startsWith('approved') ? 'approved, then changed' : outcome.label}`
-      : `Idea: ${STATUS_WORD[status] ?? 'waiting on your answer'}`
+      : `Idea: ${STATUS_WORD[status] ?? 'waiting for your answer'}`
   return { state: 'idea', label, at: outcome?.at ?? null, links: [] }
 }
 

@@ -114,7 +114,7 @@ const toLater = await move({ item: ITEM, version: 2, actor: 'Krish', state: 'lat
   writes: [{ week: W2, id: 'off-thu-burntokens', body: offBody(W2, 'thu', 'burntokens', { verdict: 'next_week', words: null, sha256: SHA('d'), at: '2026-11-12T09:02:00Z' }, { moved: { to: 'later' } }), revision: await revOf(W2, 'off-thu-burntokens') }] })
 assert.deepEqual([toLater.ok, toLater.state, toLater.week, toLater.date], [true, 'later', null, null])
 assert.equal((await one(`select outcome from idea_outcomes where doc = 'queue/off-thu-burntokens' and week = $1 order by id desc limit 1`, [W2])).outcome, 'filed',
-  'Back to Ideas for Later is his File for later')
+  'Back to Ideas for Later is his Save for later')
 assert.deepEqual((await rows(`select doc from board_approvals_now($1)`, [W2])).map(r => r.doc), [])
 const fromLater = await move({ item: ITEM, version: 3, actor: 'Krish', state: 'approved', source: 'engine', origin_week: W1, option_id: 'burntokens', place: { week: W2, day: 'sat' },
   writes: [{ week: W2, id: 'off-sat-burntokens', body: offBody(W2, 'sat', 'burntokens', approve), revision: 0 }] })

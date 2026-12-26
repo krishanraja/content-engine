@@ -15,7 +15,7 @@ what kind of thing doesn't fly with me, rather than implement incredibly specifi
   an option names; with no name in his words it keys on that idea only. An option on it fails the run, unless it answers
   one of his asks (its `covers` names one), he raised the subject again afterwards, or he gave it back with "Offer it
   again". List every refusal that stands in ideas.json `vetoes` (`{"subject", "said": his words exactly, "at", "ref",
-  "day"}`, as `cover` prints them); the board shows each as "Not offered again: <subject>" with his words and the one
+  "day"}`, as `cover` prints them); the board shows each as "No longer offered: <subject>" with his words and the one
   press that gives it back. A rejected idea is already out of the pool (`skipped.rejected`) and is one of his Drops.
 - **His tick outranks an older refusal.** Ruling (Krish, 2026-11-12): his own tick outranks an older refusal; the
   idea comes to him with the refusal shown, and only his Approve places it. An option from an Inspiration card he

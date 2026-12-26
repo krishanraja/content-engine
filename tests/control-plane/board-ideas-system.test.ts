@@ -17,7 +17,7 @@ describe('the ideas board holds a Saturday option that is not a good-news carous
   it('holds the meme, the explainer and the plain carousel with the reason, never the good news', () => {
     const held = sat28.map(o => saturdayHold('2026-11-23', 'sat', o, false))
     expect(held[0]).toBeNull()
-    for (const h of held.slice(1)) expect(h).toMatch(/^Saturday offers only good-news carousels/)
+    for (const h of held.slice(1)) expect(h).toMatch(/^You decided on 19 November that Saturday is only for good news posts/)
   })
   it('never holds what he approved, another day, or an earlier board', () => {
     expect(saturdayHold('2026-11-23', 'sat', sat28[3], true)).toBeNull()
@@ -47,11 +47,11 @@ describe('an idea that is something already approved or in work leaves every lat
   it('last week\'s approved piece in production', () => {
     const rep = repeatOf({ keys: ['2026-11-30:fri-1', 'piece:c00cd4e0-e1bb-4c60-b36f-cea92897e38c'], week: '2026-11-30', date: '2026-12-04', url: 'https://example.org/audit',
       hook: null, idea: true }, recent)
-    expect(rep?.line).toMatch(/^Already in work: "Will your AI auditor/)
+    expect(rep?.line).toMatch(/^You are already working on "Will your AI auditor/)
   })
   it('an off-day post in production, offered again by its item, its source or its hook', () => {
     expect(repeatOf({ keys: ['2026-11-30:off-tue-schoolday', 'engine:2026-11-23:schoolday'], week: '2026-11-30', date: '2026-12-01', url: null, hook: null, idea: true }, recent)?.line)
-      .toMatch(/^Already in work/)
+      .toMatch(/^You are already working on/)
     expect(repeatOf({ keys: ['2026-11-30:off-tue-other'], week: '2026-11-30', date: '2026-12-01', url: 'https://example.org/school', hook: null, idea: true }, recent)?.line)
       .toMatch(/^Same source as/)
   })

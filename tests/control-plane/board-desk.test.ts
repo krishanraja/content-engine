@@ -114,7 +114,7 @@ describe('the live board view', () => {
     const back = day(buildView(inputs({ ideas: { offdays: { tue: [option('povteach', { revised: 'his words' })] } },
       queue: [verdict('tue', 'povteach', { idea: { verdict: 'improve', words: 'x', sha256: 'a'.repeat(64) } })] })), 'tue')
     expect(back.who).toBe('you')
-    expect(back.actions[0]).toMatchObject({ kind: 'review', label: 'Review the revised version' })
+    expect(back.actions[0]).toMatchObject({ kind: 'review', label: 'Review the new version' })
     expect(back.reviews?.[0]).toMatchObject({ doc_id: 'off-tue-povteach', side: 'idea', option: { id: 'povteach' } })
     expect(back.reviews?.[0].option.idea_sha256).toMatch(/^[0-9a-f]{64}$/)
   })
@@ -279,7 +279,7 @@ describe('no storyboard on file: remind, never refuse (Krish, 2026-11-09: "Remin
     const fri = day(buildView(at([])), 'fri')
     expect(fri.path?.current).toBe('board')
     expect(fri.path?.storyboard).toBeNull()
-    expect(fri.next).toMatch(/Reminder: no storyboard is on file yet/)
+    expect(fri.next).toMatch(/There is no storyboard \(the plan for the pictures\) saved here yet/)
     expect(fri.actions[0]).toMatchObject({ kind: 'open', label: 'Read and approve' })
   })
   it('drops the reminder once the session\'s storyboard is filed', () => {

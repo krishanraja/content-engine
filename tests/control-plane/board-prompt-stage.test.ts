@@ -95,7 +95,7 @@ describe("an off-day voiceover's prompt follows its stage (Tue 17 Nov)", () => {
     expect(it.next).toMatchObject({ kind: 'press', label: 'Read and approve the script', body: { kind: 'approve_scripts', piece_id: PIECE } })
     const sent = voiceover([{ doc_id: 'tue-scripts-words', updated_by: 'engine_operator', body: { ...APPROVED, send: { ...TUE_WORDS.send, status: 'sent', error: undefined } } }])
     // In his Teleprompter: the card waits on his My takes are in the Inbox (17 Nov), with the record step's prompt beside it.
-    expect(sent.line).toMatch(/Script approved Tue 17 Nov, sent to your Teleprompter at \d\d:\d\d UTC\. Record it from your Teleprompter, drop the take in the Video Engine Inbox, then press My takes are in the Inbox\./)
+    expect(sent.line).toMatch(/Script approved Tue 17 Nov, sent to your Teleprompter at \d\d:\d\d UTC\. Record it from your Teleprompter and put the recording in the Google Drive folder called Video Engine Inbox\. Then press My takes are in the Inbox\./)
     expect(sent.next).toMatchObject({ kind: 'press', op: 'takes-in', body: { piece_id: PIECE, item: 'off-tue-mcpskin' } })
     expect(anyPrompt(sent)).toContain('recording.py get NAME')
     const p = promptOf(it.others.find((a: any) => a?.kind === 'prompt'))

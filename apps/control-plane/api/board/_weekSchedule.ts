@@ -239,20 +239,20 @@ export function weekSchedule(i: ScheduleInputs, cfg: ScheduleConfig = SCHEDULE_C
   if (!lines.length) return { ...base, state: 'empty', line: says[0] ?? fill(b.supply_line, { k: 0, posts: 'posts', channel: words(channels.map(c => CHANNEL_NAME[c] ?? c)) }), says, press: null, others: [] }
   if (bound) {
     return { ...base, state: 'signed', says, press: null, others: [],
-      line: `Signed: exactly these ${lines.length} ${lines.length === 1 ? 'post' : 'posts'}. Growth's release schedules each one at its time; nothing else will post.` }
+      line: `Approved: exactly ${lines.length === 1 ? 'this 1 post' : `these ${lines.length} posts`}. The posting program schedules each one at its time. Nothing else will be posted.` }
   }
   const revision = his?.revision ?? i.picks.find(p => p.doc_id === b.press_doc)?.revision ?? 0
   const press: PressAction = {
     kind: 'press', label: yes ? b.label_changed : b.label, collection: 'picks', id: b.press_doc, revision,
     body: { kind: b.press_kind, week: i.week, approved: true, payload_sha256: payload, lines: lines.length },
     stamp: ['at'],
-    done: `Signed: exactly these ${lines.length} ${lines.length === 1 ? 'post' : 'posts'}, at their times, with their captions, files and links. Growth's release schedules them; nothing else will post.`,
+    done: `Approved: exactly ${lines.length === 1 ? 'this 1 post' : `these ${lines.length} posts`}, with the times, captions, files and links shown. The posting program schedules them. Nothing else will be posted.`,
   }
   const quiet: PressAction = {
     kind: 'press', label: b.quiet_label, collection: 'picks', id: b.press_doc, revision,
     body: { kind: b.press_kind, week: i.week, approved: false, reason: '' },
     choose: { path: 'reason', ask: 'Why not this week?', multi: false, required: true, options: b.reasons.map(r => ({ value: r.value, label: r.label })) },
-    stamp: ['at'], done: 'Not this week: nothing posts from this card.',
+    stamp: ['at'], done: 'Not this week. Nothing on this page will be posted.',
   }
   const declined = his?.body.approved === false
   const reason = declined ? b.reasons.find(r => r.value === reasonOf(his!.body))?.label ?? null : null
@@ -267,8 +267,8 @@ export function weekSchedule(i: ScheduleInputs, cfg: ScheduleConfig = SCHEDULE_C
       ? fill(b.waiting_line, { ...n, channels: words(quietOn.map(c => CHANNEL_NAME[c] ?? c)), d, days: d === 1 ? 'day' : 'days' })
       : fill(b.waiting_short, n))
   }
-  const line = declined ? `Not this week${reason ? `: ${reason}` : ''}. Nothing posts from this card.`
-    : yes ? 'The set changed after you signed it, so your press does not cover it. Look again and schedule the week again; nothing posts until you do.'
+  const line = declined ? `Not this week${reason ? `: ${reason}` : ''}. Nothing on this page will be posted.`
+    : yes ? 'These posts changed after you approved them, so your approval does not cover them. Look again and schedule the week again. Nothing is posted until you do.'
       : b.sub
   return { ...base, state: declined ? 'declined' : yes ? 'changed' : 'waiting', line, says, press, others: [quiet] }
 }

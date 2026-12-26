@@ -180,7 +180,7 @@ posts only.
   due_at, url, at, buffer_post_id}]}`). The board shows each one (made,
   scheduled with its time, live with its link) and an approved option Growth
   reports live makes its day done. Until a post scheduled for a day the item
-  left is moved, the board says "Still scheduled for Tue 17 on Instagram: move
+  left is moved, the board says "It is still scheduled for Tue 17 on Instagram: move
   it there too".
 
 The sections below hold for anything Growth asks content-engine to make.

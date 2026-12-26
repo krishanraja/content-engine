@@ -15,7 +15,7 @@ import board_gate as gate  # noqa: E402
 
 ANSWER = {'ok': True, 'week': '2026-11-16', 'approvals_read': True, 'days': [
     {'day': 'mon', 'date': '2026-11-16', 'pieces': [{'id': 'p1', 'title': 'Oracle borrows', 'approval': {'label': 'Approved by you, Mon 9 Nov, 08:07'}}], 'held': []},
-    {'day': 'wed', 'date': '2026-11-18', 'pieces': [], 'held': [{'piece_id': 'p2', 'option': None, 'title': 'Held: not approved by you', 'text': 'A piece. Nothing you pressed put it here.'}]},
+    {'day': 'wed', 'date': '2026-11-18', 'pieces': [], 'held': [{'piece_id': 'p2', 'option': None, 'title': 'Waiting: you have not approved it', 'text': 'A piece. Nothing you pressed put it here.'}]},
     {'day': 'tue', 'date': '2026-11-17', 'pieces': [], 'held': []},
 ]}
 
@@ -25,7 +25,7 @@ class BoardGateTest(unittest.TestCase):
         out, held = gate.lines(ANSWER)
         self.assertEqual(held, 1)
         self.assertEqual(out, ['mon 2026-11-16:', '  on the board: Oracle borrows (p1). Approved by you, Mon 9 Nov, 08:07',
-                               'wed 2026-11-18:', '  Held: not approved by you: A piece. Nothing you pressed put it here. (p2)'])
+                               'wed 2026-11-18:', '  Waiting: you have not approved it: A piece. Nothing you pressed put it here. (p2)'])
 
     def test_says_when_his_approvals_could_not_be_read(self):
         out, _ = gate.lines({**ANSWER, 'approvals_read': False})

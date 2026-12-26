@@ -64,12 +64,12 @@ describe('one post on one day, on the board', () => {
     const o = thu.options.find(x => x.id === 'agentnotsetup')!
     expect(o.item).toMatchObject({ key: `engine:${W16}:povteach`, state: 'approved' })
     expect(o.same_post).toMatchObject({ item: `engine:${W16}:povteach`, week: W16, day: 'tue', date: '2026-11-17', state: 'approved' })
-    expect(o.elsewhere?.[0]).toBe('This is one post with the one approved for Tue 17 Nov (povteach). Your Approve here moves it here, so it is only ever on one day.')
+    expect(o.elsewhere?.[0]).toBe('This is the same post as the one approved for Tue 17 Nov (povteach). If you approve it here, it moves here, so it is only ever on one day.')
     const approve = o.actions.find(a => a.kind === 'press' && /^Approve for/.test(a.label)) as Body
-    expect(approve.goes).toBe('Moves the one post here from Tue 17 Nov, onto the publish board for Thursday 12 November. It is never on two days.')
+    expect(approve.goes).toBe('Moves the post here from Tue 17 Nov and plans it for Thursday 12 November. The same post is never on two days.')
     expect(approve.id).toBe('off-thu-agentnotsetup') // his press is on the option he sees; syncApprove carries the item
     expect(o.move).toMatchObject({ item: `engine:${W16}:povteach`, from: { week: W16, day: 'tue', date: '2026-11-17' } })
-    expect(o.stage).toEqual({ state: 'idea', label: "Idea: one post with Tue 17 Nov's, approved there", at: null, links: [] })
+    expect(o.stage).toEqual({ state: 'idea', label: 'Idea: the same post as the one for Tue 17 Nov, which is approved', at: null, links: [] })
     expect(o.posts).toBeUndefined() // Growth's record is the item's, on the day it is on
     expect(thu.options.find(x => x.id === 'gitbroke')!.stage).toMatchObject({ state: 'approved' })
   })
@@ -79,8 +79,8 @@ describe('one post on one day, on the board', () => {
     const tue = day(v, 'tue')
     const o = tue.options.find(x => x.id === 'povteach')!
     expect(o.stage?.state).toBe('approved')
-    expect(o.elsewhere).toContain('Thu 12 Nov also has this post up as an idea (agentnotsetup). Your Approve there moves it there, so it is only ever on one day. A session wrote that it is for that day; only your press moves it.')
-    expect(tue.next).toMatch(/Thu 12 Nov also has this post up as an idea \(agentnotsetup\)/)
+    expect(o.elsewhere).toContain('Thu 12 Nov also has this post as an idea (agentnotsetup). If you approve it there, it moves there, so it is only ever on one day. An AI session noted that it is for that day, but it only moves if you press Approve.')
+    expect(tue.next).toMatch(/Thu 12 Nov also has this post as an idea \(agentnotsetup\)/)
   })
 
   it('draws the post once, on Thu 12, after his Approve carried it, and nothing on Tue 17', () => {

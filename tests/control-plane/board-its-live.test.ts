@@ -190,8 +190,8 @@ describe("It's live on the board", () => {
     expect(tue.who).toBe('missed')
     expect(tue.actions.filter(isLive).map(a => a.label)).toEqual(["It's live: Hook shell.", "It's live: Hook homework."])
     expect(isLive(tue.actions[0])).toBe(true)
-    expect(tue.next).toBe("Missed: Tue 10 has passed and nothing on it is marked live. If it went out, press It's live with its link")
-    expect(tue.detail.at(-1)).toEqual({ h: 'Before its day passed', p: expect.stringMatching(/Once it is out, press It's live with the post's link$/) })
+    expect(tue.next).toBe("Missed: Tue 10 has passed and nothing on it is marked as posted. If it was posted, press It's live and add its link")
+    expect(tue.detail.at(-1)).toEqual({ h: 'Before its day passed', p: expect.stringMatching(/Once it is posted, press It's live and add the link to the post$/) })
     expect(viewProblems(v)).toEqual([])
     // A piece still being made, on a day still to come, takes no It's live.
     expect(day(v, 'fri').actions.some(isLive)).toBe(false)
@@ -205,7 +205,7 @@ describe("It's live on the board", () => {
     const v = buildView(week({ picks: [liveDoc('tue', [post])] }))
     const tue = day(v, 'tue')
     expect(tue).toMatchObject({ who: 'done', stop: 4, title: 'Hook shell.' })
-    expect(tue.next).toBe('Live on Instagram, LinkedIn. You marked it live, Tue 10 Nov, 12:30')
+    expect(tue.next).toBe('Live on Instagram, LinkedIn. You marked it as posted, Tue 10 Nov, 12:30')
     expect(tue.posted).toEqual([
       { step: 'instagram', label: 'Instagram', at: post.at, href: post.url, by: 'you' },
       { step: 'linkedin', label: 'LinkedIn', at: post.at, by: 'you' },
@@ -218,7 +218,7 @@ describe("It's live on the board", () => {
     const fri = { ...week().pieces[1], meta: { making: { video_assets: [] } } }
     const post = { channels: ['substack', 'shorts'], url: 'https://home.makeyourmindup.ai/p/meta', at: '2026-11-13T17:30:00Z', by: 'Krish', piece_id: FRI }
     const v = buildView(week({ now: new Date('2026-11-13T20:00:00Z'), pieces: [week().pieces[0], fri], picks: [liveDoc('fri', [post])] }))
-    expect(day(v, 'fri')).toMatchObject({ who: 'done', stop: 4, next: 'Live on Substack, YouTube Shorts. You marked it live, Fri 13 Nov, 12:30' })
+    expect(day(v, 'fri')).toMatchObject({ who: 'done', stop: 4, next: 'Live on Substack, YouTube Shorts. You marked it as posted, Fri 13 Nov, 12:30' })
     expect(day(v, 'fri').path?.stages.every(s => s.state === 'done')).toBe(true)
   })
 

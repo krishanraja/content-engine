@@ -30,7 +30,7 @@ describe('where everything is', () => {
     const ok = { state: 'approved' as const, label: 'Approved', at: null, links: [] }
     const d = (over: Record<string, unknown>) => ({ day: 'tue', date: '2026-11-10', label: 'Tue 10', who: 'missed', next: 'Missed: Tue 10 has passed', options: [], pieces: [], ...over })
     expect(truthProblems([d({})], '2026-11-12')).toEqual([])
-    expect(truthProblems([d({ who: 'growth', next: 'Approved. content-engine makes it, and Growth posts it on the day' })], '2026-11-12'))
+    expect(truthProblems([d({ who: 'growth', next: 'Approved. The content program makes it, and the posting program posts it on the day' })], '2026-11-12'))
       .toEqual(['tue: a past day shown as with Growth', 'tue: a past day not out does not say it was missed'])
     expect(truthProblems([d({ options: [{ id: 'a' }], pieces: [{ id: 'p', stage: { ...ok, state: 'someday' } }] })], '2026-11-12'))
       .toEqual(['tue a: no stage', 'tue piece p: no stage'])
@@ -42,9 +42,9 @@ describe('where everything is', () => {
 
 describe('an idea says where it stands', () => {
   it('in his outcome when it is on the record, else in its status, never "waiting" on one he answered', () => {
-    expect(ideaStage(null, 'rejected').label).toBe('Idea: Rejected and learnt from') // Thu 12's phonehome read "waiting on your answer"
-    expect(ideaStage(null, 'held').label).toBe('Idea: waiting on your Approve')
-    expect(ideaStage(null, 'open').label).toBe('Idea: waiting on your answer')
-    expect(ideaStage({ label: 'Filed for later', at: null }, 'filed').label).toBe('Idea: Filed for later')
+    expect(ideaStage(null, 'rejected').label).toBe('Idea: Rejected, and your reason was saved') // Thu 12's phonehome read "waiting for your answer"
+    expect(ideaStage(null, 'held').label).toBe('Idea: waiting for you to approve it')
+    expect(ideaStage(null, 'open').label).toBe('Idea: waiting for your answer')
+    expect(ideaStage({ label: 'Saved for later', at: null }, 'filed').label).toBe('Idea: Saved for later')
   })
 })

@@ -18,5 +18,5 @@ export function isGoodNews(o: Body): boolean {
  *  here: his press stands. */
 export function saturdayHold(week: string, day: string, o: Body, approved: boolean): string | null {
   if (day !== 'sat' || week < GOOD_NEWS_FROM || approved || isGoodNews(o)) return null
-  return 'Saturday offers only good-news carousels (Krish, 19 Nov), so this is not offered for Saturday. Move it to Tuesday or Thursday if you want it.'
+  return 'You decided on 19 November that Saturday is only for good news posts, so this is not offered for Saturday. Move it to Tuesday or Thursday if you want to use it.'
 }

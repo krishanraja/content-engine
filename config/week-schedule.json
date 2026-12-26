@@ -39,17 +39,17 @@
     "reasons": [
       { "value": "wrong_post", "label": "wrong post" },
       { "value": "wrong_time", "label": "wrong time" },
-      { "value": "hold_channel", "label": "hold a channel" }
+      { "value": "hold_channel", "label": "leave one place out" }
     ],
     "title": "Schedule this week: {n} posts on {channels}, {from} to {to}.",
-    "sub": "Every caption, file, time and link is below. Nothing else will post.",
+    "sub": "Every caption, file, time and link is below. Nothing else will be posted.",
     "receipt": "Scheduled {n} of {n}. Buffer ids are on each card.",
     "hold_line": "{k} held: {reason}, named on each card.",
     "receipt_why": "The receipt and the hold line are the plan's exact copy, kept here for the day Growth reports what it scheduled and held (Buffer ids, by line); nothing reads them yet.",
-    "gate_line": "Held: Brain Food has not sent this Saturday, so no social post promises it.",
+    "gate_line": "Waiting: this Saturday's Brain Food email has not been sent, so no post can promise it yet.",
     "supply_line": "Only {k} approved {posts} for {channel} this week.",
     "waiting_line": "{n} {posts} {are} waiting. Nothing has posted on {channels} for {d} {days}.",
     "waiting_short": "{n} {posts} {are} waiting.",
-    "note_hold_line": "Saturday Note held: Brain Food has not sent yet."
+    "note_hold_line": "Saturday's Substack Note is waiting, because the Brain Food email has not been sent yet."
   }
 }

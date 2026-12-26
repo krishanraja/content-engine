@@ -273,17 +273,17 @@ describe('Approve scripts sends his exact words to Teleprompter from the server'
   it('sends his own press at once, his edits included, and names the checks still to run after it', async () => {
     const cases: Array<[string, unknown, Record<string, unknown>, RegExp]> = [
       ['no making record', null, {}, /making record could not be read/],
-      ['the check never ran', { by: 'Claude Code' }, {}, /have not passed the scripts' check/],
-      ['the check failed', { ...checked(), script_check: { ...checked().script_check, passed: false } }, {}, /have not passed the scripts' check/],
-      ['his edit since the check', checked(), { texts: { long: `${LONG}\n\nOne more line he typed.`, short: SHORT } }, /5-minute script is not the words the scripts' check passed/],
-      ['no read-back', { ...checked(), script_check: { ...checked().script_check, read_back: {} } }, {}, /5-minute script has not been read back/],
-      ['a read-back of older words', checked({ long: 'Older words.', short: SHORT }), {}, /5-minute script is not the words/],
-      ['readers who lost the thread', checked(undefined, { found: 'lost at line 3' }), {}, /has not been read back/],
-      ['his sign-off not in his words', checked(undefined, { found: 'approved by Krish', krish_words: 'fine' }), {}, /has not been read back/],
-      ['no tone floor', checked(undefined, undefined, null), {}, /5-minute script has not passed the tone floor/],
-      ['a failed tone floor', checked(undefined, undefined, { verdict: 'fail' }), {}, /has not passed the tone floor/],
-      ['a tone floor against another reference', checked(undefined, undefined, { reference_sha256: 'e'.repeat(64) }), {}, /has not passed the tone floor/],
-      ['his sign-off with no readers, not skipped by his word (F45)', checked(undefined, { found: 'approved by Krish', krish_words: 'Krish: send it', readers: [] }), {}, /has not been read back/],
+      ['the check never ran', { by: 'Claude Code' }, {}, /have not passed the script check yet/],
+      ['the check failed', { ...checked(), script_check: { ...checked().script_check, passed: false } }, {}, /have not passed the script check yet/],
+      ['his edit since the check', checked(), { texts: { long: `${LONG}\n\nOne more line he typed.`, short: SHORT } }, /5-minute script is not the same as the words that were checked/],
+      ['no read-back', { ...checked(), script_check: { ...checked().script_check, read_back: {} } }, {}, /5-minute script has not been read by two new readers yet/],
+      ['a read-back of older words', checked({ long: 'Older words.', short: SHORT }), {}, /5-minute script is not the same as the words/],
+      ['readers who lost the thread', checked(undefined, { found: 'lost at line 3' }), {}, /has not been read by two new readers yet/],
+      ['his sign-off not in his words', checked(undefined, { found: 'approved by Krish', krish_words: 'fine' }), {}, /has not been read by two new readers yet/],
+      ['no tone floor', checked(undefined, undefined, null), {}, /5-minute script has not been compared yet with the script that sets the standard/],
+      ['a failed tone floor', checked(undefined, undefined, { verdict: 'fail' }), {}, /has not been compared yet with the script that sets the standard/],
+      ['a tone floor against another reference', checked(undefined, undefined, { reference_sha256: 'e'.repeat(64) }), {}, /has not been compared yet with the script that sets the standard/],
+      ['his sign-off with no readers, not skipped by his word (F45)', checked(undefined, { found: 'approved by Krish', krish_words: 'Krish: send it', readers: [] }), {}, /has not been read by two new readers yet/],
     ]
     for (const [what, making, extra, said] of cases) {
       const t = setup(sentOk, { making })
@@ -306,9 +306,9 @@ describe('Approve scripts sends his exact words to Teleprompter from the server'
     expect(again.sent[0].scripts.map((x: { script_id?: string }) => x.script_id)).toEqual(['L-1', 'S-1'])
     // His press answers in plain words what it did, which the board says back to him (F49).
     const edited = await setup(sentOk, { making: checked() }).put('picks', 'mon-scripts', approval({ texts: { long: `${LONG}\n\nOne more line he typed.`, short: SHORT } }))
-    expect(edited.out.line).toMatch(/^Approved and sent to your Teleprompter at \d\d:\d\d UTC\. The checks on your words run next and report to you/)
+    expect(edited.out.line).toMatch(/^Approved and sent to your Teleprompter at \d\d:\d\d UTC\. The checks on your words run next and tell you what they find/)
     expect((await setup(async () => ({ status: 'no_key', error: 'TELEPROMPTER_API_KEY is not set, so nothing was sent: a session sends' })).put('picks', 'mon-scripts', approval())).out.line)
-      .toBe('Approved, and your words are saved, but they are not in your Teleprompter yet: TELEPROMPTER_API_KEY is not set. The card says what happens next.')
+      .toBe('Approved, and your words are saved, but they are not in your Teleprompter yet: the program is not connected to it. This page shows what happens next.')
     // Words that passed every check send with nothing left to run.
     expect((await setup(sentOk, { making: checked() }).put('picks', 'mon-scripts', approval())).out.send).not.toHaveProperty('checks')
     // The spoken words the check passed, and his own sign-off in his words, both count.

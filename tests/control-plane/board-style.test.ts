@@ -35,7 +35,7 @@ describe('the motion styles on a piece', () => {
   it('recommends at most three, made for every format the piece makes: often first, then his liked ones', () => {
     const s = dayStyle(inputs())
     expect(ids(s.motion.options)).toEqual(['ladder', 'swiss', 'morph'])
-    expect(s.motion.options.find(o => o.id === 'ladder')!.why).toBe('You liked it before. It suits the channel often.')
+    expect(s.motion.options.find(o => o.id === 'ladder')!.why).toBe('You liked it before. It often suits your channel.')
     expect(s.motion.options.find(o => o.id === 'tall-only')!.recommended).toBe(false)
     // Every option is listed, with its rules, point types, formats and both presses.
     expect(s.motion.options.map(o => o.id)).toEqual(['ladder', 'swiss', 'morph', 'tall-only', 'retro', 'ink', 'undrawn'])
@@ -46,7 +46,7 @@ describe('the motion styles on a piece', () => {
   it('matches the piece\'s point types when its spec names them', () => {
     const s = dayStyle(inputs({ points: ['transformation'] }))
     expect(ids(s.motion.options)).toEqual(['morph'])
-    expect(s.motion.options.find(o => o.id === 'morph')!.why).toBe('It draws the transformation points this piece makes. It suits the channel sometimes.')
+    expect(s.motion.options.find(o => o.id === 'morph')!.why).toBe('It is good at showing the transformation points in this piece. It sometimes suits your channel.')
     expect(ids(dayStyle(inputs({ formats: ['short_video'], points: ['number'] })).motion.options)).toEqual(['ladder', 'swiss', 'tall-only'])
   })
 
@@ -159,7 +159,7 @@ describe('the treatment in the same shape', () => {
   it('lists the looks with the Sunday room\'s recommendation, answered by the look op keeping his experiment and inspiration', () => {
     const s = dayStyle(inputs({ meta: { look: { production: 'face-with-proof', experiment: 'kinetic-movement', inspiration: ['c1'], at: '2026-11-15T10:00:00Z' } } }))
     expect(s.treatment).toMatchObject({ picked: 'face-with-proof', picked_by: 'Krish', picked_at: '2026-11-15T10:00:00Z' })
-    expect(s.treatment.options[0]).toMatchObject({ recommended: true, line: 'His face with the proof.',
+    expect(s.treatment.options[0]).toMatchObject({ recommended: true, line: 'You talk to the camera. The picture cuts to the evidence on the exact words it proves.',
       presses: { yes: { op: 'look', body: { piece_id: PIECE, production: 'face-with-proof', experiment: null, inspiration: ['c1'] } } } })
     // "Not this" on a look, the same shape as motion and captions (mock M5: Yes, Not this, Change it, Add a note on every
     // option), on every look but the picked one, which he changes by picking another.
@@ -182,7 +182,7 @@ describe('the treatment in the same shape', () => {
     const two = [{ id: 'data-story', name: 'One number per frame', pitch: 'A number a frame.', status: 'trial' }, { id: 'face-with-proof', name: 'Face-led', pitch: 'His face with the proof.', status: 'proven' }]
     const none = dayStyle(inputs({ looks: two, recommendedLook: null })).treatment.options
     expect(ids(none)).toEqual(['face-with-proof'])
-    expect(none.find(o => o.id === 'face-with-proof')!.why).toBe('It is proven: every piece so far was made in it.')
+    expect(none.find(o => o.id === 'face-with-proof')!.why).toBe('It has worked before: every piece so far was made with this look.')
     expect(ids(dayStyle(inputs({ looks: two, recommendedLook: 'data-story' })).treatment.options)).toEqual(['data-story'])
     expect(ids(dayStyle(inputs({ looks: two, recommendedLook: null, meta: { style: { rejected: { treatment: ['face-with-proof'] } } } })).treatment.options)).toEqual([])
   })

@@ -451,7 +451,7 @@ def refused_findings(opts, refused, ask_ids, said=(), unvetoed=(), p6=False):
 
 
 def returns_findings(opts, answers, earlier_text16, shape=True):
-    """Each option that comes back after his File for later, Save as a trend or Improve press, and why it is not ready
+    """Each option that comes back after his Save for later, Save as a trend or Improve press, and why it is not ready
     (item 3). It comes back only with all four: his words (returns.said, exact), an answer to each question he asked
     (returns.answers [{q, a}]), a source newer than his press, and changed copy, and with a ready research prompt;
     otherwise it is held (ideas.json held) and the reason shown. earlier_text16(answer) -> the short hash of what was
@@ -563,7 +563,7 @@ def warning_findings(opts, warned, said_of):
 
 
 def active_vetoes(refused, said=(), unvetoed=()):
-    """The hard refusals with a named subject that still stand, newest first: the board's "Not offered again" lines."""
+    """The hard refusals with a named subject that still stand, newest first: the board's "No longer offered" lines."""
     out, seen = [], set()
     for r in sorted(refused['refusals'], key=lambda r: r['at'], reverse=True):
         if not r['hard']:
@@ -584,7 +584,7 @@ def vetoes_findings(ideas, vetoes):
     for v in vetoes:
         g = got.pop(v['subject'], None)
         if not g or norm(g.get('said')) != norm(v['said']) or day_of(g.get('at')) != v['at']:
-            out.append({'code': 'veto_line', 'ref': v['subject'], 'line': f'vetoes: list "Not offered again: {v["subject"]}" with his words '
+            out.append({'code': 'veto_line', 'ref': v['subject'], 'line': f'vetoes: list "No longer offered: {v["subject"]}" with his words '
                         f'({{"subject": "{v["subject"]}", "said": <his words, exact>, "at": "{v["at"]}", "ref": "{v["ref"]}"}})'})
     out += [{'code': 'veto_invented', 'ref': s, 'line': f'vetoes: "{s}" is not a subject he refused; the run never adds one'} for s in got]
     return out
@@ -886,7 +886,7 @@ def mix_of(stories):
 #   (a) its primary source is a post's primary source (the same page, canonical: host without www, no tracking
 #       parameters, no fragment, no trailing slash);
 #   (b) its hook or headline is a post's title, or a recent piece's idea, word for word (lower case, punctuation off);
-#   (c) it re-offers an option id from an earlier board that he did not send back (File for later, Save as a trend,
+#   (c) it re-offers an option id from an earlier board that he did not send back (Save for later, Save as a trend,
 #       Improve) and that is not one of his own open ideas;
 #   (d) its primary source is another option's on the same board, unless one of them supports that day's approved
 #       piece (`supports`: a carousel that carries the piece further);
@@ -1095,7 +1095,7 @@ def board_raw(ideas):
 
 
 def sent_back(sources):
-    """{(kind, id)} he sent back to come again (File for later, Save as a trend, Improve; Next week on an off day; an
+    """{(kind, id)} he sent back to come again (Save for later, Save as a trend, Improve; Next week on an off day; an
     idea in his idea queue): a return may re-use its id, and the return check holds it to depth."""
     out = set()
     for a in answers_of(sources):
@@ -1201,7 +1201,7 @@ def repeat_findings(ideas, sources, earlier=None):
         if e and (kind, oid) not in back and oid not in mine and not o.get('item'):
             out.append({'code': 'repeat', 'ref': ref, 'rule': 'c', 'post': f'{e.get("week")}/{e.get("day")}',
                         'line': f'repeat: {label} is the option "{oid}" the board of {e.get("week")} offered on {e.get("day")}, and he did not '
-                                'send it back (File for later, Save as a trend, Improve): a new idea needs a new story'})
+                                'send it back (Save for later, Save as a trend, Improve): a new idea needs a new story'})
         # (e) the same evidence as a recent post: two or more cited works in common.
         cites = option_citations(o)
         if len(cites) >= EVIDENCE_MIN:

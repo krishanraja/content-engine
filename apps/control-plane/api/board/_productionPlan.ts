@@ -24,13 +24,13 @@ const num = (v: unknown): number | null => (typeof v === 'number' && Number.isFi
 /** The kinds of picture a beat can be, in the words the card shows. */
 export const PICTURE_KINDS: Readonly<Record<string, string>> = Object.freeze({
   face: 'You on camera',
-  logo: 'Logo or wordmark',
+  logo: 'A logo',
   real_image: 'Real photo or footage',
   screenshot: 'Screenshot of the real page',
   social_post: 'A real social post',
-  motion: 'Motion design',
-  generated: 'Generated scene',
-  humour: 'Comic absurdity',
+  motion: 'Animated graphics',
+  generated: 'A scene made by AI',
+  humour: 'A funny picture',
 })
 
 /** What a beat's picture is pushed to the top of (Krish, 2026-11-18: "100/10 in terms of either impact, hilarity,
@@ -41,7 +41,7 @@ export const LEVERS: Readonly<Record<string, string>> = Object.freeze({
 /** Who makes the picture: Codex in code (motion, diagrams, devices, plates), a generation, the real thing from its source, or
  *  Krish himself (a photo, a prop, a screen recording only he can get). */
 export const MAKERS: Readonly<Record<string, string>> = Object.freeze({
-  codex: 'Codex builds it', generated: 'Generated', real: 'The real thing, from its source', you: 'You get this',
+  codex: 'Codex builds it', generated: 'Made by AI', real: 'The real thing, from its source', you: 'You need to get this',
 })
 /** Where the idea for the picture came from: his own words in the approved script, or the research on the piece. */
 export const BASES: Readonly<Record<string, string>> = Object.freeze({ script: 'From your script', research: 'From the research' })
@@ -186,12 +186,12 @@ const secs = (n: number) => { const t = Math.round(n); return `${Math.floor(t / 
 
 /** The edit numbers in one plain line. */
 export function editLine(e: PlanEdit): string {
-  const parts = [`Your take runs ${secs(e.raw_seconds)}`]
-  if (e.restarts.length) parts.push(`${e.restarts.length} restarted sentence${e.restarts.length > 1 ? 's' : ''} clipped`)
-  if (e.silences_cut) parts.push(`${e.silences_cut} silence${e.silences_cut > 1 ? 's' : ''} cut`)
+  const parts = [`Your recording is ${secs(e.raw_seconds)} long`]
+  if (e.restarts.length) parts.push(`${e.restarts.length} sentence${e.restarts.length > 1 ? 's' : ''} you started again removed`)
+  if (e.silences_cut) parts.push(`${e.silences_cut} silence${e.silences_cut > 1 ? 's' : ''} removed`)
   parts.push(`${secs(e.kept_seconds)} kept`)
   if (e.over_cap && e.cap_seconds) {
-    parts.push(`and even sped up ${Math.round((e.speed - 1) * 100)}% it runs ${secs(e.final_seconds)}, ${Math.ceil(e.final_seconds - e.cap_seconds)} seconds over the ${e.cap_seconds}-second limit, so lines must come out`)
+    parts.push(`and even sped up ${Math.round((e.speed - 1) * 100)}% it runs ${secs(e.final_seconds)}, ${Math.ceil(e.final_seconds - e.cap_seconds)} seconds over the ${e.cap_seconds}-second limit, so some lines must be removed`)
     return `${parts.join(', ')}.`
   }
   if (e.speed > 1.001) parts.push(`sped up ${Math.round((e.speed - 1) * 100)}% to ${secs(e.final_seconds)}${e.cap_seconds ? `, under the ${e.cap_seconds}-second limit` : ''}`)
@@ -214,16 +214,16 @@ export function planView(plan: ProductionPlan | null, ctx: { picks: Array<{ doc_
     if (!ctx.run) return null
     const age = ctx.now.getTime() - Date.parse(ctx.run.at)
     if (ctx.run.sent && Number.isFinite(age) && age < PLAN_RUN_MS)
-      return { status: 'making', line: 'Your production plan is being made from your take: the edit, the picture for every beat, and two or three scenes mocked from real stills. It shows here when it is ready.', made_at: null, edit: null, scenes: [], beats: [] }
+      return { status: 'making', line: 'Your production plan is being made from your recording. It covers the edit, the picture for every scene, and two or three sample scenes. It will appear here when it is ready.', made_at: null, edit: null, scenes: [], beats: [] }
     // Never "being made" forever (review, 17 Nov): a run that did not start, or has not filed a plan in two hours.
-    return { status: 'not_made', line: `Your production plan was not made (${ctx.run.sent ? 'the plan run has filed nothing in two hours' : 'the plan run did not start'}). The Claude production prompt makes the plan first, then the cut.`,
+    return { status: 'not_made', line: `Your production plan was not made (${ctx.run.sent ? 'nothing arrived within two hours' : 'the program did not start'}). Use the Claude production prompt instead. It makes the plan first, then the video.`,
       made_at: null, edit: null, scenes: [], beats: [] }
   }
   const swaps = swapsOf(ctx.picks as never, plan)
   const revision = ctx.picks.find(p => p.doc_id === planDocId(plan.piece_id))?.revision ?? 0
   const press = (beat: PlanBeat, o: PlanOption) => ({ kind: 'press', label: 'Use this', collection: 'picks', id: planDocId(plan.piece_id), revision,
     body: { kind: 'plan_swaps', piece_id: plan.piece_id, plan_sha256: plan.sha256, swaps: { ...swaps, [beat.id]: o.id } }, stamp: ['at'],
-    goes: `Beat ${beat.id} becomes: ${o.what}`, done: 'Swapped. The Claude production prompt now carries it.' })
+    goes: `Scene ${beat.id} will show: ${o.what}`, done: 'Changed. The Claude production prompt now includes it.' })
   const pic = (o: PlanOption) => ({ id: o.id, kind: o.kind, label: PICTURE_KINDS[o.kind], what: o.what, source: o.source, recipe: o.recipe,
     lever: o.lever ?? null, maker: o.maker ?? null, why: o.why ?? null, basis: o.basis ?? null, basis_ref: o.basis_ref ?? null })
   const beats = plan.beats.map(b => {
@@ -232,7 +232,7 @@ export function planView(plan: ProductionPlan | null, ctx: { picks: Array<{ doc_
       options: [b.picture, ...b.options].filter(o => o.id !== chosen.id).map(o => ({ ...pic(o), press: press(b, o) })) }
   })
   return {
-    status: 'ready', line: `Your production plan is ready: ${editLine(plan.edit)}${plan.edit_long ? ` The long cut: ${editLine(plan.edit_long).replace(/^Your take/, 'its take')}` : ''} Open it, swap anything that does not work, then copy the Claude production prompt.`,
+    status: 'ready', line: `Your production plan is ready: ${editLine(plan.edit)}${plan.edit_long ? ` The long video: ${editLine(plan.edit_long).replace(/^Your recording/, 'its recording')}` : ''} Open it, change anything that does not work, then copy the Claude production prompt.`,
     made_at: plan.made_at, edit: plan.edit, edit_long: plan.edit_long, style: plan.style, humour: plan.humour,
     // 1.30.0: each fetch with the files he dropped for its beat, and every file he dropped, tagged or not.
     fetch: plan.fetch.map(f => ({ ...f, got: (plan.got ?? []).filter(g => g.beats.includes(f.beat.toLowerCase())) })),
