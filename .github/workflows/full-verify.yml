@@ -131,6 +131,10 @@ jobs:
         run: |
           python tests/editions_reader_test.py
           python tests/post_pack_review_browser_test.py
+      # The Library page draws a story pack's own numbers and pictures (make_piece.py --card, library.data). It reads the
+      # page's text, never its pixels, so it holds on any Chromium build.
+      - name: The Library page draws a pack's own numbers and pictures
+        run: python tests/library_pack_data_browser_test.py
       # The covers load the house fonts from node_modules (@fontsource), so the cover tests need the packages.
       - uses: actions/setup-node@v4
         with:
