@@ -12,8 +12,8 @@ Krish approved a plan on 26 Dec 2026 to build the useful capabilities of HyperFr
 own engines, and asked that the work not be kept small on purpose. In the same session he wrote: "In fact I feel like
 that being in there could prohibit future innovation so I think you should get rid of any blanket commands to stop
 building." This section records what that decision changes on this page. It replaces points 1 and 3 of the decision of
-15 Nov 2026 for HyperFrames. Point 2, `ve assets plan`, is a separate part of the same plan and is not built by this
-change.
+15 Nov 2026 for HyperFrames. Point 2, `ve assets plan`, is a separate part of the same plan. It was built on the same
+day: see "`ve assets plan` is built (26 December 2026)" below.
 
 1. **HyperFrames gets a second job: transparent moving layers.** `python scripts/quick-edit/hyperframes_film.py layer`
    renders a web page to ProRes 4444 with an alpha channel, or to a folder of RGBA PNG frames, so a moving layer can
@@ -182,7 +182,7 @@ library draw is still read when the page runs.
 ## The decision of 15 November 2026 (history)
 
 This is the first decision, kept as it was written. Points 1 and 3 are replaced for HyperFrames by the decision of
-26 December 2026 above.
+26 December 2026 above. Point 2 is replaced too: `ve assets plan` is built (see the section of that name below).
 
 Asked which job HyperFrames gets and whether to build `ve assets plan`, Krish left the call to the engine on one
 test (15 Nov 2026): "Whatever gets the job done to the highest quality". On that test:
@@ -199,6 +199,31 @@ test (15 Nov 2026): "Whatever gets the job done to the highest quality". On that
    in `assets.requests.json`, his credits at Gate 1, then the ve-assets agent.
 3. **What reopens each.** A ve proof that needs a moving page no ve device can draw reopens HyperFrames, through a ve card
    and Gate 2. Generated stills needed in more than the odd piece reopen `ve assets plan`.
+
+## `ve assets plan` is built (26 December 2026)
+
+Krish approved a plan on 26 Dec 2026 that includes generation that is planned, quoted and recorded. This is that
+part. It takes patterns from Open Generative AI and no code: the project is MIT licensed, and every line here was
+written for ve.
+
+- `python scripts/ve.py assets plan <piece>` writes `docs/plans/<piece>/ve/assets.requests.json` from the spec's
+  plate slots. It calls no provider and spends nothing.
+- `python scripts/ve.py assets record <piece> --assets-dir <assets>` reads `assets.responses.json`, which the
+  `ve-assets` agent writes, and puts each finished asset into the spec with its tool, job id and sha256.
+- The routes are data in `config/ve/generation-jobs.json`. One route serves Higgsfield, HyperFrames layers, Creago
+  plates and Codex stills.
+
+What each pattern became:
+
+| Pattern in Open Generative AI | What ve does |
+|---|---|
+| Each model lists its inputs, and the app says which one is missing | Each job type lists the media it needs. A request that lacks one is blocked, with a sentence that names the media and says where to give it. |
+| A setting the model cannot take is changed and shown to the user | Every setting the chosen tool cannot take is listed in the plan, from and to, before anything is spent. A choice the tool does not offer is never swapped for another one: it blocks the request. |
+| The cost is shown before the job starts | A paid request is ready only with the provider's own estimate, read for exactly its settings. A plan that holds a paid request is refused without Control Center's credit read, and refused over the week's cap or over the piece's own budget. |
+| A poll limit for each kind of job | Each kind has its own limit. Waiting stops at once on a real failure, and the job id is kept, so a job that was paid for is never lost. |
+| One function turns any provider's reply into one result | One answer shape for every tool: `asset_id, status, job_id, url_or_path, credits_used, error`. `ve assets record` checks it and writes one line a job to the piece's `generation-ledger.jsonl`. |
+
+What is not taken: the app, its muapi account and its uploads. Nothing here calls `api.muapi.ai`.
 
 ## The short answer
 
@@ -351,9 +376,10 @@ HeyGen, ElevenLabs), and ve already has the request contract: `docs/plans/<piece
 tool, arguments, estimated credits, a fallback), run verbatim by the `ve-assets` agent into
 `assets.responses.json` (`asset_id, status, job_id, url_or_path, credits_used, error`). That is the submit, poll and
 normalise pattern Open Generative AI implements for muapi. Taking it would add a second paid billing layer and
-browser-only code. What is missing in ve is the writer, `ve assets plan` (`docs/ve/STATUS.md`, "No generated assets
-pipeline"), and every run of it spends credits Krish approves at Gate 1.
+browser-only code. What was missing in ve on 15 Nov 2026 was the writer, `ve assets plan`. It was built on 26 Dec 2026
+(`docs/ve/STATUS.md`, "Generated assets are planned and recorded"). Planning spends nothing; each generation a plan
+leads to spends credits Krish approves.
 
-**The pattern worth keeping** when `ve assets plan` is built: each model's inputs as data (type, enum, default, min,
+**The pattern worth keeping**, and kept when `ve assets plan` was built: each model's inputs as data (type, enum, default, min,
 max, required), a poll limit per kind (its defaults are 2 minutes for an image, 30 for a video), and one function that
 turns any provider's reply into one URL or path.
