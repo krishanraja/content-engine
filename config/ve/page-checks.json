@@ -87,14 +87,15 @@
     "page.reading_hold": {
       "enforce": false,
       "shadow": true,
-      "about": "How long each line of words stays on the page, settled and fully opaque, against the time a viewer needs to read it. Burned-in captions are exempt: they follow his voice word by word and have their own checks; they are known by the page's own caption label or by the cut's caption pages. Words being typed, and a number counting in place, are judged once they stop changing. A line counts as settled while it is at least `settled_opacity` opaque and moves no faster than `settled_px_per_s`, which lets the slow ambient camera push through.",
+      "about": "How long each line of words stays on the page, settled and fully opaque, against the time a viewer needs to read it. The word limit is counted for each card by itself: the words one device shows at one moment. Words outside any device are never added together into one card; each block of them (the words under one parent element) is held to the limit by itself, and the most such words on the page at once is reported as a number that fails nothing. Burned-in captions are exempt: they follow his voice word by word and have their own checks; they are known by the page's own caption label or by the cut's caption pages. Words being typed, and a number counting in place, are judged once they stop changing. A line counts as settled while it is at least `settled_opacity` opaque and moves no faster than `settled_px_per_s`, which lets the slow ambient camera push through.",
       "settled_opacity": 0.9,
       "settled_px_per_s": 40,
       "hold": {
         "use": "house",
         "house": {
           "base_s": 0.5,
-          "per_word_s": 0.3334,
+          "per_word_s": 0.3333333333333333,
+          "per_word_s_is": "one third of a second, written to the full precision a number holds, so a line held exactly as long as it needs passes",
           "min_s": 1.0,
           "source": "docs/ve/cards/library/MOTION-FLOOR.md F8: 0.5 s plus 1 s per 3 words, never under 1.0 s"
         },
@@ -116,7 +117,8 @@
     "page.text_size": {
       "enforce": false,
       "shadow": true,
-      "about": "The drawn height of the smallest text a viewer is meant to read, with every transform above it applied, scaled to a page 1080 px wide. A text is judged at the largest size it reaches, so the frames of an entrance that scales up do not count against it.",
+      "about": "The drawn height of the smallest text a viewer is meant to read, with every transform above it applied, scaled to a page 1080 px wide. A text is judged at the largest size it reaches, so the frames of an entrance that scales up do not count against it. On a page wider than it is tall the row scales by the shorter side (33 px on a 1920 by 1080 cut) and counts beside it the texts that would also be too small if the floor scaled by the full width (58.7 px there); see `open_question`.",
+      "open_question": "For Krish: on a wide 16:9 cut, is the smallest readable text 33 px (the floor scaled by the shorter side) or 58.7 px (the floor scaled by the full 1920 px width)? The floor's words, 33 px per 1080 px of width, read as the second, and its other numbers read as the first: F9 allows evidence words at 40 px and F10 sets wide captions at 64 px against 72 px on a tall cut. Until he answers, the row fails only a text that is too small on both readings, and this check cannot be enforced (scripts/velib/qc_page.py, finish). When he answers, write his ruling here in place of this question.",
       "visible_opacity": 0.5,
       "min_px_per_1080_width": {
         "use": "house",

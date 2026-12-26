@@ -520,41 +520,65 @@ def reading_row(audit: dict, check: dict) -> dict:
             continue
         held = run_['last_s'] - run_['first_s'] + step
         key = (run_['key'], run_['text'])
-        if key not in best or held > best[key]['held_s']:
-            best[key] = {**run_, 'held_s': round(held, 3)}
+        if key not in best or held > best[key]['held']:
+            best[key] = {**run_, 'held': held, 'held_s': round(held, 3)}
     findings = []
     for run_ in best.values():
         need = max(float(hold['min_s']), float(hold['base_s']) + float(hold['per_word_s']) * run_['words'])
-        if run_['held_s'] + 1e-6 < need:
+        if run_['held'] + 1e-6 < need:       # the unrounded hold: a line held exactly as long as it needs passes
             findings.append({'text': run_['text'][:80], 'words': run_['words'], 'held_s': run_['held_s'], 'needs_s': round(need, 2),
                              'from_frame': run_['first_frame'], 'to_frame': run_['last_frame'], 'device': run_.get('device'),
                              **({'cut_off_by_the_end': True} if run_.get('to_end') else {})})
     # The word limit is per card (floor F8: "per state"): the words one device shows at one moment. Words outside any
-    # device are counted together.
+    # device belong to no card the page names, so they are never pooled into one: a headline, a lower third and a
+    # source line on screen together are three things, not one crowded card. Each block of them (the words under one
+    # parent element, as `lines_at` groups them) is held to the limit by itself, and the most such words on the page
+    # at once is reported as a number only.
     crowded = []
+    loose_most = 0
     for sample in audit['samples']:
-        per_card: dict[str, int] = {}
+        per_card: dict[tuple, int] = {}
+        loose = 0
         for r in sample.get('texts') or []:
             if r.get('role') == 'text' and float(r.get('opacity', 1)) >= float(check['settled_opacity']):
-                card = r.get('device') or 'outside any device'
-                per_card[card] = per_card.get(card, 0) + int(r.get('words') or 0)
-        for card, words in per_card.items():
+                words = int(r.get('words') or 0)
+                if r.get('device'):
+                    card = ('device', r['device'])
+                else:
+                    card = ('block', r['key'].rpartition('>')[0] or r['key'])
+                    loose += words
+                per_card[card] = per_card.get(card, 0) + words
+        loose_most = max(loose_most, loose)
+        for (kind, card), words in per_card.items():
             if words > most:
-                crowded.append({'frame': sample['frame'], 'card': card, 'words': words})
+                crowded.append({'frame': sample['frame'], 'card': card, 'words': words,
+                                **({} if kind == 'device' else {'outside_any_device': True})})
     findings.sort(key=lambda f: f['held_s'] - f['needs_s'])
     return finish({'value': {'lines': len(best), 'too_short': len(findings), 'step_s': round(step, 3),
                              'most_words_at_once': max([c['words'] for c in crowded], default=None) if crowded else None,
-                             'moments_over_word_limit': len(crowded)},
-                   'target': (f"each line settled for {hold['base_s']} s plus {round(float(hold['per_word_s']), 2)} s a word, at least "
-                              f"{hold['min_s']} s; at most {most} words on one card at once; captions exempt"),
+                             'moments_over_word_limit': len(crowded),
+                             'most_words_outside_any_device_at_once': loose_most},
+                   'target': (f"each line settled for {hold['base_s']} s plus 1 s for every {round(1 / float(hold['per_word_s']), 2):g} words, "
+                              f"at least {hold['min_s']} s; at most {most} words on one card at once; captions exempt"),
                    'pass': not findings and not crowded, 'findings': findings[:MAX_LISTED], 'crowded': crowded[:MAX_LISTED]}, check)
 
 
 def text_size_row(audit: dict, check: dict) -> dict:
-    """The largest drawn size each text reaches, scaled to a page 1080 px wide, against the smallest readable size."""
+    """The largest drawn size each text reaches against the smallest readable size (floor F9: 33 px per 1080 px of
+    width).
+
+    On a tall or square page there is one reading of that floor: sizes are scaled to a page 1080 px wide. On a page
+    wider than it is tall there are two, and the floor does not say which it means. Scaled by width, a 1920 px wide
+    cut needs 58.7 px. Scaled by the shorter side, it needs 33 px, which is the reading the same floor's other numbers
+    fit (F9 allows evidence words at 40 px, F10 sets wide captions at 64 px against 72 on tall). Until Krish settles
+    it (the check's `open_question`), the row fails only a text that is too small on both readings, and counts the
+    texts that are too small on the width reading alone beside it, so neither number is lost."""
     need = float(threshold(check['min_px_per_1080_width'])['value'])
     visible = float(check['visible_opacity'])
-    scale = 1080 / float(audit['width'])
+    width = float(audit['width'])
+    short = min(width, float(audit.get('height') or width))
+    by_width = 1080 / width
+    scale = 1080 / short
     best: dict[tuple, dict] = {}
     for sample in audit['samples']:
         for row in sample.get('texts') or []:
@@ -566,10 +590,20 @@ def text_size_row(audit: dict, check: dict) -> dict:
                 best[key] = {'text': row['text'][:80], 'role': row.get('role'), 'device': row.get('device'), 'px_per_1080': px,
                              'drawn_px': row['drawn_px'], 'frame': sample['frame']}
     findings = sorted((b for b in best.values() if b['px_per_1080'] + 1e-6 < need), key=lambda b: b['px_per_1080'])
-    return finish({'value': {'texts': len(best), 'too_small': len(findings),
-                             'smallest_px_per_1080': min((b['px_per_1080'] for b in best.values()), default=None)},
-                   'target': f'no text a viewer reads under {need:g} px per 1080 px of width',
-                   'pass': not findings, 'findings': findings[:MAX_LISTED]}, check)
+    value = {'texts': len(best), 'too_small': len(findings),
+             'smallest_px_per_1080': min((b['px_per_1080'] for b in best.values()), default=None)}
+    target = f'no text a viewer reads under {need:g} px per 1080 px of width'
+    more = {}
+    if short < width:
+        # The other reading, kept beside the verdict: texts under the floor only if it scales with the full width.
+        only_by_width = sum(1 for b in best.values()
+                            if b['px_per_1080'] + 1e-6 >= need and float(b['drawn_px']) * by_width + 1e-6 < need)
+        value.update(floor_px_on_this_page=round(need / scale, 1), floor_px_if_scaled_by_width=round(need / by_width, 1),
+                     too_small_only_if_scaled_by_width=only_by_width)
+        target = (f'no text a viewer reads under {need / scale:g} px on this {width:g} px wide page (the {need:g} px floor '
+                  f'scaled by the shorter side; scaled by width it would be {need / by_width:.1f} px, a question open for Krish)')
+        more['open_question'] = check.get('open_question') or 'whether the floor scales with the width of a wide cut'
+    return finish({'value': value, 'target': target, 'pass': not findings, 'findings': findings[:MAX_LISTED], **more}, check)
 
 
 def rows(audit: dict, shots: Path | str | None = None, cfg: dict | None = None, captions: list | None = None) -> dict:

@@ -361,6 +361,37 @@ class TheReadingRow(unittest.TestCase):
         self.assertIs(row['pass'], False)
 
 
+    def test_words_outside_any_device_are_never_pooled_into_one_card(self):
+        # A headline, a lower third and a source line on screen together are three things. F8's limit is per card.
+        headline = [text(f'h>span:{i + 1}', 'two words', (100 + 200 * i, 100, 180, 60)) for i in range(4)]          # 8 words
+        lower = [text(f'l>span:{i + 1}', 'three more words', (100 + 300 * i, 900, 280, 40)) for i in range(2)]      # 6 words
+        source = [text('s>p:1', 'Source: a five word line', (100, 1700, 400, 30))]                                  # 5 words
+        row = qc_page.reading_row(self.frames({f: headline + lower + source for f in range(0, 240, 6)}), self.check)
+        self.assertEqual(row['crowded'], [])
+        self.assertEqual(row['value']['moments_over_word_limit'], 0)
+        self.assertEqual(row['value']['most_words_outside_any_device_at_once'], 19)       # reported, and it fails nothing
+        self.assertIs(row['pass'], True)
+        # One block of its own with more than sixteen words is still named.
+        wall = [text(f'w>span:{i + 1}', 'two words', (100, 60 * i, 200, 50)) for i in range(9)]
+        row = qc_page.reading_row(self.frames({f: wall for f in range(0, 240, 6)}), self.check)
+        self.assertEqual(row['crowded'][0], {'frame': 0, 'card': 'w', 'words': 18, 'outside_any_device': True})
+        self.assertIs(row['pass'], False)
+
+    def test_a_line_held_exactly_as_long_as_it_needs_passes(self):
+        hold = qc_page.threshold(self.check['hold'])
+        self.assertEqual(hold['per_word_s'], 1 / 3)                                    # F8: 1 s per 3 words, not 0.3334
+        def held(words, frames, step):
+            """A line seen from frame 0 at every `step` frames, so that it is credited `frames` frames in all."""
+            spans = {f: [text('x', words)] for f in range(0, frames, step)}
+            spans[frames] = []
+            audit = audit_of([(f, {'texts': rows}) for f, rows in sorted(spans.items())], step_s=step / 30)
+            return qc_page.reading_row(audit, self.check)['findings']
+        self.assertEqual(held('three word line', 45, 5), [])         # needs 1.5 s, held 1.5 s
+        self.assertEqual(held('two words', 35, 7), [])               # needs 1.1667 s, held 35 frames, on a widened step
+        self.assertEqual(held('four words to read', 55, 5), [])      # needs 1.8333 s, held 55 frames (1.833 when rounded)
+        self.assertEqual(len(held('four words to read', 50, 5)), 1)  # and one step short is still found
+
+
 class TheTextSizeRow(unittest.TestCase):
     check = CHECKS['page.text_size']
 
@@ -376,6 +407,33 @@ class TheTextSizeRow(unittest.TestCase):
         self.assertEqual(len(qc_page.text_size_row(wide, self.check)['findings']), 1)
         wide = audit_of([(0, {'texts': [text('w', 'Lower third', drawn_px=58.7)]})], width=1920)  # the floor's own 58.7 px
         self.assertEqual(qc_page.text_size_row(wide, self.check)['findings'], [])
+
+    def test_on_a_wide_cut_both_readings_of_the_floor_are_reported_and_only_text_small_on_both_fails(self):
+        # 1920 by 1080: the floor is 33 px scaled by the shorter side and 58.7 px scaled by the width. F9 itself allows
+        # evidence words at 40 px, so 40 px is not failed; the question is Krish's and is carried on the row.
+        samples = [(0, {'texts': [text('e', 'Evidence words', drawn_px=40), text('t', 'Tiny label', drawn_px=24),
+                                  text('h', 'Big headline', drawn_px=96)]})]
+        wide = {**audit_of(samples, width=1920), 'height': 1080}
+        row = qc_page.text_size_row(wide, self.check)
+        self.assertEqual([f['text'] for f in row['findings']], ['Tiny label'])
+        self.assertEqual(row['value']['too_small'], 1)
+        self.assertEqual(row['value']['too_small_only_if_scaled_by_width'], 1)
+        self.assertEqual((row['value']['floor_px_on_this_page'], row['value']['floor_px_if_scaled_by_width']), (33.0, 58.7))
+        self.assertIn('Krish', row['open_question'])
+        tall = qc_page.text_size_row(audit_of(samples), self.check)                  # 1080 by 1920: one reading only
+        self.assertNotIn('open_question', tall)
+        self.assertNotIn('too_small_only_if_scaled_by_width', tall['value'])
+        self.assertEqual([f['text'] for f in tall['findings']], ['Tiny label'])
+
+    def test_the_text_size_check_cannot_be_enforced_while_its_question_is_open(self):
+        self.assertIn('Krish', self.check['open_question'])
+        on = {**self.check, 'enforce': True}
+        with self.assertRaisesRegex(ValueError, 'open question'):
+            qc_page.text_size_row(audit_of([(0, {'texts': [text('a', 'Words')]})]), on)
+        with self.assertRaisesRegex(ValueError, 'open question'):
+            qc_page.not_run({**CFG, 'checks': {**CHECKS, 'page.text_size': on}})
+        answered = {k: v for k, v in on.items() if k != 'open_question'}
+        self.assertNotIn('status', qc_page.text_size_row(audit_of([(0, {'texts': [text('a', 'Words')]})]), answered))
 
     def test_ignored_and_invisible_text_is_not_judged(self):
         audit = audit_of([(0, {'texts': [text('i', 'Texture words', drawn_px=10, role='ignored'),
@@ -624,10 +682,22 @@ class ThePageTrial(unittest.TestCase):
     def test_the_table_says_when_contrast_was_read_over_stand_in_footage(self):
         row = {'cut': 'piece.short', 'status': 'read', 'media': {'present': 0, 'from_repository': 1, 'stand_in': 2, 'dropped': []},
                'rows': {'page.layout': {'value': {'failing': 1, 'listed': 2}}, 'page.contrast': {'value': {'failing': 0, 'listed': 3}},
-                        'page.reading_hold': {'value': {'too_short': 4, 'lines': 9}}, 'page.text_size': {'value': {'too_small': 1, 'texts': 30}}}}
+                        'page.reading_hold': {'value': {'too_short': 4, 'lines': 9, 'moments_over_word_limit': 0, 'most_words_at_once': None}},
+                        'page.text_size': {'value': {'too_small': 1, 'texts': 30}}}}
         text_ = page_trial.table([row, {'cut': 'old.long', 'status': 'not read', 'reason': 'its props no longer parse'}])
         self.assertIn('not valid over stand-in footage', text_)
         self.assertIn('not read: its props no longer parse', text_)
+
+    def test_the_table_shows_both_ways_the_reading_row_fails_and_both_readings_of_the_size_floor_on_a_wide_cut(self):
+        row = {'cut': 'piece.long', 'status': 'read', 'media': {'present': 3, 'from_repository': 0, 'stand_in': 0, 'dropped': []},
+               'rows': {'page.layout': {'value': {'failing': 0, 'listed': 0}}, 'page.contrast': {'value': {'failing': 0, 'listed': 0}},
+                        'page.reading_hold': {'value': {'too_short': 2, 'lines': 9, 'moments_over_word_limit': 5, 'most_words_at_once': 21}},
+                        'page.text_size': {'value': {'too_small': 3, 'texts': 40, 'floor_px_on_this_page': 33.0,
+                                                     'floor_px_if_scaled_by_width': 58.7, 'too_small_only_if_scaled_by_width': 12}}}}
+        text_ = page_trial.table([row])
+        self.assertIn('| 2 of 9 lines | 5 moments, up to 21 words |', text_)
+        self.assertIn('3 of 40 texts at 33 px; 12 more if the floor is 58.7 px (open question for Krish)', text_)
+        self.assertEqual({line.count('|') for line in text_.splitlines()}, {8})
 
 
 if __name__ == '__main__':

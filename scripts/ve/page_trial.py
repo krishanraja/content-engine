@@ -159,18 +159,25 @@ def try_cut(props_path: Path, out: Path, allow_stand_in: bool, cfg: dict) -> dic
 
 
 def table(rows: list[dict]) -> str:
-    lines = ['| Cut | Media | Layout (fails, listed) | Contrast (fails, listed) | Reading hold (too short) | Text size (too small) |',
-             '|---|---|---|---|---|---|']
+    lines = ['| Cut | Media | Layout (fails, listed) | Contrast (fails, listed) | Reading hold (too short) | '
+             'Word limit (moments over) | Text size (too small) |',
+             '|---|---|---|---|---|---|---|']
     for row in rows:
         if row['status'] != 'read':
-            lines.append(f"| {row['cut']} | not read: {row['reason'][:120]} | | | | |")
+            lines.append(f"| {row['cut']} | not read: {row['reason'][:120]} | | | | | |")
             continue
         m, r = row['media'], row['rows']
         media = f"{m['present']} real, {m['from_repository']} from the repository, {m['stand_in']} stand-in" + (', sting left out' if m['dropped'] else '')
         contrast = f"{r['page.contrast']['value']['failing']}, {r['page.contrast']['value']['listed']}" + (' (not valid over stand-in footage)' if m['stand_in'] else '')
+        hold, size = r['page.reading_hold']['value'], r['page.text_size']['value']
+        # Both ways the reading-hold row can fail are shown: lines gone too soon, and moments with too many words on one card.
+        crowded = f"{hold['moments_over_word_limit']} moments" + (f", up to {hold['most_words_at_once']} words" if hold.get('most_words_at_once') else '')
+        small = f"{size['too_small']} of {size['texts']} texts"
+        if size.get('too_small_only_if_scaled_by_width') is not None:      # a wide cut: the floor's scaling is an open question
+            small += (f" at {size['floor_px_on_this_page']:g} px; {size['too_small_only_if_scaled_by_width']} more if the floor is "
+                      f"{size['floor_px_if_scaled_by_width']:g} px (open question for Krish)")
         lines.append(f"| {row['cut']} | {media} | {r['page.layout']['value']['failing']}, {r['page.layout']['value']['listed']} | {contrast} | "
-                     f"{r['page.reading_hold']['value']['too_short']} of {r['page.reading_hold']['value']['lines']} lines | "
-                     f"{r['page.text_size']['value']['too_small']} of {r['page.text_size']['value']['texts']} texts |")
+                     f"{hold['too_short']} of {hold['lines']} lines | {crowded} | {small} |")
     return '\n'.join(lines)
 
 
