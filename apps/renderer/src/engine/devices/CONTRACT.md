@@ -11,6 +11,10 @@ A device is a persistent, state-driven object. It is never a scene.
 - `device.test.ts`;
 - often `state.ts`, the device's pure state reducer.
 
+A registered device also has an entry in `config/ve/device-catalogue.json` (use when, avoid when, pairs with, and when
+each of its verbs lands). `python3 scripts/ve/device_catalogue.py --render` rewrites `docs/ve/DEVICES.md` from it, and
+`npm run check:ve-devices` fails without it.
+
 ## Signature
 
 ```ts
