@@ -6,13 +6,14 @@ kind growth-makeyourmindup used to make is a row in config/asset-routes.json, ma
 makes it now. The Library templates are the only artwork: covers and thumbnails come only from
 scripts/covers/make_covers.py, carousels only from scripts/library/make_piece.py --set <set>, always through
 scripts/carousel_make.py, which holds the deck and the drawn slides to config/carousel-format.json, and a single card
-only from scripts/library/make_piece.py --card <template> (Ruling, Krish, 2026-12-17). Both land with the v5
+only from scripts/library/make_piece.py --card <template> (Ruling, Krish, 2026-12-17). The designed cover is built
+into a delivered cut as its closing second only by scripts/covers/cover_in_cut.py. Both land with the v5
 Library (on content-engine main since #984, b0cf8943); on a checkout without them this refuses with the config's
 `absent` words, and never falls back to another renderer.
 
     python3 scripts/post-pack/asset_routes.py list                          every kind, its status and its command
     python3 scripts/post-pack/asset_routes.py command KIND --piece P --out O [--deck D]  the command, or the refusal (exit 2)
-    python3 scripts/post-pack/asset_routes.py run KIND --piece P --out O       run it (local render, no spend)
+    python3 scripts/post-pack/asset_routes.py run KIND --piece P --out O [--cut C]  run it (local render, no spend)
     python3 scripts/post-pack/asset_routes.py check [--library library.json]  the routes file, against the registry
 
 Exit 0 done; 1 the routes file is wrong (check); 2 the Library is not on this checkout; 3 the kind has no Library
@@ -58,7 +59,7 @@ def library_present(routes, command, root=ROOT):
     return routes['absent'] + ': ' + routes['absent_detail'].format(script=script)
 
 
-def command_for(routes, kind, piece, out, root=ROOT, deck=None):
+def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None):
     """The argv that makes `kind` for the piece, or Refused: absent Library (2), a gap or a retired kind (3)."""
     row = kind_row(routes, kind)
     status = row['status']
@@ -72,7 +73,7 @@ def command_for(routes, kind, piece, out, root=ROOT, deck=None):
     if refusal:
         raise Refused(refusal, 2)
     fill = {'piece': str(piece), 'out': str(out), 'set': row.get('set') or '', 'deck': str(deck or '<DECK.json>'),
-            'template': row.get('template') or ''}
+            'template': row.get('template') or '', 'cut': str(cut or '<CUT.mp4>')}
     # A carousel goes through scripts/carousel_make.py ("via"), which checks the deck against the carousel format before
     # make_piece.py draws anything (Krish, 2026-11-26: enforce the carousel format); never make_piece.py alone.
     spec = routes['commands'][row['command']]
@@ -149,13 +150,15 @@ def main(argv=None):
         p.add_argument('--piece', required=True)
         p.add_argument('--out', required=True)
         p.add_argument('--deck', help='a carousel\'s carousel-deck/3 file (config/carousel-format.json)')
+        p.add_argument('--cut', help='the delivered cut a cover is built into (video-cover-in-cut)')
     c = sub.add_parser('check')
     c.add_argument('--library', type=Path, help='a library.json to check the routes against (default: the checkout\'s, when present)')
     a = ap.parse_args(argv)
     routes = load()
     if a.cmd == 'list':
         for row in routes['kinds']:
-            how = (f'{row["command"]}' + (f' --set {row["set"]}' if row.get('set') else '')) if row['status'] == 'route' else row['status']
+            how = (f'{row["command"]}' + (f' --set {row["set"]}' if row.get('set') else '')
+                   + (f' --card {row["template"]}' if row.get('template') else '')) if row['status'] == 'route' else row['status']
             print(f'{row["kind"]:<24} {how}')
         return 0
     if a.cmd == 'check':
@@ -169,7 +172,9 @@ def main(argv=None):
         print('ok' if not bad else f'{len(bad)} problem(s)')
         return 1 if bad else 0
     try:
-        argv_out = command_for(routes, a.kind, a.piece, a.out, deck=a.deck)
+        argv_out = command_for(routes, a.kind, a.piece, a.out, deck=a.deck, cut=a.cut)
+        if a.cmd == 'run' and kind_row(routes, a.kind).get('command') == 'cover-in-cut' and not a.cut:
+            raise Refused(f'{a.kind}: name the delivered cut the cover is built into (--cut)', 1)
         if a.cmd == 'run' and kind_row(routes, a.kind).get('command') == 'carousel' and not a.deck:
             raise Refused(f'{a.kind}: a carousel is made from its deck (--deck, a carousel-deck/3 file); '
                           'scripts/carousel_make.py checks it before anything is drawn', 1)
