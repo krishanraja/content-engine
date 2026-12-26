@@ -605,11 +605,18 @@ def _caption_groups(rows: list[dict], aspect: str = '9:16', emphasis=(), lone_fi
 # (`ve codex receipt`). Every other device still refuses it, and a beat's own plate still waits for the full pipeline.
 # scene_plate (18 Nov 2026, Wed 18): a full-frame generated scene or clip that draws no words, so it is never evidence.
 GENERATED_PLATE_DEVICES = frozenset({'photo_plate', 'scene_plate'})
+# A moving layer (26 Dec 2026; docs/production/HYPERFRAMES.md, "The decision of 26 December 2026"): a word-free,
+# number-free layer rendered by a tool config/ve/tools.json registers as a layer maker may also be drawn by the clip
+# device, which lays it over his footage with its own alpha (docs/ve/cards/w11-clip). It keeps the same record every
+# generated clip needs. Until the clip device is built and registered, compile refuses it as an unknown device.
+LAYER_TOOLS = frozenset({'hyperframes'})
+LAYER_DEVICES = frozenset({'clip'})
 
 
 def generated_plate_problem(asset: dict, device: str) -> str:
     """Why a generated asset may not be drawn by this device, '' when it may."""
-    if device not in GENERATED_PLATE_DEVICES:
+    layer = str(asset.get('tool') or '').strip().lower() in LAYER_TOOLS and device in LAYER_DEVICES
+    if device not in GENERATED_PLATE_DEVICES and not layer:
         return 'the generated assets pipeline arrives in Phase 2 (a generated picture fills a photo_plate only)'
     missing = [key for key in ('tool', 'job_id', 'sha256') if not asset.get(key)]
     if missing:

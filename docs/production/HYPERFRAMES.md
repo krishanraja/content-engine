@@ -1,10 +1,116 @@
 # HyperFrames and Open Generative AI: what was tested, what was kept
 
-Status: evaluated and decided 15 Nov 2026. HyperFrames is installed as an opt-in film backend for quick-edit's kit,
-off by default, with no further job (see "The decision"). Open Generative AI was not adopted, and `ve assets plan` is
-not built now. Nothing here changes a cut, a palette element or the ve renderer.
+Status: decided again on 26 Dec 2026 (see "The decision of 26 December 2026"). HyperFrames is pinned at 0.10.75. It
+is still an opt-in film backend for quick-edit's kit, off by default, and it now also has a second job: making
+transparent moving layers that carry no words and no numbers. The first decision, of 15 Nov 2026, is kept below as
+history. Open Generative AI is still not adopted. Nothing here changes a cut that exists, a palette element or the ve
+renderer.
 
-## The decision
+## The decision of 26 December 2026
+
+Krish approved a plan on 26 Dec 2026 to build the useful capabilities of HyperFrames and Open Generative AI inside his
+own engines, and asked that the work not be kept small on purpose. In the same session he wrote: "In fact I feel like
+that being in there could prohibit future innovation so I think you should get rid of any blanket commands to stop
+building." This section records what that decision changes on this page. It replaces points 1 and 3 of the decision of
+15 Nov 2026 for HyperFrames. Point 2, `ve assets plan`, is a separate part of the same plan and is not built by this
+change.
+
+1. **HyperFrames gets a second job: transparent moving layers.** `python scripts/quick-edit/hyperframes_film.py layer`
+   renders a web page to ProRes 4444 with an alpha channel, or to a folder of RGBA PNG frames, so a moving layer can
+   sit over footage. See "Transparent layers" below.
+2. **The layers carry no words and no numbers.** `config/ve/tools.json` registers HyperFrames as a maker of word-free,
+   number-free moving layers only, which is the rule generated clips already follow. The command refuses a page that
+   draws a letter or a digit. Words, figures, charts and captions in a cut are still drawn by ve's own devices from
+   the piece's sourced data.
+3. **It is not a second animation system inside a cut.** A layer is a file with a receipt. It reaches a cut only as a
+   generated asset drawn by the `clip` device, which is specified in `docs/ve/cards/w11-clip/` and is not built yet.
+   Devices are built by Codex from a card (AGENTS.md, "Video production"), so this change updated that card with the
+   transparency requirement and built the parts a Claude session builds: the adapter, the tool registration, the
+   compile rule and the acceptance test.
+4. **The pin moved from 0.9.54 to 0.10.75**, and three holes in the adapter were closed. See "What changed in the
+   adapter on 26 December 2026".
+5. **What still waits for Krish.** The look of each layer reaches him as stills before any cut carries it. Making
+   HyperFrames kit's default film backend is still his call (see "Rules"). Nothing here spends anything.
+6. **What stays refused.** Every HeyGen server verb of the CLI (publish, share, cloud render, the effects command) is
+   never called: the adapter calls `render` only. Open Generative AI and muapi stay out, for the reasons in "Open
+   Generative AI" below.
+
+### What changed in the adapter on 26 December 2026
+
+| Hole | What the CLI does | What the adapter does now |
+|---|---|---|
+| A background process contacts npm and GitHub | From 0.10 the CLI checks for a newer version, may install it, and refreshes its agent skills | Forces `HYPERFRAMES_NO_UPDATE_CHECK=1`, `HYPERFRAMES_NO_AUTO_INSTALL=1` and `HYPERFRAMES_SKIP_SKILLS=1` on every call, whatever the caller set |
+| A settings file is read from the working folder | The CLI loads a `.env` file from the folder it is started in | Starts the CLI in a new, empty folder made for that one call, refuses a page folder that holds a `.env`, and always passes `--refuse-outside-files` |
+| A newer Node is needed | 0.10.75 needs Node 22.19.0 or newer | Checks the `node` on the PATH first and stops with a sentence that names both versions |
+
+One fault was found and fixed on the way. The statement card (kit's `v5-close.html`) pads and spaces its lines on
+`<body>`, and the adapter moved everything inside `<body>` into one root element that did not keep that layout, so
+the lines fell to the top left corner. The root now carries the body's own layout, read from the settled page.
+
+### What was measured (cloud container, 26 Dec 2026)
+
+`npm ci --prefix vendor/hyperframes` installed 82 packages, 145 MB. Node was 22.24.0 and the browser was the Chrome
+headless shell, build 1243, already in the container.
+
+`python scripts/quick-edit/hyperframes_film.py check` now films both house closes for follow.the.money: the statement
+card that every piece dated before 26 Nov 2026 was signed with (drawn for 16 Nov) and the v5 outro card used since
+(drawn for 28 Dec). The floor is unchanged: SSIM 0.995 against Playwright's film.
+
+| Close | Shape | Frames | Two HyperFrames runs | Against Playwright's film (SSIM) | Result | Playwright | HyperFrames |
+|---|---|---|---|---|---|---|---|
+| v5 outro | 16:9, 6 s | 180 | 180 of 180 identical | 1.0 | pass | 35.6 s | 12.0 s |
+| v5 outro | 9:16, 2 s | 60 | 60 of 60 identical | 1.0 | pass | 14.3 s | 7.4 s |
+| statement card | 16:9, 6 s | 180 | 180 of 180 identical | 0.992666 | **fail** | 15.4 s | 5.7 s |
+| statement card | 9:16, 2 s | 60 | 60 of 60 identical | 0.99462 | **fail** | 4.0 s | 3.5 s |
+
+So `check` as a whole fails on this machine, and the pin bump is not the cause. The old pin, 0.9.54, was installed
+beside the new one and run through the same check on the same day: it read the same four numbers (1.0, 1.0, 0.992666
+and 0.99462), and took about twice as long (27.6 s and 11.2 s for the two wide cards). Before the layout fix above,
+both pins read 0.780508 and 0.898143 on the statement card. What is left on the statement card is a shift of about one
+pixel up or down on the large statement lines and on "Subscribe free", which sit at fractional pixel positions; the
+masthead and the address lines match. The cause of that last shift is not proved. The card every piece closes on
+today, the v5 outro, matches Playwright's film exactly. The statement card is still drawn for a piece dated before
+26 Nov 2026, so HyperFrames should not film that card until the shift is found and the check passes.
+
+Transparent layers, on a made-up page of one moving dot, 1080 by 1920, 2 seconds:
+
+| Format | Result | Alpha read from the file | Time |
+|---|---|---|---|
+| `prores4444` | `.mov`, ProRes 4444, `yuva444p12le`, 60 frames | 0 where clear, 255 on the dot | 5.8 s |
+| `rgba` | 60 PNG frames, `rgba` | 0 where clear, 255 on the dot | 3.4 s |
+
+Two renders of the same page gave the same frames, frame for frame. A page that paints its own background was
+refused as opaque, and a page with words on it was refused before anything rendered.
+
+## Transparent layers
+
+```bash
+python scripts/quick-edit/hyperframes_film.py layer PAGE --out FILE.mov --size 1080x1920 --seconds 4
+python scripts/quick-edit/hyperframes_film.py layer PAGE --out FOLDER --format rgba --size 1080x1920 --seconds 4
+```
+
+- `PAGE` is one `.html` page, or a folder that holds an `index.html` already written as a HyperFrames composition. A
+  single page needs `--size` and `--seconds`; its animation must be one the renderer can seek (CSS animations work).
+- `--format prores4444` (the default) writes one `.mov` in ProRes 4444 with alpha. `--format rgba` writes a folder of
+  RGBA PNG frames. `--fps` is 30 unless given.
+- The page and its root must have a transparent background. The command reads the alpha that was really written and
+  refuses a layer that is opaque in every frame it reads.
+- The page may not draw a letter or a digit. Text, attributes a browser shows as text, CSS `content` strings and
+  canvas text calls are all found and refused. A picture of words inside an image file is not seen by this check;
+  that is for the look review to catch.
+- An existing output is never written over.
+- A receipt is written beside the result, `<out>.receipt.json`: the tool and its pinned version, the format, the pixel
+  format, the size, the frame count, the lowest and highest alpha read, the file's sha256 and the page's sha256.
+- A layer is a file and nothing else. No cut draws it until the `clip` device is built, and compile lets a layer whose
+  asset names the tool `hyperframes` be drawn by that device only once the asset also names its job and its sha256
+  (`scripts/velib/compile.py`, `generated_plate_problem`).
+- kit can make one from one of its own pages with `HyperFramesDrawer.layer`, which settles the page exactly as the
+  film route does before it renders.
+
+## The decision of 15 November 2026 (history)
+
+This is the first decision, kept as it was written. Points 1 and 3 are replaced for HyperFrames by the decision of
+26 December 2026 above.
 
 Asked which job HyperFrames gets and whether to build `ve assets plan`, Krish left the call to the engine on one
 test (15 Nov 2026): "Whatever gets the job done to the highest quality". On that test:
@@ -26,7 +132,7 @@ test (15 Nov 2026): "Whatever gets the job done to the highest quality". On that
 
 | Project | Verdict | Why, in one line |
 |---|---|---|
-| [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache-2.0, CLI 0.9.54) | Kept, opt-in, as kit's film backend | It renders our own end card page at visual parity, byte-identical run to run, with no key and no spend; it has no job here today that kit or ve does not already do |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) (HeyGen, Apache-2.0, CLI 0.10.75 from 26 Dec 2026; 0.9.54 before) | Kept, opt-in, as kit's film backend; from 26 Dec 2026 also the maker of transparent, word-free moving layers | It renders our own pages byte-identical run to run, with no key and no spend, and it writes a real alpha channel, which kit's own stepper cannot |
 | [Open Generative AI](https://github.com/Anil-matcha/Open-Generative-AI) (MIT) | Not adopted | Every cloud call goes through one paid aggregator (api.muapi.ai); the generation contract it would give us is already designed in ve |
 
 ## HyperFrames
@@ -49,11 +155,14 @@ so that is the only place it is wired.
 | Branded intros | No | Retired for good (Ruling, Krish, 2026-11-12: "Nothing before the hook, ever."); see `docs/production/BRAND_PALETTE.md` |
 | Motion graphics inside a cut | No | ve draws every beat through one data-fed composition, its devices and the design lock (`docs/ve/ENGINE.md`); a second motion system is the per-piece code ve exists to stop |
 | Text overlays, lower thirds | Not without Krish | The short's body carries captions only (the palette); a new overlay is a new design, proved on his take first (F04, F13) |
-| Transparent plates for named slots | A candidate, not built | Codex could author a plate as HTML and HyperFrames render it with alpha for ve to place; that is a ve card and Krish's call |
+| Transparent moving layers over footage | Yes, from 26 Dec 2026, with no words or numbers on them | `hyperframes_film.py layer` renders the layer and proves its alpha; the `clip` device places it once Codex has built it from its card (`docs/ve/cards/w11-clip/`) |
 
 ### What was measured (cloud container, 15 Nov 2026)
 
-`python scripts/quick-edit/hyperframes_film.py check`, which films the house end card (follow.the.money, Monday 16 Nov)
+These are the numbers for CLI 0.9.54 and the end card as it was drawn on that day. The numbers for 0.10.75 are in
+"What was measured (cloud container, 26 Dec 2026)" above.
+
+`python scripts/quick-edit/hyperframes_film.py check`, which filmed the house end card (follow.the.money, Monday 16 Nov)
 with kit's own `page_endcard`, fonts and masthead, through both backends:
 
 | Shape | Frames | Two HyperFrames runs | Against Playwright's film (SSIM) | Streams | Playwright | HyperFrames |
@@ -73,7 +182,8 @@ composition names GSAP that is not on disk, the CLI rewrites it to a public CDN,
 
 ### How to run it
 
-Once per machine (78 packages, about 120 MB, outside the root workspaces, install scripts off):
+Once per machine (82 packages, 145 MB at 0.10.75, outside the root workspaces, install scripts off). Node must be
+22.19.0 or newer:
 
 ```bash
 npm ci --prefix vendor/hyperframes
@@ -98,11 +208,17 @@ MYMU_FILM=hyperframes python scripts/quick-edit/kit.py POST_JSON --cut short --r
   CLI download a browser.
 - Telemetry is always off: the adapter sets `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1` on every call, because the CLI
   sends usage events by default.
+- The update check, the self-install and the skills refresh are always off (`HYPERFRAMES_NO_UPDATE_CHECK=1`,
+  `HYPERFRAMES_NO_AUTO_INSTALL=1`, `HYPERFRAMES_SKIP_SKILLS=1`), so a render contacts nobody.
+- The CLI is started in a new, empty folder made for that one call, because it reads a `.env` file from the folder it
+  is started in. A page folder that holds a `.env` is refused, and `--refuse-outside-files` is always passed.
+- An older Node stops the run with a sentence that names the version needed and the version found.
 - The CLI sees only the variables in `PASS_ENV` (paths, home, temp, locale, fonts, its own ffmpeg and cache settings), so no
   engine secret in the session reaches it.
 - A render past its time limit is stopped with every Chrome it started (the whole process group; `taskkill /T` on Windows),
   and every failure reaches kit's caller as a `KitError` naming the clip.
-- Tests: `python tests/hyperframes_film_test.py` (the render test runs only where the pinned CLI is installed).
+- Tests: `python tests/hyperframes_film_test.py`. The tests that start the real CLI run only where it is installed and
+  never in CI; the transparent-layer tests that use made-up clips need only ffmpeg.
 
 ### Rules
 
@@ -111,19 +227,26 @@ MYMU_FILM=hyperframes python scripts/quick-edit/kit.py POST_JSON --cut short --r
 - Never use the CLI's `publish`, `share`, cloud render or HeyGen media verbs from this repository. They upload to
   HeyGen's servers; the adapter calls `render` only. Krish publishes (AGENTS.md, start route, step 5).
 - Bump the pinned version only by changing `vendor/hyperframes/package.json` and `VERSION` in `hyperframes_film.py`
-  together (the test holds them equal), then run `check` again.
+  together (the test holds them equal, and holds `MIN_NODE` equal to the pin's own Node floor), then run `check` again.
+- A HyperFrames layer carries no words and no numbers, and it is never a second animation system inside a cut
+  (`config/ve/tools.json`, `hyperframes`).
+- Never loosen the SSIM floor to make `check` pass. A card that reads under 0.995 is not filmed by HyperFrames.
 
 ### Costs
 
-None measured or expected. The CLI is free and needs no key; the render is local CPU (about 14 s for the 6 s wide card,
-8 s for the 2 s tall beat here, against 15 s and 5.5 s for Playwright). Its paid tier (HyperFrames Pro, HeyGen models)
+None measured or expected. The CLI is free and needs no key; the render is local CPU (on 26 Dec 2026 with 0.10.75:
+12.0 s for the 6 s wide outro card and 7.4 s for the 2 s tall one, against 35.6 s and 14.3 s for Playwright). Its paid tier (HyperFrames Pro, HeyGen models)
 is never called.
 
 ### Limits
 
 - Pre-1.0 and moving fast (50 commits on 15 Nov 2026 alone): it is pinned, and `check` is the gate for any bump.
 - It still needs Playwright: kit's `CHECK_JS` fits the statement and lists layout problems before HyperFrames films.
-- Only the end card is wired. The plate behind his face and the panels are stills, drawn as before.
+- Only the end card is wired as a film. The plate behind his face and the panels are stills, drawn as before.
+- On 26 Dec 2026 the statement card reads under the SSIM floor (0.992666 wide, 0.99462 tall), with the old pin and the
+  new one alike, so `check` fails as a whole until that one-pixel shift is found. The v5 outro card reads 1.0.
+- No cut can draw a transparent layer yet: the `clip` device is carded for Codex and not built.
+- The word check reads the page's text. It cannot see words that are inside an image file.
 - Not tried on the Windows home computers.
 
 ## Open Generative AI

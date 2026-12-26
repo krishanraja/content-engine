@@ -412,9 +412,14 @@ def layer(source, out, kind='prores4444', size=None, seconds=None, fps=30, binar
             raise RuntimeError('the page draws words or numbers, and a HyperFrames layer carries neither (config/ve/tools.json): '
                                + '; '.join(drawn[:5]) + ('' if len(drawn) <= 5 else f'; and {len(drawn) - 5} more'))
         facts = render_layer(project, out, fps, kind, seconds, binary=binary, environ=environ)
-    facts.update(origin='rendered', source=Path(source).name, source_sha256=hashlib.sha256(text.encode('utf-8')).hexdigest(),
+    page_sha = hashlib.sha256(text.encode('utf-8')).hexdigest()
+    facts.update(origin='rendered', source=Path(source).name, source_sha256=page_sha,
                  rendered_on=time.strftime('%Y-%m-%d'), words_found=0,
-                 note='A word-free, number-free moving layer. It is a file only: no cut draws it until a ve device does.')
+                 note='A word-free, number-free moving layer. It is a file only: no cut draws it until a ve device does.',
+                 # The record a spec's `assets` entry needs before compile lets the clip device draw it (compile.py,
+                 # generated_plate_problem): the tool, the job (this render, named by its page) and the file's sha256.
+                 asset={'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes', 'job_id': f'hyperframes:{page_sha[:16]}',
+                        'sha256': facts['sha256']})
     receipt = Path(str(out) + '.receipt.json')
     receipt.write_text(json.dumps(facts, indent=1) + '\n', encoding='utf-8')
     return facts

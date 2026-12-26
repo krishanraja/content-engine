@@ -22,6 +22,12 @@
       "host": "lorimer",
       "rule": "Krish, 2026-12-03: Creago styles join the motion bank (renderer creago) and render on one home computer, one of the plan's three. host is that computer's name; while it is null every Creago style is Coming soon and ve lint refuses it. Set it, then run python scripts/ve/creago_bank.py import. One-time plan: each render is recorded (touch.py, cost 0); never a Creago voice, music or captions in a plate"
     },
+    "hyperframes": {
+      "slot": "moving layers with no words and no numbers on them: a transparent layer (ProRes 4444 with alpha, or RGBA frames) laid over footage, rendered on this machine from a web page",
+      "route": "scripts/quick-edit/hyperframes_film.py layer (the pinned CLI in vendor/hyperframes; a local render, no key, no spend)",
+      "layers_only": true,
+      "rule": "Krish approved building this on 2026-12-26 (docs/production/HYPERFRAMES.md, \"The decision of 26 December 2026\"). Word-free, number-free moving layers only, the rule generated clips follow: never type, numbers, logos or mouths, and hyperframes_film.py refuses a page that draws a word or a digit. Never a second animation system inside a cut: words, figures, charts and captions are drawn by ve's own devices from the piece's sourced data. Never a HeyGen server verb (publish, share, cloud render, effects): the adapter calls render only. A layer is a file with a receipt (sha256, alpha measured); it enters a cut only as a generated asset drawn by the clip device (docs/ve/cards/w11-clip), and its look reaches Krish as stills before any cut carries it"
+    },
     "epidemic_sound": {
       "slot": "music bed (EditRecording to exact or loopable length), SFX house kit",
       "route": "Claude MCP (Codex MCP fallback)",

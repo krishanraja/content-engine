@@ -411,6 +411,28 @@ class CompileTest(unittest.TestCase):
         self.assertIn('job_id', generated_plate_problem(dict(asset, job_id=None), 'photo_plate'))
         self.assertEqual(generated_plate_problem(asset, 'scene_plate'), '')
 
+    def test_a_hyperframes_layer_may_also_be_drawn_by_the_clip_device_and_nothing_else_new(self):
+        from velib.compile import LAYER_DEVICES, LAYER_TOOLS, generated_plate_problem
+        layer = {'id': 'sweep', 'path': 'layers/sweep.mov', 'origin': 'generated', 'kind': 'video',
+                 'tool': 'hyperframes', 'job_id': 'hyperframes:5d9182e97bb1766f', 'sha256': 'b' * 64}
+        self.assertEqual(generated_plate_problem(layer, 'clip'), '')
+        self.assertEqual(generated_plate_problem(dict(layer, tool='HyperFrames'), 'clip'), '')
+        for device in ('evidence_card', 'headline', 'stat_strip', 'video_wall'):  # never evidence, never type
+            self.assertIn('Phase 2', generated_plate_problem(layer, device), device)
+        for missing in ('job_id', 'sha256'):  # the same record every generated clip needs
+            self.assertIn(missing, generated_plate_problem({**layer, missing: None}, 'clip'))
+        # A clip from any other generator is still refused in the clip device: only a registered layer maker's is drawn.
+        for tool in ('higgsfield', 'runway', 'codex.image_generation', '', None):
+            self.assertIn('Phase 2', generated_plate_problem(dict(layer, tool=tool), 'clip'), tool)
+        # Every layer tool is one config/ve/tools.json registers for layers only, with its rule written down.
+        tools = json.loads((ROOT / 'config' / 've' / 'tools.json').read_text(encoding='utf-8'))['tools']
+        for tool in LAYER_TOOLS:
+            self.assertIs(tools[tool].get('layers_only'), True, tool)
+            self.assertIn('Word-free, number-free moving layers only', tools[tool]['rule'])
+            self.assertIn('Never a second animation system inside a cut', tools[tool]['rule'])
+        self.assertEqual(sorted(t for t, entry in tools.items() if entry.get('layers_only')), sorted(LAYER_TOOLS))
+        self.assertEqual(LAYER_DEVICES, frozenset({'clip'}))
+
     def test_sfx_kit_present_and_absent(self):
         spec = load_json(FIXTURE / 'spec-v5.json')
         real_load = load_json
