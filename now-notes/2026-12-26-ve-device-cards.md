@@ -1,4 +1,0 @@
-Status: Eight build cards for sourced charts, a map, a flow, a hub, a marked quotation and two screenshot graphics are written in docs/ve/cards/data-devices/ and none has been dispatched. Every registered video device now has a catalogue entry in docs/ve/DEVICES.md, held complete by npm run check:ve-devices. That check covers the lists and the page, not the frame counts, which were read from each device's code.
-Next: Krish chooses which of the eight cards to build first; that card is then queued from main, and its look waits for Krish's yes before any video uses it.
-Changed: config/ve/device-catalogue.json, docs/ve/DEVICES.md, scripts/ve/device_catalogue.py, tests/ve_device_catalogue_test.py, docs/ve/cards/data-devices/, package.json, docs/ve/ENGINE.md, README.md, the device CONTRACT.md.
-North Star check (2026-12-26): holds.
