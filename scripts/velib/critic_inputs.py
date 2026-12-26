@@ -54,7 +54,9 @@ HEARD = 'measured; not heard'
 QC_ROWS = ('motion.change_density', 'motion.longest_still', 'motion.periodicity', 'loudness.integrated', 'loudness.true_peak',
            'loudness.long_silence', 'audio.bed', 'audio.bed_continuity', 'sync.av_xcorr', 'joins.in_gaps', 'joins.decoder',
            'captions.clock', 'captions.render', 'captions.ocr', 'words.lost', 'channel.safe_zones', 'audio.voice', 'opening',
-           'beats.handover_in_gaps', 'ground.not_bare', 'music.beats')
+           'beats.handover_in_gaps', 'ground.not_bare', 'music.beats',
+           # The page and craft checks (config/ve/page-checks.json): warnings until each is enforced.
+           'page.layout', 'page.contrast', 'page.reading_hold', 'page.text_size', 'motion.dead_stretch', 'opening.first_frame')
 
 
 def frames_at(video: Path, numbers: list[int], width: int = TILE_W):

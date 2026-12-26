@@ -67,6 +67,11 @@ left each sequence intact. Compare the source frames first. If `source_rgb24_sha
 encoder setting cannot explain that earlier difference. Keep the same approved renderer and encoder
 settings throughout the check.
 
+[Why the two signed endings differ on Linux](LOCK-MISMATCH-LINUX.md) records one such comparison, the tests behind it
+(`python3 scripts/library/lock_probe.py --report <new file outside the checkout>` runs them again, with
+`--launch-settings`, `--revision <commit>` and `--browser <path>` for the comparisons that page lists) and a proposed
+pinned render environment.
+
 Keep the evidence private. Preserve the ledger and saved exports. Identical repeated failures on a
 second machine do not authorise replacing a hash. The Library maintainer must establish a reproducible
 match or follow the explicit revision and approval process above.

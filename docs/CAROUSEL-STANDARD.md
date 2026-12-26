@@ -196,9 +196,12 @@ Keep it private and outside delivery folders.
 
 ### Other Library routes
 
-A meme carousel uses a checked deck and the Library’s `meme` set. Single images need no deck. Currently a single meme
-image, a tall meme with its clip and a Notes image (`social-meme`, `social-meme-video`, `social-note-image`) have no
-Library command yet (`config/asset-routes.json` lists them as gaps), so they are not made another way. A sourced news
+A meme carousel uses a checked deck and the Library’s `meme` set. Single images need no deck. A single meme image, a
+Notes image, a versus, number or evidence post and a chapter card each have a Library command since 26 December 2026
+(`python scripts/library/make_piece.py <piece> --card <template>`; `config/asset-routes.json` names the template for
+each kind). No real one has come out of that command yet, so the routes file marks each `not_yet_made` and
+`python3 scripts/post-pack/asset_routes.py command <kind>` prints what has been checked and what has not. A tall meme
+with its clip (`social-meme-video`) still has no command and is listed as a gap, so it is not made another way. A sourced news
 card is one image with a route (Ruling, Krish, 2026-12-17: build the single-image command): `python
 scripts/library/make_piece.py <piece> --card social-quote` (the 4:5 feed card; `social-receipt` is the wide one), filled
 by the same rules as a carousel, the producer's own page as the evidence and a label naming that producer

@@ -23,6 +23,14 @@ One card (Ruling, Krish, 2026-12-17: build the single-image command, starting wi
                       carousel (no invented words, no template sample data, the checked proof in a document slot):
                       card/<template>.png. social-quote is the 4:5 feed card (1080 x 1350), social-receipt the wide
                       one (1600 x 900): the evidence at full brightness, a headline and a label naming its producer.
+                      social-meme (1080 x 1080) and social-meme-tall (1080 x 1920) are the single meme images,
+                      social-note-image the Substack Notes image, social-versus the versus post, social-number the
+                      number post, and video-wide-chapter and video-vertical-chapter the chapter cards of a cut,
+                      which also write card/<template>.mp4, the template's own 25 frames a second entrance.
+                      A new card always takes its picture from the piece, never the template's sample picture.
+                      A meme takes the story's original picture with its source and credit. A chapter card and a
+                      sourced news card take a picture made for the piece: 4:5, at least 2048 pixels on its long
+                      side, with its imagery_style, prompt, model, date and credits (the Library page's own rule).
 
 What it reads from the piece's cover-facts.json:
   cover.proof                                          the piece's checked proof (receipt.proof_of): recorded
@@ -35,12 +43,24 @@ What it reads from the piece's cover-facts.json:
                                                        acceptCarouselImage record, "src" beside the facts),
                                                        and "proof_ink_px", the painted height in source pixels
                                                        of the proof's key line, so the reading floor is checked
+  library.data                                         the piece's own sourced numbers for a data device, per
+                                                       template: {"<template id>": {"threshold-axis": {"ticks":
+                                                       four evenly spaced labels ending on the headline's number
+                                                       and short enough to sit side by side on the axis,
+                                                       "source": a key of the piece's sources}, "scale": the same,
+                                                       "timeline": {"start", "end", "source"}, "meter": [{"count",
+                                                       "played", "source"}] one per meter in the template's order,
+                                                       "evidence": {"crop": [x, y, w, h], "highlights": [[x, y, w,
+                                                       h]]} in the pixels of the piece's proof}}
+  library.logos                                        {"<key>": {"src", "name"}}: the story's own company marks,
+                                                       named by a template's "logos" list
 
 It never invents words: every text slot of every template it renders must come from the piece, or it refuses
 and names the slot. A template's refusal (a red REFUSED stamp in review) stops it too, in the renderer's own
-words (PRODUCTION-PLAYBOOK.md section 5 says how to fix each). Data devices whose numbers live in the template
-(the bar meters, the threshold axis and the built-in Spotify evidence) cannot take a piece's numbers yet, so a
-set that holds one is refused rather than drawing another story's data.
+words (PRODUCTION-PLAYBOOK.md section 5 says how to fix each). A data device (a bar meter, a threshold axis, a scale, a
+timeline or an evidence crop) draws the template's own sample numbers unless the piece gives its own in
+"library.data", each naming one of the piece's sources. A template that holds a device and has no such numbers is
+refused rather than drawing another story's data, and so is a moving template, whose motion counts the sample's.
 """
 from __future__ import annotations
 
@@ -60,11 +80,26 @@ PACKS = ROOT / '.scratch' / 'library' / 'out' / 'packs'
 COVER_ROUTE = ('covers and thumbnails come from the approved cover systems: python scripts/covers/make_covers.py '
                '<piece folder> --out <folder> (docs/ve/cards/library/COVERS-PLAYBOOK.md). The Library cover templates '
                'it replaced are retired (Krish, 26 Nov 2026: "I approve the new cover thumbnail systems, go")')
-# Scene ops that carry the template's own sample data, which a pack cannot replace yet.
+# Scene ops that draw a story's numbers. Each carries the template's own sample data, so a template that holds one is
+# filled only when the piece gives its own sourced numbers (library.data in the cover facts; device_data below).
 FIXED_DEVICES = {'meter', 'threshold-axis', 'evidence', 'timeline', 'scale'}
-# Single images a card may be made from: their scenes carry no fixed devices, and each has an evidence slot and a
-# label for the producer. A new card template is a row here and in config/asset-routes.json, never another renderer.
-CARD_TEMPLATES = ('social-quote', 'social-receipt')
+# Single images a card may be made from. A new card template is a row here and in config/asset-routes.json, never
+# another renderer. The first two are the sourced news cards (an evidence slot and a label for the producer).
+CARD_TEMPLATES = ('social-quote', 'social-receipt', 'social-meme', 'social-meme-tall', 'social-note-image',
+                  'social-versus', 'social-number', 'video-wide-chapter', 'video-vertical-chapter')
+# The sourced news cards were built first (Ruling, Krish, 2026-12-17) and keep the Library's own picture behind the
+# evidence when the piece gives none. Every later card takes each picture from the piece or is refused.
+HOUSE_PICTURE_CARDS = ('social-quote', 'social-receipt')
+MAX_METER_BARS = 40  # PRODUCTION-PLAYBOOK.md, "Data devices": a meter holds at most 40 bars.
+# One number with one short unit, as an axis prints it: "30 s", "60 %", "$5", "1.5 bn".
+TICK = re.compile(r'^(?P<before>[£$€]?)(?P<number>\d+(?:\.\d+)?)(?P<after> ?[A-Za-z%]{0,4})$')
+# How the Library sets an axis label (motion.js, sceneGraphic): DM Mono, in which every character is 0.6 of the type
+# size wide, at 48 px on a threshold axis and 33 px on a scale, both for a template 1080 px wide and scaled with it.
+MONO_ADVANCE = 0.6
+TICK_SIZE = {'threshold-axis': 48, 'scale': 33}
+TICK_GAP = 0.5  # the least gap between two labels, in characters
+# The two ends of a timeline: a clock time, a year or a short amount, five characters at most as in the template.
+END_LABEL = re.compile(r'^[0-9A-Za-z£$€%.:]{1,5}$')
 
 
 class PieceError(Exception):
@@ -122,6 +157,172 @@ def text_slots(item):
             if rule.get('role') not in ('photo', 'document', 'screenshot', 'logos') and 'headshot' not in name]
 
 
+def _sourced(facts, entry, where):
+    """Why this device entry is not traceable to the piece's sources, or None."""
+    sources = facts.get('sources') or {}
+    if not sources:
+        return f'{where} needs the "sources" of the piece in the cover facts, so its numbers can be traced'
+    if not isinstance(entry, dict) or entry.get('source') not in sources:
+        return f'{where} needs "source", one of the sources of the piece ({", ".join(sources)})'
+    return None
+
+
+def _tick_room(ticks, kind, op, item):
+    """Why these four labels do not fit side by side on this axis, or None. The template draws the first three from
+    the left of their marks and the last from the right of its mark, a third of the axis apart, and no Library gate
+    measures whether two of them meet. So each label, and a gap of at least half a character after it, must end
+    before the next label starts. (The tightest of the Library's own sample axes keeps three quarters of a character.)"""
+    step = op['rect'][2] / 3
+    advance = MONO_ADVANCE * TICK_SIZE[kind] * item['width'] / 1080
+    wide = [len(t) for t in ticks]
+    gap = TICK_GAP * advance
+    # The first two labels each have a whole step. The third shares the last step with the fourth, which is drawn back
+    # from the right end of the axis.
+    alone = max(wide[0], wide[1]) * advance + gap
+    shared = (wide[2] + wide[3]) * advance + gap
+    if alone > step or shared > step:
+        room = int((step - gap) // advance)
+        return (f'the labels are too long to sit side by side: this axis has room for {room} characters between two marks, '
+                f'which the third and fourth labels share (they are {wide[2]} and {wide[3]} characters, and the longest of '
+                f'the first two is {max(wide[0], wide[1])}). Use a shorter unit or a rounder number')
+    return None
+
+
+def _ticks(entry, headline, where, kind=None, op=None, item=None):
+    """Four evenly spaced axis labels that end on the number the headline shows, short enough to sit side by side on
+    the axis of this template. Returns (ticks, problem)."""
+    ticks = entry.get('ticks') if isinstance(entry, dict) else None
+    if not isinstance(ticks, list) or len(ticks) != 4 or not all(isinstance(t, str) for t in ticks):
+        return None, f'{where} needs "ticks", the four labels of its axis from left to right'
+    parts = [TICK.match(t) for t in ticks]
+    if not all(parts):
+        return None, f'{where}: each tick is one number with a short unit, such as "30 s", "60 %" or "$5"'
+    if len({(m['before'], m['after']) for m in parts}) != 1:
+        return None, f'{where}: the four ticks share one unit'
+    values = [float(m['number']) for m in parts]
+    steps = [b - a for a, b in zip(values, values[1:])]
+    if steps[0] <= 0 or any(abs(step - steps[0]) > 1e-9 for step in steps):
+        return None, f'{where}: the ticks rise in equal steps, because the template draws them at equal distances'
+    # The filled bar runs the whole axis, so the last tick is the number the headline states.
+    if parts[-1]['number'] not in re.findall(r'\d+(?:\.\d+)?', headline or ''):
+        return None, (f'{where}: the last tick ({ticks[-1]}) is the number its headline_1 states, '
+                      'because the filled bar runs the whole axis')
+    if op is not None:
+        crowded = _tick_room(ticks, kind, op, item)
+        if crowded:
+            return None, f'{where}: {crowded}'
+    return ticks, None
+
+
+def _box(value, limit=None):
+    """[x, y, w, h] as whole pixels inside limit ([x, y, w, h]), or None."""
+    if (not isinstance(value, list) or len(value) != 4
+            or not all(isinstance(n, int) and not isinstance(n, bool) for n in value)):
+        return None
+    x, y, w, h = value
+    if x < 0 or y < 0 or w <= 0 or h <= 0:
+        return None
+    if limit and (x < limit[0] or y < limit[1] or x + w > limit[0] + limit[2] or y + h > limit[1] + limit[3]):
+        return None
+    return value
+
+
+def proof_screenshot(facts, base, out_dir, evidence, ink=None):
+    """Register the piece's checked proof as the pack's source screenshot, once. Returns its [width, height]."""
+    proof_path = proof_image(facts, base)
+    if proof_path is None:
+        return None
+    from PIL import Image
+    with Image.open(proof_path) as im:
+        size = list(im.size)
+    shot = evidence['screenshots'].setdefault('piece-proof', {
+        'name': 'The piece\'s proof', 'source': str(facts.get('cover', {}).get('proof', {}).get('tag') or 'source'),
+        'src': relative(proof_path, out_dir), 'size': size, 'crops': [[0, 0, *size]]})
+    if ink is not None:
+        shot['key_ink_px'] = ink
+    return size
+
+
+def device_data(facts, base, item, words, out_dir, evidence):
+    """The piece's own sourced numbers for each data device this template draws: (data for the pack, problems).
+    A template with no device gives ({}, []). One with a device and no numbers from the piece is a problem, so
+    another story's sample data is never drawn."""
+    item_id = item['id']
+    ops = [op for op in item.get('scene') or [] if op['kind'] in FIXED_DEVICES]
+    kinds = sorted({op['kind'] for op in ops})
+    if not kinds:
+        return {}, []
+    all_data = (facts.get('library') or {}).get('data')
+    given = all_data.get(item_id) if isinstance(all_data, dict) else None
+    if given is None:
+        return {}, [f'{item_id} draws the template\'s own sample data ({", ".join(kinds)}) unless the piece gives its '
+                    f'own sourced numbers (library.data.{item_id} in the cover facts)']
+    if item.get('motion'):
+        return {}, [f'{item_id} is a moving template, and its motion counts the template\'s own sample data '
+                    f'({", ".join(kinds)}): only a still template takes the numbers of a piece']
+    if not isinstance(given, dict):
+        return {}, [f'library.data.{item_id} is an object keyed by device ({", ".join(kinds)})']
+    problems = [f'library.data.{item_id}.{kind}: {item_id} draws no such device' for kind in sorted(set(given) - set(kinds))]
+    data = {}
+    for kind in kinds:
+        where = f'library.data.{item_id}.{kind}'
+        entry = given.get(kind)
+        if entry is None:
+            problems.append(f'{where} is missing: {item_id} draws that device, and it would show the template\'s sample data')
+            continue
+        if kind == 'evidence':
+            # The source is the piece's proof, which receipt.proof_of has already checked against the piece's sources.
+            if not isinstance(entry, dict):
+                problems.append(f'{where} is an object with "crop" and "highlights"')
+                continue
+            size = proof_screenshot(facts, base, out_dir, evidence)
+            if size is None:
+                problems.append(f'{where} crops the proof of the piece, and the cover facts give none (cover.proof)')
+                continue
+            crop = _box(entry.get('crop'), [0, 0, *size])
+            marks = entry.get('highlights')
+            if crop is None:
+                problems.append(f'{where}.crop is [x, y, width, height] in whole pixels inside the proof ({size[0]} x {size[1]})')
+            elif not isinstance(marks, list) or any(_box(mark, crop) is None for mark in marks):
+                problems.append(f'{where}.highlights is a list of [x, y, width, height] boxes inside the crop')
+            else:
+                data[kind] = {'value': 'piece-proof', 'crop': crop, 'highlights': marks}
+            continue
+        count = sum(op['kind'] == kind for op in ops)
+        entries = entry if isinstance(entry, list) else [entry]
+        if len(entries) != count:
+            problems.append(f'{where}: {item_id} draws {count} of these, so give {count} in the template\'s order')
+            continue
+        made = []
+        for n, one in enumerate(entries, 1):
+            here = where if count == 1 else f'{where}[{n}]'
+            unsourced = _sourced(facts, one, here)
+            if unsourced:
+                problems.append(unsourced)
+            elif kind == 'meter':
+                bars, played = one.get('count'), one.get('played')
+                whole = all(isinstance(v, int) and not isinstance(v, bool) for v in (bars, played))
+                if not whole or not 1 <= bars <= MAX_METER_BARS or not 0 <= played <= bars:
+                    problems.append(f'{here} needs "count", 1 to {MAX_METER_BARS} bars, and "played", how many of them are lit')
+                else:
+                    made.append({'count': bars, 'played': played, 'source': one['source']})
+            elif kind == 'timeline':
+                ends = [one.get('start'), one.get('end')]
+                if not all(isinstance(v, str) and END_LABEL.match(v) for v in ends):
+                    problems.append(f'{here} needs "start" and "end", each five characters at most, such as "0:00" and "0:30"')
+                else:
+                    made.append({'start': ends[0], 'end': ends[1], 'source': one['source']})
+            else:  # threshold-axis, scale
+                ticks, wrong = _ticks(one, words.get('headline_1'), here, kind, [op for op in ops if op['kind'] == kind][n - 1], item)
+                if wrong:
+                    problems.append(wrong)
+                else:
+                    made.append({'ticks': ticks, 'source': one['source']})
+        if len(made) == count:
+            data[kind] = made if kind == 'meter' else made[0]
+    return (data if not problems else {}), problems
+
+
 def _check_bindings(deck, by_id, content, images, fmt):
     """A checked deck cannot be used as a receipt for different words or a sample photograph."""
     def plain(value):
@@ -177,11 +378,11 @@ def carousel_pack(facts, base, set_name, library, out_dir, evidence, deck=None):
             raise PieceError('the deck differs from the set on this checkout. Repeated slots need distinct piece inputs')
         # The registry's sample opener contains fixed values. Only the cover maker may draw slide 1.
         order = order[1:]
-    content, images = fill(facts, base, order, library, out_dir, evidence, 'the carousel set')
+    content, images, data = fill(facts, base, order, library, out_dir, evidence, 'the carousel set')
     if deck is not None:
         _check_bindings(deck, {i['id']: i for i in library['items']}, content, images, fmt)
     outputs = [(item_id, f'carousel/slide-{n:02d}.png') for n, item_id in enumerate(order, 2 if deck is not None else 1)]
-    return content, images, outputs
+    return content, images, data, outputs
 
 
 def card_pack(facts, base, template, library, out_dir, evidence):
@@ -192,27 +393,115 @@ def card_pack(facts, base, template, library, out_dir, evidence):
     by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
     if template not in by_id:
         raise PieceError(f'{template} is not a live Library template')
-    content, images = fill(facts, base, [template], library, out_dir, evidence, 'the card')
-    return content, images, [(template, f'card/{template}.png')]
+    content, images, data = fill(facts, base, [template], library, out_dir, evidence, 'the card',
+                                 own_pictures=template not in HOUSE_PICTURE_CARDS, checked_pictures=True)
+    outputs = [(template, f'card/{template}.png')]
+    if (by_id[template].get('motion') or {}).get('tracks'):
+        # A moving card (a chapter card in a cut) is also filmed, by the template's own timeline at 25 fps.
+        outputs.append((template, f'card/{template}.mp4'))
+    return content, images, data, outputs
 
 
-def fill(facts, base, order, library, out_dir, evidence, what):
-    """Every template in order filled from the piece's facts, or PieceError naming each missing slot."""
+def _logos(given, item, words, base, out_dir, library, evidence):
+    """A template that draws a company mark takes the story's own, named in its "logos" list, or none ([]).
+    Returns the problems; the marks are registered as the pack's tool logos."""
+    item_id = item['id']
+    rows = sum(op['kind'] == 'logo' for op in item.get('scene') or [])
+    if not rows:
+        return []
+    names = words.get('logos')
+    if not isinstance(names, list) or not all(isinstance(name, str) for name in names) or len(names) > rows:
+        return [f'{item_id} draws a company mark from the template\'s sample: give library.{item_id}.logos, the marks of '
+                f'this story ({rows} at most), or [] for none']
+    own = given.get('logos') if isinstance(given.get('logos'), dict) else {}
+    problems = []
+    for name in names:
+        if name in (library.get('tool_logos') or {}):
+            continue
+        record = own.get(name)
+        src = (base / record['src']).resolve() if isinstance(record, dict) and isinstance(record.get('src'), str) and record['src'].strip() else None
+        if src is None or not isinstance(record.get('name'), str) or not record['name'].strip():
+            problems.append(f'{item_id} logo {name!r} needs library.logos.{name} with "src", the company\'s own mark, and "name"')
+        elif not src.is_file():
+            problems.append(f'{item_id} logo {name!r}: the mark is missing: {src}')
+        else:
+            evidence['tool_logos'][name] = {'name': record['name'], 'src': relative(src, out_dir)}
+    return problems
+
+
+def _headshot(item, library):
+    """A slot that stands Krish's approved headshot needs that private file on this machine, or the template would
+    draw its camera guide in its place. Returns the problems."""
+    problems = []
+    for op in item.get('scene') or []:
+        if op['kind'] == 'photo' and 'headshot' in str(op.get('slot') or ''):
+            filed = ((library.get('photos') or {}).get(op.get('value')) or {}).get('path')
+            if not filed or not (ROOT / filed).is_file():
+                problems.append(f'{item["id"]} stands the approved headshot on the frame, and that private file '
+                                f'({filed or "no path in the registry"}) is not on this machine: make this card where it is filed')
+    return problems
+
+
+def _picture_record(item_id, slot, rule, record, src):
+    """Why the Library's page would refuse this picture record, or None: the page's own two rules (imagery.js,
+    acceptCarouselImage, and library.html, loadCarouselImage), said here in plain words before anything is drawn. A
+    slot marked source_only takes the story's original picture with its source and credit. Every other picture slot
+    takes a picture made for the piece, 4:5 and at least 2048 pixels on its long side, with the record of how it was
+    made."""
+    where = f'library.images.{item_id}.{slot}'
+    if rule.get('source_only'):
+        if not all(isinstance(record.get(key), str) and record[key].strip() for key in ('source', 'credit')):
+            return f'{where} is the story\'s original picture, so it needs "source", where it was published, and "credit"'
+        return None
+    made = (record.get('imagery_style') == rule.get('imagery_style')
+            and all(isinstance(record.get(key), str) and record[key].strip() for key in ('prompt', 'model', 'date'))
+            and isinstance(record.get('credits'), (int, float)) and not isinstance(record.get('credits'), bool)
+            and record['credits'] >= 0)
+    if not made:
+        return (f'{where} is a picture made for the piece, so it needs the record of how it was made: "imagery_style" '
+                f'{rule.get("imagery_style")} (the style this slot takes, IMAGERY.md), "prompt", "model", "date" and '
+                '"credits", what it cost. A photograph with a source and a credit is not taken by this slot')
+    from PIL import Image
+    try:
+        with Image.open(src) as picture:
+            width, height = picture.size
+    except OSError as error:
+        return f'{where}: the picture could not be read: {error}'
+    if abs(width / height - 0.8) > 0.006 or max(width, height) < 2048:
+        return (f'{where} is {width} x {height}: this slot takes a 4:5 picture at least 2048 pixels on its long side '
+                '(2048 x 2560 is the house size)')
+    return None
+
+
+def fill(facts, base, order, library, out_dir, evidence, what, own_pictures=False, checked_pictures=False):
+    """Every template in order filled from the piece's facts, or PieceError naming each missing slot. With
+    own_pictures, every picture slot must come from the piece too (never the template's sample picture). With
+    checked_pictures, each picture record is held to the Library page's own rule for its slot before anything is
+    drawn."""
     by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
     given = facts.get('library') or {}
     if not isinstance(given, dict) or not isinstance(given.get('images', {}), dict):
         raise PieceError('cover-facts.json needs a library object with images keyed by template')
-    content, images, problems = {}, {}, []
+    content, images, data, problems = {}, {}, {}, []
     for item_id in order:
         item = by_id[item_id]
-        fixed = sorted({op['kind'] for op in item.get('scene') or [] if op['kind'] in FIXED_DEVICES})
-        if fixed:
-            problems.append(f'{item_id} draws the template\'s own sample data ({", ".join(fixed)}), which a pack cannot set yet')
-            continue
         if not isinstance(given.get(item_id, {}), dict) or not isinstance(given.get('images', {}).get(item_id, {}), dict):
             problems.append(f'{item_id} needs text and image records keyed by Library slot')
             continue
         words = dict(given.get(item_id) or {})
+        own, wrong = device_data(facts, base, item, words, out_dir, evidence)
+        if wrong:
+            problems.extend(wrong)
+            continue
+        if own:
+            data[item_id] = own
+        problems.extend(_logos(given, item, words, base, out_dir, library, evidence))
+        problems.extend(_headshot(item, library))
+        if own_pictures:
+            for name, rule in (item.get('slots') or {}).items():
+                if rule.get('role') == 'photo' and 'headshot' not in name and name not in (given.get('images', {}).get(item_id) or {}):
+                    problems.append(f'{item_id} needs its {name} picture from the piece (library.images.{item_id}.{name} in the '
+                                    'cover facts), never the template\'s sample picture')
         for name in text_slots(item):
             if name not in words:
                 problems.append(f'{item_id} needs its {name} from the piece (library.{item_id}.{name} in the cover facts)')
@@ -223,17 +512,10 @@ def fill(facts, base, order, library, out_dir, evidence, what):
                     problems.append('a document slot needs "proof_ink_px" in the facts\' "library" block (the painted height of the '
                                     'proof\'s key line in source pixels), so the reading floor is checked')
                     continue
-                proof_path = proof_image(facts, base)
-                if proof_path is None:
+                if proof_screenshot(facts, base, out_dir, evidence, ink) is None:
                     problems.append(f'{item_id} {name} needs the piece\'s proof (cover.proof)')
                     continue
-                from PIL import Image
-                with Image.open(proof_path) as im:
-                    size = list(im.size)
-                key = 'piece-proof'
-                evidence['screenshots'][key] = {'name': 'The piece\'s proof', 'source': str(facts.get('cover', {}).get('proof', {}).get('tag') or 'source'),
-                                                'src': relative(proof_path, out_dir), 'size': size, 'crops': [[0, 0, *size]], 'key_ink_px': ink}
-                words[name] = key
+                words[name] = 'piece-proof'
         content[item_id] = words
         for slot, record in ((given.get('images') or {}).get(item_id) or {}).items():
             if item['slots'].get(slot, {}).get('role') != 'photo':
@@ -247,11 +529,16 @@ def fill(facts, base, order, library, out_dir, evidence, what):
             if not src.is_file():
                 problems.append(f'{item_id} {slot}: the picture is missing: {src}')
                 continue
+            if checked_pictures:
+                wrong = _picture_record(item_id, slot, item['slots'][slot], record, src)
+                if wrong:
+                    problems.append(wrong)
+                    continue
             record['src'] = relative(src, out_dir)
             images.setdefault(item_id, {})[slot] = record
     if problems:
         raise PieceError(f'{what} cannot be filled from this piece:\n  - ' + '\n  - '.join(problems))
-    return content, images
+    return content, images, data
 
 
 def build_pack(facts_file, set_name, out_dir, card=None, deck=None):
@@ -266,25 +553,33 @@ def build_pack(facts_file, set_name, out_dir, card=None, deck=None):
     evidence = {'tool_logos': {}, 'screenshots': {}}
     extra = {'proof': proof_facts(facts)}
     if card:
-        content, images, outputs = card_pack(facts, base, card, library, out_dir, evidence)
+        content, images, data, outputs = card_pack(facts, base, card, library, out_dir, evidence)
         set_name = f'card:{card}'
     else:
-        content, images, outputs = carousel_pack(facts, base, set_name, library, out_dir, evidence, deck)
+        content, images, data, outputs = carousel_pack(facts, base, set_name, library, out_dir, evidence, deck)
     pack = {'piece': {'facts': relative(facts_file, out_dir), 'set': set_name, 'date': facts.get('date'),
                       'subchannel': facts.get('subchannel')},
             'content': content, 'images': images, 'evidence': evidence}
+    if data:
+        # The piece's own sourced numbers, drawn by the Library in place of each device's sample (render.py, libraryData).
+        pack['data'] = data
     return pack, outputs, extra
 
 
-def render(pack_file, templates):
-    """Run the Library's renderer on the pack, for these templates only. Returns the pack's output folder."""
-    command = [sys.executable, '-B', 'render.py', '--carousel-pack', str(pack_file), '--items', ','.join(templates)]
+def render(pack_file, templates, filmed=()):
+    """Run the Library's renderer on the pack, for these templates only: the stills with their fit and ink checks,
+    then the film of each template in filmed. Returns the pack's output folder."""
+    jobs = [['--items', ','.join(templates)]]
+    if filmed:
+        jobs.append(['--motion', '--items', ','.join(filmed)])
     env = dict(os.environ, PYTHONUTF8='1')
-    done = subprocess.run(command, cwd=LIBRARY, env=env, capture_output=True, text=True, encoding='utf-8')
-    said = (done.stdout or '') + (done.stderr or '')
-    if done.returncode:
-        refused = re.findall(r'REFUSED[^\n]*|Error: [^\n]*', said)
-        raise PieceError('the Library refused the pack:\n  ' + ('\n  '.join(dict.fromkeys(refused)) or said.strip()[-1500:]))
+    for job in jobs:
+        command = [sys.executable, '-B', 'render.py', '--carousel-pack', str(pack_file), *job]
+        done = subprocess.run(command, cwd=LIBRARY, env=env, capture_output=True, text=True, encoding='utf-8')
+        said = (done.stdout or '') + (done.stderr or '')
+        if done.returncode:
+            refused = re.findall(r'REFUSED[^\n]*|Error: [^\n]*', said)
+            raise PieceError('the Library refused the pack:\n  ' + ('\n  '.join(dict.fromkeys(refused)) or said.strip()[-1500:]))
     folder = PACKS / hashlib.sha256(pack_file.read_bytes()).hexdigest()[:16]
     if not (folder / 'items').is_dir():
         raise PieceError(f'the renderer finished but wrote no items under {folder}')
@@ -295,9 +590,10 @@ def copy_outputs(folder, outputs, out_dir, set_name, extra, pack_sha):
     from PIL import Image
     written = []
     for template, name in outputs:
-        source = folder / 'items' / f'{template}.png'
+        filmed = name.endswith('.mp4')
+        source = folder / ('motion' if filmed else 'items') / f'{template}{".mp4" if filmed else ".png"}'
         if not source.is_file():
-            raise PieceError(f'the renderer wrote no {template}.png')
+            raise PieceError(f'the renderer wrote no {source.name}')
         target = out_dir / name
         target.parent.mkdir(parents=True, exist_ok=True)
         if target.suffix.lower() == '.jpg':
@@ -312,14 +608,34 @@ def copy_outputs(folder, outputs, out_dir, set_name, extra, pack_sha):
 def post_pack_entries(set_name, written, out_dir, logos):
     """The post.json "files" entries for what was written, as scripts/post-pack/build.py reads them."""
     if set_name.startswith('card:'):
-        return [{'category': 'social', 'file': relative(path, out_dir),
-                 'purpose': f'Single card ({set_name[5:]}), from the Library.'} for path in written]
+        template = set_name[5:]
+        # A chapter card belongs to a cut, so it files with the video; every other card is a social image.
+        category = 'video' if template.startswith('video-') else 'social'
+        return [{'category': category, 'file': relative(path, out_dir),
+                 'purpose': (f'Film of the card ({template}), from the Library.' if path.suffix == '.mp4'
+                             else f'Single card ({template}), from the Library.')} for path in written]
     return [{'category': 'social', 'file': relative(path, out_dir),
              'purpose': f'Carousel slide {n} of {len(written)} ({set_name}), from the Library.'} for n, path in enumerate(written, 1)]
 
 
 def sha256_of(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+RECEIPT = 'library-receipt.json'
+
+
+def write_receipt(out_dir, pack, pack_file, outputs, written, extra):
+    """library-receipt.json beside the pack: which files this run wrote, from which pack, for which piece. It binds
+    each file's bytes to the pack's bytes, so a later step (the Saturday Note) can tell this run's card from any other
+    picture of the same name. It is a record, not a signature: it shows what this command wrote, and a file somebody
+    wrote by hand with a matching receipt would read the same."""
+    receipt = {'schema': 'content-engine-library-receipt/1', 'set': pack['piece']['set'], 'piece': pack['piece'],
+               'pack': {'file': pack_file.name, 'sha256': sha256_of(pack_file)}, 'proof': extra.get('proof'),
+               'files': [{'file': relative(path, out_dir), 'template': template, 'sha256': sha256_of(path)}
+                         for (template, _), path in zip(outputs, written)]}
+    (out_dir / RECEIPT).write_text(json.dumps(receipt, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    return receipt
 
 
 def main(argv=None):
@@ -352,14 +668,17 @@ def main(argv=None):
         if args.pack_only:
             return 0
         templates = list(dict.fromkeys(template for template, _ in outputs))
-        folder = render(pack_file, templates)
+        filmed = list(dict.fromkeys(template for template, name in outputs if name.endswith('.mp4')))
+        folder = render(pack_file, templates, filmed)
         written = copy_outputs(folder, outputs, out_dir, set_name, extra, sha256_of(pack_file))
         ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
         entries = post_pack_entries(set_name, ordered, out_dir, extra.get('logos') or [])
         (out_dir / 'post-pack-files.json').write_text(json.dumps(entries, indent=1), encoding='utf-8')
+        write_receipt(out_dir, pack, pack_file, outputs, written, extra)
         for path in written:
             print(f'Wrote {path}')
         print(f'post.json "files" entries: {out_dir / "post-pack-files.json"}')
+        print(f'Receipt: {out_dir / RECEIPT}')
         print('Next: look at every ' + ('card' if args.card else 'slide') + ' at full and phone size.')
         return 0
     except (PieceError, OSError, ValueError) as error:

@@ -31,7 +31,10 @@ built, so its own run finishes it. No run starts it again.
    news (`references/offdays.md`).
 5. Fill a day that is short, and add any idea of his that came in since (`must_cover`), beside what is there. Never an
    idea another week's board already carries (`docs/plans/*-week/ideas.json`). Post a publishing day again (step 4 of the
-   skill) with every option on it that he has not rejected: the call takes off the ones it does not carry.
+   skill) with every option on it that he has not rejected: the call takes off the ones it does not carry. Leave out an
+   idea whose id has no row in the engine: one such id makes the engine refuse the whole day (`piece_not_found`). That
+   holds nothing up, because the live board reads `ideas.json` and his Approve makes the row under that same id
+   (`docs/PUBLISH_BOARDS.md`, "An idea the engine holds no record of"). Create no row for it.
 6. Score. Read his answers again, then order with every status read, `--before` and `--head-start`. Then the touches.
 7. Write `finished_on`, today's date. Write it even when Control Center's daily cap refused some humour reads: the
    workflow finishes those by itself. Then run `board_feed.py head-start`, the gate for this week, and fix what it names.

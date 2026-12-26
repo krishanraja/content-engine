@@ -4,7 +4,10 @@
   python scripts/ve.py doctor
   python scripts/ve.py start <piece>                 write the session pack
   python scripts/ve.py lint <spec.json>              schema + crew lints (blocks a render)
-  python scripts/ve.py qc <cut.mp4> --format <id> [--out qc.json]
+  python scripts/ve.py qc <cut.mp4> --format <id> [--out qc.json] [--props <props.json> --page]   --page also reads the cut's own page
+  python scripts/ve.py page <page.html> [--seconds 4]   the page checks on one HTML page (a Library template, a test page)
+  python scripts/ve.py strips <cut.mp4> --props <props.json>   five frames across the cut, and key frames at phone width
+  python scripts/ve.py regress <new.mp4> <approved.mp4>   worst-region regression score between two renders of one cut
   python scripts/ve.py study <reference.mp4>         grammar card: cuts, change density, stills, loops
   python scripts/ve.py pace <cut.mp4> [--out pace.json]   events a second, energy and frame use, beside his references
   python scripts/ve.py pace --refs [--dir .cache/references]   re-measure the references into config/ve/pace-references.json
@@ -37,6 +40,8 @@
   python scripts/ve.py looks   the looks catalogue: stagings, caption styles, finishes and recipes, each with its sample
   python scripts/ve.py sfx approve --id <id> --words "<his words>" --on <date> --audition <ve>/sfx-audition.json | sfx stage --assets-dir <dir>
   python scripts/ve.py brief <piece> [--cut <cut>]   one brief per plate, with card fields; never dispatches
+  python scripts/ve.py assets plan <piece> [--tool <tool>] [--assets-dir <dir>]   write assets.requests.json from the plate slots; spends nothing
+  python scripts/ve.py assets record <piece> --assets-dir <dir> | assets status <piece>   check assets.responses.json, write the spec's assets and the generation ledger
   python scripts/ve.py file <piece> --subject <text>  READY cuts to the archive and the post's 3 Video folder
   python scripts/ve.py judge <piece> --cut <cut> [--record scores.json --by ve-critic]   the blind judge's packet, then its score
   python scripts/ve.py lock draft|check|show|freeze|retire|rules-only  design locks (only Krish's Gate 2 freezes one; retire deletes a lock's key frames for good on his words; rules-only drops the picture-matching on his words)
@@ -115,6 +120,13 @@ def cmd_doctor(_args) -> int:
         check('faster-whisper', True, 'first aligner')
     except ImportError:
         check('faster-whisper', False, 'needed by ve ingest', hard=False)
+    from velib import qc_page
+    try:
+        problems = qc_page.vendor_problems()
+        check('page audit scripts', not problems, '; '.join(problems) or 'vendor/hyperframes-audit matches its hashes (ve qc --page)',
+              hard=False)
+    except (OSError, ValueError, KeyError) as error:
+        check('page audit scripts', False, str(error), hard=False)
     codex = shutil.which('codex')
     login = subprocess.run([codex, 'login', 'status'], capture_output=True, text=True) if codex else None
     status = (login.stdout + login.stderr).strip() if login else ''
@@ -421,8 +433,10 @@ def cmd_qc(args) -> int:
         inputs['kept_restarts'] = ((spec_doc.get('cuts') or {}).get((props or {}).get('cutId')) or {}).get('kept_restarts') or []
     if getattr(args, 'publish_day', None):
         inputs['publish_day'] = args.publish_day
-    report = run_qc(args.cut, args.format, **inputs)
     out = Path(args.out) if args.out else Path(args.cut).with_suffix('.qc.json')
+    if getattr(args, 'page', False):
+        inputs['page_rows'] = _page_rows(args, props, out)
+    report = run_qc(args.cut, args.format, **inputs)
     write_json(out, report)
     _bed_receipt(args.cut, inputs.get('dialogue_master'), report)
     for name, check in report['checks'].items():
@@ -430,6 +444,97 @@ def cmd_qc(args) -> int:
         print(f"{state:8} {name:24} {json.dumps(check['value'])[:80]}  target {check['target']}")
     print(f"ve qc: {'measured checks pass' if report['measured_pass'] else 'FAILS'}; {'complete' if report['complete'] else 'incomplete (not_run checks)'} -> {out}")
     return 0 if report['measured_pass'] else 1
+
+
+def _page_rows(args, props: dict | None, out: Path) -> dict:
+    """ve qc --page: open the cut's own composition in the browser Remotion renders with, read it at sampled moments
+    with the vendored HyperFrames audits (vendor/hyperframes-audit) and return the four page rows. The findings are
+    also written in full beside the QC record. A page that cannot be read gives rows that say why; it never stops QC."""
+    from velib import qc_page
+    cfg = qc_page.config()
+    if props is None:
+        print('ve qc: --page needs --props (the page is built from the cut\'s compiled props)', file=sys.stderr)
+        return qc_page.not_run(cfg, '--page was given without --props')
+    work = out.with_name(out.name.removesuffix('.json').removesuffix('.qc') + '.page')
+    try:
+        plan = qc_page.plan(props['durationFrames'], props.get('fps') or 30, cfg, props.get('beats'), props.get('events'))
+        audit = qc_page.read(args.props, plan, work, cfg=cfg, last_frame=int(props['durationFrames']) - 1)
+        rows = qc_page.rows(audit, work, cfg, props.get('captions'))
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f've qc: the page could not be read: {error}', file=sys.stderr)
+        return qc_page.not_run(cfg, f'the page could not be read: {str(error)[:300]}')
+    findings = write_json(out.with_name(work.name + '-findings.json'), qc_page.findings_doc(audit, rows))
+    if not getattr(args, 'keep_page_shots', False):
+        qc_page.clear_shots(work)
+    print(f've qc: page read at {len(audit["samples"])} moment(s) -> {findings}')
+    return rows
+
+
+def cmd_page(args) -> int:
+    """Read one HTML page with the same audits and thresholds as ve qc --page: a Library template, an end card, or a
+    test page with planted faults. Nothing is rendered and nothing is filed."""
+    from velib import qc_page
+    try:
+        cfg = qc_page.config()
+        frames = max(1, round(args.seconds * args.fps))
+        plan = qc_page.plan(frames, args.fps, cfg, size=(args.width, args.height))
+        out = Path(args.out) if args.out else ROOT / '.cache' / 've' / 'page' / Path(args.page).stem
+        audit = qc_page.read(args.page, plan, out, html=True, cfg=cfg, last_frame=frames - 1)
+        rows = qc_page.rows(audit, out, cfg)
+        findings = write_json(out / 'page-findings.json', qc_page.findings_doc(audit, rows))
+        if not args.keep_page_shots:
+            qc_page.clear_shots(out)
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
+        print(f've page: {error}', file=sys.stderr)
+        return 2
+    failed = False
+    for name, row in rows.items():
+        state = 'pass' if row['pass'] else 'FAIL' if row['pass'] is False else 'not run'
+        failed = failed or (row['pass'] is False and row.get('status') != 'advisory')
+        print(f"{state:8} {name:20} {row.get('status', 'counted'):9} {json.dumps(row['value'])[:110]}  target {row['target']}")
+        for finding in row.get('findings', [])[:8]:
+            words = finding.get('text') or finding.get('selector') or ''
+            print(f"           {finding.get('grade', 'fails'):6} {finding.get('code', '')} {words[:70]}")
+    print(f've page: {len(audit["samples"])} moment(s) read, the page stopped by {audit.get("seek")} -> {findings}')
+    return 1 if failed else 0
+
+
+def cmd_strips(args) -> int:
+    """The two review strips for any cut and its props, outside a piece folder: five frames across the cut and each
+    beat's key frame at phone width (velib.review_strips). ve refs writes the same two beside the Critic's sheets."""
+    from velib import review_strips
+    try:
+        video = Path(args.cut)
+        out = Path(args.out) if args.out else video.parent
+        paths = review_strips.write(args.name or video.stem, out, video, load_json(args.props))
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        print(f've strips: {error}', file=sys.stderr)
+        return 1
+    for path in paths:
+        print(f've strips: {path}')
+    return 0 if paths else 1
+
+
+def cmd_regress(args) -> int:
+    """A new render against the approved render of the same cut: mean, worst frames and worst region (velib.regress).
+    A warning unless config/ve/lab.json regression.enforce is true, when a miss returns 1."""
+    from velib import regress
+    try:
+        report = regress.report(args.new, args.approved)
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        print(f've regress: {error}', file=sys.stderr)
+        return 2
+    out = write_json(Path(args.out) if args.out else Path(args.new).with_suffix('.regress.json'), report)
+    worst = report['worst']
+    print(f"ve regress: mean {report['mean']}, worst frames {report['p05']}, worst region {report['cell_p05']} over "
+          f"{report['frames']} frames; the worst cell is row {worst['row'] + 1}, column {worst['column'] + 1} of frame "
+          f"{worst['frame']} at {worst['ssim']}")
+    if report['pass']:
+        print(f've regress: the render matches the approved one within the thresholds -> {out}')
+        return 0
+    print(f"ve regress: moved on {', '.join(report['missed'])}"
+          + (' (refused)' if report['enforced'] else ' (a warning: config/ve/lab.json regression.enforce is false)') + f' -> {out}')
+    return 1 if report['enforced'] else 0
 
 
 def _bed_receipt(cut: str, stem: str | None, report: dict) -> None:
@@ -893,6 +998,11 @@ def cmd_refs(args) -> int:
             return 0
         props, edl = critic_inputs.load_for(directory, args.cut)
         for path in critic_inputs.write(args.cut, directory, video, props, qc, edl, spec):
+            print(f've refs: {path}')
+        # Two quick reads beside them (velib.review_strips): five frames across the cut, and each beat's key frame at
+        # phone width.
+        from velib import review_strips
+        for path in review_strips.write(args.cut, directory, video, props):
             print(f've refs: {path}')
         return 0
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
@@ -1598,7 +1708,10 @@ def cmd_lab(args) -> int:
             report = lab.diff(out, Path(args.against))
             print(json.dumps(report, indent=1))
             print(f've lab: {lab.record(load_json(out / "manifest.json"), report, shot=lab.as_shot(out))}')
-            return 1 if report['house_moved'] else 0
+            if report.get('house_region_moved'):
+                print('ve lab: one region of the house look moved more than config/ve/lab.json regression allows'
+                      + ('' if report['regression_enforced'] else ' (a warning: regression.enforce is false)'), file=sys.stderr)
+            return 1 if report['house_moved'] or (report.get('house_region_moved') and report['regression_enforced']) else 0
         if args.action == 'record':
             shot = lab.as_shot(out)
             moved = sorted(look for look, row in shot.items() if row['moved'])
@@ -1776,6 +1889,84 @@ def cmd_brief(args) -> int:
         return 0
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f've brief: {error}', file=sys.stderr)
+        return 1
+
+
+def cmd_assets(args) -> int:
+    """`ve assets plan|record|status <piece>`: plan a piece's generated assets, then record what came back.
+
+    plan writes <piece>/ve/assets.requests.json from the spec's plate slots and spends nothing; it never calls a
+    provider. A plan that holds a paid request is refused without Control Center's credit read, as `ve ledger reserve`
+    is. record reads assets.responses.json, checks each answer against its request and its staged file, writes the
+    finished assets into the spec with their tool, job id and sha256, and adds a line a job to the generation ledger."""
+    from velib import assets_plan
+    from velib.common import sha256_file
+    try:
+        spec_file, spec, directory = _ve_dir(args.piece)
+        if args.action == 'status':
+            print('\n'.join(f've assets: {line}' for line in assets_plan.status(directory)))
+            return 0
+        if args.action == 'plan':
+            # The same two refusals ve brief gives. First the failure loop: the standards are read before a plate is asked for.
+            from velib import preflight as preflight_gate
+            unread = preflight_gate.problems(spec, directory, [args.cut] if args.cut else list(spec.get('cuts') or {}))
+            if unread:
+                print('ve assets plan: refused, read the standards first (the failure loop, from 9 Nov 2026):', file=sys.stderr)
+                print('\n'.join(f'  - {reason}' for reason in unread), file=sys.stderr)
+                return 1
+            # Then: a generated picture is a metaphor or nothing (Ruling, Krish, 2026-11-20).
+            from velib import grammar
+            refusal = grammar.generation_refusal(spec, directory)
+            if refusal:
+                print(f've assets plan: refused, {refusal}', file=sys.stderr)
+                return 1
+            doc = assets_plan.plan(spec, directory, cut=args.cut, beats=args.beat, tool=args.tool, remake=args.remake or (),
+                                   assets_dir=args.assets_dir, wanted_path=args.wanted, estimates_path=args.estimates,
+                                   budget_path=args.budget, spec_sha256=sha256_file(spec_file))
+            if not doc['requests'] and not doc['already_recorded']:
+                print('ve assets plan: no plate slots. No beat or object in this piece uses a generated asset; name one in '
+                      f'{assets_plan.WANTED_FILE}, or a beat with --cut and --beat.')
+                return 0
+            path = assets_plan.write_plan(doc, directory)
+            for line in assets_plan.summary(doc):
+                print(f've assets plan: {line}')
+            totals = doc['totals']
+            quoted = ', '.join(f'{n:g} {p}' for p, n in totals['estimated_credits'].items()) or 'no credits'
+            print(f've assets plan: {totals["requests"]} request(s), {totals["ready"]} ready, {totals["blocked"]} blocked, '
+                  f'{totals["changes"]} setting(s) changed; estimated {quoted}'
+                  + (f'; not quoted yet: {", ".join(totals["not_quoted"])}' if totals['not_quoted'] else ''))
+            print(f've assets plan: wrote {path} (plan_sha256 {doc["plan_sha256"][:12]}). Nothing was generated, sent or spent.')
+            return 0
+        if args.dry_run:
+            rows, problems = assets_plan.check_record(
+                load_json(directory / assets_plan.REQUESTS_FILE),
+                load_json(Path(args.responses) if args.responses else directory / assets_plan.RESPONSES_FILE),
+                spec_file, directory, assets_dir=args.assets_dir)
+            for problem in problems:
+                print(f've assets record: {problem}', file=sys.stderr)
+            print(f've assets record: {len(rows)} answer(s) read, {len(problems)} problem(s); nothing was written.')
+            return 1 if problems else 0
+        doc = assets_plan.record(spec_file, directory, assets_dir=args.assets_dir, responses_path=args.responses,
+                                 write_spec=not args.no_spec)
+        for asset in doc['assets']:
+            print(f've assets record: {asset["id"]}: {asset["tool"]}, job {asset["job_id"]}, sha256 {asset["sha256"][:12]}, '
+                  f'at {asset["path"]}')
+        for row in doc['unfinished']:
+            print(f've assets record: {row["asset_id"]}: {row["status"]}'
+                  + (f', job {row["job_id"]} is kept' if row['job_id'] else '') + f'. Fallback: {row["fallback"]}')
+        for row in doc['changed_by_provider']:
+            print(f've assets record: {row["asset_id"]}: the provider changed {json.dumps(row["adjustments"])}')
+        if doc['not_answered']:
+            print(f've assets record: not answered yet: {", ".join(doc["not_answered"])}')
+        where = f'{spec_file.name} now holds them' if doc['spec_written'] else 'the spec was not changed'
+        print(f've assets record: {len(doc["assets"])} asset(s) recorded; {where}; {doc["ledger_lines"]} new line(s) in '
+              f'{assets_plan.LEDGER_FILE}. Run ve lint before ve compile.')
+        return 0
+    except SystemExit as stopped:  # the credit read refuses with a SystemExit naming the missing read or the cap
+        print(f've assets {args.action}: {stopped}', file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f've assets {args.action}: {error}', file=sys.stderr)
         return 1
 
 
@@ -2709,7 +2900,21 @@ def main() -> int:
     p.add_argument('--transcribe', action='store_true', help='hear the render here with faster-whisper (no paid aligner)')
     p.add_argument('--captions-drawn-by', default='faster-whisper', help='the aligner whose words drew the captions')
     p.add_argument('--edl', help='the EDL ve conform wrote: QC measures its joins')
+    p.add_argument('--page', action='store_true', help="also open the cut's own page in the browser and read it: text cut off, overlapping or "
+                   'hidden, contrast, reading time and text size (config/ve/page-checks.json; needs --props)')
+    p.add_argument('--keep-page-shots', action='store_true', help='keep the contrast screenshots the page read takes')
     p.set_defaults(fn=cmd_qc)
+    p = sub.add_parser('strips', help='two review strips of a cut: five frames across it, and each beat\'s key frame at phone width')
+    p.add_argument('cut'); p.add_argument('--props', required=True); p.add_argument('--out'); p.add_argument('--name', help='the cut id in the file names (default: the file stem)')
+    p.set_defaults(fn=cmd_strips)
+    p = sub.add_parser('regress', help='a new render against the approved render of the same cut: worst-region regression score')
+    p.add_argument('new'); p.add_argument('approved'); p.add_argument('--out')
+    p.set_defaults(fn=cmd_regress)
+    p = sub.add_parser('page', help='read one HTML page with the page checks of ve qc --page (a Library template, an end card, a test page)')
+    p.add_argument('page'); p.add_argument('--seconds', type=float, default=4.0, help='how long the page runs (default 4)')
+    p.add_argument('--fps', type=float, default=30.0); p.add_argument('--width', type=int, default=1080); p.add_argument('--height', type=int, default=1920)
+    p.add_argument('--out'); p.add_argument('--keep-page-shots', action='store_true')
+    p.set_defaults(fn=cmd_page)
     p = sub.add_parser('receipt', help="write a cut's validation receipt from its piece folder (velib/receipt.py)")
     p.add_argument('video'); p.add_argument('--piece', required=True, help='the plan folder (docs/plans/PIECE/ve)')
     p.add_argument('--cut', required=True); p.add_argument('--piece-id', required=True, help="the making record's piece id")
@@ -2876,6 +3081,25 @@ def main() -> int:
     p.set_defaults(fn=cmd_matte)
     p = sub.add_parser('expect', help='write expect.md: at most six lines of what this cut will and will not do')
     p.add_argument('spec'); p.set_defaults(fn=cmd_expect)
+    p = sub.add_parser('assets', help="plan a piece's generated pictures, clips and layers, then record what came back; never calls a provider",
+                       description='plan writes assets.requests.json from the spec\'s plate slots and spends nothing. '
+                                   'record reads assets.responses.json and writes the finished assets into the spec. '
+                                   'status says where the piece stands.')
+    p.add_argument('action', choices=('plan', 'record', 'status'))
+    p.add_argument('piece', help='piece folder name or existing directory')
+    p.add_argument('--cut', help='plan: only this cut')
+    p.add_argument('--beat', action='append', help='plan: also plan a plate for this beat of --cut (as ve brief --beat)')
+    p.add_argument('--tool', help='plan: the tool for every asset that names none in assets.wanted.json '
+                                  '(higgsfield, hyperframes, creago or chatgpt_images)')
+    p.add_argument('--remake', action='append', help='plan: plan this asset again although the spec already records it')
+    p.add_argument('--wanted', help='plan: default <piece>/ve/assets.wanted.json (the prompt, tool and media of each asset)')
+    p.add_argument('--estimates', help="plan: default <piece>/ve/assets.estimates.json (the provider's own quotes)")
+    p.add_argument('--budget', help='plan: the saved credit read (default as ve budget, or VE_CREDIT_BUDGET)')
+    p.add_argument('--assets-dir', help='the folder the piece\'s media is staged in (as ve compile --assets-dir)')
+    p.add_argument('--responses', help='record: default <piece>/ve/assets.responses.json')
+    p.add_argument('--no-spec', action='store_true', help='record: write the record and the ledger, and leave the spec alone')
+    p.add_argument('--dry-run', action='store_true', help='record: check the answers and write nothing')
+    p.set_defaults(fn=cmd_assets)
     p = sub.add_parser('ledger', help='report or append piece usage against budget caps',
                        description='Show piece usage and OK/WARN/OVER budget checks. Exit 1 when over a cap.')
     p.add_argument('piece', help='piece folder name or existing directory')

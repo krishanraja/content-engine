@@ -1,0 +1,172 @@
+{
+  "about": [
+    "The page and craft checks of ve qc (scripts/velib/qc_page.py, scripts/velib/qc_craft.py; added 26 Dec 2026). They close gaps the motion floor listed as having no check: docs/ve/cards/library/MOTION-FLOOR.md, section 4.",
+    "The page checks open the cut's own composition in the browser Remotion renders with (apps/renderer/scripts/ve-page-audit.mjs), stop it at sampled moments and read the page itself: text cut off by its box, blocks that overlap, text hidden behind something, and the contrast of each text against the real pixels behind it. The two inspection scripts come from HyperFrames and are held byte for byte in vendor/hyperframes-audit (see `vendor` below and vendor/hyperframes-audit/SOURCE.md).",
+    "The craft checks are numbers against thresholds: how long a line of words stays readable, how small the smallest text is, how long the picture goes without changing, and whether the first frame is empty.",
+    "Every check starts as a warning. A check with `enforce: false` is measured, written into qc.json and never counted towards measured_pass or complete. Setting `enforce: true` makes that one check a refusal: its row is counted like any other, and a cut it has not been run on is incomplete. Turn a check on only after its trial on three past cuts, one with a known fault, shows it catches the fault without false alarms (docs/ve/STATUS.md).",
+    "While a check is a warning, `shadow: true` also keeps it out of Krish's packet (scripts/velib/packet.py), so an untried check cannot put a false alarm in front of him. The Critic still sees it in qc.json.",
+    "Where a HyperFrames number and a number in the signed motion standard disagree, the motion standard wins. Each threshold below therefore names both: `house` (the number this repository signed, with its source) and `hyperframes` (the outside number, with its source). `use` says which one applies, and the code refuses any threshold that has a house number and does not use it (qc_page.threshold; tests/ve_page_checks_test.py).",
+    "This file is part of the rules a piece freezes at Sign storyboard (config/ve/production-guards.json), so a change here binds from the next piece."
+  ],
+  "vendor": {
+    "dir": "vendor/hyperframes-audit",
+    "source": "https://github.com/heygen-com/hyperframes",
+    "commit": "199c12c743425dcdbef7feecef6284c3b3998b9e",
+    "version": "0.10.75",
+    "licence": "Apache-2.0",
+    "files": {
+      "layout-audit.browser.js": {
+        "from": "packages/cli/src/commands/layout-audit.browser.js",
+        "sha256": "b81ff995ebdd5f3831de4cfdce4836925a458eabec89e1391e0b9a0036d49878"
+      },
+      "contrast-audit.browser.js": {
+        "from": "packages/cli/src/commands/contrast-audit.browser.js",
+        "sha256": "0973449401535183729db7a21921118f57f0517ec061686e1f017de9777db619"
+      },
+      "LICENSE": {
+        "from": "LICENSE",
+        "sha256": "4259155fb06f127687ee7b0a8a3682d45132db0f2da26cbc0b7a2d1e796436b8"
+      }
+    }
+  },
+  "sampling": {
+    "about": "Where the page is read. The words on the page are read every `inventory_step_s` seconds across the whole cut (the step widens when that would pass `max_inventory_samples`). The two audits, which are slower, run at `audit_samples` moments spread evenly across the cut and once in each beat after everything in it has landed, up to `max_audit_samples`. A finding seen at one moment only is looked at again `confirm_frames` frames before and after, so a fault that lasts is told from one frame of a handover.",
+    "inventory_step_s": 0.2,
+    "max_inventory_samples": 900,
+    "audit_samples": 9,
+    "audit_each_beat": true,
+    "landed_frames": 10,
+    "max_audit_samples": 40,
+    "tolerance_px": 2,
+    "timeout_s": 1800,
+    "confirm_frames": 6
+  },
+  "checks": {
+    "page.layout": {
+      "enforce": false,
+      "shadow": true,
+      "about": "The HyperFrames layout audit on the page. A finding the audit itself calls an error (text cut off by its box, text hidden behind something, text that is not painted, the whole canvas covered) fails the row when it is seen at `held_samples` or more moments. So does a code in `held_errors`. A finding seen at one moment only, such as one frame of a handover, is listed and does not fail the row; every such moment is looked at again a few frames either side first (sampling.confirm_frames). Codes in `listed_only` never fail the row: they describe a block leaving its container or the canvas, which this engine does on purpose when a panel bleeds off the edge. An element can be excused on purpose with the audit's own attributes (data-layout-ignore, data-layout-allow-overlap, data-layout-allow-occlusion).",
+      "held_errors": [
+        "content_overlap"
+      ],
+      "held_samples": 2,
+      "listed_only": [
+        "container_overflow",
+        "escaped_container",
+        "panel_out_of_canvas",
+        "canvas_overflow",
+        "canvas_content_at_edge",
+        "connector_detached",
+        "connector_orphan",
+        "text_over_line",
+        "video_alpha_unread",
+        "visibility_escapes_segment"
+      ]
+    },
+    "page.contrast": {
+      "enforce": false,
+      "shadow": true,
+      "about": "Each text's colour against the pixels really behind its letters, as a WCAG contrast ratio. A text that fails at `held_samples` or more audited moments in a row fails the row; a text that fails at one moment only, such as part-way through a fade, is listed. The audit does not name each element, so two sightings count as the same text only when the words are the same, the second sits within `same_place_px` of the first (plus `same_place_px_per_s` for each second between them, which lets the slow camera push through), and the words stayed on the page at every moment read in between. The same word shown again later, such as a caption word, is a separate finding.",
+      "held_samples": 2,
+      "same_place_px": 24,
+      "same_place_px_per_s": 40,
+      "min_ratio": {
+        "use": "house",
+        "house": {
+          "value": 4.5,
+          "applies_to": "all text, large or small",
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F12, adopted as the floor on 26 Nov 2026 (section 6)"
+        },
+        "hyperframes": {
+          "value": 4.5,
+          "large_text_value": 3.0,
+          "source": "packages/cli/src/commands/contrast-bg.ts requiredContrastRatio (WCAG AA)"
+        }
+      }
+    },
+    "page.reading_hold": {
+      "enforce": false,
+      "shadow": true,
+      "about": "How long each line of words stays on the page, settled and fully opaque, against the time a viewer needs to read it. The word limit is counted for each card by itself: the words one device shows at one moment. Words outside any device are never added together into one card; each block of them (the words under one parent element) is held to the limit by itself, and the most such words on the page at once is reported as a number that fails nothing. Burned-in captions are exempt: they follow his voice word by word and have their own checks; they are known by the page's own caption label or by the cut's caption pages. Words being typed, and a number counting in place, are judged once they stop changing. A line counts as settled while it is at least `settled_opacity` opaque and moves no faster than `settled_px_per_s`, which lets the slow ambient camera push through.",
+      "settled_opacity": 0.9,
+      "settled_px_per_s": 40,
+      "hold": {
+        "use": "house",
+        "house": {
+          "base_s": 0.5,
+          "per_word_s": 0.3333333333333333,
+          "per_word_s_is": "one third of a second, written to the full precision a number holds, so a line held exactly as long as it needs passes",
+          "min_s": 1.0,
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F8: 0.5 s plus 1 s per 3 words, never under 1.0 s"
+        },
+        "hyperframes": {
+          "base_s": 0.5,
+          "per_word_s": 0.3,
+          "min_s": 0.0,
+          "source": "packages/cli/src/utils/craftAudit.ts line_unread: 0.5 s plus 0.3 s a word"
+        }
+      },
+      "max_words": {
+        "use": "house",
+        "house": {
+          "value": 16,
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F8: at most 16 words in total per state"
+        }
+      }
+    },
+    "page.text_size": {
+      "enforce": false,
+      "shadow": true,
+      "about": "The drawn height of the smallest text a viewer is meant to read, with every transform above it applied, scaled to a page 1080 px wide. A text is judged at the largest size it reaches, so the frames of an entrance that scales up do not count against it. On a page wider than it is tall the row scales by the shorter side (33 px on a 1920 by 1080 cut) and counts beside it the texts that would also be too small if the floor scaled by the full width (58.7 px there); see `open_question`.",
+      "open_question": "For Krish: on a wide 16:9 cut, is the smallest readable text 33 px (the floor scaled by the shorter side) or 58.7 px (the floor scaled by the full 1920 px width)? The floor's words, 33 px per 1080 px of width, read as the second, and its other numbers read as the first: F9 allows evidence words at 40 px and F10 sets wide captions at 64 px against 72 px on a tall cut. Until he answers, the row fails only a text that is too small on both readings, and this check cannot be enforced (scripts/velib/qc_page.py, finish). When he answers, write his ruling here in place of this question.",
+      "visible_opacity": 0.5,
+      "min_px_per_1080_width": {
+        "use": "house",
+        "house": {
+          "value": 33,
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F9: nothing a viewer reads under 33 px per 1080 px of width"
+        },
+        "hyperframes": {
+          "value": 28.08,
+          "source": "packages/cli/src/utils/craftAudit.ts typeFloorFraction 0.026 of the short side (28 px at 1080)"
+        }
+      }
+    },
+    "motion.dead_stretch": {
+      "enforce": false,
+      "shadow": true,
+      "about": "The longest stretch of the finished file in which nothing changes, measured on the file at 5 frames a second to a fifth of a second (motion.longest_still counts whole seconds only). The end card is left out, because the floor asks it to hold still (F18).",
+      "max_s": {
+        "use": "house",
+        "house": {
+          "value": 3.5,
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F7 and docs/ve/MOTION_STANDARD.md: no graphic still over 3.5 s"
+        },
+        "hyperframes": {
+          "value": 3.0,
+          "source": "packages/cli/src/utils/craftAudit.ts dead_stretch: over 3 s with no change"
+        }
+      }
+    },
+    "opening.first_frame": {
+      "enforce": false,
+      "shadow": true,
+      "about": "Whether the first frame of the cut is empty. The numbers are not copied here: the row calls scripts/quick-edit/opening_gate.py check_first_frame, which reads config/opening-gate.json (edge density and luminance spread, calibrated on four openings Krish rejected on 1 Nov 2026; floor F17).",
+      "thresholds": {
+        "use": "house",
+        "house": {
+          "read_from": "config/opening-gate.json",
+          "keys": [
+            "first_frame_min_edge",
+            "first_frame_min_spread"
+          ],
+          "source": "docs/ve/cards/library/MOTION-FLOOR.md F17"
+        },
+        "hyperframes": {
+          "value": "a blank opening frame",
+          "source": "packages/cli/src/utils/craftAudit.ts first_frame_empty"
+        }
+      }
+    }
+  }
+}

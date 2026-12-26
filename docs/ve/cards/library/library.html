@@ -565,6 +565,13 @@ function art(item,previewWidth,probe,t=null,sequence=false,photoOverride=null,ex
   const stackRows=[];
   let nextStepTop;
   if(buildingOutro)out+=outroSweep(item,t);
+  // A story pack's own numbers for a data device (window.libraryData, render.py --carousel-pack "data"): keyed by
+  // template and device kind; several devices of one kind take a list in scene order. Without it the template's stay.
+  const deviceData=op=>{
+   const own=window.libraryData?.[id]?.[op.kind];
+   if(!Array.isArray(own))return own;
+   return own[item.scene.filter(o=>o.kind===op.kind).findIndex(o=>String(o.rect)===String(op.rect))];
+  };
   for(const op of libraryScene(item)){
    if(op.dropped){slotIndex++;continue}
    if(buildingOutro && (op.kind==='field' || op.kind==='bars'))continue;
@@ -626,8 +633,9 @@ function art(item,previewWidth,probe,t=null,sequence=false,photoOverride=null,ex
    else if(op.kind==='meter'){
     // A row of bars, one per unit (one per second for a play meter); the first n played in ink, the rest pale.
     const beat=op.beat?trackState(item,op.beat,t):{};
-    const n=op.count||30, gap=op.gap??6, bw=(w-gap*(n-1))/n;
-    const played=beat.played!=null?Math.round(beat.played):(op.played||0);
+    const own=deviceData(op);
+    const n=own?.count||op.count||30, gap=op.gap??6, bw=(w-gap*(n-1))/n;
+    const played=beat.played!=null?Math.round(beat.played):(own?.played??op.played??0);
     const kept=beat.cut!=null?Math.round(n-(n-(op.cut_to??n))*beat.cut):n;
     for(let i=0;i<n;i++){const tall=(op.heights?op.heights[i%op.heights.length]:1);const bh=h*tall;
      if(i>=kept){out+=`<rect x="${x+i*(bw+gap)}" y="${y+h-bh}" width="${bw}" height="${bh}" fill="none" stroke="${op.cut_stroke||cream}" stroke-opacity=".35" stroke-dasharray="6 6"/>`;continue}
@@ -635,14 +643,16 @@ function art(item,previewWidth,probe,t=null,sequence=false,photoOverride=null,ex
    }
    else if(op.kind==='evidence'){
     // A real source cropped to one sentence on a cream card; a mint highlight sits behind the words that matter.
-    const src=registry.screenshots?.[op.value] || photos[op.value] || {};
+    // A story pack names its own filed source (libraryEvidence.screenshots), the one sentence to crop to and the words to mark.
+    const own=deviceData(op);
+    const src=(own?registry.screenshots?.[own.value]:registry.screenshots?.[op.value] || photos[op.value]) || {};
     const url=src.src || (src.path?'../../../../'+src.path:photoRoot+op.value+'.png');
-    const [sx,sy,sw,sh]=op.crop, pad=op.pad??24, scale=Math.min((w-2*pad)/sw,(h-2*pad)/sh);
+    const [sx,sy,sw,sh]=own?.crop||op.crop, pad=op.pad??24, scale=Math.min((w-2*pad)/sw,(h-2*pad)/sh);
     const ix=x+pad, iy=y+(h-sh*scale)/2;
     out+=`<rect data-evidence-card="" x="${x}" y="${y}" width="${w}" height="${h}" fill="${op.card||cream}"/>`;
     const mark=op.beat?trackState(item,op.beat,t).mark:undefined, drawn=mark==null?1:Math.max(0,Math.min(1,mark));
-    (op.highlights||[]).forEach(([hx,hy,hw,hh])=>{if(drawn>0)out+=`<rect x="${ix+(hx-sx)*scale}" y="${iy+(hy-sy)*scale}" width="${hw*scale*drawn}" height="${hh*scale}" fill="${mint}"/>`});
-    out+=`<svg x="${ix}" y="${iy}" width="${sw*scale}" height="${sh*scale}" viewBox="${sx} ${sy} ${sw} ${sh}" overflow="hidden"><image href="${esc(url)}" width="${src.width||1800}" height="${src.height||3000}" style="mix-blend-mode:multiply"/></svg>`;
+    (own?own.highlights||[]:op.highlights||[]).forEach(([hx,hy,hw,hh])=>{if(drawn>0)out+=`<rect x="${ix+(hx-sx)*scale}" y="${iy+(hy-sy)*scale}" width="${hw*scale*drawn}" height="${hh*scale}" fill="${mint}"/>`});
+    out+=`<svg x="${ix}" y="${iy}" width="${sw*scale}" height="${sh*scale}" viewBox="${sx} ${sy} ${sw} ${sh}" overflow="hidden"><image href="${esc(url)}" width="${own?src.size[0]:src.width||1800}" height="${own?src.size[1]:src.height||3000}" style="mix-blend-mode:multiply"/></svg>`;
     if(op.edge)out+=`<rect x="${x+op.edge.width/2}" y="${y+op.edge.width/2}" width="${w-op.edge.width}" height="${h-op.edge.width}" fill="none" stroke="${op.edge.color}" stroke-width="${op.edge.width}"/>`;
    }
    else if(op.kind==='panel'){out+=`<rect data-panel="" x="${x}" y="${y}" width="${w}" height="${h}" rx="${op.radius||0}" fill="${op.color}" fill-opacity="${op.opacity??1}"/>`}
@@ -651,7 +661,7 @@ function art(item,previewWidth,probe,t=null,sequence=false,photoOverride=null,ex
     const align=op.align==='right'?'xMaxYMid':op.align==='centre'?'xMidYMid':'xMinYMid';
     out+=`<image data-logo="${esc(op.value)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${align} meet" href="${esc(op.src)}"/>`;
    }
-   else out=sceneGraphic(op,state,W);
+   else out=sceneGraphic(op,state,W,deviceData(op));
    if(op.edge)out+=`<rect x="${x+op.edge.width/2}" y="${y+op.edge.width/2}" width="${w-op.edge.width}" height="${h-op.edge.width}" fill="none" stroke="${op.edge.color}" stroke-width="${op.edge.width}"/>`;
    if(op.rotate)out=`<g data-rotate="${op.rotate}" transform="rotate(${op.rotate} ${x+w/2} ${y+h/2})">${out}</g>`;
    const cameraGuide=op.value==='headshot' && (missingPhotos.has('headshot')||stress==='nophoto');

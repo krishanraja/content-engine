@@ -46,20 +46,34 @@ ROOT = Path(__file__).resolve().parents[2]
 NOTHING = 3
 BUDGET_USD = '3'
 SLOTS = 'fact,line'
-FLOOR = re.compile(r'^\s*story_floor:.*?\bfails its floor \((?P<why>.*)\); ')
+FLOOR = re.compile(r'^\s*story_floor: (?P<name>.*?) fails its floor \((?P<why>.*)\); ')
+NO_TOTAL = re.compile(r'^\s*story: (?P<name>.*?) has a story score with no total \(too few axes read\); ')
 
 
 def held_for_reads(gate_text: str) -> int | None:
     """How many options the gate refused only because a read was not made, or None when it refused anything else (then
-    finishing the reads would not pass the week)."""
+    finishing the reads would not pass the week).
+
+    A meme whose lines are unread has too few axes for a total, so the gate names it twice: its floor, and "a story score
+    with no total (too few axes read)". That second line is the same missing read. The week of 4 Jan 2027 (run
+    51984252943) was held for four unread options and this took the second line for another refusal, so nothing read
+    them. It counts as unread only beside that option's own unread floor line."""
     rows = [ln for ln in (gate_text or '').splitlines() if re.match(r'^\s{2}\w+: ', ln)]
     if not rows:
         return None
+    unread, no_total = set(), set()
     for row in rows:
         m = FLOOR.match(row)
-        if not m or not all(part.rstrip().endswith('(not read)') for part in m.group('why').split('; ')):
+        if m and all(part.rstrip().endswith('(not read)') for part in m.group('why').split('; ')):
+            unread.add(m.group('name'))
+            continue
+        t = NO_TOTAL.match(row)
+        if not t:
             return None
-    return len(rows)
+        no_total.add(t.group('name'))
+    if not unread or not no_total <= unread:
+        return None
+    return len(unread)
 
 
 def find_held(week, root=ROOT, remote='origin') -> bool:

@@ -78,6 +78,77 @@ class SaturdayNoteTest(unittest.TestCase):
                 sn.make(SAT, WORDS, EDITION, image=img, voice_call=voice(), voice_key='k')
         self.assertTrue(any('social-note-image' in x for x in r.exception.reasons), r.exception.reasons)
 
+    def library_card(self, folder, date='2026-11-27', template='social-note-image', size=(1456, 1048)):
+        """What a make_piece.py run leaves for a card: the picture, its pack and its receipt. Synthetic picture."""
+        import hashlib
+        from PIL import Image
+        card = Path(folder) / 'card' / f'{template}.png'
+        card.parent.mkdir(exist_ok=True)
+        Image.new('RGB', size, (244, 239, 228)).save(card)
+        pack = Path(folder) / 'library-pack.json'
+        pack.write_text(json.dumps({'piece': {'set': f'card:{template}', 'date': date}}), encoding='utf-8')
+        (Path(folder) / 'library-receipt.json').write_text(json.dumps({
+            'schema': 'content-engine-library-receipt/1', 'set': f'card:{template}',
+            'pack': {'file': pack.name, 'sha256': hashlib.sha256(pack.read_bytes()).hexdigest()},
+            'files': [{'file': f'card/{template}.png', 'template': template,
+                       'sha256': hashlib.sha256(card.read_bytes()).hexdigest()}]}), encoding='utf-8')
+        return card
+
+    def refused_image(self, card):
+        with self.assertRaises(sn.Refused) as r:
+            sn.make(SAT, WORDS, EDITION, image=card, voice_call=voice(), voice_key='k')
+        return ' '.join(r.exception.reasons)
+
+    def test_the_library_card_is_taken_once_the_notes_image_has_a_command(self):
+        # The Notes image has a Library command since 26 Dec 2026 (config/asset-routes.json, notes-image). The picture
+        # is taken only when it is that command's own card; the test above still refuses any other picture.
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            card = self.library_card(d)
+            r = sn.make(SAT, WORDS, EDITION, image=card, voice_call=voice(), voice_key='k')
+            pack_sha = hashlib.sha256((Path(d) / 'library-pack.json').read_bytes()).hexdigest()
+            card_sha = hashlib.sha256(card.read_bytes()).hexdigest()
+        self.assertEqual(r['image'], {'file': 'social-note-image.png', 'sha256': card_sha, 'template': 'social-note-image',
+                                      'pack_sha256': pack_sha, 'piece_date': '2026-11-27'})
+        self.assertEqual(r['manifest_channel'][r['channel']]['assets'], ['social-note-image.png'])
+
+    def test_a_picture_with_the_cards_name_is_not_enough(self):
+        """The name, the folder and a pack that says card:social-note-image used to be all that was asked. Each of
+        these was taken as the Library's card and is refused now."""
+        with tempfile.TemporaryDirectory() as d:
+            # Bytes that are no picture, beside a pack and nothing else: the fixture the old test passed with.
+            card = Path(d) / 'card' / 'social-note-image.png'
+            card.parent.mkdir()
+            card.write_bytes(b'\x89PNG synthetic')
+            (Path(d) / 'library-pack.json').write_text(json.dumps({'piece': {'set': 'card:social-note-image'}}), encoding='utf-8')
+            self.assertIn('no library-receipt.json beside its pack records it', self.refused_image(card))
+        with tempfile.TemporaryDirectory() as d:
+            # A hand-made picture saved over the card after the run.
+            card = self.library_card(d)
+            from PIL import Image
+            Image.new('RGB', (1456, 1048), (0, 0, 0)).save(card)
+            self.assertIn('its bytes are not the ones library-receipt.json recorded', self.refused_image(card))
+        with tempfile.TemporaryDirectory() as d:
+            # The pack swapped for another after the run.
+            card = self.library_card(d)
+            (Path(d) / 'library-pack.json').write_text(json.dumps({'piece': {'set': 'card:social-note-image', 'date': '2026-11-28'}}), encoding='utf-8')
+            self.assertIn('is for another pack than the library-pack.json beside it', self.refused_image(card))
+        with tempfile.TemporaryDirectory() as d:
+            # A card made for another week's piece.
+            self.assertIn('for a piece dated 2026-11-20, and this Note is for the week of 2026-11-23 to 2026-11-28',
+                          self.refused_image(self.library_card(d, date='2026-11-20')))
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn('dated no day at all', self.refused_image(self.library_card(d, date=None)))
+        with tempfile.TemporaryDirectory() as d:
+            # A card of another template under the Notes image's folder, and a picture of another size.
+            self.assertIn('is not card/social-note-image.png', self.refused_image(self.library_card(d, template='social-quote')))
+        with tempfile.TemporaryDirectory() as d:
+            self.assertIn("not a PNG picture of the template's own size (1456 x 1048)", self.refused_image(self.library_card(d, size=(1080, 1080))))
+        with tempfile.TemporaryDirectory() as d:
+            # Every day of the edition's week is taken, Monday to Saturday.
+            for day in ('2026-11-23', '2026-11-28'):
+                self.assertEqual(sn.make(SAT, WORDS, EDITION, image=self.library_card(d, date=day), voice_call=voice(), voice_key='k')['image']['piece_date'], day)
+
     def test_the_brief_shows_the_edition_and_the_rules(self):
         b = sn.brief(SAT, EDITION)
         for words in ('The labels start charging', 'Monday: who gets paid: The catalogue is the product', 'Between 30 and 140 words',

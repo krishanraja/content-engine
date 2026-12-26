@@ -177,26 +177,29 @@ function previewLayers(item,frame,hasExportCaption=false) {
   }
   return captionLayer(item,cue,time)+platformGuide(item);
 }
-function sceneGraphic(op, state, W) {
+function sceneGraphic(op, state, W, data) {
+  // data is a story pack's own labels for this device (render.py --carousel-pack, "data"); without it the template's own are drawn.
   const [x,y,w,h]=op.rect, col=op.color||ink;
   const line=(ax,ay,bx,by,c=col,sw=3)=>`<line x1="${x+ax*w}" y1="${y+ay*h}" x2="${x+bx*w}" y2="${y+by*h}" stroke="${c}" stroke-width="${sw}"/>`;
-  const text=(s,ax,ay,c=col)=>{ctx.font=(33*W/1080)+"px Mono";const edge=x+ax*w;return `<text ${alignmentAttrs(edge,"left",s)} x="${edge+ctx.measureText(s).actualBoundingBoxLeft}" y="${y+ay*h}" fill="${c}" font-family="Mono" font-size="${33*W/1080}">${s}</text>`};
-  if(op.kind==='timeline')return line(.03,.45,.91,.45)+line(.03,.25,.03,.6)+line(.91,.25,.91,.6)+text('0:00',.01,.9)+text('0:30',.79,.9);
+  const text=(s,ax,ay,c=col,name=s)=>{ctx.font=(33*W/1080)+"px Mono";const edge=x+ax*w;return `<text ${alignmentAttrs(edge,"left",name)} x="${edge+ctx.measureText(s).actualBoundingBoxLeft}" y="${y+ay*h}" fill="${c}" font-family="Mono" font-size="${33*W/1080}">${s}</text>`};
+  if(op.kind==='timeline')return line(.03,.45,.91,.45)+line(.03,.25,.03,.6)+line(.91,.25,.91,.6)+text(data?.start??'0:00',.01,.9,col,'0:00')+text(data?.end??'0:30',.79,.9,col,'0:30');
+  // Four evenly spaced ticks. The alignment and spacing gates know them by the template's names, whatever a pack prints.
+  const ticks=data?.ticks||['0 s','10 s','20 s','30 s'], tickNames=['0 s','10 s','20 s'];
   if(op.kind==='threshold-axis'){
     const size=48*W/1080;ctx.font=size+'px Mono';
-    return [0,10,20,30].map((v,n)=>{
-      const edge=x+w*n/3,right=n===3,value=v+' s',measure=ctx.measureText(value);
+    return ticks.map((value,n)=>{
+      const edge=x+w*n/3,right=n===3,measure=ctx.measureText(value);
       const origin=right?edge-measure.actualBoundingBoxRight:edge+measure.actualBoundingBoxLeft;
-      return line(n/3,0,n/3,.17)+`<text ${alignmentAttrs(edge,right?'right':'left',right?'threshold tick':value)} x="${origin}" y="${y+h}" font-family="Mono" font-size="${size}" fill="${col}">${value}</text>`;
+      return line(n/3,0,n/3,.17)+`<text ${alignmentAttrs(edge,right?'right':'left',right?'threshold tick':tickNames[n])} x="${origin}" y="${y+h}" font-family="Mono" font-size="${size}" fill="${col}">${value}</text>`;
     }).join('');
   }
   if(op.kind==='scale'){
     return `<rect x="${x}" y="${y}" width="${w}" height="${h*.47}" fill="${rungs[1]}"/>`+
-      [0,10,20,30].map((v,n)=>{
+      ticks.map((value,n)=>{
         const px=n/3;
-        if(n!==3)return line(px,.48,px,.58)+text(v+' s',px,.90);
+        if(n!==3)return line(px,.48,px,.58)+text(value,px,.90,col,tickNames[n]);
         const size=33*W/1080;ctx.font=size+'px Mono';
-        return line(1,.48,1,.58)+`<text ${alignmentAttrs(x+w,'right','threshold tick')} x="${x+w-ctx.measureText('30 s').actualBoundingBoxRight}" y="${y+h*.90}" font-family="Mono" font-size="${size}" fill="${col}">30 s</text>`;
+        return line(1,.48,1,.58)+`<text ${alignmentAttrs(x+w,'right','threshold tick')} x="${x+w-ctx.measureText(value).actualBoundingBoxRight}" y="${y+h*.90}" font-family="Mono" font-size="${size}" fill="${col}">${value}</text>`;
       }).join('');
   }
   if(op.kind==='wave')return Array.from({length:96},(_,n)=>{const phase=(state.phase||0)*Math.PI*2;const amp=.08+.37*Math.abs(Math.sin(n*.29+phase)*Math.cos(n*.77+phase*.5));return line(n/96,.5-amp,n/96,.5+amp,col,w/190)}).join('');

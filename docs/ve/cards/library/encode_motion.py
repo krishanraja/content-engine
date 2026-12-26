@@ -45,12 +45,17 @@ def encode_frames(frames, target, width, height, count):
         shutil.rmtree(work)
 
 
-def encode_motion(page, registry, html, folder):
+def encode_motion(page, registry, html, folder, only=None):
     from frame_capture import browser_frames
     items = {i['id']:i for i in registry['items']}
     jobs = [('item', i['id'], i['width'], i['height'], i['motion']['frames'])
             for i in registry['items'] if i.get('status')!='retired' and (i.get('motion') or {}).get('tracks')]
     jobs.extend(('seq',key,s['width'],s['height'],s['frames']) for key,s in registry['sequences'].items())
+    if only:
+        unknown = sorted(set(only) - {key for kind,key,*_ in jobs if kind=='item'})
+        if unknown:
+            raise ValueError('No motion timeline for: ' + ', '.join(unknown))
+        jobs = [job for job in jobs if job[0]=='item' and job[1] in only]
     for kind,key,w,h,count in jobs:
         print(f'{key} · {w} × {h} · {count} frames',flush=True)
         if kind=='item':

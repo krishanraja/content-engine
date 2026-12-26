@@ -104,7 +104,7 @@ Automatic merging waits for this and the pull request's other checks. A merge by
 - **Check.** Blocks the merge: `npm run verify:quick` runs `tests/meme_templates_test.py` and `tests/humour_check_test.py` when touched. The full frame, caption band and credit are receipt checks in `scripts/quick-edit/quality.py`. Nothing proves that people laugh.
 - **Judge.** The humour check, which did not write the line, then Krish.
 - **Last result.** 23 December: on ten test lines the repaired check passed the three that work and flagged five of the seven that need explaining ([NOW.md](../NOW.md)). On the 28 December board it then passed all 41 facts and lines it read, so whether it still stops a bad line on a real board is unknown.
-- **Raise it.** Give the repaired check more lines known to need explaining, and count how many it flags. Then build the missing commands for single meme images and Notes images, marked `gap` in `config/asset-routes.json`. Until then a Note goes out as words only.
+- **Raise it.** Give the repaired check more lines known to need explaining, and count how many it flags. Then make the first single meme image and the first Notes image through their command (`python scripts/library/make_piece.py <piece> --card social-meme` or `--card social-note-image`) on a machine where the Library's lock check passes, and look at each. Both commands exist since 26 December and `config/asset-routes.json` marks both `not_yet_made`: no real one has come out of the route. Until one has, a Note goes out as words only. The tall meme with its clip is still a `gap` there.
 - **Stop when.** A line needs a second sentence to be funny. Cut it.
 
 ### Words for each channel
