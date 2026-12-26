@@ -57,7 +57,12 @@ def threshold(block: dict) -> dict:
 
 
 def finish(row: dict, check: dict) -> dict:
-    """A check that is not enforced is a warning: measured, shown to the Critic and never counted."""
+    """A check that is not enforced is a warning: measured, shown to the Critic and never counted. A check whose
+    config still carries an `open_question` (something only Krish can settle) cannot be enforced: the switch is
+    refused until the question is answered and removed."""
+    if check.get('enforce') and check.get('open_question'):
+        raise ValueError('config/ve/page-checks.json: a check with an open question cannot be enforced; Krish answers it '
+                         f"first, then the open_question is removed ({str(check['open_question'])[:160]})")
     if not check.get('enforce'):
         row['status'] = 'advisory'
         if check.get('shadow', True):
@@ -330,20 +335,46 @@ def measure_contrast(candidate: dict, image=None) -> dict | None:
     return {'ratio': worst, 'text_rgb': colour, 'ground_rgb': [int(c) for c in ground]}
 
 
+def _plain(text) -> str:
+    return ' '.join(str(text or '').split())
+
+
+def _words_stayed(between: list[dict], words: str) -> bool:
+    """Whether a text's words were on the page at every moment read between two sightings of it. A moment whose
+    words were not read says nothing either way."""
+    if not words:
+        return True
+    for sample in between:
+        if 'texts' not in sample:
+            continue
+        said = [_plain(row.get('text')) for row in sample.get('texts') or []]
+        if not any(t and (t[:50] == words or (len(t) >= 3 and t in words)) for t in said):
+            return False
+    return True
+
+
 def contrast_row(audit: dict, shots: Path | str | None, check: dict) -> dict:
-    """Every text at every audited moment against the house ratio. Failing at held_samples or more moments fails the
-    row; failing at one moment only (a fade) is listed."""
+    """Every text at every audited moment against the house ratio. A text fails the row when the same text, in the same
+    place, fails at held_samples or more audited moments in a row; failing at one moment only (a fade) is listed.
+
+    The audit's selector does not name one element (most are a bare `div` or `span`), so a sighting is the same text
+    as an earlier one only when it says the same words, sits where that one sat (allowing for a slow drift), failed at
+    the audited moment just before, and its words stayed on the page at every moment read in between. Two texts with
+    the same words in different places, or the same word shown again much later (a caption word), are separate
+    findings."""
     need = float(threshold(check['min_ratio'])['value'])
-    audited = [s for s in audit['samples'] if 'contrast' in s]
-    seen: dict[str, dict] = {}
+    near, drift = float(check.get('same_place_px', 24)), float(check.get('same_place_px_per_s', 40))
+    audited = [(i, s) for i, s in enumerate(audit['samples']) if 'contrast' in s]
+    tracks: list[dict] = []
     measured = unknown = 0
-    for sample in audited:
+    for order, (index, sample) in enumerate(audited):
         image = None
         shot = sample.get('contrast_shot')
         if shot and shots is not None and (Path(shots) / shot).is_file():
             from PIL import Image  # noqa: PLC0415
             with Image.open(Path(shots) / shot) as opened:
                 image = opened.convert('RGB')
+        at = float(sample.get('time_s', sample['frame'] / 30))
         for candidate in sample.get('contrast') or []:
             got = measure_contrast(candidate, image)
             if got is None:
@@ -352,16 +383,37 @@ def contrast_row(audit: dict, shots: Path | str | None, check: dict) -> dict:
             measured += 1
             if got['ratio'] >= need:
                 continue
-            key = f"{candidate.get('selector')}|{candidate.get('text', '')[:40]}"
-            entry = seen.setdefault(key, {'selector': candidate.get('selector'), 'text': candidate.get('text', '')[:80],
-                                          'font_px': candidate.get('fontSize'), 'frames': [], 'worst_ratio': got['ratio'], **got})
-            entry['frames'].append(sample['frame'])
-            if got['ratio'] <= entry['worst_ratio']:
-                entry.update(worst_ratio=got['ratio'], **got)
+            box = candidate['bbox']
+            centre = (box['x'] + box['w'] / 2, box['y'] + box['h'] / 2)
+            words = _plain(candidate.get('text'))[:50]
+            key = f"{candidate.get('selector')}|{words[:40]}"
+            same = None
+            for track in tracks:
+                if track['key'] != key or track['order'] != order - 1:
+                    continue
+                away = max(abs(centre[0] - track['centre'][0]), abs(centre[1] - track['centre'][1]))
+                if away > near + drift * max(0.0, at - track['at']):
+                    continue
+                if not _words_stayed(audit['samples'][track['index'] + 1:index], words):
+                    continue
+                if same is None or away < same[0]:
+                    same = (away, track)
+            if same is None:
+                track = {'key': key, 'selector': candidate.get('selector'), 'text': candidate.get('text', '')[:80],
+                         'font_px': candidate.get('fontSize'), 'frames': [], 'worst_ratio': got['ratio'], **got}
+                tracks.append(track)
+            else:
+                track = same[1]
+            track.update(order=order, index=index, at=at, centre=centre)
+            track['frames'].append(sample['frame'])
+            if got['ratio'] <= track['worst_ratio']:
+                track.update(worst_ratio=got['ratio'], **got)
     held_at = int(check.get('held_samples', 2))
     single = len(audited) < 2
-    findings = [{**entry, 'held': single or len(entry['frames']) >= held_at,
-                 'grade': 'fails' if single or len(entry['frames']) >= held_at else 'listed'} for entry in seen.values()]
+    working = ('key', 'order', 'index', 'at', 'centre')
+    findings = [{**{k: v for k, v in track.items() if k not in working}, 'place': [round(c, 1) for c in track['centre']],
+                 'held': single or len(track['frames']) >= held_at,
+                 'grade': 'fails' if single or len(track['frames']) >= held_at else 'listed'} for track in tracks]
     findings.sort(key=lambda f: (f['grade'] != 'fails', f['worst_ratio']))
     failing = [f for f in findings if f['grade'] == 'fails']
     return finish({'value': {'moments': len(audited), 'texts_measured': measured, 'not_measurable': unknown,

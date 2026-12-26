@@ -248,6 +248,45 @@ class TheContrastRow(unittest.TestCase):
         held = audit_of([(0, {'contrast': [dim]}), (30, {'contrast': [dim]})])
         self.assertIs(qc_page.contrast_row(held, None, CHECKS['page.contrast'])['pass'], False)
 
+    def test_two_texts_with_the_same_words_at_one_moment_are_two_findings_not_one_held_fault(self):
+        # The audit's selector is often a bare tag, so two different labels share it. Seen once each, neither is held.
+        left = self.candidate([30, 30, 30, 1], solid=[0, 0, 0], words='Label', box=(10, 10, 80, 40))
+        right = self.candidate([30, 30, 30, 1], solid=[0, 0, 0], words='Label', box=(600, 10, 80, 40))
+        fine = self.candidate([255, 255, 255, 1], solid=[0, 0, 0], words='Label')
+        audit = audit_of([(0, {'contrast': [left, right]}), (30, {'contrast': [fine]})])
+        row = qc_page.contrast_row(audit, None, CHECKS['page.contrast'])
+        self.assertEqual([f['frames'] for f in row['findings']], [[0], [0]])
+        self.assertEqual((row['value']['failing'], row['value']['listed']), (0, 2))
+        self.assertIs(row['pass'], True)
+        self.assertEqual(qc_page.single_moments(audit, None, CFG), [0])      # and each is still looked at again
+
+    def test_the_same_word_shown_again_later_is_not_one_held_fault(self):
+        # A caption word such as "in" comes round again at the same anchor. The two sightings are different words on
+        # the page: other moments were audited in between, or the word left the page in between.
+        word = self.candidate([30, 30, 30, 1], solid=[0, 0, 0], words='in')
+        other = self.candidate([255, 255, 255, 1], solid=[0, 0, 0], words='costs')
+        apart = audit_of([(371, {'contrast': [word]}), (900, {'contrast': [other]}), (2400, {'contrast': [word]})])
+        row = qc_page.contrast_row(apart, None, CHECKS['page.contrast'])
+        self.assertEqual(sorted(f['frames'] for f in row['findings']), [[371], [2400]])
+        self.assertIs(row['pass'], True)
+        gone = audit_of([(371, {'contrast': [word], 'texts': [text('c', 'in')]}), (377, {'texts': [text('c', 'costs')]}),
+                         (2400, {'contrast': [word], 'texts': [text('c', 'in')]})])
+        row = qc_page.contrast_row(gone, None, CHECKS['page.contrast'])
+        self.assertEqual((row['value']['failing'], row['value']['listed']), (0, 2))
+        stayed = audit_of([(371, {'contrast': [word], 'texts': [text('c', 'in')]}), (377, {'texts': [text('c', 'in')]}),
+                           (2400, {'contrast': [word], 'texts': [text('c', 'in')]})])
+        self.assertIs(qc_page.contrast_row(stayed, None, CHECKS['page.contrast'])['pass'], False)
+
+    def test_a_held_fault_is_followed_through_a_slow_drift_and_not_across_the_page(self):
+        def at(x):
+            return self.candidate([30, 30, 30, 1], solid=[0, 0, 0], box=(x, 10, 80, 40))
+        drifting = audit_of([(0, {'contrast': [at(10)]}), (30, {'contrast': [at(40)]})])       # 30 px in one second
+        row = qc_page.contrast_row(drifting, None, CHECKS['page.contrast'])
+        self.assertEqual([f['frames'] for f in row['findings']], [[0, 30]])
+        self.assertIs(row['pass'], False)
+        elsewhere = audit_of([(0, {'contrast': [at(10)]}), (30, {'contrast': [at(500)]})])
+        self.assertIs(qc_page.contrast_row(elsewhere, None, CHECKS['page.contrast'])['pass'], True)
+
     def test_the_screenshot_is_read_from_the_shots_folder(self):
         with tempfile.TemporaryDirectory() as tmp:
             Image.new('RGB', (200, 100), (250, 250, 250)).save(Path(tmp) / 'contrast-000000.png')

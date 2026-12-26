@@ -66,8 +66,10 @@
     "page.contrast": {
       "enforce": false,
       "shadow": true,
-      "about": "Each text's colour against the pixels really behind its letters, as a WCAG contrast ratio. A text that fails at `held_samples` or more sampled moments fails the row; a text that fails at one moment only, such as part-way through a fade, is listed.",
+      "about": "Each text's colour against the pixels really behind its letters, as a WCAG contrast ratio. A text that fails at `held_samples` or more audited moments in a row fails the row; a text that fails at one moment only, such as part-way through a fade, is listed. The audit does not name each element, so two sightings count as the same text only when the words are the same, the second sits within `same_place_px` of the first (plus `same_place_px_per_s` for each second between them, which lets the slow camera push through), and the words stayed on the page at every moment read in between. The same word shown again later, such as a caption word, is a separate finding.",
       "held_samples": 2,
+      "same_place_px": 24,
+      "same_place_px_per_s": 40,
       "min_ratio": {
         "use": "house",
         "house": {
