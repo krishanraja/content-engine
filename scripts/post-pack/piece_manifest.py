@@ -52,10 +52,16 @@ SPEC.json (written by the session from the piece's record and its library folder
      "channels": {"tiktok": {"words": "...", "alt_text": null, "assets": ["short_video"]}, ...},
      "carousel_receipt": "carousel-receipt.json",   # when it carries carousel_slide_<n>: scripts/carousel_make.py's
                                                     # passing receipt, or the draft is refused (not approvable)
-     "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"]}
+     "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"],
                                                     # scripts/repeat_gate.py's receipts, one per format checked: every
                                                     # asset's sha256 bound by a passing one (from 8 Dec 2026, by
                                                     # qa.checked_at), and a blocked one refuses whatever the date
+     "cover_in_cut": ["short-with-cover.cover-in-cut.json"]}
+                                                    # optional: scripts/covers/cover_in_cut.py's receipts, one for each
+                                                    # posted cut with its cover built in. The draft then writes each
+                                                    # channel's cover {asset, sha256, cover_offset_ms} from the receipt
+                                                    # whose new cut is that channel's video, byte for byte, and refuses
+                                                    # a receipt that matches no posted video or no cover image here
 
 The repeat gate (Ruling, Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
 correction traced to his own words; everything else is flagged, never stopped. A flag passes the draft and is printed
@@ -231,6 +237,69 @@ def cover_problems(ch, entry, by_name):
     return out
 
 
+COVER_IN_CUT = 'content-engine-cover-in-cut/2'
+
+
+def cover_receipt(given, base=Path('.')):
+    """One scripts/covers/cover_in_cut.py receipt, read and checked: (new cut's sha256, cover's sha256, offset in ms)."""
+    if isinstance(given, str):
+        try:
+            given = json.loads((Path(base) / given).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            raise ManifestError('a cover_in_cut receipt cannot be read: give the .cover-in-cut.json file that '
+                                'scripts/covers/cover_in_cut.py wrote beside the new cut')
+    part = lambda name: given[name] if isinstance(given, dict) and isinstance(given.get(name), dict) else {}
+    cut, cover, offset = part('out').get('sha256'), part('cover').get('sha256'), given.get('cover_offset_ms') if isinstance(given, dict) else None
+    if not isinstance(given, dict) or given.get('schema') != COVER_IN_CUT or part('check').get('frame_matches_cover') is not True \
+            or not all(isinstance(v, str) and HEX64.fullmatch(v) for v in (cut, cover)) \
+            or isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
+        raise ManifestError(f'a cover_in_cut receipt is not a passing {COVER_IN_CUT}: make the cut again with '
+                            'scripts/covers/cover_in_cut.py')
+    return cut, cover, offset
+
+
+def covers_from_receipts(spec, base=Path('.')):
+    """{channel: cover} from SPEC's cover_in_cut receipts. A receipt counts only for the exact cut it was written for: its
+    new cut's sha256 is the posted video's, and its cover's sha256 is one of this manifest's cover images. Anything else
+    is refused, and so is a cover typed on the channel that says something different."""
+    given = spec.get('cover_in_cut')
+    if given is None:
+        return {}
+    given = given if isinstance(given, list) else [given]
+    receipts = {}
+    for g in given:
+        cut, cover, offset = cover_receipt(g, base)
+        if receipts.setdefault(cut, (cover, offset)) != (cover, offset):
+            raise ManifestError('two cover_in_cut receipts for one cut disagree')
+    by_name = {a.get('name'): a.get('sha256') for a in spec['assets']}
+    out, used = {}, set()
+    for ch, e in spec['channels'].items():
+        if ch not in COVER_CHANNELS or not isinstance(e, dict):
+            continue
+        cuts = [by_name.get(n) for n in e.get('assets') or [] if isinstance(n, str) and asset_spec.asset_kind(n) in VIDEO_ASSETS]
+        found = [c for c in cuts if c in receipts]
+        if not found:
+            continue
+        if len(cuts) > 1:
+            raise ManifestError(f'{ch}: it posts {len(cuts)} videos and has one cover time, which cannot be right for both. '
+                                'List one video on this channel')
+        cover, offset = receipts[found[0]]
+        names = [n for n, sha in by_name.items() if sha == cover and asset_spec.asset_kind(str(n)) in COVER_ASSETS]
+        if not names:
+            raise ManifestError(f'{ch}: the cover built into the cut is not one of this manifest\'s cover images '
+                                f'({", ".join(COVER_ASSETS)}): list the same file the receipt names')
+        typed = e.get('cover')
+        name = typed['asset'] if isinstance(typed, dict) and typed.get('asset') in names else names[0]
+        made = {'asset': name, 'sha256': cover, 'cover_offset_ms': offset}
+        if typed is not None and (not isinstance(typed, dict) or {**typed, 'cover_offset_ms': offset if typed.get('cover_offset_ms') is None else typed['cover_offset_ms']} != made):
+            raise ManifestError(f'{ch}: the cover typed here is not the one its cover_in_cut receipt records')
+        out[ch] = made
+        used.add(found[0])
+    if set(receipts) - used:
+        raise ManifestError('a cover_in_cut receipt is for another cut: its new cut\'s sha256 is not a video any channel posts here')
+    return out
+
+
 CAROUSEL_SLIDE = 'carousel_slide'
 
 
@@ -322,7 +391,8 @@ def draft(spec, base=Path('.')):
         raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
     assets = [{'name': a.get('name'), 'drive_id': a.get('drive_id'), 'sha256': a.get('sha256'), 'order': n}
               for n, a in enumerate(spec.get('assets') or [], 1) if isinstance(a, dict)]
-    channels = spec.get('channels') or {}
+    built_in = covers_from_receipts(spec, base)
+    channels = {ch: {**e, 'cover': built_in[ch]} if ch in built_in else e for ch, e in spec['channels'].items()}
     titled = any(isinstance(e, dict) and 'title' in e for e in channels.values()) if isinstance(channels, dict) else False
     out = {'schema': SCHEMA_TITLED if titled else SCHEMA, 'piece_id': spec.get('piece_id'), 'qa': spec.get('qa'), 'assets': assets,
            'channels': {ch: {'words': e.get('words'), 'alt_text': e.get('alt_text'), 'assets': e.get('assets') or [],
