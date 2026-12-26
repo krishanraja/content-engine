@@ -14,6 +14,7 @@ import datetime as dt
 import io
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
@@ -610,6 +611,12 @@ class RecordTest(Piece):
                                           [{'id': 'x', 'origin': 'generated', 'tool': 'new'}])
         self.assertEqual(merged['assets'], [{'id': 'x', 'origin': 'generated', 'tool': 'new', 'label': 'kept'}])
 
+    @unittest.skipUnless(shutil.which('node') and (ROOT / 'node_modules' / 'typescript').is_dir(),
+                         'the spec schema runs in node with the installed TypeScript')
+    def test_the_recorded_assets_pass_the_specs_own_strict_schema(self):
+        doc = assets_plan.record(self.spec_file, self.ve, assets_dir=self.assets, add_credits=lambda *row: None)
+        self.assertTrue(doc['spec_written'], 'velib.lint.schema accepted the spec with both assets in it')
+
     def test_no_spec_writes_the_record_and_the_ledger_only(self):
         before = self.spec_file.read_text(encoding='utf-8')
         doc = self.record(write_spec=False)
@@ -650,6 +657,16 @@ class CommandTest(Piece):
                                       '--budget', str(self.root / 'none.json'))
         self.assertEqual(code, 1)
         self.assertIn('no credit read from Control Center', err)
+        self.assertFalse((self.ve / assets_plan.REQUESTS_FILE).exists())
+
+    def test_plan_is_refused_until_the_standards_are_read_as_ve_brief_is(self):
+        self.spec['publish_day'] = '2026-12-28'
+        self.save_spec()
+        with mock.patch.dict(os.environ, {'VE_GATES_OFFLINE': '1'}):
+            code, _out, err = self.run_ve('plan', str(self.piece), '--assets-dir', str(self.assets), '--budget', str(self.budget))
+        self.assertEqual(code, 1)
+        self.assertIn('read the standards first', err)
+        self.assertIn('nobody read the failure register', err)
         self.assertFalse((self.ve / assets_plan.REQUESTS_FILE).exists())
 
     def test_a_piece_with_no_slots_says_so(self):

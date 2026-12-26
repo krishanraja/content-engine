@@ -1907,7 +1907,14 @@ def cmd_assets(args) -> int:
             print('\n'.join(f've assets: {line}' for line in assets_plan.status(directory)))
             return 0
         if args.action == 'plan':
-            # The same refusal ve brief gives: a generated picture is a metaphor or nothing (Ruling, Krish, 2026-11-20).
+            # The same two refusals ve brief gives. First the failure loop: the standards are read before a plate is asked for.
+            from velib import preflight as preflight_gate
+            unread = preflight_gate.problems(spec, directory, [args.cut] if args.cut else list(spec.get('cuts') or {}))
+            if unread:
+                print('ve assets plan: refused, read the standards first (the failure loop, from 9 Nov 2026):', file=sys.stderr)
+                print('\n'.join(f'  - {reason}' for reason in unread), file=sys.stderr)
+                return 1
+            # Then: a generated picture is a metaphor or nothing (Ruling, Krish, 2026-11-20).
             from velib import grammar
             refusal = grammar.generation_refusal(spec, directory)
             if refusal:
