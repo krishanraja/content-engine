@@ -158,6 +158,20 @@ class SwitchTest(unittest.TestCase):
             self.assertFalse(receipt['passed'])
             self.assertEqual((receipt['look'], receipt['set']), ('news-bill', 'piece-nb'))
 
+    def test_what_is_made_in_the_look_is_reviewed_in_it(self):
+        import carousel_review
+        from pack_review import look_of
+        v5, bill = carousel_review.stylesheet(), carousel_review.stylesheet('news-bill', '.own{}')
+        self.assertNotIn('Epunda', v5)
+        self.assertIn('Fraunces', v5)
+        self.assertIn('font-family:"Epunda Slab"', bill)
+        self.assertIn('.own{}', bill)
+        self.assertNotIn('font-family:Fraunces;', bill)
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(look_of(tmp), 'v5')
+            (Path(tmp) / 'covers.json').write_text('{"look": "news-bill"}', encoding='utf-8')
+            self.assertEqual(look_of(tmp), 'news-bill')
+
     def test_the_route_passes_the_look_to_both_makers(self):
         fmt = cf.rules()
         with tempfile.TemporaryDirectory() as tmp:

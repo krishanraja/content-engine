@@ -185,3 +185,16 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 - The fonts are latin subsets inside the page (`assets/fonts/makeyourmindup/*-latin.woff2`). The board's preview policy
   allows fonts from the page's own bytes for this (`font-src data:`) and still allows nothing that runs or fetches.
 - `tests/edition_look_test.py` holds all of this.
+
+## Article figures and the private review pages
+
+- **Figures.** A figure in this look links `scripts/pages/figure-news-bill.css` in place of `figure.css` and names its
+  series colour on the page (`<html class="coral">`; butter, lilac, coral or mint). Same class names, same 1200 px page,
+  same checks and same renderer (`node scripts/pages/render_figure.mjs`). The headline is a bill on a band of the series
+  colour, the page is cream, columns stand under an ink rule in place of rounded cards, a bar is drawn to the true
+  ratio, and what got better takes the solid block. A figure already drawn with `figure.css` is not touched.
+- **Review pages.** A carousel or a pack made in this look is reviewed in it: `scripts/carousel_review.py` reads the
+  look from the deck's set, `scripts/post-pack/pack_review.py` from the pack's `covers.json`. The pages, controls and
+  words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.
+- **Not done, on purpose:** the content calendar, the channel kit and the quick-edit fallback stay on v5 until the
+  look is the default. They are listed here so nobody reports them as a fault.

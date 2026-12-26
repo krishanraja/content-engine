@@ -93,7 +93,10 @@ def save(target, paths, deck, result, cards, issues, *, exclude=()):
                else f'Review all {len(cards)} cards')
     action = ('Compare the affected lines with the deck. If a fixed template causes the issue, give this report to the Library maintainer.'
               if issues else 'Read each card at phone size. Check the source, the order and every word against the deck.')
-    css = stylesheet() + Path(__file__).with_name('carousel_review.css').read_text(encoding='utf-8')
+    # A carousel made in the News Bill is reviewed in it: its set names the look (config/carousel-format.json looks).
+    own = Path(__file__).with_name('carousel_review.css').read_text(encoding='utf-8')
+    look = carousel_format.look_of(carousel_format.rules(), deck['set'])[1]
+    css = stylesheet(look or 'v5', own)
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{PRIVATE_MARKER}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
