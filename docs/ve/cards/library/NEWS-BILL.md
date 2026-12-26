@@ -161,10 +161,6 @@ margin, body ink was 29 px, lines were set off centre, and the document slide ha
 `tests/news_bill_carousel_browser_test.py` draws a piece carousel, a good-news roundup and a how-to behind their
 covers and passes all three through `carousel_layout.problems`.
 
-Still his to rule (listed for him, nothing here decides them): the takeaway in mint where the picture showed the
-series colour; a how-to step showing the source's words in type where his format asks for the real screenshot
-(`config/carousel-format.json`, `looks.news-bill.how_to`); each template approved by name before it can be locked.
-
 ## The weekly edition's preview
 
 `python3 scripts/edition/edition.py render <draft.json> --look news-bill --out <page.html>` draws the page he approves
@@ -198,3 +194,26 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
   words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.
 - **Not done, on purpose:** the content calendar, the channel kit and the quick-edit fallback stay on v5 until the
   look is the default. They are listed here so nobody reports them as a fault.
+
+## What is still Krish's, and what each yes changes
+
+Nothing below is decided or edited here. Each needs his own typed words, recorded in the commit body as a ruling.
+
+1. **The look becomes the default**, from the finished sheet of approved picture beside real render. Then, and only
+   then: `config/look.json` `default` to `news-bill`; `config/weekly-edition.json` `template.approved` and the edition's
+   default look; `config/caption-themes.json` moves the recommended caption; `_style.ts` offers it on the board; rows in
+   `config/retired-styles.json` for the v5 covers and slides it replaces. Pieces already made or signed stay v5.
+2. **The type rulings it replaces.** `config/floor-rulings.json` `brand_book_type` ("Use Anton for headlines, Fraunces
+   for the human line and DM Mono for evidence labels"), `covers_stop_scroll` and `wordmark_placement` (a full-bleed
+   photograph burning into ink, a cream headline, the V4 mark), the Fraunces-on-carousels entries in
+   `config/rejection-floor.json`, and his 1 December ruling that captions are set in Outfit. Until he says so,
+   `scripts/floor.py` keeps printing all of them, and this look disagrees with them on purpose.
+3. **The days' colours in the edition.** `config/brand-palette.json` keeps coral, butter and lilac for a climb. The
+   picture he approved colours Monday, Wednesday and Friday with them.
+4. **Each `carousel-nb-*` template by name**, so it can be locked. And the takeaway in mint, where his picture showed
+   the series colour; and a how-to step showing the source's words in type, where his format asks for the real
+   screenshot (`config/carousel-format.json`, `looks.news-bill.how_to`).
+5. **The carousel hold.** The two signed endings still differ when drawn on Linux (NOW.md, 23 December), so no carousel
+   in any look can be made on this route. Someone checks them on the computer where they were signed, or he approves
+   them again from a Linux render. This look does not touch either ending.
+6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5.

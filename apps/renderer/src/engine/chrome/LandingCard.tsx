@@ -53,7 +53,7 @@ export const BILL_LANDING = {
   showsScales: [1, 0.92, 0.84, 0.76, 0.68, 0.64],
   // The question stays the larger line by half again at least, so it is always the one read first.
   questionOverShows: 1.5,
-  wideWidth: 1200,
+  wideWidth: 1600,
 } as const
 
 export interface BillLandingLayout {
