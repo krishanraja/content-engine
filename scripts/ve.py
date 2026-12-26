@@ -40,6 +40,8 @@
   python scripts/ve.py looks   the looks catalogue: stagings, caption styles, finishes and recipes, each with its sample
   python scripts/ve.py sfx approve --id <id> --words "<his words>" --on <date> --audition <ve>/sfx-audition.json | sfx stage --assets-dir <dir>
   python scripts/ve.py brief <piece> [--cut <cut>]   one brief per plate, with card fields; never dispatches
+  python scripts/ve.py assets plan <piece> [--tool <tool>] [--assets-dir <dir>]   write assets.requests.json from the plate slots; spends nothing
+  python scripts/ve.py assets record <piece> --assets-dir <dir> | assets status <piece>   check assets.responses.json, write the spec's assets and the generation ledger
   python scripts/ve.py file <piece> --subject <text>  READY cuts to the archive and the post's 3 Video folder
   python scripts/ve.py judge <piece> --cut <cut> [--record scores.json --by ve-critic]   the blind judge's packet, then its score
   python scripts/ve.py lock draft|check|show|freeze|retire|rules-only  design locks (only Krish's Gate 2 freezes one; retire deletes a lock's key frames for good on his words; rules-only drops the picture-matching on his words)
@@ -1890,6 +1892,77 @@ def cmd_brief(args) -> int:
         return 1
 
 
+def cmd_assets(args) -> int:
+    """`ve assets plan|record|status <piece>`: plan a piece's generated assets, then record what came back.
+
+    plan writes <piece>/ve/assets.requests.json from the spec's plate slots and spends nothing; it never calls a
+    provider. A plan that holds a paid request is refused without Control Center's credit read, as `ve ledger reserve`
+    is. record reads assets.responses.json, checks each answer against its request and its staged file, writes the
+    finished assets into the spec with their tool, job id and sha256, and adds a line a job to the generation ledger."""
+    from velib import assets_plan
+    from velib.common import sha256_file
+    try:
+        spec_file, spec, directory = _ve_dir(args.piece)
+        if args.action == 'status':
+            print('\n'.join(f've assets: {line}' for line in assets_plan.status(directory)))
+            return 0
+        if args.action == 'plan':
+            # The same refusal ve brief gives: a generated picture is a metaphor or nothing (Ruling, Krish, 2026-11-20).
+            from velib import grammar
+            refusal = grammar.generation_refusal(spec, directory)
+            if refusal:
+                print(f've assets plan: refused, {refusal}', file=sys.stderr)
+                return 1
+            doc = assets_plan.plan(spec, directory, cut=args.cut, beats=args.beat, tool=args.tool, remake=args.remake or (),
+                                   assets_dir=args.assets_dir, wanted_path=args.wanted, estimates_path=args.estimates,
+                                   budget_path=args.budget, spec_sha256=sha256_file(spec_file))
+            if not doc['requests'] and not doc['already_recorded']:
+                print('ve assets plan: no plate slots. No beat or object in this piece uses a generated asset; name one in '
+                      f'{assets_plan.WANTED_FILE}, or a beat with --cut and --beat.')
+                return 0
+            path = assets_plan.write_plan(doc, directory)
+            for line in assets_plan.summary(doc):
+                print(f've assets plan: {line}')
+            totals = doc['totals']
+            quoted = ', '.join(f'{n:g} {p}' for p, n in totals['estimated_credits'].items()) or 'no credits'
+            print(f've assets plan: {totals["requests"]} request(s), {totals["ready"]} ready, {totals["blocked"]} blocked, '
+                  f'{totals["changes"]} setting(s) changed; estimated {quoted}'
+                  + (f'; not quoted yet: {", ".join(totals["not_quoted"])}' if totals['not_quoted'] else ''))
+            print(f've assets plan: wrote {path} (plan_sha256 {doc["plan_sha256"][:12]}). Nothing was generated, sent or spent.')
+            return 0
+        if args.dry_run:
+            rows, problems = assets_plan.check_responses(
+                load_json(directory / assets_plan.REQUESTS_FILE),
+                load_json(Path(args.responses) if args.responses else directory / assets_plan.RESPONSES_FILE),
+                assets_dir=args.assets_dir)
+            for problem in problems:
+                print(f've assets record: {problem}', file=sys.stderr)
+            print(f've assets record: {len(rows)} answer(s) read, {len(problems)} problem(s); nothing was written.')
+            return 1 if problems else 0
+        doc = assets_plan.record(spec_file, directory, assets_dir=args.assets_dir, responses_path=args.responses,
+                                 write_spec=not args.no_spec)
+        for asset in doc['assets']:
+            print(f've assets record: {asset["id"]}: {asset["tool"]}, job {asset["job_id"]}, sha256 {asset["sha256"][:12]}, '
+                  f'at {asset["path"]}')
+        for row in doc['unfinished']:
+            print(f've assets record: {row["asset_id"]}: {row["status"]}'
+                  + (f', job {row["job_id"]} is kept' if row['job_id'] else '') + f'. Fallback: {row["fallback"]}')
+        for row in doc['changed_by_provider']:
+            print(f've assets record: {row["asset_id"]}: the provider changed {json.dumps(row["adjustments"])}')
+        if doc['not_answered']:
+            print(f've assets record: not answered yet: {", ".join(doc["not_answered"])}')
+        where = f'{spec_file.name} now holds them' if doc['spec_written'] else 'the spec was not changed'
+        print(f've assets record: {len(doc["assets"])} asset(s) recorded; {where}; {doc["ledger_lines"]} new line(s) in '
+              f'{assets_plan.LEDGER_FILE}. Run ve lint before ve compile.')
+        return 0
+    except SystemExit as stopped:  # the credit read refuses with a SystemExit naming the missing read or the cap
+        print(f've assets {args.action}: {stopped}', file=sys.stderr)
+        return 1
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f've assets {args.action}: {error}', file=sys.stderr)
+        return 1
+
+
 def cmd_golden(args) -> int:
     from velib import golden
     try:
@@ -3001,6 +3074,25 @@ def main() -> int:
     p.set_defaults(fn=cmd_matte)
     p = sub.add_parser('expect', help='write expect.md: at most six lines of what this cut will and will not do')
     p.add_argument('spec'); p.set_defaults(fn=cmd_expect)
+    p = sub.add_parser('assets', help="plan a piece's generated pictures, clips and layers, then record what came back; never calls a provider",
+                       description='plan writes assets.requests.json from the spec\'s plate slots and spends nothing. '
+                                   'record reads assets.responses.json and writes the finished assets into the spec. '
+                                   'status says where the piece stands.')
+    p.add_argument('action', choices=('plan', 'record', 'status'))
+    p.add_argument('piece', help='piece folder name or existing directory')
+    p.add_argument('--cut', help='plan: only this cut')
+    p.add_argument('--beat', action='append', help='plan: also plan a plate for this beat of --cut (as ve brief --beat)')
+    p.add_argument('--tool', help='plan: the tool for every asset that names none in assets.wanted.json '
+                                  '(higgsfield, hyperframes, creago or chatgpt_images)')
+    p.add_argument('--remake', action='append', help='plan: plan this asset again although the spec already records it')
+    p.add_argument('--wanted', help='plan: default <piece>/ve/assets.wanted.json (the prompt, tool and media of each asset)')
+    p.add_argument('--estimates', help="plan: default <piece>/ve/assets.estimates.json (the provider's own quotes)")
+    p.add_argument('--budget', help='plan: the saved credit read (default as ve budget, or VE_CREDIT_BUDGET)')
+    p.add_argument('--assets-dir', help='the folder the piece\'s media is staged in (as ve compile --assets-dir)')
+    p.add_argument('--responses', help='record: default <piece>/ve/assets.responses.json')
+    p.add_argument('--no-spec', action='store_true', help='record: write the record and the ledger, and leave the spec alone')
+    p.add_argument('--dry-run', action='store_true', help='record: check the answers and write nothing')
+    p.set_defaults(fn=cmd_assets)
     p = sub.add_parser('ledger', help='report or append piece usage against budget caps',
                        description='Show piece usage and OK/WARN/OVER budget checks. Exit 1 when over a cap.')
     p.add_argument('piece', help='piece folder name or existing directory')
