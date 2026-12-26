@@ -118,6 +118,13 @@ def cmd_doctor(_args) -> int:
         check('faster-whisper', True, 'first aligner')
     except ImportError:
         check('faster-whisper', False, 'needed by ve ingest', hard=False)
+    from velib import qc_page
+    try:
+        problems = qc_page.vendor_problems()
+        check('page audit scripts', not problems, '; '.join(problems) or 'vendor/hyperframes-audit matches its hashes (ve qc --page)',
+              hard=False)
+    except (OSError, ValueError, KeyError) as error:
+        check('page audit scripts', False, str(error), hard=False)
     codex = shutil.which('codex')
     login = subprocess.run([codex, 'login', 'status'], capture_output=True, text=True) if codex else None
     status = (login.stdout + login.stderr).strip() if login else ''
