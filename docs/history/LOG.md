@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-26
+
+- stamped at `e863f6d`: NOW.md re-stamped from `d813fc1` (20 non-steward commits: the rejection floor from what Krish rejected, #1220; the North Star file naming the goal this repository serves in plain sentences, #1221 and #1222; the Content page and board notes in plain words, #1223 to #1225; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. The state line's retired U5 name "stalled" is now "needs a new route", as the validator asks. No other document was rechecked against its code, so no stamp was bumped.
+
 ## 2026-12-25
 
 - reconciled at `d813fc1`: NOW.md re-stamped from `03849b9` (7 non-steward commits: the quality manual and its checks, #1219; the rejection floor and the standards check-in grouping of 2026-12-24, #1218; their closeout notes already folded on main, none left to fold). The NOW.md audit flagged `where_too_many` (12 bullets in "Where it is right now", limit 8), so seven bullets of 2026-12-23 that describe how things got here, or that a later bullet supersedes, are rolled here verbatim. No other document was rechecked against its code, so no stamp was bumped.
