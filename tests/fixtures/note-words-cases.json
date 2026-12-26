@@ -1,0 +1,21 @@
+{
+  "_about": "One list for both readers of a Substack Note's words: scripts/post-pack/daily_note.py (tests/daily_note_test.py) and apps/control-plane/api/board/_note.ts (tests/control-plane/board-note.test.ts). Each entry is put after ordinary words. refused has to be found as a web address or link; allowed has to pass. Every sentence is invented for the test.",
+  "refused": [
+    "Read https://example.org/x today.", "Read www.example.org today.", "See makeyourmindup.ai/subscribe now.", "See example.com now.",
+    "See youtu.be/abc today.", "See example.xyz today.", "See bit.ly/abc today.", "See chat.gg/abc today.", "See notion.so/abc today.", "See mit.edu today.",
+    "See europa.eu today.", "See nist.gov today.", "See example.info today.", "See a.b.museum today.", "See EXAMPLE.ORG today.",
+    "See b\u00fccher.example today.", "See xn--bcher-kva.example today.", "See example.xn--p1ai today.", "See \u043f\u0440\u0438\u043c\u0435\u0440.\u0440\u0444 today.",
+    "Write to me@example.xyz today.", "Ask @someone today.", "Get ftp://files/x today.", "Open app://note today.", "See 192.168.0.1 today.", "See 10.0.0.1/x today.",
+    "Read <a href=\"x\">this</a> today.", "Read <b>this</b> today.", "See [this](example.org) today.",
+    "See example.\u200bcom today.", "See exam\u200dple\u2060.\ufeffcom today.", "See example\u00ad.com today.",
+    "See example\uff0ecom today.", "See example\u3002com today.", "See example\uff61com today.", "See example\u2024com today.",
+    "See \uff45\uff58\uff41\uff4d\uff50\uff4c\uff45.\uff43\uff4f\uff4d today.", "See https\uff1a//example today.", "Ask \uff20someone today.",
+    "It closed on Friday.Then it opened."
+  ],
+  "missing_space": "It closed on Friday.Then it opened.",
+  "allowed": [
+    "It grew by 3.5 percent.", "The U.S. firm grew.", "The U.K. and the U.S.A. agreed.", "Some tools, e.g. a planner, help.", "That is, i.e. the baker, chose.",
+    "It opened at 9 a.m. and closed at 5 p.m. each day.", "Version 5.2 is out.", "It paid $2.7bn and then 1.5m more.", "Wait... what happened next?", "Wait\u2026what happened next?",
+    "It closed on Friday. Then it opened.", "He said it was \u201cdone.\u201d Then he left.", "The caf\u00e9 kept 3 < 4 staff.", "Dr. Example and Ph.D. students agreed.", "Half and half, 50/50, and it worked."
+  ]
+}

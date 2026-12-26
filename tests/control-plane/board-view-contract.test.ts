@@ -395,6 +395,18 @@ describe('the Publish Board view contract', () => {
     for (const v of [buildView(plan(messy)), buildView(plan(insecure))]) expect(validate(SCHEMA, JSON.parse(JSON.stringify({ ok: true, ...v })))).toEqual([])
   })
 
+  it('declares whether the pieces, his presses and what was posted were read, so dropping one is noticed', () => {
+    const now = JSON.parse(JSON.stringify(served(full()))) as Body
+    for (const k of ['pieces', 'presses', 'posted']) {
+      const { [k]: _gone, ...left } = now.sources as Body
+      expect(validate(SCHEMA, { ...now, sources: left }).join()).toMatch(new RegExp(`sources\\.${k}: missing`))
+      expect(validate(SCHEMA, { ...now, sources: { ...left, [k]: 'yes' } })).not.toEqual([])
+      const without = JSON.parse(JSON.stringify(SCHEMA)) as Body
+      delete (without as any).properties.sources.properties?.[k]
+      expect(compare(SCHEMA as never, without as never).breaking.join()).toMatch(new RegExp(`sources\\.${k}: removed or renamed`))
+    }
+  })
+
   it('judges a schema change: an addition passes with a bump, a removal needs a major', () => {
     const base = JSON.parse(JSON.stringify(SCHEMA)) as Body
     const next = (f: (s: Body & Record<string, any>) => void, v?: string) => {

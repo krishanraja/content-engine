@@ -58,6 +58,7 @@ A manual post can be recorded separately on the live board.
 | review a piece's production plan, or change how one is made | `docs/production/PRODUCTION_PLAN.md` |
 | check a video or carousel against the production contract, or a picture that has to be understood in three seconds | `docs/MEDIA_STANDARD.md`, `docs/VISUAL_CLARITY.md` |
 | record so he looks at the viewer, or correct his eye line | `docs/ve/EYE_CONTACT.md` |
+| choose which graphic a video beat should use, or time one to a spoken word | `docs/ve/DEVICES.md` |
 | add an effect by rule, or run the weekly device sprint | `docs/ve/TREATMENTS.md`, `docs/ve/SPRINT.md` |
 | work on the Studio runner or renderer | `docs/STUDIO.md`, then `docs/ENGINE_SESSION.md` |
 | understand how the pieces fit, or who owns what | `docs/SYSTEM_MAP.md` |

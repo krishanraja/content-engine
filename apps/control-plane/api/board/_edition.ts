@@ -4,6 +4,7 @@ import edition from '../../../../config/weekly-edition.json' with { type: 'json'
 import { EDITION_DOC, EDITION_KIND } from './_contracts.js'
 import { approvedWhen } from './_gate.js'
 import { RADAR_LANE, editionTakes, readRadarMoves, type RadarMove } from '../../lib/radar.js'
+import { localTime } from './_weekSchedule.js'
 
 // The weekly edition on the Saturday card, and his one press, Approve for send (contract 1.35.0).
 //
@@ -94,7 +95,10 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
   const sections = d.sections.filter(isObj)
   const text = (v: unknown) => (typeof v === 'string' ? v : '')
   const pieces = sections.filter(s => s.kind === 'piece').map(s => ({ day: text(s.day), label: text(s.label), title: text(s.title) }))
-  if (!pieces.length) return null
+  // No piece is allowed only when the package itself says none ran (config/weekly-edition.json no_piece_week, news_only),
+  // and a package that says so carries none.
+  const saysNone = isObj(d.no_piece) && d.no_piece.piece_ran === false && Array.isArray(d.no_piece.drawn_from) && d.no_piece.drawn_from.length > 0
+  if ('no_piece' in d ? !saysNone || pieces.length > 0 : !pieces.length) return null
   const contents = sections.find(s => s.kind === 'contents')
   const groups = (sections.find(s => s.kind === 'news')?.groups as unknown[] | undefined ?? []).filter(isObj)
   const items = groups.flatMap(g => (Array.isArray(g.items) ? g.items : []).filter(isObj))
@@ -118,7 +122,7 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
 }
 
 /** The newest ready library copy at a path whose bytes match the sha256 the library recorded, or null. */
-async function newest(db: SupabaseClient, path: string): Promise<{ object_key: string; sha256: string; bytes: Uint8Array } | null> {
+export async function newest(db: SupabaseClient, path: string): Promise<{ object_key: string; sha256: string; bytes: Uint8Array } | null> {
   const rows = await db.from('content_library_files').select('path, object_key, sha256, ready_at').eq('library', LIBRARY).eq('state', 'ready')
     .eq('path', path).order('ready_at', { ascending: false }).limit(1)
   if (rows.error || !Array.isArray(rows.data)) throw new Error('library_unavailable')
@@ -215,6 +219,58 @@ export function editionView(found: EditionRead | null | undefined, picks: PickDo
     library: { draft: paths.draft, preview: paths.preview },
     state, approved_at: at, approved_sha256: yes && typeof his!.body.edition_sha256 === 'string' ? his!.body.edition_sha256 : null, press, why,
   }
+}
+
+/** Where the week's edition is, in one word and one plain sentence, for growth to read beside `edition` in GET
+ *  /api/board/<Monday>/edition. `edition` itself is unchanged. */
+export interface EditionState {
+  edition_date: string
+  /** not_made: not drafted yet; held: its send time has passed with nothing to send, with why; made: drafted and
+   *  waiting for his press; approved: his press binds exactly this draft; unknown: the week could not be read. */
+  state: 'not_made' | 'held' | 'made' | 'approved' | 'sent' | 'unknown'
+  why: string
+  /** Whether a Monday, Wednesday or Friday piece went live that week; null when it is not known. */
+  piece_ran: boolean | null
+  approved_at: string | null
+  /** When it was sent, once growth reports it here. Nothing reports it yet, so it is null and `sent` is never claimed. */
+  sent_at: string | null
+}
+
+/** From when a week with no email is held: its send time, Saturday 08:00 New York. Until then a Friday run may still be
+ *  late or at work: GitHub starts it hours late at times, and it may take 150 minutes. */
+export function heldFrom(week: string): Date {
+  return new Date(localTime(editionDate(week), edition.send.time, edition.send.timezone))
+}
+
+/** How many pieces went live, or null when the week's view could not read what decides it. */
+export function liveOfView(v: { sources: Record<string, boolean>; days: Parameters<typeof livePieces>[0] }): number | null {
+  return ['approvals', 'pieces', 'presses', 'posted'].some(k => v.sources[k] === false) ? null : livePieces(v.days)
+}
+
+/** A read's answer, or null when it fails or takes longer than `ms`: Growth's reader stops waiting after 20 seconds. */
+export async function answerWithin<T>(read: Promise<T>, ms = 12_000): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const late = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), ms) })
+  try { return await Promise.race([read.catch(() => null), late]) } finally { clearTimeout(timer) }
+}
+
+/** The week's edition state. Pure. `live` is how many of the week's pieces went live, or null when the week was not read. */
+export function editionState(e: ViewEdition | null, week: string, live: number | null, now: Date, sentAt: string | null = null): EditionState {
+  const base = { edition_date: editionDate(week), approved_at: e?.approved_at ?? null, sent_at: sentAt, piece_ran: e ? e.pieces.length > 0 : live === null ? null : live > 0 }
+  if (e && sentAt) return { ...base, state: 'sent', why: 'The email was sent.' }
+  if (e?.state === 'approved') return { ...base, state: 'approved', why: 'Krish approved exactly this email for sending.' }
+  if (e) return { ...base, state: 'made', why: e.state === 'changed' ? 'The email changed after Krish approved it, so it waits for a new approval.' : 'The email is drafted and waits for Krish to approve it.' }
+  if (now < heldFrom(week)) return { ...base, state: 'not_made', why: 'The email is not drafted yet. The last run that drafts it starts on Friday night and can finish on Saturday morning.' }
+  if (live === null) return { ...base, state: 'unknown', why: 'There is no email for this week, and the week could not be read to say why.' }
+  return { ...base, state: 'held', why: live > 0 ? 'The send time has passed and no finished email was filed, so nothing will be sent.'
+    : edition.no_piece_week === 'news_only' ? 'No Monday, Wednesday or Friday piece went live this week, and no news-only email was filed, so nothing will be sent.'
+      : 'No Monday, Wednesday or Friday piece went live this week, so the email is held and nothing will be sent.' }
+}
+
+/** How many of a week's Monday, Wednesday and Friday pieces went live, as edition.py gather counts them. */
+export function livePieces(days: Array<{ day: string; piece_id?: string | null; pieces?: Array<{ id: string; stage?: { state?: string } | null }> }>): number {
+  return days.filter(d => (edition.pieces.days as string[]).includes(d.day) && d.piece_id
+    && d.pieces?.some(p => p.id.toLowerCase() === d.piece_id!.toLowerCase() && p.stage?.state === 'live')).length
 }
 
 /** "Approved for send by you, Sat 14 Nov, 07:12", or null. */

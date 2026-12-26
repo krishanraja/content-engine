@@ -22,6 +22,7 @@ Friday 23 Oct took a 62-hour thread, about 253M tokens, and four rejected cuts. 
 | CLI and libraries | `scripts/ve.py`, `scripts/velib/*.py` |
 | Usage and clock | `config/ve/budget.json`; piece `ve/ledger.jsonl`, separate `ve/clock.json` |
 | Device capabilities | `config/ve/devices.json`; renderer `devices/registry.ts` and `devices/CONTRACT.md` |
+| Which device to use, and when its cues land | `config/ve/device-catalogue.json`, drawn as [DEVICES.md](DEVICES.md); `npm run check:ve-devices` fails on a registered device with no full entry |
 | Renderer | `apps/renderer/src/engine/` (one `FormatMaster`, BrandFrame, devices) |
 | Best practice | `_corpus/motion-design-video-corpus.md`, cited by section in each card |
 | Caption styles (27) | `apps/renderer/src/engine/captions/` (`names.ts`, `kit.ts`, `draw.tsx`, `themes.tsx`, one file each in `styles/`) and `chrome/ArtDirectedCaption.tsx`; picked with `style.captions` (theme and placement), apart from the motion style ([INGREDIENTS.md](INGREDIENTS.md)) |
