@@ -193,6 +193,22 @@ class SwitchTest(unittest.TestCase):
             for call in calls[1:]:
                 self.assertEqual(call[-2:], ['--look', 'news-bill'])
 
+    def test_the_routes_file_names_the_look_for_covers_and_its_three_sets_and_nothing_else(self):
+        routes = asset_routes.load()
+        drawn, refused = set(), set()
+        for row in routes['kinds']:
+            if row['status'] != 'route':
+                continue
+            try:
+                argv = asset_routes.command_for(routes, row['kind'], 'p', 'o', look='news-bill')
+                self.assertEqual(argv[-2:], ['--look', 'news-bill'], row['kind'])
+                drawn.add(row.get('set') or row['command'])
+            except asset_routes.Refused as error:
+                self.assertEqual(error.code, 3, row['kind'])
+                refused.add(row.get('set') or row['command'])
+        self.assertEqual(drawn, {'covers', 'piece', 'good-news', 'how-to'})
+        self.assertEqual(refused, {'simple-advice', 'explainer', 'quiz', 'meme', 'card', 'cover-in-cut'})
+
     def test_make_piece_refuses_a_look_for_a_single_card(self):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / 'cover-facts.json').write_text(json.dumps(facts()), encoding='utf-8')

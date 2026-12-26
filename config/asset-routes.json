@@ -27,6 +27,7 @@
         "wide": ["portrait", "evidence", "number", "object"],
         "vertical": ["portrait", "receipt", "figure"]
       },
+      "looks": {"news-bill": {"templates": "scripts/covers/templates/news-bill/"}},
       "rule": "Covers and thumbnails come only from this command. The family pick is automatic: the first family the facts support that differs from the previous published piece's. make_piece.py --set covers and --set video are retired."
     },
     "carousel": {
