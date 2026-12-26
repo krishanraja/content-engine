@@ -1,0 +1,110 @@
+{
+ "schema": "growth-week-package/1",
+ "week_of": "2026-11-09",
+ "ideas": [
+  {
+   "idea_id": "lamp",
+   "lane": "meme",
+   "idea": "Hook lamp",
+   "claim": null,
+   "source_url": "https://example.com/lamp"
+  },
+  {
+   "idea_id": "kettle",
+   "lane": "level_up",
+   "idea": "Hook kettle",
+   "claim": null,
+   "source_url": "https://example.com/kettle"
+  },
+  {
+   "idea_id": "orchard",
+   "lane": "positive_news",
+   "idea": "Hook orchard",
+   "claim": null,
+   "source_url": "https://example.com/orchard",
+   "source_date": "2026-11-04"
+  },
+  {
+   "idea_id": "later-meme",
+   "lane": "meme",
+   "idea": "Hook later-meme",
+   "claim": null,
+   "source_url": "https://example.com/later-meme"
+  },
+  {
+   "idea_id": "later-news",
+   "lane": "positive_news",
+   "idea": "Hook later-news",
+   "claim": null,
+   "source_url": "https://example.com/later-news",
+   "source_date": "2026-11-08"
+  }
+ ],
+ "mocks": {
+  "meme-lamp": {
+   "claim": "The made-up claim of lamp",
+   "mock_sha256": [
+    "c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947"
+   ]
+  },
+  "level-up-kettle": {
+   "claim": "The made-up claim of kettle",
+   "mock_sha256": [
+    "20cd4732ae60507a2e2e01ae3ca7a75cc3c0d5a4e98f9a69689e1f31df74493e"
+   ]
+  },
+  "positive-news-orchard": {
+   "claim": "The orchard picked 15% more",
+   "mock_sha256": [
+    "68566dc699f6bb9ea6330371b5dd1c402ae6f717dd30ef15a88d1a7a6afaf8c7"
+   ]
+  }
+ },
+ "mock_files": {
+  "c98e85f249002f03068e2a61e1a1df5c0db035d6cdf41d00ff6056ed63060947": "MadeUpDriveFile-lamp",
+  "20cd4732ae60507a2e2e01ae3ca7a75cc3c0d5a4e98f9a69689e1f31df74493e": "MadeUpDriveFile-kettle",
+  "68566dc699f6bb9ea6330371b5dd1c402ae6f717dd30ef15a88d1a7a6afaf8c7": "MadeUpDriveFile-orchard"
+ },
+ "mock_covers": {
+  "20cd4732ae60507a2e2e01ae3ca7a75cc3c0d5a4e98f9a69689e1f31df74493e": 41500
+ },
+ "mock_captions": {
+  "meme-lamp": {
+   "x": {
+    "words": "The made-up claim of lamp. More words."
+   },
+   "instagram": {
+    "words": "The made-up claim of lamp. More words."
+   }
+  },
+  "level-up-kettle": {
+   "instagram": {
+    "words": "The made-up claim of kettle. More."
+   }
+  },
+  "positive-news-orchard": {
+   "x": {
+    "words": "The orchard picked 15% more. More words."
+   },
+   "instagram": {
+    "words": "The orchard picked 15% more. More words."
+   }
+  }
+ },
+ "mock_choices": {
+  "meme-lamp": {
+   "checked_against": "The made-up bar.",
+   "alternatives": [
+    {
+     "what": "One",
+     "why_not": "Slower"
+    },
+    {
+     "what": "Two",
+     "why_not": "Longer"
+    }
+   ],
+   "why_this_one": "It lands first."
+  }
+ }
+}

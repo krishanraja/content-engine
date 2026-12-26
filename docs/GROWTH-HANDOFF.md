@@ -359,6 +359,139 @@ none of it.
 7. **Not built yet.** Growth reporting the edition scheduled and sent back to the board (the Scheduled and Sent steps of
    the Saturday card), and a board press that starts the Friday run by hand (`run` job `weekly-edition`).
 
+## The weekly package
+
+One read a week lets the growth repository lay out a whole week by code, with nobody copying anything across. The
+answer holds every off-day idea Krish approved for that week and, for each finished post he approved, its files, its
+words for every channel and the claim those words carry (schema `growth-week-package/1`; the growth repository's
+`docs/MIX.md`, "Built by a job").
+
+**`GET /api/board/<Monday>/week-package`** (`apps/control-plane/api/board/_weekPackage.ts`), on Growth's key,
+`Bearer GROWTH_WRITEBACK_TOKEN`. It is worked out from the board's records at each read. Nothing is stored and nothing
+runs on a timer, so an approval Krish took back is gone from the next answer. Growth reads it on Sunday, when it is ready
+by 14:00 UTC, and again on Monday after his press; the second answer replaces the first.
+
+| Status | `error` | Meaning |
+|---|---|---|
+| 200 | | The package itself, with no wrapper, under 1,000,000 bytes, `Cache-Control: private, no-store`. It holds Drive ids, so it is never logged or committed |
+| 400 | `invalid_week` | The address does not name a Monday |
+| 401 | `unauthorized` | No key, or the wrong one |
+| 404 | `week_package_off` | The switch is off, or on without Krish's words |
+| 404 | `week_package_not_found` | No approved idea of that week can be listed |
+| 405 | `method_not_allowed` | Anything but GET |
+| 500 | `week_package_too_large` | The package would reach 1,000,000 bytes. It is never cut short |
+| 503 | `board_store_unavailable`, `ideas_unavailable` or another code | A record could not be read: the database, a filed record that is not whole, or the week's newest plan. Try again; it never means there is nothing, and an older plan is never read in its place |
+
+The header `X-Week-Package-Left-Out` on a 200, on `week_package_not_found` and on `week_package_too_large` counts what
+was left out by reason, for example `{"not_finished":2}`. The codes are the type `Left` in `_weekPackage.ts`.
+
+**The ideas.** Every approved idea is listed, finished or not, in the order he approved them, unless one of the reasons
+below leaves it out. Its `idea_id` is the option's own id. Its `claim` is null: the claim is on the finished post, in
+`mocks`. Finishing a post never moves an idea, so the Sunday and Monday answers name the same ideas and a later approval
+is added at the end. An idea Krish took back, or moved to another week, is not in this week's list at all. An approved
+idea is left out, and counted under its code, when:
+
+| Code | Why the idea is left out |
+|---|---|
+| `item_not_on_record` | The board's record of the post, or Krish's own answer on it, is not there |
+| `changed_since_approved` | Its copy, hook, pitch, cards, kind, subject, source, story dates or past piece is no longer what he approved |
+| `lane_not_decided` | Nothing says which of the growth repository's lanes it belongs to ("Lanes", below) |
+| `source_missing` | It is good news with no https source, or a carousel whose past piece has an address the growth repository cannot name |
+| `source_date_missing` | It is good news, and the story its source tells has no recorded date, or more than one |
+| `source_old` | It is good news, and its source is dated more than 7 days before the week's Monday, or after the week's Sunday. This is the growth repository's own limit (`fresh_days` of `positive_news` in `vendor/makeyourmindup/mix.json`) |
+| `same_name` | Its name in the package is the same as one he approved earlier |
+| `too_many_ideas` | The package already lists 200 ideas, the most the growth repository reads |
+
+**A finished post** has its files in the package when all of this is on record:
+
+1. `0 Publish/manifest.draft.json` in its library folder passed its final checks.
+2. Krish pressed **Approve for publish** for exactly that draft. For a post he does not record, that press is built and
+   switched off until he says yes to it (`docs/PUBLISH_BOARDS.md`, "The final yes on an off-day post"), and until then
+   every such post is left out as `final_yes_off`. A newer draft, an Undo of the day, or an answer of Improve or Reject
+   leaves the post out too, and after an Undo the files need a new press. The press counts only from the day of his
+   words in the switch's `ruling`.
+3. `0 Publish/captions.json`, the receipt that `channel_captions.py record` writes, names the claim, and every
+   channel's words are the ones it checked and carry that claim word for word. Receipts written before 26 December
+   2026 name no claim, so their words have to be recorded again.
+4. Every video it posts has a cover time in the draft.
+5. Both records were written together for this option, this approval and this draft, by the command below. Any other
+   pair is left out as `not_filed_for_this_post`. A piece he records, placed on its day, is filed as a day's piece
+   instead, and his Approve for publish on that day counts.
+
+**Filing a finished post.** Once an approved off-day post's files are made and checked and its words are recorded
+(`channel_captions.py record`), the session that made it runs one command:
+
+```
+python3 scripts/post-pack/board_web.py read <Monday> queue > .cache/queue.json
+python3 scripts/post-pack/piece_manifest.py offday SPEC.json --week <Monday> --item off-<day>-<option> \
+    --queue .cache/queue.json --folder "<the post's own folder>"
+```
+
+It writes `manifest.draft.json` and `captions.json` into the folder's `0 Publish`. It refuses, and writes nothing, when
+Krish has not approved the option as it reads now, when a receipt is missing or failing (the words, their voice check,
+blind review and subscribe line, the carousel, a video's own checks, and always the repeat gate, whatever day SPEC says
+the files were checked), when a file's bytes are not the ones that were checked, or when the post already has a sealed
+`manifest.json`. It writes only on this computer, but it asks Control Center for the voice check of the words, so it needs
+the engine key and stops when Control Center cannot answer. Adding `--file` also sends the two records to the library
+through `send.py` and binds the folder to the post's record. Before it writes anything, `--file` asks the library whether
+it holds a sealed `manifest.json` for the post, and stops when it does or cannot be asked. For an option the growth
+repository offered, which is in no plan of this repository, give `--ideas` the `growth-offdays` file it offered it with. `--subject` records what a
+voiceover is about, and `--repurposes` the address of the past piece a carousel is made from, when the option he approved
+says neither. They are kept in the receipt, because a change to the plan after his approval makes it another option.
+They stay true while the files are being filed again, so the idea keeps its place; give them again each time.
+
+`0 Publish/choice.json`, when there is one in Growth's shape, gives `mock_choices`. A malformed one drops only that
+choice. Nothing writes that file yet.
+
+**Lanes** follow the subject, whatever the post is made as: a meme is `meme`, good news is `positive_news` and one
+practical move is `level_up`, voiceovers included. This is the growth session's reading of its own `mix.json`, not a
+ruling by Krish. It is in `config/growth-week-package.json`. Explainers, how-tos and quizzes are left out until he
+answers. A voiceover counts only when its option, or the filing of its finished files, records its subject
+(`good_news` or `practical_move`).
+
+**A carousel of a past piece** (`repurposed_carousel`) is listed only by its finished, approved files, under the id the
+growth repository's own plan gives it: `carousel-` and the first 20 characters of the sha256 of the article's address. Its
+address comes from the approved option (`repurposes`) or from the filing (`--repurposes`).
+
+**It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
+turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own
+edit tools change that file (`.claude/hooks/taste-guard.mjs`). It does not see an edit made through the shell or by
+Codex, so there only this rule holds: no session changes a switch without his words. The `AGENTS.md` rule that any scheduled job other than the two board jobs only writes
+records does not apply, because this has no scheduled job: it is a read, and it writes, sends and publishes nothing.
+
+**Still missing before a real post's files can be in it:**
+
+- Krish's words turning on each switch: `offday_final_yes` for the press, and `enabled` for the package.
+- A real post filed with the command above. It has been run only on made-up posts and a stand-in for the library.
+- Good news recent enough to list. All ten good-news options in the committed plans for the weeks of 21 and 28 December
+  2026 have sources older than the growth repository's 7-day limit, so none of them would be listed, approved or not.
+  That lasts until the ideas run finds fresher stories or the growth repository's limit changes, and changing the limit
+  is Krish's decision.
+- A record for a post Krish moved to another day. A post's engine record is named for its week and day and is made when
+  he approves it on that day. A move does not make one for the new day (`linkPostRecord` in
+  `apps/control-plane/api/board/_offdayItems.ts` is not called after a move), so a moved post cannot be filed yet.
+- Proof that Control Center draws the Approve for publish press on an off-day post. It draws every press the board's
+  view offers, and this one has been seen only in this repository's tests.
+
+To hold a saved answer to the growth repository's own checker (save it outside the repository or under `.cache/`):
+
+```
+python3 scripts/post-pack/growth_week_package.py .cache/week-package.json --growth <a checkout of growth-makeyourmindup>
+```
+
+**The cover time of a video.** `scripts/covers/cover_in_cut.py` builds the designed cover into the end of a cut and
+writes a receipt, `<new cut>.cover-in-cut.json`. List that receipt under `cover_in_cut` in the manifest's SPEC, and
+`piece_manifest.py draft` writes the channel's `cover` (`asset`, `sha256` and `cover_offset_ms`) from it. It refuses a
+receipt written for any other cut or cover, and a channel that posts two videos, since one cover time cannot be right
+for both. The weekly package takes each video's cover time from the manifest.
+
+## The weekly answer page (accepted, not built)
+
+content-engine will also write the page the growth repository asks for in its `jobs/answer.md`: at most one page a week,
+answering one question Krish approved from one piece that is already published. Each page carries its web name (the
+slug), the question word for word, an answer of at most 60 words, sections made of a heading and paragraphs, the source
+piece's title and its Substack address, and the day Krish approved it. Nothing here writes this page yet.
+
 ## Tick the board when a post goes out
 
 Krish, 2026-10-29: "Now that the growth repo takes care of more or less ALL posting, we need the growth repo to keep

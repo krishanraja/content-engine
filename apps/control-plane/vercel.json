@@ -280,6 +280,10 @@
       "destination": "/api/board?week=:week&op=pieces"
     },
     {
+      "source": "/api/board/:week/week-package",
+      "destination": "/api/board?week=:week&op=week-package"
+    },
+    {
       "source": "/api/board/:week/build",
       "destination": "/api/board?week=:week&op=build"
     },

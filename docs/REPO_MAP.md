@@ -2927,7 +2927,8 @@ How an off-day post is made, said once for every prompt the board copies out (th
 - `function parseDraft(bytes: Uint8Array, pieceId: string): Draft | null`
 - `function currentParent(piece: Body): boolean`
 - `function currentDraft(piece: Body, draft?: Draft): boolean`
-- `async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>>`
+- `async function readDrafts(db: SupabaseClient, pieces: Body[], strict = false): Promise<Map<string, Draft>>`
+- `function pressTimeCovers(at: unknown, draft: Draft): boolean`
 - `function dayManifest(draft: Draft | undefined, picks: Array<{ doc_id: string; body: Body; updated_by: string; revision?…`
 - `class ManifestBindError`
 - `async function checkPublishBind(db: SupabaseClient, body: Body, week?: string): Promise<void>`
@@ -2976,6 +2977,18 @@ The curation mix on the board's routes: GET and POST /api/board/mix, GET /api/bo
 - `function noteView(n: NoteRead, picks: PickDoc[], now = new Date()): { state: 'waiting' | 'approved' | 'changed' | 'with…`
 - `class NoteBindError`
 - `async function checkNoteBind(db: SupabaseClient, week: string, body: Body, on = NOTE_ON): Promise<void>`
+
+### `apps/control-plane/api/board/_offdayFinal.ts`
+
+- `interface Switch`
+- `function switchedOnFrom(s: Switch | null | undefined): string | null`
+- `const finalYesFrom = (c: { offday_final_yes?: Switch } = CONFIG as { offday_final_yes: Switch }): string | null =>`
+- `interface FilesYes`
+- `async function readUndos(db: SupabaseClient, week: string): Promise<YesRow[]>`
+- `function filesYes(option: unknown, draft: Draft, picks: YesRow[], day: string, from: string): FilesYes`
+- `const filesSide = (draft: Draft): Body =>`
+- `function filesVerdict(body: unknown): string | null`
+- `async function checkFilesBind(db: SupabaseClient, week: string, id: string, body: Body): Promise<void>`
 
 ### `apps/control-plane/api/board/_offdayItems.ts`
 
@@ -3462,6 +3475,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `async function readProductionPlans(db: SupabaseClient, overlay: Overlay | null, pieceIds: string[], pieces: Body[] = []…`
 - `async function readView(db: SupabaseClient, week: string, env: Record<string, string | undefined> = process.env, fetche…`
 - `async function readWeekIdeas(week: string, env: Record<string, string | undefined> = process.env, fetcher: Fetcher = fe…`
+- `async function readWeekIdeasStrict(week: string, env: Record<string, string | undefined> = process.env, fetcher: Fetche…`
 - `function growthLiveLine(posts: GrowthPost[]): string`
 - `function growthPosted(items: OffdayItem[] | null | undefined, week: string, day: PostedDay): ViewPosted[]`
 
@@ -3579,6 +3593,19 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function recentOutOf(m: Pick<ModelInputs, 'week' | 'ideas' | 'plans' | 'pieces'>, _days: DayView[], items: OffdayItem[]…`
 - `function weekModel(days: DayView[], given: ModelInputs): WeekModel`
 - `function modelProblems(model: WeekModel, days: DayView[]): string[]`
+
+### `apps/control-plane/api/board/_weekPackage.ts`
+
+- `interface WeekPackageConfig`
+- `const WEEK_PACKAGE_CONFIG`
+- `const packageOn = (c: WeekPackageConfig): boolean =>`
+- `const MAX_PACKAGE_BYTES`
+- `type Left`
+- `const conceptId = (lane: string, ideaId: string) =>`
+- `function carouselId(address: unknown): string | null`
+- `function carries(claim: string, words: string): boolean`
+- `interface WeekPackageResult`
+- `async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config:…`
 
 ### `apps/control-plane/api/board/_weekSchedule.ts`
 
