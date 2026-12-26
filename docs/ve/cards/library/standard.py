@@ -1,6 +1,7 @@
 """Shared artwork gates. Optional raster spans replace fitted SVG widths on the host."""
 from collections import defaultdict
 from math import ceil, floor
+import re
 from xml.etree import ElementTree as ET
 
 
@@ -160,7 +161,14 @@ def audit(item, markup, painted=None, raster=None, templates=None):
         headline = root.find(".//text[@data-slot='headline_1']")
         if bar is None or float(bar.get('height')) < zones['content_box'][3]*.25:
             findings.append('chart bar below a quarter of the content zone')
-        if headline is None or headline.get('font-family')!='Anton' or '30' not in (headline.text or ''):
+        # The headline states the number its axis ends on. The template's own sample ends on "30 s", so that number is
+        # 30 unless a story pack gives the axis its own ticks (render.py --carousel-pack, "data"); then it is the
+        # story's number. A chart with no end tick is held to the sample's 30 as before.
+        end_tick = root.find(".//text[@data-align-name='threshold tick']")
+        end_number = re.search(r'\d+(?:\.\d+)?', ''.join(end_tick.itertext()) if end_tick is not None else '')
+        stated = ''.join(headline.itertext()) if headline is not None else ''
+        states = end_number.group() in re.findall(r'\d+(?:\.\d+)?', stated) if end_number else '30' in stated
+        if headline is None or headline.get('font-family')!='Anton' or not states:
             findings.append('missing Anton threshold headline')
         for key in ('0 s','10 s','20 s','threshold tick'):
             tick = root.find(f".//text[@data-align-name='{key}']")

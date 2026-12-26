@@ -206,8 +206,19 @@ class NewCardsTest(unittest.TestCase):
         return make_piece.build_pack(path, None, self.dir / 'out', card=card)
 
     def picture(self, template):
+        """The story's original picture with its source and credit, as a meme takes it."""
         self.library.setdefault('images', {})[template] = {
             'photo_1': {'src': 'thing.png', 'source': 'https://example.com/report', 'credit': 'Example Lab'}}
+
+    def made_picture(self, template, size=(2048, 2560), **changes):
+        """A picture made for the piece with the record of how it was made, as a chapter card takes it."""
+        from PIL import Image
+        Image.new('RGB', size, 'white').save(self.dir / 'made.png')
+        style = {i['id']: i for i in make_piece.registry()['items']}[template]['slots']['photo_1']['imagery_style']
+        record = {'src': 'made.png', 'imagery_style': style, 'prompt': 'A synthetic picture of a thing', 'model': 'Synthetic',
+                  'date': '2026-12-26', 'credits': 0}
+        record.update(changes)
+        self.library.setdefault('images', {})[template] = {'photo_1': {k: v for k, v in record.items() if v is not None}}
 
     def test_every_card_is_live_and_a_data_device_always_needs_the_pieces_numbers(self):
         items = {i['id']: i for i in make_piece.registry()['items']}
@@ -218,11 +229,23 @@ class NewCardsTest(unittest.TestCase):
                     _, problems = make_piece.device_data({'library': {}}, self.dir, items[template], {}, self.dir, {})
                     self.assertIn('sample data', problems[0])
 
+    def test_the_librarys_own_sample_labels_fit_on_every_axis_by_the_rule_a_piece_is_held_to(self):
+        for item in make_piece.registry()['items']:
+            for op in item.get('scene') or []:
+                if op['kind'] in make_piece.TICK_SIZE and item.get('status') != 'retired':
+                    with self.subTest(template=item['id']):
+                        self.assertIsNone(make_piece._tick_room(['0 s', '10 s', '20 s', '30 s'], op['kind'], op, item))
+                        self.assertIn('too long', make_piece._tick_room(['0 s', '10 s', '2000000000 s', '3000000000 s'], op['kind'], op, item))
+                        self.assertIn('too long', make_piece._tick_room(['0 s', '100000000000000000 s', '2 s', '3 s'], op['kind'], op, item))
+
     def test_a_meme_is_its_caption_and_the_storys_own_picture(self):
         for template in ('social-meme', 'social-meme-tall'):
             with self.subTest(template=template):
                 self.library = {template: {'headline_1': 'When you realise the meeting was an email:'}}
                 with self.assertRaisesRegex(make_piece.PieceError, "never the template's sample picture"):
+                    self.pack(template)
+                self.library['images'] = {template: {'photo_1': {'src': 'thing.png'}}}
+                with self.assertRaisesRegex(make_piece.PieceError, 'original picture, so it needs "source"'):
                     self.pack(template)
                 self.picture(template)
                 pack, outputs, _ = self.pack(template)
@@ -260,6 +283,21 @@ class NewCardsTest(unittest.TestCase):
                 self.library['data'] = {'social-number': {'threshold-axis': dict(axis, **wrong)}}
                 with self.assertRaisesRegex(make_piece.PieceError, said):
                     self.pack('social-number')
+        # Labels that would be drawn on top of each other are refused: the axis is 918 px wide, its labels are 48 px
+        # DM Mono (28.8 px a character) and no Library gate measures whether two of them meet.
+        self.library['social-number']['headline_1'] = '900000 kbps'
+        self.library['data'] = {'social-number': {'threshold-axis': dict(axis, ticks=['0 kbps', '300000 kbps', '600000 kbps', '900000 kbps'])}}
+        with self.assertRaisesRegex(make_piece.PieceError, 'too long to sit side by side: this axis has room for 10 characters'):
+            self.pack('social-number')
+        self.library['social-number']['headline_1'] = '400 %'
+        self.library['data'] = {'social-number': {'threshold-axis': dict(axis, ticks=['100 %', '200 %', '300 %', '400 %'])}}
+        self.assertEqual(self.pack('social-number')[0]['data']['social-number']['threshold-axis']['ticks'][-1], '400 %')
+        self.library['social-number']['headline_1'] = '4000 %'
+        self.library['data'] = {'social-number': {'threshold-axis': dict(axis, ticks=['1000 %', '2000 %', '3000 %', '4000 %'])}}
+        with self.assertRaisesRegex(make_piece.PieceError, 'they are 6 and 6 characters'):
+            self.pack('social-number')
+        self.library['social-number']['headline_1'] = '60 %'
+        self.library['data'] = {'social-number': {'threshold-axis': axis}}
         self.library['data'] = {'social-number': {'threshold-axis': axis, 'meter': {'count': 3, 'played': 1, 'source': 'maker'}}}
         with self.assertRaisesRegex(make_piece.PieceError, 'draws no such device'):
             self.pack('social-number')
@@ -298,8 +336,25 @@ class NewCardsTest(unittest.TestCase):
                 self.library = {template: {'label_1': 'Chapter 2', 'headline_1': 'Who checks the checker?'}}
                 with self.assertRaisesRegex(make_piece.PieceError, "never the template's sample picture"):
                     self.pack(template)
+                # The Library's page takes only a picture made for the piece in this slot, 4:5 at 2K, with its record.
                 self.picture(template)
+                with self.assertRaisesRegex(make_piece.PieceError, 'needs the record of how it was made'):
+                    self.pack(template)
+                self.made_picture(template, prompt=None)
+                with self.assertRaisesRegex(make_piece.PieceError, 'needs the record of how it was made'):
+                    self.pack(template)
+                self.made_picture(template, imagery_style=99)
+                with self.assertRaisesRegex(make_piece.PieceError, 'the style this slot takes'):
+                    self.pack(template)
+                self.made_picture(template, size=(1600, 900))
+                with self.assertRaisesRegex(make_piece.PieceError, '1600 x 900: this slot takes a 4:5 picture'):
+                    self.pack(template)
+                self.made_picture(template, size=(800, 1000))
+                with self.assertRaisesRegex(make_piece.PieceError, 'at least 2048 pixels'):
+                    self.pack(template)
+                self.made_picture(template)
                 pack, outputs, _ = self.pack(template)
+                self.assertEqual(pack['images'][template]['photo_1']['src'], '../made.png')
                 self.assertEqual(outputs, [(template, f'card/{template}.png'), (template, f'card/{template}.mp4')])
                 out = self.dir / 'out'
                 entries = make_piece.post_pack_entries(pack['piece']['set'], [out / name for _, name in outputs], out, [])

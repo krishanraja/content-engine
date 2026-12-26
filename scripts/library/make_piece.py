@@ -28,6 +28,9 @@ One card (Ruling, Krish, 2026-12-17: build the single-image command, starting wi
                       number post, and video-wide-chapter and video-vertical-chapter the chapter cards of a cut,
                       which also write card/<template>.mp4, the template's own 25 frames a second entrance.
                       A new card always takes its picture from the piece, never the template's sample picture.
+                      A meme takes the story's original picture with its source and credit. A chapter card and a
+                      sourced news card take a picture made for the piece: 4:5, at least 2048 pixels on its long
+                      side, with its imagery_style, prompt, model, date and credits (the Library page's own rule).
 
 What it reads from the piece's cover-facts.json:
   cover.proof                                          the piece's checked proof (receipt.proof_of): recorded
@@ -42,7 +45,8 @@ What it reads from the piece's cover-facts.json:
                                                        of the proof's key line, so the reading floor is checked
   library.data                                         the piece's own sourced numbers for a data device, per
                                                        template: {"<template id>": {"threshold-axis": {"ticks":
-                                                       four evenly spaced labels ending on the headline's number,
+                                                       four evenly spaced labels ending on the headline's number
+                                                       and short enough to sit side by side on the axis,
                                                        "source": a key of the piece's sources}, "scale": the same,
                                                        "timeline": {"start", "end", "source"}, "meter": [{"count",
                                                        "played", "source"}] one per meter in the template's order,
@@ -89,6 +93,11 @@ HOUSE_PICTURE_CARDS = ('social-quote', 'social-receipt')
 MAX_METER_BARS = 40  # PRODUCTION-PLAYBOOK.md, "Data devices": a meter holds at most 40 bars.
 # One number with one short unit, as an axis prints it: "30 s", "60 %", "$5", "1.5 bn".
 TICK = re.compile(r'^(?P<before>[£$€]?)(?P<number>\d+(?:\.\d+)?)(?P<after> ?[A-Za-z%]{0,4})$')
+# How the Library sets an axis label (motion.js, sceneGraphic): DM Mono, in which every character is 0.6 of the type
+# size wide, at 48 px on a threshold axis and 33 px on a scale, both for a template 1080 px wide and scaled with it.
+MONO_ADVANCE = 0.6
+TICK_SIZE = {'threshold-axis': 48, 'scale': 33}
+TICK_GAP = 0.5  # the least gap between two labels, in characters
 # The two ends of a timeline: a clock time, a year or a short amount, five characters at most as in the template.
 END_LABEL = re.compile(r'^[0-9A-Za-z£$€%.:]{1,5}$')
 
@@ -158,8 +167,30 @@ def _sourced(facts, entry, where):
     return None
 
 
-def _ticks(entry, headline, where):
-    """Four evenly spaced axis labels that end on the number the headline shows. Returns (ticks, problem)."""
+def _tick_room(ticks, kind, op, item):
+    """Why these four labels do not fit side by side on this axis, or None. The template draws the first three from
+    the left of their marks and the last from the right of its mark, a third of the axis apart, and no Library gate
+    measures whether two of them meet. So each label, and a gap of at least half a character after it, must end
+    before the next label starts. (The tightest of the Library's own sample axes keeps three quarters of a character.)"""
+    step = op['rect'][2] / 3
+    advance = MONO_ADVANCE * TICK_SIZE[kind] * item['width'] / 1080
+    wide = [len(t) for t in ticks]
+    gap = TICK_GAP * advance
+    # The first two labels each have a whole step. The third shares the last step with the fourth, which is drawn back
+    # from the right end of the axis.
+    alone = max(wide[0], wide[1]) * advance + gap
+    shared = (wide[2] + wide[3]) * advance + gap
+    if alone > step or shared > step:
+        room = int((step - gap) // advance)
+        return (f'the labels are too long to sit side by side: this axis has room for {room} characters between two marks, '
+                f'which the third and fourth labels share (they are {wide[2]} and {wide[3]} characters, and the longest of '
+                f'the first two is {max(wide[0], wide[1])}). Use a shorter unit or a rounder number')
+    return None
+
+
+def _ticks(entry, headline, where, kind=None, op=None, item=None):
+    """Four evenly spaced axis labels that end on the number the headline shows, short enough to sit side by side on
+    the axis of this template. Returns (ticks, problem)."""
     ticks = entry.get('ticks') if isinstance(entry, dict) else None
     if not isinstance(ticks, list) or len(ticks) != 4 or not all(isinstance(t, str) for t in ticks):
         return None, f'{where} needs "ticks", the four labels of its axis from left to right'
@@ -176,6 +207,10 @@ def _ticks(entry, headline, where):
     if parts[-1]['number'] not in re.findall(r'\d+(?:\.\d+)?', headline or ''):
         return None, (f'{where}: the last tick ({ticks[-1]}) is the number its headline_1 states, '
                       'because the filled bar runs the whole axis')
+    if op is not None:
+        crowded = _tick_room(ticks, kind, op, item)
+        if crowded:
+            return None, f'{where}: {crowded}'
     return ticks, None
 
 
@@ -278,7 +313,7 @@ def device_data(facts, base, item, words, out_dir, evidence):
                 else:
                     made.append({'start': ends[0], 'end': ends[1], 'source': one['source']})
             else:  # threshold-axis, scale
-                ticks, wrong = _ticks(one, words.get('headline_1'), here)
+                ticks, wrong = _ticks(one, words.get('headline_1'), here, kind, [op for op in ops if op['kind'] == kind][n - 1], item)
                 if wrong:
                     problems.append(wrong)
                 else:
@@ -359,7 +394,7 @@ def card_pack(facts, base, template, library, out_dir, evidence):
     if template not in by_id:
         raise PieceError(f'{template} is not a live Library template')
     content, images, data = fill(facts, base, [template], library, out_dir, evidence, 'the card',
-                                 own_pictures=template not in HOUSE_PICTURE_CARDS)
+                                 own_pictures=template not in HOUSE_PICTURE_CARDS, checked_pictures=True)
     outputs = [(template, f'card/{template}.png')]
     if (by_id[template].get('motion') or {}).get('tracks'):
         # A moving card (a chapter card in a cut) is also filmed, by the template's own timeline at 25 fps.
@@ -407,9 +442,42 @@ def _headshot(item, library):
     return problems
 
 
-def fill(facts, base, order, library, out_dir, evidence, what, own_pictures=False):
+def _picture_record(item_id, slot, rule, record, src):
+    """Why the Library's page would refuse this picture record, or None: the page's own two rules (imagery.js,
+    acceptCarouselImage, and library.html, loadCarouselImage), said here in plain words before anything is drawn. A
+    slot marked source_only takes the story's original picture with its source and credit. Every other picture slot
+    takes a picture made for the piece, 4:5 and at least 2048 pixels on its long side, with the record of how it was
+    made."""
+    where = f'library.images.{item_id}.{slot}'
+    if rule.get('source_only'):
+        if not all(isinstance(record.get(key), str) and record[key].strip() for key in ('source', 'credit')):
+            return f'{where} is the story\'s original picture, so it needs "source", where it was published, and "credit"'
+        return None
+    made = (record.get('imagery_style') == rule.get('imagery_style')
+            and all(isinstance(record.get(key), str) and record[key].strip() for key in ('prompt', 'model', 'date'))
+            and isinstance(record.get('credits'), (int, float)) and not isinstance(record.get('credits'), bool)
+            and record['credits'] >= 0)
+    if not made:
+        return (f'{where} is a picture made for the piece, so it needs the record of how it was made: "imagery_style" '
+                f'{rule.get("imagery_style")} (the style this slot takes, IMAGERY.md), "prompt", "model", "date" and '
+                '"credits", what it cost. A photograph with a source and a credit is not taken by this slot')
+    from PIL import Image
+    try:
+        with Image.open(src) as picture:
+            width, height = picture.size
+    except OSError as error:
+        return f'{where}: the picture could not be read: {error}'
+    if abs(width / height - 0.8) > 0.006 or max(width, height) < 2048:
+        return (f'{where} is {width} x {height}: this slot takes a 4:5 picture at least 2048 pixels on its long side '
+                '(2048 x 2560 is the house size)')
+    return None
+
+
+def fill(facts, base, order, library, out_dir, evidence, what, own_pictures=False, checked_pictures=False):
     """Every template in order filled from the piece's facts, or PieceError naming each missing slot. With
-    own_pictures, every picture slot must come from the piece too (never the template's sample picture)."""
+    own_pictures, every picture slot must come from the piece too (never the template's sample picture). With
+    checked_pictures, each picture record is held to the Library page's own rule for its slot before anything is
+    drawn."""
     by_id = {item['id']: item for item in library['items'] if item.get('status') != 'retired'}
     given = facts.get('library') or {}
     if not isinstance(given, dict) or not isinstance(given.get('images', {}), dict):
@@ -461,6 +529,11 @@ def fill(facts, base, order, library, out_dir, evidence, what, own_pictures=Fals
             if not src.is_file():
                 problems.append(f'{item_id} {slot}: the picture is missing: {src}')
                 continue
+            if checked_pictures:
+                wrong = _picture_record(item_id, slot, item['slots'][slot], record, src)
+                if wrong:
+                    problems.append(wrong)
+                    continue
             record['src'] = relative(src, out_dir)
             images.setdefault(item_id, {})[slot] = record
     if problems:
