@@ -8,7 +8,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { withApprovals } from './_approvals'
 import { buildView, type ViewInputs } from '../../apps/control-plane/api/board/_view'
 import { modelProblems } from '../../apps/control-plane/api/board/_weekModel'
-import { checkEditionBind, editionDate, editionPaths, editionState, editionView, lastDraftRun, livePieces, parseEdition, readEdition, sha256, type EditionRead } from '../../apps/control-plane/api/board/_edition'
+import { answerWithin, checkEditionBind, editionDate, editionPaths, editionState, editionView, heldFrom, liveOfView, livePieces, parseEdition, readEdition, sha256, type EditionRead } from '../../apps/control-plane/api/board/_edition'
 import { EDITION_DOC, hisOnlyRefusal, validBody } from '../../apps/control-plane/api/board/_contracts'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
 import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
@@ -93,10 +93,12 @@ describe('a week with no piece, and the edition\'s state beside the edition', ()
   })
 
   it('names each state, and never claims a send nothing reported', () => {
-    const late = new Date('2026-11-14T03:00:00Z'), early = new Date('2026-11-13T12:00:00Z')
+    const late = new Date('2026-11-14T13:00:00Z'), early = new Date('2026-11-14T12:59:59Z')
     const e = read(bytes)
     const at = (picks: Body[], now = late) => editionState(editionView(e, picks as never, WEEK), WEEK, null, now)
-    expect(lastDraftRun(WEEK).toISOString()).toBe('2026-11-13T23:47:00.000Z')
+    // Held from Saturday 08:00 New York, winter and summer: a run that started late may still be drafting until then.
+    expect([heldFrom(WEEK), heldFrom('2026-07-06')].map(d => d.toISOString())).toEqual(['2026-11-14T13:00:00.000Z', '2026-07-11T12:00:00.000Z'])
+    expect(editionState(null, WEEK, 2, new Date('2026-11-13T23:48:00Z')).state).toBe('not_made')
     expect(at([])).toMatchObject({ state: 'made', piece_ran: true, sent_at: null })
     expect(at([hisPress(e.draft.sha256)])).toMatchObject({ state: 'approved', approved_at: '2026-11-14T12:05:00Z' })
     expect(at([hisPress('e'.repeat(64))])).toMatchObject({ state: 'made', why: expect.stringMatching(/waits for a new approval/) })
@@ -110,6 +112,18 @@ describe('a week with no piece, and the edition\'s state beside the edition', ()
   it('counts a live piece as the Friday run does: the day\'s own piece, live', () => {
     const day = (day: string, state: string, piece_id: string | null = 'A1') => ({ day, piece_id, pieces: [{ id: 'a1', stage: { state } }] })
     expect(livePieces([day('mon', 'live'), day('wed', 'scheduled'), day('fri', 'live', null), day('tue', 'live')])).toBe(1)
+  })
+
+  it('never counts pieces in a week it could not read', () => {
+    const days = [{ day: 'mon', piece_id: 'a1', pieces: [{ id: 'a1', stage: { state: 'live' } }] }]
+    expect(liveOfView({ days, sources: { approvals: true, pieces: true, presses: true, posted: true } })).toBe(1)
+    for (const k of ['approvals', 'pieces', 'presses', 'posted']) expect(liveOfView({ days: [], sources: { approvals: true, [k]: false } })).toBeNull()
+  })
+
+  it('answers unknown, not late, when the week takes too long to read', async () => {
+    expect(await answerWithin(new Promise<number>(() => {}), 5)).toBeNull()
+    expect(await answerWithin(Promise.reject(new Error('down')), 50)).toBeNull()
+    expect(await answerWithin(Promise.resolve(2), 50)).toBe(2)
   })
 })
 
@@ -226,8 +240,8 @@ describe('the board refuses a press bound to anything but the edition as it stan
   afterEach(() => {
     for (const k of ['ACCESS_CODE', 'GROWTH_WRITEBACK_TOKEN']) { if (previous[k] === undefined) delete process.env[k]; else process.env[k] = previous[k] }
   })
-  const call = async (db: unknown, req: Body) => {
-    const handler = createBoardHandler(async () => db as never)
+  const call = async (db: unknown, req: Body, now?: string) => {
+    const handler = createBoardHandler(async () => db as never, now ? { now: () => Date.parse(now) } as never : undefined)
     let status = 0; let out: unknown = null; const headers: Record<string, string> = {}
     const res = { setHeader(k: string, v: string) { headers[k.toLowerCase()] = v }, status(code: number) { status = code; return this },
       json(v: unknown) { out = v }, send(v: unknown) { out = v }, end() {}, redirect() {} } as unknown as VercelResponse
@@ -247,7 +261,7 @@ describe('the board refuses a press bound to anything but the edition as it stan
   it('GET /api/board/<Monday>/edition serves the item, the draft\'s exact bytes and the preview, to him or to Growth\'s key only', async () => {
     process.env.ACCESS_CODE = 'synthetic-board-test'
     process.env.GROWTH_WRITEBACK_TOKEN = 'growth-key-x'
-    const get = (id: string, headers: Body, db = store(bytes, { press: hisPress(sha) })) => call(db, { method: 'GET', headers, query: { week: WEEK, op: 'edition', ...(id ? { id } : {}) } })
+    const get = (id: string, headers: Body, db = store(bytes, { press: hisPress(sha) }), now?: string) => call(db, { method: 'GET', headers, query: { week: WEEK, op: 'edition', ...(id ? { id } : {}) } }, now)
     const growth = { authorization: 'Bearer growth-key-x' }
     const item = await get('', growth)
     expect(item.status).toBe(200)
@@ -256,10 +270,20 @@ describe('the board refuses a press bound to anything but the edition as it stan
     expect((item.out as Body).edition_state).toMatchObject({ edition_date: SATURDAY, state: 'approved', piece_ran: true, sent_at: null })
     vi.stubGlobal('fetch', async () => { throw new Error('no network in this test') })
     // A store that answers every read with nothing: no edition filed and no piece live, so the week is held.
-    const empty: Body = { from: () => { const q: Body = new Proxy({}, { get: (_o, k) => k === 'then' ? (r: (v: unknown) => void) => r({ error: null, data: [] })
+    const asked: string[] = []
+    const answers = (fails: string[] = [], approvals: unknown = []): Body => ({ from: (table: string) => { asked.push(table); const q: Body = new Proxy({}, { get: (_o, k) => k === 'then'
+      ? (r: (v: unknown) => void) => r(fails.includes(table) ? { error: { message: 'down' }, data: null } : { error: null, data: [] })
       : k === 'maybeSingle' || k === 'single' ? async () => ({ error: null, data: null }) : () => q }); return q },
-    rpc: async () => ({ error: null, data: null }), storage: { from: () => ({ download: async () => ({ error: null, data: null }) }) } }
-    const none = await get('', growth, empty as never)
+    rpc: async () => ({ error: null, data: approvals }), storage: { from: () => ({ download: async () => ({ error: null, data: null }) }) } })
+    const after = '2026-11-14T13:00:00Z'
+    const none = await get('', growth, answers() as never, after)
+    // The same week when his approvals, its pieces or its ticks cannot be read: unknown, never "no piece went live".
+    for (const down of [answers([], null), answers(['content_ideas']), answers(['board_ticks'])])
+      expect((await get('', growth, down as never, after)).out).toMatchObject({ edition: null, edition_state: { state: 'unknown', piece_ran: null } })
+    // Before the send time the week is not read at all: not made says all there is to say.
+    asked.length = 0
+    expect((await get('', growth, answers() as never, '2026-11-14T00:30:00Z')).out).toMatchObject({ edition_state: { state: 'not_made', piece_ran: null } })
+    expect(asked).not.toContain('content_ideas')
     vi.unstubAllGlobals()
     expect(none).toMatchObject({ status: 200, out: { edition: null, edition_state: { edition_date: SATURDAY, state: 'held', piece_ran: false } } })
     const draft = await get('draft', { cookie: cookie() })

@@ -10,7 +10,7 @@ import { signMedia } from './_media.js'
 import { ManifestBindError, checkPublishBind } from './_manifest.js'
 import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
-import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionState, editionView, livePieces, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
+import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionState, editionView, answerWithin, heldFrom, liveOfView, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
 import { editionPreview } from './_editionPreview.js'
 import { NoteBindError, checkNoteBind } from './_note.js'
 import { ShowGateError, checkProofShown } from './_showGate.js'
@@ -269,9 +269,10 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
           if (picks.error) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
           const shown = editionView(found, (picks.data || []) as never, week)
           // Beside it, the edition's state in words (not made, held and why, made, approved). The week is read only when
-          // there is no edition, to say whether a piece went live.
-          const live = shown ? null : await readView(db, week, process.env, undefined, undefined, NO_DRIVE).then(v => livePieces(v.days)).catch(() => null)
-          return res.status(200).json({ ok: true, week, edition: shown, edition_state: editionState(shown, week, live, deps.now ? new Date(deps.now()) : new Date()) })
+          // there is no edition and its send time has passed, to say whether a piece went live.
+          const now = deps.now ? new Date(deps.now()) : new Date()
+          const live = shown || now < heldFrom(week) ? null : await answerWithin(readView(db, week, process.env, undefined, undefined, NO_DRIVE).then(liveOfView))
+          return res.status(200).json({ ok: true, week, edition: shown, edition_state: editionState(shown, week, live, now) })
         }
         if (!found) return res.status(404).json({ ok: false, error: 'edition_not_found' })
         if (file === 'draft') {

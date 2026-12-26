@@ -43,7 +43,9 @@ measurement, learning, `mix.json` and experiments) and reports performance back.
   `channels` holds only `substack-notes`, with `words`, `alt_text` null and `assets` empty. `approval_sha256` is the digest
   of Krish's own press, Approve this Note (`picks/<day>-note`, kind `approve_note`), which binds that manifest and the
   Note's record. The words carry no web address. The link is in the record beside the manifest, `0 Publish/daily-note.json`,
-  as `link.field` (`linkAttachment`) and `link.url`; its `manifest_sha256` is the draft the press binds. Growth's manifest
+  as `link.field` (`linkAttachment`) and `link.url`, the same address Growth's channel link rule builds for the slot
+  (`utm_content` is `daily-note-<date>-substack-notes`); its `manifest_sha256` is the draft the press binds. The manifest is
+  sealed only while what the Note was drawn from, and its own day, still stand on the board. Growth's manifest
   reader accepts this shape today. Growth does not read the record yet: until it does, its own `LINK_FIELD` step has to
   build the link card's address.
 - **In the sealed piece manifest.** `0 Publish/manifest.json`, schema `content-engine-piece-manifest/1.1` when a channel
@@ -322,8 +324,10 @@ none of it.
    `checked_at`; the evidence is for checking and is not printed apart from the claim's own sentence.
    In a week when no piece went live the edition is held, and the run's summary carries one ask for Krish. Only if he sets
    `no_piece_week` to `news_only` does such a week make an edition: it has no `piece` section, and one more top-level key,
-   `no_piece` (`piece_ran`: false, and `drawn_from`, the approved stories it uses). A builder that meets that key must not
-   add or mention a piece.
+   `no_piece` (`piece_ran`: false, and `drawn_from`, the approved stories it uses), and each claim then also carries
+   `approved_id`, the approved story it comes from. A builder that meets that key must not add or mention a piece.
+   **Growth refuses such a package today**: its `jobs/edition.md`, part A, step 3, asks for one to three `piece` sections
+   and stops with `package_refused`. So `news_only` sends nothing until that runbook changes in Growth's own repository.
    Written and checked by `scripts/edition/edition.py` (`check`, `package`); every setting is a row in
    `config/weekly-edition.json`.
 2. **Where it is.** The library, like a post: `3 Posts/<edition_date> Sat edition - makeyourmindup weekly/0 Publish/
@@ -336,7 +340,9 @@ none of it.
    `GET /api/board/<Monday>/edition/draft` (with `X-Content-SHA256`) and the preview at `/edition/preview`, on the same
    key. Build from those bytes and hash what you got. Beside `edition`, the same answer carries `edition_state` (26 Dec
    2026): `state` is `not_made`, `held`, `made`, `approved` or `unknown`, with `why` in one sentence, `piece_ran`,
-   `approved_at` and `sent_at`. `edition` is unchanged, and scheduling still follows item 4 only. `sent_at` stays null and
+   `approved_at` and `sent_at`. With no email filed it is `not_made` until Saturday 08:00 New York, the send time, because
+   a Friday run can start hours late, and `held` after it. It is `unknown`, with `piece_ran` null, when the week could not
+   be read or took too long to read: never take that for a week with no piece. `edition` is unchanged, and scheduling still follows item 4 only. `sent_at` stays null and
    the state `sent` is never claimed until Growth reports a send here (item 7).
 4. **His press.** **Approve for send** on the Saturday card, `picks/sat-edition` (kind `approve_send`), bound to
    `edition_sha256`. Schedule only when the item's `state` is `approved` and its `sha256` and `approved_sha256` both

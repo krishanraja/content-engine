@@ -121,13 +121,17 @@
       "news_only"
     ],
     "why": "What happens in a week when no Monday, Wednesday or Friday piece went live. hold, the default and today's behaviour: no email is drafted, and the run writes one ask for Krish. news_only: the email is drafted only from what Krish has approved that week, and its own data says that no piece ran. A news_only week with nothing approved still holds. Krish has not chosen news_only; only he changes this row.",
-    "approved_sources": "The stories of a Saturday good-news option Krish approved, and the news stories he chose to keep for this email (picks/edition-steer, keep). Each is still checked against its primary source the same day.",
+    "approved_sources": "The stories of a Saturday good-news option Krish approved, and the news stories he chose to keep for this email (picks/edition-steer, keep). Each is still checked against its primary source the same day. Every item in the email names the approved story it comes from (approved_id) and cites the address that story carries.",
     "thread_min_words": 120,
     "never_implies": [
-      "\\b(?:this|the|our|my) week['\u2019]s pieces?\\b",
-      "\\b(?:our|my|the) (?:monday|wednesday|friday|latest|new|full) (?:piece|article|essay|video)\\b",
-      "\\b(?:monday|wednesday|friday)['\u2019]s (?:piece|article|essay|video)\\b",
-      "\\b(?:we|i) (?:published|wrote about|looked at|covered)\\b"
+      "\\b(?:this|the|our|my|last) week['\u2019]s (?:pieces?|articles?|essays?|videos?|films?)\\b",
+      "\\b(?:our|my|the|this|that) (?:monday|wednesday|friday|latest|new|full|recent) (?:pieces?|articles?|essays?|videos?)\\b",
+      "\\b(?:monday|wednesday|friday)['\u2019]s (?:piece|article|essay|video|film)\\b",
+      "\\b(?:our|my) (?:own )?(?:\\w+ )?(?:pieces?|articles?|essays?|videos?|films?)\\b",
+      "\\b(?:we|i)(?:['\u2019]ve| have)? (?:also |just |already )?(?:published|wrote|written|covered|looked at|argued|filmed|recorded|posted)\\b",
+      "\\b(?:we|i)(?:['\u2019]ve| have)? (?:also |just |already )?(?:ran|run|did|made|put out|released|shared) (?:a|an|the|this|that|our|my) (?:\\w+ )?(?:piece|article|essay|video|film)\\b",
+      "\\b(?:on|last|this) (?:monday|wednesday|friday),? (?:we|i)\\b",
+      "\\b(?:we|i) (?:said|showed|explained|asked|told you)\\b[^.?!]*\\b(?:on|last|this) (?:monday|wednesday|friday)\\b"
     ]
   },
   "hold_ask": {

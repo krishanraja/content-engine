@@ -33,7 +33,7 @@
     {
       "day": "sat", "date": "2026-11-14", "series": "", "piece_id": null, "title": "",
       "pieces": [], "posted": [],
-      "options": [{"id": "goodnews", "doc_id": "off-sat-goodnews", "title": "Good things AI did this week", "status": "approved", "stories_due": "2026-11-07", "stories_fresh": true,
+      "options": [{"id": "goodnews", "doc_id": "off-sat-goodnews", "title": "Good things AI did this week", "status": "approved", "outcome": {"id": "approved", "label": "Approved by you, Friday 13 November"}, "stories_due": "2026-11-07", "stories_fresh": true,
         "stories": [
           {"headline": "A reading club in five languages", "what": "Volunteers used an AI translation app to run a weekly reading club for refugee children in five languages.", "date": "2026-11-06", "source": "Example Reading Trust", "href": "https://example.org/reading-trust/clubs", "media_kind": "photo"},
           {"headline": "A bakery cut its waste by a fifth", "what": "A small bakery planned its orders with an AI assistant and threw away a fifth less bread in three months.", "date": "2026-11-05", "source": "Example Bakery", "href": "https://example.org/bakery/results", "media_kind": "photo"},

@@ -4,6 +4,7 @@ import edition from '../../../../config/weekly-edition.json' with { type: 'json'
 import { EDITION_DOC, EDITION_KIND } from './_contracts.js'
 import { approvedWhen } from './_gate.js'
 import { RADAR_LANE, editionTakes, readRadarMoves, type RadarMove } from '../../lib/radar.js'
+import { localTime } from './_weekSchedule.js'
 
 // The weekly edition on the Saturday card, and his one press, Approve for send (contract 1.35.0).
 //
@@ -224,7 +225,7 @@ export function editionView(found: EditionRead | null | undefined, picks: PickDo
  *  /api/board/<Monday>/edition. `edition` itself is unchanged. */
 export interface EditionState {
   edition_date: string
-  /** not_made: not drafted yet; held: the Friday run is over and there is nothing to send, with why; made: drafted and
+  /** not_made: not drafted yet; held: its send time has passed with nothing to send, with why; made: drafted and
    *  waiting for his press; approved: his press binds exactly this draft; unknown: the week could not be read. */
   state: 'not_made' | 'held' | 'made' | 'approved' | 'sent' | 'unknown'
   why: string
@@ -235,13 +236,22 @@ export interface EditionState {
   sent_at: string | null
 }
 
-/** When the last scheduled Friday run starts (draft_run.crons_utc), as an instant. */
-export function lastDraftRun(week: string): Date {
-  const [minute, hour] = edition.draft_run.crons_utc[edition.draft_run.crons_utc.length - 1]!.split(' ').map(Number)
-  const d = new Date(`${week}T00:00:00Z`)
-  d.setUTCDate(d.getUTCDate() + 4)
-  d.setUTCHours(hour!, minute!)
-  return d
+/** From when a week with no email is held: its send time, Saturday 08:00 New York. Until then a Friday run may still be
+ *  late or at work: GitHub starts it hours late at times, and it may take 150 minutes. */
+export function heldFrom(week: string): Date {
+  return new Date(localTime(editionDate(week), edition.send.time, edition.send.timezone))
+}
+
+/** How many pieces went live, or null when the week's view could not read what decides it. */
+export function liveOfView(v: { sources: Record<string, boolean>; days: Parameters<typeof livePieces>[0] }): number | null {
+  return ['approvals', 'pieces', 'presses', 'posted'].some(k => v.sources[k] === false) ? null : livePieces(v.days)
+}
+
+/** A read's answer, or null when it fails or takes longer than `ms`: Growth's reader stops waiting after 20 seconds. */
+export async function answerWithin<T>(read: Promise<T>, ms = 12_000): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const late = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), ms) })
+  try { return await Promise.race([read.catch(() => null), late]) } finally { clearTimeout(timer) }
 }
 
 /** The week's edition state. Pure. `live` is how many of the week's pieces went live, or null when the week was not read. */
@@ -250,9 +260,9 @@ export function editionState(e: ViewEdition | null, week: string, live: number |
   if (e && sentAt) return { ...base, state: 'sent', why: 'The email was sent.' }
   if (e?.state === 'approved') return { ...base, state: 'approved', why: 'Krish approved exactly this email for sending.' }
   if (e) return { ...base, state: 'made', why: e.state === 'changed' ? 'The email changed after Krish approved it, so it waits for a new approval.' : 'The email is drafted and waits for Krish to approve it.' }
-  if (now < lastDraftRun(week)) return { ...base, state: 'not_made', why: 'The email is not drafted yet. The last run that drafts it is on Friday night.' }
+  if (now < heldFrom(week)) return { ...base, state: 'not_made', why: 'The email is not drafted yet. The last run that drafts it starts on Friday night and can finish on Saturday morning.' }
   if (live === null) return { ...base, state: 'unknown', why: 'There is no email for this week, and the week could not be read to say why.' }
-  return { ...base, state: 'held', why: live > 0 ? 'The Friday run is over and no finished email was filed, so nothing will be sent.'
+  return { ...base, state: 'held', why: live > 0 ? 'The send time has passed and no finished email was filed, so nothing will be sent.'
     : edition.no_piece_week === 'news_only' ? 'No Monday, Wednesday or Friday piece went live this week, and no news-only email was filed, so nothing will be sent.'
       : 'No Monday, Wednesday or Friday piece went live this week, so the email is held and nothing will be sent.' }
 }

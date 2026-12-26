@@ -369,6 +369,9 @@ export interface ViewInputs {
   ideas: Body | null
   locks: Partial<Record<PostedDay, string | null>>
   runs: Partial<Record<JobName, RunInfo>>
+  /** Which of the week's own records failed to read, so an empty list is never taken for "none" (sources.pieces: the
+   *  week's pieces; sources.presses: his presses; sources.posted: what was posted). Left out, all were read. */
+  unread?: Array<'pieces' | 'presses' | 'posted'>
   north_star: { current: number; target: number; measured?: number } | null
   /** Which series days have research in the week's folder (docs/plans/<week>-week/<day>-research.md). */
   research_files?: Partial<Record<PostedDay, boolean>>
@@ -1167,7 +1170,8 @@ export function buildView(i: ViewInputs): WeekView {
   moved.sort((a, b) => b.at.localeCompare(a.at))
   return { contract_version: VIEW_CONTRACT_VERSION, week: i.week, as_of: i.now.toISOString(), days, yours, moved: moved.slice(0, 10), north_star: i.north_star, runs: i.runs,
     sources: { ideas: Boolean(i.ideas), runs: Object.keys(i.runs).length > 0, store: Boolean(i.overlay), approvals: Array.isArray(i.approvals), drive: Array.isArray(i.drive_posts),
-      items: Array.isArray(i.items), sign_offs: Boolean(i.sign_offs) },
+      items: Array.isArray(i.items), sign_offs: Boolean(i.sign_offs),
+      ...Object.fromEntries((['pieces', 'presses', 'posted'] as const).map(k => [k, !i.unread?.includes(k)])) },
     revision: i.revision ?? null, sign_offs: i.sign_offs ?? null, model, mix: i.mix ?? null }
 }
 
@@ -1393,16 +1397,18 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     if (!b) return w
     try { return JSON.stringify(mergeWeekPlan(JSON.parse(b), JSON.parse(m), JSON.parse(w))) } catch { return w }
   })()
+  const unread = new Set<'pieces' | 'presses' | 'posted'>()
+  const rows = <T,>(of: 'pieces' | 'presses' | 'posted', r: { error: unknown; data: T[] | null }): T[] => { if (r.error) unread.add(of); return r.error ? [] : r.data || [] }
   const [pieces, picks, queue, history, ideasText, nowText, runs, ...locks] = await Promise.all([
     // The week's pieces, and the records of its off-day video posts, linked to it and never scheduled (_offdayPiece.ts).
     Promise.all([
       db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun')).then(r => (r.error ? [] : r.data || [])),
+        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun')).then(r => rows('pieces', r)),
       db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .eq('meta->offday_link->>week', week).limit(60).then(r => (r.error ? [] : r.data || [])),
+        .eq('meta->offday_link->>week', week).limit(60).then(r => rows('pieces', r)),
     ]).then(([on, linked]) => [...on, ...linked.filter(x => !on.some(y => y.id === x.id))]),
-    db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'picks').then(r => (r.error ? [] : r.data || [])),
-    db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'queue').then(r => (r.error ? [] : r.data || [])),
+    db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'picks').then(r => rows('presses', r)),
+    db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'queue').then(r => rows('presses', r)),
     db.from('board_history').select('collection,doc_id,updated_at,updated_by').eq('week', week).order('updated_at', { ascending: false }).limit(12)
       .then(r => (r.error ? [] : r.data || [])),
     // The week's revise branch with main: offday-revise pushes his revised cards there, and GitHub Actions may not open
@@ -1431,7 +1437,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
       .like('mime', 'video/%').gte('drive_created_at', since).limit(100).then(r => (r.error ? [] : r.data || [])),
     db.from('board_documents').select('doc_id,body,updated_by,updated_at').eq('week', week).eq('collection', 'comments').order('updated_at', { ascending: false }).limit(200)
       .then(r => (r.error ? [] : r.data || [])),
-    db.from('board_ticks').select('tick_id,body,updated_by').eq('week', week).then(r => (r.error ? [] : r.data || [])),
+    db.from('board_ticks').select('tick_id,body,updated_by').eq('week', week).then(r => rows('posted', r)),
     // The week's change signal (supabase/migrations/20261125090000_board_signal.sql); null until it exists.
     db.from('board_signal').select('revision').eq('week', week).maybeSingle().then(r => (r.error || !r.data ? null : Number(r.data.revision)), () => null),
     ...SERIES_DAYS.map(d => fetchText(fetcher, `${RAW}/docs/plans/${week}-week/${d}-research.md`).then(t => Boolean(t))),
@@ -1519,7 +1525,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, research_elsewhere, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
     drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, notes, items, all_items: allItems, recent_pieces: recentPieces as Body[],
-    plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix })
+    plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix, unread: [...unread] })
 }
 
 /** A week's ideas.json as the view reads it: the week's offday-revise branch first, then main, each at the commit it

@@ -95,7 +95,14 @@ Every hold, drop and fallback is named in the done report with its reason. A new
   Check each against its primary source as always. With none left after that check, the edition holds.
 - Write the package with no `piece` section, `thread.pieces` as an empty list, and a top-level
   `no_piece`: `{"piece_ran": false, "drawn_from": [the ids you used]}`. The question needs at least one story as evidence.
-- Never imply a piece ran: no "this week's piece", "our article", "we published" or a link to one.
+- Give every evidence, number and news item an `approved_id`, the id of the approved story it comes from, and cite the
+  address that story carries (`href` in `approved`). The check refuses an item with no id, an id that is not approved or
+  another address, so a kept story whose own address is not its primary source is left out.
+- Never imply a piece ran: no "this week's piece", "our article", "I wrote about this", "we published" or a link to one.
+  The check looks for common wordings only, so ask the separate reader too: "Does any line suggest that we published
+  an article or a video this week?" Rewrite every line the reader names.
+- If `gathered.json` lists anything under `unread`, the week could not be read: write no email and say so.
+- Growth, which sends the email, refuses one with no piece until its own `jobs/edition.md` changes. Say so in your report.
 - Add `--gathered docs/plans/<Monday>-week/edition/gathered.json` to `check` and `package`.
 
 ## The repeat gate
