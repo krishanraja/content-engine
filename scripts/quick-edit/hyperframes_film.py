@@ -35,11 +35,15 @@ HyperFrames renders are byte-identical frame for frame and match Playwright's fi
 streams.
 
 `layer` renders one page as a transparent moving layer: ProRes 4444 with an alpha channel (`--format prores4444`, a
-.mov) or a folder of RGBA PNG frames (`--format rgba`). It refuses a page that draws words or numbers, measures the
-alpha that was really written, and writes a receipt beside the result. It makes a file and nothing else: no cut
-draws it until a ve device does (docs/ve/cards/w11-clip). Operating notes, costs and limits:
-docs/production/HYPERFRAMES.md.
+.mov) or a folder of RGBA PNG frames (`--format rgba`). Before it renders it reads the page's files for words and
+numbers, takes the files a single page names along with it, and runs the page in the same Chrome to see what it
+draws, whether its files load and whether it paints its <body>. After it renders it measures the alpha that was
+really written and refuses a layer that is opaque everywhere, clear everywhere or never moves. A refused layer
+leaves no file behind; a made one has a receipt beside it. The word check has limits, written in the receipt
+(PROBE_BLIND): it cannot see words inside a picture file. It makes a file and nothing else: no cut draws it until a
+ve device does (docs/ve/cards/w11-clip). Operating notes, costs and limits: docs/production/HYPERFRAMES.md.
 """
+import base64
 import glob
 import hashlib
 import html.parser
@@ -292,14 +296,58 @@ def _sha256(path):
     return h.hexdigest()
 
 
+def _measure(made, kind, fps, seconds):
+    """The facts of one rendered layer, read from the file itself, with every reason to refuse it."""
+    facts = {'tool': 'hyperframes', 'version': VERSION, 'format': kind, 'fps': fps}
+    if kind == 'rgba':
+        pattern, first, count = frame_pattern(made)
+        hashes = [_sha256(p) for p in sorted(made.glob('*.png'))]
+        probe_ = _probe(Path(str(pattern) % first))
+        low, high = alpha_range(pattern, start_number=first)
+        if high == 0:  # nothing in the frames sampled: read every frame before calling the layer empty
+            low, high = alpha_range(pattern, start_number=first, every=1)
+        moving = len(set(hashes))  # how many different pictures the layer holds: 1 means it never moves
+        facts.update(pattern=pattern.name, first=first, frames=count, sha256=hashlib.sha256('\n'.join(hashes).encode()).hexdigest())
+    else:
+        if not made.is_file():
+            raise RuntimeError(f'HyperFrames reported success but wrote no file at {made.name}')
+        probe_ = _probe(made)
+        count = int(probe_.get('nb_read_frames') or 0)
+        low, high = alpha_range(made)
+        if high == 0:
+            low, high = alpha_range(made, every=1)
+        moving = len(set(_frame_hashes(made)))
+        facts.update(codec=probe_.get('codec_name'), profile=probe_.get('profile'), frames=count, sha256=_sha256(made))
+    facts.update(pix_fmt=probe_.get('pix_fmt'), width=probe_.get('width'), height=probe_.get('height'), alpha_min=low, alpha_max=high,
+                 moving_frames=moving)
+    if not has_alpha(facts['pix_fmt']):
+        raise RuntimeError(f'the layer was written as {facts["pix_fmt"]}, which has no alpha channel')
+    if kind == 'prores4444' and (facts['codec'] != 'prores' or not str(facts['profile']).startswith('4444')):
+        raise RuntimeError(f'the layer was written as {facts["codec"]} {facts["profile"]}, not ProRes 4444')
+    if low == 255:
+        raise RuntimeError('the layer is opaque in every frame read: something on the page covers the whole frame, so '
+                           'nothing would show through it. Keep the page, its root and every full-frame element clear.')
+    if high == 0:
+        raise RuntimeError('the layer is clear in every frame: nothing was drawn. The page is empty, or what it draws '
+                           'did not load or sits outside the frame.')
+    if moving < 2:
+        raise RuntimeError('the layer never moves: every frame is the same picture. HyperFrames is for moving layers; '
+                           'the page has no animation the renderer can seek, or its animation did not start.')
+    if seconds is not None and count != round(seconds * fps):
+        raise RuntimeError(f'HyperFrames rendered {count} frames, {round(seconds * fps)} wanted')
+    return facts
+
+
 def render_layer(project, out, fps=30, kind='prores4444', seconds=None, timeout=900, binary=None, environ=None):
     """Render one composition folder as a transparent layer and prove the transparency is in the file.
 
     kind 'prores4444' writes `out` as a .mov in ProRes 4444 with alpha; kind 'rgba' writes a folder of RGBA PNG frames at
-    `out`. Never overwrites: an existing `out` is refused. Returns the facts a receipt needs (format, codec, pixel
-    format, size, frames, the alpha range measured, the file's sha256 or each frame's). Raises RuntimeError when the
-    render fails, when the result has no alpha channel, when it is opaque everywhere (the page painted a background)
-    or when the frame count is not seconds x fps."""
+    `out`. Never overwrites: an existing `out` is refused. The render is written under a working name beside `out` and
+    takes the name `out` only once every check has passed, so a refused layer leaves nothing behind. Returns the facts a
+    receipt needs (format, codec, pixel format, size, frames, the alpha range measured, how many frames differ, the
+    file's sha256 or each frame's). Raises RuntimeError when the render fails, when the result has no alpha channel,
+    when it is opaque everywhere (something covers the whole frame), when it is clear everywhere (nothing was drawn),
+    when no frame differs from another (nothing moves), or when the frame count is not seconds x fps."""
     if kind not in LAYER_FORMATS:
         raise RuntimeError(f'{kind!r} is not a layer format; use one of {", ".join(LAYER_FORMATS)}')
     spec, out = LAYER_FORMATS[kind], Path(out)
@@ -308,116 +356,499 @@ def render_layer(project, out, fps=30, kind='prores4444', seconds=None, timeout=
     if spec['suffix'] and out.suffix.lower() != spec['suffix']:
         raise RuntimeError(f'a {kind} layer is a {spec["suffix"]} file; {out.name} is not')
     out.parent.mkdir(parents=True, exist_ok=True)
-    _run(project, out, fps, spec['format'], spec['args'], timeout, binary, environ)
-    facts = {'tool': 'hyperframes', 'version': VERSION, 'format': kind, 'fps': fps}
-    if kind == 'rgba':
-        pattern, first, count = frame_pattern(out)
-        probe = _probe(Path(str(pattern) % first))
-        low, high = alpha_range(pattern, start_number=first)
-        facts.update(pattern=pattern.name, first=first, frames=count,
-                     sha256=hashlib.sha256('\n'.join(_sha256(p) for p in sorted(out.glob('*.png'))).encode()).hexdigest())
-    else:
-        if not out.is_file():
-            raise RuntimeError(f'HyperFrames reported success but wrote no file at {out}')
-        probe = _probe(out)
-        count = int(probe.get('nb_read_frames') or 0)
-        low, high = alpha_range(out)
-        facts.update(codec=probe.get('codec_name'), profile=probe.get('profile'), frames=count, sha256=_sha256(out))
-    facts.update(pix_fmt=probe.get('pix_fmt'), width=probe.get('width'), height=probe.get('height'), alpha_min=low, alpha_max=high)
-    if not has_alpha(facts['pix_fmt']):
-        raise RuntimeError(f'the layer was written as {facts["pix_fmt"]}, which has no alpha channel')
-    if kind == 'prores4444' and (facts['codec'] != 'prores' or not str(facts['profile']).startswith('4444')):
-        raise RuntimeError(f'the layer was written as {facts["codec"]} {facts["profile"]}, not ProRes 4444')
-    if low == 255:
-        raise RuntimeError('the layer is opaque in every frame read: the page paints a background, so nothing would show '
-                           'through it. Give the page and its root a transparent background.')
-    if seconds is not None and count != round(seconds * fps):
-        raise RuntimeError(f'HyperFrames rendered {count} frames, {round(seconds * fps)} wanted')
+    work = Path(tempfile.mkdtemp(prefix='.layer-unproved-', dir=out.parent))
+    try:
+        made = work / out.name
+        _run(project, made, fps, spec['format'], spec['args'], timeout, binary, environ)
+        facts = _measure(made, kind, fps, seconds)
+        if out.exists():
+            raise RuntimeError(f'{out} appeared while the layer was rendering; a layer is never written over another file')
+        os.replace(made, out)
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
     return facts
 
 
+# ---------------------------------------------------------------- the word check, read from the page's files
+
+LETTER = re.compile(r'[^\W_]')
+# What a script calls to put text on a page, or to build text that no reader of the file can see. A layer page's own
+# scripts hold none of these. The three canvas calls keep the wording the first check gave them.
+CANVAS_TEXT = ('fillText', 'strokeText', 'measureText')
+TEXT_WRITERS = ('textContent', 'innerText', 'innerHTML', 'outerHTML', 'insertAdjacentHTML', 'insertAdjacentText',
+                'createTextNode', 'document.write', 'document.writeln', 'nodeValue', 'fromCharCode', 'fromCodePoint', 'atob', 'eval',
+                'new Function', 'setHTMLUnsafe')
+# List markers that are a shape and never a number or a letter.
+QUIET_MARKERS = {'none', 'disc', 'circle', 'square', 'disclosure-open', 'disclosure-closed', 'inside', 'outside',
+                 'inherit', 'initial', 'unset', 'revert', 'revert-layer'}
+# Elements that draw words of their own, or whose inside this check cannot read.
+OWN_LABEL_INPUTS = {'submit', 'reset', 'file', 'date', 'datetime-local', 'month', 'week', 'time'}
+UNREAD_TAGS = {'iframe', 'frame', 'object', 'embed'}
+
+
+def words_in_css(css):
+    """Every place a stylesheet would put a letter or a digit on screen: a `content` string, a `content` taken from a
+    counter or an attribute, and a list marker that counts (decimal, roman, alphabetic and the like)."""
+    found = []
+    for value in re.findall(r'(?<![\w-])content\s*:\s*((?:"[^"]*"|\'[^\']*\'|[^;}"\'])*)', css, re.S):
+        for quoted in re.findall(r'(["\'])(.*?)\1', value, re.S):
+            if LETTER.search(quoted[1]):
+                found.append(f'CSS content: {quoted[1][:60]}')
+        bare = re.sub(r'(["\']).*?\1', '', value, flags=re.S)
+        if re.search(r'\b(counters?|attr)\s*\(', bare):
+            found.append(f'CSS content from a counter or an attribute: {" ".join(value.split())[:60]}')
+    for value in re.findall(r'(?<![\w-])list-style(?:-type)?\s*:\s*([^;}]*)', css):
+        for token in re.sub(r'url\([^)]*\)', ' ', value.replace('!important', ' ')).split():
+            quoted = re.fullmatch(r'(["\'])(.*)\1', token)
+            if (LETTER.search(quoted.group(2)) if quoted else token.lower() not in QUIET_MARKERS):
+                found.append(f'CSS list marker: {token[:60]}')
+    return found
+
+
+def words_in_script(script):
+    """Every way a script could put a letter or a digit on screen: a canvas text call, or a call that writes text into
+    the page or builds text from codes. The script is not run here; what it really does is watched by probe()."""
+    found = [f'canvas {call}' for call in re.findall(r'\b(' + '|'.join(CANVAS_TEXT) + r')\s*\(', script)]
+    for writer in TEXT_WRITERS:
+        if re.search(r'(?<![\w$])' + re.escape(writer).replace(r'\ ', r'\s+') + r'(?![\w$])', script):
+            found.append(f'script writes text: {writer}')
+    return found + words_in_css(script)  # a stylesheet a script carries as a string is read as a stylesheet
+
+
 class _Words(html.parser.HTMLParser):
-    """Collects what a page would draw as letters or digits: text inside <body>, and the attributes a browser shows
-    as text. Scripts, styles and templates are read apart by words_in_page."""
+    """Reads one page of markup (HTML or SVG): what it would draw as letters or digits (text inside <body>, and the
+    attributes a browser shows as text), the elements that draw a label of their own or cannot be read, its inline
+    stylesheets and scripts (read apart by words_in_page), and every file it names."""
 
     SKIP = {'script', 'style', 'template', 'title', 'noscript'}
-    SHOWN = ('alt', 'title', 'placeholder', 'value', 'aria-label')
+    SHOWN = ('alt', 'title', 'placeholder', 'value', 'aria-label', 'label')
+    NAMES = ('src', 'href', 'xlink:href', 'poster', 'data', 'data-composition-src')
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.depth, self.found = 0, []
+        self.stack, self.found, self.css, self.scripts, self.names = [], [], [], [], []
 
     def handle_starttag(self, tag, attrs):
+        held = dict(attrs)
         if tag in self.SKIP:
-            self.depth += 1
+            self.stack.append((tag, (held.get('type') or '').lower()))
         for name, value in attrs:
-            if name in self.SHOWN and value and re.search(r'[^\W_]', value):
+            if name in self.SHOWN and value and LETTER.search(value):
                 self.found.append(f'{tag} {name}: {value.strip()[:60]}')
+            elif name == 'style' and value:
+                self.css.append(value)
+            elif name in self.NAMES and value and tag != 'a' and not (tag == 'link' and not _loads(held.get('rel'))):
+                self.names.append(value)
+            elif name in ('srcset', 'imagesrcset') and value:
+                self.names.extend(part.split()[0] for part in value.split(',') if part.split())
+        if tag == 'input' and (held.get('type') or '').lower() in OWN_LABEL_INPUTS:
+            self.found.append(f'input type={held["type"].lower()} draws a label of its own')
+        if tag in ('video', 'audio') and 'controls' in held:
+            self.found.append(f'{tag} controls draw a clock')
+        if tag in UNREAD_TAGS:
+            self.found.append(f'{tag}: what is inside it cannot be read')
+        if tag == 'details':
+            self.found.append('details draws a label of its own')
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag in self.SKIP:
+            self.stack.pop()
 
     def handle_endtag(self, tag):
-        if tag in self.SKIP and self.depth:
-            self.depth -= 1
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
 
     def handle_data(self, data):
-        if not self.depth and re.search(r'[^\W_]', data):
-            self.found.append(' '.join(data.split())[:60])
+        if not self.stack:
+            if LETTER.search(data):
+                self.found.append(' '.join(data.split())[:60])
+        elif self.stack[-1][0] == 'style':
+            self.css.append(data)
+        elif self.stack[-1][0] == 'script' and 'json' not in self.stack[-1][1]:
+            self.scripts.append(data)
+
+
+def _loads(rel):
+    """True when a <link> with this rel loads a file the page draws with (a stylesheet, a preload, an icon)."""
+    return bool({'stylesheet', 'preload', 'modulepreload', 'icon'} & set((rel or '').lower().split()))
+
+
+def _read_markup(doc):
+    parser = _Words()
+    parser.feed(doc)
+    parser.close()
+    return parser
 
 
 def words_in_page(doc):
     """Every place a page would put a letter or a digit on screen, as short quotes; an empty list for a page that draws
     none. HyperFrames is registered for word-free, number-free moving layers only (config/ve/tools.json), because words
-    and figures in a cut are set by the engine's own devices from the piece's sourced data. Read from the page's text:
-    text nodes, shown attributes, CSS `content` strings, and canvas text calls. A picture of words inside an image file
-    is not seen here; that is the look review's to catch."""
-    parser = _Words()
-    parser.feed(doc)
-    found = list(parser.found)
-    for css in re.findall(r'content\s*:\s*(["\'])(.*?)\1', doc, re.S):
-        if re.search(r'[^\W_]', css[1]):
-            found.append(f'CSS content: {css[1][:60]}')
-    for call in re.findall(r'\b(fillText|strokeText|measureText)\s*\(', doc):
-        found.append(f'canvas {call}')
+    and figures in a cut are set by the engine's own devices from the piece's sourced data. Read from the page's text,
+    without running it: text nodes, shown attributes, elements that draw a label of their own, CSS `content` strings,
+    counters and counting list markers, canvas text calls, and script calls that write text into the page. What the
+    page does when it runs is read by probe(). A picture of words inside an image file is seen by neither; that is the
+    look review's to catch."""
+    page = _read_markup(doc)
+    found = list(page.found)
+    for css in page.css:
+        found += words_in_css(css)
+    for script in page.scripts:
+        found += words_in_script(script)
     return found
 
 
+def known_libraries():
+    """The script files a layer page may carry without the script reading (words_in_script), by sha256: the libraries
+    config/ve/tools.json lists under hyperframes.libraries, each read once by a person before it was listed. A
+    library draws nothing by itself; what a page makes it draw is still watched by probe()."""
+    try:
+        tools = json.loads((REPO / 'config' / 've' / 'tools.json').read_text(encoding='utf-8'))['tools']
+    except (OSError, ValueError, KeyError):
+        return {}
+    return dict(tools.get('hyperframes', {}).get('libraries') or {})
+
+
+MARKUP, STYLES, SCRIPTS = ('.html', '.htm', '.svg'), ('.css',), ('.js', '.mjs')
+
+
+def words_in_folder(folder, libraries=None):
+    """The word check over every page, stylesheet and script file in a composition folder, each read as what it is: a
+    stylesheet's own text is not words, and neither is a script's. A finding in any file but index.html names its file."""
+    libraries = known_libraries() if libraries is None else libraries
+    folder, found = Path(folder), []
+    for path in sorted(p for p in folder.rglob('*') if p.is_file()):
+        kind = path.suffix.lower()
+        if kind not in MARKUP + STYLES + SCRIPTS:
+            continue
+        if kind in SCRIPTS and _sha256(path) in libraries:
+            continue
+        text = path.read_text(encoding='utf-8', errors='replace')
+        here = words_in_page(text) if kind in MARKUP else words_in_css(text) if kind in STYLES else words_in_script(text)
+        name = path.relative_to(folder).as_posix()
+        found += here if name == 'index.html' else [f'{name}: {one}' for one in here]
+    return found
+
+
+# ---------------------------------------------------------------- the files a page names
+
+
+def _names_in_css(css):
+    return ([m[1] for m in re.findall(r'url\(\s*(["\']?)(.*?)\1\s*\)', css, re.S)]
+            + [m[1] for m in re.findall(r'@import\s+(["\'])(.*?)\1', css, re.S)])
+
+
+def page_files(start, root):
+    """Every file a page names, followed through its stylesheets and the pages and pictures they name in turn.
+    Returns (files, remote, problems): the files inside `root` that exist, as paths relative to it; the addresses on
+    another machine (http, https), which are fetched at render time; and one sentence for each name that points
+    outside the page's folder or at a file that is not there. Names a script builds while it runs are not seen."""
+    root, start = Path(root).resolve(), Path(start).resolve()
+    files, remote, problems, queue, seen = [], [], [], [start], {start}
+    while queue:
+        path = queue.pop(0)
+        kind = path.suffix.lower()
+        if kind not in MARKUP + STYLES:
+            continue
+        text = path.read_text(encoding='utf-8', errors='replace')
+        if kind in STYLES:
+            names = _names_in_css(text)
+        else:
+            page = _read_markup(text)
+            names = page.names + [n for css in page.css for n in _names_in_css(css)]
+        for name in names:
+            name = name.strip()
+            if not name or name.startswith('#') or re.match(r'(data|blob|about|javascript):', name, re.I):
+                continue
+            if re.match(r'(https?:)?//', name, re.I):
+                if name not in remote:
+                    remote.append(name)
+                continue
+            local = re.split(r'[?#]', name, maxsplit=1)[0]
+            said = f'{path.relative_to(root).as_posix()} names {name}'
+            if re.match(r'[a-z][a-z0-9+.-]*:', local, re.I) or local.startswith(('/', '\\')):
+                problems.append(f'{said}, which is not a file beside the page')
+                continue
+            target = (path.parent / local).resolve()
+            if not target.is_relative_to(root):
+                problems.append(f'{said}, which is outside the page\'s folder')
+            elif not target.is_file():
+                problems.append(f'{said}, and no such file is there')
+            elif target not in seen:
+                seen.add(target)
+                files.append(target.relative_to(root).as_posix())
+                queue.append(target)
+    return sorted(files), remote, problems
+
+
+# ---------------------------------------------------------------- the page probe: what the page does when it runs
+
+# Put first in the page's <head> in a copy of the composition, and read back from the DOM Chrome prints. It notes every
+# letter or digit the page holds at any moment it reads (text nodes, CSS content and counters as the browser computed
+# them, counting list markers, form controls, canvas text calls as they are made), every file that failed to load, and
+# a background on <html> or <body>. It reads the page at rest, then seeked to moments across its length (CSS and Web
+# Animations through document.getAnimations(), GSAP timelines through window.__timelines, the name HyperFrames
+# compositions register them under), then running by itself for its whole length; a MutationObserver reads every
+# change in between.
+PROBE_JS = r"""(() => {
+  const SECONDS = __SECONDS__, STEPS = __STEPS__
+  const R = { text: [], canvas: [], failed: [], errors: [], background: [], times: [], seeked: 0, done: false }
+  const LETTER = /[\p{L}\p{N}]/u
+  const SKIP = new Set(['script', 'style', 'template', 'title', 'noscript', 'head', 'meta', 'link', 'base'])
+  const QUIET = new Set(['none', 'disc', 'circle', 'square', 'disclosure-open', 'disclosure-closed'])
+  const OWN = new Set(['submit', 'reset', 'file', 'date', 'datetime-local', 'month', 'week', 'time'])
+  const seen = new Set()
+  const note = (list, said) => {
+    const s = String(said).replace(/\s+/g, ' ').trim().slice(0, 80), key = list + '\n' + s
+    if (!seen.has(key) && R[list].length < 40) { seen.add(key); R[list].push(s) }
+  }
+  for (const C of [self.CanvasRenderingContext2D, self.OffscreenCanvasRenderingContext2D]) {
+    if (!C) continue
+    for (const call of ['fillText', 'strokeText']) {
+      const real = C.prototype[call]
+      C.prototype[call] = function (t) { if (LETTER.test(String(t))) note('canvas', call + ': ' + t); return real.apply(this, arguments) }
+    }
+  }
+  const address = (el) => el.getAttribute('src') || el.getAttribute('href') || el.getAttribute('xlink:href') || el.getAttribute('data')
+    || el.getAttribute('poster') || el.currentSrc || ''
+  addEventListener('error', (e) => {
+    const el = e.target
+    if (el && el !== self && el.nodeType === 1) note('failed', el.localName + ' ' + address(el))
+    else if (e.message) note('errors', e.message)
+  }, true)
+  const scan = (root) => {
+    const walk = document.createTreeWalker(root, 5)
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      if (n.nodeType === 3) {
+        const p = n.parentElement
+        if (LETTER.test(n.data) && !(p && SKIP.has(p.localName))) note('text', n.data)
+        continue
+      }
+      const tag = n.localName
+      if (SKIP.has(tag)) continue
+      if (n.shadowRoot) scan(n.shadowRoot)
+      for (const part of ['::before', '::after', '::marker']) {
+        const c = getComputedStyle(n, part).content
+        if (!c || c === 'none' || c === 'normal') continue
+        if (/counters?\(/.test(c.replace(/"(?:[^"\\]|\\.)*"/g, ''))) note('text', 'a CSS counter on <' + tag + '>' + part)
+        for (const m of c.matchAll(/"((?:[^"\\]|\\.)*)"/g)) if (LETTER.test(m[1])) note('text', 'CSS content on <' + tag + '>' + part + ': ' + m[1])
+      }
+      const cs = getComputedStyle(n)
+      if (cs.display === 'list-item' && cs.listStyleImage === 'none') {
+        const kind = cs.listStyleType, quoted = /^"(.*)"$/.exec(kind)
+        if (quoted ? LETTER.test(quoted[1]) : !QUIET.has(kind)) note('text', 'a counting list marker (' + kind + ') on <' + tag + '>')
+      }
+      if (tag === 'input' || tag === 'textarea') {
+        if (LETTER.test(n.value || '') || LETTER.test(n.placeholder || '')) note('text', '<' + tag + '> shows ' + (n.value || n.placeholder))
+        if (OWN.has(n.type)) note('text', '<input type=' + n.type + '> draws a label of its own')
+      }
+      if (tag === 'details') note('text', '<details> draws a label of its own')
+      if ((tag === 'video' || tag === 'audio') && n.controls) note('text', '<' + tag + ' controls> draw a clock')
+      if (tag === 'iframe' || tag === 'frame' || tag === 'object' || tag === 'embed') note('text', '<' + tag + '>: what is inside it cannot be read')
+      if (tag === 'img' && n.getAttribute('src') && n.complete && n.naturalWidth === 0) note('failed', 'img ' + n.getAttribute('src'))
+    }
+  }
+  const ground = () => {
+    for (const el of [document.documentElement, document.body]) {
+      if (!el) continue
+      const cs = getComputedStyle(el), c = cs.backgroundColor
+      if (!(c === 'transparent' || /^rgba\(.*,\s*0\)$/.test(c) || /\/\s*0\)$/.test(c))) note('background', '<' + el.localName + '> ' + c)
+      if (cs.backgroundImage !== 'none') note('background', '<' + el.localName + '> ' + cs.backgroundImage)
+    }
+  }
+  const timelines = () => {
+    const held = self.__timelines
+    return held && typeof held === 'object' ? Object.keys(held).map((k) => held[k]).filter((t) => t && typeof t.seek === 'function') : []
+  }
+  const seek = (t) => {
+    let n = 0
+    try { for (const a of document.getAnimations()) { try { a.pause(); a.currentTime = t * 1000; n++ } catch (e) {} } } catch (e) {}
+    for (const tl of timelines()) { try { if (tl.pause) tl.pause(); tl.seek(t, false); n++ } catch (e) {} }
+    return n
+  }
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms))
+  const all = () => scan(document.documentElement)
+  const run = async () => {
+    try { await document.fonts.ready } catch (e) {}
+    new MutationObserver((records) => {
+      for (const r of records) scan((r.target.nodeType === 1 ? r.target : r.target.parentElement) || document.documentElement)
+    }).observe(document.documentElement, { subtree: true, childList: true, characterData: true })
+    all()
+    for (let i = 0; i <= STEPS; i++) {
+      const t = SECONDS * i / STEPS
+      R.seeked = Math.max(R.seeked, seek(t))
+      await wait(0)
+      all()
+      R.times.push(Math.round(t * 1000) / 1000)
+    }
+    try { for (const a of document.getAnimations()) { try { a.currentTime = 0; a.play() } catch (e) {} } } catch (e) {}
+    for (const tl of timelines()) { try { tl.seek(0, false) } catch (e) {} }
+    for (let i = 0; i < STEPS; i++) { await wait(SECONDS * 1000 / STEPS); all() }
+    ground()
+    R.done = true
+    document.documentElement.setAttribute('data-layer-probe-result', btoa(unescape(encodeURIComponent(JSON.stringify(R)))))
+  }
+  if (document.readyState === 'complete') run(); else addEventListener('load', run)
+})()"""
+PROBE_BLIND = ('Not seen by the word check: words inside an image or video file, words drawn by WebGL or a shader, and '
+               'words a script writes only at a moment between the ones read.')
+
+
+def _with_probe(doc, seconds):
+    """The page with the probe as the first thing its <head> runs, so the probe's hooks are in place before any script
+    of the page's own."""
+    steps = max(4, min(60, round(seconds * 6)))
+    script = ('<script data-layer-probe>' + PROBE_JS.replace('__SECONDS__', f'{seconds:g}').replace('__STEPS__', str(steps))
+              + '</script>')
+    for pattern in (r'<head\b[^>]*>', r'<html\b[^>]*>', r'<!doctype[^>]*>'):
+        m = re.search(pattern, doc, re.I)
+        if m:
+            return doc[:m.end()] + script + doc[m.end():]
+    return script + doc
+
+
+def _composition(doc):
+    """(seconds, (width, height)) as a composition's root states them, None for what it does not state."""
+    def number(name):
+        m = re.search(r'\bdata-' + name + r'\s*=\s*["\']?([0-9.]+)', doc)
+        return float(m.group(1)) if m else None
+    w, h = number('width'), number('height')
+    return number('duration'), ((int(w), int(h)) if w and h else None)
+
+
+def probe(project, seconds=None, size=None, environ=None, timeout=180):
+    """Open a copy of the composition in the Chrome the render uses, with PROBE_JS in it, and return what the page did:
+    {'text', 'canvas', 'failed', 'errors', 'background', 'times', 'seeked'}. The copy lives in a new temporary folder,
+    so nothing is written beside the page. Raises RuntimeError when there is no Chrome, when Chrome does not finish, or
+    when the probe's answer is not in what Chrome printed: a page that cannot be read is never called word-free."""
+    project = Path(project).resolve()
+    browser = hf_env(environ).get('HYPERFRAMES_BROWSER_PATH')
+    if not browser:
+        raise RuntimeError('no Chrome to read the page with: set HYPERFRAMES_BROWSER_PATH to a Chrome or Chrome Headless '
+                           'Shell binary')
+    doc = (project / 'index.html').read_text(encoding='utf-8', errors='replace')
+    said_seconds, said_size = _composition(doc)
+    seconds = seconds or said_seconds or 10.0
+    w, h = size or said_size or (1920, 1080)
+    with tempfile.TemporaryDirectory(prefix='hyperframes-probe-') as tmp:
+        copy, profile, clean = Path(tmp) / 'page', Path(tmp) / 'profile', Path(tmp) / 'cwd'
+        shutil.copytree(project, copy)
+        clean.mkdir()
+        (copy / 'index.html').write_text(_with_probe(doc, seconds), encoding='utf-8')
+        cmd = [browser, '--headless', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--disable-extensions',
+               '--allow-file-access-from-files', f'--user-data-dir={profile}', f'--window-size={w},{h}',
+               f'--virtual-time-budget={int(seconds * 2000) + 10000}', '--dump-dom', (copy / 'index.html').as_uri()]
+        if hasattr(os, 'geteuid') and os.geteuid() == 0:
+            cmd.insert(2, '--no-sandbox')  # Chrome refuses to start as root with its sandbox on (the cloud container)
+        group = {'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt' else {'start_new_session': True}
+        proc = subprocess.Popen(cmd, env=hf_env(environ), cwd=clean, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                text=True, encoding='utf-8', errors='replace', **group)
+        try:
+            out, err = proc.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            _kill_tree(proc)
+            raise RuntimeError(f'Chrome took longer than {timeout} s to read the page and was stopped') from None
+    m = re.search(r'data-layer-probe-result="([A-Za-z0-9+/=]+)"', out or '')
+    if not m:
+        tail = ' '.join((err or '').strip().splitlines()[-2:])[:300]
+        raise RuntimeError('the page could not be read in Chrome, so it cannot be called word-free'
+                           + (f' (exit {proc.returncode}: {tail})' if proc.returncode else ''))
+    found = json.loads(base64.b64decode(m.group(1)).decode('utf-8'))
+    if not found.get('done'):
+        raise RuntimeError('the page check did not finish in Chrome, so the page cannot be called word-free')
+    return found
+
+
+def probe_problems(found, body_background=True):
+    """One sentence for each reason the page, as it ran, may not become a layer; an empty list when there is none.
+    body_background=False is for a kit page, whose own ground on <body> is left out of the layer on purpose."""
+    problems = []
+    drawn = list(found.get('text') or []) + [f'canvas {one}' for one in found.get('canvas') or []]
+    if drawn:
+        problems.append('the page draws words or numbers when it runs, and a HyperFrames layer carries neither '
+                        '(config/ve/tools.json): ' + '; '.join(drawn[:5]) + ('' if len(drawn) <= 5 else f'; and {len(drawn) - 5} more'))
+    if found.get('failed'):
+        problems.append('the page names files that did not load, so the layer would not show what the page shows: '
+                        + '; '.join(found['failed'][:5]))
+    if body_background and found.get('background'):
+        problems.append('the page paints a background on its <html> or <body> (' + '; '.join(found['background'][:2])
+                        + '), and the renderer leaves that out of a transparent layer, so the layer would not match the '
+                        'page. Take it off, or put what should show on an element inside the body.')
+    return problems
+
+
+def _manifest(folder, names):
+    return [{'name': name, 'sha256': _sha256(Path(folder) / name)} for name in names]
+
+
 def _page_and_project(source, size, seconds, tmp):
-    """The composition folder to render and the page text to check: a folder is used as it is; a single .html page is
-    wrapped as a composition of its own size and length on a transparent root, in a new folder under tmp."""
+    """The composition folder to render and the record of what went into it: a folder is used as it is; a single .html
+    page is wrapped as a composition of its own size and length on a transparent root, in a new folder under tmp, with
+    every file it names beside it copied to the same place relative to the page. Returns (project, record), the record
+    holding the page's sha256, the files that go with it and their sha256, and the outside addresses it names. Raises
+    RuntimeError for a page that names a file that is not there or is outside its folder."""
     source = Path(source)
     if source.is_dir():
         index = source / 'index.html'
         if not index.is_file():
             raise RuntimeError(f'{source} has no index.html to render')
-        return source, '\n'.join(p.read_text(encoding='utf-8', errors='replace') for p in sorted(source.rglob('*'))
-                                 if p.is_file() and p.suffix.lower() in ('.html', '.htm', '.css', '.js', '.mjs', '.svg'))
+        _, remote, problems = page_files(index, source)
+        if problems:
+            raise RuntimeError('the page names files it cannot have: ' + '; '.join(problems[:5]))
+        names = sorted(p.relative_to(source).as_posix() for p in source.rglob('*') if p.is_file())
+        files = _manifest(source, names)
+        return source, {'source_sha256': hashlib.sha256('\n'.join(f'{f["sha256"]}  {f["name"]}' for f in files).encode()).hexdigest(),
+                        'files': files, 'remote': remote}
     if not source.is_file():
         raise RuntimeError(f'{source} is not a page or a folder of one')
     if not size or not seconds:
         raise RuntimeError('a single page needs its size and its length: add --size WIDTHxHEIGHT and --seconds S')
     doc = source.read_text(encoding='utf-8')
+    names, remote, problems = page_files(source, source.parent)
+    if problems:
+        raise RuntimeError('the page names files it cannot have: ' + '; '.join(problems[:5]))
+    names = [name for name in names if name != source.name]  # a stylesheet may name the page back
+    if 'index.html' in names:
+        raise RuntimeError(f'{source.name} names a file called index.html beside it, which is the name the page itself '
+                           'is rendered under: give the page as a folder instead')
     project = Path(tmp) / 'page'
     project.mkdir()
+    for name in names:
+        (project / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source.parent / name, project / name)
     (project / 'index.html').write_text(wrap(doc, size, seconds, 'transparent'), encoding='utf-8')
-    return project, doc
+    return project, {'source_sha256': hashlib.sha256(doc.encode('utf-8')).hexdigest(),
+                     'files': _manifest(source.parent, names), 'remote': remote}
 
 
 def layer(source, out, kind='prores4444', size=None, seconds=None, fps=30, binary=None, environ=None):
-    """One page as a transparent moving layer with its receipt. Refuses a page that draws words or numbers before
-    anything is rendered, then renders (render_layer) and writes `<out>.receipt.json` beside the result: the tool and
-    its pinned version, the source page's sha256, the format, the frames and the alpha measured. Returns the receipt."""
+    """One page as a transparent moving layer with its receipt. Before anything is rendered it refuses a page that names
+    a file it cannot have, a page whose files hold words or numbers (words_in_folder), and a page that draws words or
+    numbers, fails to load a file or paints its <body> when it runs in Chrome (probe). Then it renders (render_layer)
+    and writes `<out>.receipt.json` beside the result: the tool and its pinned version, the source page's sha256, the
+    files that went with it, the format, the frames, the alpha measured, and what the word check read and cannot see.
+    Returns the receipt."""
     with tempfile.TemporaryDirectory(prefix='hyperframes-layer-') as tmp:
-        project, text = _page_and_project(source, size, seconds, tmp)
-        drawn = words_in_page(text)
+        project, record = _page_and_project(source, size, seconds, tmp)
+        drawn = words_in_folder(project)
         if drawn:
             raise RuntimeError('the page draws words or numbers, and a HyperFrames layer carries neither (config/ve/tools.json): '
                                + '; '.join(drawn[:5]) + ('' if len(drawn) <= 5 else f'; and {len(drawn) - 5} more'))
+        ran = probe(project, seconds, size, environ=environ)
+        problems = probe_problems(ran)
+        if problems:
+            raise RuntimeError(' Also: '.join(problems))
         facts = render_layer(project, out, fps, kind, seconds, binary=binary, environ=environ)
-    page_sha = hashlib.sha256(text.encode('utf-8')).hexdigest()
-    facts.update(origin='rendered', source=Path(source).name, source_sha256=page_sha,
-                 rendered_on=time.strftime('%Y-%m-%d'), words_found=0,
-                 note='A word-free, number-free moving layer. It is a file only: no cut draws it until a ve device does.',
+    page_sha = record['source_sha256']
+    facts.update(origin='rendered', source=Path(source).name, source_sha256=page_sha, files=record['files'],
+                 remote=record['remote'], rendered_on=time.strftime('%Y-%m-%d'), words_found=0,
+                 word_check={'files_read': len(record['files']) + (1 if Path(source).is_file() else 0),
+                             'moments_read': len(ran.get('times') or []), 'animations_seeked': ran.get('seeked', 0),
+                             'script_errors': list(ran.get('errors') or []), 'not_seen': PROBE_BLIND},
+                 note='A moving layer in whose page no word or number was found. It is a file only: no cut draws it until a ve device does.',
                  # The record a spec's `assets` entry needs before compile lets the clip device draw it (compile.py,
-                 # generated_plate_problem): the tool, the job (this render, named by its page) and the file's sha256.
+                 # generated_plate_problem and layer_receipt_problem): the tool, the job (this render, named by its
+                 # page) and the file's sha256. compile reads this receipt beside the staged file.
                  asset={'origin': 'generated', 'kind': 'video', 'tool': 'hyperframes', 'job_id': f'hyperframes:{page_sha[:16]}',
                         'sha256': facts['sha256']})
     receipt = Path(str(out) + '.receipt.json')
@@ -472,7 +903,9 @@ class HyperFramesDrawer:
     def layer(self, doc, size, out, seconds, fps=30, kind='prores4444'):
         """A kit page as a transparent moving layer: settled exactly as film settles it (fonts loaded, [data-fit] text
         fitted), then rendered on a transparent root with its alpha proved (render_layer). Returns (problems, facts).
-        A page that draws words or numbers is refused, as every HyperFrames layer is."""
+        A page that draws words or numbers is refused, as every HyperFrames layer is: the settled page is read
+        (words_in_page) and then run in Chrome (probe). A kit page's own ground on <body> is left out of the layer on
+        purpose, so that one finding of the probe is not a refusal here."""
         kit = self.kit
         pg = self.page()
         pg.set_viewport_size({'width': size[0], 'height': size[1]})
@@ -490,6 +923,9 @@ class HyperFramesDrawer:
             project.mkdir()
             (project / 'index.html').write_text(wrap(settled, size, seconds, 'transparent', layout), encoding='utf-8')
             try:
+                problems = probe_problems(probe(project, seconds, size), body_background=False)
+                if problems:
+                    raise RuntimeError(' Also: '.join(problems))
                 facts = render_layer(project, out, fps, kind, seconds)
             except (RuntimeError, ValueError, OSError) as e:
                 raise kit.KitError(f'{Path(out).name}: {e}') from e

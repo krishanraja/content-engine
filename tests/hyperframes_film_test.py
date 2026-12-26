@@ -1,8 +1,11 @@
 """HyperFrames as kit's opt-in film backend (scripts/quick-edit/hyperframes_film.py; docs/production/HYPERFRAMES.md).
 
-The unit tests need no browser and no install. The one render test runs only where the pinned CLI is installed
-(`npm ci --prefix vendor/hyperframes`), with ffmpeg, Playwright for Python and the house fonts; anywhere else it skips.
+The unit tests need no browser and no install: ffmpeg stands in for the CLI and a fixed answer stands in for Chrome.
+The one film test runs only where the pinned CLI is installed (`npm ci --prefix vendor/hyperframes`), with ffmpeg,
+Playwright for Python and the house fonts; the RealLayer tests need the pinned CLI, ffmpeg and a Chrome, and start
+both for real. Anywhere else they skip, and they never run in CI.
 """
+import contextlib
 import importlib.util
 import json
 import os
@@ -289,22 +292,196 @@ class Words(unittest.TestCase):
         self.assertEqual(hf.words_in_page('<body> \n <b> · </b> <i>—</i></body>'), [])
         self.assertEqual(hf.words_in_page('<style>.a::before{content:""}</style><body></body>'), [])
 
+    def test_a_script_that_writes_text_into_the_page_is_found_without_running_it(self):
+        for script, part in (('x.innerHTML="SALE 50%"', 'script writes text: innerHTML'),
+                             ("document.getElementById('t').textContent=String.fromCharCode(57,57)+'%'", 'script writes text: textContent'),
+                             ("t.textContent=String.fromCharCode(57)", 'script writes text: fromCharCode'),
+                             ('el.insertAdjacentHTML("beforeend", s)', 'script writes text: insertAdjacentHTML'),
+                             ('document.write(s)', 'script writes text: document.write'),
+                             ('el.append(document.createTextNode(s))', 'script writes text: createTextNode'),
+                             ('el.innerText = atob(s)', 'script writes text: atob'),
+                             ('new  Function(s)()', 'script writes text: new Function')):
+            with self.subTest(script=script):
+                self.assertIn(part, hf.words_in_page(f'<body><div id="t"></div><script>{script}</script></body>'))
+        # A script that only moves things is not a writer, and data a script reads is not a script.
+        self.assertEqual(hf.words_in_page('<body><script>el.style.transform = "translateX(" + x + "px)"; evaluate(el)</script></body>'), [])
+        self.assertEqual(hf.words_in_page('<body><script type="application/json">{"innerHTML": 1}</script></body>'), [])
 
-def _clip(path, seconds=0.2, clear=True, size='64x64'):
-    """A synthetic ProRes 4444 clip: a white box, on nothing at all (clear) or on opaque black."""
-    ground = 'black@0.0' if clear else 'black@1.0'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c={ground}:s={size}:r=30:d={seconds},format=rgba',
-                    '-vf', 'drawbox=x=8:y=8:w=24:h=24:color=white@1.0:t=fill:replace=1', '-c:v', 'prores_ks', '-profile:v', '4444',
+    def test_counters_attribute_content_and_counting_list_markers_are_found(self):
+        self.assertIn('CSS content from a counter or an attribute: counter(step)',
+                      hf.words_in_page('<style>li::before{content:counter(step)}</style><body></body>'))
+        self.assertIn('CSS content from a counter or an attribute: attr(data-n)',
+                      hf.words_in_page('<body><i style="content:attr(data-n)"></i></body>'))
+        self.assertIn('CSS list marker: decimal', hf.words_in_css('ol{list-style:decimal inside}'))
+        self.assertIn('CSS list marker: upper-roman', hf.words_in_css('li{list-style-type:upper-roman}'))
+        self.assertIn('CSS list marker: "A"', hf.words_in_css('li{list-style-type:"A"}'))
+        for quiet in ('ul{list-style:none}', 'li{list-style-type:disc}', 'li{list-style:square inside url(dot.svg)}', 'li{list-style-type:"·"}',
+                      '.a::after{content:""}', '.a{content:"counter(not one)" }'.replace('counter(not one)', '—')):
+            self.assertEqual(hf.words_in_css(quiet), [], quiet)
+
+    def test_elements_that_draw_their_own_words_or_cannot_be_read_are_found(self):
+        for page, part in (('<body><input type="submit"></body>', 'input type=submit draws a label of its own'),
+                           ('<body><input type="date"></body>', 'input type=date draws a label of its own'),
+                           ('<body><video controls></video></body>', 'video controls draw a clock'),
+                           ('<body><details></details></body>', 'details draws a label of its own'),
+                           ('<body><iframe src="x.html"></iframe></body>', 'iframe: what is inside it cannot be read'),
+                           ('<body><optgroup label="Q3"></optgroup></body>', 'optgroup label: Q3')):
+            with self.subTest(page=page):
+                self.assertIn(part, hf.words_in_page(page))
+        self.assertEqual(hf.words_in_page('<body><input type="range"><video></video></body>'), [])
+
+    def test_each_file_in_a_folder_is_read_as_what_it_is(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / 'index.html').write_text(CLEAR_PAGE.replace('</head>', '<link rel="stylesheet" href="s.css"><script src="move.js"></script></head>'), encoding='utf-8')
+            # A stylesheet's own text and a script's own text are not words on the page.
+            (folder / 's.css').write_text('.d{position:absolute;width:100px;height:100px;background:rgb(1,2,3)}', encoding='utf-8')
+            (folder / 'move.js').write_text('const step = 12; function tick(el) { el.style.left = step + "px" }', encoding='utf-8')
+            self.assertEqual(hf.words_in_folder(folder), [])
+            (folder / 's.css').write_text('.d::after{content:"Q3"}', encoding='utf-8')
+            (folder / 'move.js').write_text('el.textContent = label', encoding='utf-8')
+            (folder / 'part.html').write_text('<div>Sale</div>', encoding='utf-8')
+            (folder / 'mark.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg"><text>Up</text></svg>', encoding='utf-8')
+            self.assertEqual(hf.words_in_folder(folder), ['mark.svg: Up', 'move.js: script writes text: textContent', 'part.html: Sale',
+                                                          's.css: CSS content: Q3'])
+            # A library a person read and listed by its sha256 is not read as the page's own script; everything else still is.
+            listed = {hf._sha256(folder / 'move.js'): 'a made-up library'}
+            self.assertEqual(hf.words_in_folder(folder, listed), ['mark.svg: Up', 'part.html: Sale', 's.css: CSS content: Q3'])
+
+    def test_no_library_is_listed_until_a_person_lists_one(self):
+        tools = json.loads((ROOT / 'config' / 've' / 'tools.json').read_text(encoding='utf-8'))['tools']
+        self.assertEqual(hf.known_libraries(), tools['hyperframes'].get('libraries') or {})
+        for sha in hf.known_libraries():
+            self.assertRegex(sha, r'^[0-9a-f]{64}$')
+
+
+class PageFiles(unittest.TestCase):
+    """The files a page names: found through its markup and its stylesheets, so they can go with it."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.dir = Path(self.tmp.name)
+
+    def test_pictures_stylesheets_and_what_they_name_in_turn_are_all_found(self):
+        (self.dir / 'art').mkdir()
+        for name in ('sprite.png', 'art/glow.png', 'art/tile.png', 'art/big.png', 'poster.png'):
+            (self.dir / name).write_bytes(b'png')
+        (self.dir / 'art' / 'look.css').write_text('@import "more.css"; .a{background:url(glow.png)}', encoding='utf-8')
+        (self.dir / 'art' / 'more.css').write_text(".b{background:url('tile.png?v=2#x')}", encoding='utf-8')
+        (self.dir / 'page.html').write_text(
+            '<html><head><link rel="stylesheet" href="art/look.css"><link rel="canonical" href="gone.html">'
+            '<style>.c{background:url("data:image/png;base64,AAAA")}</style></head><body><img src="sprite.png" srcset="art/big.png 2x">'
+            '<video poster="poster.png"></video><a href="elsewhere.html"></a><svg><use href="#shape"/></svg>'
+            '<script src="https://cdn.example.com/lib.js"></script></body></html>', encoding='utf-8')
+        files, remote, problems = hf.page_files(self.dir / 'page.html', self.dir)
+        self.assertEqual(files, ['art/big.png', 'art/glow.png', 'art/look.css', 'art/more.css', 'art/tile.png', 'poster.png', 'sprite.png'])
+        self.assertEqual(remote, ['https://cdn.example.com/lib.js'])
+        self.assertEqual(problems, [])  # a link a person follows and a canonical address are not files the page draws with
+
+    def test_a_file_that_is_not_there_or_is_outside_the_folder_is_named_in_a_sentence(self):
+        (self.dir / 'in').mkdir()
+        (self.dir / 'secret.png').write_bytes(b'png')
+        (self.dir / 'in' / 'page.html').write_text('<body><img src="gone.png"><img src="../secret.png"><img src="/etc/passwd">'
+                                                   '<img src="file:///etc/passwd"></body>', encoding='utf-8')
+        files, remote, problems = hf.page_files(self.dir / 'in' / 'page.html', self.dir / 'in')
+        self.assertEqual((files, remote), ([], []))
+        self.assertEqual(problems, ['page.html names gone.png, and no such file is there',
+                                    "page.html names ../secret.png, which is outside the page's folder",
+                                    'page.html names /etc/passwd, which is not a file beside the page',
+                                    'page.html names file:///etc/passwd, which is not a file beside the page'])
+
+
+class Probe(unittest.TestCase):
+    """What the page did when it ran in Chrome, turned into refusals. Chrome itself is in RealLayer."""
+
+    def test_the_probe_runs_before_any_script_of_the_pages_own(self):
+        for doc, before in (('<!doctype html><html><head><script>a()</script></head><body></body></html>', '<script>a()'),
+                            ('<html><body><script>a()</script></body></html>', '<body>'),
+                            ('<!doctype html><script>a()</script>', '<script>a()'), ('<p></p>', '<p>')):
+            with self.subTest(doc=doc):
+                made = hf._with_probe(doc, 2)
+                self.assertLess(made.index('<script data-layer-probe>'), made.index(before))
+                self.assertIn('const SECONDS = 2, STEPS = 12', made)
+        self.assertTrue(hf._with_probe('<!doctype html><html></html>', 1).startswith('<!doctype html><html><script data-layer-probe>'))
+        self.assertIn('STEPS = 60', hf._with_probe('<p></p>', 30))  # never more than sixty moments, never fewer than four
+        self.assertIn('STEPS = 4', hf._with_probe('<p></p>', 0.2))
+
+    def test_a_clean_run_is_no_problem_and_each_finding_is_one_sentence(self):
+        self.assertEqual(hf.probe_problems(CLEAN_RUN), [])
+        self.assertEqual(hf.probe_problems(dict(CLEAN_RUN, errors=['Uncaught ReferenceError: gsap is not defined'])), [])  # kept in the receipt
+        words = hf.probe_problems(dict(CLEAN_RUN, text=['99%'], canvas=['fillText: A1']))
+        self.assertEqual(len(words), 1)
+        self.assertIn('draws words or numbers when it runs', words[0])
+        self.assertIn('99%; canvas fillText: A1', words[0])
+        failed = hf.probe_problems(dict(CLEAN_RUN, failed=['img sprite.png']))
+        self.assertIn('names files that did not load', failed[0])
+        self.assertIn('img sprite.png', failed[0])
+        ground = dict(CLEAN_RUN, background=['<body> rgb(17, 34, 51)'])
+        self.assertIn('paints a background on its <html> or <body> (<body> rgb(17, 34, 51))', hf.probe_problems(ground)[0])
+        self.assertEqual(hf.probe_problems(ground, body_background=False), [])  # a kit page's own ground is left out on purpose
+        self.assertEqual(len(hf.probe_problems(dict(ground, text=['7'], failed=['img a.png']))), 3)
+
+    def test_the_size_and_length_a_composition_states_are_read_from_its_root(self):
+        doc = hf.wrap('<html><body></body></html>', (540, 960), 2.5)
+        self.assertEqual(hf._composition(doc), (2.5, (540, 960)))
+        self.assertEqual(hf._composition('<html><body></body></html>'), (None, None))
+
+    def test_a_page_that_cannot_be_read_is_never_called_word_free(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / 'page'
+            project.mkdir()
+            (project / 'index.html').write_text(CLEAR_PAGE, encoding='utf-8')
+            with mock.patch.object(hf, 'browser_path', return_value=None), self.assertRaises(RuntimeError) as e:
+                hf.probe(project, 1, (64, 64), environ={})
+            self.assertIn('no Chrome to read the page with', str(e.exception))
+            silent = mock.Mock(returncode=0)
+            silent.communicate.return_value = ('<html></html>', '')
+            with mock.patch.object(hf, 'browser_path', return_value='/chrome'), mock.patch.object(hf.subprocess, 'Popen', return_value=silent) as popen:
+                with self.assertRaises(RuntimeError) as e:
+                    hf.probe(project, 1, (64, 64), environ={'PATH': '/bin', 'ANTHROPIC_API_KEY': 'x'})
+                self.assertIn('could not be read in Chrome', str(e.exception))
+                cmd, kwargs = popen.call_args[0][0], popen.call_args[1]
+                self.assertEqual(cmd[0], '/chrome')
+                self.assertIn('--dump-dom', cmd)
+                self.assertNotIn('ANTHROPIC_API_KEY', kwargs['env'])  # the same closed environment the CLI gets
+                self.assertNotEqual(Path(kwargs['cwd']).resolve(), Path.cwd().resolve())
+                half = __import__('base64').b64encode(json.dumps(dict(CLEAN_RUN, done=False)).encode()).decode()
+                silent.communicate.return_value = (f'<html data-layer-probe-result="{half}"></html>', '')
+                with self.assertRaises(RuntimeError) as e:
+                    hf.probe(project, 1, (64, 64), environ={})
+                self.assertIn('did not finish', str(e.exception))
+                whole = __import__('base64').b64encode(json.dumps(CLEAN_RUN).encode()).decode()
+                silent.communicate.return_value = (f'<html data-layer-probe-result="{whole}"></html>', '')
+                self.assertEqual(hf.probe(project, 1, (64, 64), environ={}), CLEAN_RUN)
+            self.assertEqual(sorted(p.name for p in project.iterdir()), ['index.html'])  # nothing is written beside the page
+
+
+def _clip(path, seconds=0.2, clear=True, size='64x64', box=True, moves=True):
+    """A synthetic ProRes 4444 clip: a white box that slides one pixel a frame (or holds still, or is absent), on nothing
+    at all (clear) or on opaque black."""
+    x = '(8+N)' if moves else '8'
+    inside = f'between(X,{x},{x}+24)*between(Y,8,32)' if box else '0'
+    alpha = f'255*{inside}' if clear else '255'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=black:s={size}:r=30:d={seconds},format=rgba',
+                    '-vf', f"geq=r='255*{inside}':g='255*{inside}':b='255*{inside}':a='{alpha}'", '-c:v', 'prores_ks', '-profile:v', '4444',
                     '-pix_fmt', 'yuva444p10le', str(path)], check=True)
 
 
-def _png_frames(folder, count=6, clear=True):
+def _png_frames(folder, count=6, clear=True, box=True, moves=True):
     from PIL import Image  # noqa: PLC0415
     Path(folder).mkdir(parents=True, exist_ok=True)
     for i in range(1, count + 1):
         im = Image.new('RGBA', (64, 64), (0, 0, 0, 0 if clear else 255))
-        im.paste((255, 255, 255, 255), (8 + i, 8, 32 + i, 32))
+        if box:
+            step = i if moves else 0
+            im.paste((255, 255, 255, 255), (8 + step, 8, 32 + step, 32))
         im.save(Path(folder) / f'frame_{i:06d}.png')
+
+
+# What probe() answers for a page that draws no word, loads every file and paints no ground: the stand-in for Chrome in
+# the tests that stand ffmpeg in for the CLI.
+CLEAN_RUN = {'text': [], 'canvas': [], 'failed': [], 'errors': [], 'background': [], 'times': [0, 0.5, 1], 'seeked': 1, 'done': True}
 
 
 @unittest.skipUnless(shutil.which('ffmpeg') and shutil.which('ffprobe'), 'ffmpeg is not on the PATH')
@@ -315,18 +492,25 @@ class Layers(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.dir = Path(self.tmp.name)
-        self.cmds = []
+        self.cmds, self.projects = [], []
 
-    def cli(self, clear=True, seconds=0.2, write=True):
+    @contextlib.contextmanager
+    def cli(self, clear=True, seconds=0.2, write=True, box=True, moves=True, ran=None):
+        """The CLI stood in by ffmpeg and Chrome by a fixed answer (`ran`, a clean page unless given). Yields the stand-in
+        for the CLI; self.projects holds what each render was given: the files in its composition folder."""
         def run(project, output, fps, fmt, extra, timeout, binary, environ):
             self.cmds.append((fmt, list(extra)))
+            self.projects.append({p.relative_to(project).as_posix(): p.read_bytes() for p in Path(project).rglob('*') if p.is_file()}
+                                 if Path(project).is_dir() else {})
             if not write:
                 return
             if fmt == 'mov':
-                _clip(output, seconds, clear)
+                _clip(output, seconds, clear, box=box, moves=moves)
             else:
-                _png_frames(output, round(seconds * fps), clear)
-        return mock.patch.object(hf, '_run', side_effect=run)
+                _png_frames(output, round(seconds * fps), clear, box=box, moves=moves)
+        with mock.patch.object(hf, '_run', side_effect=run) as cli, \
+                mock.patch.object(hf, 'probe', return_value=dict(CLEAN_RUN, **(ran or {}))) as self.chrome:
+            yield cli
 
     def test_prores_4444_is_asked_for_by_name_and_its_alpha_is_measured(self):
         with self.cli():
@@ -351,6 +535,38 @@ class Layers(unittest.TestCase):
             with self.subTest(kind=kind), self.cli(clear=False), self.assertRaises(RuntimeError) as e:
                 hf.render_layer('page', self.dir / out, 30, kind, seconds=0.2)
             self.assertIn('opaque in every frame', str(e.exception))
+
+    def test_a_layer_with_nothing_drawn_on_it_is_refused(self):
+        for kind, out in (('prores4444', 'empty.mov'), ('rgba', 'empty-frames')):
+            with self.subTest(kind=kind), self.cli(box=False), self.assertRaises(RuntimeError) as e:
+                hf.render_layer('page', self.dir / out, 30, kind, seconds=0.2)
+            self.assertIn('clear in every frame: nothing was drawn', str(e.exception))
+
+    def test_a_layer_that_never_moves_is_refused(self):
+        for kind, out in (('prores4444', 'still.mov'), ('rgba', 'still-frames')):
+            with self.subTest(kind=kind), self.cli(moves=False), self.assertRaises(RuntimeError) as e:
+                hf.render_layer('page', self.dir / out, 30, kind, seconds=0.2)
+            self.assertIn('the layer never moves', str(e.exception))
+        with self.cli():
+            self.assertEqual(hf.render_layer('page', self.dir / 'moving.mov', 30, 'prores4444', seconds=0.2)['moving_frames'], 6)
+
+    def test_a_refused_layer_leaves_nothing_behind_and_the_same_name_can_be_used_again(self):
+        for kind, out in (('prores4444', 'layer.mov'), ('rgba', 'frames')):
+            with self.subTest(kind=kind):
+                for refused in ({'clear': False}, {'box': False}, {'moves': False}, {'seconds': 0.1}, {'write': False}):
+                    with self.cli(**refused), self.assertRaises((RuntimeError, ValueError)):
+                        hf.render_layer('page', self.dir / out, 30, kind, seconds=0.2)
+                    self.assertEqual([p.name for p in self.dir.iterdir()], [], refused)  # no file, no working folder
+                with self.cli():
+                    hf.render_layer('page', self.dir / out, 30, kind, seconds=0.2)  # the corrected page, to the same name
+                self.assertEqual([p.name for p in self.dir.iterdir()], [out])
+                shutil.rmtree(self.dir / out) if kind == 'rgba' else (self.dir / out).unlink()
+
+    def test_a_cli_that_fails_or_is_stopped_leaves_nothing_behind_either(self):
+        with mock.patch.object(hf, '_run', side_effect=RuntimeError('HyperFrames render took longer than 900 s and was stopped')):
+            with self.assertRaises(RuntimeError):
+                hf.render_layer('page', self.dir / 'late.mov', 30, 'prores4444')
+        self.assertEqual(list(self.dir.iterdir()), [])
 
     def test_the_wrong_number_of_frames_is_refused(self):
         with self.cli(seconds=0.2), self.assertRaises(RuntimeError) as e:
@@ -400,6 +616,89 @@ class Layers(unittest.TestCase):
         self.assertEqual((asset['tool'], asset['sha256'], asset['job_id']), ('hyperframes', receipt['sha256'], 'hyperframes:' + receipt['source_sha256'][:16]))
         self.assertEqual(generated_plate_problem(asset, 'clip'), '')  # the receipt's record is the one compile asks for
 
+    def test_the_receipt_says_what_the_word_check_read_and_what_it_cannot_see(self):
+        page = self.dir / 'dot.html'
+        page.write_text(CLEAR_PAGE, encoding='utf-8')
+        with self.cli(seconds=1, ran={'errors': ['Uncaught ReferenceError: gsap is not defined'], 'times': [0, 0.25, 0.5, 0.75, 1], 'seeked': 2}):
+            receipt = hf.layer(page, self.dir / 'dot.mov', 'prores4444', (64, 64), 1)
+        self.assertEqual(receipt['word_check'], {'files_read': 1, 'moments_read': 5, 'animations_seeked': 2,
+                                                 'script_errors': ['Uncaught ReferenceError: gsap is not defined'], 'not_seen': hf.PROBE_BLIND})
+        self.assertIn('inside an image or video file', hf.PROBE_BLIND)
+        self.assertIn('at a moment between the ones read', hf.PROBE_BLIND)
+        self.assertEqual((receipt['files'], receipt['remote'], receipt['moving_frames']), ([], [], 30))
+        self.chrome.assert_called_once()
+
+    def test_what_the_page_does_when_it_runs_refuses_it_before_anything_renders(self):
+        page = self.dir / 'dot.html'
+        page.write_text(CLEAR_PAGE, encoding='utf-8')
+        for ran, part in (({'text': ['99%']}, 'draws words or numbers when it runs'), ({'canvas': ['fillText: A1']}, 'canvas fillText: A1'),
+                          ({'failed': ['img sprite.png']}, 'names files that did not load'),
+                          ({'background': ['<body> rgb(17, 34, 51)']}, 'paints a background on its <html> or <body>')):
+            with self.subTest(ran=ran), self.cli(ran=ran) as run, self.assertRaises(RuntimeError) as e:
+                hf.layer(page, self.dir / 'dot.mov', 'prores4444', (64, 64), 1)
+            run.assert_not_called()
+            self.assertIn(part, str(e.exception))
+            self.assertEqual(sorted(p.name for p in self.dir.iterdir()), ['dot.html'])  # no layer and no receipt
+        with self.cli() as run, mock.patch.object(hf, 'probe', side_effect=RuntimeError('the page could not be read in Chrome')):
+            with self.assertRaises(RuntimeError):
+                hf.layer(page, self.dir / 'dot.mov', 'prores4444', (64, 64), 1)
+            run.assert_not_called()
+
+    def test_a_single_page_takes_the_files_it_names_with_it(self):
+        (self.dir / 'art').mkdir()
+        (self.dir / 'sprite.png').write_bytes(b'sprite bytes')
+        (self.dir / 'art' / 'glow.png').write_bytes(b'glow bytes')
+        (self.dir / 'look.css').write_text('.dot{background-image:url(art/glow.png)}', encoding='utf-8')
+        (self.dir / 'unrelated.txt').write_text('not named by the page', encoding='utf-8')
+        page = self.dir / 'img.html'
+        page.write_text(CLEAR_PAGE.replace('</head>', '<link rel="stylesheet" href="look.css"></head>')
+                        .replace('<div class="dot"></div>', '<img class="dot" src="sprite.png">'), encoding='utf-8')
+        with self.cli(seconds=1):
+            receipt = hf.layer(page, self.dir / 'img.mov', 'prores4444', (64, 64), 1)
+        given = self.projects[0]
+        self.assertEqual(sorted(given), ['art/glow.png', 'index.html', 'look.css', 'sprite.png'])  # each where the page looks for it
+        self.assertEqual((given['sprite.png'], given['art/glow.png']), (b'sprite bytes', b'glow bytes'))
+        self.assertEqual(receipt['files'], [{'name': name, 'sha256': hf._sha256(self.dir / name)} for name in ('art/glow.png', 'look.css', 'sprite.png')])
+        self.assertEqual(receipt['word_check']['files_read'], 4)
+        self.assertEqual(receipt['source_sha256'], __import__('hashlib').sha256(page.read_bytes()).hexdigest())
+
+    def test_a_page_that_names_a_file_it_cannot_have_is_refused_before_anything_renders(self):
+        (self.dir / 'in').mkdir()
+        (self.dir / 'outside.png').write_bytes(b'x')
+        for name, part in (('gone.png', 'names gone.png, and no such file is there'), ('../outside.png', "which is outside the page's folder")):
+            page = self.dir / 'in' / 'img.html'
+            page.write_text(CLEAR_PAGE.replace('<div class="dot"></div>', f'<img class="dot" src="{name}">'), encoding='utf-8')
+            for source in (page, page.parent):  # the single page, and the same page given as a folder
+                (page.parent / 'index.html').write_text(hf.wrap(page.read_text(encoding='utf-8'), (64, 64), 1), encoding='utf-8')
+                page_or_folder = source if source.is_dir() else page
+                if source.is_file():
+                    (page.parent / 'index.html').unlink()
+                with self.subTest(name=name, source=source.name), self.cli() as run, self.assertRaises(RuntimeError) as e:
+                    hf.layer(page_or_folder, self.dir / 'img.mov', 'prores4444', (64, 64), 1)
+                run.assert_not_called()
+                self.chrome.assert_not_called()
+                self.assertIn(part, str(e.exception))
+
+    def test_a_folder_with_its_stylesheet_and_script_in_files_of_their_own_becomes_a_layer(self):
+        folder = self.dir / 'proj'
+        folder.mkdir()
+        doc = CLEAR_PAGE.replace('</head>', '<link rel="stylesheet" href="s.css"><script src="move.js"></script></head>')
+        (folder / 'index.html').write_text(hf.wrap(doc, (64, 64), 1), encoding='utf-8')
+        (folder / 's.css').write_text('.d{position:absolute;width:100px;height:100px;background:rgb(1,2,3)}', encoding='utf-8')
+        (folder / 'move.js').write_text('const step = 12; function tick(el) { el.style.left = step + "px" }', encoding='utf-8')
+        with self.cli(seconds=1) as run:
+            receipt = hf.layer(folder, self.dir / 'proj.mov', 'prores4444', seconds=1)
+        self.assertEqual(Path(run.call_args[0][0]), folder)  # a folder is rendered as it is
+        self.assertEqual([f['name'] for f in receipt['files']], ['index.html', 'move.js', 's.css'])
+        self.assertEqual(receipt['word_check']['files_read'], 3)
+        lines = '\n'.join(f'{f["sha256"]}  {f["name"]}' for f in receipt['files'])
+        self.assertEqual(receipt['source_sha256'], __import__('hashlib').sha256(lines.encode()).hexdigest())  # every file counts, pictures too
+        (folder / 's.css').write_text('.d::after{content:"Q3"}', encoding='utf-8')
+        with self.cli() as run, self.assertRaises(RuntimeError) as e:
+            hf.layer(folder, self.dir / 'again.mov', 'prores4444', seconds=1)
+        run.assert_not_called()
+        self.assertIn('s.css: CSS content: Q3', str(e.exception))
+
     def test_a_page_with_words_or_numbers_is_refused_before_anything_renders(self):
         page = self.dir / 'stat.html'
         page.write_text('<html><body><div>Up 42% this year</div></body></html>', encoding='utf-8')
@@ -444,10 +743,22 @@ class LayerFailures(unittest.TestCase):
             d.layer('<html><body></body></html>', (1080, 1920), 'plate.mov', 2)  # the stand-in page settles to <p>x</p>
         render.assert_not_called()
         self.assertIn('plate.mov: the page draws words or numbers', str(e.exception))
-        with mock.patch.object(hf, 'words_in_page', return_value=[]), mock.patch.object(hf, 'render_layer', side_effect=RuntimeError('opaque')):
+        with mock.patch.object(hf, 'words_in_page', return_value=[]), mock.patch.object(hf, 'probe', return_value=dict(CLEAN_RUN)), \
+                mock.patch.object(hf, 'render_layer', side_effect=RuntimeError('opaque')):
             with self.assertRaises(kit.KitError) as e:
                 d.layer('<html><body></body></html>', (1080, 1920), 'plate.mov', 2)
         self.assertEqual(str(e.exception), 'plate.mov: opaque')
+        # What the settled page does when it runs is read too; a kit page's own ground on <body> is left out on purpose.
+        ran = dict(CLEAN_RUN, text=['99%'], background=['<body> rgb(12, 21, 18)'])
+        with mock.patch.object(hf, 'words_in_page', return_value=[]), mock.patch.object(hf, 'probe', return_value=ran), \
+                mock.patch.object(hf, 'render_layer') as render, self.assertRaises(kit.KitError) as e:
+            d.layer('<html><body></body></html>', (1080, 1920), 'plate.mov', 2)
+        render.assert_not_called()
+        self.assertIn('plate.mov: the page draws words or numbers when it runs', str(e.exception))
+        self.assertNotIn('paints a background', str(e.exception))
+        with mock.patch.object(hf, 'words_in_page', return_value=[]), mock.patch.object(hf, 'probe', return_value=dict(ran, text=[])), \
+                mock.patch.object(hf, 'render_layer', return_value={'frames': 60}) as render:
+            self.assertEqual(d.layer('<html><body></body></html>', (1080, 1920), 'plate.mov', 2)[1], {'frames': 60})
 
 
 class _Page:
@@ -658,6 +969,84 @@ class RealLayer(unittest.TestCase):
         facts = hf.layer(self.page, self.dir / 'frames', 'rgba', (540, 960), 1)
         self.assertEqual((facts['pix_fmt'], facts['frames'], facts['alpha_min'], facts['alpha_max']), ('rgba', 30, 0, 255))
         self.assertEqual(len(list((self.dir / 'frames').glob('*.png'))), 30)
+
+    def page_with(self, name, head='', body='<div class="dot"></div>'):
+        page = self.dir / name
+        page.write_text(CLEAR_PAGE.replace('</style>', head + '</style>').replace('<div class="dot"></div>', body), encoding='utf-8')
+        return page
+
+    def refused(self, page, part):
+        with self.assertRaises(RuntimeError) as e:
+            hf.layer(page, self.dir / 'refused.mov', 'prores4444', (540, 960), 1)
+        self.assertIn(part, str(e.exception))
+        self.assertFalse((self.dir / 'refused.mov').exists())
+        self.assertFalse((self.dir / 'refused.mov.receipt.json').exists())
+
+    def test_text_a_script_writes_is_seen_when_the_page_runs_however_the_script_hides_it(self):
+        # Each script is written so that reading the file finds nothing: the property names and the text are built from parts.
+        hidden = '[57,57].map(function(c){return String["from"+"Char"+"Code"](c)}).join("")'
+        for name, script, part in (
+                ('now.html', f'document.querySelector(".dot")["text"+"Content"]={hidden}', '99'),
+                ('later.html', f'setTimeout(function(){{document.querySelector(".dot")["inner"+"HTML"]="<b>"+{hidden}+"</b>"}},700)', '99'),
+                ('canvas.html', f'var c=document.createElement("canvas");document.body.appendChild(c);c.getContext("2d")["fill"+"Text"]({hidden},5,20)', 'canvas fillText: 99')):
+            with self.subTest(name=name):
+                page = self.page_with(name, body=f'<div class="dot"></div><script>{script}</script>')
+                self.assertEqual(hf.words_in_page(page.read_text(encoding='utf-8')), [])  # reading the file finds nothing
+                self.refused(page, part)
+
+    def test_numbers_the_browser_counts_are_seen_when_the_page_runs(self):
+        self.refused(self.page_with('ol.html', body='<ol><li></li></ol><div class="dot"></div>'), 'a counting list marker (decimal) on <li>')
+        # A rule a script adds, with its text built from parts, so that reading the file finds nothing.
+        rule = """document.styleSheets[0].insertRule('.dot::after{con'+'tent:"x'+(4+5)+'"}')"""
+        added = self.page_with('rule.html', body=f'<div class="dot"></div><script>{rule}</script>')
+        self.assertEqual(hf.words_in_page(added.read_text(encoding='utf-8')), [])
+        self.refused(added, 'CSS content on <div>::after: x9')
+        ticking = self.page_with('ul.html', body='<ul><li></li></ul><div class="dot"></div>')  # a bullet is a shape, not a number
+        self.assertEqual(hf.layer(ticking, self.dir / 'ul.mov', 'prores4444', (540, 960), 1)['words_found'], 0)
+
+    def test_a_picture_beside_the_page_is_drawn_and_a_missing_one_is_refused(self):
+        subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'color=c=red:s=200x200', '-frames:v', '1', str(self.dir / 'sprite.png')], check=True)
+        page = self.page_with('img.html', body='<img class="dot" style="border-radius:0;background:none" src="sprite.png">')
+        receipt = hf.layer(page, self.dir / 'img.mov', 'prores4444', (540, 960), 1)
+        self.assertEqual([f['name'] for f in receipt['files']], ['sprite.png'])
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(self.dir / 'img.mov'), '-frames:v', '1', '-vf', 'format=rgba', '-f', 'rawvideo', '-'],
+                             capture_output=True, check=True).stdout
+        drawn = [raw[i:i + 3] for i in range(0, len(raw), 4) if raw[i + 3] > 0]
+        self.assertEqual(len(drawn), 200 * 200)  # the whole sprite, not Chrome's small broken-picture box
+        self.assertGreater(sum(1 for r, g, b in drawn if r > 240 and g < 16 and b < 16), 200 * 200 * 0.99)
+        (self.dir / 'sprite.png').write_bytes(b'not a picture')  # there, and it does not load
+        self.refused(page, 'names files that did not load')
+
+    def test_a_ground_on_the_body_is_refused_because_the_layer_would_not_show_it(self):
+        self.refused(self.page_with('ground.html', head='body{background:#123}'), 'paints a background on its <html> or <body> (<body> rgb(17, 34, 51))')
+
+    def test_an_empty_page_and_a_still_page_are_refused_and_leave_nothing_behind(self):
+        (self.dir / 'out').mkdir()
+        for name, page, part in (
+                ('empty', '<!doctype html><html><head><style>html,body{margin:0;background:transparent}</style></head><body></body></html>', 'nothing was drawn'),
+                ('still', CLEAR_PAGE.replace('animation:slide 1s linear forwards', ''), 'the layer never moves'),
+                ('full', CLEAR_PAGE.replace('left:100px;top:100px;width:200px;height:200px;border-radius:50%', 'left:-600px;top:0;width:3000px;height:3000px'),
+                 'opaque in every frame')):
+            with self.subTest(name=name):
+                (self.dir / f'{name}.html').write_text(page, encoding='utf-8')
+                with self.assertRaises(RuntimeError) as e:
+                    hf.layer(self.dir / f'{name}.html', self.dir / 'out' / 'layer.mov', 'prores4444', (540, 960), 1)
+                self.assertIn(part, str(e.exception))
+                self.assertEqual(list((self.dir / 'out').iterdir()), [])
+        hf.layer(self.page, self.dir / 'out' / 'layer.mov', 'prores4444', (540, 960), 1)  # the same name, once the page is right
+        self.assertEqual(sorted(p.name for p in (self.dir / 'out').iterdir()), ['layer.mov', 'layer.mov.receipt.json'])
+
+    def test_a_folder_with_a_stylesheet_of_its_own_renders(self):
+        folder = self.dir / 'proj'
+        folder.mkdir()
+        style = CLEAR_PAGE[CLEAR_PAGE.index('<style>') + 7:CLEAR_PAGE.index('</style>')]
+        doc = CLEAR_PAGE.replace(style, '').replace('</head>', '<link rel="stylesheet" href="s.css"></head>')
+        (folder / 'index.html').write_text(hf.wrap(doc, (540, 960), 1), encoding='utf-8')
+        (folder / 's.css').write_text(style, encoding='utf-8')
+        facts = hf.layer(folder, self.dir / 'proj.mov', 'prores4444', seconds=1)
+        self.assertEqual((facts['frames'], facts['alpha_min'], facts['alpha_max']), (30, 0, 255))
+        self.assertGreater(facts['moving_frames'], 20)
+        self.assertEqual([f['name'] for f in facts['files']], ['index.html', 's.css'])
 
     def test_a_page_that_paints_its_background_is_refused_as_opaque(self):
         solid = self.dir / 'solid.html'
