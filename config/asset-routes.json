@@ -36,6 +36,14 @@
       "via_rule": "A carousel is never made by calling make_piece.py alone: scripts/carousel_make.py checks the deck against config/carousel-format.json first (Krish, 2026-11-26: enforce the carousel format), calls make_piece.py and make_covers.py by path, checks the drawn slides and writes the receipt the manifest reads. asset_routes.py names and runs that route for every carousel kind.",
       "writes": "carousel/slide-NN.png and post-pack-files.json",
       "sets": ["piece", "good-news", "simple-advice", "how-to", "explainer", "quiz", "meme"],
+      "looks": {
+        "_about": "A look draws a v5 set as its twin, under the same command and the same output names. The News Bill (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\") is opt-in (config/look.json): ask with --look news-bill. Its templates are docs/ve/cards/library/news-bill/registry.json, status proposed; the sets it has no twin for stay v5.",
+        "news-bill": {
+          "sets": {"piece": "piece-nb", "good-news": "good-news-nb", "how-to": "how-to-nb"},
+          "templates": ["carousel-nb-cover", "carousel-nb-chart", "carousel-nb-document", "carousel-nb-why", "carousel-nb-close", "carousel-nb-news-item", "carousel-nb-howto-step"],
+          "registry": "docs/ve/cards/library/news-bill/registry.json"
+        }
+      },
       "rule": "Carousels come only from this command, in the set's registry order (library.json carousel_sets), to the 3-second swipe (CAROUSEL-FORMAT.md). It never invents words: every slot comes from the piece."
     },
     "card": {

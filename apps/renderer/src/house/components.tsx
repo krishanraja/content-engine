@@ -36,6 +36,10 @@ export function HouseFontsGate() {
       `600 40px "${HOUSE_FONT_FAMILIES.data}"`,
       `400 68px "${HOUSE_FONT_FAMILIES.caption}"`,
       `900 68px "${HOUSE_FONT_FAMILIES.caption}"`,
+      // The News Bill look's text face (opt-in, config/look.json), at its body, caption and emphasis weights.
+      `480 69px "${HOUSE_FONT_FAMILIES.slab}"`,
+      `560 92px "${HOUSE_FONT_FAMILIES.slab}"`,
+      `850 92px "${HOUSE_FONT_FAMILIES.slab}"`,
     ]
     Promise.all(faces.map((face) => document.fonts.load(face, SAMPLE_TEXT)))
       .then(() => continueRender(handle))

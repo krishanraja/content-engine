@@ -1,4 +1,4 @@
-import { setHouseDataFace, setHouseOneFace } from '../house/geometry'
+import { setHouseDataFace, setHouseLook, setHouseOneFace } from '../house/geometry'
 import retiredStyles from '../../../../config/retired-styles.json'
 import { CharacterLayer } from './character'
 import { Fragment, type ReactElement } from 'react'
@@ -161,6 +161,8 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
   setHouseDataFace(v5)
   // One family a frame (props.oneFace, spec style.layout.one_typeface): every house role resolves to the caption face.
   setHouseOneFace(!!props.oneFace)
+  // The look (props.look, spec style.look): under the News Bill every role but the Anton display resolves to Epunda Slab.
+  setHouseLook(props.look)
   for (const {kind, id} of (v5 ? retiredStyles : [])) {
     if ((kind === 'motion_style' && props.motion?.style === id) ||
         (kind === 'format_look' && props.format === id) ||

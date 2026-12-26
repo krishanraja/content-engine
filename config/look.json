@@ -1,0 +1,19 @@
+{
+  "about": "Which look a new asset takes. The default is v5 and stays v5 until Krish has seen the recomposed News Bill renders and says to switch: there is no date that flips it. A maker takes the News Bill only when asked (--look news-bill) or when the piece's own receipt or spec already records it. Read through scripts/look.py; nothing else decides a look.",
+  "default": "v5",
+  "looks": {
+    "v5": {
+      "status": "live",
+      "aliases": ["legacy"],
+      "what": "The locked v5 Library (Krish, 25 Nov 2026: \"s3h is great, lock v5\"). Every existing piece, receipt and signed spec is v5 unless it says otherwise."
+    },
+    "news-bill": {
+      "status": "opt-in",
+      "aliases": [],
+      "what": "The News Bill: Anton capitals set to the full measure like a placard, Epunda Slab for every other line, flat series colour, solid blocks for data. Ruling (Krish, 2026-12-25): \"The rest you can upgrade\", approved from rendered pictures.",
+      "headline_face": "Anton",
+      "text_face": "Epunda Slab",
+      "waits_on": "Krish seeing the recomposed renders (the approved pictures fail the 160 px gate, the carousel layout check and the safe areas as drawn, so the look is recomposed inside the same grammar). Covers with his face stay on v5 until he approves a picture of one."
+    }
+  }
+}

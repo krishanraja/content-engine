@@ -20,8 +20,11 @@ const layouts = ['stage-1236-cream-band','desk-portrait-band','hero-216-object-5
  'proof-window-triptych','hanoi-panorama','provenance-section','question-portrait-space','chart-race-scoreboard','diagonal-target-crash','long-perforated-bill']
 const types = ['Anton tilted verdict','Plex receipt columns','Anton counter above object','Anton 800px numeral','Plex axis + Anton delta','Archivo lane hierarchy','Plex locked value','handwritten serif marginalia','Archivo form zoom','slab serif paper stamp','bold grotesk spot-print','Plex causal labels','Anton grid headline','Archivo voice ladder','serif question + mono proof','serif panorama caption','mono provenance taxonomy','Fraunces conversational question','condensed ranked figures','Anton diagonal command','Plex itemised bill']
 /** The caption styles a still can show: a depth style needs his matted take to cross, and outfit-quiet takes its colour
- *  from the pixels measured behind it on his take (velib/caption_tone.py), so neither has a schematic still. */
-export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id) && !selfLit(id))
+ *  from the pixels measured behind it on his take (velib/caption_tone.py), so neither has a schematic still.
+ *  news-bill-quiet is the News Bill look's caption, opt-in until Krish has seen the recomposed look (config/look.json),
+ *  so it has no cover on his board yet and the covers already there keep their plans. */
+const NO_COVER_YET: readonly string[] = ['news-bill-quiet']
+export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id) && !selfLit(id) && !NO_COVER_YET.includes(id))
 export function stillIds(): {layer:Layer; id:string}[] {
  return [...MOTION_IDS.map(id=>({layer:'motion' as const,id})), ...TREATMENT_IDS.map(id=>({layer:'treatment' as const,id})), ...STILL_CAPTIONS.map(id=>({layer:'captions' as const,id}))]
 }

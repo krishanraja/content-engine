@@ -15,8 +15,11 @@ from PIL import Image
 
 import cover_outputs
 from cover_outputs import OUTPUTS
-from cover_facts import pick, previous_families, resolve_stills
+from cover_facts import pick, previous_families, resolve_stills, source_quote
 from layout import ROOT, credit, document
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import look as looks
 
 LIBRARY = ROOT / "docs/ve/cards/library"
 sys.path.insert(0, str(LIBRARY))
@@ -81,7 +84,7 @@ def safe_area(fmt, regions, crop_holds=None):
     return list(dict.fromkeys(issues))
 
 
-def screenshot(browser, html, fmt, output):
+def screenshot(browser, html, fmt, output, crop_holds=None):
     width, height = OUTPUTS[fmt][1]
     pg = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1, offline=True)
     try:
@@ -102,12 +105,14 @@ def screenshot(browser, html, fmt, output):
                 const title = document.querySelector('.hl.fit') || document.querySelector('.fit');
                 return {words: title.innerText, px: parseFloat(getComputedStyle(title).fontSize)};
             }""")
-        return safe_area(fmt, regions), fitted, regions
+        return safe_area(fmt, regions, crop_holds), fitted, regions
     finally:
         pg.close()
 
 
-def build(facts_path, out, systems, assets=None, review=None):
+def build(facts_path, out, systems, assets=None, review=None, look=None):
+    """`look` is a name asked for (scripts/look.py). Without one, a set already made here keeps its look and a
+    new set takes the default in config/look.json."""
     facts_path = facts_path.resolve()
     if facts_path.is_dir():
         facts_path /= "cover-facts.json"
@@ -130,6 +135,7 @@ def build(facts_path, out, systems, assets=None, review=None):
     target = out / "covers.json"
     try:
         record["status"] = "rendering"
+        prior = None
         if target.is_file() and not target.is_symlink():
             try:
                 prior = json.loads(target.read_text(encoding="utf-8"))
@@ -137,6 +143,9 @@ def build(facts_path, out, systems, assets=None, review=None):
                 prior = None
             if isinstance(prior, dict) and prior.get("status") == "passed":
                 write_record(out / "covers-previous.json", prior)
+        # A redraw keeps the look this set was last made in unless another is asked for by name.
+        look = looks.look_for(look, [prior] if isinstance(prior, dict) and prior.get("status") == "passed" else [])
+        record["look"] = look
         write_record(target, record)
         facts_bytes = facts_path.read_bytes()
         record["facts_sha256"] = hashlib.sha256(facts_bytes).hexdigest()
@@ -146,7 +155,7 @@ def build(facts_path, out, systems, assets=None, review=None):
         record["previous_published"] = previous
         families = record["families"]
         for system in systems:
-            families[system] = pick(facts, base, system, previous["families"])
+            families[system] = pick(facts, base, system, previous["families"], look)
         art = facts.get("image_led", {})
         record["inputs"].update(series=facts["subchannel"], thumbnails=facts["thumbs"]["headline"],
                                 cover=facts["cover"]["headline"], figure=art.get("figure"))
@@ -168,12 +177,17 @@ def build(facts_path, out, systems, assets=None, review=None):
             proof = None
             if set(families.values()) & {"receipt", "evidence"}:
                 spec = facts["cover"]["proof"]
-                proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
-                record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}
+                if look == "news-bill":
+                    # This look sets the source's own words in type, so no page is captured.
+                    record["inputs"]["proof"] = {"source": spec, "quote": source_quote(facts),
+                                                 "mark": art.get("proof_mark")}
+                else:
+                    proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
+                    record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}
             jobs = []
             for system, family in families.items():
                 for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
-                    html, logos = document(facts, base, fmt, family, stills.get(system), proof)
+                    html, logos = document(facts, base, fmt, family, stills.get(system), proof, look)
                     doc = stage / f"{fmt}.html"
                     doc.write_text(html, encoding="utf-8")
                     if review:
@@ -183,7 +197,9 @@ def build(facts_path, out, systems, assets=None, review=None):
                 name, size = OUTPUTS[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
-                problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest)
+                # The News Bill keeps its words inside Substack's 3:2 crop; v5 templates predate that hold.
+                problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest,
+                                                       **({"crop_holds": True} if look == "news-bill" else {}))
                 files = [(fmt, dest)]
                 if fmt == "vertical":
                     tall = stage / OUTPUTS["tall"][0]
@@ -242,12 +258,13 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--assets", type=Path, help="Base directory for the piece's relative asset paths")
     parser.add_argument("--review-dir", type=Path, help="Keep review HTML and candidate images, including held candidates")
+    looks.add_argument(parser)
     args = parser.parse_args()
     facts = args.piece / "cover-facts.json" if args.piece.is_dir() else args.piece
     out = args.out or ROOT / ".cache/covers" / facts.parent.name / facts.stem
     systems = [k for k in ("wide", "vertical") if getattr(args, k)] or ["wide", "vertical"]
     try:
-        result = build(facts, out, systems, args.assets, args.review_dir)
+        result = build(facts, out, systems, args.assets, args.review_dir, args.look)
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, f"Cover render held: {exc}\n")
     print(f"{result['status']}: {out / 'covers.json'}")

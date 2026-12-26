@@ -194,6 +194,17 @@ and credits. Check the image digest under **Measurements and file**. The report 
 It cannot certify the words, the signed templates, a repeat check or a publishing decision.
 Keep it private and outside delivery folders.
 
+### The News Bill look, opt-in (Ruling, Krish, 25 December 2026)
+
+His words: "The rest you can upgrade", said of rendered pictures. The same route draws a carousel in the News Bill
+when asked (`--look news-bill`) or when the piece's own cover or carousel record already says so; without that it is
+v5, and `config/look.json` holds no date that flips it. `--set piece`, `good-news` and `how-to` are then drawn as
+`piece-nb`, `good-news-nb` and `how-to-nb` from `docs/ve/cards/library/news-bill/`, and the deck names those sets and
+their `carousel-nb-*` templates. Every count and size above still holds, and the layout bars are unchanged. Its
+templates are `proposed`, and the route checks the signed frames before it draws in this look too, so the carousel
+hold holds it as well. What the piece supplies, and how the slides differ from the pictures he approved:
+`docs/ve/cards/library/NEWS-BILL.md`, "Carousels".
+
 ### Other Library routes
 
 A meme carousel uses a checked deck and the Library’s `meme` set. Single images need no deck. Currently a single meme

@@ -1,0 +1,204 @@
+"""The News Bill covers (scripts/covers/news_bill.py, templates/news-bill): the opt-in look beside v5.
+
+Ruling (Krish, 2026-12-25): "The rest you can upgrade". What these hold: the look is chosen only through
+scripts/look.py and recorded on the receipt; v5 is what a maker draws when nobody asks; the templates carry none of
+the things the look bans; every word on a cover is the piece's own, escaped, set as HTML text the checks can read;
+evidence is set from the source's own words or not at all; no cover with a face is drawn in this look.
+The drawn pixels are checked in tests/news_bill_covers_browser_test.py, which needs a browser."""
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+import unittest
+from contextlib import nullcontext
+from unittest.mock import patch
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "scripts/covers"), str(ROOT / "scripts/post-pack")]
+import cover_facts
+from cover_outputs import OUTPUTS, pack_entries
+import layout
+import make_covers
+import news_bill
+
+TEMPLATES = ROOT / "scripts/covers/templates/news-bill"
+QUOTE = "A Meta employee created a dashboard so coworkers can compete <to be> No. 1"
+
+
+class NewsBillCoversTest(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.facts = {"cover": {"headline": ["Article <&>", "second line"],
+                                "proof": {"source": "s1", "tag": "Journal", "alt": "Fortune, 9 April 2026: " + QUOTE,
+                                          "page": {"url": "https://example.org", "crop": [0, 0, 1, 1]}},
+                                "rows": [{"name": "Acme & Co", "logo": "logo.svg"}]},
+                      "thumbs": {"headline": ["Video & hook", "two"]}, "headline": "Piece", "date": "2026-11-10",
+                      "subchannel": "mind.the.gap", "piece_id": "story",
+                      "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1"},
+                                    "proof_caption": "Fortune, 9 April 2026", "stills": {"existing": "scene.jpg"}}}
+        Image.new("RGB", (100, 60), "#776644").save(self.base / "scene.jpg")
+        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"><rect width="4" height="2"/></svg>')
+
+    def documents(self):
+        for system, families in cover_facts.FAMILIES.items():
+            for family in families:
+                if family == "portrait":
+                    continue
+                for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
+                    yield family, fmt, layout.document(self.facts, self.base, fmt, family, self.base / "scene.jpg",
+                                                       None, "news-bill")[0]
+
+    def test_the_templates_carry_none_of_what_the_look_bans(self):
+        files = sorted(TEMPLATES.glob("*"))
+        self.assertEqual({f.name for f in files if f.suffix == ".html"},
+                         {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
+                          for fmt in (("youtube", "substack") if family in cover_facts.FAMILIES["wide"]
+                                      else ("vertical", "carousel"))})
+        css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
+        # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
+        self.assertEqual(re.findall(r'@font-face\{font-family:"([^"]+)"', css), ["Anton", "Epunda Slab"])
+        self.assertEqual(css.count("text-transform"), 1)
+        self.assertRegex(css, r"\.bill\{[^}]*text-transform:uppercase")
+        for file in files:
+            text = file.read_text(encoding="utf-8")
+            with self.subTest(file=file.name):
+                for banned in ("italic", "oblique", "mono", "rotate(", "skew", "box-shadow", "text-shadow", "blur(",
+                               "backdrop-filter", "border-radius", "border-left", "radial-gradient", "grain",
+                               "opacity", "\u2014", "http:", "https:"):
+                    self.assertNotIn(banned, text)
+                # Type is never tracked out. A tightened line (a negative value) is the slab's own setting.
+                self.assertEqual(re.findall(r"letter-spacing:\s*(?![-0])[^;\"]+", text), [])
+                if file.suffix == ".html":
+                    self.assertNotIn("text-transform", text)
+                    self.assertNotIn("<svg", text)
+                    self.assertNotIn("<text", text)
+        # The one gradient is the solid block behind the evidence: one flat colour, top to bottom.
+        self.assertEqual(re.findall(r"[a-z-]*gradient\(([^)]*)\)", css), ["var(--block"])
+        self.assertIn("linear-gradient(var(--block),var(--block))", css)
+
+    def test_every_family_sets_the_pieces_own_words_as_escaped_html_text(self):
+        seen = 0
+        for family, fmt, doc in self.documents():
+            seen += 1
+            with self.subTest(family=family, fmt=fmt):
+                body = doc[doc.index("<body>"):doc.index("<script>")]
+                # Substack post covers carry no mark (Krish, 3 Dec 2026); every other format carries one.
+                self.assertEqual(body.count('class="wm"'), 0 if fmt == "substack" else 1)
+                self.assertNotIn("fonts.googleapis", doc)
+                self.assertNotIn("<text", body)
+                self.assertIn('class="ln"', body)
+                self.assertEqual(len(re.findall(r"data-box", body)) >= 1, True)
+                self.assertRegex(body, r'data-box[^>]*>\s*<div class="bill fit')
+                if family in ("evidence", "receipt"):
+                    self.assertIn("compete &lt;to be&gt; No. 1", body)
+                    self.assertIn("Fortune, 9 April 2026", body)
+                    self.assertNotIn("<img", body.replace('<img class="ph"', ""))
+                if family in ("number", "figure"):
+                    self.assertIn("Chart &lt;2026&gt;", body)
+                    self.assertIn("27%", body)
+                if family in ("object", "evidence"):
+                    self.assertIn("Video &amp; hook" if fmt == "youtube" else "Article &lt;&amp;&gt;", body)
+                if family == "receipt" or (family == "figure" and fmt == "carousel"):
+                    self.assertIn('<span class="ln">Video &amp; hook</span><span class="ln">two</span>', body)
+                if family == "figure" and fmt == "vertical":
+                    self.assertIn('aria-label="Acme &amp; Co"', body)
+                self.assertNotIn("<&>", body)
+        self.assertEqual(seen, 10)
+
+    def test_the_mark_is_the_locked_one_line_mark_in_one_ink(self):
+        mark = news_bill.wordmark()
+        locked = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
+        # Nothing is redrawn: the same file with its two colours set to ink.
+        self.assertEqual(mark.replace('class="wm" ', "").replace("#0C1512", "?"),
+                         locked.replace("#F4EFE4", "?", 1).replace("#7EF0C0", "?", 1))
+        self.assertNotIn("#7EF0C0", mark)
+
+    def test_evidence_is_the_sources_own_words_or_nothing(self):
+        self.assertEqual(cover_facts.source_quote(self.facts), QUOTE)
+        described = json.loads(json.dumps(self.facts))
+        described["cover"]["proof"]["alt"] = "Anthropic's model status table: three models active"
+        self.assertIsNone(cover_facts.source_quote(described))
+        described["image_led"]["proof_quote"] = " The table lists three active models "
+        self.assertEqual(cover_facts.source_quote(described), "The table lists three active models")
+        self.facts["image_led"]["proof_mark"] = "compete <to be> No. 1"
+        doc = layout.document(self.facts, self.base, "substack", "evidence", None, None, "news-bill")[0]
+        self.assertIn('<span class="mk">compete &lt;to be&gt; No. 1</span>', doc)
+        self.facts["image_led"]["proof_mark"] = "words the source never wrote"
+        with self.assertRaisesRegex(ValueError, "proof_mark"):
+            layout.document(self.facts, self.base, "substack", "evidence", None, None, "news-bill")
+
+    def test_family_choice_in_this_look(self):
+        person = {"own_story": True, "company_accusation": False, "name": "Jane", "artist": "Photographer",
+                  "license": "CC BY-SA 4.0", "file_page": "https://commons.wikimedia.org/wiki/File:Jane.jpg",
+                  "image": "scene.jpg"}
+        self.facts["image_led"]["person"] = person
+        # v5 leads with the person; this look draws no cover with a face, so it never picks one.
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}), "portrait")
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "evidence")
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "vertical", {}, "news-bill"), "receipt")
+        with self.assertRaisesRegex(ValueError, "no portrait cover"):
+            layout.document(self.facts, self.base, "youtube", "portrait", self.base / "scene.jpg", None, "news-bill")
+        # A page described, not quoted, gives no evidence cover here; v5 still has its screenshot.
+        self.facts["cover"]["proof"]["alt"] = "A description of the page"
+        self.facts["image_led"]["person"] = None
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}), "evidence")
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "number")
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "vertical", {}, "news-bill"), "figure")
+        with self.assertRaisesRegex(ValueError, "No cover templates"):
+            layout.document(self.facts, self.base, "youtube", "number", self.base / "scene.jpg", None, "someday")
+
+    def render(self, out, look=None):
+        (self.base / "cover-facts.json").write_text(json.dumps(self.facts))
+        seen = []
+
+        def shot(browser, html, fmt, dest, crop_holds=None):
+            seen.append((fmt, crop_holds, html.read_text(encoding="utf-8")))
+            im = Image.new("RGB", OUTPUTS[fmt][1], "black")
+            w, h = im.size
+            d = ImageDraw.Draw(im)
+            d.rectangle((0, 0, w // 3, h), fill="red")
+            d.rectangle((w // 3, 0, 2 * w // 3, h), fill="white")
+            im.save(dest)
+            wide = {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
+            fitted = {"words": "The fitted title", "px": 121} if fmt == "carousel" else wide
+            return [], fitted, [{"role": "text", "left": 200, "top": 400, "right": 600, "bottom": 500}]
+
+        with patch.object(make_covers, "browser_session", return_value=nullcontext(object())), \
+                patch.object(make_covers, "screenshot", side_effect=shot):
+            return make_covers.build(self.base, out, ["wide", "vertical"], look=look), seen
+
+    def test_the_maker_draws_v5_unless_asked_and_a_redraw_keeps_its_look(self):
+        Image.new("RGB", (100, 40), "#FFFFFF").save(self.base / "proof.png")
+        self.facts["image_led"].update(proof_capture="proof.png", proof_photo_free=True)
+        record, seen = self.render(self.base / "v5")
+        self.assertEqual((record["status"], record["look"]), ("passed", "v5"))
+        self.assertTrue(all("Epunda" not in html and crop is None for _, crop, html in seen))
+        self.assertIn("file", record["inputs"]["proof"])
+
+        record, seen = self.render(self.base / "bill", "news-bill")
+        self.assertEqual((record["status"], record["look"], record["issues"]), ("passed", "news-bill", []))
+        self.assertEqual(record["renderer"], "scripts/covers/make_covers.py")
+        self.assertEqual(record["families"], {"wide": "evidence", "vertical": "receipt"})
+        # The source's words are the evidence, so no page was captured; the quote is on the receipt.
+        self.assertEqual(record["inputs"]["proof"]["quote"], QUOTE)
+        self.assertNotIn("file", record["inputs"]["proof"])
+        # This look holds its words inside Substack's 3:2 crop; v5 only measures it.
+        self.assertEqual({fmt: crop for fmt, crop, _ in seen}, dict.fromkeys(OUTPUTS.keys() - {"tall"}, True))
+        self.assertTrue(all('font-family:"Epunda Slab"' in html for _, _, html in seen))
+        # The receipt is still the one post-pack reads, under the same names.
+        self.assertEqual(len(pack_entries(self.base / "bill/covers.json", "story")), 6)
+
+        # Drawn again with no look named, each set keeps the look it was made in.
+        self.assertEqual(self.render(self.base / "bill")[0]["look"], "news-bill")
+        self.assertEqual(self.render(self.base / "v5")[0]["look"], "v5")
+        self.assertEqual(self.render(self.base / "v5", "legacy")[0]["look"], "v5")
+        held, _ = self.render(self.base / "other", "someday")
+        self.assertEqual(held["status"], "held")
+        self.assertRegex(held["issues"][0], "Unknown look")
+
+
+if __name__ == "__main__":
+    unittest.main()

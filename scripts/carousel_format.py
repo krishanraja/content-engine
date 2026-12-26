@@ -49,9 +49,41 @@ def library_path(fmt: dict | None = None, root: Path | str = ROOT) -> Path:
 
 
 def library(fmt: dict | None = None, root: Path | str = ROOT) -> dict | None:
-    """library.json when the v5 Library is on this checkout, else None."""
+    """library.json when the v5 Library is on this checkout, else None. On this checkout the News Bill registry
+    (docs/ve/cards/library/news-bill/registry.json) is read with it as one registry: its templates and sets sit
+    beside v5's and share no name with them."""
     p = library_path(fmt, root)
-    return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else None
+    if not p.is_file():
+        return None
+    lib = json.loads(p.read_text(encoding='utf-8'))
+    if Path(root).resolve() != ROOT:
+        return lib
+    sys.path.insert(0, str(ROOT / 'scripts' / 'library'))
+    import bill_carousel
+    return bill_carousel.merged(lib)
+
+
+def look_of(fmt: dict, set_name) -> tuple[str, str | None]:
+    """(the v5 set a set is the twin of, the look that draws it). A v5 set is its own base and has no look."""
+    for look, row in (fmt.get('looks') or {}).items():
+        if look.startswith('_'):
+            continue
+        for base, twin in (row.get('sets') or {}).items():
+            if twin == set_name:
+                return base, look
+    return set_name, None
+
+
+def for_look(fmt: dict, look: str | None) -> dict:
+    """The format rows with a look's own rows laid over them. A look changes only the rows it names (which mark the
+    cover carries, the colour of the takeaway, what a how-to shows as evidence); every count and size is shared."""
+    if not look:
+        return fmt
+    out = dict(fmt)
+    for part, rows in fmt['looks'][look].items():
+        if part in ('cover', 'close', 'how_to'):
+            out[part] = {**fmt[part], **rows}
+    return out
 
 
 def library_note(lib: dict | None, fmt: dict | None = None) -> str:
@@ -115,6 +147,8 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
     if not str(deck.get('piece') or '').strip():
         out.append('the deck names its piece ("piece": the piece folder make_piece.py and make_covers.py read)')
     the_set = sets[name]
+    base, look = look_of(fmt, name)
+    fmt = for_look(fmt, look)
     slides = deck.get('slides')
     if not isinstance(slides, list) or not all(isinstance(s, dict) for s in slides):
         return out + ['"slides" is the list of slides, cover first']
@@ -151,7 +185,7 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
                    f'{", ".join(cycle)} in that order (repeated whole), never another template or order')
     if not S['inside_min'] <= len(inside) <= S['inside_max']:
         out.append(f'{len(inside)} inside slides: {S["inside_min"]} to {S["inside_max"]}')
-    if name == 'good-news' and len(inside) != fmt['good_news']['items']:
+    if base == 'good-news' and len(inside) != fmt['good_news']['items']:
         out.append(f'{len(inside)} good-news items: the roundup carries {fmt["good_news"]["items"]} '
                    f'({fmt["good_news"]["why"]})')
     if cover.get('made_by') != fmt['route']['first_slide_from']:
@@ -162,7 +196,7 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
     out += _cover_problems(fmt, items, cover)
     total = 0
     for i, s in enumerate(inside, 2):
-        found, count = _inside_problems(fmt, items, i, s, name)
+        found, count = _inside_problems(fmt, items, i, s, base)
         out += found
         total += count
     if total > fmt['inside']['inside_words_max']:
@@ -289,7 +323,7 @@ def _inside_problems(fmt, items, i, slide, set_name) -> tuple[list[str], int]:
     if set_name == 'how-to':
         H = fmt['how_to']
         if isinstance(visual, dict) and visual.get('kind') != H['visual_kind']:
-            out.append(f'slide {i}: a how-to step shows the real {H["visual_kind"]} as its dominant visual')
+            out.append(f'slide {i}: a how-to step shows {H.get("visual_says", "the real " + H["visual_kind"])} as its dominant visual')
         if isinstance(slide.get('steps'), list) and len(slide['steps']) > 1:
             out.append(f'slide {i}: {len(slide["steps"])} steps on one slide; one step a slide')
         prompt = (text.get('prompt') or {}).get('words') if isinstance(text.get('prompt'), dict) else None

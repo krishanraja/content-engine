@@ -35,6 +35,23 @@ def person_eligible(person, base):
                 and (base / person["image"]).is_file())
 
 
+def source_quote(facts):
+    """The source's own words for a cover that sets its evidence in type (the News Bill look), or None.
+
+    `image_led.proof_quote` when the piece records one. Otherwise the proof's `alt` when it is written as
+    "<proof_caption>: <the source's line>", which is how a quoted headline is recorded. A description of a page
+    (an alt that does not start with its caption) is not a quote, and is never set as one."""
+    art = facts.get("image_led") or {}
+    quote = art.get("proof_quote")
+    if isinstance(quote, str) and quote.strip():
+        return quote.strip()
+    proof = (facts.get("cover") or {}).get("proof") or {}
+    caption, alt = art.get("proof_caption"), proof.get("alt")
+    if isinstance(caption, str) and isinstance(alt, str) and alt.startswith(caption + ": "):
+        return alt[len(caption) + 2:].strip() or None
+    return None
+
+
 def latest_published(entries, facts):
     before = date.fromisoformat(facts["date"])
     published = [row for row in entries if (row.get("status") == "published" or row.get("published_at"))
@@ -80,7 +97,7 @@ def previous_families(facts, base):
     return record
 
 
-def pick(facts, base, system, previous):
+def pick(facts, base, system, previous, look="v5"):
     art = facts.get("image_led", {})
     cover = facts.get("cover", {})
     proof = cover.get("proof") or {}
@@ -90,6 +107,10 @@ def pick(facts, base, system, previous):
     supported = {"portrait": person_eligible(art.get("person"), base),
                  "evidence": have_proof, "receipt": have_proof, "number": have_figure,
                  "figure": have_figure, "object": True}
+    if look == "news-bill":
+        # This look sets evidence from the source's own words, and draws no cover with a face (those stay on v5).
+        quoted = bool(source_quote(facts) and proof.get("source"))
+        supported.update(portrait=False, evidence=quoted, receipt=quoted)
     for family in FAMILIES[system]:
         if supported[family] and family != previous.get(system):
             return family

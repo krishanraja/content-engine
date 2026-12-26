@@ -226,6 +226,10 @@ export const EngineRenderPropsSchema = z.object({
   /** One family a frame (spec style.layout.one_typeface; house/geometry.ts setHouseOneFace): every house role is set in the
    *  caption face, Outfit, so a caption, a device and a ground on one frame never mix faces. Absent: the house faces. */
   oneFace: z.literal(true).optional(),
+  /** The look the cut is drawn in (spec style.look; config/look.json; house/geometry.ts setHouseLook). Only the News Bill
+   *  is carried: with it the display role stays Anton, every other house role is Epunda Slab and the landing card is the
+   *  look's band. Absent: v5, every role and card exactly as before (Ruling, Krish, 2026-12-25; the look is opt-in). */
+  look: z.literal('news-bill').optional(),
   /** Type in his world (kit/depth.ts, depth/DepthLayer.tsx): the in-world number behind him and the chapter marks. */
   depth: z.array(z.object({
     kind: z.enum(['number', 'chapter']),
