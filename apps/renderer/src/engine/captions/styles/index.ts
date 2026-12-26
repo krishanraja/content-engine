@@ -11,6 +11,7 @@ import { receiptChip } from './receipt-chip'
 import { inkBlock } from './ink-block'
 import { mintWord } from './mint-word'
 import { outfitQuiet } from './outfit-quiet'
+import { newsBillQuiet } from './news-bill-quiet'
 
 /** The caption styles added on 13 Nov 2026, one file each (Krish, 2026-11-13: "I want an array of animated motion
  *  caption styles available in the engine, decoupled from the visual treatment"). Eight are new builds from his
@@ -30,5 +31,7 @@ export const STYLES = {
   'mint-word': mintWord,
   // His caption face, small and quiet under his chin (Ruling, Krish, 2026-12-01: captions in Outfit).
   'outfit-quiet': outfitQuiet,
+  // The News Bill look's caption: ink Epunda Slab on one flat block of the series colour (Ruling, Krish, 2026-12-25).
+  'news-bill-quiet': newsBillQuiet,
 } as const satisfies Record<string, Draw>
 export type StyleName = keyof typeof STYLES

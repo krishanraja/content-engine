@@ -546,11 +546,13 @@ def _too_wide(row: dict, aspect: str, emphasis=()) -> bool:
 
 # Caption themes that set a page of fewer words than the house's five: outfit-quiet, the small talking-head caption, sets two
 # or three (the Skool x Jack Roberts reference Krish liked on 1 Dec 2026: 2 to 3 words at a time on his chest).
-CAPTION_MAX_WORDS = {'outfit-quiet': 4}
+# news-bill-quiet, the News Bill look's caption, pages the same way: two or three words on its block (the approved
+# pictures, 25 Dec 2026: "they gamed it", "ranked by AI use").
+CAPTION_MAX_WORDS = {'outfit-quiet': 4, 'news-bill-quiet': 4}
 # ...and set three as the rule: a fourth word only where the reading asks for it (a page ending on its emphasised word,
 # "that you haven't read"), at this cost; and an emphasised word not last on its page costs EMPHASIS_INSIDE, so the
 # emphasis lands at the end of the line, where the reference puts it.
-CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3)}
+CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3), 'news-bill-quiet': (4, 3)}
 EMPHASIS_INSIDE = 4
 
 
@@ -922,9 +924,12 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # A picked caption style (style.captions; Krish, 2026-11-13: "the captions should be decoupled from the animation
     # styles") draws ve's phrase pages itself: one word a page would undo it (rack-focus racks focus along the phrase), so
     # the word build applies to the house caption only (18 Nov 2026, Wed 18, his rack-focus pick of 17 Nov).
+    # With no style picked the caption is the look's own: the house caption, or under the News Bill (style.look, opt-in)
+    # its quiet caption.
+    look = spec_look(spec)
     picked_theme = (((spec.get('style') or {}).get('captions') or {}).get('theme')
                     or spec['brand'].get('caption_theme')
-                    or ('house-v5' if spec['brand'].get('captions') != 'word' else None))
+                    or (LOOK_CAPTION.get(look, 'house-v5') if spec['brand'].get('captions') != 'word' else None))
     word_mode = spec['brand'].get('captions') == 'word' and not picked_theme
     moment = title_moment_props(spec, cut_id, rows, duration)
     # The captions step aside for the title's words, so they appear once (docs/ve/INGREDIENTS.md, the episode title moment).
@@ -984,8 +989,9 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         'fps': FPS, 'durationFrames': duration,
         # A style may bring its own colours (style.palette, config/ve/style-palettes.json; Ruling, Krish,
         # 2026-11-16): the cut is drawn in them, and his brand marks keep the house's (brandTokens).
-        'tokens': _render_tokens(palettes.tokens_for(spec, tokens), channel_token(tokens, publication, channel, off)),
-        **({'brandTokens': _render_tokens(tokens, channel_token(tokens, publication, channel, off))}
+        'tokens': _render_tokens(palettes.tokens_for(spec, tokens),
+                                 look_channel(look, spec['brand']['series'], channel_token(tokens, publication, channel, off), off)),
+        **({'brandTokens': _render_tokens(tokens, look_channel(look, spec['brand']['series'], channel_token(tokens, publication, channel, off), off))}
            if (spec.get('style') or {}).get('palette') else {}),
         # An off-day piece wears the house dress of a series but never another day's name (Krish, 2026-11-03, of
         # Thursday's under.the.hood tag: "The branding is wrong").
@@ -1008,6 +1014,8 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         'captions': captions, 'captionStyle': 'word' if word_mode else 'house',
         **({'captionTheme': picked_theme} if picked_theme else {}),
         **caption_props(spec),
+        # The look, carried only when it is not v5, so every v5 cut's props are byte for byte what they were (F33).
+        **({'look': look} if look != 'v5' else {}),
         **({'title': spec['brand']['title']} if spec['brand'].get('title') else {}),
         # The title is one full-frame lockup with the wordmark inside it (Ruling, Krish, 2026-11-19); 'lockup' tells ve qc
         # the cut was rendered after the lockup replaced the panel card and the separate wordmark.
@@ -1102,6 +1110,9 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     if finish:
         props['finish'] = finish
     if ((spec.get('style') or {}).get('layout') or {}).get('one_typeface'):
+        if props.get('look') == 'news-bill':
+            raise ValueError('style.layout.one_typeface sets every role in one family, Outfit, but style.look news-bill sets '
+                             'Anton headlines over Epunda Slab text: drop one of the two')
         props['oneFace'] = one_typeface(props.get('captionTheme'))
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
@@ -1227,7 +1238,50 @@ def one_typeface(theme: str | None) -> bool:
     if len(families) > 1:
         raise ValueError(f'style.layout.one_typeface sets one family a frame, but the caption theme {theme} is designed on '
                          f'{", ".join(families)}: pick a one-family theme (outfit-quiet, depth-split)')
+    if families != ['outfit'] and 'epunda' in families:
+        # One face is Outfit on every role; a caption set in the News Bill's own face would put a second family on the frame.
+        raise ValueError(f'style.layout.one_typeface sets every role in Outfit, but the caption theme {theme} is set in '
+                         'Epunda Slab, the News Bill look\'s text face: pick a theme in Outfit (outfit-quiet, depth-split)')
     return True
+
+
+def look_channel(look: str, series: str, channel_colour: str, off: bool) -> str:
+    """props.tokens.channel under a look. v5 retired the day colours, so its channel colour is cream on a series day
+    (channel_token). The News Bill pictures Krish approved on 25 Dec 2026 set the caption block and the landing band in
+    the series colour, so under that look, and only there, a series day's channel colour is the series' own: the same
+    table the look's covers and carousels read (scripts/covers/cover_facts.py SERIES), never a second copy. An off
+    day keeps the house mint either way."""
+    if look != 'news-bill' or off:
+        return channel_colour
+    covers = str(ROOT / 'scripts' / 'covers')
+    if covers not in sys.path:
+        sys.path.insert(0, covers)
+    import cover_facts  # noqa: PLC0415
+    if series not in cover_facts.SERIES:
+        raise ValueError(f'style.look news-bill: no series colour for {series} (scripts/covers/cover_facts.py SERIES)')
+    return cover_facts.SERIES[series]
+
+
+# The caption a look draws when a spec picks none (config/look.json; the News Bill is opt-in, style.look).
+LOOK_CAPTION = {'v5': 'house-v5', 'news-bill': 'news-bill-quiet'}
+
+
+def spec_look(spec: dict) -> str:
+    """The look a spec asks for: style.look, checked against config/look.json by the one resolver (scripts/look.py).
+    Absent, it is v5: a spec written before looks existed was signed as v5, and while the News Bill is opt-in a cut
+    takes it only when its own spec says so. (What an unsigned spec with no look gets after a switch of the default is
+    that change's own decision, not made here.)"""
+    value = (spec.get('style') or {}).get('look')
+    if value is None:
+        return 'v5'
+    scripts = str(ROOT / 'scripts')
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import look as looks  # noqa: PLC0415
+    try:
+        return looks.canonical(value)
+    except looks.LookError as exc:
+        raise ValueError(f'style.look: {exc}') from exc
 
 
 # The ingredients chosen per piece apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the

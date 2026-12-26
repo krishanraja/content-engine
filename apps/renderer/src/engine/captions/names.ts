@@ -14,6 +14,8 @@ export const CAPTION_THEMES = [
   'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
   'depth-split', 'depth-dek', 'depth-chip',
   'outfit-quiet',
+  // The News Bill look's caption (Ruling, Krish, 2026-12-25); opt-in, config/look.json.
+  'news-bill-quiet',
 ] as const
 export type CaptionThemeName = typeof CAPTION_THEMES[number]
 

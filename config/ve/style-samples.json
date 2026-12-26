@@ -55,7 +55,8 @@
     "depth-split": "",
     "depth-dek": "",
     "depth-chip": "",
-    "outfit-quiet": ""
+    "outfit-quiet": "",
+    "news-bill-quiet": ""
   },
   "staging": {
     "band@9:16": "",
@@ -124,7 +125,8 @@
       "depth-split": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-split is for his rating only.",
       "depth-dek": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-dek is for his rating only.",
       "depth-chip": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render depth-chip is for his rating only.",
-      "outfit-quiet": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-outfit is for his rating only."
+      "outfit-quiet": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-outfit is for his rating only.",
+      "news-bill-quiet": "The News Bill look's caption (opt-in, config/look.json): the board's sample waits for his word on the recomposed look and then for its own StyleStill cover, since a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-news-bill is for his rating only."
     },
     "staging": {
       "band@9:16": "The ve lab looks render of band on his newest take (python3 scripts/ve.py lab looks --only band), watched at full size, then filed in Drive.",
@@ -213,7 +215,8 @@
       "depth-split": "",
       "depth-dek": "",
       "depth-chip": "",
-      "outfit-quiet": ""
+      "outfit-quiet": "",
+      "news-bill-quiet": ""
     }
   },
   "stills_drive": {

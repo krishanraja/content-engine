@@ -739,6 +739,15 @@ def take_framing(piece: Path) -> str:
     return keepout.framing(tracks) if tracks else 'wide'
 
 
+def _look_names() -> tuple[str, ...]:
+    """The looks config/look.json registers, read through the one resolver (scripts/look.py)."""
+    scripts = str(ROOT / 'scripts')
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import look as looks  # noqa: PLC0415
+    return looks.names()
+
+
 def _override_problem(path: str, value) -> str | None:
     """Why a dotted spec path is not one the looks route sets, or None: each path is a real field of the spec contract
     (packages/contracts/src/production-spec.ts style), checked against what that field takes."""
@@ -753,6 +762,8 @@ def _override_problem(path: str, value) -> str | None:
         'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
         'style.energy': lambda v: v in ('calm', 'medium', 'high'),
         'style.layout.one_typeface': lambda v: v is True,
+        # The look the cut is drawn in (config/look.json; the News Bill is opt-in, and a lab item asks for it by name).
+        'style.look': lambda v: v in _look_names(),
         # The plate look a generated plate is made in (config/ve/plate-looks.json; 1 Dec 2026), so the harmony rules see it.
         'style.plates': lambda v: isinstance(v, dict) and set(v) == {'look', 'reason'}
         and v['look'] in load_json(CONFIG / 'plate-looks.json')['looks'],

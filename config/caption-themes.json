@@ -1,7 +1,7 @@
 {
   "_about": "The caption styles ve can draw, in plain words, for the publish board's Captions choice (view contract 1.4.0, day.path.style.captions; docs/PUBLISH_BOARDS.md). One entry per name in apps/renderer/src/engine/captions/names.ts CAPTION_THEMES, in that order (apps/renderer/src/engine/captions.test.ts checks). The drawing lives in apps/renderer/src/engine/captions/themes.tsx and chrome/ArtDirectedCaption.tsx; this file only names and describes it. Every style keeps the house rules: only the house faces (Anton, Archivo, Fraunces, Plex Mono), only the brand colours, each word on screen at the frame it is said, at most one marked word per page, and every word inside the platform safe area. recommended_why marks the style the board recommends, with Krish's reason in his own words. The three caption rules (Krish, 2026-11-18: \"We can't have each new word appear somewhere else on the screen, and we need the previous word to stick around for a tiny bit longer.\"): a new word never appears somewhere else, the previous word or phrase stays a little longer, and nothing jolts. Which styles keep them on one-word pages is measured in config/ve/caption-steady.json.",
   "_families": {
-    "_about": "The type families each caption theme is designed on (house faces anton, archivo, fraunces, mono; the caption face outfit). Read by velib/compile.py one_typeface: under style.layout.one_typeface a theme designed on more than one family is refused (30 Nov 2026, Krish of depth-chip: \"too many different things to look at ... lots of different font styles\"). depth-split was rebuilt in Outfit on 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit).",
+    "_about": "The type families each caption theme is designed on (house faces anton, archivo, fraunces, mono; the caption face outfit). Read by velib/compile.py one_typeface: under style.layout.one_typeface a theme designed on more than one family is refused (30 Nov 2026, Krish of depth-chip: \"too many different things to look at ... lots of different font styles\"). depth-split was rebuilt in Outfit on 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit). epunda is Epunda Slab, the News Bill look's text face (Ruling, Krish, 2026-12-25; opt-in, config/look.json): one_typeface, which is Outfit on every role, refuses a theme set in it.",
     "pop": [
       "archivo"
     ],
@@ -105,6 +105,9 @@
     ],
     "outfit-quiet": [
       "outfit"
+    ],
+    "news-bill-quiet": [
+      "epunda"
     ]
   },
   "pop": {
@@ -411,6 +414,16 @@
       "One family: Outfit Regular for the line, Outfit Black slanted 10 degrees for the one key word; never a second face",
       "No box, no bar, no smudge: ink on his pale wall with a soft cream glow, cream on a dark or busy ground with a soft ink one",
       "Never over his face: on a close take it moves to the upper band, as every caption does"
+    ]
+  },
+  "news-bill-quiet": {
+    "name": "Quiet, on a block",
+    "line": "Two or three words at a time, lower case, in ink on one flat block of the series colour under his chin; the key word is set heavier.",
+    "rules": [
+      "The News Bill look's caption (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\", approved from the caption-quiet pictures); offered here, never the default, until he has seen the recomposed look",
+      "One family: Epunda Slab 560 for the line and 850 for the one key word; the emphasis is weight, never a slant or a colour",
+      "The block is flat, with no shadow, border or rounded corner, and it is whole from the page's first word, so nothing moves while a page is up",
+      "Inside the locked caption zone (y 1090 to 1320), higher than the pictures' y 1250, which runs under the platforms' bottom band"
     ]
   }
 }

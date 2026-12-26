@@ -29,12 +29,26 @@ export const houseOneFace = () => oneFace
 /** A display-role weight under one face: Anton's one weight is 400 and reads heavy, so the caption face takes its Black. */
 export const displayWeight = (weight = 400) => (oneFace ? 800 : weight)
 
+/** The News Bill look's text face (Ruling, Krish, 2026-12-25: "The rest you can upgrade", approved from rendered
+ *  pictures): every line that is not an Anton headline, emphasis by weight (850), never a slant or a colour. */
+export const SLAB_FONT = '"MYMU Epunda Slab", Rockwell, Georgia, serif'
+/** The look a cut is drawn in (spec style.look, props.look; config/look.json). The default is v5 and the News Bill is
+ *  opt-in: only a cut whose own spec names it takes it. FormatMaster sets it on each frame, as it does the data face and
+ *  the one face. Under the News Bill the display role stays Anton and every other role resolves to Epunda Slab; with it
+ *  off every role is exactly the house face it always was (houseGolden.test.ts). One face still wins where a spec asks
+ *  for it, though compile refuses the two together (velib/compile.py one_typeface). */
+export type HouseLook = 'v5' | 'news-bill'
+let look: HouseLook = 'v5'
+export function setHouseLook(next: HouseLook | undefined) { look = next ?? 'v5' }
+export const houseLook = () => look
+const bill = () => look === 'news-bill'
+
 export const HOUSE_FONTS = {
   get display() { return oneFace ? CAPTION_FONT : '"MYMU Anton", "Arial Narrow", sans-serif' },
-  get structure() { return oneFace ? CAPTION_FONT : '"MYMU Archivo", system-ui, sans-serif' },
-  get dek() { return oneFace ? CAPTION_FONT : '"MYMU Fraunces", Georgia, serif' },
-  get data() { return oneFace ? CAPTION_FONT : v5DataFace ? V5_DATA_FONT : '"MYMU Plex Mono", ui-monospace, monospace' },
-  caption: CAPTION_FONT,
+  get structure() { return oneFace ? CAPTION_FONT : bill() ? SLAB_FONT : '"MYMU Archivo", system-ui, sans-serif' },
+  get dek() { return oneFace ? CAPTION_FONT : bill() ? SLAB_FONT : '"MYMU Fraunces", Georgia, serif' },
+  get data() { return oneFace ? CAPTION_FONT : bill() ? SLAB_FONT : v5DataFace ? V5_DATA_FONT : '"MYMU Plex Mono", ui-monospace, monospace' },
+  get caption() { return !oneFace && bill() ? SLAB_FONT : CAPTION_FONT },
 } as const
 
 /** The CSS family names the house faces register under (fonts.css). */
@@ -44,6 +58,7 @@ export const HOUSE_FONT_FAMILIES = {
   dek: 'MYMU Fraunces',
   data: 'DM Mono',
   caption: 'MYMU Outfit',
+  slab: 'MYMU Epunda Slab',
 } as const
 
 /** Fractal noise, printed at 7% over every dark block (brand book p. 12). */
