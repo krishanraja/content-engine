@@ -154,8 +154,10 @@ the board shows nothing and Growth has nothing to post. Turning it on is Krish's
 4. `python3 scripts/repeat_gate.py --format edition --venture publication --piece note:<day> --files words.txt --receipt
    <folder>/repeat-gate.json`, then a separate reader who did not write the words checks each one against the source.
 5. `daily_note.py make --source <folder>/note-source.json --words words.txt --voice <folder>/note-voice.json
-   --repeat-receipt <folder>/repeat-gate.json --second-read passed --out <folder>` writes `daily-note.json` (the words, the
-   source and the link in its own field, for the Note's link card) and `manifest.draft.json`. File both at the library
+   --repeat-receipt <folder>/repeat-gate.json --second-read passed --used <folder of earlier Notes, or none> --out <folder>`
+   reads the board and the earlier Notes again, then writes `daily-note.json` (the words, the source and the link in its
+   own field, for the Note's link card) and `manifest.draft.json`. When it answers not checked, the Note holds. File both at the library
    paths the record names.
-6. Krish presses Approve this Note on the day's card (`picks/<day>-note`), and `piece_manifest.py seal` then makes the
-   file Growth reads. Growth schedules it. This repository never posts.
+6. Krish presses Approve this Note on the day's card (`picks/<day>-note`), and `piece_manifest.py seal --draft
+   <draft> --approval <his press> --note <folder>/daily-note.json --out <file>` then makes the file Growth reads. It
+   refuses when he has since taken back the day or what the Note was drawn from. Growth schedules it. This repository never posts.

@@ -1552,7 +1552,7 @@ export function weekModel(days: DayView[], given: ModelInputs): WeekModel {
     if (d.edition) items.push(editionItem(d, d.edition))
     // The day's stand-alone Substack Note, with its one press (config/daily-note.json, _note.ts).
     const note = m.notes?.[d.day]
-    if (note) items.push(noteItem(d, note, m.picks ?? []))
+    if (note) items.push(noteItem(d, note, m.picks ?? [], m.now))
     // The day after its own, an item not out is Late on its own next step, and says so first (_stage.ts, lateOn).
     if (lateOn(d.date, m.today)) for (const it of items) if (!it.missed && !it.passed && it.stage.key !== 'live' && it.stage.key !== 'scheduled' && !/^Late:/.test(it.line)) it.line = `${lateLine(d.label, m.today)} ${it.line}`
     const day: ModelDay = { day: d.day, date: d.date, label: d.label, series: SERIES_DAYS.includes(d.day) ? d.series : null, items,
@@ -1671,13 +1671,13 @@ function editionItem(d: DayView, e: ViewEdition): ModelItem {
 
 /** A day's stand-alone Substack Note (config/daily-note.json, _note.ts): the exact words, the link its card carries, what
  *  it was drawn from, and Krish's one press on exactly those. */
-function noteItem(d: DayView, n: NoteRead, picks: NonNullable<ModelInputs['picks']>): ModelItem {
-  const v = noteView(n, picks)
+function noteItem(d: DayView, n: NoteRead, picks: NonNullable<ModelInputs['picks']>, now?: Date): ModelItem {
+  const v = noteView(n, picks, now)
   const approved = v.state === 'approved'
   const done = approved ? 2 : 1
   const line = approved ? `Approved. The posting program can now schedule this Substack Note for ${d.label}.`
     : n.qa !== 'passed' ? 'The Note is written, but a separate reader has not passed it yet, so there is nothing for you to approve.'
-      : v.state === 'changed' ? 'The Note changed after you approved it, so please read it and approve it again.'
+      : v.why ? v.why : v.state === 'changed' ? 'The Note changed after you approved it, so please read it and approve it again.'
         : `One Substack Note is ready, drawn from ${n.source.label}. Read the words and the link, then approve it. Nothing is posted until you do.`
   return {
     key: `note:${n.date}`, type: 'post', day: d.day, date: d.date, kind: NOTE_ITEM_KIND, kind_label: NOTE_ITEM_LABEL, title: `Substack Note: ${n.source.title}`,

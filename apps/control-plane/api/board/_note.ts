@@ -1,12 +1,13 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import note from '../../../../config/daily-note.json' with { type: 'json' }
 import { atOrAfter } from '../_checkedTime.js'
-import { NOTE_KIND } from './_contracts.js'
-import { newest, sha256 } from './_edition.js'
-import { approvedWhen } from './_gate.js'
+import { EDITION_DOC, NOTE_KIND } from './_contracts.js'
+import { editionView, newest, readEdition, sha256 } from './_edition.js'
+import { approvedWhen, readApprovals } from './_gate.js'
 import { parseDraft } from './_manifest.js'
-import { dayDate, type PostedDay } from './_posted.js'
+import { DAYS, dayDate, type PostedDay } from './_posted.js'
 import type { PressAction } from './_viewExtras.js'
+import { yesByDay } from './_yes.js'
 
 // The daily Note on its day, and Krish's one press on it (config/daily-note.json; scripts/post-pack/daily_note.py).
 //
@@ -38,8 +39,23 @@ const SHORT: Record<string, string> = { mon: 'Mon', tue: 'Tue', wed: 'Wed', thu:
 export interface NoteRead {
   day: PostedDay; date: string; piece_id: string; words: string
   link: { field: string; url: string }
-  source: { kind: string; label: string; title: string; date: string; links: Array<{ label: string; href: string }> }
+  /** What it was drawn from. ref is its name on the board and refs every name it has there (an option, and the piece
+   *  made from it). */
+  source: { kind: string; ref: string; refs: string[]; label: string; title: string; date: string; links: Array<{ label: string; href: string }> }
   checked_at: string; qa: string; manifest_sha256: string; note_sha256: string
+  /** Whether the source still stands by his latest answer (sourceStands): null until it is read, or when it cannot be. */
+  source_stands: boolean | null
+}
+
+const LINK = /[a-z][a-z0-9+.-]*:\/\/|@|\d{1,3}(?:\.\d{1,3}){3}|<\/?[a-z!]/i
+const JOINED = /[\p{L}\p{N}_-]\.\p{L}{2}/u
+/** Whether the words carry anything a platform could turn into a link. The same rule as daily_note.py address_finding,
+ *  and both are tested on tests/fixtures/note-words-cases.json: full-width letters are made plain, invisible characters
+ *  are taken out and every kind of full stop is read as one; then an address, a scheme, an @, an IP address or an HTML
+ *  tag is found, with no list of endings for a new one to slip past. */
+export function carriesAddress(words: string): boolean {
+  const text = words.normalize('NFKC').replace(/[\p{Cf}\ufe00-\ufe0f]/gu, '').replace(/[\u3002\uff0e\uff61\u2024]/g, '.')
+  return LINK.test(text) || JOINED.test(text)
 }
 
 /** Where a day's Note is in the library. */
@@ -62,15 +78,39 @@ export function parseNote(record: Uint8Array, manifest: Uint8Array, day: PostedD
   // No Note reaches him without a recorded voice pass on these very words.
   if (!isObj(r.voice) || r.voice.passed !== true || r.voice.schema !== note.voice.schema || r.voice.words_sha256 !== r.words_sha256) return null
   const link = r.link, source = r.source
-  if (!isObj(link) || link.field !== note.link.field || typeof link.url !== 'string' || !link.url.startsWith('https://') || r.words.includes(link.url)) return null
-  if (!isObj(source) || !SOURCES[String(source.kind)] || typeof source.title !== 'string' || typeof source.date !== 'string') return null
+  if (!isObj(link) || link.field !== note.link.field || typeof link.url !== 'string' || !link.url.startsWith('https://') || carriesAddress(r.words)) return null
+  if (!isObj(source) || !SOURCES[String(source.kind)] || typeof source.title !== 'string' || typeof source.date !== 'string'
+    || typeof source.ref !== 'string' || !source.ref) return null
   return {
     day, date, piece_id: id, words: r.words, link: { field: link.field, url: link.url },
-    source: { kind: String(source.kind), label: SOURCES[String(source.kind)].label, title: source.title, date: source.date,
+    source: { kind: String(source.kind), ref: source.ref,
+      refs: [...new Set([source.ref, ...(Array.isArray(source.refs) ? source.refs : []).filter((x): x is string => typeof x === 'string')])], label: SOURCES[String(source.kind)].label, title: source.title, date: source.date,
       links: (Array.isArray(source.links) ? source.links : []).filter(isObj).filter(x => /^https:\/\//.test(String(x.href)))
         .map(x => ({ label: String(x.label || 'Source'), href: String(x.href) })) },
-    checked_at: String(draft.checked_at), qa: draft.qa, manifest_sha256: draft.sha256, note_sha256: sha256(record),
+    checked_at: String(draft.checked_at), qa: draft.qa, manifest_sha256: draft.sha256, note_sha256: sha256(record), source_stands: null,
   }
+}
+
+/** Whether a Note's source still stands, by the board's own latest answers: an idea needs his approval on its day and no
+ *  later take-back of that day (yesByDay), an email his Approve for send on the draft as filed. What was published stays
+ *  published. Null when it cannot be read, which is never a yes. */
+export async function sourceStands(db: SupabaseClient, source: NoteRead['source']): Promise<boolean | null> {
+  if (source.kind === 'published_piece') return true
+  const d = new Date(`${source.date}T00:00:00Z`)
+  if (!Number.isFinite(d.getTime())) return false
+  const day = DAYS[(d.getUTCDay() + 6) % 7]!
+  d.setUTCDate(d.getUTCDate() - DAYS.indexOf(day))
+  const week = d.toISOString().slice(0, 10)
+  try {
+    const read = await db.from('board_documents').select('doc_id,body,updated_by,revision').eq('week', week).eq('collection', 'picks')
+    if (read.error || !Array.isArray(read.data)) return null
+    const picks = read.data as Array<PickDoc & { updated_by: string }>
+    if (source.kind === 'approved_edition') return editionView(await readEdition(db, week), picks.filter(p => p.doc_id === EDITION_DOC), week)?.state === 'approved'
+    if (yesByDay(picks)[day]?.approved === false) return false
+    const approvals = await readApprovals(db, week)
+    if (!approvals) return null
+    return approvals.some(a => a.date === source.date && (source.refs.includes(`piece:${a.idea_id}`) || source.refs.includes(`option:${a.doc}`)))
+  } catch { return null }
 }
 
 /** One day's Note from the library, or null when none is filed. Throws when the library cannot be read. */
@@ -78,7 +118,8 @@ export async function readNote(db: SupabaseClient, week: string, day: PostedDay)
   const date = dayDate(week, day)
   const at = notePaths(day, date)
   const [record, manifest] = await Promise.all([newest(db, at.note), newest(db, at.manifest)])
-  return record && manifest ? parseNote(record.bytes, manifest.bytes, day, date) : null
+  const n = record && manifest ? parseNote(record.bytes, manifest.bytes, day, date) : null
+  return n && { ...n, source_stands: await sourceStands(db, n.source) }
 }
 
 /** The week's Notes by day. Nothing is read while the switch is off; a day that cannot be read has none. */
@@ -88,28 +129,44 @@ export async function readNotes(db: SupabaseClient, week: string, on = NOTE_ON):
   return Object.fromEntries(found.filter((n): n is NoteRead => n !== null).map(n => [n.day, n]))
 }
 
-/** A Note with his press: waiting, approved (his press binds exactly this Note) or changed (it binds another). Pure. */
-export function noteView(n: NoteRead, picks: PickDoc[]): { state: 'waiting' | 'approved' | 'changed'; press: PressAction | null; approved: string | null; approved_at: string | null } {
+/** Whether his latest answer for the Note's day takes it back: an Undo of the day at or after his press on the Note. A
+ *  press on the Note is an answer too, so a later one stands above an earlier Undo, as a day's Approve for publish does. */
+function dayTakenBack(picks: PickDoc[], day: string, pressedAt: unknown): boolean {
+  const yes = yesByDay(picks)[day]
+  return yes?.approved === false && (pressedAt === null || atOrAfter(yes.at, pressedAt))
+}
+
+/** A Note with his press: waiting, approved (his press binds exactly this Note), changed (it binds another), withdrawn
+ *  (he took back the day, or the source it was drawn from) or unread (whether the source still stands could not be read).
+ *  A press dated in the future does not count. Pure. */
+export function noteView(n: NoteRead, picks: PickDoc[], now = new Date()): { state: 'waiting' | 'approved' | 'changed' | 'withdrawn' | 'unread'
+  press: PressAction | null; approved: string | null; approved_at: string | null; why: string | null } {
   const id = `${n.day}-note`
   const doc = picks.find(p => p.doc_id === id && p.updated_by === 'Krish' && p.body.kind === NOTE_KIND)
-  const yes = doc?.body.approved === true
+  const yes = doc?.body.approved === true && atOrAfter(now.toISOString(), doc.body.at)
+  const dayBack = dayTakenBack(picks, n.day, yes ? doc!.body.at : null)
   const bound = yes && doc!.body.note_date === n.date && doc!.body.manifest_sha256 === n.manifest_sha256 && doc!.body.note_sha256 === n.note_sha256
     && atOrAfter(doc!.body.at, n.checked_at)
-  const state = bound ? 'approved' : yes ? 'changed' : 'waiting'
-  const at = bound ? String(doc!.body.at) : null
-  const press: PressAction | null = bound || n.qa !== 'passed' ? null : {
+  const state = n.source_stands === false ? 'withdrawn' : n.source_stands === null ? 'unread' : dayBack ? 'withdrawn' : bound ? 'approved' : yes ? 'changed' : 'waiting'
+  const at = state === 'approved' ? String(doc!.body.at) : null
+  const why = n.source_stands === false ? 'You took back your approval of what this Note was drawn from, so the Note is not approved and nothing is posted.'
+    : n.source_stands === null ? 'Whether you still approve what this Note was drawn from could not be read just now, so it cannot be approved yet. Reload the page to try again.'
+      : dayBack ? 'You took back your approval for this day, so the Note is not approved. Read it again and approve it if you still want it posted.' : null
+  const press: PressAction | null = at || !n.source_stands || n.qa !== 'passed' ? null : {
     kind: 'press', label: state === 'changed' ? note.board.label_changed : note.board.label, collection: 'picks', id,
     revision: Number(picks.find(p => p.doc_id === id)?.revision ?? 0) || 0,
     body: { kind: NOTE_KIND, day: n.day, note_date: n.date, piece_id: n.piece_id, approved: true, manifest_sha256: n.manifest_sha256, note_sha256: n.note_sha256 },
     stamp: ['at'], done: 'Approved: exactly these words and this link. The posting program can now schedule this Note, and nothing else.',
   }
-  return { state, press, approved: at ? `Approved by you, ${approvedWhen(at)}` : null, approved_at: at }
+  return { state, press, approved: at ? `Approved by you, ${approvedWhen(at)}` : null, approved_at: at, why }
 }
 
 export class NoteBindError extends Error { constructor(public status: number, message: string) { super(message) } }
 
 /** His Approve this Note binds the Note as it is filed now: refused while the switch is off (409 note_off), with no Note
- *  filed for that day (409 note_not_found), before its last check has passed (409 note_not_checked) and when a word or
+ *  filed for that day (409 note_not_found), before its last check has passed (409 note_not_checked), with a time still to
+ *  come (409 note_press_time), when he has taken back what it was drawn from (409 note_source_withdrawn; 503 when that
+ *  cannot be read) or taken back the day at or after this press (409 note_day_withdrawn), and when a word or
  *  the link has changed since the page was drawn (409 note_changed). Taking it back is always allowed. */
 export async function checkNoteBind(db: SupabaseClient, week: string, body: Body, on = NOTE_ON): Promise<void> {
   if (body.kind !== NOTE_KIND || body.approved !== true) return
@@ -121,4 +178,10 @@ export async function checkNoteBind(db: SupabaseClient, week: string, body: Body
   if (!n) throw new NoteBindError(409, 'note_not_found')
   if (n.qa !== 'passed' || !atOrAfter(body.at, n.checked_at)) throw new NoteBindError(409, 'note_not_checked')
   if (n.piece_id !== body.piece_id || n.manifest_sha256 !== body.manifest_sha256 || n.note_sha256 !== body.note_sha256) throw new NoteBindError(409, 'note_changed')
+  if (!atOrAfter(new Date().toISOString(), body.at)) throw new NoteBindError(409, 'note_press_time')
+  if (n.source_stands === null) throw new NoteBindError(503, 'board_store_unavailable')
+  if (!n.source_stands) throw new NoteBindError(409, 'note_source_withdrawn')
+  const picks = await db.from('board_documents').select('doc_id,body,updated_by').eq('week', week).eq('collection', 'picks')
+  if (picks.error || !Array.isArray(picks.data)) throw new NoteBindError(503, 'board_store_unavailable')
+  if (dayTakenBack(picks.data as PickDoc[], day, body.at)) throw new NoteBindError(409, 'note_day_withdrawn')
 }

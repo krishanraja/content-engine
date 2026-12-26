@@ -65,10 +65,18 @@ def receipt(words=WORDS):
 VIEWS = [view(day('2026-12-28', pieces=[live()]))]
 
 
-def made(cfg=ON, words=WORDS, views=VIEWS, record=None, second='passed', rec=None):
+def approved_piece(at='2026-12-27T10:00:00Z', state='approved'):
+    return {'id': PIECE, 'title': 'An invented piece', 'stage': {'state': state}, 'approval': {'at': at}}
+
+
+def yes(approved, at='2026-12-28T12:00:00Z'):
+    return {'approved': approved, 'via': 'board', 'at': at, 'words': None}
+
+
+def made(cfg=ON, words=WORDS, views=VIEWS, record=None, second='passed', rec=None, used=()):
     picked = dn.pick(TUE, VIEWS, cfg=cfg)
     record = record or dn.voice_record(words, cfg, voice(), 'k')
-    return dn.make(picked, words, record, rec or receipt(words), second, views, cfg=cfg)
+    return dn.make(picked, words, record, rec or receipt(words), second, views, cfg=cfg, used=used)
 
 
 class TheSource(unittest.TestCase):
@@ -99,6 +107,39 @@ class TheSource(unittest.TestCase):
     def test_a_source_is_used_once(self):
         with self.assertRaisesRegex(dn.NoNote, 'already has its Note'):
             self.ref(day('2026-12-28', pieces=[live()]), used=['piece:' + PIECE])
+
+    def test_one_idea_shown_as_an_option_and_a_piece_is_one_source(self):
+        both = day('2026-12-28', options=[{**option(), 'piece_id': PIECE}], pieces=[approved_piece()])
+        found = dn.candidates([view(both)], TUE, OFF)
+        self.assertEqual([sorted(c['refs']) for c in found], [['option:off-tue-invented', 'piece:' + PIECE]])
+        self.assertIn('Invented text.', found[0]['facts'])
+        for name in found[0]['refs']:
+            with self.assertRaisesRegex(dn.NoNote, 'already has its Note'):
+                self.ref(both, used=[name])
+        # Live under one name is published, whatever the other says.
+        self.assertEqual(self.ref(day('2026-12-28', options=[{**option(), 'id': PIECE}], pieces=[live()]))['kind'], 'published_piece')
+
+    def test_an_approval_he_took_back_is_no_source_and_a_published_piece_still_is(self):
+        for days in ((day('2026-12-28', pieces=[approved_piece()], yes=yes(False)),), (day('2026-12-28', options=[option()], yes=yes(False)),)):
+            with self.assertRaisesRegex(dn.NoNote, 'Nothing is invented'):
+                self.ref(*days)
+        self.assertEqual(self.ref(day('2026-12-28', pieces=[approved_piece()], yes=yes(True)))['kind'], 'approved_idea')
+        self.assertEqual(self.ref(day('2026-12-28', pieces=[live()], yes=yes(False)))['kind'], 'published_piece')
+
+    def test_a_day_he_took_back_has_no_note(self):
+        with self.assertRaisesRegex(dn.NoNote, 'took back his yes'):
+            dn.pick(TUE, [{'days': [day('2026-12-29', yes=yes(False)), day('2026-12-28', pieces=[live()])]}], cfg=OFF)
+
+    def test_approvals_the_board_could_not_read_are_not_checked_and_never_none(self):
+        for key in ('approvals', 'pieces', 'presses', 'posted'):
+            views = [{**view(day('2026-12-28', pieces=[live()])), 'sources': {'approvals': True, 'pieces': True, 'presses': True}},
+                     {'days': [], 'sources': {key: False}}]
+            with self.assertRaisesRegex(dn.Refused, 'could not read') as r:
+                dn.pick(TUE, views, cfg=OFF)
+            self.assertEqual(r.exception.code, 2)
+            with self.assertRaises(dn.Refused) as r:
+                made(views=views)
+            self.assertEqual(r.exception.code, 2)
 
     def test_a_day_whose_piece_already_carries_a_note_gets_no_second_one(self):
         views = [{'days': [day('2026-12-28', pieces=[live()], manifest={'channels': ['x', 'substack-notes']})]}]
@@ -158,13 +199,23 @@ class TheWords(unittest.TestCase):
             self.assertTrue(any('web address' in f for f in dn.words_findings(WORDS + ' ' + address, OFF)), address)
         self.assertEqual(dn.words_findings(WORDS, OFF), [])
 
+    def test_the_one_shared_list_of_hidden_links_and_ordinary_sentences(self):
+        cases = json.loads((ROOT / 'tests' / 'fixtures' / 'note-words-cases.json').read_text(encoding='utf-8'))
+        missed = [c for c in cases['refused'] if not any('web address' in f for f in dn.words_findings(WORDS + ' ' + c, OFF))]
+        wrong = [c for c in cases['allowed'] if any('web address' in f for f in dn.words_findings(WORDS + ' ' + c, OFF))]
+        self.assertEqual((missed, wrong), ([], []))
+        self.assertIn('a full stop with no space after it', dn.address_finding(cases['missing_space']))
+
 
 class TheNote(unittest.TestCase):
     def test_the_link_is_its_own_field_and_is_never_in_the_words(self):
         record, data = made()
         self.assertEqual(record['link']['field'], 'linkAttachment')
         self.assertIn('utm_source=substack-notes', record['link']['url'])
-        self.assertIn('utm_content=daily-note-2026-12-29', record['link']['url'])
+        # The very link Growth builds for the slot: content_of(<item>-<channel>), its documented rule.
+        import subscribe_links
+        self.assertEqual(record['link']['url'], subscribe_links.subscribe_url('substack-notes', subscribe_links.item_content(record['slot'], 'substack-notes')))
+        self.assertTrue(record['link']['url'].endswith('utm_content=daily-note-2026-12-29-substack-notes'))
         self.assertNotIn('http', record['words'])
         self.assertNotIn(b'http', data)
 
@@ -185,6 +236,14 @@ class TheNote(unittest.TestCase):
         with self.assertRaisesRegex(dn.Refused, 'does not show piece:'):
             made(views=[view()])
 
+    def test_making_checks_the_day_and_the_earlier_notes_again(self):
+        with self.assertRaisesRegex(dn.Refused, 'a source is used once'):
+            made(used=['piece:' + PIECE])
+        with self.assertRaisesRegex(dn.NoNote, 'already has its Note'):
+            made(views=[{'days': [day('2026-12-29', manifest={'channels': ['substack-notes']}), day('2026-12-28', pieces=[live()])]}])
+        with self.assertRaisesRegex(dn.NoNote, 'took back his yes'):
+            made(views=[{'days': [day('2026-12-29', yes=yes(False)), day('2026-12-28', pieces=[live()])]}])
+
     def test_the_repeat_gate_has_to_have_read_these_words(self):
         with self.assertRaisesRegex(dn.Refused, 'repeat gate'):
             made(rec=receipt('Other words.'))
@@ -200,7 +259,8 @@ class TheNote(unittest.TestCase):
     def test_only_his_own_press_on_this_note_seals_it(self):
         record, data = made()
         ok = self.approval(record, data)
-        sealed = pm.seal(data, ok)
+        filed = dn.encode(record)
+        sealed = pm.seal(data, ok, filed, VIEWS)
         self.assertEqual(sealed['approval_sha256'], pm.sha256(pm.canonical(ok['body'])))
         self.assertEqual(pm.problems(sealed), [])
         bad = [{**ok, 'updated_by': 'engine_operator'}, {**ok, 'id': 'tue-publish'}, {**ok, 'id': 'mon-note'},
@@ -208,7 +268,34 @@ class TheNote(unittest.TestCase):
                  {'note_date': '2026-12-30'}, {'manifest_sha256': 'd' * 64}, {'note_sha256': None}, {'piece_id': PIECE})]]
         for a in bad:
             with self.assertRaises(pm.ManifestError):
-                pm.seal(data, a)
+                pm.seal(data, a, filed, VIEWS)
+
+    def test_the_seal_reads_the_record_his_press_names(self):
+        record, data = made()
+        filed = dn.encode(record)
+        with self.assertRaisesRegex(pm.ManifestError, 'names another record'):
+            pm.seal(data, self.approval(record, data, note_sha256='e' * 64), filed, VIEWS)
+        with self.assertRaisesRegex(pm.ManifestError, 'names another record'):
+            pm.seal(data, self.approval(record, data), filed.replace(b'linkAttachment', b'linkElsewhere_'), VIEWS)
+        with self.assertRaisesRegex(pm.ManifestError, 'sealed with its own record'):
+            pm.seal(data, self.approval(record, data))
+
+    def test_the_seal_refuses_what_he_has_taken_back(self):
+        views = [view(day('2026-12-28', pieces=[approved_piece()]))]
+        picked = dn.pick(TUE, views, cfg=ON)
+        record, data = dn.make(picked, WORDS, dn.voice_record(WORDS, ON, voice(), 'k'), receipt(), 'passed', views, cfg=ON)
+        ok, filed = self.approval(record, data), dn.encode(record)
+        self.assertTrue(pm.seal(data, ok, filed, views))
+        # Published since is still a source.
+        self.assertTrue(pm.seal(data, ok, filed, [view(day('2026-12-28', pieces=[live()]))]))
+        with self.assertRaisesRegex(pm.ManifestError, 'does not show piece:'):
+            pm.seal(data, ok, filed, [view(day('2026-12-28', pieces=[approved_piece()], yes=yes(False)))])
+        note_day = lambda at: [{'days': [day('2026-12-29', yes=yes(False, at)), day('2026-12-28', pieces=[approved_piece()])]}]
+        with self.assertRaisesRegex(pm.ManifestError, 'took back his yes'):
+            pm.seal(data, ok, filed, note_day('2099-01-01T00:00:00Z'))
+        self.assertTrue(pm.seal(data, ok, filed, note_day('2020-01-01T00:00:00Z')))  # his press on the Note came later
+        with self.assertRaisesRegex(pm.ManifestError, 'could not read'):
+            pm.seal(data, ok, filed, [{**views[0], 'sources': {'approvals': False}}])
 
     def test_a_note_press_never_seals_a_piece(self):
         record, data = made()
@@ -219,7 +306,7 @@ class TheNote(unittest.TestCase):
     def test_a_held_second_read_is_never_sealed(self):
         record, data = made(second='held')
         with self.assertRaisesRegex(pm.ManifestError, 'QA is held'):
-            pm.seal(data, self.approval(record, data))
+            pm.seal(data, self.approval(record, data), dn.encode(record), VIEWS)
 
 
 class TheCommand(unittest.TestCase):
@@ -234,7 +321,7 @@ class TheCommand(unittest.TestCase):
             self.assertEqual(run('pick', '--date', '2026-12-29', '--used', 'none', '--view', str(d / 'view.json')), 0)
             self.assertEqual(run('brief', '--source', src), 0)
             make = ('make', '--source', src, '--words', str(d / 'words.txt'), '--voice', str(d / 'out' / 'note-voice.json'),
-                    '--repeat-receipt', str(d / 'repeat.json'), '--second-read', 'passed', '--view', str(d / 'view.json'))
+                    '--repeat-receipt', str(d / 'repeat.json'), '--second-read', 'passed', '--used', str(d / 'out'), '--view', str(d / 'view.json'))
             self.assertEqual(run(*make), 1)  # no voice record yet
             self.assertEqual(run('voice', '--words', str(d / 'words.txt')), 0)
             self.assertEqual(run(*make, cfg=OFF), 0)
@@ -243,6 +330,15 @@ class TheCommand(unittest.TestCase):
             self.assertEqual(run(*make), 0)
             note = json.loads((d / 'out' / 'daily-note.json').read_text(encoding='utf-8'))
             self.assertEqual(note['manifest_sha256'], dn.sha256((d / 'out' / 'manifest.draft.json').read_bytes()))
+            # The day's own Note can be made again; another day's may not use its source.
+            self.assertEqual(run(*make), 0)
+            press = TheNote.approval(self, note, (d / 'out' / 'manifest.draft.json').read_bytes(), note_sha256=dn.sha256((d / 'out' / 'daily-note.json').read_bytes()))
+            (d / 'press.json').write_text(json.dumps(press), encoding='utf-8')
+            self.assertEqual(pm.main(['seal', '--draft', str(d / 'out' / 'manifest.draft.json'), '--approval', str(d / 'press.json'), '--note',
+                                      str(d / 'out' / 'daily-note.json'), '--view', str(d / 'view.json'), '--out', str(d / 'manifest.json')]), 0)
+            (d / 'earlier').mkdir()
+            (d / 'earlier' / 'daily-note.json').write_text(json.dumps({**note, 'date': '2026-12-28'}), encoding='utf-8')
+            self.assertEqual(run(*[str(d / 'earlier') if x == str(d / 'out') else x for x in make]), 1)
             # The filed Note's source is taken, so the next pick finds none.
             self.assertEqual(run('pick', '--date', '2026-12-29', '--used', str(d / 'out'), '--view', str(d / 'view.json')), 3)
         self.assertIn('NO NOTE', out.getvalue())

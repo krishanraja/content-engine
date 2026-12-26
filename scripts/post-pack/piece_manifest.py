@@ -37,6 +37,8 @@ Three steps, and nothing here sends anything unless Krish's yes is given for tha
         After his press: APPROVAL.json is his picks/<day>-publish document as the board API returns it
         ({"id", "updated_by", "body"}). It must be his (updated_by Krish), approved, for this piece, and bound to this
         draft's sha256; approval_sha256 is the sha256 of its body's canonical JSON. Prints the manifest's sha256.
+        A daily Note (piece_id note:<date>) also takes --note "0 Publish/daily-note.json", whose sha256 his press names,
+        and reads the week's boards (--view, or the engine): nothing is sealed once he took the day or the source back.
     python3 piece_manifest.py dispatch --manifest M --url URL --run-id ID --slots SLOTS.json [--deliver --yes "..."]
         The go-live dispatch's client_payload: the slots Growth's drafts are (Growth's closed slot shape), each marked
         per_item_review true so every post is its own go-live (one decision per post), and piece_manifest {url, sha256}.
@@ -332,8 +334,9 @@ def draft(spec, base=Path('.')):
     return out
 
 
-def seal(draft_bytes, approval):
-    """The manifest Growth reads: the draft plus approval_sha256, only when his approval binds this draft."""
+def seal(draft_bytes, approval, note_bytes=None, views=None):
+    """The manifest Growth reads: the draft plus approval_sha256, only when his approval binds this draft. A daily Note also
+    needs its own record's exact bytes, which his press names, and the week's boards, to see that nothing was taken back."""
     if len(draft_bytes) > MAX_BYTES:
         raise ManifestError('The draft is too large to review on the board.')
     try:
@@ -359,6 +362,10 @@ def seal(draft_bytes, approval):
         if day is None or body.get('day') != day or approval.get('id') != f'{day}-note' or body.get('kind') != 'approve_note' \
                 or body.get('note_date') != note.group(1) or not HEX64.fullmatch(str(body.get('note_sha256'))):
             raise ManifestError('the approval is his Approve this Note press for that day, picks/<day>-note')
+        if note_bytes is None or views is None:
+            raise ManifestError('a Note is sealed with its own record (0 Publish/daily-note.json) and the week\'s boards: give --note, and --view or the engine key')
+        if body['note_sha256'] != sha256(note_bytes):
+            raise ManifestError('his approval names another record of this Note: file the one he approved, or have him approve this one')
     elif body.get('day') not in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat') or approval.get('id') != f"{body['day']}-publish" or body.get('kind') != 'approve_publish':
         raise ManifestError('the approval is his Approve for publish press, picks/<day>-publish')
     if body.get('approved') is not True:
@@ -372,6 +379,21 @@ def seal(draft_bytes, approval):
         raise ManifestError('The press needs its recorded time after the draft check.')
     if d['qa']['state'] != 'passed':
         raise ManifestError(f'QA is {d["qa"]["state"]}: Growth holds every slot until QA has passed')
+    if note:
+        import daily_note
+        try:
+            record = json.loads(note_bytes.decode('utf-8'))
+            if record.get('piece_id') != d['piece_id'] or record.get('manifest_sha256') != sha256(draft_bytes):
+                raise ManifestError('the Note\'s record is for another draft')
+            back = daily_note.seal_problems(record, body['at'], views)
+        except daily_note.Refused as error:
+            raise ManifestError('; '.join(error.reasons))
+        except daily_note.NoNote as error:
+            raise ManifestError(str(error))
+        except (UnicodeDecodeError, ValueError, AttributeError):
+            raise ManifestError('the Note\'s record is not one daily_note.py made')
+        if back:
+            raise ManifestError('; '.join(back))
     return {**{k: d[k] for k in ('schema', 'piece_id')}, 'approval_sha256': sha256(canonical(body)),
             **{k: d[k] for k in ('qa', 'assets', 'channels')}}
 
@@ -595,6 +617,8 @@ def main(argv=None):
     s = sub.add_parser('seal', help='the manifest Growth reads, once his Approve for publish binds the draft')
     s.add_argument('--draft', required=True)
     s.add_argument('--approval', required=True, help='his picks/<day>-publish document, as GET /api/board/<Monday>/picks returns it')
+    s.add_argument('--note', help='a daily Note only: its record as filed, 0 Publish/daily-note.json')
+    s.add_argument('--view', action='append', help='a daily Note only: a saved board view; left out, the boards are read from the engine')
     s.add_argument('--out', required=True)
     g = sub.add_parser('dispatch', help='the growth-go-live-manifest client_payload; printed unless --deliver with his yes')
     g.add_argument('--manifest', required=True)
@@ -632,7 +656,14 @@ def main(argv=None):
                 print(f'repeat gate flag (show it on the hand-off card): {flag}')
             return 0
         if a.cmd == 'seal':
-            data = encode(seal(_read(a.draft, '--draft'), json.loads(_read(a.approval, '--approval').decode('utf-8'))))
+            note, views = _read(a.note, '--note') if a.note else None, None
+            if note is not None:
+                import daily_note
+                try:
+                    views = daily_note.read_views(a.view, datetime.fromisoformat(str(json.loads(note.decode('utf-8')).get('date'))).date())
+                except daily_note.Refused as error:
+                    raise ManifestError('; '.join(error.reasons))
+            data = encode(seal(_read(a.draft, '--draft'), json.loads(_read(a.approval, '--approval').decode('utf-8')), note, views))
             write_manifest(a.out, data)
             print(f'wrote {a.out}, sha256 {sha256(data)}')
             return 0
