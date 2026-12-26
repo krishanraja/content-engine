@@ -30,6 +30,7 @@ import { liveByDay, liveLine, livePress, postsFor, publishedNow, todayNY, type L
 import { ownerDriveToken, weekPosts, type DrivePost, type PostAsset } from './_drivePosts.js'
 import { gateStatus } from '../_factGate.js'
 import { currentDraft, currentParent, dayManifest, draftPath, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
+import { readNotes, type NoteRead } from './_note.js'
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
 import { carriedItems, channelWord, dayLabel, dayOptions, liveOn, readItems, readItemsIn, type GrowthPost, type OffdayItem } from './_offdayItems.js'
 import { ideaStage, lateLine, lateOn, postedStage, truthProblems } from './_stage.js'
@@ -403,6 +404,8 @@ export interface ViewInputs {
   drafts?: Record<string, Draft>
   /** Contract 1.35.0: the week's edition as the library holds it (_edition.ts readEdition); left out, Saturday has none. */
   edition?: EditionRead | null
+  /** The week's stand-alone Substack Notes by day (_note.ts readNotes); none while config/daily-note.json is off. */
+  notes?: Partial<Record<string, NoteRead>>
   /** Contract 1.40.0, the week's schedule's edition-sent gate (_weekSchedule.ts): when Brain Food sent, by Saturday, as
    *  Growth read it back from Substack. No reader fills it yet (Growth's edition_sent_at is its follow-up), so a view
    *  holds the schedule: missing evidence is never a pass. */
@@ -1130,7 +1133,7 @@ export function buildView(i: ViewInputs): WeekView {
   // 2026-11-17: "at no point does a voiceover short give me the same controls as a mon/wed/fri piece"). A short only.
   const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
-  const built = weekModel(days, { week: i.week, now: i.now, work: workByScope(i.overlay ?? null),
+  const built = weekModel(days, { week: i.week, notes: i.notes, now: i.now, work: workByScope(i.overlay ?? null),
     research: i.overlay ? { docs: researchDocs(i.overlay), elsewhere: i.research_elsewhere ?? {} } : null, today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
     // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
     drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,
@@ -1452,6 +1455,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   const drafts = await readDrafts(db, (pieces as Body[]).filter(p => PUBLISH_DAYS.some(d => p.scheduled_for === dayDate(week, d)))).catch(() => new Map<string, Draft>())
   // The week's edition (1.35.0), whose sha256 his Approve for send binds; none when the library cannot be read.
   const edition = await readEdition(db, week).catch(() => null)
+  const notes = await readNotes(db, week)
   // The approvals that stand now (the ideas gate): null when they cannot be read, and then every piece is held. Beside
   // them, the one place every off-day item's day lives (offday_items).
   // One post, one item (contract 1.10.0): every item of every week on a day or in his Ideas for Later, and the plans of
@@ -1514,7 +1518,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     research_files: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, Boolean(research[k])])), formats, motion,
     specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, research_elsewhere, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
-    drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, items, all_items: allItems, recent_pieces: recentPieces as Body[],
+    drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, notes, items, all_items: allItems, recent_pieces: recentPieces as Body[],
     plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix })
 }
 

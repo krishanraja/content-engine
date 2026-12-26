@@ -37,6 +37,15 @@ measurement, learning, `mix.json` and experiments) and reports performance back.
   `op: judge` on the engine operator's key); Growth keeps `op: bind` and `op: live` (below).
 - **The Saturday Note.** `scripts/post-pack/saturday_note.py` makes the Note that points at the weekly edition, with its
   two tagged links (`config/saturday-note.json`); Growth schedules it.
+- **The daily Note (switched off until Krish turns it on).** `scripts/post-pack/daily_note.py` makes one written Substack
+  Note for a weekday whose piece carries none, only from a published piece, an approved weekly email or an approved idea
+  (`config/daily-note.json`). It arrives as an ordinary piece manifest: `piece_id` is `note:<date>`, `assets` is empty and
+  `channels` holds only `substack-notes`, with `words`, `alt_text` null and `assets` empty. `approval_sha256` is the digest
+  of Krish's own press, Approve this Note (`picks/<day>-note`, kind `approve_note`), which binds that manifest and the
+  Note's record. The words carry no web address. The link is in the record beside the manifest, `0 Publish/daily-note.json`,
+  as `link.field` (`linkAttachment`) and `link.url`; its `manifest_sha256` is the draft the press binds. Growth's manifest
+  reader accepts this shape today. Growth does not read the record yet: until it does, its own `LINK_FIELD` step has to
+  build the link card's address.
 - **In the sealed piece manifest.** `0 Publish/manifest.json`, schema `content-engine-piece-manifest/1.1` when a channel
   carries a title (`config/schema/piece-manifest.schema.json`; "The piece manifest" below). Growth's verifier must
   accept /1.1 before a titled manifest is dispatched to it.

@@ -1,0 +1,92 @@
+{
+  "_about": "The daily Note: one written Substack Note on each weekday, drawn only from something Krish has already approved. Until now a Note existed only beside the Monday, Wednesday and Friday pieces and, on Saturday, beside the weekly email (config/saturday-note.json, which this does not change). Read by scripts/post-pack/daily_note.py, which picks the source, writes the brief, records the voice check and files the finished words. The script writes no words and calls no model: a Claude session writes them after reading the krish-voice skill live. The board reads the filed Note and gives it one press of its own (apps/control-plane/api/board/_note.ts). Nothing here posts: growth-makeyourmindup schedules it.",
+  "schema": "content-engine-daily-note/1",
+  "enabled": false,
+  "enabled_why": "Off keeps today's behaviour: the command only rehearses (its files are marked as a rehearsal and hold nothing Growth could post), the board reads no Note and refuses the press. On, the command files the Note's draft for the day and the board shows it on its day with one press for Krish. Turning it on is Krish's decision.",
+  "days": [
+    "mon",
+    "tue",
+    "wed",
+    "thu",
+    "fri"
+  ],
+  "days_why": "Sunday is a rest day and publishes nothing. Saturday's Note points at the weekly email and is made by scripts/post-pack/saturday_note.py.",
+  "channel": "substack-notes",
+  "account": "personal",
+  "piece_id": "note:{date}",
+  "slot": "daily-note-{date}",
+  "words": {
+    "min": 30,
+    "max": 140
+  },
+  "sources": {
+    "look_back_days": 7,
+    "order": [
+      "published_piece",
+      "approved_edition",
+      "approved_idea"
+    ],
+    "rows": {
+      "published_piece": {
+        "label": "a published piece",
+        "counts_when": "The board shows the piece as live, on the Note's day or in the days before it."
+      },
+      "approved_edition": {
+        "label": "an approved weekly email",
+        "counts_when": "Krish's Approve for send binds the week's edition as it stands, and its Saturday is not after the Note's day."
+      },
+      "approved_idea": {
+        "label": "an approved idea",
+        "counts_when": "The board carries Krish's approval of the piece or the post, and its day is not after the Note's day, so a Note never gives away a piece that is still to come."
+      }
+    },
+    "rule": "A day with no approved source has no Note, and the command says so. Nothing is invented to fill a day. A source already used for a Note is not used again."
+  },
+  "link": {
+    "field": "linkAttachment",
+    "rule": "The words carry no web address. The link sits in its own field, for the Note's link card, and Growth places it (growth-makeyourmindup engine/route.py LINK_FIELD; config/subscribe-links.json counted_route.link_field)."
+  },
+  "image": {
+    "taken": false,
+    "why": "A daily Note goes out as words only. The piece manifest names every file from config/asset-spec.json, which has no name for a Notes image yet, so a picture could not reach Growth through it."
+  },
+  "voice": {
+    "schema": "content-engine-note-voice/1",
+    "why": "The words are in Krish's first person, so they pass the voice check before he sees them. The record holds the sha256 of the exact words that passed; words changed after the check need the check again."
+  },
+  "repeat_gate_format": "edition",
+  "files": {
+    "source": "note-source.json",
+    "brief": "note-brief.md",
+    "voice": "note-voice.json",
+    "note": "daily-note.json",
+    "manifest": "manifest.draft.json",
+    "rehearsal": "rehearsal-note.json"
+  },
+  "library": {
+    "folder": "{date} {day_short} off.day - Substack Note",
+    "note": "0 Publish/daily-note.json",
+    "manifest": "0 Publish/manifest.draft.json",
+    "max_bytes": 262144
+  },
+  "board": {
+    "press_kind": "approve_note",
+    "item_kind": "note",
+    "item_label": "Substack Note",
+    "label": "Approve this Note",
+    "label_changed": "Approve the new Note"
+  },
+  "writer": {
+    "head": "You write one short Substack Note in Krish's first person, from one thing he has already approved.",
+    "before": "Before you write, read the krish-voice skill live (Control Center get_skill) and his approved taste rules (get_approved_taste). If either cannot be read, stop: never write his voice from memory or from a copy.",
+    "rules": [
+      "Say one thing from the source below, and say it so a reader who has not seen the source understands it.",
+      "Use only facts the source holds. If the source does not hold a fact, leave it out; never add a story, a number or an opinion he has not given.",
+      "Plain British English, first person where it helps. Never write his name, and never name mind/make, Mindmake or CTRL.",
+      "No web address, no hashtags, no emojis, no @ mentions, no exclamation marks and no em dashes. The link goes in its own field.",
+      "No prediction, odds or dated call.",
+      "Never ask the reader to share, send, forward, tag, repost, like, comment or follow.",
+      "Between {min} and {max} words. Answer with the words only."
+    ]
+  }
+}

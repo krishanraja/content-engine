@@ -118,7 +118,7 @@ export function parseEdition(bytes: Uint8Array, date: string): EditionDraft | nu
 }
 
 /** The newest ready library copy at a path whose bytes match the sha256 the library recorded, or null. */
-async function newest(db: SupabaseClient, path: string): Promise<{ object_key: string; sha256: string; bytes: Uint8Array } | null> {
+export async function newest(db: SupabaseClient, path: string): Promise<{ object_key: string; sha256: string; bytes: Uint8Array } | null> {
   const rows = await db.from('content_library_files').select('path, object_key, sha256, ready_at').eq('library', LIBRARY).eq('state', 'ready')
     .eq('path', path).order('ready_at', { ascending: false }).limit(1)
   if (rows.error || !Array.isArray(rows.data)) throw new Error('library_unavailable')

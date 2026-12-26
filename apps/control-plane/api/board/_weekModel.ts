@@ -18,6 +18,7 @@ import { canonicalUrl, titleNorm } from '../_text.js'
 import { offdayPieceId, videoOffday } from './_offdayPiece.js'
 import { productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from './_takesIn.js'
 import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './_productionPlan.js'
+import { NOTE_ITEM_KIND, NOTE_ITEM_LABEL, NOTE_PATH, noteView, type NoteRead } from './_note.js'
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
 import { LIVE_BOARD_URL } from './_liveBoard.js'
 import { ideaCuration } from './_mix.js'
@@ -298,6 +299,8 @@ export interface ModelInputs {
    *  post sent on each channel, and the switch's rows (config/week-schedule.json unless a test gives its own). */
   drafts?: Record<string, Draft>
   edition?: ScheduleInputs['edition']
+  /** The week's stand-alone Substack Notes by day (_note.ts readNotes); none while config/daily-note.json is off. */
+  notes?: Partial<Record<string, NoteRead>>
   editionSent?: ScheduleInputs['editionSent']
   lastSent?: ScheduleInputs['lastSent']
   scheduleConfig?: ScheduleConfig
@@ -1547,6 +1550,9 @@ export function weekModel(days: DayView[], given: ModelInputs): WeekModel {
     for (let n = 0; n < items.length; n++) items[n] = scriptsOnCard(m, d, items[n])
     // The week's edition on Saturday, with his one press, Approve for send (contract 1.35.0, _edition.ts).
     if (d.edition) items.push(editionItem(d, d.edition))
+    // The day's stand-alone Substack Note, with its one press (config/daily-note.json, _note.ts).
+    const note = m.notes?.[d.day]
+    if (note) items.push(noteItem(d, note, m.picks ?? []))
     // The day after its own, an item not out is Late on its own next step, and says so first (_stage.ts, lateOn).
     if (lateOn(d.date, m.today)) for (const it of items) if (!it.missed && !it.passed && it.stage.key !== 'live' && it.stage.key !== 'scheduled' && !/^Late:/.test(it.line)) it.line = `${lateLine(d.label, m.today)} ${it.line}`
     const day: ModelDay = { day: d.day, date: d.date, label: d.label, series: SERIES_DAYS.includes(d.day) ? d.series : null, items,
@@ -1592,7 +1598,8 @@ export function weekModel(days: DayView[], given: ModelInputs): WeekModel {
     editionSent: m.editionSent ?? null, lastSent: m.lastSent ?? null, picks: m.picks ?? [] }, m.scheduleConfig)
   return {
     version: 1,
-    kinds: [...OFFDAY_KINDS.map(k => ({ key: k.key, label: k.label })), { key: PIECE_KIND.key, label: PIECE_KIND.label }, { key: EDITION_ITEM_KIND, label: EDITION_ITEM_LABEL }],
+    kinds: [...OFFDAY_KINDS.map(k => ({ key: k.key, label: k.label })), { key: PIECE_KIND.key, label: PIECE_KIND.label }, { key: EDITION_ITEM_KIND, label: EDITION_ITEM_LABEL },
+      ...(Object.keys(m.notes ?? {}).length ? [{ key: NOTE_ITEM_KIND, label: NOTE_ITEM_LABEL }] : [])],
     piece_path: PIECE_PATH.map(s => ({ key: s.key, label: s.label })),
     post_path: POST_PATH.map(s => ({ key: s.key, label: s.label })),
     days: out,
@@ -1659,6 +1666,28 @@ function editionItem(d: DayView, e: ViewEdition): ModelItem {
   }
 }
 
+/** A day's stand-alone Substack Note (config/daily-note.json, _note.ts): the exact words, the link its card carries, what
+ *  it was drawn from, and Krish's one press on exactly those. */
+function noteItem(d: DayView, n: NoteRead, picks: NonNullable<ModelInputs['picks']>): ModelItem {
+  const v = noteView(n, picks)
+  const approved = v.state === 'approved'
+  const done = approved ? 2 : 1
+  const line = approved ? `Approved. The posting program can now schedule this Substack Note for ${d.label}.`
+    : n.qa !== 'passed' ? 'The Note is written, but a separate reader has not passed it yet, so there is nothing for you to approve.'
+      : v.state === 'changed' ? 'The Note changed after you approved it, so please read it and approve it again.'
+        : `One Substack Note is ready, drawn from ${n.source.label}. Read the words and the link, then approve it. Nothing is posted until you do.`
+  return {
+    key: `note:${n.date}`, type: 'post', day: d.day, date: d.date, kind: NOTE_ITEM_KIND, kind_label: NOTE_ITEM_LABEL, title: `Substack Note: ${n.source.title}`,
+    approved: v.approved, stage: { key: NOTE_PATH[done - 1].key, label: NOTE_PATH[done - 1].label },
+    path: NOTE_PATH.map((s, k) => ({ key: s.key, label: s.label, state: k < done ? 'done' : k === done ? 'current' : 'todo',
+      when: k === 1 && v.approved_at ? v.approved_at.slice(0, 10) : null })),
+    missed: false, line, next: v.press as unknown as ModelAction | null, decision: Boolean(v.press), others: [],
+    read: { so_what: null, story: n.source.title, why_now: null, fact: null, text: n.words,
+      sources: n.source.links.map(x => ({ label: x.label, href: x.href })), research: [], said: null },
+    piece_id: null, item: null, supports: null, move: null, links: [{ label: 'The link on the Note\'s card', href: n.link.url }], stories: null, stories_planned: null,
+  }
+}
+
 /** Every rule the model keeps, for the tests and the guard: nothing on a day he did not approve, one action an item,
  *  a kind from the list, a path from the list, and good news with its five stories or saying how many it has. */
 export function modelProblems(model: WeekModel, days: DayView[]): string[] {
@@ -1673,6 +1702,11 @@ export function modelProblems(model: WeekModel, days: DayView[]): string[] {
         if (!d?.edition || it.key !== `edition:${d.edition.edition_date}`) out.push(`${md.day} ${it.key}: an edition item with no edition on the day`)
         if (it.path.length !== EDITION_PATH.length) out.push(`${md.day} ${it.key}: not on the edition path`)
         if (it.next && !(it.next.kind === 'press' && it.next.id === d?.edition?.press?.id)) out.push(`${md.day} ${it.key}: an edition whose next is not his Approve for send`)
+        continue
+      }
+      if (it.kind === NOTE_ITEM_KIND) {
+        if (it.key !== `note:${md.date}` || it.path.length !== NOTE_PATH.length) out.push(`${md.day} ${it.key}: a Note that is not this day's, or not on the Note's path`)
+        if (it.next && !(it.next.kind === 'press' && it.next.id === `${md.day}-note`)) out.push(`${md.day} ${it.key}: a Note whose next is not his Approve this Note`)
         continue
       }
       if (it.type === 'post') {

@@ -7,6 +7,7 @@ import { AUDIO_ID, audioBody } from './_audio.js'
 import { scheduleBody } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
 import weeklyEdition from '../../../../config/weekly-edition.json' with { type: 'json' }
+import dailyNote from '../../../../config/daily-note.json' with { type: 'json' }
 
 export const collections = ['ticks', 'links', 'edits', 'picks', 'queue', 'comments'] as const
 export type Collection = typeof collections[number]
@@ -151,6 +152,20 @@ export const EDITION_KIND: string = weeklyEdition.board.press_kind
 // is his.
 export const SCHEDULE_DOC: string = SCHEDULE_CONFIG.board.press_doc
 export const SCHEDULE_KIND: string = SCHEDULE_CONFIG.board.press_kind
+// His Approve this Note on a day's stand-alone Substack Note (config/daily-note.json, _note.ts): picks/<day>-note, kind
+// approve_note, the day, and the sha256 of the draft manifest and of the Note's own record, which the route binds to the
+// Note as it is filed (checkNoteBind). approved false takes it back. His press only.
+export const NOTE_KIND: string = dailyNote.board.press_kind
+export const NOTE_DOC = /^(mon|tue|wed|thu|fri)-note$/
+export function noteBody(id: string, body: Record<string, unknown>): boolean {
+  const day = NOTE_DOC.exec(id)?.[1]
+  if (!day || body.kind !== NOTE_KIND || body.day !== day || typeof body.approved !== 'boolean') return false
+  if (Object.keys(body).some(k => !['kind', 'day', 'note_date', 'piece_id', 'approved', 'manifest_sha256', 'note_sha256', 'at'].includes(k))) return false
+  const date = String(body.note_date), d = new Date(`${date}T00:00:00Z`)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(+d) || d.toISOString().slice(0, 10) !== date || ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d.getUTCDay()] !== day) return false
+  if (body.piece_id !== dailyNote.piece_id.replace('{date}', date)) return false
+  return ['manifest_sha256', 'note_sha256'].every(k => (body.approved === false && !(k in body)) || SHA256.test(String(body[k])))
+}
 // His steer for the week's news (config/weekly-edition.json news.steer, _edition.ts readEditionSteer; Ruling, Krish,
 // 2026-12-17: the control-center UI has a place to view and design Brain Food every week): picks/edition-steer, kind
 // edition_steer, the Saturday it steers and two lists of candidate ids, keep and leave_out, at most news.steer.max_ids
@@ -476,6 +491,8 @@ export function validBody(collection: string, id: string, body: unknown): boolea
   if (collection === 'picks' && (CREATIVE_ID.test(id) || body.kind === 'sign_creative')) return creativeBody(id, body)
   // His Approve for send on the week's edition (picks/sat-edition, kind approve_send; contract 1.35.0).
   if (collection === 'picks' && (id === EDITION_DOC || body.kind === EDITION_KIND)) return editionBody(id, body)
+  // His Approve this Note on a day's stand-alone Substack Note (picks/<day>-note, kind approve_note; _note.ts).
+  if (collection === 'picks' && (NOTE_DOC.test(id) || body.kind === NOTE_KIND)) return noteBody(id, body)
   // His steer for the week's news (picks/edition-steer, kind edition_steer; Ruling, Krish, 2026-12-17).
   if (collection === 'picks' && (id === STEER_DOC || body.kind === STEER_KIND)) return steerBody(id, body)
   // His Schedule the week, or Not this week, on the week's schedule (picks/week-schedule, kind schedule_week; contract

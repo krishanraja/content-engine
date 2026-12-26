@@ -81,6 +81,8 @@ SCHEMA_FILE = Path(__file__).resolve().parents[2] / 'config' / 'schema' / 'piece
 # Growth's closed vocabularies (growth-makeyourmindup engine/run/release.py CHANNELS, engine/run/handoff.py, 38fada1).
 CHANNELS = ('substack-notes', 'threads', 'x', 'instagram', 'facebook', 'tiktok', 'youtube', 'linkedin')
 PIECE_ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9:._-]{0,119}$')
+# A daily Note's piece_id: note:<its day> (config/daily-note.json piece_id).
+NOTE_ID = re.compile(r'^note:(\d{4}-\d{2}-\d{2})$')
 NAME = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$')
 DRIVE_ID = re.compile(r'^[A-Za-z0-9_-]{10,100}$')
 HEX64 = re.compile(r'^[0-9a-f]{64}$')
@@ -346,7 +348,18 @@ def seal(draft_bytes, approval):
     # the files and words (docs/PUBLISH_BOARDS.md, 12 November ruling).
     if not isinstance(approval, dict) or approval.get('updated_by') != 'Krish':
         raise ManifestError('the approval is not his: only a picks/<day>-publish document Krish wrote counts')
-    if body.get('day') not in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat') or approval.get('id') != f"{body['day']}-publish" or body.get('kind') != 'approve_publish':
+    note = NOTE_ID.fullmatch(d['piece_id'])
+    if note:
+        # A daily Note is no piece, so it has its own press (scripts/post-pack/daily_note.py; config/daily-note.json).
+        # A bad date gives no day, and is refused here with the rest.
+        try:
+            day = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')[datetime.fromisoformat(note.group(1)).weekday()]
+        except ValueError:
+            day = None
+        if day is None or body.get('day') != day or approval.get('id') != f'{day}-note' or body.get('kind') != 'approve_note' \
+                or body.get('note_date') != note.group(1) or not HEX64.fullmatch(str(body.get('note_sha256'))):
+            raise ManifestError('the approval is his Approve this Note press for that day, picks/<day>-note')
+    elif body.get('day') not in ('mon', 'tue', 'wed', 'thu', 'fri', 'sat') or approval.get('id') != f"{body['day']}-publish" or body.get('kind') != 'approve_publish':
         raise ManifestError('the approval is his Approve for publish press, picks/<day>-publish')
     if body.get('approved') is not True:
         raise ManifestError('he has not approved it (or took his approval back)')
