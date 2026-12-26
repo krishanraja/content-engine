@@ -144,7 +144,7 @@
      "deck": "support",
      "max_chars": 70,
      "max_lines": 2,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse"
     },
     "source": {
@@ -152,9 +152,14 @@
      "deck": "source",
      "max_chars": 32,
      "max_lines": 1,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse",
      "optional": true
+    },
+    "logos": {
+     "role": "logos",
+     "optional": true,
+     "max": 1
     }
    },
    "made_by": "content-engine",
@@ -193,7 +198,7 @@
    },
    "use": "The source's own words set in type on a cream band, a solid block behind the key clause; under it the source and the one glance line as a bill on the series colour.",
    "status": "proposed",
-   "ground": "series",
+   "ground": "cream",
    "template": "document.html",
    "slots": {
     "quote": {
@@ -205,7 +210,7 @@
      "deck": "source",
      "max_chars": 32,
      "max_lines": 1,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse"
     },
     "headline_1": {
@@ -269,7 +274,7 @@
      "deck": "support",
      "max_chars": 60,
      "max_lines": 2,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse",
      "optional": true
     },
@@ -282,6 +287,15 @@
      "role": "meter",
      "min": 2,
      "max": 7
+    },
+    "photo_1": {
+     "role": "photo",
+     "optional": true
+    },
+    "logos": {
+     "role": "logos",
+     "optional": true,
+     "max": 4
     }
    },
    "made_by": "content-engine",
@@ -336,7 +350,7 @@
      "deck": "site",
      "max_chars": 32,
      "max_lines": 1,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse"
     }
    },
@@ -396,7 +410,7 @@
      "deck": "support",
      "max_chars": 70,
      "max_lines": 3,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse"
     },
     "credit": {
@@ -404,7 +418,7 @@
      "deck": "credit",
      "max_chars": 40,
      "max_lines": 1,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse",
      "optional": true
     }
@@ -450,14 +464,14 @@
    "slots": {
     "quote": {
      "role": "document",
-     "max_chars": 80
+     "max_chars": 100
     },
     "counter": {
      "role": "label",
      "deck": "counter",
      "max_chars": 12,
      "max_lines": 1,
-     "min_size_px": 74,
+     "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse",
      "optional": true
     },
@@ -476,6 +490,20 @@
      "max_lines": 2,
      "min_size_px": 96,
      "fit": "measured, shrink to the floor, refuse"
+    },
+    "works": {
+     "role": "label",
+     "deck": "works",
+     "max_chars": 20,
+     "max_lines": 1,
+     "min_size_px": 54,
+     "fit": "measured, shrink to the floor, refuse",
+     "optional": true
+    },
+    "logos": {
+     "role": "logos",
+     "optional": true,
+     "max": 4
     }
    },
    "made_by": "content-engine",

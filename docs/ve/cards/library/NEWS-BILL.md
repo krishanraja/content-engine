@@ -64,24 +64,42 @@ What a builder needs to know:
   `assets/brand/makeyourmindup/v5/` is not changed and `config/brand-palette.json` is not edited. Substack covers
   carry no mark (Krish, 3 Dec 2026).
 
+- **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
+  measure, fill the height, and break where the sentence does: never after "the", "to" or "No.", never in the middle of
+  a second sentence. `data-tall` prefers more, taller lines when a slide has a page to fill.
+- **Slab text as a justified column.** `data-flush` sets a block of Epunda Slab so every line, the last included, fills
+  the measure, growing a short line by up to 6% and its spaces by up to 0.11 em. Where the words cannot do that it
+  sets balanced lines (centred on a slide, from the left on a cover) and never leaves one word on the last line.
+- **Quotes are the printer's.** `news_bill.typeset` sets curly quotes and apostrophes at drawing time. The words the
+  piece records are not changed.
+- **The largest size that passes.** Words under a bill start as large as their box allows; where that is too busy at
+  stamp size, `news_bill.leaner` steps them down to the template's own floor and `make_covers.py` keeps the first size
+  that passes. A bill never shrinks for this.
+- **YouTube's length badge.** In this look nothing may sit right of x 1080 and below y 630, where YouTube prints the
+  video's length (`make_covers.safe_area`, on with the crop holds; v5 is as it was).
+- **Where the subject sits.** `image_led.positions` gives one format its own `[x, y]` when a crop three times as wide
+  as another needs it: `{"carousel": [50, 55]}`.
+
 ### How the layouts differ from the pictures he approved, and why
 
-The 160 px gate's `busy` limit is 0.42. The approved YouTube number cover measured 0.510, the Substack evidence
-cover 0.433 and the carousel cover 0.492 as drawn; the vertical figure put its words outside the Reels safe box.
-Nothing was loosened. The same parts were moved:
+The 160 px gate's `busy` limit is 0.42 and nothing was loosened. As drawn, the approved YouTube number cover measured
+0.510, the Substack evidence cover 0.433 and the carousel cover 0.492; the vertical figure put its words outside the
+Reels safe box. Redrawn on 26 December with a calm picture (one sign against trees, in place of an aerial view of a
+campus), the approved compositions pass:
 
 | Cover | Approved picture | Drawn here | Why |
 |---|---|---|---|
-| YouTube and Substack number | photo band on top, the figure on one line under it | the figure's lines on the series colour at the left, the photo a panel at the right | a full-width photo band and a one-line bill are both busy at stamp size; side by side they pass |
-| YouTube and Substack evidence | cream band on top with the quote, the bill under it on the series colour | the bill at the left on the series colour, the quote on a cream panel at the right with the series-colour block | two stacked bands of type fail `busy` with most real quotes; the split passed with each of the three real quotes tried |
+| YouTube number | photo band, the figure on one line, caption and mark on the series colour | the same, with the caption and the mark on an ink strip | the ink strip takes the bottom edge out of the `busy` count; the mark stops at x 1060, clear of the length badge |
+| Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
+| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same, the source on an ink strip | as above |
+| Object, both wide covers | (pictured only with his face, so not approved) | the picture across the top, the headline as a bill under it | one picture and one line |
 | Vertical figure | photo on top, words to y 1750 | words inside y 330 to 1180, photo below | the profile grid and Reels chrome cover the rest |
-| Vertical and carousel receipt | cream band with the quote | the quote on the series colour with a cream block behind the key clause | a cream band adds two full-width edges; the block keeps the light the gate asks for |
-| Carousel figure | (the pictured carousel cover is the pop-songs mock) | the headline bill, the figure and its caption as the dek, the photo band below | one hero picture, margins of 80 |
-| Substack | one-line mark bottom right | no mark | his ruling of 3 Dec 2026 |
+| Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, and the photo | the approved evidence cover, set tall |
+| Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the mark, the photo at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
 
 A cover can still hold on `busy` when its words are long or its photo is busy: the gate is doing its job, and the
-receipt says which file failed. The pictures a piece supplies decide `light` on coral and lilac, whose own
-luminance is under the gate's floor.
+receipt says which file failed. **Choose a calm picture**: one subject, dark or plain round its edges. The pictures a
+piece supplies also decide `light` on coral and lilac, whose own luminance is under the gate's floor.
 
 ## Carousels
 
@@ -115,34 +133,35 @@ What the piece supplies, in `cover-facts.json` under `library` (nothing is inven
 - The meter on a why slide (`why: {"n", "of"}`) is which why of the piece's ladder this is. A piece with no ladder
   in its facts gets the slide's place among this carousel's why slides (1 of 2, 2 of 2).
 - `mark` on a slide: the words of its support line that take the heavier weight.
-- Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample.
+- Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample. `cutout: true` is an object cut out on
+  nothing (a PNG with a clear ground), which stands on the slide's flat colour in place of a photograph to the edges.
+- `logos` on the number slide (one, beside the figure), a why slide (up to four, on an ink band) and a how-to step (up
+  to four, beside its `works` label): companies the piece names in `cover.rows`, `cover.strip` or `tools`, each from its
+  own logo file, drawn in one ink and sized to cover the same area.
 
 ### How the slides differ from the pictures he approved, and why
 
 `config/carousel-layout.json` (his ruling of 15 Nov 2026) is unchanged. As drawn, the approved slides failed it: the
-cover was 1.23 times the inside headlines where 1.3 is asked and differed from them in 0 of 3 ways, type sat in a
-60 px margin, body ink was 29 px, lines were set off centre, and the document slide had no picture. The same parts
-were moved until the check passes on the real files:
+cover was 1.23 times the inside headlines where 1.3 is asked and differed from them in 0 of 3 ways, type sat in a 60 px
+margin, body ink was 29 px, lines were set off centre, and the document slide had no picture. What moved:
 
 | Slide | Approved picture | Drawn here | Why |
 |---|---|---|---|
-| Every inside slide | headline from y 60, measure 60 to 1020 | nothing headline-sized above y 231, ink inside x 86 to 994 | the cover's headline starts at y 96, and a cover must sit somewhere the inside slides do not; type stays 80 px in |
-| Every inside slide | bills up to 257 px tall | bill capitals capped at 132 px | the cover's headline must be 1.3 times the inside ones |
-| Every inside slide | text set from the left margin | every line centred; a bill line that is capped is centred | each line's centre within 24 px of the middle |
-| Every inside slide | labels of 42 px | no line under 74 px | 35 px of ink in a body line, and a line with no tall letter is only its x-height, half its size |
-| Number | all on ink | the figure on a series-colour band, the unit, the blocks and the caption on ink | thin blocks are not read as picture, so the slide needs a block of colour as its anchor |
-| Evidence | all cream, quote from the left | a cream band across a series-colour page, the source and the bill under it | a picture on 12% of the card, and a ground that stays the same whatever the length of the quote |
-| Why | the number top left, a question as the headline | the meter at the left of the ink band and its number at the right; the headline is a statement | his rules: no number in the top-left corner, and an inside slide never asks a question |
-| Close | the mark and the takeaway recoloured in the series colour | the locked S3h mark as it is, the site above it, the whole takeaway in ink on one mint block | the mark and its colours are locked; the close's payoff is mint; this look never colours half a line |
-| Good-news item | cut-out object at the right, text at the left | the story's photograph across the top, the bill and one line under it | centred lines, and the headline below y 231 |
-| How-to step | bill at the top, tool marks at the foot | the cream band first, then the step, then the words to type | the headline below y 231; tool marks are not built yet |
+| Every slide | a 60 px margin | one margin of 86 px on the cover and every slide | type stays 80 px in, and the deck shares one left edge |
+| Every inside slide | bills up to 257 px tall | capitals held to the drawn cover's headline over 1.32 (`bill_carousel.inside_cap`), the number slide and the close excepted | the cover's headline must be 1.3 times the middle inside one |
+| Every inside slide | text set from the left | justified columns, or balanced lines centred | each line's centre within 24 px of the middle |
+| Every inside slide | labels of 42 px | nothing under 52 px, and every drawn slide measured | 35 px of ink in a line of type |
+| Number | the numeral at the left, the unit, blocks, a scale, two labels | the same, the company's mark beside the numeral when the piece gives one, one caption | a numeral alone at the left is off centre, so with no mark it is centred |
+| Evidence | all cream, the source's mark and title over the quote, the bill at the foot | the source and its date over a rule, the quote, the bill on a band of the series colour | a picture on 12% of the card |
+| Why | the number top left, a question as the headline, bars under it | the meter at the left and its number at the right, a statement as the headline, then the piece's bars, its picture, its object or its logos | his rules: no number in the top-left corner, and an inside slide never asks a question |
+| Close | the mark and the takeaway recoloured in the series colour | the locked S3h mark as it is, the whole takeaway in mint, the site | the mark and its colours are locked, and the close's payoff is mint |
+| Good-news item | headline, text at the left, a cut-out object at the right | headline, one line, then the photograph to the edges or the object on the other ground | centred lines |
+| How-to step | bill, quote on cream, the words to type, tool marks | the same; the tools row appears when the piece names its tools | |
 
-The slack on a slide (short words) is always taken up by a part that cannot be read as empty: the ink band and its
-meter, the photograph, the cream band, the mint block, the blocks of the bars. `tests/news_bill_carousel_browser_test.py`
-draws a piece carousel, a good-news roundup and a how-to behind their covers and passes all three through
-`carousel_layout.problems`.
+`tests/news_bill_carousel_browser_test.py` draws a piece carousel, a good-news roundup and a how-to behind their
+covers and passes all three through `carousel_layout.problems`.
 
-Still his to rule (listed for him, nothing here decides them): the takeaway on mint where the picture showed the
+Still his to rule (listed for him, nothing here decides them): the takeaway in mint where the picture showed the
 series colour; a how-to step showing the source's words in type where his format asks for the real screenshot
 (`config/carousel-format.json`, `looks.news-bill.how_to`); each template approved by name before it can be locked.
 

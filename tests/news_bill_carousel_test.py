@@ -16,7 +16,8 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT / 'scripts/post-pack')]
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT / 'scripts/post-pack'),
+                str(ROOT / 'scripts/covers')]
 import asset_routes
 import bill_carousel as bc
 import carousel_format as cf
@@ -118,7 +119,10 @@ class RegistryTest(unittest.TestCase):
         for item in self.reg['items']:
             for name, slot in item['slots'].items():
                 if 'min_size_px' in slot:
-                    self.assertGreaterEqual(slot['min_size_px'], 74, f'{item["id"]}.{name}')
+                    # 52 px of Epunda Slab stands 36 px of ink from the line to a capital's top, over the 35 px floor of
+                    # config/carousel-layout.json; draw() also measures every drawn slide and refuses a smaller line.
+                    self.assertGreaterEqual(slot['min_size_px'], 52, f'{item["id"]}.{name}')
+                    self.assertGreaterEqual(slot['min_size_px'], self.fmt['type_floor_px'])
                 if slot.get('deck') == 'glance':
                     self.assertGreaterEqual(slot['min_size_px'], self.fmt['inside']['glance_px_min'])
 
@@ -206,7 +210,7 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: f['library']['carousel-nb-chart'].update(kicker='News'), 'unknown slots kicker')
         self.refused(lambda f: f['library'].update({'carousel-nb-why': f['library']['carousel-nb-why'][0]}), 'a list of 2 objects')
         self.refused(lambda f: f['library'].update(order=['carousel-nb-why']), 'in that order, repeated whole')
-        self.refused(lambda f: f['library']['carousel-nb-why'][0].pop('body_1'), 'a support line .body_1. or the piece')
+        self.refused(lambda f: f['library']['carousel-nb-why'][0].pop('body_1'), 'a support line .body_1., the piece')
 
     def test_bars_draw_only_a_sourced_number_the_slide_states(self):
         self.refused(lambda f: f['library']['carousel-nb-chart'].pop('data'), 'needs its number from the piece')
@@ -285,6 +289,30 @@ class PagesTest(unittest.TestCase):
         self.assertIn('<span class="ln">60</span>', chart)
         self.assertIn('<span class="ln">trillion</span>', chart)
 
+    def test_quotes_are_the_printers_and_a_full_stop_stays_with_its_word(self):
+        import news_bill
+        self.assertEqual(news_bill.typeset("Make \"AI didn't help\" a good answer"), 'Make \u201cAI didn\u2019t help\u201d a good answer')
+        self.assertEqual(news_bill.typeset("the company's 'No. 1' of '26"), 'the company\u2019s \u2018No. 1\u2019 of \u201926')
+
+    def test_logos_and_objects_are_the_pieces_own_files(self):
+        base = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (base / 'a.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100"><path d="M0 0h400v100z"/></svg>', encoding='utf-8')
+        (base / 'rat.png').write_bytes(b'x')
+        f = facts()
+        f['cover']['rows'] = [{'name': 'Acme', 'logo': 'a.svg'}]
+        f['library']['carousel-nb-why'][0]['logos'] = ['Acme']
+        f['library']['images'] = {'carousel-nb-why': [{}, {'photo_1': {'src': 'rat.png', 'cutout': True}}]}
+        drawn = bc.slides(f, base, 'piece-nb')
+        with_logo, with_object = bc.document(drawn[2], f, '#FF6A4D'), bc.document(drawn[3], f, '#FF6A4D')
+        self.assertIn('aria-label="Acme"', with_logo)
+        self.assertIn('class="ph abs cut"', with_object)
+        f['library']['carousel-nb-why'][0]['logos'] = ['Someone else']
+        with self.assertRaisesRegex(bc.BillError, 'Someone else has no logo file in the piece'):
+            bc.slides(f, base, 'piece-nb')
+
+    def test_the_inside_capitals_follow_the_drawn_cover(self):
+        self.assertEqual(bc.inside_cap(Path('/nowhere')), bc.CAP)
+
     def test_one_block_is_one_real_unit(self):
         chart = self.body(0)
         self.assertEqual(chart.count('<rect '), 60)
@@ -295,14 +323,14 @@ class PagesTest(unittest.TestCase):
         self.assertEqual((meter.count('<polygon '), meter.count('opacity=".22"')), (5, 2))
         self.assertIn('aria-label="1 of 2"', self.body(2))
 
-    def test_the_close_is_the_locked_mark_untouched_on_one_mint_block(self):
+    def test_the_close_is_the_locked_mark_untouched_over_one_mint_takeaway(self):
         close = self.body(4)
         source = (ROOT / 'assets/brand/makeyourmindup/v5/s3h.svg').read_text(encoding='utf-8')
         mark = close[close.index('<svg class="s3h"'):close.index('</svg>') + 6]
         for kept in re.findall(r'<symbol.*?</symbol>', source, re.S):
             self.assertIn(kept, mark)
         self.assertNotIn('url(#grain)" opacity', mark)
-        self.assertIn('class="grow onmint', close)
+        self.assertIn('color:#7EF0C0', close[close.index('<body'):close.index('<svg')])
         self.assertIn('Whatever you count, people learn to make.', close)
         self.assertNotIn('<b>', close)  # the takeaway is one colour and one weight: never half a line
 
@@ -330,9 +358,10 @@ class PagesTest(unittest.TestCase):
         for name in ('chart.html', 'document.html', 'why.html', 'news-item.html', 'howto-step.html', 'close.html'):
             text = (HOME / name).read_text(encoding='utf-8')
             for floor in re.findall(r'data-bill[^>]*data-min="(\d+)"', text):
-                self.assertGreaterEqual(int(floor), 72, name)  # 84 px of Anton or more: a capital of 72 px
+                # The close's takeaway may be 62 px (72 px of Anton); a glance line keeps the format's 96 px.
+                self.assertGreaterEqual(int(floor), 62 if name == 'close.html' else 83, name)
             for floor in re.findall(r'data-fit="\d+" data-min="(\d+)"', text):
-                self.assertGreaterEqual(int(floor), 74, name)  # x-height 37 px: any words pass the body floor
+                self.assertGreaterEqual(int(floor), 52, name)  # 36 px of ink to a capital's top; draw() measures the file
 
 
 if __name__ == '__main__':

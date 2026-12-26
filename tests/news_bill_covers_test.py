@@ -95,7 +95,7 @@ class NewsBillCoversTest(unittest.TestCase):
                 if family in ("evidence", "receipt"):
                     self.assertIn("compete &lt;to be&gt; No. 1", body)
                     self.assertIn("Fortune, 9 April 2026", body)
-                    self.assertNotIn("<img", body.replace('<img class="ph"', ""))
+                    self.assertNotIn("<img", body.replace('<img class="ph', ""))
                 if family in ("number", "figure"):
                     self.assertIn("Chart &lt;2026&gt;", body)
                     self.assertIn("27%", body)
@@ -107,6 +107,17 @@ class NewsBillCoversTest(unittest.TestCase):
                     self.assertIn('aria-label="Acme &amp; Co"', body)
                 self.assertNotIn("<&>", body)
         self.assertEqual(seen, 10)
+
+    def test_nothing_sits_under_youtubes_length_badge(self):
+        under = {"role": "text", "left": 900, "right": 1200, "top": 640, "bottom": 700}
+        self.assertEqual(len(make_covers.safe_area("youtube", [under], crop_holds=True)), 1)
+        self.assertEqual(make_covers.safe_area("youtube", [under]), [])  # v5 is as it was
+        self.assertEqual(make_covers.safe_area("youtube", [{**under, "right": 1060}], crop_holds=True), [])
+
+    def test_the_carousel_cover_never_opens_where_its_slides_do(self):
+        self.assertFalse(news_bill.photo_first({}))
+        self.assertFalse(news_bill.photo_first({"library": {"order": ["carousel-nb-chart"]}}))
+        self.assertTrue(news_bill.photo_first({"library": {"order": ["carousel-nb-news-item"]}}))
 
     def test_the_mark_is_the_locked_one_line_mark_in_one_ink(self):
         mark = news_bill.wordmark()

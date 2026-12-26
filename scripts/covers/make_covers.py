@@ -14,6 +14,7 @@ from unittest.mock import patch
 from PIL import Image
 
 import cover_outputs
+import news_bill
 from cover_outputs import OUTPUTS
 from cover_facts import pick, previous_families, resolve_stills, source_quote
 from layout import ROOT, credit, document
@@ -78,6 +79,11 @@ def safe_area(fmt, regions, crop_holds=None):
                 top, bottom = 330, 1180
         if fmt == "carousel" and role in ("text", "mark"):
             left, right = 34, width - 34
+        # YouTube prints the video's length over the bottom right corner (COVERS-PLAYBOOK.md, "Duration badge
+        # keep-out"). Held for a look that turns the crops on; v5 is as it was.
+        if (fmt == "youtube" and crop_holds and role in ("text", "mark") and rect["right"] > 1080.5
+                and rect["bottom"] > 630.5):
+            issues.append(f"{role} under the video length badge, right of 1080 and below 630")
         if (rect["left"] < left - 0.5 or rect["right"] > right + 0.5 or
                 rect["top"] < top - 0.5 or rect["bottom"] > bottom + 0.5):
             issues.append(f"{role} outside {left},{top} to {right},{bottom}")
@@ -200,6 +206,18 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 # The News Bill keeps its words inside Substack's 3:2 crop; v5 templates predate that hold.
                 problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest,
                                                        **({"crop_holds": True} if look == "news-bill" else {}))
+                if look == "news-bill":
+                    # The words under a bill start as large as their box allows. Where that is too busy at stamp size
+                    # they step down, never below the template's floor, and the first size that passes is kept.
+                    for leaner in news_bill.leaner(doc.read_text(encoding="utf-8")):
+                        if "busy" not in measure(dest, fitted if fmt in ("youtube", "substack") else None,
+                                                 vertical_family=families.get("vertical") if fmt in ("vertical", "carousel") else None,
+                                                 sidebar=fmt != "substack")[1]:
+                            break
+                        doc.write_text(leaner, encoding="utf-8")
+                        problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
+                        if review:
+                            shutil.copyfile(doc, review / doc.name)
                 files = [(fmt, dest)]
                 if fmt == "vertical":
                     tall = stage / OUTPUTS["tall"][0]

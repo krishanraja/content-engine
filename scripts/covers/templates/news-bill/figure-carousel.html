@@ -1,6 +1,8 @@
-<div class="abs" style="left:0;right:0;top:970px;bottom:0"><img class="ph" src="$still" style="object-position:$position"></div>
-<div class="abs" style="left:80px;top:96px;width:920px;height:750px;display:flex;flex-direction:column">
-  <div data-box><div class="bill fit hl" data-bill data-max="250" data-min="120" data-gap="22">$headline</div></div>
-  <div class="slab" data-fit="60" data-min="50" style="margin-top:36px;flex:0 1 auto;min-height:0;line-height:1.08;letter-spacing:-.022em;font-weight:560"><b>$figure_words</b> $figure_caption</div>
+<div class="abs" style="inset:0;display:flex;flex-direction:column;justify-content:space-between">
+  <div style="order:$photo_order;flex:1 1 0;min-height:380px;max-height:$photo_most;position:relative"><img class="ph abs" src="$still" style="inset:0;object-position:$position"></div>
+  <div style="order:1;flex:0 0 auto;padding:$text_top 86px 0">
+    <div data-box><div class="bill fit hl" data-bill data-max="230" data-min="120" data-gap="22">$headline</div></div>
+    <div class="slab" data-fit="64" data-min="50" data-room="146" data-flush="left" data-lines="2" style="margin-top:34px;line-height:1.1;letter-spacing:-.024em;font-weight:560"><b>$figure_words</b> $figure_caption</div>
+  </div>
+  <div style="order:2;flex:0 0 auto;padding:36px 86px $text_foot"><div style="width:340px">$wordmark</div></div>
 </div>
-<div class="abs" style="left:80px;top:880px;width:340px">$wordmark</div>

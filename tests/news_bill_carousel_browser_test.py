@@ -90,7 +90,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         self.assertEqual(records[0]['data'], {'rows': [{'n': 60, 'label': ''}], 'of': 60, 'source': 's1'})
         self.assertEqual([r.get('why') for r in records[2:4]], [{'n': 1, 'of': 2}, {'n': 2, 'of': 2}])
         for record in records:
-            self.assertGreaterEqual(record['smallest_type_px'], 74)
+            self.assertGreaterEqual(record['smallest_type_px'], 52)
             with Image.open(self.base / 'out-piece-nb' / record['file']) as drawn:
                 self.assertEqual(drawn.size, (1080, 1350))
 
@@ -107,7 +107,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         grounds = []
         for path in slides[1:5]:
             with Image.open(path) as drawn:
-                grounds.append(drawn.convert('RGB').getpixel((4, 1340)))
+                grounds.append(drawn.convert('RGB').getpixel((4, 4)))
         self.assertEqual(grounds[0], grounds[2])
         self.assertEqual(grounds[1], grounds[3])
         self.assertNotEqual(grounds[0], grounds[1])

@@ -17,6 +17,7 @@ from functools import lru_cache
 from html import escape
 import mimetypes
 from pathlib import Path
+import re
 from string import Template
 
 from cover_outputs import OUTPUTS
@@ -51,8 +52,20 @@ def wordmark():
     return svg.replace("<svg ", '<svg class="wm" ', 1)
 
 
+def wordmark_ink():
+    """The locked one-line mark exactly as it is, cream and mint, for an ink strip."""
+    svg = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
+    return svg.replace("<svg ", '<svg class="wm" ', 1)
+
+
+def typeset(text):
+    """The piece's words with printer's quotes and apostrophes. No other character changes."""
+    text = re.sub(r"(^|[\s(\[\u2014\u2013/])\"", "\\1\u201c", text).replace('"', "\u201d")
+    return re.sub(r"(^|[\s(\[\u201c])'(?!\d\ds?\b)", "\\1\u2018", text).replace("'", "\u2019")
+
+
 def bill(rows):
-    return "".join(f'<span class="ln">{escape(row)}</span>' for row in rows)
+    return "".join(f'<span class="ln">{escape(typeset(row))}</span>' for row in rows)
 
 
 def data_uri(path):
@@ -66,13 +79,23 @@ def image_uri(path):
 
 def marked(text, clause):
     """The quote with a solid block behind its key clause. The clause must be the quote's own words."""
+    text = typeset(text)
     if not clause:
         return escape(text)
+    clause = typeset(clause)
     at = text.casefold().find(clause.casefold())
     if at < 0:
         raise ValueError("image_led.proof_mark must be words from the source quote.")
     end = at + len(clause)
     return escape(text[:at]) + f'<span class="mk">{escape(text[at:end])}</span>' + escape(text[end:])
+
+
+def photo_first(facts):
+    """Where the carousel cover's picture sits. A front cover may not look like the slides after it (Krish, 15 Nov 2026;
+    config/carousel-layout.json), so its headline starts where theirs do not: at the top for a piece, whose slides open
+    lower down, and under the picture for a roundup or a how-to, whose slides open on their headline."""
+    order = (facts.get("library") or {}).get("order") or [""]
+    return str(order[0]).endswith(("news-item", "howto-step"))
 
 
 def headline_rows(facts, fmt, family):
@@ -88,6 +111,23 @@ def headline_rows(facts, fmt, family):
     return rows
 
 
+def leaner(html):
+    """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes."""
+    for share in (.9, .82, .74, .66, .58):
+        steps = []
+
+        def step(match):
+            size, floor = int(match[1]), int(match[2])
+            steps.append(size * share >= floor)
+            return f'data-fit="{max(floor, round(size * share))}" data-min="{floor}"'
+        page = re.sub(r'data-fit="(\d+)" data-min="(\d+)"(?! data-room="\d+" data-flush)', step, html)
+        if not steps:
+            return
+        yield page
+        if not any(steps):
+            return
+
+
 def document(facts, base, fmt, family, still=None, proof=None):
     if family not in FAMILIES:
         raise ValueError(f"The News Bill look has no {family} cover. Draw this piece with --look v5.")
@@ -99,11 +139,18 @@ def document(facts, base, fmt, family, still=None, proof=None):
     rows = headline_rows(facts, fmt, family)
     # Substack post covers carry no mark: the publication header above the grid is the one mark (Krish, 3 Dec 2026).
     data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" else wordmark(),
+            "wordmark_ink": "" if fmt == "substack" else wordmark_ink(),
             "date": f"{when:%a} {when.day} {when:%b}", "headline": bill(rows),
-            "headline_words": escape(" ".join(rows))}
+            "headline_words": escape(typeset(" ".join(rows)))}
+    if fmt == "carousel":
+        first = photo_first(facts)
+        data.update(photo_order="0" if first else "9", text_top="44px" if first else "86px",
+                    photo_most="460px" if first else "none",
+                    text_foot="84px" if first else "40px")
     if still:
         position = art.get("figure_position" if family in {"figure", "number"} else "still_position", [50, 50])
-        x, y = position
+        # The crops differ by a factor of three, so a piece may say where its subject sits in one format alone.
+        x, y = (art.get("positions") or {}).get(fmt, position)
         if not 0 <= x <= 100 or not 0 <= y <= 100:
             raise ValueError("Still position must give x and y percentages between 0 and 100.")
         data.update(still=image_uri(still), position=f"{x}% {y}%")
@@ -116,11 +163,11 @@ def document(facts, base, fmt, family, still=None, proof=None):
         # needs that light. On the cream paper of a wide cover a quote with no clause named stays plain.
         clause = art.get("proof_mark") or (quote if family == "receipt" else None)
         data.update(quote=marked(quote, clause),
-                    source=escape(art.get("proof_caption") or cover["proof"]["tag"]))
+                    source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
     if family in ("number", "figure"):
         fig = art["figure"]
         number = lines(fig["value"])
-        data.update(figure_lines=bill(number), figure_caption=escape(fig["caption"]),
+        data.update(figure_lines=bill(number), figure_caption=escape(typeset(fig["caption"])),
                     figure_words=escape(" ".join(number)))
         if family == "figure":
             rows_named = cover.get("rows", [])
@@ -138,7 +185,7 @@ def document(facts, base, fmt, family, still=None, proof=None):
                         lead_width="400px" if logo else "100%",
                         figure_rest=("" if len(number) < 2 else
                                      '<div data-box style="margin-top:32px"><div class="bill fit" data-bill '
-                                     f'data-max="250" data-min="110" data-gap="24">{bill(number[1:])}</div></div>'))
+                                     f'data-max="290" data-min="110" data-gap="24">{bill(number[1:])}</div></div>'))
     body = Template((TEMPLATES / f"{family}-{fmt}.html").read_text(encoding="utf-8")).substitute(data)
     fit = (TEMPLATES / "bill-fit.js").read_text(encoding="utf-8")
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--W:{width}px;--H:{height}px;'

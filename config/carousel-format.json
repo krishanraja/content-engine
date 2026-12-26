@@ -46,7 +46,7 @@
     "news-bill": {
       "sets": {"piece": "piece-nb", "good-news": "good-news-nb", "how-to": "how-to-nb"},
       "cover": {"wordmark": "one-line", "wordmark_why": "The News Bill cover carries the locked one-line mark in ink (scripts/covers/news_bill.py), where v5 carries V4."},
-      "close": {"payoff_colour": "mint", "payoff_how": "The whole takeaway sits on one solid mint block in ink: this look never colours half a line, so the payoff names the takeaway's own words and the block carries the mint.", "wordmark": "S3h"},
+      "close": {"payoff_colour": "mint", "payoff_how": "The whole takeaway is set in mint on ink, under the mark: this look never colours half a line, so the payoff names the takeaway's own words and all of them carry the mint.", "wordmark": "S3h"},
       "how_to": {"visual_kind": "document", "visual_says": "the source's own words set in type (\"document\")", "visual_why": "This look sets evidence from the source's own words with a solid block behind the key clause, never a screenshot (the picture he approved)."}
     }
   },

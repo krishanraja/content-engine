@@ -39,6 +39,9 @@ CANVAS = (1080, 1350)
 SAFE = (80, 80, 1000, 1270)
 INK, CREAM, MINT = '#0C1512', '#F4EFE4', '#7EF0C0'
 GROUNDS = {'ink': 'ink', 'cream': 'cream', 'series': ''}
+# The tallest inside capital when the cover is not beside the slides: a cover headline is 1.3 times the inside ones
+# (config/carousel-layout.json), and this look's covers start at 188 px.
+CAP = 142
 NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 
 
@@ -159,6 +162,24 @@ def _data(facts, row, slot, item_id, said):
     return {'rows': rows, 'of': of, 'source': data['source']}
 
 
+def _logos(facts, base, named, slot, item_id):
+    """[(name, file)]: the companies a slide names, each by its own logo file in the piece's cover facts."""
+    if named is None:
+        return []
+    cover = facts.get('cover') or {}
+    known = {row.get('name'): row.get('logo') for row in [*(cover.get('rows') or []), *(cover.get('strip') or []),
+                                                            *(facts.get('tools') or [])] if isinstance(row, dict)}
+    if not isinstance(named, list) or not named or len(named) > slot.get('max', 4):
+        raise BillError(f'{item_id}.logos is a list of up to {slot.get("max", 4)} companies the piece names')
+    out = []
+    for name in named:
+        path = base / known[name] if known.get(name) else None
+        if path is None or not path.is_file():
+            raise BillError(f'{item_id}: {name} has no logo file in the piece (cover.rows, cover.strip or tools)')
+        out.append((name, path.resolve()))
+    return out
+
+
 def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
     """Every slide after the cover, filled from the piece, or BillError naming what is missing."""
     reg = registry()
@@ -196,8 +217,12 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
             try:
                 if role == 'document':
                     slide['quote'] = _quote(facts, row, slot, item_id)
+                elif role == 'logos':
+                    slide['logos'] = _logos(facts, base, row.get(name), slot, item_id)
                 elif role == 'photo':
                     record = pictures.get(name)
+                    if record is None and slot.get('optional'):
+                        continue
                     if not isinstance(record, dict) or not _plain(record.get('src')):
                         raise BillError(f'{item_id}.{name} needs the story\'s own picture (library.images.{item_id}.{name}.src), never a sample')
                     src = (base / record['src']).resolve()
@@ -207,7 +232,9 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                     if (not isinstance(position, list) or len(position) != 2
                             or not all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in position)):
                         raise BillError(f'{item_id}.{name}: position is x and y percentages between 0 and 100')
-                    slide['images'][name] = {'src': src, 'position': position}
+                    if not isinstance(record.get('cutout', False), bool):
+                        raise BillError(f'{item_id}.{name}: cutout is true for an object cut out on nothing, else leave it off')
+                    slide['images'][name] = {'src': src, 'position': position, 'cutout': record.get('cutout', False)}
                 elif role in ('data', 'meter'):
                     continue
                 else:
@@ -242,9 +269,9 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                 problems.append(f'{item_id}.mark is the words of its support line that take the heavier weight')
             slide['mark'] = mark
         if 'body_1' in item['slots'] and item['slots']['body_1'].get('optional') and item_id.endswith('-why') \
-                and 'body_1' not in slide['text'] and not slide.get('data'):
-            problems.append(f'{item_id} needs a support line (body_1) or the piece\'s own sourced bars (data): a why slide '
-                            'with neither leaves the page empty')
+                and 'body_1' not in slide['text'] and not slide.get('data') and not slide['images'] and not slide.get('logos'):
+            problems.append(f'{item_id} needs a support line (body_1), the piece\'s own sourced bars (data), its picture or its logos: a '
+                            'why slide with none leaves the page empty')
         out.append(slide)
     if problems:
         raise BillError('the News Bill carousel cannot be filled from this piece:\n  - ' + '\n  - '.join(dict.fromkeys(problems)))
@@ -290,7 +317,15 @@ def _fit():
     return (ROOT / 'scripts' / 'covers' / 'templates' / 'news-bill' / 'bill-fit.js').read_text(encoding='utf-8')
 
 
+def _typeset(text):
+    """Printer's quotes and apostrophes, as the covers set them (news_bill.typeset). Only the drawing changes."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import news_bill
+    return news_bill.typeset(text)
+
+
 def _marked(text, clause):
+    text, clause = _typeset(text), _typeset(clause) if clause else clause
     if not clause:
         return escape(text)
     at = text.casefold().find(clause.casefold())
@@ -299,6 +334,7 @@ def _marked(text, clause):
 
 
 def _heavy(text, clause):
+    text, clause = _typeset(text), _typeset(clause) if clause else clause
     if not clause:
         return escape(text)
     at = text.find(clause)
@@ -338,59 +374,148 @@ def _s3h():
         raise BillError('the S3h mark changed. Check how the News Bill close sets it on ink.')
     for part in tile:
         svg = svg.replace(part, '', 1)
+    # The tile's empty margin is left outside the page's own: the box holds the mark's ink (x 26 to 671, y 37.5 to
+    # 664.25 of 700), and carousel.css .s3h hangs the tile round it. The drawing is not touched.
+    if 'viewBox="0 0 700 700"' not in svg or 'x="26" y="35" width="645" height="631.237"' not in svg:
+        raise BillError('the S3h mark moved in its tile. Check how the News Bill close places it.')
     return svg.replace('<svg ', '<svg class="s3h" role="img" aria-label="Make Your Mind Up" ', 1)
 
 
-def _rows(data):
+def _logo(path, style):
+    """A company's own mark from the piece's logo file, drawn in the ink of the ground it sits on."""
+    import mimetypes
+    kind = mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
+    uri = f'data:{kind};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
+    return f'style="--logo:url({uri});{style}"'
+
+
+def _aspect(path) -> float:
+    """A logo file's width over its height, from its own view box or its pixels."""
+    if path.suffix.casefold() == '.svg':
+        box = re.search(r'viewBox="([^"]+)"', path.read_text(encoding='utf-8'))
+        if not box:
+            raise BillError(f'{path.name} has no view box to size it by')
+        _, _, w, h = (float(v) for v in re.split(r'[\s,]+', box.group(1).strip()))
+    else:
+        from PIL import Image
+        with Image.open(path) as image:
+            w, h = image.size
+    return min(6.0, max(.4, w / h))
+
+
+def _picture(photo, least, pad='0 60px 40px', stand=''):
+    """The story's picture: a photograph runs to the page's edges, an object cut out on nothing stands on the ground."""
+    x, y = photo['position']
+    src = escape(photo['src'].as_uri())
+    if photo.get('cutout'):
+        return (f'<div class="grow {stand}" style="min-height:{least}px;padding:{pad};display:flex"><div style="position:relative;flex:1 1 0">'
+                f'<img class="ph abs cut" src="{src}" style="inset:0;object-position:{x}% {y}%"></div></div>')
+    return (f'<div class="grow" style="min-height:{least}px;position:relative"><img class="ph abs" src="{src}" '
+            f'style="inset:0;object-position:{x}% {y}%"></div>')
+
+
+def _ticks(of, unit):
+    """The scale under the blocks: nothing, a third, two thirds and the whole when they are whole units, else the ends."""
+    steps = next((n for n in (3, 4, 2) if of % n == 0 and of // n > 1), 1)
     out = ''
-    for row in data['rows']:
-        if row['label']:
-            out += f'<div class="lab c" style="margin-top:36px">{escape(row["label"])}</div>'
-        out += f'<div style="height:96px;margin-top:{16 if row["label"] else 40}px">{bars(row["n"], data["of"])}</div>'
+    for i in range(steps + 1):
+        side = 'left:0' if i == 0 else 'right:0' if i == steps else f'left:{i / steps * 100:.3f}%;transform:translateX(-50%)'
+        said = f'{of // steps * i}' + (f' {escape(unit)}' if i == steps and unit else '')
+        out += f'<div class="abs" style="{side};top:0;white-space:nowrap">{said}</div>'
     return out
 
 
-def document(slide: dict, facts: dict, colour: str, index: int = 0) -> str:
+def _rows(data):
+    """The piece's bars, filling the page under the words: each bar's label at the left and its number at the right."""
+    out = ''
+    for row in data['rows']:
+        value = f'{row["n"]} of {data["of"]}' if len(data['rows']) == 1 and data['of'] > row['n'] else str(row['n'])
+        label = (f'<div class="lab" style="flex:0 0 auto;margin:26px 0 14px;display:flex;justify-content:space-between;white-space:nowrap">'
+                 f'<span>{escape(_typeset(row["label"]))}</span><span>{value}</span></div>' if row['label'] else '')
+        out += f'{label}<div class="grow" style="min-height:90px;max-height:300px{"" if label else ";margin-top:34px"}">{bars(row["n"], data["of"])}</div>'
+    return f'<div class="grow col pad" style="padding-bottom:84px">{out}</div>'
+
+
+def _source_row(source):
+    """The publisher at the left, its date at the right, from the one source line the piece records."""
+    name, _, when = source.partition(', ')
+    return f'<span>{escape(_typeset(name))}</span>' + (f'<span style="font-weight:480">{escape(_typeset(when))}</span>' if when else '')
+
+
+def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = CAP) -> str:
     """One slide as a page. Every word is escaped; the template supplies the layout and nothing else."""
     item, text = slide['item'], slide['text']
-    data = {name: escape(said) for name, said in text.items()}
+    data = {name: escape(_typeset(said)) for name, said in text.items()}
+    data['cap'] = str(cap)
     for name, slot in item['slots'].items():
-        if slot.get('optional') and slot['role'] not in ('data', 'meter'):
+        if slot.get('optional') and slot['role'] not in ('data', 'meter', 'photo', 'logos'):
             data.setdefault(name, '')
     ground = item['ground']
     if ground == 'alternate':
         ground = 'series' if index % 2 == 0 else 'cream'
     if 'quote' in slide:
         data['quote'] = _marked(slide['quote']['words'], slide['quote']['mark'])
-    if 'body_1' in text:
+    if 'body_1' in text and item['slots']['body_1']['role'] == 'body':
         data['body_1'] = _heavy(text['body_1'], slide.get('mark'))
+    logos = slide.get('logos') or []
     if item['id'] == 'carousel-nb-chart':
-        # The figure is the first word of the glance line, on the series colour; any words after it are a second
-        # bill under it. The bars draw the number those words state.
-        figure, _, rest = text['headline_1'].partition(' ')
-        data.update(figure=escape(figure), bars=bars(slide['data']['rows'][0]['n'], slide['data']['of']),
-                    rest=('<div data-box style="flex:0 0 auto;margin-bottom:40px"><div class="bill fit mid hl" data-bill '
-                          f'data-max="250" data-min="83"><span class="ln">{escape(rest)}</span></div></div>' if rest else ''))
+        # The figure is the first word of the glance line; any words after it are a second bill under it. The piece's
+        # company mark stands beside the figure when it gives one. The bars draw the number those words state.
+        figure, _, rest = _typeset(text['headline_1']).partition(' ')
+        whole = slide['data']['of']
+        data.update(figure=escape(figure), bars=bars(slide['data']['rows'][0]['n'], whole), ticks=_ticks(whole, rest.lower()),
+                    mid='' if logos else 'mid', figure_max='430' if logos else '490', lead_width='470px' if logos else '100%',
+                    logo=(f'<div class="mask" role="img" aria-label="{escape(logos[0][0])}" '
+                          + _logo(logos[0][1], 'flex:0 0 396px;align-self:stretch') + '></div>' if logos else ''),
+                    rest=('<div data-box style="flex:0 0 auto;margin-top:32px"><div class="bill fit mid hl" data-bill '
+                          f'data-max="300" data-min="83"><span class="ln">{escape(rest)}</span></div></div>' if rest else ''),
+                    source=(f'<div class="lab" style="flex:0 0 auto;margin-top:18px;display:flex;justify-content:space-between">'
+                            f'{_source_row(text["source"])}</div>' if text.get('source') else ''))
+    if item['id'] == 'carousel-nb-document':
+        data['source'] = _source_row(text['source'])
     if 'why' in slide:
-        data.update(meter=meter(slide['why']['n'], slide['why']['of']), number=str(slide['why']['n']))
+        n, of = slide['why']['n'], slide['why']['of']
+        photo = slide['images'].get('photo_1')
+        visual = ''
+        if photo:
+            visual = _picture(photo, 300)
+        elif logos:
+            # Marks of very different shapes read as one size when they cover the same area, not when they share a width.
+            shapes = [_aspect(path) for _, path in logos]
+            unit = min((908 - 64 * (len(logos) - 1)) / sum(a ** .5 for a in shapes), 210 / max(a ** -.5 for a in shapes))
+            each = ''.join(f'<div class="mask" role="img" aria-label="{escape(name)}" '
+                           + _logo(path, f'flex:0 0 {unit * a ** .5:.0f}px;height:{unit * a ** -.5:.0f}px') + '></div>'
+                           for (name, path), a in zip(logos, shapes))
+            visual = ('<div class="grow onink" style="min-height:240px;padding:56px 86px 76px;display:flex;align-items:center;'
+                      f'justify-content:{"space-between" if len(logos) > 1 else "center"}">{each}</div>')
         lower = ''
         if 'body_1' in text:
-            lower += (f'<div class="slab say c" data-fit="76" data-min="74" style="margin-top:40px;height:170px;display:flex;flex-direction:column;justify-content:center">'
-                      f'{data["body_1"]}</div>')
-        if slide.get('data'):
-            lower += _rows(slide['data'])
-        data['lower'] = lower
+            lower += (f'<div class="slab say" data-flush data-fit="{68 if visual or slide.get("data") else 92}" data-min="52" '
+                      f'data-room="{200 if visual or slide.get("data") else 330}" data-lines="4" style="margin-top:34px">{data["body_1"]}</div>')
+        if slide.get('data') and not visual:
+            visual = _rows(slide['data'])
+        # One block of the meter is the same size whatever the ladder's length, up to five; longer ladders share the width.
+        full = bool(visual or slide.get('data'))
+        data.update(meter=meter(n, of), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
+                    meter_width=f'{round(560 * of / 5) if full and of < 5 else 560}px',
+                    band='flex:0 0 290px' if full else 'flex:1 1 0;min-height:290px')
     if item['id'] == 'carousel-nb-close':
         data['s3h'] = _s3h()
     if 'credit' in item['slots']:
-        data['credit'] = f'<div class="lab c" style="margin-top:32px">{data["credit"]}</div>' if data.get('credit') else ''
+        data['credit'] = (f'<div class="band pad lab c" style="padding-top:20px;padding-bottom:84px;font-weight:480">{data["credit"]}</div>'
+                          if data.get('credit') else '')
     if 'counter' in item['slots']:
-        data['counter'] = f'<div class="lab c" style="margin-bottom:28px">{data["counter"]}</div>' if data.get('counter') else ''
+        data['counter'] = f'<div class="lab c" style="margin-bottom:24px">{data["counter"]}</div>' if data.get('counter') else ''
     if 'prompt' in text:
         data['prompt'] = '&ldquo;' + data['prompt'] + '&rdquo;'
-    for name, picture in slide['images'].items():
-        x, y = picture['position']
-        data.update({name: escape(picture['src'].as_uri()), 'position': f'{x}% {y}%'})
+    if item['id'] == 'carousel-nb-howto-step':
+        marks = ''.join(f'<div class="mask" role="img" aria-label="{escape(name)}" ' + _logo(path, 'flex:0 0 76px;height:76px') + '></div>'
+                        for name, path in logos)
+        data['works'] = (f'<div class="lab" style="flex:0 0 auto;margin-top:44px;display:flex;align-items:center;justify-content:space-between">'
+                         f'<span>{data["works"]}</span><span style="display:flex;gap:28px">{marks}</span></div>' if data.get('works') else '')
+    if item['id'] == 'carousel-nb-news-item':
+        # An object stands on the other ground, so the slide has one block of picture whatever the object's shape.
+        data['photo_1'] = _picture(slide['images']['photo_1'], 460, '44px 60px 0', 'oncream' if ground == 'series' else 'onseries')
     body = Template((HOME / item['template']).read_text(encoding='utf-8')).substitute(data)
     width, height = CANVAS
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--W:{width}px;--H:{height}px;'
@@ -409,10 +534,24 @@ def series_colour(facts: dict, set_name: str = '') -> str:
         raise BillError(f'the piece names no series this look has a colour for ({", ".join(cover_facts.SERIES)})') from None
 
 
+def inside_cap(out_dir: Path) -> int:
+    """The tallest inside capital: the drawn cover's headline over 1.32, so the cover stays the biggest thing in the deck."""
+    cover = out_dir / 'carousel' / 'slide-01.png'
+    if not cover.is_file():
+        return CAP
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import carousel_layout
+    head = carousel_layout.measure(cover)['headline_px']
+    return max(96, min(168, int(head / 1.32))) if head else CAP
+
+
 def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', first: int = 2) -> list[dict]:
     """Draw each slide to carousel/slide-NN.png, checking the fitted page as it is drawn. Returns one record a slide."""
     from playwright.sync_api import Error as BrowserError, sync_playwright
-    colour = series_colour(facts, set_name)
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import carousel_layout
+    body_ink = carousel_layout.bars()['body']['body_min_ink_px']
+    colour, cap = series_colour(facts, set_name), inside_cap(out_dir)
     target = out_dir / 'carousel'
     target.mkdir(parents=True, exist_ok=True)
     # A slide left by an earlier run must never stand in for one this run refuses.
@@ -431,7 +570,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                 if slide['item']['ground'] == 'alternate':
                     index, news = news, news + 1
                 page_file = work / f'slide-{n:02d}.html'
-                page_file.write_text(document(slide, facts, colour, index), encoding='utf-8')
+                page_file.write_text(document(slide, facts, colour, index, cap), encoding='utf-8')
                 page = browser.new_page(viewport={'width': CANVAS[0], 'height': CANVAS[1]}, device_scale_factor=1, offline=True)
                 try:
                     page.goto(page_file.as_uri())
@@ -484,6 +623,10 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                           for left, top, right, bottom, line in slabs]
                 outside = [r for r in words if (
                     r['left'] < SAFE[0] - .5 or r['right'] > SAFE[2] + .5 or r['top'] < SAFE[1] - .5 or r['bottom'] > SAFE[3] + .5)]
+                # The mobile floor on the drawn pixels: a line of type is 35 px of ink (config/carousel-layout.json).
+                ink = carousel_layout.measure(output)['smallest_body_ink_px']
+                if ink is not None and ink < body_ink:
+                    problems.append(f'slide {n} ({slide["template"]}): a line of type is {ink} px of ink and the floor is {body_ink} px')
                 if outside:
                     worst = outside[0]
                     problems.append(f'slide {n} ({slide["template"]}): words outside the safe box (80 px in from every edge), at x '
