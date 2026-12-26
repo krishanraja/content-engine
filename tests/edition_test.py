@@ -846,6 +846,14 @@ class NoPieceWeek(unittest.TestCase):
         kept = self.gathered(self.NEWS_ONLY, approve=False, keep=[first])
         self.assertEqual((kept['news_only'], [c['id'] for c in kept['candidates']], kept['good_news']), (True, [first], []))
 
+    def test_a_story_with_no_address_is_never_on_the_approved_list(self):
+        read = ed._fixture_reader(FIXTURE)
+        for href in (None, '', 'https://', 'http://example.org/x'):
+            view = read('/view')
+            next(o for d in view['days'] if d['day'] == 'sat' for o in d['options'])['stories'][0]['href'] = href
+            g = ed.gather(MONDAY, lambda path: view if '/view' in path else read(path), CONFIG)
+            self.assertEqual([a['id'] for a in g['approved']], ['good:goodnews/2', 'good:goodnews/3'], href)
+
     def test_a_week_with_a_piece_is_the_same_under_either_setting(self):
         read = ed._fixture_reader(FIXTURE)
         a, b = ed.gather(MONDAY, read, CONFIG), ed.gather(MONDAY, read, self.NEWS_ONLY)
@@ -902,6 +910,20 @@ class NoPieceWeek(unittest.TestCase):
         self.assertEqual(self.found(d, g), [])
         d['no_piece']['drawn_from'].pop()
         self.assertTrue(any('drawn_from lists exactly' in p for p in self.found(d, g)))
+        # The part after the question mark names the page on some sites, so it counts; tracking tags do not.
+        g = json.loads(json.dumps(g))
+        used = section(self.news_only_draft(g), 'news')['groups'][0]['items'][0]['approved_id']
+        record = next(a for a in g['approved'] if a['id'] == used)
+        plain_href, record['href'] = record['href'], record['href'] + '?id=1&utm_source=feed'
+        for query, ok in (('?id=1', True), ('?utm_medium=x&id=1&fbclid=y', True), ('?id=2', False), ('', False)):
+            d = self.news_only_draft({**g, 'approved': [{**a, 'href': a['href'].split('?')[0]} for a in g['approved']]})
+            for item in (items['evidence'](d), items['news'](d)):
+                item['source_url'] = plain_href + query
+            self.assertEqual(any('not the address' in p for p in self.found(d, g)), not ok, query)
+        # A record with no address is no approval to cite.
+        del record['href']
+        d = self.news_only_draft({**g, 'approved': [{**a, 'href': a.get('href', plain_href)} for a in g['approved']]})
+        self.assertTrue(any(f'{used} carries no address' in p for p in self.found(d, g)))
         # An ordinary week's items carry no such key.
         plain = draft()
         section(plain, 'thread')['evidence'][0]['approved_id'] = 'good:goodnews/1'
@@ -985,9 +1007,19 @@ class TheHoldAsk(unittest.TestCase):
         with self.assertRaises(ed.EditionError):
             ed.hold_record(dt.date(2026, 11, 13), None, False)
         with self.assertRaises(ed.EditionError):
-            ed.hold_record(dt.date(2026, 11, 21), self.HELD, False)
-        with self.assertRaises(ed.EditionError):
             ed.hold_record(dt.date(2026, 11, 14), None, False, before={'key': 'brain-food-held-2026-11-21'})
+
+    def test_a_gathered_file_that_is_not_this_weeks_or_not_whole_counts_as_none(self):
+        none = ed.hold_record(dt.date(2026, 11, 14), None, False, now=self.AT)
+        for bad in ({**self.HELD, 'edition_date': '2026-11-07'}, {**self.HELD, 'unread': 'the approvals'}, {**self.HELD, 'unread': 5},
+                    {**self.HELD, 'unread': [None]}, {**self.HELD, 'unread': None}, [1]):
+            self.assertEqual(ed.hold_record(dt.date(2026, 11, 14), bad, False, now=self.AT), none, bad)
+        self.assertEqual(none['reason'], 'not_drafted')
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / 'g.json').write_text('{"edition_date": "2026-11-07", "send_holds": true}', encoding='utf-8')
+            run = cli('hold', '--date', SATURDAY, '--gathered', str(Path(t) / 'g.json'), '--out', str(Path(t) / 'o.json'))
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(json.loads((Path(t) / 'o.json').read_text(encoding='utf-8'))['state'], 'open')
 
     def test_the_command_writes_one_record_and_the_workflow_runs_it_without_claude(self):
         with tempfile.TemporaryDirectory() as t:

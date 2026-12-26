@@ -119,6 +119,17 @@ class TheSource(unittest.TestCase):
         # Live under one name is published, whatever the other says.
         self.assertEqual(self.ref(day('2026-12-28', options=[{**option(), 'id': PIECE}], pieces=[live()]))['kind'], 'published_piece')
 
+    def test_the_boards_own_shape_gives_the_reference_an_approval_is_found_by(self):
+        # The view the board builds (its frozen fixture): an off-day idea is off-<day>-<option>, never queue/off-..., and
+        # _note.ts sourceStands finds its approval by that name.
+        view_now = json.loads((ROOT / 'apps/control-plane/api/board/fixtures/view.json').read_text(encoding='utf-8'))
+        found = dn.candidates([view_now], dt.date(2026, 11, 21), OFF)
+        offday = [r for c in found for r in c['refs'] if r.startswith('option:off-')]
+        self.assertIn('option:off-sat-goodnews', offday)
+        source = next(c for c in found if c['ref'] == 'option:off-sat-goodnews')
+        self.assertEqual(dn.source_now(source, dt.date(2026, 11, 21), [view_now], OFF)['ref'], source['ref'])
+        self.assertFalse([r for c in found for r in c['refs'] if 'queue/' in r])
+
     def test_an_approval_he_took_back_is_no_source_and_a_published_piece_still_is(self):
         for days in ((day('2026-12-28', pieces=[approved_piece()], yes=yes(False)),), (day('2026-12-28', options=[option()], yes=yes(False)),)):
             with self.assertRaisesRegex(dn.NoNote, 'Nothing is invented'):

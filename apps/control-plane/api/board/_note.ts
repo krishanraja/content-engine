@@ -3,7 +3,7 @@ import note from '../../../../config/daily-note.json' with { type: 'json' }
 import { atOrAfter } from '../_checkedTime.js'
 import { EDITION_DOC, NOTE_KIND } from './_contracts.js'
 import { editionView, newest, readEdition, sha256 } from './_edition.js'
-import { approvedWhen, readApprovals } from './_gate.js'
+import { approvalFor, approvedWhen, readApprovals } from './_gate.js'
 import { parseDraft } from './_manifest.js'
 import { DAYS, dayDate, type PostedDay } from './_posted.js'
 import type { PressAction } from './_viewExtras.js'
@@ -109,7 +109,14 @@ export async function sourceStands(db: SupabaseClient, source: NoteRead['source'
     if (yesByDay(picks)[day]?.approved === false) return false
     const approvals = await readApprovals(db, week)
     if (!approvals) return null
-    return approvals.some(a => a.date === source.date && (source.refs.includes(`piece:${a.idea_id}`) || source.refs.includes(`option:${a.doc}`)))
+    // An off-day approval names its document, queue/off-<day>-<option>; the Note's reference is that option's own name.
+    if (approvals.some(a => a.date === source.date && (source.refs.includes(`piece:${a.idea_id}`) || source.refs.includes(`option:${a.doc.replace(/^queue\//, '')}`)))) return true
+    // A piece made from an off-day option holds its day by that option's document, which its own record names.
+    const ids = source.refs.filter(x => x.startsWith('piece:')).map(x => x.slice('piece:'.length))
+    if (!ids.length) return false
+    const pieces = await db.from('content_ideas').select('id,meta').in('id', ids)
+    if (pieces.error || !Array.isArray(pieces.data)) return null
+    return pieces.data.some(p => approvalFor(approvals, p, source.date) !== null)
   } catch { return null }
 }
 

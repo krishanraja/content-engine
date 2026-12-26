@@ -39,8 +39,8 @@ const AT = new Date().toISOString()
 const body = { kind: 'approve_note', day: 'tue', note_date: TUE, piece_id: `note:${TUE}`, approved: true, manifest_sha256: sha256(files.manifest), note_sha256: sha256(files.note), at: AT }
 const press = (b: Body = body, by = 'Krish') => ({ doc_id: 'tue-note', updated_by: by, revision: 2, body: b })
 
-type Rows = { picks?: unknown[] | null; approvals?: unknown[] | null }
-function store(f: { note: Buffer; manifest: Buffer } | null, { picks = [], approvals = [] }: Rows = {}) {
+type Rows = { picks?: unknown[] | null; approvals?: unknown[] | null; pieces?: unknown[] | null }
+function store(f: { note: Buffer; manifest: Buffer } | null, { picks = [], approvals = [], pieces = [] }: Rows = {}) {
   const asked: string[] = []
   const at = notePaths('tue', TUE)
   const bytes: Record<string, Buffer> = f ? { [at.note]: f.note, [at.manifest]: f.manifest } : {}
@@ -50,7 +50,7 @@ function store(f: { note: Buffer; manifest: Buffer } | null, { picks = [], appro
     for (const k of ['select', 'in', 'order', 'gte', 'lte', 'limit', 'not', 'is', 'like']) q[k] = () => q
     q.eq = (k: string, v: unknown) => { if (k === 'path') { path = String(v); asked.push(path) } return q }
     q.maybeSingle = async () => ({ error: null, data: null })
-    q.then = (resolve: (v: unknown) => void) => resolve(table === 'board_documents' ? (picks ? { error: null, data: picks } : { error: { message: 'down' }, data: null }) : { error: null, data: table === 'content_library_files' && bytes[path]
+    q.then = (resolve: (v: unknown) => void) => resolve(table === 'content_ideas' ? (pieces ? { error: null, data: pieces } : { error: { message: 'down' }, data: null }) : table === 'board_documents' ? (picks ? { error: null, data: picks } : { error: { message: 'down' }, data: null }) : { error: null, data: table === 'content_library_files' && bytes[path]
       ? [{ path, object_key: path, sha256: sha256(bytes[path]), ready_at: '2026-12-29T09:00:00Z' }] : [] })
     return q
   }
@@ -97,13 +97,12 @@ describe('no link hides in the words', () => {
 describe('an approval he took back', () => {
   const P = '11111111-2222-4333-8444-555555555555'
   const idea: NoteRead['source'] = { ...n.source, kind: 'approved_idea', ref: 'option:off-mon-invented', refs: ['option:off-mon-invented', `piece:${P}`], date: '2026-12-28' }
-  const approval = { idea_id: P, day: 'mon', date: '2026-12-28', via: 'pick', doc: 'mon', revision: 1, decided_at: '2026-12-27T10:00:00Z', source: 'board' }
+  const approval = { idea_id: P, day: 'mon', date: '2026-12-28', via: 'pick', doc: 'picks/mon', option_ref: 'mon-1', revision: 1, decided_at: '2026-12-27T10:00:00Z', source: 'board' }
   const undo = (day: string, at: string, approved = false) => ({ doc_id: `yes-${day}-board`, updated_by: 'Krish', revision: 1, body: { kind: 'yes', day, via: 'board', approved, at } })
   const stands = (rows: Rows, source = idea) => sourceStands(store(null, rows) as never, source)
 
   it('ends the source, read by the same rule the board uses; what was published stays, and unread is unknown', async () => {
     expect(await stands({ approvals: [approval] })).toBe(true)
-    expect(await stands({ approvals: [{ ...approval, idea_id: 'x', doc: 'off-mon-invented' }] })).toBe(true)
     expect(await stands({ approvals: [approval], picks: [undo('mon', '2026-12-28T12:00:00Z')] })).toBe(false)
     expect(await stands({ approvals: [approval], picks: [undo('mon', '2026-12-28T12:00:00Z', true)] })).toBe(true)
     expect(await stands({ approvals: [] })).toBe(false)
@@ -111,6 +110,19 @@ describe('an approval he took back', () => {
     expect(await stands({ approvals: [approval], picks: null })).toBeNull()
     expect(await stands({ approvals: null, picks: null }, { ...idea, kind: 'published_piece' })).toBe(true)
     expect(await stands({}, { ...idea, kind: 'approved_edition', ref: 'edition:2026-12-26', date: '2026-12-26' })).toBe(false)
+  })
+
+  it('finds an off-day idea by the document its approval names, queue/off-<day>-<option>, as the database records it', async () => {
+    const offday = { ...approval, idea_id: 'invented', via: 'offday', doc: 'queue/off-mon-invented', option_ref: 'off-mon-invented' }
+    expect(await stands({ approvals: [offday] })).toBe(true)
+    expect(await stands({ approvals: [offday], picks: [undo('mon', '2026-12-28T12:00:00Z')] })).toBe(false)
+    expect(await stands({ approvals: [{ ...offday, doc: 'queue/off-mon-another', option_ref: 'off-mon-another' }] })).toBe(false)
+    // A piece made from that option holds its day by the option's document, which its own record names (approvalFor).
+    const made = { ...idea, ref: `piece:${P}`, refs: [`piece:${P}`] }
+    const row = { id: P, meta: { offday: { doc: 'queue/off-mon-invented' } } }
+    expect(await stands({ approvals: [offday], pieces: [row] }, made)).toBe(true)
+    expect(await stands({ approvals: [offday], pieces: [{ id: P, meta: {} }] }, made)).toBe(false)
+    expect(await stands({ approvals: [offday], pieces: null }, made)).toBeNull()
   })
 
   it('shows on the Note, with no approval and no press while the source is gone or unread', () => {

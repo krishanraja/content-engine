@@ -503,6 +503,9 @@ def no_piece_problems(pkg: dict, cfg: dict, gathered: dict | None) -> list[str]:
             out.append(f'{NO_PIECE_KEY}: the week could not be read in full ({", ".join(gathered["unread"])}), so nobody knows that no piece ran')
         if gathered.get('pieces') != []:
             out.append(f'{NO_PIECE_KEY}: a piece did go live this week, so the edition carries it')
+        import idea_checks
+        # The page as compared: its query counts, because some sites name the page there; tracking tags do not.
+        page = idea_checks.canon_url
         approved = {a.get('id'): a for a in gathered.get('approved') or [] if isinstance(a, dict)}
         out += [f'{NO_PIECE_KEY}: {x} is not on this week\'s approved list' for x in said['drawn_from'] if x not in approved]
         used = set()
@@ -514,7 +517,9 @@ def no_piece_problems(pkg: dict, cfg: dict, gathered: dict | None) -> list[str]:
             used.add(of)
             if of not in approved:
                 out.append(f'{where}: {of} is not on this week\'s approved list')
-            elif approved[of].get('href') and _story_key(str(item.get('source_url') or '')) != _story_key(approved[of]['href']):
+            elif not page(approved[of].get('href')):
+                out.append(f'{where}: the approved story {of} carries no address, so nothing can be cited from it')
+            elif page(item.get('source_url')) != page(approved[of]['href']):
                 out.append(f'{where}: its source is not the address the approved story {of} carries ({approved[of]["href"]})')
         if used != set(said['drawn_from']):
             out.append(f'{NO_PIECE_KEY}: drawn_from lists exactly the approved stories the items name: {", ".join(sorted(used)) or "none"}')
@@ -1248,10 +1253,12 @@ def gather(monday: dt.date, read, cfg: dict | None = None, heads_cfg: dict | Non
     # A week with no live piece (no_piece_week). hold: as ever. news_only: only what he approved is offered, and a week
     # with nothing approved still holds.
     setting = no_piece_setting(cfg)
-    approved = [{'id': g['id'], 'kind': 'good_news', 'title': g['headline'], 'href': g['href']} for g in good
-                if g['approved'] and str(g.get('href') or '').startswith('https://')]
+    approved = [{'id': g['id'], 'kind': 'good_news', 'title': g['headline'], 'href': g['href']} for g in good if g['approved']]
     approved += [{'id': c['id'], 'kind': 'news_he_kept', 'title': c.get('headline'), 'href': c.get('report_url')} for c in candidates
                  if c['id'] in set(hub['steer']['keep'])]
+    # Every item has to cite the address its approved story carries, so a story with none cannot be used.
+    import idea_checks
+    approved = [a for a in approved if str(a['href'] or '').startswith('https://') and idea_checks.canon_url(a['href'])]
     # A view that could not read what decides it says so, and an empty list there is never taken for "no piece ran".
     sources = view.get('sources') if isinstance(view.get('sources'), dict) else {}
     unread = [said for key, said in WEEK_READS.items() if sources.get(key) is False]
@@ -1285,8 +1292,10 @@ def hold_record(date: dt.date, gathered: dict | None, filed: bool, before: dict 
     key = ask['key'].format(edition_date=day)
     if before is not None and before.get('key') != key:
         raise EditionError(f'the record there is for {before.get("key")!r}, not {key!r}')
-    if gathered is not None and gathered.get('edition_date') != day:
-        raise EditionError(f'the gathered week is for {gathered.get("edition_date")!r}, not {day}')
+    # A gathered file for another week, or not whole, is the same as none: the ask is still written.
+    unread = gathered.get('unread', []) if isinstance(gathered, dict) else None
+    if not isinstance(unread, list) or not all(isinstance(x, str) for x in unread) or gathered.get('edition_date') != day:
+        gathered = None
     at = (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     monday = date - dt.timedelta(days=date.weekday())
     if gathered is not None and gathered.get('send_holds') is True and gathered.get('unread'):
@@ -1407,7 +1416,6 @@ def main(argv=None) -> int:
                     found = _load(args.gathered)
                 except EditionError as error:
                     print(f'edition: {error}; the ask is written without it', file=sys.stderr)
-                found = found if isinstance(found, dict) else None
             record = hold_record(as_date(args.date), found, args.filed, _load(args.out) if out.is_file() else None)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

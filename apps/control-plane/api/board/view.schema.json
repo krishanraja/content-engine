@@ -38,7 +38,16 @@
         "measured": { "type": "number", "x-since": "1.8.0", "description": "The number NOW.md last measured." } }
     },
     "runs": { "type": "object" },
-    "sources": { "type": "object" },
+    "sources": {
+      "type": "object",
+      "description": "What the view could read. False means unknown, never that there is none.",
+      "required": ["pieces", "presses", "posted"],
+      "properties": {
+        "pieces": { "type": "boolean", "x-since": "1.42.0", "description": "The week's pieces were read." },
+        "presses": { "type": "boolean", "x-since": "1.42.0", "description": "Krish's presses were read." },
+        "posted": { "type": "boolean", "x-since": "1.42.0", "description": "What was posted was read." }
+      }
+    },
     "revision": {
       "type": ["integer", "null"],
       "description": "The week's change signal (board_signal.revision, contract 1.2.0): bumped by every write the view reads, so a reader that hears it change reads the view again. Null when it cannot be read."
