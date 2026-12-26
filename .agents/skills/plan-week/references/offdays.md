@@ -26,6 +26,10 @@ support Monday, Wednesday, or Friday. We have voiceovers, explainers, uplifting 
 | `good_news` | Good news | Saturday's uplifting good news: four stories, a fifth a spare only (below) |
 | `meme` | Meme | A meme, a meme carousel or a meme video; from the 30 Nov board also a meme template (below, and `references/meme-roaster.md`) |
 
+A voiceover also records `"subject"`, what it is about: `good_news` or `practical_move` (one useful thing to do). Leave it
+out when it is neither, never guess one. Never add it after he has approved the option: the filing step takes it then. The growth repository's weekly package places the post by it
+(`docs/GROWTH-HANDOFF.md`, "The weekly package").
+
 An older plan with no `kind` is read from its format by one rule (`offdayKind`); a quiz or level-up carousel is a
 supporting carousel when it ties to a publishing day and an explainer when it does not. A suggestion that is none of
 the five is not offered.

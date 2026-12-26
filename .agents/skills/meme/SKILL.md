@@ -57,3 +57,4 @@ Read `references/freedom.md` before the brief.
 3. Verify: the receipt, `layout_centre.py`, the safe areas, a full watch with sound; a separate reviewer watches it.
    Then the antislop PASS/FAIL report (`.agents/skills/antislop/ADAPTER.md` first, then the skills it names) on the caption and the frame: fix each FAIL no house rule overrules.
 4. File through `send.py` to the day's `3 Posts` folder, report on the board, send it to Krish, record his words.
+   An approved off-day post also needs its two records: `python3 scripts/post-pack/piece_manifest.py offday --help`.

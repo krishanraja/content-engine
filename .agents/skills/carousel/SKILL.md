@@ -57,4 +57,5 @@ line broken, ask him first; a new device goes to the Library first, never into o
 4. Verify: `python3 scripts/carousel_check.py --cards --deck DECK.json <slides>`, the 10/10 judges
    (`scripts/post-pack/judge_assets.py`), a look at every slide at full size and at phone size.
 5. The manifest draft carries the passing receipt (`carousel_receipt`); a carousel that fails is not approvable.
+   An approved off-day carousel also needs its two records: `python3 scripts/post-pack/piece_manifest.py offday --help`.
    File through `send.py` to `3 Posts`, report on the board and record his words. Nothing is posted without his yes.

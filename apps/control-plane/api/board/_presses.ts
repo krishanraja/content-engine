@@ -76,6 +76,8 @@ export interface PressDeps { send?: Sender; now?: () => string; revise?: typeof 
   library?: (db: SupabaseClient) => import('./_offdayItems.js').LibraryFollower | null
   /** A week's ideas.json (_view.ts readWeekIdeas); a test passes its own. */
   ideas?: (week: string) => Promise<Record<string, unknown> | null>
+  /** The weekly package's switch and lanes (_weekPackage.ts); a test passes its own. */
+  weekPackage?: import('./_weekPackage.js').WeekPackageConfig
   /** The board's Drive (_drivePosts.ts boardDrive): the media route's copy of a cut the library lacks, and the drive route. */
   drive?: (db: SupabaseClient) => import('./_drivePosts.js').BoardDrive
   /** The judges' panel for Growth's carousels and Shorts (_judge.ts); a test passes its own. */

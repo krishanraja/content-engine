@@ -2,6 +2,9 @@ import { saturdayHold } from './_goodNews.js'
 import { POSTED_CHANNELS, dayDate, latestReceipt, type PostedDay } from './_posted.js'
 import { offdaySides } from './_offdaySides.js'
 import { yesByDay } from './_yes.js'
+import { filesSide, filesYes } from './_offdayFinal.js'
+import { offdayPieceId } from './_offdayPiece.js'
+import type { Draft } from './_manifest.js'
 import { OUTCOMES, OUTCOME_OF_USE, OUTCOME_OF_VERDICT, approvedLabel, cutSoWhat, dayShort, dayWords, goes, optionSha, pickHold, seriesChoices, type Approval, type Outcome } from './_gate.js'
 import { channelOfUrl, type LivePost } from './_itsLive.js'
 import { driveFolderIdOf } from './_drivePosts.js'
@@ -180,6 +183,10 @@ export interface ExtrasInputs {
   plans?: Record<string, Body | null>
   /** When the view is read: a move offers today through the next four weeks. */
   now?: Date
+  /** Each piece's draft manifest, by piece id (_manifest.ts readDrafts); left out, no off-day post offers its final yes. */
+  drafts?: Record<string, Draft>
+  /** Whether an off-day post he does not record offers its final yes (_offdayFinal.ts finalYesOn); off unless said. */
+  final_yes?: boolean
 }
 
 const his = <T extends { updated_by: string }>(rows: T[]) => rows.filter(r => r.updated_by === 'Krish')
@@ -533,6 +540,25 @@ export function offdayOptions(i: ExtrasInputs, day: string): ViewOption[] {
     } else if (s.direction_sha256 && (!direction || s.revised?.side === 'direction')) {
       actions.push(press('direction', 'approve', 'Approve the visual direction', 'Approved. The content program makes it, and the posting program posts it.'), press('direction', 'improve', 'Improve the visual direction', 'Saved. The program writes a new version and brings it back here.'),
         press('direction', 'reject', 'Reject the visual direction', 'Rejected, and your reason was saved.'))
+    }
+    // His final yes on the finished files (_offdayFinal.ts), once the post's draft manifest is filed. A piece placed on the
+    // day itself (one he records) keeps its own Approve for publish. Behind its own switch, off until his words.
+    const record = offdayPieceId(i.week, docId, o)
+    const draft = i.final_yes && approval && !twin && !actions.length && !i.pieces.some(p => String(p.id).toLowerCase() === record && p.scheduled_for) ? i.drafts?.[record] : undefined
+    if (draft) {
+      const yes = filesYes(prev, draft, i.picks, day)
+      const answer = (label: string, mock: Body, done: string, ask?: string): PressAction => ({ kind: 'press', label, collection: 'queue', id: docId, revision: rev(i.queue, docId),
+        body: { ...base, mock }, ...(ask ? { words: { path: 'mock.words', ask, required: true } } : {}), stamp: [...stamp, 'mock.at'], done })
+      const side = filesSide(draft)
+      if (yes.state === 'approved') {
+        actions.push(answer('Take back my approval of the files', { ...side, verdict: null }, 'Your approval of these files is taken back. The post is not handed over until you approve again. If it is already scheduled, cancel it there too.'))
+      } else {
+        const n = draft.assets.length
+        actions.push(
+          answer(yes.state === 'changed' ? 'Approve the new files for publish' : 'Approve for publish', side, `Approved for publish: exactly ${n === 1 ? 'this 1 file' : `these ${n} files`} and their words. If a file or a word changes, you are asked again.`),
+          answer('Improve the files', { ...side, verdict: 'improve' }, 'Saved with your note. The files are made again from it and come back here.', 'What should change?'),
+          answer('Reject the files', { ...side, verdict: 'reject' }, 'Rejected, and your reason was saved. These files are not posted.', 'Why not?'))
+      }
     }
     const pitch = s.pitch ? [s.pitch.see, s.pitch.lands].filter(Boolean).join(' ') : ''
     const ownWords = typeof words === 'string' ? cut(words, 600) : s.revised ? `This is a new version, made after your note: ${cut(s.revised.words, 400)}` : null

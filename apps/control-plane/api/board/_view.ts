@@ -29,6 +29,8 @@ import { dayStyle, motionBank, retiredStyle, type DayStyle, type MotionModule } 
 import { liveByDay, liveLine, livePress, postsFor, publishedNow, todayNY, type LivePost } from './_itsLive.js'
 import { ownerDriveToken, weekPosts, type DrivePost, type PostAsset } from './_drivePosts.js'
 import { gateStatus } from '../_factGate.js'
+import { inWeek } from './_offdayPiece.js'
+import { finalYesOn } from './_offdayFinal.js'
 import { currentDraft, currentParent, dayManifest, draftPath, readDrafts, type Draft, type ViewManifest } from './_manifest.js'
 import { readNotes, type NoteRead } from './_note.js'
 import { EDITION_DAY, editionView, readEdition, type EditionRead, type ViewEdition } from './_edition.js'
@@ -405,6 +407,8 @@ export interface ViewInputs {
   drive_posts?: DrivePost[] | null
   /** Each piece's draft manifest, by piece id (_manifest.ts readDrafts); left out, no day carries one. */
   drafts?: Record<string, Draft>
+  /** Whether an off-day post he does not record offers its final yes (_offdayFinal.ts finalYesOn); off unless said. */
+  final_yes?: boolean
   /** Contract 1.35.0: the week's edition as the library holds it (_edition.ts readEdition); left out, Saturday has none. */
   edition?: EditionRead | null
   /** The week's stand-alone Substack Notes by day (_note.ts readNotes); none while config/daily-note.json is off. */
@@ -1378,7 +1382,9 @@ async function readGotInDrive(db: SupabaseClient, shas: string[]): Promise<Map<s
 export async function readView(db: SupabaseClient, week: string, env: Record<string, string | undefined> = process.env,
   fetcher: Fetcher = fetch as unknown as Fetcher, now = new Date(),
   /** The week's posts in Drive (_drivePosts.ts); a test passes its own, or one that answers null. */
-  drive?: (week: string) => Promise<DrivePost[] | null>): Promise<WeekView> {
+  drive?: (week: string) => Promise<DrivePost[] | null>,
+  /** Whether an off-day post he does not record offers its final yes; a test passes its own. */
+  finalYes: boolean = finalYesOn()): Promise<WeekView> {
   // main and the week's branch, each at the commit it points at now when the token can ask (branchSha); otherwise by name.
   const [mainSha, weekSha] = await Promise.all([branchSha(fetcher, env, 'main'), branchSha(fetcher, env, `offday-revise/${week}`)])
   const RAW = `https://raw.githubusercontent.com/${ENGINE_REPO}/${mainSha || 'main'}`
@@ -1457,8 +1463,9 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   const productionPlans = await readProductionPlans(db, overlay, (pieces as Body[]).map(p => String(p.id).toLowerCase()), pieces as Body[])
   // Each piece's draft manifest (1.8.0), whose sha256 his Approve for publish binds.
   // Every day's piece, an off-day piece he records included (Krish, 2026-11-18: once the final assets are made and filed,
-  // that is the final state, where he presses Publish).
-  const drafts = await readDrafts(db, (pieces as Body[]).filter(p => PUBLISH_DAYS.some(d => p.scheduled_for === dayDate(week, d)))).catch(() => new Map<string, Draft>())
+  // that is the final state, where he presses Publish). With the off-day final yes switched on, also every off-day post's
+  // own record linked to the week, whose draft that press binds (_offdayFinal.ts); off, those drafts are never read.
+  const drafts = await readDrafts(db, (pieces as Body[]).filter(p => PUBLISH_DAYS.some(d => p.scheduled_for === dayDate(week, d)) || (finalYes && inWeek(p, week)))).catch(() => new Map<string, Draft>())
   // The week's edition (1.35.0), whose sha256 his Approve for send binds; none when the library cannot be read.
   const edition = await readEdition(db, week).catch(() => null)
   const notes = await readNotes(db, week)
@@ -1524,7 +1531,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     research_files: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, Boolean(research[k])])), formats, motion,
     specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, research_elsewhere, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
-    drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), edition, notes, items, all_items: allItems, recent_pieces: recentPieces as Body[],
+    drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), final_yes: finalYes, edition, notes, items, all_items: allItems, recent_pieces: recentPieces as Body[],
     plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix, unread: [...unread] })
 }
 

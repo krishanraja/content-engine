@@ -46,6 +46,7 @@ import voice_gate  # noqa: E402
 import voice_profile  # noqa: E402
 
 CONFIG = ROOT / 'config' / 'channel-captions.json'
+CHECKS = ('claim', 'length', 'copy_lint', 'own_rules', 'voice', 'blind_review')
 # His own accounts' words are in his name, so the writer reads krish-voice and his approved taste first, live, and
 # keeps no copy (Ruling, Krish, 2026-12-10: his voice lives in ai-harness krish-voice; every place that writes or
 # speaks in his name points there at the right moment). The check after writing is voice_gate on each channel.
@@ -264,8 +265,9 @@ def record(facts, answer, review, spec, voice_call=None, voice_key=None, now=Non
                        **({'title_sha256': hashlib.sha256(title.encode('utf-8')).hexdigest()} if cfg['channels'][ch]['title'] else {}),
                        'voice': voice_of(facts, ch, cfg), 'review': {k: review[ch].get(k) for k in ('would_send', 'receiver', 'why')}}
     receipt = {'schema': cfg['schema'], 'piece_id': facts['piece_id'], 'item': facts['item'],
-               'written_at': (now or dt.datetime.now(dt.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ'),
-               'made_by': 'content-engine', 'checks': ['claim', 'length', 'copy_lint', 'own_rules', 'voice', 'blind_review'],
+               # The claim the words were checked to carry, kept so the weekly growth package can name it without guessing.
+               'claim': facts['claim'], 'written_at': (now or dt.datetime.now(dt.timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ'),
+               'made_by': 'content-engine', 'checks': list(CHECKS),
                'channels': written}
     return {**spec, 'channels': channels}, receipt
 
