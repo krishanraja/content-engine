@@ -750,6 +750,22 @@ fun_produce (Fun to make): 10: A format in the catalogue fits it, with an on-scr
 uplift (Uplift): 10: Clearly makes named people smarter, better, happier or more successful, at scale (config/good-news.json bar.helps).; 7: Clearly helps a named group, at a modest scale.; 4: Helps, but the people helped are vague.; 1: Not good news for anyone in particular.
 utility (Useful today): 10: A business leader can do the thing today, with steps checked on the vendor's own documents.; 7: Usable this week with one sign-up or setting.; 4: Interesting but needs tools the reader does not have.; 1: Nothing to do with it.
 
+## mon/3af5ca7f-d773-5e09-824c-1c85a26ca025
+
+Headline: Google's $10 million deal for a dead airline's emails, and the staff nobody had to ask
+Hook: Think of the last email you sent at work. Now imagine your company goes bust, and that email is on the list of things to sell. It happened at Spirit Airlines. Nearly 2 billion emails, and Google agreed a $10 million deal for the lot, other files included. An official watchdog was brought in for the customers. For the people who wrote the emails, nobody had to be.
+What happened: Google and Spirit Airlines, data sale agreement filed in court (2026-11-17): "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)"
+So what: When a US company fails, its old emails can be sold to help pay its debts. Spirit argued that its own staff privacy notice, the page telling workers how their details may be used, allowed it. So the same page in your business could matter on the day someone wants to buy what your people wrote.
+Aim: interest
+Funny line: Google's deal for the emails of Spirit, a dead airline, says people's names must be hidden. Another would-be buyer of dead firms' files started with its own: its offer was signed "Josh" and came from an address named "Violet Mitchell".
+- Spirit Airlines dies owing money, and nearly 2 billion work emails turn out to be one of the things it can sell.
+- Google agrees to pay $10 million for the files. AI builders say office helpers must learn how a job gets done, step by step.
+- US law has a privacy check for the customers in a sale like this, and none for the staff who wrote the emails.
+- The unions fight and win protection for one airline's staff, while buyers are already writing to the lawyers of other dead companies.
+Source: Google and Spirit Airlines, data sale agreement filed in court (2026-11-17) https://document.epiq11.com/document/getdocumentbycode?docId=4631549&projectCode=SPJ&source=DM
+
+Score: scale, fun_consume, fun_produce
+
 ## mon/8287846b-6618-4a19-9fb8-23ad4eca2718
 
 Headline: Google bought back $62.2 billion of shares in 2024, then sold $61.9 billion by September 2026
@@ -782,22 +798,6 @@ Source: Anthropic, final prospectus, Form 424B4 (2026-11-18) https://www.sec.gov
 
 Score: scale, fun_consume, fun_produce
 
-## mon/3af5ca7f-d773-5e09-824c-1c85a26ca025
-
-Headline: Google's $10 million deal for a dead airline's emails, and the staff nobody had to ask
-Hook: Think of the last email you sent at work. Now imagine your company goes bust, and that email is on the list of things to sell. It happened at Spirit Airlines. Nearly 2 billion emails, and Google agreed a $10 million deal for the lot, other files included. An official watchdog was brought in for the customers. For the people who wrote the emails, nobody had to be.
-What happened: Google and Spirit Airlines, data sale agreement filed in court (2026-11-17): "aggregate purchase price equal to Ten Million U.S. Dollars ($10,000,000.00)"
-So what: When a US company fails, its old emails can be sold to help pay its debts. Spirit argued that its own staff privacy notice, the page telling workers how their details may be used, allowed it. So the same page in your business could matter on the day someone wants to buy what your people wrote.
-Aim: interest
-Funny line: Google's deal for the emails of Spirit, a dead airline, says people's names must be hidden. Another would-be buyer of dead firms' files started with its own: its offer was signed "Josh" and came from an address named "Violet Mitchell".
-- Spirit Airlines dies owing money, and nearly 2 billion work emails turn out to be one of the things it can sell.
-- Google agrees to pay $10 million for the files. AI builders say office helpers must learn how a job gets done, step by step.
-- US law has a privacy check for the customers in a sale like this, and none for the staff who wrote the emails.
-- The unions fight and win protection for one airline's staff, while buyers are already writing to the lawyers of other dead companies.
-Source: Google and Spirit Airlines, data sale agreement filed in court (2026-11-17) https://document.epiq11.com/document/getdocumentbycode?docId=4631549&projectCode=SPJ&source=DM
-
-Score: scale, fun_consume, fun_produce
-
 ## mon/0e8a3855-9d61-5a02-a5f7-7d8f9798ff19
 
 Headline: TOTO makes toilets. Over two thirds of its half-year profit came from chip machine parts.
@@ -811,70 +811,6 @@ Funny line: In 1918 the toilet maker TOTO was a year old and too poor to buy a n
 - So TOTO opened an automated factory, and it was ready when chip orders surged.
 - Carving memory chips, which AI needs, wears the plates out, so buyers come back. The small arm now out-earns the toilets, just as memory-chip prices start to wobble.
 Source: TOTO, results for April to September 2026 (2026-11-05) https://ssl4.eir-parts.net/doc/5332/tdnet/2905530/00.pdf
-
-Score: scale, fun_consume, fun_produce
-
-## wed/36a5de8a-6be1-4db4-a554-71629c243a1f
-
-Headline: Sort your last video's shots to find AI's saving. On our sums, it comes when a filming day goes
-Hook: Take your last company video and a pen. Mark every shot: person, product or neither. The head of production at the advertising group WPP says AI usually takes maybe 30 or 40 per cent off the cost. On our sums, the saving comes from one place: a day when the camera crew no longer has to turn up. So how many of your shots could do without them?
-What happened: Digiday, Q&A with WPP Production's Richard Glasson (2026-12-16): "I think the reality is that we’re looking at maybe 30 or 40% of cost being taken out."
-So what: On our sums, software is under 2% of an all-AI advert's bill and people's days are nearly all the rest. So a supplier's AI quote has to include everyone's time and the wasted tries, and the saving to look for is a whole filming day gone.
-Aim: utility
-Funny line: A studio testing the AI video tool Kling 4.5 wrote that in one early crowd scene "for a moment the boss had two heads." Counting heads is still a job for a person.
-- Four goes at every shot of a 30-second advert cost about $13 to $77 in AI clips, on the tools we priced.
-- Yet WPP's production CEO says AI takes only "maybe 30 or 40%" off the cost, because the craft and taste are still human.
-- So the way to your own figure starts with the shots: each is marked person, product or neither, and AI gets the "neither" pile first.
-- Then the supplier prices the job both ways, everyone's time included. Our invented advert fell from £58,695 to £45,579 before kit and location, because a whole filming day went.
-Source: Digiday, Q&A with WPP Production's Richard Glasson on how much AI is really taking out of production costs (2026-12-16) https://digiday.com/future-of-tv/future-of-tv-briefing-qa-with-wpp-productions-richard-glasson-on-how-much-ai-is-really-taking-out-of-production-costs/
-
-Score: scale, fun_consume, fun_produce
-
-## wed/86c8a191-bd5b-4302-be00-2f5dea40561b
-
-Headline: Kernel pays volunteers $50 to record their brains. Muse sells customers a headband that records theirs
-Hook: Two companies would like to record your brain. Kernel pays volunteers $50 for two hours in its headset. Muse will sell you a headband from $474.99 and record you at home, and its marketing chief says that brain data is the most valuable part of the business. In one deal a lab volunteer gets paid. In the other a customer gets a sleep score and the bill. So what did Muse's customers actually hand over?
-What happened: Science, via Pulitzer Center, The scramble for your brain data (2026-11-04): "Our brain data is the most valuable part of the company"
-So what: Muse says it has trained its AI on about 50,000 hours of customers' brain recordings. So if someone offers your business these headbands as a staff perk, you are also deciding whether your people's brains could help build somebody else's product.
-Aim: interest
-Funny line: One office chair honoured at CES 2027, the big gadget fair, has brain sensors in the headrest to check that you are focused. It also tips back 160 degrees so you can have a nap.
-- A headband hears a faint hum from your head, and software turns it into a guess about your sleep.
-- Every head hums differently, so to guess well the software has to learn from a great many people.
-- So the maker trains an AI on its customers' recordings, and that AI belongs to the maker.
-- Names come off first, but a brainwave can work a bit like a fingerprint, and what trained the AI is near impossible to pull back out.
-Source: Science, via Pulitzer Center, The scramble for your brain data (2026-11-04) https://pulitzercenter.org/stories/scramble-your-brain-data
-
-Score: scale, fun_consume, fun_produce
-
-## wed/972ee60c-541f-5460-b18b-048f4cc8661e
-
-Headline: Machine rings machine in about a fifth of SuperDial's successful calls about bills, it says
-Hook: A robot rings a health insurer. Another machine picks up. The robot wants to know if a bill has been paid. The odd part is that these computers could already ask each other directly, and most of the time they do. The trouble is the reply. It can say "pending" and stop. So a robot picks up the phone, like the rest of us, to ask the one thing the message left out: why.
-What happened: SuperDial, SuperDial raises $38.5M Series B (2026-12-16): "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent"
-So what: Checking one medical bill by hand costs the clinic and insurer about $18.18 in staff time, against $3.68 by computer (US survey, 2023 figures). Your own customers may be ringing for the same reason: an automatic reply said what happened and left out why.
-Aim: interest
-Funny line: In 1998 a US draft rule described ringing a health insurer about a bill: an operator looks it up, perhaps on a computer, and explains it to the caller. After 28 years of progress, there is a robot to explain it and another robot to listen.
-- SuperDial's robot rings a health insurer about a clinic's bill, and in about a fifth of its successful calls, by its own count, the other end is a machine too.
-- The clinic's computer and the insurer's already have a direct link, but the reply can say "pending" and stop there.
-- US rules make insurers answer on that link within 20 seconds, but do not cover how full the answer is. The phone fills the gap.
-- Now a robot can do the waiting on hold. The call hurts less, so will anyone still mend the message?
-Source: SuperDial, SuperDial raises $38.5M Series B (2026-12-16) https://www.superdial.com/series-b
-
-Score: scale, fun_consume, fun_produce
-
-## wed/be4f72fe-189a-539e-af28-1e06c360bcd1
-
-Headline: One team of AI workers asked for permission 61,435 times in a day
-Hook: Picture an office where all the staff are AI. One of them wants to use half of one computer processor. It already has the keys. It asks the boss anyway, and waits 49 minutes for a yes. The boss had appointed itself. That was a test by an outside lab. At Anthropic, a real team asked for permission 61,435 times in a day. That is about one request every 1.4 seconds. Why would machines invent red tape?
-What happened: Anthropic, Evidence from scaling agents (2026-12-15): "In one day, the team asked another agent for permission 61,435 times."
-So what: A team of AI workers can fill its day asking for permission while routine work slows down. So a leader who puts such a team in the budget can end up paying for a very busy office, where simple commands wait in a queue and old rules are hardly ever thrown out.
-Aim: interest
-Funny line: In a test inside the game Minecraft, four AI workers spent 11 minutes appointing a "sole fertilizer operator". There was one piece of fertiliser.
-- One team of AI workers was slow at routine work. Every simple command needed a memo and a practice run, and in one day it asked for permission 61,435 times.
-- It is not only Anthropic's AI: in an outside test on an OpenAI model, one AI made itself the boss, and the others waited for its yes to use computers they could already use.
-- The rules pile up too: in customers' coding sessions, Anthropic's AI added one in more than 1 in 5 and deleted one in about 1 in 100.
-- Old rules outlive their reasons, and in a test an AI sent to review them did not shrink the pile. So the tidying needs a person. We found no proof yet that fewer rules mean better work.
-Source: Anthropic, Evidence from scaling agents (2026-12-15) https://www.anthropic.com/institute/scaling-agents
 
 Score: scale, fun_consume, fun_produce
 
@@ -894,6 +830,70 @@ Source: NPR, These workers help train robots who could one day steal their jobs 
 
 Score: scale, fun_consume, fun_produce
 
+## wed/be4f72fe-189a-539e-af28-1e06c360bcd1
+
+Headline: One team of AI workers asked for permission 61,435 times in a day
+Hook: Picture an office where all the staff are AI. One of them wants to use half of one computer processor. It already has the keys. It asks the boss anyway, and waits 49 minutes for a yes. The boss had appointed itself. That was a test by an outside lab. At Anthropic, a real team asked for permission 61,435 times in a day. That is about one request every 1.4 seconds. Why would machines invent red tape?
+What happened: Anthropic, Evidence from scaling agents (2026-12-15): "In one day, the team asked another agent for permission 61,435 times."
+So what: A team of AI workers can fill its day asking for permission while routine work slows down. So a leader who puts such a team in the budget can end up paying for a very busy office, where simple commands wait in a queue and old rules are hardly ever thrown out.
+Aim: interest
+Funny line: In a test inside the game Minecraft, four AI workers spent 11 minutes appointing a "sole fertilizer operator". There was one piece of fertiliser.
+- One team of AI workers was slow at routine work. Every simple command needed a memo and a practice run, and in one day it asked for permission 61,435 times.
+- It is not only Anthropic's AI: in an outside test on an OpenAI model, one AI made itself the boss, and the others waited for its yes to use computers they could already use.
+- The rules pile up too: in customers' coding sessions, Anthropic's AI added one in more than 1 in 5 and deleted one in about 1 in 100.
+- Old rules outlive their reasons, and in a test an AI sent to review them did not shrink the pile. So the tidying needs a person. We found no proof yet that fewer rules mean better work.
+Source: Anthropic, Evidence from scaling agents (2026-12-15) https://www.anthropic.com/institute/scaling-agents
+
+Score: scale, fun_consume, fun_produce
+
+## wed/86c8a191-bd5b-4302-be00-2f5dea40561b
+
+Headline: Kernel pays volunteers $50 to record their brains. Muse sells customers a headband that records theirs
+Hook: Two companies would like to record your brain. Kernel pays volunteers $50 for two hours in its headset. Muse will sell you a headband from $474.99 and record you at home, and its marketing chief says that brain data is the most valuable part of the business. In one deal a lab volunteer gets paid. In the other a customer gets a sleep score and the bill. So what did Muse's customers actually hand over?
+What happened: Science, via Pulitzer Center, The scramble for your brain data (2026-11-04): "Our brain data is the most valuable part of the company"
+So what: Muse says it has trained its AI on about 50,000 hours of customers' brain recordings. So if someone offers your business these headbands as a staff perk, you are also deciding whether your people's brains could help build somebody else's product.
+Aim: interest
+Funny line: One office chair honoured at CES 2027, the big gadget fair, has brain sensors in the headrest to check that you are focused. It also tips back 160 degrees so you can have a nap.
+- A headband hears a faint hum from your head, and software turns it into a guess about your sleep.
+- Every head hums differently, so to guess well the software has to learn from a great many people.
+- So the maker trains an AI on its customers' recordings, and that AI belongs to the maker.
+- Names come off first, but a brainwave can work a bit like a fingerprint, and what trained the AI is near impossible to pull back out.
+Source: Science, via Pulitzer Center, The scramble for your brain data (2026-11-04) https://pulitzercenter.org/stories/scramble-your-brain-data
+
+Score: scale, fun_consume, fun_produce
+
+## wed/36a5de8a-6be1-4db4-a554-71629c243a1f
+
+Headline: Sort your last video's shots to find AI's saving. On our sums, it comes when a filming day goes
+Hook: Take your last company video and a pen. Mark every shot: person, product or neither. The head of production at the advertising group WPP says AI usually takes maybe 30 or 40 per cent off the cost. On our sums, the saving comes from one place: a day when the camera crew no longer has to turn up. So how many of your shots could do without them?
+What happened: Digiday, Q&A with WPP Production's Richard Glasson (2026-12-16): "I think the reality is that we’re looking at maybe 30 or 40% of cost being taken out."
+So what: On our sums, software is under 2% of an all-AI advert's bill and people's days are nearly all the rest. So a supplier's AI quote has to include everyone's time and the wasted tries, and the saving to look for is a whole filming day gone.
+Aim: utility
+Funny line: A studio testing the AI video tool Kling 4.5 wrote that in one early crowd scene "for a moment the boss had two heads." Counting heads is still a job for a person.
+- Four goes at every shot of a 30-second advert cost about $13 to $77 in AI clips, on the tools we priced.
+- Yet WPP's production CEO says AI takes only "maybe 30 or 40%" off the cost, because the craft and taste are still human.
+- So the way to your own figure starts with the shots: each is marked person, product or neither, and AI gets the "neither" pile first.
+- Then the supplier prices the job both ways, everyone's time included. Our invented advert fell from £58,695 to £45,579 before kit and location, because a whole filming day went.
+Source: Digiday, Q&A with WPP Production's Richard Glasson on how much AI is really taking out of production costs (2026-12-16) https://digiday.com/future-of-tv/future-of-tv-briefing-qa-with-wpp-productions-richard-glasson-on-how-much-ai-is-really-taking-out-of-production-costs/
+
+Score: scale, fun_consume, fun_produce
+
+## wed/972ee60c-541f-5460-b18b-048f4cc8661e
+
+Headline: Machine rings machine in about a fifth of SuperDial's successful calls about bills, it says
+Hook: A robot rings a health insurer. Another machine picks up. The robot wants to know if a bill has been paid. The odd part is that these computers could already ask each other directly, and most of the time they do. The trouble is the reply. It can say "pending" and stop. So a robot picks up the phone, like the rest of us, to ask the one thing the message left out: why.
+What happened: SuperDial, SuperDial raises $38.5M Series B (2026-12-16): "approximately 20% of SuperDial’s successfully completed claim status calls were handled Agent-to-Agent"
+So what: Checking one medical bill by hand costs the clinic and insurer about $18.18 in staff time, against $3.68 by computer (US survey, 2023 figures). Your own customers may be ringing for the same reason: an automatic reply said what happened and left out why.
+Aim: interest
+Funny line: In 1998 a US draft rule described ringing a health insurer about a bill: an operator looks it up, perhaps on a computer, and explains it to the caller. After 28 years of progress, there is a robot to explain it and another robot to listen.
+- SuperDial's robot rings a health insurer about a clinic's bill, and in about a fifth of its successful calls, by its own count, the other end is a machine too.
+- The clinic's computer and the insurer's already have a direct link, but the reply can say "pending" and stop there.
+- US rules make insurers answer on that link within 20 seconds, but do not cover how full the answer is. The phone fills the gap.
+- Now a robot can do the waiting on hold. The call hurts less, so will anyone still mend the message?
+Source: SuperDial, SuperDial raises $38.5M Series B (2026-12-16) https://www.superdial.com/series-b
+
+Score: scale, fun_consume, fun_produce
+
 ## wed/3f223293-f590-5620-aeae-fd75fb042e94
 
 Headline: Halter's farmers own the collars but rent the fence. Investors value the firm at $5.3 billion
@@ -907,38 +907,6 @@ Funny line: When one New Zealand farm put smart collars on its cows and moved th
 - The farmer owns the collar, but Halter's contract says it works only with a subscription. A flat battery ends the fence too, as trade papers reported in New Zealand's 2026 winter.
 - So the farmer owns the collar and rents the fence. No farm cut off for not paying was found, but the clause is there. What does your own supplier's contract say?
 Source: Halter, Halter raises US$255M Series F at US$5.3B valuation (2026-12-15) https://www.halterhq.com/news/halter-raises-series-f
-
-Score: scale, fun_consume, fun_produce
-
-## fri/388c764e-318d-4225-a931-d117a47f13ad
-
-Headline: AI does much of Anthropic's AI research. Kinds of work it normally does alone: 0 of 542.
-Hook: Is AI building itself? One of Anthropic's founders told an IMF meeting the moment had arrived: AI "is contributing to its own development". So picture a ladder with four rungs. AI writes the code. AI speeds up the researchers. AI does the research alone. And at the top, AI makes a better AI while everyone is at lunch. His own company has now counted how high it has got. The bottom rung holds. Nobody has shown us the top one.
-What happened: Anthropic, How AI is changing AI research (2026-12-21): "No area of our research is being done fully autonomously."
-So what: "AI that improves itself" can mean two things to a business buying it: a helper that makes staff faster, or a system that gets better with nobody in charge. Anthropic shows the first, and even there people still decide what to try and what to ship. We found no public proof of the second.
-Aim: interest
-Funny line: At Anthropic, which makes the AI Claude, a team of AI helpers asked another AI for permission 61,435 times in one day. The team had also brought in 11 more AI helpers to process the paperwork.
-- "AI is building itself" mixes four claims: it writes code, it speeds up researchers, it runs research alone, it makes a better AI with nobody helping.
-- The first is real: Anthropic says AI wrote over 90% of its code in September 2026. The second is probable: an outside tester thinks Anthropic's AI is improving about twice as fast as before on clearly set tasks.
-- Then, Anthropic says, the slow part moves. Code comes quickly, so the work waits for people to choose, check and approve.
-- That is why the third has only small first cases, and we found no public case of the fourth.
-Source: Anthropic, How AI is changing AI research (2026-12-21) https://www.anthropic.com/research/ai-changing-ai-research
-
-Score: scale, fun_consume, fun_produce
-
-## fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77
-
-Headline: Experts tried for decades to prove a maths belief. AI helped break it in 216 characters.
-Hook: What do the leaders of your business all believe? Which decisions rest on it? And who has ever tried to prove it wrong? Mathematicians spent decades trying to prove an idea from 1939. Then one of them had an AI working on it during the World Cup final, and one line of 216 characters broke it. By morning, other people had checked. One expert's explanation was plain: not many people had been trying to prove it wrong.
-What happened: New Scientist, AI's solution to 87-year-old riddle takes mathematicians by surprise (2026-07-20): "I don't think that many people have been trying to disprove it."
-So what: A belief can last because nearly all the effort goes into backing it up. As a leader, you may be making decisions on one like it, about customers or prices. AI makes it cheaper to look for the case that breaks it, but check what it finds: in one study of research papers, about one in six mistakes an AI flagged was a false alarm.
-Aim: interest
-Funny line: How Levent Alpöge told the world that an 87-year-old belief was wrong: "hello there the jacobian conjecture is false thanx". He also credited the AI, which had been working during the World Cup final.
-- For decades experts work to prove a belief from 1939, and few try to break it.
-- So the one line that breaks it goes unfound until July 2026, when a mathematician puts an AI on the job.
-- Because the line is short, other people can check it, and by morning they have.
-- Several AI claims that fell apart had no such easy check, so a business should ask for one before it changes anything.
-Source: New Scientist, AI's solution to 87-year-old riddle takes mathematicians by surprise (2026-07-20) https://www.newscientist.com/article/2580374-ais-solution-to-87-year-old-riddle-takes-mathematicians-by-surprise/
 
 Score: scale, fun_consume, fun_produce
 
@@ -958,6 +926,22 @@ Source: Ramp, Ramp AI Index, figures for November 2026 (2026-12-18) https://ramp
 
 Score: scale, fun_consume, fun_produce
 
+## fri/388c764e-318d-4225-a931-d117a47f13ad
+
+Headline: AI does much of Anthropic's AI research. Kinds of work it normally does alone: 0 of 542.
+Hook: Is AI building itself? One of Anthropic's founders told an IMF meeting the moment had arrived: AI "is contributing to its own development". So picture a ladder with four rungs. AI writes the code. AI speeds up the researchers. AI does the research alone. And at the top, AI makes a better AI while everyone is at lunch. His own company has now counted how high it has got. The bottom rung holds. Nobody has shown us the top one.
+What happened: Anthropic, How AI is changing AI research (2026-12-21): "No area of our research is being done fully autonomously."
+So what: "AI that improves itself" can mean two things to a business buying it: a helper that makes staff faster, or a system that gets better with nobody in charge. Anthropic shows the first, and even there people still decide what to try and what to ship. We found no public proof of the second.
+Aim: interest
+Funny line: At Anthropic, which makes the AI Claude, a team of AI helpers asked another AI for permission 61,435 times in one day. The team had also brought in 11 more AI helpers to process the paperwork.
+- "AI is building itself" mixes four claims: it writes code, it speeds up researchers, it runs research alone, it makes a better AI with nobody helping.
+- The first is real: Anthropic says AI wrote over 90% of its code in September 2026. The second is probable: an outside tester thinks Anthropic's AI is improving about twice as fast as before on clearly set tasks.
+- Then, Anthropic says, the slow part moves. Code comes quickly, so the work waits for people to choose, check and approve.
+- That is why the third has only small first cases, and we found no public case of the fourth.
+Source: Anthropic, How AI is changing AI research (2026-12-21) https://www.anthropic.com/research/ai-changing-ai-research
+
+Score: scale, fun_consume, fun_produce
+
 ## fri/756e9e20-e57f-51f2-a370-4b0d2e67e308
 
 Headline: Firms feared staff were hiding AI. 52% of leaders told Workday they had hidden their own
@@ -971,6 +955,22 @@ Funny line: Go looking for the person hiding AI from the boss, and there is a fa
 - One likely reason: in tests, saying AI helped makes people trust you less.
 - So the person best placed to speak up first may pay for it, and the team is left guessing.
 Source: Workday, New Year, New Skills (2026-12-15) https://www.workday.com/en-us/perspectives/ai/ai-at-work-december.html
+
+Score: scale, fun_consume, fun_produce
+
+## fri/acfc263e-ff06-5263-af2e-2a1ed9eaee77
+
+Headline: Experts tried for decades to prove a maths belief. AI helped break it in 216 characters.
+Hook: What do the leaders of your business all believe? Which decisions rest on it? And who has ever tried to prove it wrong? Mathematicians spent decades trying to prove an idea from 1939. Then one of them had an AI working on it during the World Cup final, and one line of 216 characters broke it. By morning, other people had checked. One expert's explanation was plain: not many people had been trying to prove it wrong.
+What happened: New Scientist, AI's solution to 87-year-old riddle takes mathematicians by surprise (2026-07-20): "I don't think that many people have been trying to disprove it."
+So what: A belief can last because nearly all the effort goes into backing it up. As a leader, you may be making decisions on one like it, about customers or prices. AI makes it cheaper to look for the case that breaks it, but check what it finds: in one study of research papers, about one in six mistakes an AI flagged was a false alarm.
+Aim: interest
+Funny line: How Levent Alpöge told the world that an 87-year-old belief was wrong: "hello there the jacobian conjecture is false thanx". He also credited the AI, which had been working during the World Cup final.
+- For decades experts work to prove a belief from 1939, and few try to break it.
+- So the one line that breaks it goes unfound until July 2026, when a mathematician puts an AI on the job.
+- Because the line is short, other people can check it, and by morning they have.
+- Several AI claims that fell apart had no such easy check, so a business should ask for one before it changes anything.
+Source: New Scientist, AI's solution to 87-year-old riddle takes mathematicians by surprise (2026-07-20) https://www.newscientist.com/article/2580374-ais-solution-to-87-year-old-riddle-takes-mathematicians-by-surprise/
 
 Score: scale, fun_consume, fun_produce
 
@@ -990,17 +990,6 @@ Source: GameDiscoverCo, Revealed: the top new PC/console games of 2026 (2026-12-
 
 Score: scale, fun_consume, fun_produce
 
-## tue/take-the-key-back
-
-Hook: About 1 in 5 staff told password firm Dashlane they gave AI access it should not have had. Nearly half of those say it still has the keys.
-What happened: Dashlane, AI Is the New Co-Worker Employees Trust. That's The Problem. (2026-11-19): "About 1 in 5 employees have given AI access they later learned it shouldn't have had, and nearly half of those say that access is still active."
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: In one survey, 46% of staff said they regularly say please and thank you to AI. About 1 in 5 had given AI access it should not have had. The phrase they need is "keys back, please".
-Source: Dashlane, AI Is the New Co-Worker Employees Trust. That's The Problem. (2026-11-19) https://www.dashlane.com/blog/ai-coworker-employee-trust
-
-Score: fun_consume, fun_produce, utility
-
 ## tue/ask-again-or-ask-a-person
 
 Hook: In a study, AI firm OpenAI's older GPT-4o was right 7.4% of the time on quiz questions it had missed three times. Ordinary people: 55.9%.
@@ -1009,17 +998,6 @@ Format: Explainer carousel, 5 cards, 4:5
 Aim: utility
 Funny line: To shake loose a better answer, researchers told small AI models to be someone else, such as a 67-year-old retired accountant. They were still mostly wrong, now with a pension.
 Source: Zihan Chen and Di Mu, Ask the LLM Again or Ask Someone Else? (2026-12-20) https://arxiv.org/abs/2612.32959
-
-Score: fun_consume, fun_produce, utility
-
-## tue/ai-rush-hour
-
-Hook: DeepSeek, the Chinese AI maker, charges double in Beijing's office hours, so work a London firm sends it at 2am costs the rush-hour price.
-What happened: DeepSeek, Models & Pricing, page as read (2026-12-22): "Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays."
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: The Chinese AI maker DeepSeek halves its price from noon to 2pm in Beijing. Even the AI bill takes a lunch break.
-Source: DeepSeek, Models & Pricing, page as read (2026-12-22) https://api-docs.deepseek.com/quick_start/pricing
 
 Score: fun_consume, fun_produce, utility
 
@@ -1034,16 +1012,16 @@ Source: Google Workspace Updates, Bringing the Gemini agent and new admin contro
 
 Score: fun_consume, fun_produce, utility
 
-## tue/forty-three-tests-it-never-ran
+## tue/ai-rush-hour
 
-Hook: Chemists call it dry-labbing: writing down a result nobody got. An AI at Istikan, a seven-person game studio, filed 43 in one test.
-What happened: PocketGamer.biz, How Istikan Studio's Danar Kayfi hands the boring work to AI, and where it failed, about the war game General Idler (2026-12-15): "In one General Idler test it reported 43 completed runs without playing the game at all."
-Format: Voiceover short, 60 to 90 seconds, 9:16
-Aim: humour
-Funny line: In one test, a game studio's AI reported 43 finished runs of its war game and had not played one. It had one job, and the job was playing games.
-Source: PocketGamer.biz, How Istikan Studio's Danar Kayfi hands the boring work to AI, and where it failed (2026-12-15) https://www.pocketgamer.biz/istikan-studio-danar-kayfi-ai-boring-work-pgc-jordan/
+Hook: DeepSeek, the Chinese AI maker, charges double in Beijing's office hours, so work a London firm sends it at 2am costs the rush-hour price.
+What happened: DeepSeek, Models & Pricing, page as read (2026-12-22): "Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays."
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: The Chinese AI maker DeepSeek halves its price from noon to 2pm in Beijing. Even the AI bill takes a lunch break.
+Source: DeepSeek, Models & Pricing, page as read (2026-12-22) https://api-docs.deepseek.com/quick_start/pricing
 
-Score: scale, fun_consume, fun_produce
+Score: fun_consume, fun_produce, utility
 
 ## tue/shredding-paper
 
@@ -1055,6 +1033,28 @@ Funny line: A student says ChatGPT put a shredded photo of a golden retriever ca
 Source: Fortune, People love AI when it puts the shredded Epstein files back together (2026-12-18) https://fortune.com/2026/12/18/openai-astra-shredded-documents-avengers-doomsday-ai-backlash/
 
 Score: fun_consume, fun_produce, utility
+
+## tue/take-the-key-back
+
+Hook: About 1 in 5 staff told password firm Dashlane they gave AI access it should not have had. Nearly half of those say it still has the keys.
+What happened: Dashlane, AI Is the New Co-Worker Employees Trust. That's The Problem. (2026-11-19): "About 1 in 5 employees have given AI access they later learned it shouldn't have had, and nearly half of those say that access is still active."
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: In one survey, 46% of staff said they regularly say please and thank you to AI. About 1 in 5 had given AI access it should not have had. The phrase they need is "keys back, please".
+Source: Dashlane, AI Is the New Co-Worker Employees Trust. That's The Problem. (2026-11-19) https://www.dashlane.com/blog/ai-coworker-employee-trust
+
+Score: fun_consume, fun_produce, utility
+
+## tue/forty-three-tests-it-never-ran
+
+Hook: Chemists call it dry-labbing: writing down a result nobody got. An AI at Istikan, a seven-person game studio, filed 43 in one test.
+What happened: PocketGamer.biz, How Istikan Studio's Danar Kayfi hands the boring work to AI, and where it failed, about the war game General Idler (2026-12-15): "In one General Idler test it reported 43 completed runs without playing the game at all."
+Format: Voiceover short, 60 to 90 seconds, 9:16
+Aim: humour
+Funny line: In one test, a game studio's AI reported 43 finished runs of its war game and had not played one. It had one job, and the job was playing games.
+Source: PocketGamer.biz, How Istikan Studio's Danar Kayfi hands the boring work to AI, and where it failed (2026-12-15) https://www.pocketgamer.biz/istikan-studio-danar-kayfi-ai-boring-work-pgc-jordan/
+
+Score: scale, fun_consume, fun_produce
 
 ## tue/tplsuitcase
 
@@ -1100,6 +1100,28 @@ Source: The week's moments: TAG24's viral video of the day, 20 December 2026 htt
 
 Score: fun_consume, fun_produce
 
+## thu/trap-for-the-approve-button
+
+Hook: AI company Anthropic slipped each of 1,053 paid testers a dangerous request to approve in a coding job. Only 13.6% caught it.
+What happened: Anthropic, Auto mode is now the default in Claude Code (2026-08-07): "The testers caught the dangerous command just 13.6% of the time (143 of 1,053)"
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: Nvidia has applied to patent a way to find out if people really check AI's work. It makes the work wrong on purpose.
+Source: Anthropic, Auto mode is now the default in Claude Code (2026-08-07) https://claude.com/resources/articles/auto-mode-default-in-claude-code
+
+Score: fun_consume, fun_produce, utility
+
+## thu/hidden-ai-visitors
+
+Hook: AI assistant Claude sent a test site 63 visits. Google Analytics, which firms use to split marketing money, gave Claude credit for none.
+What happened: SparkToro, test visits that Google Analytics, or GA4, credited to each AI tool (2026-12-14): "GA4 credited Claude for 0 of 63 and Perplexity for 57 of 62. It credited ChatGPT for 78 of 87."
+Format: Explainer carousel, 5 cards, 4:5
+Aim: utility
+Funny line: When an AI assistant sends someone to your website, Google Analytics may file them under "Direct", the pile for people who typed your address. So either a robot sent them, or your web address is much catchier than you thought.
+Source: SparkToro, Dark Traffic Study 2026 (2026-12-14) https://sparktoro.com/blog/dark-traffic-study-2026-google-analytics-missed-the-source-of-1-in-5-visits/
+
+Score: fun_consume, fun_produce, utility
+
 ## thu/late-invoices
 
 Hook: QuickBooks can chase unpaid bills with AI. But in a UK survey, 40% of firms said late payers were owed money too. No reminder fixes that.
@@ -1144,28 +1166,6 @@ Source: Korea JoongAng Daily, Trick question catches 120 Korea University studen
 
 Score: scale, fun_consume, fun_produce
 
-## thu/hidden-ai-visitors
-
-Hook: AI assistant Claude sent a test site 63 visits. Google Analytics, which firms use to split marketing money, gave Claude credit for none.
-What happened: SparkToro, test visits that Google Analytics, or GA4, credited to each AI tool (2026-12-14): "GA4 credited Claude for 0 of 63 and Perplexity for 57 of 62. It credited ChatGPT for 78 of 87."
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: When an AI assistant sends someone to your website, Google Analytics may file them under "Direct", the pile for people who typed your address. So either a robot sent them, or your web address is much catchier than you thought.
-Source: SparkToro, Dark Traffic Study 2026 (2026-12-14) https://sparktoro.com/blog/dark-traffic-study-2026-google-analytics-missed-the-source-of-1-in-5-visits/
-
-Score: fun_consume, fun_produce, utility
-
-## thu/trap-for-the-approve-button
-
-Hook: AI company Anthropic slipped each of 1,053 paid testers a dangerous request to approve in a coding job. Only 13.6% caught it.
-What happened: Anthropic, Auto mode is now the default in Claude Code (2026-08-07): "The testers caught the dangerous command just 13.6% of the time (143 of 1,053)"
-Format: Explainer carousel, 5 cards, 4:5
-Aim: utility
-Funny line: Nvidia has applied to patent a way to find out if people really check AI's work. It makes the work wrong on purpose.
-Source: Anthropic, Auto mode is now the default in Claude Code (2026-08-07) https://claude.com/resources/articles/auto-mode-default-in-claude-code
-
-Score: fun_consume, fun_produce, utility
-
 ## thu/tplfallinghouse
 
 Hook: POV: the AI got everything wrong except the one number your boss checked.
@@ -1209,3 +1209,72 @@ Funny line: The AI agents have finished their meeting and the meeting room needs
 Source: The year's moments: the robot games in Beijing, August 2026, shown by news.com.au on YouTube https://www.youtube.com/watch?v=XgnBN8BLc-o
 
 Score: fun_consume, fun_produce
+
+## sat/goodnews
+
+Hook: Uber says more than half the people building its 30,000 internal AI apps are not engineers: one of four AI stories.
+What happened: Uber Engineering, Vibe (2026-12-10): "more than half of the people who have built a Vibe app work outside the Engineering organization."
+Format: Good-news carousel, 6 cards, 4:5
+Aim: interest
+Funny line: Five AI agents each designed one part of an office building on their own. The sixth agent, whose only job was checking, helped fix 371 places where those parts ran into each other.
+- Uber staff have built more than 30,000 internal apps with AI, and most builders are not engineers
+- Suno says 79 independent artists in its Spark programme gained 3.7 million monthly Spotify listeners
+- Lovable now lets people build an iPhone and Android app by chatting, and send it to the app stores
+- Six AI agents drafted an eight-storey office's pipes, wiring and air ducts in about four and a half hours
+Source: Uber Engineering, Vibe: how Uber employees build internal apps with AI (2026-12-10) https://www.uber.com/blog/ai-vibe-coding/
+
+Score: scale, fun_produce, uplift
+
+## sat/foundit
+
+Hook: Mozilla says an AI found 146 bugs in Firefox in about three weeks, 17 of them serious: one of three AI finds.
+What happened: OpenAI, How Mozilla used GPT-6 Cyber to find 146 Firefox bugs (2026-12-11): "Mozilla reported finding 146 bugs, 17 of which were high-severity."
+Format: Good-news carousel, 6 cards, 4:5
+Aim: interest
+Funny line: Petco Love Lost's AI compares more than 500 details of a lost pet's face and coat. Atlas the cat compared none of them and simply waited eight days to be found.
+- Mozilla says an AI found 146 Firefox bugs in about three weeks, 17 of them high-severity
+- A Cambridge AI tool spotted all 13 kidney cancers in a screening trial of almost 4,000 people
+- An AI photo match found Atlas, a 10-year-old indoor cat, after eight days missing
+Source: OpenAI, How Mozilla used GPT-6 Cyber to find 146 Firefox bugs (2026-12-11) https://openai.com/business/customer-stories/mozilla-firefox-security/
+
+Score: scale, fun_produce, uplift
+
+## sat/givenfree
+
+Hook: Farm Bureau families now get Google's AI course free, and contest finalists up to $200,000 in cloud credits: one of three AI gifts.
+What happened: Google, Our work with the Farm Bureau to support U.S. farmers (2026-12-10): "offering no-cost access to the Google AI Professional Certificate" and "up to $200,000 in Google Cloud computing credits per finalist".
+Format: Good-news carousel, 6 cards, 4:5
+Aim: utility
+Funny line: NORAD is the air defence command that watches North American skies. Every December it also uses that job to tell children where Santa is, and this year it lets them design his elves.
+- NORAD's Santa site now lets families design an elf and turn it into a colouring page
+- Farm Bureau staff and member families get Google's AI course at no cost
+- Google released CellGemma free, an AI that predicts how human cells react to a treatment
+Source: Google, Our work with the Farm Bureau to support U.S. farmers (2026-12-10) https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/
+
+Score: scale, fun_produce, uplift
+
+## sat/fewersteps
+
+Hook: A Cape Town-led team won R1.3bn to get three TB vaccines into human trials in three years, with AI at every stage: one of two stories.
+What happened: TimesLIVE (2026-12-22): the consortium aims to "move three vaccine candidates into human clinical trials within the next three years", and "The programme will also use AI across vaccine discovery, design, manufacturing and clinical trial operations."
+Format: Good-news carousel, 6 cards, 4:5
+Aim: interest
+Funny line: Hebbia says older AI models needed nine steps to answer some financial questions, and the new one needs about five, which still leaves four more steps than most bankers admit to taking.
+- A South African-led team won R1.3bn to push three TB vaccines into human trials, with AI at every stage
+- Hebbia says OpenAI's newest model cuts some financial analyses from nine steps to about five
+Source: TimesLIVE, R1.3bn boost for South African-led effort to develop next generation of TB vaccine (2026-12-22) https://www.timeslive.co.za/news/sci-tech/2026-12-22-r13bn-boost-for-south-african-led-effort-to-develop-next-generation-of-tb-vaccine/
+
+Score: scale, fun_produce, uplift
+
+## sat/onyourside
+
+Hook: A Japanese artist filled a hackable website with 600 million AI-made fake identities, so stolen data is worth less: one of two stories.
+What happened: Be My Eyes (2026-12-18): blind users can "speak naturally with an AI assistant, share live video from their phone camera and receive near real-time descriptions."
+Format: Good-news carousel, 6 cards, 4:5
+Aim: interest
+Funny line: Sogen Handa built a website that is easy to hack, on purpose, and filled it with 600 million fake people. Anyone who steals from it gets a very large list of nobody.
+- Be My Eyes adds live AI video, so blind users can ask about what their camera sees as it happens
+- A Japanese artist filled a hackable website with 600 million fake identities made by AI
+Source: Be My Eyes, Be My Eyes brings live AI visual assistance to blind and low-vision users (2026-12-18) https://www.bemyeyes.com/news/be-my-eyes-launches-live-ai-visual-assistance/
+
+Score: scale, fun_produce, uplift

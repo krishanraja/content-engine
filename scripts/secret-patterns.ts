@@ -5,7 +5,7 @@ export const SECRET_PATTERNS: readonly RegExp[] = [
   /\b(?:rt|sk|ex)_[a-f0-9]{32,}\b/i,
   /\b(?:gh[pousr]|glpat|xox[baprs]|npm|pypi)_[A-Za-z0-9_-]{20,}\b/i,
   /\bttp_[A-Za-z0-9_-]{20,}\b/,
-  /\bsk-[a-z0-9_-]{20,}\b/i,
+  /(?<![a-z0-9_-])sk-[a-z0-9_-]{20,}\b/i,
   /\bya29\.[a-z0-9_-]{20,}\b/i,
   /authorization\s*:\s*["']Bearer\s+[a-z0-9._-]{20,}["']/i,
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
