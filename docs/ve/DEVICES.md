@@ -44,6 +44,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`passport_page`](#passport_page) | A pass, a permission or a checked identity is granted field by field. |
 | [`photo_plate`](#photo_plate) | A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it. |
 | [`pixel_stage`](#pixel_stage) | Two or more real pictures should face each other as game characters, with a sourced score. |
+| [`place_map`](#place_map) | Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees. |
 | [`pull_quote`](#pull_quote) | A sourced quotation should be read along with the voice, word by word, with its key phrase swept in mint. |
 | [`query_chip`](#query_chip) | The viewer should see the exact question typed into a tool. |
 | [`quota_chart`](#quota_chart) | A target pays people for quantity: results bunch at the target, part of them is junk, and halving the target lifts sales. |
@@ -635,6 +636,23 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `count_to`: The score reaches its sourced number in 18 frames.
 - `highlight`: The sprite flashes mint for 5 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## place_map
+
+**Use when:** Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.
+
+**Pairs with:** `kinetic_stat`, `evidence_card`.
+
+**Lands at:**
+
+- `enter`: MOTION.enterFrames (12 house); opening cues are pre-settled.
+- `add`: Exactly 8 frames, including in styled cuts.
+- `connect`: Exactly 18 frames, after both places have landed.
+- `move`: Exactly 18 frames; dots and labels retain screen size.
+- `highlight`: The selected place becomes mint within MOTION.slapFrames, 5 frames in house motion.
+- `exit`: The map disappears within MOTION.exitFrames, 6 frames in house motion.
 
 ## pull_quote
 

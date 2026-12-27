@@ -987,6 +987,22 @@
         "highlight": "Selected node and its full line turn mint in MOTION.slapFrames (5 house frames); other words retain 65% strength.",
         "exit": "Lines retract to the centre in MOTION.exitFrames (6 house frames)."
       }
+    },
+    "place_map": {
+      "use_when": "Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees.",
+      "avoid_when": "Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.",
+      "pairs_with": [
+        "kinetic_stat",
+        "evidence_card"
+      ],
+      "lands_at": {
+        "enter": "MOTION.enterFrames (12 house); opening cues are pre-settled.",
+        "add": "Exactly 8 frames, including in styled cuts.",
+        "connect": "Exactly 18 frames, after both places have landed.",
+        "move": "Exactly 18 frames; dots and labels retain screen size.",
+        "highlight": "The selected place becomes mint within MOTION.slapFrames, 5 frames in house motion.",
+        "exit": "The map disappears within MOTION.exitFrames, 6 frames in house motion."
+      }
     }
   }
 }

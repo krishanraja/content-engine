@@ -6226,7 +6226,8 @@ Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7f
 Idea: HyperFrames constellation-hub, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Independently drawn.
 
 - `function hubLayout(box: Box, count: number, provenance = false)`
-- `function fitLabel(label: string, face: HouseFace, max: number, width: number, height: number)`
+- `function fitLabel(label: string, face: HouseFace, max: number, width: number, height: number): Fitted`
+- `function fitNodes(nodes: NodeText[], boxes: Box[], small: boolean)`
 - `function Device(props: DeviceProps)`
 
 ### `apps/renderer/src/engine/devices/hub_spokes/schema.ts`
@@ -6490,6 +6491,32 @@ Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt
 
 - `function stageLayout(p: DeviceProps)`
 - `function stageState(p: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/place_map/index.tsx`
+
+Idea: HyperFrames world-map and us-map-flow, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function drawingBox(box: Box): Box`
+- `function projection(view: View, box: Box)`
+- `const dotRadius = (value: number | undefined, maximum: number, small = false) =>`
+- `function curve(a: Spot, b: Spot, bend: number)`
+- `function mapLayout(box: Box, state: ReturnType<typeof mapState>)`
+- `function Device(props: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/place_map/land.ts`
+
+Natural Earth land 1:110 million, public domain. Library world-land.svg; source blob 04811d72fff2701ec67587e30ad8942675…
+
+- `const LAND`
+
+### `apps/renderer/src/engine/devices/place_map/schema.ts`
+
+- `const ParamsSchema`
+- `type View = z.infer<typeof View>`
+
+### `apps/renderer/src/engine/devices/place_map/state.ts`
+
+- `function mapState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
 ### `apps/renderer/src/engine/devices/pull_quote/index.tsx`
 

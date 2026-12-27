@@ -2,6 +2,7 @@ import { Device as CompareWipe } from './compare_wipe'
 import { Device as HubSpokes } from './hub_spokes'
 import { Device as DataChart } from './data_chart'
 import { Device as BarRace } from './bar_race'
+import { Device as PlaceMap } from './place_map'
 import { Device as ScenePlate } from './scene_plate'
 import { Device as FacilityBlock } from './facility_block'
 import { Device as CreditMeter } from './credit_meter'
@@ -71,6 +72,7 @@ export const DEVICES: DeviceRegistry = {
   v5_close: cardDevice,
   v5_rail: cardDevice,
   v5_source: cardDevice,
+  place_map: PlaceMap,
   scene_plate: ScenePlate,
   facility_block: FacilityBlock,
   credit_meter: CreditMeter,
