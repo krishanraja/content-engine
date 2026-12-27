@@ -305,7 +305,7 @@
     "pull_quote": {
       "verbs": [
         "enter",
-        "highlight"
+        "highlight", "connect"
       ]
     },
     "receipt_print": {

@@ -6476,7 +6476,14 @@ Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt
 
 ### `apps/renderer/src/engine/devices/pull_quote/index.tsx`
 
+Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
+
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/pull_quote/note.tsx`
+
+- `function noteLayout(quote: string, attribution: string, date: string, note: { from: number; to: number; text: string },…`
+- `function NoteQuote(props: DeviceProps)`
 
 ### `apps/renderer/src/engine/devices/pull_quote/schema.ts`
 
