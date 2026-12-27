@@ -3,7 +3,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { EngineEventSchema, EngineObjectSchema, EngineTokensSchema } from '../../props'
 import fixture from './fixture.json'
-import { Device } from './index'
+import { Device, chartGeometry } from './index'
 import { chartState } from './state'
 import { MOTION } from '../../clock'
 
@@ -44,12 +44,8 @@ describe('data_chart', () => {
     expect(state(90).mark).toBe(1)
     for (const kind of ['columns','bars','line']) {
       const svg = draw(90,kind)
-      const figure = svg.match(/data-figure="Beta" x="([^"]+)" y="([^"]+)"/)
-      const connector = svg.match(/data-callout-row="Beta"[^>]*><path d="M([\d.]+) ([\d.]+)/)
-      expect(figure).not.toBeNull()
-      expect(connector).not.toBeNull()
-      expect(Number(connector![1])).toBeCloseTo(Number(figure![1]))
-      expect(Number(connector![2])).toBeCloseTo(Number(figure![2]) + (kind === 'bars' ? 10 : 6))
+      expect(svg).not.toMatch(/textLength|lengthAdjust/)
+      expect(svg).toContain('data-role="called"')
     }
   })
   it('keeps positive bar lengths proportional and starts at zero', () => {
@@ -58,6 +54,22 @@ describe('data_chart', () => {
     expect(widths).toHaveLength(3)
     expect(widths[1]!/widths[0]!).toBeCloseTo(2)
     expect(widths[2]).toBeCloseTo(widths[0]!)
+  })
+  it('keeps measured text inside every drawing area with two and eight rows', () => {
+    for (const [width,height] of [[1080,1920],[1920,1080],[800,552],[768,432]])
+      for (const kind of ['columns','bars','line']) for (const count of [2,8]) {
+        const rows = Array.from({length:count},(_,i)=>({label:`Row ${i+1}`,value:i===0?-20:(i+1)*20}))
+        const o = {...object,dataset:{...object.dataset!,rows},params:{kind,title:'TEST',order:rows.map(r=>r.label),callout:{row:rows[1]!.label,text:'The leading figure'}}}
+        const e = events.filter(e=>e.verb!=='highlight')
+        const g = chartGeometry(chartState(o,e,100),width!,height!)
+        for (const t of g.texts) {
+          expect(t.x,`${kind} ${count} ${width} ${t.role} x`).toBeGreaterThanOrEqual(g.area.x)
+          expect(t.y,`${kind} ${count} ${width} ${t.role} y`).toBeGreaterThanOrEqual(g.area.y)
+          expect(t.x+t.width,`${kind} ${count} ${width} ${t.role} right`).toBeLessThanOrEqual(g.area.x+g.area.width)
+          expect(t.y+t.height,`${kind} ${count} ${width} ${t.role} bottom`).toBeLessThanOrEqual(g.area.y+g.area.height)
+        }
+        expect(Math.hypot(g.leader.x2-g.leader.x1,g.leader.y2-g.leader.y1)).toBeLessThan(140)
+      }
   })
   it('refuses missing data, provenance, unknown rows and unsupported callout numbers', () => {
     const check = (o: typeof object) => chartState(o,events,100)

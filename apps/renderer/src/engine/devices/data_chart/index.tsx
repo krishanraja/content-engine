@@ -1,72 +1,114 @@
 /** Idea: HyperFrames chart-story and data-chart, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
- * Apache-2.0. Independently rebuilt as a dataset-driven ve device; no upstream code or demo data. */
+ * Apache-2.0. Independently rebuilt; no upstream code or demo data. */
 import React from 'react'
 import { HOUSE_FONTS } from '../../../house/geometry'
+import { fitDisplaySize, textWidth, wrapWords, type HouseFace } from '../../../house/metrics'
 import { isRegion } from '../../kit/layout'
 import { RegionFit } from '../../kit/regionFit'
 import type { DeviceProps } from '../types'
 import { chartState } from './state'
 
-export function chartLayout(w: number, h: number, tall: boolean) {
-  return { x: w * (tall ? .19 : .16), y: h * (tall ? .25 : .26), width: w * (tall ? .65 : .74),
-    height: h * (tall ? .44 : .42), callY: h * .83 }
+type Rect = { x: number; y: number; width: number; height: number }
+type Text = Rect & { text: string; size: number; face: HouseFace; role: string; row?: string | undefined }
+export function chartLayout(w: number, h: number, _tall = false): Rect {
+  if (w === 1080 && h === 1920) return {x:60,y:280,width:800,height:770}
+  if (w === 1920 && h === 1080) return {x:96,y:96,width:1728,height:684}
+  return {x:0,y:0,width:w,height:h}
 }
-export function Device(props: DeviceProps) {
-  const { object, events, frame, tokens, aspect, box } = props
-  const s = chartState(object, events, frame)
-  if (!s.visible) return null
-  const tall = aspect === '9:16'
-  const w = box.width, h = box.height
-  const l = chartLayout(w, h, tall)
-  const values = s.rows.map(r => r.value)
-  const low = s.kind === 'line' ? Math.min(...values) : Math.min(0, ...values)
-  const high = s.kind === 'line' ? Math.max(...values) : Math.max(0, ...values)
-  const span = high - low || 1
-  const y = (v: number) => l.y + l.height * (1 - (v - low) / span)
-  const x = (v: number) => l.x + l.width * (v - low) / span
-  const zeroY = y(0), zeroX = x(0)
-  const step = (s.kind === 'bars' ? l.height : l.width) / s.rows.length
-  const points = s.rows.map((r, i) => ({
-    x: s.kind === 'bars' ? x(r.value * s.fills[i]!) : l.x + step * (i + .5),
-    y: s.kind === 'bars' ? l.y + step * (i + .5) : y(s.kind === 'line' ? low + (r.value - low) * s.fills[i]! : r.value * s.fills[i]!),
-  }))
-  const called = points[s.order.indexOf(s.callout.row)]!
-  const drawing = <svg data-device="data_chart" width={w} height={h} style={{ position: 'absolute', left: isRegion(box) ? 0 : box.left,
-    top: isRegion(box) ? 0 : box.top, opacity: s.opacity, overflow: 'hidden' }}>
-    <rect width={w} height={h} fill={tokens.ink}/>
-    <g fill={tokens.cream} fontFamily={HOUSE_FONTS.data} transform={`translate(0 ${(1-s.enter)*24})`}>
-      <text x={w*.07} y={h*.1} fontSize={tall ? 54 : 64} fontFamily={HOUSE_FONTS.display} textLength={w*.86} lengthAdjust="spacingAndGlyphs">{s.title}</text>
-      <text x={w*.07} y={h*.16} fontSize={30}>{s.dataset.unit}</text>
-      <path d={s.kind === 'bars' ? `M${zeroX} ${l.y}V${l.y+l.height}` : `M${l.x} ${s.kind === 'line' ? l.y+l.height : zeroY}H${l.x+l.width}`} stroke={tokens.cream} strokeWidth={2}/>
-      {s.kind === 'line' && <g fontSize={40} textAnchor="end">
-        <text x={l.x-16} y={l.y+14}>{high}</text><text x={l.x-16} y={l.y+l.height+14}>{low}</text>
-      </g>}
-      {s.rows.map((r, i) => {
-        const pt = points[i]!, complete = s.fills[i] === 1
-        const selected = s.selected === r.label
-        const colour = selected && s.emphasis > 0 ? tokens.mint : tokens.cream
-        return <g key={r.label} data-row={r.label} opacity={s.selected && !selected ? 1-s.emphasis*.72 : 1} fill={colour}>
-          {s.kind === 'bars' ? <rect data-mark="" x={Math.min(zeroX,pt.x)} y={pt.y-step*.19} width={Math.abs(pt.x-zeroX)} height={step*.38}/>
-            : s.kind === 'columns' ? <rect data-mark="" x={pt.x-step*.23} y={Math.min(zeroY,pt.y)} width={step*.46} height={Math.abs(pt.y-zeroY)}/>
-            : <>
-              {i > 0 && <path d={`M${points[i-1]!.x} ${points[i-1]!.y}L${pt.x} ${pt.y}`} fill="none" stroke={colour} strokeWidth={5} opacity={s.fills[i]}/>} 
-              <circle data-mark="" cx={pt.x} cy={pt.y} r={8*s.fills[i]!}/>
-            </>}
-          <text x={s.kind === 'bars' ? l.x-20 : pt.x} y={s.kind === 'bars' ? pt.y+10 : l.y+l.height+55}
-            textAnchor={s.kind === 'bars' ? 'end' : 'middle'} fontSize={28}
-            textLength={s.kind === 'bars' ? l.x-35 : Math.min(step-8,r.label.length*17)} lengthAdjust="spacingAndGlyphs">{r.label}</text>
-          {complete && <text data-figure={r.label} x={s.kind === 'bars' ? pt.x : pt.x} y={s.kind === 'bars' ? pt.y-28 : pt.y-24}
-            fontSize={40} textAnchor="middle" fontFamily={HOUSE_FONTS.display}>{String(r.value)}</text>}
-        </g>
-      })}
-      {s.marked && <g data-callout-row={s.callout.row} data-landed={s.mark === 1} fill={tokens.mint}>
-        <path d={`M${called.x} ${called.y-18}L${called.x} ${l.callY-44}L${w*.5} ${l.callY-44}`}
-          pathLength={1} stroke={tokens.mint} strokeWidth={3} fill="none" strokeDasharray={1} strokeDashoffset={1-s.mark}/>
-        <text x={w*.5} y={l.callY} textAnchor="middle" fontSize={40} opacity={s.mark}
-          textLength={Math.min(w*.85,s.callout.text.length*22)} lengthAdjust="spacingAndGlyphs">{s.callout.text}</text>
-      </g>}
-      <text x={w*.07} y={h*.95} fontSize={28} textLength={Math.min(w*.86,s.dataset.producerLabel.length*17)} lengthAdjust="spacingAndGlyphs">{s.dataset.producerLabel}</text>
-    </g>
+
+/** The measured geometry is shared by drawing and collision tests. Top-aligned text
+ * uses a conservative full-em box, including the descender allowance. */
+export function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: number) {
+  const area = chartLayout(w,h), full = (w === 1080 && h === 1920) || (w === 1920 && h === 1080)
+  const label = full ? 34 : 28, figure = full ? 72 : 28, called = full ? 120 : 48
+  const gap = 16, texts: Text[] = []
+  const add = (text: string, x: number, y: number, size: number, face: HouseFace, role: string, row?: string) => {
+    const t = {text,x,y,size,face,role,row,width:textWidth(face,text,size),height:size*1.15}; texts.push(t); return t
+  }
+  const titleSize = fitDisplaySize(s.title,{maxSizePx:full?96:48,minSizePx:full?72:28,maxWidthPx:area.width,maxHeightPx:full?180:100}).sizePx
+  const titleLines = wrapWords('anton',s.title,titleSize,area.width).map(l=>l.join(' '))
+  titleLines.forEach((line,i)=>add(line,area.x,area.y+i*titleSize*1.15,titleSize,'anton','title'))
+  let top = area.y+titleLines.length*titleSize*1.15+8
+  add(s.dataset.unit,area.x,top,full?40:28,'archivo600','unit'); top += (full?46:33)+8
+  const selected = s.rows.find(r=>r.label===s.callout.row)!
+  const number = add(String(selected.value),area.x,top,called,'anton','called',selected.label)
+  const callX = number.x+number.width+64
+  const callSize = full?56:28
+  const callLines = wrapWords('archivo600',s.callout.text,callSize,area.x+area.width-callX).map(l=>l.join(' '))
+  callLines.forEach((line,i)=>add(line,callX,top+i*callSize*1.15,callSize,'archivo600','callout'))
+  const leader = {x1:number.x+number.width+16,y1:top+called*.5,x2:callX-16,y2:top+called*.5}
+  top += Math.max(number.height,callLines.length*callSize*1.15)+gap
+  const source = add(s.dataset.producerLabel,area.x,area.y+area.height-label*1.15,label,'mono','source')
+  const bottom = source.y-gap
+  const values = s.rows.map(r=>r.value)
+  const low = s.kind==='line'?Math.min(...values):Math.min(0,...values)
+  const high = s.kind==='line'?Math.max(...values):Math.max(0,...values)
+  const span = high-low || 1
+  let plot: Rect
+  if(s.kind==='bars') {
+    const names = Math.max(...s.rows.map(r=>textWidth('archivo600',r.label,label)))
+    const nums = Math.max(...s.rows.map(r=>textWidth('anton',String(r.value),figure)))
+    plot = {x:area.x+names+nums+gap*2,y:top,width:area.width-names-nums*2-gap*4,height:bottom-top}
+  } else plot = {x:area.x,y:top+figure*1.15+gap,width:area.width,height:bottom-top-figure*2.3-gap*3-label*2.3}
+  if(plot.width<=0 || plot.height<=0) throw new Error('data_chart text does not fit this box')
+  const y = (v:number)=>plot.y+plot.height*(1-(v-low)/span)
+  const x = (v:number)=>plot.x+plot.width*(v-low)/span
+  const step = (s.kind==='bars'?plot.height:plot.width)/s.rows.length
+  const marks: (Rect & {row:string;cx:number;cy:number})[] = []
+  s.rows.forEach((r,i)=>{
+    const f=s.fills[i]!, cx=s.kind==='bars'?x(r.value*f):plot.x+step*(i+.5)
+    const cy=s.kind==='bars'?plot.y+step*(i+.5):y(s.kind==='line'?low+(r.value-low)*f:r.value*f)
+    const mark = s.kind==='bars'?{x:Math.min(x(0),cx),y:cy-step*.3,width:Math.abs(cx-x(0)),height:step*.6}
+      :s.kind==='columns'?{x:cx-step*.33,y:Math.min(y(0),cy),width:step*.66,height:Math.abs(cy-y(0))}
+      :{x:cx-14*f,y:cy-14*f,width:28*f,height:28*f}
+    marks.push({...mark,row:r.label,cx,cy})
+    if(s.kind==='bars') {
+      add(r.label,area.x,cy-label*.575,label,'archivo600','label',r.label)
+      if(r.label!==selected.label) {
+        const width=textWidth('anton',String(r.value),figure)
+        add(String(r.value),r.value<0?cx-gap-width:cx+gap,cy-figure*.575,figure,'anton','figure',r.label)
+      }
+    } else {
+      const lines=wrapWords('archivo600',r.label,label,step-8).map(l=>l.join(' '))
+      lines.forEach((line,j)=>add(line,cx-textWidth('archivo600',line,label)/2,bottom-label*2.3+j*label*1.15,label,'archivo600','label',r.label))
+      if(r.label!==selected.label && (s.kind!=='line' || (r.value!==low && r.value!==high))) {
+        const size=figure, width=textWidth('anton',String(r.value),size)
+        add(String(r.value),cx-width/2,r.value<0?cy+gap+(s.kind==='line'?14:0):cy-gap-size*1.15-(s.kind==='line'?14:0),size,'anton','figure',r.label)
+      }
+    }
+  })
+  if(s.kind==='line') {
+    for(const value of new Set([low,high])) {
+      if(value===selected.value) continue
+      add(String(value),area.x,value===high?plot.y-figure*1.15-30:plot.y+plot.height+30,figure,'anton','axis')
+    }
+  }
+  return {area,texts,marks,leader,plot,zeroX:x(0),zeroY:y(0),low,high}
+}
+export function Device({object,events,frame,tokens,aspect,box}:DeviceProps) {
+  const s=chartState(object,events,frame)
+  if(!s.visible) return null
+  const g=chartGeometry(s,box.width,box.height)
+  const drawing=<svg data-device="data_chart" width={box.width} height={box.height} style={{position:'absolute',left:isRegion(box)?0:box.left,top:isRegion(box)?0:box.top,opacity:s.opacity}}>
+    <rect x={g.area.x} y={g.area.y} width={g.area.width} height={g.area.height} fill={tokens.ink}/>
+    <path d={s.kind==='bars'?`M${g.zeroX} ${g.plot.y}v${g.plot.height}`:`M${g.plot.x} ${s.kind==='line'?g.plot.y+g.plot.height:g.zeroY}h${g.plot.width}`} stroke={tokens.cream} strokeWidth={2}/>
+    {g.marks.map((m,i)=>{
+      const colour=s.selected===m.row&&s.emphasis>0?tokens.mint:tokens.cream
+      return <g key={m.row} fill={colour} opacity={s.selected&&s.selected!==m.row?1-s.emphasis*.5:1}>
+        {s.kind==='line'?<>
+          {i>0&&<path d={`M${g.marks[i-1]!.cx} ${g.marks[i-1]!.cy}L${m.cx} ${m.cy}`} stroke={colour} strokeWidth={10} opacity={s.fills[i]} fill="none"/>}
+          <circle data-mark="" cx={m.cx} cy={m.cy} r={14*s.fills[i]!}/>
+        </>:<rect data-mark="" x={m.x} y={m.y} width={m.width} height={m.height}/>}
+      </g>
+    })}
+    {g.texts.map((t,i)=>{
+      if((t.role==='figure'||t.role==='called')&&s.fills[s.order.indexOf(t.row!)]!==1) return null
+      if(t.role==='callout'&&!s.marked) return null
+      return <text key={i} data-role={t.role} data-figure={t.role==='figure'||t.role==='called'?t.row:undefined} x={t.x} y={t.y+t.size*.88} fontSize={t.size}
+        fontFamily={t.face==='anton'?HOUSE_FONTS.display:t.face==='mono'?HOUSE_FONTS.data:HOUSE_FONTS.structure}
+        fill={t.role==='callout'||t.role==='called'?tokens.mint:tokens.cream} opacity={t.role==='callout'?s.mark:1}>{t.text}</text>
+    })}
+    {s.marked&&<g data-callout-row={s.callout.row} data-landed={s.mark===1}><path d={`M${g.leader.x1} ${g.leader.y1}L${g.leader.x2} ${g.leader.y2}`} stroke={tokens.mint} strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={1-s.mark}/></g>}
   </svg>
-  return isRegion(box) ? <RegionFit natural={{width:w,height:h}} box={box}>{drawing}</RegionFit> : drawing
+  return isRegion(box)?<RegionFit natural={{width:box.width,height:box.height}} box={box}>{drawing}</RegionFit>:drawing
 }
