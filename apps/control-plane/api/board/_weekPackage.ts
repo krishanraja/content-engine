@@ -151,6 +151,10 @@ async function libraryJson(db: SupabaseClient, paths: string[]): Promise<Map<str
 
 interface Finished { claim: string; files: Record<string, string>; covers: Record<string, number>; captions: Record<string, Body>; choice: unknown }
 /** A post's files, words, claim and cover times, from the draft he approved and the receipt of the words step. */
+/** Growth's maker drops blanks from both ends of a caption and a title before it saves them (Python's `str.strip`), and
+ *  its release compares the fingerprint of what is left. Sent the same way, or a stray blank would hold the post for good. */
+const trimmed = (v: string) => v.replace(/^[\s\x1c-\x1f\x85]+|[\s\x1c-\x1f\x85]+$/g, '')
+
 function finished(draft: Draft, manifest: unknown, receipt: unknown): Omit<Finished, 'choice'> {
   const r = obj(receipt), claim = text(r.claim), wrote = obj(obj(manifest).channels), checked = obj(r.channels)
   if (!claim || [...claim].length > MAX_CLAIM || String(r.piece_id).toLowerCase() !== draft.piece_id) throw new Out('no_claim')
@@ -162,7 +166,7 @@ function finished(draft: Draft, manifest: unknown, receipt: unknown): Omit<Finis
     const words = String(obj(wrote[ch]).words), title = obj(wrote[ch]).title, held = obj(checked[ch])
     if (held.words_sha256 !== post.words_sha256 || sha256(words) !== post.words_sha256 || (post.title_sha256 && held.title_sha256 !== post.title_sha256) || [...words].length > MAX_WORDS) throw new Out('words_changed')
     if (!carries(claim, words)) throw new Out('claim_not_in_words')
-    captions[ch] = { words, ...(typeof title === 'string' ? { title } : {}) }
+    captions[ch] = { words: trimmed(words), ...(typeof title === 'string' ? { title: trimmed(title) } : {}) }
     for (const name of post.assets) {
       const file = assets.get(name)!
       posted.add(name)

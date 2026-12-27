@@ -467,7 +467,12 @@ Beside it, `files` lists the sha256 of every file his final yes covers now, the 
 title) for the words he approved with them. Both are null when no yes stands: he never pressed, took it back, a newer
 draft was filed, or that press is switched off. The growth repository plans from a copy of the package it read earlier,
 so before a post goes out it compares both with its plan. A yes taken back, or new words approved on the same files
-after that read, then holds the post until the package is read again.
+after that read, then holds the post until the package is read again. Words and titles are sent, and fingerprinted,
+without the blanks at either end, because the growth repository drops those before it saves a draft.
+
+**One limit.** When Krish approves new words after the growth repository has already made its draft from the old ones,
+that draft stays held. The growth repository does not replace it by itself, so the old words never go out, and the post
+does not go out either until someone acts on it.
 
 **It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
 turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own

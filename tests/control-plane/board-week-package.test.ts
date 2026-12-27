@@ -85,12 +85,13 @@ function add(w: ReturnType<typeof world>, id: string, p: Post = {}) {
   const assets = p.assets ?? [{ name: 'meme', drive_id: `MadeUpDriveFile-${id.replace('.', '_')}`, sha256: sha(id), order: 1 }]
   const words = `${claim}. More words.`
   const channels = p.channels ?? { instagram: { words, alt_text: null, assets: ['meme'] }, x: { words, alt_text: null, assets: ['meme'] } }
-  const draft = { schema: 'content-engine-piece-manifest/1', piece_id: piece, qa: { state: p.qa ?? 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, channels }
+  const titled = Object.values(channels as Body).some(e => 'title' in e)
+  const draft = { schema: `content-engine-piece-manifest/${titled ? '1.1' : '1'}`, piece_id: piece, qa: { state: p.qa ?? 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, channels }
   const bytes = file('manifest.draft.json', draft)
   post.draft = parseDraft(bytes, piece)
   // The receipt as scripts/post-pack/piece_manifest.py offday leaves it: bound to the post, his approval and the draft.
   const offday = { week: WEEK, item: doc, option_id: id, idea_sha256: s.idea_sha256, recorded_at: '2026-11-06T07:20:00Z', draft_sha256: sha(bytes), ...p.filed }
-  if (p.receipt !== null) file('captions.json', { piece_id: piece, claim, offday, channels: Object.fromEntries(Object.entries(channels as Body).map(([c, e]) => [c, { words_sha256: sha(e.words) }])), ...p.receipt })
+  if (p.receipt !== null) file('captions.json', { piece_id: piece, claim, offday, channels: Object.fromEntries(Object.entries(channels as Body).map(([c, e]) => [c, { words_sha256: sha(e.words), ...(e.title ? { title_sha256: sha(e.title) } : {}) }])), ...p.receipt })
   if (p.choice !== undefined) file('choice.json', p.choice)
   if (p.yes !== null) press.mock = { ...filesSide(post.draft!), at: '2026-11-06T09:00:00Z', ...p.yes }
   return post
@@ -234,6 +235,16 @@ describe('GET /api/board/<Monday>/week-package', () => {
     const undone = fullWeek()
     daily(undone, undo('tue', '2026-11-07T10:00:00Z'))
     expect((await row(undone))?.files ?? null).toBeNull()
+  })
+
+  it('sends each caption and title without the blanks at its ends, and the fingerprint of that same text', async () => {
+    const w = world(), clip = video('clip', 100)
+    Object.assign(clip.channels, { youtube: { ...clip.channels.instagram, words: '\n The made-up claim of clip.\n\nSecond line. \u0085\n', title: ' A made-up title \n' } })
+    add(w, 'clip', { ...clip, option: { kind: 'voiceover', format: 'Voiceover short', subject: 'practical_move' } })
+    const r = await call(w), row = (await call(w, { query: { op: 'pieces' } })).out.offdays[0]
+    const sent = r.out.mock_captions['level-up-clip'].youtube
+    expect(sent).toEqual({ words: 'The made-up claim of clip.\n\nSecond line.', title: 'A made-up title' })
+    expect(row.words.youtube).toEqual({ words_sha256: sha(sent.words), title_sha256: sha(sent.title) })
   })
 
   it('says the one day he approved each post for, and leaves out a day growth plans nothing on', async () => {
