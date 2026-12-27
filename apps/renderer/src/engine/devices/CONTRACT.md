@@ -72,3 +72,20 @@ names these rules asks for a test of each one, made on measured boxes and not on
 5. **What fits is drawn.** A title of 30 letters and labels of 16 letters are never refused in the four boxes below.
 6. **Test boxes:** 1080x1920, 1920x1080, 800x552 and 768x432, each with the fewest and the most items the device takes,
    a title of 4 letters and one of 30.
+7. **One look, the one `data_chart` set.** Whole frame first, smaller box second:
+
+   | Part | Type | Size |
+   |---|---|---|
+   | Title | Anton (`HOUSE_FONTS.display`) | 80, 44 |
+   | Figure | Anton | 56, 30 |
+   | The answer's figure | Anton, mint | 88, 44 |
+   | Name, label, unit | Archivo (`HOUSE_FONTS.structure`) | 34, 28 |
+   | Callout, note | Archivo, mint for the answer | 44, 30 |
+   | Source, date | `HOUSE_FONTS.data` | 28 |
+
+   `HOUSE_FONTS.dek` and the serif are for a quotation or the human line only. Bars, lines, dots and boxes are one
+   opaque grey, cream mixed half into ink; only the answer is mint.
+8. **Positions come from measured heights.** Title at the top, unit 8 px under it, picture 16 px under that, source on
+   the last line. Never place a line of text at a fixed height that another line can grow into.
+9. **A name and a figure belong to their mark.** Each is centred on its mark, 12 px from it, and moves with it. A figure
+   never waits in a column at the far side.
