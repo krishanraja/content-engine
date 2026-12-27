@@ -1,0 +1,67 @@
+{
+  "objects": [
+    {
+      "obj": "map",
+      "device": "place_map",
+      "meaning": "TEST DATA",
+      "params": {
+        "title": "TEST DATA",
+        "start": "world",
+        "views": {
+          "world": {
+            "west": -180,
+            "east": 180,
+            "south": -90,
+            "north": 90
+          }
+        },
+        "places": [
+          {
+            "id": "a",
+            "label": "West",
+            "lon": -90,
+            "lat": 30
+          },
+          {
+            "id": "b",
+            "label": "East",
+            "lon": 90,
+            "lat": -30
+          }
+        ]
+      },
+      "fromFrame": 0,
+      "toFrame": 300
+    }
+  ],
+  "events": [
+    {
+      "id": "0",
+      "obj": "map",
+      "verb": "enter",
+      "toState": "visible",
+      "atFrame": 0
+    },
+    {
+      "id": "1",
+      "obj": "map",
+      "verb": "add",
+      "toState": "a",
+      "atFrame": 10
+    },
+    {
+      "id": "2",
+      "obj": "map",
+      "verb": "add",
+      "toState": "b",
+      "atFrame": 30
+    },
+    {
+      "id": "3",
+      "obj": "map",
+      "verb": "connect",
+      "toState": "a>b",
+      "atFrame": 50
+    }
+  ]
+}
