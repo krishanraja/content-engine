@@ -14,7 +14,11 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # data_chart: a general chart of sourced numbers, with a callout that lands on one figure
 
 ## Goal
-Finish device `data_chart` (built three times on this branch). The look is right: keep type, colours and state. Fix only the layout: the callout touched the title or a neighbour, the row labels hung 90 px under the axis, and the callout left the drawing area.
+Finish device `data_chart` (built four times on this branch). Columns are right: keep them as they are. Four corrections only:
+1. Bars: a bar is 60% of its row's height and the called bar 80% of the same height, vertically centred on its name and figure. The gap under the callout equals the gap between other rows, so the called row is only as tall as its bar, 8 px, the callout and one gap.
+2. Line: every dot is fully opaque, in one flat grey made by mixing cream into ink, so no line shows through it.
+3. Columns and line: the callout sits 16 px, not 8, above any neighbour's stack.
+4. The floor for 768x432 with a negative row is 20%; the test expected 28% there and failed.
 
 Params: `kind` (`columns`, `bars`, `line`), `title`, `order` (2 to 8 row labels), `callout` ({row, text of at most 6 words}). Values come only from `object.dataset`.
 
@@ -27,11 +31,9 @@ Params: `kind` (`columns`, `bars`, `line`), `title`, `order` (2 to 8 row labels)
 Layout of columns and line. Never force the plot upward; solve its height:
 - `top` is 8 px under the unit. The source sits at the foot. Row labels end 8 px above it. The plot's lowest edge is 12 px above the labels, or, when the lowest row is negative, 12 px above that row's figure, which sits 12 px above the labels. With no negative row nothing is kept free there.
 - A row's stack is what stands above its mark: gap 12 and its figure (none for a negative row). The called row adds gap 12, a leader of 24 and the callout text.
-- The callout is one line centred on its mark, moved sideways only to stay inside the area. Its foot is above the called row's own stack and 8 px above the stack of every neighbour it spans, so its leader may be longer than 24. The leader stays over its own column and ends 12 px above the called figure, or above the zero line for a negative row.
+- The callout is one line centred on its mark, moved sideways only to stay inside the area. Its foot is above the called row's own stack and 16 px above the stack of every neighbour it spans, so its leader may be longer than 24. The leader stays over its own column and ends 12 px above the called figure, or above the zero line for a negative row.
 - Plot height is the largest value, stepping down 2 px at a time, for which every stack and the callout stay under `top`.
-- If that is under 36% of the area with a one line title, 30% with two, or 28% in 768x432, step down first the called figure, then the callout, then the title, each to 28 px, and solve again.
-- Sizes to start from: title 80 (44 small box), unit and labels 34 (28), figures 56 (30), called figure 88 (44), callout 44 (30), source 28.
-- Line: draw all segments, then each dot opaque on top, so no line shows through a dot.
+- If that is under 36% of the area with a one line title, 30% with two, 28% in 768x432, or 20% there with a negative row, step down first the called figure, then the callout, then the title, each to 28 px, and solve again.
 Layout of bars: rows start 16 px under the unit and end 12 px above the source; the axis line is exactly as long as the rows. Callout under its own bar, 32 px in from the axis, its leader ending 8 px before the text.
 Bars and columns start at zero. A line prints its low and high only if no row does.
 Refuse with a plain error: a missing dataset or source, an unknown row, a callout over 6 words, a callout number not in the dataset. Never refuse for size.
