@@ -7,6 +7,7 @@
    "lane": "meme",
    "idea": "Hook lamp",
    "claim": null,
+   "day": "tue",
    "source_url": "https://example.com/lamp"
   },
   {
@@ -14,6 +15,7 @@
    "lane": "level_up",
    "idea": "Hook kettle",
    "claim": null,
+   "day": "thu",
    "source_url": "https://example.com/kettle"
   },
   {
@@ -21,6 +23,7 @@
    "lane": "positive_news",
    "idea": "Hook orchard",
    "claim": null,
+   "day": "sat",
    "source_url": "https://example.com/orchard",
    "source_date": "2026-11-04"
   },
@@ -29,6 +32,7 @@
    "lane": "meme",
    "idea": "Hook later-meme",
    "claim": null,
+   "day": "tue",
    "source_url": "https://example.com/later-meme"
   },
   {
@@ -36,6 +40,7 @@
    "lane": "positive_news",
    "idea": "Hook later-news",
    "claim": null,
+   "day": "sat",
    "source_url": "https://example.com/later-news",
    "source_date": "2026-11-08"
   }

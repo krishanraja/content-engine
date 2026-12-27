@@ -3604,6 +3604,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `const conceptId = (lane: string, ideaId: string) =>`
 - `function carouselId(address: unknown): string | null`
 - `function carries(claim: string, words: string): boolean`
+- `interface NamedConcept`
 - `interface WeekPackageResult`
 - `async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config:…`
 - `async function withConcepts(answer: Body, db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body |…`

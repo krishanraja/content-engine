@@ -45,7 +45,7 @@ const LANES = (mix as unknown as { lanes: Record<string, { source: string; needs
 /** Why an idea, a post's files or a choice is left out. Only these codes and their counts leave in the answer's header. */
 export type Left =
   // the idea itself
-  | 'item_not_on_record' | 'changed_since_approved' | 'lane_not_decided' | 'source_missing' | 'source_date_missing' | 'source_old' | 'same_name' | 'too_many_ideas'
+  | 'item_not_on_record' | 'day_not_planned' | 'changed_since_approved' | 'lane_not_decided' | 'source_missing' | 'source_date_missing' | 'source_old' | 'same_name' | 'too_many_ideas'
   // its files
   | 'not_finished' | 'not_filed_for_this_post' | 'final_yes_off' | 'checks_not_passed' | 'files_answer_not_approve' | 'files_not_approved' | 'files_changed_since_approved' | 'no_claim' | 'words_changed'
   | 'claim_not_in_words' | 'number_without_source' | 'no_files' | 'too_many_files' | 'no_cover_time' | 'cover_times_differ'
@@ -55,6 +55,8 @@ class Out extends Error { constructor(public code: Left) { super(code) } }
 
 /** Growth's engine/mix.py _slug. */
 const slug = (v: string) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 48).replace(/^-+|-+$/g, '')
+/** The days Growth's plan can hold an idea on. */
+const DAYS_PLANNED = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat']
 export const conceptId = (lane: string, ideaId: string) => slug(`${lane.replace(/_/g, '-')}-${slug(ideaId)}`)
 
 const https = (v: unknown): string | null => {
@@ -180,9 +182,12 @@ function finished(draft: Draft, manifest: unknown, receipt: unknown): Omit<Finis
   return { claim, files, covers, captions }
 }
 
-/** `concepts` is each approved option still as he approved it, by its queue document, with the concept id Growth's plan
- *  gives it. Growth's release matches his approval on that id (_handler.ts, op `pieces`). */
-export interface WeekPackageResult { status: number; body: Body; left?: Record<string, number>; concepts?: Record<string, string> }
+/** An approved option as Growth's release has to match it: the concept id its plan gives it, and what his final yes
+ *  covers on this read, the sha256 of every file and of each channel's words. Null without a standing yes: never pressed,
+ *  taken back, a newer draft, or the press switched off. */
+export interface NamedConcept { concept_id: string; files: string[] | null; words: Body | null }
+/** `concepts` is each approved option still as he approved it, by its queue document (_handler.ts, op `pieces`). */
+export interface WeekPackageResult { status: number; body: Body; left?: Record<string, number>; concepts?: Record<string, NamedConcept> }
 
 export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config: WeekPackageConfig): Promise<WeekPackageResult> {
   const unread = (error: string): WeekPackageResult => ({ status: 503, body: { ok: false, error } })
@@ -214,6 +219,8 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
       if (!press || !item) throw new Out('item_not_on_record')
       const now = contentOf(item, ideasFile, week), then: Body = { ...item.option, id: item.option_id }
       if (obj(press.idea).verdict !== 'approve' || obj(press.idea).sha256 !== offdaySides(then).idea_sha256 || facts(now, config) !== facts(then, config)) throw new Out('changed_since_approved')
+      // Growth plans no post on a Sunday and refuses an idea dated for one.
+      if (!DAYS_PLANNED.includes(item.day!)) throw new Out('day_not_planned')
       stood.push({ doc, day: item.day!, press, option: now, then, item, id: offdayPieceId(week, doc, now) })
     } catch (e) { drop(e) }
   }
@@ -259,7 +266,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
       // A lane known only since the filing puts the idea after the ones already listed, so an earlier read keeps its order.
       const since = known ? at : [at, String(filed!.recorded_at)].filter(x => Date.parse(x)).sort((x, y) => Date.parse(y) - Date.parse(x))[0] ?? at
       posts.push({ id, doc, day, press, lane, cid: conceptId(lane, item.option_id), at: since, url: source.source_url as string | null,
-        idea: { idea_id: item.option_id, lane, idea: shown.hook || shown.copy, claim: null, ...source } })
+        idea: { idea_id: item.option_id, lane, idea: shown.hook || shown.copy, claim: null, day, ...source } })
     } catch (e) { drop(e) }
   }
   posts.sort((a, b) => Date.parse(a.at) - Date.parse(b.at) || a.doc.localeCompare(b.doc))
@@ -273,7 +280,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
     } catch (e) { drop(e) }
   }
 
-  const concepts = Object.fromEntries(kept.map(p => [p.doc, p.cid]))
+  const concepts: Record<string, NamedConcept> = Object.fromEntries(kept.map(p => [p.doc, { concept_id: p.cid, files: null, words: null }]))
   const mocks: Body = {}, files: Record<string, string> = {}, covers: Record<string, number> = {}, captions: Body = {}, choices: Body = {}
   kept.forEach(p => {
     try {
@@ -293,7 +300,10 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
       if (FIGURE.test(done.claim) && !p.url) throw new Out('number_without_source')
       if (new Set([...Object.keys(files), ...Object.keys(done.files)]).size > MAX_FILES) throw new Out('too_many_files')
       if (Object.entries(done.covers).some(([s, at]) => Object.hasOwn(covers, s) && covers[s] !== at)) throw new Out('cover_times_differ')
-      mocks[p.cid] = { claim: done.claim, mock_sha256: Object.keys(done.files) }
+      // His approval is for one day, so a carousel of a past piece, which is no idea of the week, says its day here.
+      mocks[p.cid] = { claim: done.claim, mock_sha256: Object.keys(done.files), ...(p.idea ? {} : { day: p.day }) }
+      concepts[p.doc] = { concept_id: p.cid, files: Object.keys(done.files), words: Object.fromEntries(Object.entries(done.captions).map(([ch, c]) =>
+        [ch, { words_sha256: sha256(String(c.words)), ...(typeof c.title === 'string' ? { title_sha256: sha256(c.title) } : {}) }])) }
       captions[p.cid] = done.captions
       Object.assign(covers, done.covers)
       for (const [s, d] of Object.entries(done.files)) files[s] ??= d
@@ -315,10 +325,11 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   return { status: 200, body, left, concepts }
 }
 
-/** Growth's read of the week's pieces with each approved option named as Growth's plan names it (`concept_id`). An option
- *  that is no longer what he approved, or has no lane, gets none, so Growth holds it. `concepts_read` false says the
+/** Growth's read of the week's pieces with each approved option named as Growth's plan names it (`concept_id`), and the
+ *  files and words his final yes covers now (`files`, `words`; NamedConcept), so a yes he takes back stops a post already
+ *  planned. An option that is no longer what he approved, or has no lane, gets none, so Growth holds it. `concepts_read` false says the
  *  names could not be worked out on this read, which is never the same as "not approved". */
 export async function withConcepts(answer: Body, db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config: WeekPackageConfig): Promise<Body> {
   const named = await weekPackage(db, week, loadIdeas, config).then(r => r.concepts ?? null).catch(() => null)
-  return { ...answer, concepts_read: named !== null, offdays: list(answer.offdays).map(o => (named && Object.hasOwn(named, String(o.id)) ? { ...o, concept_id: named[String(o.id)] } : o)) }
+  return { ...answer, concepts_read: named !== null, offdays: list(answer.offdays).map(o => (named && Object.hasOwn(named, String(o.id)) ? { ...o, ...named[String(o.id)] } : o)) }
 }
