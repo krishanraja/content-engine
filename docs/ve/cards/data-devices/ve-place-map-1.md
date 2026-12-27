@@ -14,9 +14,13 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # place_map: sourced places on a public-domain world outline
 
 ## Goal
-Build device `place_map`. No registered device draws geography.
+Finish device `place_map` (built once on this branch). Its land data, state, timing and refusals are right: keep them. Its picture failed: the land was nearly invisible, dots and type were tiny, six places with figures were refused in 1080x1920, and dimmed labels could not be read. Rebuild the drawing only:
 
-The outline is the set already in the Library: docs/ve/cards/library/media/world-land.svg, Natural Earth land at 1:110 million, public domain (`geography` in docs/ve/cards/library/library.json; source blob 04811d72fff2701ec67587e30ad8942675b511e3). Copy only its land path into `land.ts` in the device folder with that source and blob in a comment. Its box is 0 0 360 180, so x = longitude + 180 and y = 90 - latitude. It has land only: no borders and no country names. Never shade, outline or name a country as an area.
+- Header: title, then on its own line the dataset's unit when there is one, then the map. Two source lines at the foot; the dataset's source and `Natural Earth 1:110m` share one line when both fit.
+- The land is one flat colour, cream mixed 28% into ink. The map is clipped to its own box and has 12 px rounded corners. It fills the whole box: the named view is grown, never cropped, to the shape of the box, inside latitude -58 to 84 and longitude -180 to 180. Antarctica is never drawn. Where the view cannot fill the height, the map box is made shorter and the block is centred.
+- A place without a figure is a dot of radius 12 (8 in the smaller boxes). With figures the largest is radius 34 (22), the others by area, never under 6. Each dot has a 4 px ink ring.
+- A label is the name in Archivo 34 (28) and under it the figure alone, in Anton 48 (30), never the unit. It has an ink outline of 6 px behind the letters so land never disturbs it. Try right, left, below, above and the four corners; then the same at 28 px; then up to 60 px further out with a thin line to the dot. Refuse only after that.
+- The joining line curves away from the labels, stops at each dot's edge, and is mint when either of its places is highlighted.
 
 Params: `places` (1 to 12: id, label, lon, lat, optional dataset `row`), `views` (named boxes in degrees), `start` and `title`.
 

@@ -89,3 +89,8 @@ names these rules asks for a test of each one, made on measured boxes and not on
    the last line. Never place a line of text at a fixed height that another line can grow into.
 9. **A name and a figure belong to their mark.** Each is centred on its mark, 12 px from it, and moves with it. A figure
    never waits in a column at the far side.
+10. **Dimmed is still readable.** After a highlight the other marks keep at least half their strength and the other
+    words at least 60% of the cream, so the picture never goes out around the answer.
+11. **Words break only at spaces.** Never inside a word. When a word is wider than its space, step the size down.
+12. **Lines join, they do not float.** A joining line is 5 px or thicker (3 px in the smaller boxes), ends exactly on
+    the edge of what it joins, and passes behind no words.
