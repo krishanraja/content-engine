@@ -38,6 +38,10 @@ export function Device({ object, events, box, tokens, aspect, frame }: DevicePro
    - Plex Mono for labels, dates and provenance.
 
    Use the `HOUSE_FONTS` names from `../../house/geometry`.
+
+   Type is never stretched to fit: no `textLength`, `lengthAdjust` or uneven scale on words. Measure with
+   `../../house/metrics` (`textWidth`, `wrapWords`, `fitDisplaySize`), then wrap or step the size down. The first
+   `data_chart` build (27 Dec 2026) passed its tests with a four-letter title pulled across the whole frame.
 5. **Numbers.** A device that shows a number reads it from `object.dataset` and shows `dataset.producerLabel` somewhere legible. `unit` and `denominator` never change during the object's life.
 6. **Logos** come in as images and are never rotated.
 7. **Both aspects are authored.**
