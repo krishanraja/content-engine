@@ -456,7 +456,10 @@ describe('what Krish approved, and nothing else', () => {
   it('good news needs its source and a recent recorded date', async () => {
     expect(await after({ option: { ...news('lamp'), source: { label: 'No address' } } })).toMatchObject(idea('source_missing'))
     expect(await after({ option: news('lamp', null) })).toMatchObject(idea('source_date_missing'))
-    expect(await after({ option: news('lamp', '2026-11-01') })).toMatchObject(idea('source_old'))
+    // Krish, 27 Dec 2026, asked to raise the limit from 7 days to 21: "Yes". The week's Monday is 9 November.
+    expect(await after({ option: news('lamp', '2026-10-18') })).toMatchObject(idea('source_old'))
+    const oldest = world(); add(oldest, 'lamp', { option: news('lamp', '2026-10-19'), done: false })
+    expect((await call(oldest)).out.ideas.map((i: Body) => i.idea_id)).toEqual(['lamp'])
     expect(await after({ option: news('lamp', '2026-11-16') })).toMatchObject(idea('source_old'))
   })
 
