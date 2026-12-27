@@ -25,6 +25,11 @@ const TASTE_FILES = new Set([
   'config/carousel-visual-direction.json',
   'config/techniques.json',
 ])
+// Two switches: the growth repository reading his approved files by itself, and the Approve for publish press on an
+// off-day post. Only his own words turn on each one.
+if (path === 'config/growth-week-package.json') {
+  decide('ask', `taste-guard: ${path} holds two switches: the weekly package the growth repository reads, and the Approve for publish press on off-day posts. Only Krish turns each one on, in his own words for that one; he approves this edit in person, or it does not run.`)
+}
 if (TASTE_FILES.has(path)) {
   decide('ask', `taste-guard: ${path} holds taste rules. A rule becomes active only when Krish approves it (AGENTS.md); he approves this edit in person, or it does not run.`)
 }

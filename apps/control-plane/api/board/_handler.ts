@@ -5,9 +5,10 @@ import { EDITION_DOC, LIVE_ID, NOTE_DOC, SCHEDULE_DOC, actor, growthWriter, coll
 import { PressError, afterPress, preparePress, type PressDeps } from './_presses.js'
 import { readPieces, recordPosted } from './_posted.js'
 import { carryDay } from './_carry.js'
-import { branchSha, readView, readWeekIdeas } from './_view.js'
+import { branchSha, readView, readWeekIdeas, readWeekIdeasStrict } from './_view.js'
 import { signMedia } from './_media.js'
 import { ManifestBindError, checkPublishBind } from './_manifest.js'
+import { checkFilesBind, finalYesFrom } from './_offdayFinal.js'
 import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
 import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionState, editionView, answerWithin, heldFrom, liveOfView, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
@@ -123,6 +124,9 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
    *  so long to load when I hover over them"). Kept for less than the link lasts less the browser's own keep
    *  (STYLE_CACHE), so a link the browser still holds has never expired. */
   const styleLinks = new Map<string, { url: string; until: number }>()
+  /** The day from which an off-day post he does not record offers and binds its final yes, or null while that is off
+   *  (config/growth-week-package.json). */
+  const finalYes = finalYesFrom(deps.weekPackage)
   return async (req: VercelRequest, res: VercelResponse) => {
     res.setHeader('Cache-Control', 'private, no-store')
     res.setHeader('Vary', 'Cookie, Authorization')
@@ -207,7 +211,28 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
       const week = scalar(req.query.week)
       if (!monday(week)) return res.status(400).json({ ok: false, error: 'invalid_week' })
       try {
-        const result = await readPieces(await getDb(), week, deps.ideas)
+        const db = await getDb()
+        const result = await readPieces(db, week, deps.ideas)
+        // While Growth may read the weekly package, each approved off-day option also carries the id Growth's plan gives it.
+        const { WEEK_PACKAGE_CONFIG, packageOn, withConcepts } = await import('./_weekPackage.js')
+        const config = deps.weekPackage ?? WEEK_PACKAGE_CONFIG
+        if (result.status !== 200 || !packageOn(config)) return res.status(result.status).json(result.body)
+        return res.status(200).json(await withConcepts(result.body, db, week, deps.ideas ?? readWeekIdeasStrict, config))
+      } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
+    }
+    if (op === 'week-package') {
+      // Growth's read of the week it lays out by code (_weekPackage.ts): worked out from the board's records at this
+      // read, never a stored copy, so an approval he took back is gone from the next answer. Growth's key; read-only.
+      if (!growthWriter(req)) return res.status(401).json({ ok: false, error: 'unauthorized' })
+      if (method !== 'GET') return res.status(405).json({ ok: false, error: 'method_not_allowed' })
+      const week = scalar(req.query.week)
+      if (!monday(week)) return res.status(400).json({ ok: false, error: 'invalid_week' })
+      try {
+        const { WEEK_PACKAGE_CONFIG, packageOn, weekPackage } = await import('./_weekPackage.js')
+        const config = deps.weekPackage ?? WEEK_PACKAGE_CONFIG
+        if (!packageOn(config)) return res.status(404).json({ ok: false, error: 'week_package_off' })
+        const result = await weekPackage(await getDb(), week, deps.ideas ?? readWeekIdeasStrict, config)
+        if (result.left) res.setHeader('X-Week-Package-Left-Out', JSON.stringify(result.left))
         return res.status(result.status).json(result.body)
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
     }
@@ -424,7 +449,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         if (method !== 'GET') throw new BoardError(405, 'method_not_allowed')
         // Its entity tag names what it says (_viewContract.ts), so Control Centre can ask every few seconds and a read
         // that finds nothing new is a 304 with no body. no-cache, not no-store: a browser may keep it but always asks.
-        const view = { ok: true, ...(await readView(db, week, process.env, undefined, undefined, w => driveOf(db).posts(w))) }
+        const view = { ok: true, ...(await readView(db, week, process.env, undefined, undefined, w => driveOf(db).posts(w), finalYes)) }
         const etag = viewEtag(view)
         res.setHeader('Cache-Control', 'private, no-cache')
         res.setHeader('ETag', etag)
@@ -435,7 +460,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         // The ideas gate for the week (_gate.ts): every piece on a day with the approval that holds it there, and every
         // piece or option held because none does. Read-only; the same view the live board draws.
         if (method !== 'GET') throw new BoardError(405, 'method_not_allowed')
-        const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE)
+        const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE, finalYes)
         return res.status(200).json({ ok: true, week, approvals_read: view.sources.approvals === true,
           days: view.days.map(d => ({ day: d.day, date: d.date, pieces: d.pieces.map(p => ({ id: p.id, title: p.title, approval: p.approval ?? null })),
             held: d.held, options: d.options.map(o => ({ id: o.id, doc_id: o.doc_id, title: o.title, status: o.status, outcome: o.outcome ?? null, held: o.held ?? null })) })) })
@@ -517,7 +542,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         // short give me the same controls as a mon/wed/fri piece"): its record is made and linked to the week here when
         // it has none, and only when the board itself offers this press, with this piece id, on that post.
         if ((op === 'look' || op === 'style' || op === TAKES_OP) && !row.error && !inWeek(row.data, week) && typeof body.item === 'string' && OFFDAY_DOC.test(body.item)) {
-          const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE)
+          const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE, finalYes)
           const post = (view.model?.days || []).flatMap(d => d.items.map(it => ({ d, it }))).find(x => x.it.key === body.item && x.it.type === 'post')
           const offers = post && [post.it.next, ...(post.it.others || [])].some(a => a && a.kind === 'press' && (a.op === 'look' || a.op === 'style' || a.op === TAKES_OP)
             && String((a.body as Record<string, unknown> | undefined)?.piece_id || '').toLowerCase() === pieceId)
@@ -553,7 +578,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
             const titleOf = (r: Record<string, any>) => [String(r.idea || ''), ...Object.values(scriptsApproval((picks.data || []) as never, String(r.id))?.titles ?? {})]
             // And by every name the board shows for it (boardNames): a piece's stored idea can be its first idea long after
             // the board renamed it, which let the data-centres press take the build-or-buy and skeletons takes (18 Nov).
-            const shown = await readView(db, week, process.env, undefined, undefined, NO_DRIVE).then(boardNames).catch(() => new Map<string, string[]>())
+            const shown = await readView(db, week, process.env, undefined, undefined, NO_DRIVE, finalYes).then(boardNames).catch(() => new Map<string, string[]>())
             const item = typeof body.item === 'string' ? body.item.toLowerCase() : null
             const mineKeys = new Set([pieceId, ...(item ? [item] : [])])
             const own = [String(row.data.idea || ''), ...Object.values(approval.titles), approval.folder ?? '', ...[...mineKeys].flatMap(k => shown.get(k) || [])].filter(Boolean)
@@ -589,7 +614,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
           }
           if (op === 'research') {
             if (await recentResearch(db, pieceId)) throw new MaterialError(409, 'research_just_ran')
-            const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE)
+            const view = await readView(db, week, process.env, undefined, undefined, NO_DRIVE, finalYes)
             const day = view.days.find(d => d.piece_id === pieceId)
             const prompt = day?.path?.prompts.research || researchPrompt({ week, day: '', dayName: '', date: String(row.data.scheduled_for), series: String(row.data.lane_slot || ''),
               pieceId, idea: String(row.data.idea || ''), materials: [], lock: null })
@@ -767,6 +792,11 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         if (collection === 'picks' && /-publish$/.test(id)) {
           try { await checkPublishBind(db, incoming, week) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
         }
+        // His Approve for publish on an off-day post he does not record binds its draft the same way (_offdayFinal.ts), once
+        // that press is switched on. Off, the record is taken as it always was, and nothing reads it as his yes on files.
+        if (finalYes && collection === 'queue' && incoming.use === 'offday') {
+          try { await checkFilesBind(db, week, id, incoming) } catch (e) { if (e instanceof ManifestBindError) throw new BoardError(e.status, e.message); throw e }
+        }
         // His Approve for send binds the week's edition as it stands now (1.35.0, _edition.ts).
         if (collection === 'picks' && id === EDITION_DOC) {
           try { await checkEditionBind(db, week, incoming) } catch (e) { if (e instanceof EditionBindError) throw new BoardError(e.status, e.message); throw e }
@@ -783,7 +813,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
           if (SCHEDULE_CONFIG.enabled !== true) throw new BoardError(409, 'schedule_off')
           if (incoming.approved === true) {
             let current = null
-            try { current = (await readView(db, week, process.env, undefined, undefined, NO_DRIVE)).model?.week_schedule ?? null }
+            try { current = (await readView(db, week, process.env, undefined, undefined, NO_DRIVE, finalYes)).model?.week_schedule ?? null }
             catch { throw new BoardError(503, 'board_store_unavailable') }
             try { checkScheduleBind(incoming, current) } catch (e) { if (e instanceof ScheduleBindError) throw new BoardError(e.status, e.message); throw e }
           }

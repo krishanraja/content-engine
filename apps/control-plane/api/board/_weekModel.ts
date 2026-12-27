@@ -16,6 +16,7 @@ import { EXPERIMENTS, type DayStyle, type StyleLayer } from './_style.js'
 import { RECORD_MYSELF, audioPresses, soundLine, voiceOf } from './_audio.js'
 import { canonicalUrl, titleNorm } from '../_text.js'
 import { offdayPieceId, videoOffday } from './_offdayPiece.js'
+import { filesVerdict } from './_offdayFinal.js'
 import { productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from './_takesIn.js'
 import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './_productionPlan.js'
 import { NOTE_ITEM_KIND, NOTE_ITEM_LABEL, NOTE_PATH, noteView, type NoteRead } from './_note.js'
@@ -1123,6 +1124,19 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
     const filed = `${where}. Its final files (${d.manifest!.assets.length}) are in its Google Drive folder. Press Approve for publish, and the posting program schedules every post.`.replace(/\.\./g, '.')
     return { ...base, line: d.manifest!.why ? `${filed} ${d.manifest!.why}` : filed, next: sealed as Action, decision: true }
   }
+  // The same final yes on an off-day post he does not record (switched off until his go, so no such press arrives), saved on its option and bound to its draft's sha256
+  // (_offdayFinal.ts). Once he has given it, the card goes on to the Publish step and offers to take it back.
+  const answers = missed ? [] : (o.actions || []).filter(a => a.kind === 'press' && isObj((a.body as Body).mock) && a.stamp?.includes('mock.at'))
+  const finalYes = answers.find(a => filesVerdict(a.body) === 'approve')
+  if (finalYes) {
+    const draft = own ? m.drafts?.[own] : undefined
+    const held = draft && draft.qa !== 'passed' ? ' The final checks have not passed yet, so nothing is posted until they do, even after you approve.' : ''
+    const changed = /new files/.test(finalYes.label) ? ' They changed after you approved them, so your earlier approval does not cover them.' : ''
+    const n = draft?.assets.length ?? 0
+    return { ...base, line: `${where}. Its finished files${n ? ` (${n})` : ''} and their words are ready for you to check in its Google Drive folder.${changed}${held} Press ${finalYes.label} if they are right.`.replace(/\.\./g, '.'),
+      next: finalYes as Action, decision: true, others: answers.filter(a => a !== finalYes) }
+  }
+  if (answers.length) base.others = answers
   // A made post with its final files filed: the Publish step, with every file listed (the cut, slides, covers, thumbnails, captions).
   const files = made && !missed && !scheduled ? filed : []
   if (files.length) {

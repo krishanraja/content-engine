@@ -32,8 +32,9 @@ export function monday(value: string): boolean {
 }
 export const validId = (id: string) => /^[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,159}$/.test(id)
 export const revision = (n: unknown) => Number.isSafeInteger(n) && Number(n) >= 0
-/** Growth's write-back key (POST /api/board/<Monday>/posted, _posted.ts): `Bearer GROWTH_WRITEBACK_TOKEN`, a key that
- *  opens that one route and nothing else, or the engine operator's key. Never a match while the variable is unset. */
+/** Growth's key, `Bearer GROWTH_WRITEBACK_TOKEN`, or the engine operator's key. It opens only the board routes that ask
+ *  for it in _handler.ts: it writes through posted, offdays, offday-posts, build and judge, and reads pieces, offdays,
+ *  edition and week-package (whose answer carries Drive ids). Never a match while the variable is unset. */
 export function growthWriter(req: VercelRequest): boolean {
   const token = process.env.GROWTH_WRITEBACK_TOKEN || ''
   const got = String(req.headers.authorization || '')

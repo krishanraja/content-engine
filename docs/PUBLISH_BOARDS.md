@@ -1455,9 +1455,40 @@ prompt, and no session could move it on.
   folder's name right by its ID whenever it touches a placed item, and records a rename or a failure in the item's `followed`. The
   board also reads the item's own `drive_folder` as the option's folder when the plan names none. Never a move or a deletion.
 - **Not built yet.** Scheduling from the button itself, with no session: Control Centre's Buffer key can write, but its
-  code is held to reads by a ruling and `tests/api/bufferSent.test.ts`, and a bound approval for a post with no manifest
-  does not exist yet. Held for Krish's go on both.
+  code is held to reads by a ruling and `tests/api/bufferSent.test.ts`. An approval bound to
+  the files of an off-day post he does not record is now built, and it is switched off ("The final yes on an off-day
+  post", below). Both are still held for Krish's go.
 - **Held by:** `tests/control-plane/board-week-model.test.ts`.
+
+## The final yes on an off-day post (built 26 December 2026, switched off)
+
+**This press is held for Krish's go, and no board shows it.** Its switch is `offday_final_yes` in
+`config/growth-week-package.json`. It turns on only with his own words in that key's `ruling`, apart from the weekly
+package's switch. A hook asks him in person before Claude's own edit tools change that file
+(`.claude/hooks/taste-guard.mjs`); it does not see an edit made through the shell or by Codex, where only this rule holds.
+While it is off, the board and every route answer as they did before it was built: an answer on an off-day post sent by hand is saved as any
+answer on the option always was, and nothing reads it as his yes on files. The rest of this section says what the board
+does once it is on.
+
+Approving an option approves an idea and a direction. Its files are made later, so that press cannot cover them, and this
+board's plan has always been a further yes on what comes back (Ruling, Krish, 2026-11-01: "Mock looks right, lock it and build
+it"). With the switch on, that yes is bound to the finished files (`apps/control-plane/api/board/_offdayFinal.ts`):
+
+- **When.** An approved off-day post he does not record has a draft manifest, `0 Publish/manifest.draft.json`, in its
+  library folder (`piece_manifest.py offday --file` puts it there). Its card then leads with **Approve for
+  publish**, with Improve the files and Reject the files beside it. A piece placed on the day itself keeps its own Approve for publish.
+- **What it saves.** The `mock` side of `queue/off-<day>-<option>`: `{verdict: "approve", sha256, shown: {manifest_sha256,
+  piece_id, files}}`, bound to the draft's sha256. The server refuses the press when the draft is not the one the library
+  holds (`manifest_changed`, `manifest_not_found`), when it was made before the final checks (`manifest_press_time`), when
+  it names another post (`not_this_post`) or when the idea is not approved (`idea_not_approved`).
+- **After it.** The card goes on to its Publish step and offers Take back my approval of the files. A changed file or word
+  makes a new draft, and he is asked again. An Undo of the day takes the yes back too: after an Undo, files need a new
+  press, and a later yes for the day does not bring the old one back.
+- **From when.** Only a press made on or after the day of his words in the switch's `ruling` counts. An answer saved while
+  the switch was off never becomes a yes on files.
+- **Who reads it.** The weekly package (`docs/GROWTH-HANDOFF.md`, "The weekly package"). A `mock` answer with no
+  `manifest_sha256` is the older answer on a sketch, and covers no files.
+- **Held by:** `tests/control-plane/board-week-package.test.ts`.
 
 ## The proof on any piece, and Approve for publish on an off-day piece (contract 1.31.0)
 

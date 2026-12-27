@@ -55,11 +55,13 @@ export interface ManifestPress {
 
 export const sha256 = (b: Uint8Array | string) => createHash('sha256').update(b).digest('hex')
 
-/** Where a piece's draft is in the library: its post's own folder, from the making record (pack.folder). */
+/** Where a piece's draft is in the library: its post's own folder, from the making record (pack.folder). An off-day post's
+ *  own record has no pack: piece_manifest.py offday binds its folder instead (making.post_folder). */
 export function draftPath(piece: Body): string | null {
   const meta = isObj(piece.meta) ? piece.meta : {}
   const making = isObj(meta.making) ? meta.making : {}
-  const pack = isObj(making.pack) && typeof making.pack.folder === 'string' ? making.pack.folder.trim() : ''
+  let pack = isObj(making.pack) && typeof making.pack.folder === 'string' ? making.pack.folder.trim() : ''
+  if (!pack && isObj(meta.offday_link) && !piece.scheduled_for && isObj(making.post_folder) && typeof making.post_folder.folder === 'string') pack = making.post_folder.folder.trim()
   return pack ? `3 Posts/${pack}/0 Publish/manifest.draft.json` : null
 }
 
@@ -166,22 +168,26 @@ export function currentDraft(piece: Body, draft?: Draft): boolean {
 }
 
 /** The week's drafts, by piece id: the newest ready library copy of each piece's draft, its bytes matching the hash the
- *  library recorded. A piece with none, or a store that cannot be read, is left out (no manifest, no press). */
-export async function readDrafts(db: SupabaseClient, pieces: Body[]): Promise<Map<string, Draft>> {
+ *  library recorded. A piece with none, or a store that cannot be read, is left out (no manifest, no press); with
+ *  `strict`, a store or a file that cannot be read throws, for a reader that must never take "unread" for "none". */
+export async function readDrafts(db: SupabaseClient, pieces: Body[], strict = false): Promise<Map<string, Draft>> {
   const out = new Map<string, Draft>()
   const want = pieces.filter(currentParent).map(p => ({ piece: p, id: String(p.id).toLowerCase(), path: draftPath(p) })).filter((x): x is { piece: Body; id: string; path: string } => Boolean(x.path))
   if (!want.length) return out
   const rows = await db.from('content_library_files').select('path, object_key, sha256, ready_at').eq('library', LIBRARY).eq('state', 'ready')
     .in('path', want.map(w => w.path)).order('ready_at', { ascending: false })
-  if (rows.error || !Array.isArray(rows.data)) return out
+  if (rows.error || !Array.isArray(rows.data)) { if (strict) throw new Error('drafts_unreadable'); return out }
   for (const w of want) {
     const row = (rows.data as Body[]).find(r => r.path === w.path)
     if (!row || typeof row.object_key !== 'string' || typeof row.sha256 !== 'string') continue
     const meta = w.piece.meta
     if (isObj(meta) && isObj(meta.fact_check) && !atOrAfter(row.ready_at, meta.fact_check.ran_at)) continue
     const file = await db.storage.from(BUCKET).download(row.object_key)
-    if (file.error || !file.data) continue
+    if (file.error || !file.data) { if (strict) throw new Error('drafts_unreadable'); continue }
     const bytes = new Uint8Array(await file.data.arrayBuffer())
+    if (strict && sha256(bytes) !== row.sha256) throw new Error('drafts_unreadable')
+    // A filed draft that is not JSON is a broken record, never "no draft yet".
+    if (strict) try { JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)) } catch { throw new Error('drafts_unreadable') }
     if (bytes.length > MAX_BYTES || sha256(bytes) !== row.sha256) continue
     const draft = parseDraft(bytes, w.id)
     if (!draft || !currentDraft(w.piece, draft)) continue
@@ -196,7 +202,7 @@ function hisPress(picks: Array<{ doc_id: string; body: Body; updated_by: string;
   return doc ? { body: doc.body, revision: Number.isInteger(doc.revision) ? Number(doc.revision) : 0 } : null
 }
 
-function pressTimeCovers(at: unknown, draft: Draft): boolean {
+export function pressTimeCovers(at: unknown, draft: Draft): boolean {
   return atOrAfter(new Date().toISOString(), at) && (!draft.checked_at || atOrAfter(at, draft.checked_at))
 }
 

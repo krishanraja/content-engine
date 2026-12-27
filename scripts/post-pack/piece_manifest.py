@@ -27,6 +27,9 @@ is built in as the closing frames, or null when it is not: a route that cannot s
 frame time, thumbnailOffset) may post the video only when cover_offset_ms is set and its thumbnailOffset equals it;
 otherwise the slot is held. Growth implements the posting side.
 
+An off-day post Krish does not record (a meme, a carousel, a voiceover short) is approved as an idea first and made
+later. `offday` below writes its draft and its captions receipt together, once its files are finished.
+
 Three steps, and nothing here sends anything unless Krish's yes is given for that exact send:
 
     python3 piece_manifest.py draft SPEC.json --out "0 Publish/manifest.draft.json"
@@ -45,6 +48,20 @@ Three steps, and nothing here sends anything unless Krish's yes is given for tha
         Printed by default. --deliver sends the repository_dispatch to growth-makeyourmindup and needs --yes with
         Krish's words for this send (it is an external send).
 
+    python3 piece_manifest.py offday SPEC.json --week 2026-11-09 --item off-tue-<option> --queue QUEUE.json
+            --folder "<post folder>" [--ideas IDEAS.json] [--captions captions.json]
+            [--subject good_news|practical_move] [--repurposes URL] [--file]
+        The draft of an approved off-day post, and beside it captions.json (channel_captions.py's receipt) with what
+        this step checked under "offday": the option, his approval of it, the draft's sha256 and every file's sha256.
+        QUEUE.json is what `board_web.py read <Monday> queue` prints; --ideas is the week's ideas.json, the plan of the
+        week the option came from when he moved it, or, for an option the growth repository offered, the growth-offdays
+        file it offered it with. Each SPEC asset also says where its file is, inside the post folder ("file":
+        "4 Social/meme.png"), and "repeat_gate" is always needed here. It asks Control Center for the voice check of the
+        words and writes only on this computer. --file also sends the two records to the library through send.py and
+        binds the post's folder to its record, after asking the library that it holds no sealed manifest.json. --subject
+        is for a voiceover whose option says no subject; --repurposes is for a carousel made from a past piece. Give
+        either one again each time the post is filed.
+
 SPEC.json (written by the session from the piece's record and its library folder):
 
     {"piece_id": "<uuid>", "qa": {"state": "passed", "checked_at": "2026-11-09T07:00:00Z"},
@@ -52,10 +69,16 @@ SPEC.json (written by the session from the piece's record and its library folder
      "channels": {"tiktok": {"words": "...", "alt_text": null, "assets": ["short_video"]}, ...},
      "carousel_receipt": "carousel-receipt.json",   # when it carries carousel_slide_<n>: scripts/carousel_make.py's
                                                     # passing receipt, or the draft is refused (not approvable)
-     "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"]}
+     "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"],
                                                     # scripts/repeat_gate.py's receipts, one per format checked: every
                                                     # asset's sha256 bound by a passing one (from 8 Dec 2026, by
                                                     # qa.checked_at), and a blocked one refuses whatever the date
+     "cover_in_cut": ["short-with-cover.cover-in-cut.json"]}
+                                                    # optional: scripts/covers/cover_in_cut.py's receipts, one for each
+                                                    # posted cut with its cover built in. The draft then writes each
+                                                    # channel's cover {asset, sha256, cover_offset_ms} from the receipt
+                                                    # whose new cut is that channel's video, byte for byte, and refuses
+                                                    # a receipt that matches no posted video or no cover image here
 
 The repeat gate (Ruling, Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
 correction traced to his own words; everything else is flagged, never stopped. A flag passes the draft and is printed
@@ -67,8 +90,9 @@ import json
 import re
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -107,6 +131,13 @@ VIDEO_ASSETS = ('short_video', 'long_video', 'feature_video', 'snackable_video')
 COVER_ASSETS = ('vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover')
 COVER_CHANNELS = ('instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x')
 MAX_ASSETS = 40
+DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
+OFFDAY_ITEM = re.compile(r'^off-(?P<day>mon|tue|wed|thu|fri|sat|sun)-(?P<option>[a-zA-Z0-9][a-zA-Z0-9_.:-]{0,59})$')
+UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$', re.I)
+SUBJECTS = ('good_news', 'practical_move')
+# What the growth repository can name a past piece by (_weekPackage.ts carouselId).
+PAST_PIECE = re.compile(r'^https://[^\s/?#@]+/[!"$->@-~]+$')
+OFFDAY_RECORDS = ('captions.json', 'manifest.draft.json')
 
 
 class ManifestError(Exception):
@@ -231,6 +262,69 @@ def cover_problems(ch, entry, by_name):
     return out
 
 
+COVER_IN_CUT = 'content-engine-cover-in-cut/2'
+
+
+def cover_receipt(given, base=Path('.')):
+    """One scripts/covers/cover_in_cut.py receipt, read and checked: (new cut's sha256, cover's sha256, offset in ms)."""
+    if isinstance(given, str):
+        try:
+            given = json.loads((Path(base) / given).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            raise ManifestError('a cover_in_cut receipt cannot be read: give the .cover-in-cut.json file that '
+                                'scripts/covers/cover_in_cut.py wrote beside the new cut')
+    part = lambda name: given[name] if isinstance(given, dict) and isinstance(given.get(name), dict) else {}
+    cut, cover, offset = part('out').get('sha256'), part('cover').get('sha256'), given.get('cover_offset_ms') if isinstance(given, dict) else None
+    if not isinstance(given, dict) or given.get('schema') != COVER_IN_CUT or part('check').get('frame_matches_cover') is not True \
+            or not all(isinstance(v, str) and HEX64.fullmatch(v) for v in (cut, cover)) \
+            or isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
+        raise ManifestError(f'a cover_in_cut receipt is not a passing {COVER_IN_CUT}: make the cut again with '
+                            'scripts/covers/cover_in_cut.py')
+    return cut, cover, offset
+
+
+def covers_from_receipts(spec, base=Path('.')):
+    """{channel: cover} from SPEC's cover_in_cut receipts. A receipt counts only for the exact cut it was written for: its
+    new cut's sha256 is the posted video's, and its cover's sha256 is one of this manifest's cover images. Anything else
+    is refused, and so is a cover typed on the channel that says something different."""
+    given = spec.get('cover_in_cut')
+    if given is None:
+        return {}
+    given = given if isinstance(given, list) else [given]
+    receipts = {}
+    for g in given:
+        cut, cover, offset = cover_receipt(g, base)
+        if receipts.setdefault(cut, (cover, offset)) != (cover, offset):
+            raise ManifestError('two cover_in_cut receipts for one cut disagree')
+    by_name = {a.get('name'): a.get('sha256') for a in spec['assets']}
+    out, used = {}, set()
+    for ch, e in spec['channels'].items():
+        if ch not in COVER_CHANNELS or not isinstance(e, dict):
+            continue
+        cuts = [by_name.get(n) for n in e.get('assets') or [] if isinstance(n, str) and asset_spec.asset_kind(n) in VIDEO_ASSETS]
+        found = [c for c in cuts if c in receipts]
+        if not found:
+            continue
+        if len(cuts) > 1:
+            raise ManifestError(f'{ch}: it posts {len(cuts)} videos and has one cover time, which cannot be right for both. '
+                                'List one video on this channel')
+        cover, offset = receipts[found[0]]
+        names = [n for n, sha in by_name.items() if sha == cover and asset_spec.asset_kind(str(n)) in COVER_ASSETS]
+        if not names:
+            raise ManifestError(f'{ch}: the cover built into the cut is not one of this manifest\'s cover images '
+                                f'({", ".join(COVER_ASSETS)}): list the same file the receipt names')
+        typed = e.get('cover')
+        name = typed['asset'] if isinstance(typed, dict) and typed.get('asset') in names else names[0]
+        made = {'asset': name, 'sha256': cover, 'cover_offset_ms': offset}
+        if typed is not None and (not isinstance(typed, dict) or {**typed, 'cover_offset_ms': offset if typed.get('cover_offset_ms') is None else typed['cover_offset_ms']} != made):
+            raise ManifestError(f'{ch}: the cover typed here is not the one its cover_in_cut receipt records')
+        out[ch] = made
+        used.add(found[0])
+    if set(receipts) - used:
+        raise ManifestError('a cover_in_cut receipt is for another cut: its new cut\'s sha256 is not a video any channel posts here')
+    return out
+
+
 CAROUSEL_SLIDE = 'carousel_slide'
 
 
@@ -278,15 +372,16 @@ def carousel_problems(spec, base=Path('.')):
     return out
 
 
-def repeat_problems(spec, base=Path('.')):
+def repeat_problems(spec, base=Path('.'), always=False):
     """(problems, flags) from SPEC's repeat gate receipts (scripts/repeat_gate.py): a blocked receipt always refuses; from
-    the gate's start date (qa.checked_at) every asset's sha256 must be bound by a passing receipt; flags pass."""
+    the gate's start date (qa.checked_at), or `always`, every asset's sha256 must be bound by a passing receipt; flags
+    pass."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     import repeat_gate
     given = spec.get('repeat_gate')
     given = given if isinstance(given, list) else ([given] if given else [])
     receipts = [repeat_gate.read_receipt(Path(base) / g if isinstance(g, str) else g) for g in given]
-    need = repeat_gate.binds(str((spec.get('qa') or {}).get('checked_at') or '') or None)
+    need = always or repeat_gate.binds(str((spec.get('qa') or {}).get('checked_at') or '') or None)
     shas = [a.get('sha256') for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')]
     problems, flags, bound = [], [], set()
     for r in receipts:
@@ -322,7 +417,8 @@ def draft(spec, base=Path('.')):
         raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
     assets = [{'name': a.get('name'), 'drive_id': a.get('drive_id'), 'sha256': a.get('sha256'), 'order': n}
               for n, a in enumerate(spec.get('assets') or [], 1) if isinstance(a, dict)]
-    channels = spec.get('channels') or {}
+    built_in = covers_from_receipts(spec, base)
+    channels = {ch: {**e, 'cover': built_in[ch]} if ch in built_in else e for ch, e in spec['channels'].items()}
     titled = any(isinstance(e, dict) and 'title' in e for e in channels.values()) if isinstance(channels, dict) else False
     out = {'schema': SCHEMA_TITLED if titled else SCHEMA, 'piece_id': spec.get('piece_id'), 'qa': spec.get('qa'), 'assets': assets,
            'channels': {ch: {'words': e.get('words'), 'alt_text': e.get('alt_text'), 'assets': e.get('assets') or [],
@@ -464,6 +560,260 @@ def write_manifest(path, data):
         if staged.read_bytes() != data:
             raise ManifestError('The staged manifest is incomplete. The previous file is unchanged.')
         staged.replace(dest)
+
+
+def _growth_options(ideas):
+    """The options the growth repository offered, from the file it offered them with, each as the board keeps it
+    (apps/control-plane/api/board/_offdayItems.ts growthItems)."""
+    if ideas['schema'] == 'growth-offdays/2':
+        return [o for o in ideas.get('options') or [] if isinstance(o, dict)]
+    days = ideas['days'].values() if isinstance(ideas.get('days'), dict) else []
+    out = []
+    for g in (g for rows in days if isinstance(rows, list) for g in rows if isinstance(g, dict)):
+        url, lane = g.get('source_url'), g.get('lane')
+        out.append({**{k: g[k] for k in ('hook', 'pitch', 'cards', 'direction', 'slides', 'video') if g.get(k) is not None},
+                    'id': g.get('concept_id'), 'format': ', '.join(map(str, g.get('formats') or [])) or lane or '', 'copy': g.get('draft') or '', 'lane': lane,
+                    'source': {'label': 'Source', 'url': url} if isinstance(url, str) and url.startswith('https://') else f'Growth: {lane}'})
+    return out
+
+
+def _option(ideas, day, option_id):
+    """(the option as the board reads it, the option as the plan holds it). He may have moved it, so its own day is
+    looked at first and then the others."""
+    import offday_pending
+    import week_plan
+    if ideas.get('schema') in ('growth-offdays/1', 'growth-offdays/2'):
+        raw = next((o for o in _growth_options(ideas) if str(o.get('id')) == option_id), None)
+        if raw is None:
+            raise ManifestError(f'the growth repository\'s file holds no option {option_id}')
+        try:
+            # Read alone, on a day that may hold one option: the board takes each of these however few a day has.
+            shown = {k: raw[k] for k in ('id', 'source', 'copy', 'hook', 'pitch', 'cards', 'direction') if raw.get(k)}
+            rows = week_plan.read_offdays({'mon': [{**shown, 'format': raw.get('format') or 'Post'}]}, 'the growth repository\'s file')
+            return rows['mon'][0], raw
+        except week_plan.BoardError as error:
+            raise ManifestError(f'the option cannot be read: {error}')
+    try:
+        shown = offday_pending.offdays_of(ideas)
+    except week_plan.BoardError as error:
+        raise ManifestError(f'the week\'s ideas cannot be read: {error}')
+    for d in [day, *(d for d in shown if d != day)]:
+        for row in shown.get(d) or []:
+            if row['id'] == option_id:
+                plan = ideas.get('offdays') if isinstance(ideas.get('offdays'), dict) else {}
+                raw = next((o for o in plan.get(d) or [] if isinstance(o, dict) and str(o.get('id')) == option_id), {})
+                return row, raw
+    raise ManifestError(f'the ideas file holds no option {option_id}. Give --ideas the plan of the week it came from')
+
+
+def offday_record_id(week, item, raw):
+    """The engine record of an off-day post (apps/control-plane/api/board/_offdayPiece.ts offdayPieceId)."""
+    if UUID.fullmatch(str(raw.get('piece_id') or '')):
+        return raw['piece_id'].lower()
+    h = sha256(f'offday-piece:{week}:{item}')
+    return f'{h[:8]}-{h[8:12]}-4{h[13:16]}-{"89ab"[int(h[16], 16) & 3]}{h[17:20]}-{h[20:32]}'
+
+
+def offday_approval(queue, week, item, option):
+    """His standing Approve on the option as it reads now: the idea, and its visual direction when it has one."""
+    rows = [d for d in (queue.get('documents') if isinstance(queue, dict) else None) or [] if isinstance(d, dict) and d.get('id') == item]
+    body = rows[0].get('body') if len(rows) == 1 and rows[0].get('updated_by') == 'Krish' else None
+    if not isinstance(body, dict) or body.get('use') != 'offday' or body.get('week') != week or str(body.get('option_id')) != option['id']:
+        raise ManifestError(f'there is no answer from Krish on {item} in that queue')
+    for side, what in (('idea', 'idea'), ('direction', 'visual direction')):
+        # week_plan.py hashes an empty direction too; an option without one has nothing there for him to approve.
+        now, press = option.get(f'{side}_sha256') if side == 'idea' or option.get('direction') else None, body.get(side)
+        if side == 'direction' and not now and not press:
+            continue
+        if not isinstance(press, dict) or press.get('verdict') != 'approve':
+            raise ManifestError(f'Krish has not approved the {what} of {item}')
+        if press.get('sha256') != now:
+            raise ManifestError(f'the {what} of {item} has changed since Krish approved it, so he has to be asked again')
+    return body['idea']
+
+
+def offday_caption_problems(receipt, spec, item):
+    """Why channel_captions.py's receipt does not cover SPEC's words: every check, the claim, the subscribe line."""
+    import channel_captions as cc
+    cfg = cc.config()
+    if not isinstance(receipt, dict) or receipt.get('schema') != cfg['schema']:
+        return ['the words have no receipt: run channel_captions.py record first']
+    out = []
+    # FACTS names the post by its place on the board (off-tue-lamp) or by its item, which keeps its name when he moves it.
+    named, option_id = str(receipt.get('item')), OFFDAY_ITEM.fullmatch(item)['option']
+    if receipt.get('piece_id') != spec['piece_id'] or (named != item and not re.fullmatch(rf'(engine|growth):\d{{4}}-\d{{2}}-\d{{2}}:{re.escape(option_id)}', named)):
+        out.append(f'the captions receipt is for another post: its FACTS need piece_id {spec["piece_id"]} and item {item}')
+    missing = [c for c in cc.CHECKS if c not in (receipt.get('checks') or [])]
+    if missing:
+        out.append(f'the captions receipt does not say these checks passed: {", ".join(missing)}')
+    claim = receipt.get('claim')
+    if not readable(claim):
+        out.append('the captions receipt names no claim: record the words again')
+    written = receipt.get('channels') if isinstance(receipt.get('channels'), dict) else {}
+    if set(written) != set(spec['channels']):
+        out.append('the captions receipt covers other channels than SPEC')
+    for ch, e in spec['channels'].items():
+        got, words = written.get(ch), e.get('words') if isinstance(e, dict) else None
+        if not isinstance(got, dict) or not isinstance(words, str):
+            continue
+        if got.get('words_sha256') != sha256(words) or got.get('title_sha256') != (sha256(e['title']) if isinstance(e.get('title'), str) else None):
+            out.append(f'{ch}: the words are not the ones the captions step checked')
+        if not isinstance(got.get('review'), dict) or got['review'].get('would_send') is not True:
+            out.append(f'{ch}: the captions receipt holds no passing blind review')
+        if readable(claim) and not cc.carries(claim, words):
+            out.append(f'{ch}: the words do not carry the claim')
+        try:
+            if ch in cfg['channels'] and cc.final_words(ch, words, named, cfg) != words:
+                out.append(f'{ch}: the words are missing their subscribe line')
+        except (cc.Refused, ValueError) as error:
+            out.append(f'{ch}: {error}')
+    return out
+
+
+def offday_file_problems(spec, folder):
+    """Why an asset's file is not the one SPEC names: it is missing, outside the post folder, or its bytes moved. A video
+    also needs the receipts send.py asks for before it files one."""
+    out = []
+    for a in spec['assets']:
+        name, given = a.get('name'), a.get('file')
+        path = (folder / given).resolve() if isinstance(given, str) and given else None
+        if path is None or not path.is_relative_to(folder) or not path.is_file():
+            out.append(f'{name}: "file" is its place inside the post folder, and there is no file there')
+        elif sha256(path.read_bytes()) != a.get('sha256'):
+            out.append(f'{name}: the file has changed since SPEC was written, so its checks no longer cover it')
+        elif asset_spec.asset_kind(str(name)) in VIDEO_ASSETS:
+            out += [f'{name}: {why}' for why in _video_problems(path, f'3 Posts/{folder.name}/{path.relative_to(folder).as_posix()}')]
+    return out
+
+
+def _video_problems(path, target):
+    scripts = Path(__file__).resolve().parents[1]
+    sys.path[1:1] = [str(scripts), str(scripts / 'quick-edit')]
+    import bed_shape
+    import quality
+    if not quality.is_delivery_video(target):
+        return ['a finished video belongs in the post\'s 3 Video folder']
+    return [] if bed_shape.filing_exception(path, target) else quality.delivery_problems(path, f'{path}.validation.json', target)
+
+
+def offday_extras(option, raw, slides, subject, repurposes):
+    """The subject of a voiceover or the past piece of a carousel, when the option itself says neither. They are kept in
+    the receipt because an edit to the plan after his Approve would make the option another one."""
+    cfg = json.loads((Path(__file__).resolve().parents[2] / 'config' / 'growth-week-package.json').read_text(encoding='utf-8'))
+    make = raw.get('make') if isinstance(raw.get('make'), dict) else {}
+    known = raw.get('subject') or cfg['subject_of_kind'].get(str(raw.get('kind'))) or cfg['subject_of_set'].get(str(raw.get('set') or make.get('set')))
+    if subject is not None:
+        if raw.get('kind') != 'voiceover':
+            raise ManifestError('--subject is only for a voiceover')
+        if subject not in SUBJECTS:
+            raise ManifestError(f'--subject is one of {", ".join(SUBJECTS)}')
+        if known and known != subject:
+            raise ManifestError(f'the option Krish approved is about {known}, not {subject}')
+    if repurposes is not None:
+        if not slides:
+            raise ManifestError('--repurposes is only for a carousel')
+        if known:
+            raise ManifestError(f'the option Krish approved is about {known}, so it is not a carousel of a past piece')
+        if not PAST_PIECE.fullmatch(repurposes):
+            raise ManifestError('--repurposes is the past piece\'s own https address, with nothing after a ? or a #')
+        if raw.get('repurposes') not in (None, repurposes):
+            raise ManifestError('the option Krish approved names another past piece')
+    return {**({'subject': subject} if subject else {}), **({'repurposes': repurposes} if repurposes else {})}
+
+
+def offday(spec, receipt, queue, ideas, week, item, folder, base=Path('.'), subject=None, repurposes=None, now=None):
+    """(the draft's bytes, the captions receipt's bytes) for one approved off-day post whose files are finished. Raises
+    ManifestError and writes nothing when anything is missing, failing or changed."""
+    import library
+    m = OFFDAY_ITEM.fullmatch(str(item))
+    try:
+        monday = datetime.strptime(str(week), '%Y-%m-%d').date()
+    except ValueError:
+        monday = None
+    if not m or monday is None or monday.isoformat() != week or monday.weekday() != 0:
+        raise ManifestError('--week is the Monday, YYYY-MM-DD, and --item is off-<day>-<option> as the board names it')
+    folder = Path(folder).resolve()
+    on = (monday + timedelta(days=DAYS.index(m['day']))).isoformat()
+    if not folder.is_dir() or not library.is_post_folder(folder.name) or not folder.name.startswith(on + ' '):
+        raise ManifestError(f'--folder is the post\'s own folder, named for its day ({on}) as library.py names it')
+    if (folder / '0 Publish' / 'manifest.json').exists():
+        raise ManifestError('this post already has a sealed manifest.json, and a sealed record is never written over')
+    if not isinstance(ideas, dict):
+        raise ManifestError('the ideas file is not a plan')
+    option, raw = _option(ideas, m['day'], m['option'])
+    approval = offday_approval(queue, week, item, option)
+    made = draft(spec, base)
+    # An off-day post is filed only since this command exists, so its repeat gate receipt is asked for whatever date SPEC gives.
+    stopped, _ = repeat_problems(spec, base, always=True)
+    if stopped:
+        raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
+    if made['piece_id'] != offday_record_id(week, item, raw):
+        raise ManifestError(f'SPEC is for another post: the record of {item} is {offday_record_id(week, item, raw)}')
+    if made['qa']['state'] != 'passed':
+        raise ManifestError(f'the final checks are {made["qa"]["state"]}, not passed')
+    if not made['assets']:
+        raise ManifestError('SPEC lists no finished file')
+    held = offday_file_problems(spec, folder) + offday_caption_problems(receipt, spec, item)
+    if held:
+        raise ManifestError('the post is not ready:\n  ' + '\n  '.join(held))
+    slides = [a for a in made['assets'] if asset_spec.asset_kind(a['name']) == CAROUSEL_SLIDE]
+    extras = offday_extras(option, raw, slides, subject, repurposes)
+    data = encode(made)
+    if len(data) > MAX_BYTES:
+        raise ManifestError('The draft is too large to review on the board.')
+    stamp = (now or datetime.now(timezone.utc)).strftime('%Y-%m-%dT%H:%M:%SZ')
+    try:
+        before = json.loads((folder / '0 Publish' / 'captions.json').read_text(encoding='utf-8'))['offday']
+        if before['item'] == item and before['week'] == week and before['idea_sha256'] == approval['sha256'] and checked_time(before['recorded_at']):
+            stamp = before['recorded_at']  # the first time stays, so the post keeps its place in the week
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    carousel = spec.get('carousel_receipt') if slides else None
+    bound = {'week': week, 'item': item, 'option_id': option['id'], 'idea_sha256': approval['sha256'], 'approved_at': approval.get('at'),
+             'recorded_at': stamp, 'draft_sha256': sha256(data), 'files': {a['name']: a['sha256'] for a in made['assets']},
+             **({'carousel_receipt_sha256': sha256((Path(base) / carousel).read_bytes() if isinstance(carousel, str) else canonical(carousel))} if carousel else {}),
+             **extras}
+    return data, encode({**{k: v for k, v in receipt.items() if k != 'offday'}, 'offday': bound})
+
+
+def check_not_sealed(folder, call=None):
+    """Refuse when the library already holds this post's sealed manifest.json, or could not be asked. A session's own copy
+    of the folder may not hold it."""
+    import making
+    path = f'3 Posts/{folder.name}/0 Publish/manifest.json'
+    try:
+        status, text = (call or making._engine_call)('GET', '/api/library/file?path=' + urllib.parse.quote(path), None)
+    except making.MakingError as error:
+        raise ManifestError(f'the library could not be asked for a sealed manifest.json, so nothing was written: {error}')
+    if status == 200:
+        raise ManifestError('the library already holds a sealed manifest.json for this post, and a sealed record is never written over')
+    try:
+        code = json.loads(text)['error']['code']
+    except (ValueError, KeyError, TypeError):
+        code = None
+    if status != 404 or code != 'library_file_not_found':
+        raise ManifestError(f'the library could not be asked for a sealed manifest.json (HTTP {status}), so nothing was written')
+
+
+def file_offday(piece_id, folder, engine_api=None, call=None, out=print):
+    """Send the two records into the library through send.py, then bind the post's folder to its record, which is where
+    the board looks for them. Called only with --file."""
+    import making
+    import send
+    try:
+        held = making.post_folder_of(piece_id, call)
+        if held and held != folder.name:
+            raise ManifestError(f'this post is bound to another folder, "{held}". Use that folder')
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in OFFDAY_RECORDS:
+                (Path(tmp) / name).write_bytes((folder / '0 Publish' / name).read_bytes())
+            planned = send.plan(tmp, f'3 Posts/{folder.name}/0 Publish', 'The off-day post\'s finished files and words, for Krish\'s final yes')
+            send.send(planned, engine_api or send.Engine(send.default_client()), out=out)
+        bound = held or making.bind_post_folder(piece_id, folder.name, call)
+    except (send.SendError, making.MakingError) as error:
+        raise ManifestError(str(error))
+    if bound != folder.name:
+        raise ManifestError(f'the records were sent, but the post is bound to another folder, "{bound}"')
 
 
 def self_test():
@@ -628,6 +978,17 @@ def main(argv=None):
     g.add_argument('--express', action='store_true')
     g.add_argument('--deliver', action='store_true')
     g.add_argument('--yes', help='"Krish, YYYY-MM-DD: <his words>" saying yes to this send')
+    o = sub.add_parser('offday', help='the draft and captions receipt of an approved off-day post, beside its finished files')
+    o.add_argument('spec')
+    o.add_argument('--week', required=True, help='the Monday')
+    o.add_argument('--item', required=True, help='off-<day>-<option>, as the board names it')
+    o.add_argument('--queue', required=True, help='what `board_web.py read <Monday> queue` prints')
+    o.add_argument('--folder', required=True, help='the post\'s own folder, with its finished files')
+    o.add_argument('--ideas', help='default: docs/plans/<Monday>-week/ideas.json; for an option the growth repository offered, its growth-offdays file')
+    o.add_argument('--captions', help='channel_captions.py\'s receipt; default: captions.json beside SPEC')
+    o.add_argument('--subject', choices=SUBJECTS, help='a voiceover whose option says no subject')
+    o.add_argument('--repurposes', help='a carousel of a past piece: that piece\'s address')
+    o.add_argument('--file', action='store_true', help='also send the two records to the library, through send.py')
     sub.add_parser('self-test')
     a = ap.parse_args(argv)
     try:
@@ -635,7 +996,7 @@ def main(argv=None):
             bad = self_test()
             print('piece_manifest self-test ' + ('FAILED:\n  ' + '\n  '.join(bad) if bad else 'passed'))
             return 1 if bad else 0
-        if a.cmd == 'draft':
+        if a.cmd in ('draft', 'offday'):
             spec = json.loads(_read(a.spec, 'SPEC').decode('utf-8'))
             # Every channel's words pass the one voice check first (scripts/post-pack/voice_gate.py;
             # Ruling, Krish, 2026-11-09). A hard fail writes nothing; not checked is said, loudly.
@@ -648,6 +1009,27 @@ def main(argv=None):
                 print('piece_manifest: the voice check could not be asked, so nothing was written; say so on the day\'s tab', file=sys.stderr)
                 return 2
             base = Path(a.spec).parent if a.spec != '-' else Path('.')
+            if a.cmd == 'offday':
+                load = lambda path, what: json.loads(_read(path, what).decode('utf-8'))
+                root, folder = Path(__file__).resolve().parents[2], Path(a.folder).resolve()
+                made = offday(spec, load(a.captions or base / 'captions.json', '--captions'), load(a.queue, '--queue'),
+                              load(a.ideas or root / 'docs' / 'plans' / f'{a.week}-week' / 'ideas.json', '--ideas'),
+                              a.week, a.item, folder, base, a.subject, a.repurposes)
+                if a.file:
+                    check_not_sealed(folder)
+                (folder / '0 Publish').mkdir(exist_ok=True)
+                # The receipt first: until the draft beside it is the one it names, nothing reads the pair as this post's.
+                for name, data in zip(OFFDAY_RECORDS, reversed(made)):
+                    write_manifest(folder / '0 Publish' / name, data)
+                print(f'wrote {" and ".join(OFFDAY_RECORDS)} in {folder / "0 Publish"}, draft sha256 {sha256(made[0])}')
+                for flag in repeat_problems(spec, base)[1]:
+                    print(f'repeat gate flag (show it on the hand-off card): {flag}')
+                if a.file:
+                    file_offday(spec['piece_id'], folder)
+                    print('sent both to the library and bound the post\'s folder to its record')
+                else:
+                    print('Nothing was sent. --file sends the two records to the library.')
+                return 0
             data = encode(draft(spec, base))
             Path(a.out).parent.mkdir(parents=True, exist_ok=True)
             write_manifest(a.out, data)

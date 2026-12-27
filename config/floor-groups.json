@@ -1387,16 +1387,6 @@
       "evolves": "words_add"
     },
     {
-      "key": "bold_predictions_e261203",
-      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-03)",
-      "never_beneath": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question.",
-      "check": "Read the close and every line: no call, date, odds, confidence number or score anywhere; the piece lands on an insight and an open question.",
-      "members": [
-        "s9cb62005d2"
-      ],
-      "evolves": "bold_predictions"
-    },
-    {
       "key": "covers_personality_e261203",
       "title": "Covers with the house's personality, for every crop (evolution, week of 2026-12-03)",
       "never_beneath": "Covers and thumbnails are bold and on-brand, with plainly dressed people, drawn for each platform's real crop (wide and vertical), labelled by surface, and end cards designed into the reader's flow.",
@@ -1497,27 +1487,6 @@
         "sacbaefa14a"
       ],
       "evolves": "words_add"
-    },
-    {
-      "key": "clear_on_one_hearing_e261205",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-05)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s033c20b175"
-      ],
-      "evolves": "clear_on_one_hearing"
-    },
-    {
-      "key": "his_voice_e261205",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-05)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s49e0752d42",
-        "s647d74e5b3"
-      ],
-      "evolves": "his_voice"
     },
     {
       "key": "motion_fast_full_e261205",
@@ -1633,16 +1602,6 @@
       "evolves": "his_voice"
     },
     {
-      "key": "new_brand_261220",
-      "title": "New: brand (week of 2026-12-20)",
-      "never_beneath": "Never leave a specified color treatment, like a burnt gradient, unapplied in favor of flat block colors; always apply the agreed treatment consistently.",
-      "check": "Compare the delivered colors against the approved treatment spec and confirm gradients or effects are present where required, not flat blocks.",
-      "members": [
-        "sc8e8ffc38a"
-      ],
-      "near": "house_brand_e261123_e261126"
-    },
-    {
       "key": "new_edit_av_261220",
       "title": "New: edit av (week of 2026-12-20)",
       "never_beneath": "Never mix caption, animation, and motion treatments inconsistently within a cut; always make caption, animation, and motion styles match the script, shot style, and agreed template for one coherent, minimal look.",
@@ -1674,8 +1633,6 @@
         "sb6ecf749ed",
         "sc19c679cf4",
         "sccb8d51c23",
-        "se04d168ae7",
-        "se778251364",
         "se9729edea4"
       ],
       "near": "new_layout_261202"
@@ -1741,27 +1698,6 @@
       ]
     },
     {
-      "key": "real_evidence_e261220",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-20)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "s1c2ad34d4b",
-        "s59a0c8ea15"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "shape_e261220",
-      "title": "Hook first, one story, one close (evolution, week of 2026-12-20)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "sba1174ffd4"
-      ],
-      "evolves": "shape"
-    },
-    {
       "key": "words_add_e261220",
       "title": "On-screen words add, never repeat (evolution, week of 2026-12-20)",
       "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
@@ -1772,22 +1708,11 @@
       "evolves": "words_add"
     },
     {
-      "key": "bold_predictions_e261223",
-      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-23)",
-      "never_beneath": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question.",
-      "check": "Read the close and every line: no call, date, odds, confidence number or score anywhere; the piece lands on an insight and an open question.",
-      "members": [
-        "sc6d0d35fd6"
-      ],
-      "evolves": "bold_predictions"
-    },
-    {
       "key": "clean_picture_e261223",
       "title": "A clean picture and seamless joins (evolution, week of 2026-12-23)",
       "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
       "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
       "members": [
-        "s963af7a224",
         "see130d16ae"
       ],
       "evolves": "clean_picture"
@@ -1799,11 +1724,8 @@
       "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
       "members": [
         "s04307daf5a",
-        "s2a6410ed20",
         "s9efeb723c5",
         "sc1e5d12f0a",
-        "sdc8e2bb663",
-        "se2d2801bfc",
         "sf14b2de72f",
         "sf63446606e"
       ],
@@ -1819,11 +1741,7 @@
         "s2d9ce2c5e2",
         "s42d0060211",
         "s54b2b7d981",
-        "s6c328ac6e6",
-        "s742c3343c8",
-        "s74f8273243",
-        "sdc64297b99",
-        "sdcb2d35072"
+        "s6c328ac6e6"
       ],
       "evolves": "his_voice"
     },
@@ -1833,7 +1751,6 @@
       "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
       "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
       "members": [
-        "s53b7db6489",
         "s806482020a"
       ],
       "evolves": "motion_fast_full"
@@ -1847,7 +1764,6 @@
         "s00b411d9c7",
         "s07ebc4d866",
         "s247f4e2b4a",
-        "s5dbd6b3df6",
         "s699157d1ee",
         "s7eb5664f9a"
       ],
@@ -1880,17 +1796,13 @@
       "never_beneath": "Never force feedback into Y/N buttons when open reflection is wanted; always provide an open text box for retrospective comments.",
       "check": "Open the feedback component and confirm it is a free-text field, not a binary button pair, wherever reflective input is expected.",
       "members": [
-        "s0282144025",
         "s2a45f11921",
         "s407979705d",
         "s62e29fca7e",
         "s9563739fbd",
-        "s962dfda004",
         "sadbd1eecd6",
         "sc27806f469",
-        "sc7b03af8a0",
-        "sf361a3be53",
-        "sfaac97cbd7"
+        "sc7b03af8a0"
       ],
       "near": "new_layout_261202"
     },
@@ -1900,12 +1812,7 @@
       "never_beneath": "Never force one cover image across every platform's crop box; always produce cover art sized correctly for each platform's exact dimensions.",
       "check": "Upload the cover to the actual platform (Substack, feed, share) and confirm no edge or text is cropped before publishing.",
       "members": [
-        "s3d435afa8e",
-        "s7d37ac83c3",
-        "s88578184de",
-        "sab8defd6bb",
-        "sc440c0c3e7",
-        "sfa6c39d4cd"
+        "s3d435afa8e"
       ],
       "near": "new_packaging_261205"
     },
@@ -1944,7 +1851,6 @@
       "never_beneath": "Never publish a cut without screening its opening frames for visual errors; always review the full export start to finish before release.",
       "check": "Watch the first 3 seconds of the exported file on the target platform and listen with captions on; confirm the opening image makes sense and subtitles match the transcript before it goes out.",
       "members": [
-        "s2869c8680f",
         "sc4f13fa353"
       ],
       "near": "new_whole_cut_261220"
@@ -1955,14 +1861,7 @@
       "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
       "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
       "members": [
-        "s0d4e09d0b7",
-        "s212883e8ef",
-        "s2a071ac8bf",
         "s699a80a872",
-        "s922c6a9c1e",
-        "s9e2e705e9c",
-        "scf9415218f",
-        "sda4d2fef7d",
         "sfcbfc4a498"
       ],
       "evolves": "real_evidence"
@@ -1974,9 +1873,7 @@
       "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
       "members": [
         "s53720acb5a",
-        "s7b72f01598",
-        "sa73066462e",
-        "sfa14f1bfeb"
+        "sa73066462e"
       ],
       "evolves": "shape"
     },
@@ -1986,22 +1883,9 @@
       "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
       "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
       "members": [
-        "s10aaece38e",
-        "s1282ff98a5",
-        "s5faff99ad6"
+        "s1282ff98a5"
       ],
       "evolves": "words_add"
-    },
-    {
-      "key": "bold_predictions_e261224",
-      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-24)",
-      "never_beneath": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question.",
-      "check": "Read the close and every line: no call, date, odds, confidence number or score anywhere; the piece lands on an insight and an open question.",
-      "members": [
-        "s239d06afc3",
-        "s29450b8da4"
-      ],
-      "evolves": "bold_predictions"
     },
     {
       "key": "clean_picture_e261224",
@@ -2009,11 +1893,7 @@
       "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
       "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
       "members": [
-        "s2b0ffea3e8",
-        "s87f3dca782",
-        "s8ff83808cb",
         "s9161a058e4",
-        "seb1c5fbbcd",
         "see6247e3dd"
       ],
       "evolves": "clean_picture"
@@ -2024,26 +1904,13 @@
       "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
       "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
       "members": [
-        "s05e9299c47",
         "s16940f423c",
         "s2306adf9d4",
         "s31c90e069c",
-        "s4b4f216f73",
-        "s4fd1246eae",
-        "s5aaa09c3e7",
-        "s6816a1f820",
-        "s6dafca7c15",
-        "s81bd74bba6",
         "s97c6634624",
-        "sa900b7a156",
         "saab5a6101c",
-        "sbda4bccb17",
         "sc3d4c0fbe6",
-        "sd035984c20",
         "sd1836b6a3d",
-        "sd3f6e8b428",
-        "sf61eccd26a",
-        "sf67cbd25b9",
         "sf8d79bb622"
       ],
       "evolves": "clear_on_one_hearing"
@@ -2055,21 +1922,12 @@
       "check": "One cover per surface and crop; passes the visual gate; no raw URL over a photo.",
       "members": [
         "s0e714a0416",
-        "s1f45f132a2",
         "s2a0a89728b",
-        "s3e713323b8",
-        "s40dcfd206b",
         "s6355854d20",
         "s6738c2acaf",
         "s9f0e6b7107",
-        "sa6d30d6108",
-        "sacac2a22b1",
-        "sc3e0c9f2b8",
         "sc7ac87cdca",
-        "se6aeaa122b",
-        "sec37a9045c",
-        "sf9f0458684",
-        "sfe5be60503"
+        "se6aeaa122b"
       ],
       "evolves": "covers_personality"
     },
@@ -2079,26 +1937,16 @@
       "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
       "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
       "members": [
-        "s081aee8533",
         "s1ba864e39c",
         "s1d6d6d4698",
         "s1db557bebf",
         "s1dc688a628",
         "s1e9883d939",
-        "s37eadb393e",
         "s3b9f32f5d1",
         "s3fab36c666",
-        "s410efa74d6",
-        "s739ddb3373",
-        "s7494409ed2",
         "s83a4f1d932",
-        "s92d8b1534c",
-        "s936fe50876",
-        "saf78eff625",
-        "sc464fdb773",
         "sc7dafc293f",
-        "se26e9ff707",
-        "sfcdb00cfd1"
+        "se26e9ff707"
       ],
       "evolves": "his_voice"
     },
@@ -2109,10 +1957,6 @@
       "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
       "members": [
         "s07262b3b8d",
-        "s2072c29e2d",
-        "s456fddb81c",
-        "s5d848c4a25",
-        "s8254068d8f",
         "safcb3efc54"
       ],
       "evolves": "motion_fast_full"
@@ -2123,26 +1967,13 @@
       "never_beneath": "Never substitute a parent company's logo for the actual product's brand mark on a cover; always use the real, current logo of the specific entity shown.",
       "check": "Check each logo on the cover against the current official logo or wordmark of the exact product, bot, or service being depicted; swap out any parent-company or unrelated mark standing in for it.",
       "members": [
-        "s018a2e1acf",
         "s03fe153b8e",
         "s06fda188e7",
-        "s1430c9bf2d",
         "s226a886bf1",
-        "s28fa8f4b46",
-        "s36237c3d5b",
-        "s43ab960cc0",
-        "s4a4e6ffe51",
-        "s5ec810a94a",
         "s9832539591",
-        "s995a2769a7",
         "sa14416a92c",
         "sac1ea398c8",
-        "sbafe20d201",
-        "sbef956e051",
-        "sc1a3c0ee12",
-        "sd0f6c613ed",
-        "sd8138b19b5",
-        "sf49b1df52f"
+        "sbafe20d201"
       ],
       "near": "house_brand_e261123_e261126"
     },
@@ -2169,29 +2000,15 @@
       "never_beneath": "Always position captions lower on the safe-area caption ladder rather than high on screen; never let captions sit too high leaving the frame feeling empty above.",
       "check": "Check caption vertical placement against the platform's caption-safe ladder guide on export and confirm captions sit in the lower band, not near the top.",
       "members": [
-        "s0b86e6d4c4",
         "s350393e3c6",
-        "s35d6c0040c",
-        "s46151861d2",
-        "s4a2d496a4f",
-        "s60647d07a4",
         "s60a7efd322",
-        "s648557b177",
-        "s651237d547",
         "s67cb11a8a7",
-        "s7e836a9347",
         "s7f526b0462",
-        "s8867579567",
         "s8bf459fdd7",
         "s8c1074952a",
-        "s8cddc588af",
-        "s9949841dd2",
         "sb03e56da41",
         "sd185fa41d6",
-        "se0ab157f3f",
-        "sf074c3bf07",
-        "sf32dcfbfa5",
-        "sf5c48eee06"
+        "sf074c3bf07"
       ],
       "near": "new_layout_261202"
     },
@@ -2217,43 +2034,15 @@
       "near": "new_process_261123"
     },
     {
-      "key": "new_whole_cut_261224",
-      "title": "New: whole cut (week of 2026-12-24)",
-      "never_beneath": "Never let a long-form video stay boring across its runtime; always keep the full cut engaging from start to finish.",
-      "check": "Watch the entire video at normal speed and note any stretch where attention drops; re-cut or trim until pacing holds throughout.",
-      "members": [
-        "sc29f6cf228"
-      ],
-      "near": "new_whole_cut_261220"
-    },
-    {
       "key": "real_evidence_e261224",
       "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-24)",
       "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
       "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
       "members": [
         "s1981076b48",
-        "s2d5dac7003",
         "s332f38721f",
-        "s40c0f507ea",
-        "s4284e96a33",
-        "s4660e1f896",
         "s46be9e8aa5",
-        "s4a882ccd6b",
-        "s50a246f546",
-        "s535c7b0c6c",
-        "s8126a58310",
-        "s90a7b1789e",
-        "s90f9a94920",
-        "s9e44614f4d",
-        "s9fe26fef52",
-        "sc2431fa4ea",
-        "sd5170edfcf",
-        "sddf5b18388",
-        "se0011f4a18",
-        "se4f63b171a",
-        "sf2b2cb508e",
-        "sfc3efc49fa"
+        "s9fe26fef52"
       ],
       "evolves": "real_evidence"
     },
@@ -2263,23 +2052,12 @@
       "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
       "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
       "members": [
-        "s037a8cf064",
         "s139ad016e4",
         "s28a3a5be48",
-        "s312bad0460",
-        "s36e2587d3f",
-        "s4421c90f19",
-        "s4f2b208494",
         "s55ceca433d",
-        "s64f34d86a5",
         "s693cb5c24c",
         "s9be57c62be",
-        "s9e60f0f224",
-        "sa2d1243e0a",
-        "safe26c7570",
-        "sb70fd46eea",
-        "sd807bf2861",
-        "se3e0cd5dfe"
+        "safe26c7570"
       ],
       "evolves": "shape"
     },
@@ -2289,26 +2067,338 @@
       "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
       "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
       "members": [
-        "s0493403cb9",
-        "s0dc84adc75",
         "s2d61bb5d9f",
-        "s423a1f2b5b",
-        "s5516541b62",
-        "s623ffad7a8",
-        "s69407d3a3a",
         "s734ada4d81",
-        "s89431bde31",
         "s8c158404ea",
         "s9419d685d1",
         "s956662af6d",
-        "s987af1fe5e",
         "scefde4cc00",
-        "sd50e8e88f5",
-        "sdb3fbd3bc8",
         "se04ccf3df6",
         "se12cf1addb",
-        "se6219ce67b",
-        "sf008a3a2f4"
+        "se6219ce67b"
+      ],
+      "evolves": "words_add"
+    },
+    {
+      "key": "bold_predictions_e261227",
+      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-27)",
+      "never_beneath": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question.",
+      "check": "Read the close and every line: no call, date, odds, confidence number or score anywhere; the piece lands on an insight and an open question.",
+      "members": [
+        "s4f2de1fa89",
+        "s9987e335fd",
+        "saf1010e300"
+      ],
+      "evolves": "bold_predictions"
+    },
+    {
+      "key": "clean_picture_e261227",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-12-27)",
+      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
+      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
+      "members": [
+        "s494c2636ea",
+        "s59b66576ea",
+        "s73d693be1c",
+        "seea3a219e7",
+        "sf1f5cb1138"
+      ],
+      "evolves": "clean_picture"
+    },
+    {
+      "key": "clear_on_one_hearing_e261227",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-27)",
+      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
+      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
+      "members": [
+        "s0f262410f7",
+        "s26823da06c",
+        "s2c620bc8be",
+        "s31fecc5b0b",
+        "s34a140e102",
+        "s3fba0ac804",
+        "s45c84d21c4",
+        "s7b815e202c",
+        "s8a93d22a96",
+        "s91871a9ce8",
+        "s9a8ee8e715",
+        "sa69e00fd4e",
+        "sb592f24137",
+        "sbdb05be500",
+        "sc4cc77fdea",
+        "sc70e429b53",
+        "scbc87a961f",
+        "scd4449e985",
+        "sde5b1ad4b3",
+        "seae644b9d1",
+        "sf71b2e9249",
+        "sfa56a106a8"
+      ],
+      "evolves": "clear_on_one_hearing"
+    },
+    {
+      "key": "his_voice_e261227",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-27)",
+      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
+      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
+      "members": [
+        "s08b98e705a",
+        "s0d29bd16d2",
+        "s275a2db852",
+        "s2a5682aaf8",
+        "s5306a416b0",
+        "s77168a2583",
+        "s7a3b94e072",
+        "s8bfeaf5536",
+        "sb418bfa745",
+        "sb78f38fe1c",
+        "sc289d4a6a3",
+        "sc552ac88a4",
+        "sc84679f127",
+        "sec3752860b",
+        "seee5797f56",
+        "sf40aee393a",
+        "sf576a67135",
+        "sf64c9496ec",
+        "sff25a9f482"
+      ],
+      "evolves": "his_voice"
+    },
+    {
+      "key": "motion_fast_full_e261227",
+      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-27)",
+      "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
+      "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
+      "members": [
+        "s2269567e47",
+        "s22c2b64205",
+        "s3e504b62f8",
+        "s416fa4731b",
+        "s4f83d7ca23",
+        "s5bdad3ff4f",
+        "s5f2cb660d2",
+        "s7f2336a74a"
+      ],
+      "evolves": "motion_fast_full"
+    },
+    {
+      "key": "new_brand_261227",
+      "title": "New: brand (week of 2026-12-27)",
+      "never_beneath": "Never mention Krish's name within an article's on-page copy or graphics; always keep personal references out of the published text.",
+      "check": "Read every headline, panel, and caption in the finished article for 'Krish' or personal first-person references before publishing.",
+      "members": [
+        "s177f34e659",
+        "s18270e5278",
+        "s1a1ed7a8b7",
+        "s1a5f7330d6",
+        "s1f4e2b63e3",
+        "s39929ac012",
+        "s477adc9003",
+        "s5209b686f9",
+        "s587cdf9b1d",
+        "s68cbdea582",
+        "s79a6d369e4",
+        "s88e8343899",
+        "s8966890378",
+        "s93c557d8b4",
+        "s9aa6aa4634",
+        "sa73d07da47",
+        "saff592525c",
+        "sb30b2c766a",
+        "sba60e83d08",
+        "sc229c1c091",
+        "sc3633ee513",
+        "sc637fd1b90",
+        "scb13e71536",
+        "se4b69fa604"
+      ],
+      "near": "house_brand_e261123_e261126"
+    },
+    {
+      "key": "new_edit_av_261227",
+      "title": "New: edit av (week of 2026-12-27)",
+      "never_beneath": "Never let background music volume swing erratically up and down through a cut; always give it a smooth, controlled arc that stays steady under the voice and only rises at transitions or the end.",
+      "check": "Listen to the full mix while watching the volume meter, confirming the music holds a smooth arc with no erratic swings and only rises at transitions.",
+      "members": [
+        "s0a6311aee1",
+        "s32554be0cd",
+        "s6632024235",
+        "s70d6ffb370",
+        "sa0161a9076",
+        "saaa4e377e3",
+        "sc84587b48f",
+        "se02919f384"
+      ],
+      "near": "new_edit_av_261126"
+    },
+    {
+      "key": "new_layout_261227",
+      "title": "New: layout (week of 2026-12-27)",
+      "never_beneath": "Never leave a key visual element sized too small to read; always scale it for full legibility.",
+      "check": "Open the final export at normal viewing size and inspect every graphic or image element on screen; confirm each is large enough to read clearly without zooming in, compared to surrounding elements.",
+      "members": [
+        "s0beff41f5d",
+        "s2d4a9abbee",
+        "s2f0b4c4638",
+        "s35546b6be5",
+        "s3aa219dc68",
+        "s5641c9394c",
+        "s5b08083faa",
+        "s6468700be6",
+        "s785ad4c85d",
+        "s7c0f2aa5e7",
+        "s80b24eb9bc",
+        "s8290904b14",
+        "s92241beb6e",
+        "s93cd89f90b",
+        "safc1726a70",
+        "sb03363e2c0",
+        "sb2d26b5966",
+        "sbcee067422",
+        "sbd1acdef89",
+        "sd0e803885d",
+        "sd552d799d3",
+        "se3fc3d56bc"
+      ],
+      "near": "new_layout_261202"
+    },
+    {
+      "key": "new_packaging_261227",
+      "title": "New: packaging (week of 2026-12-27)",
+      "never_beneath": "Never use a segment eyebrow or label that belongs to a different segment; always match the eyebrow to the segment the piece actually belongs to.",
+      "check": "Check the eyebrow or label text on the finished card against the segment name the piece is published under; confirm they match before delivery.",
+      "members": [
+        "s18c4de7864",
+        "s26ab13022c",
+        "s282106e1bc",
+        "s2dbece2101",
+        "s37ba41d3c9",
+        "s4f5e996314",
+        "s5436912e1d",
+        "s5512fac040",
+        "s6313b3a50f",
+        "sb4490b995d",
+        "sbd8f6b4854",
+        "sc51f4fd64d",
+        "sc62c163869",
+        "sc9977f2b3b",
+        "scd00c3e16e",
+        "sd134e3e12e",
+        "sd28c5be9f0",
+        "se95d0fd170"
+      ],
+      "near": "covers_personality_e261224"
+    },
+    {
+      "key": "new_process_261227",
+      "title": "New: process (week of 2026-12-27)",
+      "never_beneath": "Never deliver a mock that fails to represent the real design or ignores prior feedback; always produce mocks quickly that accurately reflect what will be built and incorporate previous notes.",
+      "check": "Compare the mock against the last round of feedback and against what will actually be built; confirm it took reasonable time to produce and clearly shows the intended design.",
+      "members": [
+        "s0a8540625d",
+        "s0c99e8623d",
+        "s2bd04bdd40",
+        "s3a082ba62e",
+        "s5fda4e27c5",
+        "s63ec33104e",
+        "s738f586518",
+        "s78303b1958",
+        "s81e461006f",
+        "s8e854292b9",
+        "s99095e3258",
+        "s9c56b1958d",
+        "sda2514228d",
+        "se97fce833b"
+      ],
+      "near": "new_process_261123"
+    },
+    {
+      "key": "new_whole_cut_261227",
+      "title": "New: whole cut (week of 2026-12-27)",
+      "never_beneath": "Always keep caption, motion and camera-shot treatments mutually consistent and minimal; never combine clashing styles like oversized caption animations with 3D visuals.",
+      "check": "Watch the full cut and check that caption style, motion style and the way it was shot all feel like one coherent design language, not a mix of competing loud treatments.",
+      "members": [
+        "s100652f299",
+        "s4203c9e001"
+      ],
+      "near": "new_whole_cut_261220"
+    },
+    {
+      "key": "real_evidence_e261227",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-27)",
+      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
+      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
+      "members": [
+        "s17fecc224e",
+        "s2412321a8a",
+        "s2ae590a163",
+        "s2e3a302ca6",
+        "s4564082dd6",
+        "s4e9f0a4b26",
+        "s691073a2eb",
+        "s72f9356fa2",
+        "s749c8944b1",
+        "s7ccda5d12f",
+        "s8472190d15",
+        "s8e24ed910b",
+        "sae1fc8cfb6",
+        "sbc1ba6b0ac",
+        "sc6238eef6f",
+        "sebed854834",
+        "sf70db3b1bb",
+        "sfe4a641317"
+      ],
+      "evolves": "real_evidence"
+    },
+    {
+      "key": "shape_e261227",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-27)",
+      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
+      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
+      "members": [
+        "s217e1ddafa",
+        "s30c2b4c276",
+        "s4ba993569e",
+        "s6a25580461",
+        "s6b395cb2b6",
+        "s752b74c7ce",
+        "s8acec1a022",
+        "s8d9f514c34",
+        "s9b0b728a49",
+        "sc190846c64",
+        "sc1d5bfce81",
+        "sd0b6bc90eb",
+        "sf5458bc795",
+        "sf7c7573de9",
+        "sf94a5a9079"
+      ],
+      "evolves": "shape"
+    },
+    {
+      "key": "words_add_e261227",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-27)",
+      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
+      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
+      "members": [
+        "s0e45158fed",
+        "s19d601422e",
+        "s24810ef966",
+        "s29df8df0d0",
+        "s2e78d4ae40",
+        "s4425b3b7e2",
+        "s5870d722f1",
+        "s7534a4addb",
+        "s7a58e3bf29",
+        "s853e175264",
+        "s947613c82f",
+        "s95204d98fa",
+        "sa1d2d400c1",
+        "sa3f4f47875",
+        "sae6dcab61e",
+        "sc4a78270ea",
+        "sca456026d0",
+        "sd9c4513f99",
+        "sf4ea7d262a"
       ],
       "evolves": "words_add"
     }
@@ -2574,6 +2664,51 @@
     {
       "key": "motion_fast_full_e261220",
       "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-20)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "bold_predictions_e261203",
+      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-03)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "clear_on_one_hearing_e261205",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-05)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "his_voice_e261205",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-05)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "new_brand_261220",
+      "title": "New: brand (week of 2026-12-20)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "real_evidence_e261220",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-20)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "shape_e261220",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-20)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "bold_predictions_e261223",
+      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-23)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "bold_predictions_e261224",
+      "title": "No predictions: an insight and an open question (evolution, week of 2026-12-24)",
+      "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "new_whole_cut_261224",
+      "title": "New: whole cut (week of 2026-12-24)",
       "why": "every member was retired by a newer floor"
     }
   ]

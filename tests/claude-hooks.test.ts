@@ -91,6 +91,10 @@ describe('taste-guard', () => {
     expect(hook('taste-guard.mjs', write(join(repoRoot, 'docs', 'NORTH_STAR.md'), 'x'))?.permissionDecision).toBe('deny')
     expect(hook('taste-guard.mjs', write('apps/control-plane/api/_houseRules.ts', 'x'))?.permissionDecision).toBe('ask')
     expect(hook('taste-guard.mjs', write('config/title-verdicts.json', '{}'))?.permissionDecision).toBe('ask')
+    // The two switches: his approved files opened to the growth repository, and his final yes on an off-day post.
+    const switches = hook('taste-guard.mjs', write('config/growth-week-package.json', '{"offday_final_yes":{"enabled":true}}'))
+    expect(switches?.permissionDecision).toBe('ask')
+    expect(switches?.permissionDecisionReason).toMatch(/weekly package.*Approve for publish press on off-day posts/)
     expect(hook('taste-guard.mjs', write('supabase/migrations/20990101000000_x.sql', "update venture_formats set mandate = 'x';"))?.permissionDecision).toBe('ask')
   })
   it('knows a guarded file in any worktree of this repository, and nothing in another repository', async () => {
