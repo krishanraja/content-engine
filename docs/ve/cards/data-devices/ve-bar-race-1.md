@@ -14,7 +14,13 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # bar_race: ranked bars that change places from one sourced date to the next
 
 ## Goal
-Build device `bar_race`. leaderboard is close, but holds only two orders, takes its values from params as shares from 0 to 1, prints no figures and knows no dates.
+Finish device `bar_race` (built once on this branch). Its state, timing and refusals are right: keep them. Its picture failed: the period sat on the title in 1920x1080, names were in the serif face, figures waited in a far column, two rows made slabs, and the source ran to two lines. Rebuild the drawing only:
+
+- Header: the period stands at the top right in Anton at the title's size, on the title's first line. The title wraps in the width left of it, at least 32 px away. The unit has its own line under the title. The source has the last line alone.
+- Rows share the height between. A bar is 72% of its row, never thicker than 110 px, and the rows are centred when that leaves room.
+- The name is left of the axis and the figure 12 px right of the bar's end, both centred on the bar and moving with it. The longest bar leaves room for the widest figure.
+- The highlighted row is drawn last, so it passes in front. A row that another passes over is hidden behind it: put a plain ink panel behind the highlighted row's name and figure while it moves.
+- Before a highlight every bar is the grey; no bar is ever cream.
 
 Dataset rows are labelled `<period>|<name>`, for example `2024|Alpha`. Params: `periods` in order (2 to 12), `names` (2 to 10), `show` (how many bars, at most 7) and `title`.
 
@@ -32,7 +38,7 @@ Fixed on purpose, whatever the motion style: the 18 frames of `move`, because cu
 Make index.tsx, schema.ts, state.ts, fixture.json and device.test.ts; add one line to registry.ts, the verbs to config/ve/devices.json and verbs.test.ts, and a full entry to config/ve/device-catalogue.json, then run `python scripts/ve/device_catalogue.py --render`.
 
 ## Contract
-Device rules: apps/renderer/src/engine/devices/CONTRACT.md; motion: docs/ve/MOTION_STANDARD.md. The device is a pure function of its props and the frame: no useCurrentFrame, Math.random, wall clock, fetch or `f % N`. Timing comes from `progress` and `MOTION` in clock.ts, read at draw time, except the frame counts the goal calls fixed. Colours only from `tokens`; mint marks the one answer. Lay out 1080x1920 and 1920x1080 separately and fill a layout region (kit/layout.ts isRegion, kit/regionFit.tsx).
+Device rules: apps/renderer/src/engine/devices/CONTRACT.md; motion: docs/ve/MOTION_STANDARD.md. The device is a pure function of its props and the frame: no useCurrentFrame, Math.random, wall clock, fetch or `f % N`. Timing comes from `progress` and `MOTION` in clock.ts, read at draw time, except the frame counts the goal calls fixed. Colours only from `tokens`; mint marks the one answer. Meet every line of "Picture rules" in CONTRACT.md and test each. Lay out 1080x1920 and 1920x1080 separately and fill a layout region (kit/layout.ts isRegion, kit/regionFit.tsx).
 Design idea from HyperFrames `registry/blocks/bar-chart-race`, commit 199c12c743425dcdbef7feecef6284c3b3998b9e, Apache-2.0 (github.com/heygen-com/hyperframes). Name it in the header comment of index.tsx. Rebuild the idea; copy no code, GSAP, link or demo number.
 Test values are round and labelled `TEST DATA`; they never reach a piece.
 

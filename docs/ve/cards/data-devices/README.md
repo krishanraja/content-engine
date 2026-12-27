@@ -2,7 +2,9 @@
 
 These eight build cards give the video engine (ve) the graphics it lacks for explaining sourced numbers, places,
 processes and real screens. Each `*.fields.json` is a card's source, and `ve card` writes the `.md` beside it.
-Nothing here has been built. Each design idea comes from one or more items of the HyperFrames registry
+`ve-data-chart-1` was built four times on 27 December 2026 and sent back each time on its
+pictures; what went wrong is now "Picture rules" in the device contract, which every card here asks for. Krish asked
+for all eight that day ("Finish it all."). Each design idea comes from one or more items of the HyperFrames registry
 (github.com/heygen-com/hyperframes, commit 199c12c, Apache-2.0); the cards name them and forbid copying their code or
 their demo numbers.
 
@@ -25,7 +27,9 @@ never shade a country.
 
 ## How to build one
 
-Build one card at a time and merge it before the next, because every card edits the device lists and the catalogue page.
+The cards may be queued together: each is built from main in its own folder. Every card adds its lines to the same
+device lists and catalogue page, so the session that checks them merges one branch at a time, keeps both sides of those
+lists, and writes the catalogue page again with `python scripts/ve/device_catalogue.py --render`.
 Do not start while a piece is being made (the engine freeze, `config/failures.json` F33).
 
 1. Merge this folder to main; the home computer reads each card from there.
