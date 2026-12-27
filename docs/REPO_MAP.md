@@ -6503,6 +6503,18 @@ Idea: HyperFrames world-map and us-map-flow, commit 199c12c743425dcdbef7feecef62
 - `function mapLayout(box: Box, state: ReturnType<typeof mapState>)`
 - `function Device(props: DeviceProps)`
 
+### `apps/renderer/src/engine/devices/place_map/labels.ts`
+
+- `type Dot = { id: string; x: number; y: number; radius: number }`
+- `type Words = { name: string; figure: string }`
+- `type Style = { nameSize: number; figureSize: number; inline: boolean }`
+- `type Spot`
+- `type Measure`
+- `const GAP`
+- `const apart = (a: Box, b: Box, gap = GAP) =>`
+- `function leader(dot: Dot, box: Box)`
+- `function placeLabels(dots: Dot[], words: Map<string, Words>, area: Box, lines: Point[][], style: Style, measure: Measur…`
+
 ### `apps/renderer/src/engine/devices/place_map/land.ts`
 
 Natural Earth land 1:110 million, public domain. Library world-land.svg; source blob 04811d72fff2701ec67587e30ad8942675…
@@ -6601,14 +6613,6 @@ Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
 ### `apps/renderer/src/engine/devices/record_card/state.ts`
 
 - `function recordState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
-
-### `apps/renderer/src/engine/devices/registry.ts`
-
-- `const DEVICES: DeviceRegistry`
-
-### `apps/renderer/src/engine/devices/registry.ts`
-
-- `const DEVICES: DeviceRegistry`
 
 ### `apps/renderer/src/engine/devices/registry.ts`
 
