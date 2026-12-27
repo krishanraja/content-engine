@@ -930,6 +930,22 @@
         "highlight": "The named line stays bright and the others dim on the frame of the cue.",
         "exit": "The graphic has gone 6 frames after the cue."
       }
+    },
+    "place_map": {
+      "use_when": "Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees.",
+      "avoid_when": "Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.",
+      "pairs_with": [
+        "kinetic_stat",
+        "evidence_card"
+      ],
+      "lands_at": {
+        "enter": "MOTION.enterFrames (12 house); opening cues are pre-settled.",
+        "add": "Exactly 8 frames, including in styled cuts.",
+        "connect": "Exactly 18 frames, after both places have landed.",
+        "move": "Exactly 18 frames; dots and labels retain screen size.",
+        "highlight": "The selected place becomes mint within MOTION.slapFrames, 5 frames in house motion.",
+        "exit": "The map disappears within MOTION.exitFrames, 6 frames in house motion."
+      }
     }
   }
 }

@@ -1,5 +1,6 @@
 {
   "devices": {
+    "place_map": {"verbs": ["enter", "add", "connect", "move", "highlight", "exit"]},
     "v5_title": {"verbs": ["enter", "exit"]},
     "v5_why": {"verbs": ["enter", "exit"]},
     "v5_evidence": {"verbs": ["enter", "exit"]},
