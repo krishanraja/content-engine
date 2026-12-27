@@ -14,15 +14,13 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # hub_spokes: one thing joined to many, each landing on its spoken word
 
 ## Goal
-Finish device `hub_spokes` (built once on this branch). Its state, timing and refusals are right: keep them. Its picture failed: words were cut in half, dimmed boxes could not be read, boxes were thin strips, and two nodes left the frame empty. Rebuild the drawing only:
+Finish device `hub_spokes` (built twice on this branch). Its look, boxes, lines, type sizes, state, timing and refusals are right: keep them. Correct only this:
 
-- Centre: a solid cream box, radius 20, its label in Anton 72 (44 in the smaller boxes) in ink, at most two lines.
-- Node: a box, radius 16, filled `tokens.inkSoft` with a 4 px grey outline, its label in Archivo 40 (28) in cream, and under it its figure in Anton 56 (30) with the unit after it in Archivo 28. A logo or picture, 72 px (48), stands left of the label. The highlighted node is filled mint with ink words and no outline.
-- Words and figure are centred in the box as one block, by measured height.
-- Tall frame: the centre is 800 wide and 150 high in the middle. Nodes stand above and below it, half each, the extra one above, two to a row; a row with one node centres it. Rows share the height, 32 px apart; a node is at most 170 high.
-- Every other box: three columns. The centre is in the middle with 28% of the width, 45% of the height at most and never under 120. Nodes fill a left and a right column of 29% each, the extra one left, sharing the height 24 px apart, at most 170 high.
-- Lines have right angles, with one trunk in the free space between the columns (tall) or beside the centre (others), and end on the middle of the node's near edge. Shared trunk pieces lie exactly on each other; the highlighted node's whole line is mint and drawn last.
-- With 2 nodes the drawing may take 30% of the height, else at least half.
+- Figures are refused: five nodes with a figure in 1080x1920, and five in 768x432. When name and figure do not fit one under the other, put them on one line, 16 px apart and centred together: the name (one line, never under 28 px, two lines when the box is high enough), then the figure, then its unit. In a box over 100 px high the figure keeps at least 44 px, else 30. Inner margins may go down to 12 px and the gaps between boxes to 16. All nodes of one drawing use the same arrangement and the same type sizes.
+- The source line is cut at the bottom: its letters below the line fall outside the drawing. Keep 10 px under its baseline.
+- A smaller box that is not a layout region is drawn at 0,0. Place it at `box.left`, `box.top`.
+- The words of the centre box sit 4 px too high. Centre them on the height of their capitals.
+- Test: 2, 5 and 8 nodes, each with and without figures and a source, with `Customer support` and `Meeting notes` among the names, in all four test boxes: none refused, no text outside its box, the whole source line inside the area. Eight nodes with figures in 768x432 may be refused.
 
 Params: `centre` and `nodes` (2 to 8), each with an id, a label of at most 24 letters, optionally one of a registry logo (reuse the resolver in devices/logo_card) or a real picture (EngineImageSchema), and optionally a dataset `row`.
 
