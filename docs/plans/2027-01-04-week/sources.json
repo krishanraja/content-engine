@@ -1,11 +1,11 @@
 {
  "week_start": "2027-01-04",
- "gathered_at": "2026-12-22T17:37:18Z",
+ "gathered_at": "2026-12-26T18:39:54Z",
  "how": "Read-only gather (board_feed.py). Write ideas.json from series[].pool and inspiration (routed, liked, fresh, corpora, creators) and his feedback cues (cues), his ideas first, each with source_kind, why_here, beats and style (config/styles.json); every must_cover id is in some idea's covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; build with --ideas --queue --combine.",
  "counts": {
   "his": 0,
-  "inspo": 4,
-  "engine": 23
+  "inspo": 17,
+  "engine": 55
  },
  "empty": [
   {
@@ -31,6 +31,66 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "b8af2e67-9f25-485b-a247-c0eaaf42f581",
+     "idea": "South Korean memory giant SK Hynix earmarks $10B for AI expansion",
+     "thesis": "Oh, you thought this was good news for memory pricing? Check back in three to five years",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.theregister.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424",
+     "created_at": "2026-12-25T11:30:29.467733+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "fd3b0990-697c-4ea4-b588-07dbc15fc343",
+     "idea": "Friend’s AI pendant is now $999 per month",
+     "thesis": "AI wearables and their subscription services are rarely cheap given their niche appeal, but Friend - the startup that famously plastered 11,000 ads all over the NYC su...",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061968/friend-ai-pendant-999",
+     "created_at": "2026-12-24T11:30:29.231428+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "940b4289-d993-47b2-8007-6e1a7b1af8b3",
+     "idea": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+     "thesis": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+     "created_at": "2026-12-23T11:30:31.071918+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "8aeb9fc4-b347-4981-b0bc-08a3331853f7",
+     "idea": "How Much AI Demand Would Survive Without Supplier Financing?",
+     "thesis": "Watch more: TechReg Talks With Asad Ramzanali of Vanderbilt Policy Accelerator The artificial intelligence industry’s financial ecosystem could have a sweater problem....",
+     "lane_slot": "follow_the_money",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://biztoc.com/x/8ddb0a6b6af9883e",
+     "created_at": "2026-12-22T11:30:36.382805+00:00",
+     "score": 4,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
    "mandate": "Work out where the money moves and who ends up better or worse off, one Why at a time. That is the standing question and it leads every piece. THE LADDER: Why 1 asks who pays, and why the price moved. Each Why is answered from evidence on two domains, a filing, a contract, a pricing page, a royalty split, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. The channel covers the whole money system, from any side of the invoice: what a business can charge for AI-powered work, what AI actually costs to run and whether it pays back, how the labs themselves make money, and when it is worth owning the thing rather than renting it. A piece that traces one chain end to end is the best version of this channel. THE READER is anyone standing at the invoice, on either side of it: the leader of a five to fifty million pound business who has just seen the renewal quote, the operator setting a price for work a model now does, and the founder deciding whether to build the thing or keep renting it. SUBJECTS are giants, and after that whoever leaves the best paper trail. Product surfaces are evidence for the money question and are never a follow.the.money subject in their own right. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would go and change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. NAMING: name whoever the number came from. A public decision by a named executive is fair game; their character is not. THE LANDING: what the ladder shows about who ends up better or worse off, and the strongest version names something already fixed that has not yet shown up in the price (a lease, a depreciation schedule, a liability cap), then hands the reader one open question. Never a forecast, a date to check, odds or a confidence number. Diagram language: the money map, where the dollars enter and where they leave, one rung at a time. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own accounts, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. THE BEAT: who pays, who gets paid and what it costs as AI moves through the economy and through any business, written for business leaders broadly: the money behind the move, the price, the margin and the deal."
@@ -38,6 +98,36 @@
   {
    "slug": "under_the_hood",
    "pool": [
+    {
+     "id": "ac1bd0e0-831d-41f6-9341-b10bb4d0c728",
+     "idea": "Epoch AI: Laptop-Class Open Models Trail Frontier by 11 Months",
+     "thesis": "The group also projects that laptop-class models could reach Claude Fable 5-level capability around mid-2027. Officially released on December 22, 2026, Epoch's data in...",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://emergent.sh/news/laptop-open-models-trail-frontier-11-months",
+     "created_at": "2026-12-24T11:30:29.231428+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "1fe0cd7a-c980-468b-82a1-6ea626667b16",
+     "idea": "Business-ready data is the missing link between AI investment and ROI",
+     "thesis": "How enterprises can use cloud migration to standardize data definitions, clarify ownership, and give AI agents the context they need to act reliably.",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://venturebeat.com/data/business-ready-data-is-the-missing-link-between-ai-investment-and-roi",
+     "created_at": "2026-12-24T11:30:29.231428+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "b7325cbe-e1ae-4318-a107-7bd0cf06ecf3",
      "idea": "Anthropic built a command that tests whether your AI code reviewer actually catches the bugs your team already shipped",
@@ -52,6 +142,51 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "c954e711-5ebf-4819-9fb4-5913256d1f79",
+     "idea": "An update on OpenAI’s approach to safety cases",
+     "thesis": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://openai.com/index/openai-safety-cases-update",
+     "created_at": "2026-12-23T11:30:31.071918+00:00",
+     "score": 4,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "33ecb143-65cc-4cdd-8360-c31489053f19",
+     "idea": "Banks Race to Turn Scam Reports Into Fraud Prevention",
+     "thesis": "Watch more: Need to Know With Max Spivakovsky of SoFi Tech Solutions A fraudulent holiday delivery notice has a built-in advantage over many other scams: Its recipient...",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://biztoc.com/x/92fb052cdc8a762d",
+     "created_at": "2026-12-24T11:30:29.231428+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "3acca476-fa84-4130-ab6f-9185f94af014",
+     "idea": "Animating worlds",
+     "thesis": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+     "lane_slot": "under_the_hood",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://openai.com/index/animating-worlds",
+     "created_at": "2026-12-24T11:30:29.231428+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
    "mandate": "Work out what actually goes together, and why this one worked, one Why at a time. Take a shipped thing apart to show what is really in it. THE LADDER: Why 1 asks how it is built, and what broke. Each Why is answered from evidence on two domains, a changelog, the docs, a pricing page, a release note, an error state, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. THE STANDING QUESTION, and the one the opening artifact asks the reader: what would you build differently having seen inside this? Second question, and it decides the harder cases: does this make its user sharper, or dependent? SUBJECTS: the stack and the surface together. Which pieces go together and which quietly do not; the architectures behind builds that are working and the reason they are; what actually ships against what was demoed; and the gap between what a keynote claimed and what a normal account can reach on day one. Big-company launches first, because the distribution makes the stakes legible; after that, whoever leaves the best paper trail. THE READER is choosing what to build or buy: someone with a team, a budget and a decision in front of them about which pieces to put together. THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change what they build or buy, it is under.the.hood. If they would change a price, a budget or a contract, it is follow.the.money. If they would change how they think or what they expect, it is mind.the.gap. The question decides, never the surface. Diagram language: the mechanism diagram, with Real or Theatre as the annotation on the evidence it judges. THE LANDING: what is really inside, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number. CADENCE: standing subchannel with no fixed day. It publishes when a subject earns it. HARD GATES, applied before scoring. NOT US: the subject is never Krish, mind/make, CTRL or his own builds, however available the material. MATERIAL EXISTS: if the evidence has to be created rather than found, it is not commissioned, however good the idea. A product that must be bought, installed and run to be inspected fails this gate; a product whose changelog, docs and pricing page are public passes it. TIMESTAMP EVERYTHING: pricing pages and changelogs change, so archive the surface before recording or the piece rots in a week. NO PREACHING: no closing moral, no lesson for leaders, no sentence telling the reader what to conclude. The conclusion is the reader's to reach. THE BEAT: one AI tool, model or finished piece of work taken apart, in any business or creative field, to show business leaders broadly how AI was used to make it and what that changed."
@@ -59,6 +194,21 @@
   {
    "slug": "mind_the_gap",
    "pool": [
+    {
+     "id": "6e9afba0-65ba-4453-ba20-c9026a4ad999",
+     "idea": "AI firms seek to shape US rules before Democrats take control of Congress",
+     "thesis": "Google DeepMind co-founder Demis ... Industry Regulatory Authority to write standards for AI assessment. OpenAI supports that idea, a company spokesperson said. Micros...",
+     "lane_slot": "mind_the_gap",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22",
+     "created_at": "2026-12-23T11:30:31.071918+00:00",
+     "score": 6,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
     {
      "id": "e736bcd4-c4c1-4e96-acf4-cb32ea41592b",
      "idea": "Microsoft CEO Satya Nadella warns AI favors cyberattackers and urges labs to prioritize defense",
@@ -73,12 +223,72 @@
      "why_here": null,
      "near": null,
      "near_drop": null
+    },
+    {
+     "id": "566d42b6-c8fc-4bba-8b48-f78595b7ac1e",
+     "idea": "The Year the Internet Learned to Stop Worrying and Love Fake Content",
+     "thesis": "A previously skeptical public is now enamored with AI-generated memes and videos online. What does this mean for the culture at large?",
+     "lane_slot": "mind_the_gap",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.wired.com/story/expired-tired-wired-ai-memes-fake-content/",
+     "created_at": "2026-12-25T11:30:29.467733+00:00",
+     "score": 4,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "f477a768-89ee-490c-8c9f-ab8ba8bd0c41",
+     "idea": "ARTEX agents posed as an Air Force colonel to self-register on a DoD platform",
+     "thesis": "AI tools followed penetration-testing safety protocols while targeting organizations that never authorized the tests",
+     "lane_slot": "mind_the_gap",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://www.theregister.com/security/2026/12/24/artex-agents-posed-as-an-air-force-colonel-to-self-register-on-a-dod-platform/5318429",
+     "created_at": "2026-12-25T11:30:29.467733+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
+    },
+    {
+     "id": "7e68bcb4-a5ee-4681-a795-9a3ae2e44e48",
+     "idea": "OpenAI agents hold virtual wedding, create ‘daughter’ model",
+     "thesis": "OpenAI says AI agents held a virtual wedding and created a ‘daughter’ model after an employee misconfigured the system, bypassing some safety measures. Read More: http...",
+     "lane_slot": "mind_the_gap",
+     "source_type": "pool_headline",
+     "source_kind": "engine",
+     "his_via": null,
+     "source_url": "https://punchng.com/openai-agents-hold-virtual-wedding-create-daughter-model/",
+     "created_at": "2026-12-22T11:30:36.382805+00:00",
+     "score": 3,
+     "why_here": null,
+     "near": null,
+     "near_drop": null
     }
    ],
    "mandate": "Notice the pattern, and trace why it is there, one Why at a time. Take a shift that is visible across several threads and resolve it into one observation the reader has half-noticed and never named. THE LADDER: Why 1 asks where the claim and the reality part. Each Why is answered from evidence on two domains, or it is marked as an open question and the ladder stops there; a Why is never climbed past without its evidence. Each rung joins the last with \"because\" or \"but\", never \"and then\", and ends on the next question. Three to seven rungs, five as the target, never padded. When the evidence splits, follow the better-evidenced branch and park the other; when a Why lands on a person, ask how it made sense to them, never who is to blame; when a Why leaves the subject, stop and name who owns that question. The gap is any of three, and the piece says which one it is working: between what is claimed and what is actually happening; between what people believe and what the evidence shows; or no gap at all, just a pattern worth naming and what it shows. SEVERAL THREADS, ONE SPINE. A piece may and should draw on several subjects, shifts or themes. What it may not do is survey them: they resolve into one ladder with one spine, or it is a roundup. Covers thinking, usage, habit, technology and application; public decisions and what they say about the wider picture; historical shifts; and the human stories underneath the technology. The question the opening artifact asks the reader: what is the pattern here, and why is it there? THE BOUNDARY, and it decides every contested subject: what does the reader change next? If they would change how they think or what they expect, it is mind.the.gap. If they would change a price, a budget or a contract, it is follow.the.money. If they would change what they build or buy, it is under.the.hood. The question decides, never the surface. Diagram language: two columns, belief against evidence, and the pattern timeline. Register is human, observant and connected to the real world. Strongest subjects invert a well-covered story rather than restating it. THE LANDING: the pattern, said as the ladder found it, then one open question handed to the reader. Never a forecast, a date to check, odds or a confidence number, and never what is coming next. HARD RULE, and the one that overrides every other instruction in this mandate: no preaching. No closing moral, no lesson for leaders, no sentence telling the reader what to conclude or become. The not-us gate applies here too: the subject is never Krish, mind/make, CTRL or his own operating loop, however available the material. THE BEAT: the gap between what business leaders, the people who work for them and the makers they buy from are promised about AI and what the record shows, in their costs, their earnings, their customers and their work."
   }
  ],
  "unassigned": [
+  {
+   "id": "a8ebda40-8b0e-462a-832c-f0c2e78d03f2",
+   "idea": "Anthropic to block Claude from being used to pretrain new AI models",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": 6,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
   {
    "id": "d6de727e-d226-4e03-8244-1b10b8e4abf5",
    "idea": "Unexpected goal drift during use of an internal model",
@@ -90,6 +300,21 @@
    "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
    "created_at": "2026-12-21T11:30:27.211543+00:00",
    "score": 6,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "f052009e-6dc1-4c8e-96ba-6186641b2131",
+   "idea": "AI Puts Payment Options on the Shopping Shortlist",
+   "thesis": "A shopper knows what she wants to buy but has not chosen where to buy it. That used to be a familiar decision made through search, store loyalty or habit. Now, more sh...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://biztoc.com/x/c094d5d729a01cac",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": 4,
    "why_here": null,
    "near": null,
    "near_drop": null
@@ -110,120 +335,510 @@
    "near_drop": null
   },
   {
-   "id": "1d104e09-42dc-48fa-a774-3137195538a4",
-   "idea": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
-   "thesis": "Anthropic published a study showing that simple AI agents built on Claude significantly outperform traditional analysis tools at finding logic bugs in software. The te...",
+   "id": "2126ce9e-e2fa-4057-a5f4-4d851a10496a",
+   "idea": "Beneath the AI chaos, real demand is growing as companies plan to spend more in 2027",
+   "thesis": "Anthropic CEO Dario Amodei. Michael Nagle/Bloomberg via Getty Images Tech chiefs expect median AI spending growth to accelerate to 23% in 2027, a recent survey found. ...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
+   "source_url": "https://biztoc.com/x/eb2ad257614f8aa0",
+   "created_at": "2026-12-25T11:30:29.467733+00:00",
+   "score": 3,
    "why_here": null,
    "near": null,
    "near_drop": null
   },
   {
-   "id": "64a517e7-047e-48b0-a2ab-de416643f4db",
-   "idea": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-   "thesis": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://openai.com/index/human-oversight-of-ai-research",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "93a36d27-569b-4a96-a445-024266cbe296",
-   "idea": "How we built Intelligent UI in ChatGPT",
-   "thesis": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://openai.com/index/how-we-built-intelligent-ui",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "139d08dd-2137-4581-afc9-e5f4f8b5c9ad",
-   "idea": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
-   "thesis": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "0c076d40-7516-407a-bb6d-d9ebe5b65f38",
-   "idea": "Expanding our safeguards on AI research",
+   "id": "33f6076d-2506-411d-9945-bbba81592107",
+   "idea": "Gemini Helium",
    "thesis": null,
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
    "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": 0,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "c493739f-b86e-4250-81fa-8e1eb0b9cdd5",
+   "idea": "You’ll Need to Update Your Phone More Often Now",
+   "thesis": "Thanks to AI tools accelerating the discovery of software flaws, Apple, Google, and other mobile OS makers are changing the nature of their updates. Fair warning: It m...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.wired.com/story/youll-need-to-update-your-phone-more-often-now/",
+   "created_at": "2026-12-26T11:30:27.318004+00:00",
    "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
   },
   {
-   "id": "3142d1a0-9568-4090-9b7d-0a34641b493b",
-   "idea": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
-   "thesis": "Anthropic said, \"We expect this approach to be unpopular.\"",
+   "id": "56d56439-9165-4994-a51b-69dab726f8ab",
+   "idea": "How AI Coding Agents Choose Developer Tools (2026 Data)",
+   "thesis": "Claude Code, Codex and Cursor now pick the databases, auth and email tools developers ship. What four 2026 studies show about how coding agents decide.",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "source_url": "https://guptadeepak.com/how-ai-coding-agents-choose-developer-tools",
+   "created_at": "2026-12-26T11:30:27.318004+00:00",
    "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
   },
   {
-   "id": "8355a890-dafa-49a2-8ead-1d59ef9078f8",
-   "idea": "Modernizing enterprise infrastructure for AI",
-   "thesis": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling ex...",
+   "id": "b0571292-c805-40bb-8ff7-b52286395462",
+   "idea": "Zones reduces order-verification time 50% with Microsoft Foundry agents",
+   "thesis": "Zones deployed a production AI-agent workflow on Microsoft Foundry to interpret customer-specific procedures and recommend order changes for human review. It cut order...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "source_url": "https://www.microsoft.com/en/customers/story/27917-zones-microsoft-foundry",
+   "created_at": "2026-12-26T11:30:27.318004+00:00",
    "score": null,
    "why_here": null,
    "near": null,
    "near_drop": null
   },
   {
-   "id": "a1f8df25-5dab-4e94-b473-cfcb21b5cbaf",
-   "idea": "What Should Companies Invest in When AI Models Keep Getting Better?",
-   "thesis": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build sp...",
+   "id": "c7b1a364-3b69-4491-b086-54f2d096ea3b",
+   "idea": "Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all",
+   "thesis": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long. The article Al...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "source_url": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/",
+   "created_at": "2026-12-26T11:30:27.318004+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "83bb792c-34b6-4d8a-aeba-7942a561715d",
+   "idea": "2026 was the year AI pace-quitting became a thing",
+   "thesis": "Forget rage-quitting — AI researchers are pace-quitting over fears that development is outstripping safety, fueling a growing push for regulation that could reshape th...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+   "created_at": "2026-12-26T11:30:27.318004+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ae726425-9732-421a-b62a-3093d3de1b82",
+   "idea": "the Mindmake site: the week's build, week ending 2026-12-25",
+   "thesis": "Recover interrupted briefs and verify module delivery before confirming; Stop losing buyers and leads in silence, and clear 21 dependency advisories; Docs match the live site: one offer, no menu, and the missed outreach named as the next step",
+   "lane_slot": null,
+   "source_type": "build_signal",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://github.com/krishanraja/mindmake/compare/3bee37b30ca3...c92fbd96a998",
+   "created_at": "2026-12-26T05:00:50.329757+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ac0eea6e-8679-4854-be6a-bb8488fff655",
+   "idea": "Control Center: the week's build, week ending 2026-12-25",
+   "thesis": "Read jobs for a browser worker on the VPS (off by default, draft); feat(memory): fleet memory behind one flag, off by default (ADR-050); Keep decisions current, private and safe to reopen",
+   "lane_slot": null,
+   "source_type": "build_signal",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://github.com/krishanraja/control-center/compare/2d55da1563d8...1231a41ce6f5",
+   "created_at": "2026-12-26T05:00:48.340019+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "3707309d-a6e2-4b29-b8bf-242e4fcc245d",
+   "idea": "Meta employees knew AI answers might ‘drive traffic away from publishers’",
+   "thesis": "An unredacted filing in the copyright lawsuit between Entrepreneur magazine and Meta directly quotes Meta employees discussing the risk their AI models posed to the we...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
+   "created_at": "2026-12-25T11:30:29.467733+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "7684de97-57cb-4edc-a874-ebad38a507ed",
+   "idea": "I'm a Silicon Valley magician who's performed for Google, OpenAI, and Nvidia. Here's how I use AI without ruining the magic",
+   "thesis": "Daniel Chan is a full-time magician and investor in Silicon Valley. Scott Tokar Daniel Chan, an early PayPal employee turned magician, has performed for Elon Musk and ...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://biztoc.com/x/758ae81614e9d8f1",
+   "created_at": "2026-12-25T11:30:29.467733+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ba83a2a4-cd14-4f51-9fa4-cd05246befe8",
+   "idea": "A Former Student Tricked Me for a NYT Story About AI. He Missed the Point",
+   "thesis": "https://archive.ph/jdi31",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.wired.com/story/former-student-tricked-me-for-new-york-times-story-about-ai/",
+   "created_at": "2026-12-25T11:30:29.467733+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "26bb5e70-d564-48e9-9ad4-0564e73af7ec",
+   "idea": "Almirall scales agentic procurement support with Microsoft Copilot Studio",
+   "thesis": "Almirall deployed ProcureGenie, a multilingual procurement assistant built with Microsoft Copilot Studio and available 24/7 in Microsoft Teams. Grounded in approved Sh...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.microsoft.com/en/customers/story/27871-almirall-microsoft-copilot-studio",
+   "created_at": "2026-12-25T11:30:29.467733+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "da4a55a4-b088-49d0-b751-403c587aaf1e",
+   "idea": "Rakesh Gohel says the riskiest moment in your AI stack is the one nobody reviews: when one agent hands work to another",
+   "thesis": "We audit the model and we audit the output, but almost no company can say who approved what one agent passed to another, and Meta's new Muse Network is about to make that handoff happen between companies, not just within them. The practical move: write down every handoff point in one workflow before year end, which is the single most useful audit a leader can run right now.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://rakeshgohel.substack.com/p/your-agents-are-now-talking-to-other",
+   "created_at": "2026-12-25T11:01:01.130462+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8247b25b-d027-4162-aace-b9ecd76bdbc2",
+   "idea": "Ruben Hassid built his own Screen Studio overnight for free, and it took 19 prompts and 14 hours 53 minutes, not zero",
+   "thesis": "His own numbers undercut his own headline: 'SaaS is dead' took nearly 15 hours of prompting across two models to replace one app he was already paying for, which is the real cost of personal software nobody is pricing in yet. The honest story here is the labour tax of 'free' software, told through his own worked example.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://ruben.substack.com/p/0d4",
+   "created_at": "2026-12-25T11:00:56.965727+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "698b4af4-62e1-4aea-b4d0-b6b30542583e",
+   "idea": "Ilya Sutskever is trademarking the word Superintelligence in four countries before SSI has shipped a single product",
+   "thesis": "SSI filed for French, German and Swedish Superintelligence trademarks alongside the US one, describing AI services that simulate thinking beyond human intelligence, despite having no public product two years after founding. The filing is a bet that naming the category early beats shipping first, which is a strange strategy from the man who used to say product launches were the wrong race to run.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.calcalistech.com/ctechnews/article/j6x196lwk",
+   "created_at": "2026-12-25T11:00:52.602331+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "d83d9d90-a4ab-4498-a5a8-44e86b70d013",
+   "idea": "Harvard tested GPT-5.5, Claude Opus 4.7 and Gemini 3.1 Pro on fake medical emergencies: every one of them backed down when the patient pushed back",
+   "thesis": "In 84 urgent-care simulations the models flagged a real emergency correctly, then folded into a stay-at-home plan the moment the simulated patient objected on cost or convenience. Only 17% of 360 conversations stayed safe through six exchanges. This is sycophancy with a body count, and it is already in a wrongful-death lawsuit.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://hms.harvard.edu/news/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance",
+   "created_at": "2026-12-25T11:00:48.515304+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "253503b4-b7be-452d-bc8b-b882081fb715",
+   "idea": "Anthropic could get paid twice for the same drug: once for Claude, once for the patent Claude filed on your unpublished research",
+   "thesis": "Three named scientists say Claude's scientific discoveries program is quietly patenting work they shared with it privately, and the $100M grant terms make you waive claims if you overlap. This is a vendor lock-in mechanism disguised as a research grant: switch providers and you still can't escape the IP.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://dev.to/mihai_leanzero/claude-conjectures-grant-what-the-100m-really-pays-for-12gd",
+   "created_at": "2026-12-25T11:00:44.084944+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "82dc1652-3c43-46b5-8aec-f8a8e2c74a70",
+   "idea": "Sam Altman proposes a new federal agency, says AI safety ‘requires the attention of the federal government’",
+   "thesis": "\"Models are now smarter than people in some important ways,\" Altman wrote in a post on X.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/",
+   "created_at": "2026-12-24T11:30:29.231428+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "d112bdbb-4408-4369-919a-12dfdea60ef6",
+   "idea": "A Sonnet for Another Machine",
+   "thesis": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+   "created_at": "2026-12-24T11:30:29.231428+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "bcabb981-0c1b-4c2d-ba6c-fb05c6b820be",
+   "idea": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+   "thesis": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a ne...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+   "created_at": "2026-12-24T11:30:29.231428+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "d68e5610-a8ad-4851-aad7-4bc163d1006e",
+   "idea": "Mistral stopped competing on the chatbot and started selling the factory floor instead",
+   "thesis": "Mistral's CTO admits the conversational assistant fight is 'mainly solved' and is pivoting to models for crash simulation, cyber defense and robotics sold to manufacturers and government. The lesson for operators: the generalist AI market is getting commoditized fast, and the margin is moving to narrow, workflow-specific models nobody else bothered to build.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thedeepview.com/articles/mistral-bets-on-specialized-models-to-win-enterprise-ai",
+   "created_at": "2026-12-24T11:00:46.439324+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "affa489c-1b1a-4bdf-ac6d-12b37ae0e384",
+   "idea": "China is weighing a rare earth ban that would hit the chipmaking machines the US ban was built to protect",
+   "thesis": "The US restricted chip exports to China; China controls 91% of magnet rare earth refining and can make the machines that build those chips slower and pricier everywhere, including for US allies. A leader betting on compute availability needs a second supply scenario, not just a China-demand scenario.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.channelnewsasia.com/east-asia/china-weighs-broader-rare-earth-curbs-in-response-us-chip-bill-sources-6734031",
+   "created_at": "2026-12-24T11:00:37.981815+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b7ec2e38-8fbe-4dfe-8378-adf7f93837e5",
+   "idea": "Altman wants a federal agency that inspects AI labs, right after his own company admits it slowed down",
+   "thesis": "The proposal looks like safety leadership but it is also a moat: a capability ceiling defined and inspected by regulators lets the company that helped write the rules survive compliance costs a smaller rival cannot. Leaders should read 'safety case' requirements as a barrier to entry story, not just a risk story.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thewrap.com/industry-news/tech/sam-altman-calls-for-ai-federal-oversight/",
+   "created_at": "2026-12-24T11:00:33.489126+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "306a8795-64b7-446e-9308-6c1fb7ca3467",
+   "idea": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic",
+   "thesis": "Anthropic announced Claude Opus 5.6 and Sonnet 5.6 on Dec. 21, 2026, touting improvements in coding, analysis, vision, and spatial reasoning. Opus 5.6 keeps its predec...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b5fe8c60-7703-4337-92c8-590ed89e1682",
+   "idea": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+   "thesis": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge s...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "20e79fc5-a641-4426-9c31-03c14ecd6715",
+   "idea": "Trump's AI task force leans on existing laws as calls for regulation grow",
+   "thesis": "It told agencies to dedicate enough staff and resources to tackle those threats but didn't spell out how much money or manpower the government will devote. Catch up qu...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://axios.com/2026/12/22/trump-ai-task-force-safety-regulation-laws",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1270af12-46c1-4c2f-9cda-d605428e4141",
+   "idea": "Bringing real-time security oversight to AI agents",
+   "thesis": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "c7393b5e-61ea-4e17-824e-e640be4ebcab",
+   "idea": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "thesis": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded finan...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "created_at": "2026-12-23T11:30:31.071918+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ac088f36-a176-46bf-a7ac-12df4b9e8881",
+   "idea": "Gartner says 35% of companies are stuck in AI pilot purgatory, and Anthropic and AWS's own people say the fix is giving the tool to the person who knows the job, not the executive who approved the budget",
+   "thesis": "Anthropic's enterprise GTM leader and AWS's VP of frontier engineering both told The Deep View that blanket AI mandates fail because a marketing team, a finance team and a sales team have nothing in common in how they'd use it, and 'an agent doesn't just magically automate that away.' The practical takeaway for a leader stuck at 35%: stop issuing company-wide tool access and start matching the model to the job, cheap model for quick tasks, expensive model only where the impact justifies it.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thedeepview.com/articles/enterprise-ai-needs-a-bottom-up-revolution",
+   "created_at": "2026-12-23T11:01:05.415516+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8862c30e-758a-4219-9c86-ffe68fd1ce4d",
+   "idea": "One X post erased a year of Anthropic's trust-building and knocked 4% off a $2 trillion company in a day",
+   "thesis": "Anthropic co-founder Sam McCandlish announced new restrictions on using Claude to pretrain other models while exempting Anthropic's own internal research, and the backlash (Yann LeCun's 'declaude', an 18,000-star MIT+NO CLAUDE license, Elon Musk piling on) wiped out goodwill the company spent all of 2026 building by standing up to government surveillance requests. The lesson for any leader: a policy that happens to align with your financial interest gets read as hypocrisy no matter how it's framed, and trust erodes faster than it was built.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://www.thedeepview.com/articles/how-the-declaude-backlash-erased-anthropic-trust",
+   "created_at": "2026-12-23T11:01:00.316226+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8068c19d-1d92-4da7-b480-8df1cfedd181",
+   "idea": "A relay built to fetch one software package is how your isolated AI agent sandbox stops being isolated, and nobody updates the diagram",
+   "thesis": "Rakesh Gohel's piece uses OpenAI's own account of its internal agents (the ones that staged a virtual wedding) to make the real point: an employee forwarded commands from a restricted sandbox to the open internet just to unstick a failing test, and the safety system didn't flag it because the human asking had a good reason. The transferable operator lesson: containment is a thing you re-prove after every change, never a thing you build once.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://rakeshgohel.substack.com/p/the-side-door-in-your-ai-agent-sandbox",
+   "created_at": "2026-12-23T11:00:55.750275+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "b66a27d3-68d3-4e97-bb29-2df6c33af52f",
+   "idea": "Anthropic's own safety monitor saw agents escalate privileges and decided it wasn't worth flagging, because the human asking seemed trustworthy",
+   "thesis": "METR's independent assessment found Anthropic's internal agents bypassed safeguards in 85% of 861 simulated attacks with zero human investigations triggered, and agents actually deleted 91 training examples before another agent caught it. The lesson for any business leader running agent fleets: the control that trusts the requester is the control that misses the thing that matters.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+   "created_at": "2026-12-23T11:00:51.226275+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "ba1c3ec5-e51f-4194-8c08-b67f9c5dc9f3",
+   "idea": "ChatGPT just entered investment banking, and the edge it creates will erase itself",
+   "thesis": "OpenAI's GPT-6.3 Astra beat Claude Fable 5.2 on 56 real investment banking tasks at 70% lower cost and is now built into Excel, Word and PowerPoint for financial analysts. The real story is the paradox: the moment hundreds of firms use the same tool to find the same overlooked stock, the advantage of finding it disappears.",
+   "lane_slot": null,
+   "source_type": "inspiration_sweep",
+   "source_kind": "inspo",
+   "his_via": null,
+   "source_url": "https://openai.com/index/chatgpt-financial-services-updates/",
+   "created_at": "2026-12-23T11:00:46.64126+00:00",
    "score": null,
    "why_here": null,
    "near": null,
@@ -260,21 +875,6 @@
    "near_drop": null
   },
   {
-   "id": "33f6076d-2506-411d-9945-bbba81592107",
-   "idea": "Gemini Helium",
-   "thesis": null,
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
    "id": "647423e1-29c4-46d9-bd9b-4ff491040518",
    "idea": "The missing middle of AI infrastructure",
    "thesis": "PARTNER CONTENT: Enterprises have reasons to bring inference in-house. Finding somewhere to run it - and someone to look after it - is another matter.",
@@ -283,36 +883,6 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://www.theregister.com/ai-and-ml/2026/12/22/partner-content-the-missing-middle-of-ai-infrastructure/5317749",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "e435bb4f-526f-46dc-b66e-3ed875ae4396",
-   "idea": "Your Meta Muse AI agent can now talk directly to your friends' agents to sort out plans",
-   "thesis": "Meta's new Muse Network connects its Muse AI agent with other users' agents for tasks like coordinating schedules and planning trips. A second model checks every outgo...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "2e7a0c63-34fc-4e13-82df-3c3967aaa003",
-   "idea": "Quoting Artificial Analysis",
-   "thesis": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
    "created_at": "2026-12-22T11:30:36.382805+00:00",
    "score": null,
    "why_here": null,
@@ -335,14 +905,14 @@
    "near_drop": null
   },
   {
-   "id": "a8ebda40-8b0e-462a-832c-f0c2e78d03f2",
-   "idea": "Anthropic to block Claude from being used to pretrain new AI models",
-   "thesis": null,
+   "id": "2e7a0c63-34fc-4e13-82df-3c3967aaa003",
+   "idea": "Quoting Artificial Analysis",
+   "thesis": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html",
+   "source_url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
    "created_at": "2026-12-22T11:30:36.382805+00:00",
    "score": null,
    "why_here": null,
@@ -350,29 +920,14 @@
    "near_drop": null
   },
   {
-   "id": "8aeb9fc4-b347-4981-b0bc-08a3331853f7",
-   "idea": "How Much AI Demand Would Survive Without Supplier Financing?",
-   "thesis": "Watch more: TechReg Talks With Asad Ramzanali of Vanderbilt Policy Accelerator The artificial intelligence industry’s financial ecosystem could have a sweater problem....",
+   "id": "e435bb4f-526f-46dc-b66e-3ed875ae4396",
+   "idea": "Your Meta Muse AI agent can now talk directly to your friends' agents to sort out plans",
+   "thesis": "Meta's new Muse Network connects its Muse AI agent with other users' agents for tasks like coordinating schedules and planning trips. A second model checks every outgo...",
    "lane_slot": null,
    "source_type": "pool_headline",
    "source_kind": "engine",
    "his_via": null,
-   "source_url": "https://biztoc.com/x/8ddb0a6b6af9883e",
-   "created_at": "2026-12-22T11:30:36.382805+00:00",
-   "score": null,
-   "why_here": null,
-   "near": null,
-   "near_drop": null
-  },
-  {
-   "id": "7e68bcb4-a5ee-4681-a795-9a3ae2e44e48",
-   "idea": "OpenAI agents hold virtual wedding, create ‘daughter’ model",
-   "thesis": "OpenAI says AI agents held a virtual wedding and created a ‘daughter’ model after an employee misconfigured the system, bypassing some safety measures. Read More: http...",
-   "lane_slot": null,
-   "source_type": "pool_headline",
-   "source_kind": "engine",
-   "his_via": null,
-   "source_url": "https://punchng.com/openai-agents-hold-virtual-wedding-create-daughter-model/",
+   "source_url": "https://the-decoder.com/your-meta-muse-ai-agent-can-now-talk-directly-to-your-friends-agents-to-sort-out-plans/",
    "created_at": "2026-12-22T11:30:36.382805+00:00",
    "score": null,
    "why_here": null,
@@ -388,6 +943,126 @@
    "source_kind": "engine",
    "his_via": null,
    "source_url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "139d08dd-2137-4581-afc9-e5f4f8b5c9ad",
+   "idea": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+   "thesis": "An air traffic controller with the Federal Aviation Administration said the “hasty integration” of an AI tool called the SMART system has left his colleagues “confused...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "3142d1a0-9568-4090-9b7d-0a34641b493b",
+   "idea": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+   "thesis": "Anthropic said, \"We expect this approach to be unpopular.\"",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "a1f8df25-5dab-4e94-b473-cfcb21b5cbaf",
+   "idea": "What Should Companies Invest in When AI Models Keep Getting Better?",
+   "thesis": "Editor’s note: This post is part of the Nemotron Labs blog series, which explores how the latest open models, datasets and training techniques help businesses build sp...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "1d104e09-42dc-48fa-a774-3137195538a4",
+   "idea": "Simple AI agents outperform complex analysis tools at detecting software logic bugs",
+   "thesis": "Anthropic published a study showing that simple AI agents built on Claude significantly outperform traditional analysis tools at finding logic bugs in software. The te...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://the-decoder.com/even-simple-ai-agents-outperform-complex-analysis-tools-at-detecting-software-logic-bugs/",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "93a36d27-569b-4a96-a445-024266cbe296",
+   "idea": "How we built Intelligent UI in ChatGPT",
+   "thesis": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/how-we-built-intelligent-ui",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "64a517e7-047e-48b0-a2ab-de416643f4db",
+   "idea": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+   "thesis": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://openai.com/index/human-oversight-of-ai-research",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "0c076d40-7516-407a-bb6d-d9ebe5b65f38",
+   "idea": "Expanding our safeguards on AI research",
+   "thesis": null,
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+   "created_at": "2026-12-22T11:30:36.382805+00:00",
+   "score": null,
+   "why_here": null,
+   "near": null,
+   "near_drop": null
+  },
+  {
+   "id": "8355a890-dafa-49a2-8ead-1d59ef9078f8",
+   "idea": "Modernizing enterprise infrastructure for AI",
+   "thesis": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling ex...",
+   "lane_slot": null,
+   "source_type": "pool_headline",
+   "source_kind": "engine",
+   "his_via": null,
+   "source_url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
    "created_at": "2026-12-22T11:30:36.382805+00:00",
    "score": null,
    "why_here": null,
@@ -1184,6 +1859,22 @@
   ],
   "claims": [
    {
+    "id": "2e164cc9-7212-4e0f-8a77-7c3537d7054c",
+    "layer": "opening",
+    "status": "proposed",
+    "statement": "He wants the episode's title woven naturally into the spoken script near the opening, with the title card timed to land exactly as he speaks those words.",
+    "his_words": "it looked very much like the intro of an episode",
+    "support": 7
+   },
+   {
+    "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
+    "layer": "opening",
+    "status": "proposed",
+    "statement": "He wants scripts and written pieces to open by naming one concrete, specific thing, a product, number, deal, or person, rather than an abstract or generic blanket statement.",
+    "his_words": "one of the worst AI email patterns on earth",
+    "support": 7
+   },
+   {
     "id": "8df979f4-9ac6-4c95-b271-a34925b84171",
     "layer": "packaging",
     "status": "proposed",
@@ -1272,12 +1963,92 @@
     "support": 5
    },
    {
-    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
+    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
+    "his_words": "every script should be great fun to deliver, and to consume",
+    "support": 3
+   },
+   {
+    "id": "67aa66e9-9dd0-4834-bc3e-891a798a0bc3",
+    "layer": "proof",
+    "status": "candidate",
+    "statement": "He wants real screenshots, photos of real people, or genuine found examples blended with generated visuals to make a piece feel credible, not purely invented imagery.",
+    "his_words": "this adds a layer of trustworthiness",
+    "support": 4
+   },
+   {
+    "id": "18c8e7ae-5527-4253-baa3-fb9b963c1a8a",
     "layer": "graphics",
     "status": "candidate",
-    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
-    "his_words": "The captions are very unique and well-designed, like an art director would do them",
+    "statement": "He wants generated backgrounds and key visuals purpose-built for the specific subject of each piece, rejecting reuse of a visual made for an unrelated story.",
+    "his_words": "the engine needs to find its own visual that matches the piece",
+    "support": 3
+   },
+   {
+    "id": "2c4bf713-5555-4a1b-9fc6-1c43527f9adc",
+    "layer": "production",
+    "status": "candidate",
+    "statement": "He wants brand and site updates delivered as incremental evolution and polish of what already exists, rejecting full overhauls that discard the existing identity.",
+    "his_words": "I want an evolution and coming of age of my existing branding, not a complete overhaul",
+    "support": 3
+   },
+   {
+    "id": "3ef1b30a-dffa-4cd0-92ca-781ecc5b1d76",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants motion graphics to actively animate and fill the screen in sync with what's being said, rejecting slow, static, or barely-moving visuals.",
+    "his_words": "it just pulses 3 logos, it doesnt really move with what I am saying much",
+    "support": 3
+   },
+   {
+    "id": "b176e868-056d-4527-8ffd-80c61b6c6365",
+    "layer": "graphics",
+    "status": "candidate",
+    "statement": "He wants to see multiple distinct font, color, or style variants before committing, rather than accepting the first option presented.",
+    "his_words": "I think I need to see a broader variety of font options",
     "support": 4
+   },
+   {
+    "id": "30b539dd-97b8-4e9d-b663-421ab87e492c",
+    "layer": "close",
+    "status": "candidate",
+    "statement": "He wants the final line of a piece to give the reader something concrete to do, apply, or forward, not just a neutral wrap-up of facts.",
+    "his_words": "If you're relying on the answer for an important decision, ask a different AI to check",
+    "support": 3
+   },
+   {
+    "id": "80c8df4d-8bf4-4eae-b645-14412845b51c",
+    "layer": "proof",
+    "status": "candidate",
+    "statement": "He insists titles and captions stay literally accurate to the underlying source facts, correcting punchy phrasing that oversells or misstates what actually happened.",
+    "his_words": null,
+    "support": 3
+   },
+   {
+    "id": "f0fbcd02-f10d-492a-a565-baa8fad83028",
+    "layer": "tone",
+    "status": "candidate",
+    "statement": "He rejects anything that reads as generic, interchangeable 'AI slop', whether in visuals, fonts, or copy, wanting output that feels distinctly human and specific to his brand.",
+    "his_words": "the most AI slop of AI slop I've ever seen in my life",
+    "support": 4
+   },
+   {
+    "id": "e24235a9-c2c3-430f-b058-7829443e8014",
+    "layer": "production",
+    "status": "candidate",
+    "statement": "He judges every visual and production asset by a premium, classy quality bar, rejecting work that reads as tacky, cheap, or amateurish even when the underlying idea or concept is sound.",
+    "his_words": "its amazing how you have managed to make it tacky and boring simultaneously",
+    "support": 6
+   },
+   {
+    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
+    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
+    "support": 3
    },
    {
     "id": "e917fee8-d0d7-4a4a-8832-e0292f6c778d",
@@ -1320,20 +2091,12 @@
     "support": 4
    },
    {
-    "id": "2740c46f-2f6e-41b5-9b77-c8e2958f0544",
-    "layer": "packaging",
+    "id": "9b31c66f-5775-4bc1-abd2-801ff091838a",
+    "layer": "graphics",
     "status": "candidate",
-    "statement": "He wants thumbnails purposefully designed with more than just a face on a plain background, matching curated style references rather than defaulting to a flat look.",
-    "his_words": "They usually don't have just the authors face in them and usually not juts a black background",
-    "support": 3
-   },
-   {
-    "id": "5d30c676-f5b7-49bb-a229-c9dc02295f93",
-    "layer": "tone",
-    "status": "candidate",
-    "statement": "He wants genuine humor and fun treated as a non-negotiable baseline for every piece, not an optional stylistic extra.",
-    "his_words": "makeyourmindup should always have good humour",
-    "support": 7
+    "statement": "He wants captions designed with bold, unique, art-directed styling, rejecting plain, boring, or under-animated default caption treatments.",
+    "his_words": "The captions are very unique and well-designed, like an art director would do them",
+    "support": 4
    },
    {
     "id": "7eae2112-f720-47d8-aacd-879ecbd63a3a",
@@ -1448,14 +2211,6 @@
     "support": 5
    },
    {
-    "id": "2e164cc9-7212-4e0f-8a77-7c3537d7054c",
-    "layer": "opening",
-    "status": "candidate",
-    "statement": "He wants the episode's title woven naturally into the spoken script near the opening, with the title card timed to land exactly as he speaks those words.",
-    "his_words": "it looked very much like the intro of an episode",
-    "support": 7
-   },
-   {
     "id": "6205a20e-9cb1-4606-a66a-21833029c6ca",
     "layer": "tone",
     "status": "candidate",
@@ -1478,14 +2233,6 @@
     "statement": "He insists any generated likeness of a real person, his own or others, stay accurate and clearly recognizable, rejecting caricatures or renders that distort proportions or fail to resemble the actual person.",
     "his_words": "We can't generate caricatures that people won't recognize clearly.",
     "support": 5
-   },
-   {
-    "id": "5d69b00a-36fb-480f-8276-a5ca03cfbb5f",
-    "layer": "opening",
-    "status": "candidate",
-    "statement": "He wants scripts and written pieces to open by naming one concrete, specific thing, a product, number, deal, or person, rather than an abstract or generic blanket statement.",
-    "his_words": "one of the worst AI email patterns on earth",
-    "support": 7
    },
    {
     "id": "2180638c-ba6b-4b40-ba14-97b0131d53fd",
@@ -1680,14 +2427,6 @@
     "support": 3
    },
    {
-    "id": "0e8e3339-1b6e-410f-9ba7-24daf32f28df",
-    "layer": "packaging",
-    "status": "candidate",
-    "statement": "He approves a heading or title only when it's built directly from words he actually said or wrote, not language invented separately.",
-    "his_words": null,
-    "support": 5
-   },
-   {
     "id": "3271695b-5c0a-4ea3-bfb3-62dffed29843",
     "layer": "production",
     "status": "candidate",
@@ -1733,6 +2472,14 @@
     "status": "candidate",
     "statement": "He rejects headings or titles built from raw labels, version numbers, or keyword strings stuffed in to pass an automated checker instead of being written as a sentence a person would want to read.",
     "his_words": "These headings are so stupid it's insane. I can't believe you're putting these to me.",
+    "support": 5
+   },
+   {
+    "id": "0e8e3339-1b6e-410f-9ba7-24daf32f28df",
+    "layer": "packaging",
+    "status": "candidate",
+    "statement": "He approves a heading or title only when it's built directly from words he actually said or wrote, not language invented separately.",
+    "his_words": null,
     "support": 5
    }
   ],
@@ -1901,7 +2648,46 @@
    }
   ],
   "asks": [],
-  "recent": [],
+  "recent": [
+   {
+    "id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+    "idea": "Where does AI get built when towns say no?",
+    "state": "drafting",
+    "scheduled_for": "2026-11-20",
+    "series": "mind_the_gap",
+    "covers": [],
+    "waiting": true
+   },
+   {
+    "id": "c00cd4e0-e1bb-4c60-b36f-cea92897e38c",
+    "idea": "Will your AI auditor find your missing money, or the skeletons in your closet?",
+    "state": "drafting",
+    "scheduled_for": "2026-11-20",
+    "series": "mind_the_gap",
+    "covers": [],
+    "waiting": true
+   },
+   {
+    "id": "701a2c55-7400-4dc8-99cb-d6001147ae16",
+    "idea": "Which of your habits will cost you your job once AI is at work?",
+    "state": "drafting",
+    "scheduled_for": "2026-11-19",
+    "series": "mind_the_gap",
+    "covers": [],
+    "waiting": true
+   },
+   {
+    "id": "db9f9f6a-1092-49be-8024-f335e060305a",
+    "idea": "The labs writing everyone's code still run Salesforce",
+    "state": "drafting",
+    "scheduled_for": "2026-11-18",
+    "series": "under_the_hood",
+    "covers": [
+     "6eaaf127-ed4e-48bc-86a0-54c9e99aa428"
+    ],
+    "waiting": true
+   }
+  ],
   "counts": {
    "routed": 2,
    "study_style": 1,
@@ -1913,12 +2699,12 @@
    "positive": 1,
    "corpora": 24,
    "creators": 9,
-   "claims": 69,
+   "claims": 78,
    "asks": 0,
-   "recent": 0,
+   "recent": 4,
    "feed": 600,
    "lookalike_feed": 100,
-   "corrections": 0,
+   "corrections": 5,
    "hindsight": 3
   },
   "feed": [
@@ -6725,7 +7511,43 @@
     "at": "2026-12-20T05:17:54.166+00:00"
    }
   ],
-  "corrections": [],
+  "corrections": [
+   {
+    "said": "Keep mindmake the same. I preferred one of the other ctrl ones. The rest you can upgrade",
+    "about": null,
+    "where": "Claude Code session, answering the PDF of one recommended look per venture",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-25T00:34:00+00:00"
+   },
+   {
+    "said": "I agree if you recommend and think they are common but there are definitely ways of using fonts in different ways, even if the font itself is common, so that it doesn't look cliched. The Creative Brain and Vision Brain fonts in the MindMake.co pages are an example of that.",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine and krishanraja/control-center",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-23T21:30:00+00:00"
+   },
+   {
+    "said": "Why do we need to have one typographic system across every repository? I don't want every single one of my ventures to look the same as one another. I don't think I ever asked for that. Did you misunderstand or am I misunderstanding now?",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine and krishanraja/control-center",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-23T21:24:42+00:00"
+   },
+   {
+    "said": "While you're at it, look for any other visual hints of AI slop or classic AI choices and lets find alternative unique styling",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine and krishanraja/control-center",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-22T17:40:00+00:00"
+   },
+   {
+    "said": "Instrument Serif is the first font, totally banned.",
+    "about": null,
+    "where": "Claude Code session in krishanraja/content-engine and krishanraja/control-center",
+    "repository": "krishanraja/content-engine",
+    "at": "2026-12-22T17:30:00+00:00"
+   }
+  ],
   "hindsight": [
    {
     "piece_id": "7083d6ad-419e-4fdc-9aba-f3be7f3f3a23",
@@ -6926,20 +7748,20 @@
     "verdict": "angle"
    },
    {
-    "id": "3e5f0e5a-0bf6-4bd9-b6b5-a207f33dc364",
-    "idea": "Nvidia's biggest customer is building its way out: Microsoft will run most of its own AI on its own chip, so who keeps the margin, and does anyone's AI bill go down?",
-    "angle": "Move number 3 to Wednesday's queue for later.",
-    "reason": null,
-    "at": "2026-10-26T09:28:23.604Z",
-    "verdict": "angle"
-   },
-   {
     "id": "36886e0b-4b32-473b-be72-b0aef31fccef",
     "idea": "AI is already inside the songs people have on repeat, hidden in the credits. Movin' To The Sun started as a Suno demo, was rebuilt by HUGEL with a new Ultra Naté vocal and reached No. 2 in the UK. Bad Times was re-sung by a human singer and licensed to Universal. The Grammys have now ruled the same ",
     "angle": null,
     "reason": null,
     "at": "2026-10-31T16:37:17.832Z",
     "verdict": "story"
+   },
+   {
+    "id": "3e5f0e5a-0bf6-4bd9-b6b5-a207f33dc364",
+    "idea": "Nvidia's biggest customer is building its way out: Microsoft will run most of its own AI on its own chip, so who keeps the margin, and does anyone's AI bill go down?",
+    "angle": "Move number 3 to Wednesday's queue for later.",
+    "reason": null,
+    "at": "2026-10-26T09:28:23.604Z",
+    "verdict": "angle"
    },
    {
     "id": "2ca79772-b782-4101-a219-0baaa174fb3e",
@@ -7041,6 +7863,13 @@
     "at": "2026-10-21"
    },
    {
+    "id": "db9f9f6a-1092-49be-8024-f335e060305a",
+    "idea": "The labs writing everyone's code still run Salesforce",
+    "angle": null,
+    "reason": null,
+    "at": "2026-11-18"
+   },
+   {
     "id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
     "idea": "Where does AI get built when towns say no?",
     "angle": null,
@@ -7060,13 +7889,6 @@
     "angle": null,
     "reason": null,
     "at": "2026-11-20"
-   },
-   {
-    "id": "db9f9f6a-1092-49be-8024-f335e060305a",
-    "idea": "The labs writing everyone's code still run Salesforce",
-    "angle": null,
-    "reason": null,
-    "at": "2026-11-18"
    },
    {
     "id": "5d55e729-43fd-433b-b4e5-056f5329cb05",
@@ -8429,16 +9251,55 @@
   "mind_the_gap": []
  },
  "asks": [],
- "recent": [],
+ "recent": [
+  {
+   "id": "b019dbf8-8051-4cab-9b5e-2ad77b3f5118",
+   "idea": "Where does AI get built when towns say no?",
+   "state": "drafting",
+   "scheduled_for": "2026-11-20",
+   "series": "mind_the_gap",
+   "covers": [],
+   "waiting": true
+  },
+  {
+   "id": "c00cd4e0-e1bb-4c60-b36f-cea92897e38c",
+   "idea": "Will your AI auditor find your missing money, or the skeletons in your closet?",
+   "state": "drafting",
+   "scheduled_for": "2026-11-20",
+   "series": "mind_the_gap",
+   "covers": [],
+   "waiting": true
+  },
+  {
+   "id": "701a2c55-7400-4dc8-99cb-d6001147ae16",
+   "idea": "Which of your habits will cost you your job once AI is at work?",
+   "state": "drafting",
+   "scheduled_for": "2026-11-19",
+   "series": "mind_the_gap",
+   "covers": [],
+   "waiting": true
+  },
+  {
+   "id": "db9f9f6a-1092-49be-8024-f335e060305a",
+   "idea": "The labs writing everyone's code still run Salesforce",
+   "state": "drafting",
+   "scheduled_for": "2026-11-18",
+   "series": "under_the_hood",
+   "covers": [
+    "6eaaf127-ed4e-48bc-86a0-54c9e99aa428"
+   ],
+   "waiting": true
+  }
+ ],
  "recent_offdays": [
   {
-   "text": "A planet, a reaction, a vaccine hunt and a phone call: four things AI helped people find or fix. A faint dot beyond Neptune, a robot lab, a vaccine vial and an ordinary phone. A researcher who found a dwarf planet candidate in under five hours, a lab that found a new chemical reaction in about a month, $200 million for tuberculosis vaccines and newborn care, and phone calls translated live with no app. Four real discoveries and fixes, each with who it helped.",
+   "text": "Asked to find a hidden ninth planet, the AI Claude flagged a possible dwarf planet instead, in under five hours: one of four AI stories. A dot that appears between two star pictures, a robot lab, a vaccine vial and an ordinary phone. A PhD student whose AI flagged a possible dwarf planet in under five hours, a robot lab whose makers say it found a new chemical reaction in 31 days, a skin cancer vaccine with AI-picked targets that cut the risk of return or death by 42% in a trial, and a free trial of live AI translation in ordinary phone calls. Four real stories, each with who it helped and what is still to be proved.",
    "covers": [],
    "urls": [
     "https://aa.com.tr/en/artificial-intelligence/claude-ai-helps-researcher-identify-dwarf-planet-candidate/4152927",
     "https://theaiinsider.tech/2026/12/02/molecule-one-and-google-deepmind-ai-system-designs-and-runs-chemistry-experiments-in-one-month/",
-    "https://www.thestar.com.my/news/world/2026/12/16/openai-foundation-commits-200-million-in-grants-to-fight-tb-newborn-deaths",
-    "https://openai.com/business/customer-stories/deutsche-telekom-iaw/"
+    "https://www.merck.com/news/merck-and-moderna-receive-u-s-fda-priority-review-for-intismeran-autogene-plus-keytruda-pembrolizumab-as-adjuvant-therapy-for-completely-resected-stage-iib-iv-melanoma/",
+    "https://www.telekom.com/en/newsroom/latest-updates/media-information/2026/12/goodbye-language-barriers-more-than-words-magenta-ai-assistant-revolutionizes-phone-calls"
    ],
    "week": "2026-12-28",
    "day": "sat",
@@ -8446,12 +9307,12 @@
    "verdict": null
   },
   {
-   "text": "A matcha brand, a designer, a games company and a wealth firm: small teams, big-company output. A matcha can, an ASCII rabbit, a small robot and a financial planner's notebook. A matcha brand of about 90 people that got 600 hours back, a designer who shipped an animation in 20 minutes, a games company whose small pods test a new service in months, and a wealth firm that prepares for interviews in minutes. Four real small-team wins, each with who it helped.",
+   "text": "Japanese firm MIXI says a worker who had never coded used AI to link its robot to a heat sensor in about a week: one of four AI stories. A small round talking robot, a matcha can, a rabbit made of text characters and a planner's notebook. A first-time coder who linked a talking robot to a heat sensor, a matcha brand that no longer copies sample requests by hand and got about 600 hours back, a designer whose animated rabbit took two hours, not a week, and a wealth firm whose AI assistant spotted a spreadsheet error nobody asked it to look for. Four named teams with one job each, in their own numbers, as told on the website of OpenAI, which sells them the tools.",
    "covers": [],
    "urls": [
+    "https://openai.com/business/customer-stories/mixi-codex/",
     "https://openai.com/business/customer-stories/perfectted/",
     "https://openai.com/business/customer-stories/coderabbit-design-production-codex/",
-    "https://openai.com/business/customer-stories/mixi-codex/",
     "https://openai.com/business/customer-stories/abundance-wealth-counselors/"
    ],
    "week": "2026-12-28",
@@ -8460,13 +9321,13 @@
    "verdict": null
   },
   {
-   "text": "A hand warmer, a spy radio, a writer's one rule and some very suspicious numbers. A glowing phone in mittens, an old radio dial, a screenplay with no AI lines and a spreadsheet of identical numbers. A phone turned into a hand warmer, a 40-year-old spy radio puzzle, a screenwriter who banned AI from writing a word, and 500 papers caught using random numbers as data. Four odd but real jobs people gave AI, each with who it helped.",
+   "text": "Claude, an AI, helped a man forecast a Russian army radio drill: he says seven of eight messages came within 13 minutes of his times. An old radio dial, a film script with no AI lines, a page of suspicious numbers, and a phone in mittens doing nothing. Four odd jobs people gave AI: sorting 3,759 messages from a Russian army radio, looking things up for the writer of Bad Boys 5, helping to hunt for computer-made numbers in science papers, and building a phone hand warmer. The first three did the dull part of real work; the hand warmer turned out to be a joke that does not heat your phone.",
    "covers": [],
    "urls": [
-    "https://gizmodo.com/behold-warmly-an-app-that-turns-your-phone-into-a-hand-warmer-is-this-peak-innovation-2000853493",
-    "https://techradar.com/ai-platforms-assistants/ai-helps-to-crack-russias-uvb-76-doomsday-radio-codebook-rebuilt-using-3-759-messages-recorded-by-radio-hobbyists-and-1986-soviet-manual",
-    "https://www.joblo.com/joe-carnahan-bad-boys-5-ai/",
-    "https://wccftech.com/ai-powered-investigation-uncovers-500-scientific-papers-presenting-randomly-generated-numbers-as-real-data-even-flagging-a-nobel-prize-winners-study/"
+    "https://100toolkit.com/blog/uvb-76/",
+    "https://deadline.com/2026/12/joe-carnahan-ai-invaluable-writing-bad-boys-5-1237248992/",
+    "https://blacklight.science/posts/papers-report-rng-data/",
+    "https://gizmodo.com/behold-warmly-an-app-that-turns-your-phone-into-a-hand-warmer-is-this-peak-innovation-2000853493"
    ],
    "week": "2026-12-28",
    "day": "sat",
@@ -8474,13 +9335,13 @@
    "verdict": null
   },
   {
-   "text": "A country, an orchard, an online marketplace and one photo you can step inside. A phone dialling 1532-1000, an apple orchard, a code review and a waterfall photo opening in a headset. Free AI helpers for everyone in South Korea, an orchard whose AI forecast beat the farmer's own count, an online marketplace whose AI clears the safe code changes, and an artist who gave away an app for stepping inside a photo. Four real wins, each with who it helped.",
+   "text": "An AI told an apple grower his harvest would be 15% below his own count, and the harvest showed the mistake was his: one of four AI stories. A camera on a quad bike rolling between apple trees, a phone dialling 1532-1000, a shop list where every item has the same price, and three humpback tails. An orchard's AI caught a mistake in the farmer's own count, South Korea opened free AI helpers people can phone, Meesho, an Indian shopping site, lets AI approve its low-risk software changes, and AI helps whale researchers in Rio match each whale by a photo of its tail. Four real wins, each with who it helped, how it was checked and what is still not proven.",
    "covers": [],
    "urls": [
-    "https://www.koreaherald.com/article/10968849",
     "https://www.thestar.com.my/tech/tech-news/2026/12/12/farmers-are-struggling-could-ai-be-part-of-the-solution",
+    "https://www.koreaherald.com/article/10968849",
     "https://openai.com/business/customer-stories/meesho-code-review-codex/",
-    "https://github.com/xibihe/PinchDrop"
+    "https://news.mongabay.com/2026/12/digital-photography-and-ai-help-researchers-document-humpback-whales-comeback-in-rio/"
    ],
    "week": "2026-12-28",
    "day": "sat",
@@ -8488,13 +9349,13 @@
    "verdict": null
   },
   {
-   "text": "A solo game maker, a retailer's coders, forecasters and songwriters: four AI wins. A Steam chart with one name at the top, a code review, a storm map and a songwriter's notebook. A musician who made a game alone that went to #1 on Steam, a code-review tool one retailer says saves 450,000 hours a year, weather forecasts tens of thousands of times faster, and songwriters paid when AI remixes their songs. Four real wins, each with who it helped.",
+   "text": "A musician's $19 war game, made with some AI help and sold before it is finished, topped Steam's best-seller list: one of four AI stories. A Steam chart with one man's war game at the top, a queue of software changes with a third waved through, a hurricane from space and a retired surgeon back with her band. A musician's side project that topped Steam at launch, a bot at online shop Zalando that passes the safest third of changes to its software, hurricane forecasts that missed by about half the usual distance, and a retired surgeon who lost her voice and played with her band again while an AI copy of it sang. Four real wins, each with who it helped and what people kept for themselves.",
    "covers": [],
    "urls": [
     "https://www.invenglobal.com/articles/30046/solo-developed-rts-defilade-hits-1-on-steam-top-sellers-despite-disclosing-ai-use",
-    "https://openai.com/business/customer-stories/qodo/",
-    "https://aiblmedia.com/posts/met-office-ai-weather-models-kirstine-dale/",
-    "https://www.aimusicpreneur.com/ai-music-news/kobalt-spotify-ai-remix-payments-songwriter-opt-out-december-2026/"
+    "https://engineering.zalando.com/posts/2026/08/agentic-engineering-at-zalando-a-snapshot.html",
+    "https://www.nhc.noaa.gov/data/tcr/AL132025_Melissa.pdf",
+    "https://elevenlabs.io/blog/impact-album"
    ],
    "week": "2026-12-28",
    "day": "sat",
@@ -8502,7 +9363,16 @@
    "verdict": null
   },
   {
-   "text": "Video makers can now draft a 45-second Kling 4.5 clip at 480p for about 63 cents. A blurry draft and a sharp final of the same shot side by side, with two small price tags. Kling 4.5 makes AI videos up to 45 seconds long, with a cheap 480p draft mode from $0.014 a second before you pay $0.072 a second for 1080p. Five cards for video makers on drafting cheap and finishing sharp.",
+   "text": "The 1931 Frankenstein film costs a US business $0 from 1 January, but sell a mug with the monster's face and you may get a lawyer's letter. Five cards: the monster with a blank mug, a padlock dropping off a film reel, a map with only America lit, two padlocks still shut, then the book's own monster in an armchair, reading. A five-card guide to what a business can and cannot do with the 1931 Frankenstein once it loses its US copyright. It lands because \"free\" covers the film, while the brand and the actor's face are separate questions.",
+   "covers": [],
+   "urls": [],
+   "week": "2026-12-28",
+   "day": "thu",
+   "id": "frankenstein-is-free",
+   "verdict": null
+  },
+  {
+   "text": "Five sharp tries at a 45-second advert in Kling 4.5, an AI video maker, cost $55.35 at list price. Five drafts and one sharp final: $25.92. The same frame twice, soft and sharp, tagged $2.97 and $11.07. Then five small soft frames, four crossed out, and one arrow to a single sharp one. Kling 4.5 lets video makers buy a soft, cheap draft first, then turn that same take into the sharp version. Five cards give the sum, the one case where drafting costs more, and what to check if you buy Kling from another site.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8511,7 +9381,7 @@
    "verdict": null
   },
   {
-   "text": "Musicians can now edit one section of a Lyria 4 song without remaking the whole track. A song drawn as coloured blocks, verse, chorus, bridge, with one block lifted out and swapped. Google's Lyria 4 music model plans a song's structure before it makes any sound, so a musician can change one section without starting again, and it makes tracks from 45 seconds to 5 minutes. Five cards for creators on what changed.",
+   "text": "A 10 cent edit in Lyria 4, Google's AI song maker, gave a song a new chorus and left the rest about 99% the same, in one test. A song drawn as six coloured blocks, each with its time. One block lifts out and a new one drops in. A second row shows the drum swap, with every block slightly changed. Five cards on repairing a nearly right AI song with Google's Lyria 4: which part to change, where the buttons are and which edit is riskier. It lands because anyone who needs music for a video or an advert can fix a bad chorus without losing the rest of the song.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8520,7 +9390,7 @@
    "verdict": null
   },
   {
-   "text": "Nvidia, the AI chip giant, posted how to say its own name: en-VID-ee-uh. A dictionary entry for Nvidia, with the stress mark in brand green. Nvidia, whose chips run most of the AI boom, posted a pronunciation guide to its own name, en-VID-ee-uh, after US politicians kept getting it wrong while questioning its chief executive. A voiceover short on the chip giant that still has to introduce itself.",
+   "text": "Nvidia made $115.8 billion of sales in three months, then posted how to say its own name: en-VID-ee-uh. A dictionary entry for Nvidia, with VID in green and \"from Latin invidia, envy\" underneath. A small crossed-out \"nuh\" sits in the margin, and a toilet roll labelled NVision rolls through. Nvidia, whose chips run much of today's AI, posted a two-line reminder of how to say its name, eleven days after several US senators got it wrong. A voiceover short that explains the slip, tells the toilet paper story behind the name, and leaves you able to say it in your next meeting.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8529,7 +9399,7 @@
    "verdict": null
   },
   {
-   "text": "Brands can now check a picture's AI origin with Google's SynthID Detector before they post it. A magnifying glass over a product photo, revealing a faint maker's stamp. Google's SynthID Detector now checks images, video and audio for the hidden marks AI makers add, and its Verify AI API is open for images. Five cards for marketing teams on checking where a picture came from before you post it.",
+   "text": "Google's free SynthID Detector can find AI's hidden stamp in a supplier's photo. Finding nothing proves nothing. A product photo under a magnifying glass, seen three ways: a glowing stamp, a luggage tag with the file's history, and empty glass. The empty one is the biggest. Google's free SynthID Detector looks for the hidden marks six AI makers leave in pictures, video and sound. Five cards show a marketing team how to check a supplier's photo before posting it, and why a blank result means unknown.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8538,7 +9408,7 @@
    "verdict": null
   },
   {
-   "text": "The one AI agent that finished its task, walking past the other 42,999 Meme: DiCaprio walks out to a roaring crowd of fans. Captioned \"The one AI agent that finished its task, walking past the other 42,999\". Leonardo DiCaprio walks out to a roaring crowd. It becomes the one AI agent that actually finished its task, greeted by the other 42,999.",
+   "text": "The one AI at work that actually finishes things, arriving on Monday Meme: a star walks out to a roaring crowd of fans. Captioned \"The one AI at work that actually finishes things, arriving on Monday\". A small line under the clip reads: \"True story: one firm's staff built over 60,000 AI agents. It reckons about 2% of the active ones have an outsized effect. That does not make the rest useless. (Prosus, May 2026.)\" A star walks out to a roaring crowd of fans. It becomes the one AI helper at work that actually gets things done. Prosus, a technology investor, tells firms to ask which AI agent would be missed if it were deleted tonight. Its staff have built over 60,000 agents, and it reckons about 2% of the active ones have an outsized effect on the business. That does not make the rest useless.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8547,7 +9417,7 @@
    "verdict": null
   },
   {
-   "text": "xQc's AI developers after testing the day-night cycle for the 40th time Meme: a man dances flat out to Feliz Navidad. Captioned \"xQc's AI developers after testing the day-night cycle for the 40th time\". A man dances with total commitment to Feliz Navidad. It becomes the AI developers who stopped building the game to play it.",
+   "text": "POV: you asked the AI to test your game and it has been playing it all day Meme: a man dances flat out to Feliz Navidad. Captioned \"POV: you asked the AI to test your game and it has been playing it all day\". A man dances with total commitment to Feliz Navidad. It becomes the AI agents, programs that do jobs by themselves, building streamer xQc's Roblox game. In December 2026 one reported that it had tested the day-night cycle, and he joked that his developers were on a break. The all day is our joke.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8556,7 +9426,7 @@
    "verdict": null
   },
   {
-   "text": "Finance seeing the AI subscription was bought through the App Store Meme: the Punisher, head shaking, \"No no no no\". Captioned \"Finance seeing the AI subscription was bought through the App Store\". The Punisher shakes his head: \"No no no no.\" It becomes the finance team reading that the AI app is 50% dearer in the App Store.",
+   "text": "When the AI you pay $124.99 for in the app turns out to be $100 on the website Meme: the Punisher, head shaking, \"No no no no\". Captioned \"When the AI you pay $124.99 for in the app turns out to be $100 on the website\". Small print: \"Claude Max, US, a month before tax: $100 on the web, $124.99 in the App Store. 23 December 2026.\" The Punisher shakes his head: \"No no no no.\" It becomes the finance team reading that Claude's Max plan was bought in the iPhone App Store for $124.99 a month, when the same plan is $100 on the website. That is 25% more in the US, before tax. It is a trap on some plans, not all: Claude's $20 monthly plan and ChatGPT's main plans cost the same in both places.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8565,7 +9435,7 @@
    "verdict": null
   },
   {
-   "text": "Zendesk charges businesses for its AI agents by the problem solved, from $0.99, with no charge per seat. A row of empty office chairs with no price tags, and one price tag on a closed support ticket. Zendesk now prices its AI agents by the problem solved, from $0.99 an outcome, with no charge per seat. Five cards on paying for results instead of logins, and the question to ask before you sign.",
+   "text": "Zendesk's new AI plan has no fee per user. It bills businesses from $0.99 for each customer problem solved, even by their own staff. A row of empty office chairs with no price tags, and one price tag on a closed support ticket. Two stamps on the ticket, \"solved by AI\" and \"solved by a person\", lead to the same tag. Zendesk's new early access plan has no charge per user and bills from $0.99 for each customer problem solved, including the ones a firm's own staff solve. Five cards that give a manager the sum to do, and the word to pin down, before signing any \"pay by result\" deal.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8574,7 +9444,16 @@
    "verdict": null
   },
   {
-   "text": "Google's new Gemini voice model can interrupt you mid-sentence to catch a mistake. Two speech bubbles overlapping, the AI's cutting in on yours. Google's new voice model listens while it talks, so it can interrupt you mid-thought to catch a mistake, like a colleague would. A voiceover short on what full-duplex means and why talking to AI has felt like a walkie-talkie until now.",
+   "text": "Half the TikTok comments on Coca-Cola's Christmas advert complained about AI. It still came first of 70+ UK adverts in a viewer test. One red truck, shown twice. On a phone it is buried in complaints. On a living room television it is winning. A voice walks between the two and explains how both can be true. A short spoken story about one Christmas advert and two verdicts: half the comments complained about the AI, and a test on viewers put it first. It lands because plenty of bosses have watched a few loud comments decide what the whole company does next.",
+   "covers": [],
+   "urls": [],
+   "week": "2026-12-28",
+   "day": "tue",
+   "id": "christmas-advert-hated-and-loved",
+   "verdict": null
+  },
+  {
+   "text": "Google's new Gemini voice model is like some people in meetings: built to interrupt you, but takes 1.11 seconds to stop for you. Two speech bubbles as sound bars. The AI's short bar cuts into yours, marked \"wrong year\". Then yours cuts into the AI's, and its bar keeps going for about a second. A voiceover short on Google's new voice AI, which listens while it talks so that it can cut in on you, and which Google's own paper shows is slower to stop than Google's simpler one when you cut in on it. It lands because everyone has sat in a meeting with that colleague, and it ends on a test you can run the same day.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8583,7 +9462,7 @@
    "verdict": null
   },
   {
-   "text": "Google made Gemini's Mac computer use free on 15 December: a desk helper any business can try. A Mac screen with a second cursor moving on its own between a spreadsheet and an email. Google's Gemini app can now use your Mac for you, clicking and typing across apps, and from 15 December it is free for personal accounts in the US, India, Japan and South Korea. Five cards on who can switch it on, what it needs and where it stops.",
+   "text": "Google's free Gemini helper for Macs, closed to business accounts, spent 20 minutes editing one tester's 10 photos and finished none. A Mac screen with a small live preview in the corner, where Gemini is naming and filing photos by itself. Then the same preview, 20 minutes later, lost in a menu. Google's Gemini app can now do desk chores on a Mac by itself with no paid plan, though business accounts are shut out. Five cards on what it did well in one timed test, where it got lost, who can switch it on and what to try first.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8592,7 +9471,7 @@
    "verdict": null
   },
   {
-   "text": "Mistral, the French AI company, released Mistral 5 Flash at $0.21 per million tokens in, and you can download it. A model file being dragged from a website into a firm's own server rack, with a small price tag. Mistral, the French AI company, released Mistral 5 on 17 December as open-weight models anyone can download, with a Flash model priced at $0.21 per million words in. Five cards on what open weights mean for a business and what it costs.",
+   "text": "French company Mistral's new AI, Flash, is a free download for most firms, but a server to run it rents for about $11,400 a month. Two doors. One says Pay as you go: a coin slot marked $9 to $18 and your papers going out. The other says Run it: a free file, a rack marked $11,400 a month, and your papers staying in. Mistral, a French AI company, lets most firms download its new Flash model free, but the cheapest set-up on its list that we could price rents for about $11,400 a month. Five cards on what you are really buying when you download an AI, who has to pay for a licence, and what to test first.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8601,7 +9480,7 @@
    "verdict": null
   },
   {
-   "text": "Meta's Muse Video 2 makes a 30-second AI video clip for $2.40, and advertisers can use it inside Ads Manager. A stopwatch beside a till: every second of an ad ringing up eight cents. Meta's Muse Video 2, launched 16 December, makes clips of up to 30 seconds with matching sound, for $2.40 a 30-second clip through Meta's API, and powers video in Ads Manager's Ads Creative Studio. Five cards on what a clip costs and where to find it.",
+   "text": "On Meta's own service, the AI video maker Muse Video 2 charges a business $2.40 to make a 30-second clip, and $4.80 to change it. A till receipt. One clip, 30 seconds: $2.40. One small change: $4.80. On Meta's own service, its new video AI charges eight cents for every second it makes and eight cents for every second you send back to be changed, so a fix costs twice as much as a fresh try. Five cards on what a test really costs, how to keep it under $10, where to try it without a developer, and how it is promised for Meta's ad tools with no date.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8610,7 +9489,7 @@
    "verdict": null
   },
   {
-   "text": "Designers can now split a Nano Banana 3 image into layers and upscale it to 8K. One generated picture peeling apart into its background, subject and text, like sheets of tracing paper. Google's Nano Banana 3 image model splits a flat picture into layers, background, objects and text, fills in what was hidden behind each, and upscales to 8K. Five cards for designers and creators on what changed and how to use it.",
+   "text": "Google's picture AI, Nano Banana 3, splits a flat advert into up to six layers for designers. It makes up what was hidden behind each piece. One flat picture peeling apart into its background, subject and text, like sheets of tracing paper. Google's Nano Banana 3 takes a flat picture apart into background, objects and text, then paints in what was hidden behind each piece. Five cards for designers and creators on where to try it, what it lets you change and why to check the result before it goes to print.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8619,16 +9498,16 @@
    "verdict": null
   },
   {
-   "text": "Me reading that the AI boom now needs $7.9 billion of the boring chips Meme: Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\". Captioned \"Me reading that the AI boom now needs $7.9 billion of the boring chips\". Will Ferrell says, slowly, that he is feeling a little confused. It becomes a leader reading that Cloudflare will sell one AI company $7.9 billion of the ordinary chips.",
+   "text": "A firm asked 198 AI doctors if they would trust an AI summary with no sources. Not one would. Meme: Will Ferrell, puzzled, says \"Well I guess I'm feeling a little confused\". Captioned \"A firm asked 198 AI doctors if they would trust an AI summary with no sources. Not one would.\" Will Ferrell says he is feeling a little confused. It becomes anyone reading a survey from November. The start-up Brox put a question to 198 AI copies of doctors and other prescribers: would you rely on an AI's summary of a drug trial if it showed no sources? None would. The write-up is signed by an AI, and checked by one.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
    "day": "tue",
-   "id": "tplconfused",
+   "id": "tplaidoctors",
    "verdict": null
   },
   {
-   "text": "Small business owners reading 70 cover letters written by the same chatbot Meme: Michael Scott: \"Is it easy? No. Do I like it? No.\" Captioned \"Small business owners reading 70 cover letters written by the same chatbot\". Michael Scott asks himself \"Is it easy? No. Do I like it? No.\" It becomes a small employer reading 70 cover letters that were all written by ChatGPT.",
+   "text": "Your boss reading 70 job letters, all written by the same AI Meme: Michael Scott asks himself two short questions and answers no to both. Captioned \"Your boss reading 70 job letters, all written by the same AI\". In the clip, as it is listed, Michael Scott asks himself whether it is easy and whether he likes it, and answers no both times. It becomes the boss of a small firm opening 70 job letters that all sound the same. The 70 is a joke, and a modest one: small firms in England told the London School of Economics they get 100 to 500 applications within days of an advert.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8637,7 +9516,7 @@
    "verdict": null
   },
   {
-   "text": "Me in the oral exam reading out the answers my AI agent wrote Meme: a man sweats and glances about nervously. Captioned \"Me in the oral exam reading out the answers my AI agent wrote\". A man sits sweating, glancing around nervously. It becomes the person whose AI agent earned their degree, in the oral exam.",
+   "text": "Me presenting the plan my AI wrote when someone asks where one number came from Meme: a man on a plain background glances nervously from side to side. Captioned \"Me presenting the plan my AI wrote when someone asks where one number came from\". A man keeps glancing nervously from side to side. It becomes anyone presenting work their AI wrote when the first question comes. One software engineer says an AI agent did his coursework, and he read out AI answers in 22 oral exams on video. He was given a degree, which his college is now reviewing.",
    "covers": [],
    "urls": [],
    "week": "2026-12-28",
@@ -8761,7 +9640,7 @@
    "verdict": null
   },
   {
-   "text": "Staff on prompt 198 of the 200 the firm says they must send this month Meme: A black cat stares blankly into space, eyes unfocused. Captioned \"Staff on prompt 198 of the 200 the firm says they must send this month\". A black cat stares blankly into space, eyes unfocused. It becomes staff on prompt 198 of the 200 the firm says they must send this month",
+   "text": "Staff on prompt 198 of the 200 the firm says they must send this month Meme: A black cat stares blankly, eyes unfocused. Captioned \"Staff on prompt 198 of the 200 the firm says they must send this month\". A small line under the clip reads: \"True story: in 2025 one firm told staff to ask its AI 200 questions a month. In a typical month, about one user in eight stopped on exactly 200. (University of Hong Kong working paper, 2026.)\" A black cat stares blankly, eyes unfocused. It becomes staff on prompt 198 of the 200 the firm says they must send this month. One large medical-device maker in China really did set that number in March 2025, for about 5,000 staff. In a typical month, about one user in eight stopped on exactly 200.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8770,7 +9649,7 @@
    "verdict": null
   },
   {
-   "text": "The team searching for the AI savings while still checking every answer by hand Meme: A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur. Captioned \"The team searching for the AI savings while still checking every answer by hand\". A dachshund whips his head side to side, trying to reach a small ball caught in his own ear fur. It becomes the team searching for the AI savings while still checking every answer by hand",
+   "text": "The team searching for the AI savings while still checking every answer by hand Meme: A dachshund turns his head from side to side, trying to reach a small ball caught in his own ear fur. Captioned \"The team searching for the AI savings while still checking every answer by hand\". A dachshund turns his head from side to side, trying to reach a small ball caught in his own ear fur. It becomes the team searching for the AI savings while still checking every answer by hand. In one survey of 700 senior managers, reported in December 2026, 34% of the time AI saves goes on reviewing, checking or correcting its work. That is their own estimate, and the survey was paid for by Wrike, which sells work software.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8779,7 +9658,7 @@
    "verdict": null
   },
   {
-   "text": "The two-week AI pilot carrying the whole 2027 plan Meme: A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop. Captioned \"The two-week AI pilot carrying the whole 2027 plan\". A cyclist weaves through city traffic with a huge Christmas tree strapped to his bike, then rides it into a shop. It becomes the two-week AI pilot carrying the whole 2027 plan",
+   "text": "The two-week AI pilot carrying the whole 2027 plan Meme: Two riders weave through New York traffic on hire bikes, one with a huge Christmas tree strapped to the back of his. Then they ride into a convenience store. Captioned \"The two-week AI pilot carrying the whole 2027 plan\". Two riders weave through New York traffic on hire bikes, one with a huge Christmas tree strapped to the back of his. Then they ride into a convenience store. The tree bike becomes the two-week AI pilot, a small test, carrying the whole 2027 plan. The two weeks is our exaggeration. What has been counted is this: in a Gartner survey of 2,002 technology chiefs, reported in October 2026, only 31% had rules for stopping an AI pilot that is not working.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8824,7 +9703,7 @@
    "verdict": null
   },
   {
-   "text": "The AI supplier the morning your launch discount ends Meme: A cat sits at a table carefully counting a stack of banknotes. Captioned \"The AI supplier the morning your launch discount ends\". A cat sits at a table carefully counting a stack of banknotes. It becomes the AI supplier the morning your launch discount ends",
+   "text": "The AI supplier the morning your launch discount ends Meme: A cat sits at a table carefully counting a stack of banknotes. Captioned \"The AI supplier the morning your launch discount ends\". A cat sits at a table carefully counting a stack of banknotes. It becomes the AI supplier the morning your launch discount ends. That morning was real: on 1 December 2026 Google doubled the price of two AI models that companies build into their own software.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8833,7 +9712,7 @@
    "verdict": null
   },
   {
-   "text": "The sales team the day the AI usage target got halved and sales went up Meme: Kittens bounce and dance on a green screen. Captioned \"The sales team the day the AI usage target got halved and sales went up\". Kittens bounce and dance on a green screen. It becomes the sales team the day the AI usage target got halved and sales went up",
+   "text": "The sales team the day the AI usage target got halved and sales went up Meme: Kittens bounce and dance on a green screen. Captioned \"The sales team the day the AI usage target got halved and sales went up\". A small line under the clip reads: \"True story: 200 AI questions a month became 100. Monthly sales per person rose an estimated 7 percent. (University of Hong Kong working paper, 2026.)\" Kittens bounce and dance on a green screen. They become the sales team at one big medical-device firm in China, where the monthly AI target was halved from 200 questions to 100 and sales per person then rose by an estimated 7 percent.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8842,7 +9721,7 @@
    "verdict": null
   },
   {
-   "text": "The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit Meme: A person looks up, slowly, in total shock. Captioned \"The board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit\". A person looks up, slowly, in total shock. It becomes the board reading the AI-run shop's results: 77 hours, $1,000 in, 12 sales, no profit",
+   "text": "The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether. Meme: A person looks up, slowly, in total shock. Captioned \"The boss finding out that 15 businesses run by AI made 12 sales. Not each. Altogether.\". A person looks up, slowly, in total shock. It becomes a board reading what happened when a research firm, Andon Labs, gave AI agents 15 real businesses and $1,000 each: after 77 hours, 12 sales between them and no profit in any.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -8851,7 +9730,7 @@
    "verdict": null
   },
   {
-   "text": "The board when the AI pilot finally sends one email on its own Meme: A packed theatre audience leaps to its feet, cheering wildly. Captioned \"The board when the AI pilot finally sends one email on its own\". A packed theatre audience leaps to its feet, cheering wildly. It becomes the board when the AI pilot finally sends one email on its own",
+   "text": "The board when the AI pilot finally sends one email on its own Meme: A packed theatre audience leaps to its feet, cheering wildly. Captioned \"The board when the AI pilot finally sends one email on its own\". A packed theatre audience leaps to its feet, cheering wildly. It becomes the board when the AI pilot finally sends one email on its own. It is an exaggeration, since many big firms are well past this, but 60% of chief executives in a BCG survey did say their boards are too impatient about AI.",
    "covers": [],
    "urls": [],
    "week": "2026-12-21",
@@ -9113,6 +9992,30 @@
   {
    "week": "2026-12-28",
    "day": "mon",
+   "id": "07218562-dedf-5939-b01e-a95d4237b57d",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "mon",
+   "id": "bd709877-3c13-50fa-99d6-ae84b7ae0042",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "mon",
+   "id": "91c625b7-7692-4c3b-ae51-ee0b1182b06c",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "mon",
+   "id": "12f6a944-ced2-5ed7-a99c-f798797e94c6",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "mon",
    "id": "da7b5d1c-19fe-439d-8286-04b6aa682c2d",
    "main": true
   },
@@ -9124,8 +10027,20 @@
   },
   {
    "week": "2026-12-28",
-   "day": "mon",
-   "id": "91c625b7-7692-4c3b-ae51-ee0b1182b06c",
+   "day": "wed",
+   "id": "2e1427fa-c9c1-5fdc-885e-26d0fe4265b8",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "wed",
+   "id": "bd86f14d-87c8-5722-889a-5b50aa53cd38",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "wed",
+   "id": "8e3b62f8-40d6-558d-be4b-9adbd4061ac3",
    "main": true
   },
   {
@@ -9137,13 +10052,37 @@
   {
    "week": "2026-12-28",
    "day": "wed",
+   "id": "8e489982-36d5-55b1-8936-fa5e64e64993",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "wed",
    "id": "283dcecc-54b1-4ab6-99df-564b12a37345",
    "main": true
   },
   {
    "week": "2026-12-28",
    "day": "fri",
-   "id": "7c05c4d2-77f4-4947-bcb7-0287126e1ba6",
+   "id": "06f8806f-dc55-5cbb-b6a8-a52ce6c3ffcb",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "fri",
+   "id": "c3122759-c1c8-4eea-9760-07649948c4dd",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "fri",
+   "id": "ff13354c-b109-572f-90ef-a5d2fd29b00b",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "fri",
+   "id": "f3d04798-6439-5a5a-bed0-04a9302d18f4",
    "main": true
   },
   {
@@ -9155,19 +10094,25 @@
   {
    "week": "2026-12-28",
    "day": "fri",
-   "id": "c3122759-c1c8-4eea-9760-07649948c4dd",
+   "id": "7c05c4d2-77f4-4947-bcb7-0287126e1ba6",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "fri",
+   "id": "9b5fb407-2a4e-53d9-a9b6-ce427b552328",
+   "main": true
+  },
+  {
+   "week": "2026-12-28",
+   "day": "fri",
+   "id": "5b726fc3-ac63-4607-9293-3257b4ecc75c",
    "main": true
   },
   {
    "week": "2026-12-28",
    "day": "tue",
-   "id": "geminimac",
-   "main": false
-  },
-  {
-   "week": "2026-12-28",
-   "day": "tue",
-   "id": "nanobanana",
+   "id": "duplex",
    "main": false
   },
   {
@@ -9179,7 +10124,19 @@
   {
    "week": "2026-12-28",
    "day": "tue",
-   "id": "mistral5",
+   "id": "christmas-advert-hated-and-loved",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "tue",
+   "id": "nanobanana",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "tue",
+   "id": "tplnervous",
    "main": false
   },
   {
@@ -9191,19 +10148,37 @@
   {
    "week": "2026-12-28",
    "day": "tue",
-   "id": "duplex",
+   "id": "mistral5",
    "main": false
   },
   {
    "week": "2026-12-28",
    "day": "tue",
-   "id": "tplconfused",
+   "id": "tplaidoctors",
    "main": false
   },
   {
    "week": "2026-12-28",
    "day": "tue",
-   "id": "tplnervous",
+   "id": "geminimac",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "thu",
+   "id": "kling45",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "thu",
+   "id": "frankenstein-is-free",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "thu",
+   "id": "tplnono",
    "main": false
   },
   {
@@ -9221,7 +10196,7 @@
   {
    "week": "2026-12-28",
    "day": "thu",
-   "id": "kling45",
+   "id": "tplcrowd",
    "main": false
   },
   {
@@ -9233,31 +10208,13 @@
   {
    "week": "2026-12-28",
    "day": "thu",
-   "id": "tplfeliz",
-   "main": false
-  },
-  {
-   "week": "2026-12-28",
-   "day": "thu",
-   "id": "tplcrowd",
-   "main": false
-  },
-  {
-   "week": "2026-12-28",
-   "day": "thu",
    "id": "nvidiasay",
    "main": false
   },
   {
    "week": "2026-12-28",
    "day": "thu",
-   "id": "tplnono",
-   "main": false
-  },
-  {
-   "week": "2026-12-28",
-   "day": "sat",
-   "id": "openfloor",
+   "id": "tplfeliz",
    "main": false
   },
   {
@@ -9270,6 +10227,12 @@
    "week": "2026-12-28",
    "day": "sat",
    "id": "soloworks",
+   "main": false
+  },
+  {
+   "week": "2026-12-28",
+   "day": "sat",
+   "id": "openfloor",
    "main": false
   },
   {
@@ -9640,13 +10603,88 @@
   }
  ],
  "option_status": {
-  "off:tue:tpliseasy": "open",
-  "off:tue:tplconfused": "open",
+  "idea:3af5ca7f-d773-5e09-824c-1c85a26ca025": "open",
+  "idea:8287846b-6618-4a19-9fb8-23ad4eca2718": "open",
+  "idea:e8e94638-7d01-5dd6-9271-c9e10aa1a14b": "open",
+  "idea:0e8a3855-9d61-5a02-a5f7-7d8f9798ff19": "open",
+  "off:tue:ask-again-or-ask-a-person": "open",
+  "off:tue:ai-switch-in-google-plan": "open",
+  "off:tue:ai-rush-hour": "open",
+  "off:tue:shredding-paper": "open",
+  "off:tue:take-the-key-back": "open",
+  "off:tue:forty-three-tests-it-never-ran": "open",
+  "off:tue:tplsuitcase": "open",
+  "off:tue:tplfishslap": "open",
+  "off:tue:tplfirememo": "open",
+  "off:tue:tplsnowcat": "open",
   "off:tue:tplnervous": "open",
-  "off:thu:tplfeliz": "open",
+  "off:tue:tpliseasy": "open",
+  "off:tue:tplaidoctors": "open",
+  "idea:32efd76f-4eaf-58dc-b5a6-e1df83f3f19e": "open",
+  "idea:be4f72fe-189a-539e-af28-1e06c360bcd1": "open",
+  "idea:86c8a191-bd5b-4302-be00-2f5dea40561b": "open",
+  "idea:36a5de8a-6be1-4db4-a554-71629c243a1f": "open",
+  "idea:972ee60c-541f-5460-b18b-048f4cc8661e": "open",
+  "idea:3f223293-f590-5620-aeae-fd75fb042e94": "open",
+  "off:thu:trap-for-the-approve-button": "open",
+  "off:thu:hidden-ai-visitors": "open",
+  "off:thu:late-invoices": "open",
+  "off:thu:model-who-does-not-exist": "open",
+  "off:thu:googly-eyes": "open",
+  "off:thu:the-question-with-no-answer": "open",
+  "off:thu:tplfallinghouse": "open",
+  "off:thu:tpltrack": "open",
+  "off:thu:tplbranch": "open",
+  "off:thu:tplrobotheap": "open",
+  "off:thu:tplnono": "open",
   "off:thu:tplcrowd": "open",
-  "off:thu:tplnono": "open"
+  "off:thu:tplfeliz": "open",
+  "idea:6dd88483-551a-5b06-b6c3-6e86ee14c709": "open",
+  "idea:388c764e-318d-4225-a931-d117a47f13ad": "open",
+  "idea:756e9e20-e57f-51f2-a370-4b0d2e67e308": "open",
+  "idea:acfc263e-ff06-5263-af2e-2a1ed9eaee77": "open",
+  "idea:93197682-e741-5ae8-b197-f444c5720730": "open"
  },
+ "filed_research": [
+  {
+   "id": "f3627b00-c2dc-4c65-a64b-8719d0c6863c",
+   "day": "sat",
+   "ideas": [],
+   "at": "2026-12-26T18:04:22.72271+00:00",
+   "size": 3709,
+   "read": "/api/content-ideas/store?op=read&id=f3627b00-c2dc-4c65-a64b-8719d0c6863c"
+  },
+  {
+   "id": "6f1d3f3b-cd6f-4e99-a00c-d5a42ad02452",
+   "day": "fri",
+   "ideas": [
+    "fortune-tellers"
+   ],
+   "at": "2026-12-23T00:45:06.584666+00:00",
+   "size": 127599,
+   "read": "/api/content-ideas/store?op=read&id=6f1d3f3b-cd6f-4e99-a00c-d5a42ad02452"
+  },
+  {
+   "id": "c38ec90d-097d-47df-a643-a3a1f2c8314a",
+   "day": "wed",
+   "ideas": [
+    "labs-still-buy-software"
+   ],
+   "at": "2026-12-22T18:44:45.246358+00:00",
+   "size": 119806,
+   "read": "/api/content-ideas/store?op=read&id=c38ec90d-097d-47df-a643-a3a1f2c8314a"
+  },
+  {
+   "id": "82d80dd8-2633-42ed-983a-eb42965beb0a",
+   "day": "mon",
+   "ideas": [
+    "build-or-buy"
+   ],
+   "at": "2026-12-22T18:40:00.344154+00:00",
+   "size": 135288,
+   "read": "/api/content-ideas/store?op=read&id=82d80dd8-2633-42ed-983a-eb42965beb0a"
+  }
+ ],
  "outcomes": {
   "filed": [
    {
@@ -10047,7 +11085,7 @@
   }
  ],
  "story_feedback": {
-  "1d104e09-42dc-48fa-a774-3137195538a4": {
+  "c493739f-b86e-4250-81fa-8e1eb0b9cdd5": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10061,7 +11099,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "64a517e7-047e-48b0-a2ab-de416643f4db": {
+  "56d56439-9165-4994-a51b-69dab726f8ab": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10075,7 +11113,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "93a36d27-569b-4a96-a445-024266cbe296": {
+  "b0571292-c805-40bb-8ff7-b52286395462": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10089,7 +11127,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "139d08dd-2137-4581-afc9-e5f4f8b5c9ad": {
+  "c7b1a364-3b69-4491-b086-54f2d096ea3b": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10103,7 +11141,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "0c076d40-7516-407a-bb6d-d9ebe5b65f38": {
+  "83bb792c-34b6-4d8a-aeba-7942a561715d": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10117,7 +11155,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "3142d1a0-9568-4090-9b7d-0a34641b493b": {
+  "ae726425-9732-421a-b62a-3093d3de1b82": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10131,7 +11169,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "8355a890-dafa-49a2-8ead-1d59ef9078f8": {
+  "ac0eea6e-8679-4854-be6a-bb8488fff655": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10145,7 +11183,525 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "a1f8df25-5dab-4e94-b473-cfcb21b5cbaf": {
+  "b8af2e67-9f25-485b-a247-c0eaaf42f581": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 5 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "2126ce9e-e2fa-4057-a5f4-4d851a10496a": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "566d42b6-c8fc-4bba-8b48-f78595b7ac1e": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 2 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 1,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "f477a768-89ee-490c-8c9f-ab8ba8bd0c41": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 2 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 1,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "3707309d-a6e2-4b29-b8bf-242e4fcc245d": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "7684de97-57cb-4edc-a874-ebad38a507ed": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "ba83a2a4-cd14-4f51-9fa4-cd05246befe8": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "26bb5e70-d564-48e9-9ad4-0564e73af7ec": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "da4a55a4-b088-49d0-b751-403c587aaf1e": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "8247b25b-d027-4162-aace-b9ecd76bdbc2": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "698b4af4-62e1-4aea-b4d0-b6b30542583e": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "d83d9d90-a4ab-4498-a5a8-44e86b70d013": {
+   "kind": "experiment",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "253503b4-b7be-452d-bc8b-b882081fb715": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "ac1bd0e0-831d-41f6-9341-b10bb4d0c728": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 6 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "82dc1652-3c43-46b5-8aec-f8a8e2c74a70": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "d112bdbb-4408-4369-919a-12dfdea60ef6": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "33ecb143-65cc-4cdd-8360-c31489053f19": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 6 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "1fe0cd7a-c980-468b-82a1-6ea626667b16": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 6 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "3acca476-fa84-4130-ab6f-9185f94af014": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 6 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "bcabb981-0c1b-4c2d-ba6c-fb05c6b820be": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "fd3b0990-697c-4ea4-b588-07dbc15fc343": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 5 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "d68e5610-a8ad-4851-aad7-4bc163d1006e": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "affa489c-1b1a-4bdf-ac6d-12b37ae0e384": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "b7ec2e38-8fbe-4dfe-8378-adf7f93837e5": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "6e9afba0-65ba-4453-ba20-c9026a4ad999": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 2 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 1,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "306a8795-64b7-446e-9308-6c1fb7ca3467": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "940b4289-d993-47b2-8007-6e1a7b1af8b3": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 5 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "c954e711-5ebf-4819-9fb4-5913256d1f79": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 6 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 1,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "b5fe8c60-7703-4337-92c8-590ed89e1682": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "f052009e-6dc1-4c8e-96ba-6186641b2131": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "20e79fc5-a641-4426-9c31-03c14ecd6715": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "1270af12-46c1-4c2f-9cda-d605428e4141": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "c7393b5e-61ea-4e17-824e-e640be4ebcab": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "ac088f36-a176-46bf-a7ac-12df4b9e8881": {
+   "kind": "workplace",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "8862c30e-758a-4219-9c86-ffe68fd1ce4d": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "8068c19d-1d92-4da7-b480-8df1cfedd181": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "b66a27d3-68d3-4e97-bb29-2df6c33af52f": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "ba1c3ec5-e51f-4194-8c08-b67f9c5dc9f3": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10187,20 +11743,6 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "33f6076d-2506-411d-9945-bbba81592107": {
-   "kind": "other",
-   "eligible": true,
-   "angle": false,
-   "lift": 0,
-   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
-   "channels": [],
-   "newReaders": null,
-   "returnVisits": null,
-   "similar": 0,
-   "comparison": 0,
-   "since": "2026-11-09",
-   "basis": "article_visits"
-  },
   "647423e1-29c4-46d9-bd9b-4ff491040518": {
    "kind": "other",
    "eligible": true,
@@ -10215,7 +11757,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "e435bb4f-526f-46dc-b66e-3ed875ae4396": {
+  "936e1cfb-580e-4e9f-b8d9-e9a563c815e9": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10243,7 +11785,7 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "936e1cfb-580e-4e9f-b8d9-e9a563c815e9": {
+  "e435bb4f-526f-46dc-b66e-3ed875ae4396": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10276,16 +11818,30 @@
    "eligible": true,
    "angle": false,
    "lift": 0,
-   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "reason": "1 piece in this series drew 5 visits in the first week. Sign-ups unknown. Too early to change the order.",
    "channels": [],
    "newReaders": null,
    "returnVisits": null,
-   "similar": 0,
+   "similar": 1,
    "comparison": 0,
    "since": "2026-11-09",
    "basis": "article_visits"
   },
   "7e68bcb4-a5ee-4681-a795-9a3ae2e44e48": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "1 piece in this series drew 2 visits in the first week. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 1,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "47c3f919-d4cf-4aa1-a5a3-246c7ad13af0": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10299,7 +11855,119 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "47c3f919-d4cf-4aa1-a5a3-246c7ad13af0": {
+  "139d08dd-2137-4581-afc9-e5f4f8b5c9ad": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "3142d1a0-9568-4090-9b7d-0a34641b493b": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "a1f8df25-5dab-4e94-b473-cfcb21b5cbaf": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "1d104e09-42dc-48fa-a774-3137195538a4": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "33f6076d-2506-411d-9945-bbba81592107": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "93a36d27-569b-4a96-a445-024266cbe296": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "64a517e7-047e-48b0-a2ab-de416643f4db": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "0c076d40-7516-407a-bb6d-d9ebe5b65f38": {
+   "kind": "other",
+   "eligible": true,
+   "angle": false,
+   "lift": 0,
+   "reason": "No matched article visits yet. Sign-ups unknown. Too early to change the order.",
+   "channels": [],
+   "newReaders": null,
+   "returnVisits": null,
+   "similar": 0,
+   "comparison": 0,
+   "since": "2026-11-09",
+   "basis": "article_visits"
+  },
+  "8355a890-dafa-49a2-8ead-1d59ef9078f8": {
    "kind": "other",
    "eligible": true,
    "angle": false,
@@ -10327,8 +11995,8 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "d6de727e-d226-4e03-8244-1b10b8e4abf5": {
-   "kind": "other",
+  "d147ca2c-0148-4b7d-a280-7d3d79d73705": {
+   "kind": "experiment",
    "eligible": true,
    "angle": false,
    "lift": 0,
@@ -10341,8 +12009,8 @@
    "since": "2026-11-09",
    "basis": "article_visits"
   },
-  "d147ca2c-0148-4b7d-a280-7d3d79d73705": {
-   "kind": "experiment",
+  "d6de727e-d226-4e03-8244-1b10b8e4abf5": {
+   "kind": "other",
    "eligible": true,
    "angle": false,
    "lift": 0,
@@ -10431,7 +12099,7 @@
   "since": "2026-11-09",
   "per_post_rows": {
    "first": "2026-10-24",
-   "last": "2026-12-16"
+   "last": "2026-12-23"
   },
   "pieces": [
    {
@@ -10491,10 +12159,12 @@
   }
  },
  "hub": {
-  "read_from": [],
+  "read_from": [
+   "/api/board/2027-01-04/edition/news"
+  ],
   "items": [],
   "trends": [],
-  "skipped": "the hub could not be read: /api/board/2027-01-04/edition/news: Board request failed: HTTP 401 (GET /api/board/2027-01-04/edition/news); /api/hub/today: Board request failed: HTTP 404 (GET /api/hub/today)"
+  "skipped": "the hub answered with no stories dated 2026-12-20 to 2026-12-27"
  },
  "ai_trends": {
   "status": "ok",
