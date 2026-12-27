@@ -81,3 +81,27 @@ describe('data_chart', () => {
     expect(() => check({...object,params:{...object.params,callout:{row:'Unknown',text:'Leads'}}})).toThrow('Unknown row')
   })
 })
+
+it('solves stacks across value orders and called rows without moving the header', () => {
+  for (const [w,h] of [[1080,1920],[1920,1080],[800,552],[768,432]] as const)
+    for (const kind of ['columns','line','bars']) for (const n of [2,5,8])
+      for (const pattern of ['rising','falling','equal','negative']) for (const called of [0,Math.floor(n/2),n-1]) {
+        const rows=Array.from({length:n},(_,i)=>({label:`Row ${i+1}`,value:pattern==='equal'?40:pattern==='falling'?(n-i)*20:pattern==='negative'&&i===0?-20:(i+1)*20}))
+        const o={...object,dataset:{...object.dataset!,rows},params:{kind,title:'TEST DATA',order:rows.map(r=>r.label),callout:{row:rows[called]!.label,text:'The chosen figure'}}}
+        const g=chartGeometry(chartState(o,events.filter(e=>e.verb!=='highlight'),100),w,h)
+        const context=`${w} ${kind} ${n} ${pattern} ${called}`
+        const overlaps=(a:{x:number;y:number;width:number;height:number},b:{x:number;y:number;width:number;height:number})=>a.x<b.x+b.width-.01&&a.x+a.width>b.x+.01&&a.y<b.y+b.height-.01&&a.y+a.height>b.y+.01
+        for(const t of g.texts) {
+          expect(t.y,context+' '+t.role).toBeGreaterThanOrEqual(g.area.y-.01)
+          expect(t.y+t.height,context+' '+t.role).toBeLessThanOrEqual(g.area.y+g.area.height+.01)
+          for(const other of g.texts) if(other!==t) expect(overlaps(t,other),context+' '+t.role+' '+other.role).toBe(false)
+          for(const mark of g.marks) expect(overlaps(t,mark),context+' '+t.role+' mark '+mark.row).toBe(false)
+        }
+        if(kind!=='bars') {
+          expect(g.plot.height,context).toBeGreaterThanOrEqual(g.area.height*(h===432?.28:g.texts.filter(t=>t.role==='title').length===1?.36:.30))
+          if(pattern!=='negative') expect(Math.min(...g.texts.filter(t=>t.role==='label').map(t=>t.y))-(g.plot.y+g.plot.height),context).toBeCloseTo(12)
+          const ct=g.texts.find(t=>t.role==='callout')!
+          expect(ct.y,context).toBeGreaterThanOrEqual(g.texts.find(t=>t.role==='unit')!.y+g.texts.find(t=>t.role==='unit')!.height+8-.01)
+        }
+      }
+})
