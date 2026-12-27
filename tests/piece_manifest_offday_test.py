@@ -230,6 +230,18 @@ class Offday(unittest.TestCase):
         self.refused(self.post(option={**voiceover, 'subject': 'good_news'}), 'is about good_news', '--subject', 'practical_move')
         self.refused(self.post(), 'only for a voiceover', '--subject', 'practical_move')
 
+    def test_an_explainer_may_say_it_gives_the_reader_one_thing_to_do_and_nothing_else(self):
+        # Ruling (Krish, 2026-12-27): "Count explainers". He was not asked about how-tos and quizzes.
+        slides, option = [f'carousel_slide_{n}' for n in range(1, 5)], {'kind': 'explainer', 'format': 'Carousel'}
+        p = self.post(files=slides, option=option).carousel()
+        self.assertEqual(p.run('--subject', 'practical_move')[0], 0)
+        self.assertEqual(json.loads(p.made()['captions.json'])['offday']['subject'], 'practical_move')
+        self.refused(self.post(files=slides, option=option).carousel(), 'only as practical_move', '--subject', 'good_news')
+        for name in ('how-to', 'quiz'):
+            self.refused(self.post(files=slides, option={**option, 'set': name}).carousel(), 'no lane', '--subject', 'practical_move')
+        self.refused(self.post(files=slides, option=option).carousel(), 'takes no --subject', '--subject', 'practical_move',
+                     '--repurposes', 'https://makeyourmindup.ai/p/made-up')
+
 
 class Filing(unittest.TestCase):
     """--file, against send.py's own stand-in for the library. Nothing here is sent anywhere."""
