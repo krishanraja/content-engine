@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- Krish chose the chart from real figures as the first of the eight new moving graphics. Its first build passed its tests and failed on its stills: stretched titles, a callout line across the label, figures on the bars, and a tall chart under the captions. The build card now names those faults and tests for them. (2026-12-27)
 - `GET /api/hub/headlines` now always holds two headlines from each name's busiest day and two from each industry, so the site can say what a busy day was about and an industry's page has its own headlines. (2026-12-27)
 - Two public reads now feed the charts on makeyourmindup.ai: who the AI headlines are about (GET /api/hub/headlines) and what AI tools cost a month (GET /api/hub/tools). Both only read records the engine already keeps. (2026-12-27)
 - Krish asked for two things on 27 December 2026 ("yes, take them off and stop refused weeks merging"). The three Thursday memes that failed the humour check are off the week of 4 January 2027, and a week of ideas that its own quality gate refused can no longer merge itself onto the live board. (2026-12-27)
@@ -50,13 +51,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-27 `docs/ve/cards/data-devices/ve-data-chart-1.md`, its README, and one rule in the device contract (words are never stretched to fit).
 - 2026-12-27 `scripts/check_refused_weeks.py`, `.github/workflows/ci.yml`, `.github/workflows/sunday-ideas.yml`, the week of 4 January's `ideas.json` and `scores.json`.
 Older lines: `docs/history/2026-12-27-NOW-moved-3.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): nothing here; the site's charts read it.
+- Next (2026-12-27): a session queues `docs/ve/cards/data-devices/ve-data-chart-1.md` again once this is on main, checks its stills and shows them to Krish; no video uses the chart before Krish says yes to its look.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
