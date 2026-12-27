@@ -26,6 +26,7 @@ type Body = Record<string, any>
 const WEEK = '2026-11-09'
 const HIS_WORDS = 'Krish, 2026-11-01: made-up words for a test'
 const ON = { ...WEEK_PACKAGE_CONFIG, enabled: true, ruling: HIS_WORDS, offday_final_yes: { enabled: true, ruling: HIS_WORDS } }
+const OFF = { ...ON, enabled: false, ruling: null, offday_final_yes: { enabled: false, ruling: null } }
 const sha = (v: unknown) => createHash('sha256').update(typeof v === 'string' ? v : Buffer.from(v as Buffer)).digest('hex')
 const FIXTURE = join(process.cwd(), 'tests/fixtures/growth-week-package.json')
 
@@ -154,11 +155,13 @@ describe('GET /api/board/<Monday>/week-package', () => {
     expect(r.headers['Cache-Control']).toBe('private, no-store')
   })
 
-  it('ships switched off, and off reads nothing; on needs his words', async () => {
-    expect(WEEK_PACKAGE_CONFIG).toMatchObject({ enabled: false, ruling: null })
+  it('is on by his own words, and off reads nothing', async () => {
+    // Krish, 27 Dec 2026, asked in one question about both switches: "yes, turn on both".
+    expect(WEEK_PACKAGE_CONFIG).toMatchObject({ enabled: true, ruling: 'Krish, 2026-12-27: yes, turn on both' })
+    expect(packageOn(WEEK_PACKAGE_CONFIG)).toBe(true)
     const w = fullWeek()
     for (const t of Object.keys(w.t)) w.broken.add(t)
-    for (const config of [WEEK_PACKAGE_CONFIG, { ...ON, ruling: null }, { ...ON, ruling: 'yes' }, { ...ON, ruling: 'Krish, 2026-11-01: ' }, { ...ON, ruling: 'Krish, 2026-13-01: yes' }]) {
+    for (const config of [OFF, { ...ON, ruling: null }, { ...ON, ruling: 'yes' }, { ...ON, ruling: 'Krish, 2026-11-01: ' }, { ...ON, ruling: 'Krish, 2026-13-01: yes' }]) {
       expect(packageOn(config)).toBe(false)
       expect(await call(w, { config })).toMatchObject({ status: 404, out: { ok: false, error: 'week_package_off' } })
     }
@@ -195,7 +198,7 @@ describe('GET /api/board/<Monday>/week-package', () => {
 
   it('names each approved option on the pieces route as the package does, only while the package is on', async () => {
     const pieces = (w: ReturnType<typeof world>, config: Body = ON) => call(w, { config, query: { op: 'pieces' } })
-    const w = fullWeek(), off = await pieces(w, WEEK_PACKAGE_CONFIG as never)
+    const w = fullWeek(), off = await pieces(w, OFF)
     expect(off.status).toBe(200)
     expect(JSON.stringify(off.out)).not.toMatch(/concept/)
     const on = await pieces(w)
@@ -403,7 +406,7 @@ describe('what Krish approved, and nothing else', () => {
     const w = world(), post = add(w, 'lamp', { yes: null, receipt: { offday: undefined } })
     Object.assign(w.t.content_ideas[0], { scheduled_for: '2026-11-10' })
     w.t.content_ideas[0].meta.making = { pack: { folder: w.t.content_ideas[0].meta.making.post_folder.folder } }
-    const config = { ...ON, offday_final_yes: WEEK_PACKAGE_CONFIG.offday_final_yes }
+    const config = { ...ON, offday_final_yes: OFF.offday_final_yes }
     expect((await call(w, { config })).out.mocks).toEqual({})
     w.t.board_documents.push({ week: WEEK, collection: 'picks', doc_id: 'tue-publish', updated_by: 'Krish', revision: 1,
       body: { kind: 'approve_publish', day: 'tue', approved: true, piece_id: post.piece, manifest_sha256: post.draft!.sha256, at: '2026-11-06T09:00:00Z' } })
@@ -560,16 +563,16 @@ async function boardView(w: ReturnType<typeof world>, config: Body = ON): Promis
 }
 
 describe('the switch on that press', () => {
-  const off = [WEEK_PACKAGE_CONFIG.offday_final_yes!, { enabled: true, ruling: null }, { enabled: true, ruling: 'yes' }, { enabled: false, ruling: HIS_WORDS }]
+  const off = [OFF.offday_final_yes, { enabled: true, ruling: null }, { enabled: true, ruling: 'yes' }, { enabled: false, ruling: HIS_WORDS }]
   const at = (offday_final_yes: Body) => ({ ...ON, offday_final_yes })
 
-  it('ships off, needs his own words, and is apart from the package\'s switch', () => {
-    expect(WEEK_PACKAGE_CONFIG.offday_final_yes).toMatchObject({ enabled: false, ruling: null })
-    expect(finalYesFrom()).toBeNull()
+  it('is on by his own words, from the day he said them, and is apart from the package\'s switch', () => {
+    expect(WEEK_PACKAGE_CONFIG.offday_final_yes).toMatchObject({ enabled: true, ruling: 'Krish, 2026-12-27: yes, turn on both' })
+    expect(finalYesFrom()).toBe('2026-12-27')
     for (const s of off) expect(finalYesFrom(at(s) as never)).toBeNull()
     expect(finalYesFrom(ON)).toBe('2026-11-01')
-    expect(finalYesFrom({ ...WEEK_PACKAGE_CONFIG, enabled: true, ruling: HIS_WORDS } as never)).toBeNull()
-    expect(packageOn({ ...WEEK_PACKAGE_CONFIG, offday_final_yes: ON.offday_final_yes } as never)).toBe(false)
+    expect(finalYesFrom({ ...OFF, enabled: true, ruling: HIS_WORDS } as never)).toBeNull()
+    expect(packageOn({ ...OFF, offday_final_yes: ON.offday_final_yes } as never)).toBe(false)
   })
 
   it('off, the board\'s own route gives the view it gives when no off-day files are filed at all', async () => {
