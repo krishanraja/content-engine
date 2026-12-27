@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- All eight new video graphics are built and pass their tests, the map and the drawing that links one thing to many being the last two. None may be used in a video until Krish says yes to its look. (2026-12-27)
 - The marked quote with a line drawn to a short note is in the video engine as the `note` option of `pull_quote`, held until Krish says yes to its look. Corrected after its pictures were checked: a short quote was refused or shrank, the mint bar cut the tails of letters, and a short quote sat at the top. (2026-12-27)
 - The flow of boxes and arrows is in the video engine as the `flow` option of `flat_mechanism`, held until Krish says yes to its look. Corrected after its pictures were checked: a layout refused over a rounding error, words of different sizes in one drawing, and a label that jumped when its figure arrived. (2026-12-27)
 - The before-and-after wipe between two dated screenshots is in the video engine, held until Krish says yes to its look. In the smallest box a long label shrank a square picture to under a third of the height; labels may now run wider than the picture. (2026-12-27)
@@ -61,7 +62,7 @@ Older lines: `docs/history/2026-12-27-NOW-moved-7.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Check the third builds of the map and the hub, then send Krish a clip and a picture of all eight graphics for his yes to their look.
+- Next (2026-12-27): Send Krish a clip and a picture of all eight graphics for his yes to their look.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
