@@ -1,4 +1,5 @@
 """Resolve cover artwork from one piece's editorial facts."""
+import colorsys
 from datetime import date
 import json
 from pathlib import Path
@@ -7,11 +8,15 @@ from urllib.parse import urlsplit
 
 from PIL import Image
 
+ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = {"wide": ("portrait", "evidence", "number", "object"),
             "vertical": ("portrait", "receipt", "figure")}
 SERIES = {"mind.the.gap": "#FF6A4D", "under.the.hood": "#B7A6FF",
           "follow.the.money": "#FFD84D"}
 LICENSE = re.compile(r"(?:public domain|cc0(?: 1\.0)?|cc by(?:-sa)?(?: [1-4]\.0| 2\.5)?)", re.I)
+
+
+SHARE_ALIKE = re.compile(r"(?:\bsa\b|share.?alike)", re.I)
 
 
 def read(path):
@@ -50,6 +55,60 @@ def source_quote(facts):
     if isinstance(caption, str) and isinstance(alt, str) and alt.startswith(caption + ": "):
         return alt[len(caption) + 2:].strip() or None
     return None
+
+
+def logo_path(base, name):
+    """A piece's logo file. Where its folder keeps logos/SAME-AS.txt instead of a second copy ("suno.svg:
+    docs/plans/.../suno.svg"), the file that line names inside this repository. None when there is neither."""
+    file = base / name
+    if file.is_file():
+        return file
+    same = file.parent / "SAME-AS.txt"
+    if same.is_file():
+        for line in same.read_text(encoding="utf-8").splitlines():
+            key, _, target = line.partition(":")
+            found = (ROOT / target.strip()).resolve()
+            if key.strip() == file.name and target.strip() and found.is_relative_to(ROOT) and found.is_file():
+                return found
+    return None
+
+
+def still_entry(value):
+    """(file, its record). A still is a path, or an object whose `file` is the path and whose other keys say whose
+    photograph it is: artist, license and file_page, or made_for (who made it for this piece, and how)."""
+    if isinstance(value, dict):
+        return value.get("file"), {k: v for k, v in value.items() if k != "file"}
+    return value, None
+
+
+def still_credit(name, record):
+    """The credit a photograph's licence asks for, or None for one made for the piece. A photograph nobody can account
+    for is refused, and so is a share-alike one: what is made from it would have to carry its licence."""
+    record = record or {}
+    if str(record.get("made_for") or "").strip():
+        return None
+    artist, licence, page = (str(record.get(k) or "").strip() for k in ("artist", "license", "file_page"))
+    if not (artist and licence and urlsplit(page).scheme == "https"):
+        raise ValueError(f"No licence is on record for the photograph {Path(name).name}: give its artist, license and "
+                         "file_page beside it (NEWS-BILL.md, \"Photographs\"), or made_for when it was made for this piece.")
+    if SHARE_ALIKE.search(licence) and not str(record.get("share_alike_accepted") or "").strip():
+        raise ValueError(f"The photograph {Path(name).name} is {licence}, so whatever is made from it must be shared under "
+                         "the same licence. Use one in the public domain, under CC0 or CC BY, or licensed; or give "
+                         "Krish's own words accepting it, with their date, in share_alike_accepted.")
+    return {"line": f"Photo: {artist}, {licence}", "file_page": page, "license": licence}
+
+
+def colour_share(path, box, position):
+    """The share of a cover's `box` (width, height) that would show clear colour once the photograph fills it: the 160 px
+    gate's own measure of a coloured pixel (docs/ve/cards/library/thumb_gate.py)."""
+    with Image.open(path) as image:
+        image = image.convert("RGB")
+        scale = max(box[0] / image.width, box[1] / image.height)
+        w, h = box[0] / scale, box[1] / scale
+        x, y = (image.width - w) * position[0] / 100, (image.height - h) * position[1] / 100
+        small = image.resize((160, max(1, round(160 * box[1] / box[0]))), Image.LANCZOS, box=(x, y, x + w, y + h))
+    pixels = [colorsys.rgb_to_hsv(r / 255, g / 255, b / 255) for r, g, b in small.getdata()]
+    return sum(s >= .35 and v >= .45 for _, s, v in pixels) / len(pixels)
 
 
 def latest_published(entries, facts):
@@ -130,7 +189,7 @@ def resolve_stills(facts, base, families, briefs):
             continue
         aspect = "16:9" if system == "wide" else "9:16"
         images = art.get("stills", {})
-        name = images.get(system) or images.get("existing") or facts.get("still")
+        name, _ = still_entry(images.get(system) or images.get("existing") or facts.get("still"))
         if name and (base / name).is_file():
             stills[system] = (base / name).resolve()
         else:

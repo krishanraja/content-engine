@@ -1,0 +1,101 @@
+{
+ "schema": "carousel-deck/3",
+ "piece": "docs/ve/cards/library/news-bill/example",
+ "set": "piece-nb",
+ "slides": [
+  {
+   "template": "carousel-nb-cover",
+   "made_by": "make_covers.py",
+   "title_shape": "who_did_what",
+   "text": {
+    "headline": {
+     "words": "They faked AI use"
+    }
+   },
+   "visual": {
+    "kind": "photo",
+    "share": 0.6
+   },
+   "wordmark": "one-line"
+  },
+  {
+   "template": "carousel-nb-chart",
+   "text": {
+    "glance": {
+     "words": "60 trillion"
+    },
+    "support": {
+     "words": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
+     "slot": "body_1"
+    }
+   },
+   "visual": {
+    "kind": "number",
+    "share": 0.6
+   }
+  },
+  {
+   "template": "carousel-nb-document",
+   "text": {
+    "glance": {
+     "words": "They gamed it."
+    },
+    "source": {
+     "words": "Fortune, 9 April 2026",
+     "slot": "source"
+    }
+   },
+   "visual": {
+    "kind": "document",
+    "share": 0.5
+   }
+  },
+  {
+   "template": "carousel-nb-why",
+   "text": {
+    "glance": {
+     "words": "Nobody needed the tasks, only the tokens"
+    },
+    "support": {
+     "words": "That's rat farming with a laptop",
+     "slot": "body_1"
+    }
+   },
+   "visual": {
+    "kind": "meter",
+    "share": 0.5
+   }
+  },
+  {
+   "template": "carousel-nb-why",
+   "text": {
+    "glance": {
+     "words": "Then three companies backed down"
+    },
+    "support": {
+     "words": "Duolingo, Meta and Amazon.",
+     "slot": "body_1"
+    }
+   },
+   "visual": {
+    "kind": "meter",
+    "share": 0.5
+   }
+  },
+  {
+   "template": "carousel-nb-close",
+   "text": {
+    "takeaway": {
+     "words": "Whatever you count, people learn to produce.",
+     "lines": 2
+    },
+    "site": {
+     "words": "makeyourmindup.ai",
+     "slot": "label_1"
+    }
+   },
+   "payoff": "people learn to produce",
+   "wordmark": "S3h"
+  }
+ ]
+}

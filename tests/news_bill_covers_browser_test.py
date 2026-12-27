@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -46,16 +47,24 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                       "image_led": {"figure": {"value": ["60", "trillion"], "caption": "tokens in 30 days on one board",
                                                "source": "s1"},
                                     "wide_headline": {"youtube": "They faked it."},
-                                    "proof_caption": "The Journal, 9 April 2026", "proof_mark": "compete to be the top user",
-                                    "stills": {"existing": "scene.png"}}}
+                                    "proof_caption": "The Journal, 9 April 2026", "proof_mark": "the top user",
+                                    "proof_quote_wide": "the team can compete to be the top user",
+                                    "stills": {"existing": {"file": "scene.png", "made_for": "this test"}}}}
         # A calm, light still: one flat sky. The gate's numbers then come from the layout alone.
         Image.new("RGB", (1600, 900), "#DDE6EC").save(self.base / "scene.png")
 
-    def build(self, previous):
+    def build(self, previous, systems=("wide", "vertical")):
         self.facts["image_led"]["previous_published"] = {"families": previous}
         (self.base / "cover-facts.json").write_text(json.dumps(self.facts), encoding="utf-8")
         out = self.base / ("out-" + "-".join(previous.values()))
-        return out, make_covers.build(self.base, out, ["wide", "vertical"], look="news-bill")
+        return out, make_covers.build(self.base, out, list(systems), look="news-bill")
+
+    def test_a_long_source_line_never_pushes_the_mark_under_the_length_badge(self):
+        self.facts["image_led"].update(proof_caption="The Journal of Everyday Work, 13 October 2026",
+                                       proof_quote="A worker built a board so the team can compete to be the top user")
+        out, record = self.build({}, ("wide",))
+        self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("evidence", "passed", []))
+        self.assertEqual([row["safe_area"] for row in record["files"]], [[], []])
 
     def test_both_sets_pass_every_gate_and_the_reported_boxes_are_the_ink(self):
         for previous, families in (({}, {"wide": "evidence", "vertical": "receipt"}),
@@ -81,15 +90,15 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                     covered = lambda x, y: any(r["left"] - 3 <= x <= r["right"] + 3 and r["top"] - 3 <= y <= r["bottom"] + 3
                                                for r in regions)
                     # The date and the mark stand on one band of ink, edge to edge, from under the words to the
-                    # picture. There ink is the ground, so type outside its box is any pixel that is not ink.
+                    # picture. Over the words the photograph shows behind the platforms' bars. There ink is the ground, so type outside its box is any pixel that is not ink.
                     band = [y for y in range(0, 1205) if is_ink(pixels[0, y]) and is_ink(pixels[1079, y])]
                     mark = next(r for r in regions if r["role"] == "mark")
                     self.assertEqual(band, list(range(band[0], 1205)))
                     self.assertTrue(1100 <= band[0] <= mark["top"] - 12)
-                    stray = [(x, y) for y in range(0, 1205, 2) for x in range(0, 1080, 2)
+                    stray = [(x, y) for y in range(300, 1205, 2) for x in range(0, 1080, 2)
                              if is_ink(pixels[x, y]) != (y >= band[0]) and not covered(x, y)]
                     self.assertEqual(stray[:5], [])
-                    bills = [r for r in regions if r["role"] == "text" and r["bottom"] - r["top"] > 100]
+                    bills = [r for r in regions if r["role"] == "text" and r["bottom"] - r["top"] > 130]  # a slab line's box is 125 at most
                     self.assertGreaterEqual(len(bills), 2)
                     for r in bills:
                         inked = [(x, y) for y in range(round(r["top"]) - 4, round(r["bottom"]) + 5)
@@ -98,6 +107,85 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                         xs, ys = [p[0] for p in inked], [p[1] for p in inked]
                         for edge, found in ((r["left"], min(xs)), (r["right"], max(xs)), (r["top"], min(ys)), (r["bottom"], max(ys))):
                             self.assertLess(abs(edge - found), 3)
+
+    def regions(self):
+        """Every format's reported boxes, by format, filled as the maker draws."""
+        seen, real = {}, make_covers.safe_area
+
+        def keep(fmt, regions, crop_holds=None):
+            seen[fmt] = regions
+            return real(fmt, regions, crop_holds)
+        patched = patch.object(make_covers, "safe_area", side_effect=keep)
+        patched.start()
+        self.addCleanup(patched.stop)
+        return seen
+
+    def cover(self, headline):
+        """The tall set for one headline: its folder and its rows on the receipt, by format."""
+        self.facts["thumbs"]["headline"] = headline
+        out, record = self.build({}, ["vertical"])
+        self.assertEqual(record["issues"], [], headline)
+        return out, {row["format"]: row for row in record["files"]}
+
+    def test_a_short_headline_never_pushes_the_mark_off_the_page(self):
+        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>')
+        seen = self.regions()
+        for logo in (True, False):
+            self.facts["cover"]["rows"] = [{"name": "Acme", "logo": "logo.svg"}] if logo else []
+            for headline in (["WHO GETS", "PAID?"], ["WHO GOT", "IT?"]):
+                with self.subTest(headline=headline, logo=logo):
+                    out, rows = self.cover(headline)
+                    mark = next(r for r in seen["carousel"] if r["role"] == "mark")
+                    self.assertLessEqual(mark["bottom"], 1350 - 24)
+                    with Image.open(out / OUTPUTS["carousel"][0]) as image:
+                        # The foot is ink from edge to edge down to the last row: no part of it fell off the page.
+                        self.assertTrue(all(is_ink(image.convert("RGB").getpixel((x, 1349))) for x in (0, 540, 1079)))
+                    self.assertEqual(" ".join(" ".join(rows["carousel"]["lines"]).upper().split()), " ".join(headline))
+
+    def test_every_line_fills_the_measure_or_has_a_companion(self):
+        seen = self.regions()
+        for headline in (["WHO GETS", "PAID?"], ["THEY FAKED", "THE USE"], ["HIGGSFIELD", "USED THE MODEL"]):
+            self.cover(headline)
+            text = [r for r in seen["carousel"] if r["role"] == "text" and r["bottom"] - r["top"] > 110]
+            self.assertGreaterEqual(len(text), 2)
+            for r in text:
+                self.assertLessEqual(abs(r["left"] - 86), 1.5, headline)
+                self.assertGreaterEqual(r["right"] - r["left"], .7 * 908 - 2, headline)
+                # A line is either full or clearly short: never a near miss.
+                self.assertFalse(.96 * 908 < r["right"] - r["left"] < 908 - 2, headline)
+        # "No. 2" is a short number: beside it the caption takes the rest of the measure, on both wide covers.
+        self.facts["image_led"]["figure"] = {"value": "No. 2", "caption": "Official Singles Chart peak", "source": "s1"}
+        self.facts["image_led"]["positions"] = {f: [50, 50] for f in OUTPUTS}
+        _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ["wide"])
+        self.assertEqual((record["status"], record["warnings"] if "warnings" in record else []), ("passed", []), record["issues"])
+        for fmt in ("youtube", "substack"):
+            text = [r for r in seen[fmt] if r["role"] == "text"]
+            figure = max(text, key=lambda r: r["bottom"] - r["top"])
+            self.assertTrue([r for r in text if r["left"] > figure["right"] and r["top"] < figure["bottom"] - 20], fmt)
+
+    def test_a_short_word_with_nothing_to_stand_beside_it_is_refused_in_words(self):
+        self.facts["cover"]["rows"] = []
+        self.facts["thumbs"]["headline"] = ["IT"]
+        _, record = self.build({}, ["vertical"])
+        self.assertEqual(record["status"], "held")
+        self.assertRegex(" ".join(record["issues"]), '"IT" fills [0-9]+% of the width and the least is 70%: use a longer headline')
+
+    def test_a_long_headline_breaks_where_its_sentence_does_and_a_maker_can_overrule_it(self):
+        self.facts["cover"]["headline"] = ["When an AI agent does your shopping, who gets paid?"]
+        self.facts["image_led"]["wide_headline"] = {}
+        # A page described and not quoted gives no evidence cover, so after a number cover comes the object cover.
+        self.facts["cover"]["proof"]["alt"] = "The board, described"
+        _, record = self.build({"wide": "number"}, ["wide"])
+        self.assertEqual((record["families"], record["issues"]), ({"wide": "object"}, []))
+        row = next(r for r in record["files"] if r["format"] == "substack")
+        self.assertRegex(row["lines"][-1].upper(), "^WHO GETS PAID")
+        self.assertFalse([line for line in row["lines"] if line.lower().endswith(" your")])
+        fixed = ["When an AI agent does your", "shopping, who gets paid?"]
+        self.facts["image_led"]["breaks"] = {"substack": fixed}
+        _, record = self.build({"wide": "number"}, ["wide"])
+        self.assertEqual(record["issues"], [])
+        row = next(r for r in record["files"] if r["format"] == "substack")
+        self.assertEqual([line.lower() for line in row["lines"][:2]], [line.lower() for line in fixed])
 
     def test_a_headline_too_long_for_a_bill_is_refused(self):
         self.facts["thumbs"]["headline"] = ["THEY FAKED THE USE OF EVERY ONE OF THEIR TOOLS FOR A WHOLE YEAR", "TWICE"]

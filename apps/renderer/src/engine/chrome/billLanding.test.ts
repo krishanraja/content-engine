@@ -1,6 +1,7 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import channels from '../../../../../config/channel-safe-zones.json'
 import { textWidth } from '../../house/metrics'
 import { EngineRenderPropsSchema, type EngineRenderProps } from '../props'
 import { BILL_LANDING, ENDING_SAFE, LANDING_KICKER, LandingCard, billLandingLayout, landingCardLayout } from './LandingCard'
@@ -20,7 +21,17 @@ const CASES: [string, string][] = [
   [LONGEST_SHOWS, LONGEST_QUESTION],
 ]
 
-function fixture(aspect: EngineRenderProps['aspect'], look = true, shows = SHOWS, question = QUESTION): EngineRenderProps {
+// Every box any channel a tall cut is filed for draws its own words or buttons in, on the 1080x1920 frame.
+const ZONES = channels.shapes.tall.flatMap((id) => channels.channels[id as keyof typeof channels.channels].zones.map((zone) => ({ name: `${id} ${zone.name}`, box: zone.box })))
+type Box = { left: number; top: number; width: number; height: number }
+const under = (box: Box) => ZONES.filter(({ box: [x, y, w, h] }) => box.left < x! + w! && box.left + box.width > x! && box.top < y! + h! && box.top + box.height > y!).map((zone) => zone.name)
+// His face on his own takes: mid frame, high, low, and close to the camera.
+const FACES: Record<string, Box> = {
+  mid: { left: 290, top: 730, width: 360, height: 330 }, high: { left: 330, top: 330, width: 340, height: 380 },
+  low: { left: 330, top: 1000, width: 340, height: 420 }, close: { left: 200, top: 700, width: 620, height: 560 },
+}
+
+function fixture(aspect: EngineRenderProps['aspect'], look = true, shows = SHOWS, question = QUESTION, face?: Box): EngineRenderProps {
   const image = { src: 'stacked.svg', pixelWidth: 1040, pixelHeight: 320 }
   return EngineRenderPropsSchema.parse({
     pieceId: 'landing-bill', cutId: 'short', format: 'face-with-proof', aspect, fps: 30, durationFrames: 2000,
@@ -29,7 +40,7 @@ function fixture(aspect: EngineRenderProps['aspect'], look = true, shows = SHOWS
     brand: { mark: image, logo: image, stacked: image },
     audio: { stem: { src: 'stem.wav', trimBeforeFrames: 0 } },
     captions: [{ fromFrame: 0, toFrame: 2000, words: [{ text: 'Why', atFrame: 0 }], swipeIndex: null }],
-    beats: [{ id: 'landing', role: 'landing', layout: 'F1', fromFrame: 100, toFrame: 180, uses: [], transitionOut: 'cut', landing: { shows, open_question: question } }],
+    beats: [{ id: 'landing', role: 'landing', layout: 'F1', fromFrame: 100, toFrame: 180, uses: [], transitionOut: 'cut', landing: { shows, open_question: question }, ...(face ? { faceKeepOut: face } : {}) }],
     objects: [], events: [], ...(look ? { look: 'news-bill' } : {}),
   })
 }
@@ -46,8 +57,9 @@ describe.each(['9:16', '16:9'] as const)('%s landing in the News Bill look', (as
       expect(layout.box.left + layout.box.width, name).toBeLessThanOrEqual(width - safe.rightPx)
       expect(layout.box.top - 60, name).toBeGreaterThanOrEqual(safe.topPx)
       expect(layout.box.top + layout.box.height, name).toBeLessThanOrEqual(height - safe.bottomPx + 1e-6)
+      if (aspect === '9:16') expect(under(layout.box), name).toEqual([])
       // every line fits the measure by the faces' own advances
-      for (const line of layout.questionLines) expect(textWidth('anton', line, layout.questionSize, BILL_LANDING.questionLetterSpacingEm), name).toBeLessThanOrEqual(layout.width)
+      layout.questionLines.forEach((line, i) => expect(textWidth('anton', line, layout.questionSizes[i]!, BILL_LANDING.questionLetterSpacingEm), name).toBeLessThanOrEqual(layout.width))
       for (const line of layout.showsLines) expect(textWidth('epunda480', line, layout.showsSize, BILL_LANDING.showsLetterSpacingEm), name).toBeLessThanOrEqual(layout.width)
     }
   })
@@ -78,12 +90,23 @@ describe.each(['9:16', '16:9'] as const)('%s landing in the News Bill look', (as
   it('sets the question larger than the support line by half again at least, both within their sizes', () => {
     for (const [shows, question] of CASES) {
       const layout = billLandingLayout(aspect, shows, question)
-      expect(layout.questionSize).toBeLessThanOrEqual(BILL_LANDING.questionSize); expect(layout.questionSize).toBeGreaterThanOrEqual(68)
+      expect(Math.max(...layout.questionSizes)).toBeLessThanOrEqual(BILL_LANDING.questionSize * BILL_LANDING.lineGrow); expect(Math.min(...layout.questionSizes)).toBeGreaterThanOrEqual(68)
       expect(layout.showsSize).toBeLessThanOrEqual(BILL_LANDING.showsSize); expect(layout.showsSize).toBeGreaterThanOrEqual(44)
-      expect(layout.questionSize).toBeGreaterThanOrEqual(layout.showsSize * BILL_LANDING.questionOverShows)
+      expect(Math.min(...layout.questionSizes)).toBeGreaterThanOrEqual(layout.showsSize * BILL_LANDING.questionOverShows)
     }
-    // Anton's capitals are 0.859 of its size: at most 118 px tall
+    // Anton's capitals are 0.859 of its size: the words are broken for capitals of at most 118 px, then grow to the measure
     expect(BILL_LANDING.questionSize * 0.859).toBeLessThanOrEqual(118)
+  })
+
+  it('sets each question line to the measure, as a bill is, unless it is a short line at its largest', () => {
+    for (const [shows, question] of CASES.slice(0, 4)) {
+      const layout = billLandingLayout(aspect, shows, question)
+      layout.questionLines.forEach((line, i) => {
+        const filled = textWidth('anton', line, layout.questionSizes[i]!, BILL_LANDING.questionLetterSpacingEm) / layout.width
+        const largest = layout.questionSizes[i]! >= Math.min(...layout.questionSizes) * 1.05 || layout.questionSizes[i]! >= 68 * BILL_LANDING.lineGrow - 1
+        expect(filled > 0.985 || largest, `${line} fills ${filled.toFixed(2)}`).toBe(true)
+      })
+    }
   })
 
   it('draws the band in the series colour with ink words, the question in Anton and the rest in Epunda Slab, and nothing else', () => {
@@ -115,15 +138,54 @@ describe.each(['9:16', '16:9'] as const)('%s landing in the News Bill look', (as
   })
 })
 
-describe('the tall landing band', () => {
-  it('starts no higher than the v5 card while the words fit under it, and ends its words at the safe foot', () => {
-    for (const [shows, question] of CASES.slice(0, 4)) {
-      const layout = billLandingLayout('9:16', shows, question)
-      expect(layout.band.top, question).toBeGreaterThanOrEqual(930 - 1e-6)
-      expect(layout.box.top + layout.box.height).toBeCloseTo(1500, 5)
-      expect(layout.box.left).toBe(100); expect(layout.box.width).toBe(800)
+describe('the tall landing and what stands round it', () => {
+  it('keeps its words clear of every channel, with his face anywhere on the frame, and its band clear of his face', () => {
+    for (const [where, face] of Object.entries(FACES)) for (const [shows, question] of CASES.slice(0, 3)) {
+      const name = `${where}: ${question}`
+      const { box, band } = billLandingLayout('9:16', shows, question, face)
+      expect(under(box), name).toEqual([])
+      expect(box.left, name).toBe(100); expect(box.left + box.width, name).toBe(860)
+      const overHead = band.top + band.height <= face.top - BILL_LANDING.overHead + 1e-6
+      const underChin = band.top >= face.top + face.height + 80 - 1e-6
+      expect(overHead || underChin, name).toBe(true)
     }
-    // only the contract's longest words climb above it, and they still clear the safe top
-    expect(billLandingLayout('9:16', LONGEST_SHOWS, LONGEST_QUESTION).band.top).toBeLessThan(930)
+  })
+
+  it('stands over his head when his face is mid frame or low, and under his chin when it is high', () => {
+    const at = (face: Box) => billLandingLayout('9:16', SHOWS, QUESTION, face).band.top
+    expect(at(FACES.mid!)).toBeLessThan(FACES.mid!.top); expect(at(FACES.low!)).toBeLessThan(FACES.low!.top)
+    expect(at(FACES.high!)).toBeGreaterThan(FACES.high!.top + FACES.high!.height)
+  })
+
+  it('with no face to clear, ends its words on the foot of the box every channel leaves free', () => {
+    for (const [shows, question] of CASES) {
+      const { box } = billLandingLayout('9:16', shows, question)
+      expect(box.top + box.height, question).toBeCloseTo(BILL_LANDING.tallWords.bottom, 5)
+    }
+    // Everyday words keep the band at the v5 card's height or lower; only long ones climb.
+    for (const [shows, question] of CASES.slice(0, 3)) expect(billLandingLayout('9:16', shows, question).band.top, question).toBeGreaterThanOrEqual(930 - 1e-6)
+  })
+
+  it('says so in words when the landing is too long to stand clear of his face, and draws nothing smaller', () => {
+    expect(() => billLandingLayout('9:16', LONGEST_SHOWS, LONGEST_QUESTION, FACES.close)).toThrow(/clear of his face: shorten what this shows or the open question/)
+  })
+
+  it('reads his face from the beat the compiler wrote it on', () => {
+    const drawn = (face?: Box) => renderToStaticMarkup(React.createElement(LandingCard, { props: fixture('9:16', true, SHOWS, QUESTION, face), frame: 140 }))
+    expect(drawn(FACES.mid)).toContain(`top:${billLandingLayout('9:16', SHOWS, QUESTION, FACES.mid).band.top}px`)
+    expect(drawn(FACES.mid)).not.toBe(drawn())
+    // The v5 card is where it was, face or no face.
+    const plain = (face?: Box) => renderToStaticMarkup(React.createElement(LandingCard, { props: fixture('9:16', false, SHOWS, QUESTION, face), frame: 140 }))
+    expect(plain(FACES.mid)).toBe(plain())
+  })
+})
+
+describe('the wide landing', () => {
+  it('stands under his chin or over his head when there is room, and in the middle when there is none', () => {
+    const under = billLandingLayout('16:9', SHOWS, 'Who checks the work?', { left: 800, top: 120, width: 300, height: 380 })
+    expect(under.band.top).toBeGreaterThanOrEqual(580)
+    const close = billLandingLayout('16:9', SHOWS, QUESTION, { left: 700, top: 100, width: 520, height: 780 })
+    expect(close.box.top + close.box.height / 2).toBeCloseTo(540, 5)
+    expect(billLandingLayout('16:9', SHOWS, QUESTION).box.top).toBeCloseTo((1080 - billLandingLayout('16:9', SHOWS, QUESTION).height) / 2, 5)
   })
 })

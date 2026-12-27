@@ -17,6 +17,7 @@ import base64
 import datetime as dt
 import html
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,6 +28,7 @@ WEEKDAYS = {'mon': 'Monday', 'tue': 'Tuesday', 'wed': 'Wednesday', 'thu': 'Thurs
 SLAB = "'Epunda Slab',Rockwell,'Courier New',serif"
 BILL = "Anton,Impact,'Arial Narrow Bold',sans-serif"
 WIDTH, PAD, LABEL = 600, 32, 118
+COVER = (WIDTH - 2 * PAD) / 944 * 1200 / WIDTH   # a cover's width over the column's: its words then span the page's measure
 MEASURE = WIDTH - 2 * PAD
 # Anton's advance widths for the capitals, figures and points a title uses, in thousandths of its size, read from
 # assets/fonts/makeyourmindup/Anton-Regular.ttf: the renderer's own table (apps/renderer/src/house/metrics.ts anton), which
@@ -91,6 +93,14 @@ def bill(title: str, most: int = 74, measure: int = MEASURE, lines: int = 3) -> 
     return (best[1], best[2]) if best else (most, [])
 
 
+def carried(title, picture) -> bool:
+    """Whether a cover already says the piece's title, word for word: its alt text states the headline drawn on it."""
+    def plain(text):
+        return ' '.join(re.findall(r"[a-z0-9]+(?:[.'][a-z0-9]+)*", str(text or '').casefold().replace('\u2019', "'")))
+    said = plain(title)
+    return bool(said) and isinstance(picture, dict) and f' {said} ' in f' {plain(picture.get("alt"))} '
+
+
 def _cuts(n: int, count: int, start: int = 0):
     if count == 1:
         yield [start, n]
@@ -132,7 +142,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         # Sized for the 600 column, and in proportion on a phone, so the breaks chosen here hold at every width.
         spans = ''.join(f'<span style="display:block;white-space:nowrap">{typeset(r)}</span>\n' for r in rows)
         return (f'<{tag}{f" id={q}{ident}{q}" if ident else ""} class="an" style="margin:0;font-family:{BILL};font-weight:400;'
-                f'font-size:{size}px;font-size:min({size}px,{size / MEASURE * 89.7:.2f}vw);line-height:1.08;text-transform:uppercase;word-spacing:0">{spans}</{tag}>')
+                f'font-size:{size}px;font-size:min({size}px,{size / MEASURE * 89.7:.2f}vw);line-height:1.08;text-transform:uppercase">{spans}</{tag}>')
 
     def picture(p, ground):
         if not (isinstance(p, dict) and str(p.get('url', '')).startswith(('https://', 'http://', 'data:image/'))):
@@ -140,7 +150,16 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         return (f'<img src="{e(p["url"])}" alt="{e(p.get("alt", ""))}" width="{MEASURE}" style="display:block;width:100%;max-width:{MEASURE}px;'
                 f'height:auto;margin:22px 0 0;border:0;background:{ground};font-size:15px;line-height:1.35">')
 
-    small = 'margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.016em'
+    # A cover holds its words inside the middle 944 px of its 1200 (Substack's 3:2 crop, x 128 to 1072). Drawn across the
+    # whole column at COVER of its width, with the rest let run off both sides, those words start on the page's own edge.
+    def cover(p):
+        if not picture(p, ''):
+            return ''
+        return ('<div style="overflow:hidden">'
+                f'<img src="{e(p["url"])}" alt="{e(p.get("alt", ""))}" width="{round(WIDTH * COVER)}" style="display:block;width:{COVER * 100:.2f}%;max-width:none;'
+                f'height:auto;margin:0 0 0 {(1 - COVER) * 50:.2f}%;border:0;font-size:15px;line-height:1.35"></div>')
+
+    small = 'margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em'
     para = 'margin:0 0 14px;font-size:18px;line-height:1.5'
     rows: list[str] = []
 
@@ -150,7 +169,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     top = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
             f'<td class="mk" valign="middle"><img src="{mark()}" width="250" alt="Make Your Mind Up" style="display:block;width:250px;height:auto;margin-left:-1px;border:0"></td>'
             f'<td class="date" align="right" valign="middle" style="font-family:{SLAB};font-size:15px;line-height:1.3;color:{c["cream"]}">{e(date)}</td></tr></table>')
-    head = (f'<h1 class="lead" style="margin:0;font-family:{SLAB};font-size:{size}px;line-height:1.06;letter-spacing:-.028em;font-weight:620">{typeset(subject)}</h1>')
+    head = (f'<h1 class="lead" style="margin:0;font-family:{SLAB};font-size:{size}px;line-height:1.06;letter-spacing:-.01em;font-weight:620">{typeset(subject)}</h1>')
     for s in by_kind.get('opener', []):
         head += f'<p style="margin:18px 0 0;font-size:18px;line-height:1.5">{typeset(s.get("text", ""))}</p>'
     contents = by_kind.get('contents', [])
@@ -204,7 +223,16 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         links = [x for x in links if x]
         right = typeset(s.get('summary', '')) + (
             '<div style="margin-top:12px;line-height:1.7">' + '<span style="display:inline-block;width:22px">&nbsp;</span> '.join(links) + '</div>' if links else '')
-        rows.append(f'<tr>{cell(f"<article aria-labelledby={q}piece-{e(day)}{q}>" + title(s.get("title", ""), "h3", "piece-" + e(day)) + pair(left, right) + (picture(s.get("figure"), ground) or picture(s.get("cover"), ground)) + "</article>", ground, f"28px {PAD}px 32px", cls="pad")}</tr>')
+        ident, words = f'piece-{day}', s.get('title', '')
+        # A figure or a photograph stands alone under the headline. A piece with only its cover opens on the cover, whose
+        # own headline is the loud one: the title is then heard and not seen where the cover says the same words, and set
+        # small under it where the cover words it another way.
+        fig = picture(s.get('figure'), ground)
+        art = '' if fig else cover(s.get('cover'))
+        heard = bool(art) and carried(words, s.get('cover'))
+        head = (title(words, 'h3', ident) if not art
+                else f'<h3 id="{e(ident)}" class="{"heard" if heard else "said"}" style="{small}">{typeset(words)}</h3>')
+        rows.append(f'<tr>{cell(f"<article aria-labelledby={q}{e(ident)}{q}>{art}<div class={q}pad{q} style={q}padding:{22 if art else 28}px {PAD}px 32px{q}>" + head + pair(left, right, 0 if heard else 14) + fig + "</div></article>", ground, "0")}</tr>')
 
     rule, mint = f'border-top:2px solid {c["ink"]};', c['mint']
 
@@ -247,7 +275,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     foot = ''
     for s in by_kind.get('pass_it_on', []):
         foot += (f'<h2 id="pass" style="{small};color:{c["mint"]}">{typeset(heads["pass_it_on"])}</h2>'
-                 f'<p style="margin:10px 0 0;font-size:28px;line-height:1.18;letter-spacing:-.02em;font-weight:620;color:{c["mint"]}">{typeset(s.get("text", ""))}</p>'
+                 f'<p style="margin:10px 0 0;font-size:28px;line-height:1.18;letter-spacing:-.01em;font-weight:620;color:{c["mint"]}">{typeset(s.get("text", ""))}</p>'
                  f'<p style="margin:18px 0 0">{link(s.get("url"), "Subscribe", 700, 18, c["mint"])}</p>')
     for s in by_kind.get('close', []):
         foot += f'<p style="margin:{26 if foot else 0}px 0 0;font-size:18px;line-height:1.4;color:{c["mint"]}">{typeset(s.get("text", ""))}</p>'
@@ -266,13 +294,15 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
                              f'<q>{html.escape(str(i.get("quote", "")))}</q></li>' for topic, i in evidence if isinstance(i, dict)) + '</ol></aside>')
     style = (f"@font-face{{font-family:'Epunda Slab';src:url({_data(FONTS / 'EpundaSlab-latin.woff2', 'font/woff2')}) format('woff2');font-weight:300 900}}"
              f"@font-face{{font-family:Anton;src:url({_data(FONTS / 'Anton-latin.woff2', 'font/woff2')}) format('woff2')}}"
-             'body{word-spacing:-.05em;font-variant-numeric:lining-nums;text-wrap:pretty;-webkit-text-size-adjust:100%}.an{word-spacing:0}'
-             'h1,h2,h3{text-wrap:balance}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}'
+             'body{font-variant-numeric:lining-nums;text-wrap:pretty;-webkit-text-size-adjust:100%}'
+             'h1,h2,h3{text-wrap:balance}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}'
              f'@media(max-width:480px){{.pad{{padding-left:20px!important;padding-right:20px!important}}.first{{padding-left:20px!important}}.end{{padding-right:20px!important}}'
              '.lab{width:84px!important;padding-right:10px!important}.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
     return '\n'.join([
         '<!doctype html>', '<html lang="en-GB">', '<head>', '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="color-scheme" content="light only">',
+        # The board reads this line to let the page use the two faces inside it (apps/control-plane/api/board/_edition.ts).
+        '<meta name="look" content="news-bill">',
         f'<title>{e(subject)}</title>', f'<style>{style}</style>', '</head>',
         f'<body style="margin:0;background-color:{c["cream"]};color:{c["ink"]};font-family:{SLAB};font-weight:460">',
         f'<div style="display:none;max-height:0;overflow:hidden">{e(pkg.get("preview_text", ""))}</div>',

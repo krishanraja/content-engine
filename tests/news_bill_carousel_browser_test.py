@@ -45,7 +45,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                       'image_led': {'figure': {'value': ['60', 'trillion'], 'caption': 'tokens in 30 days on one board',
                                                'source': 's1'},
                                     'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete to be the top user',
-                                    'stills': {'existing': 'scene.png'},
+                                    'stills': {'existing': {'file': 'scene.png', 'made_for': 'this test'}},
                                     'previous_published': {'families': {'wide': 'evidence', 'vertical': 'receipt'}}}}
         # A calm, light still: one flat sky. The measures then come from the layout alone.
         Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'scene.png')
@@ -67,6 +67,20 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         slides = sorted((out / 'carousel').glob('slide-*.png'))
         self.assertEqual(len(slides), len(records) + 1)
         return slides, records
+
+    def test_the_worked_example_is_drawn_whole_and_passes_its_checks(self):
+        # docs/ve/cards/library/news-bill/example, the piece NEWS-BILL.md walks a new maker through.
+        sys.path.insert(0, str(ROOT / 'tests'))
+        import news_bill_example_test as example
+        base, out = self.base / 'example', self.base / 'example-out'
+        example.lay_out(base)
+        record = make_covers.build(base, out, ['wide', 'vertical'], look='news-bill')
+        self.assertEqual((record['status'], record['issues']), ('passed', []))
+        self.assertEqual([c['license'] for c in record['credits']], ['Public domain'])
+        _, slides = bc.build(base / 'cover-facts.json', 'piece-nb', out, deck=json.loads((base / 'deck.json').read_text(encoding='utf-8')))
+        drawn = sorted((out / 'carousel').glob('slide-*.png'))
+        self.assertEqual((len(slides), len(drawn)), (5, 6))
+        self.assertEqual(carousel_layout.problems([str(path) for path in drawn])[0], [])
 
     def test_a_piece_carousel_passes_the_layout_check_behind_its_cover(self):
         slides, records = self.draw('piece-nb', {
@@ -99,10 +113,11 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                  {'headline_1': 'A clinic cut its waiting list', 'body_1': 'Patients were seen two weeks sooner'},
                  {'headline_1': 'A school got its library back', 'body_1': 'Volunteers rebuilt it in a month'},
                  {'headline_1': 'A river ran clean again', 'body_1': 'Fish came back within a year', 'credit': 'Photo: A. Person'}]
-        slides, _ = self.draw('good-news-nb', {
+        slides, records = self.draw('good-news-nb', {
             'order': ['carousel-nb-news-item'] * 4, 'carousel-nb-news-item': items, 'carousel-nb-close': CLOSE,
-            'images': {'carousel-nb-news-item': [{'photo_1': {'src': 'story.png'}}] * 4}})
+            'images': {'carousel-nb-news-item': [{'photo_1': {'src': 'story.png', 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}] * 4}})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
+        self.assertEqual([len(r.get('credits', [])) for r in records], [1, 1, 1, 1, 0])
         # The roundup alternates its ground: the series colour, then cream.
         grounds = []
         for path in slides[1:5]:
@@ -117,6 +132,61 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         slides, _ = self.draw('how-to-nb', {'order': ['carousel-nb-howto-step'] * 3, 'carousel-nb-howto-step': steps,
                                             'carousel-nb-close': CLOSE})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
+
+    def one(self, name, item, picture=None, extra=None):
+        """One why or close or number slide drawn by itself, or the BillError that refuses it."""
+        library = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+                   'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board, per the Journal',
+                                         'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                   'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                   'carousel-nb-why': [{'headline_1': 'Then three companies backed down', 'body_1': 'One by one, and in public'}] * 2,
+                   'carousel-nb-close': CLOSE}
+        library[name] = [item, item] if name == 'carousel-nb-why' else item
+        self.facts['library'] = library
+        self.facts['cover'].update(extra or {})
+        out = self.base / 'one'
+        out.mkdir(exist_ok=True)
+        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name)
+        records = bc.draw([slide], self.facts, out, 'piece-nb')
+        with Image.open(out / records[0]['file']) as drawn:
+            return drawn.convert('RGB').copy()
+
+    def test_the_closing_mark_keeps_its_margins_whatever_the_takeaway_leaves_it(self):
+        for takeaway in ('Ask who did it.', 'Ask who did which bit.', 'Whatever you count, people learn to make.'):
+            page = self.one('carousel-nb-close', {'body_1': takeaway, 'label_1': 'makeyourmindup.ai'})
+            # The ink over the takeaway: the mark alone. Everything that is not the page's own ink.
+            mask = page.convert('L').point(lambda v: 255 if v > 60 else 0)
+            left, _, right, _ = mask.crop((0, 0, 1080, 800)).getbbox()
+            self.assertGreaterEqual(left, 84, takeaway)
+            self.assertLessEqual(right, 996, takeaway)
+            self.assertLessEqual(abs((left + right) / 2 - 540), 6, takeaway)
+
+    def test_a_percentage_draws_and_its_scale_reads(self):
+        for said, n in (('50% AI', 50), ('7% AI', 7)):
+            self.one('carousel-nb-chart', {'headline_1': said, 'body_1': 'of the songs sent in were made by a machine',
+                                           'data': {'rows': [{'n': n}], 'source': 's1'}})
+
+    def test_one_logo_fills_its_band_and_a_logo_with_small_lettering_is_named(self):
+        square = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>'
+        (self.base / 'acme.svg').write_text(square, encoding='utf-8')
+        rows = {'rows': [{'name': 'Acme', 'logo': 'acme.svg'}, {'name': 'Small Print', 'logo': 'small.svg'}]}
+        words = {'headline_1': 'Then three companies backed down', 'body_1': 'One by one, and in public'}
+        page = self.one('carousel-nb-why', {**words, 'logos': ['Acme']}, extra=rows)
+        self.assertEqual(page.getpixel((540, 1130)), (255, 106, 77))
+        # A mark with a line of 24 px letters under it, drawn as shapes: the logo is at fault and the words are fine.
+        letters = ''.join(f'<path d="M{x} 86h2.2v5h2.2v-5h2.2v9h-6.6z"/>' for x in range(8, 200, 10))
+        (self.base / 'small.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100"><path d="M70 0h70v70H70z"/>'
+                                             + letters + '</svg>', encoding='utf-8')
+        with self.assertRaisesRegex(bc.BillError, 'the Small Print logo has lettering too small to read at phone size: use its symbol') as refused:
+            self.one('carousel-nb-why', {**words, 'logos': ['Small Print']}, extra=rows)
+        self.assertNotIn('body type', str(refused.exception))
+
+    def test_a_mark_or_a_logo_outside_the_safe_box_is_refused(self):
+        real = bc._stylesheet
+        self.addCleanup(setattr, bc, '_stylesheet', real)
+        bc._stylesheet = lambda: real() + '.s3hbox{width:975px}'
+        with self.assertRaisesRegex(bc.BillError, 'the closing mark is outside the safe box'):
+            self.one('carousel-nb-close', {'body_1': 'Ask who did it.', 'label_1': 'makeyourmindup.ai'})
 
     def test_words_too_long_for_a_slide_are_refused_and_nothing_is_drawn_smaller(self):
         # One word of 40 letters cannot be broken, so its line would need a capital under the 96 px floor.

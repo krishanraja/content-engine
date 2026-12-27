@@ -121,7 +121,7 @@
      1190
     ]
    },
-   "use": "One number as a bill, on ink in the series colour, with solid blocks under it: one block is one real unit of the number the slide states.",
+   "use": "One number as a bill, on ink in the series colour, with solid blocks under it: one block is one real unit of the number the slide states, or 2% or 5% of a percentage, said on the slide.",
    "status": "proposed",
    "ground": "ink",
    "template": "chart.html",
@@ -510,5 +510,5 @@
    "posted_by": "growth-makeyourmindup"
   }
  ],
- "type_floor_why": "Every line that is not a bill is set at 74 px or more. The layout check asks for 35 px of ink in a line of body type, and a line with no tall letter is only as tall as the face's x-height, half its size: at 74 px any words pass with 2 px to spare, not only words with tall letters."
+ "type_floor_why": "No line that is not a bill is set under 52 px: the smallest data-min in the templates and the smallest min_size_px here. The size alone is not the test. Every drawn slide is measured, and a line of body type under 35 px of ink is refused, so a line with no tall letter needs a larger size than one with them."
 }

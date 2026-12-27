@@ -2708,6 +2708,7 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `async function checkEditionBind(db: SupabaseClient, week: string, body: Body): Promise<void>`
 - `async function readPreview(db: SupabaseClient, found: EditionRead): Promise<Uint8Array | null>`
 - `const PREVIEW_POLICY`
+- `const previewPolicy = (page: Uint8Array): string =>`
 - `interface HubItem`
 - `interface HubWeek`
 - `class HubUnavailable`
@@ -5836,7 +5837,7 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 - `function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string)`
 - `const BILL_LANDING`
 - `interface BillLandingLayout`
-- `function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string): BillLandingLayout`
+- `function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string, face?: EngineBeat[…`
 - `function landingBeatAt(props: EngineRenderProps, frame: number): LandingBeat | null`
 - `function landingCardModel(props: EngineRenderProps, frame: number)`
 - `function LandingCard({ props, frame }: LandingCardProps): React.ReactElement | null`

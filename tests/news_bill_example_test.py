@@ -1,0 +1,94 @@
+"""The worked example in docs/ve/cards/library/news-bill/example and the tables beside it in NEWS-BILL.md, held to the
+code: the facts fill the slides, the deck says the same words, the logo lines lead to real files, every slot and its
+length is the registry's own, and every refusal the page explains is one the code gives.
+tests/news_bill_carousel_browser_test.py draws it."""
+import json
+from pathlib import Path
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT / 'scripts/covers')]
+import bill_carousel as bc
+import cover_facts
+
+LIBRARY = ROOT / 'docs/ve/cards/library'
+EXAMPLE = LIBRARY / 'news-bill/example'
+PAGE = (LIBRARY / 'NEWS-BILL.md').read_text(encoding='utf-8')
+
+
+def lay_out(base):
+    """The example's folder with stand-ins for the two pictures the page says to fetch: a bright room, and an object on a
+    clear ground."""
+    shutil.copytree(EXAMPLE, base)
+    (base / 'cover-assets').mkdir()
+    room = Image.new('RGB', (1600, 1067), '#F2F1EA')
+    ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
+    room.save(base / 'cover-assets/computers.jpg')
+    rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
+    ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
+    rat.save(base / 'cover-assets/rat.png')
+
+
+class NewsBillExampleTest(unittest.TestCase):
+    def setUp(self):
+        self.base = Path(self.enterContext(tempfile.TemporaryDirectory())) / 'example'
+        lay_out(self.base)
+        self.facts = json.loads((self.base / 'cover-facts.json').read_text(encoding='utf-8'))
+        self.deck = json.loads((self.base / 'deck.json').read_text(encoding='utf-8'))
+
+    def test_the_facts_fill_every_slide_and_the_deck_says_the_same_words(self):
+        slides = bc.slides(self.facts, self.base, 'piece-nb')
+        self.assertEqual([s['template'] for s in slides], [s['template'] for s in self.deck['slides'][1:]])
+        self.assertEqual(self.deck['piece'], EXAMPLE.relative_to(ROOT).as_posix())
+        self.assertEqual(self.deck['set'], 'piece-nb')
+        for slide, planned in zip(slides, self.deck['slides'][1:]):
+            said = {row['words'] for row in planned['text'].values()}
+            self.assertEqual(said, set(slide['text'].values()), slide['template'])
+        self.assertEqual(self.deck['slides'][0]['text']['headline']['words'].casefold(),
+                         ' '.join(self.facts['thumbs']['headline']).casefold())
+
+    def test_no_media_is_committed_and_every_logo_line_leads_to_a_file(self):
+        self.assertEqual({p.name for p in EXAMPLE.rglob('*') if p.is_file()}, {'cover-facts.json', 'deck.json', 'SAME-AS.txt'})
+        cover = self.facts['cover']
+        for row in [*cover['rows'], *cover['strip']]:
+            self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
+        for name in ('computers.jpg', 'rat.png'):
+            self.assertIn(name, PAGE)
+
+    def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
+        for item in bc.registry()['items']:
+            if item['id'] == 'carousel-nb-cover':
+                continue
+            for name, slot in item['slots'].items():
+                row = next((line for line in PAGE.splitlines() if line.startswith(f"| `{item['id']}` `{name}` |")), None)
+                self.assertIsNotNone(row, f"{item['id']} {name}")
+                cells = [c.strip() for c in row.strip('|').split('|')]
+                if 'max_chars' in slot:
+                    self.assertEqual(cells[2], str(slot['max_chars']), row)
+                if slot.get('deck'):
+                    self.assertEqual(cells[1], f"`{slot['deck']}`", row)
+
+    def test_every_refusal_the_page_explains_is_one_the_code_gives(self):
+        code = ' '.join((ROOT / f).read_text(encoding='utf-8') for f in (
+            'scripts/covers/news_bill.py', 'scripts/covers/cover_facts.py', 'scripts/covers/make_covers.py', 'scripts/carousel_layout.py',
+            'scripts/covers/templates/news-bill/bill-fit.js', 'scripts/library/bill_carousel.py', 'scripts/library/make_piece.py',
+            'scripts/carousel_make.py')).replace("\\'", "'")
+        code = re.sub(r"['\"]\s*\n\s*f?['\"]", '', code)
+        for phrase in ('its smallest line would be', '% of the width and the least is', 'ame the clause to highlight', 'of the quote and the most is 60%',
+                       'a wide cover takes', 'this piece records none', 'names no source of the piece', 'a number with no source',
+                       'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at its smallest size',
+                       'a percentage is out of 100', "which the slide's own words do not state", 'has no logo file in the piece',
+                       'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
+                       'give the deck for this piece'):
+            self.assertIn(phrase, code)
+            self.assertIn(phrase, PAGE)
+
+
+if __name__ == '__main__':
+    unittest.main()

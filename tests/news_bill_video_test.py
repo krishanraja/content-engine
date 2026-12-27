@@ -12,7 +12,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from velib import compile as ve_compile, lab  # noqa: E402
+from velib import compile as ve_compile, lab, lint as ve_lint  # noqa: E402
 
 FIXTURE = ROOT / 'fixtures/ve/my-test-19s'
 THEMES = json.loads((ROOT / 'config/caption-themes.json').read_text(encoding='utf-8'))
@@ -60,6 +60,23 @@ class LookInACutTest(unittest.TestCase):
         picked = copy.deepcopy(spec)
         picked['style']['captions'] = {'theme': 'outfit-quiet', 'reason': 'his pick for this piece'}
         self.assertEqual(ve_compile.compile_cut(picked, 'proof-tall', words, FIXTURE)['captionTheme'], 'outfit-quiet')
+
+    def test_the_looks_caption_never_reaches_a_cut_that_did_not_ask_for_the_look(self):
+        plain, words = fixture()
+        for where in ('style', 'brand'):
+            spec = copy.deepcopy(plain)
+            if where == 'style':
+                spec.setdefault('style', {})['captions'] = {'theme': STYLE, 'reason': 'named without the look'}
+            else:
+                spec['brand']['caption_theme'] = STYLE
+            with self.assertRaisesRegex(ValueError, 'set style.look to news-bill, or pick another caption style'):
+                ve_compile.compile_cut(copy.deepcopy(spec), 'proof-tall', words, FIXTURE)
+            self.assertTrue([p for p in ve_lint.motion_lints(spec) if p.startswith('captions.look ') and 'set style.look' in p], where)
+            asked = copy.deepcopy(spec)
+            asked.setdefault('style', {})['look'] = 'news-bill'
+            self.assertEqual(ve_compile.compile_cut(copy.deepcopy(asked), 'proof-tall', words, FIXTURE)['captionTheme'], STYLE)
+            self.assertFalse([p for p in ve_lint.motion_lints(asked) if p.startswith('captions.look ')], where)
+        self.assertFalse([p for p in ve_lint.motion_lints(plain) if p.startswith('captions.look ')])
 
     def test_the_look_and_one_typeface_are_refused_together(self):
         spec, words = fixture()

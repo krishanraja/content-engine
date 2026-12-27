@@ -1020,6 +1020,7 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     picked_theme = (((spec.get('style') or {}).get('captions') or {}).get('theme')
                     or spec['brand'].get('caption_theme')
                     or (LOOK_CAPTION.get(look, 'house-v5') if spec['brand'].get('captions') != 'word' else None))
+    look_caption(spec)
     word_mode = spec['brand'].get('captions') == 'word' and not picked_theme
     moment = title_moment_props(spec, cut_id, rows, duration)
     # The captions step aside for the title's words, so they appear once (docs/ve/INGREDIENTS.md, the episode title moment).
@@ -1372,6 +1373,20 @@ def spec_look(spec: dict) -> str:
         return looks.canonical(value)
     except looks.LookError as exc:
         raise ValueError(f'style.look: {exc}') from exc
+
+
+# A caption that belongs to one look and is drawn in no other: the News Bill's block in Epunda Slab beside v5's cards and
+# faces would be the new look leaking into a cut that never asked for it. Every other style is his pick in any look.
+CAPTION_LOOK = {'news-bill-quiet': 'news-bill'}
+
+
+def look_caption(spec: dict) -> None:
+    """Refuses a caption style that belongs to a look the spec does not ask for. Read by compile and by ve lint."""
+    theme = ((spec.get('style') or {}).get('captions') or {}).get('theme') or (spec.get('brand') or {}).get('caption_theme')
+    needs = CAPTION_LOOK.get(theme)
+    if needs and spec_look(spec) != needs:
+        raise ValueError(f'style.captions.theme: {theme} is the {needs} look\'s own caption and this cut is {spec_look(spec)}: '
+                         f'set style.look to {needs}, or pick another caption style')
 
 
 # The ingredients chosen per piece apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the

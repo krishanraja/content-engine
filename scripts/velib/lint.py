@@ -370,6 +370,11 @@ def motion_lints(spec: dict) -> list[str]:
                    'build, one word at a time off the face (signed by Krish, 3 Nov 2026, docs/ve/MOTION_STANDARD.md); '
                    'set brand.captions "word" or pick a style (style.captions.theme)')
     out.extend(caption_steady_problems(spec))
+    from .compile import look_caption  # noqa: PLC0415
+    try:
+        look_caption(spec)
+    except ValueError as exc:
+        out.append(f'captions.look {exc}')
     out.extend(f'motion.required {problem}' for problem in motion_style_problems(spec))
     out.extend(motion_not_drawable(spec))
     from . import palettes  # noqa: PLC0415

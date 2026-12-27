@@ -90,6 +90,45 @@ class EditionLook(unittest.TestCase):
         row = page.index('Why the app went bust')
         self.assertIn(f'bgcolor="{template.palette()["mon"]}"', page[row - 330:row])
 
+    def test_a_figure_stands_alone_under_the_headline_and_a_cover_never_repeats_it(self):
+        piece = self.section('piece', 'fri')
+        title = piece['title']
+        self.assertTrue(piece['figure'])
+        self.assertIn('id="piece-fri" class="an"', self.page)
+        self.assertNotIn(html.escape(piece['cover']['url']), self.page, 'the figure is drawn, so the cover is not')
+        # Only the cover, and it says the title: the title stays on the page as text, and is not set twice.
+        piece['figure'] = None
+        piece['cover']['alt'] = 'Fortune, over the headline ' + title
+        page = ed.render(self.pkg, look='news-bill')
+        self.assertIn('id="piece-fri" class="heard"', page)
+        self.assertIn(title.casefold(), words(page).casefold())
+        article = page[page.index('aria-labelledby="piece-fri"'):]
+        self.assertLess(article.index('<img'), article.index('<h3'), 'the cover opens the block')
+        # A cover that words it another way: the title is there to read, small.
+        piece['cover']['alt'] = 'They faked it, over a photograph of an office'
+        page = ed.render(self.pkg, look='news-bill')
+        self.assertIn('id="piece-fri" class="said"', page)
+        self.assertNotIn('id="piece-fri" class="an"', page)
+
+    def test_a_covers_words_start_on_the_pages_own_edge(self):
+        # The cover's words run from x 128 to 1072 of 1200 (the 3:2 crop every Substack cover is held to).
+        for column, pad in ((600, 32), (390, 20)):
+            wide = column * template.COVER
+            left = column * (1 - template.COVER) / 2 + 128 / 1200 * wide
+            self.assertLess(abs(left - pad), 1.5, column)
+            self.assertGreaterEqual(36 / 1200 * 390 * template.COVER, 13, 'the smallest source line, on a phone')
+
+    def test_letters_are_not_squeezed(self):
+        body = re.sub(r'data:[^)"\']+', '', self.page)
+        self.assertNotIn('word-spacing', body)
+        for spacing in re.findall(r'letter-spacing:-([.\d]+)em', body):
+            self.assertLessEqual(float(spacing), .015)
+
+    def test_the_page_says_its_look_for_the_board(self):
+        marker = '<meta name="look" content="news-bill">'
+        self.assertIn(marker, self.page[:1024])
+        self.assertNotIn(marker, ed.render(self.pkg))
+
     def test_words_are_escaped_and_only_web_addresses_are_links(self):
         self.section('close')['text'] = 'Close <b>bold</b>.'
         self.section('piece', 'wed')['url'] = 'javascript:alert(1)'

@@ -265,6 +265,61 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: f['library']['carousel-nb-document'].update(quote={'words': 'w' * 121, 'source': 's1'}),
                      'the slide holds 120')
 
+    def test_a_quote_names_the_clause_that_carries_it_and_never_most_of_itself(self):
+        self.refused(lambda f: f['image_led'].pop('proof_mark'), 'name the clause to highlight')
+        self.refused(lambda f: f['library']['carousel-nb-document'].update(quote={'words': 'A line', 'source': 's1'}),
+                     r'name the clause to highlight .library.carousel-nb-document.quote.mark')
+        self.refused(lambda f: f['image_led'].update(proof_mark=QUOTE), 'the marked clause covers 100% of the quote')
+
+    def test_a_percentage_is_out_of_a_hundred_and_says_what_a_block_is_worth(self):
+        def share(n, said, **more):
+            f = facts()
+            f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [{'n': n}], 'source': 's1', **more})
+            return f
+        chart = bc.slides(share(50, '50% AI'), self.base, 'piece-nb')[0]
+        self.assertEqual(chart['data'], {'rows': [{'n': 50, 'label': ''}], 'of': 100, 'source': 's1', 'block': 2})
+        body = bc.document(chart, share(50, '50% AI'), '#FF6A4D').split('</style>', 1)[1]
+        self.assertEqual((body.count('<rect '), body.count('fill="none"')), (50, 25))
+        self.assertIn('1 block = 2%', body)
+        self.assertIn('>100%<', body)
+        # The words after the figure are a bill, never a unit: nothing on the scale repeats them, in any case.
+        self.assertNotIn(' ai<', body)
+        self.assertIn('<span class="ln">50% AI</span>', body)
+        self.assertEqual(body.count('AI<'), 1)
+        for n, worth, blocks, lit in ((45, 5, 20, 9), (7, 1, 100, 7), (82, 2, 50, 41)):
+            one = bc.slides(share(n, f'{n}% AI'), self.base, 'piece-nb')[0]
+            drawn = bc.document(one, share(n, f'{n}% AI'), '#FF6A4D').split('</style>', 1)[1]
+            self.assertEqual((one['data']['block'], drawn.count('<rect '), drawn.count('<rect ') - drawn.count('fill="none"')), (worth, blocks, lit))
+        for whole in (60, 50, 120):
+            with self.assertRaisesRegex(bc.BillError, 'a percentage is out of 100'):
+                bc.slides(share(50, '50% AI', of=whole), self.base, 'piece-nb')
+
+    def test_the_scale_prints_a_unit_only_from_the_rows_own_label(self):
+        def scale(said, row, **more):
+            f = facts()
+            f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [row], 'source': 's1', **more})
+            body = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1].split('<script>', 1)[0]
+            return re.findall(r'white-space:nowrap">([^<]*)<', body)
+        self.assertEqual(scale('60 trillion', {'n': 60}), ['0', '20', '40', '60'])
+        self.assertEqual(scale('60 trillion', {'n': 60, 'label': 'trillion'}), ['0', '20', '40', '60 trillion'])
+        self.assertEqual(scale('2 BLOCKED', {'n': 2}, of=6), ['0', '2', '4', '6'])
+        self.assertEqual(scale('2 BLOCKED', {'n': 2, 'label': 'AI apps'}, of=6)[-1], '6 AI apps')
+        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 60, 'label': 'trillion tokens'}]), '12 characters or fewer')
+
+    def test_a_photograph_names_whose_it_is(self):
+        f = facts()
+        (self.base / 'p.png').write_bytes(b'x')
+        photo = {'src': 'p.png'}
+        f['library']['images'] = {'carousel-nb-why': [{'photo_1': photo}, {}]}
+        with self.assertRaisesRegex(bc.BillError, 'photo_1: .*licen'):
+            bc.slides(f, self.base, 'piece-nb')
+        photo.update(artist='A. Person', license='CC BY-SA 4.0', file_page='https://example.org/p')
+        with self.assertRaisesRegex(bc.BillError, 'whatever is made from it must be shared'):
+            bc.slides(f, self.base, 'piece-nb')
+        photo['license'] = 'CC BY 4.0'
+        credit = bc.slides(f, self.base, 'piece-nb')[2]['images']['photo_1']['credit']
+        self.assertEqual((credit['line'], credit['file_page']), ('Photo: A. Person, CC BY 4.0', 'https://example.org/p'))
+
     def test_the_meter_takes_the_pieces_ladder_when_it_gives_one(self):
         f = facts()
         f['library']['carousel-nb-why'][0]['why'] = {'n': 3, 'of': 5}
@@ -278,7 +333,7 @@ class FillTest(unittest.TestCase):
                         'carousel-nb-news-item': {'headline_1': 'Half the target', 'body_1': 'Sales went up by 7%', 'mark': 'up by 7%'}}
         with self.assertRaisesRegex(bc.BillError, "the story's own picture"):
             bc.slides(f, self.base, 'good-news-nb')
-        f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png'}}}
+        f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png', 'made_for': 'this piece'}}}
         with self.assertRaisesRegex(bc.BillError, 'the picture is missing'):
             bc.slides(f, self.base, 'good-news-nb')
         (self.base / 'photo.png').write_bytes(b'png')
@@ -295,6 +350,17 @@ class FillTest(unittest.TestCase):
         extra = deck()
         extra['slides'][1]['text']['source'] = {'words': 'A source the facts do not set'}
         self.assertTrue(bc.binding_problems(extra, drawn))
+
+
+class FloorTest(unittest.TestCase):
+    def test_the_registry_the_templates_and_the_page_state_the_same_floor(self):
+        reg = bc.registry()
+        slots = min(slot['min_size_px'] for item in reg['items'] for slot in item['slots'].values() if 'min_size_px' in slot)
+        drawn = min(int(floor) for path in HOME.glob('*.html')
+                    for floor in re.findall(r'data-fit="\d+" data-min="(\d+)"', path.read_text(encoding='utf-8')))
+        self.assertEqual((slots, drawn), (52, 52))
+        self.assertIn(f'under {slots} px', reg['type_floor_why'])
+        self.assertIn(f'nothing under {slots} px', (HOME.parent / 'NEWS-BILL.md').read_text(encoding='utf-8'))
 
 
 class PagesTest(unittest.TestCase):
@@ -322,7 +388,7 @@ class PagesTest(unittest.TestCase):
     def test_quotes_are_the_printers_and_a_full_stop_stays_with_its_word(self):
         import news_bill
         self.assertEqual(news_bill.typeset("Make \"AI didn't help\" a good answer"), 'Make \u201cAI didn\u2019t help\u201d a good answer')
-        self.assertEqual(news_bill.typeset("the company's 'No. 1' of '26"), 'the company\u2019s \u2018No. 1\u2019 of \u201926')
+        self.assertEqual(news_bill.typeset("the company's 'No. 1' of '26"), 'the company\u2019s \u2018No.\u00a01\u2019 of \u201926')
 
     def test_logos_and_objects_are_the_pieces_own_files(self):
         base = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -331,11 +397,21 @@ class PagesTest(unittest.TestCase):
         f = facts()
         f['cover']['rows'] = [{'name': 'Acme', 'logo': 'a.svg'}]
         f['library']['carousel-nb-why'][0]['logos'] = ['Acme']
-        f['library']['images'] = {'carousel-nb-why': [{}, {'photo_1': {'src': 'rat.png', 'cutout': True}}]}
+        f['library']['images'] = {'carousel-nb-why': [{}, {'photo_1': {'src': 'rat.png', 'cutout': True, 'made_for': 'this piece'}}]}
         drawn = bc.slides(f, base, 'piece-nb')
         with_logo, with_object = bc.document(drawn[2], f, '#FF6A4D'), bc.document(drawn[3], f, '#FF6A4D')
         self.assertIn('aria-label="Acme"', with_logo)
         self.assertIn('class="ph abs cut"', with_object)
+        # One company named is the picture: its mark takes the whole measure.
+        self.assertIn('flex:0 0 908px;align-self:stretch', with_logo)
+        self.assertIn('min-height:371px', with_logo)
+        # A logo kept once and pointed at from logos/SAME-AS.txt is the file it points at.
+        f['cover']['rows'] = [{'name': 'Grok', 'logo': 'logos/grok.svg'}]
+        f['library']['carousel-nb-why'][0]['logos'] = ['Grok']
+        (base / 'logos').mkdir()
+        kept = next(path for path in sorted((ROOT / 'assets').rglob('*.svg')))
+        (base / 'logos/SAME-AS.txt').write_text(f'grok.svg: {kept.relative_to(ROOT).as_posix()}\n', encoding='utf-8')
+        self.assertEqual(bc.slides(f, base, 'piece-nb')[2]['logos'], [('Grok', kept.resolve())])
         f['library']['carousel-nb-why'][0]['logos'] = ['Someone else']
         with self.assertRaisesRegex(bc.BillError, 'Someone else has no logo file in the piece'):
             bc.slides(f, base, 'piece-nb')
@@ -346,9 +422,9 @@ class PagesTest(unittest.TestCase):
     def test_one_block_is_one_real_unit(self):
         chart = self.body(0)
         self.assertEqual(chart.count('<rect '), 60)
-        self.assertNotIn('opacity=".3"', chart)
+        self.assertNotIn('fill="none"', chart)
         part = bc.bars(3, 5)
-        self.assertEqual((part.count('<rect '), part.count('opacity=".3"')), (5, 2))
+        self.assertEqual((part.count('<rect '), part.count('fill="none"')), (5, 2))
         meter = bc.meter(3, 5)
         self.assertEqual((meter.count('<polygon '), meter.count('opacity=".22"')), (5, 2))
         self.assertIn('aria-label="1 of 2"', self.body(2))

@@ -16,7 +16,7 @@ from PIL import Image
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import pick, previous_families, resolve_stills, source_quote
+from cover_facts import pick, previous_families, resolve_stills, source_quote, still_credit, still_entry
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -111,6 +111,11 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
                 const title = document.querySelector('.hl.fit') || document.querySelector('.fit');
                 return {words: title.innerText, px: parseFloat(getComputedStyle(title).fontSize)};
             }""")
+        if crop_holds:
+            # The lines as they were broken, and the company marks that were set, read from this very frame.
+            fitted["drawn"] = pg.evaluate("""() => ({
+                lines: [...(document.querySelector('.hl.fit') || document.querySelector('.fit')).querySelectorAll('.ln')].map(e => e.textContent),
+                logos: [...document.querySelectorAll('.logo')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label'))})""")
         return safe_area(fmt, regions, crop_holds), fitted, regions
     finally:
         pg.close()
@@ -151,7 +156,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 write_record(out / "covers-previous.json", prior)
         # A redraw keeps the look this set was last made in unless another is asked for by name.
         look = looks.look_for(look, [prior] if isinstance(prior, dict) and prior.get("status") == "passed" else [])
-        record["look"] = look
+        if look != "v5":
+            record["look"] = look   # a receipt that names no look is v5, as every receipt was before looks existed
         write_record(target, record)
         facts_bytes = facts_path.read_bytes()
         record["facts_sha256"] = hashlib.sha256(facts_bytes).hexdigest()
@@ -170,6 +176,17 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
             record["credits"].append({"line": credit(per), "file_page": per["file_page"], "license": per["license"]})
             record["inputs"]["portrait"] = {"file": per["image"], "sha256": digest(base / per["image"])}
         stills = resolve_stills(facts, base, families, record["still_briefs"])
+        art_stills = art.get("stills") or {}
+        for system, path in stills.items():
+            name, whose = still_entry(art_stills.get(system) or art_stills.get("existing") or facts.get("still"))
+            if look == "news-bill" and name:
+                still = still_credit(name, whose)   # refused when nobody can say whose photograph it is
+            else:
+                still = still_credit(name, whose) if whose else None
+            if still and still not in record["credits"]:
+                record["credits"].append(still)
+            if look == "news-bill":
+                news_bill.check_still(facts, path, families[system])
         record["inputs"]["stills"] = {key: {"file": path.name, "sha256": digest(path)} for key, path in stills.items()}
         with workspace(out) as stage, ExitStack() as stack:
             browser = None
@@ -186,7 +203,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 if look == "news-bill":
                     # This look sets the source's own words in type, so no page is captured.
                     record["inputs"]["proof"] = {"source": spec, "quote": source_quote(facts),
-                                                 "mark": art.get("proof_mark")}
+                                                 "mark": art.get("proof_mark"),
+                                                 "wide_quote": art.get("proof_quote_wide")}
                 else:
                     proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
                     record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}
@@ -218,6 +236,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
                         if review:
                             shutil.copyfile(doc, review / doc.name)
+                drawn = fitted.pop("drawn", None) if fitted else None
                 files = [(fmt, dest)]
                 if fmt == "vertical":
                     tall = stage / OUTPUTS["tall"][0]
@@ -247,6 +266,12 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         record["issues"].append("YouTube thumbnail exceeds 2 MiB")
                     record["files"].append(item)
                     record["issues"].extend(f"{channel}: {issue}" for issue in problems)
+                    if look == "news-bill":
+                        notes = news_bill.receipt(facts, channel, families["wide" if channel in ("youtube", "substack") else "vertical"], drawn)
+                        item.update(notes.pop("item"))
+                        for key, rows in notes.items():
+                            record.setdefault(key, []).extend(row for row in rows if row not in record.get(key, []))
+                        record["issues"].extend(news_bill.explain(facts, channel, fails))
                     if review:
                         preview = review / item["file"]
                         preview.parent.mkdir(exist_ok=True)
@@ -286,6 +311,8 @@ def main():
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, f"Cover render held: {exc}\n")
     print(f"{result['status']}: {out / 'covers.json'}")
+    for note in result.get("warnings", []):
+        print("look at this:", note)
     for issue in result["issues"]:
         print(issue)
     return 0 if result["status"] == "passed" else 2

@@ -229,6 +229,13 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
     rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
     if look != 'v5':
         rec['look'] = look
+        # Whose photographs these are, from the cover's receipt and the slides' record, so the caption can carry them.
+        drawn = json.loads((stage / 'bill-carousel.json').read_text(encoding='utf-8')) if (stage / 'bill-carousel.json').is_file() else {}
+        cover = json.loads((stage / 'covers.json').read_text(encoding='utf-8')) if (stage / 'covers.json').is_file() else {}
+        rec['credits'] = []
+        for credit in [*(cover.get('credits') or []), *(c for s in drawn.get('slides') or [] for c in s.get('credits') or [])]:
+            if credit not in rec['credits']:
+                rec['credits'].append(credit)
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)

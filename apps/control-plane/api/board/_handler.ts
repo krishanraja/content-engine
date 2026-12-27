@@ -11,7 +11,7 @@ import { ManifestBindError, checkPublishBind } from './_manifest.js'
 import { checkFilesBind, finalYesFrom } from './_offdayFinal.js'
 import { ScheduleBindError, checkScheduleBind } from './_weekSchedule.js'
 import { SCHEDULE_CONFIG } from './_growthPlacement.js'
-import { EditionBindError, HubUnavailable, PREVIEW_POLICY, checkEditionBind, editionState, editionView, answerWithin, heldFrom, liveOfView, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
+import { EditionBindError, HubUnavailable, checkEditionBind, editionState, editionView, answerWithin, heldFrom, liveOfView, previewPolicy, readEdition, readEditionSteer, readHubWeek, readPreview, steerPress } from './_edition.js'
 import { editionPreview } from './_editionPreview.js'
 import { NoteBindError, checkNoteBind } from './_note.js'
 import { ShowGateError, checkProofShown } from './_showGate.js'
@@ -308,7 +308,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         const page = await readPreview(db, found)
         if (!page) return res.status(404).json({ ok: false, error: 'edition_preview_not_found' })
         res.setHeader('Content-Type', 'text/html; charset=utf-8')
-        res.setHeader('Content-Security-Policy', PREVIEW_POLICY)
+        res.setHeader('Content-Security-Policy', previewPolicy(page))
         return res.status(200).send(Buffer.from(page))
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
     }
