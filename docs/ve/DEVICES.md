@@ -28,6 +28,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`flat_mechanism`](#flat_mechanism) | A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads. |
 | [`hand_phone_stage`](#hand_phone_stage) | The story happens on a phone held in a hand and the camera should move between the hand and its screen. |
 | [`headline`](#headline) | The beat rests on one short claim of one or two lines, which the viewer should read at a glance. |
+| [`hub_spokes`](#hub_spokes) | One centre connects to two through eight named nodes, each arriving on its spoken word. |
 | [`ink_wash`](#ink_wash) | A reflective beat wants one to eight pictures as an ink drawing that blooms on paper. |
 | [`iso_world`](#iso_world) | A system is easier to see as blocks on a small map: which parts exist, how tall they grow and what travels between them. |
 | [`kinetic_stat`](#kinetic_stat) | One sourced number is the whole beat, or it falls from a higher sourced number that should stay visible. |
@@ -372,6 +373,21 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 - `enter`: The lines arrive 3 frames apart, 12 frames each, so two lines are in place in 15.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## hub_spokes
+
+**Use when:** One centre connects to two through eight named nodes, each arriving on its spoken word.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Links form a network between peers, or labels exceed 24 characters.
+
+**Pairs with:** `headline`, `logo_card`.
+
+**Lands at:**
+
+- `enter`: Centre lands in MOTION.enterFrames (12 house frames); no nodes appear.
+- `connect`: Always 12 frames: line draws for 6, then node lands for 6. Cue 12 frames before its spoken word, independently per node.
+- `highlight`: Selected node and its full line turn mint in MOTION.slapFrames (5 house frames); other words retain 65% strength.
+- `exit`: Lines retract to the centre in MOTION.exitFrames (6 house frames).
 
 ## ink_wash
 

@@ -1,6 +1,7 @@
 {
   "devices": {
     "compare_wipe": {"verbs": ["enter", "move", "exit"]},
+    "hub_spokes": {"verbs": ["enter", "connect", "highlight", "exit"]},
     "data_chart": {"verbs": ["enter", "fill", "highlight", "mark", "exit"]},
     "bar_race": {"verbs": ["enter", "move", "highlight", "exit"]},
     "v5_title": {"verbs": ["enter", "exit"]},

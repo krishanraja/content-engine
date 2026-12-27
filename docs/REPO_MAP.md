@@ -6221,6 +6221,23 @@ Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7f
 
 - `function headlineState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
+### `apps/renderer/src/engine/devices/hub_spokes/index.tsx`
+
+Idea: HyperFrames constellation-hub, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Independently drawn.
+
+- `function hubLayout(box: Box, count: number, provenance = false)`
+- `function fitLabel(label: string, face: HouseFace, max: number, width: number, height: number)`
+- `function Device(props: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/hub_spokes/schema.ts`
+
+- `const ParamsSchema`
+- `type Params = z.infer<typeof ParamsSchema>`
+
+### `apps/renderer/src/engine/devices/hub_spokes/state.ts`
+
+- `function hubState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/ink_wash/brush.ts`
 
 The hand-drawn geometry is the shared move's geometry, used by SVG and canvas alike.
@@ -6557,6 +6574,14 @@ Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
 ### `apps/renderer/src/engine/devices/record_card/state.ts`
 
 - `function recordState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
+### `apps/renderer/src/engine/devices/registry.ts`
+
+- `const DEVICES: DeviceRegistry`
+
+### `apps/renderer/src/engine/devices/registry.ts`
+
+- `const DEVICES: DeviceRegistry`
 
 ### `apps/renderer/src/engine/devices/registry.ts`
 

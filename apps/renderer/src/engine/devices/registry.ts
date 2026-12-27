@@ -1,4 +1,5 @@
 import { Device as CompareWipe } from './compare_wipe'
+import { Device as HubSpokes } from './hub_spokes'
 import { Device as DataChart } from './data_chart'
 import { Device as BarRace } from './bar_race'
 import { Device as ScenePlate } from './scene_plate'
@@ -126,4 +127,5 @@ export const DEVICES: DeviceRegistry = {
   passport_page: PassportPage,
   scribble: Scribble,
   mint_ring: MintRing,
+  hub_spokes: HubSpokes,
 }
