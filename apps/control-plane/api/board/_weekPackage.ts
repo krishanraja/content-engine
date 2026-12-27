@@ -28,7 +28,7 @@ const text = (v: unknown): string | null => (typeof v === 'string' && v.trim() ?
 const obj = (v: unknown): Body => (isObj(v) ? v : {})
 const list = (v: unknown): Body[] => (Array.isArray(v) ? v.filter(isObj) : [])
 
-export interface WeekPackageConfig { enabled: boolean; ruling: string | null; offday_final_yes?: Switch; lanes: Record<string, string>; subject_of_kind: Record<string, string>; subject_of_set: Record<string, string> }
+export interface WeekPackageConfig { enabled: boolean; ruling: string | null; offday_final_yes?: Switch; lanes: Record<string, string>; subject_of_kind: Record<string, string>; subject_of_set: Record<string, string>; no_lane_sets: string[] }
 export const WEEK_PACKAGE_CONFIG = CONFIG as unknown as WeekPackageConfig
 /** On only with Krish's own words beside the switch. */
 export const packageOn = (c: WeekPackageConfig): boolean => switchedOnFrom(c) !== null
@@ -76,8 +76,13 @@ export function carouselId(address: unknown): string | null {
 
 /** What the post is about, from the option's own record. */
 function subjectOf(o: Body, c: WeekPackageConfig): string | null {
-  return text(o.subject) ?? c.subject_of_kind[String(o.kind)] ?? c.subject_of_set[String(text(o.set) ?? text(obj(o.make).set))] ?? null
+  if (c.no_lane_sets.includes(setOf(o))) return null
+  return text(o.subject) ?? c.subject_of_kind[String(o.kind)] ?? c.subject_of_set[setOf(o)] ?? null
 }
+const setOf = (o: Body) => String(text(o.set) ?? text(obj(o.make).set))
+/** The subject the filing step may add to an option that says none: any for a voiceover, and only the practical move for
+ *  an explainer (Ruling, Krish, 2026-12-27: "Count explainers", when each gives the reader one thing to do). */
+const mayFile = (o: Body, subject: string) => o.kind === 'voiceover' || (o.kind === 'explainer' && subject === 'practical_move')
 const sourceUrl = (o: Body) => (isObj(o.source) ? o.source.url : null) ?? null
 
 /** Everything about an option the package repeats or relies on. His Approve hashes its copy, hook, pitch and cards
@@ -264,7 +269,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
         posts.push({ id, doc, day, press, lane: null, cid, at, idea: null, url: String(past) })
         continue
       }
-      const lane = known ?? (then.kind === 'voiceover' && filed?.subject ? laneOf({ ...then, subject: filed.subject }, item, config) : null)
+      const lane = known ?? (filed?.subject && mayFile(then, String(filed.subject)) ? laneOf({ ...then, subject: filed.subject }, item, config) : null)
       if (!lane) throw new Out('lane_not_decided')
       const source = sourceOf(then, lane, week), shown = offdaySides(then)
       // A lane known only since the filing puts the idea after the ones already listed, so an earlier read keeps its order.

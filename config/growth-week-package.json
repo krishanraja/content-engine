@@ -1,17 +1,18 @@
 {
   "schema": "content-engine-growth-week-package-config/2",
   "_about": "The switch and the fixed facts of the weekly package that krishanraja/growth-makeyourmindup reads from GET /api/board/<Monday>/week-package (apps/control-plane/api/board/_weekPackage.ts; docs/GROWTH-HANDOFF.md, \"The weekly package\").",
-  "enabled": false,
-  "ruling": null,
+  "enabled": true,
+  "ruling": "Krish, 2026-12-27: yes, turn on both",
   "_turning_it_on": "While enabled is false the address answers 404 week_package_off and reads nothing. Turning it on lets the growth repository, with its own key, read the week's approved off-day ideas and the files Krish approved for publish, Drive ids included, and lay the week out from them. It stores nothing, sends nothing and publishes nothing: the growth repository still proposes its plan to Krish. It needs Krish's own words, because it opens his approved files to another repository's jobs with nobody pressing anything: set enabled to true and ruling to \"Krish, YYYY-MM-DD: <his exact words>\" in the same change. With enabled true and no such ruling the address answers as if the switch were off.",
   "offday_final_yes": {
-    "enabled": false,
-    "ruling": null,
+    "enabled": true,
+    "ruling": "Krish, 2026-12-27: yes, turn on both",
     "_turning_it_on": "A separate question with its own answer. While enabled is false the board offers no Approve for publish on an off-day post Krish does not record, everything on the board reads exactly as it did before this was built, and the weekly package leaves such a post's files out (final_yes_off). Turning it on puts that press on the card of every approved off-day post whose finished files are filed (docs/PUBLISH_BOARDS.md, \"The final yes on an off-day post\"); the press approves exactly those files, and posts nothing by itself. docs/PUBLISH_BOARDS.md holds it for Krish's go, so it needs his own words, the same way: set enabled to true and ruling to \"Krish, YYYY-MM-DD: <his exact words>\". His words for the weekly package do not turn this on, and his words for this do not turn on the package."
   },
   "lanes": {"meme": "meme", "good_news": "positive_news", "practical_move": "level_up"},
-  "_lanes": "Which of the growth repository's idea lanes (vendor/makeyourmindup/mix.json) each subject belongs to, whatever the post is made as: a good-news voiceover is good news. This is the growth session's reading of its own mix.json on 26 December 2026. It is not a ruling by Krish. An explainer, a how-to and a quiz have no lane until he answers, so they are left out and never guessed.",
+  "_lanes": "Which of the growth repository's idea lanes (vendor/makeyourmindup/mix.json) each subject belongs to, whatever the post is made as: a good-news voiceover is good news. This is the growth session's reading of its own mix.json on 26 December 2026. It is not a ruling by Krish, except for explainers. Krish, 2026-12-27: \"Count explainers\", asked whether explainer posts count as practical advice when each one gives the reader one thing to do (growth-makeyourmindup CHANGES.md). So an explainer is level_up only when its record says practical_move. A how-to and a quiz have no lane until he answers (no_lane_sets), whatever their record says.",
+  "no_lane_sets": ["how-to", "quiz"],
   "subject_of_kind": {"meme": "meme", "good_news": "good_news"},
   "subject_of_set": {"good-news": "good_news", "simple-advice": "practical_move"},
-  "_subjects": "How a post's subject is read: the option's own subject (good_news or practical_move) when the plan records one, else its kind, else the Library set it names, else the subject the filing step recorded for a voiceover (scripts/post-pack/piece_manifest.py offday). A post with none of these has no subject."
+  "_subjects": "How a post's subject is read: the option's own subject (good_news or practical_move) when the plan records one, else its kind, else the Library set it names, else the subject the filing step recorded for a voiceover, or practical_move for an explainer (scripts/post-pack/piece_manifest.py offday). A post with none of these has no subject."
 }

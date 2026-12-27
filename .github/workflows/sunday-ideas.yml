@@ -681,6 +681,12 @@ jobs:
             if [ "$HELD" = "true" ] && [ "$GATE" != "true" ]; then echo "::error::The week of $MONDAY is still held for its humour reads."; exit 1; fi
             exit 0
           fi
+          # A run that ended before a pass (a gate that never ran, or a re-run that changed what it may not) says so in
+          # gate.txt too: scripts/check_refused_weeks.py reads it there, and a refused week never merges.
+          if [ "$GATE" != "true" ] && ! grep -qs '^gate: REFUSED' "$folder/gate.txt"; then
+            printf 'gate: REFUSED:\n  run: it ended before the gate passed this week\n' > "$folder/gate.txt"
+            git add -- "$folder/gate.txt"
+          fi
           git commit -q -m "Sunday ideas for the week of $MONDAY (run $RUN_ID)" \
             -m "Written by the Sunday ideas run in GitHub Actions on Krish's subscription; the Sunday room merges it." \
             -m 'Ruling (Krish, 2026-10-29): "FYI, I want zero Claude routines. No Claude schedules of any kind in this architecture"'

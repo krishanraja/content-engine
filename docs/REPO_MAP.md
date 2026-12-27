@@ -132,6 +132,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/discover-lens-radar`
 - `/api/feed/ingest`
 - `/api/hub/edition`
+- `/api/hub/numbers`
 - `/api/hub/prices`
 - `/api/hub/today`
 - `/api/idea-queue`
@@ -3963,6 +3964,10 @@ The radar's clock. Until 2026-12-21 the route judged up to 20 signals and wrote 
 
 - `export default withContentRun('hub_edition', handler)`
 
+### `apps/control-plane/api/hub/numbers.ts`
+
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
+
 ### `apps/control-plane/api/hub/prices.ts`
 
 - `export default withContentRun('hub_prices', handler)`
@@ -5226,6 +5231,14 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function fetchMarkets(now: number)`
 - `function equalWeight(histories: Point[][]): Index`
 - `function buildMarkets(now: number, saved: Close[], charts: Record<string, Chart | null>, prior?: Ticker)`
+
+### `apps/control-plane/lib/hub/numbers.ts`
+
+- `interface PublicSeries`
+- `interface NumberSeries`
+- `const NUMBERS: { collector: string; series: readonly PublicSeries[] }`
+- `function numbersOf(rows: readonly Row[], list: readonly PublicSeries[] = NUMBERS.series): NumberSeries[]`
+- `async function readNumbers(db: SupabaseClient): Promise<NumberSeries[]>`
 
 ### `apps/control-plane/lib/hub/observe.ts`
 

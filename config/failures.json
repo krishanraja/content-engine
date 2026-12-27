@@ -4881,6 +4881,26 @@
           "test": "python3 tests/story_score_test.py HumourPass"
         }
       ]
+    },
+    {
+      "id": "refused-week-merged-itself",
+      "on": "2026-12-27",
+      "krish": "yes, take them off and stop refused weeks merging",
+      "what": "The ideas gate refused the week of 4 January 2027 overnight, for three memes under the humour floor. The week still reached main (#1239) and the live board, the three memes with it.",
+      "symptom": "The ideas run was red, and in the morning its week was on the board. The next run found the board full, did nothing and ended green.",
+      "cause": "The ideas run keeps a refused week on its own branch. The stray guard opens a pull request for every idle branch, and no check on a pull request read gate.txt, so it was green and merged itself. The live board reads main.",
+      "status": "guarded",
+      "mode": "gate-with-a-way-round-it",
+      "guard_level": "gate",
+      "surface": "the weekly ideas run (sunday-ideas.yml), the stray guard and auto-merge",
+      "guards": [
+        {
+          "file": ".github/workflows/ci.yml",
+          "contains": "python3 scripts/check_refused_weeks.py --base",
+          "how": "A pull request that adds or changes a gate.txt that refuses its week fails CI, so neither auto-merge nor the stray guard merges it; the ideas run writes a refusal there even when it ended before its gate",
+          "test": "python3 tests/refused_weeks_test.py"
+        }
+      ]
     }
   ]
 }
