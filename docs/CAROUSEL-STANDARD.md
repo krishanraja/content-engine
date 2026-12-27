@@ -202,7 +202,8 @@ v5, and `config/look.json` holds no date that flips it. `--set piece`, `good-new
 `piece-nb`, `good-news-nb` and `how-to-nb` from `docs/ve/cards/library/news-bill/`, and the deck names those sets and
 their `carousel-nb-*` templates. Every count and size above still holds, and the layout bars are unchanged. Its
 templates are `proposed`, and the route checks the signed frames before it draws in this look too, so the carousel
-hold holds it as well. What the piece supplies, and how the slides differ from the pictures he approved:
+hold holds it as well. A story with no number runs as `--set piece-words-nb`, which opens on the source's own words. Each
+figure, quote and picture is a card that a named reader answers before `scripts/post-pack/build.py` files the set. What the piece supplies, and how the slides differ from the pictures he approved:
 `docs/ve/cards/library/NEWS-BILL.md`, "Carousels".
 
 ### Other Library routes

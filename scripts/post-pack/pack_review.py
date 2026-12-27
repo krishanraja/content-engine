@@ -15,7 +15,7 @@ from pathlib import Path
 
 import library
 import pack_edits
-from pack_cover import cover_details
+from pack_cover import CARD_STYLE, cover_details
 from pack_edits import FIGURE
 from pack_evidence import SourceNote, read_evidence
 from pack_phrases import Mention, earlier_quantities, mention_details
@@ -569,10 +569,12 @@ def review(folder, max_days=None, today=None, compare=None, evidence=None):
 
 def look_of(folder):
     """The look a pack's covers were drawn in (covers.json look), read only to dress this private page. v5 when unsaid."""
-    try:
-        return json.loads((Path(folder) / 'covers.json').read_text(encoding='utf-8')).get('look') or 'v5'
-    except (OSError, ValueError, AttributeError):
-        return 'v5'
+    for home in (Path(folder), Path(folder) / library.COVERS):
+        try:
+            return json.loads((home / 'covers.json').read_text(encoding='utf-8')).get('look') or 'v5'
+        except (OSError, ValueError, AttributeError):
+            continue
+    return 'v5'
 
 
 def stylesheet(look='v5', own=''):
@@ -697,6 +699,8 @@ def render(result):
     covers = cover_details(result)
     css = stylesheet(look_of(result.folder))
     images = ''
+    if 'class="sources"' in covers:
+        css += CARD_STYLE
     if 'data:image/png;base64,' in covers:
         css += Path(__file__).with_name('pack_cover.css').read_text(encoding='utf-8')
         images = ' img-src data:;'

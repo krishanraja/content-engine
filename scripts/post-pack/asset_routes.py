@@ -156,6 +156,7 @@ def registry_problems(routes, library):
     # "looks". Each twin belongs to a v5 set a kind already routes to, and names only templates the registry has.
     looks = {k: v for k, v in (routes['commands']['carousel'].get('looks') or {}).items() if not k.startswith('_')}
     twins = {twin: base for row in looks.values() for base, twin in row['sets'].items()}
+    twins.update({name: base for row in looks.values() for name, base in (row.get('orders') or {}).items()})   # a twin's second order
     for twin, base in twins.items():
         if base not in declared:
             out.append(f'{twin}: the twin of {base}, which is not one of the carousel sets')

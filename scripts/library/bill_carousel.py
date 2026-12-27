@@ -175,6 +175,13 @@ def compare_with(records: list[dict]) -> list[str]:
     return [f'slide {r["slide"]}: {line}' for r in records for line in r.get('compare') or []]
 
 
+def cards(records: list[dict]) -> list[dict]:
+    """The cards a named reader answers before these slides are filed (scripts/covers/bill_cards.py)."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards
+    return bill_cards.gather([(r['file'], r['sha256'], r.get('claims') or []) for r in records])
+
+
 def look_at(records: list[dict]) -> list[str]:
     """What is in doubt about this carousel. A piece that records every value it prints gets no line here, so a line is worth
     stopping for."""
@@ -275,10 +282,11 @@ def _logos(facts, base, named, slot, item_id):
     return out
 
 
-def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str]]:
-    """(what a person compares on every slide, what is in doubt about this one). Refuses a slide whose words, marks, letters or
+def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[dict]]:
+    """(what a person compares on every slide, what is in doubt about this one, a card for each that a named reader answers). Refuses a slide whose words, marks, letters or
     credit are not its sources' and the faces' own."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards
     import bill_letters
     import bill_truth
     import cover_facts
@@ -293,6 +301,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str]]:
         if lacks:
             raise BillError(lacks)
     art, proof = facts.get('image_led') or {}, (facts.get('cover') or {}).get('proof') or {}
+    cards = []
 
     def lines(only=None):
         out = []
@@ -307,26 +316,52 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str]]:
     bill_truth.check_outlets(claim, [backed] if backed is not None else list(sources.values()), item_id)
     if quote:
         routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
-        doubts += [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
+        mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
+        doubts += mine
+        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine))
     if data:
-        # From the figure on, so the words after it are the ones that say what it counts.
-        own = claim[claim.find(data['said']):]
-        same, unsure = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']))
+        # From the start of the figure's own sentence ("Up 9%"), unless another amount stands before it there.
+        at = claim.find(data['said'])
+        opens = at - len(re.split(r'(?<=[.!?])\s+', claim[:at])[-1])
+        opens = at if bill_truth.amounts(claim[opens:at]) else opens
+        own = claim[opens:]
+        same, unsure = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']), whole=False)
         routine, doubts = routine + same, doubts + unsure
+        title, address = cover_facts.source_entry(backed)
+        given = bill_truth.in_record(own, lines(data['source']))
+        mine = list(unsure)
+        if data.get('whole'):
+            mine.append(f'the bar is drawn as {data["said"]} out of {data["whole"]["number"]} ({data["whole"]["words"]}): check that the source counts it out of the same whole')
+        cards.append(bill_cards.card('figure', claim, given, title, address, mine, bill_truth.added(claim, given, title)))
         if data.get('whole'):
             routine.append(f'compare the bar with the source: {data["said"]} drawn out of {data["whole"]["number"]} '
                            + (f'of {data["whole"]["words"]}' if data['whole']['unit'] == '%' else data['whole']['words']))
-    known = lines() + ([data['said'] + claim[claim.find(data['said']) + len(data['said']):].split('.')[0].split(',')[0][:40]] if data else [])
-    rest = bill_truth.loose(claim, known, item_id)
-    if rest:
-        doubts.append(f'the slide states {" and ".join(rest)}, which the piece records of no source. Find each in the piece\'s sources')
+    # The figure's own sentence is held to its source above. The rest of the slide is held to everything the piece records.
+    rest = claim
+    if data:
+        ends = re.search(r'[.!?]\s', claim[at + len(data['said']):])
+        rest = ' '.join(part for part in (claim[:opens], claim[at + len(data['said']) + ends.end():] if ends else '') if part.strip())
+    dated = [cover_facts.source_entry(entry)[0] for entry in sources.values()]
+    loose = bill_truth.loose(rest, lines(), item_id, dated)
+    doubt = f'the slide states {" and ".join(loose)}, which the piece records of no source. Find each in the piece\'s sources' if loose else ''
+    if doubt:
+        doubts.append(doubt)
+    counted = [q for q in bill_truth.amounts(rest) if bill_truth.counts(q)]
+    if counted:
+        given = bill_truth.in_record(rest, lines())
+        entry = next((entry for key, entry in sources.items() if given and given in lines(key)), None)
+        title, address = cover_facts.source_entry(entry) if entry is not None else ('', '')
+        cards.append(bill_cards.card('words', claim, given, title, address, [doubt], bill_truth.added(rest, given, title)))
     marks = slide.get('logos') or []
     for name, path in [*marks, *([slide['company']] if slide.get('company') else [])]:
         whose = bill_truth.check_logo_file(name, path, item_id)
         note = bill_truth.check_mark(' '.join(text.values()), name, f'{item_id}.logos', [other for other, _ in marks])
         doubts += [line for line in (whose, note) if line]
+        if whose or note:
+            cards.append(bill_cards.card('mark', ' '.join(text.values()), doubts=[whose, note], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], link=photo['credit'].get('file_page') or ''))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -338,7 +373,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str]]:
         for photo in slide['images'].values():
             if photo['credit'].get('file_page') and not bill_truth.credits(text['credit'], photo['credit']['line']):
                 raise BillError(f'{item_id}.credit says "{text["credit"]}", and the picture on record is "{photo["credit"]["line"]}": name its artist as the record does')
-    return routine, [line for line in doubts if line]
+    return routine, [line for line in doubts if line], cards
 
 
 def _repeats(facts, base, drawn) -> list[str]:
@@ -375,6 +410,10 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
         raise BillError('cover-facts.json needs a library object, with images keyed by template')
     order = list(given.get('order') or [])
     cycle = chosen['inside']
+    if set_name == 'piece-nb' and 'carousel-nb-chart' not in given:
+        words = reg['carousel_sets']['piece-words-nb']['inside']
+        raise BillError('piece-nb opens on the number the story turns on (library.carousel-nb-chart), and this piece gives none. A story with no number runs '
+                        f'as --set piece-words-nb, with library.order {", ".join(words)}: the source\'s own words, then three reasons')
     if not order:
         raise BillError(f'name the inside slides in order (library.order), the set\'s own list repeated whole: {", ".join(cycle)}')
     if len(order) % len(cycle) or order != cycle * (len(order) // len(cycle)):
@@ -485,7 +524,7 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                 except BillError as error:
                     problems.append(str(error))
         try:
-            slide['compare'], slide['doubts'] = _held_to_sources(facts, slide, item_id)
+            slide['compare'], slide['doubts'], slide['claims'] = _held_to_sources(facts, slide, item_id)
         except (BillError, bill_truth.Untrue) as error:
             problems.append(str(error))
         if 'body_1' in item['slots'] and item['slots']['body_1'].get('optional') and item_id.endswith('-why') \
@@ -960,6 +999,8 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
     `hold` names the slides whose headline keeps to `cap` on every line; the others may land a little over their own."""
     from playwright.sync_api import Error as BrowserError, sync_playwright
     sys.path.insert(0, str(ROOT / 'scripts'))
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards
     import carousel_layout
     bars_set = carousel_layout.bars()
     body_ink = bars_set['body']['body_min_ink_px']
@@ -1110,6 +1151,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:
                     problems.append(f'slide {n} ({slide["template"]}): the words do not fit the page at their smallest size')
+                bill_cards.mark(output)
                 records.append({'slide': n, 'template': slide['template'], 'file': f'carousel/slide-{n:02d}.png',
                                 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
                                 'headline_px': card['headline_px'],
@@ -1120,6 +1162,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                                 **({'why': slide['why'], 'meter_band_px': level} if slide.get('why') else {}),
                                 **({'compare': slide['compare']} if slide.get('compare') else {}),
                                 **({'doubts': kept} if (kept := [line for line in slide.get('doubts') or [] if not any(line.startswith((f'the {name} mark', f'the logo file recorded for {name} ')) for name in gone)]) else {}),
+                                'claims': [one for one in slide.get('claims') or [] if one['kind'] != 'mark' or one['words_added'][0] not in gone],
                                 **({'quote_source': slide['quote']['source'],
                                     'quote': {**{key: slide['quote'].get(key, '') for key in ('words', 'outlet', 'source_entry', 'address')},
                                               **{key: slide['quote'][key] for key in ('sentence', 'cut', 'left_out')}}} if slide.get('quote') else {})})

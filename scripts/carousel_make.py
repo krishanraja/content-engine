@@ -244,6 +244,9 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
         rec['doubts'] = bill_carousel.look_at(drawn.get('slides') or [])
         for note in rec['doubts']:
             print(f'look at this: {note}')
+        # The cards a named reader answers before any of these is filed (scripts/covers/bill_cards.py): the cover's and the slides'.
+        rec['cards'] = [*(cover.get('cards') or []), *(drawn.get('cards') or [])]
+        print(f'{len(rec["cards"])} cards to compare with their sources. Nothing here is filed until a named reader has answered each: python3 scripts/covers/bill_cards.py {out}')
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)

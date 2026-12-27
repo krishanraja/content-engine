@@ -68,7 +68,7 @@ def look_of(fmt: dict, set_name) -> tuple[str, str | None]:
     for look, row in (fmt.get('looks') or {}).items():
         if look.startswith('_'):
             continue
-        for base, twin in (row.get('sets') or {}).items():
+        for base, twin in [*(row.get('sets') or {}).items(), *((base, name) for name, base in (row.get('orders') or {}).items())]:
             if twin == set_name:
                 return base, look
     return set_name, None

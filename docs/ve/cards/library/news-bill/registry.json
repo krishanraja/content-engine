@@ -7,12 +7,26 @@
   "good-news": "good-news-nb",
   "how-to": "how-to-nb"
  },
+ "orders": {
+  "piece-words-nb": "piece"
+ },
+ "orders_why": "The piece carousel for a story with no number. piece-nb opens on the number; this one opens on the source's own words, then gives three reasons. Ask for it by name: --set piece-words-nb --look news-bill.",
  "carousel_sets": {
   "piece-nb": {
    "cover": "carousel-nb-cover",
    "inside": [
     "carousel-nb-chart",
     "carousel-nb-document",
+    "carousel-nb-why",
+    "carousel-nb-why"
+   ],
+   "close": "carousel-nb-close"
+  },
+  "piece-words-nb": {
+   "cover": "carousel-nb-cover",
+   "inside": [
+    "carousel-nb-document",
+    "carousel-nb-why",
     "carousel-nb-why",
     "carousel-nb-why"
    ],

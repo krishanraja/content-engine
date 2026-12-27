@@ -6,14 +6,19 @@ the exact licence beside a picture. Nothing is worked out from how a sentence re
 drawn plainer. The words these rules do look for (a rise, a "not" that a cut leaves out) can only refuse. They never let a
 value in. The table of every printed value and its field is in docs/ve/cards/library/NEWS-BILL.md ("Every value it
 prints"); tests/news_bill_tricks_test.py draws a trick input for each row of it, and tests/news_bill_property_test.py
-searches for others. Nothing here can open a source's page, so a person compares what is printed with it.
+searches for others.
+
+These rules compare numbers, names, dates and words. They cannot tell whether a caption means what its source means, and they
+cannot open a source's page. So every figure, quote and picture is also a card (bill_cards.py) that a named reader answers
+beside the source's own sentence before anything is filed.
 """
+from dataclasses import replace
 from decimal import Decimal
 import re
 
 import bill_letters
 import bill_numbers
-from cover_facts import _dates, _names, names_company, source_entry
+from cover_facts import Wrong, _dates, _names, names_company, source_entry
 
 # A word that a reader cannot take apart: letters, digits and what joins them ("non-profit", "company's", "1.5", "$2.7").
 _EDGE = "\"'\u2018\u2019\u201c\u201d()[]<>{},;:!?\u2026."
@@ -33,8 +38,11 @@ CHANGES = re.compile(r"\b(?:ris(?:e|es|ing|en)|rose|increas\w*|grow\w*|grew|gain
                      r"year on year|month over month|month on month|compared|versus|vs|than|faster|slower|cheaper|dearer|bigger|larger|smaller|rais(?:e|es|ed|ing)|growth|add(?:s|ed)?)\b", re.I)
 
 
-class Untrue(ValueError):
-    """A plain-words reason a value may not be printed."""
+class Untrue(Wrong):
+    """The plain-words reasons a value may not be printed."""
+
+    def __init__(self, *reasons):
+        super().__init__(reasons)
 
 
 def _plainly(text):
@@ -133,7 +141,8 @@ def whole_of(words, field, sentence=None, entry=None, alts=(), confirmed=None):
         if read:
             raise Untrue(f'{field} stops between a number and what it counts ("{last} {following}"): end it after that')
     cues = _cues(before) + _cues(after)
-    if cues:
+    # "Can now book travel" cut to "book travel" is put to a person beside the whole sentence (left_out_line), and is no refusal.
+    if set(cues) - {"can"}:
         named = [row for row in ([confirmed] if isinstance(confirmed, dict) else confirmed or []) if isinstance(row, dict)]
         same = lambda a, b: " ".join(_plainly(str(a or "")).split()) == " ".join(_plainly(b).split())
         ok = [row for row in named if same(row.get("printed"), words) and isinstance(row.get("left_out"), list) and len(row["left_out"]) == 2
@@ -329,44 +338,243 @@ def on_record(entry, *lines):
     return [" ".join(str(line).split()) for line in (title, *facts, *lines) if line and str(line).strip()]
 
 
-def check_figure(said, entry, field, sentence=None, alts=()):
-    """(what a person compares on every figure, what is in doubt about this one).
+def _number_of(text, q):
+    """What a bare number counts when its sentence names that first: "the number of tellers a branch needed fell from 20 to 13"."""
+    before = re.split(r"[.;:!?](?=\s)", text[:q.at])[-1]
+    named = None if q.kind != "figure" or q.unit or q.base or q.cur or q.percent else re.search(r"\bnumber of ([a-z]+)\b([^.;:!?]*)$", before, re.I)
+    return named[1] if named and not re.search(r"\d", re.sub(r"\bfrom [\d,.]+ to $", "", named[2])) else ""
 
-    `said` opens with the figure as it is printed, with the words after it. Where the piece records the source's own words
-    for it (`sentence`, or the source's title and facts), every part must be the same: the number, its multiplier, its
-    currency, its percent or minus sign and what it counts. The same number with another part is refused."""
-    address = source_entry(entry)[1] if entry is not None else ""
-    routine = [f'compare this figure with the source: "{" ".join(said.split())}", from {address or "a source with no address"}']
-    read = bill_numbers.read(said)
-    if any(q.kind == "unread" for q in read[:1]):
-        raise Untrue(f'{field}: "{read[0].said}" cannot be read in full as an amount, so nobody could check it. Write the number, its multiplier and its unit ("60 trillion", "$2.7 billion", "31%")')
-    lines = on_record(entry, sentence, *alts)
-    title = source_entry(entry)[0] if entry is not None else ""
-    want = next((q for q in read if q.kind == "figure"), None)
-    if want is None:
-        plain_said = read[0].said if read else " ".join(said.split())
-        if sentence and not places(plain_said, sentence):
-            raise Untrue(f'{field}: the source sentence on record does not say "{plain_said}": "{sentence}"')
-        return routine, [] if any(places(plain_said, line) for line in lines) else [f'the piece records no words of its source, "{title}", that say "{plain_said}": open the page and find it']
-    known = [(q, line) for line in lines for q in bill_numbers.figures(line)]
-    match = next(((q, line) for q, line in known if bill_numbers.same(want, q)), None)
-    if match:
-        lost = bill_numbers.softened(want, match[0])
-        return routine, [f'the source says "{lost}" of {want.said}, and the page leaves that out: "{match[1]}"'] if lost else []
-    if sentence:
-        raise Untrue(f'{field}: the source sentence on record does not say {told(want)}. It is "{sentence}"')
-    for q, line in known:
-        if q.n == want.n or q.value == want.value:
-            raise Untrue(f'{field} says {told(want)}, and its source\'s recorded entry says {told(q)} ("{line}"): print the figure as the source has it, '
-                         "or record the sentence that gives this one")
-    has = [told(q) for q, _ in known]
-    return routine, [f'the piece records no words of its source that give {told(want)}. The source\'s entry in full is "{title}", '
-                     + (f'which gives {" and ".join(dict.fromkeys(has))} instead' if has else "which gives no figure") + ". Open the page, find the figure, and record the sentence that gives it"]
+
+def amounts(text, ends=False):
+    """Every part of a line that states a number, in order: figures, amounts in words, periods, years and ranks. The second number
+    of "3 of 60" is part of the first, and is not said twice. `ends`: a recorded "from 20 to 13" gives its 13 by itself too."""
+    out, past = [], 0
+    for q in bill_numbers.read(text):
+        if q.at < past:
+            continue
+        named = _number_of(str(text), q)
+        out.append(replace(q, unit=(bill_numbers.stem(named),), counts=named) if named else q)
+        past = q.at + len(q.full) if q.pair and not (ends and q.pair[0] == "to" and re.search(r"\bfrom\s+$", str(text)[:q.at], re.I)) else past
+    return out
+
+
+# A small number in words that counts the piece's own parts ("Three things to do") is a claim about nobody.
+_OWN = {"thing", "way", "step", "question", "reason", "rule", "lesson", "sign", "tip", "line", "idea", "story", "word", "job", "minute"}
+
+
+def _passes(q):
+    """An amount no source is asked for: a name with a number in it, a date (each line's own is held to its source elsewhere) or
+    the piece's own count of its parts."""
+    return q.kind in ("name", "date") or q.kind == "figure" and not q.typed and not q.power and not q.pair and not q.percent and not q.cur and q.n < 20 and bool(set(q.unit) & _OWN)
+
+
+def counts(q):
+    """Whether a source is asked for this amount."""
+    return not _passes(q)
 
 
 def told(q):
     """A figure as a refusal says it, with what it counts."""
-    return f"{q.said} {q.counts}" if q.counts and q.counts not in q.said else q.said
+    said = q.full or q.said
+    what = q.counts if q.counts and q.counts not in said else " ".join(q.unit[1:]) if q.unit[:1] == ("times",) else ""
+    return " ".join(part for part in (said, what, q.rated) if part)
+
+
+def _line(text):
+    """A recorded sentence in quotation marks, closed once."""
+    return f'"{text}"' + ("" if text[-1:] in ".!?" else ".")
+
+
+_WAYS = {"up": "a rise", "down": "a fall"}
+
+
+def turned_round(q, said, known, line):
+    """Why one amount means another thing in the two lines, though its number is the same, or None: a rise for a fall, "to 9%"
+    for "by 9%", a share of another thing. A line with a "not" in it is left to a person."""
+    if (q.percent or q.kind == "worded") and set(q.base) - NEGATIONS and set(known.base) - NEGATIONS and not set(q.base) & set(known.base):
+        return f'says {q.said} of "{" ".join(q.base)}", and the source says of "{" ".join(known.base)}"'
+    sides = bill_numbers.bound(q.hedge), bill_numbers.bound(known.hedge)
+    if all(sides) and sides[0] != sides[1] and not any(_cues_of(text) & NEGATIONS - {"no"} for text in (said, line)):
+        return f'says "{q.hedge} {q.said}", and the source says "{known.hedge} {known.said}"'
+    if any(_cues_of(text) & NEGATIONS for text in (said, line)):
+        return None
+    (mine, how), (its, so) = bill_numbers.stance(said, q), bill_numbers.stance(line, known)
+    if known.sign == "-" and not mine:
+        return f"says {q.said}, and the source says {known.said}"
+    if mine and its and mine != its:
+        return f"says {q.said} is {_WAYS[mine]}, and the source says {_WAYS[its]}"
+    if {how, so} == {"from", "to"} or {how, so} == {"by", "to"} and mine and its:
+        return f'says "{how} {q.said}", and the source says "{so} {known.said}"'
+    if q.percent and mine and how == "by" and not its and not so and known.base:
+        return f"says {q.said} is {_WAYS[mine]}, and the source says it is a share: {known.said} of something"
+    if q.percent and not mine and not how and its and so == "by":
+        return f"says {q.said} as if it were a share, and the source says it is {_WAYS[its]} of that much"
+    return None
+
+
+def _cues_of(text):
+    return {re.sub(r"['\u2019]", "", _plainly(text)[a:b]) for a, b in _words(text)}
+
+
+def _unsaid(q, said, known, line):
+    """What a person must weigh about two amounts that are the same number: what the page leaves out, and what it adds."""
+    out, lost = [], bill_numbers.softened(q, known)
+    if lost:
+        out.append(f'the source says "{lost}" of {q.full or q.said}, and the page leaves that out')
+    mine, (its, so) = bill_numbers.stance(said, q)[0], bill_numbers.stance(line, known)
+    if q.hedge and not known.hedge:
+        out.append(f'the page says "{q.hedge}" of {q.said}, and the recorded sentence does not')
+    if mine and not its and q.kind != "worded":
+        out.append(f"the page says {q.said} is {_WAYS[mine]}, and the recorded sentence says neither")
+    elif its and not mine and known.kind != "worded" and q.kind != "worded":
+        out.append(f"the source says {_WAYS[its]} {so if so in ('to', 'from') else 'of'} {q.said}, and the page does not say so")
+    held_ = {bill_numbers.stem(_plainly(line)[a:b]) for a, b in _words(_plainly(line))}
+    added = [word for word in dict.fromkeys((*q.unit, *q.base, *q.rate)) if word not in held_ and word not in bill_numbers.MEASURES.values() and not CHANGES.fullmatch(word)]
+    if added:
+        out.append(f'beside {q.full or q.said} the page says {" and ".join(chr(34) + word + chr(34) for word in added)}, and the recorded sentence does not')
+    # "Output tokens" beside $2, where the sentence gives output to $10: the right number and the wrong thing.
+    own = {*known.unit, *known.base, *known.rate}
+    for other in amounts(line):
+        theirs = {*other.unit, *other.base, *other.rate} - own if other.at != known.at else set()
+        near = {bill_numbers.stem(_plainly(said)[a:b]) for a, b in _words(_plainly(said))}
+        if other.cur == known.cur and other.percent == known.percent and bool(other.rate) == bool(known.rate) and not bill_numbers.length(other) and theirs & near \
+                and not any({*q2.unit, *q2.base, *q2.rate} & theirs & near and q2.at != q.at for q2 in amounts(said)):
+            out.append(f'the page says "{sorted(theirs & near)[0]}" with {q.said}, and the source says it with {other.said}')
+    return out
+
+
+def beside(q, said, lines):
+    """How the recorded lines stand to one amount of a printed line: ("same", the line, [what to weigh]), ("against", the line,
+    why) or ("absent", None, []). "Same" is every part of it: both numbers of "3 of 60", the whole rate, the period, the unit,
+    whether it rose or fell."""
+    best, against = None, None
+    for line in lines:
+        for known in amounts(line, ends=True):
+            if not bill_numbers.same(q, known):
+                continue
+            turned = turned_round(q, said, known, line)
+            if turned:
+                against = against or (line, turned)
+                continue
+            weigh = _unsaid(q, said, known, line)
+            if best is None or len(weigh) < len(best[1]):
+                best = line, weigh
+    return ("same", *best) if best else ("against", *against) if against else ("absent", None, [])
+
+
+def way_unsaid(q, said, lines):
+    """"a rise" or "a fall" when the page says something went that way by this much and no recorded line that has the amount says so, or None.
+    A cover and a slide put it to a reader on the figure's card. An article figure and a landing have no card, so they refuse."""
+    mine, how = bill_numbers.stance(said, q)
+    if not mine or how != "by" or q.kind == "worded" or _cues_of(said) & NEGATIONS:
+        return None
+    its = [way for line in lines for known in amounts(line, ends=True) if bill_numbers.same(q, known) or q.kind == known.kind == "figure" and bill_numbers.same_amount(q, known)
+           for way in (bill_numbers.stance(line, known)[0], *_ways_near(line, known))]
+    return _WAYS[mine] if its and mine not in its else None
+
+
+_GONE = {"gone", "vanish", "vanishes", "vanished", "disappear", "disappears", "disappeared", "shed", "sheds", "wiped", "erased", "lost"}
+_MADE = {"added", "created", "gained"}
+
+
+def _ways_near(line, q):
+    """The ways a number's own clause says things went, for a verb that stands further off: "400,000 bookkeeping and accounting
+    clerk jobs have gone away"."""
+    start = max((hit.end() for hit in re.finditer(r"[.,;:!?](?!\d)|\b(?:and|but)\b(?=[^.,;:!?]*\b(?:is|are|was|were|has|have|had)\b)", line[:q.at])), default=0)
+    stop = re.search(r"[.,;:!?](?!\d)", line[q.end:])
+    words = {_plainly(line)[a:b] for a, b in _words(_plainly(line)) if start <= a < (q.end + stop.start() if stop else len(line))}
+    return ["", *(["down"] if words & _GONE else []), *(["up"] if words & _MADE else [])]
+
+
+def nearest(q, lines):
+    """The recorded amount this one was most likely meant to be, and its line: the same number in another size, currency, unit or
+    out of another number, or the other amount of its own kind. (None, None) where nothing is like it."""
+    known = [(k, line) for line in lines for k in amounts(line, ends=True)]
+    alike = lambda k: q.n is not None and k.n is not None and q.kind == k.kind == "figure" and (k.n == q.n or k.value == q.value)
+    worth = bill_numbers.worth
+
+    def kind(k):
+        if q.pair and k.pair or q.unit[:1] == k.unit[:1] == ("times",) or q.kind == k.kind in ("year", "rank"):
+            return True
+        if bill_numbers.length(q):
+            return bool(bill_numbers.length(k))
+        what = worth(q)[:1]
+        return bool(q.kind != "figure" or q.pair or k.pair) and what == worth(k)[:1] and what in (("share",), ("times",))
+    return next((row for test in (alike, kind) for row in known if test(row[0])), (None, None))
+
+
+def in_record(said, lines):
+    """The recorded line that gives the first amount of these words, or None. It is the line a person is shown beside them."""
+    first = next((q for q in amounts(said) if not _passes(q)), None)
+    if first is None:
+        return next((line for line in lines if places(said, line)), None)
+    state, line, _ = beside(first, said, lines)
+    return line if state == "same" else None
+
+
+def own_count(q, sentence):
+    """A small number in words that the writer may have counted ("two founders" of a sentence that names both), unless the sentence
+    counts the same thing itself. "Four times" and a length of time are never that."""
+    return q.kind == "figure" and not q.typed and not q.power and not q.pair and q.n < 20 and not bill_numbers.length(q) and q.unit[:1] != ("times",) \
+        and not any(k.kind == "figure" and set(k.unit) & set(q.unit) for k in amounts(sentence))
+
+
+def check_figure(said, entry, field, sentence=None, alts=(), whole=True):
+    """(what a person compares on every figure, what is in doubt about this one).
+
+    `said` opens with the figure as it is printed, with the words after it. Every number in it is held to the source's own words
+    as the piece records them (`sentence`, or the source's title and facts), and in every part: its multiplier, currency and
+    percent sign, the second number of "3 of 60", the whole rate after "per", the length of a period, what it counts, and
+    whether it rose or fell. A number the recorded sentence has in another form is refused. So is one it does not have, once
+    the piece records the sentence that is meant to give it. With `whole` off, only the figure's own sentence is held to it: what a
+    slide says after the first full stop may be from another source of the piece."""
+    said = " ".join(said.split())
+    address = source_entry(entry)[1] if entry is not None else ""
+    read = amounts(said)
+    if any(q.kind == "unread" for q in read[:1]):
+        raise Untrue(f'{field}: "{read[0].said}" cannot be read in full as an amount, so nobody could check it. Write the number, its multiplier and its unit ("60 trillion", "$2.7 billion", "31%")')
+    lines = on_record(entry, sentence, *alts)
+    title = source_entry(entry)[0] if entry is not None else ""
+    want = next((q for q in read if q.kind == "figure" or q.kind == "worded" and q.worth), None)
+    given = in_record(said, lines)
+    routine = [f'compare this figure with the source: "{said}", ' + (f'which the piece records as "{given}"' if given else "for which the piece records no sentence")
+               + f", from {address or 'a source with no address'}"]
+    if want is None:
+        plain_said = read[0].said if read else said
+        if sentence and not places(plain_said, sentence):
+            raise Untrue(f'{field}: the source sentence on record does not say "{plain_said}": "{sentence}"')
+        return routine, [] if any(places(plain_said, line) for line in lines) else [f'the piece records no words of its source, "{title}", that say "{plain_said}": open the page and find it']
+    doubts, wrong = [], []
+    ends = re.search(r"[.!?]\s", said[want.end:])
+    own = want.end + ends.start() if ends and not whole else len(said)
+    dated = [str(q.n) for q in bill_numbers.read(title) if q.kind == "year"] + re.findall(r"\b(?:19|20)\d\d\b", title)
+    for q in read:
+        if _passes(q) or q.at > own and q is not want or q.kind == "year" and str(q.n) in dated:
+            continue
+        state, line, more = beside(q, said, lines)
+        if state == "same":
+            doubts += [f'{note}: "{line}"' for note in more]
+            continue
+        if state == "against":
+            wrong.append(f'{field} {more}: {_line(line)} Print it as the source has it')
+            continue
+        like, where = nearest(q, lines)
+        if sentence and not own_count(q, sentence) and (q.worth or q.kind != "worded"):
+            wrong.append(f'{field}: the source sentence on record does not say {told(q)}' + (f", and says {told(like)}" if like else "") + f'. It is "{sentence}"')
+            continue
+        if q is want and like is not None:
+            wrong.append(f'{field} says {told(q)}, and its source\'s recorded entry says {told(like)} ("{where}"): print the figure as the source has it, '
+                         "or record the sentence that gives this one")
+            continue
+        if q.kind == "unread":
+            doubts.append(f'"{q.said}" cannot be read in full as an amount: find it in the source as it is written')
+            continue
+        has = [told(k) for one in lines for k in amounts(one) if k.kind in ("figure", "worded") and not _passes(k)] if q is want else [told(like)] if like else []
+        doubts.append(f'the piece records no words of its source that give {told(q)}. The source\'s entry in full is "{title}", '
+                      + (f'which gives {" and ".join(dict.fromkeys(has))} instead' if has else "which gives no figure") + ". Open the page, find the figure, and record the sentence that gives it")
+    if wrong:
+        raise Untrue(*wrong)
+    return routine, list(dict.fromkeys(doubts))
 
 
 def exact(n):
@@ -374,21 +582,40 @@ def exact(n):
     return Decimal(str(n))
 
 
-def loose(text, lines, field):
-    """The amounts of a line that no recorded line of the piece gives. A big or money amount with a recorded number's digits
-    and another multiplier or currency is refused."""
-    known = [(q, line) for line in lines for q in bill_numbers.figures(line)]
-    out = []
-    for q in bill_numbers.read(text):
+def loose(text, lines, field, dates=()):
+    """The amounts of a line that no recorded line of the piece gives in every part, each as a person is told of it: figures,
+    amounts in words, periods, years and ranks. `dates` are the sources' entries in full, whose own years a line may say.
+    Refused: a recorded number's digits with another multiplier or currency, and a rise the record calls a fall."""
+    text, out = " ".join(str(text).split()), []
+    years = {hit for line in (*lines, *dates) for hit in re.findall(r"\b(?:19|20)\d\d\b", str(line))}
+    for q in amounts(text):
+        if _passes(q) or q.kind == "year" and str(q.n) in years:
+            continue
         if q.kind == "unread":
             out.append(q.said)
-        if q.kind != "figure" or not q.typed and not q.power and q.n < 100 and not q.percent and not q.cur or any(bill_numbers.same(q, k) for k, _ in known):
             continue
-        for k, line in known:
-            if k.n == q.n and (q.power and k.power and q.power != k.power or q.cur and k.cur and q.cur != k.cur):
-                raise Untrue(f'{field} says {told(q)}, and the piece\'s own record says {told(k)} ("{line}"): print the figure as it is recorded')
-        out.append(told(q))
+        state, line, more = beside(q, text, lines)
+        if state == "same":
+            continue
+        if state == "against":
+            raise Untrue(f'{field} {more}, in the piece\'s own record: {_line(line)} Print it as it is recorded')
+        if q.kind == "worded" and any(places(q.said, one) for one in lines):
+            continue
+        for one in lines:
+            for k in amounts(one):
+                if q.kind == k.kind == "figure" and k.n == q.n and (q.power and k.power and q.power != k.power or q.cur and k.cur and q.cur != k.cur):
+                    raise Untrue(f'{field} says {told(q)}, and the piece\'s own record says {told(k)} ("{one}"): print the figure as it is recorded')
+        like, _ = nearest(q, lines)
+        out.append(told(q) + (f" (the record says {told(like)})" if like is not None else ""))
     return list(dict.fromkeys(out))
+
+
+def added(said, line, *others):
+    """The words a printed line has that the recorded one does not, as a reader is shown them. Names of the source are left out."""
+    known = {bill_numbers.stem(_plainly(one)[a:b]) for one in (line or "", *others) for a, b in _words(_plainly(one))}
+    out = [said[a:b] for a, b in _words(said) if (_plainly(said[a:b]) not in bill_numbers.PLAIN or _plainly(said[a:b]) in ("all", "every", "each", "only", "no", "not", "never")) and not any(letter.isdigit() for letter in said[a:b])
+           and bill_numbers.stem(_plainly(said[a:b])) not in known]
+    return list(dict.fromkeys(out)) if line else []
 
 
 # Companies and the products people know them by. A mark may never stand beside words about one of these unless it is that

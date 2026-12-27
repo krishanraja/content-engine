@@ -13,10 +13,11 @@ from unittest.mock import patch
 
 from PIL import Image
 
+import bill_cards
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import pick, picture_line, previous_families, resolve_stills, source_entry, source_quote, still_credit, still_entry
+from cover_facts import Wrong, pick, picture_line, previous_families, resolve_stills, source_entry, source_quote, still_credit, still_entry
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -126,6 +127,10 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
         pg.close()
 
 
+def system_of(fmt):
+    return "wide" if fmt in ("youtube", "substack") else "vertical"
+
+
 def build(facts_path, out, systems, assets=None, review=None, look=None):
     """`look` is a name asked for (scripts/look.py). Without one, a set already made here keeps its look and a
     new set takes the default in config/look.json."""
@@ -167,6 +172,13 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         facts_bytes = facts_path.read_bytes()
         record["facts_sha256"] = hashlib.sha256(facts_bytes).hexdigest()
         facts = json.loads(facts_bytes.decode("utf-8-sig"))
+        if look == "news-bill":
+            def picked(given):
+                before = previous_families(given, facts_path.parent)["families"]
+                return {system: pick(given, base, system, before, look) for system in systems}
+            lacks = news_bill.shape_problems(facts, base, picked)
+            if lacks:
+                raise Wrong(lacks)
         record.update(piece_id=facts.get("piece_id"), date=facts["date"])
         previous = previous_families(facts, facts_path.parent)
         record["previous_published"] = previous
@@ -180,7 +192,17 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
             per = art["person"]
             record["credits"].append({"line": credit(per), "file_page": per["file_page"], "license": per["license"]})
             record["inputs"]["portrait"] = {"file": per["image"], "sha256": digest(base / per["image"])}
+        if look == "news-bill":
+            lacks = []
+            for family in families.values():
+                try:
+                    news_bill.check_facts(facts, family)
+                except ValueError as error:
+                    lacks += getattr(error, "reasons", [str(error)])
+            if lacks:
+                raise Wrong(lacks)
         stills = resolve_stills(facts, base, families, record["still_briefs"])
+        owners, pictures = {}, []   # whose each picture is, and what each cover claims (bill_cards)
         art_stills = art.get("stills") or {}
         if look == "news-bill" and "vertical" in stills and art_stills.get("carousel"):
             # The first slide's picture is a third as tall as the 9:16 cover's: a piece may give it a still of its own.
@@ -196,6 +218,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 still = still_credit(name, whose) if whose else None
             if still and look != "news-bill" and not still.get("license"):
                 still = None   # v5 credits a photograph somebody else took, and no other
+            if still:
+                owners[system] = still
             if still and still not in record["credits"]:
                 record["credits"].append(still)
                 if look == "news-bill":
@@ -268,6 +292,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         image.convert("RGB").save(tall, quality=95)
                     files.append(("tall", tall))
                 for channel, path in files:
+                    if look == "news-bill":
+                        bill_cards.mark(path)
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}
                     if channel == "substack":
@@ -294,12 +320,17 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     if look == "news-bill":
                         notes = news_bill.receipt(facts, channel, family, drawn, base)
                         item.update(notes.pop("item"))
+                        whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
+                        pictures.append((item["file"], item["sha256"], notes.pop("claims") + (
+                            [bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], link=whose.get("file_page") or "")] if whose else [])))
                         for key, rows in notes.items():
                             record.setdefault(key, []).extend(row for row in rows if row not in record.get(key, []))
                     if review:
                         preview = review / item["file"]
                         preview.parent.mkdir(exist_ok=True)
                         shutil.copyfile(path, preview)
+            if look == "news-bill":
+                record["cards"] = bill_cards.gather(pictures)
             if not record["issues"]:
                 write_record(stage / target.name, dict(record, status="passed"))
                 cover_outputs.install(stage, out, [item["file"] for item in record["files"]], target.name)
@@ -307,7 +338,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
     except Exception as exc:
         # A failed run invalidates the previous receipt even if a browser or converter crashed.
         record["status"] = "held"
-        record["issues"].append((str(exc) or type(exc).__name__).splitlines()[0])
+        record["issues"].extend(getattr(exc, "reasons", None) or [(str(exc) or type(exc).__name__).splitlines()[0]])
     finally:
         if record["status"] != "passed":
             record["status"] = "held"
@@ -341,6 +372,10 @@ def main():
         print("look at this:", note)
     for issue in result["issues"]:
         print(issue)
+    if result.get("cards") and result["status"] == "passed":
+        waiting = bill_cards.problems(out)
+        print(f'{len(result["cards"])} cards to compare with their sources, {len(waiting)} without a yes. Nothing here is filed until a named reader has answered each: '
+              f"python3 scripts/covers/bill_cards.py {out}")
     return 0 if result["status"] == "passed" else 2
 
 
