@@ -50,6 +50,18 @@ it('counts a headline from any site but shows only a listed outlet, at most two 
   expect(got.headlines.some(h => /murder|one/.test(h.title))).toBe(false)
 })
 
+it('always holds a headline from the busiest day and from each industry, however old they are', () => {
+  const outlets = ['variety.com', 'billboard.com', 'deadline.com', 'theverge.com', 'techcrunch.com', 'wired.com', 'reuters.com', 'bbc.co.uk'].filter(h => h in headlineConfig.outlets)
+  expect(outlets.length).toBeGreaterThan(5)
+  const got = headlinesOf([
+    head('Suno sued by labels, AI', { observed_on: '2026-12-02' }), head('Suno faces AI claim', { observed_on: '2026-12-02' }), head('Suno AI game deal', { observed_on: '2026-12-03', category: 'gaming', source_host: 'billboard.com' }),
+    ...outlets.map((source_host, i) => head(i + ' ways Suno uses AI', { source_host, observed_on: '2026-12-' + (10 + i) })),
+  ]).names[0]
+  expect(got.headlines.filter(h => h.day === '2026-12-02')).toHaveLength(2)
+  expect(got.headlines.map(h => h.room)).toContain('gaming')
+  expect(got.headlines.map(h => h.day)).toEqual(got.headlines.map(h => h.day).sort().reverse())
+})
+
 it('serves the newest accepted price, dated by the last time it was seen, cheapest first', () => {
   const rows = [
     price(), price({ event: 'correction', accepted_at: '2026-12-01T00:00:00Z', verified_at: '2026-12-01T00:00:00Z' }, { rules: [{ kind: 'fixed', amount: '30', cadence: 'month' }] }),
