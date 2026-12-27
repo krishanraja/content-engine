@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-26
+as_of: 2026-12-27
 head: bfe5f8f
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,10 +32,11 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-26)
+## Where it is right now (as of 2026-12-27)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- While the weekly package is switched on, the board now tells the growth repository three more things about each approved off-day post: the one day Krish approved it for, the exact files his approval covers now, and a fingerprint of the exact words. An approval he takes back later, or new words approved after the plan was made, can then stop a post that is already planned. The package is still switched off, so no answer changes today. (2026-12-27)
 - While the weekly package is switched on, the board tells the growth repository which approved post is which, under the name the growth repository's own plan uses. Without this the growth repository would have read an approved post as not approved and held it. The package is still switched off, so no answer changes today. (2026-12-26)
 - krishanraja/growth-makeyourmindup can read a week of off-day posts from one address on the engine, `GET /api/board/<Monday>/week-package`, once Krish switches it on. The answer is worked out from the board's own records at each read, so nothing is stored, sent or run on a timer. An Approve for publish press on an off-day post's finished files is also built. Both are switched off, each behind its own switch, and each needs Krish's own words; while the press is off the board reads exactly as it did before. One new command, `piece_manifest.py offday`, writes the two records a finished off-day post needs. The growth repository's own code accepted an answer made from invented test records, from the approved idea to the finished package. That command also files an option the growth repository offered, when it is given the file the option was offered in. After an Undo of a day the files need a new press, and only presses made from the day of his words count. A post moved to another day cannot be filed yet, because a move makes no engine record for the new day. All ten good-news options planned for the weeks of 21 and 28 December have sources older than the growth repository's 7-day limit, so none of them would be listed; changing that limit is Krish's decision. No live week has been read, no real post has been filed with the command, and the press has not been seen in Control Center. (2026-12-26)
 - Two switched-off pieces are built. The first makes one written Substack Note for a weekday, only from something Krish has approved. The second lets the Saturday email go out as news only in a week when no piece ran, which today holds. A held Saturday email now leaves one ask for Krish in its run's summary, because this repository has no route to his actions list. An approval Krish takes back now also stops the Note drawn from it, and a week the board could not read is reported as unknown, never as a week with no piece. No Note or email has been made with them yet. (2026-12-26)
@@ -45,17 +46,18 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-27 `apps/control-plane/api/board/_weekPackage.ts`, `docs/GROWTH-HANDOFF.md`.
 - 2026-12-26 `apps/control-plane/api/board/_weekPackage.ts`, the `pieces` route in `apps/control-plane/api/board/_handler.ts`, `docs/GROWTH-HANDOFF.md`.
 Older lines: `docs/history/2026-12-27-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-26): The growth repository matches Krish's approval on `concept_id` in its own pull request 234, and says whether its plan can place an idea on the one day Krish approved it for.
+- Next (2026-12-27): The growth repository merges its change that reads these fields, and one made-up week is run through both repositories before anyone turns the package on.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
-- North Star check (2026-12-26): holds.
+- North Star check (2026-12-27): holds.
 
 ## Read next
 
