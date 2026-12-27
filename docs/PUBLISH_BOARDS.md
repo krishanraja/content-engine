@@ -1456,19 +1456,19 @@ prompt, and no session could move it on.
   board also reads the item's own `drive_folder` as the option's folder when the plan names none. Never a move or a deletion.
 - **Not built yet.** Scheduling from the button itself, with no session: Control Centre's Buffer key can write, but its
   code is held to reads by a ruling and `tests/api/bufferSent.test.ts`. An approval bound to
-  the files of an off-day post he does not record is now built, and it is switched off ("The final yes on an off-day
-  post", below). Both are still held for Krish's go.
+  the files of an off-day post he does not record is now built, and it has been switched on since 27 December 2026
+  ("The final yes on an off-day post", below). Scheduling from the button is still held for Krish's go.
 - **Held by:** `tests/control-plane/board-week-model.test.ts`.
 
-## The final yes on an off-day post (built 26 December 2026, switched off)
+## The final yes on an off-day post (built 26 December 2026, switched on 27 December 2026)
 
-**This press is held for Krish's go, and no board shows it.** Its switch is `offday_final_yes` in
-`config/growth-week-package.json`. It turns on only with his own words in that key's `ruling`, apart from the weekly
+**This press is on** (Krish, 27 December 2026, asked about it and the weekly package together: "yes, turn on both"). Its
+switch is `offday_final_yes` in `config/growth-week-package.json`. It is on only with his own words in that key's `ruling`, apart from the weekly
 package's switch. A hook asks him in person before Claude's own edit tools change that file
 (`.claude/hooks/taste-guard.mjs`); it does not see an edit made through the shell or by Codex, where only this rule holds.
 While it is off, the board and every route answer as they did before it was built: an answer on an off-day post sent by hand is saved as any
 answer on the option always was, and nothing reads it as his yes on files. The rest of this section says what the board
-does once it is on.
+does while it is on.
 
 Approving an option approves an idea and a direction. Its files are made later, so that press cannot cover them, and this
 board's plan has always been a further yes on what comes back (Ruling, Krish, 2026-11-01: "Mock looks right, lock it and build

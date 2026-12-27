@@ -407,8 +407,8 @@ idea is left out, and counted under its code, when:
 **A finished post** has its files in the package when all of this is on record:
 
 1. `0 Publish/manifest.draft.json` in its library folder passed its final checks.
-2. Krish pressed **Approve for publish** for exactly that draft. For a post he does not record, that press is built and
-   switched off until he says yes to it (`docs/PUBLISH_BOARDS.md`, "The final yes on an off-day post"), and until then
+2. Krish pressed **Approve for publish** for exactly that draft. For a post he does not record, that press has
+   been switched on since 27 December 2026 (`docs/PUBLISH_BOARDS.md`, "The final yes on an off-day post"); while it is off,
    every such post is left out as `final_yes_off`. A newer draft, an Undo of the day, or an answer of Improve or Reject
    leaves the post out too, and after an Undo the files need a new press. The press counts only from the day of his
    words in the switch's `ruling`.
@@ -474,15 +474,14 @@ without the blanks at either end, because the growth repository drops those befo
 that draft stays held. The growth repository does not replace it by itself, so the old words never go out, and the post
 does not go out either until someone acts on it.
 
-**It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
-turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own
+**It is switched on** (Krish, 27 December 2026, asked about this package and the off-day press together: "yes, turn on
+both"). The switch is `enabled` in `config/growth-week-package.json`, which says there what turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own
 edit tools change that file (`.claude/hooks/taste-guard.mjs`). It does not see an edit made through the shell or by
 Codex, so there only this rule holds: no session changes a switch without his words. The `AGENTS.md` rule that any scheduled job other than the two board jobs only writes
 records does not apply, because this has no scheduled job: it is a read, and it writes, sends and publishes nothing.
 
 **Still missing before a real post's files can be in it:**
 
-- Krish's words turning on each switch: `offday_final_yes` for the press, and `enabled` for the package.
 - A real post filed with the command above. It has been run only on made-up posts and a stand-in for the library.
 - Good news recent enough to list. All ten good-news options in the committed plans for the weeks of 21 and 28 December
   2026 have sources older than the growth repository's 7-day limit, so none of them would be listed, approved or not.
