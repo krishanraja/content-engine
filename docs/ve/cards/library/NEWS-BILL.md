@@ -35,9 +35,8 @@ example/
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
   logos/meta-symbol.svg   Meta's symbol, the mark beside "60 TRILLION" on the tall cover
-  cover-assets/           not in the repository (media never is): put the three pictures here before drawing
-    diadem.jpg            https://www.metmuseum.org/art/collection/search/247590 (a gold diadem, CC0), for the wide covers
-    crown.jpg             https://www.metmuseum.org/art/collection/search/189050 (a silver tiara, CC0), for the tall ones
+  cover-assets/           not in the repository (media never is): put the two pictures here before drawing
+    crown.jpg             https://www.metmuseum.org/art/collection/search/189050 (a silver tiara, CC0), for every cover
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
 
@@ -460,7 +459,8 @@ and its band on his chin.
   and a fall of 30% is solid to 30%, and both parts are named under the bar, so neither can be read the other way round:
   `<div class="bar"><i style="width:30%"></i></div><div class="parts"><span>Gone</span><span>Still there</span></div>`.
   `figure_check.py` refuses a bar that breaks either rule, and prints the sentence of the article each number is from. A figure already drawn with `figure.css` is not touched. `render_figure.mjs` measures the words
-  of a News Bill figure once its typefaces are loaded, and refuses a number that runs past the page's margin, naming it and by how many px.
+  of a News Bill figure once its typefaces are loaded, and refuses a number that runs past the page's margin, naming it and by how many px. A figure that also goes in the
+  Saturday email is shown at under a third of its width on a phone, so its smaller lines are set at 40 px or more.
 - **Review pages.** A carousel or a pack made in this look is reviewed in it: `scripts/carousel_review.py` reads the
   look from the deck's set, `scripts/post-pack/pack_review.py` from the pack's `covers.json`. The pages, controls and
   words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.

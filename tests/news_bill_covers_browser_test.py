@@ -176,7 +176,9 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["image_led"]["figure"] = {"value": "No. 2", "caption": "Official Singles Chart peak", "source": "s1"}
         self.facts["image_led"]["positions"] = {f: [50, 50] for f in OUTPUTS}
         _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ["wide"])
-        self.assertEqual((record["status"], record["warnings"] if "warnings" in record else []), ("passed", []), record["issues"])
+        # Every printed figure is named for a person to compare, and that is all the maker has to say about this cover.
+        self.assertEqual((record["status"], len(record["warnings"])), ("passed", 1), (record["issues"], record["warnings"]))
+        self.assertIn('compare this figure with the source: "No. 2 Official Singles Chart peak"', record["warnings"][0])
         for fmt in ("youtube", "substack"):
             text = [r for r in seen[fmt] if r["role"] == "text"]
             figure = max(text, key=lambda r: r["bottom"] - r["top"])
@@ -315,7 +317,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def test_a_company_mark_far_smaller_than_its_words_is_left_out_and_said(self):
         # A wide wordmark beside a tall figure is a scrap of lettering.
-        (self.base / "wide.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100"><path d="M0 0h870v30h30v70H0z"/></svg>')
+        (self.base / "wide.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100"><path d="M0 0h600v100H0zM640 0h260v40H640z"/></svg>')
         self.facts["cover"]["rows"] = [{"name": "Longname", "logo": "wide.svg"}]
         self.facts["thumbs"]["headline"] = ["WHO GETS", "PAID?"]
         seen = self.regions()

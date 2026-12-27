@@ -112,10 +112,10 @@
   "proof_caption": "Fortune, 9 April 2026",
   "stills": {
    "wide": {
-    "file": "cover-assets/diadem.jpg",
+    "file": "cover-assets/crown.jpg",
     "artist": "The Metropolitan Museum of Art",
     "license": "CC0 1.0",
-    "file_page": "https://www.metmuseum.org/art/collection/search/247590"
+    "file_page": "https://www.metmuseum.org/art/collection/search/189050"
    },
    "vertical": {
     "file": "cover-assets/crown.jpg",
@@ -136,11 +136,11 @@
   "positions": {
    "youtube": [
     50,
-    50
+    35
    ],
    "substack": [
     50,
-    50
+    35
    ],
    "carousel": [
     50,

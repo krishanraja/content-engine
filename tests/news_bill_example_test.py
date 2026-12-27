@@ -23,13 +23,13 @@ PAGE = (LIBRARY / 'NEWS-BILL.md').read_text(encoding='utf-8')
 
 
 def lay_out(base):
-    """The example's folder with stand-ins for the three pictures the page says to fetch: two bright rooms, and an object
+    """The example's folder with stand-ins for the two pictures the page says to fetch: a bright room, and an object
     on a clear ground."""
     shutil.copytree(EXAMPLE, base)
     (base / 'cover-assets').mkdir()
     room = Image.new('RGB', (1600, 1067), '#F2F1EA')
     ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
-    for name in ('diadem.jpg', 'crown.jpg'):
+    for name in ('crown.jpg',):
         room.save(base / 'cover-assets' / name)
     rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
     ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
@@ -60,7 +60,7 @@ class NewsBillExampleTest(unittest.TestCase):
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
-        for name in ('diadem.jpg', 'crown.jpg', 'rat.png'):
+        for name in ('crown.jpg', 'rat.png'):
             self.assertIn(name, PAGE)
 
     def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
