@@ -13,6 +13,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`agent_swarm`](#agent_swarm) | Many software agents worked on one small thing, and the size of the effort against that thing is the point. |
 | [`answer_stream`](#answer_stream) | The proof is what an AI tool actually answered, shown line by line, and where one of its citations leads. |
 | [`arrangement`](#arrangement) | The piece dated 11 November 2026 about who made each part of a song needs its music software picture. |
+| [`bar_race`](#bar_race) | Compare sourced rankings across two to twelve dates with one common zero baseline. |
 | [`character_layer`](#character_layer) | The cut itself puts a drawn character over a scene; only the cut layer uses this. |
 | [`checklist`](#checklist) | One to six things get done in order and the viewer should see each slot fill. |
 | [`code_card`](#code_card) | The proof is a few real lines of a file, with its path, revision and date. |
@@ -127,6 +128,21 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `chip`: The lane shows who made it on the frame of the cue.
 - `move`: The camera reaches its zoom in 12 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## bar_race
+
+**Use when:** Compare sourced rankings across two to twelve dates with one common zero baseline.
+
+**Avoid when:** Avoid when dates have incompatible units or a source does not supply actual figures.
+
+**Pairs with:** `quote_card`.
+
+**Lands at:**
+
+- `enter`: The first complete ranking settles in MOTION.enterFrames with unit and source visible.
+- `move`: Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.
+- `highlight`: The named bar turns mint on the cue and stays mint through later moves.
+- `exit`: The whole ranking disappears after MOTION.exitFrames from the cue.
 
 ## character_layer
 

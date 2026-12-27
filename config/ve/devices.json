@@ -1,5 +1,6 @@
 {
   "devices": {
+    "bar_race": {"verbs": ["enter", "move", "highlight", "exit"]},
     "v5_title": {"verbs": ["enter", "exit"]},
     "v5_why": {"verbs": ["enter", "exit"]},
     "v5_evidence": {"verbs": ["enter", "exit"]},

@@ -1,3 +1,4 @@
+import { Device as BarRace } from './bar_race'
 import { Device as ScenePlate } from './scene_plate'
 import { Device as FacilityBlock } from './facility_block'
 import { Device as CreditMeter } from './credit_meter'
@@ -97,6 +98,7 @@ export const DEVICES: DeviceRegistry = {
   slot_machine: SlotMachine,
   upload_flood: UploadFlood,
   leaderboard: Leaderboard,
+  bar_race: BarRace,
   office_floor: OfficeFloor,
   typing_bubble: TypingBubble,
   cursor_buddy: CursorBuddy,
