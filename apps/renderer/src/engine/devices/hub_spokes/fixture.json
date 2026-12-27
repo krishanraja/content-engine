@@ -1,0 +1,76 @@
+{
+  "objects": [
+    {
+      "obj": "hub",
+      "device": "hub_spokes",
+      "meaning": "TEST DATA",
+      "params": {
+        "centre": {
+          "id": "centre",
+          "label": "TEST DATA"
+        },
+        "nodes": [
+          {
+            "id": "one",
+            "label": "First",
+            "row": "first"
+          },
+          {
+            "id": "two",
+            "label": "Second"
+          }
+        ]
+      },
+      "dataset": {
+        "unit": "items",
+        "denominator": null,
+        "producerLabel": "TEST DATA",
+        "rows": [
+          {
+            "label": "first",
+            "value": 100
+          }
+        ]
+      },
+      "fromFrame": 0,
+      "toFrame": 240
+    }
+  ],
+  "events": [
+    {
+      "id": "0",
+      "obj": "hub",
+      "verb": "enter",
+      "toState": "visible",
+      "atFrame": 10
+    },
+    {
+      "id": "1",
+      "obj": "hub",
+      "verb": "connect",
+      "toState": "two",
+      "atFrame": 30
+    },
+    {
+      "id": "2",
+      "obj": "hub",
+      "verb": "connect",
+      "toState": "one",
+      "atFrame": 60
+    },
+    {
+      "id": "3",
+      "obj": "hub",
+      "verb": "highlight",
+      "toState": "one",
+      "atFrame": 90
+    },
+    {
+      "id": "4",
+      "obj": "hub",
+      "verb": "exit",
+      "toState": "hidden",
+      "atFrame": 180
+    }
+  ]
+}

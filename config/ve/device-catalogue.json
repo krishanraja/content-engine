@@ -945,6 +945,20 @@
         "mark": "toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.",
         "exit": "Gone in MOTION.exitFrames (6 house frames)."
       }
+    },
+    "hub_spokes": {
+      "use_when": "One centre connects to two through eight named nodes, each arriving on its spoken word.",
+      "avoid_when": "Links form a network between peers, or labels exceed 24 characters.",
+      "pairs_with": [
+        "headline",
+        "logo_card"
+      ],
+      "lands_at": {
+        "enter": "Centre lands in MOTION.enterFrames (12 house frames); no nodes appear.",
+        "connect": "Always 12 frames: line draws for 6, then node lands for 6. Cue 12 frames before its spoken word, independently per node.",
+        "highlight": "Selected node and its full line turn mint in MOTION.slapFrames (5 house frames); other words retain 65% strength.",
+        "exit": "Lines retract to the centre in MOTION.exitFrames (6 house frames)."
+      }
     }
   }
 }
