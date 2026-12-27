@@ -6407,6 +6407,8 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 
 ### `apps/renderer/src/engine/devices/photo_plate/index.tsx`
 
+Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt-feather-highlight,
+
 - `const FRAMED_SOURCE`
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
 
@@ -6420,6 +6422,7 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function photoPlateCrop(box: Size, state: ReturnType<typeof photoPlateState>): Box`
 - `function photoPlateState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 - `const LOOP`
+- `function photoPlateSpotlight(box: Size, state: ReturnType<typeof photoPlateState>)`
 
 ### `apps/renderer/src/engine/devices/pixel_stage/index.tsx`
 
@@ -6519,14 +6522,6 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 ### `apps/renderer/src/engine/devices/record_card/state.ts`
 
 - `function recordState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
-
-### `apps/renderer/src/engine/devices/registry.ts`
-
-- `const DEVICES: DeviceRegistry`
-
-### `apps/renderer/src/engine/devices/registry.ts`
-
-- `const DEVICES: DeviceRegistry`
 
 ### `apps/renderer/src/engine/devices/registry.ts`
 

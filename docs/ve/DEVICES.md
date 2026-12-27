@@ -576,7 +576,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.
 
-**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view.
+**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. Krish has not said yes to the look of `spotlight` (waiting since 27 Dec 2026): do not use that option in a video until he does; in a tall video a wide screenshot also needs `frame`, or its sides are cut.
 
 **Pairs with:** `headline`, `stat_strip`, `stamp`.
 
