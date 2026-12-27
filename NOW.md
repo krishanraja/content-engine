@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- Three of eight new video graphics are built and in the engine: the chart, the racing bars, and a light that travels across a screenshot. Krish has not yet said yes to their looks, and the catalogue says no video may use them until he does. (2026-12-27)
 - The first of eight new video graphics, a chart of sourced figures drawn as columns, sideways bars or a line, is built and in the engine. Krish has not yet said yes to its look, and its catalogue entry says no video may use it until he does. (2026-12-27)
 - The before-and-after wipe, the flow of boxes and the marked quotation were built once and their pictures checked; each build card now gives an exact layout for the second build. Eight new video graphics are being built and none is in a video yet. (2026-12-27)
 - Each story and piece in Brain Food now carries a Save link. It opens makeyourmindup.ai with that story already saved and an Undo. A good-news story has no link, because it stands in no daily edition and there is nothing to save. The check refused such a story before this change, which would have stopped any week with good news in it. (2026-12-27)
@@ -63,7 +64,7 @@ Older lines: `docs/history/2026-12-27-NOW-moved-5.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Finish the other seven, then show Krish pictures and a clip of all eight for his yes.
+- Next (2026-12-27): Finish the other five, then show Krish pictures and a clip of all eight for his yes.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
