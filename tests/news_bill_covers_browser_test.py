@@ -80,8 +80,14 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                     pixels = image.convert("RGB").load()
                     covered = lambda x, y: any(r["left"] - 3 <= x <= r["right"] + 3 and r["top"] - 3 <= y <= r["bottom"] + 3
                                                for r in regions)
+                    # The date and the mark stand on one band of ink, edge to edge, from under the words to the
+                    # picture. There ink is the ground, so type outside its box is any pixel that is not ink.
+                    band = [y for y in range(0, 1205) if is_ink(pixels[0, y]) and is_ink(pixels[1079, y])]
+                    mark = next(r for r in regions if r["role"] == "mark")
+                    self.assertEqual(band, list(range(band[0], 1205)))
+                    self.assertTrue(1100 <= band[0] <= mark["top"] - 12)
                     stray = [(x, y) for y in range(0, 1205, 2) for x in range(0, 1080, 2)
-                             if is_ink(pixels[x, y]) and not covered(x, y)]
+                             if is_ink(pixels[x, y]) != (y >= band[0]) and not covered(x, y)]
                     self.assertEqual(stray[:5], [])
                     bills = [r for r in regions if r["role"] == "text" and r["bottom"] - r["top"] > 100]
                     self.assertGreaterEqual(len(bills), 2)

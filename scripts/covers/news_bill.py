@@ -43,17 +43,7 @@ def stylesheet():
 
 
 def wordmark():
-    """The locked one-line mark, every part in ink. Nothing is redrawn: only its two colours are set to one."""
-    svg = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
-    cream, mint = 'color="#F4EFE4"', 'fill="#7EF0C0"'
-    if svg.count(cream) != 1 or mint not in svg:
-        raise ValueError("The one-line mark changed. Check how the News Bill sets it in one ink.")
-    svg = svg.replace(cream, f'color="{INK}"', 1).replace(mint, f'fill="{INK}"', 1)
-    return svg.replace("<svg ", '<svg class="wm" ', 1)
-
-
-def wordmark_ink():
-    """The locked one-line mark exactly as it is, cream and mint, for an ink strip."""
+    """The locked one-line mark exactly as it is, cream and mint. It always stands on ink, never on a series colour."""
     svg = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
     return svg.replace("<svg ", '<svg class="wm" ', 1)
 
@@ -139,14 +129,13 @@ def document(facts, base, fmt, family, still=None, proof=None):
     rows = headline_rows(facts, fmt, family)
     # Substack post covers carry no mark: the publication header above the grid is the one mark (Krish, 3 Dec 2026).
     data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" else wordmark(),
-            "wordmark_ink": "" if fmt == "substack" else wordmark_ink(),
             "date": f"{when:%a} {when.day} {when:%b}", "headline": bill(rows),
             "headline_words": escape(typeset(" ".join(rows)))}
     if fmt == "carousel":
         first = photo_first(facts)
         data.update(photo_order="0" if first else "9", text_top="44px" if first else "86px",
                     photo_most="460px" if first else "none",
-                    text_foot="84px" if first else "40px")
+                    text_foot="46px" if first else "40px")
     if still:
         position = art.get("figure_position" if family in {"figure", "number"} else "still_position", [50, 50])
         # The crops differ by a factor of three, so a piece may say where its subject sits in one format alone.

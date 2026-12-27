@@ -60,9 +60,9 @@ What a builder needs to know:
   evidence or receipt cover in this look, and the next family is picked. `image_led.proof_mark` names the clause
   that takes the solid block; it must be words from the quote.
 - **No cover with a face.** The portrait family is never picked in this look and `news_bill.document` refuses it.
-- **The mark** is the locked one-line mark with both of its colours set to ink (`news_bill.wordmark`); the file in
-  `assets/brand/makeyourmindup/v5/` is not changed and `config/brand-palette.json` is not edited. Substack covers
-  carry no mark (Krish, 3 Dec 2026).
+- **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
+  (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
+  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026).
 
 - **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
   measure, fill the height, and break where the sentence does: never after "the", "to" or "No.", never in the middle of
@@ -79,6 +79,9 @@ What a builder needs to know:
   video's length (`make_covers.safe_area`, on with the crop holds; v5 is as it was).
 - **Where the subject sits.** `image_led.positions` gives one format its own `[x, y]` when a crop three times as wide
   as another needs it: `{"carousel": [50, 55]}`.
+  **Nothing in the picture is cut through the middle** (the floor's "every element whole"): the wide number strip is more
+  than four times as wide as it is tall, so give it a part of the picture that fits whole, a sign's name and not half its
+  symbol, and render again, because another crop has another `busy` score.
 
 ### How the layouts differ from the pictures he approved, and why
 
@@ -93,9 +96,9 @@ campus), the approved compositions pass:
 | Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
 | Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same, the source on an ink strip | as above |
 | Object, both wide covers | (pictured only with his face, so not approved) | the picture across the top, the headline as a bill under it | one picture and one line |
-| Vertical figure | photo on top, words to y 1750 | words inside y 330 to 1180, photo below | the profile grid and Reels chrome cover the rest |
-| Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, and the photo | the approved evidence cover, set tall |
-| Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the mark, the photo at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
+| Vertical figure | photo on top, words to y 1750 | words inside y 330 to 1180, the date and the mark on an ink band, photo below | the profile grid and Reels chrome cover the rest |
+| Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, the mark on an ink band, and the photo | the approved evidence cover, set tall |
+| Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the photo, the mark on an ink band at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
 
 A cover can still hold on `busy` when its words are long or its photo is busy: the gate is doing its job, and the
 receipt says which file failed. **Choose a calm picture**: one subject, dark or plain round its edges. The pictures a
@@ -154,7 +157,7 @@ margin, body ink was 29 px, lines were set off centre, and the document slide ha
 | Number | the numeral at the left, the unit, blocks, a scale, two labels | the same, the company's mark beside the numeral when the piece gives one, one caption | a numeral alone at the left is off centre, so with no mark it is centred |
 | Evidence | all cream, the source's mark and title over the quote, the bill at the foot | the source and its date over a rule, the quote, the bill on a band of the series colour | a picture on 12% of the card |
 | Why | the number top left, a question as the headline, bars under it | the meter at the left and its number at the right, a statement as the headline, then the piece's bars, its picture, its object or its logos | his rules: no number in the top-left corner, and an inside slide never asks a question |
-| Close | the mark and the takeaway recoloured in the series colour | the locked S3h mark as it is, the whole takeaway in mint, the site | the mark and its colours are locked, and the close's payoff is mint |
+| Close | the mark and the takeaway recoloured in the series colour | the locked S3h mark as it is, the whole takeaway in mint to the width of the mark, the site | the mark and its colours are locked, and the close's payoff is mint |
 | Good-news item | headline, text at the left, a cut-out object at the right | headline, one line, then the photograph to the edges or the object on the other ground | centred lines |
 | How-to step | bill, quote on cream, the words to type, tool marks | the same; the tools row appears when the piece names its tools | |
 
@@ -174,8 +177,8 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 
 - Every word is the package's own or one the plain preview already prints. Headlines are real text, sized from Anton's
   own widths so the breaks chosen at 600 px hold on a phone.
-- Monday is butter, Wednesday lilac, Friday coral, the series colours; every other section is cream, the opener mint,
-  the foot ink. A contents line that opens on a day ("Monday: ...") takes that day's row.
+- Monday is butter, Wednesday lilac, Friday coral, the series colours; every other section is cream, the opener mint
+  under the locked mark on a band of ink, the foot ink. A contents line that opens on a day ("Monday: ...") takes that day's row.
 - A piece shows its figure, else its cover. A cover drawn in the old look sits in a coloured band like a visitor, so
   the look belongs to an edition whose pieces were made in it.
 - The fonts are latin subsets inside the page (`assets/fonts/makeyourmindup/*-latin.woff2`). The board's preview policy
@@ -217,3 +220,6 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
    in any look can be made on this route. Someone checks them on the computer where they were signed, or he approves
    them again from a Linux render. This look does not touch either ending.
 6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5.
+7. **The mark on ink or on the colour.** The pictures he approved set the mark in one ink straight on coral and mint.
+   His written rule ("the wordmark on ink", 24 Nov 2026) still stands, so the mark is drawn as it is on a band of ink.
+   If he prefers the pictures, he says so and the band goes from the vertical and carousel covers and the edition's head.

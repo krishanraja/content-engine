@@ -49,14 +49,9 @@ def _data(path: Path, kind: str) -> str:
     return f'data:{kind};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
 
 
-def mark(ink: str) -> str:
-    """The locked one-line mark with both its colours set to ink, as the look's covers carry it. Nothing is redrawn."""
-    svg = MARK.read_text(encoding='utf-8')
-    cream, mint = 'color="#F4EFE4"', 'fill="#7EF0C0"'
-    if svg.count(cream) != 1 or mint not in svg:
-        raise ValueError('the one-line mark changed: check how the edition sets it in one ink')
-    svg = svg.replace(cream, f'color="{ink}"', 1).replace(mint, f'fill="{ink}"', 1)
-    return 'data:image/svg+xml;base64,' + base64.b64encode(svg.encode('utf-8')).decode('ascii')
+def mark() -> str:
+    """The locked one-line mark exactly as it is, cream and mint. It stands on ink, as on the look's covers."""
+    return _data(MARK, 'image/svg+xml')
 
 
 def typeset(text) -> str:
@@ -152,13 +147,14 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     date = _long_date(pkg.get('edition_date'))
     subject = str(pkg.get('subject', ''))
     size = 43 if len(subject) <= 50 else 36
-    head = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
-            f'<td class="mk" valign="middle"><img src="{mark(c["ink"])}" width="250" alt="Make Your Mind Up" style="display:block;width:250px;height:auto;margin-left:-1px;border:0"></td>'
-            f'<td class="date" align="right" valign="middle" style="font-family:{SLAB};font-size:15px;line-height:1.3">{e(date)}</td></tr></table>'
-            f'<h1 class="lead" style="margin:24px 0 0;font-family:{SLAB};font-size:{size}px;line-height:1.06;letter-spacing:-.028em;font-weight:620">{typeset(subject)}</h1>')
+    top = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr>'
+            f'<td class="mk" valign="middle"><img src="{mark()}" width="250" alt="Make Your Mind Up" style="display:block;width:250px;height:auto;margin-left:-1px;border:0"></td>'
+            f'<td class="date" align="right" valign="middle" style="font-family:{SLAB};font-size:15px;line-height:1.3;color:{c["cream"]}">{e(date)}</td></tr></table>')
+    head = (f'<h1 class="lead" style="margin:0;font-family:{SLAB};font-size:{size}px;line-height:1.06;letter-spacing:-.028em;font-weight:620">{typeset(subject)}</h1>')
     for s in by_kind.get('opener', []):
         head += f'<p style="margin:18px 0 0;font-size:18px;line-height:1.5">{typeset(s.get("text", ""))}</p>'
     contents = by_kind.get('contents', [])
+    rows.append(band(top, c['ink'], f'22px {PAD}px'))
     rows.append(band(head, c['mint'], f'28px {PAD}px {30 if not contents else 28}px'))
 
     pieces = by_kind.get('piece', [])

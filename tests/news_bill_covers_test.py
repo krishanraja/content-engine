@@ -119,13 +119,13 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertFalse(news_bill.photo_first({"library": {"order": ["carousel-nb-chart"]}}))
         self.assertTrue(news_bill.photo_first({"library": {"order": ["carousel-nb-news-item"]}}))
 
-    def test_the_mark_is_the_locked_one_line_mark_in_one_ink(self):
-        mark = news_bill.wordmark()
+    def test_the_mark_is_the_locked_one_line_mark_and_stands_on_ink(self):
         locked = (ROOT / "assets/brand/makeyourmindup/v5/oneline.svg").read_text(encoding="utf-8")
-        # Nothing is redrawn: the same file with its two colours set to ink.
-        self.assertEqual(mark.replace('class="wm" ', "").replace("#0C1512", "?"),
-                         locked.replace("#F4EFE4", "?", 1).replace("#7EF0C0", "?", 1))
-        self.assertNotIn("#7EF0C0", mark)
+        self.assertEqual(news_bill.wordmark().replace('class="wm" ', ""), locked)
+        for page in sorted((ROOT / "scripts/covers/templates/news-bill").glob("*.html")):
+            text = page.read_text(encoding="utf-8")
+            if "$wordmark" in text:
+                self.assertIn("onink", text, f"{page.name}: the mark needs its ink band")
 
     def test_evidence_is_the_sources_own_words_or_nothing(self):
         self.assertEqual(cover_facts.source_quote(self.facts), QUOTE)
