@@ -13,7 +13,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers")]
@@ -144,6 +144,29 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         out, record = self.build({}, ["vertical"])
         self.assertEqual(record["issues"], [], headline)
         return out, {row["format"]: row for row in record["files"]}
+
+    def test_the_first_slide_may_carry_a_still_of_its_own_shape(self):
+        # A cup drawn to stand whole at the foot of a 9:16 cover lost its rim on the carousel's shallower first slide.
+        cup = Image.new("RGB", (2560, 600), "#F4EFE4")
+        ImageDraw.Draw(cup).rectangle((1180, 40, 1380, 560), fill="#1450D2")
+        cup.save(self.base / "cup.png")
+        stills = self.facts["image_led"]["stills"]
+        stills["carousel"] = {"file": "cup.png", "made_for": "this test"}
+        out, record = self.build({}, ["vertical"])
+        self.assertEqual(record["issues"], [])
+        self.assertEqual(record["inputs"]["stills"]["carousel"]["file"], "cup.png")
+        page = Image.open(out / "carousel/slide-01.png").convert("RGB")
+        blue = [y for y in range(1350) if page.getpixel((540, y)) == (20, 80, 210)]
+        above, below = page.getpixel((540, blue[0] - 6)), page.getpixel((540, blue[-1] + 6))
+        self.assertEqual((above, below), ((244, 239, 228), (244, 239, 228)), "the whole cup, with its ground over and under it")
+        tall = Image.open(out / "cover-1080x1920.png").convert("RGB")
+        self.assertNotIn((20, 80, 210), {tall.getpixel((540, y)) for y in range(0, 1920, 4)})
+        for wrong, words in (({"file": "none.png", "made_for": "this test"}, "not in the piece's folder"),
+                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "file_page": "https://example.org/p"}, "CC0, claim disputed")):
+            stills["carousel"] = wrong
+            _, record = self.build({}, ["vertical"])
+            self.assertEqual(record["status"], "held")
+            self.assertRegex(" ".join(record["issues"]), words)
 
     def test_a_short_headline_never_pushes_the_mark_off_the_page(self):
         (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h70v30h30v70H0z"/></svg>')

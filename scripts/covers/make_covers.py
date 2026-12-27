@@ -182,6 +182,12 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
             record["inputs"]["portrait"] = {"file": per["image"], "sha256": digest(base / per["image"])}
         stills = resolve_stills(facts, base, families, record["still_briefs"])
         art_stills = art.get("stills") or {}
+        if look == "news-bill" and "vertical" in stills and art_stills.get("carousel"):
+            # The first slide's picture is a third as tall as the 9:16 cover's: a piece may give it a still of its own.
+            name, _ = still_entry(art_stills["carousel"])
+            if not name or not (base / name).is_file():
+                raise ValueError(f"image_led.stills.carousel names {name or 'no file'}, which is not in the piece's folder")
+            stills["carousel"] = (base / name).resolve()
         for system, path in stills.items():
             name, whose = still_entry(art_stills.get(system) or art_stills.get("existing") or facts.get("still"))
             if look == "news-bill" and name:
@@ -196,7 +202,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     # What is compared on every cover is routine; what is owned by the piece's own word is a doubt.
                     record.setdefault("compare" if still.get("file_page") else "warnings", []).append(picture_line(still))
             if look == "news-bill":
-                news_bill.check_still(facts, path, families[system])
+                news_bill.check_still(facts, path, families.get(system) or families["vertical"],
+                                      ("carousel",) if system == "carousel" else ("vertical",) if "carousel" in stills else ("vertical", "carousel"))
         record["inputs"]["stills"] = {key: {"file": path.name, "sha256": digest(path)} for key, path in stills.items()}
         with workspace(out) as stage, ExitStack() as stack:
             browser = None
@@ -222,7 +229,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
             jobs = []
             for system, family in families.items():
                 for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
-                    html, logos = document(facts, base, fmt, family, stills.get(system), proof, look)
+                    html, logos = document(facts, base, fmt, family, stills.get(fmt) or stills.get(system), proof, look)
                     doc = stage / f"{fmt}.html"
                     doc.write_text(html, encoding="utf-8")
                     if review:

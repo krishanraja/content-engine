@@ -38,7 +38,7 @@ example/
   trophy.py               cuts the trophy from the museum's photograph and sets it whole in the two shapes the covers need
   cover-assets/           not in the repository (media never is): put the pictures here before drawing
     trophy-wide.png       drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
-    trophy-tall.png       the same, for the tall covers and the carousel's first slide
+    trophy-tall.png       the same, for the tall covers
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
 
@@ -86,6 +86,10 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
   The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
+- **Its shape.** Each slot has its own shape, and a picture is cropped to fill it. `image_led.stills` takes `wide` (the
+  strip over a YouTube or Substack cover, about four times as wide as it is tall), `vertical` (the foot of a 9:16 cover,
+  about one and a half times) and, for a subject that must stand whole on the carousel's first slide, `carousel` (about
+  three times). Without `carousel` the first slide uses `vertical`. Each one needs its own licence and credit.
 - **Where it is cropped.** The YouTube number cover shows a strip four times as wide as it is tall. Set
   `image_led.positions.youtube` to the subject's x and y percentages; the receipt warns when it was left to the middle,
   and says which position it used for every file.

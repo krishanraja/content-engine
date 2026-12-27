@@ -299,13 +299,15 @@ NEEDS_COLOUR = ("This series needs a coloured photograph for a number cover: its
                 "Use a still with strong colour in it, or record the source's own words, so the piece takes the evidence cover.")
 
 
-def check_still(facts, path, family):
+def check_still(facts, path, family, fmts=("vertical", "carousel")):
     """Refuse, before anything is drawn, a photograph that cannot give a pale series' number cover its colour. The floor
     is the gate's own (10% of a tall page). The boxes are the photograph's largest in each layout, so only a still that
     could never pass is stopped here; held() says the same when the drawn page falls short."""
     if family != "figure" or not pale(facts):
         return
     for fmt, box in (("vertical", (1080, PANE)), ("carousel", (1080, 520))):
+        if fmt not in fmts:
+            continue
         share = colour_share(path, box, still_position(facts, fmt, family)[0]) * box[1] / OUTPUTS[fmt][1][1]
         if share < .10:
             raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")

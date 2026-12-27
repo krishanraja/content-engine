@@ -122,6 +122,12 @@
     "artist": "The Cleveland Museum of Art",
     "license": "CC0",
     "file_page": "https://clevelandart.org/art/1968.30.a"
+   },
+   "carousel": {
+    "file": "cover-assets/trophy-wide.png",
+    "artist": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "file_page": "https://clevelandart.org/art/1968.30.a"
    }
   },
   "proof_mark": "No. 1 AI token user",
