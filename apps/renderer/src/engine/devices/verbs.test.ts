@@ -4,6 +4,7 @@ import { EngineEventSchema } from '../props'
 import { DEVICES } from './registry'
 
 describe('device verb declarations', () => {
+  it('compare_wipe declares three cues', () => { expect(manifest.devices.compare_wipe.verbs).toEqual(['enter', 'move', 'exit']) })
   it('data_chart declares its five cues', () => { expect(manifest.devices.data_chart.verbs).toEqual(['enter','fill','highlight','mark','exit']) })
   it('bar_race declares four cues', () => { expect(manifest.devices.bar_race.verbs).toEqual(['enter', 'move', 'highlight', 'exit']) })
   it('scene_plate declares three cues', () => { expect(manifest.devices.scene_plate.verbs).toEqual(['enter', 'move', 'exit']) })

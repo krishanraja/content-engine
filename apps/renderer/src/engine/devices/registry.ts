@@ -1,3 +1,4 @@
+import { Device as CompareWipe } from './compare_wipe'
 import { Device as DataChart } from './data_chart'
 import { Device as BarRace } from './bar_race'
 import { Device as ScenePlate } from './scene_plate'
@@ -114,6 +115,7 @@ export const DEVICES: DeviceRegistry = {
   pull_quote: PullQuote,
   hand_phone_stage: HandPhoneStage,
   data_chart: DataChart,
+  compare_wipe: CompareWipe,
   test_grid: TestGrid,
   unit_field: UnitField,
   record_card: RecordCard,
