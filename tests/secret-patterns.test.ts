@@ -10,6 +10,8 @@ describe('committed secret patterns', () => {
     `vst_mcp_${'a'.repeat(96)}`,
     `rt_${'d'.repeat(48)}`,
     `sk_${'e'.repeat(48)}`,
+    `sk-${'e'.repeat(30)}`,
+    `key: sk-${'e'.repeat(30)}`,
     `ex_${'f'.repeat(48)}`,
     `ghp_${'b'.repeat(40)}`,
     `ttp_${'g'.repeat(40)}`,
@@ -29,6 +31,7 @@ describe('committed secret patterns', () => {
     'Authorization: Bearer ${VIDEO_STUDIO_MCP_TOKEN}',
     'TELEPROMPTER_API_KEY=',
     'his personal key (ttp_...)',
+    'https://example.com/systems/2026/12/24/south-korean-memory-giant-sk-hynix-earmarks-10b-for-ai-expansion/5318424',
   ])('permits a non-secret placeholder or credential name', (candidate) => {
     expect(containsCommittedSecret(candidate)).toBe(false)
   })
