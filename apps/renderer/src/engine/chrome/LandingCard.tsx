@@ -47,8 +47,8 @@ export const BILL_LANDING = {
   // until it is lineGrow times that size, so a short last line is never a shout.
   questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.92, questionLetterSpacingEm: 0,
   // What this shows: Epunda Slab 480.
-  showsSize: 69, showsLineHeight: 1.1, showsLetterSpacingEm: -0.01, showsWeight: 480,
-  gap: 14, paddingTop: 44, paddingBottom: 26,
+  showsSize: 69, showsLineHeight: 1.03, showsLetterSpacingEm: -0.01, showsWeight: 480,
+  gap: 10, paddingTop: 44, paddingBottom: 16,
   // Where the band has not the height for the question at the whole measure, its lines are set to one narrower width, so
   // they still make a block with two straight sides.
   blockWidths: [1, 0.98, 0.96, 0.94, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8],

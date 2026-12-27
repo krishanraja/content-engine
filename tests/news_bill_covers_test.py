@@ -5,6 +5,7 @@ scripts/look.py and recorded on the receipt; v5 is what a maker draws when nobod
 the things the look bans; every word on a cover is the piece's own, escaped, set as HTML text the checks can read;
 evidence is set from the source's own words or not at all; no cover with a face is drawn in this look.
 The drawn pixels are checked in tests/news_bill_covers_browser_test.py, which needs a browser."""
+from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
@@ -58,7 +59,7 @@ class NewsBillCoversTest(unittest.TestCase):
         files = sorted(TEMPLATES.glob("*"))
         self.assertEqual({f.name for f in files if f.suffix == ".html"},
                          {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
-                          for fmt in (("youtube", "substack") if family in cover_facts.FAMILIES["wide"]
+                          for fmt in (("youtube", "substack", "side-youtube", "side-substack") if family in cover_facts.FAMILIES["wide"]
                                       else ("vertical", "carousel"))})
         css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
         # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
@@ -89,8 +90,9 @@ class NewsBillCoversTest(unittest.TestCase):
             seen += 1
             with self.subTest(family=family, fmt=fmt):
                 body = doc[doc.index("<body>"):doc.index("<script>")]
-                # Substack post covers carry no mark (Krish, 3 Dec 2026); every other format carries one.
-                self.assertEqual(body.count('class="wm"'), 0 if fmt == "substack" else 1)
+                # Substack post covers carry no mark (Krish, 3 Dec 2026), but for the evidence cover he approved with one on
+                # 25 Dec 2026. Every other format carries one.
+                self.assertEqual(body.count('class="wm"'), 0 if fmt == "substack" and family != "evidence" else 1)
                 self.assertNotIn("fonts.googleapis", doc)
                 self.assertNotIn("<text", body)
                 self.assertIn('class="ln"', body)
@@ -413,10 +415,57 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(len(record["warnings"]), 3, record["warnings"])
         self.assertRegex(record["warnings"][0], "recorded as made for the piece")
         self.assertRegex(record["warnings"][1], "the piece records no words of its source")
-        self.assertRegex(record["warnings"][2], "substack: the photograph is a shallow strip here and no position was given")
+        self.assertRegex(record["warnings"][2], "substack: the cover shows part of the photograph and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")
+
+    def test_a_photograph_runs_the_full_width_and_an_object_stands_whole_beside_the_words(self):
+        base = self.base / "layouts"
+        base.mkdir()
+        Image.new("RGB", (400, 300), "white").save(base / "photo.jpg")
+        for name, size in (("tall.png", (300, 400)), ("long.png", (400, 200))):
+            clear = Image.new("RGBA", (500, 500), (0, 0, 0, 0))
+            clear.paste(Image.new("RGBA", size, (200, 150, 0, 255)), (40, 30))
+            clear.save(base / name)
+        # A picture with a see-through hole in it, or a rounded corner, is still a photograph.
+        framed = Image.new("RGBA", (400, 300), (9, 9, 9, 255))
+        framed.putpixel((0, 0), (0, 0, 0, 0))
+        framed.save(base / "framed.png")
+        self.assertIsNone(news_bill.cut_out(base / "photo.jpg"))
+        self.assertIsNone(news_bill.cut_out(base / "framed.png"))
+        self.assertEqual(news_bill.cut_out(base / "tall.png"), (40, 30, 340, 430))
+        for family in ("object", "number"):
+            layouts = lambda name: news_bill.wide_layouts(self.facts, family, base / name)
+            self.assertEqual(layouts("photo.jpg"), ("full", "side"))
+            self.assertEqual(layouts("tall.png"), ("side", "full"))
+            self.assertEqual(layouts("long.png"), ("full", "side"))
+        named = {**self.facts, "image_led": {**self.facts["image_led"], "wide_layout": "side"}}
+        self.assertEqual(news_bill.wide_layouts(named, "object", base / "photo.jpg"), ("side",))
+        named["image_led"]["wide_layout"] = "collage"
+        with self.assertRaisesRegex(ValueError, "wide_layout is 'collage' and the object cover has full and side"):
+            news_bill.wide_layouts(named, "object", base / "photo.jpg")
+
+    def test_the_nearest_quote_covers_of_a_month_never_share_a_page(self):
+        # Monday, Wednesday and Friday. No family is drawn twice running, so a quote cover comes back two pieces later.
+        monday = date(2026, 11, 2)
+        days = [monday + timedelta(weeks=week, days=day) for week in range(9) for day in (0, 2, 4)]
+        turns = [news_bill.quote_turn(day) for day in days]
+        for first, second in zip(turns, turns[2:]):
+            self.assertNotEqual(first, second)
+
+    def test_a_full_colour_logo_with_a_one_colour_file_on_record_is_refused_by_name(self):
+        logos = ROOT / "assets/logos"
+        with self.assertRaisesRegex(ValueError, "Salesforce's full-colour logo, and this look draws a mark in one ink. Use Salesforce's one-colour file: assets/logos/salesforce-symbol.svg"):
+            news_bill.one_ink(logos / "salesforce-logo.svg")
+        for name in ("salesforce-symbol.svg", "meta-logo.svg", "google-symbol.svg"):
+            self.assertEqual(news_bill.one_ink(logos / name), logos / name)
+
+    def test_a_sentence_on_record_that_opens_mid_sentence_opens_with_dots(self):
+        whole = lambda text, cut=(False, False): {"whole": text, "cut": list(cut)}
+        self.assertEqual(news_bill.cuts(whole("on the Xinjiang question DeepSeek wrote an answer")), (True, False))
+        self.assertEqual(news_bill.cuts(whole("DeepSeek wrote an answer")), (False, False))
+        self.assertEqual(news_bill.cuts(whole("DeepSeek wrote an answer", (False, True))), (False, True))
 
 
 if __name__ == "__main__":

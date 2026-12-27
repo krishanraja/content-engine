@@ -9,22 +9,28 @@ checked by the same gates. What differs from layout.py:
 - Every other line is Epunda Slab, upright. Emphasis is weight, never a slant or a colour.
 - Evidence is the source's own words set in type with a solid block behind the key clause, never a screenshot. A
   piece without quotable source words has no evidence or receipt cover in this look (cover_facts.source_quote).
-- The mark is the locked one-line mark exactly as it is, cream and mint, and always on a strip of ink. Every other
-  word on a colour block is ink. A Substack cover carries no mark.
+- A wide cover has two layouts of each family (wide_layouts). A photograph runs the full width, and is half of the cover or
+  more. An object cut out of its photograph, or a photograph under words too long for that, stands the full height of the
+  cover beside them. A quote stands in a band over its headline or in a column beside it, turn about.
+- The mark is the locked one-line mark exactly as it is, cream and mint, at the left margin and always on ink. Every
+  other word on a colour block is ink. A Substack cover carries it under a quote only, as the picture Krish approved
+  on 25 Dec 2026 does (his ruling of 3 Dec 2026 keeps it off every other one).
 - A photograph says who took it and under what licence, or that it was made for the piece (cover_facts.still_credit).
 - The portrait family is not drawn here: covers with a face stay on v5 until Krish approves a picture of one.
 """
 import base64
 from datetime import date
 from functools import lru_cache
+import hashlib
 from html import escape
+import json
 import math
 import mimetypes
 from pathlib import Path
 import re
 from string import Template
 
-from PIL import ImageFont
+from PIL import Image, ImageFont
 
 import bill_letters
 import bill_truth
@@ -40,6 +46,16 @@ WIDE_QUOTE = 70  # characters: two lines of a wide cover, where the 160 px gate'
 STRIP, PANE = 296, 708  # px of the tall cover over its words, always the series colour, and of the photograph under them
 MAGNITUDE = re.compile(r"\d (?:thousand|million|billion|trillion)$", re.I)
 FAMILIES = ("evidence", "number", "object", "receipt", "figure")
+WIDE = ("youtube", "substack")
+LAYOUTS = {"object": ("full", "side"), "number": ("full", "side"), "evidence": ("bands", "side")}
+# The room round an object cut out of its photograph, in px of its box: top, right, bottom, left, and where it stands.
+# On YouTube's side layout it stands on the strip of ink, over its edge. On Substack it is whole inside the 3:2 crop.
+CUT_IN = {("side", "youtube"): ("28,34,28,34", ""), ("side", "substack"): ("40,138,40,10", "data-mid"),
+          ("full", "youtube"): ("18,44,0,44", ""), ("full", "substack"): ("20,130,0,130", "")}
+SHELF = '<div class="abs onink" style="left:0;right:0;bottom:0;height:96px"></div>'
+UPRIGHT = 1.25   # an object wider than this for its height is small in a column, and large across the cover
+# The figure of the side layout: the tallest capitals of one line, the room of a figure in two, and the words' largest size.
+SIDE_FIGURE = {"youtube": (330, 420, 84), "substack": (240, 330, 60)}
 
 
 @lru_cache(maxsize=1)
@@ -87,6 +103,74 @@ def data_uri(path):
 
 def image_uri(path):
     return escape(Path(path).resolve(strict=True).as_uri())
+
+
+def cut_out(path):
+    """(left, top, right, bottom) of an object cut out of its photograph, in the file's px, or None for a photograph with
+    its own ground. A cut-out's corners are clear, and so is a twentieth of the file or more."""
+    with Image.open(path) as image:
+        if "A" not in image.getbands():
+            return None
+        alpha = image.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
+        corners = [alpha.getpixel(at) for at in ((0, 0), (image.width - 1, 0), (0, image.height - 1), (image.width - 1, image.height - 1))]
+        if any(corners) or alpha.histogram()[0] < .05 * image.width * image.height:
+            return None
+        box = alpha.getbbox()
+    if not box:
+        raise ValueError(f"The picture {Path(path).name} has nothing in it to draw.")
+    return box
+
+
+def one_ink(path):
+    """The logo file itself, once it may be drawn in one ink. A registered full-colour file whose company has a registered
+    one-colour file is refused with that file's name; bill-fit.js looks inside every other one (lostInside)."""
+    marks = json.loads((ROOT / "config/logo-registry.json").read_text(encoding="utf-8"))["marks"]
+    sha = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    entry = next((row for row in marks if row["sha256"] == sha), None)
+    if entry and entry["variant"] == "full_colour":
+        plain = next((row["file"] for row in marks if row["company"] == entry["company"] and row["variant"] == "one_colour"), None)
+        if plain:
+            raise ValueError(f"{Path(path).name} is {entry['company']}'s full-colour logo, and this look draws a mark in one ink. "
+                             f"Use {entry['company']}'s one-colour file: {plain}.")
+    return path
+
+
+def quote_turn(day):
+    """Whether a quote published on this day stands in bands. The two layouts take turns by the pieces the channel publishes,
+    three a week. No family is drawn twice running, so the nearest quote covers are two pieces apart, and those two never
+    share a layout."""
+    count = 3 * ((day.toordinal() - 1) // 7) + min(day.weekday() // 2, 2)
+    return count // 2 % 2 == 0
+
+
+def wide_layouts(facts, family, still=None):
+    """The layouts a wide cover of this family may take, the first choice first. The next is drawn only when the one before
+    it is refused, too busy at 160 px, or leaves its quote small in an empty band. `image_led.wide_layout` names one."""
+    asked = facts.get("image_led", {}).get("wide_layout")
+    if asked:
+        if asked not in LAYOUTS[family]:
+            raise ValueError(f"image_led.wide_layout is {asked!r} and the {family} cover has {' and '.join(LAYOUTS[family])}.")
+        return (asked,)
+    first, other = LAYOUTS[family]
+    if family == "evidence":
+        turn = quote_turn(date.fromisoformat(facts["date"]))
+    else:
+        box = still and cut_out(still)
+        turn = not box or (box[2] - box[0]) / (box[3] - box[1]) > UPRIGHT
+    return (first, other) if turn else (other, first)
+
+
+PARTED = re.compile(r"(?:^|\s)(?:a|an|the|my|our|your|his|her|its|their|no\.?)$", re.I)
+
+
+def parted(lines):
+    """What to say of a headline broken between a small word and its noun ("your / shopping"), or None. The other layout is
+    tried first; where neither breaks it well a person is told. A bill of up to four words ("ITS / OWN AI") reads whole."""
+    if len(" ".join(lines).split()) < 5:
+        return None
+    split = next((at for at, line in enumerate(lines[:-1]) if PARTED.search(line)), None)
+    if split is not None:
+        return f'the headline breaks between "{lines[split].split()[-1]}" and "{lines[split + 1].split()[0]}"'
 
 
 def mark_end(text, end):
@@ -141,10 +225,17 @@ def sentence_of(facts, fmt):
                                [bill_truth.alt_line(proof.get("alt"), entry, art.get("proof_caption"))], art.get("proof_cut_confirmed"))
 
 
+def cuts(known):
+    """(before, after): where words of the source's sentence were left out. A sentence on record that itself opens on a small
+    letter was taken from the middle of one, so it opens with the dots too, on every cover and slide."""
+    before, after = known["cut"]
+    return before or bool(bill_truth.small_start(known)), after
+
+
 def quoted(facts, fmt):
     """The quote as a cover sets it. A shortened one stands in quotation marks with three dots wherever words were left
     out, so nobody takes the piece for the whole."""
-    before, after = sentence_of(facts, fmt)["cut"]
+    before, after = cuts(sentence_of(facts, fmt))
     words, keep = cover_quote(facts, fmt), facts["image_led"].get("proof_keep") or []
     # Words the maker wants on one line ("stalking horse purchaser"): no rule of breaks can know that they are one thing.
     for phrase in [keep] if isinstance(keep, str) else keep:
@@ -160,7 +251,7 @@ def quoted(facts, fmt):
 def quote_record(facts, fmt):
     """The words this cover sets beside the source's whole sentence, for the reviewer to compare the meaning."""
     known = sentence_of(facts, fmt)
-    before, after = known["cut"]
+    before, after = cuts(known)
     said = typeset(cover_quote(facts, fmt))
     if before or after:
         said = "\u201c" + "\u2026" * before + said + "\u2026" * after + "\u201d"
@@ -255,10 +346,11 @@ def still_position(facts, fmt, family):
     return (art[key], "image_led." + key) if key in art else ([50, 50], "default")
 
 
-def notes(facts, fmt, family, shown=None, marked_with=None):
+def notes(facts, fmt, family, shown=None, marked_with=None, across=None, whole=False):
     """({what a person compares on every cover}, {what is in doubt about this one}). The first is the same few lines each time.
     The second is empty on a cover whose every value the piece records, so a line in it is worth stopping for. `shown` is
-    the share of the photograph's height the page kept; `marked_with` is what to compare about the company's mark."""
+    the share of the photograph's height the page kept and `across` of its width; `whole` is an object drawn
+    whole, whose place is its layout's own; `marked_with` is what to compare about the company's mark."""
     routine, doubts = [], []
     headline = " ".join(headline_rows(facts, fmt, family)[0])
     backed = records(facts)
@@ -283,9 +375,11 @@ def notes(facts, fmt, family, shown=None, marked_with=None):
             and still_position(facts, fmt, family)[1] == "default":
         doubts.append(f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
                       "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
-    if family == "number" and still_position(facts, fmt, family)[1] == "default":
-        doubts.append(f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
-                      f"image_led.positions.{fmt} to the subject's x and y percentages.")
+    if fmt in WIDE and family != "evidence" and not whole and still_position(facts, fmt, family)[1] == "default":
+        seen = min((share, name) for share, name in ((shown, "height"), (across, "width")) if share is not None) if shown is not None or across is not None else (0, "")
+        if seen[0] < .7:
+            doubts.append(f"{fmt}: the cover shows {f'{seen[0]:.0%} of the photograph' + chr(39) + f's {seen[1]}' if seen[1] else 'part of the photograph'} and no position was given. "
+                          f"Look at what it cut, and set image_led.positions.{fmt} to the subject's x and y percentages.")
     return routine, [line for line in doubts if line]
 
 
@@ -373,7 +467,11 @@ def receipt(facts, channel, family, drawn, base=None):
     maker overrides with image_led.breaks.<format> and image_led.positions.<format>, and what to look at."""
     fmt = "vertical" if channel == "tall" else channel
     item = {"lines": drawn["lines"]}
-    if family not in ("evidence",):
+    if drawn.get("layout"):
+        item["layout"] = drawn["layout"]
+    if drawn.get("passed_over"):
+        item["passed_over"] = drawn["passed_over"]
+    if family not in ("evidence",) and not drawn.get("cut"):
         position, source = still_position(facts, fmt, family)
         item["still_position"] = {"at": position, "from": source}
     if family in ("evidence", "receipt"):
@@ -389,7 +487,10 @@ def receipt(facts, channel, family, drawn, base=None):
         name, why = drawn["left_out"]
         item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else
                          "beside these words it would stand under 40% of their height") + ". Its symbol may fit where its wordmark does not"]
-    routine, doubts = notes(facts, fmt, family, drawn.get("photo_share"), beside)
+    routine, doubts = notes(facts, fmt, family, drawn.get("photo_share"), beside, drawn.get("photo_across"), drawn.get("cut"))
+    split = parted(drawn.get("lines") or []) if fmt in WIDE else None
+    if split:
+        doubts.append(f"{fmt}: {split}. Set image_led.breaks.{fmt}, or a shorter image_led.wide_headline.{fmt} in words Krish approved.")
     return {"item": item, "compare": routine, "warnings": doubts}
 
 
@@ -419,12 +520,7 @@ def headline_rows(facts, fmt, family):
 
 
 def leaner(html):
-    """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes. The first
-    step gives a quote back the air round it (data-ease): larger letters can read calmer at stamp size than smaller ones."""
-    bare = re.sub(r' data-ease="\d+"', "", html)
-    if bare != html:
-        yield bare
-    html = bare
+    """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes."""
     for share in (.94, .88, .82, .76, .7, .64, .58, .5, .4):
         steps = []
 
@@ -480,7 +576,7 @@ def company_beside(facts, fmt, family, rows, base=None):
     return lead, " and ".join(line for line in (note, file_note(lead[0])) if line) or None
 
 
-def document(facts, base, fmt, family, still=None, proof=None):
+def document(facts, base, fmt, family, still=None, proof=None, layout=None):
     if family not in FAMILIES:
         raise ValueError(f"The News Bill look has no {family} cover. Draw this piece with --look v5.")
     width, height = OUTPUTS[fmt][1]
@@ -489,8 +585,11 @@ def document(facts, base, fmt, family, still=None, proof=None):
     colour = SERIES[facts["subchannel"]]
     when = date.fromisoformat(facts["date"])
     rows, fixed = headline_rows(facts, fmt, family)
-    # Substack post covers carry no mark: the publication header above the grid is the one mark (Krish, 3 Dec 2026).
-    data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" else wordmark(),
+    wide = fmt in WIDE
+    if wide and layout is None:
+        layout = wide_layouts(facts, family, still)[0]
+    # A Substack cover carries no mark (Krish, 3 Dec 2026), but for the evidence cover he approved with one on 25 Dec 2026.
+    data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" and family != "evidence" else wordmark(),
             "date": f"{when:%a} {when.day} {when:%b}", "headline": bill(rows),
             "headline_rows": bill(rows if fixed else [" ".join(rows)])}
     if fmt == "carousel":
@@ -504,6 +603,13 @@ def document(facts, base, fmt, family, still=None, proof=None):
         if not 0 <= x <= 100 or not 0 <= y <= 100:
             raise ValueError("Still position must give x and y percentages between 0 and 100.")
         data.update(still=image_uri(still), position=f"{x}% {y}%")
+        box = cut_out(still) if wide else None
+        if box:
+            room, stands = CUT_IN[layout, fmt]
+            data.update(picture=f'<img class="cut abs" src="{data["still"]}" data-cut="{",".join(map(str, box))}" data-in="{room}" {stands}>',
+                        shelf=SHELF if fmt == "youtube" else "")
+        elif wide:
+            data.update(picture=f'<img class="ph abs" src="{data["still"]}" style="inset:0;object-position:{data["position"]}">', shelf="")
         # A tall cover's words stand on a block. Over it, behind the platforms' own bars, is the series colour: a strip of the
         # photograph there is an empty piece of its ground, or a subject the words would cut in two. The photograph stands
         # whole under the words.
@@ -519,10 +625,13 @@ def document(facts, base, fmt, family, still=None, proof=None):
         if not file:
             raise ValueError(f"{lead[0]['name']} has no logo file at {lead[0].get('logo')}, and logos/SAME-AS.txt names none.")
         return (f'<div class="logo" role="img" aria-label="{escape(lead[0]["name"])}" {extra}'
-                f'style="--logo:url({data_uri(file)});{style}"></div>')
+                f'style="--logo:url({data_uri(one_ink(file))});{style}"></div>')
     data["company"] = company("", 'id="company" hidden ') if file and (fmt in ("vertical", "carousel") or family == "evidence") else ""
     if family in ("evidence", "receipt"):
-        data.update(quote=quoted(facts, fmt),
+        said = quoted(facts, fmt)
+        # The band a tall cover's headline leaves the quote: 72 px a line of 34 characters, and its source under it.
+        data["quote_band"] = min(404, 116 + 72 * math.ceil(len(re.sub(r"<[^>]+>|&#?\w+;", "", said)) / 34))
+        data.update(quote=said,
                     source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
     if family in ("number", "figure"):
         fig = art["figure"]
@@ -532,6 +641,13 @@ def document(facts, base, fmt, family, still=None, proof=None):
             # A money figure on one line stands too low for a phone: the number is one line and its unit the next.
             number = number[0].split(" ", 1)
         data.update(figure_caption=escape(typeset(fig["caption"])), figure_words=escape(" ".join(number)))
+        if wide:
+            one, two, words = SIDE_FIGURE[fmt]
+            amount = " ".join(number).split(" ", 1)
+            # A figure in millions stands on two lines, the number over its unit; one digit is too narrow to stand on its own.
+            stack = bool(MAGNITUDE.search(" ".join(amount))) and len(re.findall(r"\d", amount[0])) > 1
+            data.update(figure_rows=bill(amount if stack else [" ".join(amount)]), figure_room=two if stack else one + 60,
+                        figure_cap=two if stack else one, caption_fit=words)
         if family == "figure" and fmt == "vertical":
             pair = bool(lead) and len(number) > 1
             logos = lead if pair else []
@@ -543,7 +659,7 @@ def document(facts, base, fmt, family, still=None, proof=None):
                         figure_rest=(f'<div data-box data-give="{min(290, full_capital(number[1:], 920))}" style="margin-top:32px"><div class="bill fit" data-bill '
                                      f'data-under="28" data-max="290" data-min="110" data-gap="24" data-least=".7">{bill(number[1:])}</div></div>'
                                      if pair else ""))
-    body = Template((TEMPLATES / f"{family}-{fmt}.html").read_text(encoding="utf-8")).substitute(data)
+    body = Template((TEMPLATES / f"{family}-{'side-' if layout == 'side' else ''}{fmt}.html").read_text(encoding="utf-8")).substitute(data)
     fit = (TEMPLATES / "bill-fit.js").read_text(encoding="utf-8")
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--W:{width}px;--H:{height}px;'
             f'--series:{colour}}}{stylesheet()}</style></head><body>{body}<script>{fit}</script></body></html>')

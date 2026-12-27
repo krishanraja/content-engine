@@ -28,6 +28,9 @@
 //     data-roomy           px of the page that must be left over before an even headline of one line gives way to two
 //                          lines a quarter larger or more
 //     data-tall            prefer more, taller lines: the box has a page to fill
+//     data-steep           what each step costs by which the tallest line passes two and a half times the smallest, so one short
+//                          word ("USE.") never stands as the loudest thing on a page it does not carry
+//     data-fewest          the fewest lines to break running words into, where there are that many words
 //     data-use=".85"       the share of its room the words should reach, by more and larger lines, before they are left as they are
 //     data-last            fit after the rest: its box is what they leave
 //     data-wrap="n"        the box holds one .ln of running words; break it into at most n lines, each filling the
@@ -43,10 +46,13 @@
 //     data-grow            the larger size it may take in a [data-column] whose bill left room
 //     data-side            the id of the company's mark, set at the right of a quote whose longest line stops under 75%
 //                          of the measure
+//     data-rest            words under a figure: they take the height it left in their [data-stack] column
+//   [data-cut]             an object cut out of its photograph (left, top, right and bottom of its own ink in the file, in px).
+//                          It is drawn whole, as large as the px in data-in (top, right, bottom, left) leave it, on the foot
+//                          of its box or, with data-mid, half way down
 //   [data-logos]           a band of company marks. Each is measured by its own ink and all cover the same area; they
 //                          stand in one row or two, whichever sets them larger, across the whole measure
 //   [data-foot]            the strip under a tall cover's words: it rises to them, and the photograph takes the room
-//   [data-mark]            the brand mark on a strip: its left edge meets a word of the bill above, or follows the source
 async function fitBill() {
   await Promise.all([...document.images].map(image => image.decode()));
   await Promise.all([...document.fonts].map(font => font.load()));
@@ -146,7 +152,7 @@ async function fitBill() {
     caps = at(low);
     return caps;
   };
-  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1}) => {
+  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1, steep = 0}) => {
     let best = null, landed = null;   // landed: every line reaches 92% of the measure or more
     const room = Number.isFinite(height) ? height : most * max + (most - 1) * gap;
     for (let count = fewest; count <= Math.min(most, words.length); count++) {
@@ -164,7 +170,7 @@ async function fitBill() {
           - .07 * body.filter(line => HANGING.test(line)).length
           - .5 * body.filter(line => PARTED.test(line)).length + sense + (even && count > 1 && flush >= .947 ? .5 : 0)
           - .10 * lines.filter(line => /[.!?:]\s/.test(line)).length
-          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9);
+          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5);
         if (!best || score > best.score) best = {score, lines};
         // Among breaks whose lines all land, the fewer lines win: two full lines read faster than three. A cover's own
         // headline never comes down to one line for it: a cover needs the size.
@@ -265,6 +271,32 @@ async function fitBill() {
     }
     return least;
   };
+  // What a mark holds inside its own outline and loses when only that outline is drawn in one ink: letters or a glyph set
+  // in a second colour on a filled shape. It is a part of the file that a sharp change of colour cuts off from the rest,
+  // and that hardly touches the clear ground. A four-coloured G keeps its whole shape: each of its parts makes the outline.
+  const lostInside = (data, w, h) => {
+    const solid = at => data[at * 4 + 3] >= 200, part = new Int32Array(w * h), parts = [null];
+    const near = (a, b) => Math.max(Math.abs(data[a * 4] - data[b * 4]), Math.abs(data[a * 4 + 1] - data[b * 4 + 1]), Math.abs(data[a * 4 + 2] - data[b * 4 + 2])) <= 16;
+    let ink = 0;
+    for (let start = 0; start < w * h; start++) {
+      if (part[start] || !solid(start)) continue;
+      const queue = [start], own = parts.length, one = {size: 0, edge: 0, clear: 0};
+      parts.push(one); part[start] = own;
+      while (queue.length) {
+        const at = queue.pop(), x = at % w, y = (at - x) / w;
+        one.size++; ink++;
+        for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+          const nx = x + dx, ny = y + dy, next = ny * w + nx, inside = nx >= 0 && ny >= 0 && nx < w && ny < h;
+          if (inside && solid(next) && near(at, next)) { if (!part[next]) { part[next] = own; queue.push(next); } continue; }
+          one.edge++;
+          // Three px on, past the soft edge a curve is drawn with, is the clear ground or the end of the file.
+          const fx = x + 3 * dx, fy = y + 3 * dy;
+          if (fx < 0 || fy < 0 || fx >= w || fy >= h || data[(fy * w + fx) * 4 + 3] < 128) one.clear++;
+        }
+      }
+    }
+    return parts.slice(1).filter(one => one.size >= 40 && one.clear < .2 * one.edge).reduce((sum, one) => sum + one.size, 0) / (ink || 1);
+  };
   // Words that do not fit at their smallest size: which field they are, how long, and how many characters the room holds.
   const tooLong = (element, size, over) => {
     const length = element.innerText.trim().replace(/\s+/g, ' ').length;
@@ -288,6 +320,8 @@ async function fitBill() {
     if (right < 0) throw new Error(`${element.getAttribute('aria-label')}'s logo file has nothing in it to draw`);
     // Only the file's shape is drawn, in one ink. A mark on a ground of its own (a photograph of it, a coloured tile) is all shape.
     if (filled / ((right + 1 - left) * (bottom + 1 - top)) > .97) throw new Error(`${element.getAttribute('aria-label')}'s logo file is one solid block: it has a background of its own, and only its shape is drawn. Use a file with a clear ground`);
+    // The company's own one-colour file, or its symbol alone, is the cure: nothing here redraws a mark.
+    if (lostInside(data, w, h) > .004) throw new Error(`${element.getAttribute('aria-label')}'s logo file sets a second colour inside its own shape, and only the shape is drawn, in one ink: what is inside would be lost and the mark would print blank. Use the company's one-colour file`);
     const print = lettering(data, w, h);
     // The least height it can be drawn at and still be read, or none when it holds no lettering.
     marks.set(element, {w, h, left, top, width: right + 1 - left, height: bottom + 1 - top, legible: print ? LEAST_PRINT * document.documentElement.clientWidth * (bottom + 1 - top) / print : 0});
@@ -407,7 +441,7 @@ async function fitBill() {
   const sizesOf = box => {
     const number = (key, other) => box.dataset[key] === undefined ? other : Number(box.dataset[key]);
     return {width: box.clientWidth, gap: number('gap', 18), max: number('max', 1e9), min: number('min', 0), least: number('least', 0),
-            lean: 'tall' in box.dataset ? 1.6 : .7, one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
+            lean: 'tall' in box.dataset ? 1.6 : .7, steep: number('steep', 0), fewest: number('fewest', 1), one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
             // A headline that should meet both edges may go further over its cap to do it, unless the deck holds it there.
             snap: number('snap', 'even' in box.dataset ? 'hold' in box.dataset ? .94 : .78 : SNAP),
             beside: box.dataset.beside && document.getElementById(box.dataset.beside), column: box.dataset.room === 'column'};
@@ -419,7 +453,11 @@ async function fitBill() {
   const measured = (rows, height, {width, gap, max, snap, one, hold}, share, same) => {
     const inks = rows.map(ink), full = inks.map(m => width / m.width * cap), top = rows.length === 1 ? max * one : max;
     if (tails(rows.at(-1))) height -= inks.at(-1).down / cap * Math.min(top, full.at(-1));
-    const clears = caps => clearsOf(rows, inks, caps, gap);
+    // Lines of one size stand a like distance apart: a comma's tail opens every gap, and not its own alone.
+    const clears = caps => {
+      const own = clearsOf(rows, inks, caps, gap), most = Math.max(0, ...own.slice(1));
+      return same ? own.map((room, i) => i ? Math.max(room, .85 * most) : room) : own;
+    };
     let caps = level(full, top, height, c => clears(c).reduce((a, b) => a + b, 0), snap);
     if (share) {
       // The line that takes the companion leaves it room: the others are set as they were.
@@ -471,12 +509,12 @@ async function fitBill() {
         if (!found || found.how === 'stack' || !Number.isFinite(height)) break;
         if (measured(found.lines, height, drawnWith).fill.filter(f => f < .985).length <= (found.how === 'beside' ? 1 : 0)) break;
       }
-      // One line on both edges is the smallest the words can be. Where the page has data-roomy px to spare, two lines a
-      // quarter larger or more take its place.
-      if (found && found.lines.length === 1 && box.dataset.roomy) {
-        const two = setEven(words, 2, {...spread, fewest: 2}, null), set = two && measured(two.lines, height, about, 0, two.how === 'stack');
+      // One line on both edges is the smallest the words can be, and two are smaller than three. Where the page has
+      // data-roomy px to spare, one line more, a quarter larger or better, takes its place.
+      for (let more = 2; found && more <= most && found.lines.length === more - 1 && box.dataset.roomy; more++) {
+        const two = setEven(words, more, {...spread, fewest: more}, null), set = two && measured(two.lines, height, about, 0, two.how === 'stack');
         const used = set ? set.caps.reduce((a, b) => a + b, 0) + set.clears.reduce((a, b) => a + b, 0) : Infinity;
-        if (used + Number(box.dataset.roomy) <= height && Math.min(...set.caps) >= 1.25 * measured(found.lines, height, drawnWith).caps[0]) found = two;
+        if (used + Number(box.dataset.roomy) <= height && Math.min(...set.caps) >= 1.25 * Math.min(...measured(found.lines, height, drawnWith, 0, found.how === 'stack').caps)) found = two;
       }
       const set = measured(found ? found.lines : [...cuts(words, Math.min(most, words.length))].reduce((a, b) =>
         Math.max(...b.map(wide)) < Math.max(...a.map(wide)) ? b : a), height, drawnWith, 0, !found || found.how === 'stack');
@@ -486,7 +524,7 @@ async function fitBill() {
       return {box, about, height, set, stage, how: found.how, near: found.how === 'stack' ? 2 : found.how === 'forced' ? 1 : 0};
     }
     // Several .ln already are the breaks the piece fixed itself (image_led.breaks): they are kept.
-    if (box.dataset.wrap && rows.length === 1) rows = setBill(words, Number(box.dataset.wrap), {...spread, least: 0});
+    if (box.dataset.wrap && rows.length === 1) rows = setBill(words, Number(box.dataset.wrap), {...spread, least: 0, fewest: Math.min(about.fewest, words.length)});
     const breaks = most => setBill(words, most, {...spread, least}) || beside && setBill(words, most, {...spread, least: .5});
     const stands = set => Math.min(...set.caps) + .01 >= min && set.fill.filter(f => f < least).length <= (beside ? 1 : 0);
     // A tall page's headline that the piece wrote on one line takes two or three wherever they stand: the page has the height.
@@ -524,7 +562,7 @@ async function fitBill() {
     const {min, least} = sizesOf(box), tall = Math.max(...tried.map(t => t.smallest)), what = box.classList.contains('hl') ? 'headline' : 'figure';
     if (tall + .01 < min) throw new Error(`The ${what} is too long for this cover: its smallest line would be ${Math.round(tall)} px tall and the floor is ${min} px`);
     const {rows, fill} = tried[0], short = fill.indexOf(Math.min(...fill));
-    throw new Error(`"${rows[short]}" fills ${Math.round(fill[short] * 100)}% of the width and the least is ${Math.round(least * 100)}%: `
+    throw new Error(`"${rows[short]}" fills ${Math.floor(fill[short] * 100)}% of the width and the least is ${Math.round(least * 100)}%: `
       + `use a longer ${what}, or name the company whose mark stands beside it in image_led.logo_names`);
   };
   const STAGES = ['like', 'give', 'spare'];
@@ -616,17 +654,7 @@ async function fitBill() {
       sum - child.offsetHeight - parseFloat(getComputedStyle(child).marginTop) - parseFloat(getComputedStyle(child).marginBottom),
       parent.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
   };
-  // data-ease is air the words are given above and below when they stand in what is left; longer words take it back.
   const flush = element => {
-    const ease = Number(element.dataset.ease || 0);
-    if (!ease) return laid(element, 0);
-    const words = element.innerHTML;
-    try { laid(element, ease); } catch { return laid(element, 0); }
-    if (element.children.length > 1 || parseFloat(element.style.fontSize) >= Number(element.dataset.alone || 0)) return;
-    element.innerHTML = words;
-    laid(element, 0);
-  };
-  const laid = (element, ease) => {
     const words = [];
     let open = true;   // false while the last word can still take a full stop or a quote mark set in the next span
     const read = (node, kind) => {
@@ -642,7 +670,7 @@ async function fitBill() {
     };
     read(element, '');
     // Tight tracking pulls the box in behind the last letter, so the ink stands a few px past it: allow for that.
-    const TEST = 200, width = element.clientWidth - 8, height = (left(element) || Number(element.dataset.room) || element.clientHeight) - ease;
+    const TEST = 200, width = element.clientWidth - 8, height = left(element) || Number(element.dataset.room) || element.clientHeight;
     const top = Number(element.dataset.fit), low = Number(element.dataset.min || 8), most = Number(element.dataset.lines || 7);
     const run = (from, to) => {
       const line = document.createElement('div');
@@ -654,6 +682,7 @@ async function fitBill() {
             if (i > from && !j) line.append(' ');
             part = document.createElement(bit.kind === 'b' ? 'b' : 'span');
             if (bit.kind === 'mk') part.className = 'mk';
+            else if (j && kind === 'mk') part.style.marginLeft = '.09em';   // a closing quote mark stands clear of the block
             kind = bit.kind;
             line.append(part);
           } else if (i > from && !j) part.append(' ');
@@ -842,10 +871,12 @@ async function fitBill() {
   }
   setBands();
   for (const box of document.querySelectorAll('[data-bill][data-last]')) fitBox(box);
-  // Where the bill left the page room, the words under it take it, up to the size in data-grow.
+  // Where the bill left the page room, the words under it take it, up to the size in data-grow. Where it left them less
+  // than they were first set in, they are set again in what there is, or refused.
   for (const {element, words} of inColumn) {
-    const pane = element.parentElement, room = pane.clientHeight - vertical(getComputedStyle(pane));
-    if (!element.dataset.grow || room < element.offsetHeight * 1.2) continue;
+    const pane = element.parentElement, own = getComputedStyle(pane), others = [...pane.children].filter(child => child !== element);
+    const room = pane.clientHeight - vertical(own) - others.reduce((sum, child) => sum + child.offsetHeight, 0) - others.length * (parseFloat(own.rowGap) || 0);
+    if (!element.dataset.grow || room >= element.offsetHeight - 1 && room < element.offsetHeight * 1.2) continue;
     element.innerHTML = words;
     Object.assign(element.dataset, {fit: element.dataset.grow, room, lines: Number(element.dataset.lines || 7) + 2, tall: ''});
     flush(element);
@@ -911,7 +942,15 @@ async function fitBill() {
     }
     if (!stood) { inner.innerHTML = before; untrack(inner); if (!step()) throw tooLong(element, floor, Math.max(inner.offsetHeight / element.clientHeight, inner.scrollWidth / element.clientWidth)); }
   };
-  for (const element of document.querySelectorAll('[data-fit]:not([data-flush])')) plain(element);
+  // data-rest: the words under a figure take what it left of their column ([data-stack]), and no more than they need.
+  for (const element of document.querySelectorAll('[data-rest]')) {
+    const stack = element.closest('[data-stack]'), style = getComputedStyle(element);
+    const others = [...stack.children].filter(child => child !== element).reduce((sum, child) => sum + child.offsetHeight, 0);
+    element.style.height = Math.max(0, stack.clientHeight - vertical(getComputedStyle(stack)) - others - parseFloat(style.marginTop)) + 'px';
+    plain(element);
+    element.style.height = 'auto';
+  }
+  for (const element of document.querySelectorAll('[data-fit]:not([data-flush]):not([data-rest])')) plain(element);
   // The strip under a tall cover's words rises to them: the photograph takes the room they left, and none stands empty.
   const foot = document.querySelector('[data-foot]');
   if (foot) {
@@ -925,29 +964,14 @@ async function fitBill() {
     if (empty > 120) throw new Error(`The words leave ${Math.round(empty)} px of their band empty and the most is 120 px`);
   }
   untrack(document.body);
-  const holder = document.querySelector('[data-mark]');
-  if (holder && bills.length) {
-    // The mark stands in one place on every wide cover, its right edge at data-mark, so covers side by side read as one
-    // set. The line before it takes the room that leaves.
-    const before = holder.previousElementSibling, own = holder.getBoundingClientRect();
-    const range = document.createRange();
-    // The words' own right edge: the block that holds them is as wide as they may be, not as they are.
-    const CLEAR = 48, last = Number(holder.dataset.mark) - own.width;
-    const edge = () => {
-      const words = document.createTreeWalker(before, NodeFilter.SHOW_TEXT);
-      let right = 0;
-      while (words.nextNode()) { range.selectNodeContents(words.currentNode); for (const r of range.getClientRects()) right = Math.max(right, r.right); }
-      return right + CLEAR;
-    };
-    if (before && edge() > last) {
-      // Words that run too near the mark are broken again in the room they have, and refused if they do not stand in it.
-      before.style.maxWidth = last - CLEAR - before.getBoundingClientRect().left + 'px';
-      const inner = before.firstElementChild;
-      if (inner) before.replaceChildren(...inner.childNodes);
-      plain(before);
-      if (edge() > last) throw new Error(`The ${before.dataset.field || 'words'} leaves no room for the brand mark beside it`);
-    }
-    Object.assign(holder.style, {position: 'absolute', marginLeft: 0, left: last - holder.parentElement.getBoundingClientRect().left + 'px'});
+  for (const image of document.querySelectorAll('[data-cut]')) {
+    const [l, t, right, b] = image.dataset.cut.split(',').map(Number), [over, east, under, west] = image.dataset.in.split(',').map(Number);
+    const box = image.parentElement, wide = box.clientWidth - east - west, high = box.clientHeight - over - under;
+    const k = Math.min(wide / (right - l), high / (b - t)), w = (right - l) * k, h = (b - t) * k;
+    const x = west + (wide - w) / 2, y = over + (high - h) * ('mid' in image.dataset ? .5 : 1);
+    Object.assign(image.style, {width: image.naturalWidth * k + 'px', height: image.naturalHeight * k + 'px', left: x - l * k + 'px', top: y - t * k + 'px'});
+    const frame = box.getBoundingClientRect();
+    bounds('object', {left: frame.left + x, top: frame.top + y, right: frame.left + x + w, bottom: frame.top + y + h});
   }
   // A scale's labels keep 24 px between them: the two thirds goes first, then the third. The ends always stand.
   for (const scale of document.querySelectorAll('[data-scale]')) {
@@ -1008,6 +1032,12 @@ async function fitBill() {
       .map(({rect, pane}) => ({x: rect.left + rect.width * px, y: rect.top + rect.height * py, pane}));
     const at = seen.find(({y, pane}) => y >= pane.top && y <= pane.bottom) || seen.at(-1);
     bounds('subject', {left: at.x, right: at.x, top: at.y, bottom: at.y});
+  }
+  // Everything in a cover's column of words ends inside it: what runs past would stand under the next block, or off the page.
+  for (const column of document.querySelectorAll('.abs[data-column]')) {
+    const end = column.getBoundingClientRect().bottom;
+    for (const child of column.querySelectorAll('*')) if (getComputedStyle(child).position !== 'absolute' && !child.closest('.abs:not([data-column])') && child.getBoundingClientRect().bottom > end + 24)
+      throw new Error(`The ${child.closest('[data-field]')?.dataset.field || 'words'} run past the block they stand in: shorten the words over them`);
   }
   return regions;
 }

@@ -29,7 +29,7 @@ def lay_out(base):
     (base / 'cover-assets').mkdir()
     room = Image.new('RGB', (1600, 1067), '#F2F1EA')
     ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
-    for name in ('trophy-wide.png', 'trophy-tall.png'):
+    for name in ('trophy-cut.png', 'trophy-wide.png', 'trophy-tall.png'):
         room.save(base / 'cover-assets' / name)
     rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
     ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
@@ -60,7 +60,7 @@ class NewsBillExampleTest(unittest.TestCase):
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
-        for name in ('trophy-wide.png', 'trophy-tall.png', 'trophy.py', 'rat.png'):
+        for name in ('trophy-cut.png', 'trophy-wide.png', 'trophy-tall.png', 'trophy.py', 'rat.png'):
             self.assertIn(name, PAGE)
 
     def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
@@ -85,7 +85,7 @@ class NewsBillExampleTest(unittest.TestCase):
         for phrase in ('its smallest line would be', '% of the width and the least is', 'ame the clause to highlight', 'of the quote and the most is 60%',
                        'a wide cover takes', 'this piece records none', 'names no source of the piece', 'a number with no source',
                        'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at the smallest size (',
-                       'leaves no room for the brand mark beside it', 'the labels of the scale run into each other', "the source's own entry gives",
+                       'draws a mark in one ink', 'sets a second colour inside its own shape', 'only names the companies whose logos stand under it', 'What to change: say what the number counts', 'the labels of the scale run into each other', "the source's own entry gives",
                        'compare these words with the source',
                        'has no logo file in the piece', 'needs its whole named in full', 'is never a share of a whole', 'label is gone', 'cannot be read in full as an amount',
                        'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',

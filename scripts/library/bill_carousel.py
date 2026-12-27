@@ -155,9 +155,15 @@ def _quote(facts, row, slot, item_id):
             'cut': known['cut'], 'left_out': known['left_out'], **({'keep': keep} if keep else {})}
 
 
+def _cuts(quote):
+    """Where the slide's quote takes three dots, by the covers' own rule."""
+    import news_bill
+    return news_bill.cuts({'cut': quote.get('cut') or (False, False), 'whole': quote.get('sentence') or quote['words']})
+
+
 def _said(quote) -> str:
     """The quote as the slide prints it: in quotation marks with three dots wherever the source's words were left out."""
-    before, after = quote.get('cut') or (False, False)
+    before, after = _cuts(quote)
     return '\u201c' + '\u2026' * before + quote['words'] + '\u2026' * after + '\u201d' if before or after else quote['words']
 
 
@@ -488,6 +494,14 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
             slide['compare'], slide['doubts'] = _held_to_sources(facts, slide, item_id)
         except (BillError, bill_truth.Untrue) as error:
             problems.append(str(error))
+        # A support line that only names the companies whose marks stand under it says the same thing twice.
+        if item_id.endswith('-why') and slide.get('logos') and slide['text'].get('body_1'):
+            left = slide['text']['body_1']
+            for name, _ in slide['logos']:
+                left = re.sub(rf'(?<!\w){re.escape(name)}(?!\w)', '', left, flags=re.I)
+            if not re.sub(r'\b(and|or|then|plus)\b|[^\w]', '', left, flags=re.I):
+                problems.append(f'{item_id}.body_1 only names the companies whose logos stand under it ("{slide["text"]["body_1"]}"): '
+                                'say what the logos do not, or leave body_1 out')
         if 'body_1' in item['slots'] and item['slots']['body_1'].get('optional') and item_id.endswith('-why') \
                 and 'body_1' not in slide['text'] and not slide.get('data') and not slide['images'] and not slide.get('logos'):
             problems.append(f'{item_id} needs a support line (body_1), the piece\'s own sourced bars (data), its picture or its logos: a '
@@ -632,6 +646,11 @@ def _s3h():
 def _logo(path, style):
     """A company's own mark from the piece's logo file, drawn in the ink of the ground it sits on."""
     import mimetypes
+    import news_bill
+    try:
+        news_bill.one_ink(path)
+    except ValueError as exc:
+        raise BillError(str(exc)) from exc
     kind = mimetypes.guess_type(path.name)[0] or 'application/octet-stream'
     uri = f'data:{kind};base64,' + base64.b64encode(path.read_bytes()).decode('ascii')
     return f'style="--logo:url({uri});{style}"'
@@ -760,6 +779,11 @@ def _tried(browser, page_html, work, layout):
         (work / 'try.html').unlink(missing_ok=True)
 
 
+def _words_alone(slide):
+    """A why slide of words alone: no picture, no logos and no bars."""
+    return 'why' in slide and 'body_1' in slide['text'] and not (slide['images'].get('photo_1') or slide.get('logos') or slide.get('data'))
+
+
 def _level(browser, slides_of, facts, colour, held, work, layout):
     """The one height every numbered slide of the set takes its counter at. The headline comes first: of the heights at which
     every headline leads its counter (LEADS), the one that leaves the words largest and no band empty, and of two alike the
@@ -809,7 +833,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
     if ground == 'alternate':
         ground = 'series' if index % 2 == 0 else 'cream'
     if 'quote' in slide:
-        before, after = slide['quote'].get('cut') or (False, False)
+        before, after = _cuts(slide['quote'])
         words = _typeset(slide['quote']['words'])
         for phrase in slide['quote'].get('keep') or []:
             words = bill_truth.held(words, _typeset(phrase))
@@ -858,7 +882,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                          f'<div class="onseries col" style="flex:1 0 auto;min-height:330px;margin:60px -86px {"0" if foot else "-84px"};padding:52px 86px {"56px" if foot else "84px"};justify-content:center">'
                          # The words stand in the middle of what the band has, and their source at its foot. Over a band of marks they take
                          # less, so the figure stays the largest thing on the page.
-                         f'<div class="col" style="flex:1 0 auto;justify-content:center">{said(118, 300, 0, "data-tall") if rest else said(170, 430 if foot else 660, 0, "data-tall data-use=.9", 4)}</div>'
+                         f'<div class="col" style="flex:1 0 auto;justify-content:center">{said(118, 300, 0, "data-tall") if rest else said(170 if foot else 216, 430 if foot else 800, 0, "data-tall data-use=.9", 4 if foot else 5)}</div>'
                          f'{source}</div>' + foot)
     if item['id'] in ('carousel-nb-document', 'carousel-nb-howto-step'):
         data['source'] = _source_row(text['source'])
@@ -867,7 +891,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
     if 'why' in slide:
         n, of = slide['why']['n'], slide['why']['of']
         photo = slide['images'].get('photo_1')
-        visual = ''
+        visual, data['words_on'] = '', ''
         if photo:
             visual = _picture(photo, 300)
         elif logos:
@@ -883,7 +907,10 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
             give, size = next(row[1:] for row in ((24, 464, 138), (38, 424, 124), (999, 524, 112)) if len(text['body_1']) <= row[0])
             # data-grow sets them again in the room the page is found to have, once the headline has taken its own.
             size = f'data-tall data-use=".7" data-grow="{size}" data-fit="{size}"'
-            visual = (f'<div class="oncream pad col" data-give="{give}" style="flex:1 1 {give}px;min-height:{give}px;padding-top:56px;padding-bottom:84px;justify-content:center">'
+            # The second of two such slides in a row changes its grounds over: the headline on cream, its support on the colour.
+            if index % 2:
+                data['words_on'] = 'oncream'
+            visual = (f'<div class="{"onseries" if index % 2 else "oncream"} pad col" data-give="{give}" style="flex:1 1 {give}px;min-height:{give}px;padding-top:56px;padding-bottom:84px;justify-content:center">'
                       f'<div class="slab say" data-flush data-field="support line" {size} data-min="52" data-room="{give - 140}" data-lines="4">{data["body_1"]}</div></div>')
         elif 'body_1' in text:
             lower += (f'<div class="slab say" data-field="support line" data-flush data-fit="{92 if logos else 84}" data-min="52" '
@@ -944,15 +971,58 @@ def inside_cap(out_dir: Path) -> int:
     return max(96, min(230, int(head / 1.32))) if head else CAP
 
 
-# What a maker can change, for each fault of the page's own that its words or its pictures decide.
-CURES = {'why': 'add a line of body text, use a picture, or name one company', 'document': 'quote a shorter or longer run of the source, or highlight fewer words of it',
-         'chart': 'write a longer support line, or add the source line'}
+def _stretched(words, length):
+    """The same words, repeated or cut to about `length` characters: a stand-in that shows whether a line of that length would
+    fit. It is never printed."""
+    words = words.split()
+    out, at = [], 0
+    while len(' '.join(out)) < length:
+        out.append(words[at % len(words)])
+        at += 1
+    return ' '.join(out)
 
 
-def _cured(template, found):
-    """A layout finding with what to change on this slide, where the finding is about room the words left."""
-    cure = CURES.get(template.rsplit('-', 1)[-1])
-    return f'{found}. What to change: {cure}' if cure and 'empty' in found else found
+def _cures(slide):
+    """(what a maker could change, the slide with that change) for each change a slide's own fields allow, the smallest
+    first. Every one is drawn before it is said (`_cured`)."""
+    text, slots = slide['text'], slide['item']['slots']
+    other = lambda **fields: {**slide, 'text': {**text, **fields}}
+    kind, body = slide['template'].rsplit('-', 1)[-1], text.get('body_1', '')
+    most = (slots.get('body_1') or {}).get('max_chars', 0)
+    head, longest = text.get('headline_1', ''), (slots.get('headline_1') or {}).get('max_chars', 0)
+    if kind == 'chart' and len(head.split()) == 1 and longest - len(head) > 4:
+        # A long number fills one line at half the height of a short one. What it counts, on a second line, has the rest.
+        word = max((w.strip('.,') for w in body.split() if len(w.strip('.,')) < longest - len(head)), key=len, default='')
+        if word:
+            yield f'say what the number counts in headline_1, in {longest - len(head) - 1} characters or fewer after "{head}"', other(headline_1=f'{head} {word}')
+    for length in (30, 45, 60, 75):
+        if 'body_1' in slots and len(body) + 8 <= length <= most and not slide.get('mark'):
+            yield f'{"write a longer support line" if body else "add a support line (body_1)"}, of about {length} characters', other(body_1=_stretched(body or text.get('headline_1', 'words'), length))
+    if kind == 'chart' and not text.get('source'):
+        yield 'add the source line (source), the publisher and the date', other(source='The publisher, 13 October 2026')
+    for share in (.75, .5):
+        if body and not slide.get('mark') and len(body) * share >= 12:
+            yield f'write a shorter support line, of about {round(len(body) * share)} characters', other(body_1=_stretched(body, len(body) * share - 5))
+    if body and slots['body_1'].get('optional') and not slide.get('mark') and (slide['images'] or slide.get('logos') or slide.get('data')):
+        yield 'leave the support line (body_1) out', {**slide, 'text': {key: value for key, value in text.items() if key != 'body_1'}}
+    for share in (.7, .5):
+        if kind != 'chart' and len(head.split()) > 2:
+            yield f'write a shorter headline, of about {round(len(head) * share)} characters', other(headline_1=_stretched(head, len(head) * share - 4))
+    if slide.get('quote'):
+        said, mark = slide['quote']['words'], slide['quote']['mark']
+        at = said.find(mark)
+        if at > 0:
+            yield 'quote a shorter run of the source', {**slide, 'quote': {**slide['quote'], 'words': said[said.rfind(' ', 0, max(0, at // 2)) + 1:]}}
+        yield 'quote a longer run of the source', {**slide, 'quote': {**slide['quote'], 'words': f'{said} {_stretched(said, len(said) * .4)}'}}
+
+
+def _cured(slide, found, stands):
+    """A finding with the first change that puts it right. `stands` draws a changed slide and says whether it passes: a
+    change that was tried and did not work is never offered, and where none does the line says that."""
+    for cure, changed in _cures(slide):
+        if stands(changed):
+            return f'{found}. What to change: {cure}. Tried on this slide, and it stands'
+    return f'{found}. Nothing this slide takes was found that puts it right: give these words another slide'
 
 
 def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', first: int = 2, cap: int | None = None, hold: tuple = ()) -> list[dict]:
@@ -973,7 +1043,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
     work = out_dir / '.bill-pages'
     work.mkdir(parents=True, exist_ok=True)
     records, problems = [], []
-    news = 0
+    news = plain = 0
     with sync_playwright() as play:
         browser = play.chromium.launch()
         try:
@@ -984,6 +1054,9 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                 index = 0
                 if slide['item']['ground'] == 'alternate':
                     index, news = news, news + 1
+                plain = plain + 1 if _words_alone(slide) else 0
+                if plain:
+                    index = plain - 1
                 page_file = work / f'slide-{n:02d}.html'
                 held = keeps(n)
                 split = _split(browser, slide, facts, colour, index, *held, work, carousel_layout)
@@ -1093,7 +1166,9 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                 said = [line['height'] for line in card['lines'] if not line['mark'] and body_ink // 2 <= line['height'] < bars_set['headline_min_px']
                         and not any(m['logo'] and within(line, m) for m in marks)]
                 card['smallest_body_ink_px'] = min(said) if said else None
-                problems += [f'slide {n} ({slide["template"]}): {_cured(slide["template"], found.split(": ", 1)[1])}' for found in carousel_layout.card_problems(n, card)
+                redrawn = lambda changed: _tried(browser, document(changed, facts, colour, index, *held, split, level), work, carousel_layout)
+                stands = lambda changed: (tried := redrawn(changed)) is not None and not tried[0]
+                problems += [f'slide {n} ({slide["template"]}): ' + (_cured(slide, found.split(": ", 1)[1], stands) if 'empty' in found or 'picture on' in found else found.split(": ", 1)[1]) for found in carousel_layout.card_problems(n, card)
                              if 'outside the safe box' not in found]
                 for m in marks:
                     if m['left'] < SAFE[0] - .5 or m['right'] > SAFE[2] + .5 or m['top'] < SAFE[1] - .5 or m['bottom'] > SAFE[3] + .5:
@@ -1104,8 +1179,9 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     problems.append(f'slide {n} ({slide["template"]}): words outside the safe box (80 px in from every edge), at x '
                                     f'{worst["left"]:.0f} to {worst["right"]:.0f}, y {worst["top"]:.0f} to {worst["bottom"]:.0f}')
                 if counter and counter[1] < LEADS * counter[0] - 1:
-                    problems.append(f'slide {n} ({slide["template"]}): the counter outweighs the headline: its blocks are {counter[0]:.0f} px tall over capitals of '
-                                    f'{counter[1]:.0f} px, and the headline is held to at least {LEADS:.0%} of them. Shorten the headline or the support line')
+                    leads = lambda changed: (tried := redrawn(changed)) is not None and not tried[0] and tried[2] >= LEADS * counter[0] - 1
+                    problems.append(f'slide {n} ({slide["template"]}): ' + _cured(slide, f'the counter outweighs the headline: its blocks are {counter[0]:.0f} px tall over capitals of '
+                                    f'{counter[1]:.0f} px, and the headline is held to at least {LEADS:.0%} of them', leads))
                 if crowded:
                     problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:

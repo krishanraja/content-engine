@@ -71,10 +71,6 @@
    "text": {
     "glance": {
      "words": "Then three companies backed down"
-    },
-    "support": {
-     "words": "Duolingo, Meta and Amazon.",
-     "slot": "body_1"
     }
    },
    "visual": {

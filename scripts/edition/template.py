@@ -328,7 +328,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     checked = ''
     if evidence:
         checked = (f'<aside class="pad" style="{note}" aria-labelledby="checked"><h2 id="checked" style="margin:12px 0 8px;font-size:20px;line-height:1.25">Checked against the source (not in the email)</h2><ol style="margin:0;padding-left:22px">'
-                   + ''.join(f'<li style="margin-bottom:8px">{typeset(topic)}: {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 15)}, checked {e(str(i.get("checked_at", "")))}: '
+                   + ''.join(f'<li style="margin-bottom:8px">{typeset(topic)}: {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 15)}, checked {e(_read_on(i.get("checked_at", "")))}: '
                              f'<q>{html.escape(str(i.get("quote", "")))}</q></li>' for topic, i in evidence if isinstance(i, dict)) + '</ol></aside>')
     style = (f"@font-face{{font-family:'Epunda Slab';src:url({_data(FONTS / 'EpundaSlab-latin.woff2', 'font/woff2')}) format('woff2');font-weight:300 900}}"
              f"@font-face{{font-family:Anton;src:url({_data(FONTS / 'Anton-latin.woff2', 'font/woff2')}) format('woff2')}}"
@@ -354,6 +354,16 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         + (' His signature block goes under the opener: placed by the Substack step from his private files, never part of the package.' if signed else '') + '</div>',
         f'<main><table role="presentation" align="center" width="{WIDTH}" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;max-width:{WIDTH}px;margin:0 auto">',
         *rows, '</table></main>', checked, '</body>', '</html>', ''])
+
+
+def _read_on(text) -> str:
+    """When a source was read, for a person: "25 November 2026, 19:40 UTC". A time this cannot read stays as it is."""
+    from datetime import datetime, timezone
+    try:
+        at = datetime.fromisoformat(str(text).replace('Z', '+00:00')).astimezone(timezone.utc)
+    except ValueError:
+        return str(text)
+    return f'{at.day} {at:%B %Y}, {at:%H:%M} UTC'
 
 
 def _long_date(text) -> str:

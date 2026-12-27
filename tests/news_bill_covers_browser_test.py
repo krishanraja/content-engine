@@ -20,6 +20,7 @@ sys.path[:0] = [str(ROOT / "scripts/covers")]
 from cover_outputs import OUTPUTS, pack_entries
 import layout
 import make_covers
+import news_bill
 
 try:
     from playwright.sync_api import sync_playwright  # noqa: F401
@@ -194,7 +195,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 self.assertGreaterEqual(r["right"] - r["left"], .7 * 908 - 2, headline)
                 # A line is either full or clearly short: never a near miss.
                 self.assertFalse(.96 * 908 < r["right"] - r["left"] < 908 - 2, headline)
-        # "No. 2" is a short number: beside it the caption takes the rest of the measure, on both wide covers.
+        # "No. 2" is a short number: beside the picture it fills its own column, and the caption stands under it.
         self.facts["sources"]["s1"][0] = "The Journal, 9 April 2026: the song reached No. 2"
         self.facts["image_led"]["figure"] = {"value": "No. 2", "caption": "Official Singles Chart peak", "source": "s1"}
         self.facts["image_led"]["positions"] = {f: [50, 50] for f in OUTPUTS}
@@ -205,7 +206,9 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         for fmt in ("youtube", "substack"):
             text = [r for r in seen[fmt] if r["role"] == "text"]
             figure = max(text, key=lambda r: r["bottom"] - r["top"])
-            self.assertTrue([r for r in text if r["left"] > figure["right"] and r["top"] < figure["bottom"] - 20], fmt)
+            caption = [r for r in text if r is not figure]
+            self.assertTrue(caption, fmt)
+            self.assertGreaterEqual(figure["right"] - figure["left"], max(r["right"] - r["left"] for r in caption), fmt)
 
     def test_a_short_word_with_nothing_to_stand_beside_it_is_refused_in_words(self):
         self.facts["cover"]["rows"] = []
@@ -221,9 +224,15 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["cover"]["proof"]["alt"] = "The board, described"
         _, record = self.build({"wide": "number"}, ["wide"])
         self.assertEqual((record["families"], record["issues"]), ({"wide": "object"}, []))
+        # Ten words over half a page of photograph take two lines, and these part "your" from its noun: a person is told.
+        self.assertRegex(" ".join(record["warnings"]), 'substack: the headline breaks between "your" and "shopping,". Set image_led.breaks.substack')
+        self.facts["image_led"]["wide_headline"] = {"substack": "When an AI shops, who gets paid?"}
+        _, record = self.build({"wide": "number"}, ["wide"])
+        self.assertEqual(record["issues"], [])
+        self.assertNotIn("the headline breaks between", " ".join(record["warnings"]))
         row = next(r for r in record["files"] if r["format"] == "substack")
         self.assertRegex(row["lines"][-1].upper(), "^WHO GETS PAID")
-        self.assertFalse([line for line in row["lines"] if line.lower().endswith(" your")])
+        self.facts["image_led"]["wide_headline"] = {}
         fixed = ["When an AI agent does your", "shopping, who gets paid?"]
         self.facts["image_led"]["breaks"] = {"substack": fixed}
         _, record = self.build({"wide": "number"}, ["wide"])
@@ -294,16 +303,21 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertLessEqual(max(gaps), 130, rows)
 
     def look(self, fmt, family, script):
-        page_file = self.base / "look.html"
-        page_file.write_text(layout.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, "news-bill")[0], encoding="utf-8")
+        # Drawn as make_covers.bill_page draws it: the layout before is passed over where its words do not fit.
+        page_file, options = self.base / "look.html", news_bill.wide_layouts(self.facts, family, self.base / "scene.png") if fmt in news_bill.WIDE else (None,)
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
                 width, height = OUTPUTS[fmt][1]
                 page = browser.new_page(viewport={"width": width, "height": height})
-                page.goto(page_file.as_uri())
-                regions = page.evaluate("window.coverReady")
-                return regions, page.evaluate(script)
+                for option in options:
+                    page_file.write_text(news_bill.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, option)[0], encoding="utf-8")
+                    page.goto(page_file.as_uri())
+                    try:
+                        return page.evaluate("window.coverReady"), page.evaluate(script)
+                    except Exception:
+                        if option == options[-1]:
+                            raise
             finally:
                 browser.close()
 
@@ -342,7 +356,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 regions, _ = self.look("youtube", family, "() => 0")
                 seen |= {(round(r["left"]), round(r["right"])) for r in regions if r["role"] == "mark"}
         self.assertEqual(len(seen), 1, seen)
-        self.assertEqual(max(right for _, right in seen), 1060)
+        # On the left margin, clear of the length badge at the right of the foot.
+        self.assertEqual(min(left for left, _ in seen), 44)
 
     def test_a_short_quote_never_stands_as_one_small_line(self):
         for fmt in ("youtube", "substack"):
@@ -378,6 +393,77 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         _, record = self.build({"wide": "evidence"}, ["wide"])
         self.assertEqual(record["status"], "held")
         self.assertRegex(record["issues"][0], r"figure caption overflows at the smallest size .*[0-9]+ characters")
+
+    def test_an_object_stands_whole_and_large_beside_its_words(self):
+        clear = Image.new("RGBA", (700, 900), (0, 0, 0, 0))
+        ImageDraw.Draw(clear).ellipse((60, 60, 640, 840), fill=(190, 150, 40, 255))
+        clear.save(self.base / "cup.png")
+        self.facts["image_led"]["stills"]["wide"] = {"file": "cup.png", "made_for": "this test"}
+        for previous, family in (({"wide": "evidence"}, "number"), ({"wide": "number"}, "object")):
+            if family == "object":  # A page described and not quoted gives no evidence cover.
+                self.facts["cover"]["proof"]["alt"] = "The board, described"
+            out, record = self.build(previous, ("wide",))
+            self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), (family, "passed", []))
+            for row in record["files"]:
+                with self.subTest(family=family, fmt=row["format"]):
+                    self.assertEqual(row["layout"], "side")
+                    self.assertNotIn("still_position", row)
+                    image = Image.open(out / row["file"]).convert("RGB")
+                    gold = [(x, y) for x in range(0, image.width, 4) for y in range(0, image.height, 4)
+                            if all(abs(a - b) <= 14 for a, b in zip(image.getpixel((x, y)), (190, 150, 40)))]
+                    left, right = min(x for x, _ in gold), max(x for x, _ in gold)
+                    top, foot = min(y for _, y in gold), max(y for _, y in gold)
+                    # Whole: its own shape, nothing cut off. Large: four fifths of the cover's height or more.
+                    self.assertAlmostEqual((right - left) / (foot - top), 580 / 780, delta=.03)
+                    self.assertGreater(foot - top, .78 * image.height)
+                    if row["format"] == "substack":
+                        self.assertTrue(127 <= left and right <= 1073, (left, right))
+
+    def test_a_photograph_is_half_the_cover_or_more_under_one_line(self):
+        self.facts["image_led"]["wide_headline"] = {"youtube": "They faked the use.", "substack": "They gamed the board."}
+        self.facts["cover"]["proof"]["alt"] = "The board, described"
+        out, record = self.build({"wide": "number"}, ("wide",))
+        self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("object", "passed", []))
+        for row in record["files"]:
+            image = Image.open(out / row["file"]).convert("RGB")
+            sky = sum(all(abs(a - b) <= 12 for a, b in zip(image.getpixel((20, y)), (221, 230, 236))) for y in range(image.height))
+            self.assertEqual(row["layout"], "full")
+            self.assertGreaterEqual(sky, .5 * image.height, row["format"])
+
+    def test_every_logo_file_in_the_repository_prints_what_it_holds_or_is_refused(self):
+        # Drawn in one ink a file keeps its outline alone. These hold letters or a glyph in a second colour inside it.
+        blank = {"marvel.svg", "star-wars.svg", "google-calendar.svg", "grammys.svg", "grammys-cream.svg", "grok.svg",
+                 "salesforce-logo.svg", "shopify-light.svg"}
+        script = (ROOT / "scripts/covers/templates/news-bill/bill-fit.js").read_text(encoding="utf-8")
+        rule = script[script.index("  const lostInside = "):script.index("  // Words that do not fit at their smallest size")]
+        files = [f for folder in ("assets/logos", "docs/plans", "apps/renderer/src/story/logos") for f in sorted((ROOT / folder).rglob("*.svg"))
+                 if "logos" in f.relative_to(ROOT).parts]
+        self.assertGreater(len(files), 90)
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            page = browser.new_page()
+            refused = set()
+            for file in files:
+                lost = page.evaluate("async url => {" + rule + """
+                    const image = new Image(); image.src = url; await image.decode();
+                    const shape = image.naturalWidth / image.naturalHeight, w = Math.round(shape >= 1 ? 600 : 600 * shape), h = Math.round(shape >= 1 ? 600 / shape : 600);
+                    const canvas = Object.assign(document.createElement('canvas'), {width: w, height: h}), brush = canvas.getContext('2d');
+                    brush.drawImage(image, 0, 0, w, h);
+                    return lostInside(brush.getImageData(0, 0, w, h).data, w, h);
+                }""", layout.data_uri(file) if hasattr(layout, "data_uri") else news_bill.data_uri(file))
+                if lost > .004:
+                    refused.add(file.name)
+            browser.close()
+        self.assertEqual(refused, blank)
+
+    def test_a_cover_refuses_a_logo_that_would_print_blank(self):
+        (self.base / "tile.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24"/>'
+                                            '<path d="M30 30h40v12H30zM30 58h40v12H30z" fill="#fff"/></svg>')
+        self.facts["cover"]["rows"] = [{"name": "Tile", "logo": "tile.svg"}]
+        self.facts["thumbs"]["headline"] = ["TILE", "WENT BLANK"]
+        _, record = self.build({"wide": "evidence", "vertical": "figure"}, ("vertical",))
+        self.assertEqual(record["status"], "held")
+        self.assertRegex(" ".join(record["issues"]), "Tile's logo file sets a second colour inside its own shape.*Use the company's one-colour file")
 
     def test_a_headline_too_long_for_a_bill_is_refused(self):
         self.facts["thumbs"]["headline"] = ["THEY FAKED THE USE OF EVERY ONE OF THEIR TOOLS FOR A WHOLE YEAR", "TWICE"]

@@ -35,9 +35,10 @@ example/
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
   logos/meta-symbol.svg   Meta's symbol, the mark beside "60 TRILLION" on the tall cover
-  trophy.py               cuts the trophy from the museum's photograph and sets it whole in the two shapes the covers need
+  trophy.py               cuts the trophy from the museum's photograph: on a clear ground for the wide covers, whole on a plain one for the tall
   cover-assets/           not in the repository (media never is): put the pictures here before drawing
-    trophy-wide.png       drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
+    trophy-cut.png        the trophy alone on a clear ground, for the wide covers, drawn by trophy.py
+    trophy-wide.png       the same on a plain ground, drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
     trophy-tall.png       the same, for the tall covers
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
@@ -86,13 +87,19 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
   The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
-- **Its shape.** Each slot has its own shape, and a picture is cropped to fill it. `image_led.stills` takes `wide` (the
-  strip over a YouTube or Substack cover, about four times as wide as it is tall), `vertical` (the foot of a 9:16 cover,
+- **On a wide cover the picture is half of it or more.** The maker chooses between two pages by the picture's shape and
+  the headline's length, and keeps the first that passes the 160 px gate. A **photograph** runs the whole width of the
+  cover over one line of words, never under half its height; where the words need two lines it stands down the
+  right side at the cover's full height instead, about half its width. **An object cut out on a clear ground** (a PNG with a transparent
+  background, taller than 1.25 times its width does best) stands whole beside the words, as tall as the cover.
+  `image_led.wide_layout` (`full` or `side`) names the page when a person wants the other one. The receipt's `layout`
+  says which was drawn, and `passed_over` why the other was not.
+- **Its shape.** Each slot has its own shape, and a photograph is cropped to fill it. `image_led.stills` takes `wide` (a YouTube
+  or Substack cover: 1600 px wide or more, its subject in the middle and clear of its edges, so it holds in both pages), `vertical` (the foot of a 9:16 cover,
   about one and a half times) and, for a subject that must stand whole on the carousel's first slide, `carousel` (about
   three times). Without `carousel` the first slide uses `vertical`. Each one needs its own licence and credit.
-- **Where it is cropped.** The YouTube number cover shows a strip four times as wide as it is tall. Set
-  `image_led.positions.youtube` to the subject's x and y percentages; the receipt warns when it was left to the middle,
-  and says which position it used for every file.
+- **Where it is cropped.** Set `image_led.positions.youtube` to the subject's x and y percentages; the receipt says how much of
+  the photograph the cover shows when it was left to the middle, and which position it used for every file.
 
 ### Every slot
 
@@ -181,8 +188,12 @@ its support line in a cream band of its own, set large, so a thin slide is fille
 
 **Logos.** A path in `cover.rows`, `cover.strip` or `tools` is read from the piece's folder. Where the folder keeps
 `logos/SAME-AS.txt` instead (one line each, `suno.svg: docs/plans/.../suno.svg`), the file named there is used. A
-logo's own lettering is measured apart from the slide's words: when it is too small to read on a phone the message names
-the logo, and the answer is its symbol. On a why slide the band is as tall as its marks: one company's fills it, and two to four stand in
+logo is drawn in one ink, so a file in full colour that sets letters or a glyph in a second colour inside its own shape would
+print as a blank shape: it is refused, and the message names the company's one-colour file where `config/logo-registry.json`
+has one (`salesforce-symbol.svg` for `salesforce-logo.svg`). Eight of the 105 logo files in this repository are refused
+that way, and a test holds the list. A logo's own lettering is measured apart from the slide's words: when it is too small to read on a phone the message names
+the logo, and the answer is its symbol. A why slide whose line of support only names the companies whose logos stand under it is refused: the
+logos say it. On a why slide the band is as tall as its marks: one company's fills it, and two to four stand in
 one row or two, whichever sets them larger. Where the number slide's headline already fills the width the company's logo is
 left out, and the slide's record says so under `notes`. So is a mark that would stand under 40% of its line's height,
 and one whose own small lettering (an awards body's full name under its symbol) would be too small to read beside the words.
@@ -251,7 +262,10 @@ person with what was left out, and is not refused.
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
 | `The words leave 180 px of their band empty and the most is 120 px` | Write a longer figure caption, or name the company in `cover.rows` |
 | `overflows at the smallest size (52 px)` | The message names the field, its length and how many characters the room holds: shorten that field to it |
-| `The figure caption leaves no room for the brand mark beside it` | Shorten `image_led.figure.caption` |
+| `draws a mark in one ink` | The message names the company's one-colour logo file: put that one in the piece |
+| `sets a second colour inside its own shape` | The logo would print as a blank shape. Use the company's one-colour file, or leave the mark out |
+| `only names the companies whose logos stand under it` | Take the line off, or say something about them the logos do not |
+| `What to change: say what the number counts` | Every cure a slide's refusal gives was drawn first and stands ("Tried on this slide, and it stands"). When none does, it says so: give the words another slide |
 | `the labels of the scale run into each other` | Use a shorter `data.whole.unit` |
 | `needs its whole named in full` | Write `data.whole` with `words`, `number` and `unit`, or leave the bar out |
 | `label is gone` | The unit stands in `data.whole.unit`, so the scale and the words cannot differ |
@@ -317,18 +331,25 @@ What a builder needs to know:
   carousel x 34 to 1046) are `make_covers.safe_area`, unchanged.
 - **Substack's 3:2 crop holds in this look.** Every word sits inside x 128 to 1072, and a word outside it holds the
   set. v5 still only measures it (`cover_outputs.SUBSTACK_3X2_HOLDS`).
+- **Two pages for every wide family.** `news_bill.wide_layouts` gives the order (`full`, the picture or the quote across the
+  whole width; `side`, words and picture beside each other) and `make_covers.bill_page` draws them in turn, keeping the first
+  that fits, passes the gate and, for a quote, fills its room. A quote cover takes them by the piece's date
+  (`news_bill.quote_turn`), so the quote covers of a month are not one page in new colours.
 - **Evidence is the source's own words, set in type.** `cover_facts.source_quote`: `image_led.proof_quote`, else
   the proof's `alt` when it is written `<proof_caption>: <the source's line>`. A page that is only described has no
   evidence or receipt cover in this look, and the next family is picked. `image_led.proof_mark` names the clause
   that takes the solid block: words from the quote, always given, 60% of it at most. The block covers a full stop or a
   quote mark that follows the clause.
+- **A cut quote opens with dots** (`news_bill.cuts`): where the piece took a run out of a sentence, and where the recorded
+  sentence itself starts in the middle.
 - **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the
   headline leaves room for them, so it can still be read as a stamp.
 - **No cover with a face.** The portrait family is never picked in this look and `news_bill.document` refuses it.
 - **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
   (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
-  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026). On YouTube it always stands in one
-  place, its right edge at x 1060, so covers side by side read as one set; the line before it takes the room that leaves.
+  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026), but for the evidence cover, whose approved
+  picture of 25 December shows one: the two disagree, so his word is asked for below. On YouTube it stands on
+  the left margin of the foot on every cover, clear of the length badge, so covers side by side read as one set.
 
 - **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
   measure, fill the height, and break where the sentence does: after a comma or a full stop when both lines stay over
@@ -352,9 +373,8 @@ What a builder needs to know:
   as another needs it: `{"carousel": [50, 55]}`.
   **A tall cover never cuts its subject in two.** The strip over the words is flat series colour on every tall cover, and
   the photograph is shown whole under them (`news_bill.STRIP`).
-  **Nothing in the picture is cut through the middle** (the floor's "every element whole"): the wide number strip is more
-  than four times as wide as it is tall, so give it a part of the picture that fits whole, a sign's name and not half its
-  symbol, and render again, because another crop has another `busy` score.
+  **Nothing in the picture is cut through the middle** (the floor's "every element whole"): give a wide cover a part of the
+  picture that fits whole, a sign's name and not half its symbol, and render again, because another crop has another `busy` score.
 
 ### How the layouts differ from the pictures he approved, and why
 
@@ -365,10 +385,10 @@ campus), the approved compositions pass:
 
 | Cover | Approved picture | Drawn here | Why |
 |---|---|---|---|
-| YouTube number | photo band, the figure on one line, caption and mark on the series colour | the same, with the caption and the mark on an ink strip | the ink strip takes the bottom edge out of the `busy` count; the mark stops at x 1060, clear of the length badge |
+| YouTube number | photo band, the figure on one line, caption and mark on the series colour | the same, with the caption and the mark on an ink strip; an object, or a photograph whose words need two lines, stands beside the words at the cover's full height | the ink strip takes the bottom edge out of the `busy` count; the mark stops clear of the length badge |
 | Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
-| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same, the source on an ink strip | as above |
-| Object, both wide covers | (pictured only with his face, so not approved) | the picture across the top, the headline as a bill under it | one picture and one line |
+| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, or the bill beside the quote | as above, and so a month's quote covers are not one page |
+| Object, both wide covers | (pictured only with his face, so not approved) | the photograph across the top and one line under it, or the object whole beside the words | one picture and one line |
 | Vertical figure | photo on top, words to y 1750 | one photograph behind the whole page, the words on a block inside y 330 to 1180, the date and the mark on an ink band | the profile grid and Reels chrome cover the rest, so only picture stands there |
 | Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, the mark on an ink band, and the photo | the approved evidence cover, set tall |
 | Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the photo, the mark on an ink band at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
@@ -540,3 +560,5 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
 8. **The mark on ink or on the colour.** The pictures he approved set the mark in one ink straight on coral and mint.
    His written rule ("the wordmark on ink", 24 Nov 2026) still stands, so the mark is drawn as it is on a band of ink.
    If he prefers the pictures, he says so and the band goes from the vertical and carousel covers and the edition's head.
+9. **The mark on Substack's evidence cover.** The picture he approved on 25 December carries it. His ruling of 3 December says
+   a Substack post cover carries no wordmark. It is drawn as in the picture until he says which one stands.

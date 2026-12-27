@@ -120,10 +120,70 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
                 left_out: document.body.dataset.scrap ? [document.body.dataset.scrap, document.body.dataset.scrapWhy] : null,
                 logos: [...document.querySelectorAll('.logo')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label')),
                 photo_share: Math.min(1, ...[...document.querySelectorAll('img.ph')].map(e =>
-                    e.clientHeight / (e.naturalHeight * Math.max(e.clientWidth / e.naturalWidth, e.clientHeight / e.naturalHeight))))})""")
+                    e.clientHeight / (e.naturalHeight * Math.max(e.clientWidth / e.naturalWidth, e.clientHeight / e.naturalHeight)))),
+                photo_across: Math.min(1, ...[...document.querySelectorAll('img.ph')].map(e =>
+                    e.clientWidth / (e.naturalWidth * Math.max(e.clientWidth / e.naturalWidth, e.clientHeight / e.naturalHeight)))),
+                cut: !!document.querySelector('[data-cut]'),
+                // How much of its band or column a quote's lines fill.
+                quote_fill: (quote => quote && quote.offsetHeight / (quote.parentElement.clientHeight || 1))(document.querySelector('[data-field="quote"]'))})""")
         return safe_area(fmt, regions, crop_holds), fitted, regions
     finally:
         pg.close()
+
+
+def system_of(fmt):
+    return "wide" if fmt in ("youtube", "substack") else "vertical"
+
+
+SPARSE = .4   # a quote whose lines fill less than this of their band leaves half the cover empty
+
+
+def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_family):
+    """Draw one News Bill page: (problems, fitted, regions). Its words stay inside Substack's 3:2 crop; v5 templates predate
+    that hold. A wide family has two layouts (news_bill.wide_layouts): the first that passes every check with its quote
+    filling its room is kept, and `passed_over` on the receipt says why the one before it was not."""
+    wide = fmt in news_bill.WIDE
+    gate = dict(vertical_family=None if wide else vertical_family, sidebar=fmt != "substack")
+    options = news_bill.wide_layouts(facts, family, still) if wide else (None,)
+    refused, best, passed_over = None, None, {}
+    for at, name in enumerate(options):
+        if at:
+            doc.write_text(news_bill.document(facts, base, fmt, family, still, None, name)[0], encoding="utf-8")
+        try:
+            drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
+            # The words under a bill start as large as their box allows. Where that is too busy at stamp size they step
+            # down, never below the template's floor, and the first size that passes is kept.
+            for leaner in news_bill.leaner(doc.read_text(encoding="utf-8")):
+                if "busy" not in measure(dest, drawn[1] if wide else None, **gate)[1]:
+                    break
+                doc.write_text(leaner, encoding="utf-8")
+                drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
+        except Exception as exc:
+            # Beside the picture the words have the most room, so what is wrong there is what a person can act on.
+            refused = exc if refused is None or name == "side" else refused
+            passed_over[name] = news_bill.refusal(facts, fmt, family, exc)
+            continue
+        fails, about = measure(dest, drawn[1] if wide else None, **gate)[1], drawn[1]["drawn"]
+        fill = about.get("quote_fill")
+        sparse = wide and fill is not None and fill < SPARSE
+        split = wide and news_bill.parted(about["lines"])
+        if name:
+            about["layout"] = name
+        standing = (bool(fails or drawn[0]), bool(sparse or split))
+        if best is None or standing < best[0]:
+            best = (standing, drawn, dest.read_bytes(), doc.read_text(encoding="utf-8"))
+        if standing == (False, False):
+            break
+        passed_over[name] = "; ".join([*(f"160 px {fail}" for fail in fails), *drawn[0], *([f"the quote fills {fill:.0%} of its room"] if sparse else []), *([split] if split else [])])
+    if best is None:
+        raise ValueError(news_bill.refusal(facts, fmt, family, refused)) from refused
+    _, drawn, picture, page = best
+    dest.write_bytes(picture)
+    doc.write_text(page, encoding="utf-8")
+    passed_over.pop(drawn[1]["drawn"].get("layout"), None)
+    if passed_over:
+        drawn[1]["drawn"]["passed_over"] = passed_over
+    return drawn
 
 
 def build(facts_path, out, systems, assets=None, review=None, look=None):
@@ -239,27 +299,14 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 name, size = OUTPUTS[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
-                family = families["wide" if fmt in ("youtube", "substack") else "vertical"]
-                # The News Bill keeps its words inside Substack's 3:2 crop; v5 templates predate that hold.
-                try:
-                    problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest,
-                                                           **({"crop_holds": True} if look == "news-bill" else {}))
-                except Exception as exc:
-                    if look != "news-bill":
-                        raise
-                    raise ValueError(news_bill.refusal(facts, fmt, family, exc)) from exc
+                family = families[system_of(fmt)]
                 if look == "news-bill":
-                    # The words under a bill start as large as their box allows. Where that is too busy at stamp size
-                    # they step down, never below the template's floor, and the first size that passes is kept.
-                    for leaner in news_bill.leaner(doc.read_text(encoding="utf-8")):
-                        if "busy" not in measure(dest, fitted if fmt in ("youtube", "substack") else None,
-                                                 vertical_family=families.get("vertical") if fmt in ("vertical", "carousel") else None,
-                                                 sidebar=fmt != "substack")[1]:
-                            break
-                        doc.write_text(leaner, encoding="utf-8")
-                        problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
-                        if review:
-                            shutil.copyfile(doc, review / doc.name)
+                    problems, fitted, regions = bill_page(get_browser, facts, base, fmt, family, stills.get(fmt) or stills.get(system_of(fmt)),
+                                                          doc, dest, families.get("vertical"))
+                    if review:
+                        shutil.copyfile(doc, review / doc.name)
+                else:
+                    problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest)
                 drawn = fitted.pop("drawn", None) if fitted else None
                 files = [(fmt, dest)]
                 if fmt == "vertical":

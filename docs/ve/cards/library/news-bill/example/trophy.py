@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Cut the worked example's trophy from the museum's photograph and set it whole in the two shapes the covers need.
+"""Cut the worked example's trophy from the museum's photograph and set it whole in the three shapes the covers need.
 
     python docs/ve/cards/library/news-bill/example/trophy.py <the photograph from clevelandart.org/art/1968.30.a> <piece>/cover-assets
 
-It writes trophy-wide.png (2560 x 600, for the strip over a wide cover) and trophy-tall.png (2160 x 1416, for the foot of a
-tall one). A cup photographed upright is cropped to its middle by a strip four times as wide as it is high, so the cup stands
+It writes trophy-cut.png (the cup alone on a clear ground, for the wide covers, which set it as large as it stands whole),
+trophy-wide.png (2560 x 600, for the carousel's first slide) and trophy-tall.png (2160 x 1416, for the foot of a tall cover).
+A cup photographed upright is cropped to its middle by a strip four times as wide as it is high, so the cup stands
 on the look's cream at 86% of each height. The cup itself is not altered. Pictures are never committed: run this first."""
 from pathlib import Path
 import sys
@@ -52,6 +53,10 @@ def cut(photograph):
 def main(photograph, folder):
     cup, folder = cut(photograph), Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
+    clear = Image.new("RGBA", (cup.width + 120, cup.height + 120), (0, 0, 0, 0))
+    clear.paste(cup, (60, 60))
+    clear.save(folder / "trophy-cut.png")
+    print(folder / "trophy-cut.png")
     for name, (wide, high) in SHAPES.items():
         page, tall = Image.new("RGB", (wide, high), CREAM), round(high * .86)
         stands = cup.resize((round(cup.width * tall / cup.height), tall), Image.LANCZOS)
