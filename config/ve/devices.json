@@ -1,32 +1,225 @@
 {
   "devices": {
-    "compare_wipe": {"verbs": ["enter", "move", "exit"]},
-    "data_chart": {"verbs": ["enter", "fill", "highlight", "mark", "exit"]},
-    "bar_race": {"verbs": ["enter", "move", "highlight", "exit"]},
-    "v5_title": {"verbs": ["enter", "exit"]},
-    "v5_why": {"verbs": ["enter", "exit"]},
-    "v5_evidence": {"verbs": ["enter", "exit"]},
-    "v5_callout": {"verbs": ["enter", "exit"]},
-    "v5_challenger": {"verbs": ["enter", "exit"]},
-    "v5_recap": {"verbs": ["enter", "exit"]},
-    "v5_landing": {"verbs": ["enter", "exit"]},
-    "v5_close": {"verbs": ["enter", "exit"]},
-    "v5_rail": {"verbs": ["enter", "exit"]},
-    "v5_source": {"verbs": ["enter", "exit"]},
-    "scene_plate": {"verbs": ["enter", "move", "exit"]},
-    "facility_block": {"verbs": ["enter", "fill", "connect", "add", "stamp", "carry", "move", "multiply", "grey", "grow", "thin", "exit"]},
-    "credit_meter": {"verbs": ["enter", "fill", "add", "mark", "count_to", "drop", "exit"]},
-    "toy_object": {"verbs": ["enter", "count_to", "add", "move", "highlight", "exit"]},
-    "morph_stage": { "verbs": ["enter", "move", "highlight", "exit"] },
-    "flat_mechanism": {"verbs": ["enter", "add", "connect", "move", "fill", "highlight", "count_to", "exit"]},
-    "pixel_stage": {"verbs": ["enter", "add", "move", "count_to", "highlight", "exit"]},
-    "iso_world": {"verbs": ["enter", "add", "fill", "carry", "move", "highlight", "exit"]},
-    "ink_wash": { "verbs": ["enter", "draw", "fill", "highlight", "exit"] },
-    "film_frame": {"verbs": ["enter", "move", "mark", "highlight", "exit"]},
-    "photo_plate": {"verbs": ["enter", "move", "mark", "exit"]},
-    "cursor_path": {"verbs": ["enter", "move", "pick", "type", "send", "exit"]},
-    "character_layer": { "verbs": ["enter", "exit"] },
-    "answer_stream": { "verbs": ["enter", "type", "mark", "light", "exit"] },
+    "compare_wipe": {
+      "verbs": [
+        "enter",
+        "move",
+        "exit"
+      ]
+    },
+    "data_chart": {
+      "verbs": [
+        "enter",
+        "fill",
+        "highlight",
+        "mark",
+        "exit"
+      ]
+    },
+    "bar_race": {
+      "verbs": [
+        "enter",
+        "move",
+        "highlight",
+        "exit"
+      ]
+    },
+    "v5_title": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_why": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_evidence": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_callout": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_challenger": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_recap": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_landing": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_close": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_rail": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "v5_source": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "scene_plate": {
+      "verbs": [
+        "enter",
+        "move",
+        "exit"
+      ]
+    },
+    "facility_block": {
+      "verbs": [
+        "enter",
+        "fill",
+        "connect",
+        "add",
+        "stamp",
+        "carry",
+        "move",
+        "multiply",
+        "grey",
+        "grow",
+        "thin",
+        "exit"
+      ]
+    },
+    "credit_meter": {
+      "verbs": [
+        "enter",
+        "fill",
+        "add",
+        "mark",
+        "count_to",
+        "drop",
+        "exit"
+      ]
+    },
+    "toy_object": {
+      "verbs": [
+        "enter",
+        "count_to",
+        "add",
+        "move",
+        "highlight",
+        "exit"
+      ]
+    },
+    "morph_stage": {
+      "verbs": [
+        "enter",
+        "move",
+        "highlight",
+        "exit"
+      ]
+    },
+    "flat_mechanism": {
+      "verbs": [
+        "enter",
+        "add",
+        "connect",
+        "move",
+        "fill",
+        "highlight",
+        "count_to",
+        "exit"
+      ]
+    },
+    "pixel_stage": {
+      "verbs": [
+        "enter",
+        "add",
+        "move",
+        "count_to",
+        "highlight",
+        "exit"
+      ]
+    },
+    "iso_world": {
+      "verbs": [
+        "enter",
+        "add",
+        "fill",
+        "carry",
+        "move",
+        "highlight",
+        "exit"
+      ]
+    },
+    "ink_wash": {
+      "verbs": [
+        "enter",
+        "draw",
+        "fill",
+        "highlight",
+        "exit"
+      ]
+    },
+    "film_frame": {
+      "verbs": [
+        "enter",
+        "move",
+        "mark",
+        "highlight",
+        "exit"
+      ]
+    },
+    "photo_plate": {
+      "verbs": [
+        "enter",
+        "move",
+        "mark",
+        "exit"
+      ]
+    },
+    "cursor_path": {
+      "verbs": [
+        "enter",
+        "move",
+        "pick",
+        "type",
+        "send",
+        "exit"
+      ]
+    },
+    "character_layer": {
+      "verbs": [
+        "enter",
+        "exit"
+      ]
+    },
+    "answer_stream": {
+      "verbs": [
+        "enter",
+        "type",
+        "mark",
+        "light",
+        "exit"
+      ]
+    },
     "office_floor": {
       "verbs": [
         "enter",
@@ -367,6 +560,14 @@
       "verbs": [
         "enter",
         "type",
+        "highlight",
+        "exit"
+      ]
+    },
+    "hub_spokes": {
+      "verbs": [
+        "enter",
+        "connect",
         "highlight",
         "exit"
       ]

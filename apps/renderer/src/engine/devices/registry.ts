@@ -1,3 +1,4 @@
+import { Device as HubSpokes } from './hub_spokes'
 import { Device as CompareWipe } from './compare_wipe'
 import { Device as DataChart } from './data_chart'
 import { Device as BarRace } from './bar_race'
@@ -87,6 +88,7 @@ export const DEVICES: DeviceRegistry = {
   code_card: CodeCard,
   checklist: Checklist,
   receipt_print: ReceiptPrint,
+  hub_spokes: HubSpokes,
   slam_word: SlamWord,
   takeover: Takeover,
   video_wall: VideoWall,

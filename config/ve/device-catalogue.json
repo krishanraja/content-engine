@@ -972,6 +972,20 @@
         "move": "Exactly 18 frames in every style, including interrupted moves and moves back. Cue 18 frames before the spoken word; after enters from right or below.",
         "exit": "Gone in MOTION.exitFrames (house 6)."
       }
+    },
+    "hub_spokes": {
+      "use_when": "One centre connects to two to eight named things, each arriving on its spoken word. Optional sourced figures, registry logos or real pictures belong to their nodes.",
+      "avoid_when": "The relationship is sequential or the labels and figures cannot fit at readable sizes. Eight figures in a 768x432 box may be refused.",
+      "pairs_with": [
+        "headline",
+        "data_chart"
+      ],
+      "lands_at": {
+        "enter": "Centre lands within MOTION.enterFrames (12 house frames); nodes remain absent.",
+        "connect": "Fixed 6 frames for the line then 6 for the node. Cue each node id 12 frames before its spoken word, in any order.",
+        "highlight": "The named node and its line turn mint; others dim over MOTION.slapFrames (5 house frames).",
+        "exit": "Lines retract to the centre over MOTION.exitFrames (6 house frames)."
+      }
     }
   }
 }
