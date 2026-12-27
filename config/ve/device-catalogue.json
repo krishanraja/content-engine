@@ -945,6 +945,19 @@
         "mark": "toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.",
         "exit": "Gone in MOTION.exitFrames (6 house frames)."
       }
+    },
+    "bar_race": {
+      "use_when": "Compare sourced rankings across two to twelve dates with one common zero baseline.",
+      "avoid_when": "Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.",
+      "pairs_with": [
+        "quote_card"
+      ],
+      "lands_at": {
+        "enter": "The first complete ranking settles in MOTION.enterFrames with unit and source visible.",
+        "move": "Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.",
+        "highlight": "The named bar turns mint on the cue and stays mint through later moves.",
+        "exit": "The whole ranking disappears after MOTION.exitFrames from the cue."
+      }
     }
   }
 }

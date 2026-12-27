@@ -6002,6 +6002,23 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 
 - `function arrangementState({ object, events, frame }: Pick<DeviceProps, 'object'|'events'|'frame'>)`
 
+### `apps/renderer/src/engine/devices/bar_race/index.tsx`
+
+Idea: HyperFrames registry/blocks/bar-chart-race, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function drawingBox(box: Box): Box`
+- `function geometry(box: Box, names: string[], title: string, show: number, figures: string[], periods = ['2024'], unit =…`
+- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/bar_race/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/bar_race/state.ts`
+
+- `const MOVE_FRAMES`
+- `function barRaceState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/checklist/index.tsx`
 
 - `function checklistLayout(box: Box, object: DeviceProps['object'], aspect: DeviceProps['aspect'])`
@@ -6502,6 +6519,14 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 ### `apps/renderer/src/engine/devices/record_card/state.ts`
 
 - `function recordState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
+### `apps/renderer/src/engine/devices/registry.ts`
+
+- `const DEVICES: DeviceRegistry`
+
+### `apps/renderer/src/engine/devices/registry.ts`
+
+- `const DEVICES: DeviceRegistry`
 
 ### `apps/renderer/src/engine/devices/registry.ts`
 

@@ -1,0 +1,102 @@
+{
+  "objects": [
+    {
+      "obj": "race",
+      "device": "bar_race",
+      "meaning": "TEST DATA ranking",
+      "params": {
+        "periods": [
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "names": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "show": 3,
+        "title": "TEST DATA"
+      },
+      "dataset": {
+        "unit": "TEST DATA units",
+        "denominator": null,
+        "producerLabel": "TEST DATA source",
+        "rows": [
+          {
+            "label": "2024|Alpha",
+            "value": 100
+          },
+          {
+            "label": "2024|Beta",
+            "value": 80
+          },
+          {
+            "label": "2024|Gamma",
+            "value": 40
+          },
+          {
+            "label": "2025|Alpha",
+            "value": 60
+          },
+          {
+            "label": "2025|Beta",
+            "value": 120
+          },
+          {
+            "label": "2026|Alpha",
+            "value": 80
+          },
+          {
+            "label": "2026|Beta",
+            "value": 80
+          },
+          {
+            "label": "2026|Gamma",
+            "value": 100
+          }
+        ]
+      },
+      "fromFrame": 0,
+      "toFrame": 200,
+      "variants": {}
+    }
+  ],
+  "events": [
+    {
+      "id": "enter0",
+      "obj": "race",
+      "verb": "enter",
+      "toState": "visible",
+      "atFrame": 0
+    },
+    {
+      "id": "move1",
+      "obj": "race",
+      "verb": "move",
+      "toState": "2025",
+      "atFrame": 30
+    },
+    {
+      "id": "highlight2",
+      "obj": "race",
+      "verb": "highlight",
+      "toState": "Alpha",
+      "atFrame": 55
+    },
+    {
+      "id": "move3",
+      "obj": "race",
+      "verb": "move",
+      "toState": "2026",
+      "atFrame": 70
+    },
+    {
+      "id": "exit4",
+      "obj": "race",
+      "verb": "exit",
+      "toState": "hidden",
+      "atFrame": 170
+    }
+  ]
+}
