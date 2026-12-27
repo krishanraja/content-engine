@@ -386,14 +386,16 @@ The header `X-Week-Package-Left-Out` on a 200, on `week_package_not_found` and o
 was left out by reason, for example `{"not_finished":2}`. The codes are the type `Left` in `_weekPackage.ts`.
 
 **The ideas.** Every approved idea is listed, finished or not, in the order he approved them, unless one of the reasons
-below leaves it out. Its `idea_id` is the option's own id. Its `claim` is null: the claim is on the finished post, in
-`mocks`. Finishing a post never moves an idea, so the Sunday and Monday answers name the same ideas and a later approval
+below leaves it out. Its `idea_id` is the option's own id. Its `day` (`mon` to `sat`) is the one day he
+approved it for; a carousel of a past piece, which is not in `ideas`, has its `day` on its entry in `mocks`. Its `claim`
+is null: the claim is on the finished post, in `mocks`. Finishing a post never moves an idea, so the Sunday and Monday answers name the same ideas and a later approval
 is added at the end. An idea Krish took back, or moved to another week, is not in this week's list at all. An approved
 idea is left out, and counted under its code, when:
 
 | Code | Why the idea is left out |
 |---|---|
 | `item_not_on_record` | The board's record of the post, or Krish's own answer on it, is not there |
+| `day_not_planned` | It is on a Sunday, a rest day the growth repository plans nothing on |
 | `changed_since_approved` | Its copy, hook, pitch, cards, kind, subject, source, story dates or past piece is no longer what he approved |
 | `lane_not_decided` | Nothing says which of the growth repository's lanes it belongs to ("Lanes", below) |
 | `source_missing` | It is good news with no https source, or a carousel whose past piece has an address the growth repository cannot name |
@@ -458,7 +460,19 @@ address comes from the approved option (`repurposes`) or from the filing (`--rep
 example `meme-lamp` for the option `lamp`). Its release matches Krish's approval on that name. An option that is no
 longer what he approved, or whose lane is not decided, has no `concept_id`, so the post is held. `concepts_read` is false
 when the names could not be worked out on that read, which is not the same as "not approved". While the package is
-switched off the route answers without either field.
+switched off the route answers without any of these fields.
+
+Beside it, `files` lists the sha256 of every file his final yes covers now, the same values as that post's
+`mock_sha256` in the package, and `words` gives each channel's `words_sha256` (and `title_sha256` where there is a
+title) for the words he approved with them. Both are null when no yes stands: he never pressed, took it back, a newer
+draft was filed, or that press is switched off. The growth repository plans from a copy of the package it read earlier,
+so before a post goes out it compares both with its plan. A yes taken back, or new words approved on the same files
+after that read, then holds the post until the package is read again. Words and titles are sent, and fingerprinted,
+without the blanks at either end, because the growth repository drops those before it saves a draft.
+
+**One limit.** When Krish approves new words after the growth repository has already made its draft from the old ones,
+that draft stays held. The growth repository does not replace it by itself, so the old words never go out, and the post
+does not go out either until someone acts on it.
 
 **It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
 turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own

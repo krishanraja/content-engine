@@ -85,12 +85,13 @@ function add(w: ReturnType<typeof world>, id: string, p: Post = {}) {
   const assets = p.assets ?? [{ name: 'meme', drive_id: `MadeUpDriveFile-${id.replace('.', '_')}`, sha256: sha(id), order: 1 }]
   const words = `${claim}. More words.`
   const channels = p.channels ?? { instagram: { words, alt_text: null, assets: ['meme'] }, x: { words, alt_text: null, assets: ['meme'] } }
-  const draft = { schema: 'content-engine-piece-manifest/1', piece_id: piece, qa: { state: p.qa ?? 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, channels }
+  const titled = Object.values(channels as Body).some(e => 'title' in e)
+  const draft = { schema: `content-engine-piece-manifest/${titled ? '1.1' : '1'}`, piece_id: piece, qa: { state: p.qa ?? 'passed', checked_at: '2026-11-06T07:00:00Z' }, assets, channels }
   const bytes = file('manifest.draft.json', draft)
   post.draft = parseDraft(bytes, piece)
   // The receipt as scripts/post-pack/piece_manifest.py offday leaves it: bound to the post, his approval and the draft.
   const offday = { week: WEEK, item: doc, option_id: id, idea_sha256: s.idea_sha256, recorded_at: '2026-11-06T07:20:00Z', draft_sha256: sha(bytes), ...p.filed }
-  if (p.receipt !== null) file('captions.json', { piece_id: piece, claim, offday, channels: Object.fromEntries(Object.entries(channels as Body).map(([c, e]) => [c, { words_sha256: sha(e.words) }])), ...p.receipt })
+  if (p.receipt !== null) file('captions.json', { piece_id: piece, claim, offday, channels: Object.fromEntries(Object.entries(channels as Body).map(([c, e]) => [c, { words_sha256: sha(e.words), ...(e.title ? { title_sha256: sha(e.title) } : {}) }])), ...p.receipt })
   if (p.choice !== undefined) file('choice.json', p.choice)
   if (p.yes !== null) press.mock = { ...filesSide(post.draft!), at: '2026-11-06T09:00:00Z', ...p.yes }
   return post
@@ -204,7 +205,7 @@ describe('GET /api/board/<Monday>/week-package', () => {
     for (const id of Object.keys((await call(w)).out.mocks)) expect(Object.values(names)).toContain(id)
     const { concepts_read, ...rest } = on.out
     expect(concepts_read).toBe(true)
-    expect({ ...rest, offdays: rest.offdays.map(({ concept_id: _, ...o }: Body) => o) }).toEqual(off.out)
+    expect({ ...rest, offdays: rest.offdays.map(({ concept_id: _, files: _f, words: _w, ...o }: Body) => o) }).toEqual(off.out)
     // An option that changed after his approval has no name, and neither has any option when the names could not be read.
     w.ideas.offdays.tue[0].copy = 'Other words he never saw.'
     expect((await pieces(w)).out.offdays.find((o: Body) => o.option_id === 'lamp')).not.toHaveProperty('concept_id')
@@ -213,6 +214,49 @@ describe('GET /api/board/<Monday>/week-package', () => {
     const unread = (await pieces(torn)).out
     expect(unread.concepts_read).toBe(false)
     expect(JSON.stringify(unread.offdays)).not.toMatch(/concept_id/)
+  })
+
+  it('says on the pieces route which files and words his yes covers now, and stops saying it when the yes goes', async () => {
+    const row = async (w: ReturnType<typeof world>, config: Body = ON) => (await call(w, { config, query: { op: 'pieces' } })).out.offdays.find((o: Body) => o.option_id === 'lamp')
+    const w = fullWeek(), pack = (await call(w)).out, said = await row(w)
+    expect(said.files).toEqual(pack.mocks['meme-lamp'].mock_sha256)
+    expect(said.words).toEqual(Object.fromEntries(Object.entries(pack.mock_captions['meme-lamp']).map(([c, v]) => [c, { words_sha256: sha((v as Body).words) }])))
+    const none = { concept_id: 'meme-lamp', files: null, words: null }
+    // Never pressed, answered no, a newer draft, and the press switched off.
+    const never = world(); add(never, 'lamp', { yes: null })
+    expect(await row(never)).toMatchObject(none)
+    const no = world(); add(no, 'lamp', { yes: { verdict: 'reject' } })
+    expect(await row(no)).toMatchObject(none)
+    const newer = world(), post = add(newer, 'lamp')
+    post.file('manifest.draft.json', { ...JSON.parse(Buffer.from([...newer.files.values()][0]).toString()), note: 'made again' }, '2026-11-07T08:00:00Z')
+    expect(await row(newer)).toMatchObject(none)
+    expect(await row(fullWeek(), { ...ON, offday_final_yes: { enabled: false, ruling: null } })).toMatchObject(none)
+    // An Undo of the day takes back the idea too, so the option itself is gone or has no files.
+    const undone = fullWeek()
+    daily(undone, undo('tue', '2026-11-07T10:00:00Z'))
+    expect((await row(undone))?.files ?? null).toBeNull()
+  })
+
+  it('sends each caption and title without the blanks at its ends, and the fingerprint of that same text', async () => {
+    const w = world(), clip = video('clip', 100)
+    Object.assign(clip.channels, { youtube: { ...clip.channels.instagram, words: '\n The made-up claim of clip.\n\nSecond line. \u0085\n', title: ' A made-up title \n' } })
+    add(w, 'clip', { ...clip, option: { kind: 'voiceover', format: 'Voiceover short', subject: 'practical_move' } })
+    const r = await call(w), row = (await call(w, { query: { op: 'pieces' } })).out.offdays[0]
+    const sent = r.out.mock_captions['level-up-clip'].youtube
+    expect(sent).toEqual({ words: 'The made-up claim of clip.\n\nSecond line.', title: 'A made-up title' })
+    expect(row.words.youtube).toEqual({ words_sha256: sha(sent.words), title_sha256: sha(sent.title) })
+  })
+
+  it('says the one day he approved each post for, and leaves out a day growth plans nothing on', async () => {
+    const w = fullWeek()
+    add(w, 'past', { day: 'thu', option: { kind: 'carousel', set: 'piece', repurposes: 'https://makeyourmindup.ai/p/a-made-up-piece' }, at: '2026-11-05T15:00:00Z' })
+    add(w, 'rest', { day: 'sun', at: '2026-11-05T16:00:00Z' })
+    const r = await call(w)
+    expect(Object.fromEntries(r.out.ideas.map((i: Body) => [i.idea_id, i.day]))).toEqual({ lamp: 'tue', kettle: 'thu', orchard: 'sat', 'later-meme': 'tue', 'later-news': 'sat' })
+    const [name, mock] = Object.entries(r.out.mocks as Record<string, Body>).find(([k]) => k.startsWith('carousel-'))!
+    expect([name.length, mock.day]).toEqual([29, 'thu'])
+    expect(r.out.mocks['meme-lamp']).not.toHaveProperty('day')
+    expect(r.left.day_not_planned).toBe(1)
   })
 
   it('says 503 when any record cannot be read, never a package with something missing', async () => {
