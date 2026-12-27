@@ -24,7 +24,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`evidence_card`](#evidence_card) | A real screenshot, recording, document or quoted line proves the point and must carry its publisher and date. |
 | [`facility_block`](#facility_block) | The story is about a building (a data centre, factory, office or warehouse): where it is, what it draws from the city, who pays, and what a ban changes. |
 | [`film_frame`](#film_frame) | The proof is a dated picture from an archive and its age matters. |
-| [`flat_mechanism`](#flat_mechanism) | A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. |
+| [`flat_mechanism`](#flat_mechanism) | A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads. |
 | [`hand_phone_stage`](#hand_phone_stage) | The story happens on a phone held in a hand and the camera should move between the hand and its screen. |
 | [`headline`](#headline) | The beat rests on one short claim of one or two lines, which the viewer should read at a glance. |
 | [`ink_wash`](#ink_wash) | A reflective beat wants one to eight pictures as an ink drawing that blooms on paper. |
@@ -313,7 +313,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 ## flat_mechanism
 
-**Use when:** A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue.
+**Use when:** A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads.
 
 **Avoid when:** A link needs more than one bend to avoid a box, or grid labels cannot fit at 36 px.
 

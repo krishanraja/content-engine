@@ -6,6 +6,7 @@ import type { DeviceProps } from '../types'
 import { Device, geometry, mechanismState } from './index'
 import { ParamsSchema } from './schema'
 import fixture from './fixture.json'
+const baselineFixture=JSON.stringify(fixture)
 const tokens={ink:'black',inkDeep:'black',inkSoft:'gray',cream:'ivory',mint:'aqua',channel:'coral'}
 const props=(frame:number,aspect:DeviceProps['aspect']='9:16'):DeviceProps=>({object:EngineObjectSchema.parse(fixture.objects[0]),events:fixture.events.map(e=>EngineEventSchema.parse(e)),frame,aspect,tokens,box:{left:0,top:0,width:aspect==='9:16'?1080:1920,height:aspect==='9:16'?1920:1080}})
 const still=(p:DeviceProps)=>renderToStaticMarkup(React.createElement(Device,p))
@@ -90,4 +91,30 @@ it('routes a diagonal link with one bend and keeps all its segments clear of box
  const p=flowProps(40);p.object.params={parts:[{id:'a',label:'TEST DATA'},{id:'b',label:'Test result'}],links:[{from:'a',to:'b'}],flow:{cells:{a:{col:0,row:0},b:{col:1,row:1}}}};p.events=p.events.filter(e=>['enter','add'].includes(e.verb)&&e.toState!=='c'&&e.toState!=='d'||e.verb==='connect'&&e.toState==='a>b')
  const g=flowGeometry(p),points=g.lines[0]!.points;expect(points).toHaveLength(3)
  for(let i=1;i<points.length;i++){const a=points[i-1]!,b=points[i]!;expect(a.x===b.x||a.y===b.y).toBe(true);for(const box of g.boxes){const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};expect(Math.abs(mid.x-box.x)<box.width/2&&Math.abs(mid.y-box.y)<box.height/2).toBe(false)}}
+})
+
+import { createHash } from 'node:crypto'
+it('preserves the rounded data-story baseline without flow',()=>{
+ setMotionProfile(MOTION_PROFILES['data-story'])
+ try {for(const aspect of ['9:16','16:9'] as const){
+ const last=Math.max(props(0).object.toFrame,...props(0).events.map(e=>e.atFrame))+12
+ const frames=Array.from({length:last+1},(_,frame)=>{const original=JSON.parse(baselineFixture);const p=props(frame,aspect);p.object=EngineObjectSchema.parse(original.objects[0]);p.events=original.events.map((e:unknown)=>EngineEventSchema.parse(e));return still(p)}).map(html=>html.replace(/-?\d+\.\d+(?:e-?\d+)?/g,n=>{const r=Math.round(Number(n)*1000)/1000;return String(Object.is(r,-0)?0:r)}))
+ expect(createHash('sha256').update(frames.join('\n')).digest('hex')).toBe(aspect==='9:16'?'fd5fb961386780d9fbee1b11e0f7abc79aa8c7afa315cbdd6ee5adf12b4239f6':'dc49d938b0523826ce2f4e596422ec3b52cc1d5c7cd059791f09ac66ed5a081f')
+ }}finally{setMotionProfile(undefined)}
+})
+
+it('routes six TEST DATA boxes with a branch and join in all four boxes',()=>{
+ for(const [width,height] of [[1080,1920],[1920,1080],[800,552],[768,432]]){
+ const p=flowProps(110,width===1080?'9:16':'16:9');p.box={left:0,top:0,width:width!,height:height!}
+ const ids=['a','b','c','d','e','f'],links=[['a','b'],['a','c'],['b','d'],['c','e'],['d','f'],['e','f']]
+ p.object.params={parts:ids.map(id=>({id,label:'TEST DATA'})),links:links.map(([from,to])=>({from,to})),flow:{cells:{a:{col:0,row:0},b:{col:1,row:0},c:{col:0,row:1},d:{col:2,row:0},e:{col:1,row:1},f:{col:2,row:1}}}}
+ p.events=[EngineEventSchema.parse({id:'enter',obj:p.object.obj,verb:'enter',toState:'frame',atFrame:0}),...ids.map((id,i)=>EngineEventSchema.parse({id:'add'+i,obj:p.object.obj,verb:'add',toState:id,atFrame:1})),...links.map(([from,to],i)=>EngineEventSchema.parse({id:'connect'+i,obj:p.object.obj,verb:'connect',toState:from+'>'+to,atFrame:15+i*11}))]
+ const g=flowGeometry(p);expect(g.lines).toHaveLength(6)
+ for(const b of g.parts){expect(b.height).toBeLessThanOrEqual(220);expect(b.labelSize).toBeGreaterThanOrEqual(28);expect(b.labels.length).toBeLessThanOrEqual(2);expect(b.blockHeight).toBeLessThanOrEqual(b.height-24)}
+ for(const a of g.lines)for(const b of g.lines){if(a===b||a.from===b.from||a.to===b.to)continue
+ for(let i=1;i<a.points.length;i++)for(let j=1;j<b.points.length;j++){
+ const u=a.points[i-1]!,v=a.points[i]!,x=b.points[j-1]!,y=b.points[j]!
+ expect(Math.max(Math.min(u.x,v.x),Math.min(x.x,y.x))<=Math.min(Math.max(u.x,v.x),Math.max(x.x,y.x))&&Math.max(Math.min(u.y,v.y),Math.min(x.y,y.y))<=Math.min(Math.max(u.y,v.y),Math.max(x.y,y.y))).toBe(false)
+ }}
+ }
 })
