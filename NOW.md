@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- Two public reads now feed the charts on makeyourmindup.ai: who the AI headlines are about (GET /api/hub/headlines) and what AI tools cost a month (GET /api/hub/tools). Both only read records the engine already keeps. (2026-12-27)
 - Krish asked for two things on 27 December 2026 ("yes, take them off and stop refused weeks merging"). The three Thursday memes that failed the humour check are off the week of 4 January 2027, and a week of ideas that its own quality gate refused can no longer merge itself onto the live board. (2026-12-27)
 - Krish ruled "Count explainers" on 27 December 2026. An explainer post that gives the reader one thing to do now counts as practical advice in the weekly package the growth repository plans from, once its own record or the filing of its finished files says so. How-to and quiz posts still have no place in that plan, because he was not asked about them. (2026-12-27)
 - The hub now also serves measured numbers for makeyourmindup.ai, at GET /api/hub/numbers. They are fifteen series the AI observatory already reads from their publishers, such as how many US businesses use AI and how many media jobs are advertised in the UK. Only the series named in config/hub-numbers.json can be served. Private meters and the observatory's calls cannot. Krish asked for it on 27 December 2026. (2026-12-27)
@@ -54,7 +55,7 @@ Older lines: `docs/history/2026-12-27-NOW-moved-3.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Krish picks from the 35 ideas on the week of 4 January. It has 3 meme ideas on Tuesday and Thursday, under his usual 6 to 10, and he chose to leave those two days as they are on 27 December, so no session makes more for them.
+- Next (2026-12-27): The site's session builds the charts on these two reads and puts them to Krish as pictures.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.

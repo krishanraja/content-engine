@@ -1,0 +1,26 @@
+{
+  "about": "What AI tools cost, for makeyourmindup.ai (GET /api/hub/tools). Every price is one the tool's maker prints on its own public price page, read and dated by the price reader whose records land in trend_observations (collector ctrl/prices). Only the tools named here are served, in this order, each with its maker's page and the day the price was last seen there. A price not seen for max_age_days is left out, never shown as current. Prices by use (a minute of audio, an image) are left out: they are not a monthly bill.",
+  "collector": "ctrl/prices",
+  "markets": ["US", "GB"],
+  "max_age_days": 60,
+  "tools": [
+    { "key": "claude", "name": "Claude", "job": "write" },
+    { "key": "gemini", "name": "Gemini", "job": "write" },
+    { "key": "microsoft-copilot", "name": "Microsoft Copilot", "job": "write" },
+    { "key": "grammarly", "name": "Grammarly", "job": "write" },
+    { "key": "jasper", "name": "Jasper", "job": "write" },
+    { "key": "notion", "name": "Notion", "job": "write" },
+    { "key": "adobe-firefly", "name": "Adobe Firefly", "job": "picture" },
+    { "key": "recraft", "name": "Recraft", "job": "picture" },
+    { "key": "runway", "name": "Runway", "job": "video" },
+    { "key": "pika", "name": "Pika", "job": "video" },
+    { "key": "heygen", "name": "HeyGen", "job": "video" },
+    { "key": "creatify", "name": "Creatify", "job": "video" },
+    { "key": "kapwing", "name": "Kapwing", "job": "video" },
+    { "key": "opusclip", "name": "OpusClip", "job": "video" },
+    { "key": "elevenlabs", "name": "ElevenLabs", "job": "sound" },
+    { "key": "udio", "name": "Udio", "job": "sound" },
+    { "key": "murf", "name": "Murf", "job": "sound" },
+    { "key": "sonix", "name": "Sonix", "job": "sound" }
+  ]
+}

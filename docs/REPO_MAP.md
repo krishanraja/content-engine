@@ -132,9 +132,11 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/discover-lens-radar`
 - `/api/feed/ingest`
 - `/api/hub/edition`
+- `/api/hub/headlines`
 - `/api/hub/numbers`
 - `/api/hub/prices`
 - `/api/hub/today`
+- `/api/hub/tools`
 - `/api/idea-queue`
 - `/api/inspiration/actions`
 - `/api/inspiration/candidates`
@@ -3964,6 +3966,10 @@ The radar's clock. Until 2026-12-21 the route judged up to 20 signals and wrote 
 
 - `export default withContentRun('hub_edition', handler)`
 
+### `apps/control-plane/api/hub/headlines.ts`
+
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
+
 ### `apps/control-plane/api/hub/numbers.ts`
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
@@ -3973,6 +3979,10 @@ The radar's clock. Until 2026-12-21 the route judged up to 20 signals and wrote 
 - `export default withContentRun('hub_prices', handler)`
 
 ### `apps/control-plane/api/hub/today.ts`
+
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
+
+### `apps/control-plane/api/hub/tools.ts`
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
 
@@ -5223,6 +5233,14 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `type Health`
 - `function feedHealth(url: string, today: string, hasStories: boolean, prior?: Health): Health`
 
+### `apps/control-plane/lib/hub/headlines.ts`
+
+- `interface Headline`
+- `interface NamedInHeadlines`
+- `interface Headlines`
+- `function headlinesOf(rows: readonly Row[]): Headlines`
+- `async function readHeadlines(db: SupabaseClient, now = new Date()): Promise<Headlines>`
+
 ### `apps/control-plane/lib/hub/markets.ts`
 
 - `type Close`
@@ -5290,6 +5308,13 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `async function markets(now: number, prior?: Ticker)`
 - `async function pieces()`
 - `async function save(snapshot: Snapshot, revision?: string)`
+
+### `apps/control-plane/lib/hub/tools.ts`
+
+- `interface Plan`
+- `interface Tool`
+- `function toolsOf(rows: readonly Row[], now: Date): Tool[]`
+- `async function readTools(db: SupabaseClient, now = new Date()): Promise<Tool[]>`
 
 ### `apps/control-plane/lib/hub/types.ts`
 

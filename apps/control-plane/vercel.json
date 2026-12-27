@@ -32,6 +32,24 @@
       ]
     },
     {
+      "source": "/api/hub/tools",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/api/hub/headlines",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/api/publish/catalogue",
       "headers": [
         {
