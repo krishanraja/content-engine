@@ -2,7 +2,9 @@
 
 These eight build cards give the video engine (ve) the graphics it lacks for explaining sourced numbers, places,
 processes and real screens. Each `*.fields.json` is a card's source, and `ve card` writes the `.md` beside it.
-Nothing here has been built. Each design idea comes from one or more items of the HyperFrames registry
+`ve-data-chart-1` was built once on 27 December 2026 and sent back: its tests passed, but its
+stills showed stretched titles, a callout line across the bar's own label and a tall chart under the captions. The other
+seven have not been built. Each design idea comes from one or more items of the HyperFrames registry
 (github.com/heygen-com/hyperframes, commit 199c12c, Apache-2.0); the cards name them and forbid copying their code or
 their demo numbers.
 
