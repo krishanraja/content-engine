@@ -2226,6 +2226,8 @@ def cmd_compile(args) -> int:
     write_json(out.with_name(f'compile.{args.cut}.json'), report)
     for event_id in report['sfx_missing']:
         print(f'sfx missing: {event_id}')
+    for line in report.get('landing_compare') or []:
+        print(f'look at this: {line}')
     print(f'{report["props_sha256"]}  {out}')
     return 0
 

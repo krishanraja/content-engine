@@ -238,6 +238,7 @@ class FillTest(unittest.TestCase):
     def test_a_missing_word_a_long_word_or_an_unknown_slot_is_refused_by_name(self):
         self.refused(lambda f: f['library']['carousel-nb-close'].pop('body_1'), 'carousel-nb-close needs its body_1')
         self.refused(lambda f: f['library']['carousel-nb-chart'].update(headline_1='x' * 17), 'the slot holds 16')
+        self.refused(lambda f: f['library']['carousel-nb-document'].update(source='The Long Name of a Publisher in Seoul, 9 April 2026'), 'print the month in place of the day')
         self.refused(lambda f: f['library']['carousel-nb-chart'].update(kicker='News'), 'unknown slots kicker')
         self.refused(lambda f: f['library'].update({'carousel-nb-why': f['library']['carousel-nb-why'][0]}), 'a list of 2 objects')
         self.refused(lambda f: f['library'].update(order=['carousel-nb-why']), 'in that order, repeated whole')
@@ -353,16 +354,21 @@ class FillTest(unittest.TestCase):
                 bc.slides(share(50, '50% AI', of=whole), self.base, 'piece-nb')
 
     def test_the_scale_prints_a_unit_only_from_the_rows_own_label(self):
-        def scale(said, row, **more):
+        def scale(said, row, body=None, **more):
             f = facts()
+            if body:
+                f['library']['carousel-nb-chart']['body_1'] = body
             f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [row], 'source': 's1', **more})
             body = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1].split('<script>', 1)[0]
             return re.findall(r'white-space:nowrap">([^<]*)<', body)
         self.assertEqual(scale('60 trillion', {'n': 60}), [])   # a number that is the whole draws no bars, so no scale
         self.assertEqual(scale('40 of 60', {'n': 40}, of=60), ['0', '20', '40', '60'])
         self.assertEqual(scale('40 of 60', {'n': 40, 'label': 'trillion'}, of=60), ['0', '20', '40', '60 trillion'])
-        self.assertEqual(scale('2 BLOCKED', {'n': 2}, of=6), ['0', '2', '4', '6'])
-        self.assertEqual(scale('2 BLOCKED', {'n': 2, 'label': 'AI apps'}, of=6)[-1], '6 AI apps')
+        # The whole is one the slide's own words state: a scale to 6 under words that never say 6 is refused.
+        with self.assertRaisesRegex(bc.BillError, "the slide's own words do not state 6"):
+            scale('2 BLOCKED', {'n': 2}, of=6)
+        self.assertEqual(scale('2 BLOCKED', {'n': 2}, of=6, body='of the 6 it was asked about'), ['0', '2', '4', '6'])
+        self.assertEqual(scale('2 BLOCKED', {'n': 2, 'label': 'AI apps'}, of=6, body='of the 6 it was asked about')[-1], '6 AI apps')
         self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 60, 'label': 'trillion tokens'}]), '12 characters or fewer')
 
     def test_a_photograph_names_whose_it_is(self):

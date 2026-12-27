@@ -12,6 +12,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 from PIL import Image
 
@@ -90,7 +91,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
             'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks, only the tokens', 'body_1': 'The chart counted use'},
                                 {'headline_1': 'Then three companies backed down',
-                                 'data': {'rows': [{'n': 3, 'label': '3 companies stopped counting'}], 'of': 5, 'source': 's1'}}],
+                                 'data': {'rows': [{'n': 3, 'label': '3 of the 5 stopped counting'}], 'of': 5, 'source': 's1'}}],
             'carousel-nb-close': CLOSE})
         found, cards = carousel_layout.problems([str(path) for path in slides])
         self.assertEqual(found, [])
@@ -185,7 +186,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             self.assertLessEqual(abs(solid / 908 - n / 100), .01, (n, solid))
 
     def test_one_logo_fills_its_band_and_a_logo_with_small_lettering_is_named(self):
-        square = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>'
+        square = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h75v25h25v75H0z"/></svg>'
         (self.base / 'acme.svg').write_text(square, encoding='utf-8')
         rows = {'rows': [{'name': 'Acme', 'logo': 'acme.svg'}, {'name': 'Small Print', 'logo': 'small.svg'}]}
         words = {'headline_1': 'Then three companies backed down', 'body_1': 'One by one, and in public'}
@@ -199,12 +200,27 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             self.one('carousel-nb-why', {**words, 'logos': ['Small Print']}, extra=rows)
         self.assertNotIn('body type', str(refused.exception))
 
+    def test_a_sentence_never_starts_with_one_word_at_a_lines_end(self):
+        # "The puppy is free. The / next 15 years are not." cut the second sentence from its first word.
+        slide = self.filled('carousel-nb-why', {'headline_1': 'Cheap to write, expensive to own', 'body_1': 'The puppy is free. The next 15 years are not.'})
+        rows = self.look(slide, "() => [...document.querySelectorAll('.say [data-set] > *, .say[data-set] > *')].map(line => line.textContent)")
+        self.assertEqual([' '.join(row.split()) for row in rows], ['The puppy is free.', 'The next 15 years are not.'])
+
+    def test_a_short_headline_under_a_quote_takes_two_large_lines_where_the_band_has_room(self):
+        self.facts['image_led'].update(proof_mark='quadrupling its valuation')
+        # Two full lines stand 187 px tall, so the deck's cover must be large enough to stay the biggest thing in it.
+        with unittest.mock.patch.object(bc, 'CAP', 200):
+            page = self.one('carousel-nb-document', {'headline_1': 'Higgsfield, taken apart', 'source': 'The Journal, 9 April 2026', 'quote': {
+                'words': 'Higgsfield raises $400M Series B, quadrupling its valuation in 8 months to $5.4B', 'source': 's1', 'mark': 'quadrupling its valuation'}})
+        ink = [y for y in range(760, 1340) if sum(page.getpixel((x, y))[0] < 60 for x in range(86, 994, 6)) > 20]
+        self.assertGreater(ink[-1] - ink[0], 260)
+
     SHAPES = {'Acme': (100, 100), 'Wide': (420, 100), 'Tall': (70, 100), 'Long': (300, 90)}
 
     def companies(self, *names):
         for name in names:
             w, h = self.SHAPES[name]
-            (self.base / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><path d="M0 0h{w}v{h}H0z"/></svg>',
+            (self.base / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><path d="M0 0h{w * .75}v{h / 4}h{w / 4}v{h * .75}H0z"/></svg>',
                                                    encoding='utf-8')
         return {'rows': [{'name': name, 'logo': f'{name}.svg'} for name in names]}
 
@@ -217,9 +233,11 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
 
     def test_a_number_slide_takes_a_company_beside_any_figure(self):
         rows = self.companies('Acme')
-        for said, data in (('50% AI', {'rows': [{'n': 50}]}), ('2 blocked', {'rows': [{'n': 2}], 'of': 6}), ('3 companies', {'rows': [{'n': 3}], 'of': 5})):
+        for said, words, data in (('50% AI', 'of the songs sent in were made by a machine', {'rows': [{'n': 50}]}),
+                                  ('2 blocked', 'of the 6 agents it was asked to let in', {'rows': [{'n': 2}], 'of': 6}),
+                                  ('3 companies', 'of the 5 that ranked their staff stopped', {'rows': [{'n': 3}], 'of': 5})):
             with self.subTest(said=said):
-                self.one('carousel-nb-chart', {'headline_1': said, 'body_1': 'of the songs sent in were made by a machine', 'logos': ['Acme'],
+                self.one('carousel-nb-chart', {'headline_1': said, 'body_1': words, 'logos': ['Acme'],
                                                'data': {**data, 'source': 's1'}}, extra=rows)
 
     def test_a_long_and_a_short_quote_both_fill_the_evidence_slide(self):
@@ -387,7 +405,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                                                    'quote': {'words': 'Please do not use AI just for the sake of using AI', 'source': 's2', 'mark': 'just for the sake'}}}
         slide = bc.slides(f, self.base, 'how-to-nb')[0]
         row = self.look(slide, "() => [...document.querySelector('[data-row]').children].map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })")
-        self.assertEqual([text for text, *_ in row], ['Amazon memo, via CNBC', '27 October 2026'])
+        self.assertEqual([text for text, *_ in row], ['Amazon memo, via CNBC', '27\u00a0October\u00a02026'])   # a date never breaks
         (_, left, _, right, bottom), (_, second, top, far, _) = row
         self.assertTrue(second - right >= 40 or top >= bottom - 1, row)
         for _, a, _, b, _ in row:

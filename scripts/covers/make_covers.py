@@ -86,7 +86,9 @@ def safe_area(fmt, regions, crop_holds=None):
             issues.append(f"{role} under the video length badge, right of 1080 and below 630")
         if (rect["left"] < left - 0.5 or rect["right"] > right + 0.5 or
                 rect["top"] < top - 0.5 or rect["bottom"] > bottom + 0.5):
-            issues.append(f"{role} outside {left},{top} to {right},{bottom}")
+            issues.append(f"{role} outside {left},{top} to {right},{bottom}" + (
+                f": it stands at {rect['left']:.0f},{rect['top']:.0f} to {rect['right']:.0f},{rect['bottom']:.0f}. Shorten the headline or the words "
+                "under it, so all of them have room" if crop_holds and role == "text" else ""))
     return list(dict.fromkeys(issues))
 
 
@@ -188,6 +190,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 still = still_credit(name, whose) if whose else None
             if still and still not in record["credits"]:
                 record["credits"].append(still)
+                if look == "news-bill":
+                    record.setdefault("warnings", []).append(f'open {still["file_page"]} and check that it gives this picture as "{still["line"]}"')
             if look == "news-bill":
                 news_bill.check_still(facts, path, families[system])
         record["inputs"]["stills"] = {key: {"file": path.name, "sha256": digest(path)} for key, path in stills.items()}
@@ -278,7 +282,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     record["files"].append(item)
                     record["issues"].extend(f"{channel}: {issue}" for issue in problems)
                     if look == "news-bill":
-                        notes = news_bill.receipt(facts, channel, family, drawn)
+                        notes = news_bill.receipt(facts, channel, family, drawn, base)
                         item.update(notes.pop("item"))
                         for key, rows in notes.items():
                             record.setdefault(key, []).extend(row for row in rows if row not in record.get(key, []))

@@ -28,6 +28,7 @@
 //     data-roomy           px of the page that must be left over before an even headline of one line gives way to two
 //                          lines a quarter larger or more
 //     data-tall            prefer more, taller lines: the box has a page to fill
+//     data-use=".85"       the share of its room the words should reach, by more and larger lines, before they are left as they are
 //     data-last            fit after the rest: its box is what they leave
 //     data-wrap="n"        the box holds one .ln of running words; break it into at most n lines, each filling the
 //                          measure where the words allow, cut where the sentence does
@@ -111,10 +112,28 @@ async function fitBill() {
   const UNIT = /^(thousand|million|billion|trillion|bn|percent|per|%|seconds?|minutes?|hours?|days?|weeks?|months?|years?|times|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
   const counts = word => COUNT.test(word) && !YEAR.test(word);
   const united = (word, next) => counts(word) && UNIT.test(next);
+  // A name and its number are one name: "Gemini 4", "Claude 5". A year after a name stands by itself.
+  const edition = (word, next) => /^["\u201c\u2018(]*\p{Lu}[\p{L}\d-]*$/u.test(word) && !HANGING.test(word) && /^\d+(\.\d+)?\b/.test(next) && !YEAR.test(next.replace(/\W+$/, ''));
   const SNAP = .9, SHORT = .74;
   // The room between two lines: the gap, or enough for what hangs under the upper one. A comma's tail over a letter
   // reads as an accent on it at phone size, so a line that ends in one has 11 px more.
-  const between = (gap, down, words) => Math.max(gap, down + gap * (/[$]/.test(words) ? .8 : .45)) + (/[,;]["\u201d\u2019]?$/.test(words) ? 11 : 0);
+  // An accent on the lower line ("NESTL\u00c9", "CITRO\u00cbN") stands above its capitals, so the room is the accent's own height more.
+  const between = (gap, down, words, rise = 0) => Math.max(gap, down + rise + gap * (/[$]/.test(words) ? .8 : .45)) + (/[,;]["\u201d\u2019]?$/.test(words) ? 11 : 0);
+  // How far a line's ink stands over its capitals, as a share of them, or 0: a round letter's overshoot is no accent.
+  const accent = up => up > cap * 1.05 ? up / cap - 1 : 0;
+  const rises = new Map();
+  const riseOf = words => {
+    if (!rises.has(words)) { pen.font = face; rises.set(words, accent(pen.measureText(words.toUpperCase()).actualBoundingBoxAscent / SCAN)); }
+    return rises.get(words);
+  };
+  // What hangs under a last line that carries a cedilla or an ogonek. A comma or a dollar sign has its own rule (data-under).
+  const tails = words => /[\u0326-\u0328]/.test(words.toUpperCase().normalize('NFD'));
+  // The room these lines need between them and over the first, whatever their capitals come to.
+  const roomFor = (lines, gap) => {
+    const up = lines.map(riseOf), plain = lines.slice(0, -1).reduce((sum, line) => sum + between(gap, 0, line), 0);
+    if (!up.some(Boolean)) return {plain, up: 0, at: () => plain};
+    return {plain, up: up.reduce((a, b) => a + b, 0), at: caps => caps.reduce((sum, c, i) => sum + (i ? between(gap, 0, lines[i - 1], up[i] * c) : up[0] * c), 0)};
+  };
   // Capitals per line, each `full` its height at the full measure. In a set height the tallest lines come down first,
   // together, so a long line keeps the measure and only the short ones pay for the page.
   const level = (full, max, height, gaps, snap = SNAP) => {
@@ -134,8 +153,7 @@ async function fitBill() {
       for (const lines of cuts(words, count)) {
         const full = lines.map(line => width / wide(line) * cap);
         const body = lines.slice(0, -1);
-        const gaps = body.reduce((sum, line) => sum + between(gap, 0, line), 0);
-        const caps = level(full, count === 1 ? max * one : max, height, () => gaps, snap);
+        const need = roomFor(lines, gap), caps = level(full, count === 1 ? max * one : max, height, need.at, snap), gaps = need.at(caps);
         if (Math.min(...caps) + .01 < min) continue;
         const flush = Math.min(...caps.map((c, i) => c / full[i]));
         if (flush < least) continue;
@@ -177,8 +195,7 @@ async function fitBill() {
     for (let count = fewest; count <= Math.min(most, words.length); count++) {
       for (const lines of cuts(words, count)) {
         const full = lines.map(line => width / wide(line) * cap), top = count === 1 ? max * one : max;
-        const gaps = lines.slice(0, -1).reduce((sum, line) => sum + between(gap, 0, line), 0);
-        const caps = level(full, top, height, () => gaps, snap), fill = caps.map((c, i) => c / full[i]);
+        const need = roomFor(lines, gap), caps = level(full, top, height, need.at, snap), gaps = need.at(caps), fill = caps.map((c, i) => c / full[i]);
         const parted = lines.slice(0, -1).filter(line => PARTED.test(line)), sense = reads(lines) - .3 * parted.length;
         const tall = Math.min(1, (caps.reduce((a, b) => a + b, 0) + gaps) / (2 * max));
         const step = .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9);
@@ -190,7 +207,7 @@ async function fitBill() {
             if (f <= SHORT + .01 && room / shape >= LEAST_MARK * caps[short[0]] && Math.min(caps[short[0]], room / shape) >= legible) keep('beside', tall - .1 * (count - 1) + sense - step + .2 * f, lines);
           }
         }
-        const same = Math.min(...full.map(c => c * snap <= top ? c : top), Number.isFinite(height) ? (height - gaps) / count : Infinity);
+        const same = Math.min(...full.map(c => c * snap <= top ? c : top), Number.isFinite(height) ? (height - need.plain) / (count + need.up) : Infinity);
         if (same + .01 < min) continue;
         const wides = full.map(c => same / c);
         keep('stack', .5 * Math.min(1, (same * count + gaps) / (2 * max)) + Math.max(...wides) + .7 * Math.min(...wides) / Math.max(...wides) - .1 * count + sense, lines);
@@ -263,11 +280,14 @@ async function fitBill() {
     const canvas = Object.assign(document.createElement('canvas'), {width: w, height: h}), brush = canvas.getContext('2d');
     brush.drawImage(image, 0, 0, w, h);
     const {data} = brush.getImageData(0, 0, w, h);
-    let left = w, right = -1, top = h, bottom = -1;
+    let left = w, right = -1, top = h, bottom = -1, filled = 0;
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (data[(y * w + x) * 4 + 3] >= 128) {
+      filled++;
       left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = Math.max(bottom, y);
     }
     if (right < 0) throw new Error(`${element.getAttribute('aria-label')}'s logo file has nothing in it to draw`);
+    // Only the file's shape is drawn, in one ink. A mark on a ground of its own (a photograph of it, a coloured tile) is all shape.
+    if (filled / ((right + 1 - left) * (bottom + 1 - top)) > .97) throw new Error(`${element.getAttribute('aria-label')}'s logo file is one solid block: it has a background of its own, and only its shape is drawn. Use a file with a clear ground`);
     const print = lettering(data, w, h);
     // The least height it can be drawn at and still be read, or none when it holds no lettering.
     marks.set(element, {w, h, left, top, width: right + 1 - left, height: bottom + 1 - top, legible: print ? LEAST_PRINT * document.documentElement.clientWidth * (bottom + 1 - top) / print : 0});
@@ -342,6 +362,43 @@ async function fitBill() {
       node.replaceWith(whole);
     }
   };
+  // A date is one thing to a reader: "13 October / 2026" on two lines strands its year.
+  const MONTH = '(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?';
+  const DATED = new RegExp(`\\b(?:\\d{1,2}(?:st|nd|rd|th)? ${MONTH}(?:,? \\d{4})?|${MONTH} \\d{1,2}(?:st|nd|rd|th)?(?:,? \\d{4})?|${MONTH} \\d{4})\\b`, 'gi');
+  const keepDates = root => {
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const node = walk.currentNode;
+      if (!node.parentElement.closest('script,style,svg,[data-bill]')) node.data = node.data.replace(DATED, date => date.replace(/ /g, '\u00a0'));
+    }
+  };
+  keepDates(document.body);
+  // Every letter is one the page's own faces hold. A character they lack is drawn by whatever face the machine has: another
+  // hand in the middle of a word, and another one again on the next machine.
+  const spelled = () => {
+    const seen = new Map(), S = 48;
+    const drawn = (font, letter) => {
+      sheet.width = sheet.height = S * 2;
+      pen.font = font;
+      pen.fillText(letter, S / 2, S * 1.4);
+      return pen.getImageData(0, 0, S * 2, S * 2).data.join();
+    };
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) {
+      const parent = walk.currentNode.parentElement;
+      if (parent.closest('script,style,svg')) continue;
+      const own = getComputedStyle(parent), family = own.fontFamily.split(',')[0], field = parent.closest('[data-field]')?.dataset.field;
+      const said = parent.closest('[data-bill]') || own.textTransform === 'uppercase' ? walk.currentNode.data.toUpperCase() : walk.currentNode.data;
+      for (const letter of new Intl.Segmenter('en', {granularity: 'grapheme'}).segment(said)) {
+        const key = family + letter.segment;
+        if (/^[\s\u200b-\u200d\u2060\ufeff\u00ad]*$/.test(letter.segment) || seen.has(key)) continue;
+        seen.set(key, true);
+        if (['serif', 'sans-serif'].every(other => drawn(`${S}px ${family}, ${other}`, letter.segment) === drawn(`${S}px ${other}`, letter.segment)))
+          throw new Error(`${family.replace(/"/g, '')} has no "${letter.segment}" (in the ${field || 'words'}, "${said.trim().slice(0, 40)}"), so the page would borrow it from another face: write it in letters the face has`);
+      }
+    }
+  };
+  spelled();
   const bills = [];
   const sizesOf = box => {
     const number = (key, other) => box.dataset[key] === undefined ? other : Number(box.dataset[key]);
@@ -352,15 +409,19 @@ async function fitBill() {
             beside: box.dataset.beside && document.getElementById(box.dataset.beside), column: box.dataset.room === 'column'};
   };
   // The capitals of these lines in this height, and the room between them.
+  // The first of `clears` is what an accent on the first line takes over it.
+  const clearsOf = (rows, inks, caps, gap) => caps.map((c, i) => i ? between(gap, inks[i - 1].down * caps[i - 1] / cap, rows[i - 1], accent(inks[i].up) * c)
+    : accent(inks[0].up) * c);
   const measured = (rows, height, {width, gap, max, snap, one, hold}, share, same) => {
     const inks = rows.map(ink), full = inks.map(m => width / m.width * cap), top = rows.length === 1 ? max * one : max;
-    const clears = caps => caps.slice(1).map((_, i) => between(gap, inks[i].down * caps[i] / cap, rows[i]));
+    if (tails(rows.at(-1))) height -= inks.at(-1).down / cap * Math.min(top, full.at(-1));
+    const clears = caps => clearsOf(rows, inks, caps, gap);
     let caps = level(full, top, height, c => clears(c).reduce((a, b) => a + b, 0), snap);
     if (share) {
       // The line that takes the companion leaves it room: the others are set as they were.
       const kept = caps.reduce((low, c, i) => c / full[i] < caps[low] / full[low] ? i : low, 0);
       const rest = level(full.filter((_, i) => i !== kept), top, Infinity, () => 0, snap);
-      const spare = height - rest.reduce((a, b) => a + b, 0) - rows.slice(1).reduce((sum, _, i) => sum + between(gap, inks[i].down * full[i] / cap, rows[i]), 0);
+      const spare = height - rest.reduce((a, b) => a + b, 0) - rows.slice(1).reduce((sum, _, i) => sum + between(gap, inks[i].down * full[i] / cap, rows[i], accent(inks[i + 1].up) * full[i + 1]), 0);
       const own = Math.min(full[kept] * share, top, Math.max(spare, caps[kept]));
       caps = rest.slice();
       caps.splice(kept, 0, own);
@@ -381,7 +442,7 @@ async function fitBill() {
         caps[i] = full[i] = top;
       });
     }
-    return {rows, inks, full, caps, clears: [0, ...clears(caps)], fill: caps.map((c, i) => c / full[i])};
+    return {rows, inks, full, caps, clears: clears(caps), fill: caps.map((c, i) => c / full[i])};
   };
   // Lines that stop short of the measure without meaning to.
   const nearly = (set, about) => set.fill.map(f => set.rows.length > 1 && f > SHORT + .01 && f < (about.even ? .99 : about.snap));
@@ -445,7 +506,7 @@ async function fitBill() {
     if (box.dataset.first && set.rows.length > 1 && set.caps[0] > Number(box.dataset.first)) {
       set.caps[0] = Math.min(Number(box.dataset.first), SHORT * set.full[0]);
       set.fill[0] = set.caps[0] / set.full[0];
-      set.clears[1] = between(about.gap, set.inks[0].down * set.caps[0] / cap, set.rows[0]);
+      set.clears = clearsOf(set.rows, set.inks, set.caps, about.gap);
     }
     // A set height holds the bill and what hangs under it.
     const tail = column ? 0 : hangs(box, set), used = set.caps.reduce((a, b) => a + b, 0) + set.clears.reduce((a, b) => a + b, 0);
@@ -482,7 +543,7 @@ async function fitBill() {
     if (near.some(Boolean) && !about.even) {
       set.caps = set.caps.map((c, i) => near[i] ? Math.max(Math.min(c, about.min || c), SHORT * set.full[i]) : c);
       set.fill = set.caps.map((c, i) => c / set.full[i]);
-      set.clears = [0, ...set.caps.slice(1).map((_, i) => between(about.gap, set.inks[i].down * set.caps[i] / cap, set.rows[i]))];
+      set.clears = clearsOf(set.rows, set.inks, set.caps, about.gap);
     }
     const lowest = Math.min(...set.fill), mark = beside && marks.has(beside);
     let companion = beside && lowest < (mark ? SHORT + .01 : least) ? beside : null;
@@ -508,13 +569,14 @@ async function fitBill() {
     box.replaceChildren(...set.rows.map(span));
     const lines = [...box.querySelectorAll('.ln')], {inks, caps, clears} = set, sizes = caps.map(c => c / cap);
     box.style.fontSize = Math.min(...sizes) + 'px';
+    if (clears[0]) box.style.paddingTop = clears[0] + 'px';   // the accent's room, inside the box so nothing over it can close it
     lines.forEach((line, i) => {
       const m = inks[i], size = sizes[i], capital = size * cap;
       // The line box is one capital tall. Move the glyphs so the capital's top meets the box's top and the first
       // glyph's ink starts at the left edge.
       const lift = capital - ((capital - (m.ascent + m.descent) * size) / 2 + m.ascent * size);
       Object.assign(line.style, {fontSize: size + 'px', height: capital + 'px', lineHeight: capital + 'px',
-                                 marginTop: clears[i] + 'px', top: lift + 'px', left: m.left * size + 'px', ...(m.open ? {letterSpacing: m.open + 'px'} : {})});
+                                 marginTop: (i ? clears[i] : 0) + 'px', top: lift + 'px', left: m.left * size + 'px', ...(m.open ? {letterSpacing: m.open + 'px'} : {})});
       // The box is the font's advance, a few px wider than the ink. A centred line is centred by its ink.
       if (box.classList.contains('mid')) line.style.marginRight = `calc(50% - ${m.width * size / 2}px)`, line.style.marginLeft = `calc(50% - ${m.width * size / 2}px)`;
       // So is one on the right margin set on it by its ink.
@@ -523,6 +585,7 @@ async function fitBill() {
     });
     // What hangs under the last line, a comma's tail or a dollar sign's foot, keeps clear of the words or the strip below.
     if (box.dataset.under) box.style.marginBottom = hangs(box, set) + 'px';
+    else if (tails(set.rows.at(-1))) box.style.marginBottom = inks.at(-1).down * sizes.at(-1) + 'px';
     if (!companion) { if (beside && beside.hidden) beside.remove(); return; }
     // The short line's companion takes the rest of its line: beside it, as tall as its capitals.
     const i = set.fill.indexOf(Math.min(...set.fill)), holder = box.parentElement, strip = companion.parentElement;
@@ -610,6 +673,11 @@ async function fitBill() {
     const cut = lines => whole && lines.some(([a]) => a > key[0] && a <= key.at(-1));
     // The last plain word before a break and the first after it: whether they are one to a reader, and what parting them costs.
     const said = words.map(bits => bits.map(bit => bit.word).join(''));
+    // A line that starts with "can" or "has" has left its subject behind, and a name in two words is one name.
+    const OPENS = /^(can|could|will|would|shall|should|may|might|must|is|are|was|were|has|have|had|does|did|do|not)$/i, CAPITAL = /^["\u201c\u2018(]*\p{Lu}/u;
+    // And a sentence that opens with its first word at the end of a line has been cut from it ("free. The / next 15 years").
+    const parts = b => (b > 1 && /[.!?]["\u201d\u2019]?$/.test(said[b - 2]) && !/[.!?]["\u201d\u2019]?$/.test(said[b - 1]) ? 5 : 0) + (OPENS.test(said[b]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0)
+      + (edition(said[b - 1], said[b]) ? 3 : 0) + (b > 1 && CAPITAL.test(said[b]) && CAPITAL.test(said[b - 1]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0);
     const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
     const WIDEST = .05;
     let best = null, ragged = null, uneven = null, across = null;
@@ -623,7 +691,7 @@ async function fitBill() {
         const grow = lines.map(([a, b]) => Math.min(1.06, width / size / natural(a, b)));
         const open = lines.map(([a, b], i) => b - a > 1 ? (width / size / grow[i] - natural(a, b)) / (b - a - 1) : (width / size / grow[i] - natural(a, b)) * 9);
         const hang = lines.slice(0, -1).reduce((sum, [, b]) => sum + (HANGING.test(said[b - 1]) ? 1 : 0) + (PARTED.test(said[b - 1]) ? 1 : 0)
-          + (counts(said[b - 1]) ? 1 : 0) + (united(said[b - 1], said[b]) ? 6 : 0), 0);
+          + (counts(said[b - 1]) ? 1 : 0) + (united(said[b - 1], said[b]) ? 6 : 0) + parts(b), 0);
         // The solid block reads as one clause when it starts a line.
         const clause = lines.some(([a]) => a && words[a][0].kind === 'mk' && words[a - 1].at(-1).kind !== 'mk') ? 1 : 0;
         const score = size / top - 1.6 * Math.max(...open) - .05 * hang + .04 * clause;
@@ -634,7 +702,7 @@ async function fitBill() {
         // short of it, and of two that do, the one in fewer lines.
         const loose = size / top * ('tall' in element.dataset ? 1.7 : 1) + (element.dataset.side ? .5 : .9) * Math.min(...fills) - (last[1] - last[0] === 1 && count > 1 ? .5 : 0)
           - (short < .5 ? .3 : 0) - .07 * hang + .08 * clause + (key.length ? (count === 1 || short >= .3 ? .5 * Math.max(0, Math.min(1, (longest - .5) / .3)) : 0) - (element.dataset.side ? .15 : 0) * count : 0);
-        const set = {score: loose, size, lines, longest, open: lines.map(() => 0), grow: lines.map(() => 1)};
+        const set = {score: loose, hang, size, lines, longest, open: lines.map(() => 0), grow: lines.map(() => 1)};
         // On a page to fill, a short quote whose clause is most of it may run its block over two lines: the type is then
         // half as large again and the page is used.
         if (cut(lines) && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= .6) && (!across || loose > across.score)) across = set;
@@ -650,8 +718,8 @@ async function fitBill() {
     // clearly larger, use it.
     const thin = best || ragged;
     const few = 'tall' in element.dataset || thin && thin.lines.length === 1;
-    const larger = thin && few && thin.size * tight * thin.lines.length < .36 * height ? fuller.filter(set => set.size >= 1.15 * thin.size) : [];
-    if (larger.length) [best, ragged] = [null, larger.reduce((a, b) => b.score > a.score ? b : a)];
+    const larger = thin && few && thin.size * tight * thin.lines.length < Number(element.dataset.use || .36) * height ? fuller.filter(set => set.size >= 1.15 * thin.size) : [];
+    if (larger.length) [best, ragged] = [null, larger.reduce((a, b) => b.score - .15 * b.hang > a.score - .15 * a.hang ? b : a)];
     const unbroken = best || ragged;
     if (across && (!unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= 1.35 * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
     if (!best && !ragged && uneven && key.length) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
@@ -756,13 +824,14 @@ async function fitBill() {
   }
   for (const element of document.querySelectorAll('[data-flush]')) if (!element.closest('[data-column]')) flush(element);
   // A line never stops at a word the next line needs, or between a number and what it counts: the two are held together.
-  const bind = element => {
+  // `loose` leaves a small word at a line's end where a name and its number follow it.
+  const bind = (element, loose = false) => {
     const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const parts = walk.currentNode.data.split(/( +)/);
       for (let i = 1; i < parts.length - 1; i += 2) {
         const last = parts[i - 1].split(/\u00a0/).at(-1);
-        if (parts[i] === ' ' && (HANGING.test(last) || counts(last) && !HANGING.test(parts[i + 1]))) parts[i] = '\u00a0';
+        if (parts[i] === ' ' && (HANGING.test(last) && !(loose && parts[i + 3] && edition(parts[i + 1], parts[i + 3])) || counts(last) && !HANGING.test(parts[i + 1]) || edition(last, parts[i + 1]))) parts[i] = '\u00a0';
       }
       walk.currentNode.data = parts.join('');
     }
@@ -782,9 +851,37 @@ async function fitBill() {
       return !spills();
     };
     const before = inner.innerHTML;
+    // A line that is not the last and stands under half the width of the widest has one word left on it.
+    const stranded = () => {
+      const range = document.createRange(), rows = [];
+      range.selectNodeContents(inner);
+      for (const r of [...range.getClientRects()].sort((a, b) => a.top - b.top || a.left - b.left)) {
+        const row = rows.find(one => Math.abs(one.bottom - r.bottom) < r.height * .4);
+        if (row) Object.assign(row, {left: Math.min(row.left, r.left), right: Math.max(row.right, r.right)});
+        else rows.push({bottom: r.bottom, left: r.left, right: r.right});
+      }
+      const wide = rows.map(row => row.right - row.left);
+      return wide.slice(0, -1).some(w => w < .5 * Math.max(...wide));
+    };
     bind(inner);
     untrack(inner);
-    if (!step()) { inner.innerHTML = before; untrack(inner); if (!step()) throw tooLong(element, floor, Math.max(inner.offsetHeight / element.clientHeight, inner.scrollWidth / element.clientWidth)); }
+    const stood = step();
+    if (stood && stranded()) {
+      // A fifth smaller at most, where that puts the word back with its neighbours; else the size stays.
+      const full = parseFloat(element.style.fontSize);
+      let size = full;
+      while (stranded() && size - 1 >= Math.max(floor, full * .78)) element.style.fontSize = --size + 'px';
+      if (stranded()) {
+        // Too small there: the small word before a long name stays with the word before it, so no line holds one word.
+        element.style.fontSize = full + 'px';
+        const kept = inner.innerHTML, lines = inner.offsetHeight;
+        inner.innerHTML = before;
+        bind(inner, true);
+        untrack(inner);
+        if (spills() || inner.offsetHeight > lines) inner.innerHTML = kept;
+      }
+    }
+    if (!stood) { inner.innerHTML = before; untrack(inner); if (!step()) throw tooLong(element, floor, Math.max(inner.offsetHeight / element.clientHeight, inner.scrollWidth / element.clientWidth)); }
   };
   for (const element of document.querySelectorAll('[data-fit]:not([data-flush])')) plain(element);
   // The strip under a tall cover's words rises to them: the photograph takes the room they left, and none stands empty.
@@ -845,14 +942,43 @@ async function fitBill() {
     const box = line.getBoundingClientRect(), x = box.left - m.left * size, y = box.top - lift;
     bounds('text', {left: x, right: x + m.width * size, top: y + capital - m.up * size, bottom: y + capital + m.down * size});
   }
+  // The ink of a bill's lines, and of everything they stand beside: capitals with accents reach over their own line.
+  const set = bills.map(({line, m, size, capital, lift}) => {
+    const box = line.getBoundingClientRect(), y = box.top - lift, x = box.left - m.left * size;
+    return {line, said: line.textContent, box: line.closest('[data-bill]'), left: x, right: x + m.width * size, top: y + capital - m.up * size, bottom: y + capital + m.down * size};
+  });
+  const near = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode;
     if (!node.textContent.trim() || node.parentElement.closest('script,svg,[data-bill]')) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
-    for (const rect of range.getClientRects()) bounds('text', rect);
+    const own = getComputedStyle(node.parentElement);
+    pen.font = `${own.fontWeight} ${own.fontSize} ${own.fontFamily}`;
+    const {fontBoundingBoxAscent: over, fontBoundingBoxDescent: under, actualBoundingBoxAscent: up, actualBoundingBoxDescent: down} = pen.measureText(node.data);
+    for (const rect of range.getClientRects()) {
+      bounds('text', rect);
+      // The box round a line of type is taller than its letters: only the letters can be touched.
+      const base = rect.top + rect.height * over / (over + under);
+      near.push({said: `"${node.data.trim().slice(0, 32)}"`, left: rect.left, right: rect.right, top: base - up, bottom: base + down});
+    }
   }
+  for (const element of document.querySelectorAll('.wm, .logo, .mask')) if (element.offsetWidth) near.push({said: element.matches('.wm') ? 'the brand mark' : `the ${element.getAttribute('aria-label')} mark`, ...element.getBoundingClientRect().toJSON()});
+  for (const photo of document.querySelectorAll('.ph')) near.push({said: 'the photograph', pane: photo.parentElement, ...photo.parentElement.getBoundingClientRect().toJSON()});
+  const CLEAR_INK = 3;
+  set.forEach((own, i) => {
+    for (const other of [...near, ...set.slice(i + 1).map(line => ({...line, said: `"${line.said}"`}))]) {
+      if (other.pane?.contains(own.line)) continue;   // words set on a photograph on purpose
+      const room = other.pane ? 0 : CLEAR_INK;
+      if (own.left < other.right && own.right > other.left && own.top < other.bottom + room && own.bottom > other.top - room)
+        throw new Error(`The letters of "${own.said}" touch ${other.said}: shorten the words, or write them without the accent or the mark that reaches over the line`);
+    }
+    let ground = own.line.parentElement;
+    while (ground && getComputedStyle(ground).backgroundColor === 'rgba(0, 0, 0, 0)') ground = ground.parentElement;
+    const field = ground && ground.getBoundingClientRect();
+    if (field && (own.top < field.top || own.bottom > field.bottom)) throw new Error(`The letters of "${own.said}" reach over the edge of their band: shorten the words, or write them without the accent or the mark that reaches over the line`);
+  });
   const mark = document.querySelector('.wm');
   if (mark) bounds('mark', mark.getBoundingClientRect());
   const photo = [...document.querySelectorAll('.ph')];

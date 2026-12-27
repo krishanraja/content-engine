@@ -24,8 +24,9 @@ from pathlib import Path
 import re
 from string import Template
 
-from PIL import ImageFont
+from PIL import Image, ImageFilter, ImageFont
 
+import bill_truth
 from cover_outputs import OUTPUTS
 from cover_facts import (SERIES, colour_share, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
                          source_quote)
@@ -99,9 +100,10 @@ def marked(text, clause):
         raise ValueError("Name the clause to highlight: set image_led.proof_mark to the few words of the source quote "
                          "that carry the story.")
     text, clause = typeset(text), typeset(clause)
-    at = text.casefold().find(clause.casefold())
-    if at < 0:
+    found = bill_truth.clause_at(text, clause, "image_led.proof_mark")
+    if not found:
         raise ValueError("image_led.proof_mark must be words from the source quote.")
+    at, clause = found[0], text[found[0]:found[1]]
     if len(clause) > .6 * len(text):
         raise ValueError(f"image_led.proof_mark covers {len(clause) / len(text):.0%} of the quote and the most is 60%: "
                          "name fewer words, so the highlight points at something.")
@@ -119,28 +121,38 @@ def cover_quote(facts, fmt):
         return quote
     short = facts["image_led"].get("proof_quote_wide")
     if short:
-        if " ".join(short.split()) not in " ".join(quote.split()):
-            raise ValueError("image_led.proof_quote_wide must be one unbroken run of the source quote's own words.")
-        quote = short
+        bill_truth.run_of(short, quote, "image_led.proof_quote_wide")
+        quote = " ".join(short.split())
     if len(quote) > WIDE_QUOTE:
         raise ValueError(f"The quote is {len(quote)} characters and a wide cover takes {WIDE_QUOTE}: set "
                          "image_led.proof_quote_wide to a shorter run of the same words that keeps their meaning.")
     return quote
 
 
+def recorded_line(facts):
+    """The longest line of the quote's own source the piece has on record: the quote, or the source's headline it is part of."""
+    quote, entry = source_quote(facts), source_of(facts)[1]
+    return bill_truth.shortened(quote, [bill_truth.title_of(entry)] if entry is not None else [], "image_led.proof_quote")[2] or quote
+
+
 def cuts(facts, fmt):
     """(whether words are left out before the quote this cover sets, whether after it). A full stop that closes the source's
     line is not a word left out."""
-    whole, said = (" ".join(text.split()) for text in (source_quote(facts), cover_quote(facts, fmt)))
-    at = whole.find(said)
-    return at > 0, bool(re.search(r"\w", whole[at + len(said):]))
+    before, after, _ = bill_truth.shortened(cover_quote(facts, fmt), [recorded_line(facts)], "The quote")
+    return before, after
 
 
 def quoted(facts, fmt):
     """The quote as a cover sets it. A shortened one stands in quotation marks with three dots wherever words were left
     out, so nobody takes the piece for the whole."""
     before, after = cuts(facts, fmt)
-    said = marked(cover_quote(facts, fmt), facts["image_led"].get("proof_mark"))
+    words, keep = cover_quote(facts, fmt), facts["image_led"].get("proof_keep") or []
+    # Words the maker wants on one line ("stalking horse purchaser"): no rule of breaks can know that they are one thing.
+    for phrase in [keep] if isinstance(keep, str) else keep:
+        if source_quote(facts) and not bill_truth.clause_at(source_quote(facts), phrase, "image_led.proof_keep"):
+            raise ValueError(f'image_led.proof_keep names words that stay on one line, and "{phrase}" is not in the quote.')
+        words = bill_truth.held(words, phrase)
+    said = marked(words, facts["image_led"].get("proof_mark"))
     if not (before or after):
         return said
     return ("\u201c" + "\u2026" * before) + said + ("\u2026" * after + "\u201d")
@@ -152,7 +164,7 @@ def quote_record(facts, fmt):
     said = typeset(cover_quote(facts, fmt))
     if before or after:
         said = "\u201c" + "\u2026" * before + said + "\u2026" * after + "\u201d"
-    return {"set": said, "source_line": source_quote(facts), "shortened": before or after}
+    return {"set": said, "source_line": recorded_line(facts), "shortened": before or after}
 
 
 def source_of(facts):
@@ -173,6 +185,32 @@ def check_source(facts):
         raise ValueError(f"image_led.proof_caption: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise.")
 
 
+def check_figure(facts):
+    """Refuse a figure with no source of the piece, or one whose caption gives it to an outlet its source is not."""
+    figure, sources = facts["image_led"]["figure"], facts.get("sources") or {}
+    if figure.get("source") not in sources:
+        raise ValueError(f"image_led.figure.source names no source of the piece ({', '.join(sources) or 'none recorded'}): a figure says where "
+                         "it is from, so it can be checked.")
+    said, entry = " ".join([*lines(figure["value"]), figure["caption"]]), sources[figure["source"]]
+    bill_truth.check_outlets(said, [entry], "image_led.figure.caption")
+    bill_truth.check_figure_unit(said, entry, "image_led.figure.value")
+
+
+def check_facts(facts, family):
+    """What is refused before anything is drawn: a quote or a figure that is not its source's."""
+    if family in ("evidence", "receipt"):
+        check_source(facts)
+    if family in ("figure", "number"):
+        check_figure(facts)
+        figure = facts["image_led"]["figure"]
+        value, headline = " ".join(lines(figure["value"])), " ".join(headline_rows(facts, "youtube" if family == "number" else "vertical", family)[0])
+        for where, others in (("image_led.figure.caption", figure["caption"]), ("the headline", headline)):
+            again = bill_truth.repeated(value, others)
+            if again and family == "number" or again and where != "the headline":
+                raise ValueError(f'The figure "{value}" says "{again}" again, which {where} already says on the same page. Say each thing once: '
+                                 "change the headline or the caption, or use another figure of the source.")
+
+
 def still_position(facts, fmt, family):
     """(position, where it came from) of the photograph's subject in one format."""
     art = facts.get("image_led", {})
@@ -183,31 +221,58 @@ def still_position(facts, fmt, family):
     return (art[key], "image_led." + key) if key in art else ([50, 50], "default")
 
 
+def crosses(still, position):
+    """Whether something in the photograph stands in the strip a tall cover shows over its words, and so would be cut in two
+    by them. A plain ground, shaded or not, has no edges in it; a subject, or a room, does."""
+    wide, tall = OUTPUTS["vertical"][1][0], sum(PANES)
+    with Image.open(still) as image:
+        image = image.convert("L")
+        scale = max(wide / image.width, tall / image.height)
+        left, top = ((image.width * scale - wide) * position[0] / 100, (image.height * scale - tall) * position[1] / 100)
+        strip = image.crop(tuple(round(edge / scale) for edge in (left, top, left + wide, top + PANES[0]))).resize((270, 74), Image.LANCZOS)
+    pixels = list(strip.filter(ImageFilter.GaussianBlur(1)).tobytes())
+    edges = sum(1 for y in range(1, 73) for x in range(1, 269)
+                if ((pixels[y * 270 + x + 1] - pixels[y * 270 + x - 1]) ** 2 + (pixels[(y + 1) * 270 + x] - pixels[(y - 1) * 270 + x]) ** 2) ** .5 > 8)
+    return edges > 20   # of 19,296: a finger's width of an edge
+
+
 def compare(facts):
     line, entry = source_of(facts)
     return compare_line(source_quote(facts), typeset(line), entry)
 
 
-def warnings(facts, fmt, family, shown=None):
+def compare_figure(facts):
+    figure = facts["image_led"]["figure"]
+    return bill_truth.compare_figure(" ".join([*lines(figure["value"]), figure["caption"]]), facts["sources"][figure["source"]])
+
+
+def warnings(facts, fmt, family, shown=None, marked_with=None):
     """What a maker must look at and answer before the hand-off, although nothing is refused for it. `shown` is the share of the
-    photograph's height the page kept."""
-    if family == "evidence":
-        quote = quote_record(facts, fmt)
-        if quote["shortened"]:
-            return [compare(facts), f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
-                    "Check that the short one means the same."]
-        return [compare(facts)]
+    photograph's height the page kept; `marked_with` is what to compare about the company's mark that was drawn."""
+    notes = [compare(facts)] if family in ("evidence", "receipt") else [compare_figure(facts)] if family in ("figure", "number") else []
+    if family in ("evidence", "receipt") and (quote := quote_record(facts, fmt))["shortened"]:
+        notes.append(f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
+                     "Check that the short one means the same.")
+    elif family in ("evidence", "receipt") and (late := bill_truth.opens_late(source_quote(facts))):
+        notes.append(late)
+    if marked_with:
+        notes.append(f"{fmt}: {marked_with}")
+    # A figure in the headline is the piece's own claim: where neither the quote nor the figure under it says it, nothing here backs it.
+    figure = facts.get("image_led", {}).get("figure") or {}
+    backed = " ".join([*(lines(figure["value"]) if figure.get("value") else []), str(figure.get("caption") or "")]) if family in ("figure", "number") else \
+        source_quote(facts) or "" if family in ("evidence", "receipt") else ""
+    held = [bill_truth.figure_key(q) for q in bill_truth.quantities(backed)]
+    said = [q["said"] for q in bill_truth.quantities(" ".join(headline_rows(facts, fmt, family)[0])) if not q["year"] and bill_truth.figure_key(q) not in held]
+    if said and not (family == "number"):
+        notes.append(f"{fmt}: the headline states {' and '.join(said)}, which nothing else on this cover backs: compare it with the piece's sources")
     if family in ("figure", "receipt") and fmt == "carousel" and shown is not None and shown < .5 \
             and still_position(facts, fmt, family)[1] == "default":
-        note = (f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
-                "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
-        return [compare(facts), note] if family == "receipt" else [note]
-    if family == "receipt":
-        return [compare(facts)]
+        notes.append(f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
+                     "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
     if family == "number" and still_position(facts, fmt, family)[1] == "default":
-        return [f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
-                f"image_led.positions.{fmt} to the subject's x and y percentages."]
-    return []
+        notes.append(f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
+                     f"image_led.positions.{fmt} to the subject's x and y percentages.")
+    return notes
 
 
 def pale(facts):
@@ -287,7 +352,7 @@ def refusal(facts, fmt, family, reason):
     return f"{fmt}: {text}."
 
 
-def receipt(facts, channel, family, drawn):
+def receipt(facts, channel, family, drawn, base=None):
     """What the receipt says about one drawn file beyond v5's fields: the breaks and the photograph's position, which a
     maker overrides with image_led.breaks.<format> and image_led.positions.<format>, and what to look at."""
     fmt = "vertical" if channel == "tall" else channel
@@ -300,13 +365,15 @@ def receipt(facts, channel, family, drawn):
         title, address = source_entry(entry)
         item["quote"] = {**quote_record(facts, fmt), "outlet": line, "source": facts["cover"]["proof"]["source"],
                          "source_entry": title, "address": address}
+    beside = None
     if drawn["logos"]:
         item["logos"] = drawn["logos"]
+        beside = company_beside(facts, fmt, family, headline_rows(facts, fmt, family)[0], base)[1]
     if drawn.get("left_out"):
         name, why = drawn["left_out"]
         item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else
                          "beside these words it would stand under 40% of their height") + ". Its symbol may fit where its wordmark does not"]
-    return {"item": item, "warnings": warnings(facts, fmt, family, drawn.get("photo_share"))}
+    return {"item": item, "warnings": warnings(facts, fmt, family, drawn.get("photo_share"), beside)}
 
 
 def photo_first(facts):
@@ -352,6 +419,45 @@ def leaner(html):
             return
 
 
+def company_beside(facts, fmt, family, rows, base=None):
+    """([the company whose mark may stand beside this cover's words], what a person must compare about it, or None).
+
+    Beside a headline or a figure stands the company those very words name. Where they name none, it is the one the maker
+    names (image_led.logo_names) or the only company of the story, and never the first of several. A mark never stands
+    beside words about another company, in the piece's own list or not (bill_truth.KNOWN)."""
+    art, cover = facts.get("image_led", {}), facts["cover"]
+    named = cover.get("rows") or []
+    if art.get("logo_names") is not None:
+        named = [next(row for row in named if row["name"] == name) for name in art["logo_names"]]
+    fig = art["figure"] if family in ("figure", "number") else None
+    figure = " ".join([*lines(fig["value"]), fig["caption"]]) if fig else ""
+    words = figure if family == "figure" and fmt == "vertical" else " ".join(rows)
+    known = [*named, *(row for row in cover.get("strip") or [] if art.get("logo_names") is None)]
+    said = {row["name"]: row for row in known if bill_truth.named_in(words, row["name"])}
+    # Words that name two companies ("Muse vs Grok Bot") take neither mark: one of the two would stand beside the wrong one.
+    if len(said) > 1 or said and bill_truth.others_named(words, list(said)):
+        return [], None
+    def file_note(row):
+        path = logo_path(base, row["logo"]) if base and row.get("logo") else None
+        return path and bill_truth.check_logo_file(row["name"], path, "cover.rows")
+    if said:
+        row = next(iter(said.values()))
+        return [row], file_note(row)
+    lead = named[:1] if art.get("logo_names") or len(named) == 1 else []
+    if not lead:
+        return [], None
+    # The words beside it name nobody the piece lists: they may still name somebody else, and so may the rest of the page.
+    page = " ".join([" ".join(rows), figure, cover_quote(facts, fmt) if family in ("evidence", "receipt") else ""])
+    try:
+        for text in (words, page):
+            note = bill_truth.check_mark(text, lead[0]["name"], "image_led.logo_names")
+    except bill_truth.Untrue:
+        if art.get("logo_names"):
+            raise
+        return [], None
+    return lead, " and ".join(line for line in (note, file_note(lead[0])) if line) or None
+
+
 def document(facts, base, fmt, family, still=None, proof=None):
     if family not in FAMILIES:
         raise ValueError(f"The News Bill look has no {family} cover. Draw this piece with --look v5.")
@@ -378,23 +484,17 @@ def document(facts, base, fmt, family, still=None, proof=None):
         data.update(still=image_uri(still), position=f"{x}% {y}%")
         # A tall cover's words stand on a block laid across one photograph: its top shows behind the platforms' bars,
         # where no word may go, and the rest under the block. Nothing of the picture is hidden, and none of it is twice.
-        image = f'<img class="ph" src="{data["still"]}" style="height:calc({PANES[0] + PANES[1]}px + var(--lift));object-position:{data["position"]}'
-        data["panes"] = (f'<div class="abs" style="left:0;right:0;top:0;height:{PANES[0]}px;overflow:hidden">{image}"></div>'
+        # That is only for a plain top. Where something stands in it, the words would cut it in two and leave a stray piece
+        # over the headline: the photograph then stands whole under the words, and the top is the series colour.
+        whole = fmt == "vertical" and crosses(still, (x, y))
+        over = 0 if whole else PANES[0]
+        image = f'<img class="ph" src="{data["still"]}" style="height:calc({over + PANES[1]}px + var(--lift));object-position:{data["position"]}'
+        data["panes"] = ("" if whole else f'<div class="abs" style="left:0;right:0;top:0;height:{PANES[0]}px;overflow:hidden">{image}"></div>') + (
                          f'<div class="abs" style="left:0;right:0;bottom:0;height:calc({PANES[1]}px + var(--lift));overflow:hidden">'
-                         f'{image};margin-top:-{PANES[0]}px"></div>')
+                         f'{image};margin-top:-{over}px"></div>')
     logos = []
-    # The story's company, in ink, from the piece's own logo file: beside a figure, or beside a line too short to fill.
-    named = cover.get("rows") or []
-    if art.get("logo_names") is not None:
-        named = [next(row for row in named if row["name"] == name) for name in art["logo_names"]]
-    # Beside a headline or a figure stands the company those very words name. Where they name none, it is the one the maker
-    # names (image_led.logo_names) or the only company of the story, and never the first of several.
-    words = " ".join([*lines(fig["value"]), fig["caption"]]) if family == "figure" and fmt == "vertical" and (fig := art["figure"]) else " ".join(rows)
-    known = [*named, *(row for row in cover.get("strip") or [] if art.get("logo_names") is None)]
-    said = {row["name"]: row for row in [*named, *known] if names_company(words, row["name"])}
-    # Words that name two companies ("Muse vs Grok Bot") take neither mark: one of the two would stand beside the wrong one.
-    lead = list(said.values()) if said else named if art.get("logo_names") or len(named) == 1 else []
-    lead = [] if len(said) > 1 else lead[:1]
+    check_facts(facts, family)
+    lead, _ = company_beside(facts, fmt, family, rows, base)
 
     file = logo_path(base, lead[0]["logo"]) if lead and lead[0].get("logo") else None
 
@@ -405,7 +505,6 @@ def document(facts, base, fmt, family, still=None, proof=None):
                 f'style="--logo:url({data_uri(file)});{style}"></div>')
     data["company"] = company("", 'id="company" hidden ') if file and (fmt in ("vertical", "carousel") or family == "evidence") else ""
     if family in ("evidence", "receipt"):
-        check_source(facts)
         data.update(quote=quoted(facts, fmt),
                     source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
     if family in ("number", "figure"):

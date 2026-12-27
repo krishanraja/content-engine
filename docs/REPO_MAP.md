@@ -5874,6 +5874,7 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 - `const ENDING_SAFE`
 - `function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string)`
 - `const BILL_LANDING`
+- `function accentRoom(line: string): { over: number; under: number }`
 - `interface BillLandingLayout`
 - `function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string, face?: EngineBeat[…`
 - `function landingBeatAt(props: EngineRenderProps, frame: number): LandingBeat | null`

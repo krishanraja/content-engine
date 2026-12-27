@@ -48,6 +48,10 @@ try {
     const page = await browser.newPage({ deviceScaleFactor: 2 })  // sharp on high-density screens, as the pack figures were
     await page.goto(pathToFileURL(src).href)
     await page.evaluate(() => document.fonts.ready)
+    // The News Bill's figures are measured by their words, so every face the page declares is there before anything is measured.
+    await page.evaluate(async () => {
+      if (document.querySelector('link[href*="figure-news-bill"]')) await Promise.all([...document.fonts].map(face => face.load()))
+    })
     const size = await page.evaluate(() => {
       const b = document.body.getBoundingClientRect()
       return { w: Math.round(b.width), h: Math.round(b.height) }
@@ -61,6 +65,19 @@ try {
         if (!r.width || !r.height) continue
         if (r.right > w + 1 || r.bottom > h + 1 || r.left < -1 || r.top < -1) out.push(`${el.className || el.tagName}: outside the frame`)
         if (el.scrollWidth > el.clientWidth + 2 && getComputedStyle(el).overflow !== 'visible') out.push(`${el.className || el.tagName}: words overflow`)
+      }
+      // In the News Bill look a line that does not wrap keeps its box's width, so its words are measured, not its box.
+      if (document.querySelector('link[href*="figure-news-bill"]')) {
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+        for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+          if (!node.data.trim()) continue
+          const range = document.createRange(); range.selectNodeContents(node)
+          // The page's margin is on each block of the page, so the block that holds the words says where they stop.
+          const block = node.parentElement.closest('.wrap > *'), edge = block ? block.getBoundingClientRect().right - parseFloat(getComputedStyle(block).paddingRight) : w
+          for (const r of range.getClientRects()) {
+            if (r.right > edge + 2 || r.left < -1 || r.bottom > h + 1) { out.push(`"${node.data.trim()}" runs ${Math.round(r.right - edge)} px past the page's margin: set it smaller or shorten it`); break }
+          }
+        }
       }
       // A card's words never run past the card's own edge (a fixed-height box with too much in it).
       for (const box of document.querySelectorAll('.card, .col, .rcpt, .step')) {

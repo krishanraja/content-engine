@@ -16,16 +16,19 @@ body{position:relative;font:480 26px/1.36 'Epunda Slab',Rockwell,serif;letter-sp
 .wrap>h1{padding:44px 60px 0;max-width:none;background:var(--series)}
 .wrap>h1+.sub{padding:14px 60px 36px;background:var(--series);margin:0 0 40px}
 .wrap>*:not(h1):not(.sub){margin-left:60px;margin-right:60px}
-h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:0;word-spacing:0;text-wrap:balance}
+h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-indent:-.03em;text-transform:uppercase;letter-spacing:0;word-spacing:0;text-wrap:balance}
 .sub{font-size:30px;line-height:1.3;font-weight:560;text-wrap:balance}
 .k{font-size:24px;line-height:1.25;font-weight:700}
 .t{font-size:32px;line-height:1.16;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
 .small{font-size:24px;line-height:1.38}
-.big{font:400 118px/1.04 Anton,Impact,sans-serif;letter-spacing:0;word-spacing:0;white-space:nowrap}
+.big{font:400 118px/1.04 Anton,Impact,sans-serif;letter-spacing:0;word-spacing:0;white-space:nowrap;text-indent:-.03em}
+/* A block starts on the column's own edge. */
+.big:has(.up){text-indent:0}
+.k+.big{margin-top:14px}
 .mid{font:400 58px/1.08 Anton,Impact,sans-serif;letter-spacing:0;word-spacing:0}
 /* What changed for the better takes the solid block; what got worse stays plain ink. Never a coloured word. */
 .up{background:linear-gradient(var(--series),var(--series)) 0 60%/100% 78% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .08em;margin:0 -.08em;width:max-content;max-width:100%}
-.big .up,.mid .up{background-size:100% 64%;background-position:0 50%}
+.big .up,.mid .up{background-size:100% 64%;background-position:0 50%;margin-left:0}
 .down{color:var(--ink)}
 .dim{opacity:.55}
 /* Labels in a row keep two lines, so the numbers under them stand on one line. */
@@ -38,12 +41,15 @@ h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
 .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:30px}
 .pill{display:inline-block;font-size:22px;font-weight:700;background:var(--series);padding:4px 12px 8px;margin:0 8px 8px 0}
-/* A bar drawn to the true ratio: the width is the number. */
+/* A bar drawn to the true ratio. */
 .bar{height:56px;background:rgba(12,21,18,.14);margin:10px 0 12px}
 .bar i{display:block;height:100%;background:var(--ink)}
-/* A fall: what is left is solid to its true width, and what was lost stands beside it in outline.
-     <div class="bar fall"><i style="width:70%"></i></div>   for a fall of 30% */
-.bar.fall{background:none;border:4px solid var(--ink)}
+/* Solid ink is the number printed beside the bar, on every bar of the page, and both parts are named under it, a fall too:
+     <div class="big">30%</div><div class="bar"><i style="width:30%"></i></div>
+     <div class="parts"><span>fewer queries</span><span>still sent</span></div>
+   figure_check.py refuses a bar whose solid part is another number, and one whose parts have no names. */
+.parts{display:flex;justify-content:space-between;gap:24px;font-size:22px;line-height:1.25;font-weight:560}
+.parts span+span{text-align:right}
 .quote{font:400 74px/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;word-spacing:0;margin-top:0;text-wrap:balance}
 /* A dated line: solid blocks on one rule, each dated where it stands. */
 .line{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:36px;border-top:4px solid var(--ink)}

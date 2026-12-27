@@ -158,6 +158,10 @@ class EditionLook(unittest.TestCase):
         self.assertIn('.go{display:block', page)
         self.assertRegex(page, '<span class="go"><a [^>]*>Watch the 5-minute video</a></span>')
 
+    def test_on_a_phone_the_words_take_the_whole_column(self):
+        phone = self.page.partition('@media(max-width:480px){')[2].partition('</style>')[0]
+        self.assertIn('.lab:not(.first),.lab:not(.first)+td{display:block;width:100%!important', phone)
+
     def test_a_look_nobody_drew_is_refused_in_one_plain_line(self):
         with tempfile.TemporaryDirectory() as tmp:
             draft = Path(tmp) / 'edition.json'

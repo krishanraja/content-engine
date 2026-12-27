@@ -45,31 +45,39 @@ export function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: st
 export const BILL_LANDING = {
   // The question: Anton capitals. Each line grows from the size the words were broken at until it fills the measure, or
   // until it is lineGrow times that size, so a short last line is never a shout.
-  questionSize: 137, lineGrow: 1.35, questionLineHeight: 1, questionLetterSpacingEm: 0,
+  questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.95, questionLetterSpacingEm: 0,
   // What this shows: Epunda Slab 480.
-  showsSize: 69, showsLineHeight: 1.12, showsLetterSpacingEm: -0.01, showsWeight: 480,
-  gap: 26, paddingTop: 44, paddingBottom: 46,
+  showsSize: 69, showsLineHeight: 1.1, showsLetterSpacingEm: -0.01, showsWeight: 480,
+  gap: 20, paddingTop: 44, paddingBottom: 26,
   // When the words are long (the contract allows 200 and 300 characters) the sizes step down, the question to half at
-  // most and the support line to 44 px at least; the pair that gives up least of both is taken, the question winning a tie.
+  // most and the support line to 44 px at least. Of the settings that fit, the one whose question fills most of the measure
+  // is taken, then the one that sets both largest.
   questionScales: [1, 0.96, 0.92, 0.88, 0.84, 0.8, 0.76, 0.72, 0.68, 0.64, 0.6, 0.56, 0.52, 0.5],
   showsScales: [1, 0.92, 0.84, 0.76, 0.68, 0.64],
   // The question stays the larger line by half again at least, so it is always the one read first.
   questionOverShows: 1.5,
   wideWidth: 1600,
-  // The tall words' box: x 100 to 860, as the look's caption; y 280 to 1320, between the account row and Instagram's caption.
-  tallWords: { left: 100, right: 860, top: 280, bottom: 1320 },
+  // The tall words' box: x 100 to 860, as the look's caption; y 272 to 1320, between the account row and Instagram's caption.
+  tallWords: { left: 100, right: 860, top: 272, bottom: 1320 },
   // What the band leaves between itself and his face box. The box stops at his hairline or a little over it: on his 29
   // November take (box 363 px tall, top y 668) his hair starts between y 623 and 648, up to an eighth of the box over
   // it. So the band keeps a fifth of the box's own height clear over it, which holds at any framing, and 80 px under his chin.
   hairShare: 0.2, underChin: 80,
 } as const
 
+/** The room an accent takes over a line of capitals, as a share of the type's size: Anton's É stands .24 em over its H and
+ *  its Å .37, where the lines are set .09 em apart. And what a cedilla hangs under the last line. */
+export function accentRoom(line: string): { over: number; under: number } {
+  const marks = line.toUpperCase().normalize('NFD')
+  return { over: /\u030a/.test(marks) ? 0.38 : /[\u0300-\u0304\u0306-\u0309\u030b-\u0315]/.test(marks) ? 0.25 : 0, under: /[\u0326-\u0328]/.test(marks) ? 0.25 : 0 }
+}
+
 export interface BillLandingLayout {
   left: number; top: number; width: number; height: number
   band: { left: number; top: number; width: number; height: number }
   /** The words' box: what must sit inside the safe area. */
   box: { left: number; top: number; width: number; height: number }
-  questionLines: string[]; questionSizes: number[]; showsSize: number; showsLines: string[]
+  questionLines: string[]; questionSizes: number[]; /** px over each question line for its accents, and under the last. */ questionOver: number[]; questionUnder: number; showsSize: number; showsLines: string[]
 }
 
 export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string, face?: EngineBeat['faceKeepOut']): BillLandingLayout {
@@ -81,30 +89,43 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
     : { left: (canvasWidth - c.wideWidth) / 2, right: (canvasWidth + c.wideWidth) / 2, top: safe.topPx + 60, bottom: canvasHeight - safe.bottomPx - 60 }
   const { left } = words, width = words.right - words.left
   const tracked = c.questionLetterSpacingEm
-  const at = (grow: number) => ([q, s]: readonly [number, number]) => {
+  const at = (grow: number | 'measure') => ([q, s]: readonly [number, number]) => {
     const base = Math.floor(c.questionSize * q), showsSize = Math.round(c.showsSize * s)
     const questionLines = balanceWords('anton', openQuestion.toUpperCase(), base, width, tracked).map((line) => line.join(' '))
-    const questionSizes = questionLines.map((line) => Math.floor(Math.min(base * grow, base * width / textWidth('anton', typeset(line), base, tracked))))
+    // The size at which each line meets the measure. `measure` takes every line there, however small the size its words were
+    // broken at, a short line no more than lineGrow times the smallest one.
+    const full = questionLines.map((line) => base * width / textWidth('anton', typeset(line), base, tracked))
+    const most = grow === 'measure' ? Math.min(c.questionSize, ...full) * c.lineGrow : base * grow
+    const questionSizes = full.map((size) => Math.floor(Math.min(most, size)))
     const showsLines = balanceWords('epunda480', shows, showsSize, width, c.showsLetterSpacingEm).map((line) => line.join(' '))
-    const height = questionSizes.reduce((sum, size) => sum + size * c.questionLineHeight, 0) + c.gap + showsLines.length * showsSize * c.showsLineHeight
-    return { q, s, questionSizes, showsSize, questionLines, showsLines, height }
+    // Lines without an accent stand where they always did.
+    const rooms = questionLines.map(accentRoom)
+    const questionOver = rooms.map((room, i) => Math.ceil(room.over * questionSizes[i]! + (i ? rooms[i - 1]!.under * questionSizes[i - 1]! : 0)))
+    const questionUnder = Math.ceil(rooms.at(-1)!.under * questionSizes.at(-1)!)
+    const height = questionSizes.reduce((sum, size, i) => sum + size * c.questionLineHeight + questionOver[i]!, 0) + questionUnder + c.gap + showsLines.length * showsSize * c.showsLineHeight
+    // How much of the measure the question fills, then how large both are: a question over half a band of plain colour is a
+    // caption, not a bill.
+    const fill = questionSizes.reduce((sum, size, i) => sum + Math.min(1, size / full[i]!), 0) / full.length
+    const worth = 3 * fill + questionSizes.reduce((sum, size) => sum + size, 0) / full.length / c.questionSize + s
+    return { q, s, worth, questionOver, questionUnder, questionSizes, showsSize, questionLines, showsLines, height }
   }
   const pairs = c.questionScales.flatMap((q) => c.showsScales.map((s) => [q, s] as const))
     .sort((a, b) => (2 - a[0] - a[1]) - (2 - b[0] - b[1]) || b[0] - a[0])
-  // Only the longest words the contract allows need the second pass, where no line grows.
-  const tried = [...pairs.map(at(c.lineGrow)), ...pairs.map(at(1))].filter((t) => Math.min(...t.questionSizes) >= t.showsSize * c.questionOverShows)
+  // Only the longest words the contract allows need the last pass, where no line grows.
+  const tried = [...pairs.map(at('measure')), ...pairs.map(at(c.lineGrow)), ...pairs.map(at(1))].filter((t) => Math.min(...t.questionSizes) >= t.showsSize * c.questionOverShows)
   // Where the words may stand. With his face known: under his chin or over his head, whichever sets them larger. With no
   // face on the beat the tall band starts no higher than the v5 card does (HOUSE.landing.top) while the words fit under
   // it, and climbs only for longer ones. On a wide frame with no face, or no room beside it, they stand in the middle.
+  const fitting = (height: number) => tried.filter((t) => t.height <= height).reduce<typeof tried[number] | undefined>((kept, t) => (!kept || t.worth > kept.worth + 1e-6 ? t : kept), undefined)
   const places: { top: number; bottom: number; hold: 'top' | 'bottom' | 'middle' }[] = face
     ? [{ top: face.top + face.height + c.underChin + c.paddingTop, bottom: words.bottom, hold: 'bottom' },
        { top: words.top, bottom: face.top - c.hairShare * face.height - c.paddingBottom, hold: 'bottom' }]
     : tall ? [{ top: HOUSE.landing.top + c.paddingTop, bottom: words.bottom, hold: 'bottom' }, { top: words.top, bottom: words.bottom, hold: 'bottom' }]
       : [{ top: words.top, bottom: words.bottom, hold: 'middle' }]
-  const best = places.map((place) => ({ place, fit: tried.find((t) => t.height <= place.bottom - place.top) }))
+  const best = places.map((place) => ({ place, fit: fitting(place.bottom - place.top) }))
     .filter((option) => option.fit)
-    .sort((a, b) => face ? b.fit!.q + b.fit!.s - a.fit!.q - a.fit!.s : 0)[0]
-    ?? (face && !tall ? { place: { top: words.top, bottom: words.bottom, hold: 'middle' as const }, fit: tried.find((t) => t.height <= words.bottom - words.top) } : undefined)
+    .sort((a, b) => face ? b.fit!.worth - a.fit!.worth : 0)[0]
+    ?? (face && !tall ? { place: { top: words.top, bottom: words.bottom, hold: 'middle' as const }, fit: fitting(words.bottom - words.top) } : undefined)
   const fit = best?.fit
   if (!best || !fit) {
     throw new Error('ve: the landing does not fit the safe area in the News Bill look at a readable size'
@@ -114,7 +135,7 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
   const top = best.place.top + (best.place.hold === 'middle' ? room / 2 : room)
   const band = { left: 0, top: top - c.paddingTop, width: canvasWidth, height: fit.height + c.paddingTop + c.paddingBottom }
   return { left, top, width, height: fit.height, band, box: { left, top, width, height: fit.height },
-    questionLines: fit.questionLines, questionSizes: fit.questionSizes, showsSize: fit.showsSize, showsLines: fit.showsLines }
+    questionLines: fit.questionLines, questionSizes: fit.questionSizes, questionOver: fit.questionOver, questionUnder: fit.questionUnder, showsSize: fit.showsSize, showsLines: fit.showsLines }
 }
 
 type LandingBeat = EngineBeat & { landing: NonNullable<EngineBeat['landing']> }
@@ -173,9 +194,9 @@ function BillLanding({ props, shows, openQuestion, face, arrival }: { props: Eng
       transform: `translateY(${(arrival - 1) * 40}px)`, opacity: arrival, pointerEvents: 'none' }}>
       <p data-open-question="" style={{ margin: 0, width: layout.width, fontFamily: HOUSE_FONTS.display, fontWeight: 400,
         lineHeight: c.questionLineHeight, letterSpacing: `${c.questionLetterSpacingEm}em`, textTransform: 'uppercase' }}>
-        {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap', fontSize: layout.questionSizes[i] }}>{typeset(line)}</span>)}
+        {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap', fontSize: layout.questionSizes[i], ...(layout.questionOver[i] ? { paddingTop: layout.questionOver[i] } : {}) }}>{typeset(line)}</span>)}
       </p>
-      <p data-shows="" style={{ margin: `${c.gap}px 0 0`, width: layout.width, fontFamily: SLAB_FONT, fontWeight: c.showsWeight, fontSize: layout.showsSize,
+      <p data-shows="" style={{ margin: `${c.gap + layout.questionUnder}px 0 0`, width: layout.width, fontFamily: SLAB_FONT, fontWeight: c.showsWeight, fontSize: layout.showsSize,
         lineHeight: c.showsLineHeight, letterSpacing: `${c.showsLetterSpacingEm}em`, fontVariantNumeric: 'lining-nums' }}>
         {layout.showsLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{typeset(line)}</span>)}
       </p>

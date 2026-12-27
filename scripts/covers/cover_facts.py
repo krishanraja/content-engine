@@ -18,8 +18,10 @@ LICENSE = re.compile(r"(?:public domain|cc0(?: 1\.0)?|cc by(?:-sa)?(?: [1-4]\.0|
 
 SHARE_ALIKE = re.compile(r"(?:\bsa\b|share.?alike)", re.I)
 # The licences a cover's photograph may carry. Anything else is refused, because a cover crops the picture and prints
-# words over it, on a channel that earns money.
-FREE_LICENCE = re.compile(r"(?:public domain|pd|cc0|cc by [1-4]\.\d)(?:\b.*)?", re.I)
+# words over it, on a channel that earns money. The name is matched whole: words after it that anybody could read as a doubt
+# ("Public domain, claimed", "CC0 requested") make it a licence nobody has.
+FREE_LICENCE = re.compile(r"(?:(?:in the |us |uk )?(?:public domain|pd)(?: mark(?: 1\.0)?| dedication)?|cc0(?: 1\.0)?(?: universal)?|cc by [1-4]\.\d(?: (?:international|generic|unported))?)"
+                          r"(?:,? \((?:published|taken|made|died|author died|expired)[^()?]*\d{4}[^()?]*\))?\.?", re.I)
 REFUSED_LICENCES = (
     (re.compile(r"\bnc\b|non.?commercial", re.I),
      "allows no commercial use, and this channel is a business"),
@@ -31,7 +33,9 @@ REFUSED_LICENCES = (
      "keeps all its rights, so nobody has said this cover may use it"),
     (re.compile(r"unknown|unlicen[cs]ed|not known|none|n/?a|unclear", re.I),
      "is not known, so nobody can say this cover may use it"),
-    (re.compile(r"cc.?by(?: ?-?sa)?", re.I),
+    (re.compile(r"\?|claim|disput|request|pending|probabl|possib|maybe|perhaps|assum|believ|likely|unconfirm|not (?:confirmed|granted)|own(?:s|ed) it", re.I),
+     "carries a doubt, so nobody has said this cover may use it"),
+    (re.compile(r"cc.?by(?: ?-?sa)?\W*$", re.I),
      "names no version: write it as its page does, for example CC BY 4.0"),
 )
 
@@ -75,18 +79,38 @@ def source_quote(facts):
 
 
 MONTHS = {name: n for n, name in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
-WHEN = re.compile(r"(?:\b(\d{1,2})\s+)?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{1,2})(?!\d))?(?:,?\s+(\d{4})\b)?", re.I)
+WHEN = re.compile(r"(?:\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?)?\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b\.?(?:\s+(\d{1,2})(?:st|nd|rd|th)?(?!\d))?(?:,?\s+(\d{4})\b)?", re.I)
+ISO = re.compile(r"(?<![\d-])((?:19|20)\d\d)-(\d{1,2})(?:-(\d{1,2}))?(?:T[\d:.]+(?:Z|[+-]\d\d:?\d\d)?)?(?![\d-])")
+# 09/04/2026 is April to one reader and September to another.
+TWO_WAYS = re.compile(r"(?<![\d/.-])\d{1,4}[/-]\d{1,2}[/-]\d{1,4}(?![\d/-])")
 # Words that say what kind of thing a source is, never whose it is.
 KINDS = {"the", "a", "an", "our", "own", "via", "per", "from", "newsroom", "blog", "website", "page", "launch", "data", "filing", "official"}
 
 
 def _dates(text):
-    """[(day, month, year)] a line names, each part None where the line leaves it out. A year alone counts as one."""
+    """([(day, month, year)] a line names, the line without them). Each part is None where the line leaves it out. A year
+    alone counts as one. "2026-04-09" is read whole. A date that two readers would read as two days is a ValueError."""
     found, rest = [], text
-    for hit in WHEN.finditer(text):
+    for hit in ISO.finditer(text):
+        year, month, day = (int(part) if part else None for part in hit.groups())
+        try:
+            date(year, month, day or 1)
+        except ValueError:
+            raise ValueError(f'"{hit.group()}" is not a day in any calendar') from None
+        found.append((day, month, year))
+        rest = rest.replace(hit.group(), " ", 1)
+    unsure = TWO_WAYS.search(rest)
+    if unsure:
+        raise ValueError(f'the date "{unsure.group()}" is one day to one reader and another to the next: write it as 2026-04-09 or 9 April 2026')
+    for hit in WHEN.finditer(rest):
         day, month, after, year = hit.groups()
         if day or after or year:   # "May" with nothing beside it is a word
-            found.append((int(day or after) if day or after else None, MONTHS[month[:3].casefold()], int(year) if year else None))
+            day, month = int(day or after) if day or after else None, MONTHS[month[:3].casefold()]
+            try:
+                date(int(year or 2024), month, day or 1)
+            except ValueError:
+                raise ValueError(f'"{hit.group().strip()}" is not a day in any calendar') from None
+            found.append((day, month, int(year) if year else None))
             rest = rest.replace(hit.group(), " ", 1)
     if not found:
         for year in re.findall(r"\b(?:19|20)\d\d\b", text):
@@ -120,14 +144,26 @@ def source_mismatch(line, entry):
     title, _ = source_entry(entry)
     if not title:
         return "the piece records nothing about this source, so its outlet and date cannot be checked"
-    dates, named = _dates(line)
     start = title.partition(":")[0] if ":" in title else title
-    # The date is the one the entry opens with. One further on may be a day the story is about.
-    known, plain = _dates(start)[0] or _dates(title)[0], _dates(title)[1]
+    try:
+        dates, named = _dates(line)
+        plain = _dates(title)[1]
+        # The date is the one the entry opens with, or the one it ends on in brackets or after a comma. One inside its
+        # title is a day the story is about, and is nobody's date of publication.
+        closing = re.search(r"[,(]\s*([^,(]*\d{4})\)?\.?$", title)
+        ended = _dates(closing[1]) if closing else ([], "")
+        known = _dates(start)[0] or ([] if re.search(r"\w", ended[1]) else ended[0])
+    except ValueError as error:
+        return str(error)
     for day, month, year in dates:
-        if not any(all(a is None or b is None or a == b for a, b in zip((day, month, year), other)) for other in known):
-            return f'the date in "{line}" is not one the source\'s own entry gives ("{title}")'
-    if _dates(start)[0] and not dates:
+        if any(all(mine is None or mine == its for mine, its in zip((day, month, year), other)) for other in known):
+            continue
+        if any(all(mine is None or its is None or mine == its for mine, its in zip((day, month, year), other)) for other in known):
+            return f'the date in "{line}" says more than the source\'s own entry does ("{title}"): record the full date in the entry, from the page'
+        if not known:
+            return f'the date in "{line}" cannot be checked, because the source\'s own entry records none ("{title}")'
+        return f'the date in "{line}" is not one the source\'s own entry gives ("{title}")'
+    if known and not dates:
         return f'"{line}" leaves out the date the source\'s own entry gives ("{title}")'
     # A comma inside brackets or a date parts nothing: the dates are already gone.
     parts = [_names(part) for part in re.split(r"[,()]", named) if re.search(r"\w", part)]
@@ -219,6 +255,7 @@ def still_credit(name, record):
     if str(record.get("made_for") or "").strip():
         return None
     artist, licence, page = (str(record.get(k) or "").strip() for k in ("artist", "license", "file_page"))
+    licence = re.sub(r"^cc[ -]by[ -](?=[1-4]\.\d)", "CC BY ", licence, flags=re.I)   # "CC-BY-4.0" is the same licence
     paid = paid_licence(Path(name).name, record)
     if paid and not licence:
         licence = f"licensed from {paid['from']}"

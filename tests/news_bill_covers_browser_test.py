@@ -69,6 +69,21 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("evidence", "passed", []))
         self.assertEqual([row["safe_area"] for row in record["files"]], [[], []])
 
+    def test_no_word_of_a_caption_stands_alone_before_a_long_name(self):
+        # "of Gemini 4 Argon" held together left "price" on a line of its own beside the figure.
+        self.facts["image_led"]["figure"].update(value=["$2"], caption="per million input tokens: the introductory price of Gemini 4 Argon")
+        _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ("vertical",))
+        self.assertEqual((record["families"]["vertical"], record["status"], record["issues"]), ("figure", "passed", []))
+        regions = [r for r in next(row for row in record["files"] if row["format"] == "vertical")["regions"] if r["role"] == "text"]
+        rows = {}
+        for r in regions:
+            if r["left"] >= 560 and r["bottom"] < 860:   # the caption beside the figure
+                left, right = rows.get(r["top"], (9999, 0))
+                rows[r["top"]] = min(left, r["left"]), max(right, r["right"])
+        wide = [right - left for _, (left, right) in sorted(rows.items())]
+        self.assertGreaterEqual(len(wide), 3)
+        self.assertGreater(min(wide[:-1]), 140, wide)   # "price" alone is 105
+
     def test_both_sets_pass_every_gate_and_the_reported_boxes_are_the_ink(self):
         for previous, families in (({}, {"wide": "evidence", "vertical": "receipt"}),
                                    ({"wide": "evidence", "vertical": "receipt"}, {"wide": "number", "vertical": "figure"})):
@@ -131,7 +146,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         return out, {row["format"]: row for row in record["files"]}
 
     def test_a_short_headline_never_pushes_the_mark_off_the_page(self):
-        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>')
+        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h70v30h30v70H0z"/></svg>')
         seen = self.regions()
         for logo in (True, False):
             self.facts["cover"]["rows"] = [{"name": "Acme", "logo": "logo.svg"}] if logo else []
@@ -157,6 +172,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 # A line is either full or clearly short: never a near miss.
                 self.assertFalse(.96 * 908 < r["right"] - r["left"] < 908 - 2, headline)
         # "No. 2" is a short number: beside it the caption takes the rest of the measure, on both wide covers.
+        self.facts["sources"]["s1"][0] = "The Journal, 9 April 2026: the song reached No. 2"
         self.facts["image_led"]["figure"] = {"value": "No. 2", "caption": "Official Singles Chart peak", "source": "s1"}
         self.facts["image_led"]["positions"] = {f: [50, 50] for f in OUTPUTS}
         _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ["wide"])
@@ -221,7 +237,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def test_a_quote_breaks_evenly_and_never_through_its_highlight(self):
         # The 12 October quote: its first line stood at 22% of the measure, "v6, a new", and its highlight was cut in two.
-        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>')
+        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h70v30h30v70H0z"/></svg>')
         self.facts["cover"]["rows"] = [{"name": "Acme", "logo": "logo.svg"}]
         for words, mark, fmt, family in (
                 (self.WARNER, "including Warner Music Group", "carousel", "receipt"),
@@ -299,7 +315,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def test_a_company_mark_far_smaller_than_its_words_is_left_out_and_said(self):
         # A wide wordmark beside a tall figure is a scrap of lettering.
-        (self.base / "wide.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100"><path d="M0 0h900v100H0z"/></svg>')
+        (self.base / "wide.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100"><path d="M0 0h870v30h30v70H0z"/></svg>')
         self.facts["cover"]["rows"] = [{"name": "Longname", "logo": "wide.svg"}]
         self.facts["thumbs"]["headline"] = ["WHO GETS", "PAID?"]
         seen = self.regions()

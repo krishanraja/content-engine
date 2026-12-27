@@ -315,7 +315,9 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
              'body{font-variant-numeric:lining-nums;text-wrap:pretty;-webkit-text-size-adjust:100%}'
              'h1,h2,h3{text-wrap:balance}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}'
              f'@media(max-width:480px){{.pad{{padding-left:20px!important;padding-right:20px!important}}.first{{padding-left:20px!important;width:{PHONE_LABEL + 20}px!important}}.end{{padding-right:20px!important}}'
-             '.lab:not(.first){width:' + str(PHONE_LABEL) + 'px!important}.lab{padding-right:16px!important;box-sizing:border-box}'
+             # A piece's label and a story's source stand over their words on a phone, so the words take the whole column.
+             '.lab{padding-right:16px!important;box-sizing:border-box}.lab:not(.first),.lab:not(.first)+td{display:block;width:100%!important;box-sizing:border-box}'
+             '.lab:not(.first){padding-right:0!important;padding-bottom:0!important}.lab:not(.first)+td{padding-top:4px!important;border-top:0!important}'
              # One link to a line on a phone, so none breaks in two.
              '.go{display:block;padding:3px 0}.gap{display:none!important}' + ''.join(f'.f{n}{{font-size:{n}px!important}}' for n in sorted(fitted)) + '.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
     return '\n'.join([

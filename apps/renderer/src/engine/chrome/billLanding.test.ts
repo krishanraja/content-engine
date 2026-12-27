@@ -189,6 +189,39 @@ describe('the tall landing and what stands round it', () => {
   })
 })
 
+describe('the words of a landing that are hard to set', () => {
+  // How far Anton's own letters reach over its capitals (0.86 em) and under the line, read from the face.
+  const OVER = { É: 0.241, Ë: 0.194, Ñ: 0.212, Å: 0.369 }, UNDER = { Ç: 0.309 }
+  it('gives an accent room over its line and a cedilla room under it, so no line touches the one above', () => {
+    for (const aspect of ['9:16', '16:9'] as const) for (const [letter, over] of Object.entries(OVER)) {
+      const layout = billLandingLayout(aspect, SHOWS, `Who in your team pays for the ${letter}cole ${letter}ngst?`)
+      layout.questionLines.forEach((line, i) => {
+        if (!line.includes(letter)) return
+        // The gap the line height leaves is the capital's own; whatever the accent takes beyond it is added over the line.
+        const gap = (BILL_LANDING.questionLineHeight - 0.86) * layout.questionSizes[i]!
+        expect(layout.questionOver[i]! + gap, `${aspect} ${line}`).toBeGreaterThanOrEqual(over * layout.questionSizes[i]!)
+      })
+      expect(layout.height).toBeCloseTo(layout.questionSizes.reduce((sum, size, i) => sum + size * BILL_LANDING.questionLineHeight + layout.questionOver[i]!, 0)
+        + layout.questionUnder + BILL_LANDING.gap + layout.showsLines.length * layout.showsSize * BILL_LANDING.showsLineHeight, 5)
+      expect(renderToStaticMarkup(React.createElement(LandingCard, { props: fixture(aspect, true, SHOWS, `Who pays ${letter}cole?`), frame: 140 }))).toMatch(/padding-top:\d+px/)
+    }
+    const hung = billLandingLayout('9:16', SHOWS, 'Who pays for this in Fran\u00e7a?')
+    expect(hung.questionUnder + BILL_LANDING.gap).toBeGreaterThanOrEqual(UNDER.Ç * hung.questionSizes.at(-1)! * 0.9)
+    // Words without one are set exactly as they were.
+    const plain = billLandingLayout('9:16', SHOWS, QUESTION)
+    expect(plain.questionOver.every((px) => px === 0) && plain.questionUnder === 0).toBe(true)
+  })
+
+  it('fills the measure with the question on his real take, seven tenths of it at the least', () => {
+    const face = { left: 191, top: 668, width: 415, height: 363 }
+    for (const [shows, question] of [...CASES.slice(0, 3), ['Whatever you count, people learn to produce.', 'What would you count instead?'] as [string, string]]) {
+      const layout = billLandingLayout('9:16', shows, question, face)
+      const widest = Math.max(...layout.questionLines.map((line, i) => textWidth('anton', line, layout.questionSizes[i]!, 0)))
+      expect(widest / layout.width, `${question} fills ${(widest / layout.width).toFixed(2)}`).toBeGreaterThanOrEqual(question === 'Who pays?' ? 0.6 : 0.7)
+    }
+  })
+})
+
 describe('the wide landing', () => {
   it('stands under his chin or over his head when there is room, and in the middle when there is none', () => {
     const under = billLandingLayout('16:9', SHOWS, 'Who checks the work?', { left: 800, top: 120, width: 300, height: 380 })

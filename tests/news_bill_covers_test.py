@@ -258,7 +258,12 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(beside(["SO DISNEY TOOK", "THE TEAM"]), {"Disney"})
         self.assertEqual(beside(["WHO GETS", "PAID?"]), set())            # two companies, and the words name neither
         self.assertEqual(beside(["GOOGLE VS", "DISNEY"]), set())          # the words name both: one mark would mislead
-        self.assertEqual(beside(["WHO GETS", "PAID?"], names=["Google"]), {"Google"})   # the maker's own choice
+        self.assertEqual(beside(["GOOGLE VS", "OPENAI"]), set())          # so they do when only one of the two is in the piece's list
+        # The maker's own choice stands beside words that name nobody, while nothing else on the page names somebody else.
+        with self.assertRaisesRegex(ValueError, "the mark is Google's and the words beside it name Meta"):
+            beside(["WHO GETS", "PAID?"], names=["Google"])
+        self.facts["cover"]["proof"]["alt"] = self.facts["cover"]["proof"]["alt"].replace("A Meta employee", "An employee")
+        self.assertEqual(beside(["WHO GETS", "PAID?"], names=["Google"]), {"Google"})
         self.facts["cover"]["rows"] = rows[:1]
         self.assertEqual(beside(["WHO GETS", "PAID?"]), {"Google"})       # the story's only company
 
@@ -389,8 +394,9 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(rows["youtube"]["still_position"], {"at": [40, 20], "from": "image_led.positions.youtube"})
         self.assertEqual(rows["youtube"]["lines"], ["The fitted", "title"])
         self.assertEqual(rows["substack"]["still_position"], {"at": [50, 50], "from": "default"})
-        self.assertEqual(len(record["warnings"]), 1)
-        self.assertRegex(record["warnings"][0], "substack: the photograph is a shallow strip here and no position was given")
+        self.assertEqual(len(record["warnings"]), 2)
+        self.assertRegex(record["warnings"][0], "compare this figure with the source: \"27% less Chart <2026>\", from https://example.org/fortune")
+        self.assertRegex(record["warnings"][1], "substack: the photograph is a shallow strip here and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")

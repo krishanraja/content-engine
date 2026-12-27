@@ -1205,6 +1205,10 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
             raise ValueError('style.layout.one_typeface sets every role in one family, Outfit, but style.look news-bill sets '
                              'Anton headlines over Epunda Slab text: drop one of the two')
         props['oneFace'] = one_typeface(props.get('captionTheme'))
+    if props.get('look') == 'news-bill':
+        said = landing_said(beats, words)
+        if said and report is not None:
+            report['landing_compare'] = said
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
         if layout not in LAYOUTS:
@@ -1334,6 +1338,57 @@ def one_typeface(theme: str | None) -> bool:
         raise ValueError(f'style.layout.one_typeface sets every role in Outfit, but the caption theme {theme} is set in '
                          'Epunda Slab, the News Bill look\'s text face: pick a theme in Outfit (outfit-quiet, depth-split)')
     return True
+
+
+NUMBER_WORDS = {name: n for n, name in enumerate(
+    'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
+NUMBER_WORDS.update({name: 10 * n for n, name in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split(), 2)})
+
+
+def spoken_figures(text: str) -> set:
+    """Every figure a transcript says, as (number, magnitude, whether it is a percentage): "sixty trillion" and "60 trillion" are one."""
+    covers = str(ROOT / 'scripts' / 'covers')
+    if covers not in sys.path:
+        sys.path.insert(0, covers)
+    import bill_truth  # noqa: PLC0415
+    text = re.sub(r'(?<=[a-z])-(?=[a-z])', ' ', text.lower())
+    out, total = [], None
+    for word in re.findall(r"[\w$\u00a3\u20ac%.,']+|\S", text):
+        bare = word.strip('.,')
+        if bare in NUMBER_WORDS:
+            n = NUMBER_WORDS[bare]
+            total = total + n if total is not None and total % 10 == 0 and total % 100 >= 20 and n < 10 or total is not None and total % 100 == 0 and total else n
+        elif bare == 'hundred' and total:
+            total *= 100
+        elif bare == 'and' and total and total % 100 == 0:
+            continue
+        else:
+            if total is not None:
+                out.append(str(total))
+                total = None
+            out.append(word)
+    if total is not None:
+        out.append(str(total))
+    return {(q['n'], q['unit'], q['percent']) for q in bill_truth.quantities(re.sub(r'(\d) per cent\b|(\d) percent\b', r'\1\2%', ' '.join(out)))}
+
+
+def landing_said(beats: list, words: list) -> list[str]:
+    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut: one he
+    never says is refused. Returns the lines a person compares, or nothing when the landing states no figure."""
+    said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
+    heard, out = spoken_figures(said), []
+    for beat in beats:
+        for key in ('shows', 'open_question'):
+            text = str((beat.get('landing') or {}).get(key) or '')
+            # "Which one" is a pronoun, not a count: a one is a figure only in digits or before a magnitude.
+            figures = {q for q in spoken_figures(text) if q != (1, '', False) or re.search(r'(?<!\d)1(?!\d)', text)}
+            strange = [f'{n:f}{" " + unit if unit else ""}{"%" if percent else ""}' for n, unit, percent in sorted(figures - heard, key=str)]
+            if strange:
+                raise ValueError(f'landing.{key} says {" and ".join(strange)}, which he never says in this cut: "{text}". '
+                                 'A figure on the landing is one the cut has already said, in the same unit')
+            if figures:
+                out.append(f'compare landing.{key} with what he says: "{text}"')
+    return out
 
 
 def look_channel(look: str, series: str, channel_colour: str, off: bool) -> str:

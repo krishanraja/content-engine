@@ -19,6 +19,11 @@ line, in the Substack article? If so, we don't even need the brand mark."
    stand together in the article (claim_window). Words inside a real source's screenshot (an element with
    data-source-crop, or an image) are the source's own and are not read; the caption around it is.
 
+A figure in the News Bill look (it links figure-news-bill.css) passes three more (docs/ve/cards/library/NEWS-BILL.md,
+"Every value it prints"): solid ink in a bar is the number printed beside it and both parts of the bar are named, the
+largest type says nothing the page says already, and the source line names a source the article names. It also prints, for
+a person to compare, the sentence of the article each number comes from.
+
 Exit 0 when the figure passes, 1 with each problem named, 2 when a file cannot be read. Standard library only.
 """
 import argparse
@@ -275,6 +280,120 @@ def article_problems(fig, article, r):
     return list(dict.fromkeys(out))
 
 
+# ── the News Bill look ──────────────────────────────────────────────────────────────────────────────────────────────
+
+BILL_SHEET = 'figure-news-bill.css'
+LARGEST = {'big', 'quote', 'mid'}
+
+
+class Tree(HTMLParser):
+    """The page as nested blocks, for a bar and what stands beside it."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = {'tag': '', 'classes': set(), 'attrs': {}, 'kids': [], 'up': None}
+        self.at, self.hidden = self.root, 0
+
+    def handle_starttag(self, tag, attrs):
+        node = {'tag': tag, 'classes': set((dict(attrs).get('class') or '').split()), 'attrs': dict(attrs), 'kids': [], 'up': self.at}
+        self.at['kids'].append(node)
+        if tag not in VOID:
+            self.at = node
+
+    def handle_endtag(self, tag):
+        node = self.at
+        while node['up'] is not None and node['tag'] != tag:
+            node = node['up']
+        if node['up'] is not None:
+            self.at = node['up']
+
+    def handle_data(self, data):
+        if data.strip() and self.at['tag'] not in ('style', 'script', 'title'):
+            self.at['kids'].append(' '.join(data.split()))
+
+
+def blocks(node):
+    for kid in node['kids']:
+        if isinstance(kid, dict):
+            yield kid
+            yield from blocks(kid)
+
+
+def said(node, skip=()):
+    return ' '.join(kid if isinstance(kid, str) else said(kid, skip) for kid in node['kids'] if isinstance(kid, str) or not kid['classes'] & set(skip)).strip()
+
+
+def shares(text):
+    """Every share a block's printed numbers can mean, in percent: a percentage as it is, and one count out of another."""
+    printed = [float(m) for m in re.findall(r'(\d+(?:\.\d+)?)\s*(?:%|percent|per cent)', text)]
+    counts = [float(v) for v in number_values(text) if not v.startswith('%')]
+    return printed + [100 * a / b for a in counts for b in counts if 0 < a <= b]
+
+
+def bill_problems(html, article):
+    """What is refused on a figure in the News Bill look, beyond the checks every figure passes."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_truth
+    tree = Tree()
+    tree.feed(html)
+    out, every = [], list(blocks(tree.root))
+    for bar in (node for node in every if 'bar' in node['classes']):
+        card = bar
+        while card['up'] is not None and not card['classes'] & {'card', 'bars', 'wrap'}:
+            card = card['up']
+        fills = [kid for kid in bar['kids'] if isinstance(kid, dict) and kid['tag'] == 'i']
+        text = said(card)
+        if bar['classes'] - {'bar'}:
+            out.append(f'the bar beside "{text[:50]}" is a "{" ".join(sorted(bar["classes"]))}": every bar on a page is read one way, solid ink for the number beside it')
+            continue
+        width = [re.fullmatch(r'\s*width:\s*(\d+(?:\.\d+)?)%;?\s*', kid['attrs'].get('style') or '') for kid in fills]
+        if len(fills) != 1 or not width[0]:
+            out.append(f'the bar beside "{text[:50]}" has no one solid part with its width in percent (<i style="width:31%">)')
+            continue
+        drawn = float(width[0][1])
+        # The number is the card's own: one printed on another card is another bar's.
+        if not any(abs(drawn - share) <= .5 for share in shares(said(card, skip=('parts',)))):
+            out.append(f'a bar is solid to {drawn:g}% and no number beside it says so ("{text[:60]}"): solid ink is the number printed beside the bar')
+        kids = [kid for kid in bar['up']['kids'] if isinstance(kid, dict)]
+        after = kids[kids.index(bar) + 1] if kids.index(bar) + 1 < len(kids) else None
+        names = [said(kid) for kid in after['kids'] if isinstance(kid, dict)] if after and 'parts' in after['classes'] else []
+        if drawn < 100 and (len(names) != 2 or not all(names)):
+            out.append(f'the bar beside "{text[:50]}" does not name its two parts: put <div class="parts"><span>what is solid</span><span>the rest</span></div> under it')
+    rest = [node for node in every if node['tag'] == 'h1' or 'sub' in node['classes']]
+    for big in (node for node in every if node['classes'] & LARGEST):
+        again = bill_truth.repeated(said(big), ' . '.join(said(node) for node in rest if node is not big))
+        if again:
+            out.append(f'the largest type says "{again}" and the headline already says it: show something the words do not')
+    for source in (node for node in every if 'src' in node['classes']):
+        for name in re.split(r',|\band\b|;', re.sub(r'^\s*(?:sources?|from)\s*:?', '', said(source), flags=re.I)):
+            name = name.strip(' .')
+            if name and not dates(name) and not re.fullmatch(r'[\d\s]+', name) and name.casefold() not in article.casefold():
+                out.append(f'the source line names "{name}", which the article never does')
+    return out
+
+
+def look_at(path, article_path=None):
+    """What a person must compare: each number a News Bill figure draws, and the sentence of the article it is from."""
+    path = Path(path)
+    html = path.read_text(encoding='utf-8')
+    art = article_path or parse(html).meta.get('figure-article')
+    if BILL_SHEET not in html or not art:
+        return []
+    article = (Path(art) if article_path else path.parent / art).read_text(encoding='utf-8')
+    sentences = [' '.join(one.split()) for one in re.split(r'(?<=[.!?])\s+|\n{2,}', article) if one.strip()]
+    tree = Tree()
+    tree.feed(html)
+    out = []
+    for node in blocks(tree.root):
+        if node['tag'] != 'h1' and not node['classes'] & (LARGEST | {'sub', 'small'}):
+            continue
+        for value in sorted(number_values(said(node))):
+            card = node['up'] if node['classes'] & LARGEST else node
+            found = [one for one in sentences if value in number_values(one)]
+            out.append(f'compare "{said(card)[:90]}" with the article: ' + ' / '.join(f'"{one[:260]}"' for one in found[:3]))
+    return list(dict.fromkeys(out))
+
+
 # ── the whole check ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 def check(path, article_path=None):
@@ -289,6 +408,9 @@ def check(path, article_path=None):
             out.append(f'the article it is checked against ({art}) is not there')
         else:
             out += article_problems(fig, ap.read_text(encoding='utf-8'), r)
+            html = path.read_text(encoding='utf-8')
+            if BILL_SHEET in html:
+                out += bill_problems(html, ap.read_text(encoding='utf-8'))
     else:
         out.append('no article named: <meta name="figure-article" content="<path to the article>"> or --article, so its words can be checked against the article before anyone sees it')
     return out
@@ -317,6 +439,8 @@ def main(argv=None):
                     print(f'  - {p}', file=sys.stderr)
         elif not args.json:
             print(f'figure_check: {f} passes the mark, form and article checks')
+            for line in look_at(f, args.article):
+                print(f'  look at this: {line}')
     if args.json:
         print(json.dumps(report, indent=1))
     return 1 if bad else 0
