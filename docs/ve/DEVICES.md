@@ -228,7 +228,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.
 
-**Avoid when:** The dataset lacks provenance, or the story needs more than eight rows.
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when the dataset lacks provenance, or the story needs more than eight rows.
 
 **Pairs with:** `headline`, `quote_card`.
 

@@ -933,7 +933,7 @@
     },
     "data_chart": {
       "use_when": "Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.",
-      "avoid_when": "The dataset lacks provenance, or the story needs more than eight rows.",
+      "avoid_when": "Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when the dataset lacks provenance, or the story needs more than eight rows.",
       "pairs_with": [
         "headline",
         "quote_card"
