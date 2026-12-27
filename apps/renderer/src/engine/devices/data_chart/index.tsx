@@ -54,21 +54,25 @@ export function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: nu
       plot={x:area.x+names+12+num+12,y:unit.y+unit.height+16,width:area.width-names-num*2-48,height:source.y-12-(unit.y+unit.height+16)}
       const x=(v:number)=>plot.x+plot.width*(v-low)/span
       zeroX=x(0); zeroY=plot.y+plot.height
-      const rh=plot.height/(s.rows.length+1)
+      // Ordinary rows reserve 40% for spacing; the called row adds only its annotation.
+      const rh=(plot.height-8-cs*1.15)/(s.rows.length-.2)
+      const rowGap=rh*.4
       let rowTop=plot.y
       s.rows.forEach((r,i)=>{
-        const chosen=r===selected, cx=x(r.value*s.fills[i]!), cy=rowTop+rh*.22
-        const mark={x:Math.min(zeroX,cx),y:rowTop,width:Math.abs(cx-zeroX),height:rh*.44,row:r.label,cx,cy}
+        const chosen=r===selected, cx=x(r.value*s.fills[i]!)
+        const barHeight=rh*(chosen?.8:.6), cy=rowTop+barHeight/2
+        const mark={x:Math.min(zeroX,cx),y:rowTop,width:Math.abs(cx-zeroX),height:barHeight,row:r.label,cx,cy}
         marks.push(mark)
-        const fs=Math.min(sizes[i]!,rh*.44/1.15), ls=Math.min(label,rh*.44/1.15)
+        const fs=Math.min(sizes[i]!,barHeight/1.15), ls=Math.min(label,barHeight/1.15)
         add(r.label,area.x,cy-ls*.575,ls,'archivo600','label',r.label)
         add(String(r.value),r.value<0?cx-12-textWidth('anton',String(r.value),fs):cx+12,cy-fs*.575,fs,'anton',chosen?'called':'figure',r.label)
+        rowTop+=barHeight
         if(chosen) {
-          const size=Math.min(cs,rh*.56/1.15)
-          const ct=add(s.callout.text,Math.min(zeroX+32,area.x+area.width-textWidth('archivo600',s.callout.text,size)),mark.y+mark.height+8,size,'archivo600','callout')
+          const ct=add(s.callout.text,Math.min(zeroX+32,area.x+area.width-cw),rowTop+8,cs,'archivo600','callout')
           leader={x1:zeroX,y1:ct.y+ct.height/2,x2:ct.x-8,y2:ct.y+ct.height/2}
+          rowTop=ct.y+ct.height
         }
-        rowTop+=rh*(chosen?2:1)
+        rowTop+=rowGap
       })
       return {top,lines:lines.length}
     }
@@ -89,7 +93,7 @@ export function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: nu
       let foot=own-12-24
       s.rows.forEach((r,i)=>{
         const center=area.x+step*(i+.5), half=Math.max(textWidth('anton',String(r.value),sizes[i]!)/2,s.kind==='columns'?step*.34:14)
-        if(center+half>=tx-8 && center-half<=tx+cw+8) foot=Math.min(foot,stacks[i]!-8)
+        if(center+half>=tx-8 && center-half<=tx+cw+8) foot=Math.min(foot,stacks[i]!-16)
       })
       return {y,stacks,foot,valid:Math.min(...stacks,foot-cs*1.15)>=top}
     }
@@ -111,7 +115,7 @@ export function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: nu
   }
   let header=build()
   if(s.kind!=='bars') {
-    const floor=()=>area.height*(h===432?.28:header.lines===1?.36:.30)
+    const floor=()=>area.height*(h===432?(low<0?.20:.28):header.lines===1?.36:.30)
     for(const role of ['called','callout','title']) {
       while(plot.height<floor() && (role==='called'?calledSize:role==='callout'?callSize:titleSize)>28) {
         if(role==='called') calledSize-=2
@@ -132,8 +136,10 @@ export function Device({object,events,frame,tokens,aspect,box}:DeviceProps) {
     <path d={s.kind==='bars'?`M${g.zeroX} ${g.plot.y}v${g.plot.height}`:`M${g.plot.x} ${s.kind==='line'?g.plot.y+g.plot.height:g.zeroY}h${g.plot.width}`} stroke={tokens.cream} strokeWidth={2}/>
     {s.kind==='line'&&g.marks.slice(1).map((m,i)=><path key={`segment-${i}`} d={`M${g.marks[i]!.cx} ${g.marks[i]!.cy}L${m.cx} ${m.cy}`} stroke={tokens.cream} strokeWidth={10} opacity={s.fills[i+1]} fill="none"/>)}
     {g.marks.map((m,i)=>{
-      const colour=s.selected===m.row&&s.emphasis>0?tokens.mint:tokens.cream
-      return <g key={m.row} fill={colour} opacity={s.selected&&s.selected!==m.row?1-s.emphasis*.5:1}>
+      const strength=s.selected&&s.selected!==m.row?1-s.emphasis*.5:1
+      const grey=`color-mix(in srgb, ${tokens.cream} ${50*strength}%, ${tokens.ink})`
+      const colour=s.selected===m.row&&s.emphasis>0?tokens.mint:s.kind==='line'?grey:tokens.cream
+      return <g key={m.row} fill={colour} opacity={s.kind==='line'?1:strength}>
         {s.kind==='line'?<>
           <circle data-mark="" cx={m.cx} cy={m.cy} r={14*s.fills[i]!}/>
         </>:<rect data-mark="" x={m.x} y={m.y} width={m.width} height={m.height}/>}
