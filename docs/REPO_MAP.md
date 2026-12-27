@@ -6160,7 +6160,17 @@ Idea: HyperFrames chart-story and data-chart, commit 199c12c743425dcdbef7feecef6
 - `function grainSample(frame: number, sample: number): number`
 - `function filmState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
+### `apps/renderer/src/engine/devices/flat_mechanism/flow.tsx`
+
+- `function trim(points:Point[],t:number):Point[]`
+- `function flowGeometry(p:DeviceProps)`
+- `function arrow(points:Point[],small=false)`
+- `function FlowDevice(p:DeviceProps)`
+- `function drawFlowCanvas(ctx:CanvasRenderingContext2D,p:DeviceProps,images:Readonly<Record<string,CanvasImageSource>>)`
+
 ### `apps/renderer/src/engine/devices/flat_mechanism/index.tsx`
+
+Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Indep…
 
 - `export { mechanismState } from './state'`
 - `function geometry(p:DeviceProps)`

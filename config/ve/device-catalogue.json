@@ -212,7 +212,7 @@
     },
     "flat_mechanism": {
       "use_when": "A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads.",
-      "avoid_when": "A link needs more than one bend to avoid a box, or grid labels cannot fit at 36 px.",
+      "avoid_when": "Krish has not said yes to the look of `flow` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when a link needs more than one bend to avoid a box, or a tall video needs more than three columns, which leaves the words at 28 px.",
       "pairs_with": [
         "kinetic_stat",
         "query_chip"

@@ -82,7 +82,7 @@ describe('flat_mechanism flow',()=>{
    const p=flowProps(110,width===1080?'9:16':'16:9');p.box={left:0,top:0,width:width!,height:height!};const g=flowGeometry(p)
    for(const b of g.parts){expect(b.x-b.width/2).toBeGreaterThanOrEqual(g.area.x);expect(b.x+b.width/2).toBeLessThanOrEqual(g.area.x+g.area.w);expect(b.y-b.height/2).toBeGreaterThanOrEqual(g.area.y);expect(b.y+b.height/2).toBeLessThanOrEqual(g.area.y+g.area.h-44);expect(b.labelSize).toBeGreaterThanOrEqual(36)}
    const top=Math.min(...g.boxes.map(b=>b.y-b.height/2)),bottom=Math.max(...g.boxes.map(b=>b.y+b.height/2));expect(bottom-top).toBeGreaterThan(g.area.h/2)
-   const html=still(p);expect(html).not.toContain('textLength');expect(html).not.toContain('lengthAdjust');expect(html).toContain('stroke-width="5"');expect(html).toContain('opacity="0.65"')
+   const html=still(p);expect(html).not.toContain('textLength');expect(html).not.toContain('lengthAdjust');expect(html).toContain('stroke-width="6"');expect(html).toContain('opacity="0.65"')
    p.box=markRegion(p.box);expect(flowGeometry(p).area).toEqual({x:0,y:0,w:width,h:height})
   }
  })

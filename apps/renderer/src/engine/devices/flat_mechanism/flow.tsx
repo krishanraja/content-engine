@@ -25,10 +25,12 @@ export function flowGeometry(p:DeviceProps){
  const ox=area.x+(area.w-(cols*width+(cols-1)*gap))/2,oy=area.y+((area.h-44)-(rows*height+(rows-1)*gap))/2
  const boxes=s.params.parts.map(b=>({...b,x:ox+width/2+cells[b.id]!.col*cw,y:oy+height/2+cells[b.id]!.row*ch,width,height}))
  const edge=(a:Point,b:Point)=>{const dx=b.x-a.x,dy=b.y-a.y,k=Math.min(dx?width/2/Math.abs(dx):Infinity,dy?height/2/Math.abs(dy):Infinity);return {x:a.x+dx*k,y:a.y+dy*k}}
+ // Half a pixel inside each edge, so a line ending exactly on a box is never read as crossing it.
+ const hw=width/2-.5,hh=height/2-.5
  const choices=s.params.links.map(link=>{
   const a=boxes.find(b=>b.id===link.from)!,b=boxes.find(b=>b.id===link.to)!
   const candidates=a.x===b.x||a.y===b.y?[[edge(a,b),edge(b,a)]]:[[{x:a.x+Math.sign(b.x-a.x)*width/2,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y-Math.sign(b.y-a.y)*height/2}],[{x:a.x,y:a.y+Math.sign(b.y-a.y)*height/2},{x:a.x,y:b.y},{x:b.x-Math.sign(b.x-a.x)*width/2,y:b.y}]]
-  const paths=candidates.filter(path=>path.slice(1).every((end,i)=>boxes.every(box=>{const start=path[i]!;return end.x===start.x?!(start.x>box.x-width/2&&start.x<box.x+width/2&&Math.max(start.y,end.y)>box.y-height/2&&Math.min(start.y,end.y)<box.y+height/2):!(start.y>box.y-height/2&&start.y<box.y+height/2&&Math.max(start.x,end.x)>box.x-width/2&&Math.min(start.x,end.x)<box.x+width/2)})))
+  const paths=candidates.filter(path=>path.slice(1).every((end,i)=>boxes.every(box=>{const start=path[i]!;return end.x===start.x?!(start.x>box.x-hw&&start.x<box.x+hw&&Math.max(start.y,end.y)>box.y-hh&&Math.min(start.y,end.y)<box.y+hh):!(start.y>box.y-hh&&start.y<box.y+hh&&Math.max(start.x,end.x)>box.x-hw&&Math.min(start.x,end.x)<box.x+hw)})))
   if(!paths.length)throw new Error('link cannot avoid a box')
   return {...link,paths}
  })
@@ -53,14 +55,16 @@ export function flowGeometry(p:DeviceProps){
   const ends=[l.from,l.to].map(id=>s.parts.find(b=>b.id===id));if(ends.some(b=>b&&b.out>0))return []
   return [{...l,points:trim(l.points,progress(p.frame-cue.atFrame,10,t=>t)),active:highlighted===l.to,dim:!!highlighted&&highlighted!==l.to}]
  })
+ // Every box uses one label size: the largest that fits them all, counted over boxes still to come.
+ const figureSize=small?44:88,figures=new Set((p.object.dataset?.rows??[]).map(row=>row.label))
+ const figured=(id:string,label?:string)=>figures.has(id)||(label!==undefined&&figures.has(label))
+ const fit=(id:string,label:string,size:number)=>{const labels=wrapWords('archivo600',label,size,width-24).map(words=>words.join(' '))
+  return {labels,fits:labels.length<=2&&labels.every(l=>textWidth('archivo600',l,size)<=width-24)&&labels.length*size*1.1+(figured(id,label)?figureSize+8:0)<=height-24}}
+ let labelSize=small?36:60
+ while(labelSize>28&&!s.params.parts.every(b=>fit(b.id,b.label??'',labelSize).fits))labelSize--
  const parts=s.parts.map(b=>{
-  const box=boxes.find(a=>a.id===b.id)!,figureSize=small?44:88
-  let labelSize=small?36:60,labels:string[]=[]
-  for(;labelSize>=28;labelSize--){labels=wrapWords('archivo600',b.label??'',labelSize,width-32).map(words=>words.join(' '))
-   if(labels.length<=2&&labels.every(l=>textWidth('archivo600',l,labelSize)<=width-32)&&labels.length*labelSize*1.1+(b.number===undefined?0:figureSize+8)<=height-24)break
-  }
-  labelSize=Math.max(28,labelSize)
-  const blockHeight=labels.length*labelSize*1.1+(b.number===undefined?0:figureSize+8)
+  const box=boxes.find(a=>a.id===b.id)!,{labels}=fit(b.id,b.label??'',labelSize)
+  const blockHeight=labels.length*labelSize*1.1+(figured(b.id,b.label)?figureSize+8:0) // reserved, so the label holds still when its figure counts
   return {...b,...box,labels,labelSize,figureSize,blockHeight,labelY:-blockHeight/2+labelSize*.85,figureY:blockHeight/2-figureSize*.15}
  })
  let token:Point|undefined
