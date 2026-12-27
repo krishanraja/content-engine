@@ -300,7 +300,7 @@
       ],
       "lands_at": {
         "enter": "The picture is there on the cue, or wipes in over about 14 frames when the event says wipe.",
-        "move": "The camera reaches the named region in 12 frames. With spotlight {dim: 0.2–0.7, feather: 20–120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.",
+        "move": "The camera reaches the named region in 12 frames. With spotlight {dim: 0.2\u20130.7, feather: 20\u2013120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.",
         "mark": "The mint ring closes in about 10 frames, or the hand loop in 8.",
         "exit": "The picture goes on the frame of the cue, or wipes away in about 10 frames when the event says wipe."
       }
@@ -957,6 +957,19 @@
         "move": "Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.",
         "highlight": "The named bar turns mint on the cue and stays mint through later moves.",
         "exit": "The whole ranking disappears after MOTION.exitFrames from the cue."
+      }
+    },
+    "compare_wipe": {
+      "use_when": "Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change.",
+      "avoid_when": "Pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.",
+      "pairs_with": [
+        "photo_plate",
+        "evidence_card"
+      ],
+      "lands_at": {
+        "enter": "Before settles in MOTION.enterFrames (house 12); an opening entrance is already landed.",
+        "move": "Exactly 18 frames in every style, including interrupted moves and moves back. Cue 18 frames before the spoken word; after enters from right or below.",
+        "exit": "Gone in MOTION.exitFrames (house 6)."
       }
     }
   }

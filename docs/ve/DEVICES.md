@@ -17,6 +17,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`character_layer`](#character_layer) | The cut itself puts a drawn character over a scene; only the cut layer uses this. |
 | [`checklist`](#checklist) | One to six things get done in order and the viewer should see each slot fill. |
 | [`code_card`](#code_card) | The proof is a few real lines of a file, with its path, revision and date. |
+| [`compare_wipe`](#compare_wipe) | Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change. |
 | [`credit_meter`](#credit_meter) | A plan gives an allowance that runs down, tops up or expires, and the viewer should watch the level. |
 | [`cursor_buddy`](#cursor_buddy) | A light beat needs a small reaction from the brand's cursor character. |
 | [`cursor_path`](#cursor_path) | The viewer should follow one real click path on a real screenshot: go here, press this, type that. |
@@ -187,6 +188,20 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `type`: The lines type at one letter a frame.
 - `highlight`: The named line stays bright and the others dim on the frame of the cue.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## compare_wipe
+
+**Use when:** Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change.
+
+**Avoid when:** Pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
+
+**Pairs with:** `photo_plate`, `evidence_card`.
+
+**Lands at:**
+
+- `enter`: Before settles in MOTION.enterFrames (house 12); an opening entrance is already landed.
+- `move`: Exactly 18 frames in every style, including interrupted moves and moves back. Cue 18 frames before the spoken word; after enters from right or below.
+- `exit`: Gone in MOTION.exitFrames (house 6).
 
 ## credit_meter
 
