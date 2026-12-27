@@ -93,12 +93,21 @@ def bill(title: str, most: int = 74, measure: int = MEASURE, lines: int = 3) -> 
     return (best[1], best[2]) if best else (most, [])
 
 
+# Words that turn a headline into a question or join it up: two headlines that differ only in these say the same thing.
+JOINING = {'a', 'an', 'the', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'has', 'have', 'why', 'how', 'and', 'of', 'to', 'in', 'on', 'it', 'its'}
+
+
 def carried(title, picture) -> bool:
-    """Whether a cover already says the piece's title, word for word: its alt text states the headline drawn on it."""
+    """Whether a cover already says the piece's title: its alt text states the headline drawn on it, in the title's own
+    words or in the same telling words asked the other way round ("Why is X eating Y?" and "X is eating Y")."""
     def plain(text):
         return ' '.join(re.findall(r"[a-z0-9]+(?:[.'][a-z0-9]+)*", str(text or '').casefold().replace('\u2019', "'")))
     said = plain(title)
-    return bool(said) and isinstance(picture, dict) and f' {said} ' in f' {plain(picture.get("alt"))} '
+    if not said or not isinstance(picture, dict):
+        return False
+    alt = plain(picture.get('alt'))
+    telling = [word for word in said.split() if word not in JOINING]
+    return f' {said} ' in f' {alt} ' or len(telling) >= 4 and set(telling) <= set(alt.split())
 
 
 def _cuts(n: int, count: int, start: int = 0):
@@ -142,7 +151,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         # Sized for the 600 column, and in proportion on a phone, so the breaks chosen here hold at every width.
         spans = ''.join(f'<span style="display:block;white-space:nowrap">{typeset(r)}</span>\n' for r in rows)
         return (f'<{tag}{f" id={q}{ident}{q}" if ident else ""} class="an" style="margin:0;font-family:{BILL};font-weight:400;'
-                f'font-size:{size}px;font-size:min({size}px,{size / MEASURE * 89.7:.2f}vw);line-height:1.08;text-transform:uppercase">{spans}</{tag}>')
+                f'font-size:{size}px;font-size:min({size}px,calc((100vw - 40px) * {size / MEASURE:.4f}));line-height:1.08;text-transform:uppercase">{spans}</{tag}>')
 
     def picture(p, ground):
         if not (isinstance(p, dict) and str(p.get('url', '')).startswith(('https://', 'http://', 'data:image/'))):
@@ -155,9 +164,14 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     def cover(p):
         if not picture(p, ''):
             return ''
-        return ('<div style="overflow:hidden">'
-                f'<img src="{e(p["url"])}" alt="{e(p.get("alt", ""))}" width="{round(WIDTH * COVER)}" style="display:block;width:{COVER * 100:.2f}%;max-width:none;'
-                f'height:auto;margin:0 0 0 {(1 - COVER) * 50:.2f}%;border:0;font-size:15px;line-height:1.35"></div>')
+        # A rule over it, so a cover that opens on a quote reads as a picture and not as stray text. Under the picture lie
+        # the words that describe it, on the page's own margins: they show only where the picture does not load, because
+        # the browser's own copy of them would start off the page's left edge with the picture.
+        said = e(p.get('alt', ''))
+        return (f'<div style="overflow:hidden;position:relative;border-top:2px solid {c["ink"]}">'
+                f'<div class="pad" aria-hidden="true" style="position:absolute;top:0;left:0;right:0;padding:22px {PAD}px 0;font-size:15px;line-height:1.35">{said}</div>'
+                f'<img src="{e(p["url"])}" alt="{said}" width="{round(WIDTH * COVER)}" style="display:block;position:relative;width:{COVER * 100:.2f}%;max-width:none;'
+                f'height:auto;aspect-ratio:40/21;margin:0 0 0 {(1 - COVER) * 50:.2f}%;border:0;color:transparent;font-size:15px;line-height:1.35"></div>')
 
     small = 'margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em'
     para = 'margin:0 0 14px;font-size:18px;line-height:1.5'

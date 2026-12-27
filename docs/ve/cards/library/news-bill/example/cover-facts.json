@@ -97,15 +97,7 @@
   "wide_headline": {
    "youtube": "They faked AI use."
   },
-  "still_subject": "A row of work computers with nobody at them",
-  "still_position": [
-   50,
-   25
-  ],
-  "figure_position": [
-   50,
-   25
-  ],
+  "still_subject": "A crown on a plain ground: the prize for being number one",
   "figure": {
    "value": [
     "60",
@@ -116,11 +108,17 @@
   },
   "proof_caption": "Fortune, 9 April 2026",
   "stills": {
-   "existing": {
-    "file": "cover-assets/computers.jpg",
-    "artist": "Carol M. Highsmith",
-    "license": "Public domain",
-    "file_page": "https://www.loc.gov/pictures/item/2011636104/"
+   "wide": {
+    "file": "cover-assets/diadem.jpg",
+    "artist": "The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "file_page": "https://www.metmuseum.org/art/collection/search/242972"
+   },
+   "vertical": {
+    "file": "cover-assets/crown.jpg",
+    "artist": "The Metropolitan Museum of Art",
+    "license": "CC0 1.0",
+    "file_page": "https://www.metmuseum.org/art/collection/search/189050"
    }
   },
   "proof_mark": "No. 1 AI token user",
@@ -135,15 +133,15 @@
   "positions": {
    "youtube": [
     50,
-    31
+    50
    ],
    "substack": [
     50,
-    36
+    50
    ],
    "carousel": [
     50,
-    60
+    50
    ],
    "vertical": [
     50,

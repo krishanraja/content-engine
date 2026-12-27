@@ -78,6 +78,17 @@ describe('news-bill-quiet, the News Bill caption', () => {
     expect(billLayout(['they', 'gamed', 'it'], 1, lower, '9:16')).toMatchObject({ size: 92, rows: [[0, 1, 2]] })
     expect(billLayout(['ranked', 'by', 'AI', 'use'], 0, lower, '9:16').rows).toEqual([[0, 1, 2, 3]])
     expect(billLayout(['sixty', 'trillion', 'tokens', 'counted'], 1, lower, '9:16')).toMatchObject({ size: 92, rows: [[0, 1], [2, 3]] })
+    expect(billLayout(['forwarding', 'AI', 'work'], -1, lower, '9:16').rows).toEqual([[0], [1, 2]])
+  })
+
+  it('keeps the words of a page apart: a full word space, and the longest three words still clear the action rail', () => {
+    for (const texts of [['that', 'you', "haven't", 'read'], ['they', 'gamed', 'it'], ['infrastructure', 'spending', 'everywhere']]) {
+      const drawn = draw(props([page(texts, 1)]), 50), words = spans(drawn).map((s) => s.props.style)
+      const pair = words.slice(1).map((w, i) => [words[i], w]).filter(([a, b]) => a.top === b.top)
+      for (const [a, b] of pair) expect((b.left - a.left - a.width) / b.fontSize, texts.join(' ')).toBeGreaterThanOrEqual(0.2398)
+      const box = billBox({ aspect: '9:16', captionPlacement: 'lower' }), whole = block(drawn).props.style.width
+      expect(box.left + (box.width + whole) / 2, texts.join(' ')).toBeLessThanOrEqual(ZONE.right)
+    }
   })
 
   it('measures with Epunda Slab own advances, read from the font file, never an estimate', () => {

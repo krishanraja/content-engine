@@ -221,9 +221,15 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 name, size = OUTPUTS[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
+                family = families["wide" if fmt in ("youtube", "substack") else "vertical"]
                 # The News Bill keeps its words inside Substack's 3:2 crop; v5 templates predate that hold.
-                problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest,
-                                                       **({"crop_holds": True} if look == "news-bill" else {}))
+                try:
+                    problems, fitted, regions = screenshot(get_browser(), doc, fmt, dest,
+                                                           **({"crop_holds": True} if look == "news-bill" else {}))
+                except Exception as exc:
+                    if look != "news-bill":
+                        raise
+                    raise ValueError(news_bill.refusal(facts, fmt, family, exc)) from exc
                 if look == "news-bill":
                     # The words under a bill start as large as their box allows. Where that is too busy at stamp size
                     # they step down, never below the template's floor, and the first size that passes is kept.
@@ -261,17 +267,17 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                                              vertical_family=vertical_family,
                                              sidebar=channel != "substack")
                     item["gate_160"] = {"metrics": metrics, "fails": fails}
-                    record["issues"].extend(f"{channel}: 160 px {failure}" for failure in fails)
+                    record["issues"].extend(news_bill.held(facts, channel, family, failure, metrics) if look == "news-bill"
+                                            else f"{channel}: 160 px {failure}" for failure in fails)
                     if channel == "youtube" and path.stat().st_size > 2 * 1024 * 1024:
                         record["issues"].append("YouTube thumbnail exceeds 2 MiB")
                     record["files"].append(item)
                     record["issues"].extend(f"{channel}: {issue}" for issue in problems)
                     if look == "news-bill":
-                        notes = news_bill.receipt(facts, channel, families["wide" if channel in ("youtube", "substack") else "vertical"], drawn)
+                        notes = news_bill.receipt(facts, channel, family, drawn)
                         item.update(notes.pop("item"))
                         for key, rows in notes.items():
                             record.setdefault(key, []).extend(row for row in rows if row not in record.get(key, []))
-                        record["issues"].extend(news_bill.explain(facts, channel, fails))
                     if review:
                         preview = review / item["file"]
                         preview.parent.mkdir(exist_ok=True)

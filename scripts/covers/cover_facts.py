@@ -17,6 +17,23 @@ LICENSE = re.compile(r"(?:public domain|cc0(?: 1\.0)?|cc by(?:-sa)?(?: [1-4]\.0|
 
 
 SHARE_ALIKE = re.compile(r"(?:\bsa\b|share.?alike)", re.I)
+# The licences a cover's photograph may carry. Anything else is refused, because a cover crops the picture and prints
+# words over it, on a channel that earns money.
+FREE_LICENCE = re.compile(r"(?:public domain|pd|cc0|cc by [1-4]\.\d)(?:\b.*)?", re.I)
+REFUSED_LICENCES = (
+    (re.compile(r"\bnc\b|non.?commercial", re.I),
+     "allows no commercial use, and this channel is a business"),
+    (re.compile(r"\bnd\b|no.?deriv", re.I),
+     "allows no changed copies, and a cover crops the picture and prints words over it"),
+    (re.compile(r"editorial", re.I),
+     "is for editorial use only, and a cover promotes the channel"),
+    (re.compile(r"all rights reserved|(?:©|\(c\)|copyright)", re.I),
+     "keeps all its rights, so nobody has said this cover may use it"),
+    (re.compile(r"unknown|unlicen[cs]ed|not known|none|n/?a|unclear", re.I),
+     "is not known, so nobody can say this cover may use it"),
+    (re.compile(r"cc.?by(?: ?-?sa)?", re.I),
+     "names no version: write it as its page does, for example CC BY 4.0"),
+)
 
 
 def read(path):
@@ -81,13 +98,34 @@ def still_entry(value):
     return value, None
 
 
+def paid_licence(name, record):
+    """The licence bought for a photograph, or None. It counts only with who sold it, its reference and its date."""
+    paid = record.get("paid_licence")
+    if paid is None:
+        return None
+    paid = paid if isinstance(paid, dict) else {}
+    sold, reference, bought = (str(paid.get(k) or "").strip() for k in ("from", "reference", "date"))
+    try:
+        date.fromisoformat(bought)
+    except ValueError:
+        bought = ""
+    if not (sold and reference and bought):
+        raise ValueError(f"The paid licence for the photograph {name} is not on record: give paid_licence its from (who sold "
+                         "it), its reference (the order or licence number) and its date (like 2026-11-13).")
+    return {"from": sold, "reference": reference, "date": bought}
+
+
 def still_credit(name, record):
     """The credit a photograph's licence asks for, or None for one made for the piece. A photograph nobody can account
-    for is refused, and so is a share-alike one: what is made from it would have to carry its licence."""
+    for is refused, and so is any licence but the public domain, CC0, CC BY with its version, or one that was paid for.
+    A share-alike one is refused too: what is made from it would have to carry its licence."""
     record = record or {}
     if str(record.get("made_for") or "").strip():
         return None
     artist, licence, page = (str(record.get(k) or "").strip() for k in ("artist", "license", "file_page"))
+    paid = paid_licence(Path(name).name, record)
+    if paid and not licence:
+        licence = f"licensed from {paid['from']}"
     if not (artist and licence and urlsplit(page).scheme == "https"):
         raise ValueError(f"No licence is on record for the photograph {Path(name).name}: give its artist, license and "
                          "file_page beside it (NEWS-BILL.md, \"Photographs\"), or made_for when it was made for this piece.")
@@ -95,7 +133,16 @@ def still_credit(name, record):
         raise ValueError(f"The photograph {Path(name).name} is {licence}, so whatever is made from it must be shared under "
                          "the same licence. Use one in the public domain, under CC0 or CC BY, or licensed; or give "
                          "Krish's own words accepting it, with their date, in share_alike_accepted.")
-    return {"line": f"Photo: {artist}, {licence}", "file_page": page, "license": licence}
+    why = next((said for shape, said in REFUSED_LICENCES[:3] if shape.search(licence)), None)
+    if not why and not paid and not SHARE_ALIKE.search(licence):
+        if re.search(r"all rights reserved", licence, re.I) or not FREE_LICENCE.fullmatch(licence):
+            why = next((said for shape, said in REFUSED_LICENCES[3:] if shape.search(licence)), "is not one this look knows")
+    if why:
+        raise ValueError(f"The licence of the photograph {Path(name).name} ({licence}) {why}. Use a photograph in the public "
+                         "domain, under CC0, or under CC BY with its version; or buy one and record the licence in "
+                         "paid_licence (from, reference, date).")
+    return {"line": f"Photo: {artist}, {licence}", "file_page": page, "license": licence,
+            **({"paid_licence": paid} if paid else {})}
 
 
 def colour_share(path, box, position):
@@ -104,9 +151,11 @@ def colour_share(path, box, position):
     with Image.open(path) as image:
         image = image.convert("RGB")
         scale = max(box[0] / image.width, box[1] / image.height)
-        w, h = box[0] / scale, box[1] / scale
-        x, y = (image.width - w) * position[0] / 100, (image.height - h) * position[1] / 100
-        small = image.resize((160, max(1, round(160 * box[1] / box[0]))), Image.LANCZOS, box=(x, y, x + w, y + h))
+        # Rounding can make the crop a hair larger than the picture, which Pillow refuses: it is held to the picture.
+        w, h = min(image.width, box[0] / scale), min(image.height, box[1] / scale)
+        x, y = max(0, (image.width - w) * position[0] / 100), max(0, (image.height - h) * position[1] / 100)
+        crop = (x, y, min(image.width, x + w), min(image.height, y + h))
+        small = image.resize((160, max(1, round(160 * box[1] / box[0]))), Image.LANCZOS, box=crop)
     pixels = [colorsys.rgb_to_hsv(r / 255, g / 255, b / 255) for r, g, b in small.getdata()]
     return sum(s >= .35 and v >= .45 for _, s, v in pixels) / len(pixels)
 
@@ -173,6 +222,14 @@ def pick(facts, base, system, previous, look="v5"):
     for family in FAMILIES[system]:
         if supported[family] and family != previous.get(system):
             return family
+    if look == "news-bill" and system == "vertical":
+        used = previous.get(system)
+        if used not in FAMILIES[system] or not supported[used]:
+            raise ValueError("The tall covers need a figure or the source's own words: add image_led.figure (value, caption, source) "
+                             "or a proof quote (image_led.proof_quote, with cover.proof.source).")
+        raise ValueError(f"The last published piece used the {used} cover on its tall covers, and this piece records nothing for "
+                         + ("another: add image_led.figure (value, caption, source)." if used == "receipt" else
+                            "another: add the source's own words (image_led.proof_quote, with cover.proof.source)."))
     raise ValueError(f"No supported {system} family differs from the previous {previous.get(system)!r}.")
 
 

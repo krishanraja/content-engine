@@ -41,11 +41,14 @@ h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;
 /* A bar drawn to the true ratio: the width is the number. */
 .bar{height:56px;background:rgba(12,21,18,.14);margin:10px 0 12px}
 .bar i{display:block;height:100%;background:var(--ink)}
+/* A fall: what is left is solid to its true width, and what was lost stands beside it in outline.
+     <div class="bar fall"><i style="width:70%"></i></div>   for a fall of 30% */
+.bar.fall{background:none;border:4px solid var(--ink)}
 .quote{font:400 74px/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;word-spacing:0;margin-top:0;text-wrap:balance}
 /* A dated line: solid blocks on one rule, each dated where it stands. */
 .line{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:36px;border-top:4px solid var(--ink)}
 .line>div{padding-top:0}
-.line>div::before{content:'';display:block;width:34px;height:34px;background:var(--series);border:4px solid var(--ink);margin:-19px 0 16px}
+.line>div::before{content:'';display:block;width:34px;height:34px;background:var(--series);border:4px solid var(--ink);margin:-23px 0 16px}
 ul.list{list-style:none;margin:10px 0 0;padding:0}
 ul.list li{padding:12px 0 12px 40px;position:relative;border-top:2px solid var(--ink)}
 ul.list li:first-child{border-top:0}

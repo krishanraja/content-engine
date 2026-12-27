@@ -110,6 +110,30 @@ class EditionLook(unittest.TestCase):
         self.assertIn('id="piece-fri" class="said"', page)
         self.assertNotIn('id="piece-fri" class="an"', page)
 
+    def test_a_cover_that_asks_the_title_another_way_round_is_not_followed_by_it_again(self):
+        self.assertTrue(template.carried('Why is Disney eating the scraps of bankrupt Character.AI?',
+                                         {'alt': 'The motion, over the headline Disney is eating the scraps of bankrupt Character.AI'}))
+        self.assertFalse(template.carried('Why is Disney eating the scraps of bankrupt Character.AI?', {'alt': 'Disney buys the scraps of an app'}))
+        self.assertFalse(template.carried('They gamed it', {'alt': 'It was gamed'}), 'three words are too few to know by')
+
+    def test_a_cover_stands_under_a_rule_and_describes_itself_inside_the_margins(self):
+        piece = self.section('piece', 'fri')
+        piece['figure'] = None
+        page = ed.render(self.pkg, look='news-bill')
+        block = page[page.index('aria-labelledby="piece-fri"'):]
+        block = block[:block.index('<h3')]
+        self.assertIn(f'border-top:2px solid {template.palette()["ink"]}', block)
+        # What shows when the picture does not load is the description on the page's own margins, and once.
+        self.assertRegex(block, r'<div class="pad" aria-hidden="true" style="position:absolute;[^"]*padding:22px 32px 0')
+        self.assertIn('color:transparent', block[block.index('<img'):])
+        self.assertEqual(block.count(html.escape(piece['cover']['alt'])), 2)
+
+    def test_no_headline_is_wider_than_a_320_px_phone(self):
+        for title in (s['title'] for s in self.pkg['sections'] if s['kind'] == 'piece' and s.get('figure')):
+            size, rows = template.bill(title)
+            self.assertIn(f'calc((100vw - 40px) * {size / template.MEASURE:.4f})', self.page)
+            self.assertLessEqual(max(template.width(r) for r in rows) * size / template.MEASURE * (320 - 40), 320 - 40)
+
     def test_a_covers_words_start_on_the_pages_own_edge(self):
         # The cover's words run from x 128 to 1072 of 1200 (the 3:2 crop every Substack cover is held to).
         for column, pad in ((600, 32), (390, 20)):

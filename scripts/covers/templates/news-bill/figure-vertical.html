@@ -3,8 +3,9 @@ $panes
   <div data-box style="flex:0 0 auto;display:flex;align-items:center;justify-content:space-between">
     <div class="bill fit" data-bill data-room="column" data-max="$figure_max" data-min="140" data-gap="24" $lead_least style="width:$lead_width">$figure_lead</div>$logo</div>
   $figure_rest
-  <div data-give="150" style="flex:1 1 0;min-height:0;padding-top:28px"><div id="caption" class="slab bal" data-beside-fit="96" data-fit="60" data-min="44" style="max-height:100%;line-height:1.12;letter-spacing:-.012em;font-weight:620">$figure_caption</div></div>
+  <div data-give="150" style="flex:1 1 0;min-height:0;padding-top:28px"><div id="caption" class="slab bal" data-beside-fit="96" data-fit="96" data-min="44" style="max-height:100%;line-height:1.12;letter-spacing:-.012em;font-weight:620">$figure_caption</div></div>
 </div>
-<div class="abs onink" style="left:0;right:0;top:1104px;height:109px"></div>
-<div class="abs inseries" style="left:80px;top:1130px;font-size:40px;line-height:46px">$series $date</div>
-<div class="abs" style="right:80px;top:1137px;width:314px">$wordmark</div>
+<div class="abs onink" data-foot style="left:0;right:0;top:calc(1104px - var(--lift));height:109px">
+  <div class="abs inseries" style="left:80px;top:26px;font-size:40px;line-height:46px">$series $date</div>
+  <div class="abs" style="right:80px;top:33px;width:314px">$wordmark</div>
+</div>

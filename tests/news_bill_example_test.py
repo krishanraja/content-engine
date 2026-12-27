@@ -23,13 +23,14 @@ PAGE = (LIBRARY / 'NEWS-BILL.md').read_text(encoding='utf-8')
 
 
 def lay_out(base):
-    """The example's folder with stand-ins for the two pictures the page says to fetch: a bright room, and an object on a
-    clear ground."""
+    """The example's folder with stand-ins for the three pictures the page says to fetch: two bright rooms, and an object
+    on a clear ground."""
     shutil.copytree(EXAMPLE, base)
     (base / 'cover-assets').mkdir()
     room = Image.new('RGB', (1600, 1067), '#F2F1EA')
     ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
-    room.save(base / 'cover-assets/computers.jpg')
+    for name in ('diadem.jpg', 'crown.jpg'):
+        room.save(base / 'cover-assets' / name)
     rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
     ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
     rat.save(base / 'cover-assets/rat.png')
@@ -58,7 +59,7 @@ class NewsBillExampleTest(unittest.TestCase):
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
-        for name in ('computers.jpg', 'rat.png'):
+        for name in ('diadem.jpg', 'crown.jpg', 'rat.png'):
             self.assertIn(name, PAGE)
 
     def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
@@ -85,7 +86,8 @@ class NewsBillExampleTest(unittest.TestCase):
                        'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at its smallest size',
                        'a percentage is out of 100', "which the slide's own words do not state", 'has no logo file in the piece',
                        'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
-                       'give the deck for this piece'):
+                       'give the deck for this piece', 'he tall covers need a figure or the source\'s own words', 'his quote will not set evenly',
+                       'of their band empty and the most is 120 px', 'The licence of the photograph', 'look at this'):
             self.assertIn(phrase, code)
             self.assertIn(phrase, PAGE)
 

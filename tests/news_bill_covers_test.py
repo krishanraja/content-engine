@@ -71,7 +71,8 @@ class NewsBillCoversTest(unittest.TestCase):
                                "backdrop-filter", "border-radius", "border-left", "radial-gradient", "grain",
                                "opacity", "\u2014", "http:", "https:"):
                     self.assertNotIn(banned, text)
-                # Type is never tracked out. A tightened line (a negative value) is the slab's own setting.
+                # Type is never tracked out. A tightened line (a negative value) is the slab's own setting. The one line
+                # opened at all is a carousel headline held at its cap, by a hair (news_bill_carousel_browser_test.py).
                 self.assertEqual(re.findall(r"letter-spacing:\s*(?![-0])[^;\"]+", text), [])
                 if file.suffix == ".html":
                     self.assertNotIn("text-transform", text)
@@ -179,6 +180,62 @@ class NewsBillCoversTest(unittest.TestCase):
         Image.new("RGB", (100, 40), "#FFFFFF").save(self.base / "proof.png")
         self.facts["image_led"].update(proof_capture="proof.png", proof_photo_free=True)
         self.assertEqual(self.render(self.base / "v5-plain")[0]["status"], "passed")
+
+    def test_only_a_known_free_licence_or_one_paid_for_passes(self):
+        def credit(licence, **more):
+            return cover_facts.still_credit("a.jpg", {"artist": "A. Person", "license": licence, "file_page": "https://example.org/p", **more})
+        for licence in ("Public domain", "CC0", "CC0 1.0", "CC BY 4.0", "CC BY 2.0"):
+            self.assertEqual(credit(licence)["license"], licence)
+        for licence, said in (("unknown", "is not known"), ("All rights reserved, Getty Images", "keeps all its rights"),
+                              ("editorial use only", "editorial use only"), ("CC BY-NC 4.0", "allows no commercial use"),
+                              ("CC BY-ND 4.0", "allows no changed copies"), ("CC BY-NC-ND 4.0", "allows no commercial use"),
+                              ("CC BY", "names no version"), ("found on a blog", "is not one this look knows"),
+                              ("CC BY 4.0, all rights reserved", "keeps all its rights")):
+            with self.subTest(licence=licence), self.assertRaisesRegex(ValueError, said):
+                credit(licence)
+        paid = {"from": "A Picture Agency", "reference": "INV-1", "date": "2026-11-13"}
+        self.assertEqual(credit("Royalty free, standard licence", paid_licence=paid)["paid_licence"], paid)
+        for missing in paid:
+            with self.assertRaisesRegex(ValueError, "The paid licence for the photograph a.jpg is not on record"):
+                credit("Royalty free", paid_licence={k: v for k, v in paid.items() if k != missing})
+        with self.assertRaisesRegex(ValueError, "editorial use only"):
+            credit("editorial use only", paid_licence=paid)
+
+    def test_the_colour_of_a_crop_is_read_at_every_common_photograph_size(self):
+        for size in ((1200, 800), (2400, 1600), (4800, 3200), (600, 400), (1500, 1000)):
+            Image.new("RGB", size, "#C03020").save(self.base / "still.jpg")
+            for box in ((1080, 1004), (1080, 520), (1080, 1920)):
+                for position in ([0, 0], [50, 50], [55, 62], [100, 100]):
+                    self.assertGreater(cover_facts.colour_share(self.base / "still.jpg", box, position), .99, (size, box, position))
+
+    def test_a_shortened_quote_says_so_and_the_receipt_keeps_the_whole_line(self):
+        self.assertEqual(news_bill.cuts(self.facts, "youtube"), (True, False))
+        self.assertTrue(news_bill.quoted(self.facts, "youtube").startswith("\u201c\u2026coworkers"))
+        self.assertTrue(news_bill.quoted(self.facts, "youtube").endswith("</span>\u201d"))
+        self.assertNotIn("\u2026", news_bill.quoted(self.facts, "vertical"))
+        self.facts["image_led"]["proof_quote_wide"] = "created a dashboard so coworkers can compete <to be> No."
+        self.facts["image_led"]["proof_mark"] = "created a dashboard"
+        self.assertEqual(news_bill.cuts(self.facts, "substack"), (True, True))
+        said = news_bill.quote_record(self.facts, "substack")
+        self.assertEqual((said["source_line"], said["shortened"]), (QUOTE, True))
+        self.assertRegex(said["set"], "^\u201c\u2026created .*\u2026\u201d$")
+        self.assertIn("The source's whole line is: " + QUOTE, news_bill.warnings(self.facts, "substack", "evidence")[0])
+
+    def test_a_held_cover_says_the_number_the_limit_and_the_cure(self):
+        busy = {"busy": .4351}
+        self.assertEqual(news_bill.held(self.facts, "carousel", "receipt", "busy", busy),
+                         "carousel: 160 px busy, busy .435 and the limit is under .42. What to change: use a calmer photograph, or another "
+                         "crop of it (image_led.positions.carousel), or quote a shorter run of the source.")
+        self.assertIn("set a shorter image_led.wide_headline.substack", news_bill.held(self.facts, "substack", "evidence", "busy", busy))
+        self.assertIn("use a photograph with strong colour in it", news_bill.held(self.facts, "tall", "figure", "colour", {"colour": .04}))
+        self.assertRegex(news_bill.refusal(self.facts, "vertical", "receipt", "Page.evaluate: Error: The headline is too long for this cover: x"),
+                         "^vertical: The headline is too long.*thumbs.headline")
+
+    def test_a_tall_cover_with_nothing_to_draw_says_what_to_add(self):
+        self.facts["cover"]["proof"]["alt"] = "A description of the page"
+        del self.facts["image_led"]["figure"]
+        with self.assertRaisesRegex(ValueError, "The tall covers need a figure or the source's own words"):
+            cover_facts.pick(self.facts, self.base, "vertical", {}, "news-bill")
 
     def test_a_pale_series_needs_a_coloured_photograph_for_its_number_cover(self):
         self.facts["subchannel"] = "under.the.hood"

@@ -2,7 +2,7 @@
 @font-face{font-family:"Epunda Slab";src:url("$fonts/EpundaSlab-Variable.ttf");font-weight:300 900}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:var(--W);height:var(--H);overflow:hidden}
-body{--block:var(--series);position:relative;background:var(--series);color:#0C1512;font-family:"Epunda Slab",serif;font-weight:480;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+body{--block:var(--series);--lift:0px;position:relative;background:var(--series);color:#0C1512;font-family:"Epunda Slab",serif;font-weight:480;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
 .abs{position:absolute}
 .paper{background:#F4EFE4}
 .onseries{--block:#F4EFE4}

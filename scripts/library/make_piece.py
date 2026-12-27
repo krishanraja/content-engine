@@ -670,7 +670,9 @@ def main(argv=None):
                 raise PieceError('--deck is for a carousel set only')
             deck = json.loads(args.deck.read_text(encoding='utf-8'))
             if not isinstance(deck, dict) or deck.get('piece') != args.piece:
-                raise PieceError('give the deck for this piece')
+                named = deck.get('piece') if isinstance(deck, dict) else None
+                raise PieceError(f'give the deck for this piece: {args.deck} is for {named or "no piece it names"}, and this run is for '
+                                 f'{args.piece}. A copied deck keeps the piece it was copied from: change its "piece" line')
         if args.set_name:
             # A piece keeps the look its own cover or carousel was made in; --look asks for another by name.
             look = looks.look_for(args.look, [out_dir / 'carousel-receipt.json', out_dir / 'covers.json'])

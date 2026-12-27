@@ -126,6 +126,33 @@ def cover_quote(facts, fmt):
     return quote
 
 
+def cuts(facts, fmt):
+    """(whether words are left out before the quote this cover sets, whether after it). A full stop that closes the source's
+    line is not a word left out."""
+    whole, said = (" ".join(text.split()) for text in (source_quote(facts), cover_quote(facts, fmt)))
+    at = whole.find(said)
+    return at > 0, bool(re.search(r"\w", whole[at + len(said):]))
+
+
+def quoted(facts, fmt):
+    """The quote as a cover sets it. A shortened one stands in quotation marks with three dots wherever words were left
+    out, so nobody takes the piece for the whole."""
+    before, after = cuts(facts, fmt)
+    said = marked(cover_quote(facts, fmt), facts["image_led"].get("proof_mark"))
+    if not (before or after):
+        return said
+    return ("\u201c" + "\u2026" * before) + said + ("\u2026" * after + "\u201d")
+
+
+def quote_record(facts, fmt):
+    """The words this cover sets beside the source's whole line, for the reviewer to compare the meaning."""
+    before, after = cuts(facts, fmt)
+    said = typeset(cover_quote(facts, fmt))
+    if before or after:
+        said = "\u201c" + "\u2026" * before + said + "\u2026" * after + "\u201d"
+    return {"set": said, "source_line": source_quote(facts), "shortened": before or after}
+
+
 def still_position(facts, fmt, family):
     """(position, where it came from) of the photograph's subject in one format."""
     art = facts.get("image_led", {})
@@ -137,7 +164,12 @@ def still_position(facts, fmt, family):
 
 
 def warnings(facts, fmt, family):
-    """What a maker should look at although nothing is wrong yet."""
+    """What a maker must look at and answer before the hand-off, although nothing is refused for it."""
+    if family == "evidence":
+        quote = quote_record(facts, fmt)
+        if quote["shortened"]:
+            return [f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
+                    "Check that the short one means the same."]
     if family == "number" and still_position(facts, fmt, family)[1] == "default":
         return [f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
                 f"image_led.positions.{fmt} to the subject's x and y percentages."]
@@ -157,7 +189,7 @@ NEEDS_COLOUR = ("This series needs a coloured photograph for a number cover: its
 def check_still(facts, path, family):
     """Refuse, before anything is drawn, a photograph that cannot give a pale series' number cover its colour. The floor
     is the gate's own (10% of a tall page). The boxes are the photograph's largest in each layout, so only a still that
-    could never pass is stopped here; explain() says the same when the drawn page falls short."""
+    could never pass is stopped here; held() says the same when the drawn page falls short."""
     if family != "figure" or not pale(facts):
         return
     for fmt, box in (("vertical", (1080, sum(PANES))), ("carousel", (1080, 520))):
@@ -166,9 +198,45 @@ def check_still(facts, path, family):
             raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
 
 
-def explain(facts, channel, fails):
-    """The gate's finding in words a maker can act on."""
-    return [f"{channel}: {NEEDS_COLOUR}"] if "colour" in fails and pale(facts) else []
+# The 160 px gate's floors and ceilings, as docs/ve/cards/library/thumb_gate.py holds them, in a maker's words.
+LIMITS = {"busy": ("busy", "the limit is under .42"), "colour": ("colour", "the floor is .10"), "contrast": ("contrast", "the floor is .55"),
+          "light": ("light", "the floor is .025"), "cap_height_px": ("headline capitals in px", "the floor is 7"),
+          "local_contrast": ("headline contrast", "the floor is 4.5")}
+
+
+def held(facts, channel, family, fail, metrics):
+    """One finding of the 160 px gate on one line: what was measured, the limit, and what to change."""
+    fmt = "vertical" if channel == "tall" else channel
+    name, limit = LIMITS[fail]
+    value = metrics.get(fail)
+    if fail == "busy" and family == "evidence":
+        cure = (f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved" if fmt == "substack" else
+                f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved, or a shorter image_led.proof_quote_wide")
+    elif fail == "busy":
+        cure = f"use a calmer photograph, or another crop of it (image_led.positions.{fmt})" + (
+            ", or quote a shorter run of the source" if family == "receipt" else "")
+    elif fail == "colour":
+        cure = NEEDS_COLOUR if pale(facts) else "use a photograph with strong colour in it"
+    elif fail in ("contrast", "light"):
+        cure = "use a photograph with a lighter subject on a darker ground"
+    else:
+        cure = f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved"
+    shown = "not measured" if value is None else f"{value:.3f}".lstrip("0")
+    return f"{channel}: 160 px {fail}, {name} {shown} and {limit}. What to change: {cure}{'' if cure.endswith('.') else '.'}"
+
+
+def refusal(facts, fmt, family, reason):
+    """A page that would not draw, said with its format and the field that changes it."""
+    text = (str(reason) or type(reason).__name__).splitlines()[0]
+    text = re.sub(r"^Page\.evaluate: |^Error: ", "", re.sub(r"^Page\.evaluate: ", "", text)).rstrip(".")
+    if "headline is too long" in text or "use a longer headline" in text:
+        field = (f"image_led.wide_headline.{fmt}" if fmt in ("youtube", "substack") else
+                 "cover.headline" if family == "figure" and facts["image_led"]["figure"].get("headline_from") == "cover" else
+                 "thumbs.headline")
+        text += f". This cover's headline is {field}: change it there, in words Krish approved"
+    elif "quote will not set evenly" in text:
+        text += f" ({'image_led.proof_quote_wide' if fmt in ('youtube', 'substack') else 'cover.proof'})"
+    return f"{fmt}: {text}."
 
 
 def receipt(facts, channel, family, drawn):
@@ -179,6 +247,8 @@ def receipt(facts, channel, family, drawn):
     if family not in ("evidence",):
         position, source = still_position(facts, fmt, family)
         item["still_position"] = {"at": position, "from": source}
+    if family in ("evidence", "receipt"):
+        item["quote"] = quote_record(facts, fmt)
     if drawn["logos"]:
         item["logos"] = drawn["logos"]
     return {"item": item, "warnings": warnings(facts, fmt, family)}
@@ -211,7 +281,7 @@ def headline_rows(facts, fmt, family):
 
 def leaner(html):
     """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes."""
-    for share in (.9, .82, .74, .66, .58):
+    for share in (.94, .88, .82, .76, .7, .64, .58, .5, .4):
         steps = []
 
         def step(match):
@@ -219,7 +289,7 @@ def leaner(html):
             steps.append(size * share >= floor)
             beside = f'data-beside-fit="{max(floor, round(int(match[1]) * share))}" ' if match[1] else ""
             return f'{beside}data-fit="{max(floor, round(size * share))}" data-min="{floor}"'
-        page = re.sub(r'(?:data-beside-fit="(\d+)" )?data-fit="(\d+)" data-min="(\d+)"(?! data-room="\d+" data-flush)', step, html)
+        page = re.sub(r'(?:data-beside-fit="(\d+)" )?data-fit="(\d+)" data-min="(\d+)"', step, html)
         if not steps:
             return
         yield page
@@ -253,9 +323,9 @@ def document(facts, base, fmt, family, still=None, proof=None):
         data.update(still=image_uri(still), position=f"{x}% {y}%")
         # A tall cover's words stand on a block laid across one photograph: its top shows behind the platforms' bars,
         # where no word may go, and the rest under the block. Nothing of the picture is hidden, and none of it is twice.
-        image = f'<img class="ph" src="{data["still"]}" style="height:{PANES[0] + PANES[1]}px;object-position:{data["position"]}'
+        image = f'<img class="ph" src="{data["still"]}" style="height:calc({PANES[0] + PANES[1]}px + var(--lift));object-position:{data["position"]}'
         data["panes"] = (f'<div class="abs" style="left:0;right:0;top:0;height:{PANES[0]}px;overflow:hidden">{image}"></div>'
-                         f'<div class="abs" style="left:0;right:0;bottom:0;height:{PANES[1]}px;overflow:hidden">'
+                         f'<div class="abs" style="left:0;right:0;bottom:0;height:calc({PANES[1]}px + var(--lift));overflow:hidden">'
                          f'{image};margin-top:-{PANES[0]}px"></div>')
     logos = []
     # The story's company, in ink, from the piece's own logo file: beside a figure, or beside a line too short to fill.
@@ -271,9 +341,9 @@ def document(facts, base, fmt, family, still=None, proof=None):
             raise ValueError(f"{lead[0]['name']} has no logo file at {lead[0].get('logo')}, and logos/SAME-AS.txt names none.")
         return (f'<div class="logo" role="img" aria-label="{escape(lead[0]["name"])}" {extra}'
                 f'style="--logo:url({data_uri(file)});{style}"></div>')
-    data["company"] = company("", 'id="company" hidden ') if file and fmt in ("vertical", "carousel") else ""
+    data["company"] = company("", 'id="company" hidden ') if file and (fmt in ("vertical", "carousel") or family == "evidence") else ""
     if family in ("evidence", "receipt"):
-        data.update(quote=marked(cover_quote(facts, fmt), art.get("proof_mark")),
+        data.update(quote=quoted(facts, fmt),
                     source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
     if family in ("number", "figure"):
         fig = art["figure"]

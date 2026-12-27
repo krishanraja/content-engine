@@ -32,9 +32,9 @@ export const BILL_SIZE = 92
 export const BILL_WEIGHT = 560
 export const BILL_KEY_WEIGHT = 850
 export const BILL_TRACKING_EM = -0.03
-/** The space between words: Epunda's own space (0.263 em at 560) less the look's word-spacing of -.06 em and the
- *  tracking the last letter of a word carries. */
-const GAP = 0.18
+/** The space between words: Epunda's own space (0.263 em at 560) with the look's tracking on it, so three words at a
+ *  glance stay three words at phone size, where the slabs reach towards each other. */
+const GAP = 0.24
 /** The block's padding as shares of the type size (16, 30 and 26 px at 92): a little more under the line than over it,
  *  because a line with line-height 1 sits high in its box. */
 const PAD = { top: 16 / 92, x: 30 / 92, bottom: 26 / 92 }
@@ -62,7 +62,7 @@ const wordWidth = (word: string, key: boolean, size: number) => textWidth(key ? 
 const rowWidth = (words: string[], row: number[], key: number, size: number) =>
   row.reduce((sum, i) => sum + wordWidth(words[i]!, i === key, size), 0) + size * GAP * (row.length - 1)
 
-/** The page's rows at a size: words in order, greedily wrapped to the width the block's padding leaves. */
+/** The page's rows at a size: words in order, wrapped to the width the block's padding leaves. */
 function rowsAt(words: string[], key: number, size: number, width: number): number[][] {
   const rows: number[][] = []
   let row: number[] = [], used = 0
@@ -72,7 +72,10 @@ function rowsAt(words: string[], key: number, size: number, width: number): numb
     used += (row.length ? size * GAP : 0) + wd; row.push(i)
   })
   if (row.length) rows.push(row)
-  return rows
+  if (rows.length !== 2) return rows
+  // Two lines break where they come out most alike, so no line is left with one short word under a long one.
+  const all = rows.flat(), widest = (split: number[][]) => Math.max(...split.map((r) => rowWidth(words, r, key, size)))
+  return all.slice(1).map((_, i) => [all.slice(0, i + 1), all.slice(i + 1)]).reduce((best, split) => widest(split) < widest(best) - 1e-6 ? split : best, rows)
 }
 
 export const billBlockHeight = (rows: number, size: number) => size * (rows + ROW_GAP * (rows - 1) + PAD.top + PAD.bottom)

@@ -34,8 +34,9 @@ example/
   cover-facts.json        the piece's words, sources, photographs and slides: copy this and change every value
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
-  cover-assets/           not in the repository (media never is): put the two pictures here before drawing
-    computers.jpg         https://www.loc.gov/pictures/item/2011636104/ (Carol M. Highsmith, public domain)
+  cover-assets/           not in the repository (media never is): put the three pictures here before drawing
+    diadem.jpg            https://www.metmuseum.org/art/collection/search/242972 (a gold diadem, CC0), for the wide covers
+    crown.jpg             https://www.metmuseum.org/art/collection/search/189050 (a silver tiara, CC0), for the tall ones
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
 
@@ -50,6 +51,11 @@ python scripts/library/make_piece.py <piece> --set piece --look news-bill --deck
 python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --out <folder> --look news-bill
 ```
 
+A line that starts `look at this` is not a refusal, and it is not optional either: **answer every one before the
+hand-off**. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
+the middle is right. For a shortened quote, read the short one against the source's whole line, which the warning and
+`covers.json` (`quote`) print side by side, and lengthen it when the meaning moved.
+
 `--review-dir` keeps the page and the picture of a file a gate held, which is how you see what went wrong.
 `tests/news_bill_example_test.py` holds the example and the two tables below to the code, and
 `tests/news_bill_carousel_browser_test.py` draws it, so neither can go stale.
@@ -61,9 +67,14 @@ python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --
   the piece's `cover-assets/`. It is never committed.
 - **On record or refused.** Beside every photograph, in `image_led.stills` and in `library.images`, write `artist`,
   `license` and `file_page`, or `made_for` when it was made for this piece. `covers.json` and the carousel's receipt
-  carry the credit lines under `credits`: **put them in the caption**. A share-alike photograph is refused, because what
-  is made from it must carry its licence, unless `share_alike_accepted` holds Krish's own words and their date.
-- **Which one.** One subject, calm round its edges, with some white in it. At 160 px a cover needs 10% clear colour and
+  carry the credit lines under `credits`: **put them in the caption**. Four licences pass: the public domain, CC0, CC BY
+  with its version (`CC BY 4.0`), and one that was paid for, which needs `paid_licence: {"from", "reference", "date"}`
+  beside it. Non-commercial, no-derivatives, editorial, all rights reserved and unknown are refused, each in a plain
+  sentence, because a cover crops the picture and prints words over it for a business. A share-alike photograph is
+  refused, because what is made from it must carry its licence, unless `share_alike_accepted` holds Krish's own words
+  and their date.
+- **Which one.** One subject that belongs to the story, whole, calm round its edges, with some white in it. The example's
+  story is a race to be number one, and its picture is a crown. At 160 px a cover needs 10% clear colour and
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
   The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
@@ -75,7 +86,7 @@ python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --
 
 Characters are counted with spaces. A bill has no shortest length in letters: **every line must fill at least 70% of
 the width**. A line that cannot takes the figure's caption or the company's mark beside it, and is refused when there is
-neither. So for a two-word tall headline ("WHO GETS / PAID?"), give the company its logo in `cover.rows`.
+neither. A line within 10% of the width is set a little larger, so it lands on the edge. So for a two-word tall headline ("WHO GETS / PAID?"), give the company its logo in `cover.rows`.
 
 | Cover field in `cover-facts.json` | Least | Most |
 |---|---|---|
@@ -83,7 +94,7 @@ neither. So for a two-word tall headline ("WHO GETS / PAID?"), give the company 
 | `cover.headline` (Substack) | the same | about 75 characters: 3 lines of 27. "A 14-word headline" was refused; ten words fit |
 | `image_led.wide_headline.youtube`, `.substack` | the same | one format's own headline, when the piece's is too long for it |
 | `image_led.proof_quote`, or `cover.proof.alt` written `<proof_caption>: <the source's line>` | one clause | 120 characters for the slides and tall covers |
-| `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote |
+| `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote. A shortened quote is set in quotation marks with three dots wherever words were left out |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
 | `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. A quote with no outlet or date is not used |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
@@ -128,22 +139,25 @@ its `template`, `text` keyed by role (the right-hand names above: `glance`, `sup
 `credit`, `counter`, `prompt`, `works`), and `visual` with its `kind` and `share`. Where a slot's name differs from its
 role, the entry says `"slot": "body_1"`. The words must be the same as the facts', letter for letter.
 
-**Bars.** One block is one real unit, 60 at most. When the slide's words say a percentage the whole is always 100: 50
-blocks of 2%, 20 of 5%, or 100 of 1% in two rows, and the scale says what a block is worth. The part is solid and the
-rest is outlined, in ink on a band of the series colour. The unit at the end of the scale is `rows[0].label` exactly as
+**Bars.** One block is one real unit, 60 at most, always in one row, so the solid part ends where the scale under it says.
+When the slide's words say a percentage the whole is always 100: 50 blocks of 2%, 20 of 5%, and for any other
+percentage one solid bar filled to exactly that share. The part is solid and the rest is outlined, in ink on a band of
+the series colour. The unit at the end of the scale is `rows[0].label` exactly as
 typed, 12 characters at most; with no label the scale prints bare numbers. It is never taken from the headline.
 
 **Logos.** A path in `cover.rows`, `cover.strip` or `tools` is read from the piece's folder. Where the folder keeps
 `logos/SAME-AS.txt` instead (one line each, `suno.svg: docs/plans/.../suno.svg`), the file named there is used. A
 logo's own lettering is measured apart from the slide's words: when it is too small to read on a phone the message names
-the logo, and the answer is its symbol. With one company on a why slide its mark fills the band.
+the logo, and the answer is its symbol. On a why slide the band is as tall as its marks: one company's fills it, and two to four stand in
+one row or two, whichever sets them larger. Where the number slide's headline already fills the width the company's logo is
+left out, and the slide's record says so under `notes`. A short headline line takes the first company in `cover.rows` beside it.
 
 ### What a refusal means
 
 | It says | Do this |
 |---|---|
 | `mark outside 34,0 to 1046,1350` | The page overflowed. It should not happen in this look: the words give way first. Keep the folder from `--review-dir` and report it with the facts |
-| `the headline is too long for this cover: its smallest line would be 79 px tall and the floor is 90 px` | Set `image_led.wide_headline.<format>` to a shorter headline the piece already has, or `image_led.breaks` for a better break |
+| `the headline is too long for this cover: its smallest line would be 79 px tall and the floor is 90 px` | The message names the field that holds this cover's headline. On YouTube and Substack it is `image_led.wide_headline.<format>`; on the tall covers and slide one it is `thumbs.headline` (or `cover.headline`, when the figure takes its headline from there). Put a shorter headline Krish approved in that field |
 | `"PAID?" fills 59% of the width and the least is 70%` | Name the company with its logo in `cover.rows`, or use a longer headline |
 | `name the clause to highlight` | Set `image_led.proof_mark` (or the slide's `quote.mark`) to a few words of the quote |
 | `covers 80% of the quote and the most is 60%` | Mark fewer words |
@@ -151,19 +165,24 @@ the logo, and the answer is its symbol. With one company on a why slide its mark
 | `this piece records none` (no source's own words) | Record `image_led.proof_quote`, word for word, with `proof_caption`. Never a description of the page |
 | `names no source of the piece`, `a number with no source` | Add the source to `sources` and name its key |
 | `This series needs a coloured photograph for a number cover` | A photograph with strong colour, or the source's words for an evidence cover |
-| `160 px busy` | A calmer photograph or another part of it (`positions`); on an evidence cover, a shorter quote |
+| `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
 | `160 px light` | A photograph with some white in it |
 | `160 px colour`, `160 px contrast` | A more colourful, or a plainer, photograph |
-| `No licence is on record`, `is CC BY-SA` | See Photographs |
+| `No licence is on record`, `The licence of the photograph ... is not known`, `is CC BY-SA` | See Photographs |
+| `The tall covers need a figure or the source's own words` | Add `image_led.figure` (its value, caption and source), or `image_led.proof_quote` with its source |
+| `The last published piece used the receipt cover on its tall covers` | The look never repeats a cover two pieces running: add the other kind, a figure or a quote, as the message says |
+| `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
+| `The words leave 180 px of their band empty and the most is 120 px` | Write a longer figure caption, or name the company in `cover.rows` |
 | `Cover text overflows at its smallest size` | Shorten the caption or the quote it names |
 | `a percentage is out of 100` | Set `data.of` to 100 or leave it out |
 | `the bars would show 50, which the slide's own words do not state` | The number on the bars is one the slide says in words |
 | `has no logo file in the piece` | Put the file at that path, or a line in `logos/SAME-AS.txt` |
 | `the Grammys logo has lettering too small to read` | Use the company's symbol |
 | `outside the safe box`, `the words do not fit the page` | Shorten that slide's words |
-| `picture on 9% of the card`, `an empty band` | Give the slide its picture, its bars or its logos |
+| `picture on 9% of the card` | Give the slide its picture, its bars or its logos |
+| `an empty band`, `% of the rows in the safe box are empty` | The message ends with what to change: a why slide takes a line of body text, a picture or one company in place of several; the evidence slide a shorter or longer run of the source; the number slide a longer support line or its source line |
 | `signed frames` | The carousel hold, above. It is Krish's |
-| `give the deck for this piece` | The deck's `piece` is not the path you gave |
+| `give the deck for this piece` | The deck's `piece` is not the path you gave, which a copied deck always shows: the message prints both paths, so change the deck's `piece` line |
 
 ## The switch
 
@@ -216,10 +235,14 @@ What a builder needs to know:
 - **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
   measure, fill the height, and break where the sentence does: after a comma or a full stop when both lines stay over
   their floor, never between "your" and its noun, never after "the", "to" or "No.". `image_led.breaks.<format>`
-  overrides it. A line within 4% of the measure is set over its cap so it lands on it. `data-tall` prefers more, taller lines when a slide has a page to fill.
+  overrides it. A line within 10% of the measure is set over its cap so it lands on it; on a slide whose cap the cover's own
+  headline sets, it is held at the cap and its letters are opened a hair instead. A line that would stop between 75% and 90%
+  is set at 74%, so it reads as a short line and not as a miss. `data-tall` prefers more, taller lines when a slide has a page to fill.
 - **Slab text as a justified column.** `data-flush` sets a block of Epunda Slab so every line, the last included, fills
   the measure, growing a short line by up to 6% and its spaces by up to 0.11 em. Where the words cannot do that it
-  sets balanced lines (centred on a slide, from the left on a cover) and never leaves one word on the last line.
+  sets balanced lines (centred on a slide, from the left on a cover) and never leaves one word on the last line. The wide covers, the tall
+  covers and the evidence slide all break a quote here: the highlighted clause stays on one line whenever it fits one, no
+  line but the last is under 60% of the measure, and the type steps down before either rule gives way.
 - **Quotes are the printer's.** `news_bill.typeset` sets curly quotes and apostrophes at drawing time. The words the
   piece records are not changed.
 - **The largest size that passes.** Words under a bill start as large as their box allows; where that is too busy at
@@ -332,8 +355,9 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 - A piece with a figure or a photograph (`figure`) shows it alone under the headline. A piece with only its `cover` opens
   on the cover, across the whole column, its words on the page's own 32 px edge (every Substack cover keeps its words in
   the middle 944 px of 1200, so nothing that says anything runs off). The headline is then not set a second time: where
-  the cover says the title word for word the title is on the page for a screen reader only, and where it words it another
-  way the title stands small under the cover. A cover drawn in the old look sits there like a visitor, so the look
+  the cover's description says the title, word for word or as its own question, the title is on the page for a screen reader only, and where it words it another
+  way the title stands small under the cover. The cover stands under a 2 px ink rule, so
+  a quote reads as a picture and not as body text. A cover drawn in the old look sits there like a visitor, so the look
   belongs to an edition whose pieces were made in it.
 - The fonts are latin subsets inside the page (`assets/fonts/makeyourmindup/*-latin.woff2`). The board's preview policy
   allows fonts from the page's own bytes for this (`font-src data:`) and still allows nothing that runs or fetches. It
@@ -356,7 +380,8 @@ face box; the picture he approved put its words under Instagram's caption and it
   series colour on the page (`<html class="coral">`; butter, lilac, coral or mint). Same class names, same 1200 px page,
   same checks and same renderer (`node scripts/pages/render_figure.mjs`). The headline is a bill on a band of the series
   colour, the page is cream, columns stand under an ink rule in place of rounded cards, a bar is drawn to the true
-  ratio, and what got better takes the solid block. A figure already drawn with `figure.css` is not touched.
+  ratio, and what got better takes the solid block. A share is a solid part of a filled bar. A fall is what is left, solid,
+  with what was lost outlined beside it (`<div class="bar fall"><i style="width:70%">` for a fall of 30%), so a fall never reads as a share. A figure already drawn with `figure.css` is not touched.
 - **Review pages.** A carousel or a pack made in this look is reviewed in it: `scripts/carousel_review.py` reads the
   look from the deck's set, `scripts/post-pack/pack_review.py` from the pack's `covers.json`. The pages, controls and
   words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.
@@ -385,6 +410,10 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
    in any look can be made on this route. Someone checks them on the computer where they were signed, or he approves
    them again from a Linux render. This look does not touch either ending.
 6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5.
-7. **The mark on ink or on the colour.** The pictures he approved set the mark in one ink straight on coral and mint.
+7. **The left edge of the inside slides.** Covers set their words from the left; inside slides are centred, because
+   `config/carousel-layout.json` (his ruling of 15 Nov 2026) holds the centre of every line within 24 px of the middle.
+   The slides now choose breaks whose lines reach both edges, where the two look the same, but a short quote line still
+   steps in on both sides. The question for him is whether that rule applies to this look. Until he answers it stands.
+8. **The mark on ink or on the colour.** The pictures he approved set the mark in one ink straight on coral and mint.
    His written rule ("the wordmark on ink", 24 Nov 2026) still stands, so the mark is drawn as it is on a band of ink.
    If he prefers the pictures, he says so and the band goes from the vertical and carousel covers and the edition's head.

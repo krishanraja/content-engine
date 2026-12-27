@@ -76,7 +76,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         example.lay_out(base)
         record = make_covers.build(base, out, ['wide', 'vertical'], look='news-bill')
         self.assertEqual((record['status'], record['issues']), ('passed', []))
-        self.assertEqual([c['license'] for c in record['credits']], ['Public domain'])
+        self.assertEqual({c['license'] for c in record['credits']}, {'CC0 1.0'})
         _, slides = bc.build(base / 'cover-facts.json', 'piece-nb', out, deck=json.loads((base / 'deck.json').read_text(encoding='utf-8')))
         drawn = sorted((out / 'carousel').glob('slide-*.png'))
         self.assertEqual((len(slides), len(drawn)), (5, 6))
@@ -162,9 +162,26 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             self.assertLessEqual(abs((left + right) / 2 - 540), 6, takeaway)
 
     def test_a_percentage_draws_and_its_scale_reads(self):
-        for said, n in (('50% AI', 50), ('7% AI', 7)):
-            self.one('carousel-nb-chart', {'headline_1': said, 'body_1': 'of the songs sent in were made by a machine',
-                                           'data': {'rows': [{'n': n}], 'source': 's1'}})
+        # The solid ink ends where the scale under it says, whatever the number: two rows of blocks over one scale once
+        # showed 37% ending at 74.
+        for n in (7, 31, 37, 50):
+            page = self.one('carousel-nb-chart', {'headline_1': f'{n}% AI', 'body_1': 'of the songs sent in were made by a machine',
+                                                  'data': {'rows': [{'n': n}], 'source': 's1'}})
+            ink = page.convert('L').point(lambda v: 255 if v < 60 else 0)
+            # The bars' own rows: the tallest run of ink down the left edge of the measure, on the band of the series colour.
+            runs, start = [], None
+            for y in range(400, 1300):
+                dark = bool(ink.getpixel((95, y))) and not ink.getpixel((40, y))
+                start = y if dark and start is None else start
+                if not dark and start is not None:
+                    runs.append((y - start, start + (y - start) // 2))
+                    start = None
+            tall, middle = max(runs)
+            self.assertGreater(tall, 90, n)
+            # Columns that are ink from top to bottom. An outline's side is 8 px at most; a solid part is wider.
+            full = [all(ink.getpixel((x, y)) for y in range(middle - 20, middle + 21, 4)) for x in range(86, 994)] + [False]
+            solid = max(i for i in range(9, 909) if all(full[i - 9:i]))
+            self.assertLessEqual(abs(solid / 908 - n / 100), .01, (n, solid))
 
     def test_one_logo_fills_its_band_and_a_logo_with_small_lettering_is_named(self):
         square = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>'
@@ -173,13 +190,70 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         words = {'headline_1': 'Then three companies backed down', 'body_1': 'One by one, and in public'}
         page = self.one('carousel-nb-why', {**words, 'logos': ['Acme']}, extra=rows)
         self.assertEqual(page.getpixel((540, 1130)), (255, 106, 77))
-        # A mark with a line of 24 px letters under it, drawn as shapes: the logo is at fault and the words are fine.
-        letters = ''.join(f'<path d="M{x} 86h2.2v5h2.2v-5h2.2v9h-6.6z"/>' for x in range(8, 200, 10))
+        # A mark with a line of 26 px letters under it, drawn as shapes: the logo is at fault and the words are fine.
+        letters = ''.join(f'<path d="M{x} 86h2v3h2v-3h2v6h-6z"/>' for x in range(8, 200, 10))
         (self.base / 'small.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 100"><path d="M70 0h70v70H70z"/>'
                                              + letters + '</svg>', encoding='utf-8')
         with self.assertRaisesRegex(bc.BillError, 'the Small Print logo has lettering too small to read at phone size: use its symbol') as refused:
             self.one('carousel-nb-why', {**words, 'logos': ['Small Print']}, extra=rows)
         self.assertNotIn('body type', str(refused.exception))
+
+    SHAPES = {'Acme': (100, 100), 'Wide': (420, 100), 'Tall': (70, 100), 'Long': (300, 90)}
+
+    def companies(self, *names):
+        for name in names:
+            w, h = self.SHAPES[name]
+            (self.base / f'{name}.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><path d="M0 0h{w}v{h}H0z"/></svg>',
+                                                   encoding='utf-8')
+        return {'rows': [{'name': name, 'logo': f'{name}.svg'} for name in names]}
+
+    def test_two_three_and_four_logos_fill_their_band_under_a_short_and_a_long_headline(self):
+        for names in (('Acme', 'Wide'), ('Acme', 'Wide', 'Tall'), ('Acme', 'Wide', 'Tall', 'Long')):
+            for headline in ('Three backed down', 'Then the companies backed down'):
+                for body in ({'body_1': 'One by one, and in public'}, {}):
+                    with self.subTest(names=names, headline=headline, body=bool(body)):
+                        self.one('carousel-nb-why', {'headline_1': headline, 'logos': list(names), **body}, extra=self.companies(*names))
+
+    def test_a_number_slide_takes_a_company_beside_any_figure(self):
+        rows = self.companies('Acme')
+        for said, data in (('50% AI', {'rows': [{'n': 50}]}), ('2 blocked', {'rows': [{'n': 2}], 'of': 6}), ('3 companies', {'rows': [{'n': 3}], 'of': 5})):
+            with self.subTest(said=said):
+                self.one('carousel-nb-chart', {'headline_1': said, 'body_1': 'of the songs sent in were made by a machine', 'logos': ['Acme'],
+                                               'data': {**data, 'source': 's1'}}, extra=rows)
+
+    def test_a_long_and_a_short_quote_both_fill_the_evidence_slide(self):
+        self.facts['image_led'].update(proof_mark='a fast start')
+        for words in ('The team made a fast start', 'The board was built in one afternoon by a worker who wanted a fast start and a way to see who was ahead of whom'):
+            with self.subTest(words=words):
+                self.one('carousel-nb-document', {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026',
+                                                  'quote': {'words': words, 'source': 's1', 'mark': 'a fast start'}})
+
+    def test_a_headline_held_at_its_cap_meets_both_edges_and_opens_by_a_hair(self):
+        self.facts['library'] = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+                                 'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board, per the Journal',
+                                                       'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                                 'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                                 'carousel-nb-why': [{'headline_1': 'Then three companies backed down', 'body_1': 'One by one'}] * 2, 'carousel-nb-close': CLOSE}
+        slide = bc.slides(self.facts, self.base, 'piece-nb')[2]
+        page_file = self.base / 'held.html'
+        page_file.write_text(bc.document(slide, self.facts, '#FF6A4D', cap=143, hold=True), encoding='utf-8')
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            try:
+                page = browser.new_page(viewport={'width': 1080, 'height': 1350})
+                page.goto(page_file.as_uri())
+                regions = page.evaluate('window.coverReady')
+                lines = page.evaluate("""() => [...document.querySelectorAll('.hl .ln')].map(e => { const s = getComputedStyle(e);
+                    return [e.textContent, parseFloat(s.letterSpacing) / parseFloat(s.fontSize) || 0]; })""")
+            finally:
+                browser.close()
+        self.assertEqual([text for text, _ in lines], ['Then three companies', 'backed down'])
+        self.assertTrue(0 < lines[1][1] <= .06 and lines[0][1] == 0, lines)
+        heads = [r for r in regions if r['role'] == 'text' and r['bottom'] - r['top'] > 90 and r['right'] - r['left'] > 800]
+        self.assertGreaterEqual(len(heads), 2)
+        for r in heads:
+            self.assertLessEqual(r['bottom'] - r['top'], 146)
+            self.assertLessEqual(max(abs(r['left'] - 86), abs(r['right'] - 994)), 2)
 
     def test_a_mark_or_a_logo_outside_the_safe_box_is_refused(self):
         real = bc._stylesheet

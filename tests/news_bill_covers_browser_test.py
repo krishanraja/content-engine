@@ -18,6 +18,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers")]
 from cover_outputs import OUTPUTS, pack_entries
+import layout
 import make_covers
 
 try:
@@ -186,6 +187,68 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertEqual(record["issues"], [])
         row = next(r for r in record["files"] if r["format"] == "substack")
         self.assertEqual([line.lower() for line in row["lines"][:2]], [line.lower() for line in fixed])
+
+    WARNER = ("v6, a new generation of music models developed with our industry partners, including Warner Music Group, BMG and Believe")
+
+    def quote(self, words, mark, fmt, family):
+        """How one cover breaks a quote: each line's share of its box, and how many lines the highlight takes."""
+        self.facts["image_led"].update(proof_quote=words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
+        page_file = self.base / "page.html"
+        page_file.write_text(layout.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, "news-bill")[0], encoding="utf-8")
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            try:
+                width, height = OUTPUTS[fmt][1]
+                page = browser.new_page(viewport={"width": width, "height": height})
+                page.goto(page_file.as_uri())
+                page.evaluate("window.coverReady")
+                return page.evaluate("""() => {
+                    const mk = document.querySelector('.mk'), box = mk.closest('[data-fit]'), range = document.createRange();
+                    range.selectNodeContents(box);
+                    const rows = [];
+                    for (const r of range.getClientRects()) {
+                        const row = rows.find(o => Math.abs(o.mid - (r.top + r.bottom) / 2) < 12);
+                        if (row) { row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right); }
+                        else rows.push({mid: (r.top + r.bottom) / 2, left: r.left, right: r.right});
+                    }
+                    const marks = new Set([...mk.getClientRects()].map(r => Math.round(r.top)));
+                    return {fill: rows.map(r => (r.right - r.left) / box.clientWidth), marks: marks.size};
+                }""")
+            finally:
+                browser.close()
+
+    def test_a_quote_breaks_evenly_and_never_through_its_highlight(self):
+        # The 12 October quote: its first line stood at 22% of the measure, "v6, a new", and its highlight was cut in two.
+        (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h100v100H0z"/></svg>')
+        self.facts["cover"]["rows"] = [{"name": "Acme", "logo": "logo.svg"}]
+        for words, mark, fmt, family in (
+                (self.WARNER, "including Warner Music Group", "carousel", "receipt"),
+                (self.WARNER, "including Warner Music Group", "vertical", "receipt"),
+                ("developed with our industry partners, including Warner Music Group", "including Warner Music Group", "youtube", "evidence"),
+                ("developed with our industry partners, including Warner Music Group", "including Warner Music Group", "substack", "evidence"),
+                ("the share of tasks has fallen particularly sharply", "fallen particularly sharply", "youtube", "evidence")):
+            with self.subTest(words=words, fmt=fmt):
+                set_as = self.quote(words, mark, fmt, family)
+                self.assertEqual(set_as["marks"], 1)
+                self.assertGreaterEqual(min(set_as["fill"][:-1] or [1]), .6, set_as)
+
+    def test_a_lilac_number_cover_is_drawn_from_a_common_photograph_size(self):
+        self.facts["subchannel"] = "under.the.hood"
+        still = Image.new("RGB", (2400, 1600), "#2F6FD0")
+        still.paste("#F4F6F8", (900, 500, 1500, 1100))
+        still.save(self.base / "scene.png")
+        _, record = self.build({"wide": "evidence", "vertical": "receipt"})
+        self.assertEqual((record["status"], record["issues"]), ("passed", []))
+        self.assertEqual(record["families"], {"wide": "number", "vertical": "figure"})
+
+    def test_a_one_line_figure_leaves_no_hole_on_the_tall_cover(self):
+        self.facts["image_led"]["figure"] = {"value": "21 Oct", "caption": "The tool opened as a preview for paid plans in the US", "source": "s1"}
+        seen = self.regions()
+        _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ["vertical"])
+        self.assertEqual((record["status"], record["issues"]), ("passed", []))
+        rows = sorted((r["top"], r["bottom"]) for r in seen["vertical"] if r["role"] in ("text", "mark"))
+        gaps = [low[0] - high[1] for high, low in zip(rows, rows[1:])]
+        self.assertLessEqual(max(gaps), 130, rows)
 
     def test_a_headline_too_long_for_a_bill_is_refused(self):
         self.facts["thumbs"]["headline"] = ["THEY FAKED THE USE OF EVERY ONE OF THEIR TOOLS FOR A WHOLE YEAR", "TWICE"]

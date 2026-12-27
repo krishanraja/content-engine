@@ -286,10 +286,18 @@ class FillTest(unittest.TestCase):
         self.assertNotIn(' ai<', body)
         self.assertIn('<span class="ln">50% AI</span>', body)
         self.assertEqual(body.count('AI<'), 1)
-        for n, worth, blocks, lit in ((45, 5, 20, 9), (7, 1, 100, 7), (82, 2, 50, 41)):
+        for n, worth, blocks, lit in ((45, 5, 20, 9), (82, 2, 50, 41)):
             one = bc.slides(share(n, f'{n}% AI'), self.base, 'piece-nb')[0]
             drawn = bc.document(one, share(n, f'{n}% AI'), '#FF6A4D').split('</style>', 1)[1]
             self.assertEqual((one['data']['block'], drawn.count('<rect '), drawn.count('<rect ') - drawn.count('fill="none"')), (worth, blocks, lit))
+        # A percentage that blocks of 2% or 5% cannot show is one bar over the same scale, filled to exactly that share. Two
+        # rows of blocks over one scale showed 37% ending at 74 (26 December).
+        for n in (7, 31, 37):
+            f = share(n, f'{n}% AI')
+            drawn = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1]
+            self.assertEqual(re.findall(r'<rect width="([\d.]+)%" height="100%"/>', drawn), [f'{n:.4f}'])
+            self.assertIn('>50%<', drawn)
+            self.assertNotIn('1 block', drawn)
         for whole in (60, 50, 120):
             with self.assertRaisesRegex(bc.BillError, 'a percentage is out of 100'):
                 bc.slides(share(50, '50% AI', of=whole), self.base, 'piece-nb')
@@ -402,9 +410,8 @@ class PagesTest(unittest.TestCase):
         with_logo, with_object = bc.document(drawn[2], f, '#FF6A4D'), bc.document(drawn[3], f, '#FF6A4D')
         self.assertIn('aria-label="Acme"', with_logo)
         self.assertIn('class="ph abs cut"', with_object)
-        # One company named is the picture: its mark takes the whole measure.
-        self.assertIn('flex:0 0 908px;align-self:stretch', with_logo)
-        self.assertIn('min-height:371px', with_logo)
+        # The marks stand in a band the page sizes to them (bill-fit.js); the browser test proves how large they come out.
+        self.assertRegex(with_logo, r'data-logos[^>]*><div class="mask" role="img" aria-label="Acme" data-shape="4.0000"')
         # A logo kept once and pointed at from logos/SAME-AS.txt is the file it points at.
         f['cover']['rows'] = [{'name': 'Grok', 'logo': 'logos/grok.svg'}]
         f['library']['carousel-nb-why'][0]['logos'] = ['Grok']
