@@ -28,7 +28,8 @@ support Monday, Wednesday, or Friday. We have voiceovers, explainers, uplifting 
 
 A voiceover also records `"subject"`, what it is about: `good_news` or `practical_move` (one useful thing to do). Leave it
 out when it is neither, never guess one. Never add it after he has approved the option: the filing step takes it then. The growth repository's weekly package places the post by it
-(`docs/GROWTH-HANDOFF.md`, "The weekly package").
+(`docs/GROWTH-HANDOFF.md`, "The weekly package"). An explainer records `"subject": "practical_move"` when it gives the
+reader one thing to do (Ruling, Krish, 2026-12-27: "Count explainers"), and no subject when it does not.
 
 An older plan with no `kind` is read from its format by one rule (`offdayKind`); a quiz or level-up carousel is a
 supporting carousel when it ties to a publishing day and an explainer when it does not. A suggestion that is none of

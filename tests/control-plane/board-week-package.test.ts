@@ -424,6 +424,10 @@ describe('what Krish approved, and nothing else', () => {
     expect(out.ideas.map((i: Body) => [i.idea_id, i.lane])).toEqual([['kettle', 'meme'], ['lamp', 'level_up']])
     expect(Object.keys(out.mocks).sort()).toEqual([carouselId(past), 'level-up-lamp', 'meme-kettle'].sort())
     expect(await after({ option: voiceover, filed: { subject: 'practical_move', item: 'off-thu-lamp' } })).toMatchObject(idea('lane_not_decided'))
+    // An explainer takes only the practical move from the filing, and a how-to or a quiz not even that.
+    const explains = async (subject: string, more: Body = {}) => { const x = world(); add(x, 'lamp', { option: { kind: 'explainer', format: 'Carousel', ...more }, filed: { subject } }); return (await call(x)).out.ideas?.[0]?.lane ?? null }
+    expect(await explains('practical_move')).toBe('level_up')
+    expect([await explains('good_news'), await explains('practical_move', { set: 'quiz' }), await explains('practical_move', { make: { set: 'how-to' } })]).toEqual([null, null, null])
     // What the option he approved says always wins, and a meme never takes a subject from the filing.
     const own = world()
     add(own, 'lamp', { option: { ...voiceover, subject: 'practical_move' }, filed: { subject: 'good_news' } })
@@ -462,6 +466,9 @@ describe('what Krish approved, and nothing else', () => {
     expect(await lane({ ...news('lamp'), kind: 'voiceover', subject: 'good_news' })).toBe('positive_news')
     expect(await lane({ kind: 'explainer', make: { set: 'simple-advice' } })).toBe('level_up')
     for (const o of [{ kind: 'voiceover' }, { kind: 'explainer' }, { kind: 'explainer', set: 'quiz' }, { kind: 'explainer', set: 'how-to' }, { kind: 'explainer', subject: 'constructor' }]) expect(await lane(o)).toBeNull()
+    // Krish, 27 Dec 2026: "Count explainers", when each gives the reader one thing to do. He was not asked about the other two.
+    expect(await lane({ kind: 'explainer', subject: 'practical_move' })).toBe('level_up')
+    for (const set of ['how-to', 'quiz']) expect(await lane({ kind: 'explainer', set, subject: 'practical_move' })).toBeNull()
     expect(await after({ option: { kind: 'explainer' } })).toMatchObject(idea('lane_not_decided'))
   })
 

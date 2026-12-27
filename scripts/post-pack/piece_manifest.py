@@ -59,7 +59,7 @@ Three steps, and nothing here sends anything unless Krish's yes is given for tha
         "4 Social/meme.png"), and "repeat_gate" is always needed here. It asks Control Center for the voice check of the
         words and writes only on this computer. --file also sends the two records to the library through send.py and
         binds the post's folder to its record, after asking the library that it holds no sealed manifest.json. --subject
-        is for a voiceover whose option says no subject; --repurposes is for a carousel made from a past piece. Give
+        is for a voiceover, or an explainer that gives the reader one thing to do (practical_move), whose option says none; --repurposes is for a carousel made from a past piece. Give
         either one again each time the post is filed.
 
 SPEC.json (written by the session from the piece's record and its library folder):
@@ -697,16 +697,23 @@ def _video_problems(path, target):
 
 
 def offday_extras(option, raw, slides, subject, repurposes):
-    """The subject of a voiceover or the past piece of a carousel, when the option itself says neither. They are kept in
+    """The subject of a voiceover or an explainer, or the past piece of a carousel, when the option itself says neither. They are kept in
     the receipt because an edit to the plan after his Approve would make the option another one."""
     cfg = json.loads((Path(__file__).resolve().parents[2] / 'config' / 'growth-week-package.json').read_text(encoding='utf-8'))
     make = raw.get('make') if isinstance(raw.get('make'), dict) else {}
     known = raw.get('subject') or cfg['subject_of_kind'].get(str(raw.get('kind'))) or cfg['subject_of_set'].get(str(raw.get('set') or make.get('set')))
     if subject is not None:
-        if raw.get('kind') != 'voiceover':
-            raise ManifestError('--subject is only for a voiceover')
+        if raw.get('kind') not in ('voiceover', 'explainer'):
+            raise ManifestError('--subject is only for a voiceover or an explainer')
         if subject not in SUBJECTS:
             raise ManifestError(f'--subject is one of {", ".join(SUBJECTS)}')
+        # Ruling (Krish, 2026-12-27): "Count explainers", when each one gives the reader one thing to do.
+        if raw.get('kind') == 'explainer' and subject != 'practical_move':
+            raise ManifestError('an explainer counts only as practical_move, when it gives the reader one thing to do')
+        if (raw.get('set') or make.get('set')) in cfg['no_lane_sets']:
+            raise ManifestError('a how-to and a quiz have no lane until Krish gives them one')
+        if repurposes is not None:
+            raise ManifestError('a carousel of a past piece takes no --subject')
         if known and known != subject:
             raise ManifestError(f'the option Krish approved is about {known}, not {subject}')
     if repurposes is not None:
@@ -986,7 +993,7 @@ def main(argv=None):
     o.add_argument('--folder', required=True, help='the post\'s own folder, with its finished files')
     o.add_argument('--ideas', help='default: docs/plans/<Monday>-week/ideas.json; for an option the growth repository offered, its growth-offdays file')
     o.add_argument('--captions', help='channel_captions.py\'s receipt; default: captions.json beside SPEC')
-    o.add_argument('--subject', choices=SUBJECTS, help='a voiceover whose option says no subject')
+    o.add_argument('--subject', choices=SUBJECTS, help='a voiceover, or an explainer with one thing to do, whose option says no subject')
     o.add_argument('--repurposes', help='a carousel of a past piece: that piece\'s address')
     o.add_argument('--file', action='store_true', help='also send the two records to the library, through send.py')
     sub.add_parser('self-test')

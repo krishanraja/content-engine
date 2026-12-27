@@ -1885,7 +1885,10 @@ checked against its primary source, with `stories_due` the day it found them. It
 counts the week as built only when the view carries all of it. A week researched before its own run carries `head_start`
 in its `ideas.json` (plan-week `references/head-start.md`): it is on the board from main, the guard reads it as not built,
 and its run finishes it. `board_feed.py head-start` keeps a version that lost an option, or reworded one, without a real
-reason off the live board, so the head start stays there as it was. The trade-off, said plainly: the run fills the board for the week that starts eight days after its Sunday,
+reason off the live board, so the head start stays there as it was. **A week its gate refused never merges** (Ruling, Krish,
+2026-12-27: "yes, take them off and stop refused weeks merging"): the live board reads main, so CI fails a pull request
+that brings a refusing `gate.txt` (`scripts/check_refused_weeks.py`), and its pull request stays open in the "Stray
+branches and pull requests" issue until the week is put right. The trade-off, said plainly: the run fills the board for the week that starts eight days after its Sunday,
 so a story it finds is about two weeks old by the Saturday it posts on (it is dated within the seven days up to the
 run); before the Saturday post is made (by content-engine since 26 Nov 2026), the fact gate checks every story against
 its source again.

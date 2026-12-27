@@ -38,6 +38,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: No week of ideas that its own gate refused
+        # Ruling (Krish, 2026-12-27): "yes, take them off and stop refused weeks merging". The refused week of 4 January
+        # merged itself through the stray guard's pull request (#1239), because no check read the gate's answer.
+        run: python3 scripts/check_refused_weeks.py --base "origin/${{ github.base_ref || 'main' }}"
       - name: Install the hash-pinned Python the tests need
         run: python -m pip install --require-hashes --no-deps -r requirements-ci.txt
       - name: Install hash-pinned FFmpeg and FFprobe
