@@ -1,3 +1,7 @@
+import { noteLayout } from './note'
+import { createHash } from 'node:crypto'
+import { setMotionProfile } from '../../clock'
+import { MOTION_PROFILES } from '../../kit/motionProfiles'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -21,7 +25,7 @@ const render = (frame: number, extra: Partial<DeviceProps> = {}) => renderToStat
 describe('pull_quote', () => {
   it('registers exactly the two authored verbs and validates its fixture', () => {
     expect(DEVICES.pull_quote).toBe(Device)
-    expect(manifest.devices.pull_quote.verbs).toEqual(['enter', 'highlight'])
+    expect(manifest.devices.pull_quote.verbs).toEqual(['enter', 'highlight', 'connect'])
     expect(ParamsSchema.safeParse(object.params).success).toBe(true)
     expect(ParamsSchema.safeParse({ ...object.params, quote: '   ' }).success).toBe(false)
     expect(ParamsSchema.safeParse({ ...object.params, date: '' }).success).toBe(false)
@@ -132,4 +136,82 @@ describe('region fit bounds', () => {
     }
     expect(drawn).toBeGreaterThan(0)
   })
+})
+
+// Baseline captured before adding note mode, using the original fixture and renderer.
+it('preserves every data-story fixture frame without a note', () => {
+  setMotionProfile(MOTION_PROFILES['data-story'])
+  try {
+    for (const aspect of ['9:16', '16:9'] as const) {
+      const parts = []
+      for (let frame = 0; frame <= object.toFrame + 12; frame++) parts.push(render(frame, { aspect,
+        box: { left: 0, top: 0, width: aspect === '9:16' ? 1080 : 1920, height: aspect === '9:16' ? 1920 : 1080 } }))
+      const normal = parts.join('\n').replace(/-?\d+\.\d+(?:e-?\d+)?/g, n => String(Math.round(Number(n) * 1000) / 1000 || 0))
+      expect(createHash('sha256').update(normal).digest('hex')).toBe(aspect === '9:16' ? '7f5756e80a1b5104b18e20baa66e5656582bb08e6dc32dc6aff51c01e13b60e7' : 'fdda5d43f2075eb7ef663ae4e3868637c194acd00f820f817eac4a66a3dbc42a')
+    }
+  } finally { setMotionProfile(undefined) }
+})
+
+// TEST DATA: round values and labelled synthetic source, never piece evidence.
+describe('note annotation TEST DATA', () => {
+  const annotated = { ...object, params: { quote: 'Clear words help people see how this simple idea works for every reader today', attribution: 'TEST DATA', date: 'December 2026', note: { from: 2, to: 5, text: 'A useful explanation' } } }
+  const cues = [...events, { id: 'phrase', obj: object.obj, verb: 'highlight' as const, toState: 'phrase', atFrame: 110 }, { id: 'note', obj: object.obj, verb: 'connect' as const, toState: 'note', atFrame: 125 }]
+  it.each(['9:16', '16:9'] as const)('has fixed cue timing and backward seeking in %s', aspect => {
+    const draw = (frame: number) => render(frame, { object: annotated, events: cues, aspect })
+    expect(draw(124)).not.toContain('data-connector')
+    expect(pullQuoteState(annotated, cues, 115).phraseProgress).toBe(0.5)
+    expect(pullQuoteState(annotated, cues, 120).phraseProgress).toBe(1)
+    expect(pullQuoteState(annotated, cues, 133).lineProgress).toBe(1)
+    expect(pullQuoteState(annotated, cues, 137).noteProgress).toBe(1)
+    const before = draw(115); draw(150); expect(draw(115)).toBe(before)
+  })
+  it('refuses invalid ranges, long notes, missing note, early connections and unsupported numbers', () => {
+    const check = (note: unknown) => pullQuoteState({ ...annotated, params: { ...annotated.params, note } }, cues, 150)
+    expect(() => check({ from: 0, to: 100, text: 'Explanation' })).toThrow('outside')
+    expect(() => check({ from: 0, to: 1, text: 'One two three four five six seven' })).toThrow()
+    expect(() => check({ from: 0, to: 1, text: '20 people' })).toThrow('dataset')
+    expect(() => pullQuoteState(object, cues, 150)).toThrow('requires note')
+    expect(() => pullQuoteState(annotated, cues.map(e => e.id === 'note' ? { ...e, atFrame: 115 } : e), 150)).toThrow('before phrase')
+  })
+})
+
+it.each([[1080,1920], [1920,1080], [800,552], [768,432]])('measures annotation bounds in %s by %s TEST DATA', (width, height) => {
+  const quote = 'Clear words help people see how this simple idea works for every reader today'
+  for (const range of [[0, 0], [2, 8], [12, 13]]) {
+    const l = noteLayout(quote, 'TEST DATA', 'December 2026', { from: range[0]!, to: range[1]!, text: 'A useful explanation' },
+      { left: 0, top: 0, width, height }, width < height ? '9:16' : '16:9')
+    expect(l.height).toBeLessThanOrEqual(l.area.height)
+    expect(l.height).toBeGreaterThanOrEqual(l.area.height / 2)
+    expect(l.lh).toBe(l.size * 1.4)
+    expect(l.noteY - l.words[l.words.length - 1]!.y - l.lh).toBeCloseTo(28)
+    for (const w of l.words) {
+      expect(w.x).toBeGreaterThanOrEqual(8)
+      expect(w.x + w.width).toBeLessThanOrEqual(l.area.width - 40)
+    }
+    for (let i = 1; i < l.points.length; i++) {
+      const [a,b] = [l.points[i - 1]!, l.points[i]!]
+      for (const w of l.words) {
+        const intersects = a[0] === b[0]
+          ? a[0]! > w.x && a[0]! < w.x + w.width && Math.max(a[1]!,b[1]!) > w.y && Math.min(a[1]!,b[1]!) < w.y + l.size
+          : a[1]! > w.y && a[1]! < w.y + l.size && Math.max(a[0]!,b[0]!) > w.x && Math.min(a[0]!,b[0]!) < w.x + w.width
+        expect(intersects).toBe(false)
+      }
+    }
+  }
+})
+
+it('sweeps continuous rows in reading order and keeps dates intact TEST DATA', () => {
+  const quote = 'Clear words help people see how this simple idea works for every reader today'
+  const note = { from: 0, to: 8, text: 'A useful explanation' }
+  const obj = { ...object, params: { quote, attribution: 'TEST DATA source with a longer name', date: 'December 2026', note } }
+  const cues = [...events, { id: 'phrase', obj: object.obj, verb: 'highlight' as const, toState: 'phrase', atFrame: 110 }]
+  const box = { left: 0, top: 0, width: 800, height: 552 }
+  const layout = noteLayout(quote, obj.params.attribution, obj.params.date, note, box, '16:9')
+  expect(layout.bars.length).toBeGreaterThan(1)
+  const html = render(111, { object: obj, events: cues, box, aspect: '16:9' })
+  const sweeps = [...html.matchAll(/data-sweep="([^"]+)"/g)].map(m => Number(m[1]))
+  expect(sweeps[0]).toBeGreaterThan(0)
+  expect(sweeps[sweeps.length - 1]).toBe(0)
+  expect(layout.credits.some(t => t.includes('December 2026'))).toBe(true)
+  expect(() => noteLayout(quote, 'TEST DATA', 'December 2026', note, { left: 0, top: 0, width: 100, height: 80 }, '16:9')).toThrow('does not fit')
 })

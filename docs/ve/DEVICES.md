@@ -615,7 +615,8 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 **Lands at:**
 
 - `enter`: The word with that number turns cream in 10 frames; the attribution has its own cue.
-- `highlight`: The mint sweep crosses the word with that number in 3 frames.
+- `highlight`: The mint sweep crosses word:N in 3 frames, or the optional note phrase in 10 frames.
+- `connect`: With note {from, to, text}, connect/note follows a marked phrase: line complete at cue + 8, note at cue + 12. Cue 12 frames before the explained word; text is at most six words.
 
 ## query_chip
 

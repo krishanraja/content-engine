@@ -6,5 +6,7 @@ import { z } from 'zod'
 export const ParamsSchema = z.object({
   quote: z.string().trim().min(1),
   attribution: z.string().trim().min(1),
+  note: z.object({ from: z.number().int().nonnegative(), to: z.number().int().nonnegative(),
+    text: z.string().trim().min(1).refine(t => t.split(/\s+/).length <= 6, 'note must have at most 6 words') }).strict().optional(),
   date: z.string().trim().min(1),
 }).strict()

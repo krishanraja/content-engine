@@ -1,3 +1,5 @@
+/** Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
+ * 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Independently implemented. */
 import React from 'react'
 import { HOUSE_FONTS } from '../../../house/geometry'
 import { textWidth, wrapWords } from '../../../house/metrics'
@@ -6,11 +8,13 @@ import { fitBox, fitScale } from '../../fit'
 import { isRegion } from '../../kit/layout'
 import { bestNatural, RegionFit } from '../../kit/regionFit'
 import type { DeviceProps } from '../types'
+import { NoteQuote } from './note'
 import { pullQuoteState } from './state'
 
 export function Device({ object, events, box, tokens, aspect, frame }: DeviceProps) {
   const s = pullQuoteState(object, events, frame)
   if (!s.visible) return null
+  if (s.note) return <NoteQuote {...{ object, events, box, tokens, aspect, frame }} />
   // Reference quote: 64px Archivo, 78px lines. Wide has room for a larger 72px quote.
   // Provenance meets the design lock's 30px mono floor; the 24px gap separates it from evidence.
   const size = aspect === '9:16' ? 64 : 72
