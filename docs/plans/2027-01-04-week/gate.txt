@@ -1,0 +1,5 @@
+gate: REFUSED:
+  story_floor: off-thu-tplbranch fails its floor (a meme's humour reads as supported); replace it or fix what the floor names
+  story_floor: off-thu-tplfallinghouse fails its floor (a meme's humour reads as supported); replace it or fix what the floor names
+  story_floor: off-thu-tpltrack fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+head start: 35 option(s) on it, 33 kept (0 of them put right), 2 dropped with a reason, 0 gone without one; 5 added
