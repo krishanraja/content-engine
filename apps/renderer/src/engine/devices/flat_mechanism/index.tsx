@@ -1,4 +1,6 @@
+/** Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Independently rebuilt. */
 import React from 'react'
+import { FlowDevice, drawFlowCanvas } from './flow'
 import { HOUSE_FONTS } from '../../../house/geometry'
 import { progress, MOTION } from '../../clock'
 import type { DeviceProps } from '../types'
@@ -33,7 +35,7 @@ export function geometry(p:DeviceProps){
   if(previous){const at=along(previous.points,progress(p.frame-previous.at,Math.min(18,MOTION.slideFrames),t=>t));token={x:at.x+shift,y:at.y}}
   return {s,parts,links,token,producer:{x:left,y:bottom+22},visible:s.visible}
 }
-export function Device(p:DeviceProps){const g=geometry(p),t=p.tokens;if(!g.visible)return null
+export function Device(p:DeviceProps){if(p.object.params.flow)return <FlowDevice {...p}/>;const g=geometry(p),t=p.tokens;if(!g.visible)return null
   return <svg width={p.box.width} height={p.box.height} style={{position:'absolute',left:p.box.left,top:p.box.top,overflow:'hidden'}}>
     {g.links.map((l,i)=><line key={i} x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} stroke={t.cream} strokeWidth={4}/>)}
     {g.parts.filter(b=>b.out<1).map(b=><g key={b.id} data-part={b.id} opacity={b.dim?.4:1} transform={`translate(${b.x} ${b.y}) scale(${Math.max(0,b.arrival)})`}>
@@ -49,6 +51,7 @@ export function Device(p:DeviceProps){const g=geometry(p),t=p.tokens;if(!g.visib
 }
 /** Evidence is decoded by the caller; drawing never loads or fetches. */
 export function drawCanvas(ctx:CanvasRenderingContext2D,p:DeviceProps,images:Readonly<Record<string,CanvasImageSource>>={}){
+  if(p.object.params.flow){drawFlowCanvas(ctx,p,images);return}
   const g=geometry(p),t=p.tokens;if(!g.visible)return
   ctx.save();ctx.translate(p.box.left,p.box.top);ctx.beginPath();ctx.rect(0,0,p.box.width,p.box.height);ctx.clip()
   ctx.strokeStyle=t.cream;ctx.lineWidth=4

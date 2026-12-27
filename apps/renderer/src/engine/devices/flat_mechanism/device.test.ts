@@ -34,3 +34,60 @@ describe('flat_mechanism',()=>{
  })
  it('rejects missing images and bad link endpoints',()=>{expect(ParamsSchema.safeParse({parts:[{id:'a',image:'missing'}]}).success).toBe(false);expect(ParamsSchema.safeParse({parts:[{id:'a'}],links:[{from:'a',to:'b'}]}).success).toBe(false)})
 })
+
+import { flowGeometry, arrow } from './flow'
+import { markRegion } from '../../kit/layout'
+import { setMotionProfile } from '../../clock'
+import { MOTION_PROFILES } from '../../kit/motionProfiles'
+const flowProps=(frame:number,aspect:DeviceProps['aspect']='9:16')=>{
+ const p=props(frame,aspect)
+ p.object.params={parts:[{id:'a',label:'TEST DATA'},{id:'b',label:'Branch'},{id:'c',label:'Branch'},{id:'d',label:'Join'}],links:[{from:'a',to:'b'},{from:'a',to:'c'},{from:'b',to:'d'},{from:'c',to:'d'}],flow:{cells:{a:{col:0,row:0},b:{col:1,row:0},c:{col:0,row:1},d:{col:1,row:1}}}}
+ p.object.dataset={unit:'',denominator:null,producerLabel:'TEST DATA',rows:[{label:'d',value:40}]}
+ p.events=[['enter','frame',0],['add','a',1],['add','b',10],['add','c',12],['add','d',20],['connect','a>b',15],['connect','a>c',26],['connect','b>d',37],['connect','c>d',48],['move','d',60],['count_to','d',80],['highlight','d',100],['exit','gone',120]].map(([verb,toState,atFrame],i)=>EngineEventSchema.parse({id:`flow-${i}`,obj:p.object.obj,verb,toState,atFrame}))
+ return p
+}
+describe('flat_mechanism flow',()=>{
+ for(const aspect of ['9:16','16:9'] as const){
+ it(`${aspect}: draws a branch and join in order with an edge landing at cue + 10`,()=>{
+  expect(flowGeometry(flowProps(14,aspect)).lines).toHaveLength(0)
+  expect(flowGeometry(flowProps(15,aspect)).lines).toHaveLength(0)
+  for(const [cue,count] of [[15,1],[26,2],[37,3],[48,4]]){
+   const g=flowGeometry(flowProps(cue!+10,aspect));expect(g.lines).toHaveLength(count!)
+   const l=g.lines.at(-1)!,box=g.boxes.find(b=>b.id===l.to)!,tip=l.points.at(-1)!
+   expect(Math.abs(Math.abs(tip.x-box.x)-box.width/2)<1e-8||Math.abs(Math.abs(tip.y-box.y)-box.height/2)<1e-8).toBe(true)
+   expect(arrow(l.points)[0]).toEqual(tip)
+  }
+  const before=still(flowProps(24,aspect));still(flowProps(110,aspect));expect(still(flowProps(24,aspect))).toBe(before)
+  expect(flowGeometry(flowProps(14,aspect)).lines).toHaveLength(0)
+ })
+ it(`${aspect}: moves only along completed arrows, highlights incoming lines, and exits`,()=>{
+  const early=flowProps(20,aspect);early.events=[...early.events,EngineEventSchema.parse({id:'early',obj:early.object.obj,verb:'move',toState:'d',atFrame:19})];expect(flowGeometry(early).token).toBeUndefined()
+  expect(flowGeometry(flowProps(78,aspect)).token).toEqual(flowGeometry(flowProps(78,aspect)).lines.find(l=>l.from==='b'&&l.to==='d')!.points.at(-1))
+  const g=flowGeometry(flowProps(110,aspect));expect(g.lines.filter(l=>l.active)).toHaveLength(2);expect(g.lines.filter(l=>l.dim)).toHaveLength(2)
+  expect(g.parts.find(b=>b.id==='d')!.number).toBe(40);expect(still(flowProps(110,aspect))).toContain('TEST DATA')
+  expect(flowGeometry(flowProps(121,aspect)).lines.length).toBeLessThan(4)
+ })
+ }
+ it('keeps connect at ten frames with a motion style',()=>{setMotionProfile(MOTION_PROFILES['data-story']);try{expect(flowGeometry(flowProps(24)).lines[0]!.points.at(-1)).not.toEqual(flowGeometry(flowProps(25)).lines[0]!.points.at(-1));expect(flowGeometry(flowProps(26)).lines[0]!.points).toEqual(flowGeometry(flowProps(25)).lines[0]!.points)}finally{setMotionProfile(undefined)}})
+ it('refuses connect without flow, unknown pairs, late boxes, duplicate cells and blocked links',()=>{
+  const no=props(20);no.events=[...no.events,EngineEventSchema.parse({id:'bad',obj:no.object.obj,verb:'connect',toState:'source>compute',atFrame:15})];expect(()=>still(no)).toThrow('connect requires flow')
+  const pair=flowProps(60);pair.events.find(e=>e.verb==='connect')!.toState='a>d';expect(()=>still(pair)).toThrow('not in links')
+  const late=flowProps(60);late.events.find(e=>e.verb==='add'&&e.toState==='b')!.atFrame=26;expect(()=>still(late)).toThrow('not there in time')
+  const duplicate=flowProps(60);(duplicate.object.params.flow as {cells:Record<string,{col:number;row:number}>}).cells.b={col:0,row:0};expect(()=>still(duplicate)).toThrow('two parts in one cell')
+  const blocked=flowProps(60);blocked.object.params={parts:[{id:'a'},{id:'b'},{id:'c'}],links:[{from:'a',to:'c'}],flow:{cells:{a:{col:0,row:0},b:{col:1,row:0},c:{col:2,row:0}}}};blocked.events=blocked.events.filter(e=>e.verb!=='connect');expect(()=>still(blocked)).toThrow('link cannot avoid a box')
+ })
+ it('fills marked regions and keeps settled boxes inside the drawing area in all four test boxes',()=>{
+  for(const [width,height] of [[1080,1920],[1920,1080],[800,552],[768,432]]){
+   const p=flowProps(110,width===1080?'9:16':'16:9');p.box={left:0,top:0,width:width!,height:height!};const g=flowGeometry(p)
+   for(const b of g.parts){expect(b.x-b.width/2).toBeGreaterThanOrEqual(g.area.x);expect(b.x+b.width/2).toBeLessThanOrEqual(g.area.x+g.area.w);expect(b.y-b.height/2).toBeGreaterThanOrEqual(g.area.y);expect(b.y+b.height/2).toBeLessThanOrEqual(g.area.y+g.area.h-44);expect(b.labelSize).toBeGreaterThanOrEqual(36)}
+   const top=Math.min(...g.boxes.map(b=>b.y-b.height/2)),bottom=Math.max(...g.boxes.map(b=>b.y+b.height/2));expect(bottom-top).toBeGreaterThan(g.area.h/2)
+   const html=still(p);expect(html).not.toContain('textLength');expect(html).not.toContain('lengthAdjust');expect(html).toContain('stroke-width="5"');expect(html).toContain('opacity="0.65"')
+   p.box=markRegion(p.box);expect(flowGeometry(p).area).toEqual({x:0,y:0,w:width,h:height})
+  }
+ })
+})
+it('routes a diagonal link with one bend and keeps all its segments clear of box interiors',()=>{
+ const p=flowProps(40);p.object.params={parts:[{id:'a',label:'TEST DATA'},{id:'b',label:'Test result'}],links:[{from:'a',to:'b'}],flow:{cells:{a:{col:0,row:0},b:{col:1,row:1}}}};p.events=p.events.filter(e=>['enter','add'].includes(e.verb)&&e.toState!=='c'&&e.toState!=='d'||e.verb==='connect'&&e.toState==='a>b')
+ const g=flowGeometry(p),points=g.lines[0]!.points;expect(points).toHaveLength(3)
+ for(let i=1;i<points.length;i++){const a=points[i-1]!,b=points[i]!;expect(a.x===b.x||a.y===b.y).toBe(true);for(const box of g.boxes){const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};expect(Math.abs(mid.x-box.x)<box.width/2&&Math.abs(mid.y-box.y)<box.height/2).toBe(false)}}
+})
