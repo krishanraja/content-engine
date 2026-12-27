@@ -521,7 +521,7 @@ def headline_rows(facts, fmt, family):
 
 def leaner(html):
     """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes."""
-    for share in (.94, .88, .82, .76, .7, .64, .58, .5, .4):
+    for share in (step / 100 for step in range(97, 39, -3)):
         steps = []
 
         def step(match):

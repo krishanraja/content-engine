@@ -87,6 +87,11 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
   The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
+- **What makes one good enough.** One strong subject, close, that a stranger names at 120 px wide. The cash register across
+  "Who gets paid?" passes that test: one machine, filling the frame, and it is the story. A pale room with equipment in it
+  does not: it passes every measure and says "a hospital, somewhere". Shrink the picture alone to 120 px and
+  ask someone what it is. If the answer is a place or a mood, not a thing, go closer or find another. The checks measure
+  light, colour and calm. They cannot measure this, so a person looks.
 - **On a wide cover the picture is half of it or more.** The maker chooses between two pages by the picture's shape and
   the headline's length, and keeps the first that passes the 160 px gate. A **photograph** runs the whole width of the
   cover over one line of words, never under half its height; where the words need two lines it stands down the
@@ -265,7 +270,7 @@ person with what was left out, and is not refused.
 | `draws a mark in one ink` | The message names the company's one-colour logo file: put that one in the piece |
 | `sets a second colour inside its own shape` | The logo would print as a blank shape. Use the company's one-colour file, or leave the mark out |
 | `only names the companies whose logos stand under it` | Take the line off, or say something about them the logos do not |
-| `What to change: say what the number counts` | Every cure a slide's refusal gives was drawn first and stands ("Tried on this slide, and it stands"). When none does, it says so: give the words another slide |
+| `Tried on this slide, and it stands` | Every cure a slide's refusal gives was drawn first and stands. When none does, it says so: give the words another slide |
 | `the labels of the scale run into each other` | Use a shorter `data.whole.unit` |
 | `needs its whole named in full` | Write `data.whole` with `words`, `number` and `unit`, or leave the bar out |
 | `label is gone` | The unit stands in `data.whole.unit`, so the scale and the words cannot differ |
@@ -333,7 +338,9 @@ What a builder needs to know:
   set. v5 still only measures it (`cover_outputs.SUBSTACK_3X2_HOLDS`).
 - **Two pages for every wide family.** `news_bill.wide_layouts` gives the order (`full`, the picture or the quote across the
   whole width; `side`, words and picture beside each other) and `make_covers.bill_page` draws them in turn, keeping the first
-  that fits, passes the gate and, for a quote, fills its room. A quote cover takes them by the piece's date
+  that fits, passes the gate and, for a quote, fills its room. A quote beside its headline is set as large as the 160 px gate
+  lets it be, and its highlight may run over two lines for that (`data-over`). The last line of a stacked headline is charged for
+  standing smaller than the lines over it (`data-close`). A quote cover takes them by the piece's date
   (`news_bill.quote_turn`), so the quote covers of a month are not one page in new colours.
 - **Evidence is the source's own words, set in type.** `cover_facts.source_quote`: `image_led.proof_quote`, else
   the proof's `alt` when it is written `<proof_caption>: <the source's line>`. A page that is only described has no

@@ -85,7 +85,7 @@ class NewsBillExampleTest(unittest.TestCase):
         for phrase in ('its smallest line would be', '% of the width and the least is', 'ame the clause to highlight', 'of the quote and the most is 60%',
                        'a wide cover takes', 'this piece records none', 'names no source of the piece', 'a number with no source',
                        'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at the smallest size (',
-                       'draws a mark in one ink', 'sets a second colour inside its own shape', 'only names the companies whose logos stand under it', 'What to change: say what the number counts', 'the labels of the scale run into each other', "the source's own entry gives",
+                       'draws a mark in one ink', 'sets a second colour inside its own shape', 'only names the companies whose logos stand under it', 'Tried on this slide, and it stands', 'the labels of the scale run into each other', "the source's own entry gives",
                        'compare these words with the source',
                        'has no logo file in the piece', 'needs its whole named in full', 'is never a share of a whole', 'label is gone', 'cannot be read in full as an amount',
                        'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',

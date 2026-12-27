@@ -30,6 +30,8 @@
 //     data-tall            prefer more, taller lines: the box has a page to fill
 //     data-steep           what each step costs by which the tallest line passes two and a half times the smallest, so one short
 //                          word ("USE.") never stands as the loudest thing on a page it does not carry
+//     data-close           what it costs the last line to stand smaller than the lines over it: the end of a headline is
+//                          its point, and set small it reads as what was left over
 //     data-fewest          the fewest lines to break running words into, where there are that many words
 //     data-use=".85"       the share of its room the words should reach, by more and larger lines, before they are left as they are
 //     data-last            fit after the rest: its box is what they leave
@@ -152,7 +154,7 @@ async function fitBill() {
     caps = at(low);
     return caps;
   };
-  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1, steep = 0}) => {
+  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1, steep = 0, close = 0}) => {
     let best = null, landed = null;   // landed: every line reaches 92% of the measure or more
     const room = Number.isFinite(height) ? height : most * max + (most - 1) * gap;
     for (let count = fewest; count <= Math.min(most, words.length); count++) {
@@ -170,7 +172,8 @@ async function fitBill() {
           - .07 * body.filter(line => HANGING.test(line)).length
           - .5 * body.filter(line => PARTED.test(line)).length + sense + (even && count > 1 && flush >= .947 ? .5 : 0)
           - .10 * lines.filter(line => /[.!?:]\s/.test(line)).length
-          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5);
+          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5)
+          - (close && count > 1 ? close * Math.max(0, caps.slice(0, -1).reduce((a, b) => a + b, 0) / (count - 1) / caps.at(-1) - 1.1) : 0);
         if (!best || score > best.score) best = {score, lines};
         // Among breaks whose lines all land, the fewer lines win: two full lines read faster than three. A cover's own
         // headline never comes down to one line for it: a cover needs the size.
@@ -441,7 +444,7 @@ async function fitBill() {
   const sizesOf = box => {
     const number = (key, other) => box.dataset[key] === undefined ? other : Number(box.dataset[key]);
     return {width: box.clientWidth, gap: number('gap', 18), max: number('max', 1e9), min: number('min', 0), least: number('least', 0),
-            lean: 'tall' in box.dataset ? 1.6 : .7, steep: number('steep', 0), fewest: number('fewest', 1), one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
+            lean: 'tall' in box.dataset ? 1.6 : .7, steep: number('steep', 0), close: number('close', 0), fewest: number('fewest', 1), one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
             // A headline that should meet both edges may go further over its cap to do it, unless the deck holds it there.
             snap: number('snap', 'even' in box.dataset ? 'hold' in box.dataset ? .94 : .78 : SNAP),
             beside: box.dataset.beside && document.getElementById(box.dataset.beside), column: box.dataset.room === 'column'};
@@ -724,7 +727,7 @@ async function fitBill() {
     const parts = b => (severed(b) ? 5 : 0) + (OPENS.test(said[b]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0)
       + (edition(said[b - 1], said[b]) ? 3 : 0) + (b > 1 && CAPITAL.test(said[b]) && CAPITAL.test(said[b - 1]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0);
     const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
-    const WIDEST = .05;
+    const WIDEST = .05, over = Number(element.dataset.over || 0);
     let best = null, ragged = null, uneven = null, across = null;
     const fuller = [], stacks = [];   // every setting of more than one line that reads whole, for a page the first choice leaves empty
     for (let count = 1; count <= Math.min(most, words.length); count++) {
@@ -751,7 +754,9 @@ async function fitBill() {
         const set = {score: loose, hang, size, lines, longest, open: lines.map(() => 0), grow: lines.map(() => 1)};
         // On a page to fill, a short quote whose clause is most of it may run its block over two lines: the type is then
         // half as large again and the page is used.
-        if (cut(lines) && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= .6) && (!across || loose > across.score)) across = set;
+        // data-over is what the type must gain for that, where a cover's half page is all the quote has and size is all.
+        const sized = over ? 3 * size / top + .3 * Math.min(...fills) - .15 * hang : loose;
+        if (cut(lines) && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= (over ? .45 : .6)) && (!across || sized > across.sized)) across = {...set, sized};
         // A few words alone on a page of their own: short lines of large type hold it where fewer lines leave it empty.
         if (count > 1 && 'tall' in element.dataset && !torn && !cut(lines) && fills.every(f => f >= .3)) stacks.push(set);
         if (cut(lines) || torn || fills.slice(0, -1).some(f => f < .6)) { if (!uneven || loose > uneven.score) uneven = set; continue; }
@@ -778,7 +783,7 @@ async function fitBill() {
       if (taller.length) [best, ragged] = [null, taller.reduce((a, b) => even(b) > even(a) ? b : a)];
     }
     const unbroken = best || ragged;
-    if (across && (!unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= 1.35 * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
+    if (across && (over || !unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= (over || 1.35) * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
     if (!best && !ragged && uneven && key.length) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
     const chosen = best || ragged || uneven;
     if (!chosen) {
