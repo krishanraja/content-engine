@@ -881,7 +881,8 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
             # has a band of its own, in type large enough to use it, as it has on the number slide.
             # A few words take two large lines, more take three a little smaller, and none speaks over the headline.
             give, size = next(row[1:] for row in ((24, 464, 138), (38, 424, 124), (999, 524, 112)) if len(text['body_1']) <= row[0])
-            size = f'data-tall data-use=".7" data-fit="{size}"'
+            # data-grow sets them again in the room the page is found to have, once the headline has taken its own.
+            size = f'data-tall data-use=".7" data-grow="{size}" data-fit="{size}"'
             visual = (f'<div class="oncream pad col" data-give="{give}" style="flex:1 1 {give}px;min-height:{give}px;padding-top:56px;padding-bottom:84px;justify-content:center">'
                       f'<div class="slab say" data-flush data-field="support line" {size} data-min="52" data-room="{give - 140}" data-lines="4">{data["body_1"]}</div></div>')
         elif 'body_1' in text:

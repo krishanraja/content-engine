@@ -743,7 +743,9 @@ async function fitBill() {
     if (larger.length) [best, ragged] = [null, larger.reduce((a, b) => b.score - .15 * b.hang > a.score - .15 * a.hang ? b : a)];
     else if (thin && 'tall' in element.dataset && thin.size * tight * thin.lines.length < .6 * height) {
       const even = one => one.size / top + Math.min(...one.lines.map(l => natural(...l))) / Math.max(...one.lines.map(l => natural(...l))) - .15 * one.hang;
-      const taller = stacks.filter(set => set.lines.length > thin.lines.length && set.size >= .9 * thin.size && (thin.lines.length === 1 || set.hang <= thin.hang + 2));
+      const taller = stacks.filter(set => set.lines.length > thin.lines.length && set.size >= .9 * thin.size && (thin.lines.length === 1 || set.hang <= thin.hang + 2)
+        // More lines of the same size are worth having only while no word stands alone on one.
+        && (set.size >= 1.05 * thin.size || set.lines.every(([a, b]) => b - a > 1)));
       if (taller.length) [best, ragged] = [null, taller.reduce((a, b) => even(b) > even(a) ? b : a)];
     }
     const unbroken = best || ragged;

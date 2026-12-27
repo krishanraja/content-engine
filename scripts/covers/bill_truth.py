@@ -347,7 +347,7 @@ def check_figure(said, entry, field, sentence=None, alts=()):
         plain_said = read[0].said if read else " ".join(said.split())
         if sentence and not places(plain_said, sentence):
             raise Untrue(f'{field}: the source sentence on record does not say "{plain_said}": "{sentence}"')
-        return routine, [] if any(places(plain_said, line) for line in lines) else [f'"{plain_said}" is in nothing the piece records of its source, "{title}": open the page and find it']
+        return routine, [] if any(places(plain_said, line) for line in lines) else [f'the piece records no words of its source, "{title}", that say "{plain_said}": open the page and find it']
     known = [(q, line) for line in lines for q in bill_numbers.figures(line)]
     match = next(((q, line) for q, line in known if bill_numbers.same(want, q)), None)
     if match:
@@ -360,7 +360,7 @@ def check_figure(said, entry, field, sentence=None, alts=()):
             raise Untrue(f'{field} says {told(want)}, and its source\'s recorded entry says {told(q)} ("{line}"): print the figure as the source has it, '
                          "or record the sentence that gives this one")
     has = [told(q) for q, _ in known]
-    return routine, [f'{told(want)} is in nothing the piece records of its source. The source\'s entry in full is "{title}", '
+    return routine, [f'the piece records no words of its source that give {told(want)}. The source\'s entry in full is "{title}", '
                      + (f'which gives {" and ".join(dict.fromkeys(has))} instead' if has else "which gives no figure") + ". Open the page, find the figure, and record the sentence that gives it"]
 
 

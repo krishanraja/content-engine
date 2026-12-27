@@ -412,7 +412,7 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", from https://example.org/fortune")
         self.assertEqual(len(record["warnings"]), 3, record["warnings"])
         self.assertRegex(record["warnings"][0], "recorded as made for the piece")
-        self.assertRegex(record["warnings"][1], "is in nothing the piece records of its source")
+        self.assertRegex(record["warnings"][1], "the piece records no words of its source")
         self.assertRegex(record["warnings"][2], "substack: the photograph is a shallow strip here and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")

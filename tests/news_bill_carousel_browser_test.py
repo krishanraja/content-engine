@@ -215,6 +215,13 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         rows = self.look(slide, "() => [...document.querySelectorAll('.say [data-set] > *, .say[data-set] > *')].map(line => line.textContent)")
         self.assertEqual([' '.join(row.split()) for row in rows][0], 'The puppy is free.', rows)
 
+    def test_more_lines_of_the_same_size_never_leave_a_word_alone(self):
+        # "DeepSeek / wrote / an answer, / then deleted it": four lines no larger than three, and one of them a single word.
+        slide = self.filled('carousel-nb-document', {'headline_1': 'Your AI has a passport', 'source': 'The Journal, 9 April 2026', 'quote': {
+            'words': 'DeepSeek wrote an answer, then deleted it', 'sentence': 'DeepSeek wrote an answer, then deleted it. 3 of 3 answered', 'source': 's1', 'mark': 'then deleted it'}})
+        rows = self.look(slide, "() => [...document.querySelectorAll('[data-set] > *')].map(line => line.textContent)")
+        self.assertTrue(rows and all(len(row.split()) > 1 for row in rows), rows)
+
     def test_a_short_headline_under_a_quote_takes_two_large_lines_where_the_band_has_room(self):
         self.facts['image_led'].update(proof_mark='quadrupling its valuation')
         # Two full lines stand 187 px tall, so the deck's cover must be large enough to stay the biggest thing in it.

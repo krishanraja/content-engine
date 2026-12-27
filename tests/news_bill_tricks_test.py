@@ -417,10 +417,10 @@ class Tricks(unittest.TestCase):
         bar = lambda n, width, kind='bar', of='queries': f'<div class="{kind}" data-figure="{n}%" data-whole="100%" data-of="{of}"><i style="width:{width}%"></i></div>'
         good, path = self.figure(f'<div class="big">31%</div>{bar(31, 31)}{parts}')
         self.assertEqual(good, [])
-        self.assertTrue(any('31% were off-task' in line for line in figure_check.look_at(path)))
+        self.assertTrue(any('31% of the queries were off-task' in line for line in figure_check.look_at(path)))
         for card, words in ((f'<div class="big">31%</div>{bar(31, 69, "bar fall")}{parts}', 'read one way'),
                             (f'<div class="big">31%</div>{bar(31, 69)}{parts}', 'is solid to 69%'),
-                            (f'<div class="big">30%</div>{bar(30, 30)}{parts}', 'a rise, a fall or a change|says no share|not a share'),
+                            (f'<div class="big">30%</div>{bar(30, 30)}{parts}', 'A rise, a fall or a change is never a share'),
                             (f'<div class="big">31%</div><div class="bar"><i style="width:31%"></i></div>{parts}', 'does not say what it is a share of'),
                             (f'<div class="big">31%</div>{bar(31, 31)}', 'does not name its two parts')):
             with self.subTest(words):
