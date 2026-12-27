@@ -6048,6 +6048,24 @@ Idea: HyperFrames registry/blocks/bar-chart-race, commit 199c12c743425dcdbef7fee
 
 - `function codeState({ object, events, frame, aspect }: Pick<DeviceProps, 'object' | 'events' | 'frame' | 'aspect'>)`
 
+### `apps/renderer/src/engine/devices/compare_wipe/index.tsx`
+
+Idea rebuilt from HyperFrames registry/components/before-after-wipe,
+
+- `function printedDate(date: string): string`
+- `function compareLayout(box: Box, params: Params)`
+- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/compare_wipe/schema.ts`
+
+- `const ParamsSchema`
+- `type Params = z.infer<typeof ParamsSchema>`
+
+### `apps/renderer/src/engine/devices/compare_wipe/state.ts`
+
+- `const MOVE_FRAMES`
+- `function compareState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/credit_meter/index.tsx`
 
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`

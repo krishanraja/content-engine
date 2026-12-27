@@ -28,7 +28,9 @@ export function compareLayout(box: Box, params: Params) {
   const ratio = params.before.image.pixelWidth / params.before.image.pixelHeight
   let width = Math.min(wide ? area.width - 584 : area.width, area.height * ratio)
   let height = width / ratio
-  let labelWidth = wide ? (area.width - width) / 2 - 32 : width / 2 - 16
+  // Beside a narrow picture the labels may run wider than its halves, so long words do not shrink it.
+  const under = () => Math.min(area.width / 2 - 16, Math.max(width / 2 - 16, 300))
+  let labelWidth = wide ? (area.width - width) / 2 - 32 : under()
   let before = labelPlan(params.before, labelWidth, wide || tall ? 44 : 30)
   let after = labelPlan(params.after, labelWidth, wide || tall ? 44 : 30)
   if (!wide) {
@@ -37,7 +39,7 @@ export function compareLayout(box: Box, params: Params) {
       const available = area.height - 20 - Math.max(before.height, after.height)
       if (height <= available) break
       height = Math.max(1, available); width = Math.min(area.width, height * ratio); height = width / ratio
-      labelWidth = width / 2 - 16
+      labelWidth = under()
       before = labelPlan(params.before, labelWidth, tall ? 44 : 30)
       after = labelPlan(params.after, labelWidth, tall ? 44 : 30)
     }
@@ -45,7 +47,7 @@ export function compareLayout(box: Box, params: Params) {
   const blockHeight = wide ? height : height + 20 + Math.max(before.height, after.height)
   const picture = { left: area.left + (area.width - width) / 2, top: area.top + (area.height - blockHeight) / 2, width, height }
   return { area, picture, before, after, labelWidth, wide,
-    beforeBox: { left: wide ? area.left : picture.left, top: wide ? picture.top + (height - before.height) / 2 : picture.top + height + 20 },
+    beforeBox: { left: wide ? area.left : Math.min(picture.left, picture.left + width / 2 - 16 - labelWidth), top: wide ? picture.top + (height - before.height) / 2 : picture.top + height + 20 },
     afterBox: { left: wide ? picture.left + width + 32 : picture.left + width / 2, top: wide ? picture.top + (height - after.height) / 2 : picture.top + height + 20 } }
 }
 export function Device({ object, events, box, tokens, frame }: DeviceProps) {

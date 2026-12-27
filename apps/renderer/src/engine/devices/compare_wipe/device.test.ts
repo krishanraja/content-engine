@@ -1,6 +1,6 @@
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { EngineObjectSchema, EngineEventSchema, type EngineEvent, type EngineTokens } from '../../props'
 import { MOTION } from '../../clock'
 import { markRegion } from '../../kit/layout'
@@ -8,6 +8,8 @@ import fixture from './fixture.json'
 import { Device, compareLayout, printedDate } from './index'
 import { ParamsSchema } from './schema'
 import { compareState } from './state'
+
+vi.mock('remotion', async importOriginal => ({ ...await importOriginal<typeof import('remotion')>(), Img: (props: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement('img', props) }))
 
 const object = EngineObjectSchema.parse(fixture.objects[0])
 const events = fixture.events.map(e => EngineEventSchema.parse(e))

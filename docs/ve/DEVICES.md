@@ -193,7 +193,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change.
 
-**Avoid when:** Pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
 
 **Pairs with:** `photo_plate`, `evidence_card`.
 
