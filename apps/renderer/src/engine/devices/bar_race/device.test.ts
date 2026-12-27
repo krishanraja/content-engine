@@ -2,6 +2,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import fixture from './fixture.json'
+import { textWidth } from '../../../house/metrics'
 import { Device, drawingBox, geometry } from './index'
 import { barRaceState } from './state'
 import { MOTION } from '../../clock'
@@ -52,7 +53,7 @@ describe('bar_race sourced state', () => {
     expect(html).toContain('aquamarine')
     expect(html).toContain('TEST DATA source')
     expect(html).not.toContain('textLength')
-    expect(html).not.toContain('background:black')
+    expect(html).toContain('background:black')
   })
   it('refuses bad source rows, empty periods, negative values and unknown moves', () => {
     expect(() => at(0, events, { ...object, dataset: undefined })).toThrow('source')
@@ -73,7 +74,15 @@ describe('bar_race measured pictures', () => {
       expect(g.barLeft - g.labelWidth).toBeGreaterThanOrEqual(8)
       expect(g.rowHeight - 8).toBeGreaterThanOrEqual(g.labelSize)
       expect(g.barWidth).toBeGreaterThan(0)
-      expect(g.barLeft + g.barWidth + 16 + g.figureWidth).toBeLessThanOrEqual(g.area.width)
+      expect(g.barHeight).toBeLessThanOrEqual(110)
+      expect(g.barHeight).toBeCloseTo(Math.min(110, g.rowHeight * .72))
+      expect(g.unitTop).toBe(g.titleHeight + 8)
+      expect(g.chartTop).toBe(g.unitTop + g.unitSize + 16)
+      expect(g.sourceTop + g.sourceSize).toBe(g.area.height)
+      expect(g.area.width - g.titleWidth - textWidth('anton', '2024', g.titleSize)).toBeCloseTo(32)
+      for (const line of g.titleLines) expect(textWidth('anton', line, g.titleSize)).toBeLessThanOrEqual(g.titleWidth)
+
+      expect(g.barLeft + g.barWidth + 12 + g.figureWidth).toBeLessThanOrEqual(g.area.width)
       expect(g.chartTop + g.chartHeight + 8).toBeLessThanOrEqual(g.area.height - 28)
       expect(g.area.left + g.area.width).toBeLessThanOrEqual(width === 1080 ? 860 : width === 1920 ? 1824 : width!)
       expect(g.area.top + g.area.height).toBeLessThanOrEqual(height === 1920 ? 1050 : height === 1080 ? 780 : height!)
