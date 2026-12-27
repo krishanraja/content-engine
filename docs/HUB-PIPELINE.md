@@ -2,6 +2,8 @@
 
 The cover reads `GET /api/hub/today` without a key. A successful response is a version 1 snapshot with six subsectors (the site's six rooms, which group the stories; no story is dropped for its topic), three to twelve verified items, best first, Creative 24 prices, Wikipedia attention and up to three public catalogue entries. Each story carries its publisher URL for cited answers. The public route validates the stored payload, serves the newest good edition and allows five minutes of shared caching. An empty or unavailable store returns HTTP 503 with `{"ok":false}` and `no-store`.
 
+The site's measured numbers come from a second public read, `GET /api/hub/numbers`, also without a key (Krish, 2026-12-27: "Yes, build the observatory's measured numbers next"). It serves the series named in [the list of public numbers](../config/hub-numbers.json) and no other, each with its producer, the producer's address and its history, oldest first, from the AI observatory's `trend_measurements` rows (`lib/hub/numbers.ts`). When a publisher revised a past value, the newest reading is served. A failed or cut-short read is a 503 with `no-store`, never a shorter answer, so the site keeps what it had. The observatory's calls, its private meters and Pulse are never in the list. Answers may be shared for thirty minutes, because the numbers change at most once a day.
+
 | UTC | Protected job | Writes |
 | --- | --- | --- |
 | 06:00 daily | `GET /api/hub/edition` | Feed health, observed closes and one complete edition |
