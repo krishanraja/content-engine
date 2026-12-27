@@ -15,7 +15,7 @@ export interface NamedInHeadlines {
   rooms: Record<string, number>
   /** How many were first found on each of `days`, in the same order. */
   daily: number[]
-  /** The newest from an outlet on the list, at most two an outlet. */
+  /** From outlets on the list, at most two an outlet: two of its busiest day, two of each industry and the newest. */
   headlines: Headline[]
 }
 export interface Headlines { days: string[]; read: number; sites: number; names: NamedInHeadlines[] }
@@ -47,13 +47,22 @@ export function headlinesOf(rows: readonly Row[]): Headlines {
     if (!found.length) return []
     const rooms: Record<string, number> = {}, perOutlet = new Map<string, number>(), said = new Set<string>(), headlines: Headline[] = []
     for (const h of found) rooms[h.room] = (rooms[h.room] ?? 0) + 1
-    for (const { host, ...h } of found.slice().sort((a, b) => b.day.localeCompare(a.day) || a.title.localeCompare(b.title))) {
-      const opening = h.title.toLowerCase().slice(0, 32)
-      if (!OUTLETS[host] || KEEP_OUT.test(h.title) || said.has(opening) || (perOutlet.get(h.outlet) ?? 0) >= 2) continue
-      said.add(opening); perOutlet.set(h.outlet, (perOutlet.get(h.outlet) ?? 0) + 1); headlines.push(h)
-      if (headlines.length === config.shown) break
+    const daily = days.map(d => found.filter(h => h.day === d).length), busiest = days[daily.indexOf(Math.max(...daily))]
+    const newest = found.slice().sort((a, b) => b.day.localeCompare(a.day) || a.title.localeCompare(b.title))
+    const take = (from: typeof newest, most: number) => {
+      for (const { host, ...h } of from) {
+        if (most <= 0) return
+        const opening = h.title.toLowerCase().slice(0, 32)
+        if (!OUTLETS[host] || KEEP_OUT.test(h.title) || said.has(opening) || (perOutlet.get(h.outlet) ?? 0) >= 2) continue
+        said.add(opening); perOutlet.set(h.outlet, (perOutlet.get(h.outlet) ?? 0) + 1); headlines.push(h); most--
+      }
     }
-    return [{ key: n.key, name: n.name, total: found.length, rooms, daily: days.map(d => found.filter(h => h.day === d).length), headlines }]
+    // Two from its busiest day, which say what the busy day was about, two from each industry, then the newest.
+    take(newest.filter(h => h.day === busiest), 2)
+    for (const room of ROOMS) take(newest.filter(h => h.room === room), 2)
+    take(newest, config.shown - headlines.length)
+    headlines.sort((a, b) => b.day.localeCompare(a.day))
+    return [{ key: n.key, name: n.name, total: found.length, rooms, daily, headlines }]
   }).sort((a, b) => b.total - a.total || a.name.localeCompare(b.name))
   return { days, read: all.length, sites: sites.size, names }
 }
