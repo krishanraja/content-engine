@@ -304,11 +304,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["thumbs"]["headline"] = ["WHO GETS", "PAID?"]
         seen = self.regions()
         _, rows = self.cover(["WHO GETS", "PAID?"])
-        carousel = [r for r in seen["carousel"] if r["role"] == "logo"]
-        for r in carousel:
-            self.assertGreaterEqual(r["bottom"] - r["top"], 60)
-        if not carousel:
-            self.assertIn("Longname", " ".join(rows["carousel"].get("notes") or rows["carousel"].get("left_out") or [str(rows["carousel"])]))
+        self.assertEqual([r for r in seen["carousel"] if r["role"] == "logo"], [])
+        self.assertRegex(" ".join(rows["carousel"].get("notes", [])), "the Longname logo is left out: beside these words it would stand under 40% of their height")
 
     def test_a_refused_caption_names_its_field_and_how_much_the_room_holds(self):
         self.facts["image_led"]["figure"] = {"value": "9%", "source": "s1",
