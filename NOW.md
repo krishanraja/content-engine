@@ -36,6 +36,11 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The map and the hub (one thing linked to many) look right after their second builds. The map ran out of room for six labels and would have made them jump during a camera move; the hub refused five items with figures in a tall video. Both cards now say how to correct that. (2026-12-27)
+- Three of eight new video graphics are built and in the engine: the chart, the racing bars, and a light that travels across a screenshot. Krish has not yet said yes to their looks, and the catalogue says no video may use them until he does. (2026-12-27)
+- The first of eight new video graphics, a chart of sourced figures drawn as columns, sideways bars or a line, is built and in the engine. Krish has not yet said yes to its look, and its catalogue entry says no video may use it until he does. (2026-12-27)
+- The before-and-after wipe, the flow of boxes and the marked quotation were built once and their pictures checked; each build card now gives an exact layout for the second build. Eight new video graphics are being built and none is in a video yet. (2026-12-27)
+- Each story and piece in Brain Food now carries a Save link. It opens makeyourmindup.ai with that story already saved and an Undo. A good-news story has no link, because it stands in no daily edition and there is nothing to save. The check refused such a story before this change, which would have stopped any week with good news in it. (2026-12-27)
 - The map and the one-to-many graphic were built once by Codex. Both work, and neither picture was good enough, so their cards now give exact layouts. The device contract gained three rules: dimmed marks stay readable, words break only at spaces, and lines end on what they join. (2026-12-27)
 - The bar race graphic was built and passes its tests, but its picture was not good enough, so its card now gives the exact layout. The device contract now says that every new graphic has the chart's look: its type, sizes, grey marks and one mint answer. (2026-12-27)
 - The chart graphic's fourth build fixed the title, the labels and the callout. Its last corrections are four small ones, now in its card. The other seven graphics are queued for Codex. (2026-12-27)
@@ -46,26 +51,17 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - Two public reads now feed the charts on makeyourmindup.ai: who the AI headlines are about (GET /api/hub/headlines) and what AI tools cost a month (GET /api/hub/tools). Both only read records the engine already keeps. (2026-12-27)
 - Krish asked for two things on 27 December 2026 ("yes, take them off and stop refused weeks merging"). The three Thursday memes that failed the humour check are off the week of 4 January 2027, and a week of ideas that its own quality gate refused can no longer merge itself onto the live board. (2026-12-27)
 - Krish ruled "Count explainers" on 27 December 2026. An explainer post that gives the reader one thing to do now counts as practical advice in the weekly package the growth repository plans from, once its own record or the filing of its finished files says so. How-to and quiz posts still have no place in that plan, because he was not asked about them. (2026-12-27)
-- The hub now also serves measured numbers for makeyourmindup.ai, at GET /api/hub/numbers. They are fifteen series the AI observatory already reads from their publishers, such as how many US businesses use AI and how many media jobs are advertised in the UK. Only the series named in config/hub-numbers.json can be served. Private meters and the observatory's calls cannot. Krish asked for it on 27 December 2026. (2026-12-27)
-- Krish said "yes, turn on both" on 27 December 2026. The growth repository's scheduled job may now read the week's approved off-day posts from the board, and the board now offers Krish an Approve for publish button on each approved off-day post once its finished files are filed. Neither publishes anything by itself. (2026-12-27)
-- The standards check-in of 2026-12-27 grouped the new floor standards; config/floor-groups.json holds 150 groups, each new one seeded as a proposal for Krish on the pinned check-in page. (2026-12-27)
-- While the weekly package is switched on, the board now tells the growth repository three more things about each approved off-day post: the one day Krish approved it for, the exact files his approval covers now, and a fingerprint of the exact words. An approval he takes back later, or new words approved after the plan was made, can then stop a post that is already planned. The package is still switched off, so no answer changes today. (2026-12-27)
-- While the weekly package is switched on, the board tells the growth repository which approved post is which, under the name the growth repository's own plan uses. Without this the growth repository would have read an approved post as not approved and held it. The package is still switched off, so no answer changes today. (2026-12-26)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
-- 2026-12-27 `apps/renderer/src/engine/devices/CONTRACT.md`, `docs/ve/cards/data-devices/`.
-- 2026-12-27 `apps/renderer/src/engine/devices/CONTRACT.md`, `docs/ve/cards/data-devices/`.
-- 2026-12-27 `docs/ve/cards/data-devices/`.
-- 2026-12-27 `docs/ve/cards/data-devices/`, `apps/renderer/src/engine/devices/CONTRACT.md`.
-- 2026-12-27 `docs/ve/cards/data-devices/ve-data-chart-1.md` and its README.
-Older lines: `docs/history/2026-12-27-NOW-moved-4.md` (it names every earlier move) and `LOG.md`.
+- 2026-12-27 Baselines that prove an old drawing is unchanged round their numbers, because two Node versions differ in the last digit.
+Older lines: `docs/history/2026-12-27-NOW-moved-6.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): a session checks each build's stills in `docs/ve/cards/data-devices/`, merges the good ones one at a time and shows Krish the pictures; no video uses one before Krish says yes to its look.
+- Next (2026-12-27): Build both again and check their pictures.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.

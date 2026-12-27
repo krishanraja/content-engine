@@ -1,3 +1,5 @@
+import { Device as DataChart } from './data_chart'
+import { Device as BarRace } from './bar_race'
 import { Device as ScenePlate } from './scene_plate'
 import { Device as FacilityBlock } from './facility_block'
 import { Device as CreditMeter } from './credit_meter'
@@ -97,6 +99,7 @@ export const DEVICES: DeviceRegistry = {
   slot_machine: SlotMachine,
   upload_flood: UploadFlood,
   leaderboard: Leaderboard,
+  bar_race: BarRace,
   office_floor: OfficeFloor,
   typing_bubble: TypingBubble,
   cursor_buddy: CursorBuddy,
@@ -110,6 +113,7 @@ export const DEVICES: DeviceRegistry = {
   quote_card: QuoteCard,
   pull_quote: PullQuote,
   hand_phone_stage: HandPhoneStage,
+  data_chart: DataChart,
   test_grid: TestGrid,
   unit_field: UnitField,
   record_card: RecordCard,

@@ -6002,6 +6002,23 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 
 - `function arrangementState({ object, events, frame }: Pick<DeviceProps, 'object'|'events'|'frame'>)`
 
+### `apps/renderer/src/engine/devices/bar_race/index.tsx`
+
+Idea: HyperFrames registry/blocks/bar-chart-race, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function drawingBox(box: Box): Box`
+- `function geometry(box: Box, names: string[], title: string, show: number, figures: string[], periods = ['2024'], unit =…`
+- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/bar_race/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/bar_race/state.ts`
+
+- `const MOVE_FRAMES`
+- `function barRaceState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/checklist/index.tsx`
 
 - `function checklistLayout(box: Box, object: DeviceProps['object'], aspect: DeviceProps['aspect'])`
@@ -6065,6 +6082,22 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 ### `apps/renderer/src/engine/devices/cursor_path/state.ts`
 
 - `function cursorState({ object, events, frame }: Pick<DeviceProps, 'object' | 'events' | 'frame'>)`
+
+### `apps/renderer/src/engine/devices/data_chart/index.tsx`
+
+Idea: HyperFrames chart-story and data-chart, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function chartLayout(w: number, h: number, _tall = false): Rect`
+- `function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: number)`
+- `function Device({object,events,frame,tokens,aspect,box}:DeviceProps)`
+
+### `apps/renderer/src/engine/devices/data_chart/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/data_chart/state.ts`
+
+- `function chartState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
 ### `apps/renderer/src/engine/devices/evidence_card/index.tsx`
 
@@ -6374,6 +6407,8 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 
 ### `apps/renderer/src/engine/devices/photo_plate/index.tsx`
 
+Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt-feather-highlight,
+
 - `const FRAMED_SOURCE`
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
 
@@ -6387,6 +6422,7 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function photoPlateCrop(box: Size, state: ReturnType<typeof photoPlateState>): Box`
 - `function photoPlateState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 - `const LOOP`
+- `function photoPlateSpotlight(box: Size, state: ReturnType<typeof photoPlateState>)`
 
 ### `apps/renderer/src/engine/devices/pixel_stage/index.tsx`
 

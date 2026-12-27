@@ -293,7 +293,7 @@
     },
     "photo_plate": {
       "use_when": "A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.",
-      "avoid_when": "Everything outside that part must go dark, or the camera must pull back out: a move only pushes in and never dims.",
+      "avoid_when": "The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. Krish has not said yes to the look of `spotlight` (waiting since 27 Dec 2026): do not use that option in a video until he does; in a tall video a wide screenshot also needs `frame`, or its sides are cut.",
       "pairs_with": [
         "headline",
         "stat_strip",
@@ -301,7 +301,7 @@
       ],
       "lands_at": {
         "enter": "The picture is there on the cue, or wipes in over about 14 frames when the event says wipe.",
-        "move": "The camera reaches the named region in 12 frames.",
+        "move": "The camera reaches the named region in 12 frames. With spotlight {dim: 0.2–0.7, feather: 20–120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.",
         "mark": "The mint ring closes in about 10 frames, or the hand loop in 8.",
         "exit": "The picture goes on the frame of the cue, or wipes away in about 10 frames when the event says wipe."
       }
@@ -930,6 +930,34 @@
         "type": "The lines type at one letter a frame.",
         "highlight": "The named line stays bright and the others dim on the frame of the cue.",
         "exit": "The graphic has gone 6 frames after the cue."
+      }
+    },
+    "data_chart": {
+      "use_when": "Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.",
+      "avoid_when": "Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when the dataset lacks provenance, or the story needs more than eight rows.",
+      "pairs_with": [
+        "headline",
+        "quote_card"
+      ],
+      "lands_at": {
+        "enter": "Axis and labels settle in MOTION.enterFrames (12 house frames); unit and source stay visible.",
+        "fill": "Each mark grows in MOTION.countFrames (18 house frames), MOTION.staggerFrames (3 house frames) apart; its exact figure then appears.",
+        "highlight": "The named row turns mint and others dim in MOTION.slapFrames (5 house frames).",
+        "mark": "toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.",
+        "exit": "Gone in MOTION.exitFrames (6 house frames)."
+      }
+    },
+    "bar_race": {
+      "use_when": "Compare sourced rankings across two to twelve dates with one common zero baseline.",
+      "avoid_when": "Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.",
+      "pairs_with": [
+        "quote_card"
+      ],
+      "lands_at": {
+        "enter": "The first complete ranking settles in MOTION.enterFrames with unit and source visible.",
+        "move": "Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.",
+        "highlight": "The named bar turns mint on the cue and stays mint through later moves.",
+        "exit": "The whole ranking disappears after MOTION.exitFrames from the cue."
       }
     }
   }

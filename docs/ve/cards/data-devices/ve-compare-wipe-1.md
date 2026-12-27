@@ -14,7 +14,15 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # compare_wipe: a dividing line that wipes between two real screenshots
 
 ## Goal
-Build device `compare_wipe`. No registered device compares two pictures: photo_plate holds one, and evidence_card replaces text.
+Finish device `compare_wipe` (built once on this branch). Its state, timing and refusals are right: keep them. Its picture failed: the screenshots were cut at the edges, the line vanished on a light page, "after" stood left of "before", and the words were small. Rebuild the drawing only:
+
+- The whole picture is always shown, never cropped: the largest size that fits its space, both on one rectangle, centred, with 12 px corners.
+- The after picture comes in from the right (`x`) or from below (`y`), so at `half` before is left or on top and after is right or beneath.
+- The line is 8 px of cream with 4 px of ink on both sides, so it shows on any page.
+- Label: its words in Archivo 44 (30 in the smaller boxes), cream for before and mint for after; under them the source and the date on one line in `HOUSE_FONTS.data` 28, two lines when they do not fit. The date is printed as `4 Jan 2026`.
+- 1920x1080: the picture takes the full height of the drawing area. The before label stands in the free column left of it, right-aligned to the picture with 32 px between; the after label in the right column, left-aligned. Both are centred on the picture's height. When a column is under 260 px, make the picture smaller.
+- Other boxes: the labels stand 20 px under the picture, before at its left edge and after at its middle, each as wide as half the picture less 16 px. Picture and labels are centred in the box as one block.
+- A label shown alone keeps its own place.
 
 Params: `before` and `after`, each {image (EngineImageSchema), label, source, date as YYYY-MM-DD}, and `direction` (`x` or `y`). Both pictures are real screenshots of the same page or product in the same framing.
 
@@ -22,7 +30,7 @@ Params: `before` and `after`, each {image (EngineImageSchema), label, source, da
 2. `move`: `toState` is `after`, `half` or `before`. One progress value drives both the edge of the after picture and the dividing line, so they can never part. The line arrives in 18 frames from wherever it is. This is the landing moment: cue it 18 frames before the spoken word.
 3. `exit`: gone in `MOTION.exitFrames`.
 
-Both pictures share one crop and one scale, so a point stays at the same pixel on each side. Each label, source and date belongs to its side and shows only while that side covers at least a third of the picture. The line is cream, thin, and has no handle, arrow or icon. At rest on `after` or `before` the line is outside the picture. No other movement is added.
+Both pictures share one crop and one scale, so a point stays at the same pixel on each side. Each label, source and date belongs to its side and shows only while that side covers at least a third of the picture. The line has no handle, arrow or icon. At rest on `after` or `before` the line is outside the picture. No other movement is added.
 Refuse with a plain error: pictures whose width to height differs by more than 1 per cent, a missing source or date, an after date earlier than the before date, or an unknown state.
 Test: both aspects and directions, edge and line equal on every frame, an interrupted move and a move back, the same picture point at the same pixel on both sides, label visibility at the third, and each refusal.
 

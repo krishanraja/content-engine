@@ -23,6 +23,14 @@ const WEEK = '2026-11-09'
 const SATURDAY = '2026-11-14'
 const SCHEMA = JSON.parse(readFileSync(SCHEMA_PATH, 'utf8')) as Body
 
+/** Each piece and news item carries its Save link, as the Friday run copies it from gather; a good-news story has none. */
+const SAVED = [
+  'for x in d["sections"]:',
+  '    if x["kind"] == "piece": x["save_url"] = ed.save_link("piece:piece-" + x["day"], d["edition_date"])',
+  '    for g in x.get("groups", []) if x["kind"] == "news" else []:',
+  '        for n, item in enumerate(g["items"] if g["topic"] != "Good news" else []): item["save_url"] = ed.save_link(f"story:2026-11-10/hub-{n}", d["edition_date"])',
+].join('\n')
+
 /** The fixture week's draft, packaged by scripts/edition/edition.py itself: the exact bytes the Friday run files. */
 function packaged(change = ''): Buffer {
   const code = [
@@ -32,6 +40,7 @@ function packaged(change = ''): Buffer {
     // The hub's subsectors, as the fixture copies config/hub-sources.json (which the hub pipeline brings).
     'ed.HUB_SOURCES_PATH = pathlib.Path("tests/fixtures/edition/week-2026-11-09/hub-sources.json")',
     'd = json.loads(pathlib.Path("tests/fixtures/edition/week-2026-11-09/edition.json").read_text(encoding="utf-8")); d.pop("_about")',
+    SAVED,
     'change = sys.argv[1]',
     'if change: d["sections"][-1]["text"] = change',
     'out = pathlib.Path(tempfile.mkdtemp())',
@@ -384,7 +393,9 @@ describe('the package bytes are the same on both sides', () => {
   it('scripts/edition/edition.py and the board agree on the sha256 of the bytes filed', () => {
     const dir = mkdtempSync(join(tmpdir(), 'edition-'))
     const draft = join(dir, 'draft.json')
-    execFileSync('python3', ['-c', 'import json,sys,pathlib; d=json.loads(pathlib.Path("tests/fixtures/edition/week-2026-11-09/edition.json").read_text(encoding="utf-8")); d.pop("_about"); pathlib.Path(sys.argv[1]).write_text(json.dumps(d), encoding="utf-8")', draft])
+    execFileSync('python3', ['-c', ['import json, sys, pathlib', 'sys.path.insert(0, "scripts/edition")', 'import edition as ed',
+      'd = json.loads(pathlib.Path("tests/fixtures/edition/week-2026-11-09/edition.json").read_text(encoding="utf-8")); d.pop("_about")', SAVED,
+      'pathlib.Path(sys.argv[1]).write_text(json.dumps(d), encoding="utf-8")'].join('\n'), draft])
     const out = join(dir, 'pack')
     // edition.py's command line, reading the fixture's copy of the hub's subsectors (config/hub-sources.json).
     const cli = 'import pathlib, sys; sys.path.insert(0, "scripts/edition"); import edition as ed; ed.HUB_SOURCES_PATH = pathlib.Path("tests/fixtures/edition/week-2026-11-09/hub-sources.json"); sys.exit(ed.main(sys.argv[1:]))'
