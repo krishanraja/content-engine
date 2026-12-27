@@ -6021,6 +6021,23 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 
 - `function arrangementState({ object, events, frame }: Pick<DeviceProps, 'object'|'events'|'frame'>)`
 
+### `apps/renderer/src/engine/devices/bar_race/index.tsx`
+
+Idea: HyperFrames registry/blocks/bar-chart-race, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function drawingBox(box: Box): Box`
+- `function geometry(box: Box, names: string[], title: string, show: number, figures: string[], periods = ['2024'], unit =…`
+- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/bar_race/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/bar_race/state.ts`
+
+- `const MOVE_FRAMES`
+- `function barRaceState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/checklist/index.tsx`
 
 - `function checklistLayout(box: Box, object: DeviceProps['object'], aspect: DeviceProps['aspect'])`
@@ -6049,6 +6066,24 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 ### `apps/renderer/src/engine/devices/code_card/state.ts`
 
 - `function codeState({ object, events, frame, aspect }: Pick<DeviceProps, 'object' | 'events' | 'frame' | 'aspect'>)`
+
+### `apps/renderer/src/engine/devices/compare_wipe/index.tsx`
+
+Idea rebuilt from HyperFrames registry/components/before-after-wipe,
+
+- `function printedDate(date: string): string`
+- `function compareLayout(box: Box, params: Params)`
+- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/compare_wipe/schema.ts`
+
+- `const ParamsSchema`
+- `type Params = z.infer<typeof ParamsSchema>`
+
+### `apps/renderer/src/engine/devices/compare_wipe/state.ts`
+
+- `const MOVE_FRAMES`
+- `function compareState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
 ### `apps/renderer/src/engine/devices/credit_meter/index.tsx`
 
@@ -6084,6 +6119,22 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 ### `apps/renderer/src/engine/devices/cursor_path/state.ts`
 
 - `function cursorState({ object, events, frame }: Pick<DeviceProps, 'object' | 'events' | 'frame'>)`
+
+### `apps/renderer/src/engine/devices/data_chart/index.tsx`
+
+Idea: HyperFrames chart-story and data-chart, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function chartLayout(w: number, h: number, _tall = false): Rect`
+- `function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: number)`
+- `function Device({object,events,frame,tokens,aspect,box}:DeviceProps)`
+
+### `apps/renderer/src/engine/devices/data_chart/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/data_chart/state.ts`
+
+- `function chartState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
 ### `apps/renderer/src/engine/devices/evidence_card/index.tsx`
 
@@ -6128,7 +6179,17 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 - `function grainSample(frame: number, sample: number): number`
 - `function filmState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
+### `apps/renderer/src/engine/devices/flat_mechanism/flow.tsx`
+
+- `function trim(points:Point[],t:number):Point[]`
+- `function flowGeometry(p:DeviceProps)`
+- `function arrow(points:Point[],small=false)`
+- `function FlowDevice(p:DeviceProps)`
+- `function drawFlowCanvas(ctx:CanvasRenderingContext2D,p:DeviceProps,images:Readonly<Record<string,CanvasImageSource>>)`
+
 ### `apps/renderer/src/engine/devices/flat_mechanism/index.tsx`
+
+Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Indep…
 
 - `export { mechanismState } from './state'`
 - `function geometry(p:DeviceProps)`
@@ -6178,6 +6239,24 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 ### `apps/renderer/src/engine/devices/headline/state.ts`
 
 - `function headlineState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
+### `apps/renderer/src/engine/devices/hub_spokes/index.tsx`
+
+Idea: HyperFrames constellation-hub, commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0). Independently drawn.
+
+- `function hubLayout(box: Box, count: number, provenance = false)`
+- `function fitLabel(label: string, face: HouseFace, max: number, width: number, height: number): Fitted`
+- `function fitNodes(nodes: NodeText[], boxes: Box[], small: boolean)`
+- `function Device(props: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/hub_spokes/schema.ts`
+
+- `const ParamsSchema`
+- `type Params = z.infer<typeof ParamsSchema>`
+
+### `apps/renderer/src/engine/devices/hub_spokes/state.ts`
+
+- `function hubState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
 ### `apps/renderer/src/engine/devices/ink_wash/brush.ts`
 
@@ -6393,6 +6472,8 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 
 ### `apps/renderer/src/engine/devices/photo_plate/index.tsx`
 
+Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt-feather-highlight,
+
 - `const FRAMED_SOURCE`
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
 
@@ -6406,6 +6487,7 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function photoPlateCrop(box: Size, state: ReturnType<typeof photoPlateState>): Box`
 - `function photoPlateState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 - `const LOOP`
+- `function photoPlateSpotlight(box: Size, state: ReturnType<typeof photoPlateState>)`
 
 ### `apps/renderer/src/engine/devices/pixel_stage/index.tsx`
 
@@ -6429,9 +6511,54 @@ A sourced amount as a viewer reads it: 195 "THOUSAND DOLLARS" is "$195,000", nev
 - `function stageLayout(p: DeviceProps)`
 - `function stageState(p: DeviceProps)`
 
+### `apps/renderer/src/engine/devices/place_map/index.tsx`
+
+Idea: HyperFrames world-map and us-map-flow, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function drawingBox(box: Box): Box`
+- `function projection(view: View, box: Box)`
+- `const dotRadius = (value: number | undefined, maximum: number, small = false) =>`
+- `function curve(a: Spot, b: Spot, bend: number)`
+- `function mapLayout(box: Box, state: ReturnType<typeof mapState>)`
+- `function Device(props: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/place_map/labels.ts`
+
+- `type Dot = { id: string; x: number; y: number; radius: number }`
+- `type Words = { name: string; figure: string }`
+- `type Style = { nameSize: number; figureSize: number; inline: boolean }`
+- `type Spot`
+- `type Measure`
+- `const GAP`
+- `const apart = (a: Box, b: Box, gap = GAP) =>`
+- `function leader(dot: Dot, box: Box)`
+- `function placeLabels(dots: Dot[], words: Map<string, Words>, area: Box, lines: Point[][], style: Style, measure: Measur…`
+
+### `apps/renderer/src/engine/devices/place_map/land.ts`
+
+Natural Earth land 1:110 million, public domain. Library world-land.svg; source blob 04811d72fff2701ec67587e30ad8942675…
+
+- `const LAND`
+
+### `apps/renderer/src/engine/devices/place_map/schema.ts`
+
+- `const ParamsSchema`
+- `type View = z.infer<typeof View>`
+
+### `apps/renderer/src/engine/devices/place_map/state.ts`
+
+- `function mapState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/pull_quote/index.tsx`
 
+Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
+
 - `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/pull_quote/note.tsx`
+
+- `function noteLayout(quote: string, attribution: string, date: string, note: { from: number; to: number; text: string },…`
+- `function NoteQuote(props: DeviceProps)`
 
 ### `apps/renderer/src/engine/devices/pull_quote/schema.ts`
 

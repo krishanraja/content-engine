@@ -4,11 +4,16 @@ import { EngineEventSchema } from '../props'
 import { DEVICES } from './registry'
 
 describe('device verb declarations', () => {
+  it('compare_wipe declares three cues', () => { expect(manifest.devices.compare_wipe.verbs).toEqual(['enter', 'move', 'exit']) })
+  it('hub_spokes declares independent connection cues', () => { expect(manifest.devices.hub_spokes.verbs).toEqual(['enter', 'connect', 'highlight', 'exit']) })
+  it('data_chart declares its five cues', () => { expect(manifest.devices.data_chart.verbs).toEqual(['enter','fill','highlight','mark','exit']) })
+  it('bar_race declares four cues', () => { expect(manifest.devices.bar_race.verbs).toEqual(['enter', 'move', 'highlight', 'exit']) })
+  it('place_map declares six cues', () => expect(manifest.devices.place_map.verbs).toEqual(['enter','add','connect','move','highlight','exit']))
   it('scene_plate declares three cues', () => { expect(manifest.devices.scene_plate.verbs).toEqual(['enter', 'move', 'exit']) })
   it('facility_block declares its twelve cues', () => { expect(manifest.devices.facility_block.verbs).toEqual(['enter','fill','connect','add','stamp','carry','move','multiply','grey','grow','thin','exit']) })
   it('credit_meter declares its seven cues', () => { expect(manifest.devices.credit_meter.verbs).toEqual(['enter', 'fill', 'add', 'mark', 'count_to', 'drop', 'exit']) })
   it('toy_object declares its six cues', () => { expect(manifest.devices.toy_object.verbs).toEqual(['enter','count_to','add','move','highlight','exit']) })
-  it('flat_mechanism declares seven cues', () => { expect(manifest.devices.flat_mechanism.verbs).toEqual(['enter','add','move','fill','highlight','count_to','exit']) })
+  it('flat_mechanism declares seven cues', () => { expect(manifest.devices.flat_mechanism.verbs).toEqual(['enter','add','connect','move','fill','highlight','count_to','exit']) })
   it('morph_stage declares exactly four cues', () => { expect(manifest.devices.morph_stage.verbs).toEqual(['enter', 'move', 'highlight', 'exit']) })
   it('pixel_stage declares its six cues', () => { expect(manifest.devices.pixel_stage.verbs).toEqual(['enter', 'add', 'move', 'count_to', 'highlight', 'exit']) })
   it('iso_world declares its seven cues', () => { expect(manifest.devices.iso_world.verbs).toEqual(['enter', 'add', 'fill', 'carry', 'move', 'highlight', 'exit']) })

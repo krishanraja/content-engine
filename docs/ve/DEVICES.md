@@ -13,18 +13,22 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`agent_swarm`](#agent_swarm) | Many software agents worked on one small thing, and the size of the effort against that thing is the point. |
 | [`answer_stream`](#answer_stream) | The proof is what an AI tool actually answered, shown line by line, and where one of its citations leads. |
 | [`arrangement`](#arrangement) | The piece dated 11 November 2026 about who made each part of a song needs its music software picture. |
+| [`bar_race`](#bar_race) | Compare sourced rankings across two to twelve dates with one common zero baseline. |
 | [`character_layer`](#character_layer) | The cut itself puts a drawn character over a scene; only the cut layer uses this. |
 | [`checklist`](#checklist) | One to six things get done in order and the viewer should see each slot fill. |
 | [`code_card`](#code_card) | The proof is a few real lines of a file, with its path, revision and date. |
+| [`compare_wipe`](#compare_wipe) | Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change. |
 | [`credit_meter`](#credit_meter) | A plan gives an allowance that runs down, tops up or expires, and the viewer should watch the level. |
 | [`cursor_buddy`](#cursor_buddy) | A light beat needs a small reaction from the brand's cursor character. |
 | [`cursor_path`](#cursor_path) | The viewer should follow one real click path on a real screenshot: go here, press this, type that. |
+| [`data_chart`](#data_chart) | Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure. |
 | [`evidence_card`](#evidence_card) | A real screenshot, recording, document or quoted line proves the point and must carry its publisher and date. |
 | [`facility_block`](#facility_block) | The story is about a building (a data centre, factory, office or warehouse): where it is, what it draws from the city, who pays, and what a ban changes. |
 | [`film_frame`](#film_frame) | The proof is a dated picture from an archive and its age matters. |
-| [`flat_mechanism`](#flat_mechanism) | Two to eight parts work as a chain and something passes between them: parts arrive one by one and a token travels the route. |
+| [`flat_mechanism`](#flat_mechanism) | A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads. |
 | [`hand_phone_stage`](#hand_phone_stage) | The story happens on a phone held in a hand and the camera should move between the hand and its screen. |
 | [`headline`](#headline) | The beat rests on one short claim of one or two lines, which the viewer should read at a glance. |
+| [`hub_spokes`](#hub_spokes) | One centre connects to two through eight named nodes, each arriving on its spoken word. |
 | [`ink_wash`](#ink_wash) | A reflective beat wants one to eight pictures as an ink drawing that blooms on paper. |
 | [`iso_world`](#iso_world) | A system is easier to see as blocks on a small map: which parts exist, how tall they grow and what travels between them. |
 | [`kinetic_stat`](#kinetic_stat) | One sourced number is the whole beat, or it falls from a higher sourced number that should stay visible. |
@@ -40,6 +44,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`passport_page`](#passport_page) | A pass, a permission or a checked identity is granted field by field. |
 | [`photo_plate`](#photo_plate) | A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it. |
 | [`pixel_stage`](#pixel_stage) | Two or more real pictures should face each other as game characters, with a sourced score. |
+| [`place_map`](#place_map) | Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees. |
 | [`pull_quote`](#pull_quote) | A sourced quotation should be read along with the voice, word by word, with its key phrase swept in mint. |
 | [`query_chip`](#query_chip) | The viewer should see the exact question typed into a tool. |
 | [`quota_chart`](#quota_chart) | A target pays people for quantity: results bunch at the target, part of them is junk, and halving the target lifts sales. |
@@ -128,6 +133,21 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `move`: The camera reaches its zoom in 12 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
 
+## bar_race
+
+**Use when:** Compare sourced rankings across two to twelve dates with one common zero baseline.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.
+
+**Pairs with:** `quote_card`.
+
+**Lands at:**
+
+- `enter`: The first complete ranking settles in MOTION.enterFrames with unit and source visible.
+- `move`: Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.
+- `highlight`: The named bar turns mint on the cue and stays mint through later moves.
+- `exit`: The whole ranking disappears after MOTION.exitFrames from the cue.
+
 ## character_layer
 
 **Use when:** The cut itself puts a drawn character over a scene; only the cut layer uses this.
@@ -170,6 +190,20 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `type`: The lines type at one letter a frame.
 - `highlight`: The named line stays bright and the others dim on the frame of the cue.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## compare_wipe
+
+**Use when:** Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
+
+**Pairs with:** `photo_plate`, `evidence_card`.
+
+**Lands at:**
+
+- `enter`: Before settles in MOTION.enterFrames (house 12); an opening entrance is already landed.
+- `move`: Exactly 18 frames in every style, including interrupted moves and moves back. Cue 18 frames before the spoken word; after enters from right or below.
+- `exit`: Gone in MOTION.exitFrames (house 6).
 
 ## credit_meter
 
@@ -222,6 +256,22 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `type`: The text types into the target from the cue.
 - `send`: The press lands as pick does, then a busy ring runs for up to 45 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## data_chart
+
+**Use when:** Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when the dataset lacks provenance, or the story needs more than eight rows.
+
+**Pairs with:** `headline`, `quote_card`.
+
+**Lands at:**
+
+- `enter`: Axis and labels settle in MOTION.enterFrames (12 house frames); unit and source stay visible.
+- `fill`: Each mark grows in MOTION.countFrames (18 house frames), MOTION.staggerFrames (3 house frames) apart; its exact figure then appears.
+- `highlight`: The named row turns mint and others dim in MOTION.slapFrames (5 house frames).
+- `mark`: toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.
+- `exit`: Gone in MOTION.exitFrames (6 house frames).
 
 ## evidence_card
 
@@ -280,17 +330,18 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 ## flat_mechanism
 
-**Use when:** Two to eight parts work as a chain and something passes between them: parts arrive one by one and a token travels the route.
+**Use when:** A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads.
 
-**Avoid when:** The flow branches, or the order of the connections matters: parts sit in one row or column and their lines appear at once with no arrowhead.
+**Avoid when:** Krish has not said yes to the look of `flow` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when a link needs more than one bend to avoid a box, or a tall video needs more than three columns, which leaves the words at 28 px.
 
 **Pairs with:** `kinetic_stat`, `query_chip`.
 
 **Lands at:**
 
 - `enter`: The stage appears over 10 frames.
-- `add`: The named part springs into place in 8 frames, and its lines appear once both ends are there.
-- `move`: The token travels its route in 12 frames.
+- `add`: The named part springs over min(10, MOTION.dropFrames); in flow mode no line arrives with it.
+- `connect`: Flow only: from>to must be in links. Arrow tip reaches the destination edge in exactly 10 frames under every motion style; cue 10 frames before the word. Destination must be added by arrival.
+- `move`: Flow mode travels only over links whose connect finished before the move cue; existing motion timing is preserved.
 - `fill`: The level inside the part is reached in 18 frames.
 - `highlight`: The named part turns mint and the others dim on the frame of the cue.
 - `count_to`: The number on the part reaches its sourced value in 18 frames.
@@ -323,6 +374,21 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 - `enter`: The lines arrive 3 frames apart, 12 frames each, so two lines are in place in 15.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## hub_spokes
+
+**Use when:** One centre connects to two through eight named nodes, each arriving on its spoken word.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Links form a network between peers, or labels exceed 24 characters.
+
+**Pairs with:** `headline`, `logo_card`.
+
+**Lands at:**
+
+- `enter`: Centre lands in MOTION.enterFrames (12 house frames); no nodes appear.
+- `connect`: Always 12 frames: line draws for 6, then node lands for 6. Cue 12 frames before its spoken word, independently per node.
+- `highlight`: Selected node and its full line turn mint in MOTION.slapFrames (5 house frames); other words retain 65% strength.
+- `exit`: Lines retract to the centre in MOTION.exitFrames (6 house frames).
 
 ## ink_wash
 
@@ -543,14 +609,14 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.
 
-**Avoid when:** Everything outside that part must go dark, or the camera must pull back out: a move only pushes in and never dims.
+**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. Krish has not said yes to the look of `spotlight` (waiting since 27 Dec 2026): do not use that option in a video until he does; in a tall video a wide screenshot also needs `frame`, or its sides are cut.
 
 **Pairs with:** `headline`, `stat_strip`, `stamp`.
 
 **Lands at:**
 
 - `enter`: The picture is there on the cue, or wipes in over about 14 frames when the event says wipe.
-- `move`: The camera reaches the named region in 12 frames.
+- `move`: The camera reaches the named region in 12 frames. With spotlight {dim: 0.2–0.7, feather: 20–120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.
 - `mark`: The mint ring closes in about 10 frames, or the hand loop in 8.
 - `exit`: The picture goes on the frame of the cue, or wipes away in about 10 frames when the event says wipe.
 
@@ -571,18 +637,36 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `highlight`: The sprite flashes mint for 5 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
 
+## place_map
+
+**Use when:** Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.
+
+**Pairs with:** `kinetic_stat`, `evidence_card`.
+
+**Lands at:**
+
+- `enter`: MOTION.enterFrames (12 house); opening cues are pre-settled.
+- `add`: Exactly 8 frames, including in styled cuts.
+- `connect`: Exactly 18 frames, after both places have landed.
+- `move`: Exactly 18 frames; dots and labels retain screen size.
+- `highlight`: The selected place becomes mint within MOTION.slapFrames, 5 frames in house motion.
+- `exit`: The map disappears within MOTION.exitFrames, 6 frames in house motion.
+
 ## pull_quote
 
 **Use when:** A sourced quotation should be read along with the voice, word by word, with its key phrase swept in mint.
 
-**Avoid when:** The word times are not known, or the quotation is only glimpsed. Use quote_card.
+**Avoid when:** Krish has not said yes to the look of `note` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when the word times are not known, or the quotation is only glimpsed: use quote_card.
 
 **Pairs with:** `ink_wash`, `through_line`.
 
 **Lands at:**
 
 - `enter`: The word with that number turns cream in 10 frames; the attribution has its own cue.
-- `highlight`: The mint sweep crosses the word with that number in 3 frames.
+- `highlight`: The mint sweep crosses word:N in 3 frames, or the optional note phrase in 10 frames.
+- `connect`: With note {from, to, text}, connect/note follows a marked phrase: line complete at cue + 8, note at cue + 12. Cue 12 frames before the explained word; text is at most six words.
 
 ## query_chip
 

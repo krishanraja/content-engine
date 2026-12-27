@@ -1,3 +1,8 @@
+import { Device as CompareWipe } from './compare_wipe'
+import { Device as HubSpokes } from './hub_spokes'
+import { Device as DataChart } from './data_chart'
+import { Device as BarRace } from './bar_race'
+import { Device as PlaceMap } from './place_map'
 import { Device as ScenePlate } from './scene_plate'
 import { Device as FacilityBlock } from './facility_block'
 import { Device as CreditMeter } from './credit_meter'
@@ -67,6 +72,7 @@ export const DEVICES: DeviceRegistry = {
   v5_close: cardDevice,
   v5_rail: cardDevice,
   v5_source: cardDevice,
+  place_map: PlaceMap,
   scene_plate: ScenePlate,
   facility_block: FacilityBlock,
   credit_meter: CreditMeter,
@@ -97,6 +103,7 @@ export const DEVICES: DeviceRegistry = {
   slot_machine: SlotMachine,
   upload_flood: UploadFlood,
   leaderboard: Leaderboard,
+  bar_race: BarRace,
   office_floor: OfficeFloor,
   typing_bubble: TypingBubble,
   cursor_buddy: CursorBuddy,
@@ -110,6 +117,8 @@ export const DEVICES: DeviceRegistry = {
   quote_card: QuoteCard,
   pull_quote: PullQuote,
   hand_phone_stage: HandPhoneStage,
+  data_chart: DataChart,
+  compare_wipe: CompareWipe,
   test_grid: TestGrid,
   unit_field: UnitField,
   record_card: RecordCard,
@@ -120,4 +129,5 @@ export const DEVICES: DeviceRegistry = {
   passport_page: PassportPage,
   scribble: Scribble,
   mint_ring: MintRing,
+  hub_spokes: HubSpokes,
 }

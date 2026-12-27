@@ -1,5 +1,10 @@
 {
   "devices": {
+    "compare_wipe": {"verbs": ["enter", "move", "exit"]},
+    "hub_spokes": {"verbs": ["enter", "connect", "highlight", "exit"]},
+    "data_chart": {"verbs": ["enter", "fill", "highlight", "mark", "exit"]},
+    "bar_race": {"verbs": ["enter", "move", "highlight", "exit"]},
+    "place_map": {"verbs": ["enter", "add", "connect", "move", "highlight", "exit"]},
     "v5_title": {"verbs": ["enter", "exit"]},
     "v5_why": {"verbs": ["enter", "exit"]},
     "v5_evidence": {"verbs": ["enter", "exit"]},
@@ -15,7 +20,7 @@
     "credit_meter": {"verbs": ["enter", "fill", "add", "mark", "count_to", "drop", "exit"]},
     "toy_object": {"verbs": ["enter", "count_to", "add", "move", "highlight", "exit"]},
     "morph_stage": { "verbs": ["enter", "move", "highlight", "exit"] },
-    "flat_mechanism": {"verbs": ["enter", "add", "move", "fill", "highlight", "count_to", "exit"]},
+    "flat_mechanism": {"verbs": ["enter", "add", "connect", "move", "fill", "highlight", "count_to", "exit"]},
     "pixel_stage": {"verbs": ["enter", "add", "move", "count_to", "highlight", "exit"]},
     "iso_world": {"verbs": ["enter", "add", "fill", "carry", "move", "highlight", "exit"]},
     "ink_wash": { "verbs": ["enter", "draw", "fill", "highlight", "exit"] },
@@ -302,7 +307,7 @@
     "pull_quote": {
       "verbs": [
         "enter",
-        "highlight"
+        "highlight", "connect"
       ]
     },
     "receipt_print": {
