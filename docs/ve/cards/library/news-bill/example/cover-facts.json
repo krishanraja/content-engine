@@ -6,7 +6,7 @@
  "video_title": "Meta staff were ranked by AI use. They gamed it.",
  "sources": {
   "s1": [
-   "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user",
+   "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250",
    "https://fortune.com/2026/04/09/meta-killed-employee-ai-token-dashboard/"
   ]
  },
@@ -28,7 +28,7 @@
    },
    "source": "s1",
    "tag": "FORTUNE, APRIL 2026",
-   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user"
+   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250"
   },
   "rows": [
    {
@@ -89,7 +89,7 @@
    },
    "source": "s1",
    "tag": "FORTUNE, APRIL 2026",
-   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user"
+   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250"
   }
  },
  "video_length": "5:21",
@@ -104,7 +104,8 @@
     "trillion"
    ],
    "caption": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
-   "source": "s1"
+   "source": "s1",
+   "sentence": "In a 30-day period, total employee usage on the dashboard exceeded 60 trillion tokens, and the highest-ranked individual user averaged 281 billion tokens."
   },
   "logo_names": [
    "Meta"
@@ -130,7 +131,7 @@
     "file_page": "https://clevelandart.org/art/1968.30.a"
    }
   },
-  "proof_mark": "No. 1 AI token user",
+  "proof_mark": "AI agents to work for hours",
   "previous_published": {
    "families": {
     "wide": "evidence",
@@ -157,7 +158,9 @@
     50
    ]
   },
-  "proof_quote_wide": "coworkers can compete to be the company's No. 1 AI token user"
+  "proof_quote_wide": "Some employees have put AI agents to work for hours",
+  "proof_quote": "Some employees have put AI agents to work for hours to maximize their token usage.",
+  "proof_sentence": "Some employees have put AI agents to work for hours to maximize their token usage."
  },
  "library": {
   "order": [
@@ -175,7 +178,8 @@
       "n": 60
      }
     ],
-    "source": "s1"
+    "source": "s1",
+    "sentence": "In a 30-day period, total employee usage on the dashboard exceeded 60 trillion tokens, and the highest-ranked individual user averaged 281 billion tokens."
    },
    "logos": [
     "Meta"

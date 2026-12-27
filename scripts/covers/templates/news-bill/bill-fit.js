@@ -181,7 +181,7 @@ async function fitBill() {
         if (flush >= .92 && (even || count > 1) && (!landed || flat > landed.score)) landed = {score: flat, lines};
       }
     }
-    if (landed && !landed.lines.slice(0, -1).some(line => PARTED.test(line))) return landed.lines;
+    if (landed && !close && !landed.lines.slice(0, -1).some(line => PARTED.test(line))) return landed.lines;
     // Nothing reaches the floor: hand back the longest cut and let the floor check say so in words.
     if (!best && least) return null;
     return best ? best.lines : [...cuts(words, Math.min(most, words.length))].reduce((a, b) =>

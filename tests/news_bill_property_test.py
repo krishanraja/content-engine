@@ -12,7 +12,15 @@ only what a maker gives back: the page's own shapes and words, its refusal, and 
 
 The seed is fixed, so a failure is the same on every machine: NEWS_BILL_SEED and NEWS_BILL_CASES look elsewhere or longer.
 `python tests/news_bill_property_test.py --search` prints everything the search finds, and NEWS_BILL_ROOT points it at another
-checkout. On commit 5bc04970, which passed every test it had, it finds each of that round's four faults."""
+checkout. On commit 5bc04970, which passed every test it had, it finds each of that round's four faults.
+
+The five searches for amounts of more than one part came in round seven. On commit 2d365156, which passed every test it had,
+2,000 cases of each find: 481 wrong two-number amounts ("1 in 10" drawn over a recorded "1 out of 14"), 490 wrong rates ("$2
+per thousand output tokens" where that is the input price), 826 wrong periods, 1,133 wrong directions and 743 wrong amounts in
+words. "Wrong" counts both a false line that is printed and an honest one that is refused.
+
+A machine cannot tell whether a caption means what its source means, and this search does not claim to look for that: what
+it cannot compare is a card a named reader answers (scripts/covers/bill_cards.py, tests/news_bill_cards_test.py)."""
 from collections import Counter
 import html as html_module
 import inspect
@@ -192,7 +200,7 @@ def search_figures(rng):
         try:
             if len(inspect.signature(news_bill.check_facts).parameters) > 2:
                 news_bill.check_facts(facts, 'figure', 'vertical')
-                lines = [line for part in news_bill.notes(facts, 'vertical', 'figure') for line in part]
+                lines = [line for part in news_bill.notes(facts, 'vertical', 'figure')[:2] for line in part]
             else:
                 news_bill.check_facts(facts, 'figure')
                 lines = news_bill.compare_figure(facts)
@@ -370,6 +378,136 @@ def search_landing(rng):
     return 'printed', None if any(text in line for line in lines) else 'no line asks a person to compare it', case
 
 
+# ---- an amount that is more than one number: a pair, a rate, a time, a direction, an amount in words
+
+def printed_by(maker, value_, caption, recorded):
+    """(True, the lines a person reads, the cards) when a maker prints a figure and its caption against this recorded sentence, or
+    (False, why, []). The cards are what a named reader answers before anything is filed; an older checkout has none."""
+    if maker == 'slide':
+        digits = re.search(r'\d+(?:,\d{3})*(?:\.\d+)?', value_)
+        if not digits:
+            maker = 'cover'   # a number slide opens on digits; the same words are asked of the cover
+        else:
+            number = digits[0].replace(',', '')
+            n = float(number) if '.' in number else int(number)
+            page, made = slide('carousel-nb-chart', {'headline_1': value_, 'body_1': caption, 'data': {'rows': [{'n': n}], 'source': 's1', 'sentence': recorded}})
+            return (False, made, []) if page is None else (True, told(made), made.get('claims') or [])
+    if maker == 'cover':
+        facts = base_facts()
+        facts['image_led']['figure'] = {'value': [value_], 'caption': caption, 'source': 's1', 'sentence': recorded}
+        try:
+            news_bill.check_facts(facts, 'figure', 'vertical')
+            kept = news_bill.notes(facts, 'vertical', 'figure')
+        except ValueError as error:
+            return False, str(error), []
+        return True, [line for part in kept[:2] for line in part], kept[2] if len(kept) > 2 else []
+    if maker == 'article':
+        page = f'<!doctype html><html><body><div class="wrap"><h1>The board</h1><div class="card"><div class="big">{value_}</div><div class="lab">{caption}</div></div></div></body></html>'
+        problems = figure_check.bill_problems(page, f'The board opened in April.\n\n{recorded}\n')
+        return (False, ' '.join(problems), []) if problems else (True, [], [])
+    try:
+        return True, ve_compile.landing_said([{'landing': {'shows': f'{value_} {caption}.', 'open_question': 'Who counts it?'}}], [{'w': word} for word in f'So this is it. {recorded} And then it shut.'.split()]), []
+    except ValueError as error:
+        return False, str(error), []
+
+
+MAKERS = ('cover', 'slide', 'article', 'landing')
+
+
+def judged(maker, value_, caption, recorded, same, wrong):
+    """One case of the searches below: a changed amount is refused, an unchanged one is drawn and its card holds the sentence."""
+    drawn, said, cards = printed_by(maker, value_, caption, recorded)
+    case = {'maker': maker, 'printed': f'{value_} {caption}', 'recorded': recorded, **({} if drawn else {'why': said[:300]})}
+    if not drawn:
+        return ('refused', f'an honest line is refused by the {maker}', case) if same else ('refused', None, case)
+    if not same:
+        return 'printed', wrong, case
+    if maker in ('cover', 'slide') and hasattr(news_bill, 'bill_cards') and not any(card['kind'] == 'figure' and card['recorded'] == recorded for card in cards):
+        return 'printed', f'no card of the {maker} holds the recorded sentence', case
+    return 'printed', None, case
+
+
+def search_pairs(rng):
+    """"3 of 60" is one amount with two numbers, and both are the source's."""
+    pair = lambda: (rng.choice((1, 1, 2, 3, 6, 9, 14)), rng.choice((5, 10, 14, 20, 36, 50, 60, 200)))
+    truth = pair()
+    while truth[0] >= truth[1]:
+        truth = pair()
+    said = truth
+    if rng.random() < .6:
+        said = rng.choice(((truth[0], truth[1] * 10), (truth[0], max(truth[0] + 1, truth[1] // 10)), (truth[0] + 1, truth[1]), (truth[1], truth[0]), pair()))
+    names = {1: 'one', 2: 'two', 3: 'three', 6: 'six', 9: 'nine', **WORDS}
+
+    def write(n, m, spoken=False):
+        how = rng.choice((' of ', ' in ', ' out of '))
+        return f'{names[n]}{how}{names[m]}' if spoken and n in names and m in names else f'{n}{how}{m}'
+    unit, did = rng.choice((('sessions', 'had the wrong data'), ('staff', 'gave the assistant access'), ('forecasts', 'came out right')))
+    whole = write(*truth, rng.random() < .3)
+    recorded = f'{whole[0].upper()}{whole[1:]} {unit} {did}, the report says.'
+    if truth[0] * said[1] == truth[1] * said[0]:
+        said = truth   # "2 in 10" is "1 in 5"
+    return judged(rng.choice(MAKERS), write(*said), f'{unit} {did}', recorded, said == truth, f'"{said[0]} of {said[1]}" is printed and the source says {truth[0]} of {truth[1]}')
+
+
+def search_rates(rng):
+    """An amount for each of something keeps the words after "per": which thing it is for, and how long."""
+    a, b = rng.sample((1, 2, 3, 5, 10, 25), 2)
+    if rng.random() < .6:
+        things = rng.sample(('input tokens', 'output tokens', 'cached tokens'), 2)
+        for_ = [f'per {rng.choice(("million", "thousand"))} {thing}' for thing in things]
+        recorded, amount = f'The model launches at ${a} {for_[0]} and ${b} {for_[1]}.', '${}'
+        same = rng.random() < .4
+        said = (a, for_[0]) if same else rng.choice(((a, for_[1]), (b, for_[0]), (a, for_[0].replace('million', 'billion').replace('thousand', 'million'))))
+        value_, caption = amount.format(said[0]), f'{said[1]} on the day the model came out'
+    else:
+        times = rng.sample(('a day', 'a week', 'a month', 'an hour'), 2)
+        recorded, same = f'Staff sent {a} reports {times[0]} on the board.', rng.random() < .4
+        value_, caption = f'{a} reports', f'{times[0] if same else times[1]} is what staff sent'
+        said = (a, caption)
+    return judged(rng.choice(MAKERS), value_, caption, recorded, same, f'"{value_} {caption}" is printed and the source says "{recorded}"')
+
+
+def search_periods(rng):
+    """A time keeps its number and its unit, in digits or in words."""
+    k, unit = rng.choice((2, 3, 6, 8, 12, 30, 90)), rng.choice(('days', 'weeks', 'months', 'years', 'hours'))
+    same = rng.random() < .4
+    said = (k, unit) if same else rng.choice(((k + 5, unit), (k, rng.choice([u for u in ('days', 'weeks', 'months', 'years', 'hours') if u != unit])), (1, unit)))
+    write = lambda n, u: rng.choice(('a', 'one')) + ' ' + u[:-1] if n == 1 else f'{WORDS[n] if n in WORDS and rng.random() < .4 else n} {u}'
+    recorded = f'Staff used 60 trillion tokens in {write(k, unit)}.'
+    return judged(rng.choice(MAKERS), '60 trillion', f'tokens used in {write(*said)} by staff', recorded, same, f'{said[0]} {said[1]} is printed and the source says {k} {unit}')
+
+
+UP, DOWN = ('rose', 'grew', 'climbed', 'jumped', 'increased', 'went up'), ('fell', 'dropped', 'slid', 'shrank', 'declined', 'went down')
+
+
+def search_directions(rng):
+    """A change goes the way the source says it went, by as much or to as much as it says."""
+    n, up, by = rng.choice((5, 9, 12, 31, 45)), rng.random() < .5, rng.random() < .6
+    recorded = f'The share of junior hires {rng.choice(UP if up else DOWN)} {rng.choice(("", "by ")) if by else "to "}{n}% in a year.'
+    ways = [(f'Up {n}%', 'the share of junior hires in a year', (True, True)), (f'Down {n}%', 'the share of junior hires in a year', (False, True)),
+            (f'{n}%', 'is the share of junior hires after a year', (up, False)), (f'{n}% fewer', 'junior hires in a year, by share', (False, True)), (f'{n}% more', 'junior hires in a year, by share', (True, True)),
+            (f'{n}%', 'rise in the share of junior hires in a year', (True, True)), (f'{n}%', 'fall in the share of junior hires in a year', (False, True))]
+    value_, caption, means = rng.choice(ways)
+    return judged(rng.choice(MAKERS), value_, caption, recorded, means == (up, by), f'"{value_} {caption}" is printed and the source says "{recorded}"')
+
+
+AMOUNTS = (('doubled', '2x', 'doubling'), ('tripled', '3x', 'tripling'), ('quadrupled', '4x', 'quadrupling'))
+
+
+def search_words(rng):
+    """An amount in words is an amount: "tripled" is not "quadrupled", and "one in ten" is not "nine in ten"."""
+    if rng.random() < .5:
+        truth, said = rng.choice(AMOUNTS), rng.choice(AMOUNTS)
+        recorded = f'The firm raised $400 million, {truth[2]} its valuation in 8 months.'
+        value_, caption = '$400 million', f'raised, and the valuation {said[0]} in 8 months'
+        return judged(rng.choice(MAKERS), value_, caption, recorded, truth == said, f'"{said[0]}" is printed and the source says "{truth[2]}"')
+    parts = (('half', '50%'), ('a quarter', '25%'), ('a third', None), ('three quarters', '75%'), ('one in ten', '1 in 10'), ('nine in ten', '9 in 10'), ('one in five', '1 in 5'), ('one in fourteen', '1 in 14'))
+    truth, said = rng.choice(parts), rng.choice(parts)
+    recorded = f'{truth[0].capitalize()} of the queries came from staff.'
+    value_ = said[1] if said[1] and rng.random() < .6 else said[0].capitalize()
+    return judged(rng.choice(MAKERS), value_, 'of the queries came from staff', recorded, truth == said, f'"{value_}" is printed and the source says "{truth[0]}"')
+
+
 HELD = ('e', 'é', 'ü', '\u20ac', '&')
 LACKED = ('\u0416', '\u0645', '\U0001f525', '\u6f22', '\u03bc', '\u2603', '\u0915')
 
@@ -403,6 +541,8 @@ def search_letters(rng):
 
 # Each search, and the outcomes that show it did not pass by refusing everything.
 SEARCHES = {'bars': (search_bars, ('bar', 'no bar')), 'figures': (search_figures, ('same',)), 'quotes': (search_quotes, ('whole', 'cut')), 'source lines': (search_source_lines, ('printed',)), 'licences': (search_licences, ('printed',)),
+            'two-number amounts': (search_pairs, ('printed', 'refused')), 'rates': (search_rates, ('printed', 'refused')), 'periods': (search_periods, ('printed', 'refused')),
+            'directions': (search_directions, ('printed', 'refused')), 'amounts in words': (search_words, ('printed', 'refused')),
             'article figures': (search_article, ('drawn',)), 'landing': (search_landing, ('printed',)), 'letters': (search_letters, ('printed',))}
 
 
@@ -444,6 +584,21 @@ class NothingWrongIsPrinted(unittest.TestCase):
 
     def test_a_landing_says_what_he_says(self):
         self.held('landing')
+
+    def test_a_pair_is_two_numbers(self):
+        self.held('two-number amounts')
+
+    def test_a_rate_keeps_what_it_is_for(self):
+        self.held('rates')
+
+    def test_a_time_keeps_its_number_and_unit(self):
+        self.held('periods')
+
+    def test_a_change_goes_the_way_it_went(self):
+        self.held('directions')
+
+    def test_an_amount_in_words_is_an_amount(self):
+        self.held('amounts in words')
 
     def test_no_letter_is_borrowed(self):
         self.held('letters')

@@ -41,6 +41,14 @@ WHY_NOT = (
 )
 
 
+class Wrong(ValueError):
+    """Everything wrong with a piece at once: `reasons` holds each, and the text holds them all."""
+
+    def __init__(self, reasons):
+        self.reasons = list(dict.fromkeys(reasons))
+        super().__init__("; ".join(self.reasons))
+
+
 def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 

@@ -7,6 +7,7 @@ config/asset-routes.json agree; a set is drawn in this look only when asked or w
 every word is the piece's own and escaped; evidence names a source of the piece; bars draw only a sourced number the
 slide states; the templates carry none of the things the look bans; and the one route checks the signed frames
 before it draws in any look. The drawn pixels are checked in tests/news_bill_carousel_browser_test.py."""
+import hashlib
 import copy
 import json
 from pathlib import Path
@@ -94,16 +95,19 @@ class RegistryTest(unittest.TestCase):
                          self.fmt['library_shrink_known']['lines'])
         twins = self.fmt['looks']['news-bill']['sets']
         self.assertEqual(twins, self.reg['twins'])
-        self.assertEqual({k: self.fmt['sets'][k] for k in twins.values()}, self.reg['carousel_sets'])
+        orders = self.fmt['looks']['news-bill']['orders']
+        self.assertEqual({k: self.fmt['sets'][k] for k in [*twins.values(), *orders]}, self.reg['carousel_sets'])
         routes = asset_routes.load()
         look = routes['commands']['carousel']['looks']['news-bill']
         self.assertEqual(look['sets'], twins)
+        self.assertEqual((orders, look['orders']), (self.reg['orders'], self.reg['orders']))
         self.assertEqual(set(look['templates']), {item['id'] for item in self.reg['items']})
         self.assertEqual(asset_routes.problems(routes, asset_routes.checkout_registry(self.v5)), [])
 
     def test_a_twin_is_held_to_its_v5_sets_counts(self):
         self.assertEqual(cf.look_of(self.fmt, 'piece-nb'), ('piece', 'news-bill'))
         self.assertEqual(cf.look_of(self.fmt, 'piece'), ('piece', None))
+        self.assertEqual(cf.look_of(self.fmt, 'piece-words-nb'), ('piece', 'news-bill'))
         self.assertEqual(cf.deck_problems(deck(), self.fmt, cf.library()), [])
         five = deck()
         del five['slides'][4]
@@ -114,6 +118,27 @@ class RegistryTest(unittest.TestCase):
         asks = deck()
         asks['slides'][3]['text']['glance']['words'] = 'Who needed the tasks?'
         self.assertTrue(any('asks a question' in p for p in cf.deck_problems(asks, self.fmt, cf.library())))
+
+    def test_a_piece_with_no_number_has_a_carousel(self):
+        f, d = facts(), deck()
+        number = f['library'].pop('carousel-nb-chart')
+        with self.assertRaisesRegex(bc.BillError, r'this piece gives none. A story with no number runs as --set piece-words-nb'):
+            bc.slides(f, Path('.'), 'piece-nb')
+        why = {'headline_1': 'Nobody asked who it was for', 'body_1': 'The chart ranked use & nothing else'}
+        f['library']['carousel-nb-why'].append(why)
+        f['library']['carousel-nb-document']['headline_1'] = d['slides'][2]['text']['glance']['words'] = 'Staff gamed the board.'   # slide 2 stands alone
+        f['library']['order'] = ['carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why', 'carousel-nb-why']
+        made = bc.slides(f, Path('.'), 'piece-words-nb')
+        self.assertEqual([s['template'] for s in made], [*f['library']['order'], 'carousel-nb-close'])
+        self.assertEqual(bc.twin('piece-words-nb', 'news-bill'), 'piece-words-nb')
+        # Its deck is held to the piece's own six slides, and a set with a number keeps opening on it.
+        row = copy.deepcopy(d['slides'][4])
+        row['text'] = {'glance': {'words': why['headline_1']}, 'support': {'words': why['body_1'], 'slot': 'body_1'}}
+        d.update(set='piece-words-nb', slides=[d['slides'][0], *d['slides'][2:5], row, d['slides'][5]])
+        self.assertEqual(cf.deck_problems(d, self.fmt, cf.library()), [])
+        self.assertTrue(any('piece-words-nb carousel is 6' in p for p in cf.deck_problems({**d, 'slides': [*d['slides'][:4], d['slides'][5]]}, self.fmt, cf.library())))
+        self.assertTrue(cf.deck_problems({**d, 'set': 'piece-nb'}, self.fmt, cf.library()))
+        self.assertTrue(number)
 
     def test_no_text_slot_may_go_below_the_floors(self):
         for item in self.reg['items']:
@@ -281,7 +306,7 @@ class FillTest(unittest.TestCase):
         self.addCleanup(setattr, bc, 'build', real)
         (out / 'carousel').mkdir()
         (out / 'carousel/slide-03.png').write_bytes(b'x')
-        bc.build = lambda *a, **k: (None, [{'slide': 3, 'template': 'carousel-nb-document', 'file': 'carousel/slide-03.png', 'quote': quote,
+        bc.build = lambda *a, **k: (None, [{'slide': 3, 'template': 'carousel-nb-document', 'file': 'carousel/slide-03.png', 'sha256': hashlib.sha256(b'x').hexdigest(), 'quote': quote, 'claims': slide['claims'],
                                                   'compare': slide['compare'], 'doubts': ['this one is in doubt']}])
         said = io.StringIO()
         with contextlib.redirect_stdout(said):
@@ -292,6 +317,11 @@ class FillTest(unittest.TestCase):
         kept = (out / 'bill-carousel.json').read_text(encoding='utf-8')
         self.assertIn('It\u2019s the top user', kept)
         self.assertEqual(json.loads(kept)['slides'][0]['quote']['address'], 'https://example.org/a')
+        # The receipt holds the card a named reader answers, with the whole sentence and the picture it is on.
+        card = next(one for one in json.loads(kept)['cards'] if one['kind'] == 'quote')
+        self.assertEqual((card['recorded'], card['link'], card['date'], card['files']), (QUOTE, 'https://example.org/a', '2026-04-09',
+                         [{'file': 'carousel/slide-03.png', 'sha256': hashlib.sha256(b'x').hexdigest()}]))
+        self.assertNotIn('claims', json.loads(kept)['slides'][0])
 
     def test_bars_draw_only_a_sourced_number_the_slide_states(self):
         chart = lambda f: f['library']['carousel-nb-chart']

@@ -235,8 +235,12 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual((said["sentence"], said["shortened"], said["left_out"]), (QUOTE, True, ["A Meta employee", "1"]))
         self.assertRegex(said["set"], "^\u201c\u2026created .*\u2026\u201d$")
         self.assertIn('Left out: before it, "A Meta employee" and after it, "1"', news_bill.notes(self.facts, "substack", "evidence")[1][0])
-        # A whole quote gets the routine line and no other.
-        self.assertEqual([len(lines) for lines in news_bill.notes(self.facts, "vertical", "receipt")], [1, 0])
+        # A whole quote gets the routine line and no other, and one card. An amount in the headline is asked about.
+        self.assertEqual(news_bill.notes(self.facts, "vertical", "receipt")[1], ["vertical: the headline states two, which nothing the piece records backs"])
+        self.facts["thumbs"]["headline"] = ["Video & hook", "again"]
+        routine, doubts, cards = news_bill.notes(self.facts, "vertical", "receipt")
+        self.assertEqual((len(routine), doubts, [(one["kind"], one["recorded"], one["link"], one["date"]) for one in cards]),
+                         (1, [], [("quote", QUOTE, "https://example.org/fortune", "2026-04-09")]))
 
     def test_an_outlet_or_a_date_that_is_not_the_sources_own_is_refused_and_the_words_are_put_to_a_person(self):
         said = "Fortune, 9 April 2026: Staff compete on a dashboard"
@@ -371,6 +375,48 @@ class NewsBillCoversTest(unittest.TestCase):
                 patch.object(make_covers, "screenshot", side_effect=shot):
             return make_covers.build(self.base, out, ["wide", "vertical"], look=look), seen
 
+    def test_every_missing_or_malformed_field_is_named_at_once_in_plain_words(self):
+        good = json.loads(json.dumps(self.facts))
+
+        def held(change):
+            self.facts = json.loads(json.dumps(good))
+            change(self.facts)
+            record, _ = self.render(self.base / "held", "news-bill")
+            self.assertEqual(record["status"], "held")
+            said = " | ".join(record["issues"])
+            self.assertNotRegex(said, r"object is not|NoneType|KeyError|Invalid isoformat|has no attribute|^'\w+'$")
+            return said
+        self.assertRegex(held(lambda f: f.pop("date")), "date is missing: give the day the piece is published")
+        self.assertRegex(held(lambda f: f.update(date="13 November 2026")), 'date is "13 November 2026", which is not a day written year first')
+        self.assertRegex(held(lambda f: f.update(date=None)), "date is missing")
+        self.assertRegex(held(lambda f: f.update(thumbs=None)), "thumbs is missing")
+        self.assertRegex(held(lambda f: f.update(cover=None)), "cover is missing")
+        self.assertRegex(held(lambda f: f.update(sources="Fortune")), "sources is missing")
+        self.assertRegex(held(lambda f: f["sources"].update(s1="Fortune")), "sources.s1 needs its outlet, date and title, and its address")
+        self.assertRegex(held(lambda f: f.update(image_led=None)), "image_led is missing")
+        self.assertRegex(held(lambda f: f["image_led"].update(figure="60")), "image_led.figure is an object")
+        self.assertRegex(held(lambda f: f["image_led"]["figure"].update(value=60)), "image_led.figure.value is 60, and it is printed as words")
+        self.assertRegex(held(lambda f: f["image_led"].update(stills=["scene.jpg"])), "image_led.stills is an object")
+
+        # A piece with five faults hears of all five in one run.
+        def five(f):
+            f.update(date=None, thumbs={"headline": []}, subchannel="somewhere")
+            f["image_led"]["figure"] = {"value": ["27%"], "source": "s9"}
+            f["image_led"]["stills"]["existing"] = {"file": "scene.jpg", "artist": "Ada Reed"}
+        said = held(five)
+        for words in ("date is missing", "thumbs.headline is missing", "subchannel is 'somewhere'", "image_led.figure.caption is missing", "image_led.figure.source names no source"):
+            self.assertIn(words, said)
+
+    def test_a_wrong_date_or_outlet_is_named_even_when_no_quote_is_recorded(self):
+        for line, wrong in (("Fortune, 10 April 2026", 'the date in "Fortune, 10 April 2026"'), ("The Guardian, 9 April 2026", '"The Guardian, 9 April 2026" does not name the publisher')):
+            self.facts["cover"]["proof"]["alt"] = "A page"
+            self.facts["image_led"].update(proof_caption=line)
+            for key in ("proof_quote", "proof_mark", "proof_quote_wide"):
+                self.facts["image_led"].pop(key, None)
+            self.facts["sources"]["s1"][0] = "Fortune, 9 April 2026"
+            record, _ = self.render(self.base / "held", "news-bill")
+            self.assertIn(wrong, " ".join(record["issues"]))
+
     def test_the_maker_draws_v5_unless_asked_and_a_redraw_keeps_its_look(self):
         Image.new("RGB", (100, 40), "#FFFFFF").save(self.base / "proof.png")
         self.facts["image_led"].update(proof_capture="proof.png", proof_photo_free=True)
@@ -411,11 +457,14 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(rows["youtube"]["lines"], ["The fitted", "title"])
         self.assertEqual(rows["substack"]["still_position"], {"at": [50, 50], "from": "default"})
         # What is compared on every cover is apart from what is in doubt about this one.
-        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", from https://example.org/fortune")
-        self.assertEqual(len(record["warnings"]), 3, record["warnings"])
-        self.assertRegex(record["warnings"][0], "recorded as made for the piece")
-        self.assertRegex(record["warnings"][1], "the piece records no words of its source")
-        self.assertRegex(record["warnings"][2], "substack: the cover shows part of the photograph and no position was given")
+        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", for which the piece records no sentence, from https://example.org/fortune")
+        counted = [line for line in record["warnings"] if "the headline states two" in line]
+        self.assertEqual(len(counted), 3, record["warnings"])   # the headline's own number is asked about too
+        warned = [line for line in record["warnings"] if line not in counted]
+        self.assertEqual(len(warned), 3, warned)
+        self.assertRegex(warned[0], "recorded as made for the piece")
+        self.assertRegex(warned[1], "the piece records no words of its source")
+        self.assertRegex(warned[2], "substack: the cover shows part of the photograph and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")

@@ -636,6 +636,48 @@ def name_gate_or_refuse(planned):
                         '\n  Take the name out of the words. There is no override: "no content refers to Krish, ever."')
 
 
+def reader_cards_or_refuse(planned):
+    """A set in the News Bill look is filed only when a named reader has answered every card of it: each figure, quote and picture
+    beside its source's own sentence, date and link (scripts/covers/bill_cards.py). Code cannot tell whether a caption means what
+    its source means, so nothing here stands in for that reader. The answers are packed beside the covers. Returns the files it
+    adds. A set in any other look is not touched."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    homes, loose, lost = {}, [], []
+    for item in planned:
+        source = item.get('source')
+        if source is None or source.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp', '.json'):
+            continue
+        home = next((folder for folder in (source.parent, *([source.parent.parent] if source.parent.name == 'carousel' else []))
+                     if bill_cards.receipts(folder)), None)
+        if source.suffix.lower() == '.json':
+            if home and source.name in bill_cards.RECEIPTS:
+                homes.setdefault(home, {})
+        elif home:
+            homes.setdefault(home, {})[item['source_hash']] = item['path']
+        elif bill_cards.marked(source):
+            lost.append(f'{item["path"]} was drawn in the News Bill, and its receipt is not beside it: file it from the folder it was drawn in')
+        elif re.fullmatch(r'slide[-_ ]?\d+', source.stem, re.I) or re.search(r'\bslide[-_ ]?\d+', item['name'], re.I):
+            loose.append(item['path'])
+    if not homes and not lost:
+        return []
+    found = lost + [problem for home, files in homes.items() for problem in bill_cards.problems(home, files)]
+    found += [f'{path} is a slide with no receipt beside it, in a pack drawn in the News Bill: file it from the folder it was drawn in' for path in loose]
+    if found:
+        where = ' or '.join(str(home) for home in homes) or 'FOLDER'
+        raise PackError('a set in the News Bill look is filed only when a named reader has compared every figure, quote and picture with its '
+                        f'source. {len(found)} to settle:\n' + '\n'.join(found) + '\nAnswer each with: python3 scripts/covers/bill_cards.py '
+                        + where + ' --answer ID --by "NAME" --yes (or --no "what is wrong"). Keep any other picture outside that folder')
+    added = []
+    for number, home in enumerate(homes):
+        answers = home / bill_cards.ANSWERS
+        if answers.is_file():
+            name = bill_cards.ANSWERS if not number else f'bill-answers-{number + 1}.json'
+            added.append({'kind': None, 'logos': [], 'evidence': None, 'section': COVERS, 'name': name, 'path': f'{COVERS}/{name}', 'source': answers,
+                          'purpose': 'Who compared each figure, quote and picture with its source, and on what day.', 'source_hash': sha256_of(answers)})
+    return added
+
+
 _warned = set()
 
 
@@ -798,6 +840,7 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None, che
         thumbnail_gate_or_refuse(post, planned)
         visual_gate_or_refuse(post, planned, post_path.parent)
         name_gate_or_refuse(planned)
+        planned += reader_cards_or_refuse(planned)
         clock = datetime.now(timezone.utc)
         made = today or clock.date().isoformat()
         packed_at = today + 'T00:00:00Z' if today else clock.isoformat(timespec='milliseconds').replace('+00:00', 'Z')

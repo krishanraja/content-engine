@@ -503,6 +503,46 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             self.assertLessEqual(r['bottom'] - r['top'], 146)
             self.assertLessEqual(max(abs(r['left'] - 86), abs(r['right'] - 994)), 2)
 
+    def test_a_line_that_only_names_the_companies_under_it_is_refused(self):
+        for line in ('Acme, Wide and Tall', 'Acme and then Wide'):
+            with self.subTest(line=line), self.assertRaisesRegex(bc.BillError, 'only names the companies whose logos stand under it'):
+                self.one('carousel-nb-why', {'headline_1': 'Three backed down', 'body_1': line, 'logos': ['Acme', 'Wide', 'Tall']},
+                         extra=self.companies('Acme', 'Wide', 'Tall'))
+
+    def test_the_change_a_refusal_offers_was_drawn_and_stood(self):
+        # A long number on one line leaves its page half empty, and the old advice ("shorten the headline") made it no better.
+        self.facts['sources']['s1'][0] = 'The Journal, 9 April 2026: the hospital billed $195,000 for four hours'
+        item = {'headline_1': '$195,000', 'body_1': 'billed for four hours', 'data': {'rows': [{'n': 195000}], 'source': 's1'}}
+        with self.assertRaises(bc.BillError) as refused:
+            self.one('carousel-nb-chart', item)
+        self.assertRegex(str(refused.exception), 'What to change: .* Tried on this slide, and it stands|Nothing this slide takes was found that puts it right')
+
+    def test_a_cure_that_does_not_work_is_never_offered(self):
+        slide = {'template': 'carousel-nb-why', 'text': {'headline_1': 'Three backed down in one week', 'body_1': 'One by one'}, 'images': {},
+                 'item': {'id': 'carousel-nb-why', 'slots': {'headline_1': {'max_chars': 44}, 'body_1': {'max_chars': 60, 'optional': True}}}}
+        offered = [cure for cure, _ in bc._cures(slide)]
+        self.assertGreater(len(offered), 1)
+        last = next(changed for cure, changed in bc._cures(slide) if cure == offered[-1])
+        self.assertIn(f'What to change: {offered[-1]}. Tried', bc._cured(slide, 'It is empty', lambda changed: changed == last))
+        self.assertIn('give these words another slide', bc._cured(slide, 'It is empty', lambda changed: False))
+
+    def test_two_plain_why_slides_in_a_row_are_not_one_page_twice(self):
+        tops = []
+        self.facts['library'] = {'order': ['carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why', 'carousel-nb-why'], 'carousel-nb-close': CLOSE,
+                                 'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                                 'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks', 'body_1': 'Only the board did'},
+                                                     {'headline_1': 'Then the board went dark', 'body_1': 'One by one, and in public'},
+                                                     {'headline_1': 'Now nobody keeps score', 'body_1': 'And the work goes on'}]}
+        whys = [slide for slide in bc.slides(self.facts, self.base, 'piece-words-nb') if slide['template'] == 'carousel-nb-why']
+        out = self.base / 'whys'
+        out.mkdir()
+        for record in bc.draw(whys, self.facts, out, 'piece-words-nb'):
+            with Image.open(out / record['file']) as drawn:
+                tops.append(drawn.convert('RGB').getpixel((10, 450)))
+        self.assertEqual(len(tops), 3)
+        self.assertNotEqual(tops[0], tops[1])
+        self.assertNotEqual(tops[1], tops[2])
+
     def test_a_mark_or_a_logo_outside_the_safe_box_is_refused(self):
         real = bc._stylesheet
         self.addCleanup(setattr, bc, '_stylesheet', real)

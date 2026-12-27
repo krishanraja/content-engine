@@ -8,6 +8,7 @@ Every word needs a finite end_s at or after its onset.
 """
 from __future__ import annotations
 
+import dataclasses
 import math
 import json
 import os
@@ -1350,33 +1351,56 @@ def landing_said(beats: list, words: list) -> list[str]:
         sys.path.insert(0, covers)
     import bill_letters  # noqa: PLC0415
     import bill_numbers  # noqa: PLC0415
+    import bill_truth  # noqa: PLC0415
     said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
     plain = lambda text: ' '.join(re.sub(r"[^\w$\u00a3\u20ac%.' ]+", ' ', text.lower()).split())
-    heard, out = bill_numbers.read(said), []
+    heard, out = bill_truth.amounts(said, ends=True), []
+
+    def around(h):
+        """(the amount, the words he says round it): a "not" somewhere else in the cut says nothing about this one."""
+        start = max(said.rfind(mark, 0, h.at) + 1 for mark in '.?!') if any(mark in said[:h.at] for mark in '.?!') else 0
+        start = max(start, said.find(' ', max(0, h.at - 90)) + 1 if h.at > 90 else 0)
+        stop = re.search(r'[.?!](?:\s|$)', said[h.end:])
+        return dataclasses.replace(h, at=h.at - start, end=h.end - start), said[start:h.end + min(stop.start() if stop else 90, 90)]
     for beat in beats:
         for key, face in (('shows', 'Epunda Slab'), ('open_question', 'Anton')):
             text = str((beat.get('landing') or {}).get(key) or '')
             lacks = bill_letters.refusal(text, f'landing.{key}', face)
             if lacks:
                 raise ValueError(lacks)
-            # "Which one" is a pronoun, not a count: a one in words is a figure only before a multiplier.
-            figures = [q for q in bill_numbers.read(text) if q.kind != 'name' and not (q.kind == 'figure' and q.n == 1 and not q.typed and not q.power)]
-            strange, soft = [], []
+            figures = [q for q in bill_truth.amounts(text) if q.kind != 'name']
+            strange, soft, like, his = [], [], [], []
             for q in figures:
-                if q.kind in ('worded', 'unread'):
-                    match = q if f' {plain(q.said)} ' in f' {plain(said)} ' else None
-                else:
-                    match = next((h for h in heard if h.kind not in ('worded', 'unread', 'name') and bill_numbers.same(q, h)), None)
+                match, turned = None, ''
+                if q.kind in ('worded', 'unread') and f' {plain(q.said)} ' in f' {plain(said)} ':
+                    match = q
+                elif q.kind != 'unread':
+                    # "One in fourteen" as he says it and "1 in 14" on the card are one amount, and so are "tripled" and "3x".
+                    alike = [h for h in heard if h.kind not in ('unread', 'name') and bill_numbers.same(q, h)]
+                    ways = [bill_truth.turned_round(q, text, *around(h)) for h in alike]
+                    match = next((h for h, way in zip(alike, ways) if not way), None)
+                    turned = next((way for way in ways if way), '') if match is None else ''
+                if turned:
+                    raise ValueError(f'landing.{key} {turned.replace("the source says", "he says")}, in this cut: "{text}". Say it as he does')
+                way = bill_truth.way_unsaid(q, text, [said]) if match is not None else None
+                if way:
+                    raise ValueError(f'landing.{key} says {q.said} is {way}, and he never says so of it in this cut: "{text}". Say it as he does')
                 if match is None:
                     bare = q.kind == 'figure' and any(h.kind == 'figure' and bill_numbers.same_amount(q, h) for h in heard)
-                    strange.append(f'{q.said} {q.counts}'.strip() + (f' (he says {q.said}, and not beside {q.counts}: write the number alone)' if bare and q.counts else ''))
-                elif match is not q and bill_numbers.softened(q, match):
-                    soft.append(f'he says "{bill_numbers.softened(q, match)}" of {q.said}, and the landing leaves that out')
+                    close = bill_truth.nearest(q, [said])[0]
+                    like += [bill_truth.told(close)] if close is not None else []
+                    strange.append(bill_truth.told(q) + (f' (he says {q.said}, and not beside {q.counts}: write the number alone)' if bare and q.counts else ''))
+                    continue
+                if match is not q:
+                    his.append(f'"{around(match)[1].strip()}"')
+                if match is not q and bill_numbers.softened(q, match):
+                    soft.append(f'he says "{bill_numbers.softened(q, match)}" of {q.full or q.said}, and the landing leaves that out')
             if strange:
-                raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}". '
+                near = f'. What he says is {" and ".join(dict.fromkeys(like))}' if like else ''
+                raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}"{near}. '
                                  'A figure on the landing is one the cut has already said, in the same unit')
             if figures:
-                out.append(f'compare landing.{key} with what he says: "{text}"')
+                out.append(f'compare landing.{key} with what he says: "{text}"' + (f', where he says {" and ".join(dict.fromkeys(his))}' if his else ''))
                 out += soft
     return out
 

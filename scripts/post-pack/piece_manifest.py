@@ -339,9 +339,10 @@ def carousel_problems(spec, base=Path('.')):
         return []
     slides.sort(key=lambda a: int(asset_spec.NUMBERED.match(a['name']).group('n')))
     rec = spec.get('carousel_receipt')
-    if isinstance(rec, str):
+    home = Path(base) / rec if isinstance(rec, str) else None
+    if home:
         try:
-            rec = json.loads((Path(base) / rec).read_text(encoding='utf-8'))
+            rec = json.loads(home.read_text(encoding='utf-8'))
         except (OSError, ValueError):
             rec = None
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -369,6 +370,15 @@ def carousel_problems(spec, base=Path('.')):
         out.append(f'{len(slides)} carousel slides: a carousel is {span["min"]} to {span["max"]}')
     if shas != [a.get('sha256') for a in slides]:
         out.append('the carousel receipt is not for these slides: its sha256s are not the carousel_slide assets\', in order')
+    if carousel_format.look_of(carousel_format.rules(), rec.get('set'))[1] == 'news-bill':
+        # Its figures, quotes and pictures are compared with their sources by a named reader, one card at a time.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+        import bill_cards
+        if home is None:
+            out.append('the carousel receipt is given as an object, so nobody can read who compared its cards with their sources: give '
+                       '"carousel_receipt" as the path of carousel-receipt.json, which keeps bill-answers.json beside it')
+        else:
+            out += bill_cards.problems(home.parent, {a.get('sha256'): a.get('name') for a in slides})
     return out
 
 

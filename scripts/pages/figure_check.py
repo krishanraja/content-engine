@@ -378,7 +378,86 @@ def bar_problems(bar, article, field):
 
 
 def sentences(article):
+    article = re.sub(r'\*\*|__|(?<!\w)[*_](?=\w)|(?<=[\w.!?,;:])[*_](?!\w)', '', article)   # bold and italic marks are no part of a number
     return [' '.join(one.split()) for one in re.split(r'(?<=[.!?])\s+|\n{2,}', article) if one.strip()]
+
+
+def _claim(node):
+    """The words a number of this node is read with: its own, and for the large type of a card its label and its small line.
+    (the words, where the node's own begin in them)."""
+    own = ' '.join(said(node).split())
+    if not node['classes'] & LARGEST or not node['up']['classes'] & {'card', 'col'}:
+        return own, 0
+    before, after, met = [], [], False
+    for kid in node['up']['kids']:
+        if kid is node:
+            met = True
+        elif isinstance(kid, dict) and not kid['classes'] & {'bar', 'parts', *LARGEST}:
+            (after if met else before).append(' '.join(said(kid).split()))
+    lead = ' '.join(word for word in before[-1:] if word)
+    return ' '.join([lead, own, *after[:1]]).strip(), len(lead) + 1 if lead else 0
+
+
+def _amounts(node, given):
+    """[(a number of this node, the words it is read with)], each number placed where it stands in those words."""
+    import bill_numbers
+    import bill_truth
+    words, start = _claim(node)
+    own = ' '.join(said(node).split())
+    out = []
+    for q in bill_truth.amounts(words):
+        if not start <= q.at < start + len(own):
+            continue
+        # A small number in words ("two founders") is the writer's own count. As the large type of a card it is a claim, so there
+        # it is not, once the article counts the same thing itself.
+        small = q.kind == 'figure' and not q.cur and not q.percent and all(bill_truth.own_count(q, line) for line in (given if node['classes'] & LARGEST else ['']))
+        if q.kind in ('name', 'date') or small or q.kind == 'worded' and not bill_numbers.worth(q):
+            continue
+        out.append((q, words))
+    return out
+
+
+def _steps(every):
+    """The numbers of numbered steps, which count the figure's own rows and no source's: 1, 2, 3 in order at the head of rows of
+    one kind. {the node's id}. The large type of a card is always read as a figure."""
+    rows = {}
+    for node in every:
+        head = re.match(r'(\d{1,2})[.)]?(?=\s|$)(?!\s+(?:of|in|out|to|per|percent|million|billion|trillion|thousand)\b)', ' '.join(said(node).split()))
+        if head and not node['classes'] & LARGEST:
+            rows.setdefault((node['tag'], *sorted(node['classes'])), []).append((int(head[1]), id(node)))
+    return {who for row in rows.values() if len(row) > 1 and [n for n, _ in row] == list(range(1, len(row) + 1)) for _, who in row}
+
+
+def timeline_problems(node):
+    """A dated line is read as time: equal steps say equal gaps. Its dates stand as far apart as they are, or it says it is not
+    to scale."""
+    import cover_facts
+    stops = []
+    for kid in (kid for kid in node['kids'] if isinstance(kid, dict)):
+        words = ' '.join(said(kid).split())
+        alone = re.match(r'[A-Za-z]+', words)
+        found = cover_facts._dates(words)[0] or ([(None, cover_facts.MONTHS[alone[0][:3].casefold()], None)] if alone and cover_facts.WHEN.fullmatch(alone[0]) else [])
+        if not found:
+            return []
+        stops.append(found[0])
+    if len({year is None for _, _, year in stops}) > 1:
+        return ['the dated line gives a year to some of its dates and not to others: give it to all of them, so the steps can be checked']
+    stops = [(year or 0) * 12 + (month or 1) - 1 + ((day or 1) - 1) / 30 for day, month, year in stops]
+    gaps = [b - a for a, b in zip(stops, stops[1:])]
+    page = node
+    while page['up'] is not None:
+        page = page['up']
+    if len(gaps) < 2 or 'not to scale' in ' '.join(said(page).split()).casefold() or max(gaps) - min(gaps) < .5:
+        return []
+    if min(gaps) <= 0:
+        return ['the dated line does not run in the order of its dates. Where it runs past a year, write the years']
+    columns = re.search(r'grid-template-columns:\s*([\d.]+)fr((?:\s+[\d.]+fr)*)', node['attrs'].get('style') or '')
+    widths = [float(n) for n in re.findall(r'([\d.]+)fr', columns[0])] if columns else []
+    if len(widths) == len(stops) and all(abs(w / sum(widths[:-1]) - g / sum(gaps)) < .03 for w, g in zip(widths, gaps)):
+        return []
+    shares = ' '.join(f'{gap / min(gaps):.3g}fr' for gap in gaps)
+    return [f'the dated line sets its dates at equal steps, and they are {", ".join(f"{gap:.3g}" for gap in gaps)} months apart: space it by date '
+            f'(style="grid-template-columns:{shares} 1fr" on the line), or say "Not to scale" on the figure']
 
 
 def bill_problems(html, article):
@@ -393,23 +472,37 @@ def bill_problems(html, article):
     for n, bar in enumerate((node for node in every if 'bar' in node['classes']), 1):
         out += bar_problems(bar, article, f'bar {n}')
     # Every number on the page is one the article gives, in every part, and every letter is one the faces hold.
-    known = [q for one in sentences(article) for q in bill_numbers.read(one)]
+    given, steps = sentences(article), _steps(every)
+    known = [q for one in given for q in bill_truth.amounts(one)]
     for node in every:
         own = ' '.join(kid if isinstance(kid, str) else said(kid) for kid in node['kids'] if isinstance(kid, str) or kid['tag'] in ('b', 'em', 'strong', 'span', 'br')) \
             if any(isinstance(kid, str) for kid in node['kids']) else said(node) if node['classes'] & LARGEST else ''
-        if not own or node['tag'] in ('span', 'b', 'em', 'strong') and any(isinstance(kid, str) for kid in node['up']['kids']) or node['tag'] in ('style', 'script', 'title'):
+        if not own or node['tag'] in ('span', 'b', 'em', 'strong') and (node['up']['classes'] & LARGEST or any(isinstance(kid, str) for kid in node['up']['kids'])) or node['tag'] in ('style', 'script', 'title'):
             continue
         for q in bill_numbers.read(own):
             if q.kind == 'unread':
                 out.append(f'"{q.said}" in "{own[:60]}" cannot be read in full as an amount, so nobody could check it: write the number, its multiplier and its unit')
-            elif q.kind == 'figure' and (q.typed or q.power or q.cur or q.percent) and not any(k.kind == 'figure' and bill_numbers.same(q, k) for k in known):
-                near = next((k for k in known if k.kind == 'figure' and k.n == q.n), None)
-                out.append(f'"{own[:60]}" says {bill_truth.told(q)}, and the article ' + (f'says {bill_truth.told(near)}' if near else 'never does')
-                           + ': print a figure as the article has it, in every part')
         big = node['tag'] == 'h1' or node['classes'] & LARGEST
         lacks = bill_letters.refusal(own, node['tag'] if node['tag'] == 'h1' else f'the {" ".join(sorted(node["classes"])) or node["tag"]} text', 'Anton' if big and 'quote' not in node['classes'] else 'Epunda Slab')
         if lacks:
             out.append(lacks)
+        for q, words in _amounts(node, given) if 'src' not in node['classes'] else []:
+            if q.at == 0 and id(node) in steps:
+                continue
+            if q.kind == 'unread' or q.kind == 'worded' and any(bill_truth.places(q.said, one) for one in given):
+                continue
+            state, line, why = bill_truth.beside(q, words, given)
+            way = bill_truth.way_unsaid(q, words, given) if state == 'same' else None
+            if way:
+                out.append(f'"{words[:60]}" says {q.said} is {way}, and the article never says so of {q.said}: "{line}". Say what the article says it is')
+            elif state == 'against':
+                out.append(f'"{words[:60]}" {why}: "{line}". Show the figure as the article has it')
+            elif state == 'absent':
+                near = next((k for k in known if q.kind == k.kind == 'figure' and k.n == q.n), None) or bill_truth.nearest(q, given)[0]
+                out.append(f'"{own[:60]}" says {bill_truth.told(q)}, and the article ' + (f'says {bill_truth.told(near)}' if near else 'never does')
+                           + ': print a figure as the article has it, in every part')
+    for line in (node for node in every if 'line' in node['classes']):
+        out += timeline_problems(line)
     rest = [node for node in every if node['tag'] == 'h1' or 'sub' in node['classes']]
     for big in (node for node in every if node['classes'] & LARGEST):
         again = bill_truth.repeated(said(big), ' . '.join(said(node) for node in rest if node is not big))
@@ -432,17 +525,17 @@ def look_at(path, article_path=None):
         return []
     article = (Path(art) if article_path else path.parent / art).read_text(encoding='utf-8')
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
-    import bill_numbers
+    import bill_truth
     tree = Tree()
     tree.feed(html)
     out = []
     for node in blocks(tree.root):
         if node['tag'] != 'h1' and not node['classes'] & (LARGEST | {'sub', 'small'}):
             continue
-        for q in bill_numbers.figures(said(node)):
-            card = node['up'] if node['classes'] & LARGEST else node
-            found = [one for one in sentences(article) if any(bill_numbers.same(q, k) for k in bill_numbers.figures(one))]
-            out.append(f'compare "{said(card)[:90]}" with the article: ' + ' / '.join(f'"{one[:260]}"' for one in found[:3]))
+        for q, words in _amounts(node, sentences(article)):
+            state, line, weigh = bill_truth.beside(q, words, sentences(article))
+            if state == 'same':
+                out.append(f'compare "{words[:120]}" with the article: "{line}"' + ''.join(f'. Look at this: {note}' for note in weigh))
     return list(dict.fromkeys(out))
 
 

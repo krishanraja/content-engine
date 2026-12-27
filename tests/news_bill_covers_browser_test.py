@@ -231,7 +231,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertEqual(record["issues"], [])
         self.assertNotIn("the headline breaks between", " ".join(record["warnings"]))
         row = next(r for r in record["files"] if r["format"] == "substack")
-        self.assertRegex(row["lines"][-1].upper(), "^WHO GETS PAID")
+        self.assertIn("SHOPS,", [line.upper().split()[-1] for line in row["lines"]])   # the line ends where the sentence breaks
         self.facts["image_led"]["wide_headline"] = {}
         fixed = ["When an AI agent does your", "shopping, who gets paid?"]
         self.facts["image_led"]["breaks"] = {"substack": fixed}

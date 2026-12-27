@@ -3,10 +3,38 @@ import base64
 import hashlib
 from html import escape
 import json
+from pathlib import Path
 import struct
+import sys
 
 import library
 from pack_integrity import CHANNEL_NAMES, preview_bytes
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+import bill_cards  # noqa: E402
+
+CARD_STYLE = bill_cards.STYLE
+
+
+def _sources(current, data):
+    """A News Bill set's cards, each beside the picture that prints it, with who answered. Nothing for any other look."""
+    if data.get('look') != bill_cards.LOOK:
+        return ''
+    try:
+        rows = json.loads(preview_bytes(current, f'{library.COVERS}/{bill_cards.ANSWERS}', 1024 * 1024)).get('answers')
+    except (OSError, AttributeError, KeyError, StopIteration, TypeError, ValueError, RuntimeError):
+        rows = []
+    cards = {bill_cards.identity(one): {**one, 'id': bill_cards.identity(one)} for one in data.get('cards') or []}
+    out = []
+    for fmt, label in (('substack', 'Substack cover'), ('vertical', 'Vertical cover')):
+        digest = next((row['sha256'] for row in data['files'] if row['format'] == fmt), None)
+        mine = [one for one in cards.values() if any(row['sha256'] == digest for row in one['files'])]
+        if mine:
+            out.append(f'<div class="frame">{_image(current, data, fmt, label)}</div>{bill_cards.as_html(mine, rows)}')
+            cards = {key: one for key, one in cards.items() if one not in mine}
+    out.append(bill_cards.as_html(list(cards.values()), rows))
+    return f'<details class="compared" open><summary>Compare with the sources</summary>{"".join(out)}</details>'
 
 
 def _image(current, data, fmt, label):
@@ -77,6 +105,7 @@ def cover_details(result):
         data = json.loads(saved)
         image = _image(result.current, data, 'substack', 'Substack cover')
         tall = _tall(result.current, data)
+        sources = _sources(result.current, data)
     except (OSError, AttributeError, KeyError, StopIteration, TypeError, ValueError, RuntimeError):
         return info + '<p class="note">Preview unavailable. Inspect the original images and check the pack again.</p>'
     return info + f'''<details class="crop"><summary>Compare the Substack crop</summary>
@@ -87,4 +116,4 @@ Check the headline, figures and source credit. The live feed may position them d
 <label><input type="radio" name="view" value="edges" checked>Edges</label>
 <label><input type="radio" name="view" value="trim">3:2 crop</label>
 </div><div class="frame">{image}</div></fieldset>
-<p class="note">In the Edges view, shading marks the 127.5 pixels lost on each side. Use the arrow keys to change views.</p></details>{tall}'''
+<p class="note">In the Edges view, shading marks the 127.5 pixels lost on each side. Use the arrow keys to change views.</p></details>{tall}{sources}'''

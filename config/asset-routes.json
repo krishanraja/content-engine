@@ -41,6 +41,7 @@
         "_about": "A look draws a v5 set as its twin, under the same command and the same output names. The News Bill (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\") is opt-in (config/look.json): ask with --look news-bill. Its templates are docs/ve/cards/library/news-bill/registry.json, status proposed; the sets it has no twin for stay v5.",
         "news-bill": {
           "sets": {"piece": "piece-nb", "good-news": "good-news-nb", "how-to": "how-to-nb"},
+          "orders": {"piece-words-nb": "piece"},
           "templates": ["carousel-nb-cover", "carousel-nb-chart", "carousel-nb-document", "carousel-nb-why", "carousel-nb-close", "carousel-nb-news-item", "carousel-nb-howto-step"],
           "registry": "docs/ve/cards/library/news-bill/registry.json"
         }
