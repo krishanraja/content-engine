@@ -310,6 +310,65 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         slide = self.filled('carousel-nb-chart', {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board', 'data': {'rows': [{'n': 60}], 'source': 's1'}})
         self.assertEqual(self.look(slide, "() => document.querySelectorAll('[data-scale], svg rect').length"), 0)
 
+    def test_the_number_of_a_why_ends_on_the_foot_of_its_blocks_and_on_the_margin(self):
+        # Under short words the band over them is tall, and a wide digit such as a 2 or a 4 met the side of its box
+        # before its foot, while the blocks beside it went on down.
+        for n, of in ((2, 2), (4, 4), (1, 2)):
+            image = self.one('carousel-nb-why', {'headline_1': 'The Grammys could not file it', 'why': {'n': n, 'of': of},
+                                                 'body_1': 'Out for the writing, maybe in for the singing'})
+            ground = image.getpixel((20, 20))
+            end = next(y for y in range(1350) if image.getpixel((20, y)) != ground)
+            foot = [max(y for x in xs for y in range(end) if image.getpixel((x, y)) != ground) for xs in (range(88, 600, 5), range(690, 994, 3))]
+            self.assertLessEqual(abs(foot[0] - foot[1]), 6, (n, of, foot))
+            # Its ink ends on the right margin, as the words below it do.
+            edge = max(x for x in range(690, 1080) for y in range(100, end - 60, 5) if image.getpixel((x, y)) != ground)
+            self.assertLessEqual(abs(edge - 993), 4, (n, of, edge))
+
+    def test_a_short_headline_takes_two_larger_lines_where_the_page_has_the_height(self):
+        said = {'headline_1': 'Speed is the product', 'body_1': 'A finished advert in minutes'}
+        lines = self.look(self.filled('carousel-nb-why', said), self.LINES, 143)
+        self.assertEqual(len(lines), 2, lines)
+        self.assertEqual(' '.join(text for text, _, _ in lines), 'Speed is the product')
+        # With company marks under the words the page has none to spare, and the one line stands.
+        rows = self.companies('Acme', 'Wide')
+        lines = self.look(self.filled('carousel-nb-why', {**said, 'logos': ['Acme', 'Wide']}, rows), self.LINES, 143)
+        self.assertEqual([text for text, _, _ in lines], ['Speed is the product'])
+
+    def test_the_photograph_under_a_why_takes_the_room_its_words_leave(self):
+        said = {'headline_1': 'Neither one runs your life', 'body_1': 'You still say yes to the payment'}
+        picture = {'photo_1': {'src': 'story.png', 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+        filled = self.filled('carousel-nb-why', said)
+        self.facts['library']['images'] = {'carousel-nb-why': [picture, picture]}
+        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == filled['template'])
+        words, photo = self.look(slide, """() => ['.page > .band', '.page img'].map(at => Math.round(document.querySelector(at).getBoundingClientRect().height))""", 143)
+        # The picture is as tall as the page allows under the blocks and the words, never the strip it may shrink to.
+        self.assertGreaterEqual(photo, 380)
+        self.assertLessEqual(290 + words + photo, 1351)
+
+    def test_a_row_of_marks_the_centring_check_moves_stands_together_and_never_with_one_off_its_margin(self):
+        # Amazon's mark is a letter over a wider smile. The deck check reads the letter, so a row pinned to both margins
+        # was pushed off one of them until the letters were central.
+        logos = ROOT / 'docs/plans/2026-10-14-wednesday/logos'   # the piece it was seen on
+        for name in ('amazon-cream.svg', 'meta-cream.svg'):
+            (self.base / name).write_bytes((logos / name).read_bytes())
+        rows = {'rows': [{'name': 'Amazon', 'logo': 'amazon-cream.svg'}, {'name': 'Meta', 'logo': 'meta-cream.svg'}]}
+        image = self.one('carousel-nb-why', {'headline_1': 'The shop loses the customer it used to know', 'logos': ['Amazon', 'Meta'],
+                                             'body_1': 'Your agent buys, so the shop never meets you.'}, extra=rows)
+        ground = image.getpixel((20, 1345))
+        top = next(y for y in range(1345, 0, -1) if image.getpixel((20, y)) != ground) + 2
+        ink = [x for x in range(1080) if any(image.getpixel((x, y)) != ground for y in range(top, 1340, 3))]
+        flush = (ink[0] <= 90, ink[-1] >= 989)
+        self.assertEqual(flush[0], flush[1], (ink[0], ink[-1]))
+
+    def test_no_line_meets_the_edges_by_gaps_a_reader_can_see(self):
+        # "of intensive care," over "billed at $195,000" met both edges with its spaces a third wider than the line below.
+        slide = self.filled('carousel-nb-chart', {'headline_1': '4 hours', 'body_1': 'of intensive care, billed at $195,000',
+                                                  'data': {'rows': [{'n': 4}], 'source': 's1'}, 'source': 'The Journal, 9 April 2026'})
+        gaps = self.look(slide, """() => [...document.querySelectorAll('[data-set] > *')].map(line => {
+            const set = getComputedStyle(line); return (parseFloat(set.wordSpacing) || 0) / parseFloat(set.fontSize); })""")
+        self.assertGreaterEqual(len(gaps), 2)
+        self.assertLessEqual(max(gaps), .055, gaps)
+
     def test_two_short_sentences_and_one_line_headlines_both_fill_the_evidence_slide(self):
         self.facts['image_led'].update(proof_mark='just used')
         for quote, mark, said in (('The AI was just used to do the layer of the vocal.', 'the layer of the vocal', 'It is both.'),

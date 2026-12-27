@@ -657,7 +657,10 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         data.update(meter=meter(n, of), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
                     meter_width=f'{round(560 * of / 5) if full and of < 5 else 560}px',
                     # The marks' band and the bars are as tall as they need to be, so the meter over the words takes the room that is left.
-                    meter_give='290', band='flex:1 1 290px;min-height:290px' if (logos or slide.get('data')) and not photo else 'flex:0 0 290px' if full else 'flex:1 1 0;min-height:290px')
+                    # It stops where a wide digit meets the side of its box, so the number and its blocks end on one line; the words take the rest.
+                    meter_give='290', words='0' if photo or slide.get('data') else '1',
+                    band='flex:0 0 290px' if photo else 'flex:1 1 290px;min-height:290px' if slide.get('data')
+                    else f'flex:1000 1 {290 if full else 0}px;min-height:290px;max-height:686px')
         data.update(_companion(slide) if not logos else {'beside': '', 'company': ''})
     if item['id'] == 'carousel-nb-close':
         data['s3h'] = _s3h()
@@ -792,6 +795,8 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                             for (const row of document.querySelectorAll('[data-logos] > div')) {
                                 const r = row.getBoundingClientRect(), line = lines.find(l => l.y[0] >= r.top - 4 && l.y[1] <= r.bottom + 4);
                                 if (!line) continue;
+                                // Its marks then stand together on the centre: one pushed off its margin alone reads as a slip.
+                                row.style.justifyContent = 'center';
                                 row.style[line.centre_offset > 0 ? 'marginRight' : 'marginLeft'] = 2 * Math.abs(line.centre_offset) + 'px';
                                 const each = [...row.children], gaps = parseFloat(getComputedStyle(row).columnGap) * (each.length - 1);
                                 const fits = (row.clientWidth - gaps) / each.reduce((sum, mark) => sum + mark.offsetWidth, 0);

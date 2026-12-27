@@ -25,6 +25,8 @@
 //                          can. Where none can, one short line takes the mark of a company the headline names, and only
 //                          while every other line meets both edges. Failing that, all the lines are one size about one
 //                          centre. A line is never pushed to one side on its own
+//     data-roomy           px of the page that must be left over before an even headline of one line gives way to two
+//                          lines a quarter larger or more
 //     data-tall            prefer more, taller lines: the box has a page to fill
 //     data-last            fit after the rest: its box is what they leave
 //     data-wrap="n"        the box holds one .ln of running words; break it into at most n lines, each filling the
@@ -169,10 +171,10 @@ async function fitBill() {
   // `stack`: one size, one centre.
   const ALONGSIDE = .055, LEAST_MARK = .4;   // the room before a company's mark, and the least of its line's height it may be
   const LEAST_PRINT = 35 / 1080;   // the smallest lettering inside a mark, as a share of the page's width: the deck check's own floor
-  const setEven = (words, most, {width, height, gap, max, min, snap, one}, shape, legible = 0) => {
+  const setEven = (words, most, {width, height, gap, max, min, snap, one, fewest = 1}, shape, legible = 0) => {
     const best = {};
     const keep = (how, score, lines) => { if (!best[how] || score > best[how].score) best[how] = {how, score, lines}; };
-    for (let count = 1; count <= Math.min(most, words.length); count++) {
+    for (let count = fewest; count <= Math.min(most, words.length); count++) {
       for (const lines of cuts(words, count)) {
         const full = lines.map(line => width / wide(line) * cap), top = count === 1 ? max * one : max;
         const gaps = lines.slice(0, -1).reduce((sum, line) => sum + between(gap, 0, line), 0);
@@ -404,6 +406,13 @@ async function fitBill() {
         if (!found || found.how === 'stack' || !Number.isFinite(height)) break;
         if (measured(found.lines, height, drawnWith).fill.filter(f => f < .985).length <= (found.how === 'beside' ? 1 : 0)) break;
       }
+      // One line on both edges is the smallest the words can be. Where the page has data-roomy px to spare, two lines a
+      // quarter larger or more take its place.
+      if (found && found.lines.length === 1 && box.dataset.roomy) {
+        const two = setEven(words, 2, {...spread, fewest: 2}, null), set = two && measured(two.lines, height, about, 0, two.how === 'stack');
+        const used = set ? set.caps.reduce((a, b) => a + b, 0) + set.clears.reduce((a, b) => a + b, 0) : Infinity;
+        if (used + Number(box.dataset.roomy) <= height && Math.min(...set.caps) >= 1.25 * measured(found.lines, height, drawnWith).caps[0]) found = two;
+      }
       const set = measured(found ? found.lines : [...cuts(words, Math.min(most, words.length))].reduce((a, b) =>
         Math.max(...b.map(wide)) < Math.max(...a.map(wide)) ? b : a), height, drawnWith, 0, !found || found.how === 'stack');
       tried.push({smallest: Math.min(...set.caps), rows: set.rows, fill: set.fill});
@@ -508,6 +517,8 @@ async function fitBill() {
                                  marginTop: clears[i] + 'px', top: lift + 'px', left: m.left * size + 'px', ...(m.open ? {letterSpacing: m.open + 'px'} : {})});
       // The box is the font's advance, a few px wider than the ink. A centred line is centred by its ink.
       if (box.classList.contains('mid')) line.style.marginRight = `calc(50% - ${m.width * size / 2}px)`, line.style.marginLeft = `calc(50% - ${m.width * size / 2}px)`;
+      // So is one on the right margin set on it by its ink.
+      if (box.classList.contains('end')) line.style.marginRight = 0, line.style.marginLeft = `calc(100% - ${m.width * size}px)`;
       bills.push({line, m, size, capital, lift});
     });
     // What hangs under the last line, a comma's tail or a dollar sign's foot, keeps clear of the words or the strip below.
@@ -600,6 +611,7 @@ async function fitBill() {
     // The last plain word before a break and the first after it: whether they are one to a reader, and what parting them costs.
     const said = words.map(bits => bits.map(bit => bit.word).join(''));
     const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
+    const WIDEST = .05;
     let best = null, ragged = null, uneven = null, across = null;
     const fuller = [];   // every setting of more than one line that reads whole, for a page the first choice leaves empty
     for (let count = 1; count <= Math.min(most, words.length); count++) {
@@ -607,7 +619,7 @@ async function fitBill() {
         const sizes = lines.map(([a, b]) => width / natural(a, b));
         const size = Math.min(top, height / tight / count, ...sizes);
         if (size < low || size * tight * count > height + .5) continue;
-        // A short line first takes up to 6% more size, which no eye catches, then opens its spaces.
+        // A short line first takes up to 6% more size, which no eye catches, then opens its spaces by a fifth at most.
         const grow = lines.map(([a, b]) => Math.min(1.06, width / size / natural(a, b)));
         const open = lines.map(([a, b], i) => b - a > 1 ? (width / size / grow[i] - natural(a, b)) / (b - a - 1) : (width / size / grow[i] - natural(a, b)) * 9);
         const hang = lines.slice(0, -1).reduce((sum, [, b]) => sum + (HANGING.test(said[b - 1]) ? 1 : 0) + (PARTED.test(said[b - 1]) ? 1 : 0)
@@ -615,7 +627,7 @@ async function fitBill() {
         // The solid block reads as one clause when it starts a line.
         const clause = lines.some(([a]) => a && words[a][0].kind === 'mk' && words[a - 1].at(-1).kind !== 'mk') ? 1 : 0;
         const score = size / top - 1.6 * Math.max(...open) - .05 * hang + .04 * clause;
-        if (Math.max(...open) <= .11 && !cut(lines) && (!best || score > best.score)) best = {score, size, lines, open, grow};
+        if (Math.max(...open) <= WIDEST && !cut(lines) && (!best || score > best.score)) best = {score, size, lines, open, grow};
         const last = lines.at(-1), short = natural(...last) / Math.max(...lines.map(l => natural(...l)));
         const fills = lines.map(l => natural(...l) * size / width), longest = Math.max(...fills);
         // The larger the type and the fuller its lines, the better; a quote that spans the page wins over one that stops

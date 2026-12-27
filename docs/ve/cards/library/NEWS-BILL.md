@@ -330,6 +330,8 @@ What the piece supplies, in `cover-facts.json` under `library` (nothing is inven
   one the slide's own words state. A number with no source is refused, and so is one the words do not say.
 - The meter on a why slide (`why: {"n", "of"}`) is which why of the piece's ladder this is. A piece with no ladder
   in its facts gets the slide's place among this carousel's why slides (1 of 2, 2 of 2).
+  The number ends on the foot of its blocks and on the right margin. Under short words the band stops growing at 686 px,
+  the words take the rest, and a headline that could stand on one line takes two larger ones.
 - `mark` on a slide: the words of its support line that take the heavier weight.
 - Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample. `cutout: true` is an object cut out on
   nothing (a PNG with a clear ground), which stands on the slide's flat colour in place of a photograph to the edges.
