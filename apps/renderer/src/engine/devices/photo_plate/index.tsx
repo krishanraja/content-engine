@@ -1,9 +1,11 @@
+/** Spotlight idea rebuilt from HyperFrames cursor-zoom-follow, ui-focus-zoom and yt-feather-highlight,
+ * commit 199c12c743425dcdbef7feecef6284c3b3998b9e (Apache-2.0); no source code reused. */
 import { Img, OffthreadVideo, Sequence } from 'remotion'
 import brand from '../../../../../../config/ve/brand-tokens.json'
 import { HOUSE_FONTS } from '../../../house/geometry'
 import type { DeviceProps } from '../types'
 import { scribblePath } from '../../kit/scribblePath'
-import { LOOP, photoPlateCrop, photoPlateState } from './state'
+import { LOOP, photoPlateCrop, photoPlateState, photoPlateSpotlight } from './state'
 
 /** The source line under a framed recording: Plex Mono at the 40 px words floor (config/ve/shot-grammar.json). */
 export const FRAMED_SOURCE = { px: 40, gap: 18 } as const
@@ -36,6 +38,8 @@ export function Device({ object, events, box, tokens, aspect, frame }: DevicePro
     </>
   }
   // ve compile resolves nested src fields and ve-render stages them, just as it does for evidence_card.
+  const spot = params.spotlight ? photoPlateSpotlight(box, state) : undefined
+  const maskId = `photo-spot-${encodeURIComponent(object.obj)}`
   const crop = photoPlateCrop(box, state)
   const mediaStyle = { position: 'absolute' as const, ...crop, objectFit: 'contain' as const }
   const { width, height } = box
@@ -60,9 +64,29 @@ export function Device({ object, events, box, tokens, aspect, frame }: DevicePro
         <OffthreadVideo src={params.video.src} trimBefore={params.video.trimBeforeFrames} muted style={mediaStyle} />
       </Sequence>
       : <Img src={params.image.src} alt={object.meaning} style={mediaStyle} />}
-    {params.scrim > 0 && <div data-scrim="" style={{
+    {!params.spotlight && params.scrim > 0 && <div data-scrim="" style={{
       position: 'absolute', inset: 0, backgroundColor: tokens.ink, opacity: params.scrim,
     }} />}
+    {params.spotlight && spot && spot.strength > 0 && <svg data-spotlight="" aria-hidden="true" width={width} height={height}
+      style={{ position: 'absolute', inset: 0 }}>
+      <defs>
+        <filter id={`${maskId}-cut`} filterUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>
+          <feGaussianBlur stdDeviation={params.spotlight.feather / 3} />
+          <feComponentTransfer><feFuncA type="linear" slope={3} /></feComponentTransfer>
+          <feComposite in="SourceGraphic" operator="over" result="hole" />
+          <feFlood floodColor={tokens.cream} />
+          <feComposite operator="out" in2="hole" />
+        </filter>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height} style={{ maskType: 'alpha' }}>
+          <rect x={crop.left + spot.light.x * crop.width - params.spotlight.feather}
+            y={crop.top + spot.light.y * crop.height - params.spotlight.feather}
+            width={spot.light.w * crop.width + 2 * params.spotlight.feather}
+            height={spot.light.h * crop.height + 2 * params.spotlight.feather}
+            rx={params.spotlight.feather} fill={tokens.cream} filter={`url(#${maskId}-cut)`} />
+        </mask>
+      </defs>
+      <rect width={width} height={height} fill={tokens.ink} opacity={params.spotlight.dim * spot.strength} mask={`url(#${maskId})`} />
+    </svg>}
     {state.loops.length > 0 && <svg aria-hidden="true" width={width} height={height} style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
       {state.loops.map(loop => {
         const cx = crop.left + (loop.region.x + loop.region.w / 2) * crop.width

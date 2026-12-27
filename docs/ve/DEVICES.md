@@ -576,14 +576,14 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.
 
-**Avoid when:** Everything outside that part must go dark, or the camera must pull back out: a move only pushes in and never dims.
+**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view.
 
 **Pairs with:** `headline`, `stat_strip`, `stamp`.
 
 **Lands at:**
 
 - `enter`: The picture is there on the cue, or wipes in over about 14 frames when the event says wipe.
-- `move`: The camera reaches the named region in 12 frames.
+- `move`: The camera reaches the named region in 12 frames. With spotlight {dim: 0.2–0.7, feather: 20–120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.
 - `mark`: The mint ring closes in about 10 frames, or the hand loop in 8.
 - `exit`: The picture goes on the frame of the cue, or wipes away in about 10 frames when the event says wipe.
 
