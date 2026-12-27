@@ -211,8 +211,13 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
       const week = scalar(req.query.week)
       if (!monday(week)) return res.status(400).json({ ok: false, error: 'invalid_week' })
       try {
-        const result = await readPieces(await getDb(), week, deps.ideas)
-        return res.status(result.status).json(result.body)
+        const db = await getDb()
+        const result = await readPieces(db, week, deps.ideas)
+        // While Growth may read the weekly package, each approved off-day option also carries the id Growth's plan gives it.
+        const { WEEK_PACKAGE_CONFIG, packageOn, withConcepts } = await import('./_weekPackage.js')
+        const config = deps.weekPackage ?? WEEK_PACKAGE_CONFIG
+        if (result.status !== 200 || !packageOn(config)) return res.status(result.status).json(result.body)
+        return res.status(200).json(await withConcepts(result.body, db, week, deps.ideas ?? readWeekIdeasStrict, config))
       } catch { return res.status(503).json({ ok: false, error: 'board_store_unavailable' }) }
     }
     if (op === 'week-package') {

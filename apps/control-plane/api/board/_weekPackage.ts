@@ -180,7 +180,9 @@ function finished(draft: Draft, manifest: unknown, receipt: unknown): Omit<Finis
   return { claim, files, covers, captions }
 }
 
-export interface WeekPackageResult { status: number; body: Body; left?: Record<string, number> }
+/** `concepts` is each approved option still as he approved it, by its queue document, with the concept id Growth's plan
+ *  gives it. Growth's release matches his approval on that id (_handler.ts, op `pieces`). */
+export interface WeekPackageResult { status: number; body: Body; left?: Record<string, number>; concepts?: Record<string, string> }
 
 export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config: WeekPackageConfig): Promise<WeekPackageResult> {
   const unread = (error: string): WeekPackageResult => ({ status: 503, body: { ok: false, error } })
@@ -189,7 +191,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   const approved = list(standing.body.offdays)
   const left: Record<string, number> = {}
   const drop = (e: unknown) => { if (!(e instanceof Out)) throw e; left[e.code] = (left[e.code] ?? 0) + 1 }
-  if (!approved.length) return { status: 404, body: { ok: false, error: 'week_package_not_found' }, left }
+  if (!approved.length) return { status: 404, body: { ok: false, error: 'week_package_not_found' }, left, concepts: {} }
 
   const docs = await db.from('board_documents').select('collection,doc_id,body,updated_by').eq('week', week).in('collection', ['queue', 'picks'])
   const items = await readItems(db, week)
@@ -271,6 +273,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
     } catch (e) { drop(e) }
   }
 
+  const concepts = Object.fromEntries(kept.map(p => [p.doc, p.cid]))
   const mocks: Body = {}, files: Record<string, string> = {}, covers: Record<string, number> = {}, captions: Body = {}, choices: Body = {}
   kept.forEach(p => {
     try {
@@ -303,11 +306,19 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
   })
 
   const ideas = kept.flatMap(p => (p.idea ? [p.idea] : []))
-  if (!ideas.length && !Object.keys(mocks).length) return { status: 404, body: { ok: false, error: 'week_package_not_found' }, left }
+  if (!ideas.length && !Object.keys(mocks).length) return { status: 404, body: { ok: false, error: 'week_package_not_found' }, left, concepts }
   const some = (key: string, value: Body) => (Object.keys(value).length ? { [key]: value } : {})
   const body: Body = { schema: 'growth-week-package/1', week_of: week, ideas, mocks,
     ...some('mock_files', files), ...some('mock_covers', covers), ...some('mock_captions', captions), ...some('mock_choices', choices) }
   // Never cut short: a package Growth cannot read whole is an error it can see.
-  if (Buffer.byteLength(JSON.stringify(body)) >= MAX_PACKAGE_BYTES) return { status: 500, body: { ok: false, error: 'week_package_too_large' }, left }
-  return { status: 200, body, left }
+  if (Buffer.byteLength(JSON.stringify(body)) >= MAX_PACKAGE_BYTES) return { status: 500, body: { ok: false, error: 'week_package_too_large' }, left, concepts }
+  return { status: 200, body, left, concepts }
+}
+
+/** Growth's read of the week's pieces with each approved option named as Growth's plan names it (`concept_id`). An option
+ *  that is no longer what he approved, or has no lane, gets none, so Growth holds it. `concepts_read` false says the
+ *  names could not be worked out on this read, which is never the same as "not approved". */
+export async function withConcepts(answer: Body, db: SupabaseClient, week: string, loadIdeas: (week: string) => Promise<Body | null>, config: WeekPackageConfig): Promise<Body> {
+  const named = await weekPackage(db, week, loadIdeas, config).then(r => r.concepts ?? null).catch(() => null)
+  return { ...answer, concepts_read: named !== null, offdays: list(answer.offdays).map(o => (named && Object.hasOwn(named, String(o.id)) ? { ...o, concept_id: named[String(o.id)] } : o)) }
 }

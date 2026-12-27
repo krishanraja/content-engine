@@ -453,6 +453,13 @@ answers. A voiceover counts only when its option, or the filing of its finished 
 growth repository's own plan gives it: `carousel-` and the first 20 characters of the sha256 of the article's address. Its
 address comes from the approved option (`repurposes`) or from the filing (`--repurposes`).
 
+**The same post under the same name.** While the package is switched on, each approved option in `offdays` on `GET
+/api/board/<Monday>/pieces` also carries `concept_id`, the name the growth repository's plan gives that idea (for
+example `meme-lamp` for the option `lamp`). Its release matches Krish's approval on that name. An option that is no
+longer what he approved, or whose lane is not decided, has no `concept_id`, so the post is held. `concepts_read` is false
+when the names could not be worked out on that read, which is not the same as "not approved". While the package is
+switched off the route answers without either field.
+
 **It is built and switched off.** The switch is `enabled` in `config/growth-week-package.json`, which says there what
 turning it on does. It needs Krish's own words in `ruling`, however few. A hook asks him in person before Claude's own
 edit tools change that file (`.claude/hooks/taste-guard.mjs`). It does not see an edit made through the shell or by

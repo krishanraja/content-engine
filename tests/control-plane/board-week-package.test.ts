@@ -192,6 +192,29 @@ describe('GET /api/board/<Monday>/week-package', () => {
     expect(Object.keys(b.mocks)).toEqual(['meme-two', 'meme-one'])
   })
 
+  it('names each approved option on the pieces route as the package does, only while the package is on', async () => {
+    const pieces = (w: ReturnType<typeof world>, config: Body = ON) => call(w, { config, query: { op: 'pieces' } })
+    const w = fullWeek(), off = await pieces(w, WEEK_PACKAGE_CONFIG as never)
+    expect(off.status).toBe(200)
+    expect(JSON.stringify(off.out)).not.toMatch(/concept/)
+    const on = await pieces(w)
+    const names = Object.fromEntries(on.out.offdays.map((o: Body) => [o.option_id, o.concept_id]))
+    expect(names).toEqual({ lamp: 'meme-lamp', kettle: 'level-up-kettle', orchard: 'positive-news-orchard', 'later-meme': 'meme-later-meme', 'later-news': 'positive-news-later-news' })
+    // Every finished post in the package is one of those names, and the rest of the answer is the one given while off.
+    for (const id of Object.keys((await call(w)).out.mocks)) expect(Object.values(names)).toContain(id)
+    const { concepts_read, ...rest } = on.out
+    expect(concepts_read).toBe(true)
+    expect({ ...rest, offdays: rest.offdays.map(({ concept_id: _, ...o }: Body) => o) }).toEqual(off.out)
+    // An option that changed after his approval has no name, and neither has any option when the names could not be read.
+    w.ideas.offdays.tue[0].copy = 'Other words he never saw.'
+    expect((await pieces(w)).out.offdays.find((o: Body) => o.option_id === 'lamp')).not.toHaveProperty('concept_id')
+    const torn = fullWeek()
+    torn.broken.add('content_library_files')
+    const unread = (await pieces(torn)).out
+    expect(unread.concepts_read).toBe(false)
+    expect(JSON.stringify(unread.offdays)).not.toMatch(/concept_id/)
+  })
+
   it('says 503 when any record cannot be read, never a package with something missing', async () => {
     for (const t of ['board_documents', 'offday_items', 'content_ideas', 'content_library_files', 'storage', 'board_approvals_now', 'board_history']) {
       const w = fullWeek()
