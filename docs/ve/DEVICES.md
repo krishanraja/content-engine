@@ -25,7 +25,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`evidence_card`](#evidence_card) | A real screenshot, recording, document or quoted line proves the point and must carry its publisher and date. |
 | [`facility_block`](#facility_block) | The story is about a building (a data centre, factory, office or warehouse): where it is, what it draws from the city, who pays, and what a ban changes. |
 | [`film_frame`](#film_frame) | The proof is a dated picture from an archive and its age matters. |
-| [`flat_mechanism`](#flat_mechanism) | Two to eight parts work as a chain and something passes between them: parts arrive one by one and a token travels the route. |
+| [`flat_mechanism`](#flat_mechanism) | A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads. |
 | [`hand_phone_stage`](#hand_phone_stage) | The story happens on a phone held in a hand and the camera should move between the hand and its screen. |
 | [`headline`](#headline) | The beat rests on one short claim of one or two lines, which the viewer should read at a glance. |
 | [`ink_wash`](#ink_wash) | A reflective beat wants one to eight pictures as an ink drawing that blooms on paper. |
@@ -328,17 +328,18 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 ## flat_mechanism
 
-**Use when:** Two to eight parts work as a chain and something passes between them: parts arrive one by one and a token travels the route.
+**Use when:** A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads.
 
-**Avoid when:** The flow branches, or the order of the connections matters: parts sit in one row or column and their lines appear at once with no arrowhead.
+**Avoid when:** Krish has not said yes to the look of `flow` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when a link needs more than one bend to avoid a box, or a tall video needs more than three columns, which leaves the words at 28 px.
 
 **Pairs with:** `kinetic_stat`, `query_chip`.
 
 **Lands at:**
 
 - `enter`: The stage appears over 10 frames.
-- `add`: The named part springs into place in 8 frames, and its lines appear once both ends are there.
-- `move`: The token travels its route in 12 frames.
+- `add`: The named part springs over min(10, MOTION.dropFrames); in flow mode no line arrives with it.
+- `connect`: Flow only: from>to must be in links. Arrow tip reaches the destination edge in exactly 10 frames under every motion style; cue 10 frames before the word. Destination must be added by arrival.
+- `move`: Flow mode travels only over links whose connect finished before the move cue; existing motion timing is preserved.
 - `fill`: The level inside the part is reached in 18 frames.
 - `highlight`: The named part turns mint and the others dim on the frame of the cue.
 - `count_to`: The number on the part reaches its sourced value in 18 frames.

@@ -16,6 +16,14 @@ export function route(from:string, to:string, links:readonly {from:string;to:str
 }
 export function mechanismState(p:DeviceProps) {
   const params=ParamsSchema.parse(p.object.params), s=stateAt(p.events,p.object.obj,p.frame)
+  const events=p.events.filter(e=>e.obj===p.object.obj)
+  for(const e of events.filter(e=>e.verb==='connect')){
+    if(!params.flow)throw new Error('connect requires flow')
+    const link=params.links.find(l=>`${l.from}>${l.to}`===e.toState)
+    if(!link)throw new Error('connect pair is not in links')
+    for(const [id,deadline] of [[link.from,e.atFrame],[link.to,e.atFrame+10]] as const)
+      if(!events.some(a=>a.verb==='add'&&a.toState===id&&a.atFrame<=deadline))throw new Error('arrow box is not there in time')
+  }
   const enter=s.fired.find(e=>e.verb==='enter'), exit=s.fired.find(e=>e.verb==='exit')
   const cues=s.fired.filter(e=>e.verb==='add' && params.parts.some(b=>b.id===e.toState))
     .filter((e,i,a)=>a.findIndex(b=>b.toState===e.toState)===i)
@@ -38,7 +46,7 @@ export function mechanismState(p:DeviceProps) {
   let journeys:{path:string[];at:number}[]=[]
   for(const e of moves){const prev=journeys.at(-1), start=prev?.path.at(-1)??cues[0]?.toState
     if(!start || !parts.some(b=>b.id===e.toState))continue
-    journeys=[...journeys,{path:route(start,e.toState,params.links),at:e.atFrame}]
+    journeys=[...journeys,{path:route(start,e.toState,params.flow?params.links.filter(l=>events.some(c=>c.verb==='connect'&&c.toState===`${l.from}>${l.to}`&&c.atFrame+10<=e.atFrame)):params.links),at:e.atFrame}]
   }
   if(journeys.length){const last=journeys.at(-1)!;token={from:last.path[0]!,path:last.path,progress:progress(p.frame-last.at,Math.min(18,MOTION.slideFrames),linear)}}
   return {params,parts,journeys,token,visible:!!enter && (!exit || parts.some(b=>b.out<1)),enter:enter?progress(p.frame-enter.atFrame,Math.min(10,MOTION.enterFrames)):0,
