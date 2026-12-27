@@ -19,6 +19,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`credit_meter`](#credit_meter) | A plan gives an allowance that runs down, tops up or expires, and the viewer should watch the level. |
 | [`cursor_buddy`](#cursor_buddy) | A light beat needs a small reaction from the brand's cursor character. |
 | [`cursor_path`](#cursor_path) | The viewer should follow one real click path on a real screenshot: go here, press this, type that. |
+| [`data_chart`](#data_chart) | Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure. |
 | [`evidence_card`](#evidence_card) | A real screenshot, recording, document or quoted line proves the point and must carry its publisher and date. |
 | [`facility_block`](#facility_block) | The story is about a building (a data centre, factory, office or warehouse): where it is, what it draws from the city, who pays, and what a ban changes. |
 | [`film_frame`](#film_frame) | The proof is a dated picture from an archive and its age matters. |
@@ -222,6 +223,22 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `type`: The text types into the target from the cue.
 - `send`: The press lands as pick does, then a busy ring runs for up to 45 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## data_chart
+
+**Use when:** Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.
+
+**Avoid when:** The dataset lacks provenance, or the story needs more than eight rows.
+
+**Pairs with:** `headline`, `quote_card`.
+
+**Lands at:**
+
+- `enter`: Axis and labels settle in MOTION.enterFrames (12 house frames); unit and source stay visible.
+- `fill`: Each mark grows in MOTION.countFrames (18 house frames), MOTION.staggerFrames (3 house frames) apart; its exact figure then appears.
+- `highlight`: The named row turns mint and others dim in MOTION.slapFrames (5 house frames).
+- `mark`: toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.
+- `exit`: Gone in MOTION.exitFrames (6 house frames).
 
 ## evidence_card
 

@@ -930,6 +930,21 @@
         "highlight": "The named line stays bright and the others dim on the frame of the cue.",
         "exit": "The graphic has gone 6 frames after the cue."
       }
+    },
+    "data_chart": {
+      "use_when": "Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.",
+      "avoid_when": "The dataset lacks provenance, or the story needs more than eight rows.",
+      "pairs_with": [
+        "headline",
+        "quote_card"
+      ],
+      "lands_at": {
+        "enter": "Axis and labels settle in MOTION.enterFrames (12 house frames); unit and source stay visible.",
+        "fill": "Each mark grows in MOTION.countFrames (18 house frames), MOTION.staggerFrames (3 house frames) apart; its exact figure then appears.",
+        "highlight": "The named row turns mint and others dim in MOTION.slapFrames (5 house frames).",
+        "mark": "toState callout draws its connector and text in exactly 10 frames, independent of motion style. Cue 10 frames before the spoken word.",
+        "exit": "Gone in MOTION.exitFrames (6 house frames)."
+      }
     }
   }
 }
