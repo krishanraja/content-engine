@@ -846,7 +846,10 @@ def render(pkg: dict, template: str | None = None, cfg: dict | None = None, look
         if looks.look_for(look) == 'news-bill':
             sys.path.insert(0, str(ROOT / 'scripts' / 'edition'))
             import template as bill  # noqa: PLC0415
-            return bill.weekly_edition(pkg, cfg)
+            try:
+                return bill.weekly_edition(pkg, cfg)
+            except bill.Unset as error:
+                raise EditionError(f'the News Bill preview is not drawn: {error}') from error
     if template is not None:
         if not cfg['template']['approved'] or template != cfg['template']['name'] or template not in TEMPLATES:
             raise EditionError(f'the template {template!r} is not wired in (config/weekly-edition.json template); the preview '

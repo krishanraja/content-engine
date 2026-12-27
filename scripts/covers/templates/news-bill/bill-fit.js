@@ -313,7 +313,7 @@ async function fitBill() {
   const bands = [...document.querySelectorAll('[data-logos]')].map(band => {
     const set = [...band.children], shape = set.map(e => marks.get(e).width / marks.get(e).height), GAP = 72, LEAD = 48;
     const width = band.clientWidth - parseFloat(getComputedStyle(band).paddingLeft) - parseFloat(getComputedStyle(band).paddingRight);
-    const tallest = set.length === 1 ? 400 : 300;
+    const tallest = Number(band.dataset.most) || (set.length === 1 ? 400 : 300);
     const lay = rows => {
       const own = rows.map(row => {
         const across = (width - GAP * (row.length - 1)) / row.reduce((sum, i) => sum + shape[i] ** .5, 0);
@@ -340,9 +340,13 @@ async function fitBill() {
       // A company's name in letters, and marks in a row, are type to the deck check: where the headline is held under the cover's, so is it.
       const held = document.querySelector('[data-bill][data-hold]');
       if (held) best.rows.forEach((row, r) => { for (const i of row) if (shape[i] > 1.6 || row.length > 1) k = Math.min(k, Number(held.dataset.max) / (best.units[r] * shape[i] ** -.5)); });
+      const across = band.clientWidth - parseFloat(getComputedStyle(band).paddingLeft) - parseFloat(getComputedStyle(band).paddingRight);
+      const apart = (row, r) => row.length !== 2 || best.rows.length > 1 ? GAP
+        : Math.max(GAP, Math.min(1.5 * GAP, across - row.reduce((sum, i) => sum + best.units[r] * k * shape[i] ** .5, 0)));
       band.replaceChildren(...best.rows.map((row, r) => {
         const line = document.createElement('div');
-        line.style.cssText = `display:flex;align-items:center;justify-content:${best.rows.length === 1 && row.length > 1 ? 'space-between' : 'center'};gap:${GAP}px;margin-top:${r ? LEAD : 0}px`;
+        // Three marks or more meet both edges. Two that do not fill the row stand together on the centre: at the far margins they read as strays.
+        line.style.cssText = `display:flex;align-items:center;justify-content:${best.rows.length === 1 && row.length > 2 ? 'space-between' : 'center'};gap:${apart(row, r)}px;margin-top:${r ? LEAD : 0}px`;
         for (const i of row) { drawMark(set[i], best.units[r] * k * shape[i] ** .5); line.append(set[i]); }
         return line;
       }));
@@ -612,7 +616,17 @@ async function fitBill() {
       sum - child.offsetHeight - parseFloat(getComputedStyle(child).marginTop) - parseFloat(getComputedStyle(child).marginBottom),
       parent.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom));
   };
+  // data-ease is air the words are given above and below when they stand in what is left; longer words take it back.
   const flush = element => {
+    const ease = Number(element.dataset.ease || 0);
+    if (!ease) return laid(element, 0);
+    const words = element.innerHTML;
+    try { laid(element, ease); } catch { return laid(element, 0); }
+    if (element.children.length > 1 || parseFloat(element.style.fontSize) >= Number(element.dataset.alone || 0)) return;
+    element.innerHTML = words;
+    laid(element, 0);
+  };
+  const laid = (element, ease) => {
     const words = [];
     let open = true;   // false while the last word can still take a full stop or a quote mark set in the next span
     const read = (node, kind) => {
@@ -628,7 +642,7 @@ async function fitBill() {
     };
     read(element, '');
     // Tight tracking pulls the box in behind the last letter, so the ink stands a few px past it: allow for that.
-    const TEST = 200, width = element.clientWidth - 8, height = left(element) || Number(element.dataset.room) || element.clientHeight;
+    const TEST = 200, width = element.clientWidth - 8, height = (left(element) || Number(element.dataset.room) || element.clientHeight) - ease;
     const top = Number(element.dataset.fit), low = Number(element.dataset.min || 8), most = Number(element.dataset.lines || 7);
     const run = (from, to) => {
       const line = document.createElement('div');
@@ -675,13 +689,15 @@ async function fitBill() {
     const said = words.map(bits => bits.map(bit => bit.word).join(''));
     // A line that starts with "can" or "has" has left its subject behind, and a name in two words is one name.
     const OPENS = /^(can|could|will|would|shall|should|may|might|must|is|are|was|were|has|have|had|does|did|do|not)$/i, CAPITAL = /^["\u201c\u2018(]*\p{Lu}/u;
-    // And a sentence that opens with its first word at the end of a line has been cut from it ("free. The / next 15 years").
-    const parts = b => (b > 1 && /[.!?]["\u201d\u2019]?$/.test(said[b - 2]) && !/[.!?]["\u201d\u2019]?$/.test(said[b - 1]) ? 5 : 0) + (OPENS.test(said[b]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0)
+    // And a sentence that opens with its first word or two at the end of a line has been cut from them ("free. The / next 15 years").
+    const ends = i => /[.!?]["\u201d\u2019]?$/.test(said[i] || '');
+    const severed = b => !ends(b - 1) && (ends(b - 2) || b > 2 && ends(b - 3));
+    const parts = b => (severed(b) ? 5 : 0) + (OPENS.test(said[b]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0)
       + (edition(said[b - 1], said[b]) ? 3 : 0) + (b > 1 && CAPITAL.test(said[b]) && CAPITAL.test(said[b - 1]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0);
     const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
     const WIDEST = .05;
     let best = null, ragged = null, uneven = null, across = null;
-    const fuller = [];   // every setting of more than one line that reads whole, for a page the first choice leaves empty
+    const fuller = [], stacks = [];   // every setting of more than one line that reads whole, for a page the first choice leaves empty
     for (let count = 1; count <= Math.min(most, words.length); count++) {
       for (const lines of breaks(count)) {
         const sizes = lines.map(([a, b]) => width / natural(a, b));
@@ -692,23 +708,26 @@ async function fitBill() {
         const open = lines.map(([a, b], i) => b - a > 1 ? (width / size / grow[i] - natural(a, b)) / (b - a - 1) : (width / size / grow[i] - natural(a, b)) * 9);
         const hang = lines.slice(0, -1).reduce((sum, [, b]) => sum + (HANGING.test(said[b - 1]) ? 1 : 0) + (PARTED.test(said[b - 1]) ? 1 : 0)
           + (counts(said[b - 1]) ? 1 : 0) + (united(said[b - 1], said[b]) ? 6 : 0) + parts(b), 0);
+        const torn = lines.slice(0, -1).some(([, b]) => severed(b));
         // The solid block reads as one clause when it starts a line.
         const clause = lines.some(([a]) => a && words[a][0].kind === 'mk' && words[a - 1].at(-1).kind !== 'mk') ? 1 : 0;
         const score = size / top - 1.6 * Math.max(...open) - .05 * hang + .04 * clause;
-        if (Math.max(...open) <= WIDEST && !cut(lines) && (!best || score > best.score)) best = {score, size, lines, open, grow};
+        if (Math.max(...open) <= WIDEST && !cut(lines) && !torn && (!best || score > best.score)) best = {score, size, lines, open, grow};
         const last = lines.at(-1), short = natural(...last) / Math.max(...lines.map(l => natural(...l)));
         const fills = lines.map(l => natural(...l) * size / width), longest = Math.max(...fills);
         // The larger the type and the fuller its lines, the better; a quote that spans the page wins over one that stops
         // short of it, and of two that do, the one in fewer lines.
         const loose = size / top * ('tall' in element.dataset ? 1.7 : 1) + (element.dataset.side ? .5 : .9) * Math.min(...fills) - (last[1] - last[0] === 1 && count > 1 ? .5 : 0)
-          - (short < .5 ? .3 : 0) - .07 * hang + .08 * clause + (key.length ? (count === 1 || short >= .3 ? .5 * Math.max(0, Math.min(1, (longest - .5) / .3)) : 0) - (element.dataset.side ? .15 : 0) * count : 0);
+          - (short < .5 ? .3 : 0) - (torn ? .6 : 0) - .07 * hang + .08 * clause + (key.length ? (count === 1 || short >= .3 ? .5 * Math.max(0, Math.min(1, (longest - .5) / .3)) : 0) - (element.dataset.side ? .15 : 0) * count : 0);
         const set = {score: loose, hang, size, lines, longest, open: lines.map(() => 0), grow: lines.map(() => 1)};
         // On a page to fill, a short quote whose clause is most of it may run its block over two lines: the type is then
         // half as large again and the page is used.
         if (cut(lines) && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= .6) && (!across || loose > across.score)) across = set;
-        if (cut(lines) || fills.slice(0, -1).some(f => f < .6)) { if (!uneven || loose > uneven.score) uneven = set; continue; }
+        // A few words alone on a page of their own: short lines of large type hold it where fewer lines leave it empty.
+        if (count > 1 && 'tall' in element.dataset && !torn && !cut(lines) && fills.every(f => f >= .3)) stacks.push(set);
+        if (cut(lines) || torn || fills.slice(0, -1).some(f => f < .6)) { if (!uneven || loose > uneven.score) uneven = set; continue; }
         if (!ragged || loose > ragged.score) ragged = set;
-        if (count > 1 && fills.every(f => f >= .6) && !split(lines)) fuller.push(set);
+        if (count > 1 && !torn && fills.every(f => f >= .6) && !split(lines)) fuller.push(set);
       }
     }
     // A smaller column that comes out flush beats larger centred lines only while it is nearly as large. Where the words
@@ -718,8 +737,15 @@ async function fitBill() {
     // clearly larger, use it.
     const thin = best || ragged;
     const few = 'tall' in element.dataset || thin && thin.lines.length === 1;
-    const larger = thin && few && thin.size * tight * thin.lines.length < Number(element.dataset.use || .36) * height ? fuller.filter(set => set.size >= 1.15 * thin.size) : [];
+    // data-alone is the least type a quote may stand in on one line: a smaller one takes two lines instead.
+    const alone = thin && thin.lines.length === 1 && thin.size < Number(element.dataset.alone || 0);
+    const larger = alone || thin && few && thin.size * tight * thin.lines.length < Number(element.dataset.use || .36) * height ? fuller.filter(set => set.size >= ('tall' in element.dataset ? 1.1 : 1.15) * thin.size) : [];
     if (larger.length) [best, ragged] = [null, larger.reduce((a, b) => b.score - .15 * b.hang > a.score - .15 * a.hang ? b : a)];
+    else if (thin && 'tall' in element.dataset && thin.size * tight * thin.lines.length < .6 * height) {
+      const even = one => one.size / top + Math.min(...one.lines.map(l => natural(...l))) / Math.max(...one.lines.map(l => natural(...l))) - .15 * one.hang;
+      const taller = stacks.filter(set => set.lines.length > thin.lines.length && set.size >= .9 * thin.size && (thin.lines.length === 1 || set.hang <= thin.hang + 2));
+      if (taller.length) [best, ragged] = [null, taller.reduce((a, b) => even(b) > even(a) ? b : a)];
+    }
     const unbroken = best || ragged;
     if (across && (!unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= 1.35 * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
     if (!best && !ragged && uneven && key.length) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
@@ -899,8 +925,8 @@ async function fitBill() {
   untrack(document.body);
   const holder = document.querySelector('[data-mark]');
   if (holder && bills.length) {
-    // The mark stands on the strip under the bill. Its left edge meets a word in the bill's last line where one starts
-    // in reach, else it follows the source line.
+    // The mark stands in one place on every wide cover, its right edge at data-mark, so covers side by side read as one
+    // set. The line before it takes the room that leaves.
     const before = holder.previousElementSibling, own = holder.getBoundingClientRect();
     const range = document.createRange();
     // The words' own right edge: the block that holds them is as wide as they may be, not as they are.
@@ -911,25 +937,15 @@ async function fitBill() {
       while (words.nextNode()) { range.selectNodeContents(words.currentNode); for (const r of range.getClientRects()) right = Math.max(right, r.right); }
       return right + CLEAR;
     };
-    let from = before ? edge() : own.left;
-    if (before && from > last) {
+    if (before && edge() > last) {
       // Words that run too near the mark are broken again in the room they have, and refused if they do not stand in it.
       before.style.maxWidth = last - CLEAR - before.getBoundingClientRect().left + 'px';
       const inner = before.firstElementChild;
       if (inner) before.replaceChildren(...inner.childNodes);
       plain(before);
-      from = edge();
-      if (from > last) throw new Error(`The ${before.dataset.field || 'words'} leaves no room for the brand mark beside it`);
+      if (edge() > last) throw new Error(`The ${before.dataset.field || 'words'} leaves no room for the brand mark beside it`);
     }
-    const {line, m, size} = bills.at(-1), node = line.firstChild, starts = [];
-    for (const hit of node.data.matchAll(/(^|\s)\S/g)) {
-      range.setStart(node, hit.index + hit[1].length); range.setEnd(node, hit.index + hit[0].length);
-      starts.push(range.getBoundingClientRect().left + m.left * size * .5);
-    }
-    if (before) {
-      const reach = starts.filter(x => x >= from && x <= last);
-      Object.assign(holder.style, {position: 'absolute', marginLeft: 0, left: (reach.length ? reach.at(-1) : from) - holder.parentElement.getBoundingClientRect().left + 'px'});
-    }
+    Object.assign(holder.style, {position: 'absolute', marginLeft: 0, left: last - holder.parentElement.getBoundingClientRect().left + 'px'});
   }
   // A scale's labels keep 24 px between them: the two thirds goes first, then the third. The ends always stand.
   for (const scale of document.querySelectorAll('[data-scale]')) {

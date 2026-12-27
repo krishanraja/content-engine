@@ -1340,54 +1340,44 @@ def one_typeface(theme: str | None) -> bool:
     return True
 
 
-NUMBER_WORDS = {name: n for n, name in enumerate(
-    'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split())}
-NUMBER_WORDS.update({name: 10 * n for n, name in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split(), 2)})
-
-
-def spoken_figures(text: str) -> set:
-    """Every figure a transcript says, as (number, magnitude, whether it is a percentage): "sixty trillion" and "60 trillion" are one."""
+def landing_said(beats: list, words: list) -> list[str]:
+    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut, in every
+    part: the number, its multiplier, its currency or percent sign, and what it counts. "Sixty trillion" and "60 trillion" are
+    one figure (scripts/covers/bill_numbers.py reads both). One he never says is refused, and so is a letter its face does not
+    hold. Returns the lines a person compares, or nothing when the landing states no figure."""
     covers = str(ROOT / 'scripts' / 'covers')
     if covers not in sys.path:
         sys.path.insert(0, covers)
-    import bill_truth  # noqa: PLC0415
-    text = re.sub(r'(?<=[a-z])-(?=[a-z])', ' ', text.lower())
-    out, total = [], None
-    for word in re.findall(r"[\w$\u00a3\u20ac%.,']+|\S", text):
-        bare = word.strip('.,')
-        if bare in NUMBER_WORDS:
-            n = NUMBER_WORDS[bare]
-            total = total + n if total is not None and total % 10 == 0 and total % 100 >= 20 and n < 10 or total is not None and total % 100 == 0 and total else n
-        elif bare == 'hundred' and total:
-            total *= 100
-        elif bare == 'and' and total and total % 100 == 0:
-            continue
-        else:
-            if total is not None:
-                out.append(str(total))
-                total = None
-            out.append(word)
-    if total is not None:
-        out.append(str(total))
-    return {(q['n'], q['unit'], q['percent']) for q in bill_truth.quantities(re.sub(r'(\d) per cent\b|(\d) percent\b', r'\1\2%', ' '.join(out)))}
-
-
-def landing_said(beats: list, words: list) -> list[str]:
-    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut: one he
-    never says is refused. Returns the lines a person compares, or nothing when the landing states no figure."""
+    import bill_letters  # noqa: PLC0415
+    import bill_numbers  # noqa: PLC0415
     said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
-    heard, out = spoken_figures(said), []
+    plain = lambda text: ' '.join(re.sub(r"[^\w$\u00a3\u20ac%.' ]+", ' ', text.lower()).split())
+    heard, out = bill_numbers.read(said), []
     for beat in beats:
-        for key in ('shows', 'open_question'):
+        for key, face in (('shows', 'Epunda Slab'), ('open_question', 'Anton')):
             text = str((beat.get('landing') or {}).get(key) or '')
-            # "Which one" is a pronoun, not a count: a one is a figure only in digits or before a magnitude.
-            figures = {q for q in spoken_figures(text) if q != (1, '', False) or re.search(r'(?<!\d)1(?!\d)', text)}
-            strange = [f'{n:f}{" " + unit if unit else ""}{"%" if percent else ""}' for n, unit, percent in sorted(figures - heard, key=str)]
+            lacks = bill_letters.refusal(text, f'landing.{key}', face)
+            if lacks:
+                raise ValueError(lacks)
+            # "Which one" is a pronoun, not a count: a one in words is a figure only before a multiplier.
+            figures = [q for q in bill_numbers.read(text) if q.kind != 'name' and not (q.kind == 'figure' and q.n == 1 and not q.typed and not q.power)]
+            strange, soft = [], []
+            for q in figures:
+                if q.kind in ('worded', 'unread'):
+                    match = q if f' {plain(q.said)} ' in f' {plain(said)} ' else None
+                else:
+                    match = next((h for h in heard if h.kind not in ('worded', 'unread', 'name') and bill_numbers.same(q, h)), None)
+                if match is None:
+                    bare = q.kind == 'figure' and any(h.kind == 'figure' and bill_numbers.same_amount(q, h) for h in heard)
+                    strange.append(f'{q.said} {q.counts}'.strip() + (f' (he says {q.said}, and not beside {q.counts}: write the number alone)' if bare and q.counts else ''))
+                elif match is not q and bill_numbers.softened(q, match):
+                    soft.append(f'he says "{bill_numbers.softened(q, match)}" of {q.said}, and the landing leaves that out')
             if strange:
-                raise ValueError(f'landing.{key} says {" and ".join(strange)}, which he never says in this cut: "{text}". '
+                raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}". '
                                  'A figure on the landing is one the cut has already said, in the same unit')
             if figures:
                 out.append(f'compare landing.{key} with what he says: "{text}"')
+                out += soft
     return out
 
 

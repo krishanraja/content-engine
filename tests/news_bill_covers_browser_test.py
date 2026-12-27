@@ -177,8 +177,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["image_led"]["positions"] = {f: [50, 50] for f in OUTPUTS}
         _, record = self.build({"wide": "evidence", "vertical": "receipt"}, ["wide"])
         # Every printed figure is named for a person to compare, and that is all the maker has to say about this cover.
-        self.assertEqual((record["status"], len(record["warnings"])), ("passed", 1), (record["issues"], record["warnings"]))
-        self.assertIn('compare this figure with the source: "No. 2 Official Singles Chart peak"', record["warnings"][0])
+        self.assertEqual(record["status"], "passed", (record["issues"], record["warnings"]))
+        self.assertTrue([w for w in record["compare"] if 'compare this figure with the source: "No. 2 Official Singles Chart peak"' in w], record["compare"])
         for fmt in ("youtube", "substack"):
             text = [r for r in seen[fmt] if r["role"] == "text"]
             figure = max(text, key=lambda r: r["bottom"] - r["top"])
@@ -212,7 +212,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def quote(self, words, mark, fmt, family):
         """How one cover breaks a quote: each line's share of its box, and how many lines the highlight takes."""
-        self.facts["image_led"].update(proof_quote=words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
+        self.facts["image_led"].update(proof_quote=words, proof_sentence=words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
         page_file = self.base / "page.html"
         page_file.write_text(layout.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, "news-bill")[0], encoding="utf-8")
         with sync_playwright() as play:
@@ -309,6 +309,29 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                         below = [r["top"] for r in words if r["top"] > foot - 30 and r["bottom"] > foot + 10]
                         if below:
                             self.assertGreaterEqual(min(below) - foot, 0, foot)
+
+    def test_the_brand_mark_stands_in_one_place_on_every_youtube_cover(self):
+        # It once met a word of whatever stood above it, so covers side by side had it at x 485, 595, 660, 710 and 750.
+        seen = set()
+        for family in ("evidence", "number", "object"):
+            for words in ("They faked it.", "Who gets paid?", "Build it or buy it?"):
+                self.facts["image_led"]["wide_headline"] = {"youtube": words}
+                regions, _ = self.look("youtube", family, "() => 0")
+                seen |= {(round(r["left"]), round(r["right"])) for r in regions if r["role"] == "mark"}
+        self.assertEqual(len(seen), 1, seen)
+        self.assertEqual(max(right for _, right in seen), 1060)
+
+    def test_a_short_quote_never_stands_as_one_small_line(self):
+        for fmt in ("youtube", "substack"):
+            with self.subTest(fmt=fmt):
+                said = "The board was just used to do the ranking of the team."
+                self.facts["image_led"].update(proof_quote=said, proof_sentence=said, proof_quote_wide=None, proof_mark="the ranking of the team.")
+                _, sizes = self.look(fmt, "evidence", """() => { const q = document.querySelector('[data-field="quote"]');
+                    const pane = getComputedStyle(q.parentElement);
+                    return [q.children.length, parseFloat(getComputedStyle(q).fontSize), q.parentElement.clientHeight - parseFloat(pane.paddingTop) - parseFloat(pane.paddingBottom)]; }""")
+                lines, size, room = sizes
+                # One small line stands only where two larger ones would not fit over the headline.
+                self.assertTrue(lines > 1 or size >= 84 or fmt == "substack" and room < 2 * 1.14 * 1.15 * size, sizes)
 
     def test_a_money_figure_stands_as_a_number_over_its_unit_on_the_tall_cover(self):
         self.facts["image_led"]["figure"] = {"value": "$60 million", "caption": "paid by the studio for the team", "source": "s1"}

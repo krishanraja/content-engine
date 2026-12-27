@@ -130,6 +130,37 @@ class EditionLook(unittest.TestCase):
         self.assertIn('color:transparent', block[block.index('<img'):])
         self.assertEqual(block.count(html.escape(piece['cover']['alt'])), 2)
 
+    def test_a_letter_the_faces_lack_and_a_headline_too_long_to_lead_are_refused(self):
+        piece = self.section('piece', 'mon')   # its title is set in Anton
+        for title, why in (('Suno paid 40 \u20b9 a song', 'has no "\u20b9"'), ('What 5\u00b5g of data costs', 'has no "(\u039c|\u03bc)"'),
+                           ('Donaudampfschifffahrtsgesellschaftskapitaen paid twice', 'is too long for the column')):
+            piece['title'] = title
+            with self.assertRaisesRegex(ed.EditionError, why):
+                ed.render(self.pkg, look='news-bill')
+            ed.render(self.pkg)   # the plain preview is as it was
+        piece['title'] = 'Nestl\u00e9 paid \u00a34 million'
+        ed.render(self.pkg, look='news-bill')
+        self.section('news')['groups'][0]['items'][0]['text'] = 'It said \u0645\u0631\u062d\u0628\u0627'
+        with self.assertRaisesRegex(ed.EditionError, 'Epunda Slab has no'):
+            ed.render(self.pkg, look='news-bill')
+
+    def test_a_news_topic_stands_over_its_first_storys_source(self):
+        news, at = self.page[self.page.index('id="news"'):], 0
+        for group in self.section('news')['groups']:
+            at = news.index(html.escape(group['items'][0]['source_url']), at)
+            topic, _ = news[:at].split('<tr>')[-2:]   # the row over the first story's own
+            self.assertTrue(topic.startswith('<td class="lab bare"'), topic)
+            self.assertEqual(html.unescape(re.search(r'<h3[^>]*>(.*?)</h3>', topic)[1]).replace('\u2019', "'"), group['topic'].replace('\u2019', "'"))
+
+    def test_the_emails_letters_are_the_ones_its_two_font_files_hold(self):
+        try:
+            from fontTools.ttLib import TTFont
+            import brotli  # noqa: F401
+        except ImportError:
+            self.skipTest('fontTools with brotli reads the woff2 files')
+        held = set.intersection(*(set(TTFont(template.FONTS / name).getBestCmap()) for name in ('Anton-latin.woff2', 'EpundaSlab-latin.woff2')))
+        self.assertEqual(template.bill_letters.EMAIL - held, set())
+
     def test_no_headline_is_wider_than_a_320_px_phone(self):
         for title in (s['title'] for s in self.pkg['sections'] if s['kind'] == 'piece' and s.get('figure')):
             size, rows = template.bill(title)

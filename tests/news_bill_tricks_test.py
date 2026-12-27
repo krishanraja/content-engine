@@ -1,9 +1,10 @@
 """Trick inputs for the News Bill look: every value it prints or draws, given to the real makers wrong.
 
-Two rounds of judges each found another way for a wrong thing to pass, so this file follows the table "Every value it
-prints" in docs/ve/cards/library/NEWS-BILL.md row by row, and not the examples they happened to try: the figure, the whole
-it is drawn out of, its unit, a date, an outlet, a quote, a highlight, a company's mark, a picture and its licence, on the
-covers, the slides, the article figures and a cut's landing. (The landing card's own setting is billLanding.test.ts.)
+Every round of judges found another way for a wrong thing to pass, and this file keeps them all, in the order of the table
+"Every value it prints" in docs/ve/cards/library/NEWS-BILL.md: the figure, the whole it is drawn out of, its unit, a date,
+an outlet, a quote, a highlight, a company's mark, a picture and its licence, on the covers, the slides, the article figures
+and a cut's landing. (The landing card's own setting is billLanding.test.ts.) It remembers; tests/news_bill_property_test.py
+searches for the ones nobody has met.
 
 Each trick goes through the whole maker (make_covers.build, bill_carousel.build, render_figure's own check, the cut's
 compiler), never only the function that should catch it. What must not pass is refused; what no program can settle is put
@@ -59,6 +60,10 @@ class Tricks(unittest.TestCase):
             mark(self.base / f'logos/{name}.png')
         mark(self.base / 'logos/solid.png', solid=True)
         Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'scene.png')
+        desk = Image.new('RGB', (1600, 900), '#E6E0DD')
+        for x in range(60, 1600, 160):
+            ImageDraw.Draw(desk).rectangle((x, 60, x + 90, 840), fill='#7A2230')
+        desk.save(self.base / 'desk.png')
         # A subject that stands from near the top of its photograph to the foot of it.
         tall = Image.new('RGB', (1000, 1300), '#DDE6EC')
         ImageDraw.Draw(tall).rectangle((420, 90, 580, 1300), fill='#7A2230')
@@ -131,62 +136,84 @@ class Tricks(unittest.TestCase):
             return image.convert('RGB')
 
     # ---- a figure, its whole and its unit
+    def drawn(self, headline, body, n, whole=None, **more):
+        """The number slide's page without its script, or the words it was refused with."""
+        records, said = self.number(headline, body, {'rows': [{'n': n}], **({'whole': dict(zip(('words', 'number', 'unit'), whole))} if whole else {})}, **more)
+        return ('', said) if said else (bc.document(self.slide(0), self.facts, '#FF6A4D').split('<script>')[0], '')
+
     def test_a_bar_draws_the_headlines_own_figure(self):
-        self.refused(self.number('40%', 'of staff said yes, and 9% said no, in one survey', {'rows': [{'n': 9}]}), 'the headline says 40%')
-        self.refused(self.number('40 staff', 'of the 60 who used the board quit it', {'rows': [{'n': 55, 'label': '55 staff'}], 'of': 60}), 'number of its own')
+        self.refused(self.drawn('40%', 'of staff said yes, and 9% said no, in one survey', 9), 'the headline says 40%')
+        self.refused(self.number('40 staff', 'of the 60 who used the board quit it', {'rows': [{'n': 40, 'label': 'staff'}]}), 'label is gone')
         self.refused(self.slides({'carousel-nb-why': [{'headline_1': '40 of 60 staff quit it', 'body_1': 'And 9 of them came back.',
-                                                      'data': {'rows': [{'n': 9}], 'of': 60, 'source': 's1'}}]}), 'the headline says 40')
+                                                      'data': {'rows': [{'n': 9}], 'source': 's1'}}]}), 'the headline says 40')
+
+    def test_a_number_whose_whole_is_not_named_draws_no_bar(self):
+        for value, n in (('31%', 31), ('40 staff', 40), ('2.7 billion', 2.7), ('150%', 150)):
+            with self.subTest(value):
+                page, said = self.drawn(value, 'of the ones who used the board in its first month', n)
+                self.assertEqual(said, '')
+                self.assertNotIn('data-scale', page)
+        self.refused(self.number('40 staff', 'of the 60 staff who used the board', {'rows': [{'n': 40}], 'of': 60}), 'needs its whole named in full')
 
     def test_a_whole_is_one_the_slide_states(self):
-        self.refused(self.number('40 staff', 'of the 60 staff who used the board', {'rows': [{'n': 40}], 'of': 50}), 'do not state 50')
-        self.refused(self.number('2 blocked', 'of the apps it was asked about', {'rows': [{'n': 2}], 'of': 6}), 'do not state 6')
-        self.refused(self.number('40 staff', 'left in 30 days, or 60 weeks, of the team', {'rows': [{'n': 40}], 'of': 60}), 'do not state 60')
+        for headline, body, n, whole in (('40 staff', 'of the 60 staff who used the board', 40, ('staff who used the board', '50', 'staff')),
+                                         ('2 blocked', 'of the apps it was asked about', 2, ('apps', '6', 'apps')),
+                                         ('40 staff', 'left in 30 days, or 60 weeks, of the team', 40, ('staff', '60', 'staff')),
+                                         ('40 million', 'of the 60 thousand who used the board', 40, ('people who used the board', '60 thousand', 'people')),
+                                         ('40 million', 'of the 60 million who used the board', 40, ('people who used the board', '60', 'people'))):
+            with self.subTest(body, whole=whole):
+                self.refused(self.drawn(headline, body, n, whole), 'data.whole')
 
-    def test_a_part_and_its_whole_are_counted_in_one_unit(self):
-        self.refused(self.number('40 million', 'of the 60 thousand who used the board', {'rows': [{'n': 40}], 'of': 60}), 'not counted in one unit')
-        self.refused(self.slides({'carousel-nb-why': [{'headline_1': 'Then the costs moved', 'body_1': 'From $40 billion to 9%.',
-                                                      'data': {'rows': [{'n': 40, 'label': 'Before'}, {'n': 9, 'label': 'After'}], 'of': 40, 'source': 's1'}}]}), 'percentages and some are counts')
+    def test_a_scale_says_the_whole_in_full(self):
+        # "40m people of the 60m" once ended its scale on "60 people".
+        for headline, body in (('40m people', 'of the 60m people who used the board opened it that week'), ('40 million staff', 'of the 60 million staff who used the board opened it')):
+            unit = headline.split()[-1]
+            page, said = self.drawn(headline, body, 40, (f'{unit} who used the board', '60 million', unit))
+            self.assertEqual(said, '')
+            self.assertIn(f'60 million {unit}', page)
+            self.assertTrue(any('drawn out of 60 million' in line for line in json.loads(json.dumps(bc.slides(json.loads((self.base / 'cover-facts.json').read_text()), self.base, 'piece-nb')[0]['compare']))))
 
-    def test_a_scale_says_the_unit_the_words_say(self):
-        records, said = self.number('40 million', 'of the 60 million who used the board', {'rows': [{'n': 40}], 'of': 60})
-        self.assertEqual(said, '')
-        self.assertIn('60 million', bc.document(self.slide(0), self.facts, '#FF6A4D'))
-        self.assertTrue(any('compare the drawing with the words: 40 drawn out of 60 million' in line for line in bc.look_at(records)))
-
-    def test_a_decimal_figure_is_drawn_as_a_number_and_never_as_blocks(self):
-        for value, n in (('$2.7 billion', 2.7), ('5.4%', 5.4), ('\\u00a31.25 million'.encode().decode('unicode_escape'), 1.25)):
-            with self.subTest(value):
-                records, said = self.number(value, 'is what the board cost the firm in one year of use', {'rows': [{'n': n}]})
-                self.assertEqual((said, len(records)), ('', 5))
-
-    def test_more_than_all_and_a_rise_are_never_a_share_of_a_bar(self):
-        for value, n in (('150%', 150), ('30% more', 30), ('+7%', 7)):
-            with self.subTest(value):
-                records, said = self.number(value, 'sales in the first year after the firm brought in the board', {'rows': [{'n': n}]}, source='The Journal, April 2026')
-                self.assertEqual((said, len(records)), ('', 5))
-                slide = self.slide(0)
-                self.assertEqual(slide['data']['of'], n)
-                self.assertNotIn('data-scale', bc.document(slide, self.facts, '#FF6A4D').split('<script>')[0])
+    def test_a_rise_a_fall_and_a_change_are_never_a_share_of_a_bar(self):
+        after = 'in the first year after the firm brought in the board'
+        for headline, body, n in (('+7%', f'sales {after}', 7), ('30% more', f'sales {after}', 30), ('Prices rise 30%', after, 30), ('30%', f'surged {after}', 30), ('30%', f'year over year {after}', 30),
+                                  ('30% raise', after, 30), ('Hiring fell 40%', after, 40), ('40% less', f'hiring {after}', 40), ('150%', f'of last year, {after}', 150)):
+            with self.subTest(headline, body=body):
+                page, said = self.drawn(headline, body, n, source='The Journal, April 2026')
+                self.assertEqual(said, '')
+                self.assertNotIn('data-scale', page)
+                self.refused(self.drawn(headline, body, n, ('sales', '100%', '%')), 'data.whole')
 
     def test_a_figure_names_its_source_and_a_person_compares_it(self):
         self.refused(self.cover(lambda f: f['image_led']['figure'].pop('source')), 'names no source|value, caption, source')
         record = self.cover()
         self.assertEqual((record['status'], record['issues']), ('passed', []))
-        self.assertTrue(any(line.startswith('compare this figure with the source: "60 trillion tokens in 30 days on one board", from https://example.org/board')
-                            for line in record['warnings']), record['warnings'])
+        self.assertTrue(any(line.startswith('compare this figure with the source: "60 trillion tokens in 30 days on one board"') and 'https://example.org/board' in line
+                            for line in record['compare']), record['compare'])
         records, _ = self.number('60 trillion', 'tokens in 30 days on one board in the office', {'rows': [{'n': 60}]})
-        self.assertTrue(any('compare this figure with the source: "60 trillion tokens in 30 days' in line for line in bc.look_at(records)))
+        self.assertTrue(any('compare this figure with the source: "60 trillion tokens in 30 days' in line for line in bc.compare_with(records)))
 
     def test_a_figure_is_in_its_sources_own_magnitude_and_currency(self):
         def recorded(title): return lambda f: f['sources']['s1'].__setitem__(0, f'The Journal, 9 April 2026: {title}')
-        self.refused(self.cover(recorded('Staff used 60 billion tokens in 30 days')), "says 60 trillion, and its source's recorded entry says 60 billion")
-        self.refused(self.number('$600,000', 'a year is what the contract cost the firm', {'rows': [{'n': 600000}]}, recorded('The contract cost \u20ac600,000 a year')),
-                     'recorded entry says \u20ac600,000')
+        self.refused(self.cover(recorded('Staff used 60 billion tokens in 30 days')), "says 60 trillion tokens, and its source's recorded entry says 60 billion tokens")
+        self.refused(self.number('$600,000', 'a year is what the contract cost the firm', {'rows': [{'n': 600000}]}, recorded('The contract cost \u20ac600,000 a year')), '\u20ac600,000')
+        self.refused(self.number('$5 million', 'is what the contract cost the firm in one year', {'rows': [{'n': 5}]}, recorded('The contract cost \u00a35 million')), '\u00a35 million')
+        self.refused(self.number('60 tokens', 'went on the board in thirty days at one firm', {'rows': [{'n': 60}]}, recorded('Staff used 60 trillion tokens')), '60 trillion')
+
+    def test_a_title_with_another_figure_is_named_in_full(self):
+        # The Journal's own title said 74 trillion and the cover printed 60, and no line told the person comparing them.
+        record = self.cover(lambda f: f['sources']['s1'].__setitem__(0, 'The Journal, 9 April 2026: Staff used 74 trillion tokens on one board'))
+        self.assertTrue(any('74 trillion' in line for line in record['issues'] + record['warnings']), record)
+
+    def test_an_amount_nobody_can_read_in_full_is_refused(self):
+        self.refused(self.number('60 squillion', 'tokens went on the board in thirty days', {'rows': [{'n': 60}]}, lambda f: f['sources']['s1'].__setitem__(0, 'The Journal, 9 April 2026: 60 trillion tokens')), '60')
+        self.refused(self.number('2.7.1 billion', 'tokens went on the board in thirty days', {'rows': [{'n': 2.7}]}), 'cannot be read')
 
     # ---- an outlet and a date
     def test_the_words_name_no_outlet_but_the_sources(self):
         self.refused(self.cover(lambda f: f['image_led']['figure'].update(caption='tokens in 30 days on one board, per CNBC')), 'CNBC')
-        self.refused(self.number('60 trillion', 'tokens in 30 days on one board, per CNBC', {'rows': [{'n': 60}]}), 'CNBC')
+        for said in ('tokens in 30 days on one board, per CNBC', 'tokens in 30 days on one board, CNBC says', 'tokens in 30 days on one board, Reuters reports'):
+            with self.subTest(said):
+                self.refused(self.number('60 trillion', said, {'rows': [{'n': 60}]}), 'CNBC|Reuters')
 
     def test_a_date_is_read_whole_however_it_is_written(self):
         entry = {'title': QUOTE, 'producer': 'The Journal', 'published': '2026-04-09', 'url': 'https://example.org/board'}
@@ -218,27 +245,44 @@ class Tricks(unittest.TestCase):
                              ('A judge said the board was unlawful and it was shut in a week', 'the board was un'),
                              ('A judge said the board was not lawful and it was shut in a week', 'lawful and it was shut in a week')):
             with self.subTest(short):
-                self.refused(self.cover(wide(quote, short, 'shut in' if 'shut in' in short else 'the board'), EVIDENCE, ('wide',)), 'inside a word|turns the meaning round')
+                self.refused(self.cover(wide(quote, short, 'shut in' if 'shut in' in short else 'the board'), EVIDENCE, ('wide',)), 'inside a word|turns the meaning round|leaves out "not"')
 
     def test_a_quote_shortened_on_a_slide_says_so(self):
         records, said = self.quoted(quote={'words': 'the team can compete to be the top user', 'source': 's1', 'mark': 'the top user'})
         self.assertEqual(said, '')
-        self.assertTrue(any('the quote is shortened to' in line and QUOTE in line for line in bc.look_at(records)), bc.look_at(records))
+        self.assertTrue(any('A worker built a board so' in line for line in bc.look_at(records)), bc.look_at(records))   # what was left out, named
         slide = self.slide(1)
         self.assertIn('\u201c\u2026the team can compete', bc.document(slide, self.facts, '#FF6A4D'))
         self.refused(self.quoted(quote={'words': 'he team can compete to be the top user', 'source': 's1', 'mark': 'the top user'}), 'inside a word')
 
-    def test_a_quote_that_opens_mid_sentence_with_no_longer_line_is_put_to_a_person(self):
+    def test_a_quote_with_no_whole_sentence_on_record_is_refused(self):
         def cut(f):
             f['sources']['s1'][0] = 'The Journal, 9 April 2026'
-            f['cover']['proof']['alt'] = 'The Journal, 9 April 2026: a board so the team can compete to be the top user'
+            f['cover']['proof']['alt'] = 'A page of The Journal'
             f['image_led'].update(proof_quote='built a board so the team can compete to be the top user')
             f['image_led'].pop('proof_quote_wide')
-        record = self.cover(cut, EVIDENCE)
-        self.assertTrue(any('opens in the middle of a sentence ("built ...")' in line for line in record['warnings']), record['warnings'])
-        records, said = self.quoted(cut)
+        self.refused(self.cover(cut, EVIDENCE), 'no whole sentence is on record')
+        self.refused(self.quoted(cut), 'no whole sentence is on record')
+
+    def test_a_cut_that_drops_a_limit_waits_for_a_person(self):
+        whole = 'Staff may use the board in Texas and only until June'
+        def cut(sentence, words, **confirmed):
+            def change(f):
+                f['sources']['s1'][0] = 'The Journal, 9 April 2026'
+                f['image_led'].update(proof_quote=words, proof_sentence=sentence, proof_mark=' '.join(words.split()[-2:]), **confirmed)
+                f['image_led'].pop('proof_quote_wide')
+            return change
+        for sentence, words in ((whole, 'Staff may use the board'), ('A judge said the board was not lawful and it shut in a week', 'lawful and it shut in a week'),
+                                ('Nobody needed the tasks unless they wanted to win the prize', 'they wanted to win the prize'), ('The board was fair, except to the staff who lost', 'The board was fair')):
+            with self.subTest(words):
+                self.refused(self.cover(cut(sentence, words), EVIDENCE), 'only|not|unless|except')
+                self.refused(self.quoted(cut(sentence, words)), 'only|not|unless|except')
+        # A person who has read both may confirm that exact cut, and no other.
+        yes = {'printed': 'Staff may use the board', 'left_out': ['', 'in Texas and only until June'], 'by': 'an editor', 'on': '2026-12-27'}
+        records, said = self.quoted(cut(whole, 'Staff may use the board', proof_cut_confirmed=yes))
         self.assertEqual(said, '')
-        self.assertTrue(any('opens in the middle of a sentence' in line for line in bc.look_at(records)), bc.look_at(records))
+        self.assertTrue(any('in Texas and only until June' in line for line in bc.look_at(records)), bc.look_at(records))
+        self.refused(self.quoted(cut(whole, 'Staff may use the board in Texas', proof_cut_confirmed=yes)), 'only')
 
     def test_a_highlight_is_whole_words(self):
         said = 'Staff said the AI board was a game and nobody wanted to lose it'
@@ -248,11 +292,11 @@ class Tricks(unittest.TestCase):
             f['image_led'].pop('proof_quote_wide')
         record = self.cover(change, EVIDENCE)
         self.assertEqual((record['status'], record['issues']), ('passed', []))
-        records, words = self.quoted(quote={'words': said, 'source': 's1', 'mark': 'AI'})
+        records, words = self.quoted(quote={'words': said, 'sentence': said, 'source': 's1', 'mark': 'AI'})
         self.assertEqual(words, '')
         page = bc.document(self.slide(1), self.facts, '#FF6A4D')
         self.assertIn('the <span class="mk">AI</span> board', page)
-        self.refused(self.quoted(quote={'words': 'Staff said it was a game that nobody wanted to lose', 'source': 's1', 'mark': 'ai'}), 'inside|must be words')
+        self.refused(self.quoted(quote={'words': 'Staff said it was a game that nobody wanted to lose', 'sentence': 'Staff said it was a game that nobody wanted to lose', 'source': 's1', 'mark': 'ai'}), 'inside|must be words')
 
     # ---- a company's mark
     def test_no_company_stands_beside_words_about_another(self):
@@ -281,15 +325,24 @@ class Tricks(unittest.TestCase):
     # ---- a picture and its licence
     def test_a_licence_in_doubt_is_no_licence(self):
         for doubt in ('Public domain? unknown', 'Public domain (disputed)', 'CC0 requested, not granted', 'public domain claimed; Getty owns it',
-                      'Public domain claimed, not confirmed', 'probably CC0 1.0', 'not CC BY 4.0', 'CC BY 4.0 pending'):
+                      'Public domain claimed, not confirmed', 'probably CC0 1.0', 'not CC BY 4.0', 'CC BY 4.0 pending', 'CC0 (published 2024, claim disputed)',
+                      'Public domain (published 1931, copyright renewal unclear)'):
             with self.subTest(doubt):
                 self.refused(self.cover(lambda f: f['image_led']['stills']['existing'].update(license=doubt)), 'licence|license')
         photo = lambda **own: {'carousel-nb-why': [{'headline_1': 'They gamed it by hand', 'body_1': 'Nobody needed the tasks.'}],
-                               'images': {'carousel-nb-why': [{'photo_1': {'src': 'scene.png', **{key: value for key, value in RECORD.items() if key != 'file'}, **own}}, {}]}}
+                               'images': {'carousel-nb-why': [{'photo_1': {'src': 'desk.png', **{key: value for key, value in RECORD.items() if key != 'file'}, **own}}, {}]}}
         self.refused(self.slides(photo(license='Public domain (disputed)')), 'licence|license')
         records, said = self.slides(photo(license='CC-BY-4.0'))
         self.assertEqual(said, '')
-        self.assertTrue(any('open https://example.org/scene and check that it gives this picture as "Photo: Ada Reed, CC BY 4.0"' in line for line in bc.look_at(records)), bc.look_at(records))
+        self.assertTrue(any('https://example.org/scene' in line and 'Photo: Ada Reed, CC BY 4.0' in line for line in bc.compare_with(records)), bc.compare_with(records))
+        # A picture made for the piece that also names somebody's rights is held to those rights.
+        self.refused(self.cover(lambda f: f['image_led']['stills']['existing'].update(made_for='this piece, by Ada Reed', license='All rights reserved, Getty Images')), 'licence|license')
+
+    def test_no_picture_and_no_number_is_shown_twice(self):
+        whys = [{'headline_1': 'They gamed it by hand', 'body_1': 'Nobody needed the tasks.'}, {'headline_1': 'Then the firm stopped', 'body_1': 'It shut the board.'}]
+        photo = {'photo_1': {'src': 'desk.png', **{key: value for key, value in RECORD.items() if key != 'file'}}}
+        self.refused(self.slides({'carousel-nb-why': whys, 'images': {'carousel-nb-why': [photo, photo]}}), 'is the picture on slide')
+        self.refused(self.slides({'carousel-nb-why': [{**why, 'why': {'n': 2, 'of': 5}} for why in whys]}), 'count up by one')
 
     # ---- the letters
     def clear_rows(self, image, left, right):
@@ -323,11 +376,13 @@ class Tricks(unittest.TestCase):
         self.assertEqual(len(records), 5)
 
     def test_every_letter_is_one_the_typefaces_have(self):
-        self.refused(self.cover(lambda f: f['image_led']['figure'].update(caption='tokens in 30 days in \u6df1\u5733 on one board')), 'has no "\u6df1"')
-        self.refused(self.slides({'carousel-nb-why': [{'headline_1': 'They gamed it \U0001F916 now', 'body_1': 'Nobody needed the tasks.'}]}), 'has no')
+        self.refused(self.cover(lambda f: f['image_led']['figure'].update(caption='tokens in 30 days in \u6df1\u5733 on one board')), '\u6df1')
+        for letter in ('\U0001F916', '\u0645', '\u0416'):
+            self.refused(self.slides({'carousel-nb-why': [{'headline_1': f'They gamed it {letter} now', 'body_1': 'Nobody needed the tasks.'}]}), letter)
+            self.assertIn(letter, ' '.join(self.figure('<div class="big">31%</div>', f'Half {letter} target')[0]))
 
     # ---- the picture
-    def test_a_tall_subject_is_never_cut_in_two_by_the_words(self):
+    def test_a_tall_covers_strip_is_the_series_colour_and_cuts_no_subject(self):
         record = self.cover(lambda f: f['image_led']['stills']['existing'].update(file='tall.png'))
         self.assertEqual(record['status'], 'passed', record['issues'])
         image = self.pixels('cover-1080x1920.png')
@@ -347,8 +402,8 @@ class Tricks(unittest.TestCase):
         self.assertEqual(tops[0], tops[1])
 
     # ---- an article figure
-    def figure(self, card, heading='Half the target', source='The Journal, April 2026'):
-        article = ('The Journal reported it in April 2026. Of the queries, 31% were off-task. Total queries fell by 30% once the target was halved. '
+    def figure(self, card, heading='Half the queries', source='The Journal, April 2026'):
+        article = ('The Journal reported it in April 2026. And 31% of the queries were off-task. Total queries fell by 30% once the target was halved. '
                    'The song reached number two in the chart.')
         (self.base / 'article.md').write_text(article, encoding='utf-8')
         path = self.base / 'figure.html'
@@ -359,18 +414,23 @@ class Tricks(unittest.TestCase):
 
     def test_solid_ink_on_a_figure_is_the_number_beside_it(self):
         parts = '<div class="parts"><span>Off-task</span><span>The rest</span></div>'
-        good, path = self.figure(f'<div class="big">31%</div><div class="bar"><i style="width:31%"></i></div>{parts}')
+        bar = lambda n, width, kind='bar', of='queries': f'<div class="{kind}" data-figure="{n}%" data-whole="100%" data-of="{of}"><i style="width:{width}%"></i></div>'
+        good, path = self.figure(f'<div class="big">31%</div>{bar(31, 31)}{parts}')
         self.assertEqual(good, [])
         self.assertTrue(any('31% were off-task' in line for line in figure_check.look_at(path)))
-        for card, words in ((f'<div class="big">30%</div><div class="bar fall"><i style="width:70%"></i></div>{parts}', 'read one way'),
-                            (f'<div class="big">30%</div><div class="bar"><i style="width:70%"></i></div>{parts}', 'no number beside it says so'),
-                            ('<div class="big">31%</div><div class="bar"><i style="width:31%"></i></div>', 'does not name its two parts')):
+        for card, words in ((f'<div class="big">31%</div>{bar(31, 69, "bar fall")}{parts}', 'read one way'),
+                            (f'<div class="big">31%</div>{bar(31, 69)}{parts}', 'is solid to 69%'),
+                            (f'<div class="big">30%</div>{bar(30, 30)}{parts}', 'a rise, a fall or a change|says no share|not a share'),
+                            (f'<div class="big">31%</div><div class="bar"><i style="width:31%"></i></div>{parts}', 'does not say what it is a share of'),
+                            (f'<div class="big">31%</div>{bar(31, 31)}', 'does not name its two parts')):
             with self.subTest(words):
                 self.assertRegex(' '.join(self.figure(card)[0]), words)
 
     def test_a_figures_largest_type_and_its_source_are_held_too(self):
         self.assertRegex(' '.join(self.figure('<div class="big">Number two</div>', 'The song reached number two')[0]), 'the headline already says it')
         self.assertRegex(' '.join(self.figure('<div class="big">31%</div>', source='Wired')[0]), 'names "Wired"')
+        for wrong in ('$31 million', '31 trillion', '31'):
+            self.assertRegex(' '.join(self.figure(f'<div class="big">{wrong} queries</div>')[0]), 'as the article has it', wrong)
 
     def test_a_figures_number_never_runs_off_its_page(self):
         # render_figure asks Node for playwright; Python's own copy of it carries the same browser on every machine.
@@ -403,6 +463,22 @@ class Tricks(unittest.TestCase):
         # The captions are the take's own words, in order, and nothing typed.
         self.assertEqual(' '.join(word['text'] for page in props['captions'] for word in page['words']).split(),
                          [word['word'] for word in words][:sum(len(page['words']) for page in props['captions'])])
+
+    def test_a_landings_figure_is_the_one_he_says_in_every_part(self):
+        def land(shows, said):
+            beats = [{'landing': {'shows': shows, 'open_question': 'What would you count?'}}]
+            try:
+                return ve_compile.landing_said(beats, [{'w': word} for word in said.split()]), ''
+            except ValueError as error:
+                return [], str(error)
+        for shows, said in (('It took 60 hours.', 'it took sixty days'), ('It cost \u20ac60bn.', 'it cost sixty billion dollars'), ('A trillion tokens.', 'a billion tokens'), ('It took 60%.', 'it took sixty people')):
+            with self.subTest(shows):
+                self.refused(land(shows, said), 'he never says in this cut')
+        for shows, said in (('It cost 2.7 billion.', 'it cost two point seven billion'), ('It cut 1,000 jobs.', 'it cut a thousand jobs'), ('Sixty trillion tokens.', 'they used 60 trillion tokens')):
+            with self.subTest(shows):
+                lines, refusal = land(shows, said)
+                self.assertEqual(refusal, '')
+                self.assertTrue(any(shows in line for line in lines))
 
 
 if __name__ == '__main__':

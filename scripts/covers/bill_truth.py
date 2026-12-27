@@ -1,27 +1,36 @@
 """What the News Bill prints, held to where it came from. One rule for each kind of value, for covers, slides, article
 figures and the landing card alike, so a value refused on one of them is refused on all.
 
-The table of every printed value, where it comes from and what refuses it is in docs/ve/cards/library/NEWS-BILL.md
-("Every value it prints"); tests/news_bill_tricks_test.py draws a trick input for each row of it. Nothing here can open a
-source's page. What code can compare it refuses; what it cannot, it puts to a person as a line that starts "compare".
+A value earns its place by a field the piece states: the source's whole sentence beside a quote, the whole beside a share,
+the exact licence beside a picture. Nothing is worked out from how a sentence reads, and what no field states is refused or
+drawn plainer. The words these rules do look for (a rise, a "not" that a cut leaves out) can only refuse. They never let a
+value in. The table of every printed value and its field is in docs/ve/cards/library/NEWS-BILL.md ("Every value it
+prints"); tests/news_bill_tricks_test.py draws a trick input for each row of it, and tests/news_bill_property_test.py
+searches for others. Nothing here can open a source's page, so a person compares what is printed with it.
 """
 from decimal import Decimal
 import re
 
-from cover_facts import _names, names_company, source_entry
+import bill_letters
+import bill_numbers
+from cover_facts import _dates, _names, names_company, source_entry
 
 # A word that a reader cannot take apart: letters, digits and what joins them ("non-profit", "company's", "1.5", "$2.7").
 _EDGE = "\"'\u2018\u2019\u201c\u201d()[]<>{},;:!?\u2026."
 _SPLIT = re.compile(r"[^\s\u2014]+")
-NEGATIONS = {"not", "no", "never", "without", "neither", "nor", "none", "hardly", "barely", "cannot", "isn't", "wasn't", "aren't", "weren't",
-             "don't", "doesn't", "didn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", "hasn't", "haven't", "hadn't"}
-MAGNITUDES = {"thousand": "thousand", "k": "thousand", "million": "million", "mn": "million", "m": "million", "billion": "billion",
-              "bn": "billion", "b": "billion", "trillion": "trillion", "tn": "trillion", "t": "trillion"}
-QUANTITY = re.compile(
-    r"(?<![\w.,-])(?P<cur>[A-Z]{0,2}[$\u00a3\u20ac\u00a5\u20b9])?\s?(?P<n>\d+(?:,\d{3})*(?:\.\d+)?)(?!\d)"
-    r"(?:\s?(?P<pct>%|per ?cent\b)|\s(?P<word>thousand|million|billion|trillion)\b|(?P<letter>bn|mn|tn|[kmbt])\b)?", re.I)
-UNITS = re.compile(r"^(?:thousand|million|billion|trillion|bn|percent|per|%|seconds?|minutes?|hours?|days?|weeks?|months?|years?|times)\b", re.I)
-RISES = r"more|higher|up|rise|rises|rose|increase|increases|growth|gain|gains|jump|extra|faster|bigger|larger|longer|greater"
+NEGATIONS = {"not", "no", "never", "without", "neither", "nor", "none", "nobody", "nothing", "nowhere", "hardly", "barely", "scarcely", "rarely", "seldom", "cannot",
+             "isnt", "wasnt", "arent", "werent", "dont", "doesnt", "didnt", "wont", "cant", "couldnt", "wouldnt", "shouldnt", "hasnt", "havent", "hadnt", "aint"}
+# Words that limit what a sentence claims, or set a condition on it. A quote that leaves one out says more than its source did.
+LIMITS = {"only", "unless", "until", "till", "if", "except", "excluding", "but", "however", "although", "though", "despite", "while", "whether", "when", "before", "after",
+          "may", "might", "could", "would", "should", "can", "alleged", "allegedly", "reportedly", "claims", "claimed", "claiming", "plans", "planned", "planning", "hopes", "expects",
+          "expected", "proposed", "potentially", "possibly", "perhaps", "probably", "likely", "unlikely", "almost", "nearly", "partly", "partially", "some", "few", "fewer", "less",
+          "least", "most", "mostly", "sometimes", "temporarily", "false", "falsely", "untrue", "unlawful", "denied", "denies", "deny", "refused", "refuses", "failed", "fails",
+          "stopped", "ended", "former", "formerly", "instead", "rather", "limited", "subject", "provided", "pending", "draft", "within", "during"}
+# The part of a change's own words: a rise or a fall is never a share of a whole, whatever its field says.
+CHANGES = re.compile(r"\b(?:ris(?:e|es|ing|en)|rose|increas\w*|grow\w*|grew|gain\w*|jump\w*|surg\w*|soar\w*|climb\w*|leap\w*|leapt|spik\w*|hik\w*|boost\w*|uplift\w*|premium|"
+                     r"doubl\w*|tripl\w*|swell\w*|expand\w*|accelerat\w*|up|higher|more|extra|fall\w*|fell|drop\w*|declin\w*|decreas\w*|shrink\w*|shrank|shrunk|cut|cuts|cutting|slump\w*|"
+                     r"plung\w*|tumbl\w*|sank|sink\w*|slid|slid\w*|slip\w*|crash\w*|halv\w*|reduc\w*|lower\w*|down|less|fewer|loss(?:es)?|lost|chang\w*|discount\w*|off(?!-)|year over year|"
+                     r"year on year|month over month|month on month|compared|versus|vs|than|faster|slower|cheaper|dearer|bigger|larger|smaller|rais(?:e|es|ed|ing)|growth|add(?:s|ed)?)\b", re.I)
 
 
 class Untrue(ValueError):
@@ -68,50 +77,89 @@ def places(part, whole):
     return found if found or not letters else None
 
 
-def run_of(part, whole, field):
-    """(words left out before, words left out after) for a shortened quote. Refused when it is not one unbroken run of the
-    source's own whole words, when the word just before it turns its meaning round, or when it parts a number from its unit."""
-    whole = " ".join(whole.split())
-    found = places(part, whole)
-    if found is None:
-        raise Untrue(f'{field} starts or ends inside a word of the source ("{" ".join(part.split())}"): a quote is cut between words, never '
-                     "inside one")
-    if not found:
-        raise Untrue(f"{field} must be one unbroken run of the source quote's own words")
-    big, reason = _plainly(whole), None
-    for start, end in found:
-        before = [big[a:b] for a, b in _words(big[:start])]
-        after = [big[a:b] for a, b in _words(big[end:])]
-        inside = _words(big[start:end])
-        last = big[start:end][inside[-1][0]:inside[-1][1]]
-        if before and (before[-1] in NEGATIONS or before[-1].endswith("n't")):
-            reason = f'{field} leaves out the "{before[-1]}" that stands just before it, which turns the meaning round: begin the quote there or earlier'
-        elif after and (after[0] in NEGATIONS or after[0].endswith("n't")) and not re.search(r"[^\s\w]", big[end - 1:end + 1]):
-            reason = f'{field} leaves out the "{after[0]}" that stands just after it, which turns the meaning round: end the quote later'
-        elif after and re.fullmatch(r"[^\w]*\d[\d,.]*", last) and UNITS.match(after[0]):
-            reason = f'{field} stops between a number and its unit ("{last} {after[0]}"): end it after the unit'
-        else:
-            return bool(before), bool(after)
-    raise Untrue(reason)
+def _cues(words):
+    """The words among those left out that turn a claim round or limit it."""
+    said, out = [re.sub(r"['\u2019]", "", _plainly(words)[a:b]) for a, b in _words(words)], []
+    for at, word in enumerate(said):
+        # "No. 1" is a rank, and nothing is denied by it.
+        if word in NEGATIONS and not (word == "no" and at + 1 < len(said) and said[at + 1][:1].isdigit()) or word in LIMITS:
+            out.append(word)
+    return list(dict.fromkeys(out))
 
 
-def shortened(words, known, field):
-    """(before, after, the whole line) when `words` are part of a line the piece has on record, or (False, False, None).
-    `known` is every line of the same source that is recorded, longest story first. A run cut inside a word is refused."""
-    for line in known:
-        if line and places(words, line) != []:
-            before, after = run_of(words, line, field)
-            if before or after:
-                return before, after, " ".join(line.split())
-    return False, False, None
+def alt_line(alt, entry, caption=None):
+    """The source's line a proof's alt text records: what follows its caption, its source's own head or a head that carries a
+    date ("Our test, 23 October: ..."). None for an alt that only describes a page."""
+    head, colon, line = str(alt or "").partition(": ")
+    if not colon or not line.strip():
+        return None
+    title, _ = source_entry(entry) if entry is not None else ("", "")
+    try:
+        dated = bool(_dates(head)[0])
+    except ValueError:
+        dated = False
+    return " ".join(line.split()) if dated or head in (caption, title.partition(":")[0]) else None
 
 
-def opens_late(words):
-    """The line to put to a person when a quote with no longer line on record opens in the middle of a sentence, or None."""
-    first = words.split()[0].strip(_EDGE) if words.split() else ""
+def whole_of(words, field, sentence=None, entry=None, alts=(), confirmed=None):
+    """How a quote stands in the whole sentence the piece records for it: {"whole", "cut": [before, after], "left_out": [the
+    words before, the words after]}.
+
+    The whole sentence is one the piece states in a field: `sentence`, the source's own title in `sources`, or the line a
+    proof's alt records (`alts`). Of several that hold the quote the longest counts, so a short copy of a line never hides
+    the long one. A quote with none is refused, because nobody could say what was left out of it. So is one whose left-out
+    words hold a negative, a limit or a condition, until a person has confirmed that exact cut in `confirmed`."""
+    words = " ".join(str(words).split())
+    lines = [" ".join(str(line).split()) for line in (sentence, title_of(entry) if entry is not None else None, *alts) if line and str(line).strip()]
+    if sentence and not places(words, lines[0]):
+        raise Untrue(f'{field}: the sentence recorded for this quote does not hold its words as whole words. The sentence is "{lines[0]}", and the quote is "{words}"')
+    held, inside = [line for line in lines if places(words, line)], any(places(words, line) is None for line in lines)
+    if not held:
+        if inside:
+            raise Untrue(f'{field} starts or ends inside a word of the source ("{words}"): a quote is cut between words, never inside one')
+        raise Untrue(f'{field}: no whole sentence is on record for "{words}". Record the source\'s whole sentence, word for word from its page, in '
+                     f"{field.rpartition('.')[0] + '.sentence' if field.endswith('.words') else 'image_led.proof_sentence'}, so a reader is shown where it was cut")
+    whole = max(held, key=len)
+    spots = places(words, whole)
+    start, end = next((spot for spot in spots if not (_words(whole[:spot[0]]) or _words(whole[spot[1]:]))), spots[0])
+    before, after = whole[:start].strip(), whole[end:].strip()
+    cut = [bool(_words(before)), bool(_words(after))]
+    closing = re.match(r"[^\w\s]*", whole[end:])[0]
+    if "?" in closing and "?" not in words[-2:] and not cut[1]:
+        raise Untrue(f'{field} leaves off the question mark its source ends on ("{whole}"), and states what the source asked: keep the mark')
+    if cut[1]:
+        last, following = words.split()[-1], after.split()[0]
+        read = [q for q in bill_numbers.read(" ".join(whole[start:].split())) if q.at < len(words) < q.end or q.end == len(words) and (q.unit or q.rate)]
+        if read:
+            raise Untrue(f'{field} stops between a number and what it counts ("{last} {following}"): end it after that')
+    cues = _cues(before) + _cues(after)
+    if cues:
+        named = [row for row in ([confirmed] if isinstance(confirmed, dict) else confirmed or []) if isinstance(row, dict)]
+        same = lambda a, b: " ".join(_plainly(str(a or "")).split()) == " ".join(_plainly(b).split())
+        ok = [row for row in named if same(row.get("printed"), words) and isinstance(row.get("left_out"), list) and len(row["left_out"]) == 2
+              and same(row["left_out"][0], before) and same(row["left_out"][1], after) and str(row.get("by") or "").strip() and re.fullmatch(r"\d{4}-\d\d-\d\d", str(row.get("on") or ""))]
+        if not ok:
+            where = field.rpartition(".")[0] + ".cut_confirmed" if field.endswith(".words") else "image_led.proof_cut_confirmed"
+            raise Untrue(f'{field} leaves out {" and ".join(f"{q}{word}{q}" for q in [chr(34)] for word in cues[:4])}, which may turn the meaning round or limit it. The whole sentence is '
+                         f'"{whole}". Quote it with those words, or have a person confirm this exact cut in {where}: printed (the words as set), left_out (the words '
+                         "before and the words after), by and on (the date)")
+    return {"whole": whole, "cut": cut, "left_out": [before if cut[0] else "", after if cut[1] else ""]}
+
+
+def left_out_line(where, printed, quote):
+    """What a person reads about a shortened quote: what is set, and every word that is not. None for a whole one."""
+    if not any(quote["cut"]):
+        return None
+    left = " and ".join(f'{side} it, "{words}"' for side, words in zip(("before", "after"), quote["left_out"]) if words)
+    return f'{where}: the quote is cut to {printed}. Left out: {left}. Check that the short one means what the whole sentence does'
+
+
+def small_start(quote):
+    """The line to put to a person when the sentence on record as whole opens in the middle of one."""
+    first = quote["whole"].split()[0].strip(_EDGE)
     if first.isalpha() and first.islower():
-        return (f'the quote opens in the middle of a sentence ("{first} ..."), and the piece records no longer line of the source: '
-                "record the whole sentence in cover.proof or image_led.proof_quote, so the page can mark what was left out")
+        return (f'the sentence recorded as whole opens on a small letter ("{first} ..."): open the page and check that nothing stands before it, '
+                "or record the whole sentence")
     return None
 
 
@@ -120,7 +168,8 @@ def title_of(entry):
     if isinstance(entry, dict):
         return str(next((entry[key] for key in ("title", "name", "label") if entry.get(key)), ""))
     title = source_entry(entry)[0]
-    return title.partition(":")[2].strip()
+    # "Anthropic: How Employment is Changing (16 Oct 2026)": the date behind the title is the entry's, not the title's.
+    return re.sub(r"\s*\([^()]*\b(?:19|20)\d\d\)$", "", title.partition(":")[2].strip())
 
 
 def clause_at(text, clause, field):
@@ -154,41 +203,74 @@ def repeated(big, rest):
     return ""
 
 
-def quantities(text):
-    """The figures a line states, in order: {"n", "cur", "percent", "unit", "said"}. A year standing by itself is a date."""
-    out = []
-    for hit in QUANTITY.finditer(text):
-        n, letter = Decimal(hit["n"].replace(",", "")), hit["letter"]
-        if letter and len(letter) == 1 and letter in "mbt" and not hit["cur"]:
-            letter = None
-        out.append({"n": n, "cur": hit["cur"] or "", "percent": bool(hit["pct"]), "said": hit.group().strip(),
-                    "unit": MAGNITUDES.get((hit["word"] or letter or "").casefold(), ""),
-                    "year": not (hit["cur"] or hit["pct"] or hit["word"] or letter) and bool(re.fullmatch(r"(?:19|20)\d\d", hit["n"])), "at": hit.start()})
-    return out
+def states_share(text, part, whole, unit=""):
+    """Whether these words say, straight out, that `part` is a share of `whole`: "31% of the staff asked", "40 of 60 staff",
+    "8 in 10 people", "40 staff of the 60 who used it". `whole` is a Figure, or the words a percentage is of."""
+    text = " ".join(str(text).split())
+    det = r"(?:(?:the|all|its|our|their|his|her|these|those|this|every|a|total|new)\s+){0,3}"
+    found = [q for q in bill_numbers.figures(text) if bill_numbers.same_amount(q, part)]
+    for q in found:
+        rest = text[q.end:].lstrip()
+        if q.percent:
+            if re.match(rf"of\s+{det}{re.escape(_plainly(whole))}(?![\w])", _plainly(rest)):
+                return True
+            continue
+        noun = re.match(r"([^\W\d_]+)\s+", rest)
+        counted = bool(noun and bill_numbers.stem(noun[1]) == bill_numbers.stem(unit))
+        link = re.match(rf"(?:out of|of|in|/)\s*{det}(?=\D{{0,2}}\d)", rest[noun.end():] if counted else rest, re.I)
+        if not link:
+            continue
+        if link[0].casefold().split()[0] == "in" and counted:   # "40 staff in 60 days" is no share
+            continue
+        after = (rest[noun.end():] if counted else rest)[link.end():]
+        all_of = next(iter(bill_numbers.figures(after)), None)
+        if all_of is None or all_of.at > 2 or not bill_numbers.same_amount(all_of, whole):
+            continue
+        told = re.match(r"[^\W\d_]+", after[all_of.end:].lstrip())
+        if told and (bill_numbers.stem(told[0]) == bill_numbers.stem(unit) or " " in unit and re.match(rf"{re.escape(_plainly(unit))}(?!\w)", _plainly(after[all_of.end:].lstrip()))):
+            return True
+        if counted and (not told or told[0].casefold() in {"who", "that", "which", "asked", "in", "on", "at", "it", "we", "they", "with", "from", "by", "were", "are", "was", "had", "have"}):
+            return True
+    return False
 
 
-def exact(n):
-    """A number from JSON as a Decimal that compares with a figure in words: 2.7 is 2.7."""
-    return Decimal(str(n))
-
-
-def is_rise(text):
-    """Whether the first percentage of these words is a rise ("30% more", "up 30%", "+30%"). A rise is not a part of a whole."""
-    said = r"\d[\d,]*(?:\.\d+)?\s?(?:%|per ?cent)"
-    return bool(re.match(rf"\s*\+\s*{said}", text) or re.search(rf"^[^\d]*{said}\W+(?:\w+\W+)?(?:{RISES})\b", text, re.I)
-                or re.search(rf"^[^\d]*\b(?:up|rose|grew|risen|increased?|jumped|gained?|climbed)\b[^\d.]{{0,20}}{said}", text, re.I))
-
-
-def wholes(headline, body):
-    """The wholes a slide states in words, as figures: "40 of 60", "1 in 4", "of the 60 staff", "out of 60 million users"."""
-    out = []
-    pair = re.search(r"\d[\d,.]*\s*(?:of|in|out of|/)\s*(?=(\D{0,2}\d))", headline, re.I)
-    if pair and not (pair.group().strip().endswith("in") and re.match(r"\S+\s+(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?)\b", headline[pair.end():], re.I)):
-        out += [q for q in quantities(headline[pair.end():])[:1] if not q["year"]]
-    ahead = r"\b(?:out of|of|among|from)\s+(?:(?:the|all|its|our|their|these|those|some|about|nearly|almost|over|more than|a total of)\s+){0,3}$"
-    for line in (headline, body):
-        out += [q for q in quantities(line) if re.search(ahead, line[:q["at"]], re.I) and not q["year"]]
-    return out
+def share(text, said, whole, field):
+    """What a bar may draw: (the part, the whole, the noun they count), or Untrue. The piece names the whole in a field of its
+    own, {"words", "number", "unit"}, and the page's own words say the part is a share of it. Nothing is worked out from a
+    sentence, and a rise, a fall or a change is never a share."""
+    shape = f'{field} is what the number is a share of, in words, with its number and its unit: {{"words": "staff asked", "number": "100%", "unit": "%"}} or {{"words": "staff who used it", "number": "60", "unit": "staff"}}'
+    if not isinstance(whole, dict) or set(whole) - {"words", "number", "unit"} or not all(str(whole.get(key) or "").strip() for key in ("words", "number", "unit")):
+        raise Untrue(shape)
+    words, unit = " ".join(str(whole["words"]).split()), str(whole["unit"]).strip()
+    parts, wholes = bill_numbers.read(said), bill_numbers.read(str(whole["number"]))
+    if len(parts) < 1 or parts[0].kind != "figure" or len(wholes) != 1 or wholes[0].kind != "figure":
+        raise Untrue(f'{field}: "{said}" or "{whole["number"]}" cannot be read in full as an amount, so no bar can show it')
+    part, out_of = parts[0], wholes[0]
+    if part.sign or CHANGES.search(" ".join(str(text).split())):
+        word = part.sign or CHANGES.search(" ".join(str(text).split()))[0]
+        raise Untrue(f'{field}: the words say "{word}". A rise, a fall or a change is never a share of a whole, so no bar stands beside a word that can mean one. Leave {field.rpartition(".")[2]} out and the number is set large with no bar, or say the share without that word')
+    if part.percent:
+        if unit != "%" or not (out_of.percent or out_of.value == 100) or out_of.value != 100:
+            raise Untrue(f'{field}: the number is a percentage, and a percentage is out of 100%: number "100%", unit "%"')
+        if not 0 < part.value <= 100:
+            raise Untrue(f"{field}: {part.said} is not a share between 0 and 100%")
+        if not states_share(text, part, words):
+            raise Untrue(f'{field}: the words do not say "{part.said} of {words}", so a reader could not tell what the bar is a share of. Say it, or leave it out')
+        return part, out_of, "%"
+    if unit.casefold() in bill_numbers.MULTIPLIERS or unit.casefold() in bill_numbers.BEYOND or unit.casefold() in bill_numbers.MONEY or unit.casefold() in ("%", "percent", "per cent", "b", "t") \
+            or not re.fullmatch(r"[^\W\d_]+(?:[ -][^\W\d_]+)*", unit):
+        raise Untrue(f'{field}.unit is the noun that is counted ("staff"), and "{unit}" is not one. A multiplier belongs in number ("60 million")')
+    if out_of.percent or out_of.cur != part.cur:
+        raise Untrue(f"{field}: the part is {part.said} and the whole is {out_of.said}, which are not counted in one unit")
+    if not 0 < part.value < out_of.value:
+        raise Untrue(f"{field}: the whole is {out_of.said}, and a share of it is less than all of it. {part.said} is not")
+    if not states_share(text, part, out_of, unit):
+        raise Untrue(f'{field}: the words do not say "{part.said} of {out_of.said} {unit}", so a reader could not tell what the bar is a share of. Say it, or leave it out')
+    lost = [word for word in (_plainly(words)[a:b] for a, b in _words(words)) if word not in bill_numbers.PLAIN and bill_numbers.stem(word) not in
+            {bill_numbers.stem(_plainly(text)[a:b]) for a, b in _words(_plainly(text))}]
+    if lost:
+        raise Untrue(f'{field}.words says "{lost[0]}", which the page does not')
+    return part, out_of, unit
 
 
 def outlets(text):
@@ -197,13 +279,42 @@ def outlets(text):
     return [hit[1].rstrip(".'\u2019") for hit in re.finditer(rf"\b(?:[Pp]er|[Vv]ia|[Aa]ccording to|[Rr]eported by|[Ss]ource:)\s+{name}(?=\s*(?:[,.;:)]|$)|\s+(?:and|in|on)\b)", text)]
 
 
+# Outlets by the names people know them by. One of these in a line, wherever it stands, says where the line is from.
+OUTLETS = ("Reuters", "Bloomberg", "CNBC", "CNN", "BBC", "TechCrunch", "New York Times", "NYT", "Wall Street Journal", "WSJ", "Financial Times", "Washington Post", "Business Insider",
+           "Ars Technica", "VentureBeat", "Engadget", "ZDNet", "CNET", "Tom's Hardware", "Associated Press", "AFP", "Sky News", "Semafor", "Nikkei", "Rolling Stone", "The Next Web",
+           "MIT Technology Review", "Harvard Business Review", "Forbes", "Politico", "Axios", "The Verge", "The Guardian", "The Economist", "The Atlantic", "The Information", "The Register",
+           "Al Jazeera", "NPR", "USA Today", "9to5Mac", "9to5Google", "The Telegraph", "The Independent", "Gartner", "Statista", "Pew Research")
+# Names that are plain words too. They name an outlet only beside a word that says so.
+OUTLET_WORDS = ("Fortune", "Time", "Wired", "Variety", "Billboard", "Vox", "Quartz", "The Times", "The Sun", "The Journal", "Slate", "Fast Company", "Nature", "Science", "AP")
+_SAYS = r"(?:says?|said|reports?|reported|finds?|found|writes?|wrote|told|estimates?|estimated|reveals?|revealed|claims?|claimed|shows?|showed)"
+
+
+def named_outlets(text):
+    """Every outlet a line names, however it names it: "per CNBC", "Reuters reports", "(Bloomberg)", "a Fortune investigation"."""
+    text, out = " ".join(str(text).split()), outlets(text)
+    seen = lambda name: re.search(rf"(?<![\w.])(?:{re.escape(name)}|{re.escape(name.upper())})(?!\w)", text.replace("\u2019", "'"))
+    out += [name for name in OUTLETS if seen(name)]
+    for name in OUTLET_WORDS:
+        either = f"(?:{re.escape(name)}|{re.escape(name.upper())})"
+        if re.search(rf"(?<!\w){either}(?:'s)?\s+{_SAYS}\b|\(\s*{either}\s*[,)]|^{either}\s*[:,]|(?<!\w){either}'s\s+(?:sums|figures|data|survey|poll|reporting|count|analysis)", text.replace("\u2019", "'"), re.I if name.isupper() else 0) \
+                or re.search(rf"(?<!\w){either}\s+{_SAYS.upper()}(?!\w)", text):
+            out.append(name)
+    return list(dict.fromkeys(out))
+
+
 def check_outlets(text, entries, field):
-    """Refuse a line that gives its words to an outlet none of these sources is."""
-    for name in outlets(text):
+    """Refuse a line that gives its words to an outlet none of these sources is. A story about an outlet names it in its
+    source's own title, and is let through."""
+    for name in named_outlets(text):
         want = _names(name)
-        if not any(want <= _names(title.replace(",", " ").replace(":", " ")) | _host(address) for title, address in map(source_entry, entries)):
+        if not any(want <= _names(title.replace(",", " ").replace(":", " ")) | _host(address) or "".join(sorted(want)) and _abbreviates(name, title) for title, address in map(source_entry, entries)):
             known = "; ".join(title for title, _ in map(source_entry, entries) if title) or "none recorded"
             raise Untrue(f'{field} says its words are from {name}, and the source it names is another ("{known}"): name the outlet the figure is from')
+
+
+def _abbreviates(name, title):
+    """"NYT" for The New York Times."""
+    return name.isupper() and name == "".join(word[0] for word in title.partition(",")[0].split() if word[0].isupper() and word != "The")
 
 
 def _host(address):
@@ -211,38 +322,73 @@ def _host(address):
     return frozenset(host.split(".")) | {host}
 
 
-def figure_key(q):
-    """What makes two figures the same: the number, its magnitude, its currency and whether it is a percentage."""
-    return q["n"], q["unit"], q["cur"].upper(), q["percent"]
+def on_record(entry, *lines):
+    """Every line the piece records from one source: its title, its `facts`, and the sentences other fields record."""
+    title = title_of(entry) if entry is not None else ""
+    facts = [str(fact) for fact in entry.get("facts") or []] if isinstance(entry, dict) else []
+    return [" ".join(str(line).split()) for line in (title, *facts, *lines) if line and str(line).strip()]
 
 
-def _recorded(said, entry):
-    """(the first figure of the words, the figures the source's recorded entry states)."""
-    title = source_entry(entry)[0] if entry is not None else ""
-    facts = " ".join(str(fact) for fact in entry.get("facts") or []) if isinstance(entry, dict) else ""
-    return next((q for q in quantities(said) if not q["year"]), None), quantities(f"{title} {facts}")
+def check_figure(said, entry, field, sentence=None, alts=()):
+    """(what a person compares on every figure, what is in doubt about this one).
 
-
-def check_figure_unit(said, entry, field):
-    """Refuse a figure whose number is its source's and whose magnitude or currency is another: 60 billion for 60 trillion."""
-    want, known = _recorded(said, entry)
-    if want is None or any(figure_key(q) == figure_key(want) for q in known):
-        return
-    for q in known:
-        if q["n"] == want["n"] and not q["percent"] and not want["percent"] and not q["year"] and (
-                q["unit"] and want["unit"] and q["unit"] != want["unit"] or q["cur"] and want["cur"] and q["cur"].upper() != want["cur"].upper()):
-            raise Untrue(f'{field} says {want["said"]}, and its source\'s recorded entry says {q["said"]}: print the figure in the source\'s own unit, '
-                         "or correct the entry if the page says otherwise")
-
-
-def compare_figure(said, entry):
-    """The line that asks a person to compare a printed figure with its source."""
+    `said` opens with the figure as it is printed, with the words after it. Where the piece records the source's own words
+    for it (`sentence`, or the source's title and facts), every part must be the same: the number, its multiplier, its
+    currency, its percent or minus sign and what it counts. The same number with another part is refused."""
     address = source_entry(entry)[1] if entry is not None else ""
-    want, known = _recorded(said, entry)
-    held = want and any(figure_key(q) == figure_key(want) for q in known)
-    return (f'compare this figure with the source: "{" ".join(said.split())}", from {address or "a source with no address"}. '
-            + ("The number is in the source's recorded entry; check that it counts the same thing." if held else
-               "The number is not in the source's recorded entry, so open the page and find it."))
+    routine = [f'compare this figure with the source: "{" ".join(said.split())}", from {address or "a source with no address"}']
+    read = bill_numbers.read(said)
+    if any(q.kind == "unread" for q in read[:1]):
+        raise Untrue(f'{field}: "{read[0].said}" cannot be read in full as an amount, so nobody could check it. Write the number, its multiplier and its unit ("60 trillion", "$2.7 billion", "31%")')
+    lines = on_record(entry, sentence, *alts)
+    title = source_entry(entry)[0] if entry is not None else ""
+    want = next((q for q in read if q.kind == "figure"), None)
+    if want is None:
+        plain_said = read[0].said if read else " ".join(said.split())
+        if sentence and not places(plain_said, sentence):
+            raise Untrue(f'{field}: the source sentence on record does not say "{plain_said}": "{sentence}"')
+        return routine, [] if any(places(plain_said, line) for line in lines) else [f'"{plain_said}" is in nothing the piece records of its source, "{title}": open the page and find it']
+    known = [(q, line) for line in lines for q in bill_numbers.figures(line)]
+    match = next(((q, line) for q, line in known if bill_numbers.same(want, q)), None)
+    if match:
+        lost = bill_numbers.softened(want, match[0])
+        return routine, [f'the source says "{lost}" of {want.said}, and the page leaves that out: "{match[1]}"'] if lost else []
+    if sentence:
+        raise Untrue(f'{field}: the source sentence on record does not say {told(want)}. It is "{sentence}"')
+    for q, line in known:
+        if q.n == want.n or q.value == want.value:
+            raise Untrue(f'{field} says {told(want)}, and its source\'s recorded entry says {told(q)} ("{line}"): print the figure as the source has it, '
+                         "or record the sentence that gives this one")
+    has = [told(q) for q, _ in known]
+    return routine, [f'{told(want)} is in nothing the piece records of its source. The source\'s entry in full is "{title}", '
+                     + (f'which gives {" and ".join(dict.fromkeys(has))} instead' if has else "which gives no figure") + ". Open the page, find the figure, and record the sentence that gives it"]
+
+
+def told(q):
+    """A figure as a refusal says it, with what it counts."""
+    return f"{q.said} {q.counts}" if q.counts and q.counts not in q.said else q.said
+
+
+def exact(n):
+    """A number from JSON as a Decimal that compares with a figure in words: 2.7 is 2.7."""
+    return Decimal(str(n))
+
+
+def loose(text, lines, field):
+    """The amounts of a line that no recorded line of the piece gives. A big or money amount with a recorded number's digits
+    and another multiplier or currency is refused."""
+    known = [(q, line) for line in lines for q in bill_numbers.figures(line)]
+    out = []
+    for q in bill_numbers.read(text):
+        if q.kind == "unread":
+            out.append(q.said)
+        if q.kind != "figure" or not q.typed and not q.power and q.n < 100 and not q.percent and not q.cur or any(bill_numbers.same(q, k) for k, _ in known):
+            continue
+        for k, line in known:
+            if k.n == q.n and (q.power and k.power and q.power != k.power or q.cur and k.cur and q.cur != k.cur):
+                raise Untrue(f'{field} says {told(q)}, and the piece\'s own record says {told(k)} ("{line}"): print the figure as it is recorded')
+        out.append(told(q))
+    return list(dict.fromkeys(out))
 
 
 # Companies and the products people know them by. A mark may never stand beside words about one of these unless it is that

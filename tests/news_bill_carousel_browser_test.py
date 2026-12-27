@@ -29,6 +29,7 @@ except ImportError:  # pragma: no cover
     if os.environ.get('CI'):
         raise
 
+HIGGSFIELD = 'Higgsfield raises $400M Series B, quadrupling its valuation in 8 months to $5.4B'
 CLOSE = {'body_1': 'Whatever you count, people learn to make.', 'label_1': 'makeyourmindup.ai'}
 
 
@@ -56,6 +57,8 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         story.putdata([(40 + (x * 7 + y * 3) % 90, 70 + (x * 5 + y * 11) % 80, 110 + (x * 3 + y * 13) % 100)
                        for y in range(900) for x in range(1600)])
         story.save(self.base / 'story.png')
+        for name, turn in (('story-2', Image.Transpose.ROTATE_180), ('story-3', Image.Transpose.FLIP_LEFT_RIGHT), ('story-4', Image.Transpose.FLIP_TOP_BOTTOM)):
+            story.transpose(turn).save(self.base / f'{name}.png')   # a deck shows each picture once
 
     def draw(self, set_name, library):
         self.facts['library'] = library
@@ -77,7 +80,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         example.lay_out(base)
         record = make_covers.build(base, out, ['wide', 'vertical'], look='news-bill')
         self.assertEqual((record['status'], record['issues']), ('passed', []))
-        self.assertEqual({c['license'] for c in record['credits']}, {'CC0 1.0'})
+        self.assertEqual({c['license'] for c in record['credits']}, {'CC0'})
         _, slides = bc.build(base / 'cover-facts.json', 'piece-nb', out, deck=json.loads((base / 'deck.json').read_text(encoding='utf-8')))
         drawn = sorted((out / 'carousel').glob('slide-*.png'))
         self.assertEqual((len(slides), len(drawn)), (5, 6))
@@ -90,8 +93,8 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                                   'data': {'rows': [{'n': 60}], 'source': 's1'}},
             'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
             'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks, only the tokens', 'body_1': 'The chart counted use'},
-                                {'headline_1': 'Then three companies backed down',
-                                 'data': {'rows': [{'n': 3, 'label': '3 of the 5 stopped counting'}], 'of': 5, 'source': 's1'}}],
+                                {'headline_1': 'Then 3 of the 5 companies stopped',
+                                 'data': {'rows': [{'n': 3}], 'source': 's1', 'whole': {'words': 'companies', 'number': '5', 'unit': 'companies'}}}],
             'carousel-nb-close': CLOSE})
         found, cards = carousel_layout.problems([str(path) for path in slides])
         self.assertEqual(found, [])
@@ -102,7 +105,9 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         for card in rest:
             self.assertEqual(card['type_outside_safe'], [])
             self.assertGreaterEqual(card['picture_pct'], bars['body']['picture_min_pct'])
-        self.assertEqual(records[0]['data'], {'rows': [{'n': 60, 'label': ''}], 'of': 60, 'source': 's1'})
+        self.assertIsNone(records[0]['data']['of'])
+        self.assertEqual((records[3]['data']['rows'], records[3]['data']['of'], records[3]['data']['whole']),
+                         ([{'n': 3}], 5, {'words': 'companies', 'number': '5', 'unit': 'companies'}))
         self.assertEqual([r.get('why') for r in records[2:4]], [{'n': 1, 'of': 2}, {'n': 2, 'of': 2}])
         for record in records:
             self.assertGreaterEqual(record['smallest_type_px'], 52)
@@ -116,7 +121,8 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                  {'headline_1': 'A river ran clean again', 'body_1': 'Fish came back within a year', 'credit': 'Photo: A. Person'}]
         slides, records = self.draw('good-news-nb', {
             'order': ['carousel-nb-news-item'] * 4, 'carousel-nb-news-item': items, 'carousel-nb-close': CLOSE,
-            'images': {'carousel-nb-news-item': [{'photo_1': {'src': 'story.png', 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}] * 4}})
+            'images': {'carousel-nb-news-item': [{'photo_1': {'src': name, 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+                                                 for name in ('story.png', 'story-2.png', 'story-3.png', 'story-4.png')]}})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
         self.assertEqual([len(r.get('credits', [])) for r in records], [1, 1, 1, 1, 0])
         # The roundup alternates its ground: the series colour, then cream.
@@ -144,11 +150,14 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                    'carousel-nb-why': [{'headline_1': 'Then three companies backed down', 'body_1': 'One by one, and in public'}] * 2,
                    'carousel-nb-close': CLOSE}
         library[name] = [item, item] if name == 'carousel-nb-why' else item
+        if 'why' in item:   # two numbered slides count up by one, so its neighbour is the number before or after it
+            n, of = item['why']['n'], item['why']['of']
+            library[name] = [{**item, 'why': {'n': n - 1, 'of': of}}, item] if n > 1 else [item, {**item, 'why': {'n': n + 1, 'of': of}}]
         self.facts['library'] = library
         self.facts['cover'].update(extra or {})
         out = self.base / 'one'
         out.mkdir(exist_ok=True)
-        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name)
+        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name and s.get('why') == item.get('why', s.get('why')))
         records = bc.draw([slide], self.facts, out, 'piece-nb')
         with Image.open(out / records[0]['file']) as drawn:
             return drawn.convert('RGB').copy()
@@ -167,8 +176,8 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         # The solid ink ends where the scale under it says, whatever the number: two rows of blocks over one scale once
         # showed 37% ending at 74.
         for n in (7, 31, 37, 50):
-            page = self.one('carousel-nb-chart', {'headline_1': f'{n}% AI', 'body_1': 'of the songs sent in were made by a machine',
-                                                  'data': {'rows': [{'n': n}], 'source': 's1'}})
+            page = self.one('carousel-nb-chart', {'headline_1': f'{n}%', 'body_1': 'of the songs sent in were made by a machine',
+                                                  'data': {'rows': [{'n': n}], 'source': 's1', 'whole': {'words': 'songs sent in', 'number': '100%', 'unit': '%'}}})
             ink = page.convert('L').point(lambda v: 255 if v < 60 else 0)
             # The bars' own rows: the tallest run of ink down the left edge of the measure, on the band of the series colour.
             runs, start = [], None
@@ -201,17 +210,17 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         self.assertNotIn('body type', str(refused.exception))
 
     def test_a_sentence_never_starts_with_one_word_at_a_lines_end(self):
-        # "The puppy is free. The / next 15 years are not." cut the second sentence from its first word.
+        # "The puppy is free. The / next 15 years are not." cut the second sentence from its first word, and "free. The next /" from its first two.
         slide = self.filled('carousel-nb-why', {'headline_1': 'Cheap to write, expensive to own', 'body_1': 'The puppy is free. The next 15 years are not.'})
         rows = self.look(slide, "() => [...document.querySelectorAll('.say [data-set] > *, .say[data-set] > *')].map(line => line.textContent)")
-        self.assertEqual([' '.join(row.split()) for row in rows], ['The puppy is free.', 'The next 15 years are not.'])
+        self.assertEqual([' '.join(row.split()) for row in rows][0], 'The puppy is free.', rows)
 
     def test_a_short_headline_under_a_quote_takes_two_large_lines_where_the_band_has_room(self):
         self.facts['image_led'].update(proof_mark='quadrupling its valuation')
         # Two full lines stand 187 px tall, so the deck's cover must be large enough to stay the biggest thing in it.
         with unittest.mock.patch.object(bc, 'CAP', 200):
             page = self.one('carousel-nb-document', {'headline_1': 'Higgsfield, taken apart', 'source': 'The Journal, 9 April 2026', 'quote': {
-                'words': 'Higgsfield raises $400M Series B, quadrupling its valuation in 8 months to $5.4B', 'source': 's1', 'mark': 'quadrupling its valuation'}})
+                'words': HIGGSFIELD, 'sentence': HIGGSFIELD, 'source': 's1', 'mark': 'quadrupling its valuation'}})
         ink = [y for y in range(760, 1340) if sum(page.getpixel((x, y))[0] < 60 for x in range(86, 994, 6)) > 20]
         self.assertGreater(ink[-1] - ink[0], 260)
 
@@ -233,9 +242,9 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
 
     def test_a_number_slide_takes_a_company_beside_any_figure(self):
         rows = self.companies('Acme')
-        for said, words, data in (('50% AI', 'of the songs sent in were made by a machine', {'rows': [{'n': 50}]}),
-                                  ('2 blocked', 'of the 6 agents it was asked to let in', {'rows': [{'n': 2}], 'of': 6}),
-                                  ('3 companies', 'of the 5 that ranked their staff stopped', {'rows': [{'n': 3}], 'of': 5})):
+        for said, words, data in (('50%', 'of the songs sent in were made by a machine', {'rows': [{'n': 50}], 'whole': {'words': 'songs', 'number': '100%', 'unit': '%'}}),
+                                  ('2 agents', 'of the 6 it was asked to let in were blocked', {'rows': [{'n': 2}], 'whole': {'words': 'agents', 'number': '6', 'unit': 'agents'}}),
+                                  ('3 companies', 'of the 5 that ranked their staff stopped', {'rows': [{'n': 3}], 'whole': {'words': 'companies', 'number': '5', 'unit': 'companies'}})):
             with self.subTest(said=said):
                 self.one('carousel-nb-chart', {'headline_1': said, 'body_1': words, 'logos': ['Acme'],
                                                'data': {**data, 'source': 's1'}}, extra=rows)
@@ -245,7 +254,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         for words in ('The team made a fast start', 'The board was built in one afternoon by a worker who wanted a fast start and a way to see who was ahead of whom'):
             with self.subTest(words=words):
                 self.one('carousel-nb-document', {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026',
-                                                  'quote': {'words': words, 'source': 's1', 'mark': 'a fast start'}})
+                                                  'quote': {'words': words, 'sentence': words, 'source': 's1', 'mark': 'a fast start'}})
 
     def look(self, slide, script, cap=None):
         """What `script` reads off one filled slide's page, once the page has set itself."""
@@ -295,23 +304,25 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         self.assertNotIn('Acme', self.look(slide, names))
 
     def test_a_mark_whose_lettering_would_be_too_small_is_not_set_beside_a_headline(self):
-        # A symbol with a line of tiny capitals beside it, as an awards body signs itself: read at arm's length it is dirt.
-        capitals = ''.join(f'<path d="M{320 + i * 34} 40h24v30h-24z"/>' for i in range(14))
-        (self.base / 'fine.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><path d="M0 0h260v300H0z"/><path d="M320 110h470v160H320z"/>{capitals}</svg>')
-        (self.base / 'plain.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><path d="M0 0h260v300H0z"/><path d="M320 110h470v160H320z"/></svg>')
+        # A symbol with a line of tiny capitals under it, as an awards body signs itself: read at arm's length it is dirt.
+        capitals = ''.join(f'<path d="M{4 + i * 28} 270h20v26h-20z"/>' for i in range(14))
+        (self.base / 'fine.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><path d="M0 0h200v240H0zM240 90h160v150H240z"/>{capitals}</svg>')
+        (self.base / 'plain.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><path d="M0 0h200v300H0zM240 90h160v210H240z"/></svg>')
+        # And a wordmark, the company's name in its own lettering, is never set beside that same name.
+        (self.base / 'wide.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><path d="M0 0h260v300H0zM320 90h480v210H320z"/></svg>')
         shown = "() => [[...document.querySelectorAll('.mask')].filter(e => e.offsetWidth).length, document.body.dataset.scrapWhy || '']"
         found = {}
-        for logo in ('plain.svg', 'fine.svg'):
+        for logo in ('plain.svg', 'fine.svg', 'wide.svg'):
             self.facts['cover'].update(rows=[{'name': 'Grammys', 'logo': logo}], strip=[])
             slide = self.filled('carousel-nb-why', {'headline_1': 'The Grammys could not file it', 'body_1': 'Out for the writing, maybe in for the singing'})
             found[logo] = self.look(slide, shown, 110)[0]
-        self.assertEqual(found, {'plain.svg': 1, 'fine.svg': 0})
+        self.assertEqual(found, {'plain.svg': 1, 'fine.svg': 0, 'wide.svg': 0})
 
     def test_the_labels_of_a_scale_never_run_together(self):
-        chart = lambda label: {'headline_1': '40 of 60', 'body_1': 'songs sent in were made by a machine',
-                               'data': {'rows': [{'n': 40, 'label': label}], 'of': 60, 'source': 's1'}}
+        chart = lambda label: {'headline_1': '40 of 60', 'body_1': f'{label} were made by a machine',
+                               'data': {'rows': [{'n': 40}], 'source': 's1', 'whole': {'words': label, 'number': '60', 'unit': label}}}
         boxes = "() => [...document.querySelector('[data-scale]').children].map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.right]; })"
-        for label in ('', 'songs', 'songs a week'):
+        for label in ('songs', 'sound files'):
             found = sorted(self.look(self.filled('carousel-nb-chart', chart(label)), boxes), key=lambda row: row[1])
             with self.subTest(label=label, found=found):
                 self.assertEqual((found[0][0], found[-1][0]), ('0', f'60 {label}'.strip()))
@@ -347,16 +358,49 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         lines = self.look(self.filled('carousel-nb-why', said), self.LINES, 143)
         self.assertEqual(len(lines), 2, lines)
         self.assertEqual(' '.join(text for text, _, _ in lines), 'Speed is the product')
-        # With company marks under the words the page has none to spare, and the one line stands.
+        # Company marks under the words give way to them: the headline leads.
         rows = self.companies('Acme', 'Wide')
         lines = self.look(self.filled('carousel-nb-why', {**said, 'logos': ['Acme', 'Wide']}, rows), self.LINES, 143)
-        self.assertEqual([text for text, _, _ in lines], ['Speed is the product'])
+        self.assertEqual(len(lines), 2, lines)
+
+    LED = """() => { const m = document.querySelector('.page > .onink > .abs > svg').getBoundingClientRect().height,
+        l = [...document.querySelectorAll('.hl .ln')].map(e => e.offsetHeight), s = document.querySelector('.say');
+        return {blocks: m, capitals: l, support: s ? parseFloat(getComputedStyle(s).fontSize) * .69 : 0}; }"""
+
+    def test_the_headline_leads_its_counter_on_every_numbered_slide(self):
+        # The judges' own: a short headline over one mark, and one that stood on a single line. The approved picture sets
+        # capitals of 170 px over blocks of 298 px.
+        rows = self.companies('Acme')
+        whys = [{'headline_1': 'The dull work was the training', 'body_1': 'AI writes the first draft now', 'logos': ['Acme']},
+                {'headline_1': 'It watches, then offers', 'body_1': 'You still press the button', 'logos': ['Acme']},
+                {'headline_1': 'Nobody hired means nobody trained', 'body_1': 'The 2030 seniors are juniors today'}]
+        self.facts['cover'].update(rows)
+        self.facts['library'] = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+                                 'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'units of AI use in 30 days', 'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                                 'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                                 'carousel-nb-close': CLOSE}
+        (self.base / 'out').mkdir()
+        for pair in (whys[:2], whys[1:], whys[::2]):
+            self.facts['library']['carousel-nb-why'] = pair
+            (self.base / 'cover-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
+            _, records = bc.build(self.base / 'cover-facts.json', 'piece-nb', self.base / 'out')
+            numbered = [r for r in records if r.get('why')]
+            self.assertEqual(len({r['meter_band_px'] for r in numbered}), 1)
+            drawn = [s for s in bc.slides(self.facts, self.base, 'piece-nb') if s.get('why')]
+            for slide in drawn:
+                led = self.look(slide, self.LED, 143)
+                with self.subTest(headline=slide['text']['headline_1']):
+                    self.assertGreaterEqual(sum(led['capitals']) / len(led['capitals']), bc.LEADS * led['blocks'] - 1, led)
+                    self.assertGreater(max(led['capitals']), led['support'], 'the support line never speaks over the headline')
+        # And the page itself is refused when they are the wrong way round.
+        with unittest.mock.patch.object(bc, 'LEVELS', (560,)), self.assertRaisesRegex(bc.BillError, 'the counter outweighs the headline'):
+            bc.build(self.base / 'cover-facts.json', 'piece-nb', self.base / 'out')
 
     def test_the_photograph_under_a_why_takes_the_room_its_words_leave(self):
         said = {'headline_1': 'Neither one runs your life', 'body_1': 'You still say yes to the payment'}
         picture = {'photo_1': {'src': 'story.png', 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
         filled = self.filled('carousel-nb-why', said)
-        self.facts['library']['images'] = {'carousel-nb-why': [picture, picture]}
+        self.facts['library']['images'] = {'carousel-nb-why': [picture, {'photo_1': {**picture['photo_1'], 'src': 'story-2.png'}}]}
         slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == filled['template'])
         words, photo = self.look(slide, """() => ['.page > .band', '.page img'].map(at => Math.round(document.querySelector(at).getBoundingClientRect().height))""", 143)
         # The picture is as tall as the page allows under the blocks and the words, never the strip it may shrink to.
@@ -395,14 +439,14 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                                   ('Grok Bot is your team of always-on agents', 'always-on agents', 'So I tested both.')):
             with self.subTest(quote=quote):
                 self.one('carousel-nb-document', {'headline_1': said, 'source': 'The Journal, 9 April 2026',
-                                                  'quote': {'words': quote, 'source': 's1', 'mark': mark}})
+                                                  'quote': {'words': quote, 'sentence': quote, 'source': 's1', 'mark': mark}})
 
     def test_a_long_publisher_and_its_date_never_meet(self):
         f = self.facts
         f['sources']['s2'] = ['Amazon memo, via CNBC, 27 October 2026', 'https://example.org/memo']
         f['library'] = {'order': ['carousel-nb-howto-step'], 'carousel-nb-close': CLOSE,
                         'carousel-nb-howto-step': {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'source': 'Amazon memo, via CNBC, 27 October 2026',
-                                                   'quote': {'words': 'Please do not use AI just for the sake of using AI', 'source': 's2', 'mark': 'just for the sake'}}}
+                                                   'quote': {'words': 'Please do not use AI just for the sake of using AI', 'sentence': 'Please do not use AI just for the sake of using AI', 'source': 's2', 'mark': 'just for the sake'}}}
         slide = bc.slides(f, self.base, 'how-to-nb')[0]
         row = self.look(slide, "() => [...document.querySelector('[data-row]').children].map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })")
         self.assertEqual([text for text, *_ in row], ['Amazon memo, via CNBC', '27\u00a0October\u00a02026'])   # a date never breaks

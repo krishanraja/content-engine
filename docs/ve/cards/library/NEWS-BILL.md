@@ -35,8 +35,10 @@ example/
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
   logos/meta-symbol.svg   Meta's symbol, the mark beside "60 TRILLION" on the tall cover
-  cover-assets/           not in the repository (media never is): put the two pictures here before drawing
-    crown.jpg             https://www.metmuseum.org/art/collection/search/189050 (a silver tiara, CC0), for every cover
+  trophy.py               cuts the trophy from the museum's photograph and sets it whole in the two shapes the covers need
+  cover-assets/           not in the repository (media never is): put the pictures here before drawing
+    trophy-wide.png       drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
+    trophy-tall.png       the same, for the tall covers and the carousel's first slide
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
 
@@ -51,15 +53,14 @@ python scripts/library/make_piece.py <piece> --set piece --look news-bill --deck
 python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --out <folder> --look news-bill
 ```
 
-A line that starts `look at this` is not a refusal, and it is not optional either: **answer every one before the
-hand-off**. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
-the middle is right. For a shortened quote, read the short one against the source's whole line, which the warning and
-`covers.json` (`quote`) print side by side, and lengthen it when the meaning moved. For
-`compare these words with the source`, open the address it prints and find the words there: every quote on a cover or a slide gets this line, and the
-receipts (`covers.json`, `bill-carousel.json`, `carousel-receipt.json` under `quotes`) keep the words, the outlet, the
-source's own entry and its address. The code checks that the outlet and the date printed are the named source's own
-entry and refuses them when they are not. It cannot read the page, so the words themselves are yours to compare. Every
-figure, picture and lone company mark gets a line of the same kind; "Every value it prints", below, says which.
+A maker prints two kinds of line, and they are not the same. **`compare`** lines come with every piece, a correct one
+included: each quote, figure and picture beside the entry and the address it is from, for you to open and read. They are
+the routine check (`compare these words with the source`), and the receipts keep them under `compare`. **`look at this`** lines come only when something is in
+doubt: a quote that was cut, a figure its source's entry does not hold, a picture nobody has a page for, a mark beside
+words that name nobody. A piece that records everything it prints gets none, so stop at each one and **answer it before
+the hand-off**. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
+the middle is right. For a cut quote, read what was left out, which the line gives in full, and lengthen the quote when
+the meaning moved. The code cannot open a page, so whether the page says what the piece recorded is yours to settle.
 
 `--review-dir` keeps the page and the picture of a file a gate held, which is how you see what went wrong.
 `tests/news_bill_example_test.py` holds the example and the two tables below to the code, and
@@ -72,14 +73,16 @@ figure, picture and lone company mark gets a line of the same kind; "Every value
   the piece's `cover-assets/`. It is never committed.
 - **On record or refused.** Beside every photograph, in `image_led.stills` and in `library.images`, write `artist`,
   `license` and `file_page`, or `made_for` when it was made for this piece. `covers.json` and the carousel's receipt
-  carry the credit lines under `credits`: **put them in the caption**. Four licences pass: the public domain, CC0, CC BY
-  with its version (`CC BY 4.0`), and one that was paid for, which needs `paid_licence: {"from", "reference", "date"}`
-  beside it. Non-commercial, no-derivatives, editorial, all rights reserved and unknown are refused, each in a plain
-  sentence, because a cover crops the picture and prints words over it for a business. A share-alike photograph is
-  refused, because what is made from it must carry its licence, unless `share_alike_accepted` holds Krish's own words
-  and their date.
+  carry the credit lines under `credits`: **put them in the caption**. The licence is one name from a whole list, written
+  exactly as its page writes it, and **nothing beside it**: `Public domain`, `Public Domain Mark 1.0`, `CC0`, `CC0 1.0`,
+  `CC0 1.0 Universal`, or `CC BY` with its version (`CC BY 4.0`). One more word ("CC0, claim disputed", "Public domain
+  (published 1931, renewal unclear)") is a doubt, and it is refused: settle it, or use another picture. A picture that was
+  bought needs `paid_licence: {"from", "reference", "date"}`. A share-alike photograph is refused, because what is made
+  from it must carry its licence, unless `share_alike_accepted` holds Krish's own words and their date. `made_for` keeps
+  its own credit, and never excuses a licence written beside it: a record that names both is held to both. A field nobody
+  reads is refused too, so no doubt can sit in one unseen.
 - **Which one.** One subject that belongs to the story, whole, calm round its edges, with some white in it. The example's
-  story is a race to be number one, and its picture is a crown. At 160 px a cover needs 10% clear colour and
+  story is a contest to be number one, and its picture is a trophy. At 160 px a cover needs 10% clear colour and
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
   The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
@@ -99,19 +102,22 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `cover.headline` (Substack) | the same | about 75 characters: 3 lines of 27. "A 14-word headline" was refused; ten words fit |
 | `image_led.wide_headline.youtube`, `.substack` | the same | one format's own headline, when the piece's is too long for it |
 | `image_led.proof_quote`, or `cover.proof.alt` written `<proof_caption>: <the source's line>` | one clause | 120 characters for the slides and tall covers |
+| `image_led.proof_sentence` | the source's whole sentence | needed when the quote is part of a sentence that neither the source's title nor `cover.proof.alt` holds whole. Copied from the page, never from memory |
+| `image_led.proof_cut_confirmed` | none | only for a cut that leaves out a word that limits or reverses the sentence: `{"printed", "left_out": [before, after], "by", "on"}`, written by the person who read both. It answers for that exact cut and no other |
 | `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote. A shortened quote is set in quotation marks with three dots wherever words were left out |
 | `image_led.proof_keep` | none | a list of runs of the quote's words that stay on one line together, when the chosen break parts them (`["stalking horse purchaser"]`). On a slide it is `quote.keep` |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
 | `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. Both must be the ones the named source's own entry in `sources` gives: a publisher or a date that is not there is refused |
 | `image_led.logo_names` | none | the company whose mark stands beside words that name nobody, when the story has several (see Logos) |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
+| `image_led.figure.sentence` | none | the source's own sentence that holds the figure, when its title does not |
 | `image_led.figure.caption` | what is counted, and who says so | about 60 characters |
 | `image_led.breaks.<format>` | the headline's own words as a list | where each line ends, when the chosen break reads badly. The receipt's `lines` say what was chosen |
 
 | Slide and slot in `library` | Role in the deck | Most characters | Lines | Needed |
 |---|---|---|---|---|
 | `carousel-nb-chart` `headline_1` | `glance` | 16 | 2 | yes |
-| `carousel-nb-chart` `data` | - | 60 blocks | - | yes |
+| `carousel-nb-chart` `data` | - | 60 blocks, when it names its whole | - | yes |
 | `carousel-nb-chart` `body_1` | `support` | 70 | 2 | yes |
 | `carousel-nb-chart` `source` | `source` | 32 | 1 | no |
 | `carousel-nb-chart` `logos` | - | 1 company | - | no |
@@ -120,7 +126,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `carousel-nb-document` `headline_1` | `glance` | 40 | 3 | yes |
 | `carousel-nb-why` `headline_1` | `glance` | 44 | 3 | yes |
 | `carousel-nb-why` `body_1` | `support` | 60 | 2 | no |
-| `carousel-nb-why` `data` | - | 60 blocks | - | no |
+| `carousel-nb-why` `data` | - | 60 blocks, and it must name its whole | - | no |
 | `carousel-nb-why` `why` | - | 2 to 7 whys | - | no |
 | `carousel-nb-why` `photo_1` | - | one picture | - | no |
 | `carousel-nb-why` `logos` | - | 4 companies | - | no |
@@ -139,8 +145,10 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `carousel-nb-howto-step` `logos` | - | 4 companies | - | no |
 
 Also in `library`: `order`, the set's inside templates in their own order, repeated whole; and for a quote on a slide,
-`quote: {"words", "source", "mark"}`, whose `source` is one of the keys of the piece's `sources` (the example has one,
-`s1`). `cover.proof.source` is one of those keys too.
+`quote: {"words", "sentence", "source", "mark"}`, whose `source` is one of the keys of the piece's `sources` (the example has
+one, `s1`) and whose `sentence` is the source's whole sentence. `cover.proof.source` is one of those keys too. A number is
+`data: {"rows": [{"n": 40}], "source": "s1", "sentence": "...", "whole": {"words": "staff who used the board", "number":
+"60", "unit": "staff"}}`; leave `whole` out and the number is set large with no bar.
 
 **The deck** (`deck.json`) is the format check's copy of the same words. `slides` runs cover, inside, close; each has
 its `template`, `text` keyed by role (the right-hand names above: `glance`, `support`, `source`, `takeaway`, `site`,
@@ -151,16 +159,21 @@ role, the entry says `"slot": "body_1"`. The words must be the same as the facts
 40, and not both at their longest: with a headline of three lines quote 90 characters or fewer, or the slide says it does
 not fit.
 
-**Bars.** Bars are drawn for a part of a whole ("40 of 60", "9%"). A number that is itself the whole ("$2.7 billion", "60
-trillion") draws none, because blocks that are all solid say nothing, and its words take the room on a band of the series
-colour. One block is one real unit, 60 at most, always in one row, so the solid part ends where the scale under it says.
-When the slide's words say a percentage the whole is always 100: 50 blocks of 2%, 20 of 5%, and for any other
-percentage one solid bar filled to exactly that share. A decimal figure ("$2.7 billion", "5.4%") is a number like any other and
-is never drawn in blocks; a rise ("30% more", "+7%") or more than all of something ("150%") is printed with no bar. The part is solid and the rest is outlined, in ink on a band of
-the series colour. The unit at the end of the scale is `rows[0].label` exactly as
-typed, 12 characters at most, with the magnitude and the currency the slide's words give the number; with no label it is those
-alone. A label holds no number of its own. A label
-of the scale that would stand within 24 px of its neighbour is left out, so two never read as one number.
+**Bars.** A bar is drawn only when the piece names the whole in its own field, `data.whole`: `words` (what it is a share
+of), `number` and `unit`. The slide's own words must say the same share ("40 of the 60 staff", "31% of queries"), so the
+drawing and the sentence cannot differ. **With no `whole` the number is set large and has no bar.** Nothing is worked out
+from the sentence: not the whole, not that a figure is a share, not a rise or a fall. A rise, a fall or a change ("prices
+rose 30%", "40% less", "a 30% raise") never gets a bar, whatever its field says, because it is not a part of anything. One
+block is one real unit, 60 at most, in one row, so the solid part ends where the scale under it says. A percentage is out of
+`100%`: 50 blocks of 2%, 20 of 5%, or for any other percentage one solid bar filled to exactly that share. The scale ends on
+the whole in full, with its multiplier, its currency and its unit ("60 million people", never "60 people"). A label within 24 px
+of its neighbour is left out, so two never read as one number.
+
+**The headline leads its counter.** On a numbered slide the counter ("2 of 5") is a small tool and the headline is the
+news. The approved picture's capitals are 170 px tall beside blocks of 298, and no slide falls under that proportion: the
+headline's size is settled first, and the counter takes what is left, at one height for all the numbered slides of a set.
+A slide on which the counter still outweighs its headline is refused. A why slide with no picture, mark or bar puts
+its support line in a cream band of its own, set large, so a thin slide is filled with words and not with blocks.
 
 **Logos.** A path in `cover.rows`, `cover.strip` or `tools` is read from the piece's folder. Where the folder keeps
 `logos/SAME-AS.txt` instead (one line each, `suno.svg: docs/plans/.../suno.svg`), the file named there is used. A
@@ -170,37 +183,46 @@ one row or two, whichever sets them larger. Where the number slide's headline al
 left out, and the slide's record says so under `notes`. So is a mark that would stand under 40% of its line's height,
 and one whose own small lettering (an awards body's full name under its symbol) would be too small to read beside the words.
 
-**Whose mark stands beside words.** The company those very words name. Words that name two take neither. Words that name
+**Whose mark stands beside words.** The company those very words name, and only by its symbol: a mark wider than 1.6
+times its height is the company's name in its own lettering, and it is never set beside that same name. Words that name two take neither. Words that name
 nobody take the story's only company, or the one in `image_led.logo_names` when it has several; with neither, no mark is
 drawn. It is never simply the first of a list.
 
 ### Every value it prints
 
-One rule holds each kind of value wherever it is printed: a cover, a slide, an article figure, or a cut. Nothing here can open a
-source's page. So what the code can compare it refuses, and what it cannot it prints as a `look at this` line that
-starts `compare`, `check` or `open`, for a person to answer. The rules are in `scripts/covers/bill_truth.py` and
-`scripts/covers/cover_facts.py`, and `tests/news_bill_tricks_test.py` gives each row a wrong value and draws it. **A new
-way for a wrong thing to pass is a new row in both.**
+**A maker prints or draws only what the piece states in a field. With no field it refuses, or it draws less.** It never
+works a value out from how a sentence reads: the words it does look for ("rose", "not", "only") can only refuse, and never
+let a value in. Every amount goes through one reader (`scripts/covers/bill_numbers.py`), which takes the number, its
+multiplier (k, m, bn, tn, or the words up to quadrillion), its currency and its unit as separate parts. Two amounts are the
+same only when every part is, however each is written ("two point seven billion" and "2.7bn"), and an amount it cannot read
+in full is refused. The rules are in `scripts/covers/bill_truth.py`, `bill_letters.py` and `cover_facts.py`.
+`tests/news_bill_tricks_test.py` keeps every wrong value a judge ever got through, and
+`tests/news_bill_property_test.py` builds thousands of pieces from a world whose truth it knows and looks for new ones.
 
-| Value | It must come from | Refused | What a person compares |
-|---|---|---|---|
-| The figure (`image_led.figure`, a slide's `data.rows[].n`) | A source of the piece, by its key. The bars draw the headline's own figure and no other | No source, a source the piece does not have, a number other than the headline's, the source's number in another magnitude or currency than its recorded entry | "compare this figure with the source", with the address, and whether the recorded entry holds the number |
-| The whole a bar is part of (`data.of`) | The slide's own words: "40 of 60", "of the 60 staff" | A whole the words do not state, or state as something else ("in 30 days"); a part larger than its whole | "compare the drawing with the words: 40 drawn out of 60" |
-| The unit (`data.rows[].label`, a magnitude, a currency, a percentage) | The words the figure stands in | A label with a number of its own, a percentage beside a count, a part and a whole in different magnitudes or currencies, a whole other than 100 for a percentage. A rise, or more than 100%, is never a share: the number slide prints it bare and a why slide refuses it | The same lines |
-| A date | The named source's own entry, read whole: `9 April 2026`, `9th April 2026` or `2026-04-09` | Another day, month or year; a day the calendar does not have; `09/04/2026`, which is two days to two readers; more than the entry says; an entry with no date at all | Whether the page gives the date its entry does |
-| An outlet, on the source line or in the words ("per CNBC") | The same entry | A name that is not that source's | The address |
-| A quote (`proof_quote`, `quote.words`) | The source's own words | A shorter one that starts or ends inside a word, leaves out the word that turns it round ("not lawful" cut to "lawful"), parts a number from its unit, or is not one unbroken run. A shorter one is printed in quotation marks with three dots where words were left out | "compare these words with the source", with the address, and the source's whole line beside a shortened one. A quote that opens in the middle of a sentence, with no longer line on record, says so |
-| A highlight (`proof_mark`, `quote.mark`, a slide's `mark`) | Whole words of the same quote or line | Words that are not there, or only inside another word ("AI" in "said"), or more than 60% of the quote | Whether it is the part that carries the story |
-| A company's mark (`cover.rows`, `tools`, `logo_names`, `logos`) | The company the words beside it name, from that company's own file | Words that name another company, a file named for another company, a file that is one solid block | A mark beside words that name nobody, and a name this repository does not know as that company's |
-| A picture and its credit | `artist`, `license` and `file_page` on record, or `made_for` | No record; a licence that is not one of the four; any word of doubt beside one ("disputed", "claimed", "unknown", "pending"); a printed credit that leaves out the artist | "open <the page> and check that it gives this picture as <the credit>" |
-| A bar on an article figure | The number printed in its own card | A solid part that is not that number, a bar drawn the other way round, parts that are not named | Each number, with the sentence of the article it is from |
-| The largest words on a page | Something the page has not said yet | A figure that repeats the headline or its own caption, a prompt that repeats the step or the quote, an article figure whose largest type repeats its headline | Nothing |
-| A landing's figure (`landing.shows`, `landing.open_question`) | What he says in that cut, whichever way the transcript writes it | A figure he never says, or says in another unit | "compare landing.shows with what he says". A landing that states no figure is his own signed line and gets no check |
-| A caption's words | The take's transcript, in order | Nothing typed reaches a caption | The cut is heard against its script (`AGENTS.md`, "Start route", 6) |
-| A letter | The two typefaces | A letter neither has, which a browser would print in another face; an accent or a tail that touches the line, the mark or the band beside it | Nothing |
+| Value | The field it comes from | With no field, or a wrong one |
+|---|---|---|
+| A figure on a cover | `image_led.figure`: `value`, `caption`, `source`, and `sentence` when the source's title does not hold it | No source: refused. Another amount in the source's recorded words, in any part (magnitude, currency, unit): refused. No recorded words that hold it: a `look at this` line says so, and any other figure in the source's title is named in full |
+| A number on a slide | `data.rows[0].n`, equal to the first figure of the slide's own headline; `data.source`; `data.sentence` | Another number than the headline's: refused. An amount that cannot be read in full: refused |
+| A bar and its whole | `data.whole`: `words`, `number`, `unit`, and the slide's words say the same share | No `whole`: the number is set large with no bar, and a why slide leaves `data` off. A whole the words do not say, a rise, a fall or a change: refused |
+| The label at the end of a scale | `data.whole.number` and `data.whole.unit`, printed in full | There is no other way to write one: `rows[0].label` and a bare `data.of` are refused |
+| A date | The named source's own entry, read whole: `9 April 2026`, `9th April 2026` or `2026-04-09` | Another day, month or year, `09/04/2026` (two days to two readers), or more than the entry says: refused. An entry with no date: refused |
+| An outlet, on the source line or in the words ("per CNBC", "Reuters reports") | The same entry | A name that is not that source's: refused |
+| A quote | `proof_quote` or `quote.words`, and the source's whole sentence in `image_led.proof_sentence`, `quote.sentence`, `cover.proof.alt` or the source's title | No whole sentence on record: refused. Equal to it: printed plain. Shorter: dots show each cut, and a `look at this` line gives what was left out. A cut that leaves out a word that limits or turns the sentence round (not, never, no, only, unless, until, if, except, without): refused until a person confirms that exact cut in `proof_cut_confirmed` or `quote.cut_confirmed` |
+| A highlight | `proof_mark`, `quote.mark` or a slide's `mark`: whole words of that quote or line, 60% of it at most | Words that are not there, or only inside another word: refused |
+| A company's mark | Its file in `cover.rows`, `cover.strip` or `tools`, and the words beside it, or `logo_names` | Words that name another company, a file named for another, a solid block: refused. Words that name nobody: a `look at this` line |
+| A picture and its licence | `artist`, `license` (one exact name from the list above) and `file_page`; or `made_for` | No record, or one more word beside the licence: refused. The same picture twice in a deck: refused |
+| The number of a numbered slide | `why`: `n` and `of` | Two slides with one number, or a count that does not go up by one: refused |
+| A number on an article figure | The article, in every part | A number the article does not give in full: refused |
+| A bar on an article figure | `data-figure`, `data-whole` and `data-of` on the bar (`data-unit` for a count), and one sentence of the article that says that share | Any of them missing: refused, so take the bar off and set the number large. A solid part of another width, or two parts with no names: refused |
+| The largest words on a page | Something the page has not said yet | A repeat of the headline, the caption, the step or the quote: refused |
+| A landing's figure | What he says in that cut, in digits or in words | A figure he never says, or says in another multiplier, currency or unit: refused. A landing with no figure is his own signed line and gets no check |
+| A caption's words | The take's transcript, in order | Nothing typed reaches a caption. The cut is heard against its script (`AGENTS.md`, "Start route", 6) |
+| A letter | The two typefaces | One that neither holds: refused by every maker, article figures and the email included. An accent or a tail that touches what is beside it: refused |
 
-What this does not do: it does not know every company (a mark beside words that name an unlisted one is put to a person as a
-mark beside words that do not name it), and it does not know whether a source's page says what the piece recorded.
+**What this cannot do.** It does not know whether a source's page says what the piece recorded, so a person opens it. A
+sentence recorded wrong by hand passes as recorded. It does not know every company or every outlet: a name on none of its
+lists is put to a person or not seen. A cut that turns a sentence round with none of the words it looks for is shown to a
+person with what was left out, and is not refused.
 
 ### What a refusal means
 
@@ -219,22 +241,28 @@ mark beside words that do not name it), and it does not know whether a source's 
 | `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
 | `160 px light` | A photograph with some white in it |
 | `160 px colour`, `160 px contrast` | A more colourful, or a plainer, photograph |
-| `No licence is on record`, `The licence of the photograph ... is not known`, `is CC BY-SA` | See Photographs |
+| `No licence is on record`, `The licence of the photograph ...` | See Photographs |
 | `The tall covers need a figure or the source's own words` | Add `image_led.figure` (its value, caption and source), or `image_led.proof_quote` with its source |
 | `The last published piece used the receipt cover on its tall covers` | The look never repeats a cover two pieces running: add the other kind, a figure or a quote, as the message says |
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
 | `The words leave 180 px of their band empty and the most is 120 px` | Write a longer figure caption, or name the company in `cover.rows` |
 | `overflows at the smallest size (52 px)` | The message names the field, its length and how many characters the room holds: shorten that field to it |
 | `The figure caption leaves no room for the brand mark beside it` | Shorten `image_led.figure.caption` |
-| `the labels of the scale run into each other` | Use a shorter unit in `data.rows` `label` |
-| `a percentage is out of 100` | Set `data.of` to 100 or leave it out |
-| `the bars would show 50, which the slide's own words do not state` | The number on the bars is the one in the slide's headline |
-| `the slide's own words do not state 60` | Say the whole on the slide ("of the 60 staff"), or leave `data.of` out |
-| `not counted in one unit`, `some of these bars are percentages and some are counts` | One scale counts one thing: write both numbers in the same unit, or leave the bars off |
-| `its source's recorded entry says 60 billion` | Open the page and correct whichever is wrong, the figure or the entry |
-| `starts or ends inside a word`, `turns the meaning round` | Cut the quote between words, and keep the "not" |
+| `the labels of the scale run into each other` | Use a shorter `data.whole.unit` |
+| `needs its whole named in full` | Write `data.whole` with `words`, `number` and `unit`, or leave the bar out |
+| `label is gone` | The unit stands in `data.whole.unit`, so the scale and the words cannot differ |
+| `is never a share of a whole` | A rise, a fall or a change: leave `data.whole` out, and the number is set large |
+| `states no figure` | The number a slide draws is the first figure of its own headline |
+| `cannot be read in full as an amount` | Write the number, its multiplier and its unit: `60 trillion`, `$2.7 billion`, `31%` |
+| `its source's recorded entry says` | Open the page and correct whichever is wrong, the figure or the entry |
+| `no whole sentence is on record` | Open the page, copy the sentence the quote is from, word for word, into `image_led.proof_sentence` or `quote.sentence` |
+| `starts or ends inside a word` | Cut the quote between words |
+| `cut_confirmed` | The cut leaves out a word that limits or reverses the sentence. Quote it whole, or have a person read both and confirm that exact cut |
+| `A deck shows each picture once` | Use another picture on one of the two slides, or none |
+| `numbered slides count up by one` | Number the slides 1, 2, 3 out of one whole |
+| `the counter outweighs the headline` | Shorten the headline, so it is set larger |
 | `is one day to one reader and another to the next` | Write the date as `9 April 2026` or `2026-04-09` |
-| `carries a doubt` | Settle the licence on the picture's own page, or use another picture |
+| `has other words beside the licence's own name` | Settle the licence on the picture's own page and write its name alone, or use another picture |
 | `the mark is Meta's and the words beside it name Google` | Use that company's mark, or none |
 | `is one solid block` | The logo file has a background. Use one on a clear ground |
 | `has no "..."` (a letter) | Neither typeface has that character: spell the word in Latin letters |
@@ -290,11 +318,13 @@ What a builder needs to know:
   evidence or receipt cover in this look, and the next family is picked. `image_led.proof_mark` names the clause
   that takes the solid block: words from the quote, always given, 60% of it at most. The block covers a full stop or a
   quote mark that follows the clause.
+- **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the
+  headline leaves room for them, so it can still be read as a stamp.
 - **No cover with a face.** The portrait family is never picked in this look and `news_bill.document` refuses it.
 - **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
   (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
-  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026). On YouTube its left edge meets a word of the
-  headline above it, or it follows the source line.
+  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026). On YouTube it always stands in one
+  place, its right edge at x 1060, so covers side by side read as one set; the line before it takes the room that leaves.
 
 - **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
   measure, fill the height, and break where the sentence does: after a comma or a full stop when both lines stay over
@@ -316,9 +346,8 @@ What a builder needs to know:
   video's length (`make_covers.safe_area`, on with the crop holds; v5 is as it was).
 - **Where the subject sits.** `image_led.positions` gives one format its own `[x, y]` when a crop three times as wide
   as another needs it: `{"carousel": [50, 55]}`.
-  **A tall cover never cuts its subject in two.** The photograph shows over the words and under them, so a tall subject
-  would lose its middle and leave a piece above the headline. Where anything stands in the strip over the words, the
-  strip is flat series colour and the photograph is shown whole under them (`news_bill.crosses`).
+  **A tall cover never cuts its subject in two.** The strip over the words is flat series colour on every tall cover, and
+  the photograph is shown whole under them (`news_bill.STRIP`).
   **Nothing in the picture is cut through the middle** (the floor's "every element whole"): the wide number strip is more
   than four times as wide as it is tall, so give it a part of the picture that fits whole, a sign's name and not half its
   symbol, and render again, because another crop has another `busy` score.
@@ -420,7 +449,8 @@ step types the approved words into Substack's own editor, which sets them in its
 and pictures readers get are these; the coloured bands, Anton and Epunda Slab are not.
 
 - Every word is the package's own or one the plain preview already prints. Headlines are real text, sized from Anton's
-  own widths so the breaks chosen at 600 px hold on a phone.
+  own widths so the breaks chosen at 600 px hold on a phone. One that would stand under 32 px is refused with the word that
+  is too long, and so is a letter the typefaces do not hold.
 - Monday is butter, Wednesday lilac, Friday coral, the series colours; every other section is cream, the opener mint
   under the locked mark on a band of ink, the foot ink. A contents line that opens on a day ("Monday: ...") takes that day's row.
 - A piece with a figure or a photograph (`figure`) shows it alone under the headline. A piece with only its `cover` opens
@@ -444,9 +474,11 @@ compile. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the s
 question as a bill. On the tall frame its words keep to x 100 to 860 and end by y 1320, clear of every button and caption
 in `config/channel-safe-zones.json`. The band stands over his hair or at least 80 px under his chin, by the beat's own face
 box. That box stops near his hairline, so over his head the band leaves a fifth of the box's height clear. Where little
-room is left over his hair each line of the question grows by itself until it fills the measure: on his 29 November take
-"What would you count instead?" is two lines of 95 px across 70% of it, over a `shows` of 44 px. The
-landing states no figure he does not say in the cut. The picture he approved put its words under Instagram's caption
+room is left over his hair the question's lines are set to one narrower width, so they still make a block with two straight
+sides. On his 29 November take the band has 297 px over his hair, and "What would you count instead?" is two lines of 633 px
+in a measure of 760, over a `shows` line of 44 px. Filling the whole measure there would mean a smaller `shows` line or a
+band on his hair, and neither limit moves. The landing states no figure he does not say in the cut, in every part: its
+number, its multiplier, its currency and what it counts. The picture he approved put its words under Instagram's caption
 and its band on his chin.
 
 ## Article figures and the private review pages
@@ -454,13 +486,17 @@ and its band on his chin.
 - **Figures.** A figure in this look links `scripts/pages/figure-news-bill.css` in place of `figure.css` and names its
   series colour on the page (`<html class="coral">`; butter, lilac, coral or mint). Same class names, same 1200 px page,
   same checks and same renderer (`node scripts/pages/render_figure.mjs`). The headline is a bill on a band of the series
-  colour, the page is cream, columns stand under an ink rule in place of rounded cards, a bar is drawn to the true
-  ratio, and what got better takes the solid block. **Solid ink is one thing on every figure: the number printed beside the bar.** A share of 31% is solid to 31%
-  and a fall of 30% is solid to 30%, and both parts are named under the bar, so neither can be read the other way round:
-  `<div class="bar"><i style="width:30%"></i></div><div class="parts"><span>Gone</span><span>Still there</span></div>`.
-  `figure_check.py` refuses a bar that breaks either rule, and prints the sentence of the article each number is from. A figure already drawn with `figure.css` is not touched. `render_figure.mjs` measures the words
+  colour, the page is cream, columns stand under an ink rule in place of rounded cards, and what got better takes the solid
+  block. **A bar states its number and its whole on itself**, and one sentence of the article says that the one is a share of
+  the other. Solid ink is that number, and both parts are named under it:
+  `<div class="bar" data-figure="31%" data-whole="100%" data-of="searches"><i style="width:31%"></i></div>` and
+  `<div class="parts"><span>opened a result</span><span>did not</span></div>`. A count adds `data-unit`. **A rise, a fall or a
+  change never takes a bar**: "30% fewer queries" is set large with none. `figure_check.py` refuses a bar without its fields,
+  a number the article does not give in every part and a letter the typefaces do not hold, and prints the sentence of the
+  article each number is from. A figure already drawn with `figure.css` is not touched. `render_figure.mjs` measures the words
   of a News Bill figure once its typefaces are loaded, and refuses a number that runs past the page's margin, naming it and by how many px. A figure that also goes in the
-  Saturday email is shown at under a third of its width on a phone, so its smaller lines are set at 40 px or more.
+  Saturday email is shown at under a third of its width on a phone: name `phone` on the page (`<html class="lilac phone">`)
+  and no line is set under 46 px, which is 13 px there.
 - **Review pages.** A carousel or a pack made in this look is reviewed in it: `scripts/carousel_review.py` reads the
   look from the deck's set, `scripts/post-pack/pack_review.py` from the pack's `covers.json`. The pages, controls and
   words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.

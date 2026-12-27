@@ -23,13 +23,13 @@ PAGE = (LIBRARY / 'NEWS-BILL.md').read_text(encoding='utf-8')
 
 
 def lay_out(base):
-    """The example's folder with stand-ins for the two pictures the page says to fetch: a bright room, and an object
+    """The example's folder with stand-ins for the pictures the page says to fetch: a bright room, and an object
     on a clear ground."""
     shutil.copytree(EXAMPLE, base)
     (base / 'cover-assets').mkdir()
     room = Image.new('RGB', (1600, 1067), '#F2F1EA')
     ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
-    for name in ('crown.jpg',):
+    for name in ('trophy-wide.png', 'trophy-tall.png'):
         room.save(base / 'cover-assets' / name)
     rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
     ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
@@ -56,11 +56,11 @@ class NewsBillExampleTest(unittest.TestCase):
 
     def test_no_media_is_committed_and_every_logo_line_leads_to_a_file(self):
         # A company's symbol is a small drawing, not media: it is here so the example draws the samples exactly.
-        self.assertEqual({p.name for p in EXAMPLE.rglob('*') if p.is_file()}, {'cover-facts.json', 'deck.json', 'SAME-AS.txt', 'meta-symbol.svg'})
+        self.assertEqual({p.name for p in EXAMPLE.rglob('*') if p.is_file()}, {'cover-facts.json', 'deck.json', 'SAME-AS.txt', 'meta-symbol.svg', 'trophy.py'})
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
-        for name in ('crown.jpg', 'rat.png'):
+        for name in ('trophy-wide.png', 'trophy-tall.png', 'trophy.py', 'rat.png'):
             self.assertIn(name, PAGE)
 
     def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
@@ -78,7 +78,7 @@ class NewsBillExampleTest(unittest.TestCase):
 
     def test_every_refusal_the_page_explains_is_one_the_code_gives(self):
         code = ' '.join((ROOT / f).read_text(encoding='utf-8') for f in (
-            'scripts/covers/news_bill.py', 'scripts/covers/cover_facts.py', 'scripts/covers/make_covers.py', 'scripts/carousel_layout.py',
+            'scripts/covers/news_bill.py', 'scripts/covers/cover_facts.py', 'scripts/covers/bill_truth.py', 'scripts/covers/bill_numbers.py', 'scripts/covers/bill_letters.py', 'scripts/covers/make_covers.py', 'scripts/carousel_layout.py',
             'scripts/covers/templates/news-bill/bill-fit.js', 'scripts/library/bill_carousel.py', 'scripts/library/make_piece.py',
             'scripts/carousel_make.py')).replace("\\'", "'")
         code = re.sub(r"['\"]\s*\n\s*f?['\"]", '', code)
@@ -87,7 +87,9 @@ class NewsBillExampleTest(unittest.TestCase):
                        'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at the smallest size (',
                        'leaves no room for the brand mark beside it', 'the labels of the scale run into each other', "the source's own entry gives",
                        'compare these words with the source',
-                       'a percentage is out of 100', "which the slide's own words do not state", 'has no logo file in the piece',
+                       'has no logo file in the piece', 'needs its whole named in full', 'is never a share of a whole', 'label is gone', 'cannot be read in full as an amount',
+                       'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',
+                       'the counter outweighs the headline', "has other words beside the licence's own name", 'states no figure', "its source's recorded entry says",
                        'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
                        'give the deck for this piece', 'he tall covers need a figure or the source\'s own words', 'his quote will not set evenly',
                        'of their band empty and the most is 120 px', 'The licence of the photograph', 'look at this'):

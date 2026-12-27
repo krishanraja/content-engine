@@ -724,6 +724,8 @@ def news_bill(facts_file, set_name, out_dir, deck, pack_only):
     (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     for path in written:
         print(f'Wrote {path}')
+    for note in bill_carousel.compare_with(records):
+        print(f'compare: {note}')
     for note in bill_carousel.look_at(records):
         print(f'look at this: {note}')
     print('The first slide comes from scripts/covers/make_covers.py --look news-bill. These slides have no receipt: a '

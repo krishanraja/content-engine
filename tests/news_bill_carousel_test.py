@@ -230,7 +230,8 @@ class FillTest(unittest.TestCase):
         self.assertEqual([s['template'] for s in drawn], ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why',
                                                           'carousel-nb-why', 'carousel-nb-close'])
         self.assertEqual(drawn[1]['quote'], {'words': QUOTE, 'mark': 'compete <to be> the top user', 'source': 's1', 'outlet': 'The Journal, 9 April 2026',
-                                             'source_entry': 'The Journal, 9 April 2026', 'address': 'https://example.org/a'})
+                                             'source_entry': 'The Journal, 9 April 2026', 'address': 'https://example.org/a',
+                                             'sentence': QUOTE, 'cut': [False, False], 'left_out': ['', '']})
         # With no ladder in the facts, the meter says which why of this carousel's whys.
         self.assertEqual([s['why'] for s in drawn[2:4]], [{'n': 1, 'of': 2}, {'n': 2, 'of': 2}])
         self.assertEqual(bc.binding_problems(deck(), drawn), [])
@@ -248,7 +249,9 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: f['library']['carousel-nb-document'].update(source='The Post, 9 April 2026'), 'carousel-nb-document.source')
         self.refused(lambda f: f['library']['carousel-nb-document'].update(source='The Journal, 8 April 2026'), 'the date in')
         self.refused(lambda f: f['sources'].update(s1=['The Post, 9 April 2026', 'https://example.org/a']), 'carousel-nb-document.source')
-        note = bc.look_at([{'slide': 3, 'quote': bc.slides(facts(), self.base, 'piece-nb')[1]['quote']}])
+        slide = bc.slides(facts(), self.base, 'piece-nb')[1]
+        note = bc.compare_with([{'slide': 3, **slide}])
+        self.assertEqual(bc.look_at([{'slide': 3, **slide}]), [])   # a whole quote is compared, and nothing is in doubt
         self.assertEqual(len(note), 1)
         for part in ('slide 3: compare these words with the source', QUOTE, 'The Journal, 9 April 2026', 'https://example.org/a'):
             self.assertIn(part, note[0])
@@ -256,7 +259,7 @@ class FillTest(unittest.TestCase):
     def test_a_how_to_step_says_whose_words_it_quotes(self):
         f = facts()
         step = {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'source': 'The Journal, 9 April 2026',
-                'quote': {'words': 'Staff were ranked by use', 'source': 's1', 'mark': 'ranked by use'}}
+                'quote': {'words': 'Staff were ranked by use', 'sentence': 'Staff were ranked by use.', 'source': 's1', 'mark': 'ranked by use'}}
         f['library'] = {'order': ['carousel-nb-howto-step'], 'carousel-nb-howto-step': step, 'carousel-nb-close': f['library']['carousel-nb-close']}
         drawn = bc.slides(f, self.base, 'how-to-nb')[0]
         self.assertEqual(drawn['quote']['outlet'], 'The Journal, 9 April 2026')
@@ -272,41 +275,53 @@ class FillTest(unittest.TestCase):
         import io
         out = self.base / 'made'
         out.mkdir()
-        quote = {**bc.slides(facts(), self.base, 'piece-nb')[1]['quote'], 'words': 'It\u2019s the top user'}
+        slide = bc.slides(facts(), self.base, 'piece-nb')[1]
+        quote = {**slide['quote'], 'words': 'It\u2019s the top user'}
         real = bc.build
         self.addCleanup(setattr, bc, 'build', real)
         (out / 'carousel').mkdir()
         (out / 'carousel/slide-03.png').write_bytes(b'x')
-        bc.build = lambda *a, **k: (None, [{'slide': 3, 'template': 'carousel-nb-document', 'file': 'carousel/slide-03.png', 'quote': quote}])
+        bc.build = lambda *a, **k: (None, [{'slide': 3, 'template': 'carousel-nb-document', 'file': 'carousel/slide-03.png', 'quote': quote,
+                                                  'compare': slide['compare'], 'doubts': ['this one is in doubt']}])
         said = io.StringIO()
         with contextlib.redirect_stdout(said):
             make_piece.news_bill(self.base / 'cover-facts.json', 'piece-nb', out, None, False)
-        self.assertIn('look at this: slide 3: compare these words with the source: "It\u2019s the top user" printed as The Journal, 9 April 2026, '
-                      'from https://example.org/a', said.getvalue())
+        # What is compared on every carousel reads apart from what is in doubt about this one.
+        self.assertIn(f'compare: slide 3: compare these words with the source: "{QUOTE}" printed as The Journal, 9 April 2026, from https://example.org/a', said.getvalue())
+        self.assertIn('look at this: slide 3: this one is in doubt', said.getvalue())
         kept = (out / 'bill-carousel.json').read_text(encoding='utf-8')
         self.assertIn('It\u2019s the top user', kept)
         self.assertEqual(json.loads(kept)['slides'][0]['quote']['address'], 'https://example.org/a')
 
     def test_bars_draw_only_a_sourced_number_the_slide_states(self):
-        self.refused(lambda f: f['library']['carousel-nb-chart'].pop('data'), 'needs its number from the piece')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].pop('source'), 'a number with no source')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(source='s9'), 'a number with no source')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 61}], of=62), 'a whole number from 1 to 60')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 0}]), 'a whole number from 1 to 60')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 59}]), 'do not state')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(of=59), 'the whole the bars are out of')
-        # A number that is its own whole draws no blocks, so any number the slide states may stand there, "$2.7 billion" too.
+        chart = lambda f: f['library']['carousel-nb-chart']
+        self.refused(lambda f: chart(f).pop('data'), 'needs its number from the piece')
+        self.refused(lambda f: chart(f)['data'].pop('source'), 'a number with no source')
+        self.refused(lambda f: chart(f)['data'].update(source='s9'), 'a number with no source')
+        for n in (59, 61, 0):
+            self.refused(lambda f: chart(f)['data'].update(rows=[{'n': n}]), 'the headline says 60 trillion')
+        self.refused(lambda f: chart(f)['data'].update(rows=[{'n': 60}, {'n': 60}]), 'draws one number')
+        self.refused(lambda f: chart(f)['data'].update(of=59), 'a bar needs its whole named in full')
+        self.refused(lambda f: chart(f)['data'].update(note='estimated'), 'which nothing reads')
+        # More blocks than a phone can count are refused, and so is a part in another multiplier than its whole.
+        def counted(f, said, n, whole, body): chart(f).update(headline_1=said, body_1=body, data={'rows': [{'n': n}], 'source': 's1', 'whole': {'words': 'staff asked', 'number': whole, 'unit': 'staff'}})
+        self.refused(lambda f: counted(f, '61 staff', 61, '62', 'of the 62 staff asked quit'), 'whole numbers from 1 to 60')
+        self.refused(lambda f: counted(f, '2.5 million', 2.5, '4 million', 'of the 4 million staff asked quit'), 'whole numbers from 1 to 60')
+        self.refused(lambda f: counted(f, '40 thousand', 40, '1 million', 'of the 1 million staff asked quit'), 'in one multiplier')
+        # A number with no whole draws no blocks, so any number the slide states may stand there, "$2.7 billion" too.
         f = facts()
-        f['library']['carousel-nb-chart'].update(headline_1='$2.7 billion', data={'rows': [{'n': 2.7}], 'source': 's1'})
-        self.assertEqual(bc.slides(f, self.base, 'piece-nb')[0]['data'], {'rows': [{'n': 2.7, 'label': ''}], 'of': 2.7, 'source': 's1'})
-        self.refused(lambda f: f['library']['carousel-nb-chart'].update(headline_1='$2.7 billion', data={'rows': [{'n': 2.8}], 'source': 's1'}), 'do not state')
+        chart(f).update(headline_1='$2.7 billion', data={'rows': [{'n': 2.7}], 'source': 's1'})
+        self.assertEqual({k: bc.slides(f, self.base, 'piece-nb')[0]['data'][k] for k in ('said', 'of')}, {'said': '$2.7 billion', 'of': None})
+        self.refused(lambda f: chart(f).update(headline_1='$2.7 billion', data={'rows': [{'n': 2.8}], 'source': 's1'}), 'the headline says')
+        # What cannot be read in full is refused, never guessed at.
+        for said in ('60 trillion+', '3 to 5 million', '60 m', '60 zillion'):
+            self.refused(lambda f: chart(f).update(headline_1=said, data={'rows': [{'n': 60}], 'source': 's1'}), 'cannot be read in full')
+        # A numbered slide draws a bar only with its whole named.
+        why = lambda f, **more: f['library']['carousel-nb-why'][0].update(headline_1='40 of 60 staff quit it', data={'rows': [{'n': 40}], 'source': 's1', **more})
+        self.refused(lambda f: why(f), 'a bar needs its whole')
         f = facts()
-        f['library']['carousel-nb-why'][0].update(data={'rows': [{'n': 20, 'label': '1985, about 20 seconds'}, {'n': 5, 'label': '2015, about 5'}],
-                                                      'source': 's1'})
-        f['library']['carousel-nb-why'][0].pop('body_1')
-        drawn = bc.slides(f, self.base, 'piece-nb')
-        self.assertEqual(drawn[2]['data']['of'], 20)
-        self.assertEqual(bc.deck_roles(drawn[2])['label'], '1985, about 20 seconds 2015, about 5')
+        why(f, whole={'words': 'staff', 'number': '60', 'unit': 'staff'})
+        self.assertEqual(bc.slides(f, self.base, 'piece-nb')[2]['data']['of'], 60)
 
     def test_evidence_is_the_sources_own_words_and_names_a_source_of_the_piece(self):
         self.refused(lambda f: f['cover']['proof'].update(alt='A screenshot of a dashboard'), 'this piece records none')
@@ -323,53 +338,68 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: f['image_led'].update(proof_mark=QUOTE), 'the marked clause covers 100% of the quote')
 
     def test_a_percentage_is_out_of_a_hundred_and_says_what_a_block_is_worth(self):
-        def share(n, said, **more):
+        staff = {'words': 'staff asked', 'number': '100%', 'unit': '%'}
+        def share(n, whole=staff, body='of staff asked had used it', **more):
             f = facts()
-            f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [{'n': n}], 'source': 's1', **more})
+            f['library']['carousel-nb-chart'].update(headline_1=f'{n}%', body_1=body, data={'rows': [{'n': n}], 'source': 's1', **({'whole': whole} if whole else {}), **more})
             return f
-        chart = bc.slides(share(50, '50% AI'), self.base, 'piece-nb')[0]
-        self.assertEqual(chart['data'], {'rows': [{'n': 50, 'label': ''}], 'of': 100, 'source': 's1', 'block': 2})
-        body = bc.document(chart, share(50, '50% AI'), '#FF6A4D').split('</style>', 1)[1]
+        chart = bc.slides(share(50), self.base, 'piece-nb')[0]
+        self.assertEqual((chart['data']['of'], chart['data']['block'], chart['data']['whole']), (100, 2, staff))
+        body = bc.document(chart, share(50), '#FF6A4D').split('</style>', 1)[1]
         self.assertEqual((body.count('<rect '), body.count('fill="none"')), (50, 25))
         self.assertIn('1 block = 2%', body)
         self.assertIn('>100%<', body)
-        # The words after the figure are a bill, never a unit: nothing on the scale repeats them, in any case.
-        self.assertNotIn(' ai<', body)
-        self.assertIn('<span class="ln">50% AI</span>', body)
-        self.assertEqual(body.count('AI<'), 1)
+        self.assertIn('<span class="ln">50%</span>', body)
+        # The same words with no whole in a field are a number, large, and nothing is drawn.
+        bare = bc.document(bc.slides(share(50, None), self.base, 'piece-nb')[0], share(50, None), '#FF6A4D').split('</style>', 1)[1]
+        self.assertEqual((bare.count('<rect '), 'data-scale' in bare.split('<script>')[0]), (0, False))
         for n, worth, blocks, lit in ((45, 5, 20, 9), (82, 2, 50, 41)):
-            one = bc.slides(share(n, f'{n}% AI'), self.base, 'piece-nb')[0]
-            drawn = bc.document(one, share(n, f'{n}% AI'), '#FF6A4D').split('</style>', 1)[1]
+            one = bc.slides(share(n), self.base, 'piece-nb')[0]
+            drawn = bc.document(one, share(n), '#FF6A4D').split('</style>', 1)[1]
             self.assertEqual((one['data']['block'], drawn.count('<rect '), drawn.count('<rect ') - drawn.count('fill="none"')), (worth, blocks, lit))
         # A percentage that blocks of 2% or 5% cannot show is one bar over the same scale, filled to exactly that share. Two
         # rows of blocks over one scale showed 37% ending at 74 (26 December).
         for n in (7, 31, 37):
-            f = share(n, f'{n}% AI')
+            f = share(n)
             drawn = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1]
             self.assertEqual(re.findall(r'<rect width="([\d.]+)%" height="100%"/>', drawn), [f'{n:.4f}'])
             self.assertIn('>50%<', drawn)
             self.assertNotIn('1 block', drawn)
-        for whole in (60, 50, 120):
+        for number, unit in (('60', 'staff'), ('50%', '%'), ('120%', '%')):
             with self.assertRaisesRegex(bc.BillError, 'a percentage is out of 100'):
-                bc.slides(share(50, '50% AI', of=whole), self.base, 'piece-nb')
+                bc.slides(share(50, {'words': 'staff asked', 'number': number, 'unit': unit}), self.base, 'piece-nb')
+        # The words say of what, and a rise, a fall or a change is no share, whatever the field says.
+        for text, why in (('of the staff said yes', 'do not say "50% of staff asked"'), ('more of staff asked said yes this year', 'never a share'),
+                          ('off for staff asked to pay', 'never a share'), ('is the fall in use among staff asked', 'never a share')):
+            with self.subTest(text), self.assertRaisesRegex(bc.BillError, why):
+                bc.slides(share(50, body=text), self.base, 'piece-nb')
 
-    def test_the_scale_prints_a_unit_only_from_the_rows_own_label(self):
-        def scale(said, row, body=None, **more):
+    def test_the_scale_prints_only_the_unit_the_whole_states(self):
+        def scale(said, n, whole=None, body=None, **more):
             f = facts()
             if body:
                 f['library']['carousel-nb-chart']['body_1'] = body
-            f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [row], 'source': 's1', **more})
-            body = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1].split('<script>', 1)[0]
-            return re.findall(r'white-space:nowrap">([^<]*)<', body)
-        self.assertEqual(scale('60 trillion', {'n': 60}), [])   # a number that is the whole draws no bars, so no scale
-        self.assertEqual(scale('40 of 60', {'n': 40}, of=60), ['0', '20', '40', '60'])
-        self.assertEqual(scale('40 of 60', {'n': 40, 'label': 'trillion'}, of=60), ['0', '20', '40', '60 trillion'])
-        # The whole is one the slide's own words state: a scale to 6 under words that never say 6 is refused.
-        with self.assertRaisesRegex(bc.BillError, "the slide's own words do not state 6"):
-            scale('2 BLOCKED', {'n': 2}, of=6)
-        self.assertEqual(scale('2 BLOCKED', {'n': 2}, of=6, body='of the 6 it was asked about'), ['0', '2', '4', '6'])
-        self.assertEqual(scale('2 BLOCKED', {'n': 2, 'label': 'AI apps'}, of=6, body='of the 6 it was asked about')[-1], '6 AI apps')
-        self.refused(lambda f: f['library']['carousel-nb-chart']['data'].update(rows=[{'n': 60, 'label': 'trillion tokens'}]), '12 characters or fewer')
+            f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [{'n': n}], 'source': 's1', **({'whole': whole} if whole else {}), **more})
+            page = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1].split('<script>', 1)[0]
+            return re.findall(r'white-space:nowrap">([^<]*)<', page), page.count('<rect ')
+        self.assertEqual(scale('60 trillion', 60), ([], 0))
+        # The words may say "of the 60": with no whole in its own field there is no bar and no scale.
+        self.assertEqual(scale('40 staff', 40, body='of the 60 who used the board quit it'), ([], 0))
+        self.assertEqual(scale('40 staff', 40, {'words': 'staff who used the board', 'number': '60', 'unit': 'staff'}, 'of the 60 who used the board quit it'),
+                         (['0', '20', '40', '60 staff'], 60))
+        self.assertEqual(scale('2 apps', 2, {'words': 'apps it was asked about', 'number': '6', 'unit': 'apps'}, 'of the 6 it was asked about')[0], ['0', '2', '4', '6 apps'])
+        self.assertEqual(scale('40 million', 40, {'words': 'people who used the board', 'number': '60 million', 'unit': 'people'},
+                               'of the 60 million people who used the board')[0][-1], '60 million people')
+        for body, whole, why in (('of the 60 who used the board quit it', {'words': 'staff who used it', 'number': '50', 'unit': 'staff'}, 'do not say "40 of 50 staff"'),
+                                 ('left in 30 days, or 60 weeks, of the team', {'words': 'the team', 'number': '60', 'unit': 'staff'}, 'do not say "40 of 60 staff"'),
+                                 ('of the 60 who used the board quit it', {'words': 'staff who used the board', 'number': '60'}, 'in words, with its number and its unit'),
+                                 ('of the 60 who used the board quit it', {'words': 'contractors who used it', 'number': '60', 'unit': 'staff'}, 'says "contractors", which the page does not')):
+            with self.subTest(whole=whole), self.assertRaisesRegex(bc.BillError, why):
+                scale('40 staff', 40, whole, body)
+        with self.assertRaisesRegex(bc.BillError, 'label is gone'):
+            scale('60 trillion', 60, rows=[{'n': 60, 'label': 'trillion tokens'}])
+        with self.assertRaisesRegex(bc.BillError, 'data.of is 60, and a bar needs its whole named in full'):
+            scale('40 of 60', 40, of=60)
 
     def test_a_photograph_names_whose_it_is(self):
         f = facts()
@@ -388,6 +418,13 @@ class FillTest(unittest.TestCase):
     def test_the_meter_takes_the_pieces_ladder_when_it_gives_one(self):
         f = facts()
         f['library']['carousel-nb-why'][0]['why'] = {'n': 3, 'of': 5}
+        # Two slides never carry one number, and never count out of two wholes.
+        with self.assertRaisesRegex(bc.BillError, 'numbered 3 of 5 and 2 of 2'):
+            bc.slides(f, self.base, 'piece-nb')
+        f['library']['carousel-nb-why'][1]['why'] = {'n': 3, 'of': 5}
+        with self.assertRaisesRegex(bc.BillError, 'numbered 3 of 5 and 3 of 5'):
+            bc.slides(f, self.base, 'piece-nb')
+        f['library']['carousel-nb-why'][1]['why'] = {'n': 4, 'of': 5}
         self.assertEqual(bc.slides(f, self.base, 'piece-nb')[2]['why'], {'n': 3, 'of': 5})
         self.refused(lambda g: g['library']['carousel-nb-why'][0].update(why={'n': 6, 'of': 5}), 'which why this is')
         self.refused(lambda g: g['library']['carousel-nb-why'][0].update(why={'n': 1, 'of': 8}), 'which why this is')

@@ -16,7 +16,7 @@ from PIL import Image
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import pick, previous_families, resolve_stills, source_entry, source_quote, still_credit, still_entry
+from cover_facts import pick, picture_line, previous_families, resolve_stills, source_entry, source_quote, still_credit, still_entry
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -188,10 +188,13 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 still = still_credit(name, whose)   # refused when nobody can say whose photograph it is
             else:
                 still = still_credit(name, whose) if whose else None
+            if still and look != "news-bill" and not still.get("license"):
+                still = None   # v5 credits a photograph somebody else took, and no other
             if still and still not in record["credits"]:
                 record["credits"].append(still)
                 if look == "news-bill":
-                    record.setdefault("warnings", []).append(f'open {still["file_page"]} and check that it gives this picture as "{still["line"]}"')
+                    # What is compared on every cover is routine; what is owned by the piece's own word is a doubt.
+                    record.setdefault("compare" if still.get("file_page") else "warnings", []).append(picture_line(still))
             if look == "news-bill":
                 news_bill.check_still(facts, path, families[system])
         record["inputs"]["stills"] = {key: {"file": path.name, "sha256": digest(path)} for key, path in stills.items()}
@@ -325,6 +328,8 @@ def main():
     except (ValueError, OSError, KeyError) as exc:
         parser.exit(2, f"Cover render held: {exc}\n")
     print(f"{result['status']}: {out / 'covers.json'}")
+    for note in result.get("compare", []):
+        print("compare:", note)
     for note in result.get("warnings", []):
         print("look at this:", note)
     for issue in result["issues"]:

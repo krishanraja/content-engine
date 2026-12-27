@@ -13,10 +13,10 @@ body{position:relative;font:480 26px/1.36 'Epunda Slab',Rockwell,serif;letter-sp
 *{box-sizing:border-box}
 .wrap{padding:0 0 40px}
 /* The headline sits on a band of the series colour across the figure, its deck under it. */
-.wrap>h1{padding:44px 60px 0;max-width:none;background:var(--series)}
+.wrap>h1{padding:44px 60px 0 calc(60px - .03em);max-width:none;background:var(--series)}
 .wrap>h1+.sub{padding:14px 60px 36px;background:var(--series);margin:0 0 40px}
 .wrap>*:not(h1):not(.sub){margin-left:60px;margin-right:60px}
-h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-indent:-.03em;text-transform:uppercase;letter-spacing:0;word-spacing:0;text-wrap:balance}
+h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:0;word-spacing:0;text-wrap:balance}
 .sub{font-size:30px;line-height:1.3;font-weight:560;text-wrap:balance}
 .k{font-size:24px;line-height:1.25;font-weight:700}
 .t{font-size:32px;line-height:1.16;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
@@ -44,10 +44,13 @@ h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-indent:-.03em;text-t
 /* A bar drawn to the true ratio. */
 .bar{height:56px;background:rgba(12,21,18,.14);margin:10px 0 12px}
 .bar i{display:block;height:100%;background:var(--ink)}
-/* Solid ink is the number printed beside the bar, on every bar of the page, and both parts are named under it, a fall too:
-     <div class="big">30%</div><div class="bar"><i style="width:30%"></i></div>
-     <div class="parts"><span>fewer queries</span><span>still sent</span></div>
-   figure_check.py refuses a bar whose solid part is another number, and one whose parts have no names. */
+/* Solid ink is the number printed beside the bar, on every bar of the page, and both parts are named under it. A bar is drawn
+   only from the whole its figure is a share of, stated in the page: a rise or a fall never takes one.
+     <div class="big">30%</div>
+     <div class="bar" data-figure="30%" data-whole="100%" data-of="searches"><i style="width:30%"></i></div>
+     <div class="parts"><span>opened a result</span><span>did not</span></div>
+   A count names its whole with its unit too: data-figure="3" data-whole="5" data-unit="plays". figure_check.py refuses a bar
+   without them, one whose solid part is another share, and one whose parts have no names. */
 .parts{display:flex;justify-content:space-between;gap:24px;font-size:22px;line-height:1.25;font-weight:560}
 .parts span+span{text-align:right}
 .quote{font:400 74px/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;word-spacing:0;margin-top:0;text-wrap:balance}
@@ -61,4 +64,6 @@ ul.list li:first-child{border-top:0}
 ul.list li:before{content:'';position:absolute;left:0;top:19px;width:20px;height:20px;border:4px solid var(--ink)}
 ul.list.yes li:before{background:var(--ink)}
 ul.list.no li:before{background:var(--cream)}
+/* A figure the weekly email carries is read at 350 px wide on a phone: <html class="coral phone"> sets no word under 13 px there. */
+.phone :is(.sub,.k,.small,.src,.parts,.pill,li,p,span,b){font-size:max(46px,1em)}.phone .t{font-size:54px}
 .logo{height:40px;width:auto;vertical-align:middle;margin-right:12px}

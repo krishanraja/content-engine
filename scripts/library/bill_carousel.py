@@ -14,8 +14,8 @@ What it holds, the same as v5:
   takes a list, one object for each use, in order. Nothing is invented and no template carries sample words.
 - Evidence is the source's own words set in type: the piece's checked proof (cover_facts.source_quote), or a slide's
   own `quote` {"words", "source", "mark"} whose source is one of the piece's sources.
-- Data is solid blocks, one block for one real unit. `data` {"rows": [{"n", "label"}], "of", "source"} names one of
-  the piece's sources, and each number must be one the slide's own words state. A number with no source is refused.
+- A number is set large, and a bar is drawn under it only where the piece names the whole in a field of its own: `data`
+  {"rows": [{"n"}], "source", "sentence", "whole": {"words", "number", "unit"}}. Nothing is worked out from a sentence.
 - The meter on a why slide says which why this is and of how many: `why` {"n", "of"} from the piece's ladder, or
   the slide's place among this carousel's why slides when the piece gives none.
 - The first slide is never drawn here: it comes from scripts/covers/make_covers.py --look news-bill.
@@ -130,7 +130,12 @@ def _quote(facts, row, slot, item_id):
     if not _plain(mark):
         raise BillError(f'{item_id}: name the clause to highlight ({"library." + item_id + ".quote.mark" if own is not None else "image_led.proof_mark"}): '
                         'a few words of the quote that carry the story')
-    known = [cover_facts.source_quote(facts) if proof.get('source') == source else None, bill_truth.title_of(sources[source])]
+    art, given = facts.get('image_led') or {}, own or {}
+    mine = proof.get('source') == source
+    alts = [bill_truth.alt_line(proof.get('alt'), sources[source], art.get('proof_caption')), art.get('proof_sentence')] if mine else []
+    # A slide that quotes the cover's own source may lean on the sentence the cover records for it, where that holds its words.
+    sentence = given.get('sentence') if own is not None else art.get('proof_sentence')
+    confirmed = given.get('cut_confirmed') if own is not None else art.get('proof_cut_confirmed')
     try:
         if not bill_truth.clause_at(words, mark, f'{item_id}.quote.mark'):
             raise BillError(f'{item_id}: the marked clause must be words from the quote')
@@ -138,16 +143,16 @@ def _quote(facts, row, slot, item_id):
         for phrase in keep:
             if not bill_truth.clause_at(words, phrase, f'{item_id}.quote.keep'):
                 raise BillError(f'{item_id}: quote.keep names words that stay on one line, and "{phrase}" is not in the quote')
-        # A quote that is part of a longer line on record says so, as a shortened one on a cover does.
-        before, after, whole = bill_truth.shortened(words, known, f'{item_id}.quote.words')
+        # A quote that is part of the sentence on record says so, as a shortened one on a cover does.
+        known = bill_truth.whole_of(words, f'{item_id}.quote.words' if own is not None else 'image_led.proof_quote', sentence, sources[source], alts, confirmed)
     except bill_truth.Untrue as error:
         raise BillError(str(error)) from None
     if len(mark) > .6 * len(words):
         raise BillError(f'{item_id}: the marked clause covers {len(mark) / len(words):.0%} of the quote and the most is 60%: '
                         'name fewer words, so the highlight points at something')
     title, address = cover_facts.source_entry(sources[source])
-    return {'words': words, 'mark': mark, 'source': source, 'source_entry': title, 'address': address,
-            **({'cut': [before, after], 'source_line': whole} if whole else {}), **({'keep': keep} if keep else {})}
+    return {'words': words, 'mark': mark, 'source': source, 'source_entry': title, 'address': address, 'sentence': known['whole'],
+            'cut': known['cut'], 'left_out': known['left_out'], **({'keep': keep} if keep else {})}
 
 
 def _said(quote) -> str:
@@ -165,141 +170,88 @@ def _outlet(facts, line, source, item_id):
         raise BillError(f'{item_id}.source: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise')
 
 
+def compare_with(records: list[dict]) -> list[str]:
+    """What a person compares on every carousel, whatever it says: each quote, figure and picture with the page it is from."""
+    return [f'slide {r["slide"]}: {line}' for r in records for line in r.get('compare') or []]
+
+
 def look_at(records: list[dict]) -> list[str]:
-    """What a person must compare before the hand-off: every quote set, its outlet and its address, every figure and what it
-    counts, and every mark, picture and licence that nothing here can check against the page it is from."""
-    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
-    import bill_truth
-    import cover_facts
-    out = []
-    for r in records:
-        quote = r.get('quote')
-        if quote:
-            out.append(f'slide {r["slide"]}: ' + cover_facts.compare_line(quote['words'], quote['outlet'], [quote['source_entry'], quote['address']]))
-            if quote.get('source_line'):
-                out.append(f'slide {r["slide"]}: the quote is shortened to {_said(quote)} The source\'s whole line is: {quote["source_line"]} '
-                           'Check that the short one means the same')
-            elif late := bill_truth.opens_late(quote['words']):
-                out.append(f'slide {r["slide"]}: {late}')
-        out += [f'slide {r["slide"]}: {line}' for line in r.get('compare') or []]
-    if sum('why' in r for r in records) > 1 and any('why' in r and not r.get('meter_band_px') for r in records):
-        out.append('the numbered slides draw their meters at different sizes, because no one size suits the words of all of them: give the slide '
-                   'with the least on it a longer support line, a picture or a company\'s mark')
+    """What is in doubt about this carousel. A piece that records every value it prints gets no line here, so a line is worth
+    stopping for."""
+    out = [f'slide {r["slide"]}: {line}' for r in records for line in r.get('doubts') or []]
     return out
 
 
 def _data(facts, row, slot, item_id, text):
-    """The number a slide draws. Two things are drawn and no others: the figure the slide's own headline states, and the
-    whole its own words state. `text` is the slide's words by slot."""
+    """The number a slide draws: the figure its own headline states, and no other. It draws a bar only when the piece names the
+    whole in a field (data.whole) and the slide's words say the one is a share of the other (bill_truth.share)."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_numbers
     import bill_truth
     data = row.get('data')
+    chart = item_id == 'carousel-nb-chart'
     if data is None:
         if slot.get('required'):
             raise BillError(f'{item_id} needs its number from the piece (library.{item_id}.data: rows, source)')
         return None
     sources = facts.get('sources') or {}
     if not isinstance(data, dict) or not isinstance(data.get('rows'), list) or not data['rows']:
-        raise BillError(f'{item_id}.data is {{"rows": [{{"n", "label"}}], "of", "source"}}')
+        raise BillError(f'{item_id}.data is {{"rows": [{{"n"}}], "source", "sentence", "whole"}}')
+    strange = sorted(set(data) - {'rows', 'source', 'sentence', 'whole', 'of'})
+    if strange:
+        raise BillError(f'{item_id}.data says {", ".join(strange)}, which nothing reads: it is rows, source, sentence and whole')
     if data.get('source') not in sources:
         raise BillError(f'{item_id}: the bars would draw a number with no source. data.source must be one of the '
                         f'piece\'s sources ({", ".join(sources) or "none recorded"})')
-    chart = item_id == 'carousel-nb-chart'
+    if len(data['rows']) != 1:
+        raise BillError(f'{item_id}: a slide draws one number, the one its headline states')
+    entry = data['rows'][0]
+    n = entry.get('n') if isinstance(entry, dict) else None
+    if not isinstance(n, (int, float)) or isinstance(n, bool) or n != n or abs(n) == float('inf'):
+        raise BillError(f'{item_id}: data.rows[0].n is a number, as the slide\'s own headline states it')
+    if _plain(entry.get('label')):
+        raise BillError(f'{item_id}: data.rows[0].label is gone. What the number counts stands in the slide\'s own words, and at the end of a scale it is '
+                        'data.whole.unit, so the two can never differ')
     headline, body = text.get('headline_1', ''), text.get('body_1', '')
-    said = f'{headline} {body}'
-    rows = []
-    for entry in data['rows']:
-        n = entry.get('n') if isinstance(entry, dict) else None
-        if not isinstance(n, (int, float)) or isinstance(n, bool) or n != n:
-            raise BillError(f'{item_id}: a bar\'s n is a number, as the slide\'s own words state it')
-        label = _plain(entry.get('label'))
-        if len(label) > 32:
-            raise BillError(f'{item_id}: a bar\'s label is one line of 32 characters or fewer')
-        rows.append({'n': n, 'label': label})
-    figures = [q for q in bill_truth.quantities(headline) if not q['year']] or bill_truth.quantities(headline)
-    limit = slot.get('max_blocks', 60)
-    of = data.get('of')
-    if of is not None and (not isinstance(of, (int, float)) or isinstance(of, bool)):
-        raise BillError(f'{item_id}: data.of is the whole the bars are out of, a whole number up to {limit}')
-    stated = {q['n'] for q in bill_truth.quantities(said) if q['percent']}
-    share = any(bill_truth.exact(row['n']) in stated for row in rows)
-    # A number slide whose number is the whole draws no bars, so it takes any number its own words state.
-    bare = chart and len(rows) == 1 and of in (None, rows[0]['n']) and rows[0]['n'] > 0
-    blocks = f'{item_id}: one block is one real unit, so a bar is a whole number from 1 to {limit}. State the number in a bigger unit the source itself uses, or leave the bars off'
-    if not share and not bare and any(not isinstance(row['n'], int) or not 1 <= row['n'] <= limit for row in rows):
-        raise BillError(blocks)
-    # Which of the figures the slide states each bar draws.
-    drawn = []
-    for r in rows:
-        labelled = bill_truth.quantities(r['label'])
-        if chart and labelled:
-            raise BillError(f'{item_id}: the label "{r["label"]}" holds a number of its own, which would stand beside the scale\'s and read as one with '
-                            'it. The label is the unit alone')
-        if chart and len(r['label']) > 12:
-            raise BillError(f'{item_id}: the label is the unit printed at the end of the scale, 12 characters or fewer')
-        # A slide whose headline states a figure draws that figure and no other. Only a why slide's rows may state theirs beside the bar.
-        allowed = figures[:1] if figures and len(rows) == 1 else [] if chart else [*figures, *bill_truth.quantities(body), *labelled]
-        match = next((q for q in allowed if q['n'] == bill_truth.exact(r['n'])), None)
-        if match is None:
-            if figures and len(rows) == 1:
-                raise BillError(f'{item_id}: the bars would show {r["n"]}, which the slide\'s own words do not state as its figure: the headline says '
-                                f'{figures[0]["said"]}, so data.rows[0].n is {figures[0]["n"]}')
-            raise BillError(f'{item_id}: the bars would show {r["n"]}, which the slide\'s own words do not state'
-                            + (': the figure stands in the headline' if chart else ''))
-        if labelled and all(q['n'] != bill_truth.exact(r['n']) for q in labelled):
-            raise BillError(f'{item_id}: the label "{r["label"]}" states another number than the {r["n"]} its bar draws')
-        drawn.append(match)
-    percent = drawn[0]['percent']
-    if any(q['percent'] != percent for q in drawn):
-        raise BillError(f'{item_id}: some of these bars are percentages and some are counts, and one scale cannot hold both')
-    if len({(q['unit'], q['cur']) for q in drawn}) > 1:
-        raise BillError(f'{item_id}: these bars count in different units ({", ".join(q["said"] for q in drawn)}), and one scale cannot hold them')
-    if percent and of not in (None, 100):
-        raise BillError(f'{item_id}: the words say a percentage, and a percentage is out of 100. Set data.of to 100, or leave it out')
-    most = max(r['n'] for r in rows)
-    out = {'rows': rows, 'of': of, 'source': data['source']}
-    if percent and (most > 100 or bill_truth.is_rise(said)):
-        # A rise, or more than all of something, is not a part of a whole: a bar out of 100 would say it was.
+    read = bill_numbers.read(headline)
+    # The figure is the headline's first; a year in front of it is a date.
+    figure = next((q for q in read if q.kind == 'figure'), None) or next((q for q in read if q.kind in ('rank', 'year')), None)
+    broken = next((q for q in read if q.kind == 'unread'), None)
+    if broken:
+        raise BillError(f'{item_id}: "{broken.said}" in the headline cannot be read in full as an amount, so nothing can be drawn or checked from it. Write the '
+                        'number, its multiplier and its unit ("60 trillion", "$2.7 billion", "31%")')
+    if figure is None:
+        raise BillError(f'{item_id}: the slide\'s headline states no figure, and the number drawn would be {n:g}')
+    if figure.n != bill_truth.exact(n):
+        raise BillError(f'{item_id}: the number would be {n:g}, and the headline says {figure.said}: data.rows[0].n is {bill_numbers.plain(figure.n)}')
+    out = {'rows': [{'n': n}], 'said': figure.said, 'source': data['source'], 'sentence': _plain(data.get('sentence')) or None, 'of': None}
+    whole = data.get('whole')
+    if whole is None:
+        if data.get('of') not in (None, n):
+            raise BillError(f'{item_id}: data.of is {data["of"]}, and a bar needs its whole named in full: data.whole, with words, number and unit. Leave data.of out '
+                            'and the number is set large with no bar')
         if not chart:
-            raise BillError(f'{item_id}: {drawn[0]["said"]} is a rise or more than the whole, so no bar out of 100 can show it. Leave data off')
-        return {**out, 'of': most}
-    if percent:
-        if min(r['n'] for r in rows) <= 0:
-            raise BillError(f'{item_id}: a bar shows a share over 0%')
+            raise BillError(f'{item_id}: data draws a bar, and a bar needs its whole: name it in data.whole (words, number, unit), or leave data off')
+        return out
+    if figure.kind != 'figure':
+        raise BillError(f'{item_id}: {figure.said} is a rank or a year, which is a share of nothing. Leave data.whole out')
+    try:
+        part, out_of, unit = bill_truth.share(f'{headline} {body}', figure.said, whole, f'{item_id}.data.whole')
+    except bill_truth.Untrue as error:
+        raise BillError(str(error)) from None
+    if data.get('of') not in (None, float(out_of.n), int(out_of.n) if out_of.n == out_of.n.to_integral_value() else None):
+        raise BillError(f'{item_id}: data.of is {data["of"]} and data.whole says {out_of.said}. Keep data.whole alone')
+    out['whole'] = {'words': _plain(whole['words']), 'number': str(whole['number']).strip(), 'unit': unit}
+    if unit == '%':
         # Fifty blocks of 2%, or twenty of 5% for an odd figure like 45%, or one solid bar for any other.
-        return {**out, 'of': 100, 'block': next((worth for worth in (2, 5) if all(r['n'] % worth == 0 for r in rows)), 1)}
-    whole = [q for q in bill_truth.wholes(headline, f'{body} {" ".join(r["label"] for r in rows)}')]
-    if of is None and len(rows) == 1:
-        # The headline that says "40 of 60" states its own whole.
-        stated = bill_truth.wholes(headline, '')
-        of = next((int(q['n']) for q in stated if q['n'] == q['n'].to_integral_value() and q['n'] > most), None)
-    if of is None or of == most and len(rows) == 1:
-        # A number that is its own whole draws no bars, so it takes any number its own words state.
-        if chart and most > 0:
-            return {**out, 'of': most}
-        if len(rows) == 1 and most > 0:
-            raise BillError(f'{item_id}: one full bar says nothing. Give the whole it is part of (data.of) and say it in words ("{rows[0]["n"]} of 60"), or leave data off')
-        of = most
-    elif not any(q['n'] == bill_truth.exact(of) for q in whole):
-        raise BillError(f'{item_id}: data.of is the whole the bars are out of, and the slide\'s own words do not state {of}. Say it on the slide '
-                        f'("{rows[0]["n"]} of {of}", "of the {of} staff"), or leave data.of out')
-    if any(not isinstance(r['n'], int) or not 1 <= r['n'] <= limit for r in rows):
-        raise BillError(blocks)
-    if not isinstance(of, int) or not most <= of <= limit:
-        raise BillError(f'{item_id}: data.of is the whole the bars are out of, a whole number up to {limit}')
-    unit = drawn[0]['unit']
-    if len(rows) == 1 and of != most:
-        match = next(q for q in [*bill_truth.wholes(headline, ''), *whole] if q['n'] == bill_truth.exact(of))
-        spoken = unit or next((name for name in bill_truth.MAGNITUDES.values() if re.search(rf'\b{name}\b', rows[0]['label'])), '')
-        # "40 of 60 million" counts both in millions. Anywhere else the part and the whole each say their own unit.
-        if match['unit'] != unit and (unit or not re.search(rf'\b{most}\s*(?:of|in|out of|/)', headline)):
-            raise BillError(f'{item_id}: the part is {drawn[0]["said"]} and the whole is {match["said"]}, which are not counted in one unit')
-        unit = match['unit'] or spoken
-    if unit and unit not in rows[0]['label']:
-        out['unit'] = unit
-    if drawn[0]['cur']:
-        out['cur'] = drawn[0]['cur']
-    return {**out, 'of': of}
+        return {**out, 'of': 100, 'block': next((worth for worth in (2, 5) if n % worth == 0), 1)}
+    limit = slot.get('max_blocks', 60)
+    if part.power != out_of.power or part.n != part.n.to_integral_value() or out_of.n != out_of.n.to_integral_value() or out_of.n > limit:
+        raise BillError(f'{item_id}: one block is one real unit, so the part and the whole are whole numbers from 1 to {limit} in one multiplier, and these are '
+                        f'{part.said} and {out_of.said}. State both in a bigger unit the source itself uses, or leave data.whole out')
+    if len(unit) > 12:
+        raise BillError(f'{item_id}: data.whole.unit is printed at the end of the scale, in 12 characters or fewer')
+    return {**out, 'rows': [{'n': int(part.n)}], 'of': int(out_of.n), 'unit': f'{out_of.magnitude} {unit}'.strip(), 'cur': out_of.cur}
 
 
 def _logos(facts, base, named, slot, item_id):
@@ -323,37 +275,58 @@ def _logos(facts, base, named, slot, item_id):
     return out
 
 
-def _held_to_sources(facts, slide, item_id) -> list[str]:
-    """Refuse a slide whose words, marks or credit are not its sources'. Returns what a person must compare, one line each."""
+def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str]]:
+    """(what a person compares on every slide, what is in doubt about this one). Refuses a slide whose words, marks, letters or
+    credit are not its sources' and the faces' own."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_letters
     import bill_truth
-    sources, text = facts.get('sources') or {}, slide['text']
+    import cover_facts
+    sources, text, slots = facts.get('sources') or {}, slide['text'], slide['item']['slots']
     # The words a reader takes as this slide's claim: not the source line, the credit, the site or a prompt to type.
-    claim = ' '.join(said for name, said in text.items() if slide['item']['slots'][name]['deck'] in ('glance', 'support', 'takeaway'))
-    out = []
+    claim = ' '.join(said for name, said in text.items() if slots[name]['deck'] in ('glance', 'support', 'takeaway'))
+    routine, doubts = [], []
     data, quote = slide.get('data'), slide.get('quote')
+    for name, said in [*text.items(), *([('quote', quote['words'])] if quote else [])]:
+        face = 'Anton' if name in ('headline_1', 'step_1', 'prompt') or slots[name]['role'] == 'headline' else 'Epunda Slab'
+        lacks = bill_letters.refusal(said, f'{item_id}.{name}', face)
+        if lacks:
+            raise BillError(lacks)
+    art, proof = facts.get('image_led') or {}, (facts.get('cover') or {}).get('proof') or {}
+
+    def lines(only=None):
+        out = []
+        for key, entry in sources.items():
+            if only in (None, key):
+                fig = art.get('figure') if isinstance(art.get('figure'), dict) and art['figure'].get('source') == key else {}
+                out += bill_truth.on_record(entry, *([art.get('proof_sentence'), str(proof.get('alt') or '').partition(': ')[2]] if proof.get('source') == key else []),
+                                            fig.get('sentence'), data['sentence'] if data and data['source'] == key else None,
+                                            quote['sentence'] if quote and quote['source'] == key else None)
+        return out
     backed = sources[data['source']] if data else sources[quote['source']] if quote else None
     bill_truth.check_outlets(claim, [backed] if backed is not None else list(sources.values()), item_id)
+    if quote:
+        routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
+        doubts += [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
     if data:
-        bill_truth.check_figure_unit(claim, backed, f'{item_id}.headline_1')
-        out.append(bill_truth.compare_figure(claim, backed))
-        if data['of'] > max(row['n'] for row in data['rows']) or len(data['rows']) > 1:
-            drawn = ' and '.join(f'{row["n"]:g}' for row in data['rows'])
-            out.append(f'compare the drawing with the words: {drawn} drawn out of {data["of"]:g} {" ".join(part for part in (data.get("unit"), data["rows"][0]["label"]) if part)}'.rstrip())
-    else:
-        held = [bill_truth.figure_key(q) for q in bill_truth.quantities(quote['words'])] if quote else []
-        loose = [q['said'] for q in bill_truth.quantities(claim) if not q['year'] and bill_truth.figure_key(q) not in held]
-        if loose:
-            out.append(f'compare with the piece\'s sources: the slide states {" and ".join(loose)} and names no source for it')
+        # From the figure on, so the words after it are the ones that say what it counts.
+        own = claim[claim.find(data['said']):]
+        same, unsure = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']))
+        routine, doubts = routine + same, doubts + unsure
+        if data.get('whole'):
+            routine.append(f'compare the bar with the source: {data["said"]} drawn out of {data["whole"]["number"]} '
+                           + (f'of {data["whole"]["words"]}' if data['whole']['unit'] == '%' else data['whole']['words']))
+    known = lines() + ([data['said'] + claim[claim.find(data['said']) + len(data['said']):].split('.')[0].split(',')[0][:40]] if data else [])
+    rest = bill_truth.loose(claim, known, item_id)
+    if rest:
+        doubts.append(f'the slide states {" and ".join(rest)}, which the piece records of no source. Find each in the piece\'s sources')
     marks = slide.get('logos') or []
     for name, path in [*marks, *([slide['company']] if slide.get('company') else [])]:
         whose = bill_truth.check_logo_file(name, path, item_id)
         note = bill_truth.check_mark(' '.join(text.values()), name, f'{item_id}.logos', [other for other, _ in marks])
-        out += [line for line in (whose, note) if line]
-    for name, photo in slide['images'].items():
-        credit = photo.get('credit')
-        if credit:
-            out.append(f'open {credit["file_page"]} and check that it gives this picture as "{credit["line"]}"')
+        doubts += [line for line in (whose, note) if line]
+    for photo in slide['images'].values():
+        (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -363,8 +336,30 @@ def _held_to_sources(facts, slide, item_id) -> list[str]:
     if text.get('credit'):
         # The credit printed under a picture names whose it is on record.
         for photo in slide['images'].values():
-            if photo.get('credit') and not bill_truth.credits(text['credit'], photo['credit']['line']):
+            if photo['credit'].get('file_page') and not bill_truth.credits(text['credit'], photo['credit']['line']):
                 raise BillError(f'{item_id}.credit says "{text["credit"]}", and the picture on record is "{photo["credit"]["line"]}": name its artist as the record does')
+    return routine, [line for line in doubts if line]
+
+
+def _repeats(facts, base, drawn) -> list[str]:
+    """What a deck may not hold twice: one picture, or one number on two numbered slides."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import cover_facts
+    out, seen = [], {}
+    still = ((facts.get('image_led') or {}).get('stills') or {})
+    name, _ = cover_facts.still_entry(still.get('vertical') or still.get('existing') or facts.get('still'))
+    if name and (base / name).is_file():
+        seen[hashlib.sha256((base / name).read_bytes()).hexdigest()] = 'the cover'
+    for n, slide in enumerate(drawn, 2):
+        for photo in slide['images'].values():
+            key = hashlib.sha256(photo['src'].read_bytes()).hexdigest()
+            if key in seen:
+                out.append(f'slide {n} ({slide["template"]}): {photo["src"].name} is the picture on {seen[key]} already. A deck shows each picture once: use another, or none')
+            seen.setdefault(key, f'slide {n}')
+    whys = [(n, slide['why']) for n, slide in enumerate(drawn, 2) if slide.get('why')]
+    for (a, one), (b, two) in zip(whys, whys[1:]):
+        if two['of'] != one['of'] or two['n'] != one['n'] + 1:
+            out.append(f'slides {a} and {b} are numbered {one["n"]} of {one["of"]} and {two["n"]} of {two["of"]}: numbered slides count up by one, out of one whole')
     return out
 
 
@@ -483,10 +478,14 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
             if len(named) == 1 and not bill_truth.others_named(headline, list(named)):
                 (name, known), = named.items()
                 path = cover_facts.logo_path(base, known['logo'])
-                if path:
-                    slide['company'] = (name, path.resolve())
+                try:
+                    # A mark wider than this is the company's name in letters: beside a headline that says the name it would say it twice.
+                    if path and _aspect(path) <= WORDMARK:
+                        slide['company'] = (name, path.resolve())
+                except BillError as error:
+                    problems.append(str(error))
         try:
-            slide['compare'] = _held_to_sources(facts, slide, item_id)
+            slide['compare'], slide['doubts'] = _held_to_sources(facts, slide, item_id)
         except (BillError, bill_truth.Untrue) as error:
             problems.append(str(error))
         if 'body_1' in item['slots'] and item['slots']['body_1'].get('optional') and item_id.endswith('-why') \
@@ -494,6 +493,7 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
             problems.append(f'{item_id} needs a support line (body_1), the piece\'s own sourced bars (data), its picture or its logos: a '
                             'why slide with none leaves the page empty')
         out.append(slide)
+    problems += _repeats(facts, base, out)
     if problems:
         raise BillError('the News Bill carousel cannot be filled from this piece:\n  - ' + '\n  - '.join(dict.fromkeys(problems)))
     return out
@@ -504,9 +504,6 @@ def deck_roles(slide: dict) -> dict:
     out: dict[str, list[str]] = {}
     for name, said in slide['text'].items():
         out.setdefault(slide['item']['slots'][name]['deck'], []).append(said)
-    for row in (slide.get('data') or {}).get('rows', []):
-        if row['label']:
-            out.setdefault('label', []).append(row['label'])
     return {role: ' '.join(parts) for role, parts in out.items()}
 
 
@@ -640,13 +637,21 @@ def _logo(path, style):
     return f'style="--logo:url({uri});{style}"'
 
 
+WORDMARK = 1.6   # a mark's width over its height: a wider one is lettering (bill-fit.js holds it as type by the same figure)
+
+
 def _aspect(path) -> float:
-    """A logo file's width over its height, from its own view box or its pixels."""
+    """A logo file's width over its height, from its own view box, its width and height, or its pixels."""
     if path.suffix.casefold() == '.svg':
-        box = re.search(r'viewBox="([^"]+)"', path.read_text(encoding='utf-8'))
-        if not box:
-            raise BillError(f'{path.name} has no view box to size it by')
-        _, _, w, h = (float(v) for v in re.split(r'[\s,]+', box.group(1).strip()))
+        head = re.search(r'<svg\b[^>]*>', path.read_text(encoding='utf-8'), re.S)
+        said = dict(re.findall(r'\b(viewBox|width|height)="\s*([^"]*?)\s*"', head.group(0))) if head else {}
+        size = [re.fullmatch(r'([\d.]+)(?:px)?', said.get(key, '')) for key in ('width', 'height')]
+        if said.get('viewBox'):
+            w, h = (float(v) for v in re.split(r'[\s,]+', said['viewBox'])[2:4])
+        elif all(size):   # no view box: a file drawn at one size says it as its width and height
+            w, h = (float(found.group(1)) for found in size)
+        else:
+            raise BillError(f'{path.name} has no view box and no width and height in px to size it by')
     else:
         from PIL import Image
         with Image.open(path) as image:
@@ -679,7 +684,7 @@ def _picture(photo, least, pad='0 60px 40px', stand=''):
 
 def _ticks(of, unit, worth=0, cur=''):
     """The scale under the blocks: nothing, a third, two thirds and the whole when they are whole units, else the ends. The
-    unit is the row's own label as it was typed, or none. A percentage's scale says what one block is worth, or marks the
+    unit is the whole's own, from the piece's field, with its multiplier. A percentage's scale says what one block is worth, or marks the
     half of a solid bar."""
     if worth:
         middle = '50%' if solid(of, worth) else f'1 block = {worth}%'
@@ -695,17 +700,18 @@ def _ticks(of, unit, worth=0, cur=''):
 
 
 def _rows(data):
-    """The piece's bars, filling the page under the words: each bar's label at the left and its number at the right."""
-    out, cur, unit = '', escape(data.get('cur', '')), f' {data["unit"]}' if data.get('unit') else ''
-    for row in data['rows']:
-        value = f'{row["n"]}%' if data.get('block') else (f'{cur}{row["n"]} of {cur}{data["of"]}' if len(data['rows']) == 1 and data['of'] > row['n'] else f'{cur}{row["n"]}') + unit
-        label = (f'<div class="lab" style="flex:0 0 auto;margin:26px 0 14px;display:flex;justify-content:space-between;white-space:nowrap">'
-                 f'<span>{escape(_typeset(row["label"]))}</span><span>{value}</span></div>' if row['label'] else '')
-        out += f'{label}<div class="grow" style="min-height:90px;max-height:300px{"" if label else ";margin-top:34px"}">{bars(row["n"], data["of"], data.get("block", 0))}</div>'
-    if data.get('block', 1) > 1:
-        out += f'<div class="lab" style="flex:0 0 58px;margin-top:14px">1 block = {data["block"]}%</div>'
-    least = 84 + sum(130 + (100 if row['label'] else 0) for row in data['rows']) + (72 if data.get('block', 1) > 1 else 0)
-    return f'<div class="grow col pad" data-give="{least}" style="padding-bottom:84px">{out}</div>'
+    """The piece's bar on a numbered slide, filling the page under the words, with its share over it from the piece's own
+    field: "of songs sent in" and "31%", or "3 of 5" and "companies", one at each margin."""
+    n, of, cur, whole = data['rows'][0]['n'], data['of'], escape(data.get('cur') or ''), data['whole']
+    worth = data.get('block', 0)
+    ends = [f'of {whole["words"]}', f'{n:g}%'] if worth else [f'{cur}{n} of {cur}{of}', data['unit']]
+    ends = ends[1:] if len(' '.join(ends)) > 32 and worth else ends
+    out = (f'<div class="lab" style="flex:0 0 auto;margin:26px 0 14px;display:flex;justify-content:{"space-between" if len(ends) > 1 else "center"};white-space:nowrap">'
+           + ''.join(f'<span>{escape(_typeset(end))}</span>' for end in ends) + '</div>'
+           f'<div class="grow" style="min-height:90px">{bars(n, of, worth)}</div>')
+    if worth > 1:
+        out += f'<div class="lab" style="flex:0 0 58px;margin-top:14px">1 block = {worth}%</div>'
+    return f'<div class="grow col pad" data-give="{314 + 72 * (worth > 1)}" style="padding-bottom:84px">{out}</div>'
 
 
 def _source_row(source):
@@ -725,14 +731,16 @@ SPLITS = (2, 1.4, 1)
 
 # px of the band the meter and its number stand in, the largest first. One is drawn on every numbered slide of a set: a
 # meter twice the size of the last one says this reason is twice the reason.
-LEVELS = (686, 560, 460, 380, 290)
-# Tried only where none of those suits every slide.
-BETWEEN = (620, 520, 490, 430, 400, 330)
+LEVELS = tuple(range(400, 240, -20))
+# A numbered slide's headline leads and its counter follows. In the picture Krish approved the capitals are 170 px over blocks
+# of 298 px: a counter may stand no taller against its headline than that (measured from carousel-04-why-3).
+LEADS = 170 / 298
+AROUND = 126   # px of the counter's band over and under its blocks
 
 
 def _tried(browser, page_html, work, layout):
-    """(what the deck check finds in one page, how well its words stand: their size, less any empty band), or None when the
-    page's own fit refuses it."""
+    """(what the deck check finds in one page, how well its words stand: their size, less any empty band, its headline's
+    capitals, the mean of its lines), or None when the page's own fit refuses it."""
     page = browser.new_page(viewport={'width': CANVAS[0], 'height': CANVAS[1]}, device_scale_factor=1, offline=True)
     try:
         (work / 'try.html').write_text(page_html, encoding='utf-8')
@@ -743,7 +751,7 @@ def _tried(browser, page_html, work, layout):
         capitals, support = page.evaluate("""() => [[...document.querySelectorAll('.hl .ln')].map(e => e.offsetHeight),
             [...document.querySelectorAll('.say')].map(e => parseFloat(getComputedStyle(e).fontSize))]""")
         size = sum(capitals) / max(1, len(capitals)) + sum(support[:1])
-        return layout.card_problems(1, found), size - 12 * max(0, found['tallest_empty_band_pct'] - 4.5)
+        return layout.card_problems(1, found), size - 12 * max(0, found['tallest_empty_band_pct'] - 4.5), sum(capitals) / max(1, len(capitals))
     except Exception:  # the page's own refusal: the real draw says it in words
         return None
     finally:
@@ -753,22 +761,23 @@ def _tried(browser, page_html, work, layout):
 
 
 def _level(browser, slides_of, facts, colour, held, work, layout):
-    """The one height every numbered slide of the set can take its meter at, or None when there is none. Of several, the
-    one that leaves the words largest and no band empty; of two alike, the taller."""
+    """The one height every numbered slide of the set takes its counter at. The headline comes first: of the heights at which
+    every headline leads its counter (LEADS), the one that leaves the words largest and no band empty, and of two alike the
+    taller. Where the deck check has something to say at every height, the one it says least at, so the refusal is about the
+    words and not about a counter that took their room."""
     best = None
-    for height in (*LEVELS, *BETWEEN) if len(slides_of) > 1 else ():
-        if best and height not in LEVELS:
-            break
-        total = 0
+    for height in LEVELS if slides_of else ():
+        total, faults = 0, 0
         for n, slide in slides_of:
             tried = _tried(browser, document(slide, facts, colour, 0, *held(n), level=height), work, layout)
-            if tried is None or tried[0]:
-                break
+            if tried is None or tried[2] < LEADS * (height - AROUND) - 1:
+                faults += 10
+                continue
+            faults += len(tried[0])
             total += tried[1]
-        else:
-            if best is None or total > best[0] + 1:
-                best = (total, height)
-    return best and best[1]
+        if best is None or faults < best[0] or faults == best[0] and total > best[1] + 1:
+            best = (faults, total, height)
+    return best and best[2]
 
 
 def _split(browser, slide, facts, colour, index, cap, hold, work, layout) -> float:
@@ -820,12 +829,12 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         # A part of a whole stands on a band of the series colour, over its scale. A number that is the whole has no scale to
         # draw, so nothing is drawn for it, whatever it is: "$2.7 billion" is no count of blocks.
         shown = slide['data']
-        part = shown['rows'][0]['n'] < shown['of']
+        part = bool(shown.get('whole'))
         worth = shown.get('block', 0)
         # Blocks say something only where there is a part and a whole. A number that is the whole is already the figure, so
         # its height goes to the figure and to the words, which stand on a band of the series colour.
         scale = '' if not part else (f'<div class="grow under" data-give="100" style="margin-top:88px;min-height:100px">{bars(shown["rows"][0]["n"], shown["of"], worth)}</div>'
-                 f'<div class="lab" data-scale style="flex:0 0 58px;margin-top:14px;position:relative">{_ticks(shown["of"], _typeset(" ".join(part for part in (shown.get("unit"), shown["rows"][0]["label"]) if part)), worth, shown.get("cur", ""))}</div>')
+                 f'<div class="lab" data-scale style="flex:0 0 58px;margin-top:14px;position:relative">{_ticks(shown["of"], _typeset(shown.get("unit") or ""), worth, shown.get("cur", ""))}</div>')
         # The company's mark stands beside the figure as it does on the covers, where the figure leaves its line short. A
         # headline whose every line fills the measure leaves it no room, and the receipt says it was left out.
         data.update(part='part' if part else '',
@@ -836,10 +845,21 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                                         f'style="margin-top:{top}px;flex:0 0 auto">{data["body_1"]}</div>')
         source = (f'<div class="lab" data-row style="flex:0 0 auto;margin-top:18px;display:flex;justify-content:space-between;white-space:nowrap">'
                   f'{_source_row(text["source"])}</div>' if text.get('source') else '')
-        # A figure of one line leaves half the page, so its words are set larger and on more lines to use it.
+        # A figure of one line leaves half the page, so its words are set larger and on more lines to use it; where the figure
+        # fills that line, the company's mark has a band of its own under them.
+        import news_bill
+        foot = ''
+        if not part and not rest and logos and news_bill.full_capital([figure], 908) < 440:
+            name, path = logos[0]
+            foot = (f'<div class="onink" data-logos data-most="{cap or 143}" style="flex:0 0 auto;margin:0 -86px -84px;padding:56px 86px 84px"><div class="mask" role="img" aria-label="{escape(name)}" '
+                    f'data-shape="{_aspect(path):.4f}" ' + _logo(path, '') + '></div></div>')
+            data.update(beside='', company='')
         data['under'] = (scale + said(78, 180, 34) + source if part else
-                         f'<div class="onseries col" style="flex:1 0 auto;min-height:330px;margin:60px -86px -84px;padding:52px 86px 84px;justify-content:center">'
-                         f'{said(118, 300, 0, "data-tall") if rest else said(160, 580, 0, "data-tall data-use=.9", 4)}{source}</div>')
+                         f'<div class="onseries col" style="flex:1 0 auto;min-height:330px;margin:60px -86px {"0" if foot else "-84px"};padding:52px 86px {"56px" if foot else "84px"};justify-content:center">'
+                         # The words stand in the middle of what the band has, and their source at its foot. Over a band of marks they take
+                         # less, so the figure stays the largest thing on the page.
+                         f'<div class="col" style="flex:1 0 auto;justify-content:center">{said(118, 300, 0, "data-tall") if rest else said(170, 430 if foot else 660, 0, "data-tall data-use=.9", 4)}</div>'
+                         f'{source}</div>' + foot)
     if item['id'] in ('carousel-nb-document', 'carousel-nb-howto-step'):
         data['source'] = _source_row(text['source'])
     if item['id'] == 'carousel-nb-document':
@@ -856,24 +876,26 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                            for name, path in logos)
             visual = f'<div class="onink" data-logos style="flex:0 0 auto;padding:60px 86px 84px">{each}</div>'
         lower = ''
-        if 'body_1' in text:
-            lower += (f'<div class="slab say" data-field="support line" data-flush data-fit="{84 if visual or slide.get("data") else 92}" data-min="52" '
-                      f'data-room="{200 if visual or slide.get("data") else 330}" data-lines="4" style="margin-top:34px">{data["body_1"]}</div>')
+        if 'body_1' in text and not visual and not slide.get('data'):
+            # Words alone would leave half the page empty once the counter gives its room to the headline. The support line then
+            # has a band of its own, in type large enough to use it, as it has on the number slide.
+            # A few words take two large lines, more take three a little smaller, and none speaks over the headline.
+            give, size = next(row[1:] for row in ((24, 464, 138), (38, 424, 124), (999, 524, 112)) if len(text['body_1']) <= row[0])
+            size = f'data-tall data-use=".7" data-fit="{size}"'
+            visual = (f'<div class="oncream pad col" data-give="{give}" style="flex:1 1 {give}px;min-height:{give}px;padding-top:56px;padding-bottom:84px;justify-content:center">'
+                      f'<div class="slab say" data-flush data-field="support line" {size} data-min="52" data-room="{give - 140}" data-lines="4">{data["body_1"]}</div></div>')
+        elif 'body_1' in text:
+            lower += (f'<div class="slab say" data-field="support line" data-flush data-fit="{92 if logos else 84}" data-min="52" '
+                      f'data-room="{260 if logos else 200}" data-lines="4" style="margin-top:34px">{data["body_1"]}</div>')
         if slide.get('data') and not visual:
             visual = _rows(slide['data'])
-        # One block of the meter is the same size whatever the ladder's length, up to five; longer ladders share the width.
-        full = bool(visual or slide.get('data'))
+        # The blocks keep one shape and one size on every numbered slide of the set, and end where a wide digit meets the side of
+        # its box, so the number and its blocks stand on one line. The headline and its support take the rest.
+        level = level or 290
+        tall = level - AROUND
         data.update(meter=meter(n, of), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
-                    meter_width=f'{round(560 * of / 5) if full and of < 5 else 560}px',
-                    # The marks' band and the bars are as tall as they need to be, so the meter over the words takes the room that is left.
-                    # It stops where a wide digit meets the side of its box, so the number and its blocks end on one line; the words take the rest.
-                    meter_give='290', words='0' if photo or slide.get('data') else '1',
-                    band='flex:0 0 290px' if photo else 'flex:1 1 290px;min-height:290px' if slide.get('data')
-                    else f'flex:1000 1 {290 if full else 0}px;min-height:290px;max-height:686px')
-        if level:
-            # The blocks keep one shape and one size on every numbered slide of the set.
-            tall = level - 126
-            data.update(band=f'flex:0 0 {level}px', meter_give=str(level), meter_width=f'{min(560, round(of * .5 * tall + .24 * tall))}px')
+                    words='0' if photo or slide.get('data') else '1' if logos else '.6',
+                    band=f'flex:0 0 {level}px', meter_give=str(level), meter_width=f'{min(560, round(of * .5 * tall + .24 * tall))}px')
         data.update(_companion(slide) if not logos else {'beside': '', 'company': ''})
     if item['id'] == 'carousel-nb-close':
         data['s3h'] = _s3h()
@@ -1035,6 +1057,9 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     left_out = [f'the {name} logo is left out: ' + (small if name == scrap else 'the headline fills the whole line')
                                 for name, _ in slide.get('logos') or [] if name not in [m['name'] for m in marks]]
                     # Two labels of a scale that touch read as one number, and a wrong one.
+                    # The headline leads its counter, by the proportion of the approved picture.
+                    counter = page.evaluate("""() => { const m = document.querySelector('.page > .onink > .abs > svg'); return m && [m.getBoundingClientRect().height,
+                        [...document.querySelectorAll('.hl .ln')].reduce((sum, e, i, all) => sum + e.offsetHeight / all.length, 0)]; }""")
                     crowded = page.evaluate("""() => [...document.querySelectorAll('[data-scale]')].some(scale => {
                         const all = [...scale.children].map(e => e.getBoundingClientRect()).sort((a, b) => a.left - b.left);
                         return all.some((r, i) => i && r.left - all[i - 1].right < 24);
@@ -1077,8 +1102,11 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     worst = outside[0]
                     problems.append(f'slide {n} ({slide["template"]}): words outside the safe box (80 px in from every edge), at x '
                                     f'{worst["left"]:.0f} to {worst["right"]:.0f}, y {worst["top"]:.0f} to {worst["bottom"]:.0f}')
+                if counter and counter[1] < LEADS * counter[0] - 1:
+                    problems.append(f'slide {n} ({slide["template"]}): the counter outweighs the headline: its blocks are {counter[0]:.0f} px tall over capitals of '
+                                    f'{counter[1]:.0f} px, and the headline is held to at least {LEADS:.0%} of them. Shorten the headline or the support line')
                 if crowded:
-                    problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter unit in data.rows label')
+                    problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:
                     problems.append(f'slide {n} ({slide["template"]}): the words do not fit the page at their smallest size')
                 records.append({'slide': n, 'template': slide['template'], 'file': f'carousel/slide-{n:02d}.png',
@@ -1089,10 +1117,11 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                                 **({'notes': left_out} if left_out else {}),
                                 **({'data': slide['data']} if slide.get('data') else {}),
                                 **({'why': slide['why'], 'meter_band_px': level} if slide.get('why') else {}),
-                                **({'compare': kept} if (kept := [line for line in slide.get('compare') or [] if not any(line.startswith((f'the {name} mark', f'the logo file recorded for {name} ')) for name in gone)]) else {}),
+                                **({'compare': slide['compare']} if slide.get('compare') else {}),
+                                **({'doubts': kept} if (kept := [line for line in slide.get('doubts') or [] if not any(line.startswith((f'the {name} mark', f'the logo file recorded for {name} ')) for name in gone)]) else {}),
                                 **({'quote_source': slide['quote']['source'],
                                     'quote': {**{key: slide['quote'].get(key, '') for key in ('words', 'outlet', 'source_entry', 'address')},
-                                              **{key: slide['quote'][key] for key in ('cut', 'source_line') if slide['quote'].get(key)}}} if slide.get('quote') else {})})
+                                              **{key: slide['quote'][key] for key in ('sentence', 'cut', 'left_out')}}} if slide.get('quote') else {})})
         finally:
             browser.close()
     for leftover in work.glob('*.html'):

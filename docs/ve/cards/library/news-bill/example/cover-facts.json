@@ -97,7 +97,7 @@
   "wide_headline": {
    "youtube": "They faked AI use."
   },
-  "still_subject": "A crown on a plain ground: the prize for being number one",
+  "still_subject": "A racing trophy of 1792: the prize for being number one",
   "figure": {
    "value": [
     "60",
@@ -112,16 +112,16 @@
   "proof_caption": "Fortune, 9 April 2026",
   "stills": {
    "wide": {
-    "file": "cover-assets/crown.jpg",
-    "artist": "The Metropolitan Museum of Art",
-    "license": "CC0 1.0",
-    "file_page": "https://www.metmuseum.org/art/collection/search/189050"
+    "file": "cover-assets/trophy-wide.png",
+    "artist": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "file_page": "https://clevelandart.org/art/1968.30.a"
    },
    "vertical": {
-    "file": "cover-assets/crown.jpg",
-    "artist": "The Metropolitan Museum of Art",
-    "license": "CC0 1.0",
-    "file_page": "https://www.metmuseum.org/art/collection/search/189050"
+    "file": "cover-assets/trophy-tall.png",
+    "artist": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "file_page": "https://clevelandart.org/art/1968.30.a"
    }
   },
   "proof_mark": "No. 1 AI token user",
@@ -136,11 +136,11 @@
   "positions": {
    "youtube": [
     50,
-    35
+    50
    ],
    "substack": [
     50,
-    35
+    50
    ],
    "carousel": [
     50,

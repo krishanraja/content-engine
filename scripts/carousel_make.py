@@ -238,9 +238,12 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
                 rec['credits'].append(credit)
         # Each quote as it is set, with its outlet and its address, for a person to compare with the source.
         rec['quotes'] = [{'slide': s.get('slide'), **s['quote']} for s in drawn.get('slides') or [] if s.get('quote')]
-        if rec['quotes']:
-            for note in bill_carousel.look_at(drawn['slides']):
-                print(f'look at this: {note}')
+        # What is compared on every carousel, then what is in doubt about this one. They never read alike.
+        for note in bill_carousel.compare_with(drawn.get('slides') or []):
+            print(f'compare: {note}')
+        rec['doubts'] = bill_carousel.look_at(drawn.get('slides') or [])
+        for note in rec['doubts']:
+            print(f'look at this: {note}')
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)

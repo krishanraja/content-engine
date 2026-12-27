@@ -16,27 +16,28 @@ SERIES = {"mind.the.gap": "#FF6A4D", "under.the.hood": "#B7A6FF",
 LICENSE = re.compile(r"(?:public domain|cc0(?: 1\.0)?|cc by(?:-sa)?(?: [1-4]\.0| 2\.5)?)", re.I)
 
 
-SHARE_ALIKE = re.compile(r"(?:\bsa\b|share.?alike)", re.I)
-# The licences a cover's photograph may carry. Anything else is refused, because a cover crops the picture and prints
-# words over it, on a channel that earns money. The name is matched whole: words after it that anybody could read as a doubt
-# ("Public domain, claimed", "CC0 requested") make it a licence nobody has.
-FREE_LICENCE = re.compile(r"(?:(?:in the |us |uk )?(?:public domain|pd)(?: mark(?: 1\.0)?| dedication)?|cc0(?: 1\.0)?(?: universal)?|cc by [1-4]\.\d(?: (?:international|generic|unported))?)"
-                          r"(?:,? \((?:published|taken|made|died|author died|expired)[^()?]*\d{4}[^()?]*\))?\.?", re.I)
-REFUSED_LICENCES = (
-    (re.compile(r"\bnc\b|non.?commercial", re.I),
-     "allows no commercial use, and this channel is a business"),
-    (re.compile(r"\bnd\b|no.?deriv", re.I),
-     "allows no changed copies, and a cover crops the picture and prints words over it"),
-    (re.compile(r"editorial", re.I),
-     "is for editorial use only, and a cover promotes the channel"),
-    (re.compile(r"all rights reserved|(?:©|\(c\)|copyright)", re.I),
-     "keeps all its rights, so nobody has said this cover may use it"),
-    (re.compile(r"unknown|unlicen[cs]ed|not known|none|n/?a|unclear", re.I),
-     "is not known, so nobody can say this cover may use it"),
-    (re.compile(r"\?|claim|disput|request|pending|probabl|possib|maybe|perhaps|assum|believ|likely|unconfirm|not (?:confirmed|granted)|own(?:s|ed) it", re.I),
-     "carries a doubt, so nobody has said this cover may use it"),
-    (re.compile(r"cc.?by(?: ?-?sa)?\W*$", re.I),
-     "names no version: write it as its page does, for example CC BY 4.0"),
+# The licences a picture may carry, each as its page names it. The list is whole: a licence passes only when it is one of
+# these and nothing else, because a word beside it ("CC0, claim disputed", "Public domain (published 1931, renewal unclear)")
+# makes it a licence nobody has. A date or a doubt goes to the person choosing the picture, never into this field.
+LICENCES = {name.casefold(): name for name in (
+    "Public domain", "Public Domain Mark 1.0", "CC0", "CC0 1.0", "CC0 1.0 Universal", "CC BY 1.0", "CC BY 2.0", "CC BY 2.5", "CC BY 3.0", "CC BY 4.0",
+    "CC BY 3.0 Unported", "CC BY 4.0 International")}
+# What is made from one of these must carry its licence, so it also needs Krish's own words in share_alike_accepted.
+SHARE_ALIKE = {name.casefold(): name for name in ("CC BY-SA 1.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 4.0")}
+# What the license field may say of a picture that was bought, beside a whole paid_licence record. It is never editorial use.
+BOUGHT = {"paid licence": "", "royalty free": "", "royalty-free": ""}
+# Everything a picture's record may say. A field nobody reads is a doubt nobody sees.
+PICTURE_FIELDS = {"file", "src", "position", "cutout", "artist", "license", "file_page", "made_for", "paid_licence", "share_alike_accepted"}
+RIGHTS = re.compile(r"rights reserved|\u00a9|\(c\)|copyright|licen[cs]e|editorial use|permission|disput|unclear|unknown|unconfirmed|claimed", re.I)
+# Why the commonest others are refused, said plainly. This list refuses nothing by itself: what is not in LICENCES is refused.
+WHY_NOT = (
+    (re.compile(r"\bnc\b|non.?commercial", re.I), "allows no commercial use, and this channel is a business"),
+    (re.compile(r"\bnd\b|no.?deriv", re.I), "allows no changed copies, and a cover crops the picture and prints words over it"),
+    (re.compile(r"editorial", re.I), "is for editorial use only, and a cover promotes the channel"),
+    (re.compile(r"rights reserved|\u00a9|\(c\)|copyright", re.I), "keeps all its rights, so nobody has said this cover may use it"),
+    (re.compile(r"\bsa\b|share.?alike", re.I), "is a share-alike licence written another way: write it as its page does, for example CC BY-SA 4.0"),
+    (re.compile(r"^cc.?by\W*$", re.I), "names no version: write it as its page does, for example CC BY 4.0"),
+    (re.compile(r"public domain|\bpd\b|cc0|cc.?by", re.I), "has other words beside the licence's own name, and those words are a doubt. Write the name alone, as its page gives it"),
 )
 
 
@@ -199,11 +200,8 @@ def names_company(words, name):
 
 
 def compare_line(words, line, entry):
-    """The sentence that asks a person to compare a typed quote with its source: nothing here can read the page."""
-    title, url = source_entry(entry)
-    held = " ".join(words.split()).casefold() in " ".join(title.split()).casefold()
-    return (f'compare these words with the source: "{" ".join(words.split())}" printed as {line}, from {url or "a source with no address"}. '
-            + ("They are in the source's recorded title." if held else "They are not in the source's recorded title, so open the page and find them."))
+    """The sentence that has a person compare a typed quote with its source: nothing here can read the page."""
+    return f'compare these words with the source: "{" ".join(words.split())}" printed as {line}, from {source_entry(entry)[1] or "a source with no address"}'
 
 
 def logo_path(base, name):
@@ -248,34 +246,49 @@ def paid_licence(name, record):
 
 
 def still_credit(name, record):
-    """The credit a photograph's licence asks for, or None for one made for the piece. A photograph nobody can account
-    for is refused, and so is any licence but the public domain, CC0, CC BY with its version, or one that was paid for.
-    A share-alike one is refused too: what is made from it would have to carry its licence."""
-    record = record or {}
-    if str(record.get("made_for") or "").strip():
-        return None
-    artist, licence, page = (str(record.get(k) or "").strip() for k in ("artist", "license", "file_page"))
-    licence = re.sub(r"^cc[ -]by[ -](?=[1-4]\.\d)", "CC BY ", licence, flags=re.I)   # "CC-BY-4.0" is the same licence
-    paid = paid_licence(Path(name).name, record)
-    if paid and not licence:
-        licence = f"licensed from {paid['from']}"
+    """What stands behind a picture: {"line", "file_page", "license"} for somebody's work, {"line", "made_for"} for one made
+    for the piece. Refused: a picture nobody can account for, a licence that is not exactly one of LICENCES (or bought, or
+    share-alike with Krish's own words), and a record with a field nobody reads. A picture made for the piece that also
+    names a licence is somebody's work, and is held to both."""
+    record, file = dict(record or {}), Path(name).name
+    strange = sorted(set(record) - PICTURE_FIELDS)
+    if strange:
+        raise ValueError(f"The record of the picture {file} says {', '.join(strange)}, which nothing here reads: a picture's record is its artist, license and "
+                         "file_page, or made_for. Take the rest out, or do not use the picture.")
+    made, artist, licence, page = (str(record.get(k) or "").strip() for k in ("made_for", "artist", "license", "file_page"))
+    if made and not (licence or page or record.get("paid_licence")):
+        if len(made.split()) < 2 or RIGHTS.search(made + " " + artist):
+            raise ValueError(f'made_for says who made the picture {file} for this piece and how, in words. "{made}" does not.')
+        return {"line": f"Made for this piece: {made}", "made_for": made}
+    named = LICENCES.get(" ".join(re.sub(r"^cc[ -]by[ -](?=[1-4]\.\d)", "CC BY ", licence, flags=re.I).split()).casefold())
+    paid = paid_licence(file, record)
+    if paid and (not licence or " ".join(licence.split()).casefold() in BOUGHT):
+        named = licence = f"licensed from {paid['from']}"
     if not (artist and licence and urlsplit(page).scheme == "https"):
-        raise ValueError(f"No licence is on record for the photograph {Path(name).name}: give its artist, license and "
+        raise ValueError(f"No licence is on record for the photograph {file}: give its artist, license and "
                          "file_page beside it (NEWS-BILL.md, \"Photographs\"), or made_for when it was made for this piece.")
-    if SHARE_ALIKE.search(licence) and not str(record.get("share_alike_accepted") or "").strip():
-        raise ValueError(f"The photograph {Path(name).name} is {licence}, so whatever is made from it must be shared under "
+    if re.fullmatch(r"(?:the )?(?:unknown|anonymous|n/?a|none|not known|various|-)(?: (?:artist|author|photographer|maker))?\.?", artist, re.I) or RIGHTS.search(artist):
+        raise ValueError(f'The artist on record for the picture {file} is "{artist}", which credits nobody: name the artist, or the collection that holds it.')
+    share = SHARE_ALIKE.get(" ".join(licence.split()).casefold())
+    if share and not str(record.get("share_alike_accepted") or "").strip():
+        raise ValueError(f"The photograph {file} is {licence}, so whatever is made from it must be shared under "
                          "the same licence. Use one in the public domain, under CC0 or CC BY, or licensed; or give "
                          "Krish's own words accepting it, with their date, in share_alike_accepted.")
-    why = next((said for shape, said in REFUSED_LICENCES[:3] if shape.search(licence)), None)
-    if not why and not paid and not SHARE_ALIKE.search(licence):
-        if re.search(r"all rights reserved", licence, re.I) or not FREE_LICENCE.fullmatch(licence):
-            why = next((said for shape, said in REFUSED_LICENCES[3:] if shape.search(licence)), "is not one this look knows")
-    if why:
-        raise ValueError(f"The licence of the photograph {Path(name).name} ({licence}) {why}. Use a photograph in the public "
+    named = named or share
+    if not named:
+        why = next((said for shape, said in WHY_NOT if shape.search(licence)), "is not one this look knows")
+        raise ValueError(f"The licence of the photograph {file} ({licence}) {why}. Use a photograph in the public "
                          "domain, under CC0, or under CC BY with its version; or buy one and record the licence in "
                          "paid_licence (from, reference, date).")
-    return {"line": f"Photo: {artist}, {licence}", "file_page": page, "license": licence,
+    return {"line": f"Photo: {artist}, {named}", "file_page": page, "license": named, **({"made_for": made} if made else {}),
             **({"paid_licence": paid} if paid else {})}
+
+
+def picture_line(credit):
+    """The line that has a person open a picture's page, or ask who made it."""
+    if credit.get("file_page"):
+        return f'open {credit["file_page"]} and check that it gives this picture as "{credit["line"]}"'
+    return f'this picture is recorded as made for the piece ("{credit["made_for"]}"): check that it was, and that nobody else owns it'
 
 
 def colour_share(path, box, position):

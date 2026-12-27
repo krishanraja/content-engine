@@ -18,9 +18,12 @@ import datetime as dt
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+import bill_letters  # noqa: E402
 FONTS = ROOT / 'assets' / 'fonts' / 'makeyourmindup'
 MARK = ROOT / 'assets' / 'brand' / 'makeyourmindup' / 'v5' / 'oneline.svg'
 PALETTE = ROOT / 'config' / 'brand-palette.json'
@@ -57,8 +60,16 @@ def mark() -> str:
     return _data(MARK, 'image/svg+xml')
 
 
-def typeset(text) -> str:
-    """Escaped words with printer's quotes and apostrophes. No other character changes."""
+class Unset(ValueError):
+    """Words this page cannot set in its own two faces, or at a size a reader can take in."""
+
+
+def typeset(text, face='Epunda Slab') -> str:
+    """Escaped words with printer's quotes and apostrophes. No other character changes, and one the page's own face lacks is
+    refused: a mail program would borrow it from any face it has."""
+    lacks = bill_letters.refusal(text or '', 'the edition', face, email=True)
+    if lacks:
+        raise Unset(lacks)
     out, before = [], ' '
     for i, c in enumerate(str(text or '')):
         if c in '"\'':
@@ -71,6 +82,9 @@ def typeset(text) -> str:
 
 def width(words: str) -> float:
     return sum(ADVANCE.get(c, 494) for c in words.upper()) / 1000
+
+
+LEAST = 32   # px of a headline's type on the 600 page, 21 on a 390 phone: smaller, it no longer leads the words under it
 
 
 def bill(title: str, most: int = 74, measure: int = MEASURE, lines: int = 3) -> tuple[int, list[str]]:
@@ -149,8 +163,12 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
 
     def title(words, tag, ident, most=74):
         size, rows = bill(words, most)
+        if size < LEAST:
+            longest = max(str(words).split(), key=width)
+            raise Unset(f'the headline "{words}" would stand at {size} px, under {LEAST}: ' + (f'"{longest}" is too long for the column. Use a shorter word'
+                        if MEASURE / width(longest) < LEAST else 'write it shorter'))
         # Sized for the 600 column, and in proportion on a phone, so the breaks chosen here hold at every width.
-        spans = ''.join(f'<span style="display:block;white-space:nowrap">{typeset(r)}</span>\n' for r in rows)
+        spans = ''.join(f'<span style="display:block;white-space:nowrap">{typeset(r, "Anton")}</span>\n' for r in rows)
         return (f'<{tag}{f" id={q}{ident}{q}" if ident else ""} class="an" style="margin:0;font-family:{BILL};font-weight:400;'
                 f'font-size:{size}px;font-size:min({size}px,calc((100vw - 40px) * {size / MEASURE:.4f}));line-height:1.08;text-transform:uppercase">{spans}</{tag}>')
 
@@ -269,25 +287,27 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
             figure = str(i.get('figure', '')).upper()
             big, narrow = (min(54, int((room - 16) / max(.4, width(figure)))) for room in (LABEL, PHONE_LABEL))
             fitted.add(narrow)
-            table += ruled(f'<b class="an f{narrow}" style="font-family:{BILL};font-weight:400;font-size:{big}px;line-height:1.1;white-space:nowrap">{typeset(figure)}</b>',
+            table += ruled(f'<b class="an f{narrow}" style="font-family:{BILL};font-weight:400;font-size:{big}px;line-height:1.1;white-space:nowrap">{typeset(figure, "Anton")}</b>',
                            f'{typeset(i.get("text", ""))} {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 18)}', True)
         body += rules(table) if table else ''
         counts = s.get('counts') or {}
         if isinstance(counts.get('stories'), int):
             by = [r for r in counts.get('by_industry') or [] if isinstance(r, dict) and r.get('stories')]
-            spread = ', '.join(f'{r["industry"]} {r["stories"]}' for r in by)
+            spread = typeset(', '.join(f'{r["industry"]} {r["stories"]}' for r in by))
             body += (f'<p style="margin:14px 0 0;font-size:18px;line-height:1.4">The daily editions carried {counts["stories"]} stories this week'
-                     + (f': {e(spread)}.' if spread else '.') + '</p>')
+                     + (f': {spread}.' if spread else '.') + '</p>')
         rows.append(band(body, c['cream'], f'30px {PAD}px 26px'))
 
     for s in by_kind.get('news', []):
         table = ''
         for g in s.get('groups') or []:
-            for k, item in enumerate(g.get('items') or []):
-                topic = f'<h3 style="{small};margin-bottom:5px">{typeset(g.get("topic", ""))}</h3>' if not k else ''
+            # The topic has a row of its own over its first story, so on a phone it stands over that story's source too.
+            if g.get('items'):
+                table += ruled('', f'<h3 style="{small};margin:3px 0 0">{typeset(g.get("topic", ""))}</h3>', True).replace('class="lab"', 'class="lab bare"', 1)
+            for item in g.get('items') or []:
                 save = f' {link(item.get("save_url"), save_word, 480, 18)}' if item.get('save_url') else ''
                 source = str(item.get('source_name', ''))
-                table += ruled(link(item.get('source_url'), typeset(source[:1].upper() + source[1:]), 480, 15), topic + typeset(item.get('text', '')) + save, not k)
+                table += ruled(link(item.get('source_url'), typeset(source[:1].upper() + source[1:]), 480, 15), typeset(item.get('text', '')) + save)
         rows.append(band(title(heads['news'], 'h2', 'news', 63) + rules(table), c['cream'], f'30px {PAD}px 24px'))
 
     foot = ''
@@ -318,6 +338,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
              # A piece's label and a story's source stand over their words on a phone, so the words take the whole column.
              '.lab{padding-right:16px!important;box-sizing:border-box}.lab:not(.first),.lab:not(.first)+td{display:block;width:100%!important;box-sizing:border-box}'
              '.lab:not(.first){padding-right:0!important;padding-bottom:0!important}.lab:not(.first)+td{padding-top:4px!important;border-top:0!important}'
+             f'.lab.bare{{display:none!important}}.lab.bare+td{{padding-top:12px!important;border-top:2px solid {c["ink"]}!important}}'
              # One link to a line on a phone, so none breaks in two.
              '.go{display:block;padding:3px 0}.gap{display:none!important}' + ''.join(f'.f{n}{{font-size:{n}px!important}}' for n in sorted(fitted)) + '.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
     return '\n'.join([

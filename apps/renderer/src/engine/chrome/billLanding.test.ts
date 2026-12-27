@@ -160,6 +160,24 @@ describe('the tall landing and what stands round it', () => {
     }
   })
 
+  it('fills the measure with the question, and where his head leaves too little height still ends its lines on one edge', () => {
+    const face = { left: 191, top: 668, width: 415, height: 363 }
+    const widths = (layout: ReturnType<typeof billLandingLayout>) => layout.questionLines.map((line, i) => textWidth('anton', line, layout.questionSizes[i]!, 0))
+    // On his real take the band has 297 px: two lines at the whole measure and two of support would need 330.
+    const tight = widths(billLandingLayout('9:16', 'Whatever you count, people learn to produce.', 'What would you count instead?', face))
+    expect(Math.max(...tight) - Math.min(...tight)).toBeLessThanOrEqual(8)
+    expect(Math.min(...tight)).toBeGreaterThanOrEqual(0.82 * 760)
+    for (const [shows, question] of [['Whatever you count, people learn to produce.', 'What would you count instead?'], ['Costs fell.', 'Who pays?'], [SHOWS, QUESTION]] as const) {
+      for (const width of widths(billLandingLayout('9:16', shows, question))) expect(width, question).toBeGreaterThanOrEqual(0.97 * 760)
+    }
+  })
+
+  it('refuses one word too long for the measure, in the support line and in the question', () => {
+    const address = 'https://example.org/a-report-with-a-very-long-address-that-never-breaks'
+    for (const aspect of ['9:16', '16:9'] as const) expect(() => billLandingLayout(aspect, `Read it at ${address.repeat(aspect === '9:16' ? 1 : 2)}`, QUESTION)).toThrow(/shorten what this shows or the open question/)
+    expect(() => billLandingLayout('9:16', SHOWS, `Who reads ${address}?`)).toThrow(/shorten what this shows or the open question/)
+  })
+
   it('stands over his head when his face is mid frame or low, and under his chin when it is high', () => {
     const at = (face: Box) => billLandingLayout('9:16', SHOWS, QUESTION, face).band.top
     expect(at(FACES.mid!)).toBeLessThan(FACES.mid!.top); expect(at(FACES.low!)).toBeLessThan(FACES.low!.top)

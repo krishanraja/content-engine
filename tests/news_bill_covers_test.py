@@ -187,20 +187,32 @@ class NewsBillCoversTest(unittest.TestCase):
             return cover_facts.still_credit("a.jpg", {"artist": "A. Person", "license": licence, "file_page": "https://example.org/p", **more})
         for licence in ("Public domain", "CC0", "CC0 1.0", "CC BY 4.0", "CC BY 2.0"):
             self.assertEqual(credit(licence)["license"], licence)
-        for licence, said in (("unknown", "is not known"), ("All rights reserved, Getty Images", "keeps all its rights"),
+        for licence, said in (("unknown", "is not one this look knows"), ("All rights reserved, Getty Images", "keeps all its rights"),
                               ("editorial use only", "editorial use only"), ("CC BY-NC 4.0", "allows no commercial use"),
                               ("CC BY-ND 4.0", "allows no changed copies"), ("CC BY-NC-ND 4.0", "allows no commercial use"),
                               ("CC BY", "names no version"), ("found on a blog", "is not one this look knows"),
-                              ("CC BY 4.0, all rights reserved", "keeps all its rights")):
+                              ("CC BY 4.0, all rights reserved", "keeps all its rights"),
+                              # A licence's own name with anything beside it is a licence nobody has.
+                              ("CC0 (published 2024, claim disputed)", "other words beside the licence's own name"), ("CC0 1.0, see the talk page", "other words beside"),
+                              ("Public domain since 1931", "other words beside"), ("Public domain?", "other words beside"), ("CC BY 4.0 pending", "other words beside")):
             with self.subTest(licence=licence), self.assertRaisesRegex(ValueError, said):
                 credit(licence)
         paid = {"from": "A Picture Agency", "reference": "INV-1", "date": "2026-11-13"}
-        self.assertEqual(credit("Royalty free, standard licence", paid_licence=paid)["paid_licence"], paid)
+        self.assertEqual(credit("Royalty free", paid_licence=paid)["paid_licence"], paid)
         for missing in paid:
             with self.assertRaisesRegex(ValueError, "The paid licence for the photograph a.jpg is not on record"):
                 credit("Royalty free", paid_licence={k: v for k, v in paid.items() if k != missing})
         with self.assertRaisesRegex(ValueError, "editorial use only"):
             credit("editorial use only", paid_licence=paid)
+        with self.assertRaisesRegex(ValueError, "nothing here reads"):
+            credit("CC0", note="the licence is disputed")
+        for nobody in ("Unknown", "Anonymous", "unknown artist"):
+            with self.assertRaisesRegex(ValueError, "credits nobody"):
+                credit("CC BY 4.0", artist=nobody)
+        # Made for the piece never switches off a licence named beside it.
+        with self.assertRaisesRegex(ValueError, "keeps all its rights"):
+            credit("All rights reserved", made_for="Drawn for this piece by Codex")
+        self.assertEqual(cover_facts.still_credit("a.jpg", {"made_for": "Drawn for this piece by Codex"})["line"], "Made for this piece: Drawn for this piece by Codex")
 
     def test_the_colour_of_a_crop_is_read_at_every_common_photograph_size(self):
         for size in ((1200, 800), (2400, 1600), (4800, 3200), (600, 400), (1500, 1000)):
@@ -210,17 +222,19 @@ class NewsBillCoversTest(unittest.TestCase):
                     self.assertGreater(cover_facts.colour_share(self.base / "still.jpg", box, position), .99, (size, box, position))
 
     def test_a_shortened_quote_says_so_and_the_receipt_keeps_the_whole_line(self):
-        self.assertEqual(news_bill.cuts(self.facts, "youtube"), (True, False))
+        self.assertEqual(news_bill.sentence_of(self.facts, "youtube")["cut"], [True, False])
         self.assertTrue(news_bill.quoted(self.facts, "youtube").startswith("\u201c\u2026coworkers"))
         self.assertTrue(news_bill.quoted(self.facts, "youtube").endswith("</span>\u201d"))
         self.assertNotIn("\u2026", news_bill.quoted(self.facts, "vertical"))
         self.facts["image_led"]["proof_quote_wide"] = "created a dashboard so coworkers can compete <to be> No."
         self.facts["image_led"]["proof_mark"] = "created a dashboard"
-        self.assertEqual(news_bill.cuts(self.facts, "substack"), (True, True))
+        self.assertEqual(news_bill.sentence_of(self.facts, "substack")["cut"], [True, True])
         said = news_bill.quote_record(self.facts, "substack")
-        self.assertEqual((said["source_line"], said["shortened"]), (QUOTE, True))
+        self.assertEqual((said["sentence"], said["shortened"], said["left_out"]), (QUOTE, True, ["A Meta employee", "1"]))
         self.assertRegex(said["set"], "^\u201c\u2026created .*\u2026\u201d$")
-        self.assertIn("The source's whole line is: " + QUOTE, news_bill.warnings(self.facts, "substack", "evidence")[1])
+        self.assertIn('Left out: before it, "A Meta employee" and after it, "1"', news_bill.notes(self.facts, "substack", "evidence")[1][0])
+        # A whole quote gets the routine line and no other.
+        self.assertEqual([len(lines) for lines in news_bill.notes(self.facts, "vertical", "receipt")], [1, 0])
 
     def test_an_outlet_or_a_date_that_is_not_the_sources_own_is_refused_and_the_words_are_put_to_a_person(self):
         said = "Fortune, 9 April 2026: Staff compete on a dashboard"
@@ -231,14 +245,14 @@ class NewsBillCoversTest(unittest.TestCase):
             self.assertRegex(cover_facts.source_mismatch(line, [said, "https://example.org"]) or "", why, line)
         self.assertIsNone(cover_facts.source_mismatch("Amazon memo, via CNBC, 27 October 2026",
                                                       ["CNBC, 27 October 2026: Amazon memo tells staff to stop", ""]))
-        note = news_bill.warnings(self.facts, "vertical", "receipt")[0]
-        for part in ("compare these words with the source", QUOTE, "Fortune, 9 April 2026", "https://example.org/fortune", "open the page and find them"):
+        note = news_bill.notes(self.facts, "vertical", "receipt")[0][0]
+        for part in ("compare these words with the source", QUOTE, "Fortune, 9 April 2026", "https://example.org/fortune"):
             self.assertIn(part, note)
         record, _ = self.render(self.base / "right", "news-bill")
         self.assertEqual(record["status"], "passed")
         quote = next(row["quote"] for row in record["files"] if row["format"] == "vertical")
         self.assertEqual((quote["outlet"], quote["source_entry"], quote["address"]), ("Fortune, 9 April 2026", said, "https://example.org/fortune"))
-        self.assertTrue(any(QUOTE in line and "https://example.org/fortune" in line for line in record["warnings"]))
+        self.assertTrue(any(QUOTE in line and "https://example.org/fortune" in line for line in record["compare"]))
         self.facts["image_led"].update(proof_caption="The Times, 9 April 2026", proof_quote=QUOTE)
         record, _ = self.render(self.base / "wrong", "news-bill")
         self.assertEqual(record["status"], "held")
@@ -394,9 +408,12 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(rows["youtube"]["still_position"], {"at": [40, 20], "from": "image_led.positions.youtube"})
         self.assertEqual(rows["youtube"]["lines"], ["The fitted", "title"])
         self.assertEqual(rows["substack"]["still_position"], {"at": [50, 50], "from": "default"})
-        self.assertEqual(len(record["warnings"]), 2)
-        self.assertRegex(record["warnings"][0], "compare this figure with the source: \"27% less Chart <2026>\", from https://example.org/fortune")
-        self.assertRegex(record["warnings"][1], "substack: the photograph is a shallow strip here and no position was given")
+        # What is compared on every cover is apart from what is in doubt about this one.
+        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", from https://example.org/fortune")
+        self.assertEqual(len(record["warnings"]), 3, record["warnings"])
+        self.assertRegex(record["warnings"][0], "recorded as made for the piece")
+        self.assertRegex(record["warnings"][1], "is in nothing the piece records of its source")
+        self.assertRegex(record["warnings"][2], "substack: the photograph is a shallow strip here and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")

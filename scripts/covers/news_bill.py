@@ -24,8 +24,9 @@ from pathlib import Path
 import re
 from string import Template
 
-from PIL import Image, ImageFilter, ImageFont
+from PIL import ImageFont
 
+import bill_letters
 import bill_truth
 from cover_outputs import OUTPUTS
 from cover_facts import (SERIES, colour_share, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
@@ -36,7 +37,7 @@ TEMPLATES = Path(__file__).with_name("templates") / "news-bill"
 FONTS = ROOT / "assets/fonts/makeyourmindup"
 INK = "#0C1512"
 WIDE_QUOTE = 70  # characters: two lines of a wide cover, where the 160 px gate's busy score stays near .38
-PANES = (296, 708)  # px of the tall cover's photograph over its words and under them
+STRIP, PANE = 296, 708  # px of the tall cover over its words, always the series colour, and of the photograph under them
 MAGNITUDE = re.compile(r"\d (?:thousand|million|billion|trillion)$", re.I)
 FAMILIES = ("evidence", "number", "object", "receipt", "figure")
 
@@ -121,7 +122,8 @@ def cover_quote(facts, fmt):
         return quote
     short = facts["image_led"].get("proof_quote_wide")
     if short:
-        bill_truth.run_of(short, quote, "image_led.proof_quote_wide")
+        if bill_truth.places(short, quote) == []:
+            raise ValueError("image_led.proof_quote_wide must be one unbroken run of the source quote's own words")
         quote = " ".join(short.split())
     if len(quote) > WIDE_QUOTE:
         raise ValueError(f"The quote is {len(quote)} characters and a wide cover takes {WIDE_QUOTE}: set "
@@ -129,23 +131,20 @@ def cover_quote(facts, fmt):
     return quote
 
 
-def recorded_line(facts):
-    """The longest line of the quote's own source the piece has on record: the quote, or the source's headline it is part of."""
-    quote, entry = source_quote(facts), source_of(facts)[1]
-    return bill_truth.shortened(quote, [bill_truth.title_of(entry)] if entry is not None else [], "image_led.proof_quote")[2] or quote
-
-
-def cuts(facts, fmt):
-    """(whether words are left out before the quote this cover sets, whether after it). A full stop that closes the source's
-    line is not a word left out."""
-    before, after, _ = bill_truth.shortened(cover_quote(facts, fmt), [recorded_line(facts)], "The quote")
-    return before, after
+def sentence_of(facts, fmt):
+    """How the quote this cover sets stands in the source's whole sentence, which the piece records in a field: the piece's
+    own (image_led.proof_sentence), the source's title, or the line the proof's alt records (bill_truth.whole_of)."""
+    art, proof = facts.get("image_led", {}), facts["cover"]["proof"]
+    entry = source_of(facts)[1]
+    field = "image_led.proof_quote_wide" if fmt in ("youtube", "substack") and art.get("proof_quote_wide") else "image_led.proof_quote"
+    return bill_truth.whole_of(cover_quote(facts, fmt), field, art.get("proof_sentence"), entry,
+                               [bill_truth.alt_line(proof.get("alt"), entry, art.get("proof_caption"))], art.get("proof_cut_confirmed"))
 
 
 def quoted(facts, fmt):
     """The quote as a cover sets it. A shortened one stands in quotation marks with three dots wherever words were left
     out, so nobody takes the piece for the whole."""
-    before, after = cuts(facts, fmt)
+    before, after = sentence_of(facts, fmt)["cut"]
     words, keep = cover_quote(facts, fmt), facts["image_led"].get("proof_keep") or []
     # Words the maker wants on one line ("stalking horse purchaser"): no rule of breaks can know that they are one thing.
     for phrase in [keep] if isinstance(keep, str) else keep:
@@ -159,12 +158,13 @@ def quoted(facts, fmt):
 
 
 def quote_record(facts, fmt):
-    """The words this cover sets beside the source's whole line, for the reviewer to compare the meaning."""
-    before, after = cuts(facts, fmt)
+    """The words this cover sets beside the source's whole sentence, for the reviewer to compare the meaning."""
+    known = sentence_of(facts, fmt)
+    before, after = known["cut"]
     said = typeset(cover_quote(facts, fmt))
     if before or after:
         said = "\u201c" + "\u2026" * before + said + "\u2026" * after + "\u201d"
-    return {"set": said, "source_line": recorded_line(facts), "shortened": before or after}
+    return {"set": said, "sentence": known["whole"], "shortened": before or after, "left_out": known["left_out"]}
 
 
 def source_of(facts):
@@ -185,30 +185,64 @@ def check_source(facts):
         raise ValueError(f"image_led.proof_caption: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise.")
 
 
+def records(facts, source=None):
+    """Every line the piece has on record, of one source or of all: titles, facts, and the sentences its fields record."""
+    art, proof = facts.get("image_led", {}), facts.get("cover", {}).get("proof") or {}
+    out = []
+    for key, entry in (facts.get("sources") or {}).items():
+        if source in (None, key):
+            mine = [art.get("proof_sentence"), str(proof.get("alt") or "").partition(": ")[2]] if proof.get("source") == key else []
+            out += bill_truth.on_record(entry, *mine, *([(art.get("figure") or {}).get("sentence")] if (art.get("figure") or {}).get("source") == key else []))
+    return out
+
+
+def figure_said(facts):
+    """The figure as the cover prints it, with the words after it."""
+    figure = facts["image_led"]["figure"]
+    return " ".join([*lines(figure["value"]), figure["caption"]])
+
+
 def check_figure(facts):
-    """Refuse a figure with no source of the piece, or one whose caption gives it to an outlet its source is not."""
+    """(what to compare, what is in doubt) about the figure. Refused: a figure with no source of the piece, one its source
+    has in another size, currency or unit, or one whose words give it to another outlet."""
     figure, sources = facts["image_led"]["figure"], facts.get("sources") or {}
     if figure.get("source") not in sources:
         raise ValueError(f"image_led.figure.source names no source of the piece ({', '.join(sources) or 'none recorded'}): a figure says where "
                          "it is from, so it can be checked.")
-    said, entry = " ".join([*lines(figure["value"]), figure["caption"]]), sources[figure["source"]]
+    said, entry = figure_said(facts), sources[figure["source"]]
     bill_truth.check_outlets(said, [entry], "image_led.figure.caption")
-    bill_truth.check_figure_unit(said, entry, "image_led.figure.value")
+    return bill_truth.check_figure(said, entry, "image_led.figure.value", figure.get("sentence"), records(facts, figure["source"]))
 
 
-def check_facts(facts, family):
-    """What is refused before anything is drawn: a quote or a figure that is not its source's."""
+def check_facts(facts, family, fmt=None):
+    """What is refused before anything is drawn: a quote or a figure that is not its source's, a line that names another
+    outlet, and a letter the faces do not hold."""
+    art = facts.get("image_led", {})
+    fmts = [fmt] if fmt else ["youtube", "substack"] if family in ("evidence", "number", "object") else ["vertical", "carousel"]
+    headlines = {one: " ".join(headline_rows(facts, one, family)[0]) for one in fmts}
+    printed = [(words, "the headline", "Anton") for words in headlines.values()]
     if family in ("evidence", "receipt"):
         check_source(facts)
+        printed += [(source_quote(facts), "image_led.proof_quote", "Epunda Slab"), (source_of(facts)[0], "image_led.proof_caption", "Epunda Slab")]
+        for one in fmts:
+            sentence_of(facts, one)
     if family in ("figure", "number"):
         check_figure(facts)
-        figure = facts["image_led"]["figure"]
-        value, headline = " ".join(lines(figure["value"])), " ".join(headline_rows(facts, "youtube" if family == "number" else "vertical", family)[0])
-        for where, others in (("image_led.figure.caption", figure["caption"]), ("the headline", headline)):
+        figure = art["figure"]
+        value = " ".join(lines(figure["value"]))
+        printed += [(value, "image_led.figure.value", "Anton"), (figure["caption"], "image_led.figure.caption", "Epunda Slab")]
+        for where, others in (("image_led.figure.caption", figure["caption"]), *(("the headline", words) for words in headlines.values())):
             again = bill_truth.repeated(value, others)
             if again and family == "number" or again and where != "the headline":
                 raise ValueError(f'The figure "{value}" says "{again}" again, which {where} already says on the same page. Say each thing once: '
                                  "change the headline or the caption, or use another figure of the source.")
+    for words in headlines.values():
+        bill_truth.check_outlets(words, list((facts.get("sources") or {}).values()), "the headline")
+        bill_truth.loose(words, records(facts), "the headline")
+    for words, field, face in printed:
+        lacks = bill_letters.refusal(words, field, face)
+        if lacks:
+            raise ValueError(lacks)
 
 
 def still_position(facts, fmt, family):
@@ -221,58 +255,38 @@ def still_position(facts, fmt, family):
     return (art[key], "image_led." + key) if key in art else ([50, 50], "default")
 
 
-def crosses(still, position):
-    """Whether something in the photograph stands in the strip a tall cover shows over its words, and so would be cut in two
-    by them. A plain ground, shaded or not, has no edges in it; a subject, or a room, does."""
-    wide, tall = OUTPUTS["vertical"][1][0], sum(PANES)
-    with Image.open(still) as image:
-        image = image.convert("L")
-        scale = max(wide / image.width, tall / image.height)
-        left, top = ((image.width * scale - wide) * position[0] / 100, (image.height * scale - tall) * position[1] / 100)
-        strip = image.crop(tuple(round(edge / scale) for edge in (left, top, left + wide, top + PANES[0]))).resize((270, 74), Image.LANCZOS)
-    pixels = list(strip.filter(ImageFilter.GaussianBlur(1)).tobytes())
-    edges = sum(1 for y in range(1, 73) for x in range(1, 269)
-                if ((pixels[y * 270 + x + 1] - pixels[y * 270 + x - 1]) ** 2 + (pixels[(y + 1) * 270 + x] - pixels[(y - 1) * 270 + x]) ** 2) ** .5 > 8)
-    return edges > 20   # of 19,296: a finger's width of an edge
-
-
-def compare(facts):
-    line, entry = source_of(facts)
-    return compare_line(source_quote(facts), typeset(line), entry)
-
-
-def compare_figure(facts):
-    figure = facts["image_led"]["figure"]
-    return bill_truth.compare_figure(" ".join([*lines(figure["value"]), figure["caption"]]), facts["sources"][figure["source"]])
-
-
-def warnings(facts, fmt, family, shown=None, marked_with=None):
-    """What a maker must look at and answer before the hand-off, although nothing is refused for it. `shown` is the share of the
-    photograph's height the page kept; `marked_with` is what to compare about the company's mark that was drawn."""
-    notes = [compare(facts)] if family in ("evidence", "receipt") else [compare_figure(facts)] if family in ("figure", "number") else []
-    if family in ("evidence", "receipt") and (quote := quote_record(facts, fmt))["shortened"]:
-        notes.append(f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
-                     "Check that the short one means the same.")
-    elif family in ("evidence", "receipt") and (late := bill_truth.opens_late(source_quote(facts))):
-        notes.append(late)
+def notes(facts, fmt, family, shown=None, marked_with=None):
+    """({what a person compares on every cover}, {what is in doubt about this one}). The first is the same few lines each time.
+    The second is empty on a cover whose every value the piece records, so a line in it is worth stopping for. `shown` is
+    the share of the photograph's height the page kept; `marked_with` is what to compare about the company's mark."""
+    routine, doubts = [], []
+    headline = " ".join(headline_rows(facts, fmt, family)[0])
+    backed = records(facts)
+    if family in ("evidence", "receipt"):
+        line, entry = source_of(facts)
+        routine.append(compare_line(source_quote(facts), typeset(line), entry))
+        known = sentence_of(facts, fmt)
+        doubts += [bill_truth.left_out_line(fmt, quote_record(facts, fmt)["set"], known), bill_truth.small_start(known)]
+    elif family in ("figure", "number"):
+        routine, doubts = check_figure(facts)
+        backed.append(figure_said(facts))
+        rest = bill_truth.loose(facts["image_led"]["figure"]["caption"], records(facts), "image_led.figure.caption")
+        if rest:
+            doubts.append(f"image_led.figure.caption states {' and '.join(rest)}, which the piece records of no source")
     if marked_with:
-        notes.append(f"{fmt}: {marked_with}")
-    # A figure in the headline is the piece's own claim: where neither the quote nor the figure under it says it, nothing here backs it.
-    figure = facts.get("image_led", {}).get("figure") or {}
-    backed = " ".join([*(lines(figure["value"]) if figure.get("value") else []), str(figure.get("caption") or "")]) if family in ("figure", "number") else \
-        source_quote(facts) or "" if family in ("evidence", "receipt") else ""
-    held = [bill_truth.figure_key(q) for q in bill_truth.quantities(backed)]
-    said = [q["said"] for q in bill_truth.quantities(" ".join(headline_rows(facts, fmt, family)[0])) if not q["year"] and bill_truth.figure_key(q) not in held]
-    if said and not (family == "number"):
-        notes.append(f"{fmt}: the headline states {' and '.join(said)}, which nothing else on this cover backs: compare it with the piece's sources")
+        doubts.append(f"{fmt}: {marked_with}")
+    # A figure in the headline is the piece's own claim: where nothing on record says it, nothing here backs it.
+    said = bill_truth.loose(headline, backed, "the headline")
+    if said:
+        doubts.append(f"{fmt}: the headline states {' and '.join(said)}, which nothing the piece records backs")
     if family in ("figure", "receipt") and fmt == "carousel" and shown is not None and shown < .5 \
             and still_position(facts, fmt, family)[1] == "default":
-        notes.append(f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
-                     "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
+        doubts.append(f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
+                      "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
     if family == "number" and still_position(facts, fmt, family)[1] == "default":
-        notes.append(f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
-                     f"image_led.positions.{fmt} to the subject's x and y percentages.")
-    return notes
+        doubts.append(f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
+                      f"image_led.positions.{fmt} to the subject's x and y percentages.")
+    return routine, [line for line in doubts if line]
 
 
 def pale(facts):
@@ -291,7 +305,7 @@ def check_still(facts, path, family):
     could never pass is stopped here; held() says the same when the drawn page falls short."""
     if family != "figure" or not pale(facts):
         return
-    for fmt, box in (("vertical", (1080, sum(PANES))), ("carousel", (1080, 520))):
+    for fmt, box in (("vertical", (1080, PANE)), ("carousel", (1080, 520))):
         share = colour_share(path, box, still_position(facts, fmt, family)[0]) * box[1] / OUTPUTS[fmt][1][1]
         if share < .10:
             raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
@@ -373,7 +387,8 @@ def receipt(facts, channel, family, drawn, base=None):
         name, why = drawn["left_out"]
         item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else
                          "beside these words it would stand under 40% of their height") + ". Its symbol may fit where its wordmark does not"]
-    return {"item": item, "warnings": warnings(facts, fmt, family, drawn.get("photo_share"), beside)}
+    routine, doubts = notes(facts, fmt, family, drawn.get("photo_share"), beside)
+    return {"item": item, "compare": routine, "warnings": doubts}
 
 
 def photo_first(facts):
@@ -402,7 +417,12 @@ def headline_rows(facts, fmt, family):
 
 
 def leaner(html):
-    """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes."""
+    """The same page with its slab text a step smaller each time, down to each box's own floor. A bill never changes. The first
+    step gives a quote back the air round it (data-ease): larger letters can read calmer at stamp size than smaller ones."""
+    bare = re.sub(r' data-ease="\d+"', "", html)
+    if bare != html:
+        yield bare
+    html = bare
     for share in (.94, .88, .82, .76, .7, .64, .58, .5, .4):
         steps = []
 
@@ -482,18 +502,13 @@ def document(facts, base, fmt, family, still=None, proof=None):
         if not 0 <= x <= 100 or not 0 <= y <= 100:
             raise ValueError("Still position must give x and y percentages between 0 and 100.")
         data.update(still=image_uri(still), position=f"{x}% {y}%")
-        # A tall cover's words stand on a block laid across one photograph: its top shows behind the platforms' bars,
-        # where no word may go, and the rest under the block. Nothing of the picture is hidden, and none of it is twice.
-        # That is only for a plain top. Where something stands in it, the words would cut it in two and leave a stray piece
-        # over the headline: the photograph then stands whole under the words, and the top is the series colour.
-        whole = fmt == "vertical" and crosses(still, (x, y))
-        over = 0 if whole else PANES[0]
-        image = f'<img class="ph" src="{data["still"]}" style="height:calc({over + PANES[1]}px + var(--lift));object-position:{data["position"]}'
-        data["panes"] = ("" if whole else f'<div class="abs" style="left:0;right:0;top:0;height:{PANES[0]}px;overflow:hidden">{image}"></div>') + (
-                         f'<div class="abs" style="left:0;right:0;bottom:0;height:calc({PANES[1]}px + var(--lift));overflow:hidden">'
-                         f'{image};margin-top:-{over}px"></div>')
+        # A tall cover's words stand on a block. Over it, behind the platforms' own bars, is the series colour: a strip of the
+        # photograph there is an empty piece of its ground, or a subject the words would cut in two. The photograph stands
+        # whole under the words.
+        data["panes"] = (f'<div class="abs" style="left:0;right:0;bottom:0;height:calc({PANE}px + var(--lift));overflow:hidden">'
+                         f'<img class="ph" src="{data["still"]}" style="height:calc({PANE}px + var(--lift));object-position:{data["position"]}"></div>')
     logos = []
-    check_facts(facts, family)
+    check_facts(facts, family, fmt)
     lead, _ = company_beside(facts, fmt, family, rows, base)
 
     file = logo_path(base, lead[0]["logo"]) if lead and lead[0].get("logo") else None

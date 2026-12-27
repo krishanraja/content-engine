@@ -45,10 +45,13 @@ export function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: st
 export const BILL_LANDING = {
   // The question: Anton capitals. Each line grows from the size the words were broken at until it fills the measure, or
   // until it is lineGrow times that size, so a short last line is never a shout.
-  questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.95, questionLetterSpacingEm: 0,
+  questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.92, questionLetterSpacingEm: 0,
   // What this shows: Epunda Slab 480.
   showsSize: 69, showsLineHeight: 1.1, showsLetterSpacingEm: -0.01, showsWeight: 480,
-  gap: 20, paddingTop: 44, paddingBottom: 26,
+  gap: 14, paddingTop: 44, paddingBottom: 26,
+  // Where the band has not the height for the question at the whole measure, its lines are set to one narrower width, so
+  // they still make a block with two straight sides.
+  blockWidths: [1, 0.98, 0.96, 0.94, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8],
   // When the words are long (the contract allows 200 and 300 characters) the sizes step down, the question to half at
   // most and the support line to 44 px at least. Of the settings that fit, the one whose question fills most of the measure
   // is taken, then the one that sets both largest.
@@ -89,30 +92,33 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
     : { left: (canvasWidth - c.wideWidth) / 2, right: (canvasWidth + c.wideWidth) / 2, top: safe.topPx + 60, bottom: canvasHeight - safe.bottomPx - 60 }
   const { left } = words, width = words.right - words.left
   const tracked = c.questionLetterSpacingEm
-  const at = (grow: number | 'measure') => ([q, s]: readonly [number, number]) => {
+  const at = (grow: number | 'measure', share = 1) => ([q, s]: readonly [number, number]) => {
     const base = Math.floor(c.questionSize * q), showsSize = Math.round(c.showsSize * s)
     const questionLines = balanceWords('anton', openQuestion.toUpperCase(), base, width, tracked).map((line) => line.join(' '))
     // The size at which each line meets the measure. `measure` takes every line there, however small the size its words were
-    // broken at, a short line no more than lineGrow times the smallest one.
+    // broken at, a short line no more than lineGrow times the smallest one; `share` takes them to that part of it instead.
     const full = questionLines.map((line) => base * width / textWidth('anton', typeset(line), base, tracked))
-    const most = grow === 'measure' ? Math.min(c.questionSize, ...full) * c.lineGrow : base * grow
-    const questionSizes = full.map((size) => Math.floor(Math.min(most, size)))
+    const most = grow === 'measure' ? Math.min(c.questionSize, ...full) * share * c.lineGrow : base * grow
+    const questionSizes = full.map((size) => Math.floor(Math.min(most, size * share)))
     const showsLines = balanceWords('epunda480', shows, showsSize, width, c.showsLetterSpacingEm).map((line) => line.join(' '))
     // Lines without an accent stand where they always did.
     const rooms = questionLines.map(accentRoom)
     const questionOver = rooms.map((room, i) => Math.ceil(room.over * questionSizes[i]! + (i ? rooms[i - 1]!.under * questionSizes[i - 1]! : 0)))
     const questionUnder = Math.ceil(rooms.at(-1)!.under * questionSizes.at(-1)!)
+    // One word longer than the measure would run off the frame, whatever the height.
+    const across = showsLines.every((line) => textWidth('epunda480', typeset(line), showsSize, c.showsLetterSpacingEm) <= width + 0.5)
     const height = questionSizes.reduce((sum, size, i) => sum + size * c.questionLineHeight + questionOver[i]!, 0) + questionUnder + c.gap + showsLines.length * showsSize * c.showsLineHeight
     // How much of the measure the question fills, then how large both are: a question over half a band of plain colour is a
     // caption, not a bill.
     const fill = questionSizes.reduce((sum, size, i) => sum + Math.min(1, size / full[i]!), 0) / full.length
-    const worth = 3 * fill + questionSizes.reduce((sum, size) => sum + size, 0) / full.length / c.questionSize + s
-    return { q, s, worth, questionOver, questionUnder, questionSizes, showsSize, questionLines, showsLines, height }
+    const block = questionSizes.every((size, i) => size > full[i]! * share - 1.5) ? 0.15 : 0
+    const worth = 3 * fill + block + questionSizes.reduce((sum, size) => sum + size, 0) / full.length / c.questionSize + s
+    return { q, s, worth, questionOver, questionUnder, questionSizes, showsSize, questionLines, showsLines, height, across }
   }
   const pairs = c.questionScales.flatMap((q) => c.showsScales.map((s) => [q, s] as const))
     .sort((a, b) => (2 - a[0] - a[1]) - (2 - b[0] - b[1]) || b[0] - a[0])
   // Only the longest words the contract allows need the last pass, where no line grows.
-  const tried = [...pairs.map(at('measure')), ...pairs.map(at(c.lineGrow)), ...pairs.map(at(1))].filter((t) => Math.min(...t.questionSizes) >= t.showsSize * c.questionOverShows)
+  const tried = [...c.blockWidths.flatMap((share) => pairs.map(at('measure', share))), ...pairs.map(at(c.lineGrow)), ...pairs.map(at(1))].filter((t) => t.across && Math.min(...t.questionSizes) >= t.showsSize * c.questionOverShows)
   // Where the words may stand. With his face known: under his chin or over his head, whichever sets them larger. With no
   // face on the beat the tall band starts no higher than the v5 card does (HOUSE.landing.top) while the words fit under
   // it, and climbs only for longer ones. On a wide frame with no face, or no room beside it, they stand in the middle.
