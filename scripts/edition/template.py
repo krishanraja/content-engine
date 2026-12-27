@@ -28,6 +28,7 @@ WEEKDAYS = {'mon': 'Monday', 'tue': 'Tuesday', 'wed': 'Wednesday', 'thu': 'Thurs
 SLAB = "'Epunda Slab',Rockwell,'Courier New',serif"
 BILL = "Anton,Impact,'Arial Narrow Bold',sans-serif"
 WIDTH, PAD, LABEL = 600, 32, 118
+PHONE_LABEL = 104   # the left column on a phone, its 16 px gap included
 COVER = (WIDTH - 2 * PAD) / 944 * 1200 / WIDTH   # a cover's width over the column's: its words then span the page's measure
 MEASURE = WIDTH - 2 * PAD
 # Anton's advance widths for the capitals, figures and points a title uses, in thousandths of its size, read from
@@ -176,6 +177,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     small = 'margin:0;font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.01em'
     para = 'margin:0 0 14px;font-size:18px;line-height:1.5'
     rows: list[str] = []
+    fitted: set[int] = set()   # the sizes the week's figures take on a phone
 
     date = _long_date(pkg.get('edition_date'))
     subject = str(pkg.get('subject', ''))
@@ -236,7 +238,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         links = [link(s.get('url'), 'Read the full piece'), link(s.get('video_url'), 'Watch the 5-minute video'), link(s.get('save_url'), save_word)]
         links = [x for x in links if x]
         right = typeset(s.get('summary', '')) + (
-            '<div style="margin-top:12px;line-height:1.7">' + '<span style="display:inline-block;width:22px">&nbsp;</span> '.join(links) + '</div>' if links else '')
+            '<div style="margin-top:12px;line-height:1.7">' + '<span class="gap" style="display:inline-block;width:22px">&nbsp;</span> '.join(f'<span class="go">{x}</span>' for x in links) + '</div>' if links else '')
         ident, words = f'piece-{day}', s.get('title', '')
         # A figure or a photograph stands alone under the headline. A piece with only its cover opens on the cover, whose
         # own headline is the loud one: the title is then heard and not seen where the cover says the same words, and set
@@ -251,7 +253,7 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
     rule, mint = f'border-top:2px solid {c["ink"]};', c['mint']
 
     def ruled(left, right, first=False):
-        return ('<tr>' f'<td class="lab" width="{LABEL}" valign="top" style="width:{LABEL}px;padding:{15 if first else 4}px 14px 14px 0;'
+        return ('<tr>' f'<td class="lab" width="{LABEL}" valign="top" style="width:{LABEL}px;padding:{15 if first else 4}px 16px 14px 0;'
                 f'{rule if first else ""}font-family:{SLAB};font-size:15px;line-height:1.35">{left}</td>'
                 f'<td valign="top" style="padding:{12 if first else 1}px 0 14px;{rule if first else ""}font-family:{SLAB};font-size:18px;line-height:1.4">{right}</td></tr>')
 
@@ -263,9 +265,11 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
         items = [i for i in s.get('items') or [] if isinstance(i, dict)]
         table = ''
         for i in items:
-            figure = str(i.get('figure', ''))
-            big = min(54, int((LABEL - 12) / max(.4, width(figure))))
-            table += ruled(f'<b class="an" style="font-family:{BILL};font-weight:400;font-size:{big}px;line-height:1.1;white-space:nowrap">{typeset(figure)}</b>',
+            # In capitals, unit included, as the look's other bills are, and at least 16 px clear of the text beside it.
+            figure = str(i.get('figure', '')).upper()
+            big, narrow = (min(54, int((room - 16) / max(.4, width(figure)))) for room in (LABEL, PHONE_LABEL))
+            fitted.add(narrow)
+            table += ruled(f'<b class="an f{narrow}" style="font-family:{BILL};font-weight:400;font-size:{big}px;line-height:1.1;white-space:nowrap">{typeset(figure)}</b>',
                            f'{typeset(i.get("text", ""))} {link(i.get("source_url"), typeset(i.get("source_name", "")), 480, 18)}', True)
         body += rules(table) if table else ''
         counts = s.get('counts') or {}
@@ -310,8 +314,10 @@ def weekly_edition(pkg: dict, cfg: dict) -> str:
              f"@font-face{{font-family:Anton;src:url({_data(FONTS / 'Anton-latin.woff2', 'font/woff2')}) format('woff2')}}"
              'body{font-variant-numeric:lining-nums;text-wrap:pretty;-webkit-text-size-adjust:100%}'
              'h1,h2,h3{text-wrap:balance}.heard{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}a:focus-visible{outline:3px solid currentColor;outline-offset:3px}'
-             f'@media(max-width:480px){{.pad{{padding-left:20px!important;padding-right:20px!important}}.first{{padding-left:20px!important}}.end{{padding-right:20px!important}}'
-             '.lab{width:84px!important;padding-right:10px!important}.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
+             f'@media(max-width:480px){{.pad{{padding-left:20px!important;padding-right:20px!important}}.first{{padding-left:20px!important;width:{PHONE_LABEL + 20}px!important}}.end{{padding-right:20px!important}}'
+             '.lab:not(.first){width:' + str(PHONE_LABEL) + 'px!important}.lab{padding-right:16px!important;box-sizing:border-box}'
+             # One link to a line on a phone, so none breaks in two.
+             '.go{display:block;padding:3px 0}.gap{display:none!important}' + ''.join(f'.f{n}{{font-size:{n}px!important}}' for n in sorted(fitted)) + '.lead{font-size:33px!important}.mk,.date{display:block;text-align:left}.date{padding-top:12px}}')
     return '\n'.join([
         '<!doctype html>', '<html lang="en-GB">', '<head>', '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">', '<meta name="color-scheme" content="light only">',

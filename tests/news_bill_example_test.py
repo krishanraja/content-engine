@@ -55,7 +55,8 @@ class NewsBillExampleTest(unittest.TestCase):
                          ' '.join(self.facts['thumbs']['headline']).casefold())
 
     def test_no_media_is_committed_and_every_logo_line_leads_to_a_file(self):
-        self.assertEqual({p.name for p in EXAMPLE.rglob('*') if p.is_file()}, {'cover-facts.json', 'deck.json', 'SAME-AS.txt'})
+        # A company's symbol is a small drawing, not media: it is here so the example draws the samples exactly.
+        self.assertEqual({p.name for p in EXAMPLE.rglob('*') if p.is_file()}, {'cover-facts.json', 'deck.json', 'SAME-AS.txt', 'meta-symbol.svg'})
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
@@ -83,13 +84,25 @@ class NewsBillExampleTest(unittest.TestCase):
         code = re.sub(r"['\"]\s*\n\s*f?['\"]", '', code)
         for phrase in ('its smallest line would be', '% of the width and the least is', 'ame the clause to highlight', 'of the quote and the most is 60%',
                        'a wide cover takes', 'this piece records none', 'names no source of the piece', 'a number with no source',
-                       'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at its smallest size',
+                       'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at the smallest size (',
+                       'leaves no room for the brand mark beside it', 'the labels of the scale run into each other', "the source's own entry gives",
+                       'compare these words with the source',
                        'a percentage is out of 100', "which the slide's own words do not state", 'has no logo file in the piece',
                        'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
                        'give the deck for this piece', 'he tall covers need a figure or the source\'s own words', 'his quote will not set evenly',
                        'of their band empty and the most is 120 px', 'The licence of the photograph', 'look at this'):
             self.assertIn(phrase, code)
             self.assertIn(phrase, PAGE)
+
+    def test_the_pages_say_where_the_landing_really_keeps_its_words(self):
+        code = (ROOT / 'apps/renderer/src/engine/chrome/LandingCard.tsx').read_text(encoding='utf-8')
+        box = re.search(r'tallWords: \{ left: (\d+), right: (\d+), top: (\d+), bottom: (\d+) \}', code)
+        self.assertIsNotNone(box)
+        left, right, top, bottom = box.groups()
+        ingredients = (ROOT / 'docs/ve/INGREDIENTS.md').read_text(encoding='utf-8')
+        self.assertIn(f'x {left} to {right}, y {top} to {bottom}', ' '.join(ingredients.split()))
+        self.assertIn(f'x {left} to {right} and end by y {bottom}', ' '.join(PAGE.split()))
+        self.assertNotIn('x 100 to 900', ingredients)
 
 
 if __name__ == '__main__':

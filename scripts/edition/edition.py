@@ -1462,7 +1462,14 @@ def main(argv=None) -> int:
                 print(f'{len(result["problems"])} problem(s), {len(result["warnings"])} warning(s); checks {result["checks"]}')
             return 1 if result['problems'] else 0
         if args.command == 'render':
-            Path(args.out).write_text(render(draft, args.template, look=args.look), encoding='utf-8')
+            sys.path.insert(0, str(ROOT / 'scripts'))
+            import look as looks  # noqa: PLC0415
+            try:
+                page = render(draft, args.template, look=args.look)
+            except looks.LookError as error:
+                print(f'edition: {error}', file=sys.stderr)
+                return 2
+            Path(args.out).write_text(page, encoding='utf-8')
             print(f'preview written to {args.out}')
             return 0
         if args.command == 'package':

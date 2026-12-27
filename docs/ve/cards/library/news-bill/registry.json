@@ -121,7 +121,7 @@
      1190
     ]
    },
-   "use": "One number as a bill, on ink in the series colour, with solid blocks under it: one block is one real unit of the number the slide states, or 2% or 5% of a percentage, said on the slide.",
+   "use": "One number as a bill, on ink in the series colour. A part of a whole has solid blocks under it: one block is one real unit of the number the slide states, or 2% or 5% of a percentage, said on the slide. A number that is the whole has its words under it on a band of the series colour.",
    "status": "proposed",
    "ground": "ink",
    "template": "chart.html",
@@ -208,7 +208,7 @@
     "source": {
      "role": "label",
      "deck": "source",
-     "max_chars": 32,
+     "max_chars": 38,
      "max_lines": 1,
      "min_size_px": 52,
      "fit": "measured, shrink to the floor, refuse"
@@ -457,7 +457,7 @@
      1190
     ]
    },
-   "use": "One step: the source's own words on cream with a solid block behind the key clause, the step as a bill, and the words to type, five at most.",
+   "use": "One step: the source's own words on cream under the publisher and the date, a solid block behind the key clause, the step as a bill, and the words to type, five at most.",
    "status": "proposed",
    "ground": "series",
    "template": "howto-step.html",
@@ -465,6 +465,14 @@
     "quote": {
      "role": "document",
      "max_chars": 100
+    },
+    "source": {
+     "role": "label",
+     "deck": "source",
+     "max_chars": 38,
+     "max_lines": 1,
+     "min_size_px": 52,
+     "fit": "measured, shrink to the floor, refuse"
     },
     "counter": {
      "role": "label",

@@ -27,7 +27,8 @@ from string import Template
 from PIL import ImageFont
 
 from cover_outputs import OUTPUTS
-from cover_facts import SERIES, colour_share, lines, logo_path, source_quote
+from cover_facts import (SERIES, colour_share, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
+                         source_quote)
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES = Path(__file__).with_name("templates") / "news-bill"
@@ -35,6 +36,7 @@ FONTS = ROOT / "assets/fonts/makeyourmindup"
 INK = "#0C1512"
 WIDE_QUOTE = 70  # characters: two lines of a wide cover, where the 160 px gate's busy score stays near .38
 PANES = (296, 708)  # px of the tall cover's photograph over its words and under them
+MAGNITUDE = re.compile(r"\d (?:thousand|million|billion|trillion)$", re.I)
 FAMILIES = ("evidence", "number", "object", "receipt", "figure")
 
 
@@ -153,6 +155,24 @@ def quote_record(facts, fmt):
     return {"set": said, "source_line": source_quote(facts), "shortened": before or after}
 
 
+def source_of(facts):
+    """(the line printed under the quote, the source's own entry in `sources`, or None when the piece keeps no list)."""
+    proof = facts["cover"]["proof"]
+    return facts.get("image_led", {}).get("proof_caption") or proof["tag"], (facts.get("sources") or {}).get(proof.get("source"))
+
+
+def check_source(facts):
+    """Refuse a cover whose outlet or date is not the named source's own. The words themselves are for a person to
+    compare: the receipt records them with the address (receipt)."""
+    line, entry = source_of(facts)
+    if entry is None:
+        raise ValueError(f"cover.proof.source names no source of the piece ({', '.join(facts.get('sources') or {}) or 'none recorded'}): "
+                         "a quote says where it is from, so the outlet, the date and the address can be checked.")
+    wrong = source_mismatch(line, entry)
+    if wrong:
+        raise ValueError(f"image_led.proof_caption: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise.")
+
+
 def still_position(facts, fmt, family):
     """(position, where it came from) of the photograph's subject in one format."""
     art = facts.get("image_led", {})
@@ -163,13 +183,27 @@ def still_position(facts, fmt, family):
     return (art[key], "image_led." + key) if key in art else ([50, 50], "default")
 
 
-def warnings(facts, fmt, family):
-    """What a maker must look at and answer before the hand-off, although nothing is refused for it."""
+def compare(facts):
+    line, entry = source_of(facts)
+    return compare_line(source_quote(facts), typeset(line), entry)
+
+
+def warnings(facts, fmt, family, shown=None):
+    """What a maker must look at and answer before the hand-off, although nothing is refused for it. `shown` is the share of the
+    photograph's height the page kept."""
     if family == "evidence":
         quote = quote_record(facts, fmt)
         if quote["shortened"]:
-            return [f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
+            return [compare(facts), f"{fmt}: the quote is shortened to {quote['set']} The source's whole line is: {quote['source_line']} "
                     "Check that the short one means the same."]
+        return [compare(facts)]
+    if family in ("figure", "receipt") and fmt == "carousel" and shown is not None and shown < .5 \
+            and still_position(facts, fmt, family)[1] == "default":
+        note = (f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
+                "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
+        return [compare(facts), note] if family == "receipt" else [note]
+    if family == "receipt":
+        return [compare(facts)]
     if family == "number" and still_position(facts, fmt, family)[1] == "default":
         return [f"{fmt}: the photograph is a shallow strip here and no position was given. Look at what it cut, and set "
                 f"image_led.positions.{fmt} to the subject's x and y percentages."]
@@ -234,6 +268,20 @@ def refusal(facts, fmt, family, reason):
                  "cover.headline" if family == "figure" and facts["image_led"]["figure"].get("headline_from") == "cover" else
                  "thumbs.headline")
         text += f". This cover's headline is {field}: change it there, in words Krish approved"
+    elif "The quote overflows" in text and "characters" in text:
+        room = re.search(r"room for about (\d+)", text)[1]
+        if fmt in ("youtube", "substack"):
+            text += (f". What to change: image_led.proof_quote_wide needs {room} characters or fewer under this headline, or set a shorter "
+                     f"image_led.wide_headline.{fmt}, in words Krish approved")
+        else:
+            text += f". What to change: quote {room} characters or fewer of the source (cover.proof), or set a shorter thumbs.headline, in words Krish approved"
+    elif "figure caption overflows" in text or "figure caption leaves" in text:
+        holds = re.search(r"room for about (\d+)", text)
+        text += ". What to change: image_led.figure.caption" + (f" needs {holds[1]} characters or fewer" if holds else ", which must be shorter")
+    elif "source line overflows" in text or "source line leaves" in text:
+        holds = re.search(r"room for about (\d+)", text)
+        text += (". What to change: image_led.proof_caption, the publisher and the date" + (f", needs {holds[1]} characters or fewer" if holds else
+                 ", which must be shorter"))
     elif "quote will not set evenly" in text:
         text += f" ({'image_led.proof_quote_wide' if fmt in ('youtube', 'substack') else 'cover.proof'})"
     return f"{fmt}: {text}."
@@ -248,10 +296,17 @@ def receipt(facts, channel, family, drawn):
         position, source = still_position(facts, fmt, family)
         item["still_position"] = {"at": position, "from": source}
     if family in ("evidence", "receipt"):
-        item["quote"] = quote_record(facts, fmt)
+        line, entry = source_of(facts)
+        title, address = source_entry(entry)
+        item["quote"] = {**quote_record(facts, fmt), "outlet": line, "source": facts["cover"]["proof"]["source"],
+                         "source_entry": title, "address": address}
     if drawn["logos"]:
         item["logos"] = drawn["logos"]
-    return {"item": item, "warnings": warnings(facts, fmt, family)}
+    if drawn.get("left_out"):
+        name, why = drawn["left_out"]
+        item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else
+                         "beside these words it would stand under 40% of their height") + ". Its symbol may fit where its wordmark does not"]
+    return {"item": item, "warnings": warnings(facts, fmt, family, drawn.get("photo_share"))}
 
 
 def photo_first(facts):
@@ -332,7 +387,14 @@ def document(facts, base, fmt, family, still=None, proof=None):
     named = cover.get("rows") or []
     if art.get("logo_names") is not None:
         named = [next(row for row in named if row["name"] == name) for name in art["logo_names"]]
-    lead = named[:1]
+    # Beside a headline or a figure stands the company those very words name. Where they name none, it is the one the maker
+    # names (image_led.logo_names) or the only company of the story, and never the first of several.
+    words = " ".join([*lines(fig["value"]), fig["caption"]]) if family == "figure" and fmt == "vertical" and (fig := art["figure"]) else " ".join(rows)
+    known = [*named, *(row for row in cover.get("strip") or [] if art.get("logo_names") is None)]
+    said = {row["name"]: row for row in [*named, *known] if names_company(words, row["name"])}
+    # Words that name two companies ("Muse vs Grok Bot") take neither mark: one of the two would stand beside the wrong one.
+    lead = list(said.values()) if said else named if art.get("logo_names") or len(named) == 1 else []
+    lead = [] if len(said) > 1 else lead[:1]
 
     file = logo_path(base, lead[0]["logo"]) if lead and lead[0].get("logo") else None
 
@@ -343,11 +405,16 @@ def document(facts, base, fmt, family, still=None, proof=None):
                 f'style="--logo:url({data_uri(file)});{style}"></div>')
     data["company"] = company("", 'id="company" hidden ') if file and (fmt in ("vertical", "carousel") or family == "evidence") else ""
     if family in ("evidence", "receipt"):
+        check_source(facts)
         data.update(quote=quoted(facts, fmt),
                     source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
     if family in ("number", "figure"):
         fig = art["figure"]
         number = lines(fig["value"])
+        if family == "figure" and fmt == "vertical" and len(number) == 1 and " " in number[0] and (
+                MAGNITUDE.search(number[0]) or full_capital(number, 920) < 200):
+            # A money figure on one line stands too low for a phone: the number is one line and its unit the next.
+            number = number[0].split(" ", 1)
         data.update(figure_caption=escape(typeset(fig["caption"])), figure_words=escape(" ".join(number)))
         if family == "figure" and fmt == "vertical":
             pair = bool(lead) and len(number) > 1
@@ -356,9 +423,9 @@ def document(facts, base, fmt, family, still=None, proof=None):
                         logo=company("flex:1 1 0;margin-left:64px;height:100%") if pair else "",
                         # Beside the company's mark a short numeral has its companion already; alone, the caption joins it.
                         lead_least="" if pair else 'data-least=".7" data-beside="caption"',
-                        figure_max="280" if pair else "1000",
+                        figure_max="236" if pair else "1000",
                         figure_rest=(f'<div data-box data-give="{min(290, full_capital(number[1:], 920))}" style="margin-top:32px"><div class="bill fit" data-bill '
-                                     f'data-max="290" data-min="110" data-gap="24" data-least=".7">{bill(number[1:])}</div></div>'
+                                     f'data-under="28" data-max="290" data-min="110" data-gap="24" data-least=".7">{bill(number[1:])}</div></div>'
                                      if pair else ""))
     body = Template((TEMPLATES / f"{family}-{fmt}.html").read_text(encoding="utf-8")).substitute(data)
     fit = (TEMPLATES / "bill-fit.js").read_text(encoding="utf-8")

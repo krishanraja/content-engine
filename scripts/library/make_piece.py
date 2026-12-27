@@ -721,9 +721,11 @@ def news_bill(facts_file, set_name, out_dir, deck, pack_only):
     written = [out_dir / record['file'] for record in records]
     ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
     (out_dir / 'post-pack-files.json').write_text(json.dumps(post_pack_entries(set_name, ordered, out_dir, []), indent=1), encoding='utf-8')
-    (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records}, indent=1) + '\n', encoding='utf-8')
+    (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     for path in written:
         print(f'Wrote {path}')
+    for note in bill_carousel.look_at(records):
+        print(f'look at this: {note}')
     print('The first slide comes from scripts/covers/make_covers.py --look news-bill. These slides have no receipt: a '
           'carousel is made, checked and given its receipt only by scripts/carousel_make.py, which checks the signed '
           'frames first.')

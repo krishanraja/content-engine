@@ -236,6 +236,11 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
         for credit in [*(cover.get('credits') or []), *(c for s in drawn.get('slides') or [] for c in s.get('credits') or [])]:
             if credit not in rec['credits']:
                 rec['credits'].append(credit)
+        # Each quote as it is set, with its outlet and its address, for a person to compare with the source.
+        rec['quotes'] = [{'slide': s.get('slide'), **s['quote']} for s in drawn.get('slides') or [] if s.get('quote')]
+        if rec['quotes']:
+            for note in bill_carousel.look_at(drawn['slides']):
+                print(f'look at this: {note}')
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)

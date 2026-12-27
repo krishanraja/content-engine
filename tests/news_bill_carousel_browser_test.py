@@ -126,9 +126,10 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         self.assertEqual(grounds[0], grounds[2])
         self.assertEqual(grounds[1], grounds[3])
         self.assertNotEqual(grounds[0], grounds[1])
-        steps = [{'step_1': 'Take the ranking out of the review', 'prompt': 'What got done?', 'counter': 'Step 1 of 3'},
-                 {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'counter': 'Step 2 of 3'},
-                 {'step_1': 'Count the result, never the use', 'prompt': 'Did sales move?', 'counter': 'Step 3 of 3'}]
+        said = {'source': 'The Journal, 9 April 2026'}
+        steps = [{'step_1': 'Take the ranking out of the review', 'prompt': 'What got done?', 'counter': 'Step 1 of 3', **said},
+                 {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'counter': 'Step 2 of 3', **said},
+                 {'step_1': 'Count the result, never the use', 'prompt': 'Did sales move?', 'counter': 'Step 3 of 3', **said}]
         slides, _ = self.draw('how-to-nb', {'order': ['carousel-nb-howto-step'] * 3, 'carousel-nb-howto-step': steps,
                                             'carousel-nb-close': CLOSE})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
@@ -228,6 +229,125 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                 self.one('carousel-nb-document', {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026',
                                                   'quote': {'words': words, 'source': 's1', 'mark': 'a fast start'}})
 
+    def look(self, slide, script, cap=None):
+        """What `script` reads off one filled slide's page, once the page has set itself."""
+        page_file = self.base / 'look.html'
+        page_file.write_text(bc.document(slide, self.facts, '#FF6A4D', **({'cap': cap} if cap else {})), encoding='utf-8')
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            try:
+                page = browser.new_page(viewport={'width': 1080, 'height': 1350})
+                page.goto(page_file.as_uri())
+                page.evaluate('window.coverReady')
+                return page.evaluate(script)
+            finally:
+                browser.close()
+
+    def filled(self, name, item, extra=None):
+        library = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+                   'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days', 'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                   'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
+                   'carousel-nb-why': [{'headline_1': 'Then three companies backed down', 'body_1': 'One by one'}] * 2, 'carousel-nb-close': CLOSE}
+        library[name] = [item, item] if name == 'carousel-nb-why' else item
+        self.facts['library'] = library
+        self.facts['cover'].update(extra or {})
+        return next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name)
+
+    LINES = """() => [...document.querySelectorAll('.hl .ln')].map(e => { const r = document.createRange(); r.selectNodeContents(e);
+        const b = r.getBoundingClientRect(); return [e.textContent, Math.round(b.left), Math.round(b.right)]; })"""
+
+    def test_a_headline_is_one_shape_and_never_a_zigzag(self):
+        # Lines either both meet the edges of the measure or stand on one centre: never one flush left and one flush right.
+        for said in ('So Disney took the team.', 'So every country wants one', 'Neither one runs your life', 'Three companies keep moving the price', 'Your budget is the prize'):
+            slide = self.filled('carousel-nb-why', {'headline_1': said, 'body_1': 'One by one, and in public'})
+            lines = self.look(slide, self.LINES)
+            with self.subTest(said=said, lines=lines):
+                self.assertEqual(' '.join(text for text, _, _ in lines), said)
+                for _, left, right in lines:
+                    self.assertLessEqual(abs((left + right) / 2 - 540), 12)
+                # No line stops on a word the next one needs.
+                for text, _, _ in lines[:-1]:
+                    self.assertNotIn(text.split()[-1].casefold(), {'the', 'a', 'an', 'of', 'so', 'every'})
+
+    def test_the_company_beside_a_headline_is_the_one_it_names(self):
+        rows = self.companies('Acme', 'Tall')
+        said = {'headline_1': 'So Tall took the team.', 'source': 'The Journal, 9 April 2026'}
+        names = "() => [...document.querySelectorAll('.logo,.mask')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label'))"
+        slide = self.filled('carousel-nb-document', said, rows)
+        self.assertNotIn('Acme', self.look(slide, names))
+
+    def test_a_mark_whose_lettering_would_be_too_small_is_not_set_beside_a_headline(self):
+        # A symbol with a line of tiny capitals beside it, as an awards body signs itself: read at arm's length it is dirt.
+        capitals = ''.join(f'<path d="M{320 + i * 34} 40h24v30h-24z"/>' for i in range(14))
+        (self.base / 'fine.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><path d="M0 0h260v300H0z"/><path d="M320 110h470v160H320z"/>{capitals}</svg>')
+        (self.base / 'plain.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300"><path d="M0 0h260v300H0z"/><path d="M320 110h470v160H320z"/></svg>')
+        shown = "() => [[...document.querySelectorAll('.mask')].filter(e => e.offsetWidth).length, document.body.dataset.scrapWhy || '']"
+        found = {}
+        for logo in ('plain.svg', 'fine.svg'):
+            self.facts['cover'].update(rows=[{'name': 'Grammys', 'logo': logo}], strip=[])
+            slide = self.filled('carousel-nb-why', {'headline_1': 'The Grammys could not file it', 'body_1': 'Out for the writing, maybe in for the singing'})
+            found[logo] = self.look(slide, shown, 110)[0]
+        self.assertEqual(found, {'plain.svg': 1, 'fine.svg': 0})
+
+    def test_the_labels_of_a_scale_never_run_together(self):
+        chart = lambda label: {'headline_1': '40 of 60', 'body_1': 'songs sent in were made by a machine',
+                               'data': {'rows': [{'n': 40, 'label': label}], 'of': 60, 'source': 's1'}}
+        boxes = "() => [...document.querySelector('[data-scale]').children].map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.right]; })"
+        for label in ('', 'songs', 'songs a week'):
+            found = sorted(self.look(self.filled('carousel-nb-chart', chart(label)), boxes), key=lambda row: row[1])
+            with self.subTest(label=label, found=found):
+                self.assertEqual((found[0][0], found[-1][0]), ('0', f'60 {label}'.strip()))
+                for (_, _, right), (_, left, _) in zip(found, found[1:]):
+                    self.assertGreaterEqual(left - right, 24)
+        # Should two ever touch all the same, the slide is refused and not drawn.
+        real = bc._ticks
+        self.addCleanup(setattr, bc, '_ticks', real)
+        bc._ticks = lambda *a: '<span style="position:absolute;left:0">40</span><span style="position:absolute;left:30px">60 songs</span>'
+        with self.assertRaisesRegex(bc.BillError, 'the labels of the scale run into each other'):
+            self.one('carousel-nb-chart', chart('songs'))
+
+    def test_a_number_that_is_the_whole_draws_no_blocks(self):
+        slide = self.filled('carousel-nb-chart', {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board', 'data': {'rows': [{'n': 60}], 'source': 's1'}})
+        self.assertEqual(self.look(slide, "() => document.querySelectorAll('[data-scale], svg rect').length"), 0)
+
+    def test_two_short_sentences_and_one_line_headlines_both_fill_the_evidence_slide(self):
+        self.facts['image_led'].update(proof_mark='just used')
+        for quote, mark, said in (('The AI was just used to do the layer of the vocal.', 'the layer of the vocal', 'It is both.'),
+                                  ('Gemini 4 Argon launches at an introductory price of $2 per million input tokens', 'an introductory price', 'Introductory means it ends.'),
+                                  ('Higgsfield raises $400M Series B, quadrupling its valuation in 8 months to $5.4B', 'quadrupling its valuation', 'Higgsfield, taken apart'),
+                                  ('Grok Bot is your team of always-on agents', 'always-on agents', 'So I tested both.')):
+            with self.subTest(quote=quote):
+                self.one('carousel-nb-document', {'headline_1': said, 'source': 'The Journal, 9 April 2026',
+                                                  'quote': {'words': quote, 'source': 's1', 'mark': mark}})
+
+    def test_a_long_publisher_and_its_date_never_meet(self):
+        f = self.facts
+        f['sources']['s2'] = ['Amazon memo, via CNBC, 27 October 2026', 'https://example.org/memo']
+        f['library'] = {'order': ['carousel-nb-howto-step'], 'carousel-nb-close': CLOSE,
+                        'carousel-nb-howto-step': {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'source': 'Amazon memo, via CNBC, 27 October 2026',
+                                                   'quote': {'words': 'Please do not use AI just for the sake of using AI', 'source': 's2', 'mark': 'just for the sake'}}}
+        slide = bc.slides(f, self.base, 'how-to-nb')[0]
+        row = self.look(slide, "() => [...document.querySelector('[data-row]').children].map(e => { const r = e.getBoundingClientRect(); return [e.textContent, r.left, r.top, r.right, r.bottom]; })")
+        self.assertEqual([text for text, *_ in row], ['Amazon memo, via CNBC', '27 October 2026'])
+        (_, left, _, right, bottom), (_, second, top, far, _) = row
+        self.assertTrue(second - right >= 40 or top >= bottom - 1, row)
+        for _, a, _, b, _ in row:
+            self.assertTrue(a >= 80 and b <= 1000, row)
+
+    def test_the_cover_stays_the_biggest_thing_in_the_deck(self):
+        # A row of tall symbols and headlines that land a little over the cap once put this deck at 1.1 times.
+        rows = self.companies('Acme', 'Wide', 'Tall')
+        self.facts['cover'].update(rows)
+        self.facts['thumbs']['headline'] = ['WHAT WILL AI', 'COST NEXT?']
+        slides, _ = self.draw('piece-nb', {
+            'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
+            'carousel-nb-chart': {'headline_1': '$2 to start', 'body_1': 'per million input tokens, and $10 per million out', 'data': {'rows': [{'n': 2}], 'source': 's1'}},
+            'carousel-nb-document': {'headline_1': 'Introductory means it ends.', 'source': 'The Journal, 9 April 2026'},
+            'carousel-nb-why': [{'headline_1': 'Three companies keep moving the price', 'body_1': 'Each cut comes with a new model', 'logos': ['Acme', 'Wide', 'Tall']},
+                                {'headline_1': 'Your budget is the prize', 'body_1': 'Sign for a year and they stop'}],
+            'carousel-nb-close': {'body_1': 'Never budget on a launch price.', 'label_1': 'makeyourmindup.ai'}})
+        self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
+
     def test_a_headline_held_at_its_cap_meets_both_edges_and_opens_by_a_hair(self):
         self.facts['library'] = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
                                  'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board, per the Journal',
@@ -266,7 +386,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         # One word of 40 letters cannot be broken, so its line would need a capital under the 96 px floor.
         self.facts['library'] = {
             'order': ['carousel-nb-howto-step'], 'carousel-nb-close': CLOSE,
-            'carousel-nb-howto-step': {'step_1': 'Counterinstitutionalisationallymindednes', 'prompt': 'Did sales move?'}}
+            'carousel-nb-howto-step': {'step_1': 'Counterinstitutionalisationallymindednes', 'prompt': 'Did sales move?', 'source': 'The Journal, 9 April 2026'}}
         facts_file = self.base / 'cover-facts.json'
         facts_file.write_text(json.dumps(self.facts), encoding='utf-8')
         out = self.base / 'out-long'

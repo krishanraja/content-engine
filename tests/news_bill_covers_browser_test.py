@@ -45,6 +45,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                                  "compete to be the top user"}},
                       "thumbs": {"headline": ["THEY FAKED", "THE USE"]}, "headline": "Piece", "date": "2026-11-13",
                       "subchannel": "mind.the.gap", "piece_id": "story",
+                      "sources": {"s1": ["The Journal, 9 April 2026: A worker built a board", "https://example.org/board"]},
                       "image_led": {"figure": {"value": ["60", "trillion"], "caption": "tokens in 30 days on one board",
                                                "source": "s1"},
                                     "wide_headline": {"youtube": "They faked it."},
@@ -61,6 +62,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         return out, make_covers.build(self.base, out, list(systems), look="news-bill")
 
     def test_a_long_source_line_never_pushes_the_mark_under_the_length_badge(self):
+        self.facts["sources"]["s1"][0] = "The Journal of Everyday Work, 13 October 2026: A worker built a board"
         self.facts["image_led"].update(proof_caption="The Journal of Everyday Work, 13 October 2026",
                                        proof_quote="A worker built a board so the team can compete to be the top user")
         out, record = self.build({}, ("wide",))
@@ -249,6 +251,72 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         rows = sorted((r["top"], r["bottom"]) for r in seen["vertical"] if r["role"] in ("text", "mark"))
         gaps = [low[0] - high[1] for high, low in zip(rows, rows[1:])]
         self.assertLessEqual(max(gaps), 130, rows)
+
+    def look(self, fmt, family, script):
+        page_file = self.base / "look.html"
+        page_file.write_text(layout.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, "news-bill")[0], encoding="utf-8")
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            try:
+                width, height = OUTPUTS[fmt][1]
+                page = browser.new_page(viewport={"width": width, "height": height})
+                page.goto(page_file.as_uri())
+                regions = page.evaluate("window.coverReady")
+                return regions, page.evaluate(script)
+            finally:
+                browser.close()
+
+    MONEY = (("$195,000", "billed for four hours of intensive care, then cut to $33,000 with Claude"),
+             ("$60 million", "paid by the studio for the team, says the Journal"), ("9%", "fewer junior jobs in the most exposed roles"),
+             (["60", "trillion"], "tokens in 30 days on one board"), ("$2", "per million input tokens at the start"))
+
+    def test_nothing_on_a_number_cover_touches_the_brand_mark_or_the_figures_own_foot(self):
+        for value, caption in self.MONEY:
+            self.facts["image_led"]["figure"] = {"value": value, "caption": caption, "source": "s1"}
+            for fmt, family in (("youtube", "number"), ("substack", "number"), ("vertical", "figure"), ("carousel", "figure")):
+                regions, hung = self.look(fmt, family, """() => [...document.querySelectorAll('[data-under]')].map(box => {
+                    // How far the figure's own ink reaches: a comma's tail and a dollar's foot hang under the line.
+                    const line = [...box.querySelectorAll('.ln')].at(-1), c = document.createElement('canvas').getContext('2d'), s = getComputedStyle(line);
+                    c.font = `${s.fontSize} Anton`; const m = c.measureText(line.textContent.toUpperCase()), r = line.getBoundingClientRect();
+                    return r.bottom + m.actualBoundingBoxDescent; })""")
+                with self.subTest(value=value, fmt=fmt):
+                    words = [r for r in regions if r["role"] == "text"]
+                    for mark in (r for r in regions if r["role"] == "mark"):
+                        for r in words:
+                            across = max(mark["left"] - r["right"], r["left"] - mark["right"])
+                            down = max(mark["top"] - r["bottom"], r["top"] - mark["bottom"])
+                            self.assertGreaterEqual(max(across, down), 40 if fmt == "youtube" else 24, (r, mark))
+                    # What hangs under the figure ends above the box of the first words below it, whose own ink starts lower still.
+                    for foot in hung:
+                        below = [r["top"] for r in words if r["top"] > foot - 30 and r["bottom"] > foot + 10]
+                        if below:
+                            self.assertGreaterEqual(min(below) - foot, 0, foot)
+
+    def test_a_money_figure_stands_as_a_number_over_its_unit_on_the_tall_cover(self):
+        self.facts["image_led"]["figure"] = {"value": "$60 million", "caption": "paid by the studio for the team", "source": "s1"}
+        _, lines = self.look("vertical", "figure", "() => [...document.querySelectorAll('.bill')].map(b => [...b.querySelectorAll('.ln')].map(e => e.textContent))")
+        self.assertIn(["$60", "million"], lines)
+
+    def test_a_company_mark_far_smaller_than_its_words_is_left_out_and_said(self):
+        # A wide wordmark beside a tall figure is a scrap of lettering.
+        (self.base / "wide.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 100"><path d="M0 0h900v100H0z"/></svg>')
+        self.facts["cover"]["rows"] = [{"name": "Longname", "logo": "wide.svg"}]
+        self.facts["thumbs"]["headline"] = ["WHO GETS", "PAID?"]
+        seen = self.regions()
+        _, rows = self.cover(["WHO GETS", "PAID?"])
+        carousel = [r for r in seen["carousel"] if r["role"] == "logo"]
+        for r in carousel:
+            self.assertGreaterEqual(r["bottom"] - r["top"], 60)
+        if not carousel:
+            self.assertIn("Longname", " ".join(rows["carousel"].get("notes") or rows["carousel"].get("left_out") or [str(rows["carousel"])]))
+
+    def test_a_refused_caption_names_its_field_and_how_much_the_room_holds(self):
+        self.facts["image_led"]["figure"] = {"value": "9%", "source": "s1",
+                                             "caption": "fewer junior jobs in the roles that the newest models can already do most of the work in, by the company's own count of its data over "
+                                                        "the last year, and fewer still among the people who were hired straight from a university course"}
+        _, record = self.build({"wide": "evidence"}, ["wide"])
+        self.assertEqual(record["status"], "held")
+        self.assertRegex(record["issues"][0], r"figure caption overflows at the smallest size .*[0-9]+ characters")
 
     def test_a_headline_too_long_for_a_bill_is_refused(self):
         self.facts["thumbs"]["headline"] = ["THEY FAKED THE USE OF EVERY ONE OF THEIR TOOLS FOR A WHOLE YEAR", "TWICE"]

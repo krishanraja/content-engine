@@ -145,9 +145,18 @@ describe('the tall landing and what stands round it', () => {
       const { box, band } = billLandingLayout('9:16', shows, question, face)
       expect(under(box), name).toEqual([])
       expect(box.left, name).toBe(100); expect(box.left + box.width, name).toBe(860)
-      const overHead = band.top + band.height <= face.top - BILL_LANDING.overHead + 1e-6
+      const overHead = band.top + band.height <= face.top - 0.2 * face.height + 1e-6
       const underChin = band.top >= face.top + face.height + 80 - 1e-6
       expect(overHead || underChin, name).toBe(true)
+    }
+  })
+
+  it('stays off his hair, which starts well over his face box, on his real take of 29 November 2026', () => {
+    // Read off the rendered cut: the box the compiler wrote on the beat, and the highest row his hair reaches on it.
+    const face = { left: 191, top: 668, width: 415, height: 363 }, hair = 623
+    for (const [shows, question] of CASES.slice(0, 3)) {
+      const { band } = billLandingLayout('9:16', shows, question, face)
+      expect(band.top + band.height <= hair - 16 || band.top >= face.top + face.height + 80, question).toBe(true)
     }
   })
 

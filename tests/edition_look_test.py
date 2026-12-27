@@ -5,7 +5,9 @@ import html
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,6 +143,29 @@ class EditionLook(unittest.TestCase):
             left = column * (1 - template.COVER) / 2 + 128 / 1200 * wide
             self.assertLess(abs(left - pad), 1.5, column)
             self.assertGreaterEqual(36 / 1200 * 390 * template.COVER, 13, 'the smallest source line, on a phone')
+
+    def test_the_weeks_figures_are_capitals_clear_of_their_text_and_each_link_keeps_its_line(self):
+        self.section('numbers')['items'][0].update(figure='7 days')
+        self.section('numbers')['items'][1].update(figure='£4 million')
+        page = ed.render(self.pkg, look='news-bill')
+        found = re.findall(r'<b class="an f(\d+)"[^>]*font-size:(\d+)px[^>]*>([^<]+)</b>', page)
+        self.assertEqual([figure for _, _, figure in found], ['7 DAYS', '£4 MILLION'])
+        for narrow, big, figure in found:
+            self.assertLessEqual(template.width(figure) * int(big), template.LABEL - 16, figure)
+            self.assertLessEqual(template.width(figure) * int(narrow), template.PHONE_LABEL - 16, figure)
+            self.assertIn(f'.f{narrow}{{font-size:{narrow}px!important}}', page)
+        # On a phone a piece's links stand one to a line, so none of them breaks in two.
+        self.assertIn('.go{display:block', page)
+        self.assertRegex(page, '<span class="go"><a [^>]*>Watch the 5-minute video</a></span>')
+
+    def test_a_look_nobody_drew_is_refused_in_one_plain_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            draft = Path(tmp) / 'edition.json'
+            draft.write_text(json.dumps(FIXTURE), encoding='utf-8')
+            done = subprocess.run([sys.executable, str(ROOT / 'scripts/edition/edition.py'), 'render', str(draft), '--look', 'bold', '--out', str(Path(tmp) / 'x.html')],
+                                  capture_output=True, text=True, encoding='utf-8')
+            self.assertEqual((done.returncode, done.stderr.strip()), (2, "edition: Unknown look 'bold'. The looks are: v5, news-bill."))
+            self.assertFalse((Path(tmp) / 'x.html').exists())
 
     def test_letters_are_not_squeezed(self):
         body = re.sub(r'data:[^)"\']+', '', self.page)

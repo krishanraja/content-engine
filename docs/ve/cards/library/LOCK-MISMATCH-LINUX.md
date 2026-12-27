@@ -103,6 +103,27 @@ quick job installs no browser.
 What follows from that: pinning the browser version on Linux would not make this machine, or any Linux machine like it,
 draw the signed opening frames. And if the second cause is the true one, no machine will draw them.
 
+### Added on 27 December 2026: a search for the signed opening frames
+
+A second session tried to draw the signed pixels on Linux by changing the page in memory, one thing at a time, and
+hashing what came out with the renderer's own browser and capture code. Nothing was saved and no file was changed.
+
+- **The opening frame holds one thing more than the page above says.** Over the four fields and their grain,
+  `motion.js` (`outroSweep`) lays a thin band of ink at 20 percent, 0.8 percent of the frame high: on the vertical ending
+  from y 672 to 687.36. Its foot falls inside a row of pixels, so that row is blended too. It is still no type.
+- **Tried on both endings:** the grain at nine other strengths from none to 12 percent and removed; the band at four other
+  strengths and removed; both removed; four ways of stretching the grain picture; three other tile sizes; and every one of
+  the 90 and 150 frames, in case the signature was taken at another moment. That is 288 drawings, 129 of them different.
+  **None gave any of the four signed frames.**
+- **The grain is painted here** as a plain linear stretch of the 64 pixel picture, blended at 7 percent and rounded to the
+  nearest whole value. A calculation of that rule outside the browser agrees with this machine on 98.4 percent of pixels
+  and is never more than one step away on the rest, the band aside. So the smallest difference in how a machine rounds
+  moves thousands of pixels by one step and changes the hash, without anyone being able to see it.
+
+What this adds: a simple change to the grain, the band or the moment of signing is not the cause. A different paint path
+on the signing machine stays the likelier of the two open causes, and it is still suspected, not proven. The two ways
+forward below are unchanged, and the second one is the only one that works whichever cause is true.
+
 ## Finding 2: the settled frame also depends on the browser build
 
 The settled frame adds two lines set from font files: "Follow for more" and "makeyourmindup.ai". On this machine Chrome

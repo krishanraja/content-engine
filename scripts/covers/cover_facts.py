@@ -74,6 +74,102 @@ def source_quote(facts):
     return None
 
 
+MONTHS = {name: n for n, name in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+WHEN = re.compile(r"(?:\b(\d{1,2})\s+)?\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{1,2})(?!\d))?(?:,?\s+(\d{4})\b)?", re.I)
+# Words that say what kind of thing a source is, never whose it is.
+KINDS = {"the", "a", "an", "our", "own", "via", "per", "from", "newsroom", "blog", "website", "page", "launch", "data", "filing", "official"}
+
+
+def _dates(text):
+    """[(day, month, year)] a line names, each part None where the line leaves it out. A year alone counts as one."""
+    found, rest = [], text
+    for hit in WHEN.finditer(text):
+        day, month, after, year = hit.groups()
+        if day or after or year:   # "May" with nothing beside it is a word
+            found.append((int(day or after) if day or after else None, MONTHS[month[:3].casefold()], int(year) if year else None))
+            rest = rest.replace(hit.group(), " ", 1)
+    if not found:
+        for year in re.findall(r"\b(?:19|20)\d\d\b", text):
+            found.append((None, None, int(year)))
+            rest = rest.replace(year, " ", 1)
+    return found, rest
+
+
+def _names(text):
+    """The words of an outlet's name, without the ones that only say what kind of page it is."""
+    words = re.findall(r"[^\W_]+(?:[.&][^\W_]+)*", re.sub(r"['\u2019]s\b", "", text.casefold()))
+    return frozenset(word for word in words if word not in KINDS) or frozenset(words)
+
+
+def source_entry(entry):
+    """(what the piece recorded for a source, its address) from one entry of `sources`, a pair or an object."""
+    if isinstance(entry, dict):
+        said = [entry.get(key) for key in ("title", "name", "label") if entry.get(key)]
+        head = ", ".join(str(entry[key]) for key in ("producer", "publisher", "date", "published") if entry.get(key))
+        return ": ".join([part for part in (head, said[0] if said else "") if part]), str(entry.get("url") or "")
+    if isinstance(entry, (list, tuple)):
+        return str(entry[0]) if entry else "", str(entry[1]) if len(entry) > 1 else ""
+    return str(entry or ""), ""
+
+
+def source_mismatch(line, entry):
+    """Why the outlet and date printed beside a quote are not the named source's own, or None when they agree.
+
+    `sources` records a source as "Fortune, 9 April 2026: <its title>". The line under a quote must name that publisher
+    and no other date. A part of the line that is not the publisher ("Amazon memo, via CNBC") must be words of the entry."""
+    title, _ = source_entry(entry)
+    if not title:
+        return "the piece records nothing about this source, so its outlet and date cannot be checked"
+    dates, named = _dates(line)
+    start = title.partition(":")[0] if ":" in title else title
+    # The date is the one the entry opens with. One further on may be a day the story is about.
+    known, plain = _dates(start)[0] or _dates(title)[0], _dates(title)[1]
+    for day, month, year in dates:
+        if not any(all(a is None or b is None or a == b for a, b in zip((day, month, year), other)) for other in known):
+            return f'the date in "{line}" is not one the source\'s own entry gives ("{title}")'
+    if _dates(start)[0] and not dates:
+        return f'"{line}" leaves out the date the source\'s own entry gives ("{title}")'
+    # A comma inside brackets or a date parts nothing: the dates are already gone.
+    parts = [_names(part) for part in re.split(r"[,()]", named) if re.search(r"\w", part)]
+    if not parts:
+        return f'"{line}" names no publisher'
+    head, colon, _ = plain.partition(":")
+    whole = _names(plain) | {word for part in re.split(r"[,()]", plain) for word in _names(part)}
+    publishers = [_names(part) for part in re.split(r"[,()]", head) if re.search(r"\w", part)]
+    if colon or len(publishers) == 1 and len(publishers[0]) <= 4:
+        owned = any(part in publishers for part in parts)
+    else:   # a description, with no publisher before a colon: "Character.AI bankruptcy motion, US Bankruptcy Court, ..."
+        owned = parts[0] <= whole
+    if not owned:
+        return f'"{line}" does not name the publisher the source\'s own entry names ("{title}")'
+    strange = sorted(word for part in parts for word in part - whole if part not in publishers)
+    if strange:
+        return f'"{line}" says "{" ".join(strange)}", which the source\'s own entry does not ("{title}")'
+    return None
+
+
+# First words of company names that are also plain words, so on their own they name nobody.
+COMMON = {"make", "open", "next", "general", "first", "good", "best", "united", "universal", "american", "national", "world",
+          "black", "blue", "red", "stability", "character", "square", "block", "scale", "figure", "notion"}
+
+
+def names_company(words, name):
+    """Whether these words name this company: its whole name, or the part of it people say ("Warner" of Warner Music Group)."""
+    said = re.sub(r"['\u2019]s\b", "", words.casefold())
+    whole = re.sub(r"\s+", " ", name.casefold()).strip()
+    first = whole.split(" ")[0]
+    parts = {whole} | ({first} if len(first) > 3 and first not in COMMON else set())
+    return any(re.search(rf"(?<![^\W_]){re.escape(part)}(?![^\W_])", said) for part in parts)
+
+
+def compare_line(words, line, entry):
+    """The sentence that asks a person to compare a typed quote with its source: nothing here can read the page."""
+    title, url = source_entry(entry)
+    held = " ".join(words.split()).casefold() in " ".join(title.split()).casefold()
+    return (f'compare these words with the source: "{" ".join(words.split())}" printed as {line}, from {url or "a source with no address"}. '
+            + ("They are in the source's recorded title." if held else "They are not in the source's recorded title, so open the page and find them."))
+
+
 def logo_path(base, name):
     """A piece's logo file. Where its folder keeps logos/SAME-AS.txt instead of a second copy ("suno.svg:
     docs/plans/.../suno.svg"), the file that line names inside this repository. None when there is neither."""

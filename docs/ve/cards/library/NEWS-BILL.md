@@ -34,6 +34,7 @@ example/
   cover-facts.json        the piece's words, sources, photographs and slides: copy this and change every value
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
+  logos/meta-symbol.svg   Meta's symbol, the mark beside "60 TRILLION" on the tall cover
   cover-assets/           not in the repository (media never is): put the three pictures here before drawing
     diadem.jpg            https://www.metmuseum.org/art/collection/search/242972 (a gold diadem, CC0), for the wide covers
     crown.jpg             https://www.metmuseum.org/art/collection/search/189050 (a silver tiara, CC0), for the tall ones
@@ -54,7 +55,11 @@ python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --
 A line that starts `look at this` is not a refusal, and it is not optional either: **answer every one before the
 hand-off**. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
 the middle is right. For a shortened quote, read the short one against the source's whole line, which the warning and
-`covers.json` (`quote`) print side by side, and lengthen it when the meaning moved.
+`covers.json` (`quote`) print side by side, and lengthen it when the meaning moved. For
+`compare these words with the source`, open the address it prints and find the words there: every quote on a cover or a slide gets this line, and the
+receipts (`covers.json`, `bill-carousel.json`, `carousel-receipt.json` under `quotes`) keep the words, the outlet, the
+source's own entry and its address. The code checks that the outlet and the date printed are the named source's own
+entry and refuses them when they are not. It cannot read the page, so the words themselves are yours to compare.
 
 `--review-dir` keeps the page and the picture of a file a gate held, which is how you see what went wrong.
 `tests/news_bill_example_test.py` holds the example and the two tables below to the code, and
@@ -96,7 +101,8 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `image_led.proof_quote`, or `cover.proof.alt` written `<proof_caption>: <the source's line>` | one clause | 120 characters for the slides and tall covers |
 | `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote. A shortened quote is set in quotation marks with three dots wherever words were left out |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
-| `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. A quote with no outlet or date is not used |
+| `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. Both must be the ones the named source's own entry in `sources` gives: a publisher or a date that is not there is refused |
+| `image_led.logo_names` | none | the company whose mark stands beside words that name nobody, when the story has several (see Logos) |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
 | `image_led.figure.caption` | what is counted, and who says so | about 60 characters |
 | `image_led.breaks.<format>` | the headline's own words as a list | where each line ends, when the chosen break reads badly. The receipt's `lines` say what was chosen |
@@ -109,7 +115,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `carousel-nb-chart` `source` | `source` | 32 | 1 | no |
 | `carousel-nb-chart` `logos` | - | 1 company | - | no |
 | `carousel-nb-document` `quote` | - | 120 | as many as it needs | yes, or the piece's own proof |
-| `carousel-nb-document` `source` | `source` | 32 | 1 | yes |
+| `carousel-nb-document` `source` | `source` | 38 | 1 | yes |
 | `carousel-nb-document` `headline_1` | `glance` | 40 | 3 | yes |
 | `carousel-nb-why` `headline_1` | `glance` | 44 | 3 | yes |
 | `carousel-nb-why` `body_1` | `support` | 60 | 2 | no |
@@ -124,6 +130,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `carousel-nb-news-item` `body_1` | `support` | 70 | 3 | yes |
 | `carousel-nb-news-item` `credit` | `credit` | 40 | 1 | no |
 | `carousel-nb-howto-step` `quote` | - | 100 | as many as it needs | yes, or the piece's own proof |
+| `carousel-nb-howto-step` `source` | `source` | 38 | 1 | yes |
 | `carousel-nb-howto-step` `counter` | `counter` | 12 | 1 | no |
 | `carousel-nb-howto-step` `step_1` | `glance` | 40 | 2 | yes |
 | `carousel-nb-howto-step` `prompt` | `prompt` | 40 | 2 | yes |
@@ -139,18 +146,30 @@ its `template`, `text` keyed by role (the right-hand names above: `glance`, `sup
 `credit`, `counter`, `prompt`, `works`), and `visual` with its `kind` and `share`. Where a slot's name differs from its
 role, the entry says `"slot": "body_1"`. The words must be the same as the facts', letter for letter.
 
-**Bars.** One block is one real unit, 60 at most, always in one row, so the solid part ends where the scale under it says.
+**The whole slide counts together.** The evidence slide holds a quote of up to 120 characters or a headline of up to
+40, and not both at their longest: with a headline of three lines quote 90 characters or fewer, or the slide says it does
+not fit.
+
+**Bars.** Bars are drawn for a part of a whole ("40 of 60", "9%"). A number that is itself the whole ("$2.7 billion", "60
+trillion") draws none, because blocks that are all solid say nothing, and its words take the room on a band of the series
+colour. One block is one real unit, 60 at most, always in one row, so the solid part ends where the scale under it says.
 When the slide's words say a percentage the whole is always 100: 50 blocks of 2%, 20 of 5%, and for any other
 percentage one solid bar filled to exactly that share. The part is solid and the rest is outlined, in ink on a band of
 the series colour. The unit at the end of the scale is `rows[0].label` exactly as
-typed, 12 characters at most; with no label the scale prints bare numbers. It is never taken from the headline.
+typed, 12 characters at most; with no label the scale prints bare numbers. It is never taken from the headline. A label
+of the scale that would stand within 24 px of its neighbour is left out, so two never read as one number.
 
 **Logos.** A path in `cover.rows`, `cover.strip` or `tools` is read from the piece's folder. Where the folder keeps
 `logos/SAME-AS.txt` instead (one line each, `suno.svg: docs/plans/.../suno.svg`), the file named there is used. A
 logo's own lettering is measured apart from the slide's words: when it is too small to read on a phone the message names
 the logo, and the answer is its symbol. On a why slide the band is as tall as its marks: one company's fills it, and two to four stand in
 one row or two, whichever sets them larger. Where the number slide's headline already fills the width the company's logo is
-left out, and the slide's record says so under `notes`. A short headline line takes the first company in `cover.rows` beside it.
+left out, and the slide's record says so under `notes`. So is a mark that would stand under 40% of its line's height,
+and one whose own small lettering (an awards body's full name under its symbol) would be too small to read beside the words.
+
+**Whose mark stands beside words.** The company those very words name. Words that name two take neither. Words that name
+nobody take the story's only company, or the one in `image_led.logo_names` when it has several; with neither, no mark is
+drawn. It is never simply the first of a list.
 
 ### What a refusal means
 
@@ -164,6 +183,7 @@ left out, and the slide's record says so under `notes`. A short headline line ta
 | `The quote is 88 characters and a wide cover takes 70` | Set `image_led.proof_quote_wide` to a shorter run of the same words |
 | `this piece records none` (no source's own words) | Record `image_led.proof_quote`, word for word, with `proof_caption`. Never a description of the page |
 | `names no source of the piece`, `a number with no source` | Add the source to `sources` and name its key |
+| `is not one the source's own entry gives`, `leaves out the date the source's own entry gives`, `names no publisher` | The outlet or the date printed is not the one in `sources`. Open the page: write the line from the entry, or correct the entry if the page says otherwise |
 | `This series needs a coloured photograph for a number cover` | A photograph with strong colour, or the source's words for an evidence cover |
 | `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
 | `160 px light` | A photograph with some white in it |
@@ -173,14 +193,16 @@ left out, and the slide's record says so under `notes`. A short headline line ta
 | `The last published piece used the receipt cover on its tall covers` | The look never repeats a cover two pieces running: add the other kind, a figure or a quote, as the message says |
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
 | `The words leave 180 px of their band empty and the most is 120 px` | Write a longer figure caption, or name the company in `cover.rows` |
-| `Cover text overflows at its smallest size` | Shorten the caption or the quote it names |
+| `overflows at the smallest size (52 px)` | The message names the field, its length and how many characters the room holds: shorten that field to it |
+| `The figure caption leaves no room for the brand mark beside it` | Shorten `image_led.figure.caption` |
+| `the labels of the scale run into each other` | Use a shorter unit in `data.rows` `label` |
 | `a percentage is out of 100` | Set `data.of` to 100 or leave it out |
 | `the bars would show 50, which the slide's own words do not state` | The number on the bars is one the slide says in words |
 | `has no logo file in the piece` | Put the file at that path, or a line in `logos/SAME-AS.txt` |
 | `the Grammys logo has lettering too small to read` | Use the company's symbol |
 | `outside the safe box`, `the words do not fit the page` | Shorten that slide's words |
 | `picture on 9% of the card` | Give the slide its picture, its bars or its logos |
-| `an empty band`, `% of the rows in the safe box are empty` | The message ends with what to change: a why slide takes a line of body text, a picture or one company in place of several; the evidence slide a shorter or longer run of the source; the number slide a longer support line or its source line |
+| `an empty band`, `% of the rows in the safe box are empty` | The message ends with what to change: a why slide takes a line of body text, a picture or one company in place of several; the evidence slide a shorter or longer run of the source, or a headline long enough for two lines; the number slide a longer support line or its source line |
 | `signed frames` | The carousel hold, above. It is Krish's |
 | `give the deck for this piece` | The deck's `piece` is not the path you gave, which a copied deck always shows: the message prints both paths, so change the deck's `piece` line |
 
@@ -371,8 +393,11 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 landing card. The caption belongs to the look, so a spec that names it without the look is refused by `ve lint` and by
 compile. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
 question as a bill. On the tall frame its words keep to x 100 to 860 and end by y 1320, clear of every button and caption
-in `config/channel-safe-zones.json`, and the band stands over his head or at least 80 px under his chin, by the beat's own
-face box; the picture he approved put its words under Instagram's caption and its band on his chin.
+in `config/channel-safe-zones.json`. The band stands over his hair or at least 80 px under his chin, by the beat's own face
+box. That box stops near his hairline, so over his head the band leaves a fifth of the box's height clear. Where little
+room is left over his hair the question is set smaller: on his 29 November take it is 71 px with a two-line `shows`, and a
+`shows` that fits one line gives it back about a third. The picture he approved put its words under Instagram's caption
+and its band on his chin.
 
 ## Article figures and the private review pages
 
@@ -406,9 +431,13 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
 4. **Each `carousel-nb-*` template by name**, so it can be locked. And the takeaway in mint, where his picture showed
    the series colour; and a how-to step showing the source's words in type, where his format asks for the real
    screenshot (`config/carousel-format.json`, `looks.news-bill.how_to`).
-5. **The carousel hold.** The two signed endings still differ when drawn on Linux (NOW.md, 23 December), so no carousel
-   in any look can be made on this route. Someone checks them on the computer where they were signed, or he approves
-   them again from a Linux render. This look does not touch either ending.
+5. **The carousel hold.** The two signed endings differ when drawn on Linux, on main and here alike, so no carousel in any
+   look can be made on this route. What was measured (`LOCK-MISMATCH-LINUX.md`): the frames already differ before any
+   video encoding; the opening frames hold no type, so the fonts are not the cause there; six browser versions draw those
+   frames to the same pixels, so the version is not either; and nothing committed to the Library since draws anything
+   else, so the design did not change. What is left is the machine they were signed on, or files on it that were never
+   committed, and the lock did not record which machine that was. The honest cure is to draw the two endings in one named
+   environment and have him approve those frames again, by the steps in `LOCKING.md`. The lock itself stays an exact match.
 6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5.
 7. **The left edge of the inside slides.** Covers set their words from the left; inside slides are centred, because
    `config/carousel-layout.json` (his ruling of 15 Nov 2026) holds the centre of every line within 24 px of the middle.

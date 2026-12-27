@@ -33,7 +33,7 @@
   "rows": [
    {
     "name": "Meta",
-    "logo": "logos/meta-cream.svg"
+    "logo": "logos/meta-symbol.svg"
    },
    {
     "name": "Amazon",
@@ -59,7 +59,7 @@
   "rows": [
    {
     "name": "Meta",
-    "logo": "logos/meta-cream.svg"
+    "logo": "logos/meta-symbol.svg"
    },
    {
     "name": "Amazon",
@@ -106,6 +106,9 @@
    "caption": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
    "source": "s1"
   },
+  "logo_names": [
+   "Meta"
+  ],
   "proof_caption": "Fortune, 9 April 2026",
   "stills": {
    "wide": {

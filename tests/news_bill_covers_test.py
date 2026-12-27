@@ -37,6 +37,7 @@ class NewsBillCoversTest(unittest.TestCase):
                                 "rows": [{"name": "Acme & Co", "logo": "logo.svg"}]},
                       "thumbs": {"headline": ["Video & hook", "two"]}, "headline": "Piece", "date": "2026-11-10",
                       "subchannel": "mind.the.gap", "piece_id": "story",
+                      "sources": {"s1": ["Fortune, 9 April 2026: Staff compete on a dashboard", "https://example.org/fortune"]},
                       "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1"},
                                     "proof_caption": "Fortune, 9 April 2026", "proof_mark": "compete <to be> No. 1",
                                     "proof_quote_wide": "coworkers can compete <to be> No. 1",
@@ -219,7 +220,47 @@ class NewsBillCoversTest(unittest.TestCase):
         said = news_bill.quote_record(self.facts, "substack")
         self.assertEqual((said["source_line"], said["shortened"]), (QUOTE, True))
         self.assertRegex(said["set"], "^\u201c\u2026created .*\u2026\u201d$")
-        self.assertIn("The source's whole line is: " + QUOTE, news_bill.warnings(self.facts, "substack", "evidence")[0])
+        self.assertIn("The source's whole line is: " + QUOTE, news_bill.warnings(self.facts, "substack", "evidence")[1])
+
+    def test_an_outlet_or_a_date_that_is_not_the_sources_own_is_refused_and_the_words_are_put_to_a_person(self):
+        said = "Fortune, 9 April 2026: Staff compete on a dashboard"
+        for line in ("Fortune, 9 April 2026", "Fortune, April 2026", "Fortune (9 April 2026)"):
+            self.assertIsNone(cover_facts.source_mismatch(line, [said, "https://example.org"]), line)
+        for line, why in (("The Times, 9 April 2026", "Times"), ("Fortune, 8 April 2026", "the date in"), ("Fortune, 9 April 2025", "the date in"),
+                          ("Fortune", "leaves out the date"), ("9 April 2026", "names no publisher")):
+            self.assertRegex(cover_facts.source_mismatch(line, [said, "https://example.org"]) or "", why, line)
+        self.assertIsNone(cover_facts.source_mismatch("Amazon memo, via CNBC, 27 October 2026",
+                                                      ["CNBC, 27 October 2026: Amazon memo tells staff to stop", ""]))
+        note = news_bill.warnings(self.facts, "vertical", "receipt")[0]
+        for part in ("compare these words with the source", QUOTE, "Fortune, 9 April 2026", "https://example.org/fortune", "open the page and find them"):
+            self.assertIn(part, note)
+        record, _ = self.render(self.base / "right", "news-bill")
+        self.assertEqual(record["status"], "passed")
+        quote = next(row["quote"] for row in record["files"] if row["format"] == "vertical")
+        self.assertEqual((quote["outlet"], quote["source_entry"], quote["address"]), ("Fortune, 9 April 2026", said, "https://example.org/fortune"))
+        self.assertTrue(any(QUOTE in line and "https://example.org/fortune" in line for line in record["warnings"]))
+        self.facts["image_led"].update(proof_caption="The Times, 9 April 2026", proof_quote=QUOTE)
+        record, _ = self.render(self.base / "wrong", "news-bill")
+        self.assertEqual(record["status"], "held")
+        self.assertIn("image_led.proof_caption", record["issues"][0])
+
+    def test_the_mark_beside_words_is_the_company_those_words_name(self):
+        rows = [{"name": "Google", "logo": "logo.svg"}, {"name": "Disney", "logo": "logo.svg"}]
+        self.facts["cover"]["rows"] = rows
+
+        def beside(headline, **art):
+            self.facts["thumbs"]["headline"] = headline
+            self.facts["image_led"] = {**self.facts["image_led"], "logo_names": art.get("names")}
+            if art.get("names") is None:
+                self.facts["image_led"].pop("logo_names")
+            doc = layout.document(self.facts, self.base, "carousel", "receipt", self.base / "scene.jpg", None, "news-bill")[0]
+            return set(re.findall(r'class="logo" role="img" aria-label="([^"]+)"', doc))
+        self.assertEqual(beside(["SO DISNEY TOOK", "THE TEAM"]), {"Disney"})
+        self.assertEqual(beside(["WHO GETS", "PAID?"]), set())            # two companies, and the words name neither
+        self.assertEqual(beside(["GOOGLE VS", "DISNEY"]), set())          # the words name both: one mark would mislead
+        self.assertEqual(beside(["WHO GETS", "PAID?"], names=["Google"]), {"Google"})   # the maker's own choice
+        self.facts["cover"]["rows"] = rows[:1]
+        self.assertEqual(beside(["WHO GETS", "PAID?"]), {"Google"})       # the story's only company
 
     def test_a_held_cover_says_the_number_the_limit_and_the_cure(self):
         busy = {"busy": .4351}

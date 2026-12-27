@@ -16,7 +16,7 @@ from PIL import Image
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import pick, previous_families, resolve_stills, source_quote, still_credit, still_entry
+from cover_facts import pick, previous_families, resolve_stills, source_entry, source_quote, still_credit, still_entry
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -115,7 +115,10 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
             # The lines as they were broken, and the company marks that were set, read from this very frame.
             fitted["drawn"] = pg.evaluate("""() => ({
                 lines: [...(document.querySelector('.hl.fit') || document.querySelector('.fit')).querySelectorAll('.ln')].map(e => e.textContent),
-                logos: [...document.querySelectorAll('.logo')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label'))})""")
+                left_out: document.body.dataset.scrap ? [document.body.dataset.scrap, document.body.dataset.scrapWhy] : null,
+                logos: [...document.querySelectorAll('.logo')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label')),
+                photo_share: Math.min(1, ...[...document.querySelectorAll('img.ph')].map(e =>
+                    e.clientHeight / (e.naturalHeight * Math.max(e.clientWidth / e.naturalWidth, e.clientHeight / e.naturalHeight))))})""")
         return safe_area(fmt, regions, crop_holds), fitted, regions
     finally:
         pg.close()
@@ -204,7 +207,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     # This look sets the source's own words in type, so no page is captured.
                     record["inputs"]["proof"] = {"source": spec, "quote": source_quote(facts),
                                                  "mark": art.get("proof_mark"),
-                                                 "wide_quote": art.get("proof_quote_wide")}
+                                                 "wide_quote": art.get("proof_quote_wide"),
+                                                 "address": source_entry((facts.get("sources") or {}).get(spec.get("source")))[1]}
                 else:
                     proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
                     record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}

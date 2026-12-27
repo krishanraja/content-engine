@@ -48,7 +48,7 @@ export const BILL_LANDING = {
   questionSize: 137, lineGrow: 1.35, questionLineHeight: 1, questionLetterSpacingEm: 0,
   // What this shows: Epunda Slab 480.
   showsSize: 69, showsLineHeight: 1.12, showsLetterSpacingEm: -0.01, showsWeight: 480,
-  gap: 26, paddingTop: 44, paddingBottom: 50,
+  gap: 26, paddingTop: 44, paddingBottom: 46,
   // When the words are long (the contract allows 200 and 300 characters) the sizes step down, the question to half at
   // most and the support line to 44 px at least; the pair that gives up least of both is taken, the question winning a tie.
   questionScales: [1, 0.96, 0.92, 0.88, 0.84, 0.8, 0.76, 0.72, 0.68, 0.64, 0.6, 0.56, 0.52, 0.5],
@@ -58,8 +58,10 @@ export const BILL_LANDING = {
   wideWidth: 1600,
   // The tall words' box: x 100 to 860, as the look's caption; y 280 to 1320, between the account row and Instagram's caption.
   tallWords: { left: 100, right: 860, top: 280, bottom: 1320 },
-  // What the band leaves between itself and his face, over his head and under his chin.
-  overHead: 16, underChin: 80,
+  // What the band leaves between itself and his face box. The box stops at his hairline or a little over it: on his 29
+  // November take (box 363 px tall, top y 668) his hair starts between y 623 and 648, up to an eighth of the box over
+  // it. So the band keeps a fifth of the box's own height clear over it, which holds at any framing, and 80 px under his chin.
+  hairShare: 0.2, underChin: 80,
 } as const
 
 export interface BillLandingLayout {
@@ -96,7 +98,7 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
   // it, and climbs only for longer ones. On a wide frame with no face, or no room beside it, they stand in the middle.
   const places: { top: number; bottom: number; hold: 'top' | 'bottom' | 'middle' }[] = face
     ? [{ top: face.top + face.height + c.underChin + c.paddingTop, bottom: words.bottom, hold: 'bottom' },
-       { top: words.top, bottom: face.top - c.overHead - c.paddingBottom, hold: 'bottom' }]
+       { top: words.top, bottom: face.top - c.hairShare * face.height - c.paddingBottom, hold: 'bottom' }]
     : tall ? [{ top: HOUSE.landing.top + c.paddingTop, bottom: words.bottom, hold: 'bottom' }, { top: words.top, bottom: words.bottom, hold: 'bottom' }]
       : [{ top: words.top, bottom: words.bottom, hold: 'middle' }]
   const best = places.map((place) => ({ place, fit: tried.find((t) => t.height <= place.bottom - place.top) }))
