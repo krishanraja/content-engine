@@ -163,7 +163,8 @@ Landed in pull request #1005. Each line names the commit or file it was checked 
   finished the board by hand: the week of 28 Dec passes its gate and is on the live board with 43 open ideas, and the week
   of 4 Jan is there with 35 open ideas. The run of 26 Dec filled that week and its gate refused it for three memes under the
   humour floor; it merged itself anyway, which `scripts/check_refused_weeks.py` now stops, and Krish had the three taken off
-  on 27 Dec. That leaves 3 meme templates on Tuesday and Thursday, under his 6 to 10. Three causes in the humour readings are fixed and unproven until that run: the daily cap refused the retry, the
+  on 27 Dec. That leaves 3 meme templates on Tuesday and Thursday, under his 6 to 10,
+  and he chose to leave those days as they are. Three causes in the humour readings are fixed and unproven until that run: the daily cap refused the retry, the
   humour engine threw away usable readings, and every line it read came back as needing explaining
   (`config/failures.json`, `humour-check-flagged-every-line`).
 - **No weekly edition has ever been filed.** `weekly-edition.yml` holds because Friday's piece is not live.
