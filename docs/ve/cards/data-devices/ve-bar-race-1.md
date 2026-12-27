@@ -14,7 +14,13 @@ never: NOW.md, WORKBENCH.md, docs/plans/**, git commands, network, MCP tools, pu
 # bar_race: ranked bars that change places from one sourced date to the next
 
 ## Goal
-Build device `bar_race`. leaderboard is close, but holds only two orders, takes its values from params as shares from 0 to 1, prints no figures and knows no dates.
+Finish device `bar_race` (built once on this branch). Its state, timing and refusals are right: keep them. Its picture failed: the period sat on the title in 1920x1080, names were in the serif face, figures waited in a far column, two rows made slabs, and the source ran to two lines. Rebuild the drawing only:
+
+- Header: the period stands at the top right in Anton at the title's size, on the title's first line. The title wraps in the width left of it, at least 32 px away. The unit has its own line under the title. The source has the last line alone.
+- Rows share the height between. A bar is 72% of its row, never thicker than 110 px, and the rows are centred when that leaves room.
+- The name is left of the axis and the figure 12 px right of the bar's end, both centred on the bar and moving with it. The longest bar leaves room for the widest figure.
+- The highlighted row is drawn last, so it passes in front. A row that another passes over is hidden behind it: put a plain ink panel behind the highlighted row's name and figure while it moves.
+- Before a highlight every bar is the grey; no bar is ever cream.
 
 Dataset rows are labelled `<period>|<name>`, for example `2024|Alpha`. Params: `periods` in order (2 to 12), `names` (2 to 10), `show` (how many bars, at most 7) and `title`.
 
