@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The bar race graphic was built and passes its tests, but its picture was not good enough, so its card now gives the exact layout. The device contract now says that every new graphic has the chart's look: its type, sizes, grey marks and one mint answer. (2026-12-27)
 - The chart graphic's fourth build fixed the title, the labels and the callout. Its last corrections are four small ones, now in its card. The other seven graphics are queued for Codex. (2026-12-27)
 - Krish asked for all eight new moving graphics to be finished ("Finish it all.", 27 December). The chart's look works after three builds; its spacing is corrected in the card. What went wrong is now a list of picture rules in the device contract, and all eight cards ask for them. (2026-12-27)
 - The second build of the chart graphic fixed the stretched words but its type left the bars almost flat, and three tall charts were refused for size. The build card now gives an exact layout and a least height for the chart, both tested. (2026-12-27)
@@ -53,6 +54,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-27 `apps/renderer/src/engine/devices/CONTRACT.md`, `docs/ve/cards/data-devices/`.
 - 2026-12-27 `docs/ve/cards/data-devices/`.
 - 2026-12-27 `docs/ve/cards/data-devices/`, `apps/renderer/src/engine/devices/CONTRACT.md`.
 - 2026-12-27 `docs/ve/cards/data-devices/ve-data-chart-1.md` and its README.
