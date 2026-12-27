@@ -6066,6 +6066,22 @@ Eight-pixel, 45-degree cream machine hatch over ink.
 
 - `function cursorState({ object, events, frame }: Pick<DeviceProps, 'object' | 'events' | 'frame'>)`
 
+### `apps/renderer/src/engine/devices/data_chart/index.tsx`
+
+Idea: HyperFrames chart-story and data-chart, commit 199c12c743425dcdbef7feecef6284c3b3998b9e,
+
+- `function chartLayout(w: number, h: number, _tall = false): Rect`
+- `function chartGeometry(s: ReturnType<typeof chartState>, w: number, h: number)`
+- `function Device({object,events,frame,tokens,aspect,box}:DeviceProps)`
+
+### `apps/renderer/src/engine/devices/data_chart/schema.ts`
+
+- `const ParamsSchema`
+
+### `apps/renderer/src/engine/devices/data_chart/state.ts`
+
+- `function chartState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
+
 ### `apps/renderer/src/engine/devices/evidence_card/index.tsx`
 
 - `function evidenceMediaStyle(crop: Params['crop']): React.CSSProperties`

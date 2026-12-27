@@ -1,0 +1,80 @@
+{
+  "objects": [
+    {
+      "obj": "chart",
+      "device": "data_chart",
+      "meaning": "TEST DATA comparison",
+      "dataset": {
+        "unit": "TEST DATA units",
+        "denominator": null,
+        "producerLabel": "TEST DATA \u00b7 fixture only",
+        "rows": [
+          {
+            "label": "Alpha",
+            "value": 20
+          },
+          {
+            "label": "Beta",
+            "value": 40
+          },
+          {
+            "label": "Gamma",
+            "value": -20
+          }
+        ]
+      },
+      "params": {
+        "kind": "columns",
+        "title": "TEST DATA",
+        "order": [
+          "Alpha",
+          "Beta",
+          "Gamma"
+        ],
+        "callout": {
+          "row": "Beta",
+          "text": "40 leads"
+        }
+      },
+      "fromFrame": 0,
+      "toFrame": 200
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "obj": "chart",
+      "verb": "enter",
+      "toState": "visible",
+      "atFrame": 10
+    },
+    {
+      "id": "fill",
+      "obj": "chart",
+      "verb": "fill",
+      "toState": "full",
+      "atFrame": 30
+    },
+    {
+      "id": "highlight",
+      "obj": "chart",
+      "verb": "highlight",
+      "toState": "Beta",
+      "atFrame": 65
+    },
+    {
+      "id": "mark",
+      "obj": "chart",
+      "verb": "mark",
+      "toState": "callout",
+      "atFrame": 80
+    },
+    {
+      "id": "exit",
+      "obj": "chart",
+      "verb": "exit",
+      "toState": "gone",
+      "atFrame": 150
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 {
   "devices": {
+    "data_chart": {"verbs": ["enter", "fill", "highlight", "mark", "exit"]},
     "v5_title": {"verbs": ["enter", "exit"]},
     "v5_why": {"verbs": ["enter", "exit"]},
     "v5_evidence": {"verbs": ["enter", "exit"]},
