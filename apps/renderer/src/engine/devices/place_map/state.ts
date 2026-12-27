@@ -13,7 +13,7 @@ export function mapState(object: EngineObject, events: readonly EngineEvent[], f
     if (p.row !== undefined && !object.dataset?.producerLabel.trim()) throw new Error('place_map: figure without a source')
     if (p.row !== undefined && !row) throw new Error('place_map: unknown row ' + p.row)
     if (row && (!Number.isFinite(row.value) || row.value < 0)) throw new Error('place_map: invalid figure')
-    return { ...p, value: row?.value, figure: row ? `${row.value} ${object.dataset!.unit}` : '' }
+    return { ...p, value: row?.value, figure: row ? `${row.value}` : '' }
   })
   const fired = stateAt(events, object.obj, frame).fired
   let camera = view(params.start), from = camera, target = camera, move: EngineEvent | undefined
@@ -36,5 +36,5 @@ export function mapState(object: EngineObject, events: readonly EngineEvent[], f
   }
   camera = sample(frame)
   const alpha = !visibility ? 0 : visibility.verb === 'exit' ? 1 - progress(frame - visibility.atFrame, MOTION.exitFrames) : progress(frame - visibility.atFrame, MOTION.enterFrames)
-  return { params, places, camera, shown, connections, highlight, alpha: frame < object.fromFrame || frame >= object.toFrame ? 0 : alpha }
+  return { params, places, unit: object.dataset?.unit, source: object.dataset?.producerLabel, camera, shown, connections, highlight, alpha: frame < object.fromFrame || frame >= object.toFrame ? 0 : alpha }
 }
