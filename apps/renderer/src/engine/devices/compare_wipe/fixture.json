@@ -1,0 +1,57 @@
+{
+  "objects": [
+    {
+      "obj": "compare",
+      "device": "compare_wipe",
+      "meaning": "TEST DATA comparison",
+      "params": {
+        "before": {
+          "image": {
+            "src": "test-data.png",
+            "pixelWidth": 1000,
+            "pixelHeight": 1000
+          },
+          "label": "TEST DATA before",
+          "source": "TEST DATA",
+          "date": "2026-01-04"
+        },
+        "after": {
+          "image": {
+            "src": "test-data.png",
+            "pixelWidth": 1000,
+            "pixelHeight": 1000
+          },
+          "label": "TEST DATA after",
+          "source": "TEST DATA",
+          "date": "2026-02-04"
+        },
+        "direction": "x"
+      },
+      "fromFrame": 0,
+      "toFrame": 200
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "obj": "compare",
+      "verb": "enter",
+      "toState": "before",
+      "atFrame": 10
+    },
+    {
+      "id": "move",
+      "obj": "compare",
+      "verb": "move",
+      "toState": "half",
+      "atFrame": 40
+    },
+    {
+      "id": "exit",
+      "obj": "compare",
+      "verb": "exit",
+      "toState": "hidden",
+      "atFrame": 150
+    }
+  ]
+}
