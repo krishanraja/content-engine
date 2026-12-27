@@ -8,6 +8,7 @@ const Region = z.object({ x: Fraction, y: Fraction, w: SizeFraction, h: SizeFrac
 
 const VideoSchema = EngineImageSchema.extend({ trimBeforeFrames: z.number().int().nonnegative().default(0) })
 const Common = {
+  spotlight: z.object({ dim: z.number().min(0.2).max(0.7), feather: z.number().min(20).max(120) }).strict().optional(),
   focus: z.object({ x: Fraction, y: Fraction }).strict().default({ x: 0.5, y: 0.5 }),
   push: z.number().min(0).max(0.12).default(0.05),
   scrim: z.number().min(0).max(0.6).default(0),
@@ -31,4 +32,5 @@ export const ParamsSchema = z.union([
 ]).refine(params => !params.generated || params.source === undefined, {
   path: ['source'],
   message: 'Generated pictures cannot carry a source label',
-})
+}).refine(params => !params.spotlight || !Object.hasOwn(params.regions, 'wide'), 'photo_plate spotlight reserves wide for the whole picture')
+

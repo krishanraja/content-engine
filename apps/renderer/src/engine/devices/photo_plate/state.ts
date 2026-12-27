@@ -47,6 +47,7 @@ function moveCamera(from: Camera, to: Camera, elapsed: number): Camera {
 
 /** Camera poses hold between cues. The ambient push runs on the plate's original clock. */
 export function photoPlateCrop(box: Size, state: ReturnType<typeof photoPlateState>): Box {
+  if (state.params.spotlight) return photoPlateSpotlight(box, state).crop
   const { params, moves, cameraFrame, push } = state
   const picture = 'video' in params ? params.video : params.image
   const base = coverCrop(picture, box, params.focus, push)
@@ -64,6 +65,7 @@ export function photoPlateCrop(box: Size, state: ReturnType<typeof photoPlateSta
   let to = from
   let start = state.playbackFrom
   for (const { atFrame, region } of moves) {
+    if (!region) continue
     from = moveCamera(from, to, atFrame - start)
     const regionSpan = shortIsWidth ? region.w * picture.pixelWidth : region.h * picture.pixelHeight
     const zoom = REGION_SHARE * shortSide / (regionSpan * cover)
@@ -104,6 +106,7 @@ export function photoPlateState(object: EngineObject, events: readonly EngineEve
   const moves = fired.filter(event =>
     event.verb === 'move' && event.atFrame >= playbackFrom && event.atFrame <= cameraFrame).map(event => {
     const target: Region | undefined = Object.hasOwn(params.regions, event.toState) ? params.regions[event.toState] : undefined
+    if (event.toState === 'wide' && params.spotlight) return { atFrame: event.atFrame, region: null as Region | null }
     if (!target) throw new Error('photo_plate move needs a named region')
     return { atFrame: event.atFrame, region: target }
   })
@@ -149,4 +152,42 @@ function loopMarks(params: ReturnType<typeof ParamsSchema.parse>, fired: readonl
     return { name: event.toState, region, drawn: UTILITY(clamp(since / LOOP.drawFrames)),
       echo: UTILITY(clamp((since - LOOP.echoDelay) / LOOP.drawFrames)) }
   })
+}
+
+/** Spotlight poses interpolate together; crop interpolation preserves coverage even at opposite corners. */
+export function photoPlateSpotlight(box: Size, state: ReturnType<typeof photoPlateState>) {
+  const { params } = state
+  const picture = 'video' in params ? params.video : params.image
+  const base = coverCrop(picture, box, params.focus)
+  const initial = { crop: base, light: { x: 0, y: 0, w: 1, h: 1 }, strength: 0 }
+  type Pose = typeof initial
+  const mix = (a: number, b: number, t: number) => a + (b - a) * t
+  const interpolatePose = (a: Pose, b: Pose, elapsed: number): Pose => {
+    // Fixed cue lead, independent of the selected motion profile's entrance curve.
+    const t = progress(elapsed, MOVE, value => value * value * (3 - 2 * value))
+    if (t === 0) return a
+    if (t === 1) return b
+    return {
+      crop: { left: mix(a.crop.left, b.crop.left, t), top: mix(a.crop.top, b.crop.top, t),
+        width: mix(a.crop.width, b.crop.width, t), height: mix(a.crop.height, b.crop.height, t) },
+      light: { x: mix(a.light.x, b.light.x, t), y: mix(a.light.y, b.light.y, t),
+        w: mix(a.light.w, b.light.w, t), h: mix(a.light.h, b.light.h, t) },
+      strength: mix(a.strength, b.strength, t),
+    }
+  }
+  let from = initial, to = initial, start = state.playbackFrom
+  for (const move of state.moves) {
+    from = interpolatePose(from, to, move.atFrame - start)
+    const region = move.region
+    if (!region) to = { ...initial, light: from.light }
+    else {
+      const shortIsWidth = box.width <= box.height
+      const span = shortIsWidth ? region.w * base.width : region.h * base.height
+      const zoom = Math.min(MAX_ZOOM, Math.max(1, REGION_SHARE * (shortIsWidth ? box.width : box.height) / span))
+      to = { crop: coverCrop(picture, box, { x: region.x + region.w / 2, y: region.y + region.h / 2 }, 0, zoom),
+        light: region, strength: 1 }
+    }
+    start = move.atFrame
+  }
+  return interpolatePose(from, to, state.cameraFrame - start)
 }

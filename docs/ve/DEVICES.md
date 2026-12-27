@@ -13,6 +13,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 | [`agent_swarm`](#agent_swarm) | Many software agents worked on one small thing, and the size of the effort against that thing is the point. |
 | [`answer_stream`](#answer_stream) | The proof is what an AI tool actually answered, shown line by line, and where one of its citations leads. |
 | [`arrangement`](#arrangement) | The piece dated 11 November 2026 about who made each part of a song needs its music software picture. |
+| [`bar_race`](#bar_race) | Compare sourced rankings across two to twelve dates with one common zero baseline. |
 | [`character_layer`](#character_layer) | The cut itself puts a drawn character over a scene; only the cut layer uses this. |
 | [`checklist`](#checklist) | One to six things get done in order and the viewer should see each slot fill. |
 | [`code_card`](#code_card) | The proof is a few real lines of a file, with its path, revision and date. |
@@ -128,6 +129,21 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 - `chip`: The lane shows who made it on the frame of the cue.
 - `move`: The camera reaches its zoom in 12 frames.
 - `exit`: The graphic has gone 6 frames after the cue.
+
+## bar_race
+
+**Use when:** Compare sourced rankings across two to twelve dates with one common zero baseline.
+
+**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.
+
+**Pairs with:** `quote_card`.
+
+**Lands at:**
+
+- `enter`: The first complete ranking settles in MOTION.enterFrames with unit and source visible.
+- `move`: Place the cue exactly 18 frames before the spoken date; ranks and lengths land together, then figures and date switch once.
+- `highlight`: The named bar turns mint on the cue and stays mint through later moves.
+- `exit`: The whole ranking disappears after MOTION.exitFrames from the cue.
 
 ## character_layer
 
@@ -560,14 +576,14 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.
 
-**Avoid when:** Everything outside that part must go dark, or the camera must pull back out: a move only pushes in and never dims.
+**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. Krish has not said yes to the look of `spotlight` (waiting since 27 Dec 2026): do not use that option in a video until he does; in a tall video a wide screenshot also needs `frame`, or its sides are cut.
 
 **Pairs with:** `headline`, `stat_strip`, `stamp`.
 
 **Lands at:**
 
 - `enter`: The picture is there on the cue, or wipes in over about 14 frames when the event says wipe.
-- `move`: The camera reaches the named region in 12 frames.
+- `move`: The camera reaches the named region in 12 frames. With spotlight {dim: 0.2–0.7, feather: 20–120 px}, the soft light arrives with it; move wide pulls back and lifts the dim in 12 frames. Cue 12 frames before the named word.
 - `mark`: The mint ring closes in about 10 frames, or the hand loop in 8.
 - `exit`: The picture goes on the frame of the cue, or wipes away in about 10 frames when the event says wipe.
 
