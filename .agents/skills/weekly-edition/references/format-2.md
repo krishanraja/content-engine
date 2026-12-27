@@ -58,6 +58,9 @@ one news item or none as evidence. A forced link reads worse than none.
   answer, at most three items a group, every item one to three sentences with its source fields, and a caveat where the
   source is thin. The good-news group, "Good news", comes last, at most two items. Leave the section out in a week with
   no story that survives the source check.
+- **`save_url`**, on every piece section and every news item: copied exactly from its row in `gathered.json`. It opens
+  makeyourmindup.ai with that story saved. A good-news story has none, so leave it out there; the check refuses any other
+  gap.
 - **`pass_it_on`** and **`close`**: as before.
 
 ## Pictures

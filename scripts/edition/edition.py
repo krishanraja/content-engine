@@ -606,7 +606,7 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
                 problems.append(f'{count} {kind} sections; there is at most one')
         elif count != 1:
             problems.append(f'{count} {kind} sections; there is exactly one')
-    # save_url, on a piece and a news item, is held by _save_check: required while save_links is on, refused while off.
+    # save_url, on a piece and a news item, is held by _save_check: required while save_links is on (a good-news story may have none), refused while off.
     for n, x in enumerate(sections):
         if isinstance(x, dict) and x.get('kind') in SECTION_KEYS:
             extra = [k for k in x if k not in SECTION_KEYS[x['kind']] and not (x['kind'] == 'piece' and k == 'save_url')]
@@ -787,7 +787,10 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
             found = source_problems(item, where, cfg, ITEM_KEYS + ('save_url',) + named)
             problems += found
             sources_ok = sources_ok and not found
-            problems += _save_check(item, where, date, cfg)
+            # A good-news story comes from Krish's own choice and stands in no daily edition, so there is nothing on
+            # makeyourmindup.ai to save: it carries no Save link, unless the hub ran it too.
+            if not (save_on(cfg) and topic == good['topic'] and isinstance(item, dict) and 'save_url' not in item):
+                problems += _save_check(item, where, date, cfg)
             if isinstance(item, dict):
                 ns = len(sentences(item.get('text')))
                 b = words['news_item']
