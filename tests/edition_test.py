@@ -32,7 +32,11 @@ import weekly_edition as we  # noqa: E402
 import curation  # noqa: E402
 
 FIXTURE = ROOT / 'tests' / 'fixtures' / 'edition' / 'week-2026-11-09'
-CONFIG = json.loads((ROOT / 'config' / 'weekly-edition.json').read_text(encoding='utf-8'))
+LIVE = json.loads((ROOT / 'config' / 'weekly-edition.json').read_text(encoding='utf-8'))
+# Every test about anything else reads the edition without Save links, as the fixture was drafted; SaveLinks holds both ways.
+CONFIG = dict(LIVE, save_links=dict(LIVE['save_links'], on=False))
+_config = ed.config
+ed.config = lambda path=ed.CONFIG_PATH: copy.deepcopy(CONFIG) if path == ed.CONFIG_PATH else _config(path)
 MIX = json.loads((ROOT / 'config' / 'curation-mix.json').read_text(encoding='utf-8'))
 REAL_HUB_SOURCES = ed.HUB_SOURCES_PATH
 ed.HUB_SOURCES_PATH = FIXTURE / 'hub-sources.json'
@@ -61,6 +65,7 @@ def problems(d, kill=CLEAN):
 def cli(*args, encoding='utf-8'):
     """scripts/edition/edition.py's command line, run as its own process, reading the fixture's subsectors."""
     code = ('import pathlib, sys; sys.path.insert(0, "scripts/edition"); import edition as ed; '
+            'read = ed.config; ed.config = lambda *a: (lambda c: dict(c, save_links=dict(c["save_links"], on=False)))(read(*a)); '
             'ed.HUB_SOURCES_PATH = pathlib.Path(sys.argv[1]); sys.exit(ed.main(sys.argv[2:]))')
     return subprocess.run([sys.executable, '-c', code, str(FIXTURE / 'hub-sources.json'), *args], cwd=ROOT,
                           capture_output=True, text=True, encoding=encoding)
@@ -653,9 +658,9 @@ class RenderAndPackage(unittest.TestCase):
 
 
 class SaveLinks(unittest.TestCase):
-    """The Save link under each piece and news item (makeyourmindup Build 4, the plan approved on 8 Dec 2026): a change to
-    the edition's format, so it is off until Krish approves it; while off a draft carrying one is refused, and while on
-    every piece and news item carries the one link save_link builds."""
+    """The Save link under each piece and news item (makeyourmindup Build 4, the plan approved on 8 Dec 2026; on since
+    Krish asked for it on 27 Dec 2026). On, every piece and news item carries the one link save_link builds, except a
+    good-news story, which stands in no daily edition; off, a draft carrying one is refused."""
 
     ON = dict(CONFIG, save_links=dict(CONFIG['save_links'], on=True))
 
@@ -670,10 +675,10 @@ class SaveLinks(unittest.TestCase):
                         item['save_url'] = ed.save_link(f'story:2026-11-10/hub-{g["topic"][:3].lower()}-{i}', d['edition_date'], cfg)
         return d
 
-    def test_it_is_off_until_krish_approves_it(self):
-        s = CONFIG['save_links']
-        self.assertIs(s['on'], False)
-        self.assertIsNone(s['approved_by'])
+    def test_it_is_on_only_with_krishs_words(self):
+        s = LIVE['save_links']
+        self.assertEqual(s['on'], bool(s['approved_by']))
+        self.assertIn('Substack Brain Food interconnects with this too', s['approved_by'])
         self.assertEqual((s['site'], s['from'], s['src'], s['word']), ('https://www.makeyourmindup.ai/', 'bf', 'edition-{date}', 'Save'))
 
     def test_the_one_save_link(self):
@@ -698,7 +703,8 @@ class SaveLinks(unittest.TestCase):
     def test_while_on_every_piece_and_news_item_carries_it(self):
         bare = ed.check(draft(), cfg=self.ON, kill=CLEAN)['problems']
         pieces = len([s for s in draft()['sections'] if s['kind'] == 'piece'])
-        items = sum(len(g['items']) for s in draft()['sections'] if s['kind'] == 'news' for g in s['groups'])
+        items = sum(len(g['items']) for s in draft()['sections'] if s['kind'] == 'news' for g in s['groups'] if g['topic'] != CONFIG['good_news']['topic'])
+        self.assertTrue([g for s in draft()['sections'] if s['kind'] == 'news' for g in s['groups'] if g['topic'] == CONFIG['good_news']['topic']])
         self.assertEqual(len([p for p in bare if 'save_url missing' in p]), pieces + items, bare)
         self.assertEqual(ed.check(self.with_saves(draft()), cfg=self.ON, kill=CLEAN)['problems'], [])
 
