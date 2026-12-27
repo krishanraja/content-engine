@@ -1,0 +1,21 @@
+{
+  "_about": "The measured numbers makeyourmindup.ai may show (Krish, 2026-12-27: \"Yes, build the observatory's measured numbers next\"). Each is a series the AI observatory (krishanraja/ai-observatory, src/external.ts) reads from its publisher every day into trend_measurements, read here by apps/control-plane/lib/hub/numbers.ts and served by GET /api/hub/numbers. This list is the gate: a series is public only when it is named here. Never add a private one (fleet.meter.*, anything from Pulse), one of the observatory's calls, or a series whose publisher's terms have not been read. Left out on purpose: obs.aa.* (Artificial Analysis: terms not read, and only a month of history) and fred.* (the St. Louis Fed's terms not read). What a series counts is defined once, in the observatory; the words a reader sees live on the site.",
+  "collector": "ai-observatory/weekly",
+  "series": [
+    { "key": "census.btos.ai_use", "producer": "US Census Bureau", "url": "https://www.census.gov/hfp/btos/", "terms": "A work of the US government" },
+    { "key": "census.btos.ai_expected", "producer": "US Census Bureau", "url": "https://www.census.gov/hfp/btos/", "terms": "A work of the US government" },
+    { "key": "indeed.ai_share.gb", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/ai-tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.ai_share.us", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/ai-tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.media_gb", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.media_us", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.arts_gb", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.arts_us", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.sport_gb", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.software_gb", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "indeed.postings.software_us", "producer": "Indeed Hiring Lab", "url": "https://github.com/hiring-lab/job_postings_tracker", "terms": "CC BY 4.0" },
+    { "key": "companies_house.weekly.ai_named", "producer": "Companies House", "url": "https://find-and-update.company-information.service.gov.uk/advanced-search", "terms": "Counts from the public register" },
+    { "key": "npm.weekly.openai", "producer": "npm", "url": "https://www.npmjs.com/package/openai", "terms": "Public download counts" },
+    { "key": "npm.weekly.anthropic", "producer": "npm", "url": "https://www.npmjs.com/package/@anthropic-ai/sdk", "terms": "Public download counts" },
+    { "key": "arxiv.weekly.cs_ai", "producer": "arXiv", "url": "https://arxiv.org/list/cs.AI/recent", "terms": "Public metadata; arXiv asks to be thanked by name" }
+  ]
+}
