@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-22","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new route.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, on the way to 30 by 1 March 2027. Everything else pauses unless it moves the number.
 
+- The chart graphic's fourth build fixed the title, the labels and the callout. Its last corrections are four small ones, now in its card. The other seven graphics are queued for Codex. (2026-12-27)
 - Krish asked for all eight new moving graphics to be finished ("Finish it all.", 27 December). The chart's look works after three builds; its spacing is corrected in the card. What went wrong is now a list of picture rules in the device contract, and all eight cards ask for them. (2026-12-27)
 - The second build of the chart graphic fixed the stretched words but its type left the bars almost flat, and three tall charts were refused for size. The build card now gives an exact layout and a least height for the chart, both tested. (2026-12-27)
 - Krish chose the chart from real figures as the first of the eight new moving graphics. Its first build passed its tests and failed on its stills: stretched titles, a callout line across the label, figures on the bars, and a tall chart under the captions. The build card now names those faults and tests for them. (2026-12-27)
@@ -52,6 +53,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-27 `docs/ve/cards/data-devices/`.
 - 2026-12-27 `docs/ve/cards/data-devices/`, `apps/renderer/src/engine/devices/CONTRACT.md`.
 - 2026-12-27 `docs/ve/cards/data-devices/ve-data-chart-1.md` and its README.
 Older lines: `docs/history/2026-12-27-NOW-moved-4.md` (it names every earlier move) and `LOG.md`.
@@ -59,7 +61,7 @@ Older lines: `docs/history/2026-12-27-NOW-moved-4.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): a session queues the eight cards in `docs/ve/cards/data-devices/`, checks each build's stills, merges them one at a time and shows Krish the pictures; no video uses one before Krish says yes to its look.
+- Next (2026-12-27): a session checks each build's stills in `docs/ve/cards/data-devices/`, merges the good ones one at a time and shows Krish the pictures; no video uses one before Krish says yes to its look.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-20): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-20.md.
