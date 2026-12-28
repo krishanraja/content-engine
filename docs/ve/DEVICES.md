@@ -137,7 +137,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Compare sourced rankings across two to twelve dates with one common zero baseline.
 
-**Avoid when:** Krish asked on 28 Dec 2026 for the year to stand away from the title. It is moved and he has not said yes to that yet: do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.
+**Avoid when:** Dates have incompatible units or a source does not supply actual figures.
 
 **Pairs with:** `quote_card`.
 
