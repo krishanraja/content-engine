@@ -125,15 +125,22 @@ def main():
             from lock_report import recording
             report = stack.enter_context(recording(HERE, args.report))
         page = None
+        session = stack.enter_context(ExitStack())
         def capture(backend):
             nonlocal page
             if backend=='resvg':
                 return partial(native_frames,HERE)
             if page is None:
-                page = stack.enter_context(capture_page())
+                page = session.enter_context(capture_page())
                 if report:
                     report.browser = page.context.browser.version
             return partial(browser_frames,page,HERE)
+        def draw(target):
+            # Playwright refuses a second session while one is open, so the lock check's session closes first.
+            nonlocal page
+            session.close()
+            page = None
+            render_full(args,target)
         book = ledger(HERE)
         if report:
             report.count = len(book['locked'])
@@ -162,7 +169,7 @@ def main():
             if args.alignment_only and args.motion:
                 parser.error('--motion and --alignment-only select different jobs')
             if not any((args.alignment_only,args.check_only,args.carousel_pack)):
-                export(HERE,OUT,'browser',book,capture,full=lambda staging:render_full(args,staging),
+                export(HERE,OUT,'browser',book,capture,full=draw,
                        phone=args.phone,motion=args.motion,only_motion=args.motion)
             else:
                 if book['locked']:
@@ -173,7 +180,7 @@ def main():
                     pack_id = hashlib.sha256(args.carousel_pack.read_bytes()).hexdigest()[:16]
                     target = OUT/'packs'/pack_id
                     print(f'Story pack outputs: {target}',flush=True)
-                render_full(args,target)
+                draw(target)
 
 
 @contextmanager
