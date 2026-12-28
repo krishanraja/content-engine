@@ -487,8 +487,10 @@ class Tricks(unittest.TestCase):
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
         # It keeps its cards beside it and goes nowhere until they are answered.
         kept = json.loads((self.base / 'figure.png.bill-cards.json').read_text(encoding='utf-8'))
-        self.assertIn('The solid part of the bar: Off-task. The rest: The rest', kept['cards'][0]['printed'])
-        self.assertEqual(kept['cards'][0]['recorded'], 'And 31% of the queries were off-task.')
+        self.assertEqual(sum(card['kind'] == 'own' for card in kept['cards']), 1)   # and the words no source gave
+        card = next(card for card in kept['cards'] if 'solid part' in card['printed'])
+        self.assertIn('The solid part of the bar: Off-task. The rest: The rest', card['printed'])
+        self.assertEqual(card['recorded'], 'And 31% of the queries were off-task.')
         self.assertRegex(bill_cards.refusal([('figure.png', picture)]), 'no reader has answered this card')
         style = lambda rule: good.replace('</head>', f'<style>{rule}</style></head>')
         for name, page, says in (
@@ -512,7 +514,7 @@ class Tricks(unittest.TestCase):
         # Its two names swapped is words, so it is drawn, and the card says so first.
         run = self.rendered(good.replace('<span>Off-task</span><span>The rest</span>', '<span>The rest</span><span>Off-task</span>'))
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        card = bill_cards.cards_of(self.base)[0]
+        card = next(card for card in bill_cards.cards_of(self.base) if 'solid part' in card['printed'])
         self.assertEqual((card['wording']['lead'], len(card['doubts'])), ("These are our words, not the source's.", 1))
         self.assertIn('the words of the sentence stand under the pale part ("Off-task")', card['doubts'][0])
 
