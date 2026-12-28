@@ -560,6 +560,67 @@
      "rubric_version": "story-score/2",
      "at": "2026-12-27T00:18:23+00:00"
     }
+   },
+   {
+    "source_kind": "his",
+    "source_tag": "his_card",
+    "shape": "story",
+    "aim": "interest",
+    "so_what": "If you buy adverts, the price you pay depends on how scarce the breaks are, and an AI chat has no natural break, so a seat beside a ChatGPT answer is never scarce and its price has already fallen.",
+    "hook": "An NFL broadcast gives you about 11 minutes of play and about an hour of adverts. A Premier League half gives you 45 minutes and no adverts at all. A chat with an AI gives you the whole answer first, and the advert sits underneath it. Each of those three sets what an advert costs.",
+    "story": "Headline: Football sells its breaks. A chatbot has none to sell. Hook: An NFL broadcast gives you about 11 minutes of play and about an hour of adverts, because the game stops after almost every play. The evidence: a Wall Street Journal count of four NFL broadcasts in 2010 found 10 minutes and 43 seconds of play. A Premier League half runs 45 minutes without a stop, so English football makes its money from shirts, boards and broadcast rights instead. ChatGPT began showing ads on 9 February 2026 at a reported $60 per thousand views. Within ten weeks some sold for as little as $25, and by April buyers were bidding $3 to $5 a click. The chain: an advert is worth more when the breaks are few and fixed, because buyers compete for them. But every answer in a chat can carry an advert, so the supply grows with every question asked. So the price per view fell, because there was always another seat. What's actually going on: the scarce thing in a chat is the user's trust in the answer, and OpenAI says ads never touch the answer. Where we land: the seat is cheap because it sits outside the thing people came for. Open question: when every answer can carry a break, what keeps the price of one up?",
+    "why_now": "OpenAI said on 31 August 2026 that ChatGPT ads passed a $1 billion yearly run rate in under 200 days, in over 40 countries, and its self-serve ad buying is spreading to India, Europe, the Middle East and North Africa.",
+    "fact": "OpenAI, Expanding access to AI with ChatGPT ads (2026-08-31): \"In less than 200 days after launch\" ChatGPT ads reached \"$1 billion in annualized revenue run rate\", used by \"tens of thousands of advertisers\"; ads are \"always clearly labeled and separate from ChatGPT's answers.\"",
+    "source": {
+     "label": "OpenAI, Expanding access to AI with ChatGPT ads (2026-08-31)",
+     "url": "https://openai.com/index/expanding-access-to-ai-with-chatgpt-ads/",
+     "kind": "original"
+    },
+    "sources": [
+     {
+      "label": "The Next Web, OpenAI's ChatGPT ads just went cost-per-click (2026-04), citing The Information on 15 April: $60 per thousand views at launch on 9 February, as low as $25 within ten weeks, $3 to $5 a click, minimum spend cut to $50,000",
+      "url": "https://thenextweb.com/news/openai-chatgpt-cpc-ads-launch"
+     },
+     {
+      "label": "OpenAI Help Center, buying ChatGPT ads by views or by clicks",
+      "url": "https://help.openai.com/articles/20001207"
+     },
+     {
+      "label": "Fox Sports, reporting the Wall Street Journal's count of four NFL broadcasts: 10 minutes 43 seconds of play, about an hour of adverts (2010-01-18)",
+      "url": "https://www.foxsports.com/stories/nfl/football-games-have-11-minutes-of-action"
+     }
+    ],
+    "pitch": {
+     "question": "Why does an advert cost less when there is more room to show it?",
+     "headline": "An NFL game sells an hour of adverts around 11 minutes of play. ChatGPT has no breaks to sell.",
+     "hook": "An NFL broadcast gives you about 11 minutes of play and about an hour of adverts. ChatGPT's adverts launched at a reported $60 per thousand views and some sold for $25 ten weeks later. If you set an ad budget, the seat beside an AI answer is never scarce, and that is why it is cheap.",
+     "examples": [
+      "A Wall Street Journal count of four NFL broadcasts in 2010 found 10 minutes and 43 seconds of play and about an hour of adverts.",
+      "A Premier League half runs 45 minutes with no advert, so the money comes from shirts, boards and broadcast rights.",
+      "ChatGPT ads went from a reported $60 per thousand views in February 2026 to as little as $25 within ten weeks, then to $3 to $5 a click."
+     ],
+     "chain": [
+      "An advert is worth more when breaks are few and fixed, because buyers compete for each one.",
+      "American football stops after almost every play, so its breaks are built into the game and sold before it starts.",
+      "But a Premier League half never stops, so English football sells shirts, boards and rights instead of breaks.",
+      "But a chat with an AI has no break at all, because every answer can carry an advert underneath it.",
+      "So the supply of seats grows with every question asked, because more people asking means more answers.",
+      "So the price per view fell within ten weeks, because there was always another seat to buy."
+     ],
+     "take": "The seat beside an answer is cheap because it sits outside the thing people came for, and OpenAI says ads never touch the answer. Open question: when every answer can carry a break, what keeps the price of one up?"
+    },
+    "dive": "Follow one advertising pound from a brand's budget into an NFL break, a Premier League shirt and a ChatGPT answer, and see what each one buys.",
+    "funny": "An NFL fan sits through about an hour of adverts to see 11 minutes of football. A ChatGPT user sits through none, which is exactly the advertiser's problem.",
+    "research_prompt": "Act as a research analyst for a publication read by business leaders broadly, in any sector. Plain question: Why does an advert cost less when there is more room to show it? Find, from primary sources first (OpenAI's own announcements and help pages on ChatGPT ads from February 2026 onward, the Wall Street Journal's 2010 count of NFL broadcast time, Nielsen or league figures on ad minutes per broadcast, and Premier League commercial revenue reports), the newest dated facts on how ad breaks are made, how many there are, and what each costs in American football, English football and AI chat. Work through the 5 Whys, starting from the plain question: Why 1 asks who pays and why the price per view of ChatGPT ads moved from launch. For each Why give one answer backed by two primary sources on different domains, each with its URL, its publication date and a short verbatim quote. Give the strongest counter-evidence for each Why, or say \"none found\" and the scope you searched. Stop where the evidence runs out and say why; never pad to five. End on what the evidence shows and one open question for the reader. No forecasts, odds, scores or dated calls. Every claim comes with its source and its date.",
+    "id": "67f24fed-53d5-4eca-a96a-8e115926954f",
+    "from_inspiration": {
+     "action_id": "c4e7600e-39dd-45c6-95d4-390e807666a5",
+     "card_id": "8db0c3ae-2cf6-460c-b78b-f9bdb55c7ba8",
+     "card_name": "screenshot-20261228-204634.jpg"
+    },
+    "covers": [
+     "8db0c3ae-2cf6-460c-b78b-f9bdb55c7ba8"
+    ]
    }
   ],
   "wed": [
@@ -5939,6 +6000,13 @@
     "of": null,
     "why": "Be My Eyes' live AI video and Sogen Handa's 600 million fake identities are not in any past post; creatorsdoors' live description of Swan Lake helped the same group of readers, but it is different news, and take-the-key-back gives advice about AI access, not stolen-data decoys.",
     "reader": "fresh repeat reader with none of the run's reasoning (26 Dec 2026 run)"
+   },
+   {
+    "ref": "67f24fed-53d5-4eca-a96a-8e115926954f",
+    "verdict": "new",
+    "of": null,
+    "why": "No earlier item covers ChatGPT or OpenAI adverts, ad prices per thousand views, or adverts in NFL or Premier League broadcasts; the closest items are a Christmas advert off-day piece and this week's WPP option about the cost of making an advert with AI, and both are different news with different advice.",
+    "reader": "fresh repeat reader, inspiration run c4e7600e, 28 Dec 2026"
    }
   ]
  }
