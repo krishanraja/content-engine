@@ -55,7 +55,7 @@ def visual(post_path):
 
 
 def made(out):
-    names = ['cover-1200x630.png', 'cover-1080x1920.png', 'carousel/slide-01.png',
+    names = ['cover-1200x630.png', 'cover-1800x1200.png', 'cover-1080x1920.png', 'carousel/slide-01.png',
              'thumb-wide-1280x720.jpg', 'thumb-tall-1080x1920.jpg', 'covers.json']
     return [n for n in names if (Path(out) / n).is_file()]
 

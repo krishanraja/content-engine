@@ -5,7 +5,7 @@
     python3 scripts/library/gate_probe.py <folder>/library-pack.json --report "$HOME/gate-probe.json"
 
 `render.py --carousel-pack` checks the signed endings before it draws anything, so on a machine where that lock check
-is held (docs/ve/cards/library/LOCK-MISMATCH-LINUX.md) nobody can learn whether a newly filled card would pass the
+is held (docs/ve/cards/library/LOCK-MISMATCH-LINUX.md), as it is on every cloud machine, nobody can learn whether a newly filled card would pass the
 Library's gates. This probe answers that one question. It loads the pack into the Library's own page with the
 Library's own code (render.py, render_full in its --alignment-only mode, which measures every template and saves no
 picture) and reports, for each template of the pack, whether its words fit their boxes, whether its ink sits on the

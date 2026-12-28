@@ -590,7 +590,7 @@ def gate(files, root=None, shas=None, homes=()):
         bill = bill or says is not None
         if digest in faces and says is None:
             continue
-        if says is None and path.suffix.lower() in PICTURES and (digest in plain or path.name in {Path(file).name for file, _ in cover_outputs.OUTPUTS.values()}
+        if says is None and path.suffix.lower() in PICTURES and (digest in plain or path.name in {Path(file).name for one in (None, LOOK) for file, _ in cover_outputs.outputs(one).values()}
                                                                  and not any(digest in drawn for drawn in homes.values()) and (digest is None or drawn_at(digest) is None)):
             v5.append((name, digest in plain))
         home, kept = home_of(digest) if digest else (None, True)

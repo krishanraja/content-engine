@@ -11,7 +11,7 @@ THUMBNAIL_EVERY_SIZE) with the approved cover systems, never freehand (Krish, 26
 cover thumbnail systems, go"): `python3 scripts/covers/make_covers.py docs/plans/<plan> --out <work
 folder>/out`, with every company the piece names in a row or in `"thumbs": {"strip": [...]}`. The first render settles the
 piece's look: a new piece takes the News Bill, and `python3 scripts/look.py --piece docs/plans/<plan> --look v5` before it draws the whole piece in v5. Read
-`docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. It writes `cover-1200x630.png`,
+`docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. It writes `cover-1800x1200.png` (v5: `cover-1200x630.png`),
 `thumb-wide-1280x720.jpg`, `cover-1080x1920.png`, `thumb-tall-1080x1920.jpg` and `carousel/slide-01.png` with a
 `covers.json` receipt; set `"cover_set"` in post.json to that receipt. A held receipt names what failed. The old
 drawer (`scripts/pages/build.py --cover`/`--thumbs`) is retired and runs only with `--legacy`, for an archived

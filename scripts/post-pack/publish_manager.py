@@ -567,7 +567,7 @@ def page(m, base):
 <pre id="art-text" hidden>{E(article_text(md, body_imgs))}</pre><div class="status" aria-live="polite"></div>
 <div class="files">Pastes as formatted text with headings and every picture in place. If a picture does not come through, use its own Copy picture button below.</div></div>''')
     if cover:
-        sub.append(pic_card({**cover, 'label': "Cover and email thumbnail: upload it in the post's settings (1200 x 630)"}, slug))
+        sub.append(pic_card({**cover, 'label': f"Cover and email thumbnail: upload it in the post's settings ({'1800 x 1200' if '1800x1200' in str(cover.get('file')) else '1200 x 630'})"}, slug))
     sub += [pic_card({**i, 'label': f'Picture {k}: {i.get("label") or i["id"]}'}, slug) for k, i in enumerate(body_imgs, 1)]
     long_name = words.get('long_name') or '5-minute video'
     waiting = (f' Not ready yet: {words["long_waiting"]}. The words, the article and the cover are ready.'

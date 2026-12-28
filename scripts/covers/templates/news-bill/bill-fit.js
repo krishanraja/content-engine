@@ -31,6 +31,8 @@
 //     data-tall            prefer more, taller lines: the box has a page to fill
 //     data-steep           what each step costs by which the tallest line passes two and a half times the smallest, so one short
 //                          word ("USE.") never stands as the loudest thing on a page it does not carry
+//     data-alike           what each step costs by which the tallest line passes one and a half times the smallest, where a headline
+//                          should read as one block
 //     data-close           what it costs the last line to stand smaller than the lines over it: the end of a headline is
 //                          its point, and set small it reads as what was left over
 //     data-fewest          the fewest lines to break running words into, where there are that many words
@@ -56,6 +58,12 @@
 //   [data-cut]             an object cut out of its photograph (left, top, right and bottom of its own ink in the file, in px).
 //                          It is drawn whole, as large as the px in data-in leave it and no larger than its file, on the foot
 //                          of its box or, with data-mid, half way down
+//   [data-marks]           the marks of a two-sheet page, in the box they are given: of every way to break them into rows, in their
+//                          order, the one that draws them largest, uneven rows only where they are a third larger. A long wordmark stands half as tall as a symbol beside it, so
+//                          none shouts. data-most is the tallest one may stand, data-gap the px between them, data-at the side they
+//                          keep to, and data-spread sets a row out to both edges. Fitted once the words have their room
+//   [data-region]          a block the safe areas are asked about under that name; on [data-marks], the name its marks go by
+//   [data-button]          the round of the page (x, y, radius) a play button is laid over: nothing may stand under it
 //   [data-logos]           a band of company marks. Each is measured by its own ink and all cover the same area; they
 //                          stand in one row or two, whichever sets them larger, across the whole measure
 async function fitBill() {
@@ -180,7 +188,7 @@ async function fitBill() {
     caps = at(low);
     return caps;
   };
-  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1, steep = 0, close = 0}) => {
+  const setBill = (words, most, {width, height, gap, max, min, lean, least = 0, even = false, snap = SNAP, one = 1, fewest = 1, steep = 0, close = 0, alike = 0}) => {
     let best = null, landed = null;   // landed: every line reaches 92% of the measure or more
     const room = Number.isFinite(height) ? height : most * max + (most - 1) * gap;
     for (let count = fewest; count <= Math.min(most, words.length); count++) {
@@ -198,7 +206,7 @@ async function fitBill() {
           - .07 * body.filter(line => HANGING.test(line)).length
           - .5 * body.filter(line => PARTED.test(line)).length - torn.reduce((sum, one) => sum + TORN[one], 0) + sense + (even && count > 1 && flush >= .947 ? .5 : 0)
           - .10 * lines.filter(line => /[.!?:]\s/.test(line)).length
-          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5)
+          - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5) - alike * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.5)
           - (close && count > 1 ? close * Math.max(0, caps.slice(0, -1).reduce((a, b) => a + b, 0) / (count - 1) / caps.at(-1) - 1.1) : 0);
         if (!best || score > best.score) best = {score, lines};
         // Among breaks whose lines all land, the fewer lines win: two full lines read faster than three. A cover's own
@@ -416,6 +424,46 @@ async function fitBill() {
       band.style.flex = '0 0 auto';
     }
   };
+  const LONG_MARK = 2, BESIDE_SYMBOL = .52;
+  const standMarks = () => {
+    for (const box of document.querySelectorAll('[data-marks]')) {
+      const set = [...box.children], shape = set.map(e => marks.get(e).width / marks.get(e).height), W = box.clientWidth, H = box.clientHeight;
+      const gap = Number(box.dataset.gap || 44), most = Math.min(H, Number(box.dataset.most || H));
+      const ways = function* (from = 0) {
+        if (from === set.length) { yield []; return; }
+        for (let to = from + 1; to <= set.length; to++) for (const rest of ways(to)) yield [set.slice(from, to).map((_, i) => from + i), ...rest];
+      };
+      const at = (rows, h) => {
+        const tall = rows.map(row => row.map(i => Math.min(h * (set.length > 1 && shape[i] > LONG_MARK ? BESIDE_SYMBOL : 1), row.length === 1 ? W / shape[i] : Infinity)));
+        const wide = Math.max(...rows.map((row, r) => row.reduce((sum, i, n) => sum + tall[r][n] * shape[i], gap * (row.length - 1))));
+        const high = tall.reduce((sum, row) => sum + Math.max(...row), gap * (rows.length - 1));
+        return wide <= W + .5 && high <= H + .5 ? tall : null;
+      };
+      let best = null;
+      for (const rows of ways()) {
+        let low = 0, up = most;
+        for (let i = 0; i < 30; i++) { const mid = (low + up) / 2; if (at(rows, mid)) low = mid; else up = mid; }
+        const tall = low > 8 && at(rows, low);
+        // The smallest mark is what a reader loses first, so the way that keeps it largest wins, and one row wins a draw.
+        const score = tall && Math.min(...rows.flatMap((row, r) => row.map((i, n) => tall[r][n] * shape[i] ** .5))) * (rows.length === 1 ? 1.04 : 1) * (new Set(rows.map(row => row.length)).size > 1 ? .75 : 1);
+        if (tall && (!best || score > best.score)) best = {rows, tall, score};
+      }
+      if (!best) throw new Error('The company marks have no room beside these words');
+      const side = {left: 'flex-start', right: 'flex-end'}[box.dataset.at] || 'center';
+      Object.assign(box.style, {display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: gap + 'px'});
+      box.replaceChildren(...best.rows.map((row, r) => {
+        const line = document.createElement('div');
+        line.style.cssText = `display:flex;flex:none;align-items:center;gap:${gap}px;justify-content:${'spread' in box.dataset && row.length > 2 ? 'space-between' : side}`;
+        row.forEach((i, n) => {
+          if (best.tall[r][n] < marks.get(set[i]).legible) throw new Error(`${set[i].getAttribute('aria-label')}'s mark would be too small to read here: choose fewer marks in image_led.logo_names, or its symbol`);
+          drawMark(set[i], best.tall[r][n] * shape[i]);
+          line.append(set[i]);
+        });
+        return line;
+      }));
+      for (const element of set) bounds(box.dataset.region || 'mark', element.getBoundingClientRect());
+    }
+  };
   // Figures are never tracked: a point pulled into the digit after it reads as part of it. Words are measured with their
   // figures already so, or a line that fitted would run over once they are opened.
   const FIGURE = /([$\u00a3\u20ac]?\d[\d.,]*\d|\d)/;
@@ -470,7 +518,7 @@ async function fitBill() {
   const sizesOf = box => {
     const number = (key, other) => box.dataset[key] === undefined ? other : Number(box.dataset[key]);
     return {width: box.clientWidth, gap: number('gap', 18), max: number('max', 1e9), min: number('min', 0), least: number('least', 0),
-            lean: 'tall' in box.dataset ? 1.6 : .7, steep: number('steep', 0), close: number('close', 0), fewest: number('fewest', 1), one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
+            lean: 'tall' in box.dataset ? 1.6 : .7, steep: number('steep', 0), alike: number('alike', 0), close: number('close', 0), fewest: number('fewest', 1), one: 'hold' in box.dataset ? 1 : number('one', 1), even: 'even' in box.dataset, hold: 'hold' in box.dataset,
             // A headline that should meet both edges may go further over its cap to do it, unless the deck holds it there.
             snap: number('snap', 'even' in box.dataset ? 'hold' in box.dataset ? .94 : .78 : SNAP),
             beside: box.dataset.beside && document.getElementById(box.dataset.beside), column: box.dataset.room === 'column'};
@@ -1061,6 +1109,12 @@ async function fitBill() {
       + `cut the object out of its photograph and record the file as this picture's cutout; or choose another picture`);
   };
   for (const image of document.querySelectorAll('[data-cut], [data-subject]')) place(image);
+  standMarks();
+  for (const element of document.querySelectorAll('[data-region]:not([data-marks])')) bounds(element.dataset.region, element.getBoundingClientRect());
+  for (const element of document.querySelectorAll('[data-button]')) {
+    const [x, y, r] = element.dataset.button.split(',').map(Number);
+    bounds('button', {left: x - r, top: y - r, right: x + r, bottom: y + r});
+  }
   // A scale's labels keep 24 px between them: the two thirds goes first, then the third. The ends always stand.
   for (const scale of document.querySelectorAll('[data-scale]')) {
     const near = (a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().right < 24;

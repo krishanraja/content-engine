@@ -32,14 +32,14 @@ Read the immediately preceding **published** piece's `families` from its packed 
 `python scripts/covers/make_covers.py <piece> --out <folder>` draws a new piece's set, under the same names, in the
 News Bill (Ruling, Krish, 2026-12-28: "put everything live"). A piece made or signed before 28 December 2026 stays v5.
 A cover with his face is not drawn in this look: name his cutout in `image_led.his_face` and the same run draws it in v5, from 4A below, in
-`<folder>/his-face/`, and the piece stays in the News Bill. A portrait of a person of the story needs v5 for the whole piece
+`<folder>/his-face/`, and the piece stays in the News Bill. A person of the story stands on the Substack cover alone; on every channel needs v5 for the whole piece
 (`python3 scripts/look.py --piece <piece> --look v5`). `--legacy` is `--look v5`. The look, its layouts and what waits on Krish: [NEWS-BILL.md](NEWS-BILL.md).
 
 ## Delivery and checks
 
 | Surface | File |
 |---|---|
-| Substack and the website | `cover-1200x630.png` |
+| Substack and the website | `cover-1800x1200.png` in the News Bill, `cover-1200x630.png` in v5 |
 | Long-form YouTube | `thumb-wide-1280x720.jpg` |
 | Shorts, Reels and TikTok | `cover-1080x1920.png` and `thumb-tall-1080x1920.jpg` |
 | Carousel | `carousel/slide-01.png` at 1080 by 1350 |
@@ -64,9 +64,11 @@ Stop on a hold. Read `issues` and inspect the private candidates. After a pass, 
 during authorised production. This check can read the live list of corrections and log its results.
 `--no-log` suppresses logging only. Use `python3 scripts/repeat_gate.py --self-test` for an offline exercise.
 
+For a v5 set the Substack file is `cover-1200x630.png`.
+
 ```sh
 python3 scripts/repeat_gate.py --format cover --venture publication --piece "$piece_id" \
-  --files "$covers/thumb-wide-1280x720.jpg" "$covers/cover-1200x630.png" \
+  --files "$covers/thumb-wide-1280x720.jpg" "$covers/cover-1800x1200.png" \
   "$covers/cover-1080x1920.png" "$covers/thumb-tall-1080x1920.jpg" "$covers/carousel/slide-01.png" \
   --receipt "$covers/repeat-gate.json"
 ```

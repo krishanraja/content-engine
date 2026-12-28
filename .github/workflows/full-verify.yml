@@ -154,6 +154,8 @@ jobs:
         run: python tests/thumb_options_draw_test.py
       - name: The News Bill covers drawn for real, every gate passing and each bill's reported box on its ink (docs/ve/cards/library/NEWS-BILL.md)
         run: python tests/news_bill_covers_browser_test.py
+      - name: The two-sheet covers, the design live on Substack since 28 Dec 2026, drawn for real (docs/ve/cards/library/NEWS-BILL.md)
+        run: python tests/news_bill_sheets_test.py
       - name: The News Bill covers and his face in v5, from drawing to the manifest
         run: python tests/news_bill_face_browser_test.py
       - name: The News Bill carousels drawn for real and passed by the carousel layout check, its limits untouched (docs/ve/cards/library/NEWS-BILL.md)

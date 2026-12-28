@@ -267,7 +267,7 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
         self.facts["cover"]["proof"]["alt"] = "The board, described"
         out, record = self.build("mic.png", None, {"wide": "number"}, ("wide",))
         self.assertEqual((record["status"], record["issues"]), ("passed", []))
-        self.assertEqual({row["layout"] for row in record["files"]}, {"side"})
+        self.assertEqual({row["format"]: row["layout"] for row in record["files"]}, {"youtube": "side", "substack": "photo"})
 
     def test_a_set_with_one_refused_format_is_drawn_to_look_at_and_never_filed(self):
         subject = photograph(self.base / "low.png", (1920, 700), (800, 200, 1100, 440))   # tall enough for the wide covers alone
