@@ -20,7 +20,10 @@ def run(kind, first, settled, browser='159', label='x', text=0):
 class ReadTest(unittest.TestCase):
     def test_a_matching_machine_explains_nothing(self):
         found = lock_probe.read(SIGNED, [run('as-rendered', 'f-signed', 's-signed'), run('repeat', 'f-signed', 's-signed')])
-        self.assertEqual(found, ['Every signed opening and settled frame matches on this machine. Nothing here explains a mismatch.'])
+        same = 'Every signed opening and settled frame matches on this machine. Nothing here explains a mismatch.'
+        self.assertEqual(found, ['This machine repeats itself: a second capture gave the same pixels.', same])
+        unsteady = lock_probe.read(SIGNED, [run('as-rendered', 'f-signed', 's-signed'), run('repeat', 'f-other', 's-signed')])
+        self.assertIn('does not repeat itself', unsteady[0])
 
     def test_the_case_measured_on_linux_on_26_dec(self):
         found = ' '.join(lock_probe.read(SIGNED, [
@@ -70,6 +73,55 @@ class ReadTest(unittest.TestCase):
                       '(left, top, right, bottom).', found)
         self.assertFalse([line for line in found if 'first frame:' in line])
 
+    def test_a_setting_counts_as_the_graphics_card_only_when_the_browser_says_so(self):
+        software = {'compositing': 'Software only. Hardware acceleration disabled', 'rasterization': 'Software only', 'renderer': 'SwiftShader'}
+        half = {**software, 'rasterization': 'Hardware accelerated on all pages'}
+        card = {'compositing': 'Hardware accelerated', 'rasterization': 'Hardware accelerated on all pages', 'renderer': 'Mesa'}
+        base = [{**run('as-rendered', 'f-here', 's-here'), 'painting': software}, run('repeat', 'f-here', 's-here')]
+        untested = lock_probe.read(SIGNED, [*base, {**run('launch', 'f-here', 's-here', label='asked'), 'painting': half}])
+        self.assertIn('No launch setting made this browser paint on a graphics path, so graphics-card painting is untested here.', untested)
+        moved = lock_probe.read(SIGNED, [*base, {**run('launch', 'f-card', 's-card', label='opengl'), 'painting': card}])
+        self.assertIn('Painting on the graphics path instead of in software changes the opening frames here: opengl.', moved)
+        self.assertFalse([line for line in moved if 'untested' in line])
+        self.assertIn("The renderer's own browser paints in software here, without a graphics card.", moved)
+
+    def test_a_right_machine_with_a_newer_browser_is_told_apart_from_a_wrong_machine(self):
+        words = 'The opening frames match and the settled ones do not'
+        right = lock_probe.read(SIGNED, [run('as-rendered', 'f-signed', 's-here'), run('repeat', 'f-signed', 's-here')])
+        wrong = lock_probe.read(SIGNED, [run('as-rendered', 'f-here', 's-here'), run('repeat', 'f-here', 's-here')])
+        self.assertTrue([line for line in right if line.startswith(words)])
+        self.assertFalse([line for line in wrong if line.startswith(words)])
+
+    def test_a_kept_browser_that_cannot_start_is_said_and_the_rest_still_counts(self):
+        found = lock_probe.read(SIGNED, [run('as-rendered', 'f-here', 's-here'), run('repeat', 'f-here', 's-here'),
+                                         {'kind': 'browser-not-started', 'label': 'chromium-1200', 'error': 'gone'}])
+        self.assertIn('The browser at chromium-1200 could not draw the frames, so it says nothing: gone', found)
+
+    def test_an_error_kept_in_the_report_names_no_home_folder(self):
+        home = Path.home()
+        said = lock_probe.plain(f'Executable missing at {home}/x/chrome\nmore')
+        self.assertEqual(said, 'Executable missing at ~/x/chrome')
+
+    def test_a_mixed_answer_about_painting_is_not_called_software(self):
+        mixed = {'compositing': 'Hardware accelerated', 'rasterization': 'Software only', 'renderer': 'A card'}
+        found = lock_probe.read(SIGNED, [{**run('as-rendered', 'f-here', 's-here'), 'painting': mixed}, run('repeat', 'f-here', 's-here')])
+        self.assertIn('paints here is mixed', found[0])
+
+    def test_what_the_browser_paints_with_is_read_from_its_own_page(self):
+        text = '* \nCompositing\n: \nHardware accelerated\n* \nRasterization\n: \nHardware accelerated on all pages\nGL_RENDERER\n: \nANGLE (A card)\n'
+        self.assertEqual(lock_probe.read_painting(text), {'compositing': 'Hardware accelerated',
+                         'rasterization': 'Hardware accelerated on all pages', 'renderer': 'ANGLE (A card)'})
+        self.assertEqual(lock_probe.read_painting(''), {'compositing': None, 'rasterization': None, 'renderer': None})
+
+    def test_kept_builds_are_found_newest_first_and_the_headless_shell_is_left_out(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for path in ('chromium-999/chrome-win/chrome.exe', 'chromium-1243/chrome-win64/chrome.exe',
+                         'chromium_headless_shell-1243/chrome-win/chrome.exe', 'chromium-1300/INSTALLATION_COMPLETE'):
+                (Path(tmp) / path).parent.mkdir(parents=True, exist_ok=True)
+                (Path(tmp) / path).write_bytes(b'')
+            found = [p.relative_to(tmp).as_posix() for p in lock_probe.installed_browsers(tmp)]
+        self.assertEqual(found, ['chromium-1243/chrome-win64/chrome.exe', 'chromium-999/chrome-win/chrome.exe'])
+
     def test_two_pictures_are_compared_pixel_by_pixel(self):
         from PIL import Image
         mine = Image.new('RGB', (10, 10), (10, 20, 30))
@@ -81,7 +133,7 @@ class ReadTest(unittest.TestCase):
         self.assertTrue(lock_probe.differing(mine, Image.new('RGB', (5, 5)))['sizes_differ'])
 
     def test_every_launch_setting_adds_to_the_renderers_own_and_names_its_switches(self):
-        self.assertEqual(len(lock_probe.LAUNCH_SETTINGS), 15)
+        self.assertEqual(len(lock_probe.LAUNCH_SETTINGS), 16)
         for name, how in lock_probe.LAUNCH_SETTINGS.items():
             with self.subTest(setting=name):
                 self.assertTrue(how['args'] or how.get('channel') is False)
