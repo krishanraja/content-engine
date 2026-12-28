@@ -76,14 +76,17 @@ async function fitBill() {
   const sheet = document.createElement('canvas');
   const pen = sheet.getContext('2d', {willReadFrequently: true});
   const face = `400 ${SCAN}px Anton`;
+  // Some browsers round each letter's width to a whole pixel at the size it is drawn (Chromium 151 on Linux does), so a line
+  // measured at one size and drawn at another ends up to 4 px from its reported edge. bill.css turns that off for the page; here for the pen.
+  const write = font => { pen.font = font; pen.textRendering = 'geometricPrecision'; };
   const ink = words => {
     const text = words.toUpperCase();
-    pen.font = face;
+    write(face);
     const m = pen.measureText(text);
     const x0 = 40 + Math.ceil(Math.max(0, m.actualBoundingBoxLeft)), y0 = Math.ceil(SCAN * 1.4);
     sheet.width = Math.ceil(x0 + m.width + Math.max(0, m.actualBoundingBoxRight - m.width) + 80);
     sheet.height = Math.ceil(SCAN * 2);
-    pen.font = face;
+    write(face);
     pen.fillText(text, x0, y0);
     const {data, width, height} = pen.getImageData(0, 0, sheet.width, sheet.height);
     let left = width, right = -1, top = height, bottom = -1;
@@ -108,7 +111,7 @@ async function fitBill() {
   const rough = new Map();
   const wide = words => {
     if (!rough.has(words)) {
-      pen.font = face;
+      write(face);
       const m = pen.measureText(words.toUpperCase());
       rough.set(words, (m.actualBoundingBoxLeft + m.actualBoundingBoxRight) / SCAN);
     }
@@ -165,7 +168,7 @@ async function fitBill() {
   const accent = up => up > cap * 1.05 ? up / cap - 1 : 0;
   const rises = new Map();
   const riseOf = words => {
-    if (!rises.has(words)) { pen.font = face; rises.set(words, accent(pen.measureText(words.toUpperCase()).actualBoundingBoxAscent / SCAN)); }
+    if (!rises.has(words)) { write(face); rises.set(words, accent(pen.measureText(words.toUpperCase()).actualBoundingBoxAscent / SCAN)); }
     return rises.get(words);
   };
   // What hangs under a last line that carries a cedilla or an ogonek. A comma or a dollar sign has its own rule (data-under).
@@ -494,7 +497,7 @@ async function fitBill() {
     const seen = new Map(), S = 48;
     const drawn = (font, letter) => {
       sheet.width = sheet.height = S * 2;
-      pen.font = font;
+      write(font);
       pen.fillText(letter, S / 2, S * 1.4);
       return pen.getImageData(0, 0, S * 2, S * 2).data.join();
     };
@@ -1139,7 +1142,7 @@ async function fitBill() {
     const range = document.createRange();
     range.selectNodeContents(node);
     const own = getComputedStyle(node.parentElement);
-    pen.font = `${own.fontWeight} ${own.fontSize} ${own.fontFamily}`;
+    write(`${own.fontWeight} ${own.fontSize} ${own.fontFamily}`);
     const {fontBoundingBoxAscent: over, fontBoundingBoxDescent: under, actualBoundingBoxAscent: up, actualBoundingBoxDescent: down} = pen.measureText(node.data);
     for (const rect of range.getClientRects()) {
       bounds('text', rect);

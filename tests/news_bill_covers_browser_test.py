@@ -116,7 +116,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                                for r in regions)
                     # The date and the mark stand on one band of ink, edge to edge, from under the words to the picture, which
                     # has everything below it. There ink is the ground, so type outside its box is any pixel that is not ink.
-                    band = [y for y in range(0, 1205) if is_ink(pixels[0, y]) and is_ink(pixels[1079, y])]
+                    band = [y for y in range(image.height) if is_ink(pixels[0, y]) and is_ink(pixels[1079, y])]
                     mark = next(r for r in regions if r["role"] == "mark")
                     self.assertEqual(band, list(range(band[0], band[0] + 109)))
                     self.assertTrue(940 <= band[0] <= mark["top"] - 12)
@@ -130,8 +130,33 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                  for x in range(max(0, round(r["left"]) - 4), min(1080, round(r["right"]) + 5))
                                  if is_ink(pixels[x, y])]
                         xs, ys = [p[0] for p in inked], [p[1] for p in inked]
-                        for edge, found in ((r["left"], min(xs)), (r["right"], max(xs)), (r["top"], min(ys)), (r["bottom"], max(ys))):
+                        # Pixel n covers n to n + 1, so ink whose last pixel is 999 ends at 1000: a line reported from 80 to 1000 inks pixels
+                        # 80 to 999. The right and bottom edges were once compared with the pixel's near side, one px short of where the ink ends.
+                        for edge, found in ((r["left"], min(xs)), (r["right"], max(xs) + 1), (r["top"], min(ys)), (r["bottom"], max(ys) + 1)):
                             self.assertLess(abs(edge - found), 3)
+
+    def test_a_line_keeps_one_shape_at_every_size(self):
+        # The fit measures a line at 400 px and draws it at another size. GitHub's Chromium 151 rounded each letter's width to a
+        # whole pixel at the size drawn, so a line stopped 4 px short of its reported box (28 Dec 2026). Both the page and the pen are held here.
+        css = (ROOT / "scripts/covers/templates/news-bill/bill.css").read_text(encoding="utf-8").replace("$fonts", (ROOT / "assets/fonts/makeyourmindup").as_uri())
+        page = self.base / "shape.html"
+        page.write_text(f'<style>{css}</style><span class="bill" style="position:absolute">FAKED THE USE AVATAR</span>', encoding="utf-8")
+        with sync_playwright() as engine:
+            browser = engine.chromium.launch()
+            tab = browser.new_page()
+            tab.goto(page.as_uri())
+            shapes = tab.evaluate('''async () => {
+                await document.fonts.load('100px Anton');
+                const line = document.querySelector('.bill'), pen = document.createElement('canvas').getContext('2d');
+                return [57, 100, 133.7, 240.37, 268.4, 400].flatMap(size => {
+                    line.style.fontSize = size + 'px';
+                    pen.font = `400 ${size}px Anton`;
+                    pen.textRendering = 'geometricPrecision';
+                    return [line.getBoundingClientRect().width / size, pen.measureText(line.textContent).width / size];
+                });
+            }''')
+            browser.close()
+        self.assertLess(max(shapes) - min(shapes), .002, shapes)   # half a pixel at 268 px; the rounding moved it by .03
 
     def regions(self):
         """Every format's reported boxes, by format, filled as the maker draws."""
