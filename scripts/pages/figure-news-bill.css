@@ -8,8 +8,9 @@
 @font-face{font-family:'Epunda Slab';src:url('../../assets/fonts/makeyourmindup/EpundaSlab-Variable.ttf');font-weight:300 900}
 :root{--series:#7EF0C0;--ink:#0C1512;--cream:#F4EFE4}
 .coral{--series:#FF6A4D}.butter{--series:#FFD84D}.lilac{--series:#B7A6FF}.mint{--series:#7EF0C0}
+/* On a phone the page is 358 px wide, so 31 px here is 9 px there: no label is set smaller. */
 html,body{margin:0;width:1200px;background:var(--cream);color:var(--ink)}
-body{position:relative;font:480 26px/1.36 'Epunda Slab',Rockwell,serif;letter-spacing:-.012em;word-spacing:-.05em;font-variant-numeric:lining-nums}
+body{position:relative;font:480 32px/1.36 'Epunda Slab',Rockwell,serif;letter-spacing:-.012em;word-spacing:-.05em;font-variant-numeric:lining-nums}
 *{box-sizing:border-box}
 .wrap{padding:0 0 40px}
 /* The headline sits on a band of the series colour across the figure, its deck under it. */
@@ -17,10 +18,10 @@ body{position:relative;font:480 26px/1.36 'Epunda Slab',Rockwell,serif;letter-sp
 .wrap>h1+.sub{padding:14px 60px 36px;background:var(--series);margin:0 0 40px}
 .wrap>*:not(h1):not(.sub){margin-left:60px;margin-right:60px}
 h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;letter-spacing:0;word-spacing:0;text-wrap:balance}
-.sub{font-size:30px;line-height:1.3;font-weight:560;text-wrap:balance}
-.k{font-size:24px;line-height:1.25;font-weight:700}
-.t{font-size:32px;line-height:1.16;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
-.small{font-size:24px;line-height:1.38}
+.sub{font-size:36px;line-height:1.3;font-weight:560;text-wrap:balance}
+.k{font-size:34px;line-height:1.25;font-weight:700}
+.t{font-size:38px;line-height:1.16;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
+.small{font-size:32px;line-height:1.38;text-wrap:balance}
 .big{font:400 118px/1.04 Anton,Impact,sans-serif;letter-spacing:0;word-spacing:0;white-space:nowrap;text-indent:-.03em}
 /* A block starts on the column's own edge. */
 .big:has(.up){text-indent:0}
@@ -34,13 +35,13 @@ h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;
 /* Labels in a row keep two lines, so the numbers under them stand on one line. */
 .grid2 .k,.grid3 .k,.grid4 .k{min-height:2.5em}
 .card{border-top:4px solid var(--ink);padding:18px 0 0}
-.src{margin-top:36px;padding-top:16px;border-top:2px solid var(--ink);font-size:20px;line-height:1.35}
+.src{margin-top:36px;padding-top:16px;border-top:2px solid var(--ink);font-size:31px;line-height:1.35}
 .row{display:flex;align-items:baseline;gap:14px}
 .arrow{font:400 48px Anton}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:36px}
 .grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:30px}
-.pill{display:inline-block;font-size:22px;font-weight:700;background:var(--series);padding:4px 12px 8px;margin:0 8px 8px 0}
+.pill{display:inline-block;font-size:32px;font-weight:700;background:var(--series);padding:4px 12px 8px;margin:0 8px 8px 0}
 /* A bar drawn to the true ratio. */
 .bar{height:56px;background:rgba(12,21,18,.14);margin:10px 0 12px}
 .bar i{display:block;height:100%;background:var(--ink)}
@@ -51,7 +52,7 @@ h1{font:400 92px/1.02 Anton,Impact,sans-serif;margin:0;text-transform:uppercase;
      <div class="parts"><span>opened a result</span><span>did not</span></div>
    A count names its whole with its unit too: data-figure="3" data-whole="5" data-unit="plays". figure_check.py refuses a bar
    without them, one whose solid part is another share, and one whose parts have no names. */
-.parts{display:flex;justify-content:space-between;gap:24px;font-size:22px;line-height:1.25;font-weight:560}
+.parts{display:flex;justify-content:space-between;gap:24px;font-size:34px;line-height:1.25;font-weight:560}
 .parts span+span{text-align:right}
 .quote{font:400 74px/1.06 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:0;word-spacing:0;margin-top:0;text-wrap:balance}
 /* A dated line: solid blocks on one rule, each dated where it stands. */

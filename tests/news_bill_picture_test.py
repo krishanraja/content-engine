@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers"), str(ROOT / "tests")]
 import bill_picture
 import cover_facts
+import cover_outputs
 import make_covers
 import news_bill
 import news_bill_covers_browser_test as covers
@@ -72,15 +73,17 @@ class WhatAPictureIsOf(unittest.TestCase):
         self.assertEqual(bill_picture.check(self.base / "p.png", {"subject": [.33, .25, .34, .63]}), [.33, .25, .34, .63])
         self.refused("p.png", {"subject": [.33, .25, .34, .63], "backdrop": "#dde6ec"}, "it has a ground of its own")
 
-    def test_a_plain_backdrop_runs_on_and_a_busy_one_or_a_cropped_subject_does_not(self):
-        box = photograph(self.base / "plain.png", (1200, 800), (400, 200, 800, 700))
-        self.assertEqual(set(bill_picture.plain_sides(self.base / "plain.png", box).values()), {True})
-        box = photograph(self.base / "busy.png", (1200, 800), (400, 200, 800, 700), busy=True)
-        sides = bill_picture.plain_sides(self.base / "busy.png", box)
-        self.assertFalse(sides["top"] or sides["bottom"])
-        box = photograph(self.base / "foot.png", (1200, 800), (400, 200, 800, 799))
-        sides = bill_picture.plain_sides(self.base / "foot.png", box)
-        self.assertEqual((sides["top"], sides["left"], sides["bottom"]), (True, True, False))
+    def test_a_photographs_cut_out_is_checked_as_any_other_picture_is(self):
+        box = photograph(self.base / "photo.png", (1200, 800), (400, 200, 800, 700))
+        cup(self.base / "cup.png")
+        cup(self.base / "bad.png", ground=(156, 153, 145))
+        photo = {"file": "photo.png", "subject": box, "artist": "Ada Reed", "license": "CC0", "cutout": {"file": "cup.png", "backdrop": "#9c9991"}}
+        self.assertEqual(bill_picture.check(self.base / "photo.png", photo), box)
+        self.assertEqual(bill_picture.cutout_of(photo), ("cup.png", {"artist": "Ada Reed", "license": "CC0", "backdrop": "#9c9991"}))
+        for wrong, why in (("cup.png", "write it as"), ({"file": "cup.png", "artist": "Somebody Else"}, "write it as"), ({"file": "none.png"}, "not in the piece's folder"),
+                           ({"file": "photo.png"}, "has a ground of its own: a cut-out is a PNG whose ground is clear"), ({"file": "cup.png"}, "does not say what ground it was cut from"),
+                           ({"file": "bad.png", "backdrop": "#9c9991"}, "was not cut clean")):
+            self.refused("photo.png", {**photo, "cutout": wrong}, why)
 
     def test_a_cut_out_with_its_old_ground_at_the_edge_is_refused_with_the_cause(self):
         grey = {"backdrop": "#9c9991"}
@@ -137,37 +140,151 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
                 self.assertLessEqual(float(row["picture"]["scale"]), 1)
         return seen
 
-    def test_a_landscape_a_very_wide_and_a_very_narrow_photograph(self):
-        for name, size, box in (("landscape.png", (2400, 1600), (800, 300, 1600, 1400)), ("wide.png", (5200, 900), (900, 150, 4300, 750)),
-                                ("narrow.png", (1000, 4200), (250, 300, 750, 3900))):
+    def test_a_landscape_a_very_wide_and_an_upright_photograph(self):
+        for name, size, box, systems in (("landscape.png", (2400, 1600), (900, 560, 1500, 1040), ("wide", "vertical")), ("wide.png", (3600, 1600), (1500, 600, 2300, 1000), ("wide", "vertical")),
+                                         ("upright.png", (1500, 2100), (450, 850, 1050, 1300), ("vertical",))):
             subject = photograph(self.base / name, size, box)
-            for previous in ({"wide": "evidence", "vertical": "receipt"}, {"wide": "number", "vertical": "figure"}):
+            for previous in ({"wide": "evidence", "vertical": "receipt"}, {"wide": "number", "vertical": "receipt"}):
                 with self.subTest(picture=name, last=previous["wide"]):
                     if previous["wide"] == "number":
                         self.facts["cover"]["proof"]["alt"] = "The board, described"   # so the wide cover is the headline's
-                        previous = {"wide": "number", "vertical": "receipt"}
-                    out, record = self.build(name, subject, previous)
-                    self.assertEqual(self.whole(out, record, (box[2] - box[0]) / (box[3] - box[1]), box[2] - box[0]), 4 + ("tall" in {r["format"] for r in record["files"]}))
+                    out, record = self.build(name, subject, previous, systems)
+                    self.assertGreaterEqual(self.whole(out, record, (box[2] - box[0]) / (box[3] - box[1]), box[2] - box[0]), 2 * len(systems))
             self.facts["cover"]["proof"]["alt"] = "The Journal, 9 April 2026: A worker built a board so the team can compete to be the top user"
 
-    def test_a_busy_photograph_is_cropped_round_its_subject_wherever_it_stands(self):
-        for side, box in (("left", (120, 500, 720, 1100)), ("right", (1680, 500, 2280, 1100))):
-            subject = photograph(self.base / f"{side}.png", (2400, 1600), box, busy=False)
-            out, record = self.build(f"{side}.png", subject, systems=("vertical",))
-            self.assertGreaterEqual(self.whole(out, record, 1, 600), 2)
+    # Red follows x and green follows y, in even steps, and blue never moves: a px says where in the photograph it came from.
+    CODE, BLUE = (40, 180), 90
 
-    def test_a_picture_no_page_can_show_whole_is_refused_with_the_shape_that_would_do(self):
+    def coded(self, name, size):
+        across, down = Image.linear_gradient("L").rotate(90).resize(size, Image.Resampling.BILINEAR), Image.linear_gradient("L").resize(size, Image.Resampling.BILINEAR)
+        red, green = ([self.CODE[0] + self.CODE[1] * v // 255 for v in range(256)],) * 2
+        Image.merge("RGB", (across.point(red), down.point(green), Image.new("L", size, self.BLUE))).save(self.base / name)
+
+    # Everything the page prints over its picture is taken away, so what is left in the picture's box is what the page drew there.
+    BARE = """() => { const s = document.createElement('style'); s.textContent = '*{visibility:hidden!important} img.ph{visibility:visible!important}'; document.head.append(s);
+        const image = document.querySelector('img.ph'), box = image.parentElement; box.style.setProperty('visibility', 'visible', 'important');
+        const a = box.getBoundingClientRect(), b = image.getBoundingClientRect(), ground = [];
+        for (let e = box; e; e = e.parentElement) ground.push(getComputedStyle(e).backgroundImage, getComputedStyle(e, '::before').content, getComputedStyle(e, '::after').content);
+        return {box: [a.left, a.top, a.right, a.bottom], at: [b.left, b.top, b.width, b.height], images: document.images.length, how: image.dataset.how, ground,
+                flat: getComputedStyle(box).backgroundColor}; }"""
+
+    def test_no_pixel_in_a_picture_box_is_made_up(self):
+        self.coded("coded.png", (2400, 1600))
+        cup(self.base / "cup.png")
+        photo = {"file": "coded.png", "made_for": "this test", "subject": [.4, .38, .2, .24]}
+        pages = [(fmt, family) for family, fmts in (("number", news_bill.WIDE), ("object", news_bill.WIDE), ("figure", ("vertical", "carousel")), ("receipt", ("vertical", "carousel"))) for fmt in fmts]
+        with sync_playwright() as play:
+            browser = play.chromium.launch()
+            for (fmt, family), (kind, record) in ((page, picture) for page in pages for picture in (("photograph", photo), ("cut-out", {"file": "cup.png", "made_for": "this test"}))):
+                self.facts["image_led"]["stills"] = {"existing": record}
+                facts, still = covers.on_record(self.facts), self.base / record["file"]
+                drawn = 0
+                for layout, picture in news_bill.pages(facts, self.base, fmt, family, still):
+                    with self.subTest(fmt=fmt, family=family, layout=layout, kind=kind):
+                        (self.base / "page.html").write_text(news_bill.document(facts, self.base, fmt, family, picture, None, layout)[0], encoding="utf-8")
+                        width, height = covers.OUTPUTS[fmt][1]
+                        page = browser.new_page(viewport={"width": width, "height": height})
+                        page.goto((self.base / "page.html").as_uri())
+                        try:
+                            page.evaluate("window.coverReady")
+                        except Exception as exc:
+                            page.close()
+                            self.assertRegex(str(exc), "cannot fill its box|does not fit|too long|too small|of the width and the least is")   # refused in words is not drawn wrong
+                            continue
+                        said = page.evaluate(self.BARE)
+                        page.screenshot(path=str(self.base / "bare.png"))
+                        page.close()
+                        drawn += 1
+                        self.assertEqual(said["how"], "crop" if kind == "photograph" else "cut-out")
+                        self.assertEqual({g for g in said["ground"]} - {"none", "normal", '""'}, set(), "nothing is painted behind a picture")
+                        box = tuple(round(v) for v in said["box"])
+                        seen = Image.open(self.base / "bare.png").convert("RGB")
+                        inside = (max(0, box[0]) + 2, max(0, box[1]) + 2, min(width, box[2]) - 2, min(height, box[3]) - 2)
+                        left, top, wide, high = said["at"]
+                        if kind == "photograph":
+                            wrong = [(x, y) for y in range(inside[1], inside[3], 7) for x in range(inside[0], inside[2], 7)
+                                     for px in [seen.getpixel((x, y))]
+                                     if abs(px[2] - self.BLUE) > 3 or abs(px[0] - self.CODE[0] - self.CODE[1] * (x - left) / wide) > 4 or abs(px[1] - self.CODE[0] - self.CODE[1] * (y - top) / high) > 4]
+                        else:
+                            flat = tuple(int(v) for v in said["flat"].strip("rgba()").split(",")[:3])
+                            flat = seen.getpixel((inside[0], inside[1])) if "rgba(0, 0, 0, 0)" in said["flat"] else flat
+                            self.assertIn("#%02X%02X%02X" % flat, {"#F4EFE4", "#0C1512", "#FFFFFF", *(c.upper() for c in news_bill.SERIES.values())})
+                            with Image.open(still) as whole:
+                                object_ = Image.new("RGBA", whole.size, (*flat, 255))
+                                object_.alpha_composite(whole.convert("RGBA"))
+                            object_ = object_.convert("RGB").resize((round(wide), round(high)), Image.Resampling.LANCZOS)
+                            # On the object's own edge a px is part object and part ground, and two renderers part it differently.
+                            wrong = []
+                            for y in range(inside[1], inside[3], 7):
+                                for x in range(inside[0], inside[2], 7):
+                                    u, v = round(x - left), round(y - top)
+                                    near = [object_.getpixel((a, b)) for a in (u - 1, u, u + 1) for b in (v - 1, v, v + 1) if 0 <= a < object_.width and 0 <= b < object_.height] or [flat]
+                                    px = seen.getpixel((x, y))
+                                    if any(not min(n[i] for n in near) - 6 <= px[i] <= max(n[i] for n in near) + 6 for i in range(3)):
+                                        wrong.append((x, y))
+                        self.assertEqual(wrong[:5], [])
+                self.assertTrue(drawn, (fmt, family, kind))
+            browser.close()
+
+    def test_a_photograph_that_cannot_fill_a_page_gives_way_to_its_own_cut_out(self):
         subject = photograph(self.base / "tower.png", (1000, 3000), (300, 40, 700, 2960), busy=True)
+        cup(self.base / "cup.png")
+        out, record = self.build("tower.png", subject, systems=("vertical",), cutout={"file": "cup.png", "backdrop": "#9c9991"})
+        self.assertEqual((record["status"], record["issues"]), ("passed", []))
+        self.assertEqual({row["picture"]["file"] for row in record["files"]}, {"cup.png"})
+        self.assertEqual({row["picture"]["how"] for row in record["files"]}, {"cut-out"})
+
+    def test_one_photograph_may_say_what_must_be_seen_for_each_shape(self):
+        photograph(self.base / "sign.png", (2400, 1600), (900, 560, 1500, 1040))
+        self.facts["image_led"]["stills"] = {"existing": {"file": "sign.png", "made_for": "this test", "subject": [.1, .1, .8, .3]},
+                                             "wide": {"file": "sign.png", "made_for": "this test", "subject": [.4, .4, .2, .2]}}
+        facts, still = covers.on_record(self.facts), self.base / "sign.png"
+        self.assertEqual(news_bill.picture_record(facts, self.base, still, "youtube")["subject"], [.4, .4, .2, .2])
+        self.assertEqual(news_bill.picture_record(facts, self.base, still, "vertical")["subject"], [.1, .1, .8, .3])
+
+    def test_a_thin_upright_object_never_stands_alone_in_a_wide_strip(self):
+        thin = Image.new("RGBA", (500, 1400), (0, 0, 0, 0))
+        ImageDraw.Draw(thin).rectangle((150, 100, 350, 1300), fill=(200, 150, 42, 255))
+        thin.save(self.base / "mic.png")
+        for family in ("number", "object"):
+            self.assertEqual(news_bill.wide_layouts(self.facts, family, self.base / "mic.png"), ("side",))
+        self.facts["cover"]["proof"]["alt"] = "The board, described"
+        out, record = self.build("mic.png", None, {"wide": "number"}, ("wide",))
+        self.assertEqual((record["status"], record["issues"]), ("passed", []))
+        self.assertEqual({row["layout"] for row in record["files"]}, {"side"})
+
+    def test_a_set_with_one_refused_format_is_drawn_to_look_at_and_never_filed(self):
+        subject = photograph(self.base / "low.png", (1920, 700), (800, 200, 1100, 440))   # tall enough for the wide covers alone
+        out, record = self.build("low.png", subject, {"wide": "evidence", "vertical": "receipt"})
+        self.assertEqual(record["status"], "held")
+        self.assertRegex(" ".join(record["issues"]), "vertical: The picture low.png cannot fill its box")
+        self.assertIn("vertical", record["held"]["formats"])
+        self.assertTrue(record["held"]["drawn"])
+        for file in record["held"]["drawn"]:
+            self.assertTrue(file.startswith(make_covers.NOT_FILED + "/") and (out / file).is_file(), file)
+        # The filing route reads the receipt, and a held one hands over nothing.
+        with self.assertRaises(ValueError):
+            cover_outputs.receipt(out / "covers.json")
+
+    def test_a_busy_photograph_is_cropped_round_its_subject_wherever_it_stands(self):
+        for side, box in (("left", (200, 640, 640, 1000)), ("right", (1760, 640, 2200, 1000))):
+            subject = photograph(self.base / f"{side}.png", (2400, 1600), box, busy=True)
+            out, record = self.build(f"{side}.png", subject, systems=("vertical",))
+            self.assertGreaterEqual(self.whole(out, record, 440 / 360, 440), 2)
+
+    def test_a_picture_no_page_can_show_whole_is_refused_with_what_to_do(self):
+        subject = photograph(self.base / "tower.png", (1400, 3000), (300, 40, 1100, 2960), busy=True)
         _, record = self.build("tower.png", subject, systems=("vertical",))
         self.assertEqual(record["status"], "held")
-        self.assertRegex(" ".join(record["issues"]), r"The picture tower.png cannot show the whole of its subject here: the room is [0-9]+ by [0-9]+ px, .*its backdrop cannot run on past the file \(it is not plain, or the subject meets the edge\). "
-                                                     r"What will do: a picture at least [0-9]+ by [0-9]+ px whose subject stands inside")
+        self.assertRegex(" ".join(record["issues"]), r"The picture tower.png cannot fill its box here with the whole of its subject in view: the box is [0-9]+ by [0-9]+ px, the room in it for the subject is "
+                                                     r"[0-9.]+ times as (wide|tall) as it is (tall|wide), and the subject on record is 3.6 times as tall as it is wide. What to do, one of these: mark the smallest part "
+                                                     r"of the picture that must be seen as its subject; cut the object out of its photograph and record the file as this picture's cutout; or choose another picture")
 
     def test_no_picture_is_enlarged_past_its_own_pixels(self):
         subject = photograph(self.base / "small.png", (300, 200), (100, 40, 200, 160))
         _, record = self.build("small.png", subject, systems=("vertical",))
         self.assertEqual(record["status"], "held")
-        self.assertRegex(" ".join(record["issues"]), "The picture small.png is too small for this cover: .*no picture is enlarged past its own pixels. Use the same picture at [0-9.]+ times its size")
+        self.assertRegex(" ".join(record["issues"]), "The picture small.png cannot fill its box .*the file is 300 by 200 and is never enlarged. What to do, one of these: use the same picture at [0-9.]+ times its size or more")
 
     def test_one_cut_out_stands_whole_on_every_cover(self):
         cup(self.base / "cup.png")

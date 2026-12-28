@@ -307,7 +307,8 @@ class NewsBillCoversTest(unittest.TestCase):
         self.facts["image_led"]["previous_published"] = {"families": {"wide": "evidence", "vertical": "receipt"}}
         Image.new("RGB", (100, 60), "#777777").save(self.base / "scene.jpg")
         record, seen = self.render(self.base / "grey", "news-bill")
-        self.assertEqual((record["status"], seen), ("held", []))
+        # The set is held and none of its number covers is drawn; its wide covers, whose words bring the colour, still are, to look at.
+        self.assertEqual((record["status"], {row[0] for row in seen} - {"youtube", "substack"}), ("held", set()))
         self.assertRegex(" ".join(record["issues"]), "This series needs a coloured photograph for a number cover")
         Image.new("RGB", (1000, 600), "#C03020").save(self.base / "scene.jpg")
         record, _ = self.render(self.base / "red", "news-bill")

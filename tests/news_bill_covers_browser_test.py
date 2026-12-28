@@ -53,9 +53,9 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                     "wide_headline": {"youtube": "They faked it."},
                                     "proof_caption": "The Journal, 9 April 2026", "proof_mark": "the top user",
                                     "proof_quote_wide": "the team can compete to be the top user",
-                                    "stills": {"existing": {"file": "scene.png", "made_for": "this test", "subject": [.3, .2, .4, .6]}}}}
+                                    "stills": {"existing": {"file": "scene.png", "made_for": "this test", "subject": [.38, .36, .24, .28]}}}}
         # A calm, light still: one flat sky. The gate's numbers then come from the layout alone.
-        Image.new("RGB", (1600, 900), "#DDE6EC").save(self.base / "scene.png")
+        Image.new("RGB", (2400, 1600), "#DDE6EC").save(self.base / "scene.png")
 
     def build(self, previous, systems=("wide", "vertical")):
         self.facts["image_led"]["previous_published"] = {"families": previous}
@@ -149,11 +149,11 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def test_the_first_slide_may_carry_a_still_of_its_own_shape(self):
         # A cup drawn to stand whole at the foot of a 9:16 cover lost its rim on the carousel's shallower first slide.
-        cup = Image.new("RGB", (2560, 600), "#F4EFE4")
-        ImageDraw.Draw(cup).rectangle((1180, 40, 1380, 560), fill="#1450D2")
+        cup = Image.new("RGB", (2560, 1600), "#F4EFE4")
+        ImageDraw.Draw(cup).rectangle((1180, 640, 1380, 960), fill="#1450D2")
         cup.save(self.base / "cup.png")
         stills = self.facts["image_led"]["stills"]
-        stills["carousel"] = {"file": "cup.png", "made_for": "this test", "subject": [.46, .06, .08, .88]}
+        stills["carousel"] = {"file": "cup.png", "made_for": "this test", "subject": [.46, .39, .08, .22]}
         out, record = self.build({}, ["vertical"])
         self.assertEqual(record["issues"], [])
         self.assertEqual(record["inputs"]["stills"]["carousel"]["file"], "cup.png")
@@ -164,8 +164,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertEqual((above, below), ((244, 239, 228), (244, 239, 228)), "the whole cup, with its ground over and under it")
         tall = Image.open(out / "cover-1080x1920.png").convert("RGB")
         self.assertNotIn((20, 80, 210), {tall.getpixel((540, y)) for y in range(0, 1920, 4)})
-        for wrong, words in (({"file": "none.png", "made_for": "this test", "subject": [.46, .06, .08, .88]}, "not in the piece's folder"),
-                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "subject": [.46, .06, .08, .88], "file_page": "https://example.org/p"}, "CC0, claim disputed")):
+        for wrong, words in (({"file": "none.png", "made_for": "this test", "subject": [.46, .39, .08, .22]}, "not in the piece's folder"),
+                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "subject": [.46, .39, .08, .22], "file_page": "https://example.org/p"}, "CC0, claim disputed")):
             stills["carousel"] = wrong
             _, record = self.build({}, ["vertical"])
             self.assertEqual(record["status"], "held")

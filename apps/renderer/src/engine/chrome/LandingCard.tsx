@@ -82,6 +82,8 @@ export interface BillLandingLayout {
   /** The words' box: what must sit inside the safe area. */
   box: { left: number; top: number; width: number; height: number }
   questionLines: string[]; questionSizes: number[]; /** px over each question line for its accents, and under the last. */ questionOver: number[]; questionUnder: number; showsSize: number; showsLines: string[]
+  /** Where his head leaves the question no room for the support line too: that line's own band, under his chin. */
+  apart?: { band: { left: number; top: number; width: number; height: number }; box: { left: number; top: number; width: number; height: number } }
 }
 
 export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string, face?: EngineBeat['faceKeepOut']): BillLandingLayout {
@@ -108,13 +110,15 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
     const questionUnder = Math.ceil(rooms.at(-1)!.under * questionSizes.at(-1)!)
     // One word longer than the measure would run off the frame, whatever the height.
     const across = showsLines.every((line) => textWidth('epunda480', typeset(line), showsSize, c.showsLetterSpacingEm) <= width + 0.5)
-    const height = questionSizes.reduce((sum, size, i) => sum + size * c.questionLineHeight + questionOver[i]!, 0) + questionUnder + c.gap + showsLines.length * showsSize * c.showsLineHeight
+    const questionHeight = questionSizes.reduce((sum, size, i) => sum + size * c.questionLineHeight + questionOver[i]!, 0) + questionUnder
+    const showsHeight = showsLines.length * showsSize * c.showsLineHeight
+    const height = questionHeight + c.gap + showsHeight
     // How much of the measure the question fills, then how large both are: a question over half a band of plain colour is a
     // caption, not a bill.
     const fill = questionSizes.reduce((sum, size, i) => sum + Math.min(1, size / full[i]!), 0) / full.length
     const block = questionSizes.every((size, i) => size > full[i]! * share - 1.5) ? 0.15 : 0
     const worth = 3 * fill + block + questionSizes.reduce((sum, size) => sum + size, 0) / full.length / c.questionSize + s
-    return { q, s, worth, questionOver, questionUnder, questionSizes, showsSize, questionLines, showsLines, height, across }
+    return { q, s, worth, questionOver, questionUnder, questionSizes, showsSize, questionLines, showsLines, height, questionHeight, showsHeight, across }
   }
   const pairs = c.questionScales.flatMap((q) => c.showsScales.map((s) => [q, s] as const))
     .sort((a, b) => (2 - a[0] - a[1]) - (2 - b[0] - b[1]) || b[0] - a[0])
@@ -134,6 +138,21 @@ export function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: st
     .sort((a, b) => face ? b.fit!.worth - a.fit!.worth : 0)[0]
     ?? (face && !tall ? { place: { top: words.top, bottom: words.bottom, hold: 'middle' as const }, fit: fitting(words.bottom - words.top) } : undefined)
   const fit = best?.fit
+  // Over his head there is often room for the question at the whole measure and not for the words under it as well. Those then
+  // take a band of their own under his chin, where they stand larger too. Only where both come out larger than together.
+  const over = places[1], under = places[0]
+  if (tall && face && over) {
+    const split = tried.filter((t) => t.questionHeight <= over.bottom - over.top && t.showsHeight <= under!.bottom - under!.top)
+      .reduce<typeof tried[number] | undefined>((kept, t) => (!kept || t.worth > kept.worth + 1e-6 ? t : kept), undefined)
+    if (split && (!fit || split.worth > fit.worth + 0.05 && split.showsSize >= fit.showsSize && Math.max(...split.questionSizes) >= Math.max(...fit.questionSizes))) {
+      const top = over.bottom - split.questionHeight, showsTop = under!.bottom - split.showsHeight
+      const bandOf = (at: number, height: number) => ({ left: 0, top: at - c.paddingTop, width: canvasWidth, height: height + c.paddingTop + c.paddingBottom })
+      const box = { left, top, width, height: split.questionHeight }
+      return { ...box, band: bandOf(top, split.questionHeight), box, questionLines: split.questionLines, questionSizes: split.questionSizes, questionOver: split.questionOver,
+        questionUnder: split.questionUnder, showsSize: split.showsSize, showsLines: split.showsLines,
+        apart: { band: bandOf(showsTop, split.showsHeight), box: { left, top: showsTop, width, height: split.showsHeight } } }
+    }
+  }
   if (!best || !fit) {
     throw new Error('ve: the landing does not fit the safe area in the News Bill look at a readable size'
       + (face ? ' clear of his face' : '') + ': shorten what this shows or the open question')
@@ -195,18 +214,25 @@ function BillLanding({ props, shows, openQuestion, face, arrival }: { props: Eng
   const c = BILL_LANDING
   const layout = billLandingLayout(props.aspect, shows, openQuestion, face)
   const tokens = props.tokens
+  const band = (box: typeof layout.band): React.CSSProperties => ({ position: 'absolute', left: box.left, top: box.top, width: box.width, height: box.height,
+    boxSizing: 'border-box', background: tokens.channel, color: tokens.ink, paddingTop: c.paddingTop, paddingLeft: layout.left, pointerEvents: 'none' })
+  const move: React.CSSProperties = { transform: `translateY(${(arrival - 1) * 40}px)`, opacity: arrival }
+  const support = (
+    <p data-shows="" style={{ margin: `${layout.apart ? 0 : c.gap + layout.questionUnder}px 0 0`, width: layout.width, fontFamily: SLAB_FONT, fontWeight: c.showsWeight, fontSize: layout.showsSize,
+      lineHeight: c.showsLineHeight, letterSpacing: `${c.showsLetterSpacingEm}em`, fontVariantNumeric: 'lining-nums' }}>
+      {layout.showsLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{typeset(line)}</span>)}
+    </p>
+  )
   return (
-    <div data-landing="" data-look="news-bill" style={{ position: 'absolute', zIndex: 905, left: layout.band.left, top: layout.band.top, width: layout.band.width, height: layout.band.height,
-      boxSizing: 'border-box', background: tokens.channel, color: tokens.ink, paddingTop: c.paddingTop, paddingLeft: layout.left,
-      transform: `translateY(${(arrival - 1) * 40}px)`, opacity: arrival, pointerEvents: 'none' }}>
-      <p data-open-question="" style={{ margin: 0, width: layout.width, fontFamily: HOUSE_FONTS.display, fontWeight: 400,
-        lineHeight: c.questionLineHeight, letterSpacing: `${c.questionLetterSpacingEm}em`, textTransform: 'uppercase' }}>
-        {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap', fontSize: layout.questionSizes[i], ...(layout.questionOver[i] ? { paddingTop: layout.questionOver[i] } : {}) }}>{typeset(line)}</span>)}
-      </p>
-      <p data-shows="" style={{ margin: `${c.gap + layout.questionUnder}px 0 0`, width: layout.width, fontFamily: SLAB_FONT, fontWeight: c.showsWeight, fontSize: layout.showsSize,
-        lineHeight: c.showsLineHeight, letterSpacing: `${c.showsLetterSpacingEm}em`, fontVariantNumeric: 'lining-nums' }}>
-        {layout.showsLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap' }}>{typeset(line)}</span>)}
-      </p>
-    </div>
+    <>
+      <div data-landing="" data-look="news-bill" style={{ ...band(layout.band), zIndex: 905, ...move }}>
+        <p data-open-question="" style={{ margin: 0, width: layout.width, fontFamily: HOUSE_FONTS.display, fontWeight: 400,
+          lineHeight: c.questionLineHeight, letterSpacing: `${c.questionLetterSpacingEm}em`, textTransform: 'uppercase' }}>
+          {layout.questionLines.map((line, i) => <span key={i} style={{ display: 'block', whiteSpace: 'nowrap', fontSize: layout.questionSizes[i], ...(layout.questionOver[i] ? { paddingTop: layout.questionOver[i] } : {}) }}>{typeset(line)}</span>)}
+        </p>
+        {layout.apart ? null : support}
+      </div>
+      {layout.apart ? <div data-landing-support="" data-look="news-bill" style={{ ...band(layout.apart.band), zIndex: 905, ...move }}>{support}</div> : null}
+    </>
   )
 }

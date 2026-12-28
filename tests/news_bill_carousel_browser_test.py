@@ -48,10 +48,10 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                       'image_led': {'figure': {'value': ['60', 'trillion'], 'caption': 'tokens in 30 days on one board',
                                                'source': 's1'},
                                     'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete to be the top user',
-                                    'stills': {'existing': {'file': 'scene.png', 'made_for': 'this test', 'subject': [.3, .2, .4, .6]}},
+                                    'stills': {'existing': {'file': 'scene.png', 'made_for': 'this test', 'subject': [.38, .36, .24, .28]}},
                                     'previous_published': {'families': {'wide': 'evidence', 'vertical': 'receipt'}}}}
         # A calm, light still: one flat sky. The measures then come from the layout alone.
-        Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'scene.png')
+        Image.new('RGB', (2400, 1600), '#DDE6EC').save(self.base / 'scene.png')
         # A story's photograph, darker than any ground, so the check reads it as the picture it is.
         # Many tones, as a photograph has: one flat colour would be read as the card's ground.
         story = Image.new('RGB', (1600, 900))

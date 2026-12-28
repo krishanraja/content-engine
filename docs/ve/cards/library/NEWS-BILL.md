@@ -111,14 +111,23 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   and top, round the part that must be seen for the thing to be recognised. For a chair that is the whole chair. For an
   aerial view it is the building the story is about. Draw it and look:
   `python3 scripts/covers/bill_picture.py PICTURE --subject 0.12 0.05 0.76 0.9 --out look.png`. It is a line on the
-  picture's card, so whoever answers the card sees it. Every cover and slide then keeps the whole box in view, in this order:
-  1. **cropped** round the subject, the picture running to every edge;
-  2. **whole on its own ground**: where the backdrop is plain, it runs on past the photograph's edge to fill the space;
-  3. **a cut-out**, whole, on cream, or on a block of the series colour at the foot of a tall cover;
-  4. **refused**, saying what shape of picture would do.
+  picture's card, so whoever answers the card sees it. Mark the **smallest** part that does the job, not everything that is nice to
+  have: the few words of a sign, not the whole gate. A box that takes up most of the photograph leaves nothing to crop. Every cover
+  and slide then keeps the whole box in view, in one of two ways, and nothing else is ever drawn in a picture's box:
+  1. **the photograph, inside its own edges**, cropped to fill the box with the whole subject in it;
+  2. **the object cut out of it**, whole, on the flat ground of the page (cream, ink or the series colour), filling the box one way
+     or the other.
 
-  No picture is ever drawn larger than its own pixels: one that would fill less than half its room is refused with the size
-  that would do. The receipt's `picture` says which of these each file used and its scale.
+  Nothing is painted past a photograph's edge to make it fit. Where it cannot fill a box, the page takes the photograph's own
+  `cutout` if the record names one (`"cutout": {"file": "cup.png", "backdrop": "#9c9991"}` beside `subject`; its credit is the
+  photograph's). Where there is none, the page is refused, and the message says which of three things to do: mark a smaller subject
+  (or bring a larger file), record a cut-out, or choose another picture. No picture is ever drawn larger than its own pixels. The
+  receipt's `picture` says which way each file used it, and its scale.
+- **One photograph, a subject for each shape.** The wide covers and the tall ones are different rooms. `stills.wide` and
+  `stills.carousel` may name the same file as `stills.existing` with a `subject` of their own.
+- **When one format is refused.** The others are still drawn and checked, and the ones that pass are copied to `drawn-not-filed/`
+  beside the receipt, to look at. The receipt stays `held`, names the refused formats, and nothing of it can be filed until every
+  format passes.
 - **An object cut out of its photograph** is a PNG with a clear ground. Cut it from the largest file its owner offers. It is all
   subject, so it takes no `subject`; it takes `backdrop`, the colour it was photographed on
   (`bill_picture.py ORIGINAL --backdrop` prints it). One whose edge still carries that colour, or with loose scraps of it beside the
@@ -127,7 +136,8 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   the headline's length, and keeps the first that passes the 160 px gate. A **photograph** runs the whole width of the
   cover over one line of words, never under half its height; where the words need two lines it stands down the
   right side at the cover's full height instead, about half its width. **An object cut out on a clear ground** (a PNG with a transparent
-  background, taller than 1.25 times its width does best) stands whole beside the words, as tall as the cover.
+  background, taller than 1.25 times its width does best) stands whole beside the words, as tall as the cover. A thin upright one
+  (under 0.6 of its height wide) only ever stands there: alone in a wide strip it is a line in an empty field.
   `image_led.wide_layout` (`full` or `side`) names the page when a person wants the other one. The receipt's `layout`
   says which was drawn, and `passed_over` why the other was not.
 - **One picture does for every format.** `image_led.stills.existing` is drawn on all of them. `wide`, `vertical` and `carousel`
@@ -413,9 +423,9 @@ address itself. Neither passes through this repository's scripts.
 | `names no source of the piece`, `a number with no source` | Add the source to `sources` and name its key |
 | `is not one the source's own entry gives`, `leaves out the date the source's own entry gives`, `names no publisher` | The outlet or the date printed is not the one in `sources`. Open the page: write the line from the entry, or correct the entry if the page says otherwise |
 | `This series needs a coloured photograph for a number cover` | A photograph with strong colour, or the source's words for an evidence cover |
-| `cannot show the whole of its subject here` | The message gives the room and the shape of picture that would do: one with more backdrop round its subject, one on a plain backdrop, or the object cut out |
+| `cannot fill its box here with the whole of its subject in view` | Mark the smallest part of the photograph that must be seen, bring the file at the size the message names, record the object cut out of it as its `cutout`, or choose another picture. Nothing is painted round a photograph to make it fit |
 | `does not say what must be seen in it` | Give the picture's record its `subject` box: see Photographs |
-| `is too small for this cover` | Get the picture at the size the message names. No picture is enlarged |
+| `is too small for this cover` | Get the cut-out at the size the message names. No picture is enlarged |
 | `was not cut clean` | Its edge still holds the ground it was cut from, or a scrap of it lies beside the object. Cut it again from the original at full size |
 | `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
 | `160 px light` | A photograph with some white in it |

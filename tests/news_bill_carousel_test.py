@@ -569,6 +569,7 @@ class PagesTest(unittest.TestCase):
         self.assertEqual((part.count('<rect '), part.count('fill="none"')), (5, 2))
         meter = bc.meter(3, 5)
         self.assertEqual((meter.count('<polygon '), meter.count('opacity=".22"')), (5, 2))
+        self.assertEqual(meter.count('fill="none" stroke="currentColor"'), 1)   # the whole track, so two lit of two is no pause sign
         self.assertIn('aria-label="1 of 2"', self.body(2))
 
     def test_the_close_is_the_locked_mark_untouched_over_one_mint_takeaway(self):

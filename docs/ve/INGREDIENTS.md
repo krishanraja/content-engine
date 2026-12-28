@@ -201,7 +201,9 @@ keeps the default at v5 and holds no date that changes it. With it on:
   caption zone instead: y 1090 to 1320, x 220 to 860, one line at 92 px or two.
 - **Landing.** `chrome/LandingCard.tsx BillLanding`: a flat band of the series colour across the frame, the open
   question as an Anton bill, what the piece shows under it. Same words, no kicker. The words keep to x 100 to 860, y 272 to 1320,
-  clear of every zone in `config/channel-safe-zones.json`, and the band stands clear of his hair or his chin; lines are balanced, so none ends on one stray word. Words too long to stay readable are refused.
+  clear of every zone in `config/channel-safe-zones.json`, and the band stands clear of his hair or his chin; lines are balanced, so none ends on one stray word. Where
+  his head leaves no room for both at full size, the question takes the band over his head and what the piece shows takes a band of its own
+  under his chin, each larger than they would be together. Words too long to stay readable are refused.
 - **Not changed.** The two locked endings, and every other device beyond its typeface.
 
 Proved on his 29 Nov take with `ve lab looks --only just-him-news-bill`; no cut has shipped in it.

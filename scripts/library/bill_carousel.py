@@ -476,10 +476,12 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                         raise BillError(f'{item_id}.{name}: position is x and y percentages between 0 and 100')
                     try:
                         credit = cover_facts.still_credit(src, record)
-                        bill_picture.check(src, record)
+                        bill_picture.check(src, record, base)
+                        cut = bill_picture.cutout_of(record)
                     except (ValueError, OSError) as error:
                         raise BillError(f'{item_id}.{name}: {error}') from None
-                    slide['images'][name] = {'src': src, 'position': position, 'subject': record.get('subject'), 'credit': credit}
+                    slide['images'][name] = {'src': src, 'position': position, 'subject': record.get('subject'), 'credit': credit,
+                                             'cutout': cut and {'src': (base / cut[0]).resolve(), 'position': position, 'subject': None, 'credit': credit}}
                 elif role in ('data', 'meter'):
                     continue
                 else:
@@ -662,16 +664,19 @@ def bars(n: int, of: int, worth: int = 0) -> str:
     return f'<svg class="dev" role="img" aria-label="{n} of {of}" fill="currentColor">{shapes}</svg>'
 
 
-def meter(n: int, of: int) -> str:
-    """Slanted blocks, one for each why. The first n are lit; the rest are the same block at 22%."""
-    width, height = 560.0, 260.0
-    slant, gap = height * .24, width * .025
-    block = (width - slant - gap * (of - 1)) / of
-    shapes = ''
+def meter(n: int, of: int, width: float = 560.0, height: float = 260.0) -> str:
+    """Slanted blocks, one for each why, in one outlined track: the first n are lit and the rest are the same block at 22%. The track
+    is what makes two lit blocks of two a full measure and not a pause sign."""
+    slant, line, inset = height * .24, height * .035, height * .09
+    gap = height * .055
+    block = (width - slant - 2 * inset - gap * (of - 1)) / of
+    lean = lambda y: slant * (height - y) / height   # how far right the slant has carried an edge at this height
+    corners = lambda left, right, top, foot: f'{left + lean(top):.2f},{top:.2f} {right + lean(top):.2f},{top:.2f} {right + lean(foot):.2f},{foot:.2f} {left + lean(foot):.2f},{foot:.2f}'
+    half = line / 2
+    shapes = f'<path d="M{corners(half, width - slant - half, half, height - half)}Z" fill="none" stroke="currentColor" stroke-width="{line:g}" stroke-linejoin="miter"/>'
     for i in range(of):
-        x = i * (block + gap)
-        points = f'{x + slant:.2f},0 {x + slant + block:.2f},0 {x + block:.2f},{height} {x:.2f},{height}'
-        shapes += f'<polygon points="{points}"' + ('' if i < n else ' opacity=".22"') + '/>'
+        x = inset + i * (block + gap)
+        shapes += f'<polygon points="{corners(x, x + block, inset, height - inset)}"' + ('' if i < n else ' opacity=".22"') + '/>'
     return (f'<svg class="dev" viewBox="0 0 {width} {height}" preserveAspectRatio="none" role="img" '
             f'aria-label="{n} of {of}" fill="currentColor">{shapes}</svg>')
 
@@ -790,12 +795,13 @@ def _source_row(source):
     import cover_facts
     at = next((hit.start() for hit in cover_facts.WHEN.finditer(source) if any(hit.groups()[i] for i in (0, 2, 3))), 0)
     name, when = (source[:at].rstrip(' ,'), source[at:]) if at else source.partition(', ')[::2]
-    return f'<span>{escape(_typeset(name))}</span>' + (f'<span style="font-weight:480">{escape(_typeset(when))}</span>' if when else '')
+    # A name that opens on a W or a V has ink left of its own box, and the deck check reads that as outside the safe box.
+    return f'<span style="margin-left:3px">{escape(_typeset(name))}</span>' + (f'<span style="font-weight:480">{escape(_typeset(when))}</span>' if when else '')
 
 
-# The evidence slide's two bands share the room their words leave. The first share that leaves neither with an empty band
-# over the deck check's limit is drawn: a one-line headline needs its band low, a two-line one needs the paper taller.
-SPLITS = (2, 1.4, 1)
+# The evidence slide's two bands share the room their words leave. The share drawn is the one that leaves the least empty band and
+# the largest words: a short headline on one line is lost in a tall band, and a two-line one needs the paper taller.
+SPLITS = (2, 1.4, 1, .5)
 
 
 # px of the band the meter and its number stand in, the largest first. One is drawn on every numbered slide of a set: a
@@ -829,6 +835,25 @@ def _tried(browser, page_html, work, layout):
         (work / 'try.html').unlink(missing_ok=True)
 
 
+def _pictured(browser, slide, facts, colour, index, cap, hold, work, level):
+    """The slide with the picture it can take: its photograph, or the object cut out of it (the record's `cutout`) where the
+    photograph cannot fill the slide with its subject whole (bill_picture.py)."""
+    photo = slide['images'].get('photo_1') or {}
+    if not photo.get('cutout'):
+        return slide
+    page = browser.new_page(viewport={'width': CANVAS[0], 'height': CANVAS[1]}, device_scale_factor=1, offline=True)
+    try:
+        (work / 'try.html').write_text(document(slide, facts, colour, index, cap, hold, level=level), encoding='utf-8')
+        page.goto((work / 'try.html').as_uri())
+        page.evaluate('window.coverReady')
+        return slide
+    except Exception as error:
+        return {**slide, 'images': {**slide['images'], 'photo_1': photo['cutout']}} if 'cannot fill its box' in str(error) else slide
+    finally:
+        page.close()
+        (work / 'try.html').unlink(missing_ok=True)
+
+
 def _words_alone(slide):
     """A why slide of words alone: no picture, no logos and no bars."""
     return 'why' in slide and 'body_1' in slide['text'] and not (slide['images'].get('photo_1') or slide.get('logos') or slide.get('data'))
@@ -857,13 +882,15 @@ def _level(browser, slides_of, facts, colour, held, work, layout):
 def _split(browser, slide, facts, colour, index, cap, hold, work, layout) -> float:
     if not slide['item']['id'].endswith('-document'):
         return SPLITS[0]
+    best = None
     for split in SPLITS:
         tried = _tried(browser, document(slide, facts, colour, index, cap, hold, split), work, layout)
         if tried is None:
-            return SPLITS[0]
-        if not any('empty' in one for one in tried[0]):
-            return split
-    return SPLITS[0]
+            continue
+        standing = (-len(tried[0]), tried[1])
+        if best is None or standing[0] > best[0][0] or standing[0] == best[0][0] and standing[1] > best[0][1] + 1:
+            best = (standing, split)
+    return best[1] if best else SPLITS[0]
 
 
 def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = CAP, hold: bool = False, split: float = SPLITS[0],
@@ -940,6 +967,10 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         data['source'] = _source_row(text['source'])
     if item['id'] == 'carousel-nb-document':
         data.update(_companion(slide))
+        if not hold:
+            # Its band is the tallest a headline has inside the set, so its words may stand over the set's own cap. The deck check
+            # reads the middle headline of the slides, and draw() holds this one down where that lands too high.
+            data['cap'] = str(round(cap * 1.4))
     if 'why' in slide:
         n, of = slide['why']['n'], slide['why']['of']
         photo = slide['images'].get('photo_1')
@@ -956,7 +987,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
             # Words alone would leave half the page empty once the counter gives its room to the headline. The support line then
             # has a band of its own, in type large enough to use it, as it has on the number slide.
             # A few words take two large lines, more take three a little smaller, and none speaks over the headline.
-            give, size = next(row[1:] for row in ((24, 464, 138), (38, 424, 124), (999, 524, 112)) if len(text['body_1']) <= row[0])
+            give, size = next(row[1:] for row in ((24, 464, 150), (38, 424, 138), (999, 524, 120)) if len(text['body_1']) <= row[0])
             # data-grow sets them again in the room the page is found to have, once the headline has taken its own.
             size = f'data-tall data-use=".7" data-grow="{size}" data-fit="{size}"'
             # The second of two such slides in a row changes its grounds over: the headline on cream, its support on the colour.
@@ -973,9 +1004,10 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         # its box, so the number and its blocks stand on one line. The headline and its support take the rest.
         level = level or 290
         tall = level - AROUND
-        data.update(meter=meter(n, of), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
+        wide = min(560, round(of * .5 * tall + .24 * tall))
+        data.update(meter=meter(n, of, wide, tall), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
                     words='0' if photo or slide.get('data') else '1' if logos else '.6',
-                    band=f'flex:0 0 {level}px', meter_give=str(level), meter_width=f'{min(560, round(of * .5 * tall + .24 * tall))}px')
+                    band=f'flex:0 0 {level}px', meter_give=str(level), meter_width=f'{wide}px')
         data.update(_companion(slide) if not logos else {'beside': '', 'company': ''})
     if item['id'] == 'carousel-nb-close':
         data['s3h'] = _s3h()
@@ -1102,6 +1134,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
         browser = play.chromium.launch()
         try:
             keeps = lambda n: (cap if n in hold else own, n in hold)
+            drawn = [_pictured(browser, slide, facts, colour, 0, *keeps(n), work, None) for n, slide in enumerate(drawn, first)]
             numbered = [(n, slide) for n, slide in enumerate(drawn, first) if 'why' in slide]
             level = _level(browser, numbered, facts, colour, keeps, work, carousel_layout)
             for n, slide in enumerate(drawn, first):

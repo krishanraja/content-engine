@@ -172,6 +172,23 @@ describe('the tall landing and what stands round it', () => {
     }
   })
 
+  it('on his real take sets the question at the whole measure over his head and the support line under his chin, each larger than together', () => {
+    const face = { left: 191, top: 668, width: 415, height: 363 }
+    const layout = billLandingLayout('9:16', 'Whatever you count, people learn to produce.', 'What would you count instead?', face)
+    for (const [i, line] of layout.questionLines.entries()) expect(textWidth('anton', line, layout.questionSizes[i]!, 0), line).toBeGreaterThanOrEqual(0.97 * 760)
+    expect(layout.showsSize).toBeGreaterThanOrEqual(64)
+    const { band, box } = layout.apart!
+    expect(layout.band.top + layout.band.height).toBeLessThanOrEqual(face.top - 0.2 * face.height + 1e-6)
+    expect(band.top).toBeGreaterThanOrEqual(face.top + face.height + 80 - 1e-6)
+    expect(under(box)).toEqual([])
+    expect(box.top + box.height).toBeLessThanOrEqual(1320 + 1e-6)
+    const markup = renderToStaticMarkup(React.createElement(LandingCard, { props: fixture('9:16', true, 'Whatever you count, people learn to produce.', 'What would you count instead?', face), frame: 140 }))
+    expect(markup.match(/data-shows=""/g)).toHaveLength(1)
+    expect(markup).toContain(`top:${band.top}px`)
+    // Where both fit in one band at full size they stay together.
+    expect(billLandingLayout('9:16', 'Costs fell.', 'Who pays?', FACES.low).apart).toBeUndefined()
+  })
+
   it('refuses one word too long for the measure, in the support line and in the question', () => {
     const address = 'https://example.org/a-report-with-a-very-long-address-that-never-breaks'
     for (const aspect of ['9:16', '16:9'] as const) expect(() => billLandingLayout(aspect, `Read it at ${address.repeat(aspect === '9:16' ? 1 : 2)}`, QUESTION)).toThrow(/shorten what this shows or the open question/)

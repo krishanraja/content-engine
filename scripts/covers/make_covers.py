@@ -136,6 +136,7 @@ def system_of(fmt):
     return "wide" if fmt in ("youtube", "substack") else "vertical"
 
 
+NOT_FILED = "drawn-not-filed"   # beside a held News Bill receipt: the formats that passed, to look at
 SPARSE, NARROW = .4, .72   # a quote whose lines fill less of their band than this, up and down or across, leaves the cover empty
 
 
@@ -145,12 +146,12 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
     filling its room is kept, and `passed_over` on the receipt says why the one before it was not."""
     wide = fmt in news_bill.WIDE
     gate = dict(vertical_family=None if wide else vertical_family, sidebar=fmt != "substack")
-    options = (news_bill.wide_layouts(facts, family, still) if wide else
-               news_bill.first_slide_layouts(facts, base, family, still) if fmt == "carousel" else (None,))
-    refused, best, passed_over = None, None, {}
-    for at, name in enumerate(options):
+    options = news_bill.pages(facts, base, fmt, family, still)
+    refused, unfit, best, passed_over = None, None, None, {}
+    for at, (name, picture) in enumerate(options):
+        page_name = (name or "band") + (" with the cut-out" if picture != still else "")
         if at:
-            doc.write_text(news_bill.document(facts, base, fmt, family, still, None, name)[0], encoding="utf-8")
+            doc.write_text(news_bill.document(facts, base, fmt, family, picture, None, name)[0], encoding="utf-8")
         try:
             drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
             # The words under a bill start as large as their box allows. Where that is too busy at stamp size they step
@@ -161,9 +162,13 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
                 doc.write_text(leaner, encoding="utf-8")
                 drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
         except Exception as exc:
-            # Beside the picture the words have the most room, so what is wrong there is what a person can act on.
-            refused = exc if refused is None or name == "side" else refused
-            passed_over[name or "band"] = news_bill.refusal(facts, fmt, family, exc)
+            # Beside the picture the words have the most room, so what is wrong with them there is what a person can act on. A
+            # picture that does not fit one page and words that do not fit the other are two ways out, and both are said.
+            if "cannot fill its box" in str(exc):
+                unfit = unfit or exc
+            else:
+                refused = exc if refused is None or name == "side" else refused
+            passed_over[page_name] = news_bill.refusal(facts, fmt, family, exc)
             continue
         fails, about = measure(dest, drawn[1] if wide else None, **gate)[1], drawn[1]["drawn"]
         fill = about.get("quote_fill")
@@ -175,16 +180,17 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
         # Of two that leave a quote small, the one that uses more of its room.
         standing = (bool(fails or drawn[0]), bool(sparse or split), -(fill or 1) * across if sparse else -2)
         if best is None or standing < best[0]:
-            best = (standing, drawn, dest.read_bytes(), doc.read_text(encoding="utf-8"))
+            best = (standing, drawn, dest.read_bytes(), doc.read_text(encoding="utf-8"), page_name)
         if standing[:2] == (False, False):
             break
-        passed_over[name or "band"] = "; ".join([*(f"160 px {fail}" for fail in fails), *drawn[0], *([f"the quote fills {fill:.0%} of its room up and down and {across:.0%} across"] if sparse else []), *([split] if split else [])])
+        passed_over[page_name] = "; ".join([*(f"160 px {fail}" for fail in fails), *drawn[0], *([f"the quote fills {fill:.0%} of its room up and down and {across:.0%} across"] if sparse else []), *([split] if split else [])])
     if best is None:
-        raise ValueError(news_bill.refusal(facts, fmt, family, refused)) from refused
-    _, drawn, picture, page = best
-    dest.write_bytes(picture)
+        said = [news_bill.refusal(facts, fmt, family, exc) for exc in (unfit, refused) if exc]
+        raise ValueError(" Or, on its other page: ".join([said[0], *(line.partition(": ")[2] for line in said[1:])])) from (unfit or refused)
+    _, drawn, image, page, page_name = best
+    dest.write_bytes(image)
     doc.write_text(page, encoding="utf-8")
-    passed_over.pop(drawn[1]["drawn"].get("layout") or "band", None)
+    passed_over.pop(page_name, None)
     if passed_over:
         drawn[1]["drawn"]["passed_over"] = passed_over
     return drawn
@@ -214,6 +220,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         raise ValueError(f"Another render owns {lock}. If the process died, remove its lock before retrying.") from None
     target = out / "covers.json"
     try:
+        shutil.rmtree(out / NOT_FILED, ignore_errors=True)
         record["status"] = "rendering"
         prior = None
         if target.is_file() and not target.is_symlink():
@@ -289,10 +296,12 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 if look == "news-bill":
                     # What is compared on every cover is routine; what is owned by the piece's own word is a doubt.
                     record.setdefault("compare" if still.get("file_page") else "warnings", []).append(picture_line(still))
-            if look == "news-bill":
-                news_bill.check_still(facts, path, families.get(system) or families["vertical"],
-                                      ("carousel",) if system == "carousel" else ("vertical",) if "carousel" in stills else ("vertical", "carousel"))
         record["inputs"]["stills"] = {key: {"file": path.name, "sha256": digest(path)} for key, path in stills.items()}
+        if look == "news-bill":
+            for key, path in stills.items():
+                cut = news_bill.cut_of(facts, base, path)
+                if cut:
+                    record["inputs"]["stills"][key]["cutout"] = {"file": cut.name, "sha256": digest(cut)}
         with workspace(out) as stage, ExitStack() as stack:
             browser = None
 
@@ -329,8 +338,14 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 dest.parent.mkdir(exist_ok=True)
                 family = families[system_of(fmt)]
                 if look == "news-bill":
-                    problems, fitted, regions = bill_page(get_browser, facts, base, fmt, family, stills.get(fmt) or stills.get(system_of(fmt)),
-                                                          doc, dest, families.get("vertical"))
+                    still = stills.get(fmt) or stills.get(system_of(fmt))
+                    try:
+                        news_bill.check_still(facts, still, family, (fmt,))
+                        problems, fitted, regions = bill_page(get_browser, facts, base, fmt, family, still, doc, dest, families.get("vertical"))
+                    except ValueError as error:
+                        # One format that cannot be drawn does not keep the rest from being seen. The set stays held: nothing files it.
+                        record["issues"].append(str(error))
+                        continue
                     if review:
                         shutil.copyfile(doc, review / doc.name)
                 else:
@@ -391,6 +406,17 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 record["status"] = "passed"
                 if look == "news-bill":
                     bill_cards.remember(out)
+            elif look == "news-bill":
+                # What passed is kept where a person can look at it and nothing files it: the receipt says the set is held.
+                stopped = {issue.split(":")[0] for issue in record["issues"]}
+                passed = [item for item in record["files"] if item["format"] not in stopped]
+                for item in passed:
+                    shown = out / NOT_FILED / item["file"]
+                    shown.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(stage / item["file"], shown)
+                record["held"] = {"formats": [fmt for fmt in OUTPUTS if fmt in [*(job[0] for job in jobs), *(["tall"] if "vertical" in families else [])]
+                                              and fmt not in {item["format"] for item in passed}],
+                                  "drawn": [f'{NOT_FILED}/{item["file"]}' for item in passed]}
     except Exception as exc:
         # A failed run invalidates the previous receipt even if a browser or converter crashed.
         record["status"] = "held"
@@ -430,6 +456,8 @@ def main():
         print("note:", note)
     for issue in result["issues"]:
         print(issue)
+    if (result.get("held") or {}).get("drawn"):
+        print(f"held: {', '.join(result['held']['formats'])}. The other formats passed and are drawn in {out / NOT_FILED}, to look at. A set is filed only when every format of it passes")
     if result.get("look") == bill_cards.LOOK and result["status"] == "passed":
         waiting = [one for one in bill_cards.cards_of(out) if bill_cards.standing(one, bill_cards.answers_of(out))[0] != "yes"]
         print(f'{len(result["cards"])} cards to compare with their sources, {len(waiting)} without a yes. Nothing here is filed until a named reader has answered each: '

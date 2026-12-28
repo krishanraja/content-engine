@@ -50,8 +50,8 @@
 //     data-side            the id of the company's mark, set at the right of a quote whose longest line stops under 75%
 //                          of the measure
 //     data-rest            words under a figure: they take the height it left in their [data-stack] column
-//   [data-subject]         a photograph, and the box in it that must be seen (x, y, w, h in shares of the picture). data-plain names the
-//                          sides whose backdrop can run on, data-at a point the piece asked for (percentages), data-in the px of its
+//   [data-subject]         a photograph, and the box in it that must be seen (x, y, w, h in shares of the picture). data-at is a
+//                          point the piece asked for (percentages), data-in the px of its
 //                          room nothing of the subject may stand in (top, right, bottom, left), and data-zoom crops close round it
 //   [data-cut]             an object cut out of its photograph (left, top, right and bottom of its own ink in the file, in px).
 //                          It is drawn whole, as large as the px in data-in leave it and no larger than its file, on the foot
@@ -117,6 +117,7 @@ async function fitBill() {
   // The strict ones are never parted from it while any other break fits: "your / shopping" reads as a fault.
   const PARTED = /(^|\s)(a|an|the|my|our|your|his|her|its|their|no\.?)$/i;
   const HANGING = /(^|\s)(a|an|the|of|to|were|was|are|be|been|and|or|in|on|by|for|with|at|but|from|as|is|it|its|their|your|that|no\.?|not|only|mr\.?|mrs\.?|dr\.?|vs\.?|since|per|than|into|via|about)$/i;
+  const SMALL = /^["\u201c\u2018(]*(i|we|you|he|she|they|this|these|those|there|who|what|when|where|why|how|if|so|then|now|even|every|all|some|most|many|one|two|three|after|before|until|while|because|will|would|can|could|should|do|does|did|has|have|had|here|just|still|our|my|his|her|meet|stop|ask|copy|say|tell|make|use|read|see|try|get|let)$/i;
   // A number and its unit are one word to a reader ("8 months", "$2.7 billion"), and a number belongs with the thing it
   // counts. A year stands by itself.
   const COUNT = /^["\u201c\u2018(]*[$\u00a3\u20ac]?\d[\d,]*(\.\d+)?[kmb]?$/i, YEAR = /^(19|20)\d\d$/;
@@ -125,7 +126,29 @@ async function fitBill() {
   const united = (word, next) => counts(word) && UNIT.test(next);
   // A name and its number are one name: "Gemini 4", "Claude 5". A year after a name stands by itself.
   const edition = (word, next) => /^["\u201c\u2018(]*\p{Lu}[\p{L}\d-]*$/u.test(word) && !HANGING.test(word) && /^\d+(\.\d+)?\b/.test(next) && !YEAR.test(next.replace(/\W+$/, ''));
+  // A label and its letter or number are one name too: "Series B", "Plan A", "Phase 2".
+  const LABEL = /^["\u201c\u2018(]*(series|class|grade|type|plan|phase|section|part|group|level|tier|stage|round|chapter|page|figure|exhibit|appendix|schedule|article|title|route|gate|version|model|vitamin|generation|gen)$/i;
+  const labelled = (word, next) => LABEL.test(word) && /^([A-Z]|\d{1,3}|[IVX]{1,4})\b/.test(next) && !/^[A-Z]['\u2019]/.test(next);
+  const NAMED = /^["\u201c\u2018(]*\p{Lu}[\p{L}\d'\u2019.&-]*$/u, STOPS = /[.,!?:;]["\u201d\u2019)]?$/;
+  // The one rule of what a line break may not part, for covers, slides and plain text alike: 2 for a number and its unit, a name
+  // and its number, or a label and its letter; 1 for two words of a name ("Claude Duet", "Sam Altman"); 0 for anything else. Words
+  // that all open on a capital say nothing about which of them are names.
+  const oneThing = (words, at) => {
+    const word = words[at - 1] || '', next = words[at] || '';
+    if (STOPS.test(word)) return 0;
+    if (united(word, next) || edition(word, next) || labelled(word, next)) return 2;
+    const plain = words.filter(w => /\p{L}/u.test(w)), capitals = plain.filter(w => /^["\u201c\u2018(]*\p{Lu}/u.test(w)).length;
+    return NAMED.test(word) && /^["\u201c\u2018(]*\p{Lu}\p{Ll}/u.test(next) && !HANGING.test(word) && !SMALL.test(word) && capitals <= .8 * plain.length ? 1 : 0;
+  };
+  // The most that any break in these lines parts.
+  const partsOf = lines => {
+    const words = lines.join(' ').split(GAPS);
+    let at = 0;
+    return lines.slice(0, -1).map(line => oneThing(words, at += line.split(GAPS).length));
+  };
+  const TORN = [0, .35, 1.5];   // what each costs a headline's break
   const SNAP = .9, SHORT = .74;
+  const FILLS = .6;   // the least of its room's height or width that an object stands in
   // The room between two lines: the gap, or enough for what hangs under the upper one. A comma's tail over a letter
   // reads as an accent on it at phone size, so a line that ends in one has 11 px more.
   // An accent on the lower line ("NESTL\u00c9", "CITRO\u00cbN") stands above its capitals, so the room is the accent's own height more.
@@ -166,14 +189,14 @@ async function fitBill() {
         const body = lines.slice(0, -1);
         const need = roomFor(lines, gap), caps = level(full, count === 1 ? max * one : max, height, need.at, snap), gaps = need.at(caps);
         if (Math.min(...caps) + .01 < min) continue;
-        const flush = Math.min(...caps.map((c, i) => c / full[i]));
+        const flush = Math.min(...caps.map((c, i) => c / full[i])), torn = partsOf(lines);
         if (flush < least) continue;
         const used = Math.min(1, (caps.reduce((a, b) => a + b, 0) + gaps) / room);
         // A break where the sentence breaks wins while every line stays above its floor and fills the page.
         const sense = flush >= .7 && body.some(line => /[.,!?:;]["\u201d\u2019]?$/.test(line)) ? .3 : 0;
         const score = used ** lean * Math.sqrt(caps.reduce((sum, c, i) => sum + c / full[i], 0) / count) + .6 * flush ** 4
           - .07 * body.filter(line => HANGING.test(line)).length
-          - .5 * body.filter(line => PARTED.test(line)).length + sense + (even && count > 1 && flush >= .947 ? .5 : 0)
+          - .5 * body.filter(line => PARTED.test(line)).length - torn.reduce((sum, one) => sum + TORN[one], 0) + sense + (even && count > 1 && flush >= .947 ? .5 : 0)
           - .10 * lines.filter(line => /[.!?:]\s/.test(line)).length
           - .05 * Math.max(0, Math.max(...caps) / Math.min(...caps) - 1.9) - steep * Math.max(0, Math.max(...caps) / Math.min(...caps) - 2.5)
           - (close && count > 1 ? close * Math.max(0, caps.slice(0, -1).reduce((a, b) => a + b, 0) / (count - 1) / caps.at(-1) - 1.1) : 0);
@@ -184,7 +207,7 @@ async function fitBill() {
         if (flush >= .92 && (even || count > 1) && (!landed || flat > landed.score)) landed = {score: flat, lines};
       }
     }
-    if (landed && !close && !landed.lines.slice(0, -1).some(line => PARTED.test(line))) return landed.lines;
+    if (landed && !close && !landed.lines.slice(0, -1).some(line => PARTED.test(line)) && !partsOf(landed.lines).some(Boolean)) return landed.lines;
     // Nothing reaches the floor: hand back the longest cut and let the floor check say so in words.
     if (!best && least) return null;
     return best ? best.lines : [...cuts(words, Math.min(most, words.length))].reduce((a, b) =>
@@ -192,10 +215,9 @@ async function fitBill() {
   };
   // How a break reads: what it costs to stop a line at a word the next line needs, or between a number and what it counts.
   const reads = lines => lines.slice(0, -1).reduce((sum, line, i) => {
-    const last = line.split(/\s/).at(-1), next = lines[i + 1].split(/\s/)[0];
-    return sum - (united(last, next) ? .5 : counts(last) ? .12 : 0) - (HANGING.test(line) ? .07 : 0)
+    return sum - (counts(line.split(/\s/).at(-1)) ? .12 : 0) - (HANGING.test(line) ? .07 : 0)
       + (/[.!?:;]["\u201d\u2019]?$/.test(line) ? .2 : /,["\u201d\u2019]?$/.test(line) ? .08 : 0);
-  }, -.10 * lines.filter(line => /[.!?:]\s/.test(line)).length);
+  }, -.10 * lines.filter(line => /[.!?:]\s/.test(line)).length - partsOf(lines).reduce((sum, one) => sum + TORN[one], 0));
   // An inside slide's headline (data-even): the break, and how its lines stand. `land`: every line meets both edges.
   // `beside`: one line stops short, every other meets both, and the named company's mark fills the rest of the short one.
   // `stack`: one size, one centre.
@@ -517,11 +539,11 @@ async function fitBill() {
         if (measured(found.lines, height, drawnWith).fill.filter(f => f < .985).length <= (found.how === 'beside' ? 1 : 0)) break;
       }
       // One line on both edges is the smallest the words can be, and two are smaller than three. Where the page has
-      // data-roomy px to spare, one line more, a quarter larger or better, takes its place.
+      // data-roomy px to spare, one line more, a quarter larger or better, takes its place (data-larger: what two lines need instead).
       for (let more = 2; found && more <= most && found.lines.length === more - 1 && box.dataset.roomy; more++) {
         const two = setEven(words, more, {...spread, fewest: more}, null), set = two && measured(two.lines, height, about, 0, two.how === 'stack');
         const used = set ? set.caps.reduce((a, b) => a + b, 0) + set.clears.reduce((a, b) => a + b, 0) : Infinity;
-        if (used + Number(box.dataset.roomy) <= height && Math.min(...set.caps) >= 1.25 * Math.min(...measured(found.lines, height, drawnWith, 0, found.how === 'stack').caps)) found = two;
+        if (used + Number(box.dataset.roomy) <= height && Math.min(...set.caps) >= (more === 2 && Number(box.dataset.larger) || 1.25) * Math.min(...measured(found.lines, height, drawnWith, 0, found.how === 'stack').caps)) found = two;
       }
       const set = measured(found ? found.lines : [...cuts(words, Math.min(most, words.length))].reduce((a, b) =>
         Math.max(...b.map(wide)) < Math.max(...a.map(wide)) ? b : a), height, drawnWith, 0, !found || found.how === 'stack');
@@ -732,13 +754,13 @@ async function fitBill() {
     // The last plain word before a break and the first after it: whether they are one to a reader, and what parting them costs.
     const said = words.map(bits => bits.map(bit => bit.word).join(''));
     // A line that starts with "can" or "has" has left its subject behind, and a name in two words is one name.
-    const OPENS = /^(can|could|will|would|shall|should|may|might|must|is|are|was|were|has|have|had|does|did|do|not)$/i, CAPITAL = /^["\u201c\u2018(]*\p{Lu}/u;
+    const OPENS = /^(can|could|will|would|shall|should|may|might|must|is|are|was|were|has|have|had|does|did|do|not)$/i;
     // And a sentence that opens with its first word or two at the end of a line has been cut from them ("free. The / next 15 years").
     const ends = i => /[.!?]["\u201d\u2019]?$/.test(said[i] || '');
     const severed = b => !ends(b - 1) && (ends(b - 2) || b > 2 && ends(b - 3));
     const parts = b => (severed(b) ? 5 : 0) + (OPENS.test(said[b]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0)
-      + (edition(said[b - 1], said[b]) ? 3 : 0) + (b > 1 && CAPITAL.test(said[b]) && CAPITAL.test(said[b - 1]) && !/[.,!?:;]["\u201d\u2019]?$/.test(said[b - 1]) ? 1 : 0);
-    const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
+      + [0, 3, 9][oneThing(said, b)] + (words[b - 1].at(-1).kind === 'b' && words[b][0].kind === 'b' ? 2 : 0);   // and the words set heavy
+    const split = lines => lines.slice(0, -1).some(([, b]) => oneThing(said, b) === 2);
     const WIDEST = .05, over = Number(element.dataset.over || 0);
     let best = null, ragged = null, uneven = null, across = null;
     // One word alone on a line of somebody's sentence reads as a fault, but in a quote of four words or fewer.
@@ -755,7 +777,7 @@ async function fitBill() {
         const grow = lines.map(([a, b]) => Math.min(1.06, width / size / natural(a, b)));
         const open = lines.map(([a, b], i) => b - a > 1 ? (width / size / grow[i] - natural(a, b)) / (b - a - 1) : (width / size / grow[i] - natural(a, b)) * 9);
         const hang = lines.slice(0, -1).reduce((sum, [, b]) => sum + (HANGING.test(said[b - 1]) ? 1 : 0) + (PARTED.test(said[b - 1]) ? 1 : 0)
-          + (counts(said[b - 1]) ? 1 : 0) + (united(said[b - 1], said[b]) ? 6 : 0) + parts(b), 0);
+          + (counts(said[b - 1]) ? 1 : 0) + parts(b), 0);
         const torn = lines.slice(0, -1).some(([, b]) => severed(b));
         // The solid block reads as one clause when it starts a line.
         const clause = lines.some(([a]) => a && words[a][0].kind === 'mk' && words[a - 1].at(-1).kind !== 'mk') ? 1 : 0;
@@ -908,10 +930,11 @@ async function fitBill() {
   const bind = (element, loose = false) => {
     const walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
-      const parts = walk.currentNode.data.split(/( +)/);
+      const parts = walk.currentNode.data.split(/( +)/), said = parts.filter((_, i) => i % 2 === 0);
       for (let i = 1; i < parts.length - 1; i += 2) {
         const last = parts[i - 1].split(/\u00a0/).at(-1);
-        if (parts[i] === ' ' && (HANGING.test(last) && !(loose && parts[i + 3] && edition(parts[i + 1], parts[i + 3])) || counts(last) && !HANGING.test(parts[i + 1]) || edition(last, parts[i + 1]))) parts[i] = '\u00a0';
+        const kin = oneThing(said, (i + 1) / 2);   // said[n] is parts[2n]
+        if (parts[i] === ' ' && (HANGING.test(last) && !(loose && parts[i + 3] && edition(parts[i + 1], parts[i + 3])) || counts(last) && !HANGING.test(parts[i + 1]) || kin > (loose ? 1 : 0))) parts[i] = '\u00a0';
       }
       walk.currentNode.data = parts.join('');
     }
@@ -973,8 +996,9 @@ async function fitBill() {
   }
   for (const element of document.querySelectorAll('[data-fit]:not([data-flush]):not([data-rest])')) plain(element);
   untrack(document.body);
-  // Every picture keeps the whole of what it is of in view, and none is enlarged past its own pixels: cropped round its subject,
-  // or whole on a ground that runs on from its own plain backdrop, or cut out and whole, or refused with the shape that would do.
+  // Every picture keeps the whole of what it is of in view, and none is enlarged past its own pixels. A photograph fills its box from
+  // edge to edge, cropped round its subject. An object cut out of its photograph stands whole on the flat ground of its box. Nothing
+  // else is drawn there: no px of a picture box is ever made up here.
   const AIR = .05;   // of the room's shorter side: what stands clear round a subject that has it to give
   const place = image => {
     const box = image.parentElement, W = box.clientWidth, H = box.clientHeight, nw = image.naturalWidth, nh = image.naturalHeight;
@@ -987,13 +1011,11 @@ async function fitBill() {
       Object.assign(image.dataset, {how, scale: k.toFixed(4)});
       bounds(cut ? 'object' : 'subject', {left: frame.left + x + sx * k, top: frame.top + y + sy * k, right: frame.left + x + (sx + sw) * k, bottom: frame.top + y + (sy + sh) * k});
     };
-    // An object half the size of its room is a small file, and drawing it larger would show it.
-    const small = k => k === 1 && Math.max(sw * k / wide, sh * k / high) < .5;
-    const larger = k => new Error(`The picture ${name} is too small for this cover: what it shows is ${Math.round(sw * k)} by ${Math.round(sh * k)} px, in a room of ${Math.round(wide)} by ${Math.round(high)}, and no picture is enlarged past its own pixels. `
-      + `Use the same picture at ${Math.ceil(1.6 * Math.min(wide / sw, high / sh) * 10) / 10} times its size or more`);
     if (cut) {
-      const k = Math.min(1, wide / sw, high / sh);
-      if (small(k)) throw larger(k);
+      const full = Math.min(wide / sw, high / sh), k = Math.min(1, full);
+      // An object fills its room one way or the other. One that would stop short of that is a small file, and drawing it larger would show it.
+      if (k < FILLS * full) throw new Error(`The picture ${name} is too small for this cover: the object is ${Math.round(sw)} by ${Math.round(sh)} px, in a room of ${Math.round(wide)} by ${Math.round(high)}, `
+        + `and no picture is enlarged past its own pixels. Use the same picture at ${Math.ceil(full * 10) / 10} times its size or more`);
       set(k, west + (wide - sw * k) / 2 - sx * k, over + (high - sh * k) * ('mid' in image.dataset ? .5 : 1) - sy * k, 'cut-out');
       return;
     }
@@ -1002,98 +1024,25 @@ async function fitBill() {
     const clear = k => ({left: Math.min(air, sx * k), right: Math.min(air, (nw - sx - sw) * k), top: Math.min(air, sy * k), bottom: Math.min(air, (nh - sy - sh) * k)});
     const holds = k => { const c = clear(k); return sw * k + c.left + c.right <= wide + .5 && sh * k + c.top + c.bottom <= high + .5; };
     const largest = () => { let low = 0, up = 1; if (holds(1)) return 1; for (let i = 0; i < 40; i++) { const mid = (low + up) / 2; if (holds(mid)) low = mid; else up = mid; } return low; };
-    // Where the picture stands along one side: about the subject or the point the piece asked for, with the subject always in, and
-    // the picture's own edge in view only where its backdrop runs on.
-    const along = (k, size, room, from, length, near, far, first, second, asked, runs) => {
-      const c = clear(k), covers = size * k >= room - .5;
-      // A picture that fills the side is moved inside its own edges first, and past one only where the subject needs it.
-      for (const past of covers ? [false, true] : [true]) {
-        const least = Math.max(near + c[first] - from * k, past && runs[second] ? -Infinity : room - size * k);
-        const most = Math.min(room - far - c[second] - (from + length) * k, past && runs[first] ? Infinity : 0);
-        if (least > most + .5) continue;
-        const wish = asked === undefined ? near + (room - near - far - length * k) / 2 - from * k : (room - size * k) * asked / 100;
-        return Math.min(most, Math.max(least, wish));
-      }
-      return null;
+    // Where the picture stands along one side: about the subject or the point the piece asked for, with the subject always in and the
+    // picture's own edges never in view.
+    const along = (k, size, room, from, length, near, far, first, second, asked) => {
+      const c = clear(k), least = Math.max(near + c[first] - from * k, room - size * k), most = Math.min(room - far - c[second] - (from + length) * k, 0);
+      if (least > most + .5) return null;
+      const wish = asked === undefined ? near + (room - near - far - length * k) / 2 - from * k : (room - size * k) * asked / 100;
+      return Math.min(most, Math.max(least, wish));
     };
-    const at = image.dataset.at ? image.dataset.at.split(',').map(Number) : [], plain = new Set((image.dataset.plain || '').split(' ').filter(Boolean));
-    const none = {}, all = {left: plain.has('left'), right: plain.has('right'), top: plain.has('top'), bottom: plain.has('bottom')};
-    const spot = (k, runs) => {
-      const x = along(k, nw, W, sx, sw, west, east, 'left', 'right', at[0], runs), y = along(k, nh, H, sy, sh, over, under, 'top', 'bottom', at[1], runs);
-      return x === null || y === null ? null : {x, y};
-    };
-    const best = largest();
-    if (cover <= 1) for (const k of new Set([Math.max(cover, 'zoom' in image.dataset ? Math.min(1, best) : 0), cover])) {
-      const found = holds(k) && spot(k, none);
-      if (found) return set(k, found.x, found.y, 'crop');
+    const at = image.dataset.at ? image.dataset.at.split(',').map(Number) : [];
+    if (cover <= 1) for (const k of new Set([Math.max(cover, 'zoom' in image.dataset ? Math.min(1, largest()) : 0), cover])) {
+      if (!holds(k)) continue;
+      const x = along(k, nw, W, sx, sw, west, east, 'left', 'right', at[0]), y = along(k, nh, H, sy, sh, over, under, 'top', 'bottom', at[1]);
+      if (x !== null && y !== null) return set(k, x, y, 'crop');
     }
-    const found = best > 0 && spot(best, all);
-    if (!found) {
-      const need = `a picture at least ${Math.ceil(W)} by ${Math.ceil(H)} px whose subject stands inside ${Math.floor(wide)} by ${Math.floor(high)} of it`;
-      throw new Error(`The picture ${name} cannot show the whole of its subject here: the room is ${Math.round(W)} by ${Math.round(H)} px, `
-        + (cover > 1 ? `the file is ${nw} by ${nh} and is never enlarged, ` : `its subject is ${(sw / sh).toFixed(2)} times as wide as it is tall, `)
-        + `and its backdrop cannot run on past the file (it is not plain, or the subject meets the edge). What will do: ${need}, a picture of the object on a plain backdrop, or the object cut out of its photograph`);
-    }
-    if (small(best)) throw larger(best);
-    set(best, found.x, found.y, 'ground');
-    // The backdrop runs on from the picture's own edge: a strip of it is brought down to its slow shading, so no speck is
-    // stretched into a streak, drawn out to the edge of the room, and faded over the join.
-    const canvas = (width, height) => Object.assign(document.createElement('canvas'), {width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height))});
-    const fresh = made => { const pen_ = made.getContext('2d'); pen_.imageSmoothingEnabled = true; pen_.imageSmoothingQuality = 'high'; return pen_; };
-    const beyond = canvas(W, H), brush = fresh(beyond), w = nw * best, h = nh * best, {x, y} = found;
-    // The join is faded as far in as the subject leaves clear.
-    const JOIN = Math.max(24, Math.min(160, .95 * Math.min(x > .5 ? sx * best : 1e9, x + w < W - .5 ? (nw - sx - sw) * best : 1e9, y > .5 ? sy * best : 1e9, y + h < H - .5 ? (nh - sy - sh) * best : 1e9)));
-    const SOFT = 320;   // px over which the ground beside a picture loses the last of its detail
-    beyond.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
-    const strip = (source, from, to, side) => {
-      const across = side === 'left' || side === 'right', long = across ? to.h : to.w;
-      const shading = steps => {
-        let held = canvas(across ? 64 : long, across ? long : 64);
-        fresh(held).drawImage(source, from.x, from.y, from.w, from.h, 0, 0, held.width, held.height);
-        // Down in halves: one long step would read a few of its px and not their average.
-        while (Math.min(held.width, held.height) > 1 && (across ? held.width : held.height) > 1 || (across ? held.height : held.width) > steps) {
-          const thin = (across ? held.width : held.height) > 1, longer = (across ? held.height : held.width) > steps;
-          const [i, j] = across ? [thin, longer] : [longer, thin], half = canvas(i ? held.width / 2 : held.width, j ? held.height / 2 : held.height);
-          fresh(half).drawImage(held, 0, 0, half.width, half.height);
-          held = half;
-        }
-        return held;
-      };
-      const layer = canvas(W, H), paint = fresh(layer), near_ = shading(Math.max(4, across ? long / 28 : long / 120));
-      paint.drawImage(near_, 0, 0, near_.width, near_.height, to.x, to.y, to.w, to.h);
-      if (across) {
-        // Away from the picture its shading grows softer still, as a studio wall does: drawn out as it is, it reads as streaks.
-        const soft = canvas(W, H), wash = fresh(soft), far_ = shading(Math.max(3, long / 160)), edge = side === 'left' ? to.x + to.w - JOIN : to.x + JOIN;
-        wash.drawImage(far_, 0, 0, far_.width, far_.height, to.x, to.y, to.w, to.h);
-        wash.globalCompositeOperation = 'destination-in';
-        const out = wash.createLinearGradient(edge, 0, side === 'left' ? edge - SOFT : edge + SOFT, 0);
-        for (let t = 0; t <= 1.001; t += .125) out.addColorStop(Math.min(1, t), `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(4)})`);
-        wash.fillStyle = out;
-        wash.fillRect(0, 0, soft.width, soft.height);
-        paint.drawImage(soft, 0, 0);
-      }
-      paint.globalCompositeOperation = 'destination-in';
-      const line = {left: [to.x + to.w - JOIN, 0, to.x + to.w, 0], right: [to.x + JOIN, 0, to.x, 0], top: [0, to.y + to.h - JOIN, 0, to.y + to.h], bottom: [0, to.y + JOIN, 0, to.y]}[side];
-      const fade = paint.createLinearGradient(...line);
-      // Eased at both ends: a straight ramp shows a line where it starts and where it stops.
-      for (let t = 0; t <= 1.001; t += .125) fade.addColorStop(Math.min(1, t), `rgba(0,0,0,${(1 - t * t * (3 - 2 * t)).toFixed(4)})`);
-      paint.fillStyle = fade;
-      paint.fillRect(0, 0, layer.width, layer.height);
-      brush.drawImage(layer, 0, 0);
-    };
-    const slim = Math.max(8, .03 * nw), low = Math.max(8, .03 * nh), top = Math.max(0, y), end = Math.min(H, y + h);
-    const rows = {y: (top - y) / best, h: (end - top) / best};
-    if (x > .5) strip(image, {x: 0, w: slim, ...rows}, {x: 0, y: top, w: x + JOIN, h: end - top}, 'left');
-    if (x + w < W - .5) strip(image, {x: nw - slim, w: slim, ...rows}, {x: x + w - JOIN, y: top, w: W - x - w + JOIN, h: end - top}, 'right');
-    if (y > .5 || y + h < H - .5) {
-      // Over and under run the whole width, from the picture and the sides it has just been given.
-      const whole = canvas(W, H), all_ = fresh(whole);
-      all_.drawImage(image, x, y, w, h);
-      all_.drawImage(beyond, 0, 0);
-      if (y > .5) strip(whole, {x: 0, y: y + 1, w: W, h: low * best}, {x: 0, y: 0, w: W, h: y + JOIN}, 'top');
-      if (y + h < H - .5) strip(whole, {x: 0, y: y + h - low * best - 1, w: W, h: low * best}, {x: 0, y: y + h - JOIN, w: W, h: H - y - h + JOIN}, 'bottom');
-    }
-    image.after(beyond);
+    const [w, h] = [W, H].map(Math.round), long = (a, b) => a >= b ? `${(a / b).toFixed(1)} times as wide as it is tall` : `${(b / a).toFixed(1)} times as tall as it is wide`;
+    throw new Error(`The picture ${name} cannot fill its box here with the whole of its subject in view: the box is ${w} by ${h} px, `
+      + (cover > 1 ? `the file is ${nw} by ${nh} and is never enlarged. ` : `the room in it for the subject is ${long(wide, high)}, and the subject on record is ${long(sw, sh)}. `)
+      + `What to do, one of these: ${cover > 1 ? `use the same picture at ${Math.ceil(cover * 10) / 10} times its size or more` : 'mark the smallest part of the picture that must be seen as its subject'}; `
+      + `cut the object out of its photograph and record the file as this picture's cutout; or choose another picture`);
   };
   for (const image of document.querySelectorAll('[data-cut], [data-subject]')) place(image);
   // A scale's labels keep 24 px between them: the two thirds goes first, then the third. The ends always stand.

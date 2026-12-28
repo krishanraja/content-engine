@@ -88,7 +88,7 @@ class NewsBillExampleTest(unittest.TestCase):
                        'has no logo file in the piece', 'needs its whole named in full', 'so a reader could not tell what the bar is a share of', 'label is gone', 'cannot be read in full as an amount',
                        'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',
                        'the counter outweighs the headline', "has other words beside the licence's own name", 'states no figure', "its source's recorded entry says",
-                       'has lettering too small to read', 'cannot show the whole of its subject here', 'does not say what must be seen in it', 'is too small for this cover', 'was not cut clean', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
+                       'has lettering too small to read', 'cannot fill its box here with the whole of its subject in view', 'does not say what must be seen in it', 'is too small for this cover', 'was not cut clean', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
                        'give the deck for this piece', 'he tall covers need a figure or the source\'s own words', 'his quote will not set evenly',
                        'The licence of the photograph', 'look at this'):
             self.assertIn(phrase, code)

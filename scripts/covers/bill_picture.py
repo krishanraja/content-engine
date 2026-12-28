@@ -2,13 +2,13 @@
 """One rule for every picture in the News Bill look: what a picture is of is never cut (docs/ve/cards/library/NEWS-BILL.md,
 "Photographs").
 
-Whoever records a picture writes its subject box, `subject`: [x, y, w, h] in shares of the picture, the part that must be seen for
-the thing to be recognised. Every cover and slide then keeps the whole box in view, in this order (bill-fit.js, [data-subject]):
+A picture is used in one of two ways, and nothing else is ever drawn in its box (bill-fit.js, [data-subject] and [data-cut]):
 
-1. cropped round the subject;
-2. the subject whole, on a ground that runs on from the picture's own backdrop, where that backdrop is plain;
-3. an object cut out of its photograph, whole, on cream;
-4. refused, in words that say what shape of picture is needed.
+1. a photograph, inside its own edges, cropped to fill the box with the whole of its subject in view. Whoever records it writes that
+   subject, `subject`: [x, y, w, h] in shares of the picture, the smallest part that must be seen for the thing to be recognised;
+2. an object cut out of its photograph, whole, on the flat ground of the look (cream, ink or the series colour). Its file is the
+   picture itself, or the `cutout` a photograph's record names: {"file", "backdrop"}. That one is drawn wherever the photograph
+   cannot fill a box, and a picture with neither is refused, in words that say what to do.
 
 No picture is ever enlarged past its own pixels. A cut-out needs no box: it is all subject. It says what it was cut out of
 (`backdrop`, the old ground's colour), and one that still carries that ground at its edge is refused.
@@ -27,10 +27,8 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter
 
 LEAST = .05          # the smallest side a subject box may have: less is a detail, and nobody is shown a detail by accident
-EDGE = .03           # the strip of a picture along each side that is read for a plain backdrop
-STILL, STRAY = 7, 26   # out of 255: how far a plain backdrop's pixels stand from its own slow shading, on average and at worst
 FRINGE = .003        # the most of a cut-out's edge that may still be its old ground
-HOW = "set it to [x, y, w, h], shares of the picture from its left and top, round the part that must be seen, and look at it with python3 scripts/covers/bill_picture.py"
+HOW = "set it to [x, y, w, h], shares of the picture from its left and top, round the smallest part that must be seen, and look at it with python3 scripts/covers/bill_picture.py"
 
 
 @lru_cache(maxsize=64)
@@ -74,35 +72,6 @@ def subject(path, record=None):
     if min(given[2:]) < LEAST:
         raise ValueError(f"The subject of the picture {name} is {given[2]:.0%} of its width and {given[3]:.0%} of its height, a detail and no subject: {HOW}.")
     return [float(v) for v in given]
-
-
-def _slow(strip, along):
-    """The strip's own slow shading along the picture's side: averaged across, then smoothed."""
-    w, h = strip.size
-    line = strip.resize((1, h) if along == "y" else (w, 1), Image.Resampling.BOX)
-    few = line.resize((1, max(2, h // 24)) if along == "y" else (max(2, w // 24), 1), Image.Resampling.BOX)
-    return few.resize((w, h), Image.Resampling.BICUBIC)
-
-
-def plain_sides(path, box):
-    """{"left", "top", "right", "bottom"}: whether each side of the picture is backdrop that can run on past the file. It can where the
-    strip along it holds nothing but slow shading, and the subject does not reach it."""
-    x, y, w, h = box
-    with Image.open(path) as image:
-        small = image.convert("RGB")
-        small.thumbnail((900, 900), Image.Resampling.LANCZOS)
-    W, H = small.size
-    deep = {"left": round(W * EDGE), "right": round(W * EDGE), "top": round(H * EDGE), "bottom": round(H * EDGE)}
-    deep = {side: max(6, v) for side, v in deep.items()}
-    strips = {"left": ((0, 0, deep["left"], H), "y", x), "right": ((W - deep["right"], 0, W, H), "y", 1 - x - w),
-              "top": ((0, 0, W, deep["top"]), "x", y), "bottom": ((0, H - deep["bottom"], W, H), "x", 1 - y - h)}
-    out = {}
-    for side, (at, along, room) in strips.items():
-        strip = small.crop(at)
-        off = [max(abs(a - b) for a, b in zip(one, two)) for one, two in zip(_pixels(strip), _pixels(_slow(strip, along)))]
-        off.sort()
-        out[side] = room >= EDGE and sum(off) / len(off) <= STILL and off[int(.995 * (len(off) - 1))] <= STRAY
-    return out
 
 
 def _pixels(image):
@@ -194,9 +163,31 @@ def check_cut(path, record=None):
                          f"colour (the most is {FRINGE:.1%}). Cut it again from the original at full size.")
 
 
-def check(path, record=None):
-    """Everything about one picture that is refused before a page is drawn. Returns its subject box."""
+def cutout_of(record):
+    """(file, its record) of the object cut out of this photograph, where the record names one, or None. Whose work it is stays the
+    photograph's."""
+    given = (record or {}).get("cutout")
+    if given is None:
+        return None
+    if not isinstance(given, dict) or not isinstance(given.get("file"), str) or set(given) - {"file", "backdrop"}:
+        raise ValueError(f"`cutout` is {given!r}: write it as {{\"file\", \"backdrop\"}}, the object cut out of this same photograph and the colour it was cut from.")
+    return given["file"], {**{k: v for k, v in record.items() if k not in ("file", "src", "subject", "cutout", "position", "backdrop")},
+                           **{k: v for k, v in given.items() if k == "backdrop"}}
+
+
+def check(path, record=None, base=None):
+    """Everything about one picture that is refused before a page is drawn, its cut-out's file included. Returns its subject box."""
     check_cut(path, record)
+    cut = cutout_of(record)
+    if cut:
+        file = Path(base or Path(path).parent) / cut[0]
+        if cut_out(path):
+            raise ValueError(f"The picture {Path(path).name} is itself a cut-out: take `cutout` off its record.")
+        if not file.is_file():
+            raise ValueError(f"The `cutout` of the picture {Path(path).name} is {cut[0]}, which is not in the piece's folder.")
+        if not cut_out(file):
+            raise ValueError(f"The `cutout` of the picture {Path(path).name} is {file.name}, which has a ground of its own: a cut-out is a PNG whose ground is clear.")
+        check_cut(file, cut[1])
     return subject(path, record)
 
 
@@ -207,10 +198,8 @@ def words(box):
 
 
 def attributes(path, record=None, position=None):
-    """The data-* a page's <img> carries for bill-fit.js: the subject, the sides that may run on, and a point the piece asked for."""
-    box = subject(path, record)
-    sides = plain_sides(path, box)
-    said = f'data-subject="{",".join(f"{v:.5f}" for v in box)}" data-plain="{" ".join(side for side in sides if sides[side])}"'
+    """The data-* a page's <img> carries for bill-fit.js: the subject, and a point the piece asked for."""
+    said = f'data-subject="{",".join(f"{v:.5f}" for v in subject(path, record))}"'
     return said + (f' data-at="{position[0]},{position[1]}"' if position else "")
 
 
@@ -245,8 +234,6 @@ def main():
         if args.out:
             drawn(args.picture, box, args.out)
             print(f"look at {args.out}: everything that must be seen is inside the box")
-        sides = [side for side, plain in plain_sides(args.picture, box).items() if plain]
-        print(f"its backdrop can run on past the {', '.join(sides)}" if sides else "its backdrop is not plain on any side, so it is only ever cropped")
         if args.subject:
             print(f'"subject": {json.dumps([round(v, 3) for v in box])}')
     except (ValueError, OSError) as error:

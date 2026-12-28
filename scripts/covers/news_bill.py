@@ -52,12 +52,13 @@ WIDE = ("youtube", "substack")
 LAYOUTS = {"object": ("full", "side"), "number": ("full", "side"), "evidence": ("bands", "side")}
 # The room round an object cut out of its photograph, in px of its box: top, right, bottom, left, and where it stands.
 # On YouTube's side layout it stands on the strip of ink, over its edge. On Substack it is whole inside the 3:2 crop. On a tall
-# cover it is whole over the line where the platforms' own words begin, and on the first slide it stands on the strip of ink.
+# cover it fills the whole height under the words, and a profile grid's 3:4 crop keeps the upper three quarters of it. On the first
+# slide it stands on the strip of ink.
 CUT_IN = {("side", "youtube"): ("28,34,28,34", ""), ("side", "substack"): ("40,138,40,36", "data-mid"),
           ("full", "youtube"): ("18,44,0,44", ""), ("full", "substack"): ("20,130,0,130", ""),
-          (None, "vertical"): ("26,60,262,60", ""),
+          (None, "vertical"): ("30,60,76,60", ""),
           (None, "carousel"): ("36,60,0,60", ""), ("side", "carousel"): ("36,34,0,34", "")}
-# The same for the subject of a photograph, whose ground fills the box.
+# The same for the subject of a photograph, which fills the box. On a tall cover it is whole inside the 3:4 crop.
 SEEN_IN = {("side", "substack"): "0,130,0,0", ("full", "substack"): "0,130,0,130", (None, "vertical"): "0,0,262,0"}
 # What an object stands on where the page has room under it: the ink strip of a YouTube thumbnail, and on a tall cover the series colour,
 # from inside a phone's own 3:4 crop of it down to the foot.
@@ -65,6 +66,7 @@ SHELF = {"youtube": '<div class="abs onink" style="left:0;right:0;bottom:0;heigh
          "vertical": '<div class="abs" style="left:0;right:0;bottom:0;height:316px;background:var(--series)"></div>'}
 INSIDE_LEAST = 108   # px: the middle headline of a carousel's inside slides seldom stands under this (bill_carousel.inside_cap goes to 96)
 UPRIGHT = 1.25   # an object wider than this for its height is small in a column, and large across the cover
+SLIM = .6   # one narrower than this is lost alone in a wide strip: it only ever stands beside the words, as tall as the page
 # The figure of the side layout: the tallest capitals of one line, the room of a figure in two, and the words' largest size.
 SIDE_FIGURE = {"youtube": (330, 420, 84), "substack": (240, 330, 60)}
 
@@ -150,9 +152,30 @@ def wide_layouts(facts, family, still=None):
     if family == "evidence":
         turn = quote_turn(date.fromisoformat(facts["date"]))
     else:
-        box = still and cut_out(still)
-        turn = not box or (box[2] - box[0]) / (box[3] - box[1]) > UPRIGHT
+        shape = object_shape(still)
+        if shape and shape < SLIM:
+            return (other,)
+        turn = not shape or shape > UPRIGHT
     return (first, other) if turn else (other, first)
+
+
+def object_shape(still):
+    """How wide an object cut out of its photograph is for its height, or None for a photograph."""
+    box = still and cut_out(still)
+    return (box[2] - box[0]) / (box[3] - box[1]) if box else None
+
+
+def pages(facts, base, fmt, family, still):
+    """[(layout, picture)]: the pages this cover may take, the first choice first. A photograph that cannot fill its box with its
+    subject whole gives way to the object cut out of it, where the piece records one."""
+    def of(picture):
+        if fmt in WIDE:
+            return wide_layouts(facts, family, picture)
+        if fmt == "carousel":
+            return first_slide_layouts(facts, base, family, picture)
+        return (None,)
+    cut = cut_of(facts, base, still, fmt)
+    return [(name, picture) for picture in ((still, cut) if cut else (still,)) for name in of(picture)]
 
 
 def first_slide_layouts(facts, base, family, still):
@@ -161,7 +184,7 @@ def first_slide_layouts(facts, base, family, still):
     first slide opens on its picture, so its slides after it do not look the same (photo_first)."""
     if family != "receipt" or still is None or photo_first(facts):
         return (None,)
-    x, y, w, h = bill_picture.subject(still, picture_record(facts, base, still))
+    x, y, w, h = bill_picture.subject(still, picture_record(facts, base, still, "carousel"))
     with Image.open(still) as image:
         return ("side", None) if w * image.width <= UPRIGHT * h * image.height else (None, "side")
 
@@ -416,7 +439,7 @@ def shape_problems(facts, base, families):
         if not isinstance(name, str) or not (base / name).is_file():
             out.append(f"image_led.stills.{key} names {name or 'no file'}, which is not in the piece's folder")
             continue
-        for held_to in (lambda: still_credit(name, record), lambda: bill_picture.check(base / name, record)):
+        for held_to in (lambda: still_credit(name, record), lambda: bill_picture.check(base / name, record, base)):
             try:
                 held_to()
             except (ValueError, OSError) as error:
@@ -532,13 +555,15 @@ LIMITS = {"busy": ("busy", "the limit is under .42"), "colour": ("colour", "the 
 def check_still(facts, path, family, fmts=("vertical", "carousel")):
     """Refuse, before anything is drawn, a photograph that can never give a pale series' number cover its colour. The floor is
     the gate's own (10% of the page), and held() says the same when the drawn page falls short."""
-    if family != "figure" or not pale(facts):
+    if family != "figure" or not pale(facts) or path is None:
         return
     for fmt in fmts:
+        if fmt in WIDE:
+            continue
         width, height = OUTPUTS[fmt][1]
         share = coloured(path) / (width * height)
         if share < .10:
-            raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
+            raise ValueError(f"{fmt}: {NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
 
 
 def held(facts, channel, family, fail, metrics):
@@ -726,13 +751,22 @@ def company_beside(facts, fmt, family, rows, base=None):
     return lead, " and ".join(line for line in (note, file_note(lead[0])) if line) or None
 
 
-def picture_record(facts, base, path):
-    """What the piece records about the picture at `path`: whose it is, and what must be seen in it."""
-    for value in ((facts.get("image_led") or {}).get("stills") or {}).values():
-        name, record = still_entry(value)
-        if isinstance(name, str) and (Path(base) / name).resolve() == Path(path).resolve():
-            return record or {}
+def picture_record(facts, base, path, fmt=None):
+    """What the piece records about the picture at `path`: whose it is, and what must be seen in it. One photograph may stand under
+    two names with a subject for each: the few words of a sign on the wide covers (stills.wide), and the whole of it on the tall ones."""
+    stills = (facts.get("image_led") or {}).get("stills") or {}
+    for key in dict.fromkeys([key for key in (fmt, "wide" if fmt in WIDE else "vertical", "existing") if fmt and key in stills] + list(stills)):
+        name, record = still_entry(stills[key])
+        for file, whose in ((name, record or {}), bill_picture.cutout_of(record) or (None, {})):
+            if isinstance(file, str) and (Path(base) / file).resolve() == Path(path).resolve():
+                return whose
     return {}
+
+
+def cut_of(facts, base, still, fmt=None):
+    """The object cut out of this photograph, where its record names one: drawn on a page the photograph cannot fill."""
+    cut = still and bill_picture.cutout_of(picture_record(facts, base, still, fmt))
+    return (Path(base) / cut[0]).resolve() if cut else None
 
 
 def picture(facts, base, path, fmt, family, layout):
@@ -740,7 +774,7 @@ def picture(facts, base, path, fmt, family, layout):
     (x, y), given = still_position(facts, fmt, family)
     if not 0 <= x <= 100 or not 0 <= y <= 100:
         raise ValueError("Still position must give x and y percentages between 0 and 100.")
-    said, box = bill_picture.attributes(path, picture_record(facts, base, path), None if given == "default" else (x, y)), cut_out(path)
+    said, box = bill_picture.attributes(path, picture_record(facts, base, path, fmt), None if given == "default" else (x, y)), cut_out(path)
     if box:
         room, stands = CUT_IN[layout, fmt]
         return f'<img class="ph cut" src="{image_uri(path)}" data-cut="{",".join(map(str, box))}" data-in="{room}" {stands}>'
