@@ -6221,6 +6221,24 @@ Flow idea: HyperFrames registry/blocks/hw-pipeline, commit 199c12c743425dcdbef7f
 
 - `function headlineState(object: EngineObject, events: readonly EngineEvent[], frame: number)`
 
+### `apps/renderer/src/engine/devices/hub_spokes/index.tsx`
+
+Constellation hub idea: HyperFrames registry/components/constellation-hub,
+
+- `function drawingArea(box: Box): Box`
+- `function hubLayout(area: Box, count: number, source: boolean, tall: boolean)`
+- `function fitItems(items: Item[], boxes: Box[], object: DeviceProps['object'])`
+- `function Device(props: DeviceProps)`
+
+### `apps/renderer/src/engine/devices/hub_spokes/schema.ts`
+
+- `const ParamsSchema`
+- `type Item = z.infer<typeof Item>`
+
+### `apps/renderer/src/engine/devices/hub_spokes/state.ts`
+
+- `function hubState({ object, events, frame }: Pick<DeviceProps, 'object' | 'events' | 'frame'>)`
+
 ### `apps/renderer/src/engine/devices/ink_wash/brush.ts`
 
 The hand-drawn geometry is the shared move's geometry, used by SVG and canvas alike.
