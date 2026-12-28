@@ -23,7 +23,9 @@ A figure in the News Bill look (it links figure-news-bill.css) passes three more
 "Every value it prints"): a bar names its number, its whole and what that is a whole of, and the article says in one sentence
 that the one is a share of the other; every number is the article's in every part (its multiplier, its currency, what it
 counts); every letter is one the faces hold; the largest type says nothing the page says already; and the source line names
-a source the article names. It also prints, for a person to compare, the sentence of the article each number comes from.
+a source the article names. What its words mean is not judged here: each line with a number is a card for a named reader, with the
+article's own sentence under it (scripts/covers/bill_cards.py), and the figure goes nowhere until its cards are answered.
+render_figure.mjs measures the bars it draws, refuses any other drawn shape, and calls this with --drawn to keep the cards.
 
 Exit 0 when the figure passes, 1 with each problem named, 2 when a file cannot be read. Standard library only.
 """
@@ -364,8 +366,6 @@ def bar_problems(bar, article, field):
     out = []
     if not any(bill_numbers.same_amount(q, part) for q in bill_numbers.figures(text)):
         out.append(f'{field} draws {attrs["data-figure"]}, and the number printed beside it is another ("{text[:60]}")')
-    if bill_truth.CHANGES.search(text):
-        out.append(f'{field}: its card says "{bill_truth.CHANGES.search(text)[0]}", and a rise, a fall or a change is never a share of a whole')
     share = 100 * part.value / out_of.value
     if abs(float(share) - float(width[1])) > .1:
         out.append(f'{field} is solid to {width[1]}% and {attrs["data-figure"]} of {attrs["data-whole"]} is {float(share):.4g}%: solid ink is the number printed beside the bar')
@@ -491,13 +491,12 @@ def bill_problems(html, article):
                 continue
             if q.kind == 'unread' or q.kind == 'worded' and any(bill_truth.places(q.said, one) for one in given):
                 continue
-            state, line, why = bill_truth.beside(q, words, given)
-            way = bill_truth.way_unsaid(q, words, given) if state == 'same' else None
-            if way:
-                out.append(f'"{words[:60]}" says {q.said} is {way}, and the article never says so of {q.said}: "{line}". Say what the article says it is')
-            elif state == 'against':
-                out.append(f'"{words[:60]}" {why}: "{line}". Show the figure as the article has it')
-            elif state == 'absent':
+            if any(bill_truth.gives(q, one) for one in given):
+                try:   # the article's own sentence for this number may give another year
+                    bill_truth.loose(words, given, f'"{words[:60]}"', given)
+                except bill_truth.Untrue as error:
+                    out.append(str(error))
+            else:
                 near = next((k for k in known if q.kind == k.kind == 'figure' and k.n == q.n), None) or bill_truth.nearest(q, given)[0]
                 out.append(f'"{own[:60]}" says {bill_truth.told(q)}, and the article ' + (f'says {bill_truth.told(near)}' if near else 'never does')
                            + ': print a figure as the article has it, in every part')
@@ -516,27 +515,80 @@ def bill_problems(html, article):
     return list(dict.fromkeys(out))
 
 
-def look_at(path, article_path=None):
-    """What a person must compare: each number a News Bill figure draws, and the sentence of the article it is from."""
+def _within(node, classes):
+    while node is not None and not node['classes'] & classes:
+        node = node['up']
+    return node
+
+
+def claims(path, article_path=None):
+    """What a named reader compares on a figure in the News Bill look (scripts/covers/bill_cards.py): each line with a number and each
+    bar with the names of its two parts, over the sentences of the article they are from, each picture, and each company's logo."""
     path = Path(path)
     html = path.read_text(encoding='utf-8')
     art = article_path or parse(html).meta.get('figure-article')
     if BILL_SHEET not in html or not art:
         return []
-    article = (Path(art) if article_path else path.parent / art).read_text(encoding='utf-8')
+    article = Path(art) if article_path else path.parent / art
+    given = sentences(article.read_text(encoding='utf-8'))
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards
     import bill_truth
     tree = Tree()
     tree.feed(html)
-    out = []
-    for node in blocks(tree.root):
-        if node['tag'] != 'h1' and not node['classes'] & (LARGEST | {'sub', 'small'}):
+    every = list(blocks(tree.root))
+    source = next((said(node) for node in every if 'src' in node['classes']), '') or f'the article, {article.name}'
+    out, steps, held = [], _steps(every), set()
+
+    def add(words, first=None, doubts=()):
+        words = ' '.join(words.split())
+        if words not in [one['printed'] for one in out]:
+            lines = bill_truth.in_record(words, given, first)
+            out.append(bill_cards.card('figure', words, lines[0] if lines else None, source, '', doubts, also=[(line, source, '') for line in lines[1:]]))
+    for bar in (node for node in every if 'bar' in node['classes']):
+        card = _within(bar, {'card', 'bars', 'wrap'}) or bar['up']
+        if 'wrap' not in card['classes']:
+            held.add(id(card))
+        kids = [kid for kid in bar['up']['kids'] if isinstance(kid, dict)]
+        after = kids[kids.index(bar) + 1] if kids.index(bar) + 1 < len(kids) else None
+        names = [said(kid) for kid in after['kids'] if isinstance(kid, dict)] if after and 'parts' in after['classes'] else []
+        figure = bar['attrs'].get('data-figure') or ''
+        beside = said(card, skip=('parts',)) if 'wrap' not in card['classes'] else figure
+        line = next((one for one in given if any(bill_truth.gives(q, one) for q in bill_truth.amounts(figure))), None)
+        # The two names compared with the sentence, word by word: which of them it has is said, and what they mean is not.
+        inside = lambda name: bool(content(name, set())) and set(content(name, set())) <= set(content(line or '', set()))
+        swapped = len(names) == 2 and inside(names[1]) and not inside(names[0])
+        add(f'{beside}. The solid part of the bar: {names[0] if names else "no name"}. The rest: {names[1] if len(names) > 1 else "none"}', line,
+            [f'the words of the sentence stand under the pale part ("{names[1]}"), and not under the solid one'] if swapped else [])
+    for node in every:
+        if _within(node, {'src'}) or any(id(up) in held for up in _ups(node)) or node['tag'] in ('style', 'script', 'title'):
             continue
-        for q, words in _amounts(node, sentences(article)):
-            state, line, weigh = bill_truth.beside(q, words, sentences(article))
-            if state == 'same':
-                out.append(f'compare "{words[:120]}" with the article: "{line}"' + ''.join(f'. Look at this: {note}' for note in weigh))
-    return list(dict.fromkeys(out))
+        if node['tag'] in ('span', 'b', 'em', 'strong') and (node['up']['classes'] & LARGEST or any(isinstance(kid, str) for kid in node['up']['kids'])):
+            continue
+        if not any(isinstance(kid, str) for kid in node['kids']) and not node['classes'] & LARGEST:
+            continue
+        words, start = _claim(node)
+        own = start + len(' '.join(said(node).split()))
+        if any(bill_truth.counts(q) and start <= q.at < own and (q.at or id(node) not in steps) for q in bill_truth.amounts(words)):
+            card = _within(node, {'card', 'col'})   # a label and its number are one statement, and are read together
+            add(said(card) if card else words)
+    for node in every:
+        if node['tag'] == 'img':
+            alt = node['attrs'].get('alt') or node['attrs'].get('src') or 'a picture'
+            out.append(bill_cards.card('mark', alt, adds=[alt]) if 'logo' in node['classes'] else bill_cards.card('picture', alt, source=source))
+    return out
+
+
+def _ups(node):
+    while node is not None:
+        yield node
+        node = node['up']
+
+
+def look_at(path, article_path=None):
+    """The same, as lines for whoever makes the figure."""
+    return [f'compare "{one["printed"][:160]}" with the article: ' + (f'"{one["recorded"]}"' if one['recorded'] else 'no sentence of it') + f'. {one["wording"]["lead"]}'
+            + ''.join(f' Look at this: {note}' for note in one['doubts']) for one in claims(path, article_path) if one.get('wording')]
 
 
 # ── the whole check ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -566,6 +618,7 @@ def main(argv=None):
     ap.add_argument('figure', nargs='+')
     ap.add_argument('--article')
     ap.add_argument('--json', action='store_true')
+    ap.add_argument('--drawn', type=Path, help='the PNG render_figure.mjs has just drawn of this one figure: keep its cards beside it')
     args = ap.parse_args(argv)
     bad = 0
     report = {}
@@ -583,6 +636,14 @@ def main(argv=None):
                 for p in probs:
                     print(f'  - {p}', file=sys.stderr)
         elif not args.json:
+            if args.drawn:
+                sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+                import bill_cards
+                held = claims(f, args.article)
+                bill_cards.beside(args.drawn, held)
+                print(f'{len(bill_cards.gather([(args.drawn.name, "", held)]))} cards to compare with the article. This figure goes nowhere until a named reader has '
+                      f'answered each: python3 scripts/covers/bill_cards.py {args.drawn.parent}')
+                continue
             print(f'figure_check: {f} passes the mark, form and article checks')
             for line in look_at(f, args.article):
                 print(f'  {line}')

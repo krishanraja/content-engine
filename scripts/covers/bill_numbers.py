@@ -2,10 +2,11 @@
 
 A figure has these parts: its sign, its number, its multiplier, its currency or percent sign, the word it counts, the
 second number it stands with ("3 of 60", "1 in 5", "9 to 1") and the rate it is at ("a year", "per million input tokens").
-An amount in words has a worth ("tripled" is 3 times, "half" is 1 of 2), a period has a length ("a week" is 7 days), and
-`stance` says whether a figure is a rise, a fall, or what something rose or fell to. `read` finds every number in a line and
-says them all. Two figures are the same only when every part is (`same`). "Nearly 60" and "60" differ too, and `softened`
-says so. A number it cannot read in full is a `Figure` of kind "unread": nobody guesses what it says, and a maker refuses
+An amount in words has a worth ("tripled" is 3 times, "half" is 1 of 2, "thousands" is at least 2,000) and a period has a length
+("a week" is 7 days). `read` finds every number in a line and says them all, and `same` compares two of them by arithmetic:
+the number, its scale, its currency, its percent sign, its unit of time or length and the second number it stands with. What a
+number means is not read here. Nothing in this file knows a rise from a fall, or one counted noun from another: bill_truth
+shows a person the printed words beside the source's sentence. A number it cannot read in full is a `Figure` of kind "unread": nobody guesses what it says, and a maker refuses
 to draw or compare it. Standard library only.
 """
 from dataclasses import dataclass
@@ -34,9 +35,9 @@ TIMES = {word: n for n, words in {2: "twice double doubled doubles doubling twof
 PARTS = {word: n for n, words in {2: "half halves", 3: "third thirds", 4: "quarter quarters", 5: "fifth fifths", 6: "sixth sixths", 7: "seventh sevenths", 8: "eighth eighths",
                                   9: "ninth ninths", 10: "tenth tenths"}.items() for word in words.split()}
 HALVED = {"halved", "halving"}
-WORDED = {*TIMES, *HALVED, "half", "halves", "third", "thirds", "quarter", "quarters", "dozen", "dozens"}
-HEDGES = ("no more than", "no fewer than", "no less than", "more than", "less than", "fewer than", "as many as", "as much as", "as little as", "as few as", "up to", "at least",
-          "at most", "close to", "passed", "topped", "surpassed", "exceeded", "about", "around", "nearly", "almost", "roughly", "approximately", "over", "under", "above", "below", "some", "reportedly", "an estimated", "estimated")
+WORDED = {*TIMES, *HALVED, "half", "halves", "third", "thirds", "quarter", "quarters", "dozen"}
+# "Thousands" with no number in front of it, as the least it says and what it never reaches.
+MANY = {"dozens": (24, 1000), "hundreds": (200, 10**4), "thousands": (2000, 10**6), "millions": (2 * 10**6, 10**9), "billions": (2 * 10**9, 10**12), "trillions": (2 * 10**12, 10**15)}
 NAMES = {3: "thousand", 6: "million", 9: "billion", 12: "trillion", 15: "quadrillion"}
 # Words that count nothing: where one follows a number, the number says no unit.
 PLAIN = set("""a an the this that these those it its his her their our your my of in on at by to from for with within per and or but nor as than
@@ -53,17 +54,6 @@ STAFF = {"staff", "staffer", "staffers", "employee", "employees", "worker", "wor
 LENGTH = {"second": ("seconds", 1), "minute": ("seconds", 60), "hour": ("seconds", 3600), "day": ("seconds", 86400), "week": ("seconds", 604800), "fortnight": ("seconds", 1209600),
           "month": ("months", 1), "year": ("months", 12), "decade": ("months", 120), "century": ("months", 1200)}
 EVERY = {"monthly": "month", "yearly": "year", "annually": "year", "annual": "year", "weekly": "week", "daily": "day", "hourly": "hour"}
-_UP = set("""rise rises rising rose risen increase increases increased increasing grow grows growing grew grown growth gain gains gained gaining jump jumps jumped jumping surge surges
-    surged surging soar soars soared soaring climb climbs climbed climbing leap leaps leapt leaped spike spikes spiked hike hikes hiked boost boosts boosted swell swells swelled expand
-    expands expanded expansion accelerate accelerates accelerated up higher more extra additional faster bigger larger add adds added""".split())
-_DOWN = set("""fall falls falling fell fallen drop drops dropped dropping decline declines declined declining decrease decreases decreased decreasing shrink shrinks shrinking shrank shrunk
-    cut cuts cutting slump slumps slumped plunge plunges plunged plunging tumble tumbles tumbled sink sinks sank slide slides slid slip slips slipped crash crashes crashed reduce reduces
-    reduced reducing reduction lower lowers lowered down less fewer cheaper smaller slower off lose loses lost loss losing halve halved halving""".split())
-# These say a change only right beside the number: "up 9%", "30% more". Elsewhere they are "set up" and "once more".
-_BESIDE = {"off", "up", "down", "more", "less", "fewer", "extra", "additional", "higher", "lower", "faster", "slower", "bigger", "larger", "smaller", "cheaper", "added", "add", "adds"}
-
-GOING = ("went", "go", "goes", "gone", "going", "shot", "moved", "crept", "came", "is", "was", "are", "were", "now", "rose", "climbed", "jumped", "back")
-
 _TOKEN = re.compile(r"[^\s\u2014]+")
 _DIGITS = re.compile(r"[0-9]")
 _NUMBER = r"[0-9]{1,3}(?:,[0-9]{3})+(?:\.[0-9]+)?|[0-9]+(?:\.[0-9]+)?"
@@ -89,12 +79,11 @@ class Figure:
     relation: str = ""          # "of", "more", "less": what a percentage says of the thing after it
     rate: tuple = ()            # "a year", "per million tokens": what one of them is for
     rated: str = ""             # the rate as it is written
-    hedge: str = ""             # "nearly", "up to": the words before it that loosen it
     typed: bool = True          # in digits, not in words
     pair: tuple = ()            # ("of", 60) of "3 of 60", "3 in 60" and "3 out of 60"; ("to", 1) of "9 to 1"
     full: str = ""              # both numbers of a pair, as they are written
     base: tuple = ()            # what a share is a share of: ("search",) of "31% of searches", ("session",) of "3 of 60 sessions"
-    worth: tuple = ()           # ("times", 3) of "tripled", ("share", 1/2) of "half", ("count", 12) of "a dozen"
+    worth: tuple = ()           # ("times", 3) of "tripled", ("share", 1/2) of "half", ("count", 12) of "a dozen", ("many", 2000, 1000000) of "thousands"
 
     @property
     def value(self):
@@ -129,8 +118,15 @@ def _tokens(text):
         if start == end:
             continue
         word, ends = text[start:end], any(letter in ",;:!?.)\u2026" for letter in text[end:hit.end()])
+        # "$20/month" says what "$20 a month" says.
+        slash = re.fullmatch(r"(.*[0-9%].*)/([^\W\d_]+)", word)
+        if slash and (stem(slash[2]) in LENGTH or slash[2].casefold() in MULTIPLIERS and len(slash[2]) > 2):
+            at = start + len(slash[1])
+            out += [(start, at, slash[1], False), (at, at + 1, "/", False), (at + 1, end, slash[2], ends)]
+            continue
         pieces = word.split("-")
         if len(pieces) > 1 and all(pieces) and (all(piece.casefold() in SPOKEN or piece.casefold() in MULTIPLIERS for piece in pieces)
+                                                or pieces[0].casefold() in SPOKEN and pieces[1].casefold() in PARTS and len(pieces) == 2
                                                 or _FIGURE.fullmatch(pieces[0]) and all(piece.isalpha() for piece in pieces[1:])):
             at = start
             for piece in pieces:
@@ -175,9 +171,9 @@ def _rate(tokens, i, money=False, shown=False):
     if i + 1 >= len(tokens) or i and tokens[i - 1][3]:
         return ()
     word, after = tokens[i][2].casefold(), tokens[i + 1][2]
-    if word in ("a", "an", "each", "every", "per") and stem(after) in LENGTH:
-        return (word, after) if shown else (stem(after),)
-    if word != "per" and not (money and word in ("a", "an", "one", "each", "every") and after.casefold() in MULTIPLIERS) or after.casefold() == "cent":
+    if word in ("a", "an", "each", "every", "per", "/") and stem(after) in LENGTH:
+        return ("a" if word == "/" else word, after) if shown else (stem(after),)
+    if word not in ("per", "/") and not (money and word in ("a", "an", "one", "each", "every") and after.casefold() in MULTIPLIERS) or after.casefold() == "cent":
         return ()
     out = []
     for start, end, said, stops in tokens[i + 1:i + 7]:
@@ -186,25 +182,7 @@ def _rate(tokens, i, money=False, shown=False):
         out.append(said if shown else stem(said))
         if stops:
             break
-    return (word, *out) if shown and out else tuple(out)
-
-
-OVER = re.compile(r"more|over|above|least|minimum|north|upwards?|exceed\w*|pass(?:ed|es|ing)|surpass\w*|beyond|topp\w*|past")
-UNDER = re.compile(r"less|fewer|under|below|most|maximum|nearly|almost|approaching|up to|shy")
-
-
-def bound(hedge):
-    """Which side of a number a word beside it puts the truth on: "over" for "more than", "under" for "nearly", or ""."""
-    if hedge.startswith("no "):   # "no more than" and "no fewer than"
-        return "under" if "more" in hedge else "over"
-    return "over" if OVER.search(hedge) else "under" if UNDER.search(hedge) else ""
-
-
-def _hedge(text, start):
-    before = " ".join(text[:start].casefold().split())
-    if re.search(rf"(?<!\w)(?:{'|'.join(GOING)}) up to$", before):   # "went up to 9%" is where it got to
-        return ""
-    return next((words for words in HEDGES if re.search(rf"(?<![\w])(?:{words})$", before)), "")
+    return ("per" if word == "/" else word, *out) if shown and out else tuple(out)
 
 
 def read(text):
@@ -232,6 +210,17 @@ def read(text):
                 share, j = part
                 out.append(Figure("worded", text[start:tokens[j - 1][1]], start, tokens[j - 1][1], worth=("share", share), base=_base(tokens, j)))
                 i = j
+                continue
+            # "Tens of thousands" and "thousands" say the least they are, and a source's own number is held to that.
+            tens = 10 if low[i] == "tens" else 100 if low[i] == "hundreds" else 0
+            if tens and low[i + 1:i + 2] == ["of"] and low[i + 2:i + 3] and low[i + 2] in MANY and not stops:
+                least, most = MANY[low[i + 2]]
+                out.append(Figure("worded", text[start:tokens[i + 2][1]], start, tokens[i + 2][1], worth=("many", least * tens, most * tens // 10)))
+                i += 3
+                continue
+            if low[i] in MANY:
+                out.append(Figure("worded", word, start, end, worth=("many", *MANY[low[i]])))
+                i += 1
                 continue
             if low[i] in WORDED:
                 worth = ("times", Fraction(TIMES[low[i]])) if low[i] in TIMES else ("share", Fraction(1, 2)) if low[i] in HALVED or low[i] == "half" else ("count", Fraction(12)) if low[i] == "dozen" else ()
@@ -274,6 +263,10 @@ def read(text):
             continue
         if re.fullmatch(r"(?:19|20)[0-9]{2}-[01]?[0-9]-[0-3]?[0-9]", word):
             out.append(Figure("date", shown, start, end))
+            i += 1
+            continue
+        if re.fullmatch(r"#[0-9]+", word):   # "#1" and "number 1"
+            out.append(Figure("rank", shown, start, end, n=Decimal(word[1:])))
             i += 1
             continue
         if bare != word and bare.isdigit() or i and low[i - 1] in ("no", "number") and word.isdigit() and (low[i - 1] == "number" or text[tokens[i - 1][1]:start].strip() == "."):
@@ -450,8 +443,11 @@ def _finish(text, tokens, low, out, start, j, n, power, cur, sign, pct, typed=Tr
         out.append(Figure("worded", text[start:tokens[j][1]], start, tokens[j][1], worth=("share", Fraction(int(n), PARTS[low[j]]))))
         return j + 1
     pair = _pair(tokens, low, j, len(unit) if not cur and not pct and unit[:1] and unit[0] not in LENGTH else 0) if not times and unit[:1] != ("times",) else ()
-    if pair and (pair[0] == "of" and not pct and pair[1] <= n * Decimal(10) ** power or pct and pair[0] == "to"):
-        pair = ()   # "60 of 3" is no share
+    if pair and pair[0] == "of" and not pct and not cur and low[j] != "in" and pair[1] < n * Decimal(10) ** power:   # "60 of 3" is no amount
+        out.append(Figure("unread", text[start:pair[2]].strip(), start, pair[2]))
+        return next((k for k in range(j, len(tokens)) if tokens[k][0] >= pair[2]), len(tokens))
+    if pair and (pair[0] == "of" and not pct and low[j] == "in" and pair[1] <= n * Decimal(10) ** power or pct and pair[0] == "to"):
+        pair = ()   # "200 in 5 cities" is no share
     if not unit and not cur and not pct and not pair and not times:
         unit = _base(tokens, j)   # "5,000 of its employees" counts employees
     if lone:   # "60 m" is metres to one reader and millions to another
@@ -459,7 +455,7 @@ def _finish(text, tokens, low, out, start, j, n, power, cur, sign, pct, typed=Tr
         return j + 1
     out.append(Figure("figure", text[start:end].strip(), start, end, n=n, power=power, cur=cur or "", percent=pct, sign=sign, unit=unit,
                       counts=tokens[j][2] if unit and not times and tokens[j][2].casefold() != "of" else unit[0] if unit and not times else "",
-                      relation=relation, rate=rate, rated=rated, hedge=_hedge(text, start), typed=typed, pair=pair[:2], full=text[start:pair[2]].strip() if pair else "",
+                      relation=relation, rate=rate, rated=rated, typed=typed, pair=pair[:2], full=text[start:pair[2]].strip() if pair else "",
                       base=pair[3] if pair else _base(tokens, j + len(unit)) if pct else ()))
     if cur and rate and j < len(low) and rate[0] in MULTIPLIERS:   # "$2 for every million tokens" says no second amount
         while j < len(low) and low[j] not in MULTIPLIERS:
@@ -502,19 +498,30 @@ def length(q):
 
 
 def same_amount(a, b):
-    """The number, its multiplier, its currency and its percent sign. Not what it counts, and not which way it went: a plus or a
-    minus says that as "rose" and "fell" do, so bill_truth holds it to the source's own way (stance)."""
+    """The number, its multiplier, its currency and its percent sign. Two typed signs that point apart are two amounts."""
     return a.value == b.value and a.cur == b.cur and a.percent == b.percent and not (a.sign and b.sign and a.sign != b.sign)
 
 
+def units(words):
+    """The measures and multipliers among these words: ("month",) of "a month", ("million",) of "per million input tokens"."""
+    return {word for word in words if word in LENGTH or word in MULTIPLIERS}
+
+
+def named(text):
+    """Every measure of time a line names, however it names it: "daily", "a day", "20 days", "year over year", "$20/month"."""
+    return {EVERY.get(word.casefold()) or stem(word) for _, _, word, _ in _tokens(str(text))} & set(LENGTH)
+
+
 def same(a, b):
-    """Every part. What `a` counts must be among the words `b` counts; a figure that names nothing claims nothing."""
+    """Whether `b` is the amount `a` is, by arithmetic: "sixty" is 60, "half" is 50% and 1 in 2, "a week" is 7 days, "$20/month"
+    is $20 a month and 2,700 is among the "thousands". Never what it counts, and never which way it went."""
+    if worth(a)[:1] == ("many",):
+        its = worth(b)
+        return its == worth(a) or b.kind == "figure" and not b.percent and not b.pair and a.worth[1] <= b.value < a.worth[2]
     if "worded" in (a.kind, b.kind):
-        if a.kind == b.kind and a.said.casefold() == b.said.casefold():
-            return True
-        return bool(worth(a)) and worth(a) == worth(b)
-    if length(a) or length(b):
-        return bool(length(a)) and length(a) == length(b) and set(a.rate) <= set(b.rate)
+        return bool(worth(a)) and worth(a) == worth(b) or a.kind == b.kind and a.said.casefold() == b.said.casefold()
+    if length(a) or length(b):   # "60" alone may be sixty hours, and "60 people" may not
+        return length(a) == length(b) if length(a) or a.unit or a.cur or a.percent or a.kind != b.kind else a.value == b.value
     if a.kind != b.kind:
         return False
     if a.kind in ("year", "rank"):
@@ -523,91 +530,10 @@ def same(a, b):
         return a.said.casefold() == b.said.casefold()
     if a.percent != b.percent and worth(a)[:1] == worth(b)[:1] == ("share",):   # "50%" and "1 in 2" are one share
         return worth(a) == worth(b)
-    if not same_amount(a, b) or a.pair and a.pair != b.pair:
+    if not same_amount(a, b) or a.pair and b.pair and a.pair != b.pair:
         return False
-    if a.pair:   # "40 staff of the 60" and "40 of 60 staff" are one share: what they are of is put beside each other (bill_truth)
-        return True
-    if a.unit[:1] == ("times",):   # "10x cheaper" is not "10 times faster"
-        return b.unit[:1] == ("times",) and (not a.unit[1:] or not b.unit[1:] or bool(set(a.unit[1:]) & set(b.unit[1:])))
-    # "Per million tokens" says less than "per million input tokens", and "per million output tokens" says another thing.
-    if a.rate and not set(a.rate) <= set(b.rate):
-        return False
-    # "9% juniors" and "falls to 9%" are one percentage: a source that names no noun beside it contradicts none.
-    return not a.unit or a.percent and not b.unit or bool(set(a.unit) & set(b.unit))
-
-
-def softened(a, b):
-    """What `b` says of the same amount and `a` leaves out: "nearly", "a year", "of 60". "" when nothing is lost."""
-    if b.kind != "figure" or a.kind != "figure":
-        return ""
-    lost = [b.hedge] if b.hedge and b.hedge != a.hedge else []
-    if b.pair and not a.pair:
-        lost.append(b.full[len(b.said):].strip() if b.full.startswith(b.said) else b.full)
-    if b.rate and set(b.rate) - set(a.rate):
-        lost.append(b.rated)
-    return " and ".join(lost)
-
-
-def stance(text, q):
-    """(whether the line says this amount is a rise or a fall: "up", "down" or "", how it says so: "by", "to", "from" or ""):
-    ("down", "by") of "fell 9%" and "9% fewer", ("down", "to") of "fell to 9%", ("", "") of "9% are juniors"."""
-    if q.kind == "worded":
-        return ("up", "by") if q.worth[:1] == ("times",) and q.said.casefold() not in ("double", "triple") else ("down", "by") if q.said.casefold() in HALVED else ("", "")
-    if q.kind != "figure" or length(q):
-        return "", ""
-    text = str(text).replace("\u00a0", " ").replace("\u202f", " ")
-    tokens = _tokens(text)
-    low = [word.casefold() for _, _, word, _ in tokens]
-    first = next((k for k, row in enumerate(tokens) if row[0] >= q.at), None)
-    if first is None:
-        return "", ""
-    last = max(k for k, row in enumerate(tokens) if row[1] <= max(q.end, tokens[first][1]))
-    way = lambda word: "up" if word in _UP else "down" if word in _DOWN else ""
-    if q.sign:
-        return ("up" if q.sign == "+" else "down"), "by"
-    # What stands before it: "to 9%", "from 31%", past the words that only loosen it.
-    k = first - 1
-    if k >= 0 and low[k] in ("usd", "gbp", "eur"):
-        k -= 1
-    while k >= 0 and not tokens[k][3] and low[k] in ("just", "only", "about", "around", "nearly", "almost", "roughly", "some", "over", "under", "a", "an", "the", "than", "more", "less", "fewer", "another", "estimated") \
-            and (low[k] not in ("more", "less", "fewer", "over", "under") or low[k + 1] == "than" or low[k] in ("over", "under")):
-        k -= 1
-    if k > 0 and low[k] == "to" and low[k - 1] == "up":   # "up to 9%" loosens it, and "went up to 9%" is where it got to
-        return ("up", "to") if k > 1 and low[k - 2] in GOING and not tokens[k - 2][3] else ("", "")
-    role = low[k] if k >= 0 and not tokens[k][3] and low[k] in ("to", "from", "by") else ""
-    if role:
-        k -= 1
-    found = ""
-    for step in range(7):
-        if k < 0 or tokens[k][3] or low[k] in ("and", "but", "while", "whereas", "or"):
-            break
-        if way(low[k]) and (low[k] not in _BESIDE or step == 0 and (role or q.percent or q.cur or q.unit[:1] == ("times",))) and not (low[k] in ("up", "down") and low[k + 1:k + 2] == ["to"] and role != "to"):
-            found = way(low[k])
-            break
-        if any(letter.isdigit() for letter in low[k]) and not (role == "to" and k and low[k - 1] == "from"):
-            break
-        k -= 1
-    if not found:   # A label opens on the change it names: "Rise in monthly sales, among sales staff" over "7%".
-        opens = first
-        while opens and not any(letter.isdigit() for letter in low[opens - 1]) and not any(letter in ".!?;:" for letter in text[tokens[opens - 1][1]:tokens[opens][0]]):
-            opens -= 1
-        if way(low[opens]) and low[opens] not in _BESIDE and low[opens + 1:opens + 2] == ["in"] and opens + 1 < first:
-            found = way(low[opens])
-    if not found and not role:
-        for step, k in enumerate(range(last + 1, min(last + 4, len(tokens)))):
-            if tokens[k - 1][3] or low[k] in ("of", "in", "and", "but", "while", "or", "to", "from", "who", "that", "which") or any(letter.isdigit() for letter in low[k]):
-                break
-            if way(low[k]) and not (low[k] in _BESIDE and step):
-                found = way(low[k])
-                break
-    number = lambda k: 0 <= k < len(tokens) and not tokens[min(k, first - 1) if k < first else k - 1][3] and bool(re.match(r"[^\w\s]?\d", low[k]))
-    if not found and low[last + 1:last + 2] == ["to"] and (role == "from" or not role and q.percent and number(last + 2)):   # "9% to 31%"
-        return "", "from"
-    if not found and role == "to" and q.percent and number(first - 2):
-        return "", "to"
-    if role == "to" and not found:
-        return "", "to" if first > 2 and "from" in low[max(0, first - 6):first] else ""
-    return (found, role or "by") if found else ("", "")
+    # "3x" is a multiple, and "3" is a count.
+    return (a.unit[:1] == ("times",)) == (b.unit[:1] == ("times",)) or not a.unit
 
 
 def plain(n):

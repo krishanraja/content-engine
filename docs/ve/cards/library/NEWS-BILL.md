@@ -69,7 +69,7 @@ included: each quote, figure and picture beside the entry and the address it is 
 the routine check (`compare these words with the source`), and the receipts keep them under `compare`. **`look at this`** lines come only when something is in
 doubt: a quote that was cut, a figure its source's entry does not hold, a picture nobody has a page for, a mark beside
 words that name nobody. A piece that records everything it prints gets none, so stop at each one. Both kinds are also
-cards, and `scripts/post-pack/build.py` refuses the set until each has a yes. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
+cards, and nothing leaves the folder until each has a yes ("Every way out", below). For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
 the middle is right. For a cut quote, read what was left out, which the line gives in full, and lengthen the quote when
 the meaning moved. The code cannot open a page, so whether the page says what the piece recorded is yours to settle.
 
@@ -220,16 +220,27 @@ drawn. It is never simply the first of a list.
 
 ### Every value it prints
 
-Code cannot prove that a caption means what its source means. So this look holds two lines, and says which is which.
+Code cannot tell what a caption means, and this look no longer tries to. It compares words, and every printed line is one
+of three things:
 
-1. **What a machine can compare, it compares whole.** Every number in the figure, its caption and its period is looked for in
-   the source's recorded sentence, in every part, and a number that is there in another form is refused. A number in a
-   headline, or in the rest of a slide, is looked for in everything the piece records.
-2. **What it cannot compare, a named reader answers, and nothing is filed until they have** ("The cards", below).
+| The line is | When | What happens |
+|---|---|---|
+| **The source's own words** | It is an unbroken run of the recorded sentence. Case, quotation marks and the last full stop do not count | Its card says so. Where the sentence says more than was printed, the card marks the words that were left out, and says first when one of them turns or limits it ("not", "only", "until") |
+| **Reworded** | Anything else, however close and however fair | It is allowed. Its card always opens "These are our words, not the source's.", with the source's sentence under it, the words we added marked in ours and the words we left out marked in the source's. There is no list of safe wordings |
+| **Refused** | A machine can be sure it is wrong | A number, unit, currency, scale, date or year that is in neither the recorded sentence nor its source line; a name that is in neither; a cut quote that drops a word that turns it round; a picture, bar or timeline out of scale |
 
-**A misread of a figure, its caption or a quote on a cover or a slide can be filed only when a named reader looked at the
-source's own words beside the picture and said yes.** That is the whole of the promise. It does not say that no misread is
-possible, and no passing check here says so either.
+**A number needs a sentence on record.** Give each figure its source's whole sentence (`image_led.figure.sentence`, a slide's
+`data.sentence`), unless the source line itself gives the number; a number in a headline needs one there too, or in the
+`facts` of its source's entry (`{"title", "producer", "published", "url", "facts": ["the whole sentence"]}`). With none, the set is refused. A number of the publication's own, which no source gives ("3 things to do", "three companies" over their three marks), is refused
+too until the piece owns it: list the printed words in the facts' `our_numbers` (`"our_numbers": ["3 things to do"]`). Its card
+then opens by saying the piece records no source for it, and a named reader decides whether one should stand behind it.
+
+So "31% rise in junk" from "Junk made up 31% of questions" is not refused. It is a reworded line, its card marks "rise", and
+a named reader says no.
+
+**A figure, its caption or a quote on a cover, a slide, a landing or an article figure can be filed only when a named reader
+looked at the source's own words beside it and said yes.** That is the whole of the promise. It does not say that no
+misread is possible, and no passing check here says so either.
 
 **One reader of numbers.** Every amount goes through `scripts/covers/bill_numbers.py`, which keeps its parts separate:
 
@@ -237,24 +248,27 @@ possible, and no passing check here says so either.
 |---|---|---|
 | Multiplier, currency, percent sign, unit | "2.7bn" and "two point seven billion" | 60 million and 60 trillion; $5 and £5; 40 hours and 40 days |
 | The second number | "3 of 60", "3 in 60", "3 out of 60" and "3/60"; "9 to 1" | 3 of 6; 1 in 5 and 1 in 10 |
-| The rate, all of it after "per" | "$2 per million input tokens" | $2 per million output tokens; 5 a day and 5 a week |
+| The rate, all of it after "per" | "$2 per million input tokens" | $2 per billion input tokens; 5 a day and 5 a week. "Output" for "input" is a word, so it is marked on the card |
 | A period | "7 days" and "a week" | 7 days and 30 days; 6 weeks and 6 years |
 | An amount in words | "one in fourteen" and "1 in 14"; "half", "50%" and "1 in 2"; "tripled" and "3x" | tripled and quadrupling; one in ten and nine in ten |
-| The way it went | "fell 9%", "−9%" and "9% fewer" | up 9% where it fell; "9% are junior" where the share fell by 9%; fell 9% and fell to 9%; from 31% to 9% and from 9% to 31%; 60% off and 60% of |
-| A word that sets a side | "over 3 million" and "more than 3 million" | more than and less than; at least and at most; passed and nearly |
+| A scale in words | "thousands" and 2,700; "billions" and $4 billion | "thousands" and 400 |
+| A year | the year the recorded sentence gives | another year than that sentence's own, even the year of the page |
+
+Which way a change went, "up to" or "at least", and what a number counts are not in this table on purpose: they are words, so
+they are marked on the card and a reader judges them. Two typed signs that differ (+7% and −7%) are arithmetic, and refused.
 
 An amount that cannot be read in full is refused. The rules are in `scripts/covers/bill_truth.py`, `bill_letters.py` and
-`cover_facts.py`. The words they look for ("rose", "not", "only") can refuse a value and never let one in.
+`cover_facts.py`. The few words they look for ("not", "only") can refuse a cut quote or warn a reader, and never let one in.
 `tests/news_bill_tricks_test.py` keeps the wrong values earlier judges got through, and `tests/news_bill_property_test.py`
 builds thousands of small pieces from a world whose truth it knows and looks for new ones. Both show what was tried, not
 that nothing is left.
 
 | Value | The field it comes from | With no field, or a wrong one |
 |---|---|---|
-| A figure on a cover | `image_led.figure`: `value`, `caption`, `source`, and `sentence` when the source's title does not hold it | No source: refused. A number the recorded sentence has in another form, in any part of the table above: refused. A number the recorded `sentence` does not have: refused. No `sentence` recorded: a `look at this` line says so, names any other figure in the source's title, and its card says that nothing is recorded |
-| A number, year or rank in a headline, or in the rest of a slide | Any sentence, fact, title or date the piece records | A recorded number in another multiplier or currency, or going the other way: refused. One nothing records: a `look at this` line and a card |
+| A figure on a cover | `image_led.figure`: `value`, `caption`, `source`, and `sentence` when the source's title does not hold it | No source: refused. A number the recorded sentence has in another form, in any part of the table above: refused. A number the recorded sentence, or the title that gives the figure, does not have: refused. Nothing recorded gives any of its numbers: a `look at this` line says so, names any other figure in the source's title, and its card says that nothing is recorded |
+| A number, year or rank in a headline, or in the rest of a slide | Any sentence, fact, title or date the piece records | A recorded number in another multiplier or currency, or another year than its own sentence gives: refused. One nothing records: a `look at this` line and a card |
 | A number on a slide | `data.rows[0].n`, equal to the first figure of the slide's own headline; `data.source`; `data.sentence` | Another number than the headline's: refused. An amount that cannot be read in full: refused |
-| A bar and its whole | `data.whole`: `words`, `number`, `unit`, and the slide's words say the same share | No `whole`: the number is set large with no bar, and a why slide leaves `data` off. A whole the words do not say, a rise, a fall or a change: refused |
+| A bar and its whole | `data.whole`: `words`, `number`, `unit`, and the slide's words say the same share | No `whole`: the number is set large with no bar, and a why slide leaves `data` off. A whole the words do not say: refused, and that is every rise, fall or change |
 | The label at the end of a scale | `data.whole.number` and `data.whole.unit`, printed in full | There is no other way to write one: `rows[0].label` and a bare `data.of` are refused |
 | A date | The named source's own entry, read whole: `9 April 2026`, `9th April 2026` or `2026-04-09` | Another day, month or year, `09/04/2026` (two days to two readers), or more than the entry says: refused. An entry with no date: refused |
 | An outlet, on the source line or in the words ("per CNBC", "Reuters reports") | The same entry | A name that is not that source's: refused |
@@ -263,45 +277,108 @@ that nothing is left.
 | A company's mark | Its file in `cover.rows`, `cover.strip` or `tools`, and the words beside it, or `logo_names` | Words that name another company, a file named for another, a solid block: refused. Words that name nobody: a `look at this` line |
 | A picture and its licence | `artist`, `license` (one exact name from the list above) and `file_page`; or `made_for` | No record, or one more word beside the licence: refused. The same picture twice in a deck: refused |
 | The number of a numbered slide | `why`: `n` and `of` | Two slides with one number, or a count that does not go up by one: refused |
-| A number on an article figure | The article, in every part | A number the article does not give, whole and going the same way, with the words of its own label: refused. Figures have no receipt, so no card: `figure_check.py` prints the article's sentence beside each for you to compare |
+| A number on an article figure | The article, in every part | A number the article does not give in every part: refused. Each statement has a card, with the article's sentence under it |
 | A dated line on an article figure | Its dates | Set at equal steps when the dates are not equally far apart: refused, with the spacing to use, unless the figure says "Not to scale" |
-| A bar on an article figure | `data-figure`, `data-whole` and `data-of` on the bar (`data-unit` for a count), and one sentence of the article that says that share | Any of them missing: refused, so take the bar off and set the number large. A solid part of another width, or two parts with no names: refused |
+| A bar on an article figure | `data-figure`, `data-whole` and `data-of` on the bar (`data-unit` for a count), and one sentence of the article that says that share | Any of them missing: refused, so take the bar off and set the number large. The solid part is measured in the drawn picture, and one that is not that share is refused, whatever style made it so. The names of its two parts are on its card |
+| Any other drawn shape on an article figure | None | Refused: a shape that is not a bar with its number could say a size nobody checked |
 | The largest words on a page | Something the page has not said yet | A repeat of the headline, the caption, the step or the quote: refused |
-| A landing's figure | What he says in that cut, in digits or in words | A figure he never says, or says in another form of the table above: refused, naming the nearest he does say. It is printed beside his words for you to compare, and has no card. A landing with no figure is his own signed line and gets no check |
+| A landing's figure | What he says in that cut, in digits or in words | A figure he never says, or says in another form of the table above: refused, naming the nearest he does say. It has a card like any other figure, kept beside the finished cut. A landing with no figure is his own signed line and gets no check |
 | A caption's words | The take's transcript, in order | Nothing typed reaches a caption. The cut is heard against its script (`AGENTS.md`, "Start route", 6) |
 | A letter | The two typefaces | One that neither holds: refused by every maker, article figures and the email included. An accent or a tail that touches what is beside it: refused |
 
-**What this cannot do.** It cannot tell whether the right number is printed about the right thing: "60 trillion tokens at one
-firm" and "at every firm" hold the same number, so the card shows the words the recorded sentence does not have and a reader
-decides. It does not know whether a source's page says what the piece recorded: a sentence recorded wrong by hand passes every
-check, and only the reader who opens the link can see it. It cannot tell whether a reader did open it: the answer keeps their
-name and the day. It takes some honest lines for wrong ones: "homes" for a source's "households" beside a plain count.
-Print the source's own words there. A sentence with no number and no quotation
-in it ("Then the firm backed down") has no card: it is held to the article's own fact check, so take it from the checked article. Article figures, a cut's
-landing and the weekly email have no cards at all: the first two are compared by machine and printed for you to read, and the
-email's words are the edition's own, checked where it is written. It does not know every company or every outlet: a name on none of its
-lists is put to a person or not seen. A cut that turns a sentence round with none of the words it looks for is shown to a
-person with what was left out, and is not refused.
+**Our own test as a source.** A test the publication ran is a source like any other. Record it in `sources` as an object:
+
+```json
+"our-test": {"test": "the same four work questions put to Claude, ChatGPT and DeepSeek three times each",
+             "date": "23 October 2026", "by": "<who ran it>",
+             "file": "docs/plans/2026-10-23-friday/test-results/answers.md", "sha256": "<that file's sha256>"}
+```
+
+The file is in this repository and must still have that sha256, so a result changed afterwards is no longer the source. The
+line on the page reads "Our own test, 23 October 2026". It takes the same cards as anybody else's page, and a recorded
+sentence that is not in the file word for word is said so on its card.
+
+**What this cannot do.** It does not judge what words mean, so whether a reworded line is fair rests on the reader of its
+card. It does not know whether a source's page says what the piece recorded: a sentence recorded wrong by hand passes every
+check, and only the reader who opens the link can see it. It cannot tell whether a reader did open it, or whether the name
+on an answer is theirs: the answer keeps the name and the day. A sentence with no number and no quotation in it ("Then the
+firm backed down") has no card: it is held to the article's own fact check, so take it from the checked article. The weekly
+email's words are the edition's own, checked where it is written. It does not know every company or every outlet: a name on
+none of its lists is put to a person or not seen. It knows a file by its bytes and by the mark inside it, so a picture that
+another program has saved again is not known unless it lies beside its receipt.
 
 ### The cards
 
-`covers.json`, `bill-carousel.json` and `carousel-receipt.json` hold `cards`: one for each figure, quote, photograph, mark and
-doubt, with the words as they are printed, the whole recorded sentence, the source with its date and link, the words the page
-adds, the doubts, and the pictures that carry it. A headline that states a number has one too.
+`covers.json`, `bill-carousel.json` and `carousel-receipt.json` keep the claims of each picture, and the cards are worked out
+from those: one for each figure, quote and photograph, with the words as they are printed, the recorded sentence, the source
+with its date and link, the words added and left out marked in both, the doubts, and the pictures that carry it. A headline
+that states a number has one too. A cut and an article figure keep theirs in a file of the same name ending
+`.bill-cards.json`. Editing or emptying the list in a receipt changes nothing: the claims' sha256 is inside each picture.
 
-- **A reader answers each one by its id and in their own name**, after opening the link. There is no way to answer them all at
-  once, and a name that names nobody ("the editor", "someone") is refused. A session writes its own name. It writes Krish's
-  only when he answered that card himself.
+- **In the order a busy person needs.** Reworded lines first, then sentences cut short, then the source's own words, then
+  pictures, then one single card for every company mark of the set. A claim printed on five pictures is one card. The
+  crop is asked about only when it cuts the subject the picture's record names. A set of covers takes two or three cards and
+  a carousel two to five, on the ten real pieces tried on 28 December.
+- **A person answers each one by its id and in their own name**, after opening the link. There is no way to answer them all at
+  once, and a name that names nobody ("the editor", "someone", "Claude", "the judge") is refused. No session, builder or judge
+  ever answers one, in any name.
 - **The answers are kept in `bill-answers.json` beside the receipts.** An answer is bound by sha256 to the printed words, the
   recorded sentence and the exact pictures. Change a word, a sentence or a pixel and that card is asked again; draw the same
   thing twice and it is not.
-- **`scripts/post-pack/build.py` refuses a set with a card that has no yes** and prints each one. It also refuses a picture its
-  receipts did not draw. Every finished file carries the look's name inside it (no pixel changes), so a picture copied away from
-  its receipt is refused too. A picture that another program has saved again loses that name, and the gate cannot see it. The answers are packed beside the covers.
-  `scripts/post-pack/piece_manifest.py` holds a carousel to the same answers, so its `carousel_receipt` is given as a path.
 - **The private pages show each card beside its picture**: `bill_cards.py --page`, the carousel's `--report`, and the pack's
   review. They show who answered and when. None of them can answer a card.
 - A set in any other look has no cards and is not asked for any.
+
+### When a person answers
+
+After the set or the cut is drawn, checked and judged, and before it goes anywhere: before it is filed, sent, archived, put in
+the piece manifest, or built into a cut. Run `python3 scripts/covers/bill_cards.py FOLDER`, open each link, and give each card
+its answer with the command it prints, in the name of the person who read it.
+
+- **Covers and thumbnails** (cover-art step 6): the folder `make_covers.py` wrote.
+- **Thumbnail options** (thumbnail-designer step 6): the folder of each option, before its review copy goes to Drive. When the
+  picked option is drawn again, only a card whose words or pictures changed is asked again.
+- **A cut** (produce-video step 5): the folder the cut was rendered to. A cover is answered before it is built into a
+  cut, and the new file keeps the cards and the answers of both.
+- **A carousel**: the folder `carousel_make.py` wrote. **An article figure**: the folder its PNG was drawn in.
+
+### Every way out
+
+One function, `bill_cards.gate` (`refusal` is the same as one message), stands on every route by which a drawn file leaves its
+working folder. It knows a file of this look by its sha256 in a receipt, by the mark inside the file, and by the note
+this machine keeps of where each file was drawn (`.cache/news-bill-drawn/`), so a renamed or copied file is still known, and it opens
+a page or a zip and asks the same of each picture set inside. A file of any other look goes through as it always did. `tests/news_bill_routes_test.py` reads every script here that copies, sends, embeds or
+writes a file, and fails when one is in neither table.
+
+| Way out | What leaves by it | What it does with an unanswered card |
+|---|---|---|
+| `scripts/post-pack/send.py` | any folder or file, to the library and so to Drive | the plan, `--dry-run` included, and the send both stop |
+| `scripts/post-pack/build.py` | a post's pack: covers, slides, cuts, figures | the pack is not built |
+| `scripts/post-pack/piece_manifest.py` | every asset kind, as a sha256, to Growth | the draft stops; so does filing an off-day post. SPEC may name the folders of its receipts in `receipts` |
+| `scripts/covers/cover_in_cut.py` | a cover built into a cut | the cut is not made. The new cut carries the cover's claims and answers |
+| `scripts/velib/filing.py` | a finished ve cut | `ve file` stops, its dry run included |
+| `scripts/quick-edit/archive.py` | cuts, to the library's archive | the archive stops |
+| `scripts/quick-edit/snackable.py`, `scripts/quick-edit/share.py` | a shorter or a smaller copy of a cut | the copy is not made. The new file carries the claims and answers |
+| `scripts/post-pack/publish_manager.py` | pictures and cuts on the day's publish page | the page is not written |
+| `scripts/post-pack/judge_assets.py` | pictures and cuts, to the judges | nothing is sent |
+| `scripts/post-pack/board_session.py` | a picture on the piece's board | it is not added |
+| `scripts/post-pack/saturday_note.py` | the Saturday note's image | the note is not made |
+| `scripts/pages/thumb_options.py` | thumbnail options, to the synced Drive folder | they are not written |
+
+These handle files too, and nothing leaves by them:
+
+| Why it is no way out | Scripts |
+|---|---|
+| It draws or writes into the piece's own working folder | `scripts/covers/make_covers.py`, `scripts/covers/news_bill.py`, `scripts/covers/layout.py`, `scripts/covers/proof.py`, `scripts/covers/cover_outputs.py`, `scripts/covers/bill_cards.py`, `scripts/library/make_piece.py`, `scripts/library/bill_carousel.py`, `scripts/carousel_make.py`, `scripts/pages/render_figure.mjs`, `scripts/pages/card.py`, `scripts/velib/compile.py`, `scripts/velib/receipt.py` |
+| It writes a private page or packet for a person to review, never a file to publish | `scripts/carousel_review.py`, `scripts/post-pack/pack_cover.py`, `scripts/post-pack/pack_review.py`, `scripts/velib/packet.py`, `scripts/velib/proof.py`, `scripts/velib/signoffs.py`, `scripts/velib/eyeline_review.py`, `scripts/velib/lab.py`, `scripts/calendar/make_calendar.py`, `scripts/standards_checkin.py`, `scripts/post-pack/plan_scene.py` |
+| It carries no picture of this look: words only, web addresses, the channel's own art, or another look's drawer | `scripts/post-pack/daily_note.py`, `scripts/pages/broadcast.py`, `scripts/channel-kit/build.py`, `scripts/channel-kit/profiles.py`, `scripts/pages/brand.py`, `scripts/pages/build.py`, `scripts/pages/receipt.py`, `scripts/pages/video_card.py`, `scripts/pages/skins/*` |
+| It hands its files to `send.py`, which asks, and which looks at the pictures set inside the email too | `scripts/produce_day.py`, `scripts/edition/edition.py`, `scripts/edition/template.py` |
+| It reads or records a file and sends none | `scripts/post-pack/visual_gate.py`, `scripts/post-pack/making.py`, `scripts/post-pack/board_materials.py`, `scripts/repeat_gate.py`, `scripts/post-pack/buttons_in_browser.py`, `scripts/check_skill_core.py`, `scripts/validate-skills.py`, `scripts/recover_research.py`, `scripts/gen-repo-map.mjs`, `scripts/windowless.ps1` |
+| It brings files in, or carries what already came from Drive | `scripts/post-pack/working.py`, `scripts/post-pack/photos.py`, `scripts/post-pack/recording_match.py`, `scripts/recordings-upload.ps1`, `scripts/library-sync.ps1` |
+| It makes part of a cut, before the cut is filed | `scripts/quick-edit/hyperframes_film.py`, `scripts/quick-edit/intro.py`, `scripts/quick-edit/kit.py`, `scripts/quick-edit/make.py`, `scripts/quick-edit/music.py`, `scripts/quick-edit/story_io.py`, `scripts/quick-edit/syncnet_fetch.py`, `scripts/velib/character_library.py`, `scripts/velib/clone_voice.py`, `scripts/velib/codex_route.py`, `scripts/velib/depth.py`, `scripts/velib/designlock.py`, `scripts/velib/faceflags.py`, `scripts/velib/fonts.py`, `scripts/velib/matte.py`, `scripts/velib/matte_pod.py`, `scripts/velib/maxine_pod.py`, `scripts/velib/sfx.py`, `scripts/rotate-runner-signing-key.ts` |
+
+What this cannot stop: a person who drags a file into Drive or a platform by hand, and a program that calls the engine's upload
+address itself. Neither passes through this repository's scripts.
 
 ### What a refusal means
 
@@ -334,13 +411,16 @@ adds, the doubts, and the pictures that carry it. A headline that states a numbe
 | `needs its whole named in full` | Write `data.whole` with `words`, `number` and `unit`, or leave the bar out |
 | `label is gone` | The unit stands in `data.whole.unit`, so the scale and the words cannot differ |
 | `no reader has answered this card` | Open its link, read the sentence, and answer it by its id ("The cards", above) |
-| `was drawn before its cards were kept`, `is not a picture its receipts ... drew`, `its receipt is not beside it` | Draw the set again in this look, and file the files it wrote |
-| `as if it were a share, and the source says it is a fall of that much` | Say the change: "down 9%", not "9%" |
+| `was drawn before its cards were kept`, `is not a picture its receipts ... drew`, `its receipt is not beside it`, `prints other claims than its receipt lists` | Draw the set again in this look, and file the files it wrote |
+| `the source's sentence says 2023` | Print the year the recorded sentence gives, or record the sentence that gives this one |
+| `is drawn solid over 80.0% of its length`, `is a drawn shape that is not a bar with its number` | An article figure draws bars with their numbers and nothing else: take out the style or the shape |
+| `and no sentence the piece records says so` | Record the source's whole sentence that gives the number, or print the number on record. A number of our own goes in `our_numbers` |
+| `is the publication's own test and leaves out` | Record the test whole: "Our own test as a source", above |
 | `does not say 3 of 6, and says 3 of 60` | Print both numbers as the source has them |
 | `the dated line sets its dates at equal steps` | Use the spacing the message gives, or say "Not to scale" on the figure |
 | `opens on the number the story turns on` | A story with no number runs as `--set piece-words-nb` |
 | `date is "13 November 2026"`, `thumbs is missing`, `sources.s1 needs` | Every field that is missing or in another shape is listed in one run: write each as its line shows |
-| `is never a share of a whole` | A rise, a fall or a change: leave `data.whole` out, and the number is set large |
+| `so a reader could not tell what the bar is a share of` | Say the share in the slide's words. A rise, a fall or a change is none: leave `data.whole` out, and the number is set large |
 | `states no figure` | The number a slide draws is the first figure of its own headline |
 | `cannot be read in full as an amount` | Write the number, its multiplier and its unit: `60 trillion`, `$2.7 billion`, `31%` |
 | `its source's recorded entry says` | Open the page and correct whichever is wrong, the figure or the entry |
@@ -592,8 +672,9 @@ and its band on his chin.
   `<div class="bar" data-figure="31%" data-whole="100%" data-of="searches"><i style="width:31%"></i></div>` and
   `<div class="parts"><span>opened a result</span><span>did not</span></div>`. A count adds `data-unit`. **A rise, a fall or a
   change never takes a bar**: "30% fewer queries" is set large with none. `figure_check.py` refuses a bar without its fields,
-  a number the article does not give in every part and a letter the typefaces do not hold, and prints the sentence of the
-  article each number is from. A figure already drawn with `figure.css` is not touched. `render_figure.mjs` measures the words
+  a number the article does not give in every part and a letter the typefaces do not hold. `render_figure.mjs` measures each
+  bar in the picture it drew against its number, refuses any other drawn shape, and keeps the figure's cards beside the PNG
+  (`<name>.png.bill-cards.json`), which are answered like a cover's. A figure already drawn with `figure.css` is not touched. `render_figure.mjs` measures the words
   of a News Bill figure once its typefaces are loaded, and refuses a number that runs past the page's margin, naming it and by how many px. A figure that also goes in the
   Saturday email is shown at under a third of its width on a phone: name `phone` on the page (`<html class="lilac phone">`)
   and no line is set under 46 px, which is 13 px there.

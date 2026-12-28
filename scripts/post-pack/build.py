@@ -643,38 +643,23 @@ def reader_cards_or_refuse(planned):
     adds. A set in any other look is not touched."""
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
     import bill_cards
-    homes, loose, lost = {}, [], []
-    for item in planned:
-        source = item.get('source')
-        if source is None or source.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.webp', '.json'):
-            continue
-        home = next((folder for folder in (source.parent, *([source.parent.parent] if source.parent.name == 'carousel' else []))
-                     if bill_cards.receipts(folder)), None)
-        if source.suffix.lower() == '.json':
-            if home and source.name in bill_cards.RECEIPTS:
-                homes.setdefault(home, {})
-        elif home:
-            homes.setdefault(home, {})[item['source_hash']] = item['path']
-        elif bill_cards.marked(source):
-            lost.append(f'{item["path"]} was drawn in the News Bill, and its receipt is not beside it: file it from the folder it was drawn in')
-        elif re.fullmatch(r'slide[-_ ]?\d+', source.stem, re.I) or re.search(r'\bslide[-_ ]?\d+', item['name'], re.I):
-            loose.append(item['path'])
-    if not homes and not lost:
-        return []
-    found = lost + [problem for home, files in homes.items() for problem in bill_cards.problems(home, files)]
-    found += [f'{path} is a slide with no receipt beside it, in a pack drawn in the News Bill: file it from the folder it was drawn in' for path in loose]
+    found, homes = bill_cards.gate([(item['path'], item['source']) for item in planned if item.get('source') is not None])
     if found:
-        where = ' or '.join(str(home) for home in homes) or 'FOLDER'
         raise PackError('a set in the News Bill look is filed only when a named reader has compared every figure, quote and picture with its '
-                        f'source. {len(found)} to settle:\n' + '\n'.join(found) + '\nAnswer each with: python3 scripts/covers/bill_cards.py '
-                        + where + ' --answer ID --by "NAME" --yes (or --no "what is wrong"). Keep any other picture outside that folder')
+                        f'source. {len(found)} to settle:\n' + '\n'.join(found) + '\n' + bill_cards.HOW.format(' or '.join(str(home) for home in homes) or 'FOLDER')
+                        + '. Keep any other picture outside that folder')
     added = []
-    for number, home in enumerate(homes):
-        answers = home / bill_cards.ANSWERS
+    for answers in dict.fromkeys(path for home in homes for path in sorted(home.glob('bill-answers*.json'))):
         if answers.is_file():
-            name = bill_cards.ANSWERS if not number else f'bill-answers-{number + 1}.json'
+            name = bill_cards.ANSWERS if not added else f'bill-answers-{len(added) + 1}.json'
             added.append({'kind': None, 'logos': [], 'evidence': None, 'section': COVERS, 'name': name, 'path': f'{COVERS}/{name}', 'source': answers,
                           'purpose': 'Who compared each figure, quote and picture with its source, and on what day.', 'source_hash': sha256_of(answers)})
+    # A cut or an article figure keeps its cards in a file of its own, which goes with it.
+    for item in planned if homes else []:
+        cards = item['source'].with_name(item['source'].name + bill_cards.BESIDE) if item.get('source') is not None else None
+        if cards is not None and cards.is_file():
+            added.append({'kind': None, 'logos': [], 'evidence': None, 'section': COVERS, 'name': item['name'] + bill_cards.BESIDE, 'path': f'{COVERS}/{item["name"]}{bill_cards.BESIDE}',
+                          'source': cards, 'purpose': 'What this picture prints, with the sentence each line is from.', 'source_hash': sha256_of(cards)})
     return added
 
 

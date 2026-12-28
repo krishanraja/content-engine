@@ -722,8 +722,8 @@ def news_bill(facts_file, set_name, out_dir, deck, pack_only):
     ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
     (out_dir / 'post-pack-files.json').write_text(json.dumps(post_pack_entries(set_name, ordered, out_dir, []), indent=1), encoding='utf-8')
     cards = bill_carousel.cards(records)
-    records = [{key: value for key, value in record.items() if key != 'claims'} for record in records]
     (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records, 'cards': cards}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    bill_carousel.remember(out_dir)
     for path in written:
         print(f'Wrote {path}')
     for note in bill_carousel.compare_with(records):

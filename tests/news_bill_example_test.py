@@ -87,7 +87,7 @@ class NewsBillExampleTest(unittest.TestCase):
                        'This series needs a coloured photograph for a number cover', 'No licence is on record', 'overflows at the smallest size (',
                        'draws a mark in one ink', 'sets a second colour inside its own shape', 'only names the companies whose logos stand under it', 'Tried on this slide, and it stands', 'the labels of the scale run into each other', "the source's own entry gives",
                        'compare these words with the source',
-                       'has no logo file in the piece', 'needs its whole named in full', 'is never a share of a whole', 'label is gone', 'cannot be read in full as an amount',
+                       'has no logo file in the piece', 'needs its whole named in full', 'so a reader could not tell what the bar is a share of', 'label is gone', 'cannot be read in full as an amount',
                        'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',
                        'the counter outweighs the headline', "has other words beside the licence's own name", 'states no figure', "its source's recorded entry says",
                        'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',

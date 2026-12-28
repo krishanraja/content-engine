@@ -8,7 +8,10 @@ at 1.5 Mbps loses nothing a viewer would see on a talking-head Short.
 
     python3 share.py in.mp4 out.mp4 [--cap-mib 29] [--audio-kbps 128]
 """
-import argparse, json, os, subprocess, tempfile
+import argparse, json, os, subprocess, sys, tempfile
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'covers'))
+import bill_cards  # noqa: E402
 
 
 def probe_seconds(path):
@@ -19,6 +22,9 @@ def probe_seconds(path):
 def share_copy(src, dst, cap_mib=29.0, audio_kbps=128):
     """Two-pass x264 at the bitrate the cap allows. Returns what it wrote."""
     src, dst = str(src), str(dst)
+    held = bill_cards.refusal([(os.path.basename(src), src)])
+    if held:
+        raise SystemExit(held)
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     secs = probe_seconds(src)
     budget_kbps = cap_mib * 1024 * 1024 * 8 / 1000 / secs * 0.96  # 4% for container and rate wobble
@@ -34,6 +40,7 @@ def share_copy(src, dst, cap_mib=29.0, audio_kbps=128):
         v_kbps = int(v_kbps * cap_mib / size * 0.95)
     if size >= cap_mib:
         raise SystemExit(f'{dst} is {size:.1f} MiB, over the {cap_mib} MiB cap')
+    bill_cards.carry_from(dst, src)
     return {'file': dst, 'seconds': round(secs, 2), 'video_kbps': v_kbps, 'mib': round(size, 2), 'cap_mib': cap_mib,
             'attempts': attempt + 1}
 

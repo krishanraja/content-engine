@@ -373,12 +373,34 @@ def carousel_problems(spec, base=Path('.')):
     if carousel_format.look_of(carousel_format.rules(), rec.get('set'))[1] == 'news-bill':
         # Its figures, quotes and pictures are compared with their sources by a named reader, one card at a time.
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
-        import bill_cards
         if home is None:
             out.append('the carousel receipt is given as an object, so nobody can read who compared its cards with their sources: give '
                        '"carousel_receipt" as the path of carousel-receipt.json, which keeps bill-answers.json beside it')
-        else:
-            out += bill_cards.problems(home.parent, {a.get('sha256'): a.get('name') for a in slides})
+    return out
+
+
+def reader_problems(spec, base=Path('.')):
+    """Why SPEC's assets may not be handed to Growth yet: any one drawn in the News Bill look, a cover, a thumbnail, a slide, a cut
+    or a figure, needs a named reader's answer to each of its cards (scripts/covers/bill_cards.py). An asset here is only a
+    sha256, so it is looked up in the receipts of the folders SPEC names ("receipts": ["covers", ...] and its carousel receipt),
+    beside SPEC, and wherever it was drawn on this machine. When the News Bill is the look every piece is drawn in, a picture that
+    none of those knows is refused too."""
+    scripts = Path(__file__).resolve().parents[1]
+    sys.path[:0] = [str(scripts), str(scripts / 'covers')]
+    import bill_cards
+    import look
+    base, named = Path(base), spec.get('receipts') or []
+    named = [named] if isinstance(named, str) else [one for one in named if isinstance(one, str)]
+    carousel = spec.get('carousel_receipt')
+    homes = [base / one if (base / one).is_dir() else (base / one).parent for one in [*named, *([carousel] if isinstance(carousel, str) else [])]]
+    homes += [base, *(path.parent for name in (*bill_cards.RECEIPTS, f'*{bill_cards.BESIDE}') for path in sorted(base.glob(f'*/{name}')))]
+    shas = {a.get('sha256'): str(a.get('name')) for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')}
+    held = bill_cards.refusal([], shas=shas, homes=homes)
+    out = [held] if held else []
+    if look.config()['default'] == bill_cards.LOOK:
+        known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
+        out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts"' for sha, name in shas.items()
+                if sha not in known and bill_cards.drawn_at(sha) is None and asset_spec.asset_kind(name) not in VIDEO_ASSETS]
     return out
 
 
@@ -422,6 +444,9 @@ def draft(spec, base=Path('.')):
     held = carousel_problems(spec, base)
     if held:
         raise ManifestError('the carousel is not approvable:\n  ' + '\n  '.join(held))
+    unread = reader_problems(spec, base)
+    if unread:
+        raise ManifestError('\n  '.join(unread))
     stopped, _ = repeat_problems(spec, base)
     if stopped:
         raise ManifestError('the repeat gate holds it:\n  ' + '\n  '.join(stopped))
@@ -683,7 +708,11 @@ def offday_caption_problems(receipt, spec, item):
 def offday_file_problems(spec, folder):
     """Why an asset's file is not the one SPEC names: it is missing, outside the post folder, or its bytes moved. A video
     also needs the receipts send.py asks for before it files one."""
-    out = []
+    scripts = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(scripts / 'covers'))
+    import bill_cards
+    held = bill_cards.refusal([(a.get('name'), folder / a['file']) for a in spec['assets'] if isinstance(a.get('file'), str)], root=folder)
+    out = [held] if held else []
     for a in spec['assets']:
         name, given = a.get('name'), a.get('file')
         path = (folder / given).resolve() if isinstance(given, str) and given else None

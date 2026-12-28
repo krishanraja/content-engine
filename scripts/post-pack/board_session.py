@@ -428,6 +428,12 @@ def main(argv=None):
             if not args.line:
                 raise SystemExit('Name a file, a link or the text to add.')
             op, body, path = material_body(args, args.line)
+            if path is not None:   # a picture in the News Bill look goes on the piece only when a named reader has answered its cards
+                sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+                import bill_cards
+                held = bill_cards.refusal([(path.name, path)])
+                if held:
+                    raise SystemExit(held)
             if op != 'file':
                 status, answer = call('POST', f'/api/content-ideas/store?op={op}', body)
             else:

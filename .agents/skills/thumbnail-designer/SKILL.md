@@ -85,7 +85,7 @@ Then qa.md's "The repeat gate".
 ## 4. The critic
 
 Start the `thumbnail-critic` subagent (`.claude/agents/thumbnail-critic.md`): a fresh reader on Opus that drew
-nothing. Give it the paths it asks for and nothing of your own judgment. Save its JSON answer and write the verdict:
+nothing. Give it the paths it asks for and nothing of your own judgment. Save its JSON and write the verdict:
 
 ```
 python3 scripts/pages/thumb_options.py verdict WORK/thumbs WORK/thumbs/critic.json --reviewer thumbnail-critic
@@ -102,7 +102,7 @@ hold and record why (`references/qa.md`, "Repair"). Never put options below the 
 
 ## 6. On the final review
 
-File the options as `.agents/skills/thumbnail-designer/references/board-pick.md` says: review copies in Drive,
+File them as `.agents/skills/thumbnail-designer/references/board-pick.md` says (a person answers News Bill cards first): review copies in Drive,
 the set recorded with their Drive ids by sha256, one final-review line with the critic's best as the default (never
 `--ask`). His Pick is on the record by itself; his Not this sends you back to step 5 with his words. Until his
 pick is on the record nothing is the thumbnail, and the cuts never wait.
@@ -118,7 +118,7 @@ His option's folder is the thumbnail set: `WORK/thumbs/options/<his pick>/` wher
 
 None open. `visual_gate.py` follows the cover standard: at most three logos, only of companies the piece names, and
 `config/hook-playbook.json` describes the Receipt: at most 7 words over a real proof, no face (Rulings, Krish,
-2026-11-15). The 160 px gate (`docs/ve/cards/library/thumb_gate.py`) runs inside `make_covers.py`. A new difference between the standard and a gate is a final-review line; never settle it yourself.
+2026-11-15). `make_covers.py` runs the 160 px gate (`thumb_gate.py`). A new difference between the standard and a gate is a final-review line; never settle it yourself.
 
 ## Allowed asks
 

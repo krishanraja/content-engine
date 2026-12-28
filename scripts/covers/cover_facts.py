@@ -1,6 +1,8 @@
 """Resolve cover artwork from one piece's editorial facts."""
 import colorsys
 from datetime import date
+import hashlib
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -134,8 +136,58 @@ def _names(text):
     return frozenset(word for word in words if word not in KINDS) or frozenset(words)
 
 
+# The publication's own test is a source like any other, with the file that records it in place of a web address:
+# {"test": what was tested, "date": "23 October 2026", "by": who ran it, "file": its place in this repository, "sha256": of that file}.
+OWN_TEST = ("test", "date", "by", "file", "sha256")
+
+
+def sha_of_text(path):
+    """The sha256 of a text file as git keeps it, so a Windows checkout gives the same one."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def own_test(entry):
+    """Whether an entry of `sources` is a test of the publication's own."""
+    return isinstance(entry, dict) and "test" in entry
+
+
+def own_test_problem(entry):
+    """Why the record of the publication's own test cannot stand as a source, or None. The file it names is the one that was
+    recorded, to the byte, so a result changed afterwards is no longer the result."""
+    missing = [key for key in OWN_TEST if not str(entry.get(key) or "").strip()]
+    if missing:
+        return f"is the publication's own test and leaves out {', '.join(missing)}: it needs test (what was tested), date, by (who ran it), file (its record in this repository) and sha256 (of that file)"
+    try:
+        dates, words = _dates(str(entry["date"]))
+    except ValueError as error:
+        return str(error)
+    if len(dates) != 1 or None in dates[0] or re.search(r"\w", words):
+        return f'has the date "{entry["date"]}": write the day the test was run in full, 23 October 2026'
+    if len(re.findall(r"[^\W\d_]", str(entry["by"]))) < 3:
+        return f'was run by "{entry["by"]}", which names nobody'
+    path = (ROOT / str(entry["file"])).resolve()
+    if not path.is_relative_to(ROOT) or not path.is_file():
+        return f'names {entry["file"]}, which is no file of this repository: commit the record of the test, and name it from the top of the repository'
+    digest = sha_of_text(path)
+    if digest != entry["sha256"]:
+        return f'names {entry["file"]}, which has changed since it was recorded (its sha256 is {digest}): read it again, then record the new sha256'
+    return None
+
+
+def own_test_says(entry, line):
+    """Whether the file of the publication's own test holds this line, word for word. Case, marks and line breaks aside."""
+    try:
+        text = (ROOT / str(entry["file"])).read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return False
+    plain = lambda said: " ".join(re.findall(r"\w+", unescape(re.sub(r"<style.*?</style>|<script.*?</script>|<[^>]+>", " ", said, flags=re.S | re.I)).casefold()))
+    return f" {plain(line)} " in f" {plain(text)} "
+
+
 def source_entry(entry):
     """(what the piece recorded for a source, its address) from one entry of `sources`, a pair or an object."""
+    if own_test(entry):
+        return f"Our own test, {entry.get('date')}: {entry.get('test')}, run by {entry.get('by')}", str(entry.get("file") or "")
     if isinstance(entry, dict):
         said = [entry.get(key) for key in ("title", "name", "label") if entry.get(key)]
         head = ", ".join(str(entry[key]) for key in ("producer", "publisher", "date", "published") if entry.get(key))

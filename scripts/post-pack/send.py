@@ -47,6 +47,8 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE.parent / 'covers'))
+import bill_cards  # noqa: E402  the News Bill's one gate on every way out
 import engine  # noqa: E402  scripts/engine.py: the engine's address and key
 import library  # noqa: E402
 import making  # noqa: E402  records the send on the piece's board row
@@ -283,6 +285,10 @@ def plan(folder, prefix=None, purpose=None, brand_kit=False, lib=library.MAKEYOU
         if centre:
             problems.append(f'  {target}\n    is a tall meme that is not centred on the screen (Ruling, Krish, 2026-11-15):\n      '
                             + '\n      '.join(centre))
+    # A picture or a cut in the News Bill look is sent only when a named reader has answered its cards. A dry run says so too.
+    held = bill_cards.refusal([(target, path) for target, path, _ in planned], root=folder)
+    if held:
+        problems.append(f'  {held}')
     if planned.pack and not planned.digest and set(manifest) != {relative for relative, _ in files}:
         raise SendError('The weekly edition needs exactly its preview and draft.')
     if planned.digest and set(planned.expected) != {path for _, path, _ in planned}:
@@ -376,6 +382,9 @@ def send(planned, engine_api, out=print, lib=library.MAKEYOURMINDUP):
         for target, path, _ in planned:
             if not path.is_file() or path.is_symlink() or expected[path] != sha256_of(path):
                 raise SendError(f'{target} changed after verification. Rebuild before retrying.')
+    held = bill_cards.refusal([(target, path) for target, path, _ in planned])
+    if held:
+        raise SendError(held)
     # The bed-shape receipt: no video reaches a post's folder unless ve or quick-edit made its bed (config/music-bed.json).
     refused = [line for target, path, why in planned for line in library.video_refusal(path, target)]
     if refused:

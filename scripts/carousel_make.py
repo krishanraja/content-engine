@@ -174,6 +174,8 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
             held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
+            if look != 'v5':
+                bill_carousel.remember(out)
         return rec
     except (Refused, OSError, ValueError) as error:
         stage_name = held.get('stage', 'installation')
@@ -245,7 +247,13 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
         for note in rec['doubts']:
             print(f'look at this: {note}')
         # The cards a named reader answers before any of these is filed (scripts/covers/bill_cards.py): the cover's and the slides'.
-        rec['cards'] = [*(cover.get('cards') or []), *(drawn.get('cards') or [])]
+        # One list for the whole set, so a company's mark or a figure on the cover and on a slide is asked about once.
+        sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+        import bill_cards
+        rows = [*(cover.get('files') or []), *(drawn.get('slides') or [])]
+        for slide in rec['slides']:
+            slide['claims'] = next((row.get('claims') or [] for row in rows if row.get('sha256') == slide['sha256']), [])
+        rec['cards'] = bill_cards.gather([(row['file'], row['sha256'], row.get('claims') or []) for row in rows])
         print(f'{len(rec["cards"])} cards to compare with their sources. Nothing here is filed until a named reader has answered each: python3 scripts/covers/bill_cards.py {out}')
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'

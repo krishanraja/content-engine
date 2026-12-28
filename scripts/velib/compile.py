@@ -8,7 +8,6 @@ Every word needs a finite end_s at or after its onset.
 """
 from __future__ import annotations
 
-import dataclasses
 import math
 import json
 import os
@@ -1207,9 +1206,13 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
                              'Anton headlines over Epunda Slab text: drop one of the two')
         props['oneFace'] = one_typeface(props.get('captionTheme'))
     if props.get('look') == 'news-bill':
-        said = landing_said(beats, words)
-        if said and report is not None:
-            report['landing_compare'] = said
+        claims = []
+        said = landing_said(beats, words, claims)
+        if report is not None:
+            # The cards a named reader answers before the cut is filed; velib.render keeps them beside the finished file.
+            report['landing_claims'] = claims
+            if said:
+                report['landing_compare'] = said
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
         if layout not in LAYOUTS:
@@ -1341,67 +1344,45 @@ def one_typeface(theme: str | None) -> bool:
     return True
 
 
-def landing_said(beats: list, words: list) -> list[str]:
-    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut, in every
-    part: the number, its multiplier, its currency or percent sign, and what it counts. "Sixty trillion" and "60 trillion" are
+def landing_said(beats: list, words: list, claims: list | None = None) -> list[str]:
+    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut, by its
+    number, its multiplier, its currency or percent sign, its unit of time and its year. "Sixty trillion" and "60 trillion" are
     one figure (scripts/covers/bill_numbers.py reads both). One he never says is refused, and so is a letter its face does not
-    hold. Returns the lines a person compares, or nothing when the landing states no figure."""
+    hold. Returns the lines a person compares, or nothing when the landing states no figure. `claims` is given one card for each
+    landing line with a figure: the line, and the sentences he says it in (scripts/covers/bill_cards.py)."""
     covers = str(ROOT / 'scripts' / 'covers')
     if covers not in sys.path:
         sys.path.insert(0, covers)
+    import bill_cards  # noqa: PLC0415
     import bill_letters  # noqa: PLC0415
-    import bill_numbers  # noqa: PLC0415
     import bill_truth  # noqa: PLC0415
     said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
-    plain = lambda text: ' '.join(re.sub(r"[^\w$\u00a3\u20ac%.' ]+", ' ', text.lower()).split())
-    heard, out = bill_truth.amounts(said, ends=True), []
-
-    def around(h):
-        """(the amount, the words he says round it): a "not" somewhere else in the cut says nothing about this one."""
-        start = max(said.rfind(mark, 0, h.at) + 1 for mark in '.?!') if any(mark in said[:h.at] for mark in '.?!') else 0
-        start = max(start, said.find(' ', max(0, h.at - 90)) + 1 if h.at > 90 else 0)
-        stop = re.search(r'[.?!](?:\s|$)', said[h.end:])
-        return dataclasses.replace(h, at=h.at - start, end=h.end - start), said[start:h.end + min(stop.start() if stop else 90, 90)]
+    spoken = [' '.join(line.split()) for line in re.split(r'(?<=[.?!])\s+', said) if line.strip()]
+    out = []
     for beat in beats:
         for key, face in (('shows', 'Epunda Slab'), ('open_question', 'Anton')):
-            text = str((beat.get('landing') or {}).get(key) or '')
+            text = ' '.join(str((beat.get('landing') or {}).get(key) or '').split())
             lacks = bill_letters.refusal(text, f'landing.{key}', face)
             if lacks:
                 raise ValueError(lacks)
             figures = [q for q in bill_truth.amounts(text) if q.kind != 'name']
-            strange, soft, like, his = [], [], [], []
+            strange, like = [], []
             for q in figures:
-                match, turned = None, ''
-                if q.kind in ('worded', 'unread') and f' {plain(q.said)} ' in f' {plain(said)} ':
-                    match = q
-                elif q.kind != 'unread':
-                    # "One in fourteen" as he says it and "1 in 14" on the card are one amount, and so are "tripled" and "3x".
-                    alike = [h for h in heard if h.kind not in ('unread', 'name') and bill_numbers.same(q, h)]
-                    ways = [bill_truth.turned_round(q, text, *around(h)) for h in alike]
-                    match = next((h for h, way in zip(alike, ways) if not way), None)
-                    turned = next((way for way in ways if way), '') if match is None else ''
-                if turned:
-                    raise ValueError(f'landing.{key} {turned.replace("the source says", "he says")}, in this cut: "{text}". Say it as he does')
-                way = bill_truth.way_unsaid(q, text, [said]) if match is not None else None
-                if way:
-                    raise ValueError(f'landing.{key} says {q.said} is {way}, and he never says so of it in this cut: "{text}". Say it as he does')
-                if match is None:
-                    bare = q.kind == 'figure' and any(h.kind == 'figure' and bill_numbers.same_amount(q, h) for h in heard)
-                    close = bill_truth.nearest(q, [said])[0]
-                    like += [bill_truth.told(close)] if close is not None else []
-                    strange.append(bill_truth.told(q) + (f' (he says {q.said}, and not beside {q.counts}: write the number alone)' if bare and q.counts else ''))
+                if any(bill_truth.places(q.said, line) if q.kind == 'unread' else bill_truth.gives(q, line) for line in (*spoken, said)):
                     continue
-                if match is not q:
-                    his.append(f'"{around(match)[1].strip()}"')
-                if match is not q and bill_numbers.softened(q, match):
-                    soft.append(f'he says "{bill_numbers.softened(q, match)}" of {q.full or q.said}, and the landing leaves that out')
+                close = bill_truth.nearest(q, spoken)[0]
+                like += [bill_truth.told(close)] if close is not None else []
+                strange.append(bill_truth.told(q))
             if strange:
                 near = f'. What he says is {" and ".join(dict.fromkeys(like))}' if like else ''
                 raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}"{near}. '
                                  'A figure on the landing is one the cut has already said, in the same unit')
             if figures:
-                out.append(f'compare landing.{key} with what he says: "{text}"' + (f', where he says {" and ".join(dict.fromkeys(his))}' if his else ''))
-                out += soft
+                his = bill_truth.in_record(text, spoken) or [said]
+                card = bill_cards.card('words', text, his[0], 'what he says in this cut', also=[(line, 'what he says in this cut', '') for line in his[1:]])
+                if claims is not None:
+                    claims.append(card)
+                out.append(f'compare landing.{key} with what he says: "{text}", where he says {" and ".join(json.dumps(line, ensure_ascii=False) for line in his)}. {card["wording"]["lead"]}')
     return out
 
 
