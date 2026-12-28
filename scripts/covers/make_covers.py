@@ -347,7 +347,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         # What it prints is worked out first, because the file itself says the sha256 of its claims.
                         notes = news_bill.receipt(facts, channel, family, drawn, base)
                         whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
-                        claims = notes.pop("claims") + ([bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], seen.get(fmt) or seen.get(system_of(fmt)), link=whose.get("file_page") or "")] if whose else [])
+                        claims = notes.pop("claims") + ([bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], source=seen.get(fmt) or seen.get(system_of(fmt)) or "", link=whose.get("file_page") or "")] if whose else [])
                         bill_cards.mark(path, claims)
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}

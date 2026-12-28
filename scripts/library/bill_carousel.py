@@ -374,7 +374,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
             cards.append(bill_cards.card('mark', name, doubts=[f'{line} ("{claim or text.get("headline_1", "")}")' for line in (whose, note) if line], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
-        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], bill_picture.words(photo['subject']) if photo['subject'] else None, link=photo['credit'].get('file_page') or ''))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], source=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or ''))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
