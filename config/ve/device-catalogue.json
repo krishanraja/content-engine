@@ -950,7 +950,7 @@
     },
     "bar_race": {
       "use_when": "Compare sourced rankings across two to twelve dates with one common zero baseline.",
-      "avoid_when": "Krish asked on 28 Dec 2026 for the year to stand away from the title. It is moved and he has not said yes to that yet: do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.",
+      "avoid_when": "Dates have incompatible units or a source does not supply actual figures.",
       "pairs_with": [
         "quote_card"
       ],
