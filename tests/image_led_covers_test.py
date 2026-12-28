@@ -124,12 +124,14 @@ class ImageLedCoversTest(unittest.TestCase):
         self.assertEqual(cover_outputs.crop_3x2([inside, subject]), [])
         self.assertEqual(cover_outputs.crop_3x2([cut_left, cut_right]), ["text outside the 3:2 crop, x 127.5 to 1072.5"])
         self.assertEqual(cover_outputs.crop_3x2([mark]), ["mark outside the 3:2 crop, x 127.5 to 1072.5"])
-        # Off by default, so today's templates (words from x 60) still pass; on, the crop holds the set.
+        # Off for this v5 cover, whose templates set words from x 60. The News Bill cover holds: it is 1800 x 1200, and every
+        # crop of it keeps x 72 to 1728 and y 162 to 1038 (bill_sheets.SAFE).
         self.assertFalse(cover_outputs.SUBSTACK_3X2_HOLDS)
         self.assertEqual(make_covers.safe_area("substack", [cut_left]), [])
-        self.assertEqual(make_covers.safe_area("substack", [cut_left], crop_holds=True),
-                         ["text outside the 3:2 crop, x 127.5 to 1072.5"])
-        self.assertEqual(make_covers.safe_area("substack", [inside], crop_holds=True), [])
+        whole = {"role": "text", "left": 72, "top": 162, "right": 1728, "bottom": 1038}
+        self.assertEqual(make_covers.safe_area("substack", [whole], crop_holds=True), [])
+        for side, at in (("left", 60), ("top", 150), ("right", 1740), ("bottom", 1050)):
+            self.assertIn("text outside 72,162 to 1728,1038", make_covers.safe_area("substack", [dict(whole, **{side: at})], crop_holds=True)[0])
         self.assertEqual(make_covers.safe_area("youtube", [cut_left], crop_holds=True), [])
 
     def test_colour_floor_applies_to_both_vertical_aspects(self):
