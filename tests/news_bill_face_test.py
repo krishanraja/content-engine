@@ -240,7 +240,7 @@ class HisFace(unittest.TestCase):
         self.draw()
         cut = self.covers / 'short.mp4'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc2=size=1080x1920:rate=10:duration=1', '-f', 'lavfi', '-i', 'sine=duration=1',
-                        '-pix_fmt', 'yuv420p', '-shortest', str(cut)], check=True)
+                        '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-shortest', str(cut)], check=True)
         claims = [bill_cards.card('figure', '31% rise in junk', 'Junk made up 31% of questions.', 'The Journal, 9 April 2026: The count', 'https://thejournalpaper.net/count')]
         bill_cards.beside(cut, claims)
         with self.assertRaisesRegex(cover_in_cut.Refused, 'no reader has answered this card'):
