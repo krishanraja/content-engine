@@ -55,8 +55,9 @@ python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --
 ```sh
 # 4. The cards. Nothing below is filed until a named reader has answered every one ("The cards", below).
 python3 scripts/covers/bill_cards.py <folder>                                             # list them
-python3 scripts/covers/bill_cards.py <folder> --page <private folder>/review.html         # each beside its picture
-python3 scripts/covers/bill_cards.py <folder> --answer <id> --by "<your name>" --yes      # or --no "what is wrong"
+python3 scripts/covers/bill_cards.py <folder> --page <private folder>/review.html         # each beside its pictures
+python3 scripts/covers/bill_cards.py <folder> --sit --by "<your name>"                    # one after another: y, n or s
+python3 scripts/covers/bill_cards.py <folder> --answer <id> --by "<your name>" --yes      # one alone, or --no "what is wrong"
 ```
 
 A piece whose story turns on no number makes its carousel as `--set piece-words-nb`, which opens on the source's own words
@@ -239,8 +240,8 @@ drawn. It is never simply the first of a list.
 
 ### Every value it prints
 
-Code cannot tell what a caption means, and this look no longer tries to. It compares words, and every printed line is one
-of three things:
+Code cannot tell what a caption means, and this look no longer tries to. It compares words, and every printed line that
+stands on a source is one of three things. Every other line is ours, and has a card of its own kind ("Our own words", below):
 
 | The line is | When | What happens |
 |---|---|---|
@@ -252,7 +253,24 @@ of three things:
 `data.sentence`), unless the source line itself gives the number; a number in a headline needs one there too, or in the
 `facts` of its source's entry (`{"title", "producer", "published", "url", "facts": ["the whole sentence"]}`). With none, the set is refused. A number of the publication's own, which no source gives ("3 things to do", "three companies" over their three marks), is refused
 too until the piece owns it: list the printed words in the facts' `our_numbers` (`"our_numbers": ["3 things to do"]`). Its card
-then opens by saying the piece records no source for it, and a named reader decides whether one should stand behind it.
+then opens by saying the piece records no source for it, and a named reader decides whether one should stand behind it. The refusal
+ends with the words to list, and listing exactly those is enough, a measure of time with no number in it ("a year") included.
+
+**Our own words.** Whatever a page prints that no figure, quote or picture card holds whole is a line of ours: a headline, a note, a
+slide's words, a landing line with no figure, an email's headings, an article figure's title. They stand together on one card for the
+set: "Our own words. Nothing has compared these with a source. Is each of these true, and does the article say it?", each line once,
+with the files it is on. The lines are read from the finished page (`scripts/covers/bill_printed.py`) and never from a list of
+fields, so a new field is shown to a person the day it is first drawn. Only the page's own furniture is left out: the wordmark, the
+series with its day, the site's address and the number of a numbered slide. A line on a cover, a slide or a landing that names a
+company or a person no source of the piece names is refused: record the source's sentence that names it in that source's `facts`, or
+leave the name out. Code cannot be sure of the first word of a sentence, or of an unknown name in capitals, so the card asks there.
+
+**The words that limit a number** ("over", "under", "nearly", "about", "at least", "up to", "passed", "each", "per", "one", "all") are
+compared by what they say. One that differs from the recorded sentence, or that is left out, gets a "Look at this" line on its card.
+"50% AI of the new music" from "passed 50% of the new music" is one. It is never refused, because a fair line may drop one.
+
+**A stand-in address is refused** in any piece's record: `example.com` and the like, a path of one letter ("weraveyou.com/x"), "todo",
+"xxx". An address that is only a site's front page gets a "Look at this" line, because nobody finds a sentence there.
 
 So "31% rise in junk" from "Junk made up 31% of questions" is not refused. It is a reworded line, its card marks "rise", and
 a named reader says no.
@@ -301,7 +319,7 @@ that nothing is left.
 | A bar on an article figure | `data-figure`, `data-whole` and `data-of` on the bar (`data-unit` for a count), and one sentence of the article that says that share | Any of them missing: refused, so take the bar off and set the number large. The solid part is measured in the drawn picture, and one that is not that share is refused, whatever style made it so. The names of its two parts are on its card |
 | Any other drawn shape on an article figure | None | Refused: a shape that is not a bar with its number could say a size nobody checked |
 | The largest words on a page | Something the page has not said yet | A repeat of the headline, the caption, the step or the quote: refused |
-| A landing's figure | What he says in that cut, in digits or in words | A figure he never says, or says in another form of the table above: refused, naming the nearest he does say. It has a card like any other figure, kept beside the finished cut. A landing with no figure is his own signed line and gets no check |
+| A landing's figure | What he says in that cut, in digits or in words | A figure he never says, or says in another form of the table above: refused, naming the nearest he does say. It has a card like any other figure, kept beside the finished cut. A landing line with no figure is our own words, on the cut's own-words card, and one that names a company he never does in the cut is refused |
 | A caption's words | The take's transcript, in order | Nothing typed reaches a caption. The cut is heard against its script (`AGENTS.md`, "Start route", 6) |
 | A letter | The two typefaces | One that neither holds: refused by every maker, article figures and the email included. An accent or a tail that touches what is beside it: refused |
 
@@ -321,8 +339,9 @@ sentence that is not in the file word for word is said so on its card.
 card. It does not know whether a source's page says what the piece recorded: a sentence recorded wrong by hand passes every
 check, and only the reader who opens the link can see it. It cannot tell whether a reader did open it, or whether the name
 on an answer is theirs: the answer keeps the name and the day. A sentence with no number and no quotation in it ("Then the
-firm backed down") has no card: it is held to the article's own fact check, so take it from the checked article. The weekly
-email's words are the edition's own, checked where it is written. It does not know every company or every outlet: a name on
+firm backed down") is compared with nothing: it is only shown, on the card of our own words, and a named reader says whether it is
+true. Of the weekly email its headings and its list of contents are shown so; its paragraphs and its numbers are the edition's own,
+checked where it is written. It does not know every company or every outlet: a name on
 none of its lists is put to a person or not seen. It knows a file by its bytes and by the mark inside it, so a picture that
 another program has saved again is not known unless it lies beside its receipt.
 
@@ -334,25 +353,30 @@ with its date and link, the words added and left out marked in both, the doubts,
 that states a number has one too. A cut and an article figure keep theirs in a file of the same name ending
 `.bill-cards.json`. Editing or emptying the list in a receipt changes nothing: the claims' sha256 is inside each picture.
 
-- **In the order a busy person needs.** Reworded lines first, then sentences cut short, then the source's own words, then
-  pictures, then one single card for every company mark of the set. A claim printed on five pictures is one card. The
+- **In the order a busy person needs.** Our own words first, on one card, then reworded lines, then sentences cut short, then the
+  source's own words, then pictures, then one single card for every company mark of the set, with each company on a line of its own.
+  A mark raises a doubt only when the words beside it, or its own file, name another company. A claim printed on five pictures is one card. The
   crop is asked about only when it cuts the subject the picture's record names. A set of covers takes two or three cards and
   a carousel two to five, on the ten real pieces tried on 28 December.
-- **A person answers each one by its id and in their own name**, after opening the link. There is no way to answer them all at
-  once, and a name that names nobody ("the editor", "someone", "Claude", "the judge") is refused. No session, builder or judge
+- **A card shows the line that signs its words, as it is drawn** (`signed`). A quote's card asks: are these this person's own words, in this place, on this date?
+- **A person answers each one in their own name**, after opening the link. A sitting (`--sit --by "NAME"`) takes the name once and
+  then asks for each open card in turn, y, n with what is wrong, or s to skip it. It needs a keyboard with somebody at it: answers piped in are
+  refused. There is no way to answer them all at once, and a name that names nobody ("the editor", "someone", "Claude", "the judge") is refused. No session, builder or judge
   ever answers one, in any name.
 - **The answers are kept in `bill-answers.json` beside the receipts.** An answer is bound by sha256 to the printed words, the
   recorded sentence and the exact pictures. Change a word, a sentence or a pixel and that card is asked again; draw the same
   thing twice and it is not.
-- **The private pages show each card beside its picture**: `bill_cards.py --page`, the carousel's `--report`, and the pack's
-  review. They show who answered and when. None of them can answer a card.
+- **The answer to our own words is an answer to the lines it listed.** A cover answered alone and then packed with its slides is not
+  asked again, and one line changed is.
+- **The private pages show each card once, beside the pictures it is printed on, with the list of their files**: `bill_cards.py --page`, the carousel's `--report`, and the pack's
+  review. They show who answered and when, and a folder with nothing drawn in it says so, with the reason, and never "every card is answered". None of them can answer a card.
 - A set in any other look has no cards and is not asked for any.
 
 ### When a person answers
 
 After the set or the cut is drawn, checked and judged, and before it goes anywhere: before it is filed, sent, archived, put in
-the piece manifest, or built into a cut. Run `python3 scripts/covers/bill_cards.py FOLDER`, open each link, and give each card
-its answer with the command it prints, in the name of the person who read it.
+the piece manifest, or built into a cut. Run `python3 scripts/covers/bill_cards.py FOLDER --sit --by "NAME"` in a terminal, open each
+link, and answer each card as it comes, in the name of the person who read it.
 
 - **Covers and thumbnails** (cover-art step 6): the folder `make_covers.py` wrote.
 - **Thumbnail options** (thumbnail-designer step 6): the folder of each option, before its review copy goes to Drive. When the
@@ -360,6 +384,8 @@ its answer with the command it prints, in the name of the person who read it.
 - **A cut** (produce-video step 5): the folder the cut was rendered to. A cover is answered before it is built into a
   cut, and the new file keeps the cards and the answers of both.
 - **A carousel**: the folder `carousel_make.py` wrote. **An article figure**: the folder its PNG was drawn in.
+- **The weekly email drawn in this look**: the folder `--out` names. Its receipt lies beside the page, and `send.py` stops for it. The
+  edition's own pack holds two files and no more, so draw the page in a working folder, answer it, and copy it into the pack.
 
 ### Every way out
 
@@ -373,7 +399,7 @@ writes a file, and fails when one is in neither table.
 |---|---|---|
 | `scripts/post-pack/send.py` | any folder or file, to the library and so to Drive | the plan, `--dry-run` included, and the send both stop |
 | `scripts/post-pack/build.py` | a post's pack: covers, slides, cuts, figures | the pack is not built |
-| `scripts/post-pack/piece_manifest.py` | every asset kind, as a sha256, to Growth | the draft stops; so does filing an off-day post. SPEC may name the folders of its receipts in `receipts` |
+| `scripts/post-pack/piece_manifest.py` | every asset kind, as a sha256, to Growth | the draft stops; so does filing an off-day post. SPEC may name the folders of its receipts in `receipts`. A picture of this look whose receipt is missing is refused when its file lies in one of those folders or beside SPEC. **A bare sha256 with no file and no receipt says nothing of its look, and is let through until this look is the default** |
 | `scripts/covers/cover_in_cut.py` | a cover built into a cut | the cut is not made. The new cut carries the cover's claims and answers |
 | `scripts/velib/filing.py` | a finished ve cut | `ve file` stops, its dry run included |
 | `scripts/quick-edit/archive.py` | cuts, to the library's archive | the archive stops |
@@ -432,7 +458,10 @@ address itself. Neither passes through this repository's scripts.
 | `the labels of the scale run into each other` | Use a shorter `data.whole.unit` |
 | `needs its whole named in full` | Write `data.whole` with `words`, `number` and `unit`, or leave the bar out |
 | `label is gone` | The unit stands in `data.whole.unit`, so the scale and the words cannot differ |
-| `no reader has answered this card` | Open its link, read the sentence, and answer it by its id ("The cards", above) |
+| `no reader has answered this card` | Open its link, read the sentence, and answer it ("When a person answers", above) |
+| `names ..., and no source of the piece does` | Record the source's sentence that names it in that source's `facts`, or leave the name out |
+| `stands in for the page` | Record the address of the page itself |
+| `a sitting needs a person at a keyboard` | Run it in a terminal, or answer one card with `--answer` |
 | `was drawn before its cards were kept`, `is not a picture its receipts ... drew`, `its receipt is not beside it`, `prints other claims than its receipt lists` | Draw the set again in this look, and file the files it wrote |
 | `the source's sentence says 2023` | Print the year the recorded sentence gives, or record the sentence that gives this one |
 | `is drawn solid over 80.0% of its length`, `is a drawn shape that is not a bar with its number` | An article figure draws bars with their numbers and nothing else: take out the style or the shape |

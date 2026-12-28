@@ -185,7 +185,7 @@ class Amounts(unittest.TestCase):
             with self.subTest(headline=headline), self.assertRaisesRegex(bill_truth.Untrue, f"the headline says .*{says}.*no sentence the piece records says so"):
                 news_bill.notes(facts, "vertical", "receipt")
             # Recorded among its source's facts, as the refusal says, it is backed.
-            kept = {**facts, "sources": {"s1": {"title": entry.partition(": ")[2], "producer": "Fortune", "published": "2026-04-09", "url": "https://example.org/board", "facts": [f"The page says {' '.join(headline).lower()} in 2025."]}}}
+            kept = {**facts, "sources": {"s1": {"title": entry.partition(": ")[2], "producer": "Fortune", "published": "2026-04-09", "url": "https://thejournalpaper.net/board", "facts": [f"The page says {' '.join(headline).lower()} in 2025."]}}}
             self.assertEqual(news_bill.notes(kept, "vertical", "receipt")[1], [])
             # Owned by the piece as a number of its own, in the words that are printed, it is drawn and is the first thing asked.
             facts["our_numbers"] = [" ".join(headline)]
@@ -203,10 +203,10 @@ class Amounts(unittest.TestCase):
         self.assertEqual((doubts, [card["recorded"] for card in cards if card["kind"] == "words"]), ([], ["Staff compete to be the company's No. 1 AI token user"]))
 
     def test_the_words_after_a_slides_figure_are_held_to_their_own_sources(self):
-        facts = lambda f: f["sources"].update(s2=["The Times, 1 May 2026: The firm cut 40 jobs", "https://example.org/times"])
+        facts = lambda f: f["sources"].update(s2=["The Times, 1 May 2026: The firm cut 40 jobs", "https://thejournalpaper.net/times"])
         rows = [{"headline_1": "The firm cut 40 jobs", "body_1": "The chart counted use."}, {"headline_1": "Then the firm backed down", "body_1": "It took the chart away."}]
         page, made = slide("carousel-nb-why", rows, facts)
-        self.assertEqual([(card["recorded"], card["link"]) for card in made["claims"]], [("The firm cut 40 jobs", "https://example.org/times")])
+        self.assertEqual([(card["recorded"], card["link"]) for card in made["claims"]], [("The firm cut 40 jobs", "https://thejournalpaper.net/times")])
         rows[0]["headline_1"] = "The firm cut 400 jobs"
         self.assertRegex(slide("carousel-nb-why", rows, facts)[1], r"says 400 jobs, and no sentence the piece records says so")
         rows[0]["headline_1"] = "3 things to do"

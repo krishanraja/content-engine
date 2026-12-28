@@ -15,6 +15,7 @@ from PIL import Image
 
 import bill_cards
 import bill_picture
+import bill_printed
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
@@ -348,6 +349,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         notes = news_bill.receipt(facts, channel, family, drawn, base)
                         whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
                         claims = notes.pop("claims") + ([bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], source=seen.get(fmt) or seen.get(system_of(fmt)) or "", link=whose.get("file_page") or "")] if whose else [])
+                        # Every other line the finished page prints is a line of ours, and goes on the set's one card for those.
+                        claims += bill_printed.claim(doc.read_text(encoding="utf-8"), claims, bill_printed.on_file(facts), f"the {channel} cover")
                         bill_cards.mark(path, claims)
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}

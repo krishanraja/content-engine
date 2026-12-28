@@ -47,7 +47,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                                  "compete to be the top user"}},
                       "thumbs": {"headline": ["THEY FAKED", "THE USE"]}, "headline": "Piece", "date": "2026-11-13",
                       "subchannel": "mind.the.gap", "piece_id": "story",
-                      "sources": {"s1": ["The Journal, 9 April 2026: A worker built a board", "https://example.org/board"]},
+                      "sources": {"s1": ["The Journal, 9 April 2026: A worker built a board", "https://thejournalpaper.net/board"]},
                       "image_led": {"figure": {"value": ["60", "trillion"], "caption": "tokens in 30 days on one board",
                                                "source": "s1"},
                                     "wide_headline": {"youtube": "They faked it."},
@@ -165,7 +165,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         tall = Image.open(out / "cover-1080x1920.png").convert("RGB")
         self.assertNotIn((20, 80, 210), {tall.getpixel((540, y)) for y in range(0, 1920, 4)})
         for wrong, words in (({"file": "none.png", "made_for": "this test", "subject": [.46, .06, .08, .88]}, "not in the piece's folder"),
-                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "subject": [.46, .06, .08, .88], "file_page": "https://example.org/p"}, "CC0, claim disputed")):
+                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "subject": [.46, .06, .08, .88], "file_page": "https://thejournalpaper.net/photograph"}, "CC0, claim disputed")):
             stills["carousel"] = wrong
             _, record = self.build({}, ["vertical"])
             self.assertEqual(record["status"], "held")
@@ -188,6 +188,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def test_every_line_fills_the_measure_or_has_a_companion(self):
         seen = self.regions()
+        self.facts["sources"]["s1"][0] = "The Journal, 9 April 2026: A worker at Higgsfield built a board"
         for headline in (["WHO GETS", "PAID?"], ["THEY FAKED", "THE USE"], ["HIGGSFIELD", "USED THE MODEL"]):
             self.cover(headline)
             text = [r for r in seen["carousel"] if r["role"] == "text" and r["bottom"] - r["top"] > 110]
@@ -277,6 +278,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         # Fortune's "AI agents to work for hours" stood as "AI", "agents to work" and "for hours", three scraps of one clause.
         words = "Some employees have put AI agents to work for hours"
         self.facts["image_led"]["wide_headline"] = {"youtube": "They faked AI use.", "substack": "Meta staff were ranked by AI use. They gamed it."}
+        self.facts["sources"]["s1"][0] = "The Journal, 9 April 2026: A Meta worker built a board"   # a headline names only who the sources name
         for name, step in ((name, step) for name in ("youtube", "substack") for step in (None, 0, 2, 4, 6, 8, 10)):   # each size the 160 px gate may ask for
             with self.subTest(name, step=step):
                 self.assertLessEqual(self.quote(words, "AI agents to work for hours", name, "evidence", "side", words + " to maximize their token usage.", step)["marks"], 2)

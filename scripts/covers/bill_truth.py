@@ -575,6 +575,22 @@ UNSAID = ("{} says {}, and no sentence the piece records says so.{} Record the s
           'of our own and no source\'s ("3 things to do"), list its words in our_numbers')
 
 
+def _listable(q, text):
+    """The words of a line to list in `our_numbers` for this amount, as they are printed. The refusal names them, and they are taken."""
+    text = " ".join(str(text).split())
+    words = [(a, b) for a, b in _words(text) if b > q.at]
+    for n in range(len(words)):   # from the amount's own first word on, one word more each time
+        entry = text[words[0][0]:words[n][1]]
+        if _states(entry) and _owned(q, text, [entry]):
+            return entry
+    return text
+
+
+def _states(entry):
+    """Whether an entry of `our_numbers` states a number, or a measure of time ("a year")."""
+    return any(map(counts, amounts(entry))) or bool(bill_numbers.named(entry))
+
+
 def _owned(q, text, listed):
     """Whether the piece owns this amount of a line as its own, in the words that are printed."""
     return any(_run(entry, text) and gives(q, entry) for entry in listed)
@@ -583,7 +599,7 @@ def _owned(q, text, listed):
 def ours(facts):
     """The words of the piece's `our_numbers`: amounts the publication says of itself ("3 things to do"), which no source gives."""
     listed = facts.get("our_numbers") or []
-    if not isinstance(listed, list) or not all(isinstance(one, str) and any(map(counts, amounts(one))) for one in listed):
+    if not isinstance(listed, list) or not all(isinstance(one, str) and _states(one) for one in listed):
         raise Untrue('our_numbers is a list of printed words that each state a number of our own, for example ["3 things to do"]')
     return listed
 
@@ -625,7 +641,7 @@ def loose(text, lines, field, dates=(), ours=()):
             like, _ = nearest(q, lines)
             record = f" (the record says {told(like)})" if like is not None else ""
             if not _owned(q, text, ours):
-                raise Untrue(UNSAID.format(field, told(q) + record, "", "in its entry's `facts` in sources"))
+                raise Untrue(UNSAID.format(field, told(q) + record, "", "in its entry's `facts` in sources") + f': "{_listable(q, text)}"')
             out.append(told(q) + record)
     return list(dict.fromkeys(out))
 
@@ -635,6 +651,63 @@ LEADS = {"whole": "These are the source's own words, all of them.",
          "turned": "These are the source's own words, cut from a sentence that also says {}.",
          "reworded": "These are our words, not the source's.",
          "unrecorded": "The piece records no sentence of a source for these words."}
+
+
+# The words that limit an amount, by what they say of it, and the words that say whom it is for. Compared as words, and never read for
+# their meaning: two that differ are put to a person beside the amount.
+LIMITED = {"over": ("over", "more than", "exceeded", "exceeds", "exceed", "exceeding", "above", "passed", "passes", "surpassed", "surpasses", "surpassing", "tops", "topped", "topping", "beyond",
+                    "upwards of", "crossed", "north of"),
+           "under": ("under", "less than", "fewer than", "below", "just under", "just short of"), "nearly": ("nearly", "almost", "close to", "approaching", "not quite"),
+           "about": ("about", "around", "roughly", "approximately", "some", "an estimated", "estimated", "circa", "or so"),
+           "at least": ("at least", "no less than", "no fewer than", "or more"), "up to": ("up to", "at most", "as much as", "as many as", "no more than", "or less", "or fewer")}
+_LIMIT = {phrase: kind for kind, phrases in LIMITED.items() for phrase in phrases}
+_ANY = "|".join(sorted(map(re.escape, _LIMIT), key=len, reverse=True))
+_BEFORE = re.compile(rf"(?<![\w-])({_ANY})\s+(?:(?:the|a|an|half)\s+)?$", re.I)
+_VERB = re.compile(r"(?<![\w-])(exceed(?:ed|s|ing)?|pass(?:ed|es)|surpass(?:ed|es|ing)|topp?(?:ed|s|ing)|crossed)\s+(?:[^\W\d_]+\s+){0,2}$", re.I)
+_AFTER = re.compile(r"^(?:\s+[^\W\d_]+){0,2}?\s+(or more|or so|or less|or fewer|at least|at most)\b", re.I)
+EACH = ("each", "per", "every", "apiece"), ("one", "a single", "single"), ("all",)
+
+
+def _limit_of(q, line):
+    """(what limits this amount in its line, the words that do), or ("", "")."""
+    hit = _BEFORE.search(line[:q.at]) or _VERB.search(line[:q.at])
+    if hit is None:
+        hit = _AFTER.search(line[q.at + len(q.full or q.said):])
+    if hit is None:
+        return "", ""
+    words = " ".join(hit[1].split())
+    return _LIMIT.get(words.casefold(), "over"), words
+
+
+def limits(printed, recorded):
+    """What a person looks at in the words that limit a number: "over", "nearly", "up to", "each", "one", "all". A line for each one
+    that differs between the printed words and the recorded sentences, or that the printed words leave out."""
+    out, mine = [], amounts(printed)
+    for q in mine:
+        given = [(k, line) for line in recorded for k in [gives(q, line)] if k is not None and k is not q and k.said in line]
+        if not given or not counts(q) or q.kind == "year":
+            continue
+        kind, said = _limit_of(q, printed)
+        theirs = [(its, words) for k, line in given for its, words in [_limit_of(k, line)] if its]
+        if kind and theirs and kind not in [its for its, _ in theirs]:
+            out.append(f'the printed words say "{said}" of {told(q)}, and the recorded sentence says "{theirs[0][1]}"')
+        elif kind and not theirs:
+            out.append(f'the printed words say "{said}" of {told(q)}, and the recorded sentence puts no such limit on it')
+        elif theirs and not kind:
+            out.append(f'the recorded sentence says "{theirs[0][1]}" of {told(q)}, and the printed words leave it out')
+    # "Per Fortune" gives the words to Fortune, and "1 in 3" is an amount: neither says whom a number is for.
+    ours_, source = " ".join(re.sub(r"\b(?:[Pp]er|PER)(?=\s+(?:[Tt]he\s+)?[A-Z])", " ", printed).split()), " ".join(recorded)
+    for group in EACH if any(gives(q, line) for q in mine if counts(q) for line in recorded) else ():
+        has = lambda text: next((hit[0] for word in group for hit in [re.search(rf"(?<![\w-]){word}(?![\w-])", text, re.I)] if hit
+                                 and not any(q.at <= hit.start() < q.at + len(q.full or q.said) for q in amounts(text) if q.pair or q.power or q.percent)), None)
+        here, there = has(ours_), has(source)
+        if here and not there:
+            out.append(f'the printed words say "{here}", and the recorded sentence does not')
+        elif there and not here:
+            near = [line[max(0, k.at - 24):k.at + len(k.full or k.said) + 24] for q in mine if counts(q) for line in recorded for k in [gives(q, line)] if k is not None and k is not q]
+            if any(re.search(rf"(?<![\w-]){re.escape(there)}(?![\w-])", part, re.I) for part in near):
+                out.append(f'the recorded sentence says "{there}" beside this number, and the printed words leave it out')
+    return list(dict.fromkeys(out))
 
 
 def _runs(keys, marked):
@@ -717,13 +790,14 @@ def others_named(words, names):
 
 
 def check_mark(words, name, field, others=()):
-    """Refuse one company's mark beside words about another. A line to put to a person when the words name nobody."""
+    """Refuse one company's mark beside words about another. Beside words that name no company there is nothing to doubt: the card of the
+    set's marks asks about each one in any case."""
     if named_in(words, name):
         return None
     strange = others_named(words, [name, *others])
     if strange:
         raise Untrue(f"{field}: the mark is {name}'s and the words beside it name {' and '.join(strange)}. Use that company's own mark, or none")
-    return f"the {name} mark stands beside words that do not name {name}: check that they are about {name}"
+    return None
 
 
 def credits(printed, record):

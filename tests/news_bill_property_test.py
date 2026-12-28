@@ -61,7 +61,7 @@ def value(n, power):
 
 
 def base_facts(entry='The Journal, 9 April 2026: The board was opened to all staff'):
-    return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'headline': 'Piece', 'sources': {'s1': [entry, 'https://example.org/board']},
+    return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'headline': 'Piece', 'sources': {'s1': [entry, 'https://thejournalpaper.net/board']},
             'cover': {'headline': ['Then it shut.'], 'proof': {'source': 's1', 'tag': 'Journal', 'alt': ''}}, 'thumbs': {'headline': ['IT SHUT']},
             'image_led': {'proof_caption': 'The Journal, 9 April 2026', 'proof_quote': 'opened to all staff', 'proof_mark': 'all staff'}}
 
@@ -190,7 +190,7 @@ def search_figures(rng):
     digits = re.search(r'[\d.]+', printed)[0]
     if maker == 'slide':
         page, made = slide('carousel-nb-chart', {'headline_1': f'{printed}{unit}', 'body_1': 'was on the board in the first month that it ran',
-                                                 'data': {'rows': [{'n': float(digits) if '.' in digits else int(digits)}], 'source': 's1'}}, lambda f: f['sources'].update(s1=[entry, 'https://example.org/board']))
+                                                 'data': {'rows': [{'n': float(digits) if '.' in digits else int(digits)}], 'source': 's1'}}, lambda f: f['sources'].update(s1=[entry, 'https://thejournalpaper.net/board']))
         if page is None:
             return 'refused', None, case
         lines = told(made)
@@ -308,7 +308,7 @@ def search_licences(rng):
     """A licence is exactly one of the accepted names. One word beside it is a doubt, and a doubt is refused."""
     free, beside = rng.choice(FREE), rng.choice(('', *BESIDE))
     said = free if not beside else rng.choice((f'{free} {beside}', f'{free}{beside}', f'{beside} {free}'))
-    record = {'file': 'scene.png', 'artist': 'Ada Reed', 'license': said, 'file_page': 'https://example.org/scene'}
+    record = {'file': 'scene.png', 'artist': 'Ada Reed', 'license': said, 'file_page': 'https://thejournalpaper.net/scene'}
     made = rng.random() < .25
     if made:
         record['made_for'] = 'this piece, a photograph by Ada Reed'

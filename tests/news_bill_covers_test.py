@@ -34,11 +34,11 @@ class NewsBillCoversTest(unittest.TestCase):
         self.base = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.facts = {"cover": {"headline": ["Article <&>", "second line"],
                                 "proof": {"source": "s1", "tag": "Journal", "alt": "Fortune, 9 April 2026: " + QUOTE,
-                                          "page": {"url": "https://example.org", "crop": [0, 0, 1, 1]}},
+                                          "page": {"url": "https://thejournalpaper.net", "crop": [0, 0, 1, 1]}},
                                 "rows": [{"name": "Acme & Co", "logo": "logo.svg"}]},
                       "thumbs": {"headline": ["Video & hook", "two"]}, "headline": "Piece", "our_numbers": ["two"], "date": "2026-11-10",
                       "subchannel": "mind.the.gap", "piece_id": "story",
-                      "sources": {"s1": ["Fortune, 9 April 2026: Staff compete on a dashboard", "https://example.org/fortune"]},
+                      "sources": {"s1": ["Fortune, 9 April 2026: Staff compete on a dashboard", "https://thejournalpaper.net/fortune"]},
                       "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1", "sentence": "27% less Chart <2026>"},
                                     "proof_caption": "Fortune, 9 April 2026", "proof_mark": "compete <to be> No. 1",
                                     "proof_quote_wide": "coworkers can compete <to be> No. 1",
@@ -169,14 +169,14 @@ class NewsBillCoversTest(unittest.TestCase):
         self.facts["image_led"]["previous_published"] = {"families": {"wide": "evidence", "vertical": "receipt"}}
         for entry, said in (("scene.jpg", "No licence is on record for the photograph scene.jpg"),
                             ({"file": "scene.jpg", "artist": "A. Person", "license": "CC BY-SA 4.0", "subject": [.3, .2, .4, .6],
-                              "file_page": "https://example.org/p"}, "must be shared under the same licence")):
+                              "file_page": "https://thejournalpaper.net/photograph"}, "must be shared under the same licence")):
             stills["existing"] = entry
             record, seen = self.render(self.base / "refused", "news-bill")
             self.assertEqual((record["status"], seen), ("held", []))
             self.assertRegex(" ".join(record["issues"]), said)
-        stills["existing"] = {"file": "scene.jpg", "artist": "A. Person", "license": "CC BY 4.0", "file_page": "https://example.org/p", "subject": [.3, .2, .4, .6]}
+        stills["existing"] = {"file": "scene.jpg", "artist": "A. Person", "license": "CC BY 4.0", "file_page": "https://thejournalpaper.net/photograph", "subject": [.3, .2, .4, .6]}
         record, _ = self.render(self.base / "credited", "news-bill")
-        self.assertEqual([c for c in record["credits"] if c["line"] == "Photo: A. Person, CC BY 4.0"][0]["file_page"], "https://example.org/p")
+        self.assertEqual([c for c in record["credits"] if c["line"] == "Photo: A. Person, CC BY 4.0"][0]["file_page"], "https://thejournalpaper.net/photograph")
         # Whoever makes a v5 cover is asked for nothing new.
         stills["existing"] = "scene.jpg"
         Image.new("RGB", (100, 40), "#FFFFFF").save(self.base / "proof.png")
@@ -185,7 +185,7 @@ class NewsBillCoversTest(unittest.TestCase):
 
     def test_only_a_known_free_licence_or_one_paid_for_passes(self):
         def credit(licence, **more):
-            return cover_facts.still_credit("a.jpg", {"artist": "A. Person", "license": licence, "file_page": "https://example.org/p", **more})
+            return cover_facts.still_credit("a.jpg", {"artist": "A. Person", "license": licence, "file_page": "https://thejournalpaper.net/photograph", **more})
         for licence in ("Public domain", "CC0", "CC0 1.0", "CC BY 4.0", "CC BY 2.0"):
             self.assertEqual(credit(licence)["license"], licence)
         for licence, said in (("unknown", "is not one this look knows"), ("All rights reserved, Getty Images", "keeps all its rights"),
@@ -239,25 +239,25 @@ class NewsBillCoversTest(unittest.TestCase):
         self.facts["thumbs"]["headline"] = ["Video & hook", "again"]
         routine, doubts, cards = news_bill.notes(self.facts, "vertical", "receipt")
         self.assertEqual((len(routine), doubts, [(one["kind"], one["recorded"], one["link"], one["date"]) for one in cards]),
-                         (1, [], [("quote", QUOTE, "https://example.org/fortune", "2026-04-09")]))
+                         (1, [], [("quote", QUOTE, "https://thejournalpaper.net/fortune", "2026-04-09")]))
 
     def test_an_outlet_or_a_date_that_is_not_the_sources_own_is_refused_and_the_words_are_put_to_a_person(self):
         said = "Fortune, 9 April 2026: Staff compete on a dashboard"
         for line in ("Fortune, 9 April 2026", "Fortune, April 2026", "Fortune (9 April 2026)"):
-            self.assertIsNone(cover_facts.source_mismatch(line, [said, "https://example.org"]), line)
+            self.assertIsNone(cover_facts.source_mismatch(line, [said, "https://thejournalpaper.net"]), line)
         for line, why in (("The Times, 9 April 2026", "Times"), ("Fortune, 8 April 2026", "the date in"), ("Fortune, 9 April 2025", "the date in"),
                           ("Fortune", "leaves out the date"), ("9 April 2026", "names no publisher")):
-            self.assertRegex(cover_facts.source_mismatch(line, [said, "https://example.org"]) or "", why, line)
+            self.assertRegex(cover_facts.source_mismatch(line, [said, "https://thejournalpaper.net"]) or "", why, line)
         self.assertIsNone(cover_facts.source_mismatch("Amazon memo, via CNBC, 27 October 2026",
                                                       ["CNBC, 27 October 2026: Amazon memo tells staff to stop", ""]))
         note = news_bill.notes(self.facts, "vertical", "receipt")[0][0]
-        for part in ("compare these words with the source", QUOTE, "Fortune, 9 April 2026", "https://example.org/fortune"):
+        for part in ("compare these words with the source", QUOTE, "Fortune, 9 April 2026", "https://thejournalpaper.net/fortune"):
             self.assertIn(part, note)
         record, _ = self.render(self.base / "right", "news-bill")
         self.assertEqual(record["status"], "passed")
         quote = next(row["quote"] for row in record["files"] if row["format"] == "vertical")
-        self.assertEqual((quote["outlet"], quote["source_entry"], quote["address"]), ("Fortune, 9 April 2026", said, "https://example.org/fortune"))
-        self.assertTrue(any(QUOTE in line and "https://example.org/fortune" in line for line in record["compare"]))
+        self.assertEqual((quote["outlet"], quote["source_entry"], quote["address"]), ("Fortune, 9 April 2026", said, "https://thejournalpaper.net/fortune"))
+        self.assertTrue(any(QUOTE in line and "https://thejournalpaper.net/fortune" in line for line in record["compare"]))
         self.facts["image_led"].update(proof_caption="The Times, 9 April 2026", proof_quote=QUOTE)
         record, _ = self.render(self.base / "wrong", "news-bill")
         self.assertEqual(record["status"], "held")
@@ -266,6 +266,7 @@ class NewsBillCoversTest(unittest.TestCase):
     def test_the_mark_beside_words_is_the_company_those_words_name(self):
         rows = [{"name": "Google", "logo": "logo.svg"}, {"name": "Disney", "logo": "logo.svg"}]
         self.facts["cover"]["rows"] = rows
+        self.facts["sources"]["s1"] = {"title": self.facts["sources"]["s1"][0], "url": self.facts["sources"]["s1"][1], "facts": ["Google, Disney and OpenAI are three companies."]}
 
         def beside(headline, **art):
             self.facts["thumbs"]["headline"] = headline
@@ -459,7 +460,7 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertNotIn("still_position", rows["substack"])
         self.assertEqual(rows["substack"]["picture"], cropped)
         # What is compared on every cover is apart from what is in doubt about this one.
-        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", which the piece records as \"27% less Chart <2026>\", from https://example.org/fortune")
+        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", which the piece records as \"27% less Chart <2026>\", from https://thejournalpaper.net/fortune")
         counted = [line for line in record["warnings"] if "the headline states two" in line]
         self.assertEqual(len(counted), 3, record["warnings"])   # the headline's own number is asked about too
         warned = [line for line in record["warnings"] if line not in counted]

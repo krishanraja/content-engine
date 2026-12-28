@@ -646,7 +646,7 @@ def reader_cards_or_refuse(planned):
     found, homes = bill_cards.gate([(item['path'], item['source']) for item in planned if item.get('source') is not None])
     if found:
         raise PackError('a set in the News Bill look is filed only when a named reader has compared every figure, quote and picture with its '
-                        f'source. {len(found)} to settle:\n' + '\n'.join(found) + '\n' + bill_cards.HOW.format(' or '.join(str(home) for home in homes) or 'FOLDER')
+                        f'source, and every line of ours with the article. {len(found)} to settle:\n' + '\n'.join(found) + '\n' + bill_cards.HOW.format(' or '.join(str(home) for home in homes) or 'FOLDER')
                         + '. Keep any other picture outside that folder')
     added = []
     for answers in dict.fromkeys(path for home in homes for path in sorted(home.glob('bill-answers*.json'))):

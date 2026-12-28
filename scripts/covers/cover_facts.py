@@ -197,6 +197,26 @@ def source_entry(entry):
     return str(entry or ""), ""
 
 
+# Addresses kept back for examples and tests, and the marks people leave where an address is still to come.
+NOBODYS = re.compile(r"(?:^|\.)(?:example(?:\.(?:com|org|net|edu))?|test|invalid|localhost|local)$|^(?:127\.|0\.0\.0\.0|\[?::1)|^(?:www\.)?(?:yoursite|yourdomain|website|domain|url|link)\.\w+$")
+TO_COME = re.compile(r"(?:x{2,}|tbd|tbc|to-?do|placeholder|url|\.{2,}|\u2026)", re.I)
+
+
+def stand_in(address):
+    """Why an address on record is no page anybody can open, or None. A record once named "weraveyou.com/x" as the source of a quote,
+    and every check passed it, because it looks like an address."""
+    parts = urlsplit(str(address or ""))
+    if parts.scheme not in ("http", "https"):
+        return None
+    if not parts.hostname or "." not in parts.hostname.strip(".") or ".." in parts.netloc or NOBODYS.search(parts.hostname):
+        return "which stands in for the page and is nobody's site. Record the address of the page itself"
+    way = re.sub(r"\.(?:html?|pdf|php|aspx?)$", "", parts.path.strip("/"), flags=re.I)
+    # One letter is a stand-in where it is the whole path. Deeper in, it can be a real page: "/wiki/X", "/section/6".
+    if len(way) == 1 and not parts.query or TO_COME.fullmatch(way.rpartition("/")[2]):
+        return "which stands in for the page: its last part names nothing. Record the address of the page itself"
+    return None
+
+
 def source_mismatch(line, entry):
     """Why the outlet and date printed beside a quote are not the named source's own, or None when they agree.
 

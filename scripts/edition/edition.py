@@ -1477,6 +1477,14 @@ def main(argv=None) -> int:
                 return 2
             Path(args.out).write_text(page, encoding='utf-8')
             print(f'preview written to {args.out}')
+            if '<meta name="look" content="news-bill">' in page[:1024]:
+                # Its headings are our own words, and it is sent only when a named reader has answered for them.
+                sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+                import bill_cards  # noqa: PLC0415
+                import bill_printed  # noqa: PLC0415
+                ours = bill_printed.headings(page, config()['section_heads'].values())
+                bill_cards.beside(args.out, [bill_printed.card(ours)] if ours else [])
+                print(f'its headings are on one card, and it is sent only when a named reader has answered it: python3 scripts/covers/bill_cards.py {Path(args.out).parent}')
             return 0
         if args.command == 'package':
             done = package(draft, Path(args.out), gathered=_load(args.gathered) if args.gathered else None)
