@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- Krish said yes on 28 December to the racing bars with the year moved off the title, so all eight new video graphics may be used in videos. (2026-12-28)
 - Krish said yes on 28 December to the look of seven of the eight new video graphics, so videos may use the chart, map, flow of boxes, one thing linked to many, marked quote, before and after, and moving spotlight. The racing bars stay held: the year was read as part of the title, so it moved to the figures' line, in grey. (2026-12-28)
 - Good news may be up to 21 days old, counted before the week's Monday, to go in the weekly package for the growth repository. It was 7 days, which kept out nearly every story the Sunday run found. (2026-12-27)
 - All eight new video graphics are built and pass their tests, the map and the drawing that links one thing to many being the last two. None may be used in a video until Krish says yes to its look. (2026-12-27)
@@ -61,7 +62,7 @@ Older lines: `docs/history/2026-12-28-NOW-moved-1.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-28): Krish says yes to the racing bars with the year moved, or says what is still wrong.
+- Next (2026-12-28): Krish presses Approve on the ideas he wants for the week of 28 December, on the Content board in Control Center.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
