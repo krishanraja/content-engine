@@ -8,6 +8,7 @@ machine and writes what each one rules in or out:
     python3 scripts/library/lock_probe.py --report "$HOME/library-probe.json"
     python3 scripts/library/lock_probe.py --report "$HOME/library-probe.json" --revision <signing commit> \\
         --browser /path/to/another/chrome --browser /path/to/a/third/chrome
+    python scripts/library/lock_probe.py --report "$HOME/library-probe.json" --installed-browsers    # a home computer
 
 For each signed template it captures the opening and settled frames, by the Library's own capture
 (frame_capture.browser_frames), in these ways:
@@ -15,10 +16,15 @@ For each signed template it captures the opening and settled frames, by the Libr
   as-rendered        the renderer's own browser and settings, twice, to see that this machine repeats itself
   --browser          each other Chromium build named, with the same page, fonts and inputs; the report also counts the
                      pixels of each frame that differ from this machine's own and gives the box that holds them
+  --installed-browsers  the same for every Chromium build Playwright has kept on this machine, because the signing build
+                     may still be there after an update
   --revision         the Library and its fonts as they stood at that commit, in this machine's browser (repeatable)
   --launch-settings  the renderer's browser started in each of the ways in LAUNCH_SETTINGS (the headless shell, the
                      graphics card off or imitated in software, font hinting, LCD text, forced colour profiles, a
                      software compositor, one large raster tile), to see which of them move the pixels
+
+Every run also records what the browser says it painted with (chrome://gpu): in software, or on a graphics card and
+which one. A setting that asks for the graphics card proves nothing when the browser answers "Software only".
 
 It only reads and draws. It never signs, unlocks, exports or changes a hash, and its report must be a new file
 outside the checkout. Exit 0 when the report is written; 1 when it could not run.
@@ -26,16 +32,19 @@ outside the checkout. Exit 0 when the report is written; 1 when it could not run
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import io
 import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tarfile
 import tempfile
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 LIBRARY = ROOT / 'docs' / 've' / 'cards' / 'library'
@@ -51,6 +60,9 @@ LAUNCH_SETTINGS = {
                                         '--use-angle=swiftshader', '--enable-unsafe-swiftshader']},
     'gpu-raster-vulkan-in-software': {'args': ['--enable-gpu-rasterization', '--ignore-gpu-blocklist', '--use-angle=vulkan',
                                                '--enable-features=Vulkan', '--enable-unsafe-swiftshader']},
+    # Paints on the graphics path where the machine has an OpenGL driver; Mesa's software driver is enough on Linux.
+    'gpu-raster-opengl': {'args': ['--use-gl=angle', '--use-angle=gl-egl', '--ignore-gpu-blocklist',
+                                   '--enable-gpu-rasterization']},
     'no-accelerated-canvas-or-raster': {'args': ['--disable-accelerated-2d-canvas', '--disable-gpu-rasterization']},
     'software-compositor': {'args': ['--disable-gpu-compositing']},
     'one-large-raster-tile': {'args': ['--default-tile-width=4096', '--default-tile-height=4096']},
@@ -87,6 +99,74 @@ def frames(page, here, row, items, keep=None):
     return out
 
 
+def painting(browser):
+    """What this browser says it paints with: {'compositing' and 'rasterization': 'Software only...'
+    or 'Hardware accelerated...', 'renderer': the graphics driver it names}. A value is None when chrome://gpu does not say."""
+    try:
+        page = browser.new_page()
+        try:
+            page.goto('chrome://gpu', timeout=20000)
+            text = ''
+            for _ in range(20):  # the page fills in after it loads
+                text = page.evaluate('''() => { const read = n => (n.shadowRoot ? read(n.shadowRoot) : '') + [...n.childNodes].map(
+                    c => c.nodeType === 3 ? c.data : read(c)).join('\\n'); return read(document.body); }''')
+                if 'GL_RENDERER' in text:
+                    break
+                page.wait_for_timeout(250)
+        finally:
+            page.close()
+    except Exception:  # a build without this page still draws the frames
+        text = ''
+    return read_painting(text)
+
+
+def read_painting(text):
+    """The facts `painting` keeps, from the text of chrome://gpu."""
+    out = {}
+    for name in ('Compositing', 'Rasterization'):
+        row = re.search(rf'(?m)^\s*\*?\s*{name}\s*:?\s*((?:Software|Hardware|Disabled|Enabled)[^\n]*)', text)
+        out[name.lower()] = row[1].strip() if row else None
+    renderer = re.search(r'GL_RENDERER\s*:?\s*([^\n]*\S)', text)
+    return {**out, 'renderer': renderer[1].strip() if renderer else None}
+
+
+def on_graphics_card(run):
+    """Both rows must say so: a browser that composes in software paints in software, whatever its other row says."""
+    told = run.get('painting') or {}
+    return all((told.get(name) or '').startswith('Hardware') for name in ('compositing', 'rasterization'))
+
+
+def plain(error):
+    """The first line of an error, without the folders that would put a user name in the report."""
+    line = (str(error).strip().splitlines() or ['no message'])[0]
+    for folder, short in ((ROOT, '<checkout>'), (Path.home(), '~')):
+        for written in {str(folder), folder.as_posix(), str(folder).replace('\\', '\\\\')}:
+            line = re.sub(re.escape(written), lambda _: short, line, flags=re.IGNORECASE)
+    return line[:300]
+
+
+def installed_browsers(root=None):
+    """Every full Chromium build Playwright has kept on this machine, newest first."""
+    if root is None:
+        named = os.environ.get('PLAYWRIGHT_BROWSERS_PATH')
+        root = (Path(named) if named and named != '0' else
+                Path(os.environ.get('LOCALAPPDATA') or Path.home() / 'AppData/Local') / 'ms-playwright' if os.name == 'nt' else
+                Path.home() / ('Library/Caches' if sys.platform == 'darwin' else '.cache') / 'ms-playwright')
+    names = ('chrome-win*/chrome.exe', 'chrome-linux*/chrome', 'chrome-mac*/*.app/Contents/MacOS/*')
+    folders = [f for f in Path(root).glob('chromium-*') if f.name.rpartition('-')[2].isdigit()]
+    folders.sort(key=lambda f: int(f.name.rpartition('-')[2]), reverse=True)
+    return [found for folder in folders for name in names for found in sorted(folder.glob(name)) if found.is_file()]
+
+
+def windows_pipes():
+    """On Windows, start Playwright the way render.py does, because its usual pipes can be refused there."""
+    if os.name != 'nt':
+        return nullcontext()
+    sys.path.insert(0, str(LIBRARY))
+    from render import anonymous_driver
+    return patch('asyncio.create_subprocess_exec', anonymous_driver)
+
+
 def differing(mine, other):
     """How two pictures of one size differ: {'pixels', 'of', 'box' [left, top, right, bottom] or None}."""
     from PIL import ImageChops
@@ -111,7 +191,7 @@ def capture(here, executable=None, ids=None, setting=None, keep=None):
     absent = [row['id'] for row in rows if row['id'] not in items]
     if absent:
         raise ValueError(f'the Library at {here} has no template {", ".join(absent)}, so it cannot be compared')
-    with sync_playwright() as engine:
+    with windows_pipes(), sync_playwright() as engine:
         if executable:
             folder = Path(executable).parent
             browser = engine.chromium.launch(headless=True, executable_path=str(executable), args=[*LAUNCH, '--no-sandbox'],
@@ -125,7 +205,8 @@ def capture(here, executable=None, ids=None, setting=None, keep=None):
         try:
             page = browser.new_page(device_scale_factor=1, offline=True)
             page.set_default_timeout(180000)
-            return {'browser': browser.version, 'templates': {row['id']: frames(page, here, row, items, keep) for row in rows}}
+            return {'browser': browser.version, 'painting': painting(browser),
+                    'templates': {row['id']: frames(page, here, row, items, keep) for row in rows}}
         finally:
             browser.close()
 
@@ -150,15 +231,28 @@ def read(signed, runs):
 
     base = next(r for r in runs if r['kind'] == 'as-rendered')
     found = []
-    if matches(base, 'first') and matches(base, 'settled'):
-        return ['Every signed opening and settled frame matches on this machine. Nothing here explains a mismatch.']
-    found.append('This machine does not draw the signed frames: ' + ', '.join(
-        f'{i} ({" and ".join(k for k in ("first", "settled") if base["templates"][i][k] != signed[i][f"{k}_rgb24_sha256"])} frame)'
-        for i in signed if any(base['templates'][i][k] != signed[i][f'{k}_rgb24_sha256'] for k in ('first', 'settled'))) + '.')
+    drawn = base.get('painting') or {}
+    if drawn.get('rasterization'):
+        rows = [str(drawn.get(name)) for name in ('compositing', 'rasterization')]
+        if on_graphics_card(base):
+            found.append(f'The renderer\'s own browser paints on the graphics path here ({drawn["renderer"]}).')
+        elif all(row.startswith('Software') for row in rows):
+            found.append('The renderer\'s own browser paints in software here, without a graphics card.')
+        else:
+            found.append(f'How the renderer\'s own browser paints here is mixed: compositing "{rows[0]}", rasterization "{rows[1]}".')
     for run in runs:
         if run['kind'] == 'repeat':
             found.append('This machine repeats itself: a second capture gave the same pixels.' if same(base, run, 'first') and same(base, run, 'settled')
                          else 'This machine does not repeat itself: a second capture gave different pixels, so fix that before comparing machines.')
+    if matches(base, 'first') and matches(base, 'settled'):
+        return [*found, 'Every signed opening and settled frame matches on this machine. Nothing here explains a mismatch.']
+    found.append('This machine does not draw the signed frames: ' + ', '.join(
+        f'{i} ({" and ".join(k for k in ("first", "settled") if base["templates"][i][k] != signed[i][f"{k}_rgb24_sha256"])} frame)'
+        for i in signed if any(base['templates'][i][k] != signed[i][f'{k}_rgb24_sha256'] for k in ('first', 'settled'))) + '.')
+    if matches(base, 'first'):
+        found.append('The opening frames match and the settled ones do not, so this machine paints as the signing machine did '
+                     'and only the type differs. The browser build has most likely changed since the signing.')
+    for run in runs:
         if run['kind'] == 'revision':
             if same(base, run, 'first') and same(base, run, 'settled'):
                 found.append(f'The Library inputs are ruled out: the Library and fonts at {run["label"]} draw the same pixels here as today\'s.')
@@ -176,6 +270,12 @@ def read(signed, runs):
         opening = [r['label'] for r in started if not same(base, r, 'first')]
         settled_only = [r['label'] for r in started if same(base, r, 'first') and not same(base, r, 'settled')]
         winners = [r['label'] for r in started if matches(r, 'first') and matches(r, 'settled')]
+        card = [r['label'] for r in started if on_graphics_card(r)]
+        moved = [r['label'] for r in started if on_graphics_card(r) and not same(base, r, 'first')]
+        if moved and not on_graphics_card(base):
+            found.append('Painting on the graphics path instead of in software changes the opening frames here: ' + ', '.join(moved) + '.')
+        if not card and not on_graphics_card(base) and any(r.get('painting') for r in started):
+            found.append('No launch setting made this browser paint on a graphics path, so graphics-card painting is untested here.')
         if unchanged:
             found.append(f'{len(unchanged)} of {len(tried)} launch settings give the same pixels as the renderer\'s own: ' + ', '.join(unchanged) + '.')
         if opening:
@@ -190,6 +290,9 @@ def read(signed, runs):
         failed = [r['label'] for r in tried if r['kind'] == 'launch-not-started']
         if failed:
             found.append('These launch settings could not start the browser here, so they say nothing: ' + ', '.join(failed) + '.')
+    for run in runs:
+        if run['kind'] == 'browser-not-started':
+            found.append(f'The browser at {run["label"]} could not draw the frames, so it says nothing: {run["error"]}')
     others = [r for r in runs if r['kind'] == 'browser']
     if others:
         builds = ', '.join(dict.fromkeys(r['browser'] for r in others))
@@ -219,6 +322,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n', 1)[0])
     parser.add_argument('--report', type=Path, required=True, help='a new .json file in an existing folder outside the checkout')
     parser.add_argument('--browser', type=Path, action='append', default=[], help='another Chromium executable to draw with (repeatable)')
+    parser.add_argument('--installed-browsers', action='store_true',
+                        help='also draw with every Chromium build Playwright has kept on this machine')
     parser.add_argument('--revision', action='append', default=[],
                         help='also draw the Library and fonts as they stood at this commit, such as the signing commit (repeatable)')
     parser.add_argument('--launch-settings', action='store_true',
@@ -232,12 +337,24 @@ def main(argv=None):
         signed = {row['id']: row['fingerprint'] for row in json.loads((LIBRARY / 'lock.json').read_text(encoding='utf-8'))['locked']}
         if not signed:
             raise ValueError('lock.json holds no signed template, so there is nothing to compare')
-        mine = {} if args.browser else None
+        kept = [b for b in installed_browsers() if b not in args.browser] if args.installed_browsers else []
+        mine = {} if args.browser or kept else None
         runs = [dict(capture(LIBRARY, keep=mine), label='this machine', kind='as-rendered'),
                 dict(capture(LIBRARY), label='this machine again', kind='repeat')]
-        for executable in args.browser:
+        for executable in [*args.browser, *kept]:
             theirs = {}
-            run = dict(capture(LIBRARY, executable, keep=theirs), label=str(executable), kind='browser')
+            # The build's own folder names it. Its full path would put a user name in the report.
+            label = executable.parent.parent.name if executable in kept else plain(executable)
+            try:
+                run = dict(capture(LIBRARY, executable, keep=theirs), label=label, kind='browser')
+            except Exception as error:
+                if executable in args.browser:
+                    raise
+                runs.append({'label': label, 'kind': 'browser-not-started', 'error': plain(error)})
+                continue
+            if executable in kept and run['browser'] == runs[0]['browser']:
+                runs.append(dict(run, kind='the-same-browser'))  # comparing a build with itself says nothing
+                continue
             run['differs_from_this_machine'] = {i: {key: differing(mine[(i, key)], theirs[(i, key)]) for key in ('first', 'settled')}
                                                 for i in signed}
             runs.append(run)
@@ -247,15 +364,13 @@ def main(argv=None):
                 try:
                     runs.append(dict(capture(unpacked, ids=list(signed)), label=revision, kind='revision'))
                 except Exception as error:  # an old Library may not draw from an unpacked copy; say so and go on
-                    runs.append({'label': revision, 'kind': 'revision-not-drawn',
-                                 'error': (str(error).strip().splitlines() or ['no message'])[0][:300]})
+                    runs.append({'label': revision, 'kind': 'revision-not-drawn', 'error': plain(error)})
         if args.launch_settings:
             for name in LAUNCH_SETTINGS:
                 try:
                     runs.append(dict(capture(LIBRARY, setting=name), label=name, kind='launch', args=LAUNCH_SETTINGS[name]['args']))
                 except Exception as error:  # this build cannot start that way on this machine
-                    runs.append({'label': name, 'kind': 'launch-not-started',
-                                 'error': (str(error).strip().splitlines() or ['no message'])[0][:300]})
+                    runs.append({'label': name, 'kind': 'launch-not-started', 'error': plain(error)})
         from importlib import metadata
         data = {'schema': 'library-lock-probe/1',
                 'runtime': {'system': platform.system(), 'release': platform.release(), 'machine': platform.machine(),

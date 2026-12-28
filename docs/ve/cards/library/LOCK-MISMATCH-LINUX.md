@@ -6,6 +6,18 @@ called settled is open again (Finding 1). It follows [Compare two machines](LOCK
 here changes a signed hash, a template or an approval. The second half is a proposal for Krish and the Library
 maintainer. None of it is applied.
 
+**Corrected on 28 December 2026**, from tests run on another cloud Linux machine with the same browser build:
+
+- Painting on a graphics path had not been tested, though the first version listed three settings for it. In all three
+  the browser itself still said it composed in software. With a driver it accepts, it paints on the graphics path and
+  the opening frame changes (Finding 1).
+- An ARM processor alone does not explain it: an ARM build of Chromium 149, on Linux and painting in software, draws the
+  wide ending to the same pixels as the Intel build does.
+- The signing was most likely done on one of Krish's home computers (Finding 1). The first version said a cloud session
+  was as likely.
+- So a home computer that passes the check most likely cannot be copied to the cloud (section 4). The steps for that
+  check are in [Check a home computer](#check-a-home-computer).
+
 ## What was asked
 
 `python3 docs/ve/cards/library/render.py --check-locks` fails on Linux for both approved endings,
@@ -41,7 +53,8 @@ python3 scripts/library/lock_probe.py --report <a new .json file outside the che
     --browser <folder>/v158.0.1/bin/chromium
 ```
 
-`--launch-settings` starts the renderer's browser in the fifteen ways listed in `LAUNCH_SETTINGS` in that script.
+`--launch-settings` starts the renderer's browser in each of the ways listed in `LAUNCH_SETTINGS` in that script
+(fifteen on 26 December, sixteen since 28 December).
 `--revision` draws the Library and its fonts as a commit held them. `--browser` draws with another build and counts the
 pixels that differ from this machine's own. The probe captures frames with the Library's own capture code and only
 reads. It took 52 seconds here. The first version of this page said every test could be run again with the probe; that
@@ -52,7 +65,9 @@ throwaway scripts. They are in the probe now, and the figures below are the ones
 |---|---|---|
 | The lock check itself, with `--report` | `mismatch`, stage `before-encoding`, all four hashes differ on both endings. | The difference is in the browser's frames, so FFmpeg cannot be its cause. |
 | The same capture twice | The same pixels both times. | This machine repeats itself. The mismatch is not noise. |
-| Fifteen other ways to start the same browser (`--launch-settings`): the headless shell, the graphics card off, the graphics card imitated in software three ways, no accelerated canvas, a software compositor, one large raster tile, font hinting off and full, LCD text off, subpixel positioning off, and forced sRGB, linear scRGB and Display P3 colour profiles | Thirteen gave the same pixels as the renderer's own start. Two did not: Display P3 changed both frames, and one large raster tile left the opening frame alone and changed the settled frame. None gave the signed frames. | Colour management changes every frame, so the signing machine's colour profile stays a candidate. How the browser cuts the page into tiles changes the frames that set type, so the pinned environment must start the browser exactly as the renderer does. The first version of this page said all fifteen gave the same pixels; for the six settings it had compared on the opening frame only, that was not measured. |
+| Fifteen other ways to start the same browser (`--launch-settings`): the headless shell, the graphics card off, the graphics card imitated in software three ways, no accelerated canvas, a software compositor, one large raster tile, font hinting off and full, LCD text off, subpixel positioning off, and forced sRGB, linear scRGB and Display P3 colour profiles | Thirteen gave the same pixels as the renderer's own start. Two did not: Display P3 changed both frames, and one large raster tile left the opening frame alone and changed the settled frame. None gave the signed frames. | Colour management changes every frame, so the signing machine's colour profile stays a candidate. How the browser cuts the page into tiles changes the frames that set type, so the pinned environment must start the browser exactly as the renderer does. The first version of this page said all fifteen gave the same pixels; for the six settings it had compared on the opening frame only, that was not measured. The three "imitated in software" settings did not test a graphics card either: `chrome://gpu` said "Compositing: Software only" in all three (28 December). |
+| The graphics path, with Mesa's OpenGL driver installed (`gpu-raster-opengl` in `--launch-settings`, 28 December) | The browser says compositing and rasterization are both "Hardware accelerated". Both frames of both endings change, to the same new pixels in two separate runs. The opening frames differ from the software ones in 991,625 pixels (wide) and 990,456 (vertical) of 2,073,600, by at most 2 levels of 255. None gave the signed frames. | Painting on the graphics path changes the opening frame, which holds no type. Mesa's driver does that work in software, so no real graphics card has been tested. A home computer has one, which makes it the likeliest cause and not a proven one. |
+| An ARM processor (28 December): `@sparticuz/chromium` 149.0.0 for ARM, run under QEMU on the wide ending | The same pixels as the Intel build of the same version, on both frames: `0d250fb71298` and `72606f92ab37`. | On Linux, painting in software, the processor type does not change this ending. Windows for ARM is not tested. |
 | The Library and its fonts as three commits held them (`--revision`): the signing commit `2bb5e5fb` (26 November 2026, 20:46 UTC), its parent `a9461b31` (19:49) and the last commit before it that changed the Library page, `ae2eda9d` (19:43) | All three draw the same pixels as today's Library on this machine. Three commits after the signing, `8bca65ef`, `b4cf3d16` and `d1b3fd69` (27 November), do too. | Every committed state of the Library on either side of the signing draws one set of pixels here, and they are not the signed ones. What this cannot show is in Finding 1: the signing was done from a working tree, not from a commit. |
 | The Library at an older commit, `2811f9e6` (26 November, 07:29) | It could not be drawn: the page of that day does not load from an unpacked copy, which `ae2eda9d` later fixed. | Nothing. It is listed so nobody reads its absence as a result. |
 | Five other Chromium builds on this machine (`--browser`), with the same page, fonts and inputs | Opening frame: all six builds give the same pixels. Settled frame: the five builds agree with each other and differ from Chrome 159 in 7,447 of 2,073,600 pixels on the wide ending and 5,852 on the vertical one. | See the next two sections. |
@@ -94,10 +109,18 @@ signed from files on a disk, 28 minutes before those files were committed. In th
 exists anywhere. The probe cannot see that: it can only draw what was committed. There is no evidence that this
 happened. There is also none that it did not.
 
-What is not known about the signing: `lock.json` names the signer as "Rebrand session, on Krish's delegation" and
-records `"renderer": "browser"`. It does not record the machine, its operating system, the browser build or Playwright,
-and that session left no report. The first version of this page suggested a Windows home computer; nothing supports
-that guess, and a Linux session is as likely. No continuous integration job has ever run the lock check, because the
+The first cause is now the likelier one. On 28 December a graphics path was shown to change this frame, by at most 2
+levels of 255, and the signing was traced to a home computer:
+
+- `lock.json` names the signer as "Rebrand session, on Krish's delegation" and records `"renderer": "browser"`. It does
+  not record the machine, its operating system, the browser build or Playwright, and that session left no report.
+- Git does say something. The signing commit was committed as `krishanraja` and carries no cloud session line. From
+  1 September until the clocks went back on 25 October, all 65 commits on main by that committer carry British Summer
+  Time, and all 682 by `Claude`, the cloud sessions' name, carry UTC. In November the two zones read the same, so the
+  signing commit's own time proves nothing.
+
+That is strong evidence for a home computer and not proof. There are two: one with a Qualcomm Adreno graphics card on
+Windows for ARM, one with Intel Iris graphics. Nothing found says which. No continuous integration job has ever run the lock check, because the
 quick job installs no browser.
 
 What follows from that: pinning the browser version on Linux would not make this machine, or any Linux machine like it,
@@ -120,8 +143,8 @@ signatures.
 
 ## Not tested, and why
 
-- **The signing machine.** Which machine it was is not recorded, so it is not known whether a cloud session could ever
-  reach it. A lock check that passes on some machine would settle Finding 1 in favour of the machine.
+- **The signing machine.** Most likely one of the two home computers (Finding 1). No cloud session can reach them today:
+  Remote Control refuses Windows for ARM, and the other computer is not in its list. A lock check that passes on some machine would settle Finding 1 in favour of the machine.
 - **The working tree at the moment of signing.** It was never committed as it stood, so it cannot be drawn again.
 - **Windows and macOS.** Only Linux was available.
 - **FFmpeg.** The frames already differ before encoding, so the encoder was not examined. `LOCKING.md` already records
@@ -169,7 +192,7 @@ What it pins and why:
 |---|---|---|
 | The operating system and its libraries | One base image, by digest | Finding 1: the machine changes the pixels. |
 | The browser | The build Playwright 1.62.0 installs | Finding 2: the build changes every frame that sets type. |
-| How the browser paints | Software, no graphics card, started exactly as `render.py` starts it and with no other setting | It is the only path tested. Thirteen other ways of starting it gave the same pixels, and two (a forced Display P3 profile, one large raster tile) did not, so a start that adds settings is not the same environment. |
+| How the browser paints | Software, no graphics card, started exactly as `render.py` starts it and with no other setting | It is the path every cloud machine has. Thirteen other ways of starting it gave the same pixels, and three (a graphics path, a forced Display P3 profile, one large raster tile) did not, so a start that adds settings is not the same environment. |
 | The fonts | The files in `assets/fonts/makeyourmindup`, which the page loads by path and the report already hashes | The page uses no system font, so the image needs none. |
 | FFmpeg, and the number of processors it may use | The repository's pinned build, run with one fixed processor limit | `LOCKING.md` records different decoded frames under different limits. |
 | Pillow and Python | The versions in `requirements-ci.txt` | They decode the frames that are hashed. |
@@ -195,11 +218,11 @@ the environment.
 The pinned environment draws the endings the same way every time, and the two existing signatures were made somewhere
 else. There are two honest ways to bring them together, and both are his to choose:
 
-1. **Look for the signing machine first, for a fixed time.** Run
-   `python3 docs/ve/cards/library/render.py --check-locks --report <file>` on each machine a rebrand session could
-   have used on 26 November. If the locks pass on one, its report names the environment, and
-   `python3 scripts/library/lock_probe.py --report <file>` on it records the rest. If that environment is Linux, pin
-   exactly that and nothing is signed again. This search can fail for a reason no machine can fix: if the endings
+1. **Look for the signing machine first, for a fixed time.** Follow [Check a home computer](#check-a-home-computer) on
+   each of the two home computers. A computer that passes can draw carousels and cards itself from that moment. It
+   can open the cloud only if it painted in software, because a cloud machine has no graphics card to copy, and even
+   then Windows may paint differently from Linux. If the
+   environment is Linux, pin exactly that and nothing is signed again. This search can fail for a reason no machine can fix: if the endings
    were signed from a working tree that was never committed (Finding 1), no machine draws the signed pixels. So it
    needs an end he sets beforehand, such as one check on each of his machines. If none passes, the answer is the
    second way.
@@ -217,3 +240,43 @@ Until he chooses, the hold stays and no hash moves.
 - It does not make a Windows or macOS machine match the image. A session on such a machine would draw through the
   image, or would draw previews only and leave production renders to it.
 - It has not been built or run. The Dockerfile above is a proposal and the base image digest is not yet chosen.
+
+## Check a home computer
+
+For a Claude Code session on one of Krish's two home computers, in the content engine folder. It draws and compares; it
+never signs, unlocks, publishes or changes a hash. Commands are for Git Bash.
+
+1. **Check that the folder is up to date.** The session start brings it to main when it safely can. Test it with
+   `git fetch origin main && git diff --quiet origin/main -- docs/ve/cards/library scripts/library assets/fonts`,
+   which says nothing and succeeds when the files that draw are current and unedited. If it fails, leave the folder as it is, run
+   `git worktree add --detach .wt/lock-check origin/main` and work in `.wt/lock-check`.
+2. **Find the Python that draws:** the one where `python -c "import playwright, PIL"` says nothing. Try `python`, then
+   `py -3`. Do not install or update Playwright first: an update can delete the older browser that may have done the
+   signing. If no Python has it, stop, say so, and ask Krish before installing anything.
+3. **Run both commands, whatever the first one says.** Each report must be a new file outside the folder; both commands
+   refuse a report inside it.
+
+   ```sh
+   . scripts/ve-env.sh
+   N=$(date +%Y%m%d-%H%M%S)
+   python docs/ve/cards/library/render.py --check-locks --report "$HOME/lock-report-$N.json"
+   python scripts/library/lock_probe.py --report "$HOME/lock-probe-$N.json" --installed-browsers --launch-settings
+   ```
+
+4. **Read `result` and each `stage` in the first report, and the findings the second command printed. Tell Krish the
+   first row that fits:**
+
+| What the reports say | What it means | Next step |
+|---|---|---|
+| `incomplete`, `inputs-changed` or no report | Nothing was learnt. | Fix the error it printed and run it again with new file names. |
+| "This machine does not repeat itself" | One run proves nothing on this machine. | Run both commands three more times and report how often each ending matched. Decide nothing from one run. |
+| `match`, and "paints on the graphics path here" | This computer draws both endings exactly. The lock check no longer stops carousels and cards here. | Draw them here. The cloud has no such graphics card to copy, so for the cloud ask Krish for the second way in section 4. |
+| `match`, painting in software or mixed | The same. The setup might be copied, but this is Windows and the proposed image is Linux, which may paint differently. | Record the `runtime` of the first report on this page, then test a Linux build of the same browser version before promising the cloud anything. |
+| `mismatch`, and every `stage` is `match` or `decoded-video` | The browser's frames match. Only FFmpeg differs. | Compare the FFmpeg build with the one `scripts/ve-env.sh` names and run the check again with it. |
+| `mismatch`, and "Every signed opening and settled frame matches on this machine" | The first and last frames match and one between them does not. This computer is very close. | Run the check once more. If it repeats, report it as a near match. It is no reason to sign again. |
+| `mismatch`, and "A browser build draws the signed frames on this machine" or "A launch setting draws the signed frames on this machine" | This computer paints as the signing one did, and a newer browser or another way of starting it is in the way. | Record that build or setting on this page. Change no renderer setting before Krish has seen it. |
+| `mismatch`, and "The opening frames match and the settled ones do not" | This computer paints as the signing one did, and no browser kept here sets the type the same way. | The second way in section 4. |
+| `mismatch`, anything else | Not this computer as it is today, or the files signed were never committed. | Run the same check on the other home computer. If that one fails too, the second way in section 4. |
+
+5. **Keep the two reports on that computer.** Put the row, the computer's processor type and the browser build in the
+   closeout note, with no computer name, user name or path. Krish's own Clear closes the request.
