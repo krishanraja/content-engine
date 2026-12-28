@@ -78,7 +78,9 @@ has approved that still in his own words, and generated scenes with no people, t
    --piece <piece> --files <every cover file> --receipt DIR/repeat-gate.json` (beside `covers.json`; post-pack refuses
    a stopped set, and from 8 Dec 2026 one with no passing receipt). Then the `thumbnail-critic` agent, given each
    file's full sha256 and `repeat-judge.md` when there is one. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.
-6. **His pick:** send him the options (`SendUserFile`) and record his choice in his own words. Report his words on the
+6. **The cards, News Bill look only:** a person, never a session, answers them before the set goes anywhere
+   (`docs/ve/cards/library/NEWS-BILL.md`, "When a person answers").
+7. **His pick:** send him the options (`SendUserFile`) and record his choice in his own words. Report his words on the
    design to `report_to_taste_engine`.
 
 ## Walls

@@ -36,10 +36,10 @@ class NewsBillCoversTest(unittest.TestCase):
                                 "proof": {"source": "s1", "tag": "Journal", "alt": "Fortune, 9 April 2026: " + QUOTE,
                                           "page": {"url": "https://example.org", "crop": [0, 0, 1, 1]}},
                                 "rows": [{"name": "Acme & Co", "logo": "logo.svg"}]},
-                      "thumbs": {"headline": ["Video & hook", "two"]}, "headline": "Piece", "date": "2026-11-10",
+                      "thumbs": {"headline": ["Video & hook", "two"]}, "headline": "Piece", "our_numbers": ["two"], "date": "2026-11-10",
                       "subchannel": "mind.the.gap", "piece_id": "story",
                       "sources": {"s1": ["Fortune, 9 April 2026: Staff compete on a dashboard", "https://example.org/fortune"]},
-                      "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1"},
+                      "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1", "sentence": "27% less Chart <2026>"},
                                     "proof_caption": "Fortune, 9 April 2026", "proof_mark": "compete <to be> No. 1",
                                     "proof_quote_wide": "coworkers can compete <to be> No. 1",
                                     "stills": {"existing": {"file": "scene.jpg", "made_for": "this test", "subject": [.3, .2, .4, .6]}}}}
@@ -235,7 +235,7 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertRegex(said["set"], "^\u201c\u2026created .*\u2026\u201d$")
         self.assertIn('Left out: before it, "A Meta employee" and after it, "1"', news_bill.notes(self.facts, "substack", "evidence")[1][0])
         # A whole quote gets the routine line and no other, and one card. An amount in the headline is asked about.
-        self.assertEqual(news_bill.notes(self.facts, "vertical", "receipt")[1], ["vertical: the headline states two, which nothing the piece records backs"])
+        self.assertEqual(news_bill.notes(self.facts, "vertical", "receipt")[1], ["vertical: the headline states two, which the piece gives as our own number. Check that no source should stand behind it"])
         self.facts["thumbs"]["headline"] = ["Video & hook", "again"]
         routine, doubts, cards = news_bill.notes(self.facts, "vertical", "receipt")
         self.assertEqual((len(routine), doubts, [(one["kind"], one["recorded"], one["link"], one["date"]) for one in cards]),
@@ -459,13 +459,12 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertNotIn("still_position", rows["substack"])
         self.assertEqual(rows["substack"]["picture"], cropped)
         # What is compared on every cover is apart from what is in doubt about this one.
-        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", for which the piece records no sentence, from https://example.org/fortune")
+        self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", which the piece records as \"27% less Chart <2026>\", from https://example.org/fortune")
         counted = [line for line in record["warnings"] if "the headline states two" in line]
         self.assertEqual(len(counted), 3, record["warnings"])   # the headline's own number is asked about too
         warned = [line for line in record["warnings"] if line not in counted]
-        self.assertEqual(len(warned), 2, warned)
+        self.assertEqual(len(warned), 1, warned)
         self.assertRegex(warned[0], "recorded as made for the piece")
-        self.assertRegex(warned[1], "the piece records no words of its source")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")

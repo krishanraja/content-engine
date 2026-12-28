@@ -2450,6 +2450,11 @@ def cmd_render(args) -> int:
         print('ve render: refused, the cut carries a wordmark or a series name its palette does not:')
         print('\n'.join(f'  - {reason}' for reason in marked))
         return 1
+    from velib.render import landing_claims
+    if props.get('look') == 'news-bill' and landing_claims(args.props) is None:
+        print('ve render: refused, these props are not the ones ve compile recorded beside them, so nobody could compare the landing '
+              'with what he says: run ve compile again')
+        return 1
     render(args.props, args.out, args.scale)
     from velib import guards, plainframes
     from velib.common import sha256_file

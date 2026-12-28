@@ -21,6 +21,7 @@ from cover_outputs import OUTPUTS, pack_entries
 import layout
 import make_covers
 import news_bill
+from news_bill_fixtures import on_record
 
 try:
     from playwright.sync_api import sync_playwright  # noqa: F401
@@ -58,7 +59,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def build(self, previous, systems=("wide", "vertical")):
         self.facts["image_led"]["previous_published"] = {"families": previous}
-        (self.base / "cover-facts.json").write_text(json.dumps(self.facts), encoding="utf-8")
+        (self.base / "cover-facts.json").write_text(json.dumps(on_record(self.facts)), encoding="utf-8")
         out = self.base / ("out-" + "-".join(previous.values()))
         return out, make_covers.build(self.base, out, list(systems), look="news-bill")
 
@@ -247,7 +248,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         """How one cover breaks a quote: each line's share of its box, and how many lines the highlight takes."""
         self.facts["image_led"].update(proof_quote=words, proof_sentence=whole or words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
         page_file = self.base / "page.html"
-        html = news_bill.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, side)[0]
+        html = news_bill.document(on_record(self.facts), self.base, fmt, family, self.base / "scene.png", None, side)[0]
         page_file.write_text(html if step is None else list(news_bill.leaner(html))[step], encoding="utf-8")
         with sync_playwright() as play:
             browser = play.chromium.launch()
@@ -317,14 +318,14 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     def look(self, fmt, family, script):
         # Drawn as make_covers.bill_page draws it: the layout before is passed over where its words do not fit.
-        page_file, options = self.base / "look.html", news_bill.wide_layouts(self.facts, family, self.base / "scene.png") if fmt in news_bill.WIDE else (None,)
+        page_file, options = self.base / "look.html", news_bill.wide_layouts(on_record(self.facts), family, self.base / "scene.png") if fmt in news_bill.WIDE else (None,)
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
                 width, height = OUTPUTS[fmt][1]
                 page = browser.new_page(viewport={"width": width, "height": height})
                 for option in options:
-                    page_file.write_text(news_bill.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, option)[0], encoding="utf-8")
+                    page_file.write_text(news_bill.document(on_record(self.facts), self.base, fmt, family, self.base / "scene.png", None, option)[0], encoding="utf-8")
                     page.goto(page_file.as_uri())
                     try:
                         return page.evaluate("window.coverReady"), page.evaluate(script)

@@ -21,6 +21,7 @@ sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT /
 import bill_carousel as bc
 import carousel_layout
 import make_covers
+from news_bill_fixtures import on_record
 
 try:
     from playwright.sync_api import sync_playwright  # noqa: F401
@@ -63,7 +64,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
     def draw(self, set_name, library):
         self.facts['library'] = library
         facts_file = self.base / 'cover-facts.json'
-        facts_file.write_text(json.dumps(self.facts), encoding='utf-8')
+        facts_file.write_text(json.dumps(on_record(self.facts)), encoding='utf-8')
         out = self.base / ('out-' + set_name)
         cover = make_covers.build(self.base, out, ['vertical'], look='news-bill')
         self.assertEqual(cover['status'], 'passed', cover.get('issues'))
@@ -157,7 +158,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         self.facts['cover'].update(extra or {})
         out = self.base / 'one'
         out.mkdir(exist_ok=True)
-        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name and s.get('why') == item.get('why', s.get('why')))
+        slide = next(s for s in bc.slides(on_record(self.facts), self.base, 'piece-nb') if s['template'] == name and s.get('why') == item.get('why', s.get('why')))
         records = bc.draw([slide], self.facts, out, 'piece-nb')
         with Image.open(out / records[0]['file']) as drawn:
             return drawn.convert('RGB').copy()
@@ -266,7 +267,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
     def look(self, slide, script, cap=None):
         """What `script` reads off one filled slide's page, once the page has set itself."""
         page_file = self.base / 'look.html'
-        page_file.write_text(bc.document(slide, self.facts, '#FF6A4D', **({'cap': cap} if cap else {})), encoding='utf-8')
+        page_file.write_text(bc.document(slide, on_record(self.facts), '#FF6A4D', **({'cap': cap} if cap else {})), encoding='utf-8')
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
@@ -285,7 +286,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         library[name] = [item, item] if name == 'carousel-nb-why' else item
         self.facts['library'] = library
         self.facts['cover'].update(extra or {})
-        return next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == name)
+        return next(s for s in bc.slides(on_record(self.facts), self.base, 'piece-nb') if s['template'] == name)
 
     LINES = """() => [...document.querySelectorAll('.hl .ln')].map(e => { const r = document.createRange(); r.selectNodeContents(e);
         const b = r.getBoundingClientRect(); return [e.textContent, Math.round(b.left), Math.round(b.right)]; })"""
@@ -389,11 +390,11 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         (self.base / 'out').mkdir()
         for pair in (whys[:2], whys[1:], whys[::2]):
             self.facts['library']['carousel-nb-why'] = pair
-            (self.base / 'cover-facts.json').write_text(json.dumps(self.facts), encoding='utf-8')
+            (self.base / 'cover-facts.json').write_text(json.dumps(on_record(self.facts)), encoding='utf-8')
             _, records = bc.build(self.base / 'cover-facts.json', 'piece-nb', self.base / 'out')
             numbered = [r for r in records if r.get('why')]
             self.assertEqual(len({r['meter_band_px'] for r in numbered}), 1)
-            drawn = [s for s in bc.slides(self.facts, self.base, 'piece-nb') if s.get('why')]
+            drawn = [s for s in bc.slides(on_record(self.facts), self.base, 'piece-nb') if s.get('why')]
             for slide in drawn:
                 led = self.look(slide, self.LED, 143)
                 with self.subTest(headline=slide['text']['headline_1']):
@@ -408,7 +409,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         picture = {'photo_1': {'src': 'story.png', 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
         filled = self.filled('carousel-nb-why', said)
         self.facts['library']['images'] = {'carousel-nb-why': [picture, {'photo_1': {**picture['photo_1'], 'src': 'story-2.png'}}]}
-        slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == filled['template'])
+        slide = next(s for s in bc.slides(on_record(self.facts), self.base, 'piece-nb') if s['template'] == filled['template'])
         words, photo = self.look(slide, """() => [document.querySelector('.page > .band'), document.querySelector('.page img').parentElement]
             .map(at => Math.round(at.getBoundingClientRect().height))""", 143)
         # The picture is as tall as the page allows under the blocks and the words, never the strip it may shrink to.
@@ -483,9 +484,9 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                                                        'data': {'rows': [{'n': 60}], 'source': 's1'}},
                                  'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
                                  'carousel-nb-why': [{'headline_1': 'Then three companies backed down', 'body_1': 'One by one'}] * 2, 'carousel-nb-close': CLOSE}
-        slide = bc.slides(self.facts, self.base, 'piece-nb')[2]
+        slide = bc.slides(on_record(self.facts), self.base, 'piece-nb')[2]
         page_file = self.base / 'held.html'
-        page_file.write_text(bc.document(slide, self.facts, '#FF6A4D', cap=143, hold=True), encoding='utf-8')
+        page_file.write_text(bc.document(slide, on_record(self.facts), '#FF6A4D', cap=143, hold=True), encoding='utf-8')
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
@@ -534,7 +535,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                                  'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks', 'body_1': 'Only the board did'},
                                                      {'headline_1': 'Then the board went dark', 'body_1': 'One by one, and in public'},
                                                      {'headline_1': 'Now nobody keeps score', 'body_1': 'And the work goes on'}]}
-        whys = [slide for slide in bc.slides(self.facts, self.base, 'piece-words-nb') if slide['template'] == 'carousel-nb-why']
+        whys = [slide for slide in bc.slides(on_record(self.facts), self.base, 'piece-words-nb') if slide['template'] == 'carousel-nb-why']
         out = self.base / 'whys'
         out.mkdir()
         for record in bc.draw(whys, self.facts, out, 'piece-words-nb'):
@@ -557,7 +558,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
             'order': ['carousel-nb-howto-step'], 'carousel-nb-close': CLOSE,
             'carousel-nb-howto-step': {'step_1': 'Counterinstitutionalisationallymindednes', 'prompt': 'Did sales move?', 'source': 'The Journal, 9 April 2026'}}
         facts_file = self.base / 'cover-facts.json'
-        facts_file.write_text(json.dumps(self.facts), encoding='utf-8')
+        facts_file.write_text(json.dumps(on_record(self.facts)), encoding='utf-8')
         out = self.base / 'out-long'
         out.mkdir()
         with self.assertRaisesRegex(bc.BillError, r'slide 2 \(carousel-nb-howto-step\): The headline is too long'):

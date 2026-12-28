@@ -35,7 +35,9 @@ CLEAR = 0.030        # and at least this far from either word
 PAD_MAX = 0.250      # never more than this of the gap is kept beside the words
 # The snackable's length is the spec's (config/asset-spec.json formats.snackable, read by asset_spec.py).
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'post-pack'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
 import asset_spec  # noqa: E402
+import bill_cards  # noqa: E402
 import piece_manifest  # noqa: E402
 MIN_SECONDS, MAX_SECONDS, _FRAME = asset_spec.snackable()
 
@@ -136,9 +138,13 @@ def render(p, out, ffmpeg='ffmpeg'):
         raise SnackError('the plan\'s master is not on this computer')
     if sha256_file(master) != p['master_sha256']:
         raise SnackError('the master changed since the plan was made: its sha256 differs')
+    held = bill_cards.refusal([(Path(master).name, master)])
+    if held:
+        raise SnackError(held)
     cmd = [ffmpeg, '-y', '-hide_banner', '-loglevel', 'error', '-ss', f'{p["in"]:.3f}', '-i', str(master), '-t', f'{p["seconds"]:.3f}',
            '-c:v', 'libx264', '-preset', 'fast', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', str(out)]
     subprocess.run(cmd, check=True)
+    bill_cards.carry_from(out, master)
     return out
 
 

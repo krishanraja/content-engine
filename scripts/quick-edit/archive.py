@@ -372,6 +372,12 @@ def archive_videos(root, subject, tall=None, wide=None, day=None, tall_share=Non
             raise ArchiveError(f'{share} is not a file')
         if share.is_file() and (given or find_shares):
             shares[shape] = share
+    # The archive is on his Drive, so a cut or a thumbnail in the News Bill look goes there only with its cards answered.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    held = bill_cards.refusal([(path.name, path) for path in (*sources.values(), *thumbs.values(), *shares.values())])
+    if held:
+        raise ArchiveError(held)
     root = Path(root)
     if not root.is_dir():
         raise ArchiveError(f'the archive folder {root} does not exist: check the path, and that Google Drive is running if it is on Drive')

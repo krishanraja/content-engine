@@ -39,7 +39,7 @@ import bill_picture
 import bill_truth
 from bill_picture import cut_out
 from cover_outputs import OUTPUTS
-from cover_facts import (SERIES, WIDE_QUOTE, Wrong, coloured, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
+from cover_facts import (SERIES, WIDE_QUOTE, Wrong, coloured, compare_line, lines, logo_path, names_company, own_test, own_test_problem, source_entry, source_mismatch,
                          source_quote, still_credit, still_entry)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -318,7 +318,7 @@ def check_figure(facts):
                          "it is from, so it can be checked.")
     said, entry = figure_said(facts), sources[figure["source"]]
     bill_truth.check_outlets(said, [entry], "image_led.figure.caption")
-    return bill_truth.check_figure(said, entry, "image_led.figure.value", figure.get("sentence"), records(facts, figure["source"]))
+    return bill_truth.check_figure(said, entry, "image_led.figure.value", figure.get("sentence"), records(facts, figure["source"]), owned=bill_truth.ours(facts))
 
 
 def shape_problems(facts, base, families):
@@ -362,9 +362,14 @@ def shape_problems(facts, base, families):
         out.append('sources is missing: name each one as "s1": ["The Journal, 9 April 2026: its title", "https://..."]')
         sources = {}
     for key, entry in sources.items():
+        if own_test(entry):
+            wrong = own_test_problem(entry)
+            out += [f"sources.{key} {wrong}"] if wrong else []
+            continue
         title, address = source_entry(entry) if isinstance(entry, (dict, list, tuple)) else ("", "")
         if not title or not address.startswith(("https://", "http://")):
-            out.append(f'sources.{key} needs its outlet, date and title, and its address: ["The Journal, 9 April 2026: its title", "https://..."]')
+            out.append(f'sources.{key} needs its outlet, date and title, and its address: ["The Journal, 9 April 2026: its title", "https://..."]'
+                       + (". A test of our own is recorded as test, date, by, file and sha256 (NEWS-BILL.md, \"Our own test as a source\")" if title and address and "://" not in address else ""))
     art = facts.get("image_led")
     if not isinstance(art, dict):
         return [*out, "image_led is missing: it holds the figure or the quote, and the photograph (NEWS-BILL.md, \"Make one, start to finish\")"]
@@ -451,7 +456,7 @@ def check_facts(facts, family, fmt=None):
                                  "change the headline or the caption, or use another figure of the source.")
     for words in headlines.values():
         held_to(bill_truth.check_outlets, words, list((facts.get("sources") or {}).values()), "the headline")
-        held_to(bill_truth.loose, words, records(facts), "the headline", dated(facts))
+        held_to(bill_truth.loose, words, records(facts), "the headline", dated(facts), bill_truth.ours(facts))
     wrong += [lacks for words, field, face in printed if (lacks := bill_letters.refusal(words, field, face))]
     if wrong:
         raise Wrong(wrong)
@@ -470,7 +475,8 @@ def still_position(facts, fmt, family):
 def notes(facts, fmt, family, marked_with=None, lines=()):
     """({what a person compares on every cover}, {what is in doubt about this one}, {a card for each, which a named reader
     answers before the cover is filed: bill_cards}). The first is the same few lines each time. The second is empty on a cover
-    whose every value the piece records, so a line in it is worth stopping for. `lines` is the headline as it was broken; `marked_with` is what to compare about the company's mark."""
+    whose every value the piece records, so a line in it is worth stopping for. How the words stand to their source is on
+    the card, worked out by comparing them (bill_truth.wording), and never here. `lines` is the headline as it was broken; `marked_with` is what to compare about the company's mark."""
     routine, doubts, cards = [], [], []
     headline = " ".join(headline_rows(facts, fmt, family)[0])
     backed = records(facts)
@@ -478,35 +484,32 @@ def notes(facts, fmt, family, marked_with=None, lines=()):
         line, entry = source_of(facts)
         routine.append(compare_line(source_quote(facts), typeset(line), entry))
         known = sentence_of(facts, fmt)
-        mine = [bill_truth.left_out_line("the cover", quote_record(facts, fmt)["set"], known), bill_truth.small_start(known)]
-        doubts += [bill_truth.left_out_line(fmt, quote_record(facts, fmt)["set"], known), mine[1]]
-        cards.append(bill_cards.card("quote", quote_record(facts, fmt)["set"], known["whole"], *source_entry(entry), mine))
+        opens = bill_truth.small_start(known)
+        doubts += [bill_truth.left_out_line(fmt, quote_record(facts, fmt)["set"], known), opens]
+        cards.append(bill_cards.card("quote", quote_record(facts, fmt)["set"], known["whole"], *source_entry(entry), [opens]))   # the card marks what was left out
     elif family in ("figure", "number"):
         routine, doubts = check_figure(facts)
         said, key = figure_said(facts), facts["image_led"]["figure"]["source"]
         title, address = source_entry(facts["sources"][key])
-        given = bill_truth.in_record(said, records(facts, key))
-        cards.append(bill_cards.card("figure", said, given, title, address, doubts, bill_truth.added(said, given, title)))
+        given = bill_truth.in_record(said, records(facts, key), facts["image_led"]["figure"].get("sentence"))
+        cards.append(bill_cards.card("figure", said, given[0] if given else None, title, address, doubts, also=[(line, title, address) for line in given[1:]]))
         doubts = list(doubts)
         backed.append(said)
     if marked_with:
-        doubts.append(f"{fmt}: {marked_with}")
-        cards.append(bill_cards.card("mark", headline, doubts=[marked_with]))
+        doubts.append(f"{fmt}: {marked_with[1]}")
+        cards.append(bill_cards.card("mark", marked_with[0], doubts=[f'{marked_with[1]} ("{headline}")'], adds=[marked_with[0]]))
     # A figure in the headline is the piece's own claim: where nothing on record says it, nothing here backs it.
-    said = bill_truth.loose(headline, backed, "the headline", dated(facts))
-    doubt = f"the headline states {' and '.join(said)}, which nothing the piece records backs" if said else ""
-    given = bill_truth.in_record(headline, records(facts))
+    said = bill_truth.loose(headline, backed, "the headline", dated(facts), bill_truth.ours(facts))
+    doubt = f"the headline states {' and '.join(said)}, which the piece gives as our own number. Check that no source should stand behind it" if said else ""
     if doubt:
         doubts.append(f"{fmt}: {doubt}")
-    if doubt or given and any(bill_truth.counts(q) for q in bill_truth.amounts(headline)):
-        entry = entry_of(facts, given)
-        title, address = source_entry(entry) if entry is not None else ("", "")
-        cards.append(bill_cards.card("words", headline, given, title, address, [doubt], bill_truth.added(headline, given, title)))
-    at = len(doubts)
+    if any(bill_truth.counts(q) for q in bill_truth.amounts(headline)):
+        named = lambda line: source_entry(entry) if (entry := entry_of(facts, line)) is not None else ("", "")
+        given = [(line, *named(line)) for line in bill_truth.in_record(headline, records(facts))]
+        cards.append(bill_cards.card("words", headline, *(given[0] if given else (None,)), doubts=[doubt], also=given[1:]))
     split = parted(lines) if fmt in WIDE else None
     if split:
         doubts.append(f"{fmt}: {split}. Set image_led.breaks.{fmt}, or a shorter image_led.wide_headline.{fmt} in words Krish approved.")
-    cards += [bill_cards.card("look", headline, doubts=[line]) for line in doubts[at:]]
     return routine, [line for line in doubts if line], cards
 
 
@@ -610,7 +613,8 @@ def receipt(facts, channel, family, drawn, base=None):
     beside = None
     if drawn["logos"]:
         item["logos"] = drawn["logos"]
-        beside = company_beside(facts, fmt, family, headline_rows(facts, fmt, family)[0], base)[1]
+        row, note = company_beside(facts, fmt, family, headline_rows(facts, fmt, family)[0], base)
+        beside = (row[0]["name"], note) if note else None
     if drawn.get("left_out"):
         name, why = drawn["left_out"]
         item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else

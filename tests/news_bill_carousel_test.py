@@ -26,20 +26,21 @@ import bill_carousel as bc
 import carousel_format as cf
 import carousel_make
 import make_piece
+from news_bill_fixtures import on_record
 
 HOME = ROOT / 'docs/ve/cards/library/news-bill'
 QUOTE = 'A worker built a board so the team can compete <to be> the top user'
 
 
 def facts():
-    return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story',
+    return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'our_numbers': ['Three firms', 'One, two and three'],
             'sources': {'s1': ['The Journal, 9 April 2026', 'https://example.org/a']},
             'cover': {'proof': {'source': 's1', 'tag': 'Journal', 'alt': 'The Journal, 9 April 2026: ' + QUOTE}},
             'image_led': {'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete <to be> the top user'},
             'library': {
                 'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
                 'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one <board>',
-                                      'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                                      'data': {'rows': [{'n': 60}], 'source': 's1', 'sentence': '60 trillion tokens went by in 30 days on one <board>'}},
                 'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
                 'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks', 'body_1': 'Only the tokens & the chart'},
                                     {'headline_1': 'Three firms backed down', 'body_1': 'One, two and three.'}],
@@ -323,7 +324,8 @@ class FillTest(unittest.TestCase):
         card = next(one for one in json.loads(kept)['cards'] if one['kind'] == 'quote')
         self.assertEqual((card['recorded'], card['link'], card['date'], card['files']), (QUOTE, 'https://example.org/a', '2026-04-09',
                          [{'file': 'carousel/slide-03.png', 'sha256': hashlib.sha256(b'x').hexdigest()}]))
-        self.assertNotIn('claims', json.loads(kept)['slides'][0])
+        # Each picture's own claims are kept beside its sha256, and the cards are worked out from them (bill_cards.cards_of).
+        self.assertEqual([one['recorded'] for one in json.loads(kept)['slides'][0]['claims'] if one['kind'] == 'quote'], [QUOTE])
 
     def test_bars_draw_only_a_sourced_number_the_slide_states(self):
         chart = lambda f: f['library']['carousel-nb-chart']
@@ -342,7 +344,7 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: counted(f, '40 thousand', 40, '1 million', 'of the 1 million staff asked quit'), 'in one multiplier')
         # A number with no whole draws no blocks, so any number the slide states may stand there, "$2.7 billion" too.
         f = facts()
-        chart(f).update(headline_1='$2.7 billion', data={'rows': [{'n': 2.7}], 'source': 's1'})
+        chart(f).update(headline_1='$2.7 billion', data={'rows': [{'n': 2.7}], 'source': 's1', 'sentence': 'It came to $2.7 billion in 30 days on one <board>'})
         self.assertEqual({k: bc.slides(f, self.base, 'piece-nb')[0]['data'][k] for k in ('said', 'of')}, {'said': '$2.7 billion', 'of': None})
         self.refused(lambda f: chart(f).update(headline_1='$2.7 billion', data={'rows': [{'n': 2.8}], 'source': 's1'}), 'the headline says')
         # What cannot be read in full is refused, never guessed at.
@@ -353,7 +355,7 @@ class FillTest(unittest.TestCase):
         self.refused(lambda f: why(f), 'a bar needs its whole')
         f = facts()
         why(f, whole={'words': 'staff', 'number': '60', 'unit': 'staff'})
-        self.assertEqual(bc.slides(f, self.base, 'piece-nb')[2]['data']['of'], 60)
+        self.assertEqual(bc.slides(on_record(f), self.base, 'piece-nb')[2]['data']['of'], 60)
 
     def test_evidence_is_the_sources_own_words_and_names_a_source_of_the_piece(self):
         self.refused(lambda f: f['cover']['proof'].update(alt='A screenshot of a dashboard'), 'this piece records none')
@@ -374,7 +376,7 @@ class FillTest(unittest.TestCase):
         def share(n, whole=staff, body='of staff asked had used it', **more):
             f = facts()
             f['library']['carousel-nb-chart'].update(headline_1=f'{n}%', body_1=body, data={'rows': [{'n': n}], 'source': 's1', **({'whole': whole} if whole else {}), **more})
-            return f
+            return on_record(f)
         chart = bc.slides(share(50), self.base, 'piece-nb')[0]
         self.assertEqual((chart['data']['of'], chart['data']['block'], chart['data']['whole']), (100, 2, staff))
         body = bc.document(chart, share(50), '#FF6A4D').split('</style>', 1)[1]
@@ -401,8 +403,8 @@ class FillTest(unittest.TestCase):
             with self.assertRaisesRegex(bc.BillError, 'a percentage is out of 100'):
                 bc.slides(share(50, {'words': 'staff asked', 'number': number, 'unit': unit}), self.base, 'piece-nb')
         # The words say of what, and a rise, a fall or a change is no share, whatever the field says.
-        for text, why in (('of the staff said yes', 'do not say "50% of staff asked"'), ('more of staff asked said yes this year', 'never a share'),
-                          ('off for staff asked to pay', 'never a share'), ('is the fall in use among staff asked', 'never a share')):
+        for text, why in (('of the staff said yes', 'do not say "50% of staff asked"'), ('more of staff asked said yes this year', 'do not say "50% of staff asked"'),
+                          ('off for staff asked to pay', 'do not say "50% of staff asked"'), ('is the fall in use among staff asked', 'do not say "50% of staff asked"')):
             with self.subTest(text), self.assertRaisesRegex(bc.BillError, why):
                 bc.slides(share(50, body=text), self.base, 'piece-nb')
 
@@ -412,6 +414,7 @@ class FillTest(unittest.TestCase):
             if body:
                 f['library']['carousel-nb-chart']['body_1'] = body
             f['library']['carousel-nb-chart'].update(headline_1=said, data={'rows': [{'n': n}], 'source': 's1', **({'whole': whole} if whole else {}), **more})
+            f = on_record(f)
             page = bc.document(bc.slides(f, self.base, 'piece-nb')[0], f, '#FF6A4D').split('</style>', 1)[1].split('<script>', 1)[0]
             return re.findall(r'white-space:nowrap">([^<]*)<', page), page.count('<rect ')
         self.assertEqual(scale('60 trillion', 60), ([], 0))
@@ -465,6 +468,9 @@ class FillTest(unittest.TestCase):
         f = facts()
         f['library'] = {'order': ['carousel-nb-news-item'], 'carousel-nb-close': f['library']['carousel-nb-close'],
                         'carousel-nb-news-item': {'headline_1': 'Half the target', 'body_1': 'Sales went up by 7%', 'mark': 'up by 7%'}}
+        with self.assertRaisesRegex(bc.BillError, 'says Half, and no sentence the piece records says so'):
+            bc.slides(f, self.base, 'good-news-nb')
+        f['sources']['s2'] = ['The Journal, 1 May 2026: Half the target was met, and sales went up by 7%', 'https://example.org/b']
         with self.assertRaisesRegex(bc.BillError, "the story's own picture"):
             bc.slides(f, self.base, 'good-news-nb')
         f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png', 'subject': [.3, .2, .4, .6], 'made_for': 'this piece'}}}

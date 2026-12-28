@@ -52,6 +52,12 @@ def body_of(request, base=Path('.')):
         words = (base / request['words_file']).read_text(encoding='utf-8')
     if not isinstance(words, str) or not words.strip():
         raise NotAsked('the request carries the post\'s exact words')
+    # The judges sit in the engine, so a picture in the News Bill look goes to them only when a named reader has answered its cards.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    held = bill_cards.refusal([(a['name'], base / a['file']) for a in request.get('assets') or []])
+    if held:
+        raise NotAsked(held)
     assets, images = [], []
     for a in request.get('assets') or []:
         data = (base / a['file']).read_bytes()

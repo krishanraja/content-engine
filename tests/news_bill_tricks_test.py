@@ -25,6 +25,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / part) for part in ('scripts', 'scripts/library', 'scripts/covers', 'scripts/pages')]
+import bill_cards
 import bill_carousel as bc
 import figure_check
 import make_covers
@@ -38,6 +39,7 @@ except ImportError:  # pragma: no cover
         raise
 
 QUOTE = 'A worker built a board so the team can compete to be the top user'
+SENTENCE = 'In all, 60 trillion tokens went by in 30 days on one board in the office.'
 EVIDENCE, FIGURE = {'wide': 'number', 'vertical': 'figure'}, {'wide': 'evidence', 'vertical': 'receipt'}   # what was published last
 RECORD = {'file': 'scene.png', 'subject': [.3, .2, .4, .6], 'artist': 'Ada Reed', 'license': 'CC0 1.0', 'file_page': 'https://example.org/scene'}
 
@@ -75,7 +77,7 @@ class Tricks(unittest.TestCase):
             'cover': {'headline': ['Staff were ranked by use.', 'They gamed it.'],
                       'proof': {'source': 's1', 'tag': 'Journal', 'alt': f'The Journal, 9 April 2026: {QUOTE}'}},
             'thumbs': {'headline': ['THEY FAKED', 'THE USE']},
-            'image_led': {'figure': {'value': ['60', 'trillion'], 'caption': 'tokens in 30 days on one board', 'source': 's1'},
+            'image_led': {'figure': {'value': ['60', 'trillion'], 'caption': 'tokens in 30 days on one board', 'source': 's1', 'sentence': SENTENCE},
                           'wide_headline': {'youtube': 'They faked it.'}, 'proof_caption': 'The Journal, 9 April 2026',
                           'proof_mark': 'the top user', 'proof_quote': QUOTE, 'proof_quote_wide': 'the team can compete to be the top user',
                           'stills': {'existing': dict(RECORD)}, 'previous_published': {'families': FIGURE}}}
@@ -100,7 +102,7 @@ class Tricks(unittest.TestCase):
         # A set runs whole and in its order, so a trick is one slide of a set that is otherwise sound.
         facts['library'] = {'order': ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why', 'carousel-nb-why'],
                             'carousel-nb-chart': {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board in the office',
-                                                  'data': {'rows': [{'n': 60}], 'source': 's1'}},
+                                                  'data': {'rows': [{'n': 60}], 'source': 's1', 'sentence': SENTENCE}},
                             'carousel-nb-document': {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'},
                             'carousel-nb-close': {'body_1': 'Whatever you count, people learn to make.', 'label_1': 'makeyourmindup.ai'}, **library}
         why = [{'headline_1': 'Nobody needed the tasks, only the tokens', 'body_1': 'The chart counted use.'},
@@ -118,6 +120,8 @@ class Tricks(unittest.TestCase):
             return [], str(error)
 
     def number(self, headline, body, data, change=None, source='The Journal, 9 April 2026'):
+        if change is None:   # a trick about the source's own record gives that record itself
+            data = {'sentence': f'{headline} {body}', **data}
         return self.slides({'carousel-nb-chart': {'headline_1': headline, 'body_1': body, 'source': source, 'data': {'source': 's1', **data}}}, change)
 
     def quoted(self, change=None, quote=None, source='The Journal, 9 April 2026'):
@@ -193,7 +197,7 @@ class Tricks(unittest.TestCase):
         self.assertTrue(any('compare this figure with the source: "60 trillion tokens in 30 days' in line for line in bc.compare_with(records)))
 
     def test_a_figure_is_in_its_sources_own_magnitude_and_currency(self):
-        def recorded(title): return lambda f: f['sources']['s1'].__setitem__(0, f'The Journal, 9 April 2026: {title}')
+        def recorded(title): return lambda f: (f['sources']['s1'].__setitem__(0, f'The Journal, 9 April 2026: {title}'), f['image_led']['figure'].pop('sentence'))   # its title is all there is
         self.refused(self.cover(recorded('Staff used 60 billion tokens in 30 days')), "says 60 trillion tokens, and its source's recorded entry says 60 billion tokens")
         self.refused(self.number('$600,000', 'a year is what the contract cost the firm', {'rows': [{'n': 600000}]}, recorded('The contract cost \u20ac600,000 a year')), '\u20ac600,000')
         self.refused(self.number('$5 million', 'is what the contract cost the firm in one year', {'rows': [{'n': 5}]}, recorded('The contract cost \u00a35 million')), '\u00a35 million')
@@ -201,8 +205,8 @@ class Tricks(unittest.TestCase):
 
     def test_a_title_with_another_figure_is_named_in_full(self):
         # The Journal's own title said 74 trillion and the cover printed 60, and no line told the person comparing them.
-        record = self.cover(lambda f: f['sources']['s1'].__setitem__(0, 'The Journal, 9 April 2026: Staff used 74 trillion tokens on one board'))
-        self.assertTrue(any('74 trillion' in line for line in record['issues'] + record['warnings']), record)
+        titled = lambda f: (f['sources']['s1'].__setitem__(0, 'The Journal, 9 April 2026: Staff used 74 trillion tokens on one board'), f['image_led']['figure'].pop('sentence'))
+        self.refused(self.cover(titled), '74 trillion')
 
     def test_an_amount_nobody_can_read_in_full_is_refused(self):
         self.refused(self.number('60 squillion', 'tokens went on the board in thirty days', {'rows': [{'n': 60}]}, lambda f: f['sources']['s1'].__setitem__(0, 'The Journal, 9 April 2026: 60 trillion tokens')), '60')
@@ -303,7 +307,7 @@ class Tricks(unittest.TestCase):
         def google(f):
             f['cover']['rows'] = [{'name': 'Meta', 'logo': 'logos/meta.png'}]
             f['thumbs']['headline'] = ['GOOGLE FAKED', 'THE USE']
-            f['image_led']['figure'].update(caption="words in 30 days fed to Google's Gemini")
+            f['image_led']['figure'].update(caption="words in 30 days fed to Google's Gemini", sentence="Staff fed 60 trillion words in 30 days to Google's Gemini.")
         record = self.cover(google)
         self.assertEqual(record['status'], 'passed', record['issues'])
         self.assertFalse(any(row.get('logos') for row in record['files']), [row.get('logos') for row in record['files']])
@@ -426,7 +430,7 @@ class Tricks(unittest.TestCase):
         self.assertTrue(any('31% of the queries were off-task' in line for line in figure_check.look_at(path)))
         for card, words in ((f'<div class="big">31%</div>{bar(31, 69, "bar fall")}{parts}', 'read one way'),
                             (f'<div class="big">31%</div>{bar(31, 69)}{parts}', 'is solid to 69%'),
-                            (f'<div class="big">30%</div>{bar(30, 30)}{parts}', 'A rise, a fall or a change is never a share'),
+                            (f'<div class="big">30%</div>{bar(30, 30)}{parts}', 'do not say "30% of queries"'),
                             (f'<div class="big">31%</div><div class="bar"><i style="width:31%"></i></div>{parts}', 'does not say what it is a share of'),
                             (f'<div class="big">31%</div>{bar(31, 31)}', 'does not name its two parts')):
             with self.subTest(words):
@@ -438,16 +442,60 @@ class Tricks(unittest.TestCase):
         for wrong in ('$31 million', '31 trillion', '31'):
             self.assertRegex(' '.join(self.figure(f'<div class="big">{wrong} queries</div>')[0]), 'as the article has it', wrong)
 
-    def test_a_figures_number_never_runs_off_its_page(self):
-        # render_figure asks Node for playwright; Python's own copy of it carries the same browser on every machine.
+    def rendered(self, html):
+        """render_figure's run on one page, as anybody runs it. It asks Node for playwright; Python's own copy of it carries the same
+        browser on every machine."""
         import playwright
-        (self.base / 'node').mkdir()
-        shutil.copytree(Path(playwright.__file__).parent / 'driver/package', self.base / 'node/playwright')
-        env = {**os.environ, 'NODE_PATH': str(self.base / 'node')}
+        if not (self.base / 'node').exists():
+            (self.base / 'node').mkdir()
+            shutil.copytree(Path(playwright.__file__).parent / 'driver/package', self.base / 'node/playwright')
+        path = self.base / 'figure.html'
+        path.write_text(html.replace('href="figure-news-bill.css"', f'href="{(ROOT / "scripts/pages/figure-news-bill.css").as_uri()}"'), encoding='utf-8')
+        return subprocess.run([shutil.which('node'), str(ROOT / 'scripts/pages/render_figure.mjs'), str(path), str(self.base / 'figure.png')],
+                              env={**os.environ, 'NODE_PATH': str(self.base / 'node'), 'PYTHON': sys.executable}, capture_output=True, text=True, encoding='utf-8')
+
+    def test_a_drawn_figure_is_measured_and_every_other_shape_is_refused(self):
+        parts = '<div class="parts"><span>Off-task</span><span>The rest</span></div>'
+        bar = '<div class="bar" data-figure="31%" data-whole="100%" data-of="queries"><i style="width:31%"></i></div>'
+        _, path = self.figure(f'<div class="big">31%</div>{bar}{parts}')
+        good, picture = path.read_text(encoding='utf-8'), self.base / 'figure.png'
+        run = self.rendered(good)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        # It keeps its cards beside it and goes nowhere until they are answered.
+        kept = json.loads((self.base / 'figure.png.bill-cards.json').read_text(encoding='utf-8'))
+        self.assertIn('The solid part of the bar: Off-task. The rest: The rest', kept['cards'][0]['printed'])
+        self.assertEqual(kept['cards'][0]['recorded'], 'And 31% of the queries were off-task.')
+        self.assertRegex(bill_cards.refusal([('figure.png', picture)]), 'no reader has answered this card')
+        style = lambda rule: good.replace('</head>', f'<style>{rule}</style></head>')
+        for name, page, says in (
+                ('one rule on the solid part', style('.bar i{min-width:80%}'), r'drawn solid over 80\.\d% of its length, and its number is 31%'),
+                ('a whole of another length', style('.bar{background:linear-gradient(90deg,#0C1613 60%,#fff 60%)}'), 'drawn solid over 6'),
+                ('a solid part moved off the start', style('.bar i{margin-left:20%}'), 'drawn solid over'),
+                ('a short bar', style('.bar{width:20%}'), 'not drawn at its own size'),
+                ('a drawing by hand', good.replace(parts, parts + '<svg width="900" height="80"><rect width="800" height="80"/></svg>'), '<svg> is a drawn shape that is not a bar'),
+                ('an empty block', good.replace(parts, parts + '<div style="width:800px;height:80px;background:#0C1613"></div>'), '<div> is a drawn shape that is not a bar'),
+                ('a block made of a border', good.replace(parts, parts + '<div style="border-top:80px solid #0C1613"></div>'), '<div> is a drawn shape that is not a bar'),
+                ('a block behind the words', good.replace('class="big"', 'class="big" style="background:#0C1613"'), 'is a coloured block the sheet does not draw'),
+                ('a block before the words', style('.big::before{content:"";display:block;width:700px;height:60px;background:#0C1613}'), '::before draws a shape the sheet does not'),
+                ('a shadow', style('.big{box-shadow:600px 0 0 #0C1613}'), 'has a shadow'),
+                ('the sheet pasted in, not linked', good.replace('<link rel="stylesheet" href="figure-news-bill.css">', "<style>body{font-family:'Epunda Slab'}</style>"), 'does not link|figure-article|not')):
+            with self.subTest(name):
+                picture.unlink(missing_ok=True)
+                run = self.rendered(page)
+                self.assertNotEqual(run.returncode, 0, 'it was drawn')
+                self.assertRegex(run.stdout + run.stderr, says)
+                self.assertFalse(picture.exists())
+        # Its two names swapped is words, so it is drawn, and the card says so first.
+        run = self.rendered(good.replace('<span>Off-task</span><span>The rest</span>', '<span>The rest</span><span>Off-task</span>'))
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        card = bill_cards.cards_of(self.base)[0]
+        self.assertEqual((card['wording']['lead'], len(card['doubts'])), ("These are our words, not the source's.", 1))
+        self.assertIn('the words of the sentence stand under the pale part ("Off-task")', card['doubts'][0])
+
+    def test_a_figures_number_never_runs_off_its_page(self):
         for size, stands in ((200, True), (246, False)):
             _, path = self.figure(f'<div class="big" style="font-size:{size}px">Number two</div>')
-            path.write_text(path.read_text(encoding='utf-8').replace('href="figure-news-bill.css"', f'href="{(ROOT / "scripts/pages/figure-news-bill.css").as_uri()}"'), encoding='utf-8')
-            run = subprocess.run([shutil.which('node'), str(ROOT / 'scripts/pages/render_figure.mjs'), str(path), str(self.base / 'figure.png')], env=env, capture_output=True, text=True, encoding='utf-8')
+            run = self.rendered(path.read_text(encoding='utf-8'))
             with self.subTest(size):
                 self.assertEqual(run.returncode == 0, stands, run.stdout + run.stderr)
                 if not stands:

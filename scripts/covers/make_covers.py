@@ -344,7 +344,11 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     files.append(("tall", tall))
                 for channel, path in files:
                     if look == "news-bill":
-                        bill_cards.mark(path)
+                        # What it prints is worked out first, because the file itself says the sha256 of its claims.
+                        notes = news_bill.receipt(facts, channel, family, drawn, base)
+                        whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
+                        claims = notes.pop("claims") + ([bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], seen.get(fmt) or seen.get(system_of(fmt)), link=whose.get("file_page") or "")] if whose else [])
+                        bill_cards.mark(path, claims)
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}
                     if channel == "substack":
@@ -369,11 +373,9 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     record["files"].append(item)
                     record["issues"].extend(f"{channel}: {issue}" for issue in problems)
                     if look == "news-bill":
-                        notes = news_bill.receipt(facts, channel, family, drawn, base)
                         item.update(notes.pop("item"))
-                        whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
-                        pictures.append((item["file"], item["sha256"], notes.pop("claims") + (
-                            [bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], seen.get(fmt) or seen.get(system_of(fmt)), link=whose.get("file_page") or "")] if whose else [])))
+                        item["claims"] = claims
+                        pictures.append((item["file"], item["sha256"], claims))
                         notes["notes"] = news_bill.remarks(channel, family, drawn, path)
                         for key, rows in notes.items():
                             record.setdefault(key, []).extend(row for row in rows if row not in record.get(key, []))
@@ -387,6 +389,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 write_record(stage / target.name, dict(record, status="passed"))
                 cover_outputs.install(stage, out, [item["file"] for item in record["files"]], target.name)
                 record["status"] = "passed"
+                if look == "news-bill":
+                    bill_cards.remember(out)
     except Exception as exc:
         # A failed run invalidates the previous receipt even if a browser or converter crashed.
         record["status"] = "held"
@@ -426,8 +430,8 @@ def main():
         print("note:", note)
     for issue in result["issues"]:
         print(issue)
-    if result.get("cards") and result["status"] == "passed":
-        waiting = bill_cards.problems(out)
+    if result.get("look") == bill_cards.LOOK and result["status"] == "passed":
+        waiting = [one for one in bill_cards.cards_of(out) if bill_cards.standing(one, bill_cards.answers_of(out))[0] != "yes"]
         print(f'{len(result["cards"])} cards to compare with their sources, {len(waiting)} without a yes. Nothing here is filed until a named reader has answered each: '
               f"python3 scripts/covers/bill_cards.py {out}")
     return 0 if result["status"] == "passed" else 2

@@ -181,6 +181,13 @@ def compare_with(records: list[dict]) -> list[str]:
     return [f'slide {r["slide"]}: {line}' for r in records for line in r.get('compare') or []]
 
 
+def remember(folder):
+    """Keep where these slides were drawn, so a copy of one is known by its sha256 (scripts/covers/bill_cards.py)."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards
+    bill_cards.remember(folder)
+
+
 def cards(records: list[dict]) -> list[dict]:
     """The cards a named reader answers before these slides are filed (scripts/covers/bill_cards.py)."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
@@ -325,21 +332,18 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
         mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
         doubts += mine
-        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine))
+        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:]))   # the card marks what was left out
     if data:
         # From the start of the figure's own sentence ("Up 9%"), unless another amount stands before it there.
         at = claim.find(data['said'])
         opens = at - len(re.split(r'(?<=[.!?])\s+', claim[:at])[-1])
         opens = at if bill_truth.amounts(claim[opens:at]) else opens
         own = claim[opens:]
-        same, unsure = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']), whole=False)
-        routine, doubts = routine + same, doubts + unsure
-        title, address = cover_facts.source_entry(backed)
-        given = bill_truth.in_record(own, lines(data['source']))
-        mine = list(unsure)
+        same, mine = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']), whole=False, owned=bill_truth.ours(facts))
+        routine, doubts = routine + same, doubts + mine
+        asked = [*mine]
         if data.get('whole'):
-            mine.append(f'the bar is drawn as {data["said"]} out of {data["whole"]["number"]} ({data["whole"]["words"]}): check that the source counts it out of the same whole')
-        cards.append(bill_cards.card('figure', claim, given, title, address, mine, bill_truth.added(claim, given, title)))
+            asked.append(f'the bar is drawn as {data["said"]} out of {data["whole"]["number"]} ({data["whole"]["words"]}): check that the source counts it out of the same whole')
         if data.get('whole'):
             routine.append(f'compare the bar with the source: {data["said"]} drawn out of {data["whole"]["number"]} '
                            + (f'of {data["whole"]["words"]}' if data['whole']['unit'] == '%' else data['whole']['words']))
@@ -349,23 +353,25 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         ends = re.search(r'[.!?]\s', claim[at + len(data['said']):])
         rest = ' '.join(part for part in (claim[:opens], claim[at + len(data['said']) + ends.end():] if ends else '') if part.strip())
     dated = [cover_facts.source_entry(entry)[0] for entry in sources.values()]
-    loose = bill_truth.loose(rest, lines(), item_id, dated)
-    doubt = f'the slide states {" and ".join(loose)}, which the piece records of no source. Find each in the piece\'s sources' if loose else ''
+    loose = bill_truth.loose(rest, lines(), item_id, dated, bill_truth.ours(facts))
+    doubt = f'the slide states {" and ".join(loose)}, which the piece gives as our own number. Check that no source should stand behind it' if loose else ''
     if doubt:
         doubts.append(doubt)
-    counted = [q for q in bill_truth.amounts(rest) if bill_truth.counts(q)]
-    if counted:
-        given = bill_truth.in_record(rest, lines())
-        entry = next((entry for key, entry in sources.items() if given and given in lines(key)), None)
-        title, address = cover_facts.source_entry(entry) if entry is not None else ('', '')
-        cards.append(bill_cards.card('words', claim, given, title, address, [doubt], bill_truth.added(rest, given, title)))
+    # One card for the slide's own words, whatever it draws: every recorded sentence its amounts lean on stands under them, the
+    # figure's own first.
+    if data or any(bill_truth.counts(q) for q in bill_truth.amounts(rest)):
+        named = lambda line, first=None: next(((line, *cover_facts.source_entry(sources[key])) for key in ([first] if first else []) + list(sources) if line in lines(key)), (line, '', ''))
+        given = [named(line, data['source']) for line in bill_truth.in_record(own, lines(data['source']), data['sentence'])] if data else []
+        given += [named(line) for line in bill_truth.in_record(rest, lines()) if line not in [one[0] for one in given]] if any(bill_truth.counts(q) for q in bill_truth.amounts(rest)) else []
+        first = given[0] if given else (None, *(cover_facts.source_entry(backed) if data else ('', '')))
+        cards.append(bill_cards.card('figure' if data else 'words', claim, *first, doubts=[*(asked if data else []), doubt], also=given[1:]))
     marks = slide.get('logos') or []
     for name, path in [*marks, *([slide['company']] if slide.get('company') else [])]:
         whose = bill_truth.check_logo_file(name, path, item_id)
         note = bill_truth.check_mark(' '.join(text.values()), name, f'{item_id}.logos', [other for other, _ in marks])
         doubts += [line for line in (whose, note) if line]
         if whose or note:
-            cards.append(bill_cards.card('mark', ' '.join(text.values()), doubts=[whose, note], adds=[name]))
+            cards.append(bill_cards.card('mark', name, doubts=[f'{line} ("{claim or text.get("headline_1", "")}")' for line in (whose, note) if line], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
         cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], bill_picture.words(photo['subject']) if photo['subject'] else None, link=photo['credit'].get('file_page') or ''))
@@ -436,6 +442,9 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
     import bill_truth
     import cover_facts
     seen, out, problems = {}, [], []
+    for key, entry in (facts.get('sources') or {}).items():
+        wrong = cover_facts.own_test_problem(entry) if cover_facts.own_test(entry) else None
+        problems += [f'sources.{key} {wrong}'] if wrong else []
     whys = [i for i, item_id in enumerate(order) if 'why' in by_id[item_id]['slots']]
     for index, item_id in enumerate(order):
         item, at = by_id[item_id], seen.get(item_id, 0)
@@ -1231,7 +1240,8 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:
                     problems.append(f'slide {n} ({slide["template"]}): the words do not fit the page at their smallest size')
-                bill_cards.mark(output)
+                claims = [one for one in slide.get('claims') or [] if one['kind'] != 'mark' or one['words_added'][0] not in gone]
+                bill_cards.mark(output, claims)
                 records.append({'slide': n, 'template': slide['template'], 'file': f'carousel/slide-{n:02d}.png',
                                 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
                                 'headline_px': card['headline_px'],
@@ -1242,7 +1252,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                                 **({'why': slide['why'], 'meter_band_px': level} if slide.get('why') else {}),
                                 **({'compare': slide['compare']} if slide.get('compare') else {}),
                                 **({'doubts': kept} if (kept := [line for line in slide.get('doubts') or [] if not any(line.startswith((f'the {name} mark', f'the logo file recorded for {name} ')) for name in gone)]) else {}),
-                                'claims': [one for one in slide.get('claims') or [] if one['kind'] != 'mark' or one['words_added'][0] not in gone],
+                                'claims': claims,
                                 **({'quote_source': slide['quote']['source'],
                                     'quote': {**{key: slide['quote'].get(key, '') for key in ('words', 'outlet', 'source_entry', 'address')},
                                               **{key: slide['quote'][key] for key in ('sentence', 'cut', 'left_out')}}} if slide.get('quote') else {})})

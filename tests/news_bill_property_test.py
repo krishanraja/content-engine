@@ -66,7 +66,7 @@ def base_facts(entry='The Journal, 9 April 2026: The board was opened to all sta
             'image_led': {'proof_caption': 'The Journal, 9 April 2026', 'proof_quote': 'opened to all staff', 'proof_mark': 'all staff'}}
 
 
-SOUND = {'carousel-nb-chart': {'headline_1': '60 staff', 'body_1': 'were on the board the day it opened to everyone', 'data': {'rows': [{'n': 60}], 'source': 's1'}},
+SOUND = {'carousel-nb-chart': {'headline_1': '60 staff', 'body_1': 'were on the board the day it opened to everyone', 'data': {'rows': [{'n': 60}], 'source': 's1', 'sentence': '60 staff were on the board the day it opened to everyone'}},
          'carousel-nb-document': {'headline_1': 'Then it shut.', 'source': 'The Journal, 9 April 2026', 'quote': {'words': 'The board was opened to all staff', 'mark': 'all staff', 'source': 's1'}},
          'carousel-nb-why': [{'headline_1': 'Nobody needed the tasks', 'body_1': 'The chart counted use.'}, {'headline_1': 'Then the firm backed down', 'body_1': 'It took the chart away.'}],
          'carousel-nb-close': {'body_1': 'Whatever you count, people learn to make.', 'label_1': 'makeyourmindup.ai'}}
@@ -143,7 +143,7 @@ def search_bars(rng):
         headline, body = f'{n}%', 'was the figure on the board the day it opened'
         field = {'words': 'staff', 'number': '100%', 'unit': '%'}
     given = rng.random() < .7
-    data = {'rows': [{'n': n}], 'source': 's1'}
+    data = {'rows': [{'n': n}], 'source': 's1', 'sentence': f'{headline} {body}'}
     if FIELDS and given:
         data['whole'] = field
         if kind == 'count' and rng.random() < .3:   # a whole that is not the one the words say
@@ -350,6 +350,9 @@ def search_article(rng):
     return 'drawn', None, case
 
 
+KEEPS_CLAIMS = 'claims' in inspect.signature(ve_compile.landing_said).parameters   # an older checkout has no cards
+
+
 def search_landing(rng):
     """A figure on the landing is one he says in the cut, in every part, whether he says it in digits or in words."""
     n, name, sign, unit = rng.choice(list(WORDS)), rng.choice(('', 'thousand', 'million', 'billion', 'trillion')), rng.choice(('', '', '$', '\u00a3', '%')), rng.choice(('hours', 'days', 'tokens', 'people'))
@@ -368,11 +371,16 @@ def search_landing(rng):
     text = (f'{m}%' if mark == '%' else f'{mark}{m}{" " + other if other else ""}') + ('' if mark else f' {kind}') + ' went on the board.'
     beats = [{'landing': {'shows': text, 'open_question': 'Who counts it?'}}]
     words = [{'w': word} for word in f'So they put {aloud} on the board and left'.split()]
-    case = {'he says': aloud, 'landing': text}
+    case, cards = {'he says': aloud, 'landing': text}, []
     try:
-        lines = ve_compile.landing_said(beats, words)
+        lines = ve_compile.landing_said(beats, words, *([cards] if KEEPS_CLAIMS else []))
     except ValueError as error:
         return 'refused right' if parts != truth else 'refused', None if parts != truth else f'{text!r} is refused, and he says "{aloud}": {error}', case
+    if KEEPS_CLAIMS and parts[:2] == truth[:2] and not {kind, unit} & {'hours', 'days'}:
+        # The number is his and only the noun is not: that is a word, so the card says the line is ours and marks it.
+        words_added = [added for card in cards for added in card['words_added']]
+        right = cards and cards[0]['wording']['state'] == 'reworded' and (parts == truth or any(kind in added for added in words_added))
+        return 'printed', None if right else f'{text!r} stands on a card that does not mark "{kind}", and he says "{aloud}"', case
     if parts != truth:
         return 'printed', f'{text!r} is on the landing and he says "{aloud}"', case
     return 'printed', None if any(text in line for line in lines) else 'no line asks a person to compare it', case
@@ -402,11 +410,20 @@ def printed_by(maker, value_, caption, recorded):
             return False, str(error), []
         return True, [line for part in kept[:2] for line in part], kept[2] if len(kept) > 2 else []
     if maker == 'article':
-        page = f'<!doctype html><html><body><div class="wrap"><h1>The board</h1><div class="card"><div class="big">{value_}</div><div class="lab">{caption}</div></div></div></body></html>'
-        problems = figure_check.bill_problems(page, f'The board opened in April.\n\n{recorded}\n')
-        return (False, ' '.join(problems), []) if problems else (True, [], [])
+        page = f'<!doctype html><html><body><link href="figure-news-bill.css"><div class="wrap"><h1>The board</h1><div class="card"><div class="big">{value_}</div><div class="lab">{caption}</div></div></div></body></html>'
+        article = f'The board opened in April.\n\n{recorded}\n'
+        problems = figure_check.bill_problems(page, article)
+        if problems:
+            return False, ' '.join(problems), []
+        with tempfile.TemporaryDirectory() as home:
+            (Path(home) / 'figure.html').write_text(page, encoding='utf-8')
+            (Path(home) / 'article.md').write_text(article, encoding='utf-8')
+            cards = figure_check.claims(Path(home) / 'figure.html', Path(home) / 'article.md')
+        return True, [], cards
+    cards = []
     try:
-        return True, ve_compile.landing_said([{'landing': {'shows': f'{value_} {caption}.', 'open_question': 'Who counts it?'}}], [{'w': word} for word in f'So this is it. {recorded} And then it shut.'.split()]), []
+        return True, ve_compile.landing_said([{'landing': {'shows': f'{value_} {caption}.', 'open_question': 'Who counts it?'}}],
+                                             [{'w': word} for word in f'So this is it. {recorded} And then it shut.'.split()], cards), cards
     except ValueError as error:
         return False, str(error), []
 
@@ -414,15 +431,24 @@ def printed_by(maker, value_, caption, recorded):
 MAKERS = ('cover', 'slide', 'article', 'landing')
 
 
-def judged(maker, value_, caption, recorded, same, wrong):
-    """One case of the searches below: a changed amount is refused, an unchanged one is drawn and its card holds the sentence."""
+def standing_of(value_, cards):
+    """How the card that carries this figure says its words stand to the source's: whole, cut, turned, reworded or unrecorded."""
+    mine = [card for card in cards if card.get('wording') and value_.casefold() in card['printed'].casefold()]
+    return mine[0]['wording']['state'] if mine else 'no card'
+
+
+def judged(maker, value_, caption, recorded, same, wrong, sure=True):
+    """One case of the searches below. An unchanged amount is drawn, and its card holds the recorded sentence. A changed one is refused
+    where arithmetic can be `sure` of it. Where it cannot (which way a change went, what a number counts), it is refused, or its
+    card says first that the words are not the source's, with the sentence under it. It never passes as the source's own words."""
     drawn, said, cards = printed_by(maker, value_, caption, recorded)
-    case = {'maker': maker, 'printed': f'{value_} {caption}', 'recorded': recorded, **({} if drawn else {'why': said[:300]})}
+    state = standing_of(value_, cards) if drawn else 'refused'
+    case = {'maker': maker, 'printed': f'{value_} {caption}', 'recorded': recorded, 'state': state, **({} if drawn else {'why': said[:300]})}
     if not drawn:
         return ('refused', f'an honest line is refused by the {maker}', case) if same else ('refused', None, case)
-    if not same:
+    if not same and (sure or state not in ('reworded', 'turned')):
         return 'printed', wrong, case
-    if maker in ('cover', 'slide') and hasattr(news_bill, 'bill_cards') and not any(card['kind'] == 'figure' and card['recorded'] == recorded for card in cards):
+    if not any(recorded in [card['recorded'], *(row['recorded'] for row in card.get('also') or [])] for card in cards if card.get('wording')):
         return 'printed', f'no card of the {maker} holds the recorded sentence', case
     return 'printed', None, case
 
@@ -446,7 +472,9 @@ def search_pairs(rng):
     recorded = f'{whole[0].upper()}{whole[1:]} {unit} {did}, the report says.'
     if truth[0] * said[1] == truth[1] * said[0]:
         said = truth   # "2 in 10" is "1 in 5"
-    return judged(rng.choice(MAKERS), write(*said), f'{unit} {did}', recorded, said == truth, f'"{said[0]} of {said[1]}" is printed and the source says {truth[0]} of {truth[1]}')
+    shown = write(*said)
+    return judged(rng.choice(MAKERS), shown, f'{unit} {did}', recorded, said == truth, f'"{said[0]} of {said[1]}" is printed and the source says {truth[0]} of {truth[1]}',
+                  sure=' in ' not in shown or said[0] < said[1])   # "14 in 2 staff" could be a count in two places, so its card shows the sentence
 
 
 def search_rates(rng):
@@ -459,12 +487,14 @@ def search_rates(rng):
         same = rng.random() < .4
         said = (a, for_[0]) if same else rng.choice(((a, for_[1]), (b, for_[0]), (a, for_[0].replace('million', 'billion').replace('thousand', 'million'))))
         value_, caption = amount.format(said[0]), f'{said[1]} on the day the model came out'
+        # A price for another scale is a wrong amount. The right scale beside the other kind of token is for the reader of its card.
+        sure = (said[0], said[1].split()[1]) not in [(a, for_[0].split()[1]), (b, for_[1].split()[1])]
     else:
         times = rng.sample(('a day', 'a week', 'a month', 'an hour'), 2)
         recorded, same = f'Staff sent {a} reports {times[0]} on the board.', rng.random() < .4
         value_, caption = f'{a} reports', f'{times[0] if same else times[1]} is what staff sent'
-        said = (a, caption)
-    return judged(rng.choice(MAKERS), value_, caption, recorded, same, f'"{value_} {caption}" is printed and the source says "{recorded}"')
+        said, sure = (a, caption), True
+    return judged(rng.choice(MAKERS), value_, caption, recorded, same, f'"{value_} {caption}" is printed and the source says "{recorded}"', sure)
 
 
 def search_periods(rng):
@@ -481,14 +511,14 @@ UP, DOWN = ('rose', 'grew', 'climbed', 'jumped', 'increased', 'went up'), ('fell
 
 
 def search_directions(rng):
-    """A change goes the way the source says it went, by as much or to as much as it says."""
+    """A change said another way than the source says it never passes as the source's own words. Code does not judge which way it went."""
     n, up, by = rng.choice((5, 9, 12, 31, 45)), rng.random() < .5, rng.random() < .6
     recorded = f'The share of junior hires {rng.choice(UP if up else DOWN)} {rng.choice(("", "by ")) if by else "to "}{n}% in a year.'
     ways = [(f'Up {n}%', 'the share of junior hires in a year', (True, True)), (f'Down {n}%', 'the share of junior hires in a year', (False, True)),
             (f'{n}%', 'is the share of junior hires after a year', (up, False)), (f'{n}% fewer', 'junior hires in a year, by share', (False, True)), (f'{n}% more', 'junior hires in a year, by share', (True, True)),
             (f'{n}%', 'rise in the share of junior hires in a year', (True, True)), (f'{n}%', 'fall in the share of junior hires in a year', (False, True))]
     value_, caption, means = rng.choice(ways)
-    return judged(rng.choice(MAKERS), value_, caption, recorded, means == (up, by), f'"{value_} {caption}" is printed and the source says "{recorded}"')
+    return judged(rng.choice(MAKERS), value_, caption, recorded, means == (up, by), f'"{value_} {caption}" passes as the own words of its source, and the source says "{recorded}"', sure=False)
 
 
 AMOUNTS = (('doubled', '2x', 'doubling'), ('tripled', '3x', 'tripling'), ('quadrupled', '4x', 'quadrupling'))
@@ -524,7 +554,7 @@ def search_letters(rng):
                 return ('refused', f'the {maker} refuses "{text}", which its faces hold', case) if letter in HELD else ('refused', None, case)
         elif maker == 'cover':
             facts = base_facts()
-            facts['image_led']['figure'] = {'value': ['60'], 'caption': text, 'source': 's1'}
+            facts['image_led']['figure'] = {'value': ['60'], 'caption': text, 'source': 's1', 'sentence': f'60 {text}'}
             news_bill.check_facts(facts, 'figure', *(['vertical'] if len(inspect.signature(news_bill.check_facts).parameters) > 2 else []))
         elif maker == 'article':
             if figure_check.bill_problems(f'<div class="wrap"><h1>{text}</h1></div>', text):
@@ -542,7 +572,7 @@ def search_letters(rng):
 # Each search, and the outcomes that show it did not pass by refusing everything.
 SEARCHES = {'bars': (search_bars, ('bar', 'no bar')), 'figures': (search_figures, ('same',)), 'quotes': (search_quotes, ('whole', 'cut')), 'source lines': (search_source_lines, ('printed',)), 'licences': (search_licences, ('printed',)),
             'two-number amounts': (search_pairs, ('printed', 'refused')), 'rates': (search_rates, ('printed', 'refused')), 'periods': (search_periods, ('printed', 'refused')),
-            'directions': (search_directions, ('printed', 'refused')), 'amounts in words': (search_words, ('printed', 'refused')),
+            'directions': (search_directions, ('printed',)), 'amounts in words': (search_words, ('printed', 'refused')),
             'article figures': (search_article, ('drawn',)), 'landing': (search_landing, ('printed',)), 'letters': (search_letters, ('printed',))}
 
 

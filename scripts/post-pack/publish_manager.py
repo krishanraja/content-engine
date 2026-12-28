@@ -523,8 +523,14 @@ def page_data(words, images):
 
 def page(m, base):
     md = (base / m['body']).read_text(encoding='utf-8')
-    images = []
-    for i in resolve_images(m, base, md):
+    images, placed = [], resolve_images(m, base, md)
+    # A picture in the News Bill look goes into the page he publishes from only when a named reader has answered its cards.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    held = bill_cards.refusal([(i['file'], base / i['file']) for i in placed])
+    if held:
+        raise PublishCheckError(f'publish_manager: {held}')
+    for i in placed:
         path = (base / i['file'])
         raw = compact_png(path) if i.get('after_heading') else path.read_bytes()
         data = 'data:image/png;base64,' + base64.b64encode(raw).decode()

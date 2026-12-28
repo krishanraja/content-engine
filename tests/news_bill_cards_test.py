@@ -74,8 +74,11 @@ class Cards(unittest.TestCase):
         said = str(held.exception)
         for one in record["cards"]:
             self.assertIn(one["id"][:8], said)
-            self.assertIn(one["printed"], said)
-        self.assertIn("Novices found the wrong data in 3 of 60 sessions.", said)
+            self.assertIn(one["printed"], said.replace("[", "").replace("]", ""))
+        # What was added, left out or moved stands in brackets, in our words and in the source's.
+        self.assertIn("These are our words, not the source's.", said)
+        self.assertIn("printed:  3 of 60 sessions [with the wrong data]", said)
+        self.assertIn("recorded: [Novices found the wrong data in] 3 of 60 sessions.", said)
         self.assertIn(LINK, said)
         cards = bill_cards.cards_of(folder)
         for one in cards[:-1]:
@@ -105,8 +108,11 @@ class Cards(unittest.TestCase):
         self.assertRegex("\n".join(bill_cards.problems(folder)), "no reader has answered this card\n.*figure")
         self.facts["image_led"]["figure"]["caption"] = "sessions with the wrong data"
         self.facts["image_led"]["figure"]["sentence"] = "In 3 of 60 sessions novices found the wrong data."
-        self.drawn()
-        self.assertEqual(len(bill_cards.problems(folder)), 1)
+        self.drawn()   # the claim is kept inside each file, so the three files it stands on are new, and so is every question about them
+        held = bill_cards.problems(folder)
+        self.assertEqual(len(held), 2)
+        self.assertIn("recorded: [In] 3 of 60 sessions [novices found] the wrong data.", held[0])
+        self.assertIn("Was this picture made for this piece", held[1])
         # A picture changed on disk is not the one anybody compared.
         self.facts["image_led"]["figure"]["sentence"] = "Novices found the wrong data in 3 of 60 sessions."
         self.drawn()
@@ -125,13 +131,21 @@ class Cards(unittest.TestCase):
             one["answer"], one["by"] = "yes", "Ada Reed"
         path.write_text(json.dumps(data), encoding="utf-8")
         self.assertEqual(len([line for line in bill_cards.problems(folder) if "no reader" in line]), len(record["cards"]))
-        # An id kept while the words under it change is worked out again from the words.
+        # The list of cards is worked out from what each picture prints, and that is kept inside the picture: a list edited or
+        # emptied by hand changes nothing, and claims edited or emptied by hand are not the ones it was drawn with.
         self.drawn()
         self.answer_all(folder)
         data = json.loads(path.read_text(encoding="utf-8"))
-        data["cards"][0]["recorded"] = "Another sentence."
+        said = json.dumps(data)
+        for change in (lambda d: d["files"][0]["claims"][0].update(recorded="Another sentence."), lambda d: d["files"][0]["claims"].pop(),
+                       lambda d: (d.update(cards=[]), [row.update(claims=[]) for row in d["files"]])):
+            data = json.loads(said)
+            change(data)
+            path.write_text(json.dumps(data), encoding="utf-8")
+            self.assertRegex(bill_cards.problems(folder)[0], "prints other claims than its receipt lists")
+        data = {**json.loads(said), "cards": []}
         path.write_text(json.dumps(data), encoding="utf-8")
-        self.assertEqual(len(bill_cards.problems(folder)), 1)
+        self.assertEqual(len(bill_cards.cards_of(folder)), len(record["cards"]))
         # A receipt with its cards taken out is not one with nothing to compare.
         del data["cards"]
         path.write_text(json.dumps(data), encoding="utf-8")
@@ -165,7 +179,7 @@ class Cards(unittest.TestCase):
             return code, said.getvalue()
         code, said = run()
         self.assertEqual((code, said.count("NOT ANSWERED")), (1, len(record["cards"])))
-        self.assertIn("recorded: Novices found the wrong data in 3 of 60 sessions.", said)
+        self.assertIn("recorded: [Novices found the wrong data in] 3 of 60 sessions.", said)
         self.assertEqual(run("--answer", record["cards"][0]["id"][:8], "--by", "Ada Reed")[0], 2)
         for one in record["cards"]:
             code, said = run("--answer", one["id"][:8], "--by", "Ada Reed", "--yes")
@@ -175,7 +189,7 @@ class Cards(unittest.TestCase):
             page = Path(private) / "review.html"
             self.assertEqual(run("--page", str(page))[0], 0)
             html = page.read_text(encoding="utf-8")
-        self.assertIn("Novices found the wrong data in 3 of 60 sessions.", html)
+        self.assertIn("<mark>Novices found the wrong data in</mark> 3 of 60 sessions.", html)
         self.assertIn("Yes, by Ada Reed", html)
         self.assertNotIn("<script", html)
         self.assertNotIn("<form", html)
@@ -201,19 +215,29 @@ class Cards(unittest.TestCase):
 
     def test_a_picture_copied_away_from_its_receipt_is_still_asked_for_its_cards(self):
         folder, record = self.drawn()
-        self.answer_all(folder)
         away = self.base / "away"
         away.mkdir()
         for name in {Path(row["file"]).suffix: row["file"] for row in record["files"]}.values():   # one PNG, one JPEG
             with self.subTest(file=name):
                 (away / Path(name).name).write_bytes((folder / name).read_bytes())
                 self.assertTrue(bill_cards.marked(away / Path(name).name))
-                with self.assertRaisesRegex(build.PackError, "was drawn in the News Bill, and its receipt is not beside it"):
-                    build.reader_cards_or_refuse(self.planned(away, [Path(name).name]))
+                # Renamed too, it is known by its bytes, and asked for the cards of the folder it was drawn in.
+                renamed = (away / Path(name).name).rename(away / f"picture{Path(name).suffix}")
+                (folder / bill_cards.ANSWERS).unlink(missing_ok=True)
+                with self.assertRaisesRegex(build.PackError, "no reader has answered this card"):
+                    build.reader_cards_or_refuse(self.planned(away, [renamed.name]))
+                self.answer_all(folder)
+                build.reader_cards_or_refuse(self.planned(away, [renamed.name]))
+                # On a machine that never drew it, the mark inside the file says what it is, and nobody can say what was compared.
+                with unittest.mock.patch.object(bill_cards, "DRAWN", self.base / "another machine"), \
+                        self.assertRaisesRegex(build.PackError, "was drawn in the News Bill, and its receipt is not beside it"):
+                    build.reader_cards_or_refuse(self.planned(away, [renamed.name]))
+                renamed.rename(away / Path(name).name)
                 # The same file from its own folder is filed, and the mark changed no pixel of it.
                 build.reader_cards_or_refuse(self.planned(folder, [Path(name).name]))
                 before = (away / Path(name).name).read_bytes()
-                bill_cards.mark(away / Path(name).name)
+                row = next(row for row in json.loads((folder / "covers.json").read_text(encoding="utf-8"))["files"] if row["file"] == name)
+                bill_cards.mark(away / Path(name).name, row["claims"])
                 self.assertEqual(before, (away / Path(name).name).read_bytes())
 
     def test_the_mark_changes_no_pixel(self):
@@ -248,7 +272,7 @@ class Cards(unittest.TestCase):
         shown = pack_cover._sources(pack_review.review(made).current, record)
         self.assertEqual(shown.count("<img "), 2)
         self.assertEqual(shown.count("Yes, by Ada Reed"), len(record["cards"]))
-        self.assertIn("Novices found the wrong data in 3 of 60 sessions.", shown)
+        self.assertIn("<mark>Novices found the wrong data in</mark> 3 of 60 sessions.", shown)
         self.assertEqual(pack_cover._sources(None, {**record, "look": None}), "")
 
     def test_the_carousel_review_and_the_manifest_ask_for_the_same_answers(self):
@@ -265,20 +289,21 @@ class Cards(unittest.TestCase):
         (folder / "carousel-receipt.json").write_text(json.dumps(receipt), encoding="utf-8")
         (folder / "covers.json").unlink()
         spec = {"assets": [{"name": f"carousel_slide_{n}", "sha256": digest} for n, (_, digest) in enumerate(slides, 1)], "carousel_receipt": "carousel-receipt.json"}
-        held = piece_manifest.carousel_problems(spec, folder)
+        self.assertEqual(piece_manifest.carousel_problems(spec, folder), [])
+        held = piece_manifest.reader_problems(spec, folder)
         self.assertEqual(len(held), 1, held)
         self.assertRegex(held[0], "no reader has answered this card")
         self.assertRegex(piece_manifest.carousel_problems({**spec, "carousel_receipt": receipt}, folder)[0], "as the path of carousel-receipt.json")
         self.assertIn("Not answered yet", bill_cards.as_html(cards))
         bill_cards.answer(folder, cards[0]["id"], "Ada Reed", True)
-        self.assertEqual(piece_manifest.carousel_problems(spec, folder), [])
+        self.assertEqual(piece_manifest.reader_problems(spec, folder), [])
         deck = {"set": "piece-nb", "slides": [{"template": f"t{n}", "text": {"headline": {"words": "Words"}}} for n in range(1, 6)]}
         layout = [{"size": [1080, 1350], "headline_px": None, "picture_pct": 1, "empty_rows_pct": 1, "smallest_body_ink_px": None}] * 5
         with tempfile.TemporaryDirectory() as private, unittest.mock.patch.object(carousel_format, "drawn_problems", return_value=[]):
             page = carousel_review.save(Path(private) / "review.html", [p for p, _ in slides], deck, receipt, layout, [], exclude=[folder])
             html = Path(page).read_text(encoding="utf-8")
         second = html.split('id="card-2"')[1].split('id="card-3"')[0]
-        self.assertIn("Novices found the wrong data in 3 of 60 sessions.", second)
+        self.assertIn("<mark>Novices found the wrong data in</mark> 3 of 60 sessions.", second)
         self.assertIn("Yes, by Ada Reed", second)
         self.assertNotIn("Compare with the source", html.split('id="card-3"')[1])
 
