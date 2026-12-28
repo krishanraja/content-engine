@@ -405,7 +405,7 @@ What a builder needs to know:
 - **Two pages for every wide family.** `news_bill.wide_layouts` gives the order (`full`, the picture or the quote across the
   whole width; `side`, words and picture beside each other) and `make_covers.bill_page` draws them in turn, keeping the first
   that fits, passes the gate and, for a quote, fills its room. A quote beside its headline is set as large as the 160 px gate
-  lets it be, and its highlight may run over two lines for that (`data-over`). The last line of a stacked headline is charged for
+  lets it be, and its highlight may run over two lines for that (`data-over`), and over three only when nothing else sets. The last line of a stacked headline is charged for
   standing smaller than the lines over it (`data-close`). A quote cover takes them by the piece's date
   (`news_bill.quote_turn`), so the quote covers of a month are not one page in new colours.
 - **Evidence is the source's own words, set in type.** `cover_facts.source_quote`: `image_led.proof_quote`, else

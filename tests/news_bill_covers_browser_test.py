@@ -242,11 +242,12 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
 
     WARNER = ("v6, a new generation of music models developed with our industry partners, including Warner Music Group, BMG and Believe")
 
-    def quote(self, words, mark, fmt, family):
+    def quote(self, words, mark, fmt, family, side=None, whole=None, step=None):
         """How one cover breaks a quote: each line's share of its box, and how many lines the highlight takes."""
-        self.facts["image_led"].update(proof_quote=words, proof_sentence=words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
+        self.facts["image_led"].update(proof_quote=words, proof_sentence=whole or words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
         page_file = self.base / "page.html"
-        page_file.write_text(layout.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, "news-bill")[0], encoding="utf-8")
+        html = news_bill.document(self.facts, self.base, fmt, family, self.base / "scene.png", None, side)[0]
+        page_file.write_text(html if step is None else list(news_bill.leaner(html))[step], encoding="utf-8")
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
@@ -256,18 +257,27 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 page.evaluate("window.coverReady")
                 return page.evaluate("""() => {
                     const mk = document.querySelector('.mk'), box = mk.closest('[data-fit]'), range = document.createRange();
-                    range.selectNodeContents(box);
-                    const rows = [];
-                    for (const r of range.getClientRects()) {
+                    const rows = [], texts = [], walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+                    // The letters' own boxes: a line is a block, and its box is the whole measure however short its words are.
+                    while (walk.nextNode()) { range.selectNodeContents(walk.currentNode); texts.push(...range.getClientRects()); }
+                    for (const r of texts) {
                         const row = rows.find(o => Math.abs(o.mid - (r.top + r.bottom) / 2) < 12);
                         if (row) { row.left = Math.min(row.left, r.left); row.right = Math.max(row.right, r.right); }
                         else rows.push({mid: (r.top + r.bottom) / 2, left: r.left, right: r.right});
                     }
-                    const marks = new Set([...mk.getClientRects()].map(r => Math.round(r.top)));
+                    const marks = new Set([...box.querySelectorAll('.mk')].flatMap(m => [...m.getClientRects()]).map(r => Math.round(r.top)));
                     return {fill: rows.map(r => (r.right - r.left) / box.clientWidth), marks: marks.size};
                 }""")
             finally:
                 browser.close()
+
+    def test_a_highlight_beside_the_headline_stands_on_two_lines_at_most(self):
+        # Fortune's "AI agents to work for hours" stood as "AI", "agents to work" and "for hours", three scraps of one clause.
+        words = "Some employees have put AI agents to work for hours"
+        self.facts["image_led"]["wide_headline"] = {"youtube": "They faked AI use.", "substack": "Meta staff were ranked by AI use. They gamed it."}
+        for name, step in ((name, step) for name in ("youtube", "substack") for step in (None, 0, 2, 4, 6, 8, 10)):   # each size the 160 px gate may ask for
+            with self.subTest(name, step=step):
+                self.assertLessEqual(self.quote(words, "AI agents to work for hours", name, "evidence", "side", words + " to maximize their token usage.", step)["marks"], 2)
 
     def test_a_quote_breaks_evenly_and_never_through_its_highlight(self):
         # The 12 October quote: its first line stood at 22% of the measure, "v6, a new", and its highlight was cut in two.
@@ -280,7 +290,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 ("developed with our industry partners, including Warner Music Group", "including Warner Music Group", "substack", "evidence"),
                 ("the share of tasks has fallen particularly sharply", "fallen particularly sharply", "youtube", "evidence")):
             with self.subTest(words=words, fmt=fmt):
-                set_as = self.quote(words, mark, fmt, family)
+                # Across the full width. Beside a headline the clause may take two lines, for the size (the test above).
+                set_as = self.quote(words, mark, fmt, family, "full" if family == "evidence" else None)
                 self.assertEqual(set_as["marks"], 1)
                 self.assertGreaterEqual(min(set_as["fill"][:-1] or [1]), .6, set_as)
 

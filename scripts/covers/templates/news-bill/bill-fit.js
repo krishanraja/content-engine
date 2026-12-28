@@ -717,6 +717,8 @@ async function fitBill() {
     const key = words.map((bits, i) => bits.some(bit => bit.kind === 'mk') ? i : -1).filter(i => i >= 0);
     const whole = key.length && natural(key[0], key.at(-1) + 1) * low <= width;
     const cut = lines => whole && lines.some(([a]) => a > key[0] && a <= key.at(-1));
+    // How many lines the clause's solid block stands on: over three it is a stack of scraps and reads as no clause at all.
+    const marked = lines => lines.filter(([a, b]) => a <= key.at(-1) && b > key[0]).length;
     // The last plain word before a break and the first after it: whether they are one to a reader, and what parting them costs.
     const said = words.map(bits => bits.map(bit => bit.word).join(''));
     // A line that starts with "can" or "has" has left its subject behind, and a name in two words is one name.
@@ -750,18 +752,18 @@ async function fitBill() {
         // The larger the type and the fuller its lines, the better; a quote that spans the page wins over one that stops
         // short of it, and of two that do, the one in fewer lines.
         const loose = size / top * ('tall' in element.dataset ? 1.7 : 1) + (element.dataset.side ? .5 : .9) * Math.min(...fills) - (last[1] - last[0] === 1 && count > 1 ? .5 : 0)
-          - (short < .5 ? .3 : 0) - (torn ? .6 : 0) - .07 * hang + .08 * clause + (key.length ? (count === 1 || short >= .3 ? .5 * Math.max(0, Math.min(1, (longest - .5) / .3)) : 0) - (element.dataset.side ? .15 : 0) * count : 0);
+          - (short < .5 ? .3 : 0) - (torn ? .6 : 0) - .07 * hang + .08 * clause - (key.length ? .3 * Math.max(0, marked(lines) - 2) : 0) + (key.length ? (count === 1 || short >= .3 ? .5 * Math.max(0, Math.min(1, (longest - .5) / .3)) : 0) - (element.dataset.side ? .15 : 0) * count : 0);
         const set = {score: loose, hang, size, lines, longest, open: lines.map(() => 0), grow: lines.map(() => 1)};
         // On a page to fill, a short quote whose clause is most of it may run its block over two lines: the type is then
         // half as large again and the page is used.
         // data-over is what the type must gain for that, where a cover's half page is all the quote has and size is all.
         const sized = over ? 3 * size / top + .3 * Math.min(...fills) - .15 * hang : loose;
-        if (cut(lines) && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= (over ? .45 : .6)) && (!across || sized > across.sized)) across = {...set, sized};
+        if (cut(lines) && marked(lines) === 2 && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= (over ? .45 : .6)) && (!across || sized > across.sized)) across = {...set, sized};
         // A few words alone on a page of their own: short lines of large type hold it where fewer lines leave it empty.
-        if (count > 1 && 'tall' in element.dataset && !torn && !cut(lines) && fills.every(f => f >= .3)) stacks.push(set);
+        if (count > 1 && 'tall' in element.dataset && !torn && !cut(lines) && fills.every(f => f >= .3) && marked(lines) < 3) stacks.push(set);
         if (cut(lines) || torn || fills.slice(0, -1).some(f => f < .6)) { if (!uneven || loose > uneven.score) uneven = set; continue; }
         if (!ragged || loose > ragged.score) ragged = set;
-        if (count > 1 && !torn && fills.every(f => f >= .6) && !split(lines)) fuller.push(set);
+        if (count > 1 && !torn && fills.every(f => f >= .6) && !split(lines) && marked(lines) < 3) fuller.push(set);
       }
     }
     // A smaller column that comes out flush beats larger centred lines only while it is nearly as large. Where the words
