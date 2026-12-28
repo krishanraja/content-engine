@@ -45,3 +45,5 @@ Do not start while a piece is being made (the engine freeze, `config/failures.js
 
 The `cwd` line in each card is the folder on the machine that wrote it. The build queue replaces it with its own, and a
 direct dispatch on another machine needs `python scripts/ve.py card <card>.fields.json` run there first.
+
+- A year, a date or any other changing label never stands beside a title: it is read as part of the sentence (Krish, 28 Dec 2026, about the racing bars: "Who people use 2025 every week now looks wrong"). Put it on the figures' own line, smaller and quieter than the title.

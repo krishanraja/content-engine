@@ -76,10 +76,10 @@ describe('bar_race measured pictures', () => {
       expect(g.barWidth).toBeGreaterThan(0)
       expect(g.barHeight).toBeLessThanOrEqual(110)
       expect(g.barHeight).toBeCloseTo(Math.min(110, g.rowHeight * .72))
-      expect(g.unitTop).toBe(g.titleHeight + 8)
-      expect(g.chartTop).toBe(g.unitTop + g.unitSize + 16)
+      expect(g.periodTop).toBeGreaterThanOrEqual(g.titleHeight + 8)
+      expect(g.unitTop).toBeGreaterThanOrEqual(g.titleHeight + 8)
+      expect(g.chartTop).toBeGreaterThanOrEqual(Math.max(g.unitTop + g.unitSize, g.periodTop + g.periodSize) + 16 - .001)
       expect(g.sourceTop + g.sourceSize).toBe(g.area.height)
-      expect(g.area.width - g.titleWidth - textWidth('anton', '2024', g.titleSize)).toBeCloseTo(32)
       for (const line of g.titleLines) expect(textWidth('anton', line, g.titleSize)).toBeLessThanOrEqual(g.titleWidth)
 
       expect(g.barLeft + g.barWidth + 12 + g.figureWidth).toBeLessThanOrEqual(g.area.width + 0.001)
@@ -93,6 +93,15 @@ describe('bar_race measured pictures', () => {
       expect(html).not.toContain('lengthAdjust')
     })
   }
+  it('keeps the period off every line of the title, and the unit readable beside or under it', () => {
+    for (const [width, height] of [[1080,1920], [1920,1080], [800,552], [768,432]]) for (const unit of ['Millions of weekly users', 'Millions of people who opened the product at least once in the week']) {
+      const g = geometry({ left: 0, top: 0, width: width!, height: height! }, ['Tool A', 'Tool B'], 'Who people use every week now', 2, ['900', '8'], ['2023', '2025'], unit, 'TEST DATA')
+      expect(g.periodTop).toBeGreaterThanOrEqual(g.titleLines.length * g.titleSize * 1.1)
+      expect(g.unitSize).toBeGreaterThanOrEqual(width === 768 || width === 800 ? 22 : 24)
+      const beside = g.unitTop < g.periodTop + g.periodSize
+      if (beside) expect(textWidth('archivo600', unit, g.unitSize) + 32 + textWidth('anton', '2025', g.periodSize)).toBeLessThanOrEqual(g.area.width + .001)
+    }
+  })
   it('fills a supplied region', () => {
     const box = regionSlots({ left: 10, top: 20, width: 800, height: 552 }, 1)[0]!
     expect(drawingBox(box)).toBe(box)

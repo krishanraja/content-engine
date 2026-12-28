@@ -137,7 +137,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Compare sourced rankings across two to twelve dates with one common zero baseline.
 
-**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.
+**Avoid when:** Krish asked on 28 Dec 2026 for the year to stand away from the title. It is moved and he has not said yes to that yet: do not use it in a video until he does. Avoid when dates have incompatible units or a source does not supply actual figures.
 
 **Pairs with:** `quote_card`.
 
@@ -195,7 +195,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Two dated real screenshots of the same page or product share framing and a dividing edge reveals the change.
 
-**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
+**Avoid when:** Pictures have different framing or aspect ratios differing by more than 1 per cent, or lack sources and dates.
 
 **Pairs with:** `photo_plate`, `evidence_card`.
 
@@ -261,7 +261,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Compare two to eight sourced dataset rows as columns, bars or a line and land a short callout on one figure.
 
-**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Also when the dataset lacks provenance, or the story needs more than eight rows.
+**Avoid when:** The dataset lacks provenance, or the story needs more than eight rows.
 
 **Pairs with:** `headline`, `quote_card`.
 
@@ -332,7 +332,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A chain, branch or join explains a mechanism. Optional flow.cells places parts on a grid of up to 4 by 4; connect draws each directed link on cue. Flow uses centred inkSoft boxes, measured two-line Archivo labels and Anton figures, 6 px routes selected jointly to minimise crossings, and filled edge-landing arrowheads.
 
-**Avoid when:** Krish has not said yes to the look of `flow` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when a link needs more than one bend to avoid a box, or a tall video needs more than three columns, which leaves the words at 28 px.
+**Avoid when:** A link needs more than one bend to avoid a box, or a tall video needs more than three columns, which leaves the words at 28 px.
 
 **Pairs with:** `kinetic_stat`, `query_chip`.
 
@@ -379,7 +379,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** One centre connects to two through eight named nodes, each arriving on its spoken word.
 
-**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Links form a network between peers, or labels exceed 24 characters.
+**Avoid when:** Links form a network between peers, or labels exceed 24 characters.
 
 **Pairs with:** `headline`, `logo_card`.
 
@@ -609,7 +609,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A real photograph, screenshot or muted clip is the proof, and the viewer should be taken to one named part of it.
 
-**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. Krish has not said yes to the look of `spotlight` (waiting since 27 Dec 2026): do not use that option in a video until he does; in a tall video a wide screenshot also needs `frame`, or its sides are cut.
+**Avoid when:** The proof needs a click path rather than a camera move. Optional spotlight dims outside the named region; wide restores the original view. In a tall video a wide screenshot also needs `frame`, or its sides are cut.
 
 **Pairs with:** `headline`, `stat_strip`, `stamp`.
 
@@ -641,7 +641,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** Sourced places and connections need geographic context on a public-domain land outline. Figures use dataset row labels and proportional dot areas. Views use west, east, south and north in degrees.
 
-**Avoid when:** Krish has not said yes to its look (waiting since 27 Dec 2026): do not use it in a video until he does. Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.
+**Avoid when:** Country areas, borders or rankings by country are needed. Overlapping labels and unsourced figures are refused.
 
 **Pairs with:** `kinetic_stat`, `evidence_card`.
 
@@ -658,7 +658,7 @@ A device is one graphic the video engine (ve) can draw. This page says when each
 
 **Use when:** A sourced quotation should be read along with the voice, word by word, with its key phrase swept in mint.
 
-**Avoid when:** Krish has not said yes to the look of `note` (waiting since 27 Dec 2026): do not use that option in a video until he does. Also when the word times are not known, or the quotation is only glimpsed: use quote_card.
+**Avoid when:** The word times are not known, or the quotation is only glimpsed: use quote_card.
 
 **Pairs with:** `ink_wash`, `through_line`.
 
