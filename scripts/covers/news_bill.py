@@ -17,7 +17,7 @@ checked by the same gates. What differs from layout.py:
   other word on a colour block is ink. A Substack cover carries it under a quote only, as the picture Krish approved
   on 25 Dec 2026 does (his ruling of 3 Dec 2026 keeps it off every other one).
 - A photograph says who took it and under what licence, or that it was made for the piece (cover_facts.still_credit).
-- The portrait family is not drawn here: covers with a face stay on v5 until Krish approves a picture of one.
+- The portrait family is not drawn here. A cover with Krish's face is v5, drawn beside this set (his_face.py), until he approves a picture of one.
 """
 import base64
 from datetime import date
@@ -589,7 +589,7 @@ def notes(facts, fmt, family, marked_with=None, lines=(), crossed=None):
                                      got=bill_records.got_line(behind) if behind is not None else None))
     split = parted(lines) if fmt in WIDE else None
     if split:
-        doubts.append(f"{fmt}: {split}. Set image_led.breaks.{fmt}, or a shorter image_led.wide_headline.{fmt} in words Krish approved.")
+        doubts.append(f"{fmt}: {split}. Set image_led.breaks.{fmt}, or a shorter image_led.wide_headline.{fmt} in approved words.")
     return routine, [line for line in doubts if line], cards
 
 
@@ -635,8 +635,8 @@ def held(facts, channel, family, fail, metrics):
     name, limit = LIMITS[fail]
     value = metrics.get(fail)
     if fail == "busy" and family == "evidence":
-        cure = (f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved" if fmt == "substack" else
-                f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved, or a shorter image_led.proof_quote_wide")
+        cure = (f"set a shorter image_led.wide_headline.{fmt}, in approved words" if fmt == "substack" else
+                f"set a shorter image_led.wide_headline.{fmt}, in approved words, or a shorter image_led.proof_quote_wide")
     elif fail == "busy":
         cure = f"use a calmer photograph, or another crop of it (image_led.positions.{fmt})" + (
             ", or quote a shorter run of the source" if family == "receipt" else "")
@@ -645,7 +645,7 @@ def held(facts, channel, family, fail, metrics):
     elif fail in ("contrast", "light"):
         cure = "use a photograph with a lighter subject on a darker ground"
     else:
-        cure = f"set a shorter image_led.wide_headline.{fmt}, in words Krish approved"
+        cure = f"set a shorter image_led.wide_headline.{fmt}, in approved words"
     shown = "not measured" if value is None else f"{value:.3f}".lstrip("0")
     return f"{channel}: 160 px {fail}, {name} {shown} and {limit}. What to change: {cure}{'' if cure.endswith('.') else '.'}"
 
@@ -658,14 +658,14 @@ def refusal(facts, fmt, family, reason):
         field = (f"image_led.wide_headline.{fmt}" if fmt in ("youtube", "substack") else
                  "cover.headline" if family == "figure" and facts["image_led"]["figure"].get("headline_from") == "cover" else
                  "thumbs.headline")
-        text += f". This cover's headline is {field}: change it there, in words Krish approved"
+        text += f". This cover's headline is {field}: change it there, in approved words"
     elif "The quote overflows" in text and "characters" in text:
         room = re.search(r"room for about (\d+)", text)[1]
         if fmt in ("youtube", "substack"):
             text += (f". What to change: image_led.proof_quote_wide needs {room} characters or fewer under this headline, or set a shorter "
-                     f"image_led.wide_headline.{fmt}, in words Krish approved")
+                     f"image_led.wide_headline.{fmt}, in approved words")
         else:
-            text += f". What to change: quote {room} characters or fewer of the source (cover.proof), or set a shorter thumbs.headline, in words Krish approved"
+            text += f". What to change: quote {room} characters or fewer of the source (cover.proof), or set a shorter thumbs.headline, in approved words"
     elif "figure caption overflows" in text or "figure caption leaves" in text:
         holds = re.search(r"room for about (\d+)", text)
         text += ". What to change: image_led.figure.caption" + (f" needs {holds[1]} characters or fewer" if holds else ", which must be shorter")
@@ -751,7 +751,7 @@ def low_headline(path):
     ratio = json.loads((ROOT / "config" / "carousel-layout.json").read_text(encoding="utf-8"))["cover"]["headline_ratio"]
     if tall and tall < ratio * INSIDE_LEAST:
         return (f"the first slide's headline stands {tall} px tall, and it is held to {ratio} times the headlines after it, which stand {INSIDE_LEAST} px at the least. "
-                "Give the first slide a shorter headline (thumbs.headline), in words Krish approved")
+                "Give the first slide a shorter headline (thumbs.headline), in approved words")
 
 
 def broken_again(html):

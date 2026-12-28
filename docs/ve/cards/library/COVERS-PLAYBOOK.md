@@ -31,8 +31,9 @@ Read the immediately preceding **published** piece's `families` from its packed 
 
 `python scripts/covers/make_covers.py <piece> --out <folder>` draws a new piece's set, under the same names, in the
 News Bill (Ruling, Krish, 2026-12-28: "put everything live"). A piece made or signed before 28 December 2026 stays v5.
-A cover with a face is not drawn in this look: `python3 scripts/look.py --piece <piece> --look v5` first, for the
-whole piece. `--legacy` is `--look v5`. The look, its layouts and what waits on Krish: [NEWS-BILL.md](NEWS-BILL.md).
+A cover with his face is not drawn in this look: name his cutout in `image_led.his_face` and the same run draws it in v5, from 4A below, in
+`<folder>/his-face/`, and the piece stays in the News Bill. A portrait of a person of the story needs v5 for the whole piece
+(`python3 scripts/look.py --piece <piece> --look v5`). `--legacy` is `--look v5`. The look, its layouts and what waits on Krish: [NEWS-BILL.md](NEWS-BILL.md).
 
 ## Delivery and checks
 

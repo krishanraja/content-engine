@@ -17,8 +17,23 @@ does any piece whose own receipt, spec or `cover-facts.json` says v5. One piece 
 python3 scripts/look.py --piece <piece> --look v5
 ```
 
-Do that for a cover with his face, a quiz, meme, simple advice or explainer carousel, and a card posted by itself (its own folder and
+Do that for a quiz, meme, simple advice or explainer carousel, and a card posted by itself (its own folder and
 `cover-facts.json`). Every refusal that ends in v5 prints this command with the piece's own path.
+
+**A cover with his face is v5 and moves nothing.** His cover plan (Ruling, Krish, 2026-11-17: "yes to the face plan") puts his face on
+TikTok, X, LinkedIn, Threads and Substack Notes, and on one arm of the YouTube cover test, and this look draws no cover with it until he approves
+a picture of one. So a News Bill piece may hold that one v5 file and no other. Fetch his photographs
+(`python3 scripts/post-pack/photos.py fetch`), name one of his cutouts in the piece's facts, and run the usual command:
+
+```json
+"image_led": {"his_face": {"photo": "<a cutout from the top of his Photos folder>"}}
+```
+
+`make_covers.py <piece> --out <folder>` then draws the piece's own covers as before and, in `<folder>/his-face/`, the wide and the tall covers with his
+face, with a receipt of their own. Each row says it is v5, why, and the channels it is for (`scripts/covers/his_face.py`; the plan is `his_face` in
+`config/look.json`). The piece's look is not touched. In the manifest they are `face_cover_wide` and `face_cover_tall`. The template is new
+(28 December 2026), it is drawn from COVERS-PLAYBOOK.md 4A, and Krish has not seen it, so his pick comes first, as for every cover. It draws the plan's real
+variant without the figure card beside him. The generated variant of the even weeks has no template.
 
 **A piece with no picture.** The wide covers need none in this look: `make_covers.py <piece> --wide` sets the headline alone.
 The carousel needs none when its facts say `"stills": {"carousel": false}` under `image_led`. A tall cover needs a picture in both looks, and
@@ -442,7 +457,8 @@ link, and answer each card as it comes, in the name of the person who read it.
 One function, `bill_cards.gate` (`refusal` is the same as one message), stands on every route by which a drawn file leaves its
 working folder. It knows a file of this look by its sha256 in a receipt, by the mark inside the file, and by the note
 this machine keeps of where each file was drawn (`.cache/news-bill-drawn/`), so a renamed or copied file is still known, and it opens
-a page or a zip and asks the same of each picture set inside. A file of any other look goes through as it always did. `tests/news_bill_routes_test.py` reads every script here that copies, sends, embeds or
+a page or a zip and asks the same of each picture set inside. A file of any other look goes through as it always did when no file of this look goes with it. Beside one, a v5 picture is refused, and so is a cover
+under a maker's own file name that no receipt records, but for a cover with his face that is recorded as one (`tests/news_bill_face_test.py`). `tests/news_bill_routes_test.py` reads every script here that copies, sends, embeds or
 writes a file, and fails when one is in neither table.
 
 | Way out | What leaves by it | What it does with an unanswered card |
@@ -450,7 +466,7 @@ writes a file, and fails when one is in neither table.
 | `scripts/post-pack/send.py` | any folder or file, to the library and so to Drive | the plan, `--dry-run` included, and the send both stop |
 | `scripts/post-pack/build.py` | a post's pack: covers, slides, cuts, figures | the pack is not built |
 | `scripts/post-pack/piece_manifest.py` | every asset kind, as a sha256, to Growth | the draft stops; so does filing an off-day post. SPEC may name the folders of its receipts in `receipts`. A picture of this look whose receipt is missing is refused when its file lies in one of those folders or beside SPEC. **A bare sha256 with no file and no receipt says nothing of its look, and is let through until this look is the default** |
-| `scripts/covers/cover_in_cut.py` | a cover built into a cut | the cut is not made. The new cut carries the cover's claims and answers |
+| `scripts/covers/cover_in_cut.py` | a cover built into a cut | the cut is not made. The new cut carries the cover's claims and answers. A cut of this look takes his face as its cover with `--covers <folder>/his-face`, and no other v5 cover |
 | `scripts/velib/filing.py` | a finished ve cut | `ve file` stops, its dry run included |
 | `scripts/quick-edit/archive.py` | cuts, to the library's archive | the archive stops |
 | `scripts/quick-edit/snackable.py`, `scripts/quick-edit/share.py` | a shorter or a smaller copy of a cut | the copy is not made. The new file carries the claims and answers |
@@ -564,6 +580,8 @@ a signed spec that names none is v5 and draws as it was signed.
 
 At the hand-off (`scripts/post-pack/piece_manifest.py`) every still picture needs the receipt of the look it is drawn in. A v5
 piece whose receipts are not on the machine says `"look": "v5"` in SPEC, a SPEC checked before 28 December 2026 is v5, and a piece that holds pictures of both looks is refused.
+The one pair it takes is a News Bill piece with a cover with his face. That file must be recorded as one by `make_covers.py`, for this piece, under its own asset name, and
+every channel it is the cover of must be one the plan gives it. On YouTube the piece's own `thumb_wide` must be there as the other arm.
 
 ## The faces
 
@@ -622,7 +640,7 @@ What a builder needs to know:
   sentence itself starts in the middle.
 - **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the
   headline leaves room for them, so it can still be read as a stamp.
-- **No cover with a face.** The portrait family is never picked in this look and `news_bill.document` refuses it.
+- **No cover with a face is drawn in this look.** The portrait family is never picked and `news_bill.document` refuses it. A cover with his face is drawn in v5 beside the set ("Which look a piece takes").
 - **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
   (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
   set on a series colour. No Substack cover carries one, the quote cover included (Krish, 3 Dec 2026). On YouTube it stands on
@@ -842,8 +860,8 @@ decided or edited here, and each needs his own typed words, recorded in the comm
    else, so the design did not change. What is left is the machine they were signed on, or files on it that were never
    committed, and the lock did not record which machine that was. The honest cure is to draw the two endings in one named
    environment and have him approve those frames again, by the steps in `LOCKING.md`. The lock itself stays an exact match.
-6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5, and a piece that
-   takes one is v5 whole, because one piece is in one look.
+6. **Covers with his face.** He was shown one in this look and it is not in the approved set, so those covers are v5 beside the
+   piece's own. The v5 one is new and he has not seen it. The question for him is what his face looks like in the News Bill.
 7. **The left edge of the inside slides.** Covers set their words from the left; inside slides are centred, because
    `config/carousel-layout.json` (his ruling of 15 Nov 2026) holds the centre of every line within 24 px of the middle.
    The slides now choose breaks whose lines reach both edges, where the two look the same, but a short quote line still

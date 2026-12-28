@@ -2,6 +2,7 @@
 """Render the image-led cover set from a piece folder or a cover-facts file."""
 import argparse
 from contextlib import ExitStack, contextmanager, nullcontext
+from datetime import date
 import hashlib
 import json
 import os
@@ -18,6 +19,7 @@ import bill_picture
 import bill_printed
 import bill_records
 import cover_outputs
+import his_face
 import news_bill
 from cover_outputs import OUTPUTS
 from cover_facts import WIDE_QUOTE, Wrong, person_eligible, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, wide_still
@@ -297,8 +299,9 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         previous = previous_families(facts, facts_path.parent)
         record["previous_published"] = previous
         if look == "news-bill" and person_eligible(facts.get("image_led", {}).get("person"), base):
-            record.setdefault("notes", []).append("this piece holds a portrait (image_led.person), and the News Bill draws no cover with a face, so these covers "
-                                                  f"have none. For the face, draw the whole piece in v5: {looks.way_to(facts_path)}")
+            record.setdefault("notes", []).append("this piece holds a portrait (image_led.person), and the News Bill draws no cover with a person of the story, so these "
+                                                  f"covers have none. For that portrait, draw the whole piece in v5: {looks.way_to(facts_path)}. A cover with Krish's own "
+                                                  "face needs no such move: ask for it in image_led.his_face")
         families = record["families"]
         for system in systems:
             families[system] = pick(facts, base, system, previous["families"], look)
@@ -485,6 +488,68 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
     return record
 
 
+def draw_faces(facts_path, out, systems, review=None):
+    """Draw the covers with his face a piece asks for (image_led.his_face), in v5, into `out`, whatever look the piece is in. The piece's
+    look is neither read nor written. They pass v5's own gates, and each file's row says why it is v5 and which channels it is for."""
+    facts_path = facts_path / "cover-facts.json" if facts_path.is_dir() else facts_path
+    out = out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    lock = out / ".covers-running"
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        raise ValueError(f"Another render owns {lock}. If the process died, remove its lock before retrying.") from None
+    record = {"renderer": "scripts/covers/make_covers.py", "facts": facts_path.name, "look": his_face.plan()["look"], "why": his_face.plan()["why"], "status": "rendering",
+              "families": {system: his_face.FAMILY for system in systems}, "inputs": {}, "credits": [], "still_briefs": [], "files": [], "issues": []}
+    target = out / "covers.json"
+    try:
+        write_record(target, record)
+        facts_bytes = facts_path.read_bytes()
+        facts = json.loads(facts_bytes.decode("utf-8-sig"))
+        record.update(facts_sha256=hashlib.sha256(facts_bytes).hexdigest(), piece_id=facts.get("piece_id"), date=facts["date"])
+        photo, sha = his_face.photo_of(facts)
+        record["inputs"].update(series=facts["subchannel"], thumbnails=facts["thumbs"]["headline"], his_photo={"file": photo.name, "sha256": sha})
+        if date.fromisoformat(facts["date"]).isocalendar().week % 2 == 0:
+            record["notes"] = ["this is an even week, whose face covers are the generated variant. No template draws that one, so these are the real one: say so when you send them"]
+        with workspace(out) as stage, browser_session() as browser:
+            for system in systems:
+                fmt = "youtube" if system == "wide" else "vertical"
+                name, size = OUTPUTS[fmt]
+                doc, dest = stage / f"{fmt}.html", stage / name
+                doc.write_text(his_face.document(facts, fmt, size), encoding="utf-8")
+                problems, fitted, regions = screenshot(browser, doc, fmt, dest)
+                files = [(fmt, dest)]
+                if fmt == "vertical":
+                    with Image.open(dest) as image:
+                        image.convert("RGB").save(stage / OUTPUTS["tall"][0], quality=95)
+                    files.append(("tall", stage / OUTPUTS["tall"][0]))
+                for shape, path in files:
+                    metrics, fails = measure(path, fitted if fmt == "youtube" else None, vertical_family=his_face.FAMILY if fmt == "vertical" else None)
+                    item = {"format": shape, "file": path.name, "dimensions": list(size), "sha256": digest(path), "logos": [], "safe_area": problems,
+                            "headline": {"words": " ".join(his_face.words(facts))}, "gate_160": {"metrics": metrics, "fails": fails}, "his_face": his_face.entry(shape)}
+                    if shape == "vertical":
+                        item["regions"] = regions
+                    record["files"].append(item)
+                    record["issues"] += [f"{shape}: {issue}" for issue in problems] + [f"{shape}: 160 px {fail}" for fail in fails]
+                    if shape == "youtube" and path.stat().st_size > 2 * 1024 * 1024:
+                        record["issues"].append("YouTube thumbnail exceeds 2 MiB")
+                    if review:
+                        review.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(path, review / path.name)
+            if not record["issues"]:
+                write_record(stage / target.name, dict(record, status="passed"))
+                cover_outputs.install(stage, out, [item["file"] for item in record["files"]], target.name)
+                record["status"] = "passed"
+    except Exception as exc:
+        record["issues"].append((str(exc) or type(exc).__name__).splitlines()[0])
+    finally:
+        if record["status"] != "passed":
+            record["status"] = "held"
+            write_record(target, record)
+        lock.unlink()
+    return record
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("piece", type=Path)
@@ -508,6 +573,7 @@ def main():
         parser.exit(2, f"Cover render held: {exc}\n" + looks.way_out(exc, args.piece))
     if result["status"] != "passed":
         undo()
+    faces = his_face.asked(json.loads(facts.read_text(encoding="utf-8-sig")))
     print(f"{result['status']}: {out / 'covers.json'}")
     for note in result.get("compare", []):
         print("compare:", note)
@@ -530,7 +596,19 @@ def main():
         waiting = [one for one in bill_cards.cards_of(out) if bill_cards.standing(one, bill_cards.answers_of(out))[0] != "yes"]
         print(f'{len(result["cards"])} cards to compare with their sources, {len(waiting)} without a yes. Nothing here is filed until a named reader has answered each: '
               f"python3 scripts/covers/bill_cards.py {out}")
-    return 0 if result["status"] == "passed" else 2
+    if not faces:
+        return 0 if result["status"] == "passed" else 2
+    # The covers with his face stand beside the piece's own, in v5, and the piece's look stays what it is.
+    home = out / his_face.FOLDER
+    drawn = draw_faces(facts, home, systems, args.review_dir and args.review_dir / his_face.FOLDER)
+    print(f"{drawn['status']}: {home / 'covers.json'} (covers with his face, in {drawn['look']}: {drawn['why']})")
+    for note in drawn.get("notes", []):
+        print("note:", note)
+    for issue in drawn["issues"]:
+        print(issue)
+    for item in drawn["files"] if drawn["status"] == "passed" else []:
+        print(f"{item['file']}: for {', '.join(f'{name} ({what})' for name, what in item['his_face']['channels'].items())}")
+    return 0 if result["status"] == drawn["status"] == "passed" else 2
 
 
 if __name__ == "__main__":

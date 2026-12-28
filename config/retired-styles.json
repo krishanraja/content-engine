@@ -479,7 +479,7 @@
     "id": "v5-covers",
     "kind": "default_look",
     "path": "scripts/covers/make_covers.py",
-    "why": "The v5 covers and thumbnails are no longer what a new piece is drawn in: the News Bill covers are (docs/ve/cards/library/NEWS-BILL.md). They still draw every piece made or signed before 28 December 2026, and any new piece that asks by name with --look v5, a cover with his face among them.",
+    "why": "The v5 covers and thumbnails are no longer what a new piece is drawn in: the News Bill covers are (docs/ve/cards/library/NEWS-BILL.md). They still draw every piece made or signed before 28 December 2026, and any new piece that asks by name with --look v5. A cover with his face is drawn in v5 beside a News Bill piece's own (scripts/covers/his_face.py).",
     "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)"
   },
   {

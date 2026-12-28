@@ -243,6 +243,10 @@ def build(cut, covers, out, seconds=1.0):
     shape = probe(cut)
     width, height, rate = shape['width'], shape['height'], shape['rate']
     cover = pick_cover(covers, width, height)
+    # Together: a v5 cover goes into a News Bill cut only when it is recorded as a cover with his face (his_face.py).
+    refused = bill_cards.refusal([(cut.name, cut), (cover['path'].name, cover['path'])])
+    if refused:
+        raise Refused(refused)
     colour = colour_of(shape)
     fps = f'{rate[0]}/{rate[1]}'
     with tempfile.TemporaryDirectory(dir=out.parent, prefix='.cover-in-cut-') as work:

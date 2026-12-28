@@ -5,7 +5,10 @@ Ruling (Krish, 2026-12-28): "put everything live". A new piece is drawn in the N
 
 - **One piece, one look.** The first asset drawn writes `"look"` in the piece's `cover-facts.json`, and every maker reads it there.
 - **To draw a new piece in v5**, choose it for the whole piece before the first asset: `python3 scripts/look.py --piece <piece> --look v5`.
-  Do that for a cover with his face, and for a quiz, meme, simple-advice or explainer carousel. A refusal that ends in v5 prints this command.
+  Do that for a quiz, meme, simple-advice or explainer carousel. A refusal that ends in v5 prints this command.
+- **A cover with his face never moves the piece.** Name his cutout, `"image_led": {"his_face": {"photo": "<file>"}}`, and the same
+  `make_covers.py` run draws the piece's own covers and, in `his-face/`, his face in v5. It is the one v5 file a News Bill piece may hold, and only on the
+  channels the cover plan gives it (`config/look.json`, `his_face`).
 - **A carousel's deck names the twin set** (`piece-nb`, `good-news-nb`, `how-to-nb`, or `piece-words-nb` for a story with no number) and its
   `carousel-nb-*` templates (`docs/CAROUSEL-STANDARD.md`). `carousel_make.py` still takes `--set piece`.
 - **A single card** (a meme, a Notes image) is a piece of its own, in its own folder with its own `cover-facts.json`, drawn with `--look v5`.

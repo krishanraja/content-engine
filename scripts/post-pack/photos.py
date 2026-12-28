@@ -17,6 +17,7 @@ likeness only, never a cover (Krish, 2026-11-17: "you can use the All other phot
 DO-NOT-USE folder"). Nothing inside DO-NOT-USE, or any other subfolder, is ever read.
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -32,6 +33,7 @@ LIBRARY_PHOTOS = '1 Brand kit (permanent)/Photos/Headshots'
 LIBRARY_REFERENCES = '1 Brand kit (permanent)/Photos/Likeness references'
 OTHER = 'All other photos'  # its own subfolders (DO-NOT-USE among them) are never read
 FOLDER = ('Krish Clone - Assets', 'Photos')  # under the Video Engine root (config/studio.json drive_ids.drive_root)
+FETCHED = 'headshots.json'  # beside the fetched photos: {name: sha256} of the ones that may go on a cover
 EXTENSIONS = ('.png', '.jpg', '.jpeg', '.webp')
 REFERENCE_PURPOSE = "a photo of Krish for his likeness profile and generated headshots only, never a cover (Krish, 2026-11-17)"
 PURPOSE = "a photo of Krish for face-led covers on his own accounts (Ruling, Krish, 2026-11-17)"
@@ -92,7 +94,8 @@ def cmd_fetch(out_dir, prefix=LIBRARY_PHOTOS):
     if status != 200 or not answer.get('ok'):
         raise SystemExit(f'photos: the library did not answer ({status})')
     out_dir.mkdir(parents=True, exist_ok=True)
-    got = []
+    got, note = [], out_dir / FETCHED
+    known = json.loads(note.read_text(encoding='utf-8')) if note.is_file() else {}
     for row in answer.get('files') or []:
         path = row.get('path') or ''
         status, one = engine.call('GET', '/api/library/file?path=' + urllib.parse.quote(path))
@@ -103,6 +106,11 @@ def cmd_fetch(out_dir, prefix=LIBRARY_PHOTOS):
         target = out_dir / Path(path).name
         urllib.request.urlretrieve(url, target)
         got.append(str(target))
+        # Only a headshot may go on a cover (scripts/covers/his_face.py). A likeness reference of the same name takes it off the list.
+        known.pop(target.name, None)
+        if prefix == LIBRARY_PHOTOS:
+            known[target.name] = hashlib.sha256(target.read_bytes()).hexdigest()
+    note.write_text(json.dumps(known, indent=2, sort_keys=True) + '\n', encoding='utf-8')
     return {'fetched': got}
 
 

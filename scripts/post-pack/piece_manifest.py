@@ -21,7 +21,7 @@ title before a titled manifest is dispatched to it.
 
 Every posted video carries its designed cover (Ruling, Krish, 2026-11-15; docs/production/COVER-STANDARD.md, "Every
 posted video carries its designed cover"). A channel that posts a video (instagram, facebook, tiktok, youtube, threads,
-x) names its cover: an image asset in this manifest (vertical_cover, thumb_tall, thumb_wide, square_cover) and its
+x) names its cover: an image asset in this manifest (vertical_cover, thumb_tall, thumb_wide, square_cover, or face_cover_tall and face_cover_wide with his face) and its
 sha256, so the posting route knows which image is the cover. cover_offset_ms is the time in the cut where that same cover
 is built in as the closing frames, or null when it is not: a route that cannot set a cover image (Buffer takes only a
 frame time, thumbnailOffset) may post the video only when cover_offset_ms is set and its thumbnailOffset equals it;
@@ -129,7 +129,7 @@ VIEWER = re.compile(r'^https://(?:drive|docs)\.google\.com/(?:file/d/[^/]+/(?:vi
 MAX_BYTES = 262144
 # Every posted video carries its designed cover (Ruling, Krish, 2026-11-15).
 VIDEO_ASSETS = ('short_video', 'long_video', 'feature_video', 'snackable_video')
-COVER_ASSETS = ('vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover')
+COVER_ASSETS = ('vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover', 'face_cover_wide', 'face_cover_tall')
 COVER_CHANNELS = ('instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x')
 MAX_ASSETS = 40
 DAYS = ('mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun')
@@ -388,10 +388,12 @@ def reader_problems(spec, base=Path('.')):
     look: its file is in one of those folders, with the look's mark inside it. A sha256 that no receipt knows is refused, because
     the News Bill is the look a new piece is drawn in: name the folder it was made in, or say "look": "v5" in SPEC when the piece is
     a v5 one. A SPEC whose final checks ran before 28 December 2026 is v5, as every piece of then is (config/look.json, before). One
-    piece is in one look, so a v5 piece with a News Bill picture in it is refused, and so is a News Bill piece with a v5 one."""
+    piece is in one look, so a v5 piece with a News Bill picture in it is refused, and so is a News Bill piece with a v5 one. The one
+    exception is a cover with his face: v5 beside the News Bill, by its own receipt, on a channel the cover plan names (his_face.py)."""
     scripts = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(scripts), str(scripts / 'covers')]
     import bill_cards
+    import his_face
     import look
     base, named = Path(base), spec.get('receipts') or []
     named = [named] if isinstance(named, str) else [one for one in named if isinstance(one, str)]
@@ -409,6 +411,13 @@ def reader_problems(spec, base=Path('.')):
             lost[digest] = file
     known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
     out += [f'{shas[sha]}: {file.name} was drawn in the News Bill, and its receipt is not beside it: name the folder it was made in under "receipts"' for sha, file in lost.items() if sha not in known and bill_cards.drawn_at(sha) is None]
+    faces = {sha: face for home in dict.fromkeys(homes) for sha, face in his_face.recorded(home).items() if sha in shas}
+    try:
+        built_in = covers_from_receipts(spec, base) if isinstance(spec.get('channels'), dict) else {}
+    except ManifestError:
+        built_in = {}   # draft says why
+    out += his_face.misplaced({str(a.get('name')): a['sha256'] for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')},
+                              {ch: {**e, 'cover': built_in[ch]} if ch in built_in else e for ch, e in (spec.get('channels') or {}).items()}, faces, spec.get('piece_id'))
     if look.config()['default'] == bill_cards.LOOK:
         try:
             v5 = bool(spec.get('look')) and look.canonical(spec['look']) == 'v5'
@@ -416,7 +425,7 @@ def reader_problems(spec, base=Path('.')):
             return [*out, f'SPEC: {error}']
         stills = {sha: name for sha, name in shas.items() if asset_spec.asset_kind(name) not in VIDEO_ASSETS}
         bill = {sha for sha in stills if sha in known or sha in lost or bill_cards.drawn_at(sha) is not None}
-        plain = {sha for home in dict.fromkeys(homes) for sha in v5_drawn(home)} & set(stills)
+        plain = {sha for home in dict.fromkeys(homes) for sha in his_face.drawn_in_v5(home)} & set(stills) - set(faces)
         if bill and (v5 or plain):
             out.append(f'one piece is in one look, and {", ".join(stills[s] for s in sorted(bill, key=stills.get))} was drawn in the News Bill while '
                        + (f'{", ".join(stills[s] for s in sorted(plain, key=stills.get))} was drawn in v5' if plain else 'SPEC says the piece is v5')
@@ -424,20 +433,7 @@ def reader_problems(spec, base=Path('.')):
         checked = str((spec.get('qa') or {}).get('checked_at') or '')
         v5 = v5 or not bill and bool(checked) and checked < look.config()['before']['day']
         out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts", or, when the whole '
-                'piece is v5, say "look": "v5" in SPEC' for sha, name in stills.items() if not v5 and sha not in bill and sha not in plain]
-    return out
-
-
-def v5_drawn(folder):
-    """The sha256 of every picture a folder's receipts say they drew in v5. A receipt that names no look is one."""
-    out = set()
-    for name in ('covers.json', 'carousel-receipt.json', 'library-receipt.json'):
-        try:
-            data = json.loads((Path(folder) / name).read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            continue
-        if isinstance(data, dict) and data.get('look') in (None, 'v5'):
-            out |= {row['sha256'] for key in ('files', 'slides') for row in data.get(key) or [] if isinstance(row, dict) and row.get('sha256')}
+                'piece is v5, say "look": "v5" in SPEC' for sha, name in stills.items() if not v5 and sha not in bill and sha not in plain and sha not in faces]
     return out
 
 

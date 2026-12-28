@@ -552,9 +552,12 @@ def gate(files, root=None, shas=None, homes=()):
     asks. `files` is [(the name to say, its path)], `root` the folder that is sent whole, if one is, `shas` {sha256: name} of files
     known by nothing else, and `homes` more folders whose receipts may name them.
 
-    A file is known by its sha256 in a receipt of this look, wherever in the sent folder that receipt is or wherever on this
+    A v5 picture beside one of this look is refused, and so is a cover under a maker's own file name that no receipt records, but for a
+    cover with his face that make_covers.py recorded as one (his_face.py). A file is known by its sha256 in a receipt of this look, wherever in the sent folder that receipt is or wherever on this
     machine it was drawn, and by the mark inside the file itself. A picture set inside a page or a zip is asked for as a file is.
-    A file of any other look is let through untouched."""
+    With no file of this look among them, a file of any other look is let through untouched."""
+    import cover_outputs
+    import his_face
     files = [(str(name), Path(path)) for name, path in files if Path(path).is_file()]
     seen = [(name, path) for name, path in files if path.suffix.lower() == ".json" or _drawing(path)]
     inside = [(f"{name} (a picture inside it)", hashlib.sha256(data).hexdigest(), _says(data[:4096]) if data[4:8] != b"ftyp" else _says(data[-4096:]))
@@ -564,6 +567,10 @@ def gate(files, root=None, shas=None, homes=()):
         folders += [path.parent for path in sorted(Path(root).rglob("*.json")) if path.name in RECEIPTS or path.name.endswith(BESIDE)]
     homes = {home: drawn_in(home) for home in dict.fromkeys(folders) if receipts(home)}
     wanted, where, out, loose = {}, {}, [], []
+    beside = {home for _, path in seen for home in _homes(path.parent)} | ({path.parent for path in Path(root).rglob("*.json")} if root is not None else set())
+    faces = {digest for home in beside for digest in his_face.recorded(home)}
+    plain = {digest for home in beside for digest in his_face.drawn_in_v5(home)} - faces
+    v5, bill = [], False
 
     def home_of(digest):
         found = next((home for home, drawn in homes.items() if digest in drawn), None)
@@ -579,7 +586,13 @@ def gate(files, root=None, shas=None, homes=()):
                 wanted.setdefault(path.parent, {})
             continue
         says, near = stated(path), next((home for home in _homes(path.parent) if home in homes), None)
-        digest = hashlib.sha256(path.read_bytes()).hexdigest() if says is not None or near is not None or homes or DRAWN.is_dir() else None
+        digest = hashlib.sha256(path.read_bytes()).hexdigest() if says is not None or near is not None or homes or faces or plain or DRAWN.is_dir() else None
+        bill = bill or says is not None
+        if digest in faces and says is None:
+            continue
+        if says is None and path.suffix.lower() in PICTURES and (digest in plain or path.name in {Path(file).name for file, _ in cover_outputs.OUTPUTS.values()}
+                                                                 and not any(digest in drawn for drawn in homes.values()) and (digest is None or drawn_at(digest) is None)):
+            v5.append((name, digest in plain))
         home, kept = home_of(digest) if digest else (None, True)
         if home is None and says is None and near is not None and path.suffix.lower() in PICTURES and not (path.parent / (path.name + BESIDE)).is_file() \
                 and any(name in RECEIPTS for name, _ in receipts(near)):
@@ -603,6 +616,9 @@ def gate(files, root=None, shas=None, homes=()):
             wanted.setdefault(home, {})[digest] = name
         elif home is not None:
             out.append(f"{name} was drawn in the News Bill in {home}, and its receipt is no longer there: draw the set again")
+    if bill or any(wanted.values()):
+        out += [(f"{name} was drawn in v5" if known else f"{name} has no receipt that says which look it was drawn in") + ", and the files with it are in the News Bill. One piece is in one "
+                "look, and the one v5 picture it may hold is a cover with his face that make_covers.py recorded as one (image_led.his_face)" for name, known in v5]
     answers = [row for home in homes for row in answers_of(home)]
     if root is not None:
         answers += [row for path in sorted(Path(root).rglob("bill-answers*.json")) for row in (_read(path) or {}).get("answers") or [] if isinstance(row, dict)]

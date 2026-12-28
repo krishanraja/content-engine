@@ -199,7 +199,7 @@ def plan(post, base):
         try:
             path = base / post['cover_set']
             cover_run = CoverRun(path, folder[:10], post.get('piece_id'))
-            entries = entries + cover_run.entries
+            entries = entries + cover_run.entries + face_entries(path, folder[:10])
         except (ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
             raise PackError(str(exc)) from exc
     if not isinstance(entries, list) or not entries:
@@ -385,6 +385,29 @@ def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
     if not required:
         return 'earlier', len(flags)
     return ('unread' if receipt.get('unread') else receipt['source']), len(flags)
+
+
+def face_entries(cover_set, day):
+    """The covers with his face make_covers.py drew beside this set (scripts/covers/his_face.py), each named for what it is, with their own
+    receipt. They pass the repeat gate as the set does. [] when the piece has none."""
+    from covers import cover_outputs, his_face
+    path = Path(cover_set).resolve().parent / his_face.FOLDER / 'covers.json'
+    if not path.is_file():
+        return []
+    data = cover_outputs.receipt(path)
+    if data.get('facts_sha256') != json.loads(Path(cover_set).read_text(encoding='utf-8')).get('facts_sha256'):
+        raise PackError(f'the covers with his face in {path.parent} were drawn from other facts than the set beside them: draw the set again, or take that folder out')
+    known, out = his_face.recorded(path.parent), []
+    for row in data['files']:
+        source = path.parent / row['file']
+        cover_outputs.validate_file(source, row['format'], data)
+        if row['sha256'] not in known:
+            raise PackError(f'{source} is not recorded as a cover with his face: draw the set again')
+        wide = row['format'] == 'youtube'
+        out.append({'category': 'covers', 'file': str(source), 'name': f'face-cover-{"wide-1280x720" if wide else "tall-1080x1920"}{source.suffix}',
+                    'purpose': f'The {"wide" if wide else "tall"} cover with his face, in v5. For ' + and_list(['one arm of the youtube cover test' if name == 'youtube' else name for name in row['his_face']['channels']]) + '.'})
+    cover_repeat_gate_or_refuse(path, day, data=data)
+    return [*out, {'category': 'covers', 'file': str(path), 'name': his_face.RECEIPTS[1], 'purpose': 'Which covers hold his face, why they are in v5, and the channels each is for.'}]
 
 
 class CoverRun:
