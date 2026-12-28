@@ -36,6 +36,9 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- Carousels still cannot be drawn in the cloud, because the two approved video endings come out different there. Git's records point to one of Krish's home computers as the place they were signed. The likeliest cause, not yet proven, is that its graphics card paints the faint grain differently: a graphics path moves the opening picture here by at most 2 levels of 255. The words Krish was given for the check on his computer could not run, because both commands refuse a report saved inside the project folder. The steps in `docs/ve/cards/library/LOCK-MISMATCH-LINUX.md`, "Check a home computer", replace them. (2026-12-28)
+- Krish said yes on 28 December to the racing bars with the year moved off the title, so all eight new video graphics may be used in videos. (2026-12-28)
+- Krish said yes on 28 December to the look of seven of the eight new video graphics, so videos may use the chart, map, flow of boxes, one thing linked to many, marked quote, before and after, and moving spotlight. The racing bars stay held: the year was read as part of the title, so it moved to the figures' line, in grey. (2026-12-28)
 - Good news may be up to 21 days old, counted before the week's Monday, to go in the weekly package for the growth repository. It was 7 days, which kept out nearly every story the Sunday run found. (2026-12-27)
 - All eight new video graphics are built and pass their tests, the map and the drawing that links one thing to many being the last two. None may be used in a video until Krish says yes to its look. (2026-12-27)
 - The marked quote with a line drawn to a short note is in the video engine as the `note` option of `pull_quote`, held until Krish says yes to its look. Corrected after its pictures were checked: a short quote was refused or shrank, the mint bar cut the tails of letters, and a short quote sat at the top. (2026-12-27)
@@ -47,27 +50,21 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - The before-and-after wipe, the flow of boxes and the marked quotation were built once and their pictures checked; each build card now gives an exact layout for the second build. Eight new video graphics are being built and none is in a video yet. (2026-12-27)
 - Each story and piece in Brain Food now carries a Save link. It opens makeyourmindup.ai with that story already saved and an Undo. A good-news story has no link, because it stands in no daily edition and there is nothing to save. The check refused such a story before this change, which would have stopped any week with good news in it. (2026-12-27)
 - The map and the one-to-many graphic were built once by Codex. Both work, and neither picture was good enough, so their cards now give exact layouts. The device contract gained three rules: dimmed marks stay readable, words break only at spaces, and lines end on what they join. (2026-12-27)
-- The bar race graphic was built and passes its tests, but its picture was not good enough, so its card now gives the exact layout. The device contract now says that every new graphic has the chart's look: its type, sizes, grey marks and one mint answer. (2026-12-27)
-- The chart graphic's fourth build fixed the title, the labels and the callout. Its last corrections are four small ones, now in its card. The other seven graphics are queued for Codex. (2026-12-27)
-- Krish asked for all eight new moving graphics to be finished ("Finish it all.", 27 December). The chart's look works after three builds; its spacing is corrected in the card. What went wrong is now a list of picture rules in the device contract, and all eight cards ask for them. (2026-12-27)
-- The second build of the chart graphic fixed the stretched words but its type left the bars almost flat, and three tall charts were refused for size. The build card now gives an exact layout and a least height for the chart, both tested. (2026-12-27)
-- Krish chose the chart from real figures as the first of the eight new moving graphics. Its first build passed its tests and failed on its stills: stretched titles, a callout line across the label, figures on the bars, and a tall chart under the captions. The build card now names those faults and tests for them. (2026-12-27)
-- `GET /api/hub/headlines` now always holds two headlines from each name's busiest day and two from each industry, so the site can say what a busy day was about and an industry's page has its own headlines. (2026-12-27)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-27 Baselines that prove an old drawing is unchanged round their numbers, because two Node versions differ in the last digit.
-Older lines: `docs/history/2026-12-27-NOW-moved-7.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-28-NOW-moved-2.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-27): Krish presses Approve on the ideas for the week of 28 December, so finished posts can go in the package.
+- Next (2026-12-28): Krish pastes the corrected words into Claude Code on a home computer, which says whether that computer draws the two approved endings.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
-- North Star check (2026-12-27): holds.
+- North Star check (2026-12-28): holds.
 
 ## Read next
 

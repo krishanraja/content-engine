@@ -3500,6 +3500,30 @@
           "how": "the parser held to run 46858139084's refusal"
         }
       ]
+    },
+    {
+      "id": "label-never-beside-title",
+      "on": "2026-12-28",
+      "krish": "Who people use 2025 every week now looks wrong, rest is good",
+      "asked": [
+        "The racing bars' year is not read as part of the title.",
+        "The other seven new video graphics may be used."
+      ],
+      "why": "The year stood at the right of a two-line title, in the same type and size, so the eye read it as the end of the first line.",
+      "means": "Ruling (Krish, 2026-12-28): a year, a date or another changing label never stands beside a title in a video graphic; it goes on the figures' own line, smaller and quieter.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "apps/renderer/src/engine/devices/bar_race/device.test.ts",
+          "contains": "keeps the period off every line of the title",
+          "how": "the year is below every line of the title in all four sizes"
+        },
+        {
+          "file": "docs/ve/cards/data-devices/README.md",
+          "contains": "never stands beside a title",
+          "how": "the rule every card for a new data graphic is written from"
+        }
+      ]
     }
   ]
 }

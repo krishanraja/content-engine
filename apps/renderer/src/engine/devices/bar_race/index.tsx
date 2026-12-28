@@ -19,20 +19,26 @@ export function geometry(box: Box, names: string[], title: string, show: number,
   const whole = box.width === 1080 && box.height === 1920 || box.width === 1920 && box.height === 1080
   let titleSize = whole ? 80 : 44
   const periodUnits = Math.max(...periods.map(p => textWidth('anton', p, 1)))
-  let titleWidth = 0
+  const titleWidth = area.width
   let titleLines: string[] = []
   for (;;) {
-    titleWidth = area.width - periodUnits * titleSize - 32
     titleLines = wrapWords('anton', title, titleSize, titleWidth).map(line => line.join(' '))
     if (titleLines.length <= 2 && titleLines.every(line => textWidth('anton', line, titleSize) <= titleWidth) || titleSize <= 28) break
     titleSize -= 2
   }
   const titleHeight = titleLines.length * titleSize * 1.1
-  const unitSize = Math.min(whole ? 34 : 28, area.width / Math.max(1, textWidth('archivo600', unit, 1)))
-  const unitTop = titleHeight + 8
+  // The period stands on the figures' own line, at the right, never beside the title: there it was read as part of the
+  // title's sentence (Krish, 28 Dec 2026). The unit stands at the left of that line, or under it when there is no room.
+  const periodSize = whole ? 72 : 40
+  const periodTop = titleHeight + (whole ? 16 : 8)
+  const unitUnits = Math.max(1, textWidth('archivo600', unit, 1))
+  const unitRoom = area.width - periodUnits * periodSize - 32
+  const beside = unitUnits * 28 <= unitRoom
+  const unitSize = Math.min(whole ? 34 : 28, (beside ? unitRoom : area.width) / unitUnits)
+  const unitTop = periodTop + (beside ? .9235 * periodSize - .834 * unitSize : periodSize + 8)
   const sourceSize = Math.min(28, area.width / Math.max(1, textWidth('mono', source, 1)))
   const sourceTop = area.height - sourceSize
-  const chartTop = unitTop + unitSize + 16
+  const chartTop = Math.max(periodTop + periodSize, unitTop + unitSize) + (whole ? 28 : 16)
   const chartHeight = sourceTop - 8 - chartTop
   const rowHeight = chartHeight / show
   const barHeight = Math.min(110, rowHeight * .72)
@@ -43,7 +49,7 @@ export function geometry(box: Box, names: string[], title: string, show: number,
   const figureWidth = Math.max(...figures.map(n => textWidth('anton', n, answerSize)), 28)
   const barLeft = labelWidth + 12
   const barWidth = area.width - barLeft - figureWidth - 12
-  return { area, titleSize, titleWidth, titleLines, titleHeight, unitSize, unitTop, sourceSize, sourceTop,
+  return { area, titleSize, titleWidth, titleLines, titleHeight, periodSize, periodTop, unitSize, unitTop, sourceSize, sourceTop,
     labelSize, labelWidth, figureSize, answerSize, figureWidth, chartTop, chartHeight, barLeft, barWidth, rowHeight, barHeight }
 }
 export function Device({ object, events, box, tokens, frame }: DeviceProps) {
@@ -54,7 +60,7 @@ export function Device({ object, events, box, tokens, frame }: DeviceProps) {
   const grey = `color-mix(in srgb, ${tokens.cream} 50%, ${tokens.ink})`
   const content = <div data-device="bar_race" style={{ position: 'absolute', left: isRegion(box) ? 0 : area.left, top: isRegion(box) ? 0 : area.top, width: area.width, height: area.height, opacity: s.opacity, color: tokens.cream }}>
     <div data-title="" style={{ width: g.titleWidth, fontFamily: HOUSE_FONTS.display, fontSize: g.titleSize, lineHeight: 1.1 }}>{g.titleLines.map((line, i) => <div key={i}>{line}</div>)}</div>
-    <div data-period={s.period} style={{ position: 'absolute', right: 0, top: 0, fontFamily: HOUSE_FONTS.display, fontSize: g.titleSize, lineHeight: 1.1 }}>{s.period}</div>
+    <div data-period={s.period} style={{ position: 'absolute', right: 0, top: g.periodTop, fontFamily: HOUSE_FONTS.display, fontSize: g.periodSize, lineHeight: 1, color: `color-mix(in srgb, ${tokens.cream} 62%, ${tokens.ink})` }}>{s.period}</div>
     <div data-unit="" style={{ position: 'absolute', top: g.unitTop, fontFamily: HOUSE_FONTS.structure, fontSize: g.unitSize, lineHeight: 1, whiteSpace: 'nowrap' }}>{s.unit}</div>
     <div style={{ position: 'absolute', top: g.chartTop, width: area.width, height: g.chartHeight, overflow: 'hidden' }}>
       {s.rows.filter(r => r.opacity > 0).sort((a, b) => Number(a.name === s.selected) - Number(b.name === s.selected)).map(row => {

@@ -72,7 +72,8 @@ small screens, keyboard use and blocked storage.
 hashes differed, including with the original signing revision. A separate five-slide
 explainer preview triggered 19 layout refusals. The fixed closing site line measured
 27 px of ink against a 35 px floor. Keep the signed frames and thresholds intact.
-Recheck `python3 docs/ve/cards/library/render.py --check-locks` on the signing host
+Recheck `python3 docs/ve/cards/library/render.py --check-locks` on the signing host,
+most likely one of Krish's home computers ([steps](ve/cards/library/LOCK-MISMATCH-LINUX.md#check-a-home-computer)),
 and [check the actual slides](CAROUSEL-STANDARD.md) before any promotion.
 The 36 known static shrink-limit findings did not increase.
 
