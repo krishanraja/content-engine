@@ -144,6 +144,32 @@ def measure(path: str | Path, b: dict | None = None, *, canvas=None) -> dict:
     }
 
 
+def card_problems(n: int, c: dict, b: dict | None = None) -> list[str]:
+    """What is wrong with one card after the cover (L1 to L6), from its measure()."""
+    L, out = (b or bars())['body'], []
+    for ln in c['type_outside_safe'][:2]:
+        out.append(f'card {n}: type at x {ln["x"][0]} to {ln["x"][1]}, y {ln["y"][0]} to {ln["y"][1]} is outside the '
+                   'safe box (80 px in from every edge)')
+    if c['tallest_empty_band_pct'] > L['empty_band_max_pct']:
+        out.append(f'card {n}: an empty band of {c["tallest_empty_band_pct"]}% of the height (at most '
+                   f'{L["empty_band_max_pct"]}%): the page is not used')
+    if c['empty_rows_pct'] > L['empty_rows_max_pct']:
+        out.append(f'card {n}: {c["empty_rows_pct"]}% of the rows in the safe box are empty (at most '
+                   f'{L["empty_rows_max_pct"]}%)')
+    off = [ln['centre_offset'] for ln in c['lines'] if not ln['mark'] and abs(ln['centre_offset']) > L['centre_px']]
+    if off:
+        worst = max(off, key=abs)
+        out.append(f'card {n}: {len(off)} line(s) of type off centre, the worst by {worst} px (within '
+                   f'{L["centre_px"]} px): set the story centrally')
+    if c['picture_pct'] < L['picture_min_pct']:
+        out.append(f'card {n}: picture on {c["picture_pct"]}% of the card (at least {L["picture_min_pct"]}%): too '
+                   'bland and plain, give it a visual anchor of real size')
+    if c['smallest_body_ink_px'] is not None and c['smallest_body_ink_px'] < L['body_min_ink_px']:
+        out.append(f'card {n}: body type {c["smallest_body_ink_px"]} px of ink (at least {L["body_min_ink_px"]}, the '
+                   'house mobile floor of 14 CSS px on a 390 px phone)')
+    return out
+
+
 def problems(paths: list, b: dict | None = None) -> tuple[list[str], list[dict]]:
     b = b or bars()
     if len(paths) < 2:
@@ -177,26 +203,6 @@ def problems(paths: list, b: dict | None = None) -> tuple[list[str], list[dict]]
     if differs < b['cover']['differs_in']:
         out.append(f'card 1: the cover differs from the body cards in {differs} of 3 (scale, where the headline sits, how '
                    f'much is picture); at least {b["cover"]["differs_in"]}: it looks like the rest of the cards')
-    L = b['body']
     for n, c in enumerate(rest, 2):
-        for ln in c['type_outside_safe'][:2]:
-            out.append(f'card {n}: type at x {ln["x"][0]} to {ln["x"][1]}, y {ln["y"][0]} to {ln["y"][1]} is outside the '
-                       'safe box (80 px in from every edge)')
-        if c['tallest_empty_band_pct'] > L['empty_band_max_pct']:
-            out.append(f'card {n}: an empty band of {c["tallest_empty_band_pct"]}% of the height (at most '
-                       f'{L["empty_band_max_pct"]}%): the page is not used')
-        if c['empty_rows_pct'] > L['empty_rows_max_pct']:
-            out.append(f'card {n}: {c["empty_rows_pct"]}% of the rows in the safe box are empty (at most '
-                       f'{L["empty_rows_max_pct"]}%)')
-        off = [ln['centre_offset'] for ln in c['lines'] if not ln['mark'] and abs(ln['centre_offset']) > L['centre_px']]
-        if off:
-            worst = max(off, key=abs)
-            out.append(f'card {n}: {len(off)} line(s) of type off centre, the worst by {worst} px (within '
-                       f'{L["centre_px"]} px): set the story centrally')
-        if c['picture_pct'] < L['picture_min_pct']:
-            out.append(f'card {n}: picture on {c["picture_pct"]}% of the card (at least {L["picture_min_pct"]}%): too '
-                       'bland and plain, give it a visual anchor of real size')
-        if c['smallest_body_ink_px'] is not None and c['smallest_body_ink_px'] < L['body_min_ink_px']:
-            out.append(f'card {n}: body type {c["smallest_body_ink_px"]} px of ink (at least {L["body_min_ink_px"]}, the '
-                       'house mobile floor of 14 CSS px on a 390 px phone)')
+        out += card_problems(n, c, b)
     return out, cards

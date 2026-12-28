@@ -8,7 +8,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { withApprovals } from './_approvals'
 import { buildView, type ViewInputs } from '../../apps/control-plane/api/board/_view'
 import { modelProblems } from '../../apps/control-plane/api/board/_weekModel'
-import { answerWithin, checkEditionBind, editionDate, editionPaths, editionState, editionView, heldFrom, liveOfView, livePieces, parseEdition, readEdition, sha256, type EditionRead } from '../../apps/control-plane/api/board/_edition'
+import { answerWithin, checkEditionBind, editionDate, editionPaths, editionState, editionView, heldFrom, liveOfView, livePieces, parseEdition, readEdition, sha256, type EditionRead, PREVIEW_POLICY, previewPolicy } from '../../apps/control-plane/api/board/_edition'
 import { EDITION_DOC, hisOnlyRefusal, validBody } from '../../apps/control-plane/api/board/_contracts'
 import { createBoardHandler } from '../../apps/control-plane/api/board/_handler.js'
 import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
@@ -267,6 +267,17 @@ describe('the board refuses a press bound to anything but the edition as it stan
     expect((await put(body)).status).toBe(200)
   })
 
+  it('lets a preview use the faces carried inside it only when it was drawn in the News Bill look', () => {
+    const page = (text: string) => previewPolicy(new TextEncoder().encode(text))
+    const bill = page('<!doctype html><html lang="en-GB"><head><meta name="look" content="news-bill"><title>x</title>')
+    expect(bill).toBe(PREVIEW_POLICY.replace('img-src https: data:;', 'img-src https: data:; font-src data:;'))
+    expect(bill).not.toMatch(/script-src|connect-src|font-src[^;]*http/)
+    expect(page('<!doctype html><html lang="en-GB"><head><title>x</title>')).toBe(PREVIEW_POLICY)
+    // The words of an edition can never turn it on: only the page's own head is read, and text there is escaped.
+    expect(page('<!doctype html><title>&lt;meta name="look" content="news-bill"&gt;</title>' + ' '.repeat(1100) + '<meta name="look" content="news-bill">')).toBe(PREVIEW_POLICY)
+    expect(PREVIEW_POLICY).not.toContain('font-src')
+  })
+
   it('GET /api/board/<Monday>/edition serves the item, the draft\'s exact bytes and the preview, to him or to Growth\'s key only', async () => {
     process.env.ACCESS_CODE = 'synthetic-board-test'
     process.env.GROWTH_WRITEBACK_TOKEN = 'growth-key-x'
@@ -299,7 +310,8 @@ describe('the board refuses a press bound to anything but the edition as it stan
     expect([draft.status, sha256(draft.out as Buffer), draft.headers['x-content-sha256']]).toEqual([200, sha, sha])
     const preview = await get('preview', growth)
     expect([preview.status, String(preview.out)]).toEqual([200, '<!doctype html><title>Preview</title>'])
-    expect(preview.headers['content-security-policy']).toMatch(/default-src 'none'/)
+    // Every preview but the News Bill look's is served under the policy it always had, word for word.
+    expect(preview.headers['content-security-policy']).toBe("default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
     expect((await get('draft', {})).status).toBe(401)
     expect((await get('cover', growth)).status).toBe(404)
     expect((await get('draft', growth, store(bytes, { none: true }))).out).toEqual({ ok: false, error: 'edition_not_found' })

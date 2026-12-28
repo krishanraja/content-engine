@@ -27,6 +27,7 @@
         "wide": ["portrait", "evidence", "number", "object"],
         "vertical": ["portrait", "receipt", "figure"]
       },
+      "looks": {"news-bill": {"templates": "scripts/covers/templates/news-bill/"}},
       "rule": "Covers and thumbnails come only from this command. The family pick is automatic: the first family the facts support that differs from the previous published piece's. make_piece.py --set covers and --set video are retired."
     },
     "carousel": {
@@ -36,6 +37,15 @@
       "via_rule": "A carousel is never made by calling make_piece.py alone: scripts/carousel_make.py checks the deck against config/carousel-format.json first (Krish, 2026-11-26: enforce the carousel format), calls make_piece.py and make_covers.py by path, checks the drawn slides and writes the receipt the manifest reads. asset_routes.py names and runs that route for every carousel kind.",
       "writes": "carousel/slide-NN.png and post-pack-files.json",
       "sets": ["piece", "good-news", "simple-advice", "how-to", "explainer", "quiz", "meme"],
+      "looks": {
+        "_about": "A look draws a v5 set as its twin, under the same command and the same output names. The News Bill (Ruling, Krish, 2026-12-25: \"The rest you can upgrade\") is the look of every new piece since 28 December 2026 (config/look.json; Ruling, Krish, 2026-12-28: \"put everything live\"). Its templates are docs/ve/cards/library/news-bill/registry.json, status proposed; the sets it has no twin for are drawn in v5, and asset_routes.py names --look v5 in their command.",
+        "news-bill": {
+          "sets": {"piece": "piece-nb", "good-news": "good-news-nb", "how-to": "how-to-nb"},
+          "orders": {"piece-words-nb": "piece"},
+          "templates": ["carousel-nb-cover", "carousel-nb-chart", "carousel-nb-document", "carousel-nb-why", "carousel-nb-close", "carousel-nb-news-item", "carousel-nb-howto-step"],
+          "registry": "docs/ve/cards/library/news-bill/registry.json"
+        }
+      },
       "rule": "Carousels come only from this command, in the set's registry order (library.json carousel_sets), to the 3-second swipe (CAROUSEL-FORMAT.md). It never invents words: every slot comes from the piece."
     },
     "card": {
@@ -43,7 +53,10 @@
       "argv": ["python", "scripts/library/make_piece.py", "{piece}", "--card", "{template}", "--out", "{out}"],
       "writes": "card/<template>.png and post-pack-files.json",
       "templates": ["social-quote", "social-receipt", "social-meme", "social-meme-tall", "social-note-image", "social-versus", "social-number", "video-wide-chapter", "video-vertical-chapter"],
-      "rule": "One card from one Library template, filled by the carousel's own rules: every word from the piece's facts, no template sample data, and the piece's checked proof in the evidence slot (Ruling, Krish, 2026-12-17: build the single-image command, starting with the sourced news card). A new card template is a row in make_piece.py CARD_TEMPLATES and here, and it carries \"not_yet_made\" until one has been made through the route. Every card after the two sourced news cards takes each picture from the piece, never the template's sample picture. A card that draws a data device (the number card's axis) takes the piece's own sourced numbers from library.data in the cover facts, or it is refused. A moving card (a chapter card) also writes card/<template>.mp4, the template's own entrance at 25 frames a second."
+      "looks": {
+    "_about": "Every single card is drawn in v5: the News Bill has none. asset_routes.py names --look v5 in the command. A card posted by itself is a piece of its own, with its own folder and cover-facts.json, so a series piece keeps its look."
+   },
+   "rule": "One card from one Library template, filled by the carousel's own rules: every word from the piece's facts, no template sample data, and the piece's checked proof in the evidence slot (Ruling, Krish, 2026-12-17: build the single-image command, starting with the sourced news card). A new card template is a row in make_piece.py CARD_TEMPLATES and here, and it carries \"not_yet_made\" until one has been made through the route. Every card after the two sourced news cards takes each picture from the piece, never the template's sample picture. A card that draws a data device (the number card's axis) takes the piece's own sourced numbers from library.data in the cover facts, or it is refused. A moving card (a chapter card) also writes card/<template>.mp4, the template's own entrance at 25 frames a second."
     },
     "cover-in-cut": {
       "script": "scripts/covers/cover_in_cut.py",

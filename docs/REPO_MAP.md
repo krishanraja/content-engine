@@ -2711,6 +2711,7 @@ Krish's decisions on a piece, read live from the records, so no session asks him
 - `async function checkEditionBind(db: SupabaseClient, week: string, body: Body): Promise<void>`
 - `async function readPreview(db: SupabaseClient, found: EditionRead): Promise<Uint8Array | null>`
 - `const PREVIEW_POLICY`
+- `const previewPolicy = (page: Uint8Array): string =>`
 - `interface HubItem`
 - `interface HubWeek`
 - `class HubUnavailable`
@@ -3345,6 +3346,7 @@ The one state every item on a day is in (docs/PUBLISH_BOARDS.md, "Where everythi
 - `const RECIPES: BankRecipe[]`
 - `interface MotionModule`
 - `interface Look`
+- `function pieceLook(spec: Body | null | undefined, date: string | null | undefined): string`
 - `const CAPTIONS: Array<{ id: string } & CaptionTheme>`
 - `function motionBank(styles: unknown): MotionModule[]`
 - `function sampleUrl(layer: StyleLayerKey, id: string, samples: unknown = styleSamples): string | null`
@@ -5759,6 +5761,20 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 
 - `const mintWord: Draw`
 
+### `apps/renderer/src/engine/captions/styles/news-bill-quiet.tsx`
+
+- `const BILL_SIZE`
+- `const BILL_WEIGHT`
+- `const BILL_KEY_WEIGHT`
+- `const BILL_TRACKING_EM`
+- `function billBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>): Box`
+- `const billBlockHeight = (rows: number, size: number) =>`
+- `interface BillRow`
+- `function billLayout(words: string[], key: number, box: Box, aspect: EngineRenderProps['aspect']): { size: number; rows:…`
+- `const newsBillQuiet: Draw`
+- `const BLOCK_THEMES`
+- `const ownGround = (theme: string | undefined) =>`
+
 ### `apps/renderer/src/engine/captions/styles/outfit-quiet.tsx`
 
 - `const OUTFIT_SIZE`
@@ -5858,6 +5874,10 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 - `const LANDING_KICKER`
 - `const ENDING_SAFE`
 - `function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string)`
+- `const BILL_LANDING`
+- `function accentRoom(line: string): { over: number; under: number }`
+- `interface BillLandingLayout`
+- `function billLandingLayout(aspect: EngineRenderProps['aspect'], shows: string, openQuestion: string, face?: EngineBeat[…`
 - `function landingBeatAt(props: EngineRenderProps, frame: number): LandingBeat | null`
 - `function landingCardModel(props: EngineRenderProps, frame: number)`
 - `function LandingCard({ props, frame }: LandingCardProps): React.ReactElement | null`
@@ -7405,6 +7425,10 @@ JSON-value transport: escape values only; keys retain their original spelling.
 - `function setHouseOneFace(on: boolean)`
 - `const houseOneFace = () =>`
 - `const displayWeight = (weight = 400) =>`
+- `const SLAB_FONT`
+- `type HouseLook = 'v5' | 'news-bill'`
+- `function setHouseLook(next: HouseLook | undefined)`
+- `const houseLook = () =>`
 - `const HOUSE_FONTS`
 - `const HOUSE_FONT_FAMILIES`
 - `const HOUSE_GRAIN_IMAGE`
@@ -7434,6 +7458,8 @@ Advance widths of the house faces, in thousandths of an em, read from the
 - `type HouseFace = keyof typeof TABLES | 'mono'`
 - `function textWidth(face: HouseFace, text: string, sizePx: number, letterSpacingEm = 0): number`
 - `function wrapWords(face: HouseFace, text: string, sizePx: number, maxWidthPx: number, letterSpacingEm = 0, extraEm: Rea…`
+- `function balanceWords(face: HouseFace, text: string, sizePx: number, maxWidthPx: number, letterSpacingEm = 0): string[]…`
+- `function typeset(text: string): string`
 - `function widestLine(face: HouseFace, lines: string[][], sizePx: number, letterSpacingEm = 0): number`
 - `function fitDisplaySize(text: string, options: { maxSizePx: number; minSizePx: number; maxWidthPx: number; maxHeightPx:…`
 

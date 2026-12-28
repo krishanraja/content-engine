@@ -16,6 +16,7 @@ import { LeadCaption } from './chrome/LeadCaption'
 import { ThemedCaption } from './chrome/ThemedCaption'
 import { resolveMotion } from './kit/motionProfiles'
 import { selfLit } from './captions/styles/outfit-quiet'
+import { ownGround } from './captions/styles/news-bill-quiet'
 import type { EngineBeat, EngineRenderProps } from './props'
 
 /** The mandatory chrome on every beat (INV-BRANDFRAME, INV-CAPTIONS): on the wide cut only, mark tile top-left with
@@ -37,7 +38,8 @@ export function BrandFrame({ props, beat, frame }: BrandFrameProps): React.React
     : landing ? <LandingCard props={house} frame={frame} />
       : props.captionTheme === 'house-v5' ? <ThemedCaption props={props} theme="house-v5" frame={frame} />
       // A theme that picks its own colour from the ground (outfit-quiet) wears its own glow, never the dark halo.
-      : props.captionTheme ? (!selfLit(props.captionTheme) && (onFullPlate(props, beat) || props.captionTheme === 'rack-focus' || overTake(beat))
+      // Nor does a theme that carries its own flat block (news-bill-quiet): a shadow round it is what the look leaves out.
+      : props.captionTheme ? (!selfLit(props.captionTheme) && !ownGround(props.captionTheme) && (onFullPlate(props, beat) || props.captionTheme === 'rack-focus' || overTake(beat))
         ? <div data-caption-halo style={{ position: 'absolute', inset: 0, filter: onFullPlate(props, beat) ? CAPTION_HALO : TAKE_HALO }}><ThemedCaption props={props} theme={props.captionTheme} frame={frame} /></div>
         : <ThemedCaption props={props} theme={props.captionTheme} frame={frame} />)
       : lead?.mode === 'lead' ? <LeadCaption props={props} frame={frame} perCard={lead.wordsPerCard} />

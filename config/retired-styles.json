@@ -474,5 +474,19 @@
     "path": "scripts/pages/receipt.py",
     "why": "The old Receipt cover path (scripts/pages/build.py --cover and --thumbs through receipt.py) is replaced by scripts/covers/make_covers.py. It runs only with --legacy, for an archived piece.",
     "ruling": "Ruling (Krish, 2026-11-25): \"s3h is great, lock v5\"; Ruling (Krish, 2026-11-26): \"I approve the new cover thumbnail systems, go\""
+  },
+  {
+    "id": "v5-covers",
+    "kind": "default_look",
+    "path": "scripts/covers/make_covers.py",
+    "why": "The v5 covers and thumbnails are no longer what a new piece is drawn in: the News Bill covers are (docs/ve/cards/library/NEWS-BILL.md). They still draw every piece made or signed before 28 December 2026, and any new piece that asks by name with --look v5. A cover with his face is drawn in v5 beside a News Bill piece's own (scripts/covers/his_face.py).",
+    "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)"
+  },
+  {
+    "id": "v5-slides",
+    "kind": "default_look",
+    "path": "scripts/library/make_piece.py",
+    "why": "The v5 slides of the piece, good news and how-to carousels are no longer what a new piece is drawn in: their News Bill twins are (docs/ve/cards/library/NEWS-BILL.md). They still draw every piece made or signed before 28 December 2026, and any new piece that asks by name with --look v5. The sets with no twin and the single cards stay v5.",
+    "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)"
   }
 ]

@@ -4,6 +4,8 @@ Krish, 26 Nov 2026: "bake enough variety and thoughtfulness into the use of the 
 
 He rejected the first v5 site build as "the most AI slop of AI slop". These rules are why it can't happen again. They apply to every surface the Library feeds: the makeyourmindup.ai Edition, covers and thumbnails, carousels and social. A production session follows them as rules. Picking a different look per piece is not allowed.
 
+**The look.** A new piece is drawn in the News Bill, and an older one stays v5; v5 is chosen by name for the whole piece (`NEWS-BILL.md`, "Which look a piece takes"; Ruling, Krish, 2026-12-28: "put everything live"). The imagery and rotation rules below hold for both.
+
 ## 1. Real-world imagery first, chosen in this order
 1. **A real person named in the story:** their licensed Wikimedia Commons photo.
    - Licences allowed: Public domain, CC0, CC BY or CC BY-SA. NC and ND are never used.

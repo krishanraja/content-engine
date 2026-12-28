@@ -330,6 +330,10 @@ def fake_root(tmp):
     for script in ('scripts/library/make_piece.py', 'scripts/covers/make_covers.py'):
         (root / script).parent.mkdir(parents=True, exist_ok=True)
         (root / script).write_text('')
+    # The piece these tests make is dated before 28 December 2026, so it is drawn in v5 as it always was (config/look.json).
+    facts = root / 'docs/plans/2026-11-27/cover-facts.json'
+    facts.parent.mkdir(parents=True, exist_ok=True)
+    facts.write_text('{"date": "2026-11-27"}')
     return root
 
 

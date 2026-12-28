@@ -24,10 +24,10 @@ SUBSTACK_3X2_HOLDS = False
 
 
 def crop_3x2(regions):
-    """Words or marks a 3:2 crop of the Substack cover would cut."""
+    """Words, marks or an object drawn whole that a 3:2 crop of the Substack cover would cut."""
     left, right = SUBSTACK_CROP_3X2
     cut = [f"{r['role']} outside the 3:2 crop, x {left:g} to {right:g}" for r in regions
-           if r["role"] in ("text", "mark") and (r["left"] < left - 0.5 or r["right"] > right + 0.5)]
+           if r["role"] in ("text", "mark", "object") and (r["left"] < left - 0.5 or r["right"] > right + 0.5)]
     return list(dict.fromkeys(cut))
 
 

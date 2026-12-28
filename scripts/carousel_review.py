@@ -47,7 +47,7 @@ def picture(path, digest, card, number, margin):
       src="data:image/png;base64,{base64.b64encode(raw).decode('ascii')}">{guides}</div>'''
 
 
-def section(number, slide, image, card, issues, digest):
+def section(number, slide, image, card, issues, digest, sources=''):
     lines = [escape(str(v['words'])) for v in slide['text'].values() if isinstance(v, dict) and v.get('words')]
     findings = ''.join(f'<li>{escape(issue)}</li>' for issue in issues)
     summary = f'<ul>{findings}</ul>' if findings else '<p>No layout findings for this card.</p>'
@@ -60,7 +60,7 @@ def section(number, slide, image, card, issues, digest):
 <h2 id="name-{number}">Card {number} <span class="label">{escape(slide["template"])}</span></h2>
 <div class="spread"><div class="canvas">{image}</div>
 <div><h3 class="label">Deck text</h3><p class="copy">{'<br>'.join(lines)}</p>
-<h3 class="label">Layout check</h3>{summary}
+{sources}<h3 class="label">Layout check</h3>{summary}
 <details><summary>Measurements and file</summary><p>{stats}</p>
 <p class="note">Image SHA-256<code>{digest}</code></p></details>
 <a class="return" href="#overview">Back to overview</a></div></div></section>'''
@@ -81,11 +81,23 @@ def save(target, paths, deck, result, cards, issues, *, exclude=()):
             groups[int(match[1])].append(match[2])
         else:
             general.append(f'<p>{escape(issue)}</p>')
-    sections, links = [], []
+    look = carousel_format.look_of(carousel_format.rules(), deck['set'])[1]
+    held, answers, own = [], [], Path(__file__).with_name('carousel_review.css').read_text(encoding='utf-8')
+    if look == 'news-bill':
+        # Each figure, quote and picture beside its source, as a named reader has to compare it (scripts/covers/bill_cards.py).
+        sys.path.insert(0, str(Path(__file__).resolve().parent / 'covers'))
+        import bill_cards
+        homes = [Path(p) for p in exclude] or [paths[0].parent, paths[0].parent.parent]
+        held = result.get('cards') or [one for home in homes for one in bill_cards.cards_of(home)]
+        answers = [row for home in homes for row in bill_cards.answers_of(home)]
+        own += bill_cards.STYLE
+    sections, links, shown = [], [], set()
     for i, (source, slide, file, card) in enumerate(zip(paths, deck['slides'], result['slides'], cards), 1):
         digest = file['sha256']
         image = picture(source, digest, card, i, margin)
-        sections.append(section(i, slide, image, card, groups[i], digest))
+        mine = [one for one in held if one['id'] not in shown and any(row['sha256'] == digest for row in one['files'])]
+        shown |= {one['id'] for one in mine}   # each card once, beside the first slide it is on: it lists the others
+        sections.append(section(i, slide, image, card, groups[i], digest, bill_cards.as_html(mine, answers) if mine else ''))
         count = len(groups[i])
         suffix = f' · {count} finding{"s" if count != 1 else ""}' if count else ''
         links.append(f'<a href="#card-{i}">Card {i}{suffix}</a>')
@@ -93,7 +105,8 @@ def save(target, paths, deck, result, cards, issues, *, exclude=()):
                else f'Review all {len(cards)} cards')
     action = ('Compare the affected lines with the deck. If a fixed template causes the issue, give this report to the Library maintainer.'
               if issues else 'Read each card at phone size. Check the source, the order and every word against the deck.')
-    css = stylesheet() + Path(__file__).with_name('carousel_review.css').read_text(encoding='utf-8')
+    # A carousel made in the News Bill is reviewed in it: its set names the look (config/carousel-format.json looks).
+    css = stylesheet(look or 'v5', own)
     document = f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{PRIVATE_MARKER}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">

@@ -68,8 +68,10 @@ def library_present(routes, command, root=ROOT):
     return routes['absent'] + ': ' + routes['absent_detail'].format(script=script)
 
 
-def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None):
-    """The argv that makes `kind` for the piece, or Refused: absent Library (2), a gap or a retired kind (3)."""
+def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None, look=None):
+    """The argv that makes `kind` for the piece, or Refused: absent Library (2), a gap or a retired kind (3).
+    `look` asks for a look by name (scripts/look.py); the command names the same set and the maker draws its twin. With no
+    look asked for, a kind the default look has no form of (a single card, a quiz) is given its command in v5, by name."""
     row = kind_row(routes, kind)
     status = row['status']
     if status == 'gap':
@@ -88,7 +90,27 @@ def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None):
     # A carousel goes through scripts/carousel_make.py ("via"), which checks the deck against the carousel format before
     # make_piece.py draws anything (Krish, 2026-11-26: enforce the carousel format); never make_piece.py alone.
     spec = routes['commands'][row['command']]
-    return [part.format(**fill) for part in spec.get('via') or spec['argv']]
+    argv = [part.format(**fill) for part in spec.get('via') or spec['argv']]
+    if 'looks' not in spec:   # a cover built into a cut has the look it was drawn in
+        if look:
+            raise Refused(f'{kind}: this takes no look. It is in the look its cover was drawn in', 3)
+        return argv
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import look as looks
+
+    def drawn(name):
+        twins = spec['looks'].get(name)
+        return name == 'v5' or twins is not None and (row['command'] != 'carousel' or row.get('set') in twins['sets'])
+    if look:
+        try:
+            look = looks.canonical(look)
+        except looks.LookError as error:
+            raise Refused(f'{kind}: {error}', 3) from error
+        if not drawn(look):
+            raise Refused(f'{kind}: the {look} look does not draw this yet. {looks.NEEDS_V5}\n{looks.way_out(looks.NEEDS_V5, piece)}'.strip(), 3)
+    elif not drawn(looks.config()['default']):
+        look = 'v5'
+    return argv + (['--look', look] if look else [])
 
 
 def problems(routes, library=None):
@@ -131,6 +153,13 @@ def problems(routes, library=None):
     return out
 
 
+def checkout_registry(library):
+    """This checkout's registry as the makers read it: library.json with the News Bill registry beside it."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'library'))
+    import bill_carousel
+    return bill_carousel.merged(library)
+
+
 def registry_problems(routes, library):
     """Each route against the Library's own registry: its set exists with these templates, and every template named is
     a Library item."""
@@ -138,7 +167,20 @@ def registry_problems(routes, library):
     lib_sets = library.get('carousel_sets') or {}
     items = {i.get('id') for i in library.get('items') or [] if isinstance(i, dict)}
     declared = set(routes['commands']['carousel']['sets'])
-    if declared != set(lib_sets):
+    # A look's twin sets (the News Bill's piece-nb beside piece) are registry sets too, named under the command's
+    # "looks". Each twin belongs to a v5 set a kind already routes to, and names only templates the registry has.
+    looks = {k: v for k, v in (routes['commands']['carousel'].get('looks') or {}).items() if not k.startswith('_')}
+    twins = {twin: base for row in looks.values() for base, twin in row['sets'].items()}
+    twins.update({name: base for row in looks.values() for name, base in (row.get('orders') or {}).items()})   # a twin's second order
+    for twin, base in twins.items():
+        if base not in declared:
+            out.append(f'{twin}: the twin of {base}, which is not one of the carousel sets')
+        elif twin in lib_sets:
+            s = lib_sets[twin]
+            missing = {s.get('cover'), s.get('close'), *(s.get('inside') or [])} - items
+            if missing:
+                out.append(f'{twin}: {", ".join(sorted(map(str, missing)))} is not a Library template')
+    if declared != set(lib_sets) - set(twins):
         out.append(f'the carousel sets are the Library\'s ({", ".join(sorted(lib_sets))}), not {", ".join(sorted(declared))}')
     for row in routes['kinds']:
         kind = row['kind']
@@ -164,6 +206,7 @@ def main(argv=None):
         p.add_argument('--piece', required=True)
         p.add_argument('--out', required=True)
         p.add_argument('--deck', help='a carousel\'s carousel-deck/3 file (config/carousel-format.json)')
+        p.add_argument('--look', help='a look to draw in by name (config/look.json); default: what the piece states, else the default; a kind with no News Bill form is v5')
         p.add_argument('--cut', help='the delivered cut a cover is built into (video-cover-in-cut)')
     c = sub.add_parser('check')
     c.add_argument('--library', type=Path, help='a library.json to check the routes against (default: the checkout\'s, when present)')
@@ -181,6 +224,8 @@ def main(argv=None):
     if a.cmd == 'check':
         lib_path = a.library or (ROOT / routes['library']['registry'])
         library = json.loads(lib_path.read_text(encoding='utf-8')) if lib_path.is_file() else None
+        if library is not None and not a.library:
+            library = checkout_registry(library)
         bad = problems(routes, library)
         for line in bad:
             print('FAIL  ' + line)
@@ -189,7 +234,7 @@ def main(argv=None):
         print('ok' if not bad else f'{len(bad)} problem(s)')
         return 1 if bad else 0
     try:
-        argv_out = command_for(routes, a.kind, a.piece, a.out, deck=a.deck, cut=a.cut)
+        argv_out = command_for(routes, a.kind, a.piece, a.out, deck=a.deck, cut=a.cut, look=a.look)
         if a.cmd == 'run' and kind_row(routes, a.kind).get('command') == 'cover-in-cut' and not a.cut:
             raise Refused(f'{a.kind}: name the delivered cut the cover is built into (--cut)', 1)
         if a.cmd == 'run' and kind_row(routes, a.kind).get('command') == 'carousel' and not a.deck:

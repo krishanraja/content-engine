@@ -22,8 +22,10 @@ from pathlib import Path
 from .common import ROOT, sha256_file, write_json
 
 sys.path.insert(0, str(ROOT / 'scripts' / 'quick-edit'))
+sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
 sys.path.insert(0, str(ROOT / 'scripts' / 'post-pack'))
 import archive  # noqa: E402
+import bill_cards  # noqa: E402
 import library  # noqa: E402
 
 SHAPE = {'9:16': 'tall', '16:9': 'wide'}
@@ -118,6 +120,10 @@ def file(spec: dict, directory: Path, cuts: list[str], *, subject: str | None, w
             blocked += library.video_refusal(videos[item['cut']][0], item['library'])
     if blocked:
         raise ValueError('filing refused: ' + ' | '.join(blocked))
+    # A cut in the News Bill look goes nowhere until a named reader has answered the cards of what it prints.
+    refused = bill_cards.refusal([(cut, video) for cut, (video, _) in videos.items()])
+    if refused:
+        raise ValueError(f'filing refused: {refused}')
     if dry_run:
         return {**planned, 'dry_run': True}
     archive_dir = archive.archive_root(archive_at)

@@ -78,6 +78,19 @@
         }
       ],
       "license": "OFL-Outfit.txt"
+    },
+    {
+      "role": "slab",
+      "family": "Epunda Slab",
+      "files": [
+        {
+          "file": "EpundaSlab-Variable.ttf",
+          "weight": "300 900",
+          "style": "normal",
+          "sha256": "a0e338c2514c6f6511466131b1dfb2cc20d03dfd408bbcd759fbca8ad3b1210c"
+        }
+      ],
+      "license": "OFL-Epunda-Slab.txt"
     }
   ]
 }

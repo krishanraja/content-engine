@@ -13,9 +13,10 @@
   - the energy.
 - **A motion style never picks the captions, the transitions or the camera** (Krish, 13 Nov 2026: "the captions
   should be decoupled from the animation styles").
-- **32 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
+- **33 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
   Captions are set in Outfit from 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit): `outfit-quiet` and
-  `depth-split`, one family a frame, colour by the ground ("Outfit captions" below).
+  `depth-split`, one family a frame, colour by the ground ("Outfit captions" below). That is a v5 cut: a cut in the News Bill, which every new
+  piece takes from 28 Dec 2026, has its captions in Epunda Slab (`news-bill-quiet`).
   The three depth styles (29 Nov 2026) set type behind his head, on anchor or canvas only.
 - **Captions keep clear of the mark, on every layout** (Ruling, Krish, 2026-11-15: "keep captions clear of the mark").
   Wherever the cut draws the brand mark, full-screen STAGE included, the mark stays where it is, at its size, and
@@ -126,7 +127,7 @@ word-mode cut from 18 Nov. Rule 2 is kept only by `podcast` and `art-directed`; 
 the next lands. That is a known gap, listed in the same file as `previous_word_kept: false`, not yet a refusal: a new style, or a
 change to one, is measured again before it is offered.
 
-## All 32 caption styles
+## All 33 caption styles
 
 Choose one with `style.captions.theme`. The words below are what the publish board shows (`config/caption-themes.json`).
 
@@ -167,6 +168,7 @@ cut) sets every caption in Outfit, one family a frame, with emphasis by weight a
 | `depth-dek` | Depth: word and dek | Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic. Anchor or canvas only, with the matte. |
 | `depth-chip` | Depth: kicker, hero and chip | A small capital kicker, one huge Fraunces italic word his head can pass in front of, and the last word on a chip in the channel colour or mint. Anchor or canvas only, with the matte. |
 | `outfit-quiet` | Quiet, in Outfit | Two or three words at a time, lower case and small, under his chin in Outfit; the key word is Black and slanted, and the colour follows the wall behind it (ink on pale, cream on dark or busy), with a soft glow and no box. |
+| `news-bill-quiet` | Quiet, on a block | Two or three words at a time, lower case, in ink Epunda Slab on one flat block of the series colour; the block reaches out to each word as he says it, and the key word is set heavier. For a cut in the News Bill look only (`style.look`, below). |
 
 **How the 12 newest were made.**
 - `slam` was built first, on 13 Nov.
@@ -185,7 +187,31 @@ with the two before it. Ruling (Krish, 2026-11-14): caption pages are 2 to 5 wor
 else until Batch 6"); the rejection floor's entry, endorsed on 8 Sep as "two to four words per caption", now says two to
 five.
 
+## The News Bill look in a cut (25 Dec 2026; the default for new pieces from 28 Dec 2026)
+
+Ruling (Krish, 2026-12-25): "The rest you can upgrade", approved from the pictures caption-quiet-dark, caption-quiet-pale
+and caption-card-landing; the default since Ruling (Krish, 2026-12-28): "put everything live". A new spec names its look
+(`style.look: "news-bill"`, or `"v5"` by name) and `ve lint` asks for it; a signed spec that names none is v5. With it on:
+
+- **Type.** Headlines stay Anton and every other house role is Epunda Slab (`house/geometry.ts setHouseLook`). With it
+  off every role is what it was, which `houseGolden.test.ts` proves without a new digest. compile refuses
+  `style.layout.one_typeface` with it: that one is Outfit on every role.
+- **Caption.** With no style picked the caption is `news-bill-quiet`: Epunda Slab 560, the one key word 850, ink on a
+  flat block of the series colour (6.5:1 or better on all four), so it needs no halo and no reading of the wall.
+- **Where it sits.** The pictures put the block at y 1250, under the platforms' bottom band. It keeps to the locked
+  caption zone instead: y 1090 to 1320, x 220 to 860, one line at 92 px or two.
+- **Landing.** `chrome/LandingCard.tsx BillLanding`: a flat band of the series colour across the frame, the open
+  question as an Anton bill, what the piece shows under it. Same words, no kicker. The words keep to x 100 to 860, y 272 to 1320,
+  clear of every zone in `config/channel-safe-zones.json`, and the band stands clear of his hair or his chin; lines are balanced, so none ends on one stray word. Where
+  his head leaves no room for both at full size, the question takes the band over his head and what the piece shows takes a band of its own
+  under his chin, each larger than they would be together. Words too long to stay readable are refused.
+- **Not changed.** The two locked endings, and every other device beyond its typeface.
+
+Proved on his 29 Nov take with `ve lab looks --only just-him-news-bill`; no cut has shipped in it.
+
 ## Outfit captions, one family a frame, colour by the ground (1 Dec 2026)
+
+This is the rule of a v5 cut. A News Bill cut takes Epunda Slab (above; Ruling, Krish, 2026-12-28: "put everything live").
 
 Ruling (Krish, 2026-12-01): captions in Outfit ("Yes ... continue with your work", in answer to "Shall I build that test
 clip in Outfit"), from the Skool x Jack Roberts reference he liked on 1 Dec ("I quite like them for a lot of reasons").

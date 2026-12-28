@@ -66,6 +66,7 @@ export const CAPTION_LINES: Lines = Object.freeze({
   'depth-split': 'The first half of the line stands big behind your head. The rest appears in front of you, lower down.',
   'depth-dek': 'Big words stand behind your head, and the last word lands in front of you in slanted letters.',
   'depth-chip': 'A small line in capitals, then one huge word that your head can pass in front of, then the last word on a rounded label.',
+  'news-bill-quiet': 'Two or three small words at a time, under your chin, in black on one flat block of colour. The most important word is bolder.',
   'outfit-quiet': 'Two or three small words at a time, under your chin. The most important word is bolder and slanted.',
 })
 

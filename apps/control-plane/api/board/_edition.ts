@@ -303,6 +303,12 @@ export async function readPreview(db: SupabaseClient, found: EditionRead): Promi
 
 /** The preview's content security policy: its own inline style and https pictures, nothing that runs. */
 export const PREVIEW_POLICY = "default-src 'none'; img-src https: data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+/** The policy for one preview. A page drawn in the News Bill look (scripts/edition/template.py says so in its head) may
+ *  also use the two faces carried inside it as data; still nothing fetched and nothing that runs. Every other preview
+ *  has the policy above, unchanged. */
+export const previewPolicy = (page: Uint8Array): string =>
+  /<meta name="look" content="news-bill">/.test(new TextDecoder().decode(page.subarray(0, 1024)))
+    ? PREVIEW_POLICY.replace("img-src https: data:;", "img-src https: data:; font-src data:;") : PREVIEW_POLICY
 
 // The week's daily hub items, for the edition's news (config/weekly-edition.json, news.from_hub; 26 Nov 2026: the
 // edition reads the hub's rows and runs no gathering of its own). The hub pipeline writes one snapshot a day to

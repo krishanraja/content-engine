@@ -16,7 +16,11 @@ measurement, learning, `mix.json` and experiments) and reports performance back.
 
 ## What content-engine hands Growth
 
-- **Finished assets, made only from the v5 Library.** The Library's templates are the only artwork (locked 26 Nov 2026;
+- **Which look.** A new piece is drawn in the News Bill and an older one stays v5 (Ruling, Krish, 2026-12-28: "put everything
+  live"); content-engine chooses v5 by name for a whole piece (`docs/ve/cards/library/NEWS-BILL.md`), and a named person answers a News Bill set's cards
+  before any file leaves. The file names, sizes, manifest and receipts Growth reads are the same in both. A News Bill piece may hold one v5 kind, the
+  covers with his face for his own accounts and the face arm of the YouTube test: assets `face_cover_wide` and `face_cover_tall`.
+- **Finished assets, made only from the Library.** Its templates, the News Bill's and the locked v5 ones, are the only artwork (locked 26 Nov 2026;
   Krish: "I approve the new cover thumbnail systems, go"). Covers and thumbnails come only from
   `python scripts/covers/make_covers.py <piece> --out <folder>` (it writes `covers.json`); carousels only from
   `python scripts/library/make_piece.py <piece> --set <set>` (sets: piece, good-news, simple-advice, how-to, explainer,

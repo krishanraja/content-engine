@@ -5,7 +5,8 @@ board. The board draws the set from the piece's making record (view contract 1.1
 "Thumbnail options and his pick"); this is what a session does so it can, after the critic's verdict (SKILL.md step 4)
 and only when the critic does not hold back every option (never put options below the bar to him).
 
-1. **The review copies.** File each option's two files and the grid mock in his Drive's Inbox from My AI
+1. **The review copies.** For options in the News Bill look only, a person, never a session or the critic, answers each
+   option's cards first (`docs/ve/cards/library/NEWS-BILL.md`, "When a person answers"); step 2 refuses the set without them. File each option's two files and the grid mock in his Drive's Inbox from My AI
    (`docs/DRIVE.md`), named `Thumbnail option - <piece date> - A wide`, `... - A tall`, and so on, and
    `Thumbnail options grid - <piece date>`. On a cloud session use the n8n "Drive file uploader (cloud sessions)" (the
    connector cannot file a picture); on a home computer, the Drive mount. Read each back. These copies are for his pick

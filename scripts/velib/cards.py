@@ -159,7 +159,7 @@ def _gap_retired(kind: str, route_kind: str) -> str:
         rows = load_json(ROOT / 'config' / 'asset-routes.json')['kinds']
         row = next(r for r in rows if r.get('kind') == route_kind)
         gap = row.get('gap') or (f'The v5 Library makes it: python scripts/library/make_piece.py <piece> --card '
-                                 f'{row["template"]} --out <folder>.' if row.get('template') else None)
+                                 f'{row["template"]} --look v5 --out <folder>.' if row.get('template') else None)
     except (OSError, KeyError, StopIteration, ValueError):
         gap = None
     gap = gap or 'the v5 Library has no command for it yet.'

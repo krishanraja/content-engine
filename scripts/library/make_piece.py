@@ -55,6 +55,12 @@ What it reads from the piece's cover-facts.json:
   library.logos                                        {"<key>": {"src", "name"}}: the story's own company marks,
                                                        named by a template's "logos" list
 
+The look (config/look.json, scripts/look.py): a new piece is drawn in the News Bill, and a piece made or signed before 28
+December 2026 stays v5. In the News Bill a set is drawn as its twin (piece as piece-nb, good-news as good-news-nb,
+how-to as how-to-nb) by scripts/library/bill_carousel.py from docs/ve/cards/library/news-bill/, under the same output
+names. The sets with no twin and every single card are drawn in v5, for the whole piece: `python3 scripts/look.py --piece
+<piece> --look v5`, or `--look v5` here on the piece's first asset (docs/ve/cards/library/NEWS-BILL.md).
+
 It never invents words: every text slot of every template it renders must come from the piece, or it refuses
 and names the slot. A template's refusal (a red REFUSED stamp in review) stops it too, in the renderer's own
 words (PRODUCTION-PLAYBOOK.md section 5 says how to fix each). A data device (a bar meter, a threshold axis, a scale, a
@@ -75,6 +81,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / 'scripts'), str(Path(__file__).resolve().parent)]
+import bill_carousel  # noqa: E402  (the News Bill sets, drawn beside the v5 Library)
+import look as looks  # noqa: E402  (which look a piece takes)
+
 LIBRARY = ROOT / 'docs' / 've' / 'cards' / 'library'
 PACKS = ROOT / '.scratch' / 'library' / 'out' / 'packs'
 COVER_ROUTE = ('covers and thumbnails come from the approved cover systems: python scripts/covers/make_covers.py '
@@ -107,7 +117,8 @@ class PieceError(Exception):
 
 
 def registry():
-    return json.loads((LIBRARY / 'library.json').read_text(encoding='utf-8'))
+    """The v5 registry with the News Bill's beside it (scripts/library/bill_carousel.py): one list of sets and items."""
+    return bill_carousel.merged(json.loads((LIBRARY / 'library.json').read_text(encoding='utf-8')))
 
 
 def facts_path(target):
@@ -625,12 +636,12 @@ def sha256_of(path):
 RECEIPT = 'library-receipt.json'
 
 
-def write_receipt(out_dir, pack, pack_file, outputs, written, extra):
+def write_receipt(out_dir, pack, pack_file, outputs, written, extra, look=None):
     """library-receipt.json beside the pack: which files this run wrote, from which pack, for which piece. It binds
     each file's bytes to the pack's bytes, so a later step (the Saturday Note) can tell this run's card from any other
     picture of the same name. It is a record, not a signature: it shows what this command wrote, and a file somebody
     wrote by hand with a matching receipt would read the same."""
-    receipt = {'schema': 'content-engine-library-receipt/1', 'set': pack['piece']['set'], 'piece': pack['piece'],
+    receipt = {'schema': 'content-engine-library-receipt/1', **({'look': look} if look else {}), 'set': pack['piece']['set'], 'piece': pack['piece'],
                'pack': {'file': pack_file.name, 'sha256': sha256_of(pack_file)}, 'proof': extra.get('proof'),
                'files': [{'file': relative(path, out_dir), 'template': template, 'sha256': sha256_of(path)}
                          for (template, _), path in zip(outputs, written)]}
@@ -647,7 +658,9 @@ def main(argv=None):
     parser.add_argument('--out', type=Path, help='where the files go (default .cache/library/<piece folder>/<set>)')
     parser.add_argument('--deck', type=Path, help='bind the interior and close to this checked deck, reserving slide 1 for make_covers')
     parser.add_argument('--pack-only', action='store_true', help='write the pack and stop, rendering nothing')
+    looks.add_argument(parser)
     args = parser.parse_args(argv)
+    undo = lambda: None  # noqa: E731
     try:
         facts_file = facts_path(args.piece)
         kind = args.set_name or f'card-{args.card}'
@@ -659,7 +672,18 @@ def main(argv=None):
                 raise PieceError('--deck is for a carousel set only')
             deck = json.loads(args.deck.read_text(encoding='utf-8'))
             if not isinstance(deck, dict) or deck.get('piece') != args.piece:
-                raise PieceError('give the deck for this piece')
+                named = deck.get('piece') if isinstance(deck, dict) else None
+                raise PieceError(f'give the deck for this piece: {args.deck} is for {named or "no piece it names"}, and this run is for '
+                                 f'{args.piece}. A copied deck keeps the piece it was copied from: change its "piece" line')
+        # One look for the whole piece: this settles it in cover-facts.json, and every other maker reads it there.
+        look, undo = looks.settle(facts_file, args.look, [out_dir / 'carousel-receipt.json', out_dir / 'covers.json'])
+        if args.set_name:
+            args.set_name = bill_carousel.twin(args.set_name, look)
+            if bill_carousel.is_set(args.set_name):
+                return news_bill(facts_file, args.set_name, out_dir, deck, args.pack_only)
+        elif look != 'v5':
+            raise PieceError(f'the News Bill has no single card. {looks.NEEDS_V5} A card posted by itself is a piece of its own: give it '
+                             'its own folder and cover-facts.json, and the series piece keeps its look')
         pack, outputs, extra = build_pack(facts_file, args.set_name, out_dir, card=args.card, deck=deck)
         set_name = pack['piece']['set']
         pack_file = out_dir / 'library-pack.json'
@@ -674,16 +698,48 @@ def main(argv=None):
         ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
         entries = post_pack_entries(set_name, ordered, out_dir, extra.get('logos') or [])
         (out_dir / 'post-pack-files.json').write_text(json.dumps(entries, indent=1), encoding='utf-8')
-        write_receipt(out_dir, pack, pack_file, outputs, written, extra)
+        write_receipt(out_dir, pack, pack_file, outputs, written, extra, look if looks.names_itself(look, facts_file) else None)
         for path in written:
             print(f'Wrote {path}')
         print(f'post.json "files" entries: {out_dir / "post-pack-files.json"}')
         print(f'Receipt: {out_dir / RECEIPT}')
         print('Next: look at every ' + ('card' if args.card else 'slide') + ' at full and phone size.')
         return 0
-    except (PieceError, OSError, ValueError) as error:
-        print(f'make_piece: {error}', file=sys.stderr)
+    except (PieceError, bill_carousel.BillError, OSError, ValueError) as error:
+        undo()
+        print(f'make_piece: {error}\n{looks.way_out(error, args.piece)}'.rstrip(), file=sys.stderr)
         return 1
+
+
+def news_bill(facts_file, set_name, out_dir, deck, pack_only):
+    """A News Bill set: the same facts, the same deck check and the same output names, drawn by bill_carousel."""
+    if deck is not None:
+        import carousel_format
+        problems = carousel_format.deck_problems(deck, carousel_format.rules(), carousel_format.library())
+        if problems:
+            raise PieceError('the deck does not hold the format: ' + '; '.join(problems))
+    _, records = bill_carousel.build(facts_file, set_name, out_dir, deck=deck, pack_only=pack_only)
+    print(f'Pack: {out_dir / "library-pack.json"}')
+    if pack_only:
+        return 0
+    written = [out_dir / record['file'] for record in records]
+    ordered = [out_dir / 'carousel/slide-01.png', *written] if deck is not None else written
+    (out_dir / 'post-pack-files.json').write_text(json.dumps(post_pack_entries(set_name, ordered, out_dir, []), indent=1), encoding='utf-8')
+    cards = bill_carousel.cards(records)
+    (out_dir / 'bill-carousel.json').write_text(json.dumps({'look': bill_carousel.LOOK, 'set': set_name, 'slides': records, 'cards': cards}, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    bill_carousel.remember(out_dir)
+    for path in written:
+        print(f'Wrote {path}')
+    for note in bill_carousel.compare_with(records):
+        print(f'compare: {note}')
+    for note in bill_carousel.look_at(records):
+        print(f'look at this: {note}')
+    print(f'{len(cards)} cards to compare with their sources. Nothing here is filed until a named reader has answered each: python3 scripts/covers/bill_cards.py {out_dir}')
+    print('The first slide comes from scripts/covers/make_covers.py. These slides have no receipt: a '
+          'carousel is made, checked and given its receipt only by scripts/carousel_make.py, which checks the signed '
+          'frames first.')
+    print('Next: look at every slide at full and phone size.')
+    return 0
 
 
 if __name__ == '__main__':

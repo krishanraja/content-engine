@@ -12,6 +12,8 @@ is to enforce carousel formatting." Sessions do not go off piste. **The floor** 
 refusal that fails the run, never a warning. **The freedom** is everything above it. The reader and the Library rules
 are `references/reader.md`; read it once per session.
 
+**The look:** a new piece takes the News Bill, its cards answered by a named person; v5 is chosen by name for the whole piece (`.agents/skills/make-piece/references/look.md`).
+
 ## The floor (refused by `scripts/carousel_check.py`, never waived)
 
 1. **4 to 7 slides**: the cover, 3 to 5 inside, the close, in the Library set's registry order (`library.json`

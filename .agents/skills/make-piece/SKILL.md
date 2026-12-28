@@ -7,6 +7,8 @@ description: "Make one piece end to end from the piece id Control Center or the 
 
 > Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); the quick-edit path stays the fallback until ve passes Phase 3.
 
+> **The look:** the News Bill, cards answered by a person, or v5 by name for all of it (`.agents/skills/make-piece/references/look.md`).
+
 ## Allowed asks
 
 Only the lock, Sign storyboard (with the scripts), the final review and publish (`config/ve/asks.json`; Ruling, Krish, 2026-11-19). Between Sign storyboard and the final review: decide, record `making.py <uuid> final-review KEY "LINE"`, carry on. In full, and over any older line below: `.agents/skills/ve/references/allowed-asks.md`.

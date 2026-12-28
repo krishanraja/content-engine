@@ -108,9 +108,8 @@ SECTION_KEYS = {
     'close': ('kind', 'text'),
 }
 CHECK_KEYS = ('voice', 'kill_list', 'sources', 'words')
-# The v5 Library's templates, by name, once one is wired in (config/weekly-edition.json template). The Library's look is
-# locked (25 Nov 2026), and newsletter-weekly-edition is wired in with the v5 Substack branding, so none is registered
-# yet: render() draws structure only until then.
+# The v5 Library's templates, by name, once one is wired in. None is: the approved page is the News Bill's
+# (scripts/edition/template.py), which render() draws by look, and the v5 preview is structure only.
 TEMPLATES: dict = {}
 
 
@@ -833,11 +832,39 @@ def check(pkg, cfg: dict | None = None, heads_cfg: dict | None = None, kill=kill
 
 # ---------------------------------------------------------------- render
 
-def render(pkg: dict, template: str | None = None, cfg: dict | None = None) -> str:
-    """The preview page: plain HTML, real text throughout, structure only. A template is drawn only once it is wired in
-    (config/weekly-edition.json template.approved) and registered in TEMPLATES; that is the hook the v5 Library's
-    newsletter-weekly-edition plugs into with the v5 Substack branding, and nothing of it is copied or invented here."""
+def its_card(page: Path) -> None:
+    """The card beside a News Bill page: its headings are our own words, and it is filed only when a named reader has answered for them."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_cards  # noqa: PLC0415
+    import bill_printed  # noqa: PLC0415
+    ours = bill_printed.headings(page.read_text(encoding='utf-8'), config()['section_heads'].values())
+    bill_cards.beside(str(page), [bill_printed.card(ours)] if ours else [])
+
+
+def edition_look(pkg: dict, cfg: dict, look: str | None = None) -> str:
+    """The look of an edition's preview: the one asked for by name, else the default (config/look.json) for an edition dated
+    from the day it changed, once its page is approved (template.approved). An older edition stays v5, the plain preview."""
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import look as looks  # noqa: PLC0415
+    if look:
+        return looks.canonical(look)
+    chosen, before = looks.config(), str(looks.config().get('before', {}).get('day'))
+    approved = cfg['template']['approved'] is True and cfg['template']['name'] == chosen['default']
+    return chosen['default'] if approved and str(pkg.get('edition_date') or '') >= before else 'v5'
+
+
+def render(pkg: dict, template: str | None = None, cfg: dict | None = None, look: str | None = None) -> str:
+    """The preview page, in the look asked for by name, else the edition's own (edition_look). The News Bill page is
+    scripts/edition/template.py. The v5 one is plain HTML, real text throughout, structure only."""
     cfg = cfg or config()
+    if template is None:
+        if edition_look(pkg, cfg, look) == 'news-bill':
+            sys.path.insert(0, str(ROOT / 'scripts' / 'edition'))
+            import template as bill  # noqa: PLC0415
+            try:
+                return bill.weekly_edition(pkg, cfg)
+            except bill.Unset as error:
+                raise EditionError(f'the News Bill preview is not drawn: {error}. Mend that, or draw the plain preview with --look v5') from error
     if template is not None:
         if not cfg['template']['approved'] or template != cfg['template']['name'] or template not in TEMPLATES:
             raise EditionError(f'the template {template!r} is not wired in (config/weekly-edition.json template); the preview '
@@ -969,7 +996,7 @@ def sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def package(draft: dict, out: Path, cfg: dict | None = None, kill=kill_list_vetoes, gathered: dict | None = None) -> dict:
+def package(draft: dict, out: Path, cfg: dict | None = None, kill=kill_list_vetoes, gathered: dict | None = None, look: str | None = None) -> dict:
     """Writes the package and its preview into out, laid out as the library has them, with send.py's pack manifest,
     and returns what was written. Refused while the check finds a problem."""
     cfg = cfg or config()
@@ -985,11 +1012,14 @@ def package(draft: dict, out: Path, cfg: dict | None = None, kill=kill_list_veto
     draft_rel, preview_rel = cfg['library']['draft'], cfg['library']['preview']
     (out / draft_rel).parent.mkdir(parents=True, exist_ok=True)
     (out / draft_rel).write_bytes(data)
-    (out / preview_rel).write_bytes(render(pkg, cfg=cfg).encode('utf-8'))
+    drawn = edition_look(pkg, cfg, look)
+    (out / preview_rel).write_bytes(render(pkg, cfg=cfg, look=drawn).encode('utf-8'))
+    if drawn == 'news-bill':
+        its_card(out / preview_rel)
     # send.py reads this (its MANIFEST): where in the library the files go and what each is for.
     pack = {'library_prefix': paths['prefix'], 'files': [
         {'path': draft_rel, 'purpose': f'The weekly edition draft ({cfg["package_schema"]}) for {pkg["edition_date"]}: what Krish approves for send, bound to its sha256.'},
-        {'path': preview_rel, 'purpose': f'The weekly edition preview for {pkg["edition_date"]}, structure only: read it before Approve for send.'}]}
+        {'path': preview_rel, 'purpose': f'The weekly edition preview for {pkg["edition_date"]}, {"structure only" if drawn == "v5" else "in the News Bill"}: read it before Approve for send.'}]}
     (out / '.pack.json').write_text(json.dumps(pack, indent=2) + '\n', encoding='utf-8')
     return {'sha256': sha256(data), 'bytes': len(data), 'edition_date': pkg['edition_date'], 'folder': paths['folder'],
             'draft_path': paths['draft'], 'preview_path': paths['preview'], 'warnings': result['warnings'], 'out': str(out)}
@@ -1376,10 +1406,12 @@ def main(argv=None) -> int:
     r.add_argument('draft')
     r.add_argument('--out', required=True)
     r.add_argument('--template', help='a v5 Library template wired into render (none is yet)')
+    r.add_argument('--look', help='draw the preview in a look by name: news-bill (scripts/edition/template.py); left off, the News Bill for an edition dated from 28 December 2026 and the plain preview for an older one')
     p = sub.add_parser('package')
     p.add_argument('draft')
     p.add_argument('--out', required=True)
     p.add_argument('--gathered', help="this week's gathered.json, needed only by an edition that says no piece ran")
+    p.add_argument('--look', help='the look its preview is drawn in, as render takes it')
     h = sub.add_parser('hold')
     h.add_argument('--date', required=True, help='the edition date, the Saturday, YYYY-MM-DD')
     h.add_argument('--gathered', help="this week's gathered.json; left out or missing, the reason is that no draft was made")
@@ -1454,12 +1486,24 @@ def main(argv=None) -> int:
                     print(f'warning  {line}')
                 print(f'{len(result["problems"])} problem(s), {len(result["warnings"])} warning(s); checks {result["checks"]}')
             return 1 if result['problems'] else 0
+        if args.command in ('render', 'package') and args.look:
+            sys.path.insert(0, str(ROOT / 'scripts'))
+            import look as looks  # noqa: PLC0415
+            try:
+                looks.canonical(args.look)
+            except looks.LookError as error:
+                print(f'edition: {error}', file=sys.stderr)
+                return 2
         if args.command == 'render':
-            Path(args.out).write_text(render(draft, args.template), encoding='utf-8')
+            page = render(draft, args.template, look=args.look)
+            Path(args.out).write_text(page, encoding='utf-8')
             print(f'preview written to {args.out}')
+            if '<meta name="look" content="news-bill">' in page[:1024]:
+                its_card(Path(args.out))
+                print(f'its headings are on one card, and it is sent only when a named reader has answered it: python3 scripts/covers/bill_cards.py {Path(args.out).parent}')
             return 0
         if args.command == 'package':
-            done = package(draft, Path(args.out), gathered=_load(args.gathered) if args.gathered else None)
+            done = package(draft, Path(args.out), gathered=_load(args.gathered) if args.gathered else None, look=args.look)
             print(json.dumps(done, indent=2))
             return 0
     except EditionError as error:

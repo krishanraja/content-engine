@@ -42,6 +42,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bill_cards  # noqa: E402
+
 RECEIPT_SUFFIX = '.cover-in-cut.json'
 # The mean difference, out of 255, allowed between the cover and the frame read back at cover_offset_ms. The cut is
 # stored as YUV 4:2:0 video, so the frame is never bit for bit the picture; a wrong or missing cover differs by far more.
@@ -159,6 +162,9 @@ def pick_cover(covers, width, height):
     size = row.get('dimensions')
     if not isinstance(size, list) or len(size) != 2 or not all(isinstance(n, int) and n > 0 for n in size):
         raise Refused(f'covers.json does not say how large {path.name} is: make the covers again')
+    refused = bill_cards.refusal([(path.name, path)])
+    if refused:
+        raise Refused(refused)
     if size[0] * height != size[1] * width:
         raise Refused(f'the {wanted} cover is {size[0]} x {size[1]} and the cut is {width} x {height}: a cover of another '
                       'shape is never stretched or cropped onto a cut')
@@ -231,9 +237,16 @@ def build(cut, covers, out, seconds=1.0):
         raise Refused(f'{note} already exists: a receipt is never overwritten, so name a new file')
     if not 0.5 <= seconds <= 3:
         raise Refused('the cover holds for between half a second and three seconds')
+    refused = bill_cards.refusal([(cut.name, cut)])
+    if refused:
+        raise Refused(refused)
     shape = probe(cut)
     width, height, rate = shape['width'], shape['height'], shape['rate']
     cover = pick_cover(covers, width, height)
+    # Together: a v5 cover goes into a News Bill cut only when it is recorded as a cover with his face (his_face.py).
+    refused = bill_cards.refusal([(cut.name, cut), (cover['path'].name, cover['path'])])
+    if refused:
+        raise Refused(refused)
     colour = colour_of(shape)
     fps = f'{rate[0]}/{rate[1]}'
     with tempfile.TemporaryDirectory(dir=out.parent, prefix='.cover-in-cut-') as work:
@@ -286,7 +299,7 @@ def build(cut, covers, out, seconds=1.0):
                    'cut': {'file': cut.name, 'sha256': digest(cut), 'frames': shape['frames'], 'frame_rate': fps,
                            'width': width, 'height': height},
                    'cover': {'format': cover['format'], 'file': cover['file'], 'sha256': cover['sha256']},
-                   'out': {'file': out.name, 'sha256': digest(staged), 'frames': made['frames']},
+                   'out': {'file': out.name, 'sha256': '', 'frames': made['frames']},
                    'seconds': seconds, 'cover_offset_ms': at,
                    'colour': {'matrix': colour['matrix'], 'range': colour['range'], 'tags': colour['tags'],
                               'matrix_assumed_from_size': colour['assumed']},
@@ -296,6 +309,9 @@ def build(cut, covers, out, seconds=1.0):
                    'next': 'The new file is a new encode of the whole cut. Review it as the cut was reviewed before it is filed, '
                            'then set cover_offset_ms in the piece manifest.'}
         os.replace(staged, out)
+        # A cover or a cut in the News Bill look stays one inside the new file: its claims and the answers go with it.
+        bill_cards.carry(out, [(home, sha) for sha in (cover['sha256'], receipt['cut']['sha256']) if (home := bill_cards.drawn_at(sha) or Path(covers))])
+        receipt['out']['sha256'] = digest(out)
         note.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
     return receipt
 

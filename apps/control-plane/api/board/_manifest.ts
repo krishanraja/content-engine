@@ -72,7 +72,7 @@ export const MANIFEST_SCHEMAS = ['content-engine-piece-manifest/1', 'content-eng
 const channels = new Set(['substack-notes', 'threads', 'x', 'instagram', 'facebook', 'tiktok', 'youtube', 'linkedin'])
 const videoChannels = new Set(['instagram', 'facebook', 'tiktok', 'youtube', 'threads', 'x'])
 const videos = new Set(['short_video', 'long_video', 'feature_video', 'snackable_video'])
-const covers = new Set(['vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover'])
+const covers = new Set(['vertical_cover', 'thumb_tall', 'thumb_wide', 'square_cover', 'face_cover_wide', 'face_cover_tall'])
 const exact = (value: Body, keys: string[]) => Object.keys(value).length === keys.length && keys.every(k => Object.hasOwn(value, k))
 
 function knownAsset(name: string): boolean {

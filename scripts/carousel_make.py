@@ -40,8 +40,11 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE / 'library'))
+import bill_carousel  # noqa: E402
 import carousel_check  # noqa: E402
 import carousel_format  # noqa: E402
+import look as looks  # noqa: E402
 from covers import cover_outputs  # noqa: E402
 
 ROOT = HERE.parent
@@ -125,10 +128,16 @@ def repeat_gate(piece, slides, out):
     return code, receipt
 
 
-def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate, *, report=None):
-    """Make the carousel, or Refused. Returns the receipt."""
+def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=repeat_gate, *, report=None, look=None):
+    """Make the carousel, or Refused. Returns the receipt. `look` is a look asked for by name (scripts/look.py);
+    without one the piece's own look is drawn, then the look its cover or its last carousel here was made in, then the default."""
     fmt = carousel_format.rules()
     out = Path(out).resolve()
+    try:
+        look = looks.look_for(look, [out / 'covers.json', out / fmt['route']['receipt']], piece=root / piece)
+        set_name = bill_carousel.twin(set_name, look)
+    except (looks.LookError, bill_carousel.BillError) as error:
+        raise Refused(str(error)) from error
     if report:
         import carousel_review
         try:
@@ -144,6 +153,8 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
     target = out / fmt['route']['receipt']
     held = {'schema': 'carousel-receipt/1', 'made_by': 'carousel_make', 'passed': False, 'piece': str(piece),
             'set': set_name, 'problems': ['render interrupted or still running']}
+    if looks.names_itself(look, root / piece):
+        held['look'] = look
     try:
         if target.is_file():
             try:
@@ -159,10 +170,12 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
             raise Refused(refusal, 2)
         with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
             stage = Path(folder)
-            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report)
+            rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report, look)
             held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
+            if look != 'v5':
+                bill_carousel.remember(out)
         return rec
     except (Refused, OSError, ValueError) as error:
         stage_name = held.get('stage', 'installation')
@@ -177,7 +190,7 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         lock.unlink()
 
 
-def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
+def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, look='v5'):
     held['stage'] = 'deck'
     raw = deck_path.read_bytes()
     deck = json.loads(raw.decode('utf-8'))
@@ -186,16 +199,24 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
     held['deck_sha256'] = hashlib.sha256(raw).hexdigest()
     found = carousel_check.problems(deck)
     if deck.get('set') != set_name:
-        found.insert(0, f'the deck is for set "{deck.get("set")}", this run makes "{set_name}"')
+        found.insert(0, f'the deck is for set "{deck.get("set")}", this run makes "{set_name}"'
+                     + (f'. A new piece is drawn in the News Bill, whose deck names set "{set_name}" and its carousel-nb-* templates. For the v5 set, choose v5 for the whole piece: {looks.way_to(piece)}'
+                        if look != 'v5' and set_name != deck.get('set') else ''))
     if str(deck.get('piece') or '') != str(piece):
         found.insert(0, f'the deck is for piece "{deck.get("piece")}", this run makes "{piece}"')
     if found:
         raise Refused('the deck does not hold the carousel format, so nothing is drawn:\n  ' + '\n  '.join(found))
     route = fmt['route']
     held['stage'] = 'library'
-    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)], run)
+    # Said to both makers, so the slides and the cover are in one look. A piece dated before the switch is v5 with nothing said.
+    asked = ['--look', held['look']] if held.get('look') else []
+    if look != 'v5':
+        # The v5 renderer checks the signed frames before any carousel. A set drawn beside it is held to the same
+        # check, so a carousel hold on the signed frames holds every look.
+        _run([sys.executable, '-B', 'docs/ve/cards/library/render.py', '--check-locks'], run)
+    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)] + asked, run)
     held['stage'] = 'cover'
-    _run(_argv(route['covers'], piece=piece, out=stage), run)
+    _run(_argv(route['covers'], piece=piece, out=stage) + asked, run)
     held['stage'] = 'slide set'
     slides = sorted(stage.glob(route['slides_glob']))
     paths = [str(p) for p in slides]
@@ -211,6 +232,33 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report):
     want = _cover_sha(stage, route['first_slide'], deck['slides'][0]['text']['headline']['words'],
                       fmt['cover']['headline_px_min'])
     rec = carousel_check.receipt(paths, str(deck_path), made_by='carousel_make', first_slide_sha256=want)
+    if asked:
+        rec['look'] = look
+    if look != 'v5':
+        # Whose photographs these are, from the cover's receipt and the slides' record, so the caption can carry them.
+        drawn = json.loads((stage / 'bill-carousel.json').read_text(encoding='utf-8')) if (stage / 'bill-carousel.json').is_file() else {}
+        cover = json.loads((stage / 'covers.json').read_text(encoding='utf-8')) if (stage / 'covers.json').is_file() else {}
+        rec['credits'] = []
+        for credit in [*(cover.get('credits') or []), *(c for s in drawn.get('slides') or [] for c in s.get('credits') or [])]:
+            if credit not in rec['credits']:
+                rec['credits'].append(credit)
+        # Each quote as it is set, with its outlet and its address, for a person to compare with the source.
+        rec['quotes'] = [{'slide': s.get('slide'), **s['quote']} for s in drawn.get('slides') or [] if s.get('quote')]
+        # What is compared on every carousel, then what is in doubt about this one. They never read alike.
+        for note in bill_carousel.compare_with(drawn.get('slides') or []):
+            print(f'compare: {note}')
+        rec['doubts'] = bill_carousel.look_at(drawn.get('slides') or [])
+        for note in rec['doubts']:
+            print(f'look at this: {note}')
+        # The cards a named reader answers before any of these is filed (scripts/covers/bill_cards.py): the cover's and the slides'.
+        # One list for the whole set, so a company's mark or a figure on the cover and on a slide is asked about once.
+        sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+        import bill_cards
+        rows = [*(cover.get('files') or []), *(drawn.get('slides') or [])]
+        for slide in rec['slides']:
+            slide['claims'] = next((row.get('claims') or [] for row in rows if row.get('sha256') == slide['sha256']), [])
+        rec['cards'] = bill_cards.gather([(row['file'], row['sha256'], row.get('claims') or []) for row in rows])
+        print(f'{len(rec["cards"])} cards to compare with their sources. Nothing here is filed until a named reader has answered each: python3 scripts/covers/bill_cards.py {out}')
     held.update(slides=rec['slides'], first_slide_sha256=want)
     held['stage'] = 'layout'
     found, cards = carousel_check.cards_problems(paths, deck)
@@ -246,13 +294,22 @@ def main(argv=None, run=subprocess.run):
     ap.add_argument('--deck', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--report', help='New private layout review HTML outside the output folder')
+    looks.add_argument(ap)
     a = ap.parse_args(argv)
+    undo = lambda: None  # noqa: E731
     try:
-        rec = make(a.piece, a.set_name, a.deck, a.out, run, report=a.report)
+        out = Path(a.out)
+        try:
+            # One look for the whole piece: this settles it in cover-facts.json, and every other maker reads it there.
+            look, undo = looks.settle(ROOT / a.piece, a.look, [out / 'covers.json', out / carousel_format.rules()['route']['receipt']])
+        except looks.LookError as error:
+            raise Refused(str(error)) from error
+        rec = make(a.piece, a.set_name, a.deck, a.out, run, report=a.report, look=look)
     except Refused as r:
-        print(f'carousel_make: REFUSED {r}', file=sys.stderr)
+        undo()
+        print(f'carousel_make: REFUSED {r}\n{looks.way_out(r, a.piece)}'.rstrip(), file=sys.stderr)
         return r.code
-    print(f'carousel_make: {len(rec["slides"])} slides made from the Library set {a.set_name}; receipt '
+    print(f'carousel_make: {len(rec["slides"])} slides made from the Library set {rec.get("set", a.set_name)}; receipt '
           f'{Path(a.out) / carousel_format.rules()["route"]["receipt"]}. Look at every slide at full size and at phone '
           'size, then ask the judges (scripts/post-pack/judge_assets.py).')
     return 0

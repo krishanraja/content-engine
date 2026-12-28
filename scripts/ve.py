@@ -2226,6 +2226,8 @@ def cmd_compile(args) -> int:
     write_json(out.with_name(f'compile.{args.cut}.json'), report)
     for event_id in report['sfx_missing']:
         print(f'sfx missing: {event_id}')
+    for line in report.get('landing_compare') or []:
+        print(f'look at this: {line}')
     print(f'{report["props_sha256"]}  {out}')
     return 0
 
@@ -2447,6 +2449,11 @@ def cmd_render(args) -> int:
         # and no wordmark on the title (Ruling, Krish, 2026-11-27: "agree"; config/brand-palette.json marks_rule).
         print('ve render: refused, the cut carries a wordmark or a series name its palette does not:')
         print('\n'.join(f'  - {reason}' for reason in marked))
+        return 1
+    from velib.render import landing_claims
+    if props.get('look') == 'news-bill' and landing_claims(args.props) is None:
+        print('ve render: refused, these props are not the ones ve compile recorded beside them, so nobody could compare the landing '
+              'with what he says: run ve compile again')
         return 1
     render(args.props, args.out, args.scale)
     from velib import guards, plainframes

@@ -152,6 +152,16 @@ jobs:
         run: python tests/series_skins_test.py
       - name: Two or three thumbnail options and the grid mock, drawn for real (docs/production/COVER-STANDARD.md, point 8)
         run: python tests/thumb_options_draw_test.py
+      - name: The News Bill covers drawn for real, every gate passing and each bill's reported box on its ink (docs/ve/cards/library/NEWS-BILL.md)
+        run: python tests/news_bill_covers_browser_test.py
+      - name: The News Bill covers and his face in v5, from drawing to the manifest
+        run: python tests/news_bill_face_browser_test.py
+      - name: The News Bill carousels drawn for real and passed by the carousel layout check, its limits untouched (docs/ve/cards/library/NEWS-BILL.md)
+        run: python tests/news_bill_carousel_browser_test.py
+      - name: One rule for every News Bill picture, the whole of its subject on every cover, read from the drawn pixels (NEWS-BILL.md, "Photographs")
+        run: python tests/news_bill_picture_test.py
+      - name: Trick inputs for every value the News Bill prints, each drawn for real and refused or read back from its pixels (NEWS-BILL.md, "Every value it prints")
+        run: python tests/news_bill_tricks_test.py
 
   board-web:
     # The board's store on real SQL runtimes (pglite and Postgres). Its old pages and their browser runtime were retired

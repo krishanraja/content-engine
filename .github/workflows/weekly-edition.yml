@@ -194,7 +194,9 @@ jobs:
             with_gather=(--gathered "$RUNNER_TEMP/gathered.json")
           fi
           python3 scripts/edition/edition.py check "$out/0 Publish/edition.draft.json" --date "$SATURDAY" "${with_gather[@]}"
-          python3 scripts/edition/edition.py render "$out/0 Publish/edition.draft.json" --out "$out/0 Publish/edition.preview.html"
+          # The plain preview, by name: the News Bill page is filed only when a named person has answered the card of its
+          # headings, and nobody is here to do it. A session draws that page with render and no --look.
+          python3 scripts/edition/edition.py render "$out/0 Publish/edition.draft.json" --out "$out/0 Publish/edition.preview.html" --look v5
           python3 scripts/post-pack/send.py "$out" --as "3 Posts/$FOLDER" --purpose "The weekly edition for $SATURDAY (content-engine-edition/2) and its preview: what Krish approves for send, bound to the draft's sha256."
           echo "filed=true" >> "$GITHUB_OUTPUT"
 

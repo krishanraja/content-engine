@@ -17,20 +17,21 @@ Every option is held to these, and none of them is the session's to relax:
   asset every time"): wide 1280 x 720 for the long cut, tall 1080 x 1920 for the short cut, both or neither.
 - **THE COVER SYSTEMS** (Ruling, Krish, 2026-11-26: "I approve the new cover thumbnail systems, go"). Every option is
   rendered by `python3 scripts/covers/make_covers.py <piece> --out DIR`, which writes the wide and tall thumbnails in
-  the same run as the Substack cover, the vertical cover and the carousel first slide, with a `covers.json` receipt.
+  the same run as the other covers and the carousel's first slide, with a `covers.json` receipt.
   The wide system walks portrait, evidence, number and object; the vertical system walks portrait window, receipt and
   figure; each takes the first family the piece's facts support that differs from the previous published piece's.
-  Read `docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. The old Library cover templates
+  Read `docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. The old templates
   (`cover-receipt-*`, `cover-face-*`, `cover-scene-*`) and the old drawer (`scripts/pages/build.py --thumbs`, the skins)
-  are retired; the drawer refuses without `--legacy`, which is only for an archived piece.
-- **Words.** Wide: Fraunces sentence case, `image_led.wide_headline.youtube`, else the piece's title. Vertical:
+  are retired; the drawer refuses without `--legacy`, for archived pieces.
+- **THE LOOK.** News Bill, or v5 by name (`.agents/skills/make-piece/references/look.md`).
+- **Words.** Wide (v5): Fraunces sentence case, `image_led.wide_headline.youtube`, else the piece's title. Vertical:
   `thumbs.headline` as one Anton kicker.
 - **The proof** (THE_RECEIPT, Krish, 2026-11-02: "inviolable") is the evidence and receipt families: the piece's
   checked proof named in its facts, the wordmark and the real logos. A portrait is only a licensed Commons photo of a
   person named in their own story, never beside an accusation against their company, always credited. Never his face
   on a brand cover, never a frame from a take.
   On his own accounts (TikTok, X, LinkedIn, Threads, Substack Notes) and the face arm of the YouTube test, the cover is
-  face-led instead, also from make_covers.py, never a frame from a take; the Codex `ve card` of kind `cover` is retired
+  face-led instead, from the same run (`image_led.his_face`), v5 beside the set; the Codex `ve card` `cover` is retired
   (Ruling, Krish, 2026-11-17: "yes to the face plan"; `docs/production/COVER-STANDARD.md`, "Face-led covers").
 - **The cover standard** (`docs/production/COVER-STANDARD.md`, approved 9 Nov: "approve the cover standard as
   written"): read it whole. The headline leads, at most 7 words; at most three parts besides it; logos only for the
@@ -85,7 +86,7 @@ Then qa.md's "The repeat gate".
 ## 4. The critic
 
 Start the `thumbnail-critic` subagent (`.claude/agents/thumbnail-critic.md`): a fresh reader on Opus that drew
-nothing. Give it the paths it asks for and nothing of your own judgment. Save its JSON answer and write the verdict:
+nothing. Give it the paths it asks for and nothing of your own judgment. Save its JSON and write the verdict:
 
 ```
 python3 scripts/pages/thumb_options.py verdict WORK/thumbs WORK/thumbs/critic.json --reviewer thumbnail-critic
@@ -102,7 +103,7 @@ hold and record why (`references/qa.md`, "Repair"). Never put options below the 
 
 ## 6. On the final review
 
-File the options as `.agents/skills/thumbnail-designer/references/board-pick.md` says: review copies in Drive,
+File them as `.agents/skills/thumbnail-designer/references/board-pick.md` says: review copies in Drive,
 the set recorded with their Drive ids by sha256, one final-review line with the critic's best as the default (never
 `--ask`). His Pick is on the record by itself; his Not this sends you back to step 5 with his words. Until his
 pick is on the record nothing is the thumbnail, and the cuts never wait.
@@ -118,7 +119,7 @@ His option's folder is the thumbnail set: `WORK/thumbs/options/<his pick>/` wher
 
 None open. `visual_gate.py` follows the cover standard: at most three logos, only of companies the piece names, and
 `config/hook-playbook.json` describes the Receipt: at most 7 words over a real proof, no face (Rulings, Krish,
-2026-11-15). The 160 px gate (`docs/ve/cards/library/thumb_gate.py`) runs inside `make_covers.py`. A new difference between the standard and a gate is a final-review line; never settle it yourself.
+2026-11-15). `make_covers.py` runs the 160 px gate (`thumb_gate.py`). A new difference between the standard and a gate is a final-review line; never settle it yourself.
 
 ## Allowed asks
 

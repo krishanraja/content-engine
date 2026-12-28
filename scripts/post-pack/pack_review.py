@@ -5,6 +5,7 @@ approval control or write-back. Only --report writes a file, outside the pack.
 """
 import base64
 from difflib import SequenceMatcher
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -14,7 +15,7 @@ from pathlib import Path
 
 import library
 import pack_edits
-from pack_cover import cover_details
+from pack_cover import CARD_STYLE, cover_details
 from pack_edits import FIGURE
 from pack_evidence import SourceNote, read_evidence
 from pack_phrases import Mention, earlier_quantities, mention_details
@@ -566,18 +567,34 @@ def review(folder, max_days=None, today=None, compare=None, evidence=None):
     return result
 
 
-def stylesheet():
-    """A self-contained private file. Keep the open licenses with the three original typefaces."""
+def look_of(folder):
+    """The look a pack's covers were drawn in (covers.json look), read only to dress this private page. v5 when unsaid."""
+    for home in (Path(folder), Path(folder) / library.COVERS):
+        try:
+            return json.loads((home / 'covers.json').read_text(encoding='utf-8')).get('look') or 'v5'
+        except (OSError, ValueError, AttributeError):
+            continue
+    return 'v5'
+
+
+def stylesheet(look='v5', own=''):
+    """A self-contained private file. Keep the open licenses with the three original typefaces.
+
+    A thing made in the News Bill is reviewed in the News Bill (docs/ve/cards/library/NEWS-BILL.md): the same page and
+    controls in that look's two faces, laid over by pack_review_news_bill.css. `own` is a page's own sheet, under the look."""
     fonts = library.ROOT / 'assets/fonts/makeyourmindup'
-    rules = []
-    for family, file, licence, weight in [('Fraunces', 'Fraunces-Upright-Variable', 'Fraunces', '100 900'),
-                                           ('Outfit', 'Outfit-Variable', 'Outfit', '100 900'),
-                                           ('DMMono', 'DMMono-Regular', 'DM-Mono', '400')]:
+    rules, extra = [], ''
+    faces = [('Fraunces', 'Fraunces-Upright-Variable', 'Fraunces', '100 900'), ('Outfit', 'Outfit-Variable', 'Outfit', '100 900'),
+             ('DMMono', 'DMMono-Regular', 'DM-Mono', '400')]
+    if look == 'news-bill':
+        faces = [('Anton', 'Anton-Regular', 'Anton', '400'), ('"Epunda Slab"', 'EpundaSlab-Variable', 'Epunda-Slab', '300 900')]
+        extra = Path(__file__).with_name('pack_review_news_bill.css').read_text(encoding='utf-8')
+    for family, file, licence, weight in faces:
         data = base64.b64encode((fonts / (file + '.ttf')).read_bytes()).decode('ascii')
         notice = (fonts / f'OFL-{licence}.txt').read_text(encoding='utf-8')
         rules += [f'/* {notice} */', f'@font-face{{font-family:{family};font-weight:{weight};font-display:swap;'
                   f'src:url(data:font/ttf;base64,{data}) format("truetype")}}']
-    return '\n'.join(rules) + Path(__file__).with_suffix('.css').read_text(encoding='utf-8')
+    return '\n'.join(rules) + Path(__file__).with_suffix('.css').read_text(encoding='utf-8') + own + extra
 
 
 def quote(parts):
@@ -680,8 +697,10 @@ def render(result):
         notes = ''.join(f'<li>{escape(note)}</li>' for note in result.interrupted)
         unfinished = f'<section class="next"><h2 class="label">Unfinished work</h2><ul>{notes}</ul></section>'
     covers = cover_details(result)
-    css = stylesheet()
+    css = stylesheet(look_of(result.folder))
     images = ''
+    if 'class="sources"' in covers:
+        css += CARD_STYLE
     if 'data:image/png;base64,' in covers:
         css += Path(__file__).with_name('pack_cover.css').read_text(encoding='utf-8')
         images = ' img-src data:;'

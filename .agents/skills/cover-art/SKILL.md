@@ -18,6 +18,8 @@ story, no accusation against their company, and the visible credit. A missing st
 v5_feed and the old Library cover templates are retired (`config/retired-styles.json`, `library.json`), and
 `scripts/pages/build.py --cover`/`--thumbs` refuses without `--legacy`, which is only for an archived piece.
 
+**The look:** a new piece takes the News Bill, its cards answered by a named person; v5 is chosen by name for the whole piece. A face cover is v5 and moves nothing (`.agents/skills/make-piece/references/look.md`).
+
 One job: every channel a piece posts on gets the right cover, drawn to the rules below, judged by a reader that did
 not draw it, and picked by Krish in his own words. Nothing is filed as a cover before he answers, and nothing here
 posts, sends or publishes.
@@ -38,8 +40,7 @@ account type matches; ask him once if it fits neither.
 
 - **Face-free:** the image-led families, picked automatically by `scripts/covers/make_covers.py` so two consecutive
   pieces never share a composition. Other Library items a channel needs (`newsletter-substack-feed`, `social-square`)
-  are filled by `scripts/library/make_piece.py`. The weekly skins (neon to memphis), v5_feed and the old cover
-  templates are retired; variety comes from the families and ART-DIRECTION.md's rotations, never from a skin.
+  are filled by `scripts/library/make_piece.py`. Variety comes from the families and ART-DIRECTION.md, never a skin.
 - **Face-led:** two variants, alternating by ISO week so both are tried (Krish, 2026-11-17: "agreed on trying both and
   rotating"). Odd weeks **real**, even weeks **generated**; a piece can name the other in its brief.
   - **Real:** his cutout headshot plus the piece's own figure or proof (its `2 Covers and images` folder in the
@@ -69,16 +70,17 @@ has approved that still in his own words, and generated scenes with no people, t
 2. **Face-free shapes:** `python3 scripts/covers/make_covers.py docs/plans/<plan> --out DIR` for every brand-account
    cover and the YouTube and tall thumbnails (thumbnail-designer runs the options round). The 160 px gate runs inside
    it; a held `covers.json` names what failed.
-3. **Face-led shapes:** from the same make_covers.py run, never drawn another way; the `ve card` of kind `cover` is
-   retired (ve card refuses it). A shape it does not draw is a gap to name.
+3. **Face-led shapes:** `photos.py fetch`, then `image_led.his_face: {"photo": "<cutout>"}`: step 2's run also draws them, in v5, in
+   `DIR/his-face/`. Never another way. Not drawn yet, a gap to name: the figure card and the generated variant.
 4. **Check it yourself:** look at every file at full size, rerun `channel_safe.py`, and confirm no photo edge shows.
    Codex's own report is never proof. Then the antislop PASS/FAIL report (`.agents/skills/antislop/ADAPTER.md` first, then the skills it names) on each file: fix each FAIL no house rule
    overrules.
 5. **Repeat gate, then a separate critic:** `python3 scripts/repeat_gate.py --format cover --venture publication
-   --piece <piece> --files <every cover file> --receipt DIR/repeat-gate.json` (beside `covers.json`; post-pack refuses
+   --piece <piece> --files <every cover file> --receipt DIR/repeat-gate.json` (beside `covers.json`, and again for `his-face/`; post-pack refuses
    a stopped set, and from 8 Dec 2026 one with no passing receipt). Then the `thumbnail-critic` agent, given each
    file's full sha256 and `repeat-judge.md` when there is one. Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction traced to his own words; everything else is flagged, never stopped.
-6. **His pick:** send him the options (`SendUserFile`) and record his choice in his own words. Report his words on the
+6. **The cards, News Bill only:** a person answers them first, never a session.
+7. **His pick:** send him the options (`SendUserFile`) and record his choice in his own words. Report his words on the
    design to `report_to_taste_engine`.
 
 ## Walls

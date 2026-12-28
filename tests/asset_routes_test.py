@@ -130,7 +130,7 @@ class RefusalTest(unittest.TestCase):
             for kind, template in cards.items():
                 with self.subTest(kind=kind):
                     self.assertEqual(asset_routes.command_for(self.routes, kind, 'docs/plans/d', 'o', root=root),
-                                     ['python', 'scripts/library/make_piece.py', 'docs/plans/d', '--card', template, '--out', 'o'])
+                                     ['python', 'scripts/library/make_piece.py', 'docs/plans/d', '--card', template, '--out', 'o', '--look', 'v5'])
             self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'docs/plans/d', 'o', root=root, cut='cut.mp4'),
                              ['python', 'scripts/covers/cover_in_cut.py', 'cut.mp4', '--covers', 'o', '--out', 'o/cut-with-cover.mp4'])
             self.assertEqual(asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=root, cut='cuts/tall.mp4')[-1],
@@ -142,6 +142,19 @@ class RefusalTest(unittest.TestCase):
                 asset_routes.command_for(self.routes, 'video-cover-in-cut', 'p', 'o', root=empty)
             self.assertEqual(r.exception.code, 2)
 
+
+    def test_a_kind_the_default_look_has_no_form_of_is_given_v5_by_name(self):
+        """Ruling (Krish, 2026-12-28): "put everything live". A new piece is drawn in the News Bill, and no kind is left without a command."""
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import look
+        self.assertEqual(look.config()['default'], 'news-bill')
+        said = lambda kind, name=None: asset_routes.command_for(self.routes, kind, 'p', 'o', look=name)
+        self.assertNotIn('--look', said('piece-carousel'))
+        self.assertEqual(said('piece-carousel', 'v5')[-2:], ['--look', 'v5'])
+        quiz = next(row['kind'] for row in self.routes['kinds'] if row.get('set') == 'quiz')
+        self.assertEqual(said(quiz)[-2:], ['--look', 'v5'])
+        with self.assertRaisesRegex(asset_routes.Refused, 'look.py --piece p --look v5'):
+            said(quiz, 'news-bill')
 
     def test_a_kind_with_a_command_that_was_never_made_says_so(self):
         """A route is a command, not proof that the asset has been made. Every single card and the cover in a cut carry
@@ -165,7 +178,7 @@ class RefusalTest(unittest.TestCase):
         self.assertRegex(out.getvalue(), r'number-card +card --card social-number +\(has a command; never made through it yet\)')
         self.assertNotRegex(out.getvalue(), r'piece-carousel[^\n]*never made')
         # The command still prints alone on the output stream; the caution goes to the error stream.
-        self.assertEqual(out.getvalue().strip().splitlines()[-1], 'python scripts/library/make_piece.py p --card social-number --out o')
+        self.assertEqual(out.getvalue().strip().splitlines()[-1], 'python scripts/library/make_piece.py p --card social-number --out o --look v5')
         self.assertIn('number-card: not made through this route yet.', err.getvalue())
         self.assertIn('LOCK-MISMATCH-LINUX.md', err.getvalue())
         # The field is only for a route, and only names a reason the file gives.

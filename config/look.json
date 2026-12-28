@@ -1,0 +1,41 @@
+{
+  "about": "Which look a new asset takes. Read through scripts/look.py; nothing else decides a look. The default is the News Bill since 28 December 2026. One piece is drawn in one look: the choice is \"look\" in the piece's cover-facts.json, and the first asset drawn writes it there. A form the News Bill does not have, or a piece with no picture, is drawn in v5 by name, for the whole piece: python3 scripts/look.py --piece <piece> --look v5. One file is the exception and moves nothing: a cover with his face (his_face, below) is v5 beside a News Bill piece's own covers.",
+  "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces).",
+  "default": "news-bill",
+  "before": {
+    "day": "2026-12-28",
+    "look": "v5",
+    "why": "A piece whose own date is before this day was made or signed in v5 and stays v5. So does any piece whose receipt, spec or cover-facts.json says v5, or whose receipt or spec names no look."
+  },
+  "his_face": {
+    "about": "The one v5 file a News Bill piece may hold: a cover with his face, on a channel or a test arm where the cover plan puts one. scripts/covers/make_covers.py draws it beside the piece's own covers when the piece asks (image_led.his_face), and scripts/covers/his_face.py is what every way out asks.",
+    "ruling": "Ruling (Krish, 2026-11-17): \"yes to the face plan\" (docs/production/COVER-STANDARD.md, \"Face-led covers\").",
+    "look": "v5",
+    "why": "The cover plan puts his face on this cover, and the News Bill draws none with his face until he approves a picture of one.",
+    "channels": {
+      "tiktok": "its cover",
+      "x": "its cover",
+      "linkedin": "its cover",
+      "threads": "its cover",
+      "substack-notes": "its cover",
+      "youtube": "the face arm of the cover test"
+    }
+  },
+  "looks": {
+    "v5": {
+      "status": "by name",
+      "aliases": [
+        "legacy"
+      ],
+      "what": "The locked v5 Library (Krish, 25 Nov 2026: \"s3h is great, lock v5\"). Every piece made or signed before the switch, and any new piece that asks for it by name."
+    },
+    "news-bill": {
+      "status": "default",
+      "aliases": [],
+      "what": "The News Bill: Anton capitals set to the full measure like a placard, Epunda Slab for every other line, flat series colour, solid blocks for data. Ruling (Krish, 2026-12-25): \"The rest you can upgrade\", approved from rendered pictures.",
+      "headline_face": "Anton",
+      "text_face": "Epunda Slab",
+      "still_v5": "Covers with his face, until he approves a picture of one, drawn beside the piece's own covers (his_face, above); the single cards (quote, receipt, meme, Notes image, number, versus, chapter); the simple advice, explainer, quiz and meme carousels; the quick-edit fallback, the channel kit and the content calendar's mocks."
+    }
+  }
+}

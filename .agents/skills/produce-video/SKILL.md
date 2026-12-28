@@ -730,6 +730,8 @@ make a feature for any other piece). What changes for it:
 
 Make both thumbnails with `python scripts/covers/make_covers.py PIECE --out WORK/thumbs`. Read `.agents/skills/thumbnail-designer/SKILL.md` for the review; it runs the repeat gate on them (`python3 scripts/repeat_gate.py --format thumbnail`), as the ve skill runs it on each cut (`--format short_video` or `long_video`, receipt `repeat-gate.<cut>.json`). Check the wide at 160 px and the tall in its grid crop. Carry the images and their receipt to final review. Record his pick and file each accepted thumbnail beside its cut. Until then, leave the thumbnail fields empty.
 
+News Bill look only: a person, never a session, answers every card before step 7 (`docs/ve/cards/library/NEWS-BILL.md`, "When a person answers").
+
 ## 6. Check it from the report
 
 Read `WORK/long/NAME.report.json` and `WORK/short/NAME.report.json`, and

@@ -633,6 +633,12 @@ def write_drive(out: Path, pairs: list[str]) -> dict:
     problems = set_problems(out, record)
     if problems:
         raise OptionsError('the set on this machine is not the one recorded, so no Drive ids are written:\n  - ' + '\n  - '.join(problems))
+    # A copy on Drive has left this machine, so one in the News Bill look is recorded only when a named reader has answered its cards.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    held = bill_cards.refusal([(str(path.relative_to(out)), path) for path in sorted(out.rglob('*')) if path.is_file()], root=out)
+    if held:
+        raise OptionsError(held)
     keys = drive_keys(record)
     ids: dict[str, str] = {}
     for pair in pairs:

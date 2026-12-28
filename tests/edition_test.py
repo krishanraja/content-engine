@@ -165,7 +165,7 @@ class TheSettings(unittest.TestCase):
                 self.assertIsNone(library.refusal(path), path)
         board = CONFIG['board']
         self.assertEqual((board['day'], board['press_doc'], board['press_kind'], board['label']), ('sat', 'sat-edition', 'approve_send', 'Approve for send'))
-        self.assertFalse(CONFIG['template']['approved'])
+        self.assertEqual((CONFIG['template']['approved'], CONFIG['template']['name']), (True, 'news-bill'))
         self.assertEqual(ed.TEMPLATES, {})
         # The run's two Friday firings are the workflow's own.
         self.assertEqual(CONFIG['draft_run']['crons_utc'], re.findall(r"cron: '([^']+)'", WORKFLOW))

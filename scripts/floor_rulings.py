@@ -121,6 +121,17 @@ def apply(doc, rulings: dict | None = None):
             continue
         problems.append(f'ruling {ref}: the engine sent a new wording of {field} ({now!r}); it is left as sent and waits '
                         f'on Krish against his ruling: {r.get("ruling", "")}')
+    # A standard is reworded the same way, field by field (Ruling, Krish, 2026-12-28: "put everything live"): the carousel
+    # typeface standards name the News Bill's faces for a piece in that look and keep Fraunces for a v5 piece.
+    standards = doc.get('standards') or {}
+    for ref, r in (rulings.get('standards') or {}).items():
+        for field, f in r['fields'].items() if ref in standards else ():
+            now = standards[ref].get(field)
+            if now in f['replaces']:
+                standards[ref][field] = f['ruled']
+            elif now != f['ruled']:
+                problems.append(f'ruling {ref}: the engine sent a new wording of {field} ({now!r}); it is left as sent and waits '
+                                f'on Krish against his ruling: {r.get("ruling", "")}')
     return doc, problems
 
 
@@ -129,7 +140,9 @@ def idle(doc, rulings: dict | None = None) -> list:
     rulings = load_rulings() if rulings is None else rulings
     records = (doc or {}).get('records') or {}
     return [f'ruling {ref}: the record is not in the floor; check the ruling still has a record to apply to'
-            for ref in (rulings.get('records') or {}) if ref not in records]
+            for ref in (rulings.get('records') or {}) if ref not in records] + [
+        f'ruling {ref}: the standard is not in the floor; check the ruling still has a standard to apply to'
+        for ref in (rulings.get('standards') or {}) if ref not in ((doc or {}).get('standards') or {})]
 
 
 def main() -> int:
@@ -140,7 +153,7 @@ def main() -> int:
     for p in problems:
         print(p)
     if not problems:
-        print(f'floor rulings: {len(rulings["records"])} applied cleanly')
+        print(f'floor rulings: {len(rulings["records"]) + len(rulings.get("standards") or {})} applied cleanly')
     if took:
         print(f'retired by ruling: {took["standards"]} standards, {took["records"]} rejections from the makers\' lists, '
               f'{took["formats"]} maker, {took["groups"]} groups reworded')

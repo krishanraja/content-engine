@@ -1,0 +1,203 @@
+{
+ "look": "news-bill",
+ "subchannel": "mind.the.gap",
+ "date": "2026-11-13",
+ "piece_id": "f3fcd5e1-573e-4692-a413-db7c5823a10e",
+ "headline": "Meta staff were ranked by AI use. They gamed it.",
+ "video_title": "Meta staff were ranked by AI use. They gamed it.",
+ "our_numbers": [
+  "three companies"
+ ],
+ "sources": {
+  "s1": [
+   "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250",
+   "https://fortune.com/2026/04/09/meta-killed-employee-ai-token-dashboard/"
+  ]
+ },
+ "cover": {
+  "headline": [
+   "Meta staff were ranked by AI use.",
+   "They gamed it."
+  ],
+  "proof": {
+   "page": {
+    "url": "https://fortune.com/2026/04/09/meta-killed-employee-ai-token-dashboard/",
+    "height": 900,
+    "crop": [
+     0.02,
+     0.36,
+     0.98,
+     0.97
+    ]
+   },
+   "source": "s1",
+   "tag": "FORTUNE, APRIL 2026",
+   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250"
+  },
+  "rows": [
+   {
+    "name": "Meta",
+    "logo": "logos/meta-symbol.svg"
+   },
+   {
+    "name": "Amazon",
+    "logo": "logos/amazon-cream.svg"
+   }
+  ],
+  "strip": [
+   {
+    "name": "Shopify",
+    "logo": "logos/shopify-light.svg"
+   },
+   {
+    "name": "Duolingo",
+    "logo": "logos/duolingo-light.svg"
+   }
+  ]
+ },
+ "thumbs": {
+  "headline": [
+   "THEY FAKED",
+   "AI USE"
+  ],
+  "rows": [
+   {
+    "name": "Meta",
+    "logo": "logos/meta-symbol.svg"
+   },
+   {
+    "name": "Amazon",
+    "logo": "logos/amazon-cream.svg"
+   }
+  ],
+  "strip": [
+   {
+    "name": "Shopify",
+    "logo": "logos/shopify-light.svg"
+   },
+   {
+    "name": "Duolingo",
+    "logo": "logos/duolingo-light.svg"
+   }
+  ],
+  "proof": {
+   "page": {
+    "url": "https://fortune.com/2026/04/09/meta-killed-employee-ai-token-dashboard/",
+    "height": 900,
+    "crop": [
+     0.02,
+     0.36,
+     0.98,
+     0.97
+    ]
+   },
+   "source": "s1",
+   "tag": "FORTUNE, APRIL 2026",
+   "alt": "Fortune, 9 April 2026: A Meta employee created a dashboard so coworkers can compete to be the company's No. 1 AI token user—and Zuckerberg doesn't even rank in the top 250"
+  }
+ },
+ "video_length": "5:21",
+ "image_led": {
+  "wide_headline": {
+   "youtube": "They faked AI use."
+  },
+  "still_subject": "A racing trophy of 1792: the prize for being number one",
+  "figure": {
+   "before": "Over",
+   "value": [
+    "60",
+    "trillion"
+   ],
+   "caption": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
+   "source": "s1",
+   "sentence": "In a 30-day period, total employee usage on the dashboard exceeded 60 trillion tokens, and the highest-ranked individual user averaged 281 billion tokens."
+  },
+  "logo_names": [
+   "Meta"
+  ],
+  "proof_caption": "Fortune, 9 April 2026",
+  "stills": {
+   "existing": {
+    "file": "cover-assets/trophy.png",
+    "backdrop": "#9c9991",
+    "artist": "The Cleveland Museum of Art",
+    "license": "CC0",
+    "file_page": "https://clevelandart.org/art/1968.30.a"
+   }
+  },
+  "proof_mark": "to maximize their token usage",
+  "previous_published": {
+   "families": {
+    "wide": "evidence",
+    "vertical": "receipt"
+   },
+   "source": "docs/plans/2026-11-11-wednesday",
+   "date": "2026-11-11"
+  },
+  "proof_quote": "Some employees have put AI agents to work for hours to maximize their token usage.",
+  "proof_sentence": "Some employees have put AI agents to work for hours to maximize their token usage."
+ },
+ "library": {
+  "order": [
+   "carousel-nb-chart",
+   "carousel-nb-document",
+   "carousel-nb-why",
+   "carousel-nb-why"
+  ],
+  "carousel-nb-chart": {
+   "headline_1": "281 billion",
+   "body_1": "tokens averaged by the one person at the top of the board",
+   "data": {
+    "rows": [
+     {
+      "n": 281
+     }
+    ],
+    "source": "s1",
+    "sentence": "In a 30-day period, total employee usage on the dashboard exceeded 60 trillion tokens, and the highest-ranked individual user averaged 281 billion tokens."
+   },
+   "logos": [
+    "Meta"
+   ]
+  },
+  "carousel-nb-document": {
+   "headline_1": "They gamed it.",
+   "source": "Fortune, 9 April 2026"
+  },
+  "carousel-nb-why": [
+   {
+    "headline_1": "Nobody needed the tasks, only the tokens",
+    "body_1": "Hanoi paid for rat tails. People farmed rats."
+   },
+   {
+    "headline_1": "Then three companies backed down",
+    "logos": [
+     "Duolingo",
+     "Meta",
+     "Amazon"
+    ]
+   }
+  ],
+  "carousel-nb-close": {
+   "body_1": "Whatever you count, people learn to produce.",
+   "label_1": "makeyourmindup.ai"
+  },
+  "images": {
+   "carousel-nb-why": [
+    {
+     "photo_1": {
+      "src": "cover-assets/rat.png",
+      "position": [
+       50,
+       50
+      ],
+      "artist": "A. Mesnel, in Louis Figuier, Mammalia (1870)",
+      "license": "Public domain",
+      "file_page": "https://archive.org/details/mammaliatheirva00figu"
+     }
+    },
+    {}
+   ]
+  }
+ }
+}

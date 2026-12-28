@@ -129,7 +129,7 @@ def not_the_library_card(image, cfg, saturday=None):
     template = cfg['image']['library_template']
     image = Path(image)
     folder = image.parent.parent
-    how = f'python scripts/library/make_piece.py <piece> --card {template} --out <folder>'
+    how = f'python scripts/library/make_piece.py <piece> --card {template} --look v5 --out <folder> (the Note is a piece of its own: give it its own folder and cover-facts.json)'
 
     def refused(why):
         return f'{cfg["image"]["rule"]} {image.name} is not that card: {why} Give card/{template}.png from {how}.'
@@ -202,6 +202,12 @@ def make(saturday, words, edition=None, edition_url=None, image=None, voice_call
         why = image_refusal(cfg) or not_the_library_card(image, cfg, saturday)
         if why:
             bad.append('the image: ' + why.strip())
+        # A picture in the News Bill look goes with the Note only when a named reader has answered its cards.
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+        import bill_cards
+        held = bill_cards.refusal([(Path(image).name, Path(image))])
+        if held:
+            bad.append(held)
     if bad:
         raise Refused(bad)
     checked, found = voice_gate.check(words, voice_gate.MANIFEST_CHANNEL[cfg['channel']], voice_call, voice_key)

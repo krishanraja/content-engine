@@ -185,7 +185,7 @@ on stand-in words and stand-in reports only; neither has heard a real take yet.
 - A spec now chooses its caption style and placement (`style.captions`), transitions (`style.transitions`), camera
   (`style.camera`) and energy (`style.energy`), each apart from the motion style. With none chosen, a cut renders
   exactly as before.
-- The caption styles are listed in INGREDIENTS.md, "All 32 caption styles".
+- The caption styles are listed in INGREDIENTS.md, "All 33 caption styles".
 - Three motion styles come from his own cuts: `character-ai-receipts`, `eating-jobs-ladder` and `ai-music-slam`.
 - `ve pace CUT.mp4` measures pace and frame use beside his references and those cuts.
 - The motion floor widened the same day (Ruling, Krish, 2026-11-13: "yes it should"): an entrance settles in 4 to 10

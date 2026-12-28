@@ -199,7 +199,7 @@ def plan(post, base):
         try:
             path = base / post['cover_set']
             cover_run = CoverRun(path, folder[:10], post.get('piece_id'))
-            entries = entries + cover_run.entries
+            entries = entries + cover_run.entries + face_entries(path, folder[:10])
         except (ValueError, OSError, KeyError, TypeError, RuntimeError) as exc:
             raise PackError(str(exc)) from exc
     if not isinstance(entries, list) or not entries:
@@ -385,6 +385,29 @@ def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
     if not required:
         return 'earlier', len(flags)
     return ('unread' if receipt.get('unread') else receipt['source']), len(flags)
+
+
+def face_entries(cover_set, day):
+    """The covers with his face make_covers.py drew beside this set (scripts/covers/his_face.py), each named for what it is, with their own
+    receipt. They pass the repeat gate as the set does. [] when the piece has none."""
+    from covers import cover_outputs, his_face
+    path = Path(cover_set).resolve().parent / his_face.FOLDER / 'covers.json'
+    if not path.is_file():
+        return []
+    data = cover_outputs.receipt(path)
+    if data.get('facts_sha256') != json.loads(Path(cover_set).read_text(encoding='utf-8')).get('facts_sha256'):
+        raise PackError(f'the covers with his face in {path.parent} were drawn from other facts than the set beside them: draw the set again, or take that folder out')
+    known, out = his_face.recorded(path.parent), []
+    for row in data['files']:
+        source = path.parent / row['file']
+        cover_outputs.validate_file(source, row['format'], data)
+        if row['sha256'] not in known:
+            raise PackError(f'{source} is not recorded as a cover with his face: draw the set again')
+        wide = row['format'] == 'youtube'
+        out.append({'category': 'covers', 'file': str(source), 'name': f'face-cover-{"wide-1280x720" if wide else "tall-1080x1920"}{source.suffix}',
+                    'purpose': f'The {"wide" if wide else "tall"} cover with his face, in v5. For ' + and_list(['one arm of the youtube cover test' if name == 'youtube' else name for name in row['his_face']['channels']]) + '.'})
+    cover_repeat_gate_or_refuse(path, day, data=data)
+    return [*out, {'category': 'covers', 'file': str(path), 'name': his_face.RECEIPTS[1], 'purpose': 'Which covers hold his face, why they are in v5, and the channels each is for.'}]
 
 
 class CoverRun:
@@ -636,6 +659,33 @@ def name_gate_or_refuse(planned):
                         '\n  Take the name out of the words. There is no override: "no content refers to Krish, ever."')
 
 
+def reader_cards_or_refuse(planned):
+    """A set in the News Bill look is filed only when a named reader has answered every card of it: each figure, quote and picture
+    beside its source's own sentence, date and link (scripts/covers/bill_cards.py). Code cannot tell whether a caption means what
+    its source means, so nothing here stands in for that reader. The answers are packed beside the covers. Returns the files it
+    adds. A set in any other look is not touched."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
+    import bill_cards
+    found, homes = bill_cards.gate([(item['path'], item['source']) for item in planned if item.get('source') is not None])
+    if found:
+        raise PackError('a set in the News Bill look is filed only when a named reader has compared every figure, quote and picture with its '
+                        f'source, and every line of ours with the article. {len(found)} to settle:\n' + '\n'.join(found) + '\n' + bill_cards.HOW.format(' or '.join(str(home) for home in homes) or 'FOLDER')
+                        + '. Keep any other picture outside that folder')
+    added = []
+    for answers in dict.fromkeys(path for home in homes for path in sorted(home.glob('bill-answers*.json'))):
+        if answers.is_file():
+            name = bill_cards.ANSWERS if not added else f'bill-answers-{len(added) + 1}.json'
+            added.append({'kind': None, 'logos': [], 'evidence': None, 'section': COVERS, 'name': name, 'path': f'{COVERS}/{name}', 'source': answers,
+                          'purpose': 'Who compared each figure, quote and picture with its source, and on what day.', 'source_hash': sha256_of(answers)})
+    # A cut or an article figure keeps its cards in a file of its own, which goes with it.
+    for item in planned if homes else []:
+        cards = item['source'].with_name(item['source'].name + bill_cards.BESIDE) if item.get('source') is not None else None
+        if cards is not None and cards.is_file():
+            added.append({'kind': None, 'logos': [], 'evidence': None, 'section': COVERS, 'name': item['name'] + bill_cards.BESIDE, 'path': f'{COVERS}/{item["name"]}{bill_cards.BESIDE}',
+                          'source': cards, 'purpose': 'What this picture prints, with the sentence each line is from.', 'source_hash': sha256_of(cards)})
+    return added
+
+
 _warned = set()
 
 
@@ -798,6 +848,7 @@ def build(post_path, out=DEFAULT_OUT, replace=False, today=None, bound=None, che
         thumbnail_gate_or_refuse(post, planned)
         visual_gate_or_refuse(post, planned, post_path.parent)
         name_gate_or_refuse(planned)
+        planned += reader_cards_or_refuse(planned)
         clock = datetime.now(timezone.utc)
         made = today or clock.date().isoformat()
         packed_at = today + 'T00:00:00Z' if today else clock.isoformat(timespec='milliseconds').replace('+00:00', 'Z')

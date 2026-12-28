@@ -8,6 +8,7 @@ Run: python3 tests/article_figure_test.py
 """
 import hashlib
 import shutil
+import re
 import subprocess
 import sys
 import tempfile
@@ -128,6 +129,17 @@ class TheRendererAndTheHouse(unittest.TestCase):
 
     def test_the_house_stylesheet_offers_no_mark(self):
         self.assertNotIn('.mark{', (ROOT / 'scripts' / 'pages' / 'figure.css').read_text(encoding='utf-8'))
+        self.assertNotIn('.mark{', (ROOT / 'scripts' / 'pages' / 'figure-news-bill.css').read_text(encoding='utf-8'))
+
+    def test_the_news_bill_sheet_draws_every_class_the_house_sheet_does_and_none_of_what_the_look_bans(self):
+        house, bill = ((ROOT / 'scripts' / 'pages' / name).read_text(encoding='utf-8') for name in ('figure.css', 'figure-news-bill.css'))
+        rules = lambda css: re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        classes = lambda css: set(re.findall(r'\.([a-z][a-z0-9]*)(?=[\s{,.:>])', rules(css)))
+        self.assertEqual(classes(house) - classes(bill), set())
+        for banned in ('italic', 'border-left', 'border-radius', 'box-shadow', 'Fraunces', 'Archivo', 'DM Mono', 'font-size:1'):
+            self.assertNotIn(banned, rules(bill))
+        for spacing in re.findall(r'letter-spacing:([^;}]+)', rules(bill)):
+            self.assertTrue(spacing == '0' or spacing.startswith('-'), spacing)
 
     def test_no_figure_page_in_the_plans_carries_a_typed_mark(self):
         typed = [str(p.relative_to(ROOT)) for p in (ROOT / 'docs' / 'plans').rglob('*.html')

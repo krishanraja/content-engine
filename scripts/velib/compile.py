@@ -546,11 +546,13 @@ def _too_wide(row: dict, aspect: str, emphasis=()) -> bool:
 
 # Caption themes that set a page of fewer words than the house's five: outfit-quiet, the small talking-head caption, sets two
 # or three (the Skool x Jack Roberts reference Krish liked on 1 Dec 2026: 2 to 3 words at a time on his chest).
-CAPTION_MAX_WORDS = {'outfit-quiet': 4}
+# news-bill-quiet, the News Bill look's caption, pages the same way: two or three words on its block (the approved
+# pictures, 25 Dec 2026: "they gamed it", "ranked by AI use").
+CAPTION_MAX_WORDS = {'outfit-quiet': 4, 'news-bill-quiet': 4}
 # ...and set three as the rule: a fourth word only where the reading asks for it (a page ending on its emphasised word,
 # "that you haven't read"), at this cost; and an emphasised word not last on its page costs EMPHASIS_INSIDE, so the
 # emphasis lands at the end of the line, where the reference puts it.
-CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3)}
+CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3), 'news-bill-quiet': (4, 3)}
 EMPHASIS_INSIDE = 4
 
 
@@ -1012,9 +1014,13 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # A picked caption style (style.captions; Krish, 2026-11-13: "the captions should be decoupled from the animation
     # styles") draws ve's phrase pages itself: one word a page would undo it (rack-focus racks focus along the phrase), so
     # the word build applies to the house caption only (18 Nov 2026, Wed 18, his rack-focus pick of 17 Nov).
+    # With no style picked the caption is the look's own: the house caption, or under the News Bill (style.look)
+    # its quiet caption.
+    look = spec_look(spec)
     picked_theme = (((spec.get('style') or {}).get('captions') or {}).get('theme')
                     or spec['brand'].get('caption_theme')
-                    or ('house-v5' if spec['brand'].get('captions') != 'word' else None))
+                    or (LOOK_CAPTION.get(look, 'house-v5') if spec['brand'].get('captions') != 'word' else None))
+    look_caption(spec)
     word_mode = spec['brand'].get('captions') == 'word' and not picked_theme
     moment = title_moment_props(spec, cut_id, rows, duration)
     # The captions step aside for the title's words, so they appear once (docs/ve/INGREDIENTS.md, the episode title moment).
@@ -1074,8 +1080,9 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         'fps': FPS, 'durationFrames': duration,
         # A style may bring its own colours (style.palette, config/ve/style-palettes.json; Ruling, Krish,
         # 2026-11-16): the cut is drawn in them, and his brand marks keep the house's (brandTokens).
-        'tokens': _render_tokens(palettes.tokens_for(spec, tokens), channel_token(tokens, publication, channel, off)),
-        **({'brandTokens': _render_tokens(tokens, channel_token(tokens, publication, channel, off))}
+        'tokens': _render_tokens(palettes.tokens_for(spec, tokens),
+                                 look_channel(look, spec['brand']['series'], channel_token(tokens, publication, channel, off), off)),
+        **({'brandTokens': _render_tokens(tokens, look_channel(look, spec['brand']['series'], channel_token(tokens, publication, channel, off), off))}
            if (spec.get('style') or {}).get('palette') else {}),
         # An off-day piece wears the house dress of a series but never another day's name (Krish, 2026-11-03, of
         # Thursday's under.the.hood tag: "The branding is wrong").
@@ -1098,6 +1105,8 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
         'captions': captions, 'captionStyle': 'word' if word_mode else 'house',
         **({'captionTheme': picked_theme} if picked_theme else {}),
         **caption_props(spec),
+        # The look, carried only when it is not v5, so every v5 cut's props are byte for byte what they were (F33).
+        **({'look': look} if look != 'v5' else {}),
         **({'title': spec['brand']['title']} if spec['brand'].get('title') else {}),
         # The title is one full-frame lockup with the wordmark inside it (Ruling, Krish, 2026-11-19); 'lockup' tells ve qc
         # the cut was rendered after the lockup replaced the panel card and the separate wordmark.
@@ -1192,7 +1201,18 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     if finish:
         props['finish'] = finish
     if ((spec.get('style') or {}).get('layout') or {}).get('one_typeface'):
+        if props.get('look') == 'news-bill':
+            raise ValueError('style.layout.one_typeface sets every role in one family, Outfit, but style.look news-bill sets '
+                             'Anton headlines over Epunda Slab text: drop one of the two')
         props['oneFace'] = one_typeface(props.get('captionTheme'))
+    if props.get('look') == 'news-bill':
+        claims = []
+        said = landing_said(beats, words, claims)
+        if report is not None:
+            # The cards a named reader answers before the cut is filed; velib.render keeps them beside the finished file.
+            report['landing_claims'] = claims
+            if said:
+                report['landing_compare'] = said
     layout = cut_layout_mode(spec, cut_id, take_frame)
     if layout and layout != 'house':
         if layout not in LAYOUTS:
@@ -1317,7 +1337,114 @@ def one_typeface(theme: str | None) -> bool:
     if len(families) > 1:
         raise ValueError(f'style.layout.one_typeface sets one family a frame, but the caption theme {theme} is designed on '
                          f'{", ".join(families)}: pick a one-family theme (outfit-quiet, depth-split)')
+    if families != ['outfit'] and 'epunda' in families:
+        # One face is Outfit on every role; a caption set in the News Bill's own face would put a second family on the frame.
+        raise ValueError(f'style.layout.one_typeface sets every role in Outfit, but the caption theme {theme} is set in '
+                         'Epunda Slab, the News Bill look\'s text face: pick a theme in Outfit (outfit-quiet, depth-split)')
     return True
+
+
+def landing_said(beats: list, words: list, claims: list | None = None) -> list[str]:
+    """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut, by its
+    number, its multiplier, its currency or percent sign, its unit of time and its year. "Sixty trillion" and "60 trillion" are
+    one figure (scripts/covers/bill_numbers.py reads both). One he never says is refused, and so is a letter its face does not
+    hold, and a company he never names. Returns the lines a person compares, or nothing when the landing states no figure. `claims` is
+    given one card for each landing line with a figure, the line and the sentences he says it in, and one for the lines with none,
+    which are our own words (scripts/covers/bill_cards.py, bill_printed.py)."""
+    covers = str(ROOT / 'scripts' / 'covers')
+    if covers not in sys.path:
+        sys.path.insert(0, covers)
+    import bill_cards  # noqa: PLC0415
+    import bill_letters  # noqa: PLC0415
+    import bill_printed  # noqa: PLC0415
+    import bill_truth  # noqa: PLC0415
+    said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
+    spoken = [' '.join(line.split()) for line in re.split(r'(?<=[.?!])\s+', said) if line.strip()]
+    out, own = [], []
+    for beat in beats:
+        for key, given in (beat.get('landing') or {}).items():   # whatever the landing carries, so a new field cannot go unread
+            text, face = ' '.join(str(given or '').split()), 'Anton' if key == 'open_question' else 'Epunda Slab'
+            lacks = bill_letters.refusal(text, f'landing.{key}', face)
+            if lacks:
+                raise ValueError(lacks)
+            figures = [q for q in bill_truth.amounts(text) if q.kind != 'name']
+            strange, like = [], []
+            for q in figures:
+                if any(bill_truth.places(q.said, line) if q.kind == 'unread' else bill_truth.gives(q, line) for line in (*spoken, said)):
+                    continue
+                close = bill_truth.nearest(q, spoken)[0]
+                like += [bill_truth.told(close)] if close is not None else []
+                strange.append(bill_truth.told(q))
+            if strange:
+                near = f'. What he says is {" and ".join(dict.fromkeys(like))}' if like else ''
+                raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}"{near}. '
+                                 'A figure on the landing is one the cut has already said, in the same unit')
+            strange = bill_truth.strangers(text, said)
+            if strange:
+                raise ValueError(f'landing.{key} names {" and ".join(strange)}, and he never does in this cut: "{text}". Name on the landing only what the cut has named')
+            if text and not figures:
+                own.append(text)
+            if figures:
+                his = bill_truth.in_record(text, spoken) or [said]
+                card = bill_cards.card('words', text, his[0], 'what he says in this cut', also=[(line, 'what he says in this cut', '') for line in his[1:]])
+                if claims is not None:
+                    claims.append(card)
+                out.append(f'compare landing.{key} with what he says: "{text}", where he says {" and ".join(json.dumps(line, ensure_ascii=False) for line in his)}. {card["wording"]["lead"]}')
+    if own and claims is not None:
+        claims.append(bill_printed.card(list(dict.fromkeys(own)), (spoken, ''), 'What he says'))
+    return out
+
+
+def look_channel(look: str, series: str, channel_colour: str, off: bool) -> str:
+    """props.tokens.channel under a look. v5 retired the day colours, so its channel colour is cream on a series day
+    (channel_token). The News Bill pictures Krish approved on 25 Dec 2026 set the caption block and the landing band in
+    the series colour, so under that look, and only there, a series day's channel colour is the series' own: the same
+    table the look's covers and carousels read (scripts/covers/cover_facts.py SERIES), never a second copy. An off
+    day keeps the house mint either way."""
+    if look != 'news-bill' or off:
+        return channel_colour
+    covers = str(ROOT / 'scripts' / 'covers')
+    if covers not in sys.path:
+        sys.path.insert(0, covers)
+    import cover_facts  # noqa: PLC0415
+    if series not in cover_facts.SERIES:
+        raise ValueError(f'style.look news-bill: no series colour for {series} (scripts/covers/cover_facts.py SERIES)')
+    return cover_facts.SERIES[series]
+
+
+# The caption a look draws when a spec picks none (config/look.json; style.look).
+LOOK_CAPTION = {'v5': 'house-v5', 'news-bill': 'news-bill-quiet'}
+
+
+def spec_look(spec: dict) -> str:
+    """The look a spec asks for: style.look, checked against config/look.json by the one resolver (scripts/look.py).
+    Absent, it is v5: a spec written before looks existed was signed as v5 and must draw as it was signed. A new spec names
+    its look, and ve lint asks for it (style.look; the default changed on 28 December 2026)."""
+    value = (spec.get('style') or {}).get('look')
+    if value is None:
+        return 'v5'
+    scripts = str(ROOT / 'scripts')
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import look as looks  # noqa: PLC0415
+    try:
+        return looks.canonical(value)
+    except looks.LookError as exc:
+        raise ValueError(f'style.look: {exc}') from exc
+
+
+# A caption that belongs to one look and is drawn in no other: the News Bill's block in Epunda Slab beside v5's cards and
+# faces would be the new look leaking into a cut that never asked for it. Every other style is his pick in any look.
+CAPTION_LOOK = {'news-bill-quiet': 'news-bill'}
+
+
+def look_caption(spec: dict) -> None:
+    """Refuses a caption style that belongs to a look the spec does not ask for. Read by compile and by ve lint."""
+    theme = ((spec.get('style') or {}).get('captions') or {}).get('theme') or (spec.get('brand') or {}).get('caption_theme')
+    needs = CAPTION_LOOK.get(theme)
+    if needs and spec_look(spec) != needs:
+        raise ValueError(f'style.captions.theme: {theme} is the {needs} look\'s own caption and this cut is {spec_look(spec)}: '
+                         f'set style.look to {needs}, or pick another caption style')
 
 
 # The ingredients chosen per piece apart from the motion style (docs/ve/INGREDIENTS.md; Krish, 2026-11-13: "the

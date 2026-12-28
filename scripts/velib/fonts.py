@@ -14,6 +14,7 @@ CSS_FAMILIES = {
     'dek': 'MYMU Fraunces',
     'data': 'DM Mono',  # v5 (2026-11-25); the renderer keeps 'MYMU Plex Mono' only for pre-v5 cuts
     'caption': 'MYMU Outfit',  # Ruling, Krish, 2026-12-01: captions in Outfit
+    'slab': 'MYMU Epunda Slab',  # the News Bill look only (config/look.json; Ruling, Krish, 2026-12-25)
 }
 
 
