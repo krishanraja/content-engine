@@ -579,7 +579,7 @@ def claims(path, article_path=None):
             alt = node['attrs'].get('alt') or node['attrs'].get('src') or 'a picture'
             out.append(bill_cards.card('mark', alt, adds=[alt]) if 'logo' in node['classes'] else bill_cards.card('picture', alt, source=source))
     # The names in these lines are held to the article already (article_problems).
-    return out + bill_printed.claim(html, out, None, path.name)
+    return out + bill_printed.claim(html, out, None, path.name, article=(given, ''))
 
 
 def _ups(node):

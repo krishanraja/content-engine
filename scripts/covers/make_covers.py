@@ -16,10 +16,11 @@ from PIL import Image
 import bill_cards
 import bill_picture
 import bill_printed
+import bill_records
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import WIDE_QUOTE, Wrong, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry
+from cover_facts import WIDE_QUOTE, Wrong, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, wide_still
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -124,9 +125,9 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
                 logos: [...document.querySelectorAll('.logo')].filter(e => e.offsetWidth).map(e => e.getAttribute('aria-label')),
                 // The page's picture: how it was kept whole, and the size it is drawn at against its own.
                 picture: (one => one && {file: decodeURIComponent(one.src.split('/').at(-1)), how: one.dataset.how, scale: Number(one.dataset.scale)})(document.querySelector('img[data-how]')),
-                // How much of its band or column a quote's lines fill, up and down and across, and how many they are.
+                // How much of its band a quote's lines fill, and how much of the measure its shortest line does.
                 quote_fill: (quote => quote && quote.offsetHeight / (quote.parentElement.clientHeight || 1))(document.querySelector('[data-field="quote"]')),
-                quote_across: (quote => quote && Math.max(...[...quote.children].map(line => {
+                quote_across: (quote => quote && Math.min(...[...quote.children].map(line => {
                     const range = document.createRange(); range.selectNodeContents(line); return range.getBoundingClientRect().width; })) / quote.clientWidth)(document.querySelector('[data-field="quote"]'))})""")
             if fitted["drawn"]["picture"] and (at := bill_picture.seen_at(regions, width, height)):
                 fitted["drawn"]["picture"]["seen_at"] = at
@@ -140,22 +141,58 @@ def system_of(fmt):
 
 
 NOT_FILED = "drawn-not-filed"   # beside a held News Bill receipt: the formats that passed, to look at
-SPARSE, NARROW = .4, .72   # a quote whose lines fill less of their band than this, up and down or across, leaves the cover empty
+# A quote stands on a wide cover only where it fills it: every line at least this share of the measure, and the lines together this
+# share of their band. Where they do not, the headline stands alone.
+ACROSS, FILLED = .85, .5
+
+
+def largest_headline(browser, facts, fmt, family, doc, dest, gate):
+    """Leave in `doc` the headline page whose lettering is the largest of those the 160 px gate passes, on the piece's own breaks
+    where they stand nearly as large. Where none passes, the page is left as it is and the gate says why."""
+    html, best = doc.read_text(encoding="utf-8"), None
+    for own, pages in news_bill.headline_pages(html, news_bill.headline_rows(facts, fmt, family)[0]):
+        for page in pages:
+            doc.write_text(page, encoding="utf-8")
+            try:
+                problems, fitted, regions = screenshot(browser, doc, fmt, dest, crop_holds=True)
+            except Exception:
+                continue   # a line that cannot meet both edges of this measure may meet a shorter one's
+            if problems or measure(dest, fitted, **gate)[1]:
+                continue
+            letters = [r for r in regions if r["role"] == "text"][:len(fitted["drawn"]["lines"])]
+            size = sum((r["bottom"] - r["top"]) * (r["right"] - r["left"]) for r in letters) * (1.25 if own else 1)
+            size *= .7 if news_bill.parted(fitted["drawn"]["lines"]) else 1
+            if best is None or size > best[0]:
+                best = (size, page)
+            break
+    doc.write_text(best[1] if best else html, encoding="utf-8")
 
 
 def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_family):
     """Draw one News Bill page: (problems, fitted, regions). Its words stay inside Substack's 3:2 crop; v5 templates predate
-    that hold. A wide family has two layouts (news_bill.wide_layouts): the first that passes every check with its quote
-    filling its room is kept, and `passed_over` on the receipt says why the one before it was not."""
+    that hold. A wide family has more than one page (news_bill.wide_layouts): the first that passes every check is kept, and
+    `passed_over` on the receipt says why the one before it was not. A quote that leaves its page empty is not drawn. A figure that
+    no wide page can set gives way to the headline over the same picture, and a first slide whose headline stands too low on its own
+    breaks is broken again over more lines."""
     wide = fmt in news_bill.WIDE
     gate = dict(vertical_family=None if wide else vertical_family, sidebar=fmt != "substack")
-    options = news_bill.pages(facts, base, fmt, family, still)
-    refused, unfit, best, passed_over = None, None, None, {}
-    for at, (name, picture) in enumerate(options):
-        page_name = (name or "band") + (" with the cut-out" if picture != still else "")
+    options = [(name, picture, family, False) for name, picture in news_bill.pages(facts, base, fmt, family, still)]
+    if wide and family == "number":
+        options += [(name, picture, "object", False) for name, picture in news_bill.pages(facts, base, fmt, "object", still)]
+    if fmt == "carousel" and not (facts.get("image_led", {}).get("breaks") or {}).get(fmt):
+        options = [(name, picture, kind, again) for name, picture, kind, _ in options for again in (False, True)]
+    refused, unfit, best, passed_over, asked = None, None, None, {}, family
+    for at, (name, picture, family, again) in enumerate(options):
+        if name == "headline" and best and not best[0][0]:
+            break   # a picture is given up for a page that is refused, never for a line of the headline that could break better
+        page_name = ("headline and " if family != asked and name != "headline" else "") + (name or "band") + (" with the cut-out" if picture != still else "") + (" on other breaks" if again else "")
         if at:
-            doc.write_text(news_bill.document(facts, base, fmt, family, picture, None, name)[0], encoding="utf-8")
+            html = news_bill.document(facts, base, fmt, family, picture, None, name)[0]
+            doc.write_text(news_bill.broken_again(html) if again else html, encoding="utf-8")
         try:
+            crossed = None if name == "headline" else news_bill.check_owner(facts, base, fmt, family, picture)
+            if name == "headline":
+                largest_headline(get_browser(), facts, fmt, family, doc, dest, gate)
             drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
             # The words under a bill start as large as their box allows. Where that is too busy at stamp size they step
             # down, never below the template's floor, and the first size that passes is kept.
@@ -173,20 +210,29 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
                 refused = exc if refused is None or name == "side" else refused
             passed_over[page_name] = news_bill.refusal(facts, fmt, family, exc)
             continue
+        low = fmt == "carousel" and news_bill.low_headline(dest)
+        if low:
+            drawn[0].append(low)
         fails, about = measure(dest, drawn[1] if wide else None, **gate)[1], drawn[1]["drawn"]
-        fill = about.get("quote_fill")
-        across = about.get("quote_across") or 1
-        sparse = wide and fill is not None and (fill < SPARSE or across < NARROW)
+        about["crossed"] = crossed
+        if family != asked:
+            about["family"] = family
+        fill, across = about.get("quote_fill"), about.get("quote_across")
+        if wide and fill is not None and (fill < FILLED or across < ACROSS):
+            passed_over[page_name] = f"the quote's shortest line fills {across:.0%} of the measure and its lines {fill:.0%} of their band, and the least is {ACROSS:.0%} and {FILLED:.0%}"
+            refused = refused or ValueError(passed_over[page_name])
+            continue
         split = wide and news_bill.parted(about["lines"])
+        if fmt == "carousel" and not again and len(about["lines"]) == 1 and " " in about["lines"][0].strip():
+            split = "a headline on one line leaves the first slide half empty"   # kept only where two or more lines do not pass
         if name:
             about["layout"] = name
-        # Of two that leave a quote small, the one that uses more of its room.
-        standing = (bool(fails or drawn[0]), bool(sparse or split), -(fill or 1) * across if sparse else -2)
+        standing = (bool(fails or drawn[0]), bool(split))
         if best is None or standing < best[0]:
             best = (standing, drawn, dest.read_bytes(), doc.read_text(encoding="utf-8"), page_name)
-        if standing[:2] == (False, False):
+        if standing == (False, False):
             break
-        passed_over[page_name] = "; ".join([*(f"160 px {fail}" for fail in fails), *drawn[0], *([f"the quote fills {fill:.0%} of its room up and down and {across:.0%} across"] if sparse else []), *([split] if split else [])])
+        passed_over[page_name] = "; ".join([*(f"160 px {fail}" for fail in fails), *drawn[0], *([split] if split else [])])
     if best is None:
         said = [news_bill.refusal(facts, fmt, family, exc) for exc in (unfit, refused) if exc]
         raise ValueError(" Or, on its other page: ".join([said[0], *(line.partition(": ")[2] for line in said[1:])])) from (unfit or refused)
@@ -254,10 +300,9 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         families = record["families"]
         for system in systems:
             families[system] = pick(facts, base, system, previous["families"], look)
-        if look == "news-bill" and families.get("wide") in ("number", "object") and quote_too_long(facts) and previous["families"].get("wide") != "evidence":
+        if look == "news-bill" and families.get("wide") == "object" and quote_too_long(facts) and not wide_still(facts)[0]:
             record.setdefault("notes", []).append(f"the quote is {quote_too_long(facts) + WIDE_QUOTE} characters and a wide cover takes {WIDE_QUOTE}, so the wide covers are the "
-                                                  + ("number" if families["wide"] == "number" else "headline and its picture")
-                                                  + ". For a quote cover, record a shorter run of the same words that keeps their meaning in image_led.proof_quote_wide")
+                                                  "headline alone. For a quote cover, record a shorter run of the same words that keeps their meaning in image_led.proof_quote_wide")
         art = facts.get("image_led", {})
         record["inputs"].update(series=facts["subchannel"], thumbnails=facts["thumbs"]["headline"],
                                 cover=facts["cover"]["headline"], figure=art.get("figure"))
@@ -274,7 +319,9 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     lacks += getattr(error, "reasons", [str(error)])
             if lacks:
                 raise Wrong(lacks)
-        stills = resolve_stills(facts, base, families, record["still_briefs"])
+        # The headline page needs no picture, so no brief asks for one.
+        bare = look == "news-bill" and not wide_still(facts)[0]
+        stills = resolve_stills(facts, base, {k: v for k, v in families.items() if not (bare and k == "wide")}, record["still_briefs"])
         owners, seen, pictures = {}, {}, []   # whose each picture is, what must be seen in it, and what each cover claims (bill_cards)
         art_stills = art.get("stills") or {}
         if look == "news-bill" and "vertical" in stills and art_stills.get("carousel"):
@@ -364,10 +411,10 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     if look == "news-bill":
                         # What it prints is worked out first, because the file itself says the sha256 of its claims.
                         notes = news_bill.receipt(facts, channel, family, drawn, base)
-                        whose = (owners.get(fmt) or owners.get(system_of(fmt))) if family != "evidence" else None
-                        claims = notes.pop("claims") + ([bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], source=seen.get(fmt) or seen.get(system_of(fmt)) or "", link=whose.get("file_page") or "")] if whose else [])
+                        whose = (owners.get(fmt) or owners.get(system_of(fmt))) if drawn.get("picture") else None
+                        claims = notes.pop("claims") + ([news_bill.picture_card(facts, base, still, fmt, whose, seen.get(fmt) or seen.get(system_of(fmt)) or "")] if whose else [])
                         # Every other line the finished page prints is a line of ours, and goes on the set's one card for those.
-                        claims += bill_printed.claim(doc.read_text(encoding="utf-8"), claims, bill_printed.on_file(facts), f"the {channel} cover")
+                        claims += bill_printed.claim(doc.read_text(encoding="utf-8"), claims, bill_printed.on_file(facts), f"the {channel} cover", article=bill_records.article(facts, base))
                         bill_cards.mark(path, claims)
                     item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}

@@ -222,6 +222,8 @@ class Amounts(unittest.TestCase):
         test = {"test": "the same four work questions put to Claude, ChatGPT and DeepSeek three times each", "date": "23 October 2026", "by": "Ada Reed", "file": named,
                 "sha256": cover_facts.sha_of_text(cover_facts.ROOT / named)}
         recorded = "The same work questions to Claude, ChatGPT and DeepSeek on 23 October, three times each."
+        # A reader is shown the whole line of the file, so nothing the piece left out of it is out of sight (round ten).
+        line = "A UK clothing company's supplier, then a board briefing. " + recorded
         self.assertIsNone(cover_facts.own_test_problem(test))
         self.assertEqual(cover_facts.source_entry(test), ("Our own test, 23 October 2026: the same four work questions put to Claude, ChatGPT and DeepSeek three times each, run by Ada Reed", named))
         for change, says in (({"by": ""}, "leaves out by"), ({"sha256": ""}, "leaves out sha256"), ({"date": "October 2026"}, "write the day the test was run in full"), ({"by": "us"}, "names nobody"),
@@ -234,7 +236,7 @@ class Amounts(unittest.TestCase):
         page, made = slide("carousel-nb-chart", {"headline_1": "Three times", "body_1": "each, the same work questions", "data": {"rows": [{"n": 3}], "source": "ours", "sentence": recorded}}, facts)
         self.assertIsNotNone(page, made)
         card = made["claims"][0]
-        self.assertEqual((card["date"], card["link"], card["recorded"]), ("2026-10-23", f"{named} (sha256 {test['sha256'][:12]})", recorded))
+        self.assertEqual((card["date"], card["link"], card["recorded"]), ("2026-10-23", f"{named} (sha256 {test['sha256'][:12]})", line))
         self.assertEqual([line for line in card["doubts"] if "word for word" in line or "file" in line], [])
         # A sentence that is not in the file is said so, first, and a record that changed since draws nothing.
         _, made = slide("carousel-nb-chart", {"headline_1": "Three times", "body_1": "each, the same work questions", "data": {"rows": [{"n": 3}], "source": "ours", "sentence": "We asked all of them three times"}}, facts)

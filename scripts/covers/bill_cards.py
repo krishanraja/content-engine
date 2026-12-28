@@ -44,14 +44,16 @@ PICTURES, VIDEOS = (".png", ".jpg", ".jpeg", ".webp"), (".mp4", ".mov", ".m4v")
 ASKS = {
     "figure": "Open the source. Does it give this figure for the same thing, over the same time, and in the same direction as the printed words say?",
     "words": "Do the printed words say no more than the recorded sentence and its source do?",
+    "number": "No sentence is on record for this number. Is it our own, and does the article give it for the same thing?",
     "quote": "Open the source. Are these this person's own words, in this place, on this date? Does the part that is printed mean what the whole sentence means?",
-    "picture": "Open the picture's page. Is this that picture, by that artist, under that licence?",
+    "picture": "Open the picture's page. Is this that picture, by that artist, under that licence? Would a stranger name what it shows, and does it belong to the story?",
     "made": "Was this picture made for this piece, and does nobody else own it?",
     "mark": "Is each of these that company's own mark, on a page that is about it?",
     "own": "Is each of these true, and does the article say it?",
     "look": "Look at the picture. Is it right as it stands?",
 }
 OWN = "Our own words. Nothing has compared these with a source."
+NOT_FOUND = "no sentence found"
 WORDED = ("figure", "words", "quote")
 LISTED = ("own", "mark")   # one card a set, with every line or company of it on a line of its own
 LINKED = ("figure", "quote", "picture")   # a claim with somewhere to open; without a link its card says so
@@ -78,11 +80,13 @@ def _front_page(link):
     return None
 
 
-def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), also=(), credit="", labels=(), lines=()):
+def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), also=(), credit="", labels=(), lines=(), got=None, page="", seen="", near=None, nearest="The article"):
     """One claim of one picture. `recorded` is the whole sentence the piece records for it, or None when it records none. `also` is
     [(sentence, source, link)] for each further sentence its words lean on. What was added and what was left out is worked out
     here, by comparing the words (bill_truth.wording), and is never typed. `credit` is the line printed to sign a quote or a picture,
-    `labels` are the short words drawn round a figure (the ends of its scale), and `lines` the lines of a card that lists them."""
+    `labels` are the short words drawn round a figure (the ends of its scale), and `lines` the lines of a card that lists them. `got` is
+    (how the recorded words were got, whether they were copied off the page: bill_records.got_line), `page` the other words on the same
+    page, `seen` what must be seen in a picture, and `near` {a line of ours: the nearest sentence of the article, or of what `nearest` names, or None}."""
     printed, recorded = " ".join(str(printed).split()), " ".join(recorded.split()) if recorded else None
     import cover_facts
     for address in (link, *(address for _, _, address in also)):
@@ -91,15 +95,30 @@ def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), a
             raise cover_facts.Wrong([f"the source of \"{printed[:80]}\" is recorded at {address}, {wrong}"])
     also = [{"recorded": " ".join(line.split()), "source": title, "date": _when(title), "link": address} for line, title, address in also]
     if link and "://" not in link and (ROOT / link).is_file():   # a test of our own: its record is here, so its words are looked up in it
-        if recorded and not cover_facts.own_test_says({"file": link}, recorded):
+        import bill_records
+        whole = bill_records.check_test(link, printed if kind == "quote" else recorded or printed, recorded, f"{printed} {credit} {page}") if kind in WORDED else recorded
+        if whole:
+            recorded = whole   # the reader is always shown the whole line of the file
+        elif recorded and not cover_facts.own_test_says({"file": link}, recorded):
             doubts = [*doubts, "the file our own test is recorded in does not hold this sentence word for word. Find the result in it"]
         link = f"{link} (sha256 {cover_facts.sha_of_text(ROOT / link)[:12]})"
-    out = {"kind": kind, "asks": ASKS[kind], "printed": printed, "recorded": recorded, "source": source, "date": _when(source), "link": link,
+    if got and recorded and not got[1]:
+        import bill_records
+        doubts = [*doubts, bill_records.UNREAD]
+    out = {"kind": kind, "asks": ASKS["number" if kind == "words" and not recorded else kind], "printed": printed, "recorded": recorded, "source": source, "date": _when(source), "link": link,
            "words_added": list(adds), "doubts": [line for line in doubts if line]}
     if kind in LINKED and (front := _front_page(link)):
         out["doubts"].append(front)
     if also:
         out["also"] = also
+    if got and recorded:
+        out["got"] = got[0]
+    if seen:
+        out["seen"] = seen
+    if near is not None:
+        out["asks"] += " The nearest sentence stands under each line."
+        out["near"] = {" ".join(line.split()): said for line, said in near.items()}
+        out["nearest"] = nearest
     if credit:
         out["credit"] = " ".join(credit.split())
     if labels:
@@ -118,9 +137,11 @@ def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), a
 
 def _claim(one):
     """What makes two claims one question: their words, the sentence and the source. The same words in capitals are the same words,
-    and every company's mark is one question, as every line of ours is."""
+    every company's mark is one question, as every line of ours is, and so is one photograph, however it was cropped."""
     if one["kind"] in LISTED:
         return one["kind"]
+    if one["kind"] in ("picture", "made"):
+        return [one["kind"], one["printed"].casefold(), one["link"]]
     return [one["kind"] in WORDED or one["kind"], one["printed"].casefold(), one["recorded"], one["source"], one["link"], one.get("also") or [],
             one.get("credit") or "", one.get("labels") or [], one["doubts"] if one["kind"] == "look" else []]
 
@@ -168,6 +189,8 @@ def gather(pictures):
             for file, claim in seen:   # a line in capitals and the same line without are one line, shown as a sentence is written
                 for words in claim.get("lines") or [claim["printed"]]:
                     row = listed.setdefault(words.casefold(), {"words": words, "files": []})
+                    if words in (claim.get("near") or {}):
+                        row["near"] = claim["near"][words]
                     row["words"] = words if row["words"].isupper() and not words.isupper() else row["words"]
                     row["files"] += [file] if file not in row["files"] else []
             one["lines"] = list(listed.values())
@@ -428,7 +451,9 @@ def in_words(one):
     lines += [f'  {said["lead"]}'] if said else [f"  {OWN}"] if one["kind"] == "own" else []
     if one["kind"] in LISTED:
         quote = '"' if one["kind"] == "own" else ""
-        lines += [f'  - {quote}{row["words"]}{quote}, on {", ".join(row["files"])}' for row in one["lines"]]
+        for row in one["lines"]:
+            lines.append(f'  - {quote}{row["words"]}{quote}, on {", ".join(row["files"])}')
+            lines += [f'      {one.get("nearest", "The article").lower()}: {row["near"] or NOT_FOUND}'] if "near" in row else []
     else:
         lines.append(f'  printed:  {_bracketed(one["printed"], said.get("printed_marks") or [])}')
     if one.get("credit"):
@@ -438,6 +463,10 @@ def in_words(one):
     if one["kind"] in WORDED:
         lines += [f"  recorded: {_bracketed(line, marks)}" + (f' (from {row["source"]})' if row is not one and row["source"] else "") for line, marks, row in sentences(one)] \
             or ["  recorded: nothing. The piece records no sentence for it, so find it in the source"]
+    if one.get("got"):
+        lines.append(f'  got:      {one["got"]}')
+    if one.get("seen"):
+        lines.append(f'  must be seen in it: {one["seen"]}')
     if one["source"]:
         lines.append(f'  source:   {one["source"]}')
     if one["date"]:
@@ -680,14 +709,16 @@ def _row(one, answers, outlined=False):
     lead = f'<p class="lead">{escape(words.get("lead") or OWN)}</p>' if words or one["kind"] == "own" else ""
     facts, listed = [], ""
     if one["kind"] in LISTED:
-        listed = '<ul class="lines">' + "".join(f'<li>{escape(row["words"])}<br><small>on {escape(", ".join(row["files"]))}</small></li>' for row in one["lines"]) + "</ul>"
+        listed = '<ul class="lines">' + "".join(f'<li>{escape(row["words"])}' + (f'<br><span class="near">{escape(one.get("nearest", "The article"))}: {escape(row["near"] or NOT_FOUND)}</span>' if "near" in row else "") + f'<br><small>on {escape(", ".join(row["files"]))}</small></li>' for row in one["lines"]) + "</ul>"
     else:
         facts.append(("Printed", _shown(one["printed"], words.get("printed_marks") or [])))
     facts += [("Signed", escape(one["credit"]))] if one.get("credit") else []
     facts += [("Beside it", escape(", ".join(one["labels"])))] if one.get("labels") else []
     if one["kind"] in WORDED:
         facts += [("Recorded", _shown(line, marks)) for line, marks, _ in sentences(one)] or [("Recorded", "Nothing. Find it in the source")]
-    facts += [("Outlined", "What must be seen in it")] if outlined else [("Source", escape(one["source"]))] if one["source"] else []
+    facts += [("How it was got", escape(one["got"]))] if one.get("got") else []
+    facts += [("Outlined", "What must be seen in it")] if outlined else [("Must be seen", escape(one["seen"]))] if one.get("seen") else []
+    facts += [("Source", escape(one["source"]))] if one["source"] else []
     facts += [("Date", escape(one["date"]))] if one["date"] else []
     facts += [("Link", link)] if one["link"] or one["kind"] in LINKED else []
     facts += [("Printed on", escape(", ".join(row["file"] for row in one["files"])))] if one["kind"] not in LISTED else []
@@ -736,7 +767,7 @@ def page(folder, target):
     own = STYLE + ("main{width:min(100% - 2.4rem,72rem)}.spread{display:grid;gap:1.5rem 2.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}"
                    ".shots{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.shots>:first-child{grid-column:1/-1}.shot{background-size:cover;width:100%;position:relative}"
                    ".must{position:absolute;box-sizing:border-box;border:3px solid #0c1512;outline:2px solid #f4efe4}"
-                   "main>section.card{padding:2rem 0 2.4rem;margin-top:1.6rem}.sources>li{border-top:0;padding-top:0}@media(max-width:48rem){.spread{grid-template-columns:minmax(0,1fr)}}") + (f":root{{{';'.join(kept)}}}" if kept else "")
+                   "main>section.card{padding:2rem 0 2.4rem;margin-top:1.6rem}.sources>li{border-top:0;padding-top:0}.near{opacity:.85}@media(max-width:48rem){.spread{grid-template-columns:minmax(0,1fr)}.shots{order:2;grid-template-columns:repeat(3,minmax(0,1fr))}.shots>:first-child{grid-column:auto}}") + (f":root{{{';'.join(kept)}}}" if kept else "")
     how = (f'<p>Open each link, read the sentence, and answer the cards one after another, at a keyboard:<br><code>python3 scripts/covers/bill_cards.py FOLDER --sit --by&nbsp;"YOUR&nbsp;NAME"</code></p>' if drawn else
            "<p>The maker stopped before it drew anything:</p><ul>" + "".join(f"<li>{escape(line)}</li>" for line in held or ["it left no reason"]) + "</ul>")
     return write_private_html(path, f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{PRIVATE_MARKER}<meta name="viewport" content="width=device-width,initial-scale=1">

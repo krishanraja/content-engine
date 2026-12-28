@@ -63,10 +63,15 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         out = self.base / ("out-" + "-".join(previous.values()))
         return out, make_covers.build(self.base, out, list(systems), look="news-bill")
 
+    def without_a_picture_on_wide_covers(self):
+        """A piece with a picture shows it on its wide covers. One whose picture is for the tall covers alone sets its quote there."""
+        self.facts["image_led"]["stills"] = {"vertical": self.facts["image_led"]["stills"]["existing"]}
+
     def test_a_long_source_line_never_pushes_the_mark_under_the_length_badge(self):
         self.facts["sources"]["s1"][0] = "The Journal of Everyday Work, 13 October 2026: A worker built a board"
         self.facts["image_led"].update(proof_caption="The Journal of Everyday Work, 13 October 2026",
                                        proof_quote="A worker built a board so the team can compete to be the top user")
+        self.without_a_picture_on_wide_covers()
         out, record = self.build({}, ("wide",))
         self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("evidence", "passed", []))
         self.assertEqual([row["safe_area"] for row in record["files"]], [[], []])
@@ -87,8 +92,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertGreater(min(wide[:-1]), 140, wide)   # "price" alone is 105
 
     def test_both_sets_pass_every_gate_and_the_reported_boxes_are_the_ink(self):
-        for previous, families in (({}, {"wide": "evidence", "vertical": "receipt"}),
-                                   ({"wide": "evidence", "vertical": "receipt"}, {"wide": "number", "vertical": "figure"})):
+        for previous, families in (({}, {"wide": "number", "vertical": "receipt"}),
+                                   ({"wide": "number", "vertical": "receipt"}, {"wide": "object", "vertical": "figure"})):
             out, record = self.build(previous)
             with self.subTest(families=families):
                 self.assertEqual(record["issues"], [])
@@ -218,7 +223,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["thumbs"]["headline"] = ["IT"]
         _, record = self.build({}, ["vertical"])
         self.assertEqual(record["status"], "held")
-        self.assertRegex(" ".join(record["issues"]), '"IT" fills [0-9]+% of the width and the least is 70%: use a longer headline')
+        self.assertRegex(" ".join(record["issues"]), '"IT" fills [0-9]+% of the width and the least is 85%: use a longer headline')
 
     def test_a_long_headline_breaks_where_its_sentence_does_and_a_maker_can_overrule_it(self):
         self.facts["cover"]["headline"] = ["When an AI agent does your shopping, who gets paid?"]
@@ -229,7 +234,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.assertEqual((record["families"], record["issues"]), ({"wide": "object"}, []))
         # Ten words over half a page of photograph take two lines, and these part "your" from its noun: a person is told.
         self.assertRegex(" ".join(record["warnings"]), 'substack: the headline breaks between "your" and "shopping,". Set image_led.breaks.substack')
-        self.facts["image_led"]["wide_headline"] = {"substack": "When an AI shops, who gets paid?"}
+        self.facts["image_led"]["wide_headline"] = {"substack": "If an AI shops, who gets paid?"}
         _, record = self.build({"wide": "number"}, ["wide"])
         self.assertEqual(record["issues"], [])
         self.assertNotIn("the headline breaks between", " ".join(record["warnings"]))
@@ -243,11 +248,35 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         row = next(r for r in record["files"] if r["format"] == "substack")
         self.assertEqual([line.lower() for line in row["lines"][:2]], [line.lower() for line in fixed])
 
+    def test_a_picture_stays_when_only_a_line_break_is_weak_and_its_page_says_where_the_headline_is_from(self):
+        self.facts["cover"]["headline"] = ["When an AI agent does your shopping, who gets paid?"]
+        self.facts["image_led"]["wide_headline"] = {}
+        out, record = self.build({"wide": "number"}, ["wide"])
+        self.assertEqual((record["families"]["wide"], record["issues"]), ("object", []))
+        self.assertTrue(all(row["layout"] in ("full", "side") and row["picture"] for row in record["files"]), record["files"])
+        for row in record["files"]:
+            self.assertIn("Source: The Journal, 9 April 2026", json.dumps(row["claims"]))
+
+    def test_a_quote_that_leaves_its_page_empty_gives_way_to_the_headline_and_says_so(self):
+        self.without_a_picture_on_wide_covers()
+        _, record = self.build({}, ["wide"])
+        self.assertEqual((record["families"]["wide"], record["status"]), ("evidence", "passed"))
+        self.assertEqual({row["layout"] for row in record["files"]}, {"headline"})
+        self.assertRegex(" ".join(record["notes"]), "the quote is not on this cover, so its headline stands alone. The quote's shortest line fills [0-9]+% of the measure")
+
+    def test_a_short_headline_on_the_first_slide_takes_two_large_lines(self):
+        self.facts["thumbs"]["headline"] = ["WHO GETS PAID?"]
+        _, record = self.build({"vertical": "receipt"}, ["vertical"])
+        row = next(row for row in record["files"] if row["format"] == "carousel")
+        self.assertEqual((record["issues"], len(row["lines"])), ([], 2))
+        self.assertGreater(row["headline"]["px"], 200)
+
     WARNER = ("v6, a new generation of music models developed with our industry partners, including Warner Music Group, BMG and Believe")
 
     def quote(self, words, mark, fmt, family, side=None, whole=None, step=None):
         """How one cover breaks a quote: each line's share of its box, and how many lines the highlight takes."""
-        self.facts["image_led"].update(proof_quote=words, proof_sentence=whole or words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
+        # A quote that says "our" names who is speaking in the line under it.
+        self.facts["image_led"].update(proof_by="The Journal", proof_quote=words, proof_sentence=whole or words, proof_quote_wide=words if len(words) <= 70 else None, proof_mark=mark)
         page_file = self.base / "page.html"
         html = news_bill.document(on_record(self.facts), self.base, fmt, family, self.base / "scene.png", None, side)[0]
         page_file.write_text(html if step is None else list(news_bill.leaner(html))[step], encoding="utf-8")
@@ -274,15 +303,6 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
             finally:
                 browser.close()
 
-    def test_a_highlight_beside_the_headline_stands_on_two_lines_at_most(self):
-        # Fortune's "AI agents to work for hours" stood as "AI", "agents to work" and "for hours", three scraps of one clause.
-        words = "Some employees have put AI agents to work for hours"
-        self.facts["image_led"]["wide_headline"] = {"youtube": "They faked AI use.", "substack": "Meta staff were ranked by AI use. They gamed it."}
-        self.facts["sources"]["s1"][0] = "The Journal, 9 April 2026: A Meta worker built a board"   # a headline names only who the sources name
-        for name, step in ((name, step) for name in ("youtube", "substack") for step in (None, 0, 2, 4, 6, 8, 10)):   # each size the 160 px gate may ask for
-            with self.subTest(name, step=step):
-                self.assertLessEqual(self.quote(words, "AI agents to work for hours", name, "evidence", "side", words + " to maximize their token usage.", step)["marks"], 2)
-
     def test_a_quote_breaks_evenly_and_never_through_its_highlight(self):
         # The 12 October quote: its first line stood at 22% of the measure, "v6, a new", and its highlight was cut in two.
         (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0 0h70v30h30v70H0z"/></svg>')
@@ -294,11 +314,17 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                 ("developed with our industry partners, including Warner Music Group", "including Warner Music Group", "substack", "evidence"),
                 ("the share of tasks has fallen particularly sharply", "fallen particularly sharply", "youtube", "evidence")):
             with self.subTest(words=words, fmt=fmt):
-                # Across the full width. Beside a headline the clause may take two lines, for the size (the test above).
-                set_as = self.quote(words, mark, fmt, family, "full" if family == "evidence" else None)
+                set_as = self.quote(words, mark, fmt, family, "quote" if family == "evidence" else None)
                 # No line of it holds one word, and for that a long clause may run on to a second line of the shallow first slide.
                 self.assertLessEqual(set_as["marks"], 2 if fmt == "carousel" else 1)
                 self.assertGreaterEqual(min(set_as["fill"][:-1] or [1]), .6, set_as)
+
+    def test_a_true_quote_whose_highlight_fits_no_line_turns_it_once_and_is_never_refused(self):
+        # The 5 October quote was refused on the first slide and the tall cover: no setting kept its highlight on one line without a lone word.
+        words = "Amazon blocks Meta's Muse and accuses Perplexity of misleading a court"
+        for fmt in ("carousel", "vertical"):
+            with self.subTest(fmt):
+                self.assertLessEqual(self.quote(words, "blocks Meta's Muse", fmt, "receipt")["marks"], 2)
 
     def test_a_lilac_number_cover_is_drawn_from_a_common_photograph_size(self):
         self.facts["subchannel"] = "under.the.hood"
@@ -406,9 +432,16 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         self.facts["image_led"]["figure"] = {"value": "9%", "source": "s1",
                                              "caption": "fewer junior jobs in the roles that the newest models can already do most of the work in, by the company's own count of its data over "
                                                         "the last year, and fewer still among the people who were hired straight from a university course"}
+        # A caption no page can hold gives way to the headline over the same picture (round ten); it used to hold the set.
+        self.facts["image_led"]["figure"]["caption"] += ", and fewer again among the people who came to the work from another trade in the same year"
         _, record = self.build({"wide": "evidence"}, ["wide"])
+        self.assertEqual((record["status"], record["issues"]), ("passed", []))
+        passed = [said for row in record["files"] for said in row["passed_over"].values()]
+        self.assertRegex(" ".join(passed), r"figure caption overflows at the smallest size .*[0-9]+ characters")
+        # On the tall covers there is no such page, so there the set is still held, and the field and the room are named.
+        _, record = self.build({"vertical": "receipt"}, ["vertical"])
         self.assertEqual(record["status"], "held")
-        self.assertRegex(record["issues"][0], r"figure caption overflows at the smallest size .*[0-9]+ characters")
+        self.assertRegex(" ".join(record["issues"]), r"figure caption overflows at the smallest size .*[0-9]+ characters")
 
     def test_an_object_stands_whole_and_large_beside_its_words(self):
         clear = Image.new("RGBA", (700, 900), (0, 0, 0, 0))

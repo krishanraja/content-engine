@@ -194,6 +194,8 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
                 facts, still = covers.on_record(self.facts), self.base / record["file"]
                 drawn = 0
                 for layout, picture in news_bill.pages(facts, self.base, fmt, family, still):
+                    if layout == "headline":   # the page with no picture has no picture box
+                        continue
                     with self.subTest(fmt=fmt, family=family, layout=layout, kind=kind):
                         (self.base / "page.html").write_text(news_bill.document(facts, self.base, fmt, family, picture, None, layout)[0], encoding="utf-8")
                         width, height = covers.OUTPUTS[fmt][1]
@@ -261,7 +263,7 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
         ImageDraw.Draw(thin).rectangle((150, 100, 350, 1300), fill=(200, 150, 42, 255))
         thin.save(self.base / "mic.png")
         for family in ("number", "object"):
-            self.assertEqual(news_bill.wide_layouts(self.facts, family, self.base / "mic.png"), ("side",))
+            self.assertEqual(news_bill.wide_layouts(self.facts, family, self.base / "mic.png"), ("side", "headline") if family == "object" else ("side",))
         self.facts["cover"]["proof"]["alt"] = "The board, described"
         out, record = self.build("mic.png", None, {"wide": "number"}, ("wide",))
         self.assertEqual((record["status"], record["issues"]), ("passed", []))
@@ -338,13 +340,17 @@ class TheWordsRoundIt(unittest.TestCase):
         _, record = self.piece.build({"wide": "evidence", "vertical": "receipt"})
         self.assertEqual(record["status"], "held")
 
-    def test_a_quote_too_long_for_a_wide_cover_gives_way_to_the_number_and_says_so(self):
+    def test_a_quote_too_long_for_a_wide_cover_gives_way_to_the_headline_and_says_so(self):
+        """Without a picture a wide cover is the source's words, or the headline alone where those are too many (round ten). It used
+        to be the number over a picture, and a piece with a picture takes that page now however short its quote is."""
         long = "A worker built a very long board indeed so that every last member of the team can compete to be the top user"
         self.facts["cover"]["proof"]["alt"] = f"The Journal, 9 April 2026: {long}"
         del self.facts["image_led"]["proof_quote_wide"]
+        self.facts["image_led"]["stills"] = {"vertical": self.facts["image_led"]["stills"]["existing"]}
         self.assertGreater(len(long), cover_facts.WIDE_QUOTE)
         _, record = self.piece.build({}, ("wide",))
-        self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("number", "passed", []))
+        self.assertEqual((record["families"]["wide"], record["status"], record["issues"]), ("object", "passed", []))
+        self.assertEqual({row["layout"] for row in record["files"]}, {"headline"})
         self.assertRegex(" ".join(record["notes"]), "70")
 
     def test_a_caption_a_few_letters_too_long_for_the_big_picture_says_how_many(self):

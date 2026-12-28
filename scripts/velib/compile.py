@@ -1391,7 +1391,7 @@ def landing_said(beats: list, words: list, claims: list | None = None) -> list[s
                     claims.append(card)
                 out.append(f'compare landing.{key} with what he says: "{text}", where he says {" and ".join(json.dumps(line, ensure_ascii=False) for line in his)}. {card["wording"]["lead"]}')
     if own and claims is not None:
-        claims.append(bill_printed.card(list(dict.fromkeys(own))))
+        claims.append(bill_printed.card(list(dict.fromkeys(own)), (spoken, ''), 'What he says'))
     return out
 
 

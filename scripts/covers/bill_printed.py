@@ -140,9 +140,14 @@ def unclaimed(page, claims, also=()):
     return list(out.values())
 
 
-def card(words):
-    """The claim of one file for the lines of ours it prints."""
-    return bill_cards.card("own", " / ".join(words), lines=words)
+def card(words, article=None, whose="The article"):
+    """The claim of one file for the lines of ours it prints. `article` is (its sentences, its link: bill_records.article): each line stands
+    over the nearest one, because a reader who is only asked "does the article say it?" says yes. `whose` names what those sentences are
+    from: a video's are what he says in the cut."""
+    import bill_records
+    said, link = article or (None, "")
+    doubts = [] if said or article is None else ["the piece records no article to compare these with. Open the one it was published as and find each line in it"]
+    return bill_cards.card("own", " / ".join(words), lines=words, link=link, doubts=doubts, near={line: bill_records.closest(line, said) for line in words} if said else None, nearest=whose)
 
 
 def names(line, field, known):
@@ -155,12 +160,12 @@ def names(line, field, known):
                                 "in that source's `facts`, or leave the name out")
 
 
-def claim(page, claims, known, where="this page", also=()):
+def claim(page, claims, known, where="this page", also=(), article=None):
     """[the claim for a page's own lines], or [] for a page that prints none. Each is held to the names the piece has on record."""
     found = unclaimed(page, claims, also)
     for line in found if known is not None else ():   # None where the maker has held the names already
         names(line, where, known)
-    return [card(found)] if found else []
+    return [card(found, article)] if found else []
 
 
 def headings(page, house=()):

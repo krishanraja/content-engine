@@ -251,6 +251,9 @@ class Tricks(unittest.TestCase):
             def change(f):
                 f['cover']['proof']['alt'] = f'The Journal, 9 April 2026: {quote}'
                 f['image_led'].update(proof_quote=quote, proof_quote_wide=short, proof_mark=clause)
+                # A piece with a picture takes the picture page (round ten), so a quote page is a piece without one.
+                f['image_led'].pop('stills', None)
+                f.pop('still', None)
             return change
         for quote, short in (('A judge said the board was unlawful and it was shut in a week', 'lawful and it was shut in a week'),
                              ('A judge said the board was unlawful and it was shut in a week', 'the board was un'),

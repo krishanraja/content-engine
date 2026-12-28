@@ -266,10 +266,10 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                 self.one('carousel-nb-document', {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026',
                                                   'quote': {'words': words, 'sentence': words, 'source': 's1', 'mark': 'a fast start'}})
 
-    def look(self, slide, script, cap=None):
+    def look(self, slide, script, cap=None, hold=False):
         """What `script` reads off one filled slide's page, once the page has set itself."""
         page_file = self.base / 'look.html'
-        page_file.write_text(bc.document(slide, on_record(self.facts), '#FF6A4D', **({'cap': cap} if cap else {})), encoding='utf-8')
+        page_file.write_text(bc.document(slide, on_record(self.facts), '#FF6A4D', **({'cap': cap} if cap else {}), hold=hold), encoding='utf-8')
         with sync_playwright() as play:
             browser = play.chromium.launch()
             try:
@@ -325,8 +325,19 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         for logo in ('plain.svg', 'fine.svg', 'wide.svg'):
             self.facts['cover'].update(rows=[{'name': 'Grammys', 'logo': logo}], strip=[])
             slide = self.filled('carousel-nb-why', {'headline_1': 'The Grammys could not file it', 'body_1': 'Out for the writing, maybe in for the singing'})
-            found[logo] = self.look(slide, shown, 110)[0]
+            # Held at its cap, where its lines leave room for a mark: let go, they are set larger, meet both edges and need none.
+            found[logo] = self.look(slide, shown, 110, True)[0]
+            self.assertEqual(self.look(slide, shown, 110)[0], 0)
         self.assertEqual(found, {'plain.svg': 1, 'fine.svg': 0, 'wide.svg': 0})
+
+    def test_a_turned_quote_slide_puts_its_headline_over_the_quote(self):
+        # Drawn only when the front cover looks like the slides after it (bill_carousel.draw).
+        slide = self.filled('carousel-nb-document', {'headline_1': 'They gamed it.', 'source': 'The Journal, 9 April 2026'})
+        tops = "() => ['[data-bill]', '[data-field=quote]'].map(at => document.querySelector(at).getBoundingClientRect().top)"
+        headline, quote = self.look(slide, tops)
+        self.assertGreater(headline, quote)
+        headline, quote = self.look({**slide, 'turned': True}, tops)
+        self.assertLess(headline, quote)
 
     def test_the_labels_of_a_scale_never_run_together(self):
         chart = lambda label: {'headline_1': '40 of 60', 'body_1': f'{label} were made by a machine',

@@ -757,7 +757,7 @@ def wording(printed, recorded):
 KNOWN = {"Google": ("Google", "Gemini", "YouTube", "DeepMind", "Waymo", "Alphabet"), "Meta": ("Meta", "Facebook", "Instagram", "WhatsApp", "Llama", "Zuckerberg"),
          "OpenAI": ("OpenAI", "ChatGPT", "Sora", "Codex", "Altman"), "Anthropic": ("Anthropic", "Claude"),
          "Microsoft": ("Microsoft", "Copilot", "GitHub", "LinkedIn"), "Amazon": ("Amazon", "Alexa", "AWS"), "Apple": ("Apple", "Siri", "iPhone"),
-         "xAI": ("xAI", "Grok"), "X": ("Twitter",), "Tesla": ("Tesla",), "Nvidia": ("Nvidia",), "Netflix": ("Netflix",), "Disney": ("Disney",),
+         "xAI": ("xAI", "Grok"), "X": ("Twitter",), "Tesla": ("Tesla",), "Nvidia": ("Nvidia",), "Netflix": ("Netflix",), "Disney": ("Disney", "Disneyland"),
          "Spotify": ("Spotify",), "Deezer": ("Deezer",), "Suno": ("Suno",), "Udio": ("Udio",), "Perplexity": ("Perplexity",), "Midjourney": ("Midjourney",),
          "Mistral": ("Mistral",), "DeepSeek": ("DeepSeek",), "ByteDance": ("ByteDance", "TikTok"), "Samsung": ("Samsung",), "IBM": ("IBM",), "Oracle": ("Oracle",),
          "Salesforce": ("Salesforce", "Slack"), "Adobe": ("Adobe",), "Uber": ("Uber",), "Shopify": ("Shopify",), "Duolingo": ("Duolingo",),

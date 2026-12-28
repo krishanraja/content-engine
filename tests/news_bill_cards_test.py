@@ -39,10 +39,12 @@ class Cards(unittest.TestCase):
         self.facts["thumbs"]["headline"] = ["Video hook", "again"]
         self.facts["image_led"]["figure"].update(value=["3 of 60"], caption="sessions had the wrong data", sentence="Novices found the wrong data in 3 of 60 sessions.")
         self.facts["image_led"]["previous_published"] = {"families": {"wide": "number", "vertical": "receipt"}}
+        # Its picture is for the tall covers alone: a piece with a picture for its wide ones shows it there, and no quote.
+        self.facts["image_led"]["stills"] = {"vertical": self.facts["image_led"]["stills"]["existing"]}
         self.facts["image_led"]["figure"]["caption"] = "sessions with the wrong data"
 
     def drawn(self, name="made", look="news-bill"):
-        record, _ = self.piece.render(self.base / name, look)
+        record, _ = self.piece.render(self.base / name, look, {"file": "scene.jpg", "how": "crop", "scale": .5})   # as a real browser says it
         self.assertEqual(record["issues"], [])
         return self.base / name, record
 

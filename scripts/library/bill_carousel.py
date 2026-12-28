@@ -152,7 +152,7 @@ def _quote(facts, row, slot, item_id):
                         'name fewer words, so the highlight points at something')
     title, address = cover_facts.source_entry(sources[source])
     return {'words': words, 'mark': mark, 'source': source, 'source_entry': title, 'address': address, 'sentence': known['whole'],
-            'cut': known['cut'], 'left_out': known['left_out'], **({'keep': keep} if keep else {})}
+            'cut': known['cut'], 'left_out': known['left_out'], 'by': _plain(given.get('by') if own is not None else art.get('proof_by')), **({'keep': keep} if keep else {})}
 
 
 def _cuts(quote):
@@ -162,9 +162,9 @@ def _cuts(quote):
 
 
 def _said(quote) -> str:
-    """The quote as the slide prints it: in quotation marks with three dots wherever the source's words were left out."""
+    """The quote as the slide prints it: always in quotation marks, with three dots wherever the source's words were left out."""
     before, after = _cuts(quote)
-    return '\u201c' + '\u2026' * before + quote['words'] + '\u2026' * after + '\u201d' if before or after else quote['words']
+    return '\u201c' + '\u2026' * before + quote['words'] + '\u2026' * after + '\u201d'
 
 
 def _outlet(facts, line, source, item_id):
@@ -302,11 +302,12 @@ def _labels(data) -> set[str]:
     return {word for word in re.findall(r'[^\W_]+|%', _typeset(said).casefold())}
 
 
-def claims_on(slide, facts, page) -> list[dict]:
+def claims_on(slide, facts, page, base=None) -> list[dict]:
     """What a named reader answers for a slide, from the page as it is printed: the cards of its figure, quote and picture, with the
     labels of a scale on the figure's own, and one for every other line on the page, which is a line of ours (bill_printed.py)."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
     import bill_printed
+    import bill_records
     import cover_facts
     claims = [dict(one) for one in slide.get('claims') or []]
     data, quote = slide.get('data'), slide.get('quote')
@@ -319,7 +320,7 @@ def claims_on(slide, facts, page) -> list[dict]:
     more = [row['sentence'] for row in (data, quote) if row and row.get('sentence')]
     entries = [line for entry in (facts.get('sources') or {}).values() for line in cover_facts.source_entry(entry)]
     return claims + bill_printed.claim(page, claims, [*bill_printed.on_file(facts), *more, *entries], slide['template'],
-                                       also=[str(slide['why']['n'])] if slide.get('why') else ())
+                                       also=[str(slide['why']['n'])] if slide.get('why') else (), article=bill_records.article(facts, base))
 
 
 def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[dict]]:
@@ -330,6 +331,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
     import bill_letters
     import bill_picture
     import bill_printed
+    import bill_records
     import bill_truth
     import cover_facts
     sources, text, slots = facts.get('sources') or {}, slide['text'], slide['item']['slots']
@@ -356,11 +358,24 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         return out
     backed = sources[data['source']] if data else sources[quote['source']] if quote else None
     bill_truth.check_outlets(claim, [backed] if backed is not None else list(sources.values()), item_id)
+    pictured = [' '.join(str(photo['record'].get(key) or '') for key in ('shows', 'artist', 'file_page')) for photo in slide['images'].values()]
+    marked = [name for name, _ in [*(slide.get('logos') or []), *([slide['company']] if slide.get('company') else [])]]
+    owned = [row['name'] for row in [*((facts.get('cover') or {}).get('rows') or []), *((facts.get('cover') or {}).get('strip') or [])] if row.get('name')]
+
+    def crossed(said):
+        """The lines for a picture or a mark of one company beside a figure or a quote of another."""
+        rows = [('picture', shows) for shows in pictured] + ([('mark', ' '.join(marked))] if marked else [])
+        two = [(what, bill_records.crossed(what, shows, said, claim, owned)) for what, shows in rows if shows.strip()]
+        return [f"the {what} is {pair[0]}'s and the claim is {pair[1]}'s: check that nobody takes the one for the other" for what, pair in two if pair]
     if quote:
+        unnamed = bill_records.speaker_missing(quote['words'], f"{claim} {text.get('source') or quote.get('outlet') or ''}", quote.get('by'), 'quote.by')
+        if unnamed:
+            raise BillError(f'{item_id}.source: {unnamed}')
         routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
-        mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
+        mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']}), *crossed(f"{quote.get('by') or ''} {quote['words']}".strip())]
         doubts += mine
-        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:], credit=_typeset(text.get('source') or quote.get('outlet') or '')))   # the card marks what was left out
+        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:], credit=_typeset(text.get('source') or quote.get('outlet') or ''),
+                                     got=bill_records.got_line(sources[quote['source']]), page=claim))   # the card marks what was left out
     if data:
         # From the start of the figure's own sentence ("Up 9%"), unless another amount stands before it there.
         at = claim.find(data['said'])
@@ -369,6 +384,8 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         own = claim[opens:]
         same, mine = bill_truth.check_figure(own, backed, f'{item_id}.headline_1', data['sentence'], lines(data['source']), whole=False, owned=bill_truth.ours(facts))
         routine, doubts = routine + same, doubts + mine
+        mine = [*mine, *crossed(own)]
+        doubts += crossed(own)
         asked = [*mine]
         if data.get('whole'):
             asked.append(f'the bar is drawn as {data["said"]} out of {data["whole"]["number"]} ({data["whole"]["words"]}): check that the source counts it out of the same whole')
@@ -396,8 +413,9 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         given = [named(line, data['source']) for line in bill_truth.in_record(own, lines(data['source']), data['sentence'])] if data else []
         given += [named(line) for line in bill_truth.in_record(rest, lines()) if line not in [one[0] for one in given]] if any(bill_truth.counts(q) for q in bill_truth.amounts(rest)) else []
         first = given[0] if given else (None, *(cover_facts.source_entry(backed) if data else ('', '')))
+        behind = backed if data else next((entry for key, entry in sources.items() if first[0] and first[0] in lines(key)), None)
         cards.append(bill_cards.card('figure' if data else 'words', claim, *first, doubts=[*(asked if data else []), doubt], also=given[1:],
-                                     credit=_typeset(text.get('source') or '') if data else ''))
+                                     credit=_typeset(text.get('source') or '') if data else '', got=bill_records.got_line(behind) if behind is not None else None))
     marks = slide.get('logos') or []
     for name, path in [*marks, *([slide['company']] if slide.get('company') else [])]:
         whose = bill_truth.check_logo_file(name, path, item_id)
@@ -407,7 +425,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
             cards.append(bill_cards.card('mark', name, doubts=[whose] if whose else [], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
-        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], source=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or '', credit=_typeset(text.get('credit') or '')))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], seen=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or '', credit=_typeset(text.get('credit') or '')))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -513,8 +531,8 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                         cut = bill_picture.cutout_of(record)
                     except (ValueError, OSError) as error:
                         raise BillError(f'{item_id}.{name}: {error}') from None
-                    slide['images'][name] = {'src': src, 'position': position, 'subject': record.get('subject'), 'credit': credit,
-                                             'cutout': cut and {'src': (base / cut[0]).resolve(), 'position': position, 'subject': None, 'credit': credit}}
+                    slide['images'][name] = {'src': src, 'position': position, 'subject': record.get('subject'), 'credit': credit, 'record': record,
+                                             'cutout': cut and {'src': (base / cut[0]).resolve(), 'position': position, 'subject': None, 'credit': credit, 'record': record}}
                 elif role in ('data', 'meter'):
                     continue
                 else:
@@ -777,7 +795,7 @@ def _companion(slide):
     return {'beside': 'data-beside="company" data-share=".5"' if lead else '', 'company': _company(*lead) if lead else ''}
 
 
-def _picture(photo, least, room='0,60,40,60', stand=''):
+def _picture(photo, least, room='0,60,40,60', stand='', order=''):
     """The story's picture, whole by the covers' own rule (bill_picture.py): a photograph runs to the page's edges round its
     subject, an object cut out on nothing stands on the ground inside `room`."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
@@ -785,7 +803,7 @@ def _picture(photo, least, room='0,60,40,60', stand=''):
     src, box = escape(photo['src'].as_uri()), bill_picture.cut_out(photo['src'])
     said = (f'class="ph cut" data-cut="{",".join(map(str, box))}" data-in="{room}"' if box else
             f'class="ph" {bill_picture.attributes(photo["src"], photo, photo["position"])} data-zoom')
-    return (f'<div class="grow {stand if box else ""}" data-give="{least}" style="min-height:{least}px;position:relative;overflow:hidden">'
+    return (f'<div class="grow {stand if box else ""}" data-give="{least}" style="{order}min-height:{least}px;position:relative;overflow:hidden">'
             f'<img {said} src="{src}"></div>')
 
 
@@ -948,8 +966,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         for phrase in slide['quote'].get('keep') or []:
             words = bill_truth.held(words, _typeset(phrase))
         data['quote'] = _marked(words, slide['quote']['mark'])
-        if before or after:
-            data['quote'] = '\u201c' + '\u2026' * before + data['quote'] + '\u2026' * after + '\u201d'
+        data['quote'] = '\u201c' + '\u2026' * before + data['quote'] + '\u2026' * after + '\u201d'
     if 'body_1' in text and item['slots']['body_1']['role'] == 'body':
         data['body_1'] = _heavy(text['body_1'], slide.get('mark'))
     logos = slide.get('logos') or []
@@ -1003,7 +1020,9 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
     if item['id'] in ('carousel-nb-document', 'carousel-nb-howto-step'):
         data['source'] = _source_row(text['source'])
     if item['id'] == 'carousel-nb-document':
-        data.update(_companion(slide))
+        turned = slide.get('turned')
+        data.update(_companion(slide), band_order='0' if turned else '2', paper_foot='padding-top:52px;padding-bottom:84px' if turned else 'padding-top:84px;padding-bottom:56px',
+                    band_foot='padding-top:84px;padding-bottom:72px' if turned else 'padding-top:64px;padding-bottom:100px')
         if not hold:
             # Its band is the tallest a headline has inside the set, so its words may stand over the set's own cap. The deck check
             # reads the middle headline of the slides, and draw() holds this one down where that lands too high.
@@ -1012,8 +1031,9 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         n, of = slide['why']['n'], slide['why']['of']
         photo = slide['images'].get('photo_1')
         visual, data['words_on'] = '', ''
+        over = bool(photo and slide.get('turned'))
         if photo:
-            visual = _picture(photo, 300)
+            visual = _picture(photo, 300, *(('44,60,0,60', '') if over else ()), order='order:-1;' if over else '')
         elif logos:
             # bill-fit.js sets the marks: each by its own ink and the same area, in the one or two rows that fill the measure.
             each = ''.join(f'<div class="mask" role="img" aria-label="{escape(name)}" data-shape="{_aspect(path):.4f}" ' + _logo(path, '') + '></div>'
@@ -1042,10 +1062,14 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         level = level or 290
         tall = level - AROUND
         wide = min(560, round(of * .5 * tall + .24 * tall))
-        data.update(meter=meter(n, of, wide, tall), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '46px' if visual else '86px',
+        data.update(meter=meter(n, of, wide, tall), number=str(n), lower=lower, visual=visual, foot='20px' if slide.get('data') else '84px' if over else '46px' if visual else '86px',
                     words='0' if photo or slide.get('data') else '1' if logos else '.6',
-                    band=f'flex:0 0 {level}px', meter_give=str(level), meter_width=f'{wide}px')
+                    band=f'flex:0 0 {level}px' + ';order:-2' * over, meter_give=str(level), meter_width=f'{wide}px')
         data.update(_companion(slide) if not logos else {'beside': '', 'company': ''})
+        if not hold:
+            # A line a little taller than the set's own cap lets the others meet both edges ("nobody needed the tasks, / only the tokens").
+            # The deck check reads the middle headline of the slides, and draw() holds this one down where that lands too high.
+            data['cap'] = str(round(cap * 1.25))
     if item['id'] == 'carousel-nb-close':
         data['s3h'] = _s3h()
     if 'credit' in item['slots']:
@@ -1146,7 +1170,7 @@ def _cured(slide, found, stands):
     return f'{found}. Nothing this slide takes was found that puts it right: give these words another slide'
 
 
-def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', first: int = 2, cap: int | None = None, hold: tuple = ()) -> list[dict]:
+def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', first: int = 2, cap: int | None = None, hold: tuple = (), base: Path | None = None) -> list[dict]:
     """Draw each slide to carousel/slide-NN.png, checking the fitted page as it is drawn. Returns one record a slide.
     `hold` names the slides whose headline keeps to `cap` on every line; the others may land a little over their own."""
     from playwright.sync_api import Error as BrowserError, sync_playwright
@@ -1312,7 +1336,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:
                     problems.append(f'slide {n} ({slide["template"]}): the words do not fit the page at their smallest size')
-                claims = [one for one in claims_on(slide, facts, printed) if one['kind'] != 'mark' or one['words_added'][0] not in gone]
+                claims = [one for one in claims_on(slide, facts, printed, base) if one['kind'] != 'mark' or one['words_added'][0] not in gone]
                 bill_cards.mark(output, claims)
                 records.append({'slide': n, 'template': slide['template'], 'file': f'carousel/slide-{n:02d}.png',
                                 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
@@ -1344,8 +1368,32 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
         tallest = max(96, int((head - 2) / bars_set['cover']['headline_ratio']))
         if head and heads[middle][0] > tallest:
             close = {r['slide'] for r in records if r['template'].endswith('-close')}
-            low, high = sum(px <= tallest for px, _ in heads), [n for px, n in heads if px > tallest and n not in close]
-            return draw(drawn, facts, out_dir, set_name, first, tallest - 3, tuple(high[:middle + 1 - low]))
+            # The number slide goes last: its figure fills the page whatever the cap is.
+            number = {r['slide'] for r in records if r['template'].endswith('-chart')}
+            low, high = sum(px <= tallest for px, _ in heads), sorted((n for px, n in heads if px > tallest and n not in close), key=lambda n: n in number)
+            return draw(drawn, facts, out_dir, set_name, first, tallest - 3, tuple(high[:middle + 1 - low]), base)
+    # A front cover may not look like the slides after it, and one of them can open where the cover's headline stands. The quote's page
+    # is then turned over, its headline on top, and a reason's picture goes over its words, as few as put them apart.
+    if not problems and heads and cover.is_file() and not any('turned' in slide for slide in drawn):
+        alike = lambda: any('the cover differs from the body cards' in said for said in
+                            carousel_layout.problems([str(path) for path in [cover, *(target / f'slide-{r["slide"]:02d}.png' for r in records)]])[0])
+        quote = lambda slide: slide['item']['id'].endswith('-document')
+        reason = lambda slide: 'why' in slide and slide['images'].get('photo_1')
+        plans = []
+        for turns in (quote, reason, lambda slide: quote(slide) or reason(slide)):
+            turned = [{**slide, 'turned': True} if turns(slide) else slide for slide in drawn]
+            if turned != drawn and turned not in plans:
+                plans.append(turned)
+        if plans and alike():
+            for turned in plans:
+                try:
+                    tried = draw(turned, facts, out_dir, set_name, first, cap, hold, base)
+                except BillError:
+                    continue
+                if not alike():
+                    return tried
+            return draw([{**slide, 'turned': False} for slide in drawn], facts, out_dir, set_name, first, cap, hold, base)
+        return records
     if problems:
         raise BillError('the News Bill refused the carousel:\n  - ' + '\n  - '.join(problems))
     return records
@@ -1373,4 +1421,4 @@ def build(facts_file: Path, set_name: str, out_dir: Path, deck: dict | None = No
     (out_dir / 'library-pack.json').write_text(json.dumps(pack, indent=1, ensure_ascii=False), encoding='utf-8')
     if pack_only:
         return set_name, []
-    return set_name, draw(drawn, facts, out_dir, set_name)
+    return set_name, draw(drawn, facts, out_dir, set_name, base=Path(facts_file).parent)

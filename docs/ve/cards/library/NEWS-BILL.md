@@ -97,7 +97,7 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   story is a contest to be number one, and its picture is a trophy. At 160 px a cover needs 10% clear colour and
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
   lilac number cover needs a photograph with strong colour in it, and is refused in a plain sentence when it has not.
-  The easier way for a lilac piece is to record the source's own words, which gives it the evidence cover.
+  The easier way for a lilac piece is to record the source's own words and give its picture to the tall covers alone (`stills.vertical`), which gives it the quote page.
 - **What makes one good enough.** One strong subject, close, that a stranger names at 120 px wide. The cash register across
   "Who gets paid?" passes that test: one machine, filling the frame, and it is the story. A pale room with equipment in it
   does not: it passes every measure and says "a hospital, somewhere". Shrink the picture alone to 120 px and
@@ -147,8 +147,8 @@ the meaning moved. The code cannot open a page, so whether the page says what th
 
 ### Every slot
 
-Characters are counted with spaces. A bill has no shortest length in letters: **every line must fill at least 70% of
-the width**. A line that cannot takes the figure's caption or the company's mark beside it, and is refused when there is
+Characters are counted with spaces. A bill has no shortest length in letters: **every line of a cover and a
+first slide must fill at least 85% of the width**. A line that cannot takes the figure's caption or the company's mark beside it, and is refused when there is
 neither. A line within 10% of the width is set a little larger, so it lands on the edge. So for a two-word tall headline ("WHO GETS / PAID?"), give the company its logo in `cover.rows`.
 
 | Cover field in `cover-facts.json` | Least | Most |
@@ -163,6 +163,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `image_led.proof_keep` | none | a list of runs of the quote's words that stay on one line together, when the chosen break parts them (`["stalking horse purchaser"]`). On a slide it is `quote.keep` |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
 | `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. Both must be the ones the named source's own entry in `sources` gives: a publisher or a date that is not there is refused |
+| `image_led.proof_by` | none | who said the quote, when it says "we", "I" or "our". The name must stand in `proof_caption` too |
 | `image_led.logo_names` | none | the company whose mark stands beside words that name nobody, when the story has several (see Logos) |
 | `image_led.figure.before` | the word the source puts in front of it | 16 characters, "Over" or "Up to". It stands small in front of the figure on every cover. Needed when the source says the number was passed: "exceeded 60 trillion" is printed "Over 60 TRILLION" |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
@@ -276,6 +277,19 @@ series with its day, the site's address and the number of a numbered slide. A li
 company or a person no source of the piece names is refused: record the source's sentence that names it in that source's `facts`, or
 leave the name out. Code cannot be sure of the first word of a sentence, or of an unknown name in capitals, so the card asks there.
 
+**How the words were got.** Checks compare a cover with the piece's record, so a record written out from memory passes every one of them:
+two samples were false that way in December 2026. Each source in `sources` therefore says how its words were got, as an object with
+`"got": {"how": "copied", "by": "Ada Reed", "on": "2026-12-28"}`. `copied` means taken from the open page. Anything else, `typed` or no
+`got` at all, is said on the card in plain words ("these words may be from memory"). A record that names no reader or no day is refused.
+
+**The article beside our own words.** Give the piece its article: `"article": {"file": "<its text>", "link": "<where it is published>"}`. The card of our own words
+then links it and shows, under each line, the closest sentence in it, or "no sentence found". A shorter cover headline is compared with the
+published one (`headline`), and one that drops the words that limit the claim ("of its own humans") is refused.
+
+**One company's picture beside another company's number.** What a picture shows is recorded in its `shows`, in words ("The Disneyland sign"). When the picture or the
+mark is one company's and the figure or the quote is another's, the other company stands in the large words, or the page is refused; where it does stand there the card says so under
+"Look at this".
+
 **The words that limit a number** ("over", "under", "nearly", "about", "at least", "up to", "passed", "each", "per", "one", "all") are
 compared by what they say. One that differs from the recorded sentence, or that is left out, gets a "Look at this" line on its card.
 "50% AI of the new music" from "passed 50% of the new music" is one. It is never refused, because a fair line may drop one.
@@ -344,7 +358,8 @@ that nothing is left.
 
 The file is in this repository and must still have that sha256, so a result changed afterwards is no longer the source. The
 line on the page reads "Our own test, 23 October 2026". It takes the same cards as anybody else's page, and a recorded
-sentence that is not in the file word for word is said so on its card.
+sentence that is not in the file word for word is said so on its card. The card always shows the whole line of the file, with what was left
+out marked, and words that drop the line's subject or its limit are refused with the whole line in the message.
 
 **What this cannot do.** It does not judge what words mean, so whether a reworded line is fair rests on the reader of its
 card. It does not know whether a source's page says what the piece recorded: a sentence recorded wrong by hand passes every
@@ -366,7 +381,7 @@ that states a number has one too. A cut and an article figure keep theirs in a f
 
 - **In the order a busy person needs.** Our own words first, on one card, then reworded lines, then sentences cut short, then the
   source's own words, then pictures, then one single card for every company mark of the set, with each company on a line of its own.
-  A mark raises a doubt only when the words beside it, or its own file, name another company. A claim printed on five pictures is one card. The
+  A mark raises a doubt only when the words beside it, or its own file, name another company. A claim printed on five pictures is one card, and one photograph cropped three ways is one card. On a phone the words come before the pictures. The
   crop is asked about only when it cuts the subject the picture's record names. A set of covers takes two or three cards and
   a carousel two to five, on the ten real pieces tried on 28 December.
 - **A card shows the line that signs its words, as it is drawn** (`signed`). A quote's card asks: are these this person's own words, in this place, on this date?
@@ -443,7 +458,7 @@ address itself. Neither passes through this repository's scripts.
 |---|---|
 | `mark outside 34,0 to 1046,1350` | The page overflowed. It should not happen in this look: the words give way first. Keep the folder from `--review-dir` and report it with the facts |
 | `the headline is too long for this cover: its smallest line would be 79 px tall and the floor is 90 px` | The message names the field that holds this cover's headline. On YouTube and Substack it is `image_led.wide_headline.<format>`; on the tall covers and slide one it is `thumbs.headline` (or `cover.headline`, when the figure takes its headline from there). Put a shorter headline Krish approved in that field |
-| `"PAID?" fills 59% of the width and the least is 70%` | Name the company with its logo in `cover.rows`, or use a longer headline |
+| `"PAID?" fills 59% of the width and the least is 85%` | Name the company with its logo in `cover.rows`, or use a longer headline |
 | `name the clause to highlight` | Set `image_led.proof_mark` (or the slide's `quote.mark`) to a few words of the quote |
 | `covers 80% of the quote and the most is 60%` | Mark fewer words |
 | `The quote is 88 characters and a wide cover takes 70` | Set `image_led.proof_quote_wide` to a shorter run of the same words |
@@ -461,6 +476,11 @@ address itself. Neither passes through this repository's scripts.
 | `No licence is on record`, `The licence of the photograph ...` | See Photographs |
 | `The tall covers need a figure or the source's own words` | Add `image_led.figure` (its value, caption and source), or `image_led.proof_quote` with its source |
 | `The last published piece used the receipt cover on its tall covers` | The look never repeats a cover two pieces running: add the other kind, a figure or a quote, as the message says |
+| `leaves out "DeepSeek", which says who or what the line of our own test is about` | Print the name on that page, or quote the whole line |
+| `and the published headline goes on` | The shorter headline claims more than the published one. Use the published words |
+| `the line under it does not name who is speaking` | Record who said it in `image_led.proof_by` or `quote.by`, and name them in the line under the quote |
+| `Whoever sees the cover small reads it as Disney's` | The picture or the mark is one company's and the figure is another's. Use a figure about the first, or put the second in the large words |
+| `has a `got` that is not` | Write who read the page, how and on which day, as in "How the words were got" |
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
 | `overflows at the smallest size (52 px)` | The message names the field, its length and how many characters the room holds: shorten that field to it |
 | `draws a mark in one ink` | The message names the company's one-colour logo file: put that one in the piece |
@@ -545,17 +565,26 @@ What a builder needs to know:
   carousel x 34 to 1046) are `make_covers.safe_area`, unchanged.
 - **Substack's 3:2 crop holds in this look.** Every word sits inside x 128 to 1072, and a word outside it holds the
   set. v5 still only measures it (`cover_outputs.SUBSTACK_3X2_HOLDS`).
-- **Two pages for every wide family.** `news_bill.wide_layouts` gives the order (`full`, the picture or the quote across the
-  whole width; `side`, words and picture beside each other) and `make_covers.bill_page` draws them in turn, keeping the first
-  that fits, passes the gate and, for a quote, fills its room. A quote beside its headline is set as large as the 160 px gate
-  lets it be, and its highlight may run over two lines for that (`data-over`), and over three only when nothing else sets. The last line of a stacked headline is charged for
-  standing smaller than the lines over it (`data-close`). A quote cover takes them by the piece's date
-  (`news_bill.quote_turn`), so the quote covers of a month are not one page in new colours.
+- **A wide cover is one of three pages, picked by what fills it and never by the date** (`cover_facts.pick`,
+  `news_bill.wide_layouts`, `make_covers.bill_page`):
+  1. **The picture page**, whenever the piece has a picture for its wide covers. It has two layouts, `full` (the picture across the
+     cover over the words) and `side` (words and picture beside each other); the first that fits and passes the 160 px gate is kept.
+     A picture is given up only for a page that is refused, never because a line of the headline could break better.
+  2. **The quote page**, when there is no such picture: the source's words across the full width over the headline's band. It is drawn only where
+     its shortest line fills 85% of the measure and its lines fill half of the band (`make_covers.ACROSS`, `FILLED`).
+  3. **The headline page**, when neither will do: the headline alone on the series colour, as large as the gate lets it be, its source small under it.
+     Two lines that run from edge to edge are over the gate's `busy` limit, so the maker draws the largest size that passes, and there is ground round it.
+
+  A `note` says which page was passed over and why. The quote beside its headline, a fourth page until 28 December, is gone: short lines left blank cream round it.
+- **A photograph's page says where its headline is from**, in one small line on a strip of paper ("Source: Fortune, 9 April 2026"), when the
+  piece names one source. An object cut out on cream takes no line.
 - **Evidence is the source's own words, set in type.** `cover_facts.source_quote`: `image_led.proof_quote`, else
   the proof's `alt` when it is written `<proof_caption>: <the source's line>`. A page that is only described has no
   evidence or receipt cover in this look, and the next family is picked. `image_led.proof_mark` names the clause
   that takes the solid block: words from the quote, always given, 60% of it at most. The block covers a full stop or a
   quote mark that follows the clause.
+- **Every quote stands in quotation marks, whole or cut**, on every cover and slide. A quote that says "we", "I" or "our" names who is speaking in
+  the line under it: record the name in `image_led.proof_by` (`quote.by` on a slide). Without it the set is refused.
 - **A cut quote opens with dots** (`news_bill.cuts`): where the piece took a run out of a sentence, and where the recorded
   sentence itself starts in the middle.
 - **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the
@@ -576,7 +605,8 @@ What a builder needs to know:
   the measure, growing a short line by up to 6% and its spaces by up to 0.11 em. Where the words cannot do that it
   sets balanced lines (centred on a slide, from the left on a cover) and never leaves one word on the last line. The wide covers, the tall
   covers and the evidence slide all break a quote here: the highlighted clause stays on one line whenever it fits one, no
-  line but the last is under 60% of the measure, and the type steps down before either rule gives way.
+  line but the last is under 60% of the measure, and the type steps down before either rule gives way. Where nothing keeps the clause on one line, its
+  block turns once over two lines: a true quote is never refused for its highlight. The marks a quote stands in are left out when its lines are measured.
 - **Quotes are the printer's.** `news_bill.typeset` sets curly quotes and apostrophes at drawing time. The words the
   piece records are not changed.
 - **The largest size that passes.** Words under a bill start as large as their box allows; where that is too busy at
@@ -607,7 +637,7 @@ campus), the approved compositions pass:
 |---|---|---|---|
 | YouTube number | photo band, the figure on one line, caption and mark on the series colour | the same, with the caption and the mark on an ink strip; an object, or a photograph whose words need two lines, stands beside the words at the cover's full height | the ink strip takes the bottom edge out of the `busy` count; the mark stops clear of the length badge |
 | Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
-| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, or the bill beside the quote | as above, and so a month's quote covers are not one page |
+| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, and only where the quote fills it; otherwise the headline alone | blank cream round a short quote read as an unfinished page |
 | Object, both wide covers | (pictured only with his face, so not approved) | the photograph across the top and one line under it, or the object whole beside the words | one picture and one line |
 | Vertical figure | photo on top, words to y 1750 | the words on the series colour inside y 330 to 1180, the date and the mark on an ink band, and the picture from there to the foot | the profile grid and Reels chrome cover the rest, and the grid would cut a picture at the top away |
 | Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, the mark on an ink band, and the photo | the approved evidence cover, set tall |
@@ -655,6 +685,8 @@ What the piece supplies, in `cover-facts.json` under `library` (nothing is inven
   the words take the rest, and a headline that could stand on one line takes two larger ones.
   Every numbered slide of a set draws its meter and number at one size (`bill_carousel._level`): a second reason twice the
   size of the first reads as twice the reason. Where no one size suits them all, a `look at this` line names what to add.
+- **A slide may be turned over.** A front cover may not look like the slides after it. When it does, the maker draws the quote's slide with its headline on top, or a
+  reason's picture over its words, as few as put them apart (`turned` in `bill_carousel.draw`). A one-line headline on the first slide is broken over two larger lines where those pass.
 - `mark` on a slide: the words of its support line that take the heavier weight.
 - Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample, each with its `subject` (see Photographs). An object cut out on
   nothing (a PNG with a clear ground) stands on the slide's flat colour in place of a photograph to the edges.

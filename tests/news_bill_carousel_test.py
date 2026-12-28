@@ -257,7 +257,7 @@ class FillTest(unittest.TestCase):
         drawn = bc.slides(facts(), self.base, 'piece-nb')
         self.assertEqual([s['template'] for s in drawn], ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why',
                                                           'carousel-nb-why', 'carousel-nb-close'])
-        self.assertEqual(drawn[1]['quote'], {'words': QUOTE, 'mark': 'compete <to be> the top user', 'source': 's1', 'outlet': 'The Journal, 9 April 2026',
+        self.assertEqual(drawn[1]['quote'], {'words': QUOTE, 'mark': 'compete <to be> the top user', 'source': 's1', 'outlet': 'The Journal, 9 April 2026', 'by': '',
                                              'source_entry': 'The Journal, 9 April 2026', 'address': 'https://thejournalpaper.net/april',
                                              'sentence': QUOTE, 'cut': [False, False], 'left_out': ['', '']})
         # With no ladder in the facts, the meter says which why of this carousel's whys.

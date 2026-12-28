@@ -716,7 +716,7 @@ async function fitBill() {
           if (bit.kind !== kind) {
             if (i > from && !j) line.append(' ');
             part = document.createElement(bit.kind === 'b' ? 'b' : 'span');
-            if (bit.kind === 'mk') part.className = 'mk';
+            if (bit.kind === 'mk') { part.className = 'mk'; if (j) part.style.marginLeft = '.05em'; }   // the opening mark and dots stand clear of the block too
             else if (j && kind === 'mk') part.style.marginLeft = '.09em';   // a closing quote mark stands clear of the block
             kind = bit.kind;
             line.append(part);
@@ -735,8 +735,10 @@ async function fitBill() {
     element.append(probe);
     const measure = (text, weight) => { probe.style.fontWeight = weight; probe.textContent = text; return probe.getBoundingClientRect().width / TEST; };
     const opened = word => track * word.split(FIGURE).filter(part => /\d/.test(part)).reduce((sum, part) => sum + part.length, 0);
-    const own = words.map(bits => bits.reduce((sum, w) => sum + measure(w.word, w.kind === 'b' ? 850 : '') + opened(w.word), 0));
+    const own = words.map(bits => bits.reduce((sum, w) => sum + measure(w.word, w.kind === 'b' ? 850 : '') + opened(w.word), 0)
+      + bits.reduce((sum, w, j) => sum + (!j || w.kind === bits[j - 1].kind ? 0 : w.kind === 'mk' ? .1 : bits[j - 1].kind === 'mk' ? .09 : 0), 0));
     const space = measure('a a', '') - 2 * measure('a', '');
+    const outer = element.dataset.field !== 'quote' ? [0, 0] : [words[0][0].word.startsWith('\u201c') ? measure('\u201c', '') : 0, words.at(-1).at(-1).word.endsWith('\u201d') ? measure('\u201d', '') : 0];
     probe.remove();
     const tight = parseFloat(getComputedStyle(element).lineHeight) / TEST;
     const spacing = parseFloat(getComputedStyle(element).wordSpacing) / TEST;
@@ -762,7 +764,7 @@ async function fitBill() {
       + [0, 3, 9][oneThing(said, b)] + (words[b - 1].at(-1).kind === 'b' && words[b][0].kind === 'b' ? 2 : 0);   // and the words set heavy
     const split = lines => lines.slice(0, -1).some(([, b]) => oneThing(said, b) === 2);
     const WIDEST = .05, over = Number(element.dataset.over || 0);
-    let best = null, ragged = null, uneven = null, across = null;
+    let best = null, ragged = null, uneven = null, across = null, turned = null;
     // One word alone on a line of somebody's sentence reads as a fault, but in a quote of four words or fewer.
     const lone = element.dataset.field === 'quote' && words.length > 4 ? lines => lines.some(([a, b]) => b - a === 1) : () => false;
     let barred = false;
@@ -784,7 +786,10 @@ async function fitBill() {
         const score = size / top - 1.6 * Math.max(...open) - .05 * hang + .04 * clause;
         if (Math.max(...open) <= WIDEST && !cut(lines) && !torn && (!best || score > best.score)) best = {score, size, lines, open, grow};
         const last = lines.at(-1), short = natural(...last) / Math.max(...lines.map(l => natural(...l)));
-        const fills = lines.map(l => natural(...l) * size / width), longest = Math.max(...fills);
+        // The quotation marks a quote stands in are not its words: they make no other line short.
+        const drawn = lines.map((l, i) => natural(...l) - (i ? 0 : outer[0]) - (i < count - 1 ? 0 : outer[1]));
+        const widest = lines.reduce((top, l, i) => natural(...l) > natural(...lines[top]) ? i : top, 0);
+        const fills = drawn.map(share => Math.min(1, share * size / (width - (natural(...lines[widest]) - drawn[widest]) * size))), longest = Math.max(...fills);
         // The larger the type and the fuller its lines, the better; a quote that spans the page wins over one that stops
         // short of it, and of two that do, the one in fewer lines.
         const loose = size / top * ('tall' in element.dataset ? 1.7 : 1) + (element.dataset.side ? .5 : .9) * Math.min(...fills) - (last[1] - last[0] === 1 && count > 1 ? .5 : 0)
@@ -797,6 +802,9 @@ async function fitBill() {
         if (cut(lines) && marked(lines) === 2 && 'tall' in element.dataset && !split(lines) && fills.every(f => f >= (over ? .45 : .6)) && (!across || sized > across.sized)) across = {...set, sized};
         // A few words alone on a page of their own: short lines of large type hold it where fewer lines leave it empty.
         if (count > 1 && 'tall' in element.dataset && !torn && !cut(lines) && fills.every(f => f >= .3) && marked(lines) < 3) stacks.push(set);
+        // Where no setting keeps the clause on one line without leaving a word alone, its block turns once: a true quote is
+        // drawn with its highlight over two lines, never refused for it.
+        if (cut(lines) && marked(lines) === 2 && !torn && !split(lines) && fills.slice(0, -1).every(f => f >= .6) && (!turned || loose > turned.score)) turned = set;
         if (cut(lines) || torn || fills.slice(0, -1).some(f => f < .6)) { if (!uneven || loose > uneven.score) uneven = set; continue; }
         if (!ragged || loose > ragged.score) ragged = set;
         if (count > 1 && !torn && fills.every(f => f >= .6) && !split(lines) && marked(lines) < 3) fuller.push(set);
@@ -822,6 +830,7 @@ async function fitBill() {
     }
     const unbroken = best || ragged;
     if (across && (over || !unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= (over || 1.35) * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
+    if (!best && !ragged) ragged = turned;
     if (!best && !ragged && (uneven && key.length || !uneven && barred)) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
     const chosen = best || ragged || uneven;
     if (!chosen) {
@@ -883,7 +892,8 @@ async function fitBill() {
     let kept = 1, at = 1;
     for (const share of [.88, .76, .66]) {
       if (found && !found.near || !inColumn.length) break;
-      shown(at = share);
+      at = share;
+      try { shown(share); } catch (error) { if (found) break; throw error; }   // a quote too small to break well: the larger one stands
       const other = planned(box, tried);
       if (other && (!found || other.near < found.near)) [found, kept] = [other, share];
     }

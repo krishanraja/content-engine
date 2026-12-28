@@ -5,7 +5,6 @@ scripts/look.py and recorded on the receipt; v5 is what a maker draws when nobod
 the things the look bans; every word on a cover is the piece's own, escaped, set as HTML text the checks can read;
 evidence is set from the source's own words or not at all; no cover with a face is drawn in this look.
 The drawn pixels are checked in tests/news_bill_covers_browser_test.py, which needs a browser."""
-from datetime import date, timedelta
 import json
 from pathlib import Path
 import re
@@ -59,8 +58,9 @@ class NewsBillCoversTest(unittest.TestCase):
         files = sorted(TEMPLATES.glob("*"))
         self.assertEqual({f.name for f in files if f.suffix == ".html"},
                          {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
-                          for fmt in (("youtube", "substack", "side-youtube", "side-substack") if family in cover_facts.FAMILIES["wide"]
-                                      else ("vertical", "carousel"))} | {"receipt-side-carousel.html"})
+                          for fmt in (("youtube", "substack") if family == "evidence" else ("youtube", "substack", "side-youtube", "side-substack")
+                                      if family in cover_facts.FAMILIES["wide"] else ("vertical", "carousel"))}
+                         | {"receipt-side-carousel.html", "headline-youtube.html", "headline-substack.html"})
         css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
         # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
         self.assertEqual(re.findall(r'@font-face\{font-family:"([^"]+)"', css), ["Anton", "Epunda Slab"])
@@ -314,9 +314,8 @@ class NewsBillCoversTest(unittest.TestCase):
         Image.new("RGB", (1000, 600), "#C03020").save(self.base / "scene.jpg")
         record, _ = self.render(self.base / "red", "news-bill")
         self.assertEqual(record["issues"], [])
-        # The evidence cover needs none, and the other two series bring their own colour.
-        Image.new("RGB", (100, 60), "#777777").save(self.base / "scene.jpg")
-        del self.facts["image_led"]["previous_published"]
+        # A piece without a picture sets the source's words, whose block brings the colour, and the other two series bring their own.
+        del self.facts["image_led"]["stills"], self.facts["image_led"]["previous_published"]
         self.assertEqual(self.render(self.base / "words", "news-bill")[0]["families"], {"wide": "evidence", "vertical": "receipt"})
         self.assertEqual([news_bill.pale({"subchannel": s}) for s in ("mind.the.gap", "under.the.hood", "follow.the.money")], [False, True, False])
 
@@ -341,7 +340,11 @@ class NewsBillCoversTest(unittest.TestCase):
         self.facts["image_led"]["person"] = person
         # v5 leads with the person; this look draws no cover with a face, so it never picks one.
         self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}), "portrait")
-        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "evidence")
+        # The piece has a picture, so its wide covers show it; without one they are the source's words.
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "number")
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {"wide": "number"}, "news-bill"), "object")
+        bare = {**self.facts, "image_led": {k: v for k, v in self.facts["image_led"].items() if k != "stills"}}
+        self.assertEqual(cover_facts.pick(bare, self.base, "wide", {}, "news-bill"), "evidence")
         self.assertEqual(cover_facts.pick(self.facts, self.base, "vertical", {}, "news-bill"), "receipt")
         with self.assertRaisesRegex(ValueError, "no portrait cover"):
             layout.document(self.facts, self.base, "youtube", "portrait", self.base / "scene.jpg", None, "news-bill")
@@ -435,7 +438,7 @@ class NewsBillCoversTest(unittest.TestCase):
         record, seen = self.render(self.base / "bill", "news-bill")
         self.assertEqual((record["status"], record["look"], record["issues"]), ("passed", "news-bill", []))
         self.assertEqual(record["renderer"], "scripts/covers/make_covers.py")
-        self.assertEqual(record["families"], {"wide": "evidence", "vertical": "receipt"})
+        self.assertEqual(record["families"], {"wide": "number", "vertical": "receipt"})
         # The source's words are the evidence, so no page was captured; the quote is on the receipt.
         self.assertEqual(record["inputs"]["proof"]["quote"], QUOTE)
         self.assertNotIn("file", record["inputs"]["proof"])
@@ -488,22 +491,30 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual(news_bill.cut_out(base / "tall.png"), (40, 30, 340, 430))
         for family in ("object", "number"):
             layouts = lambda name: news_bill.wide_layouts(self.facts, family, base / name)
-            self.assertEqual(layouts("photo.jpg"), ("full", "side"))
-            self.assertEqual(layouts("tall.png"), ("side", "full"))
-            self.assertEqual(layouts("long.png"), ("full", "side"))
+            # The headline alone comes last: it is drawn only when no page with the picture passes.
+            last = ("headline",) if family == "object" else ()
+            self.assertEqual(layouts("photo.jpg"), ("full", "side", *last))
+            self.assertEqual(layouts("tall.png"), ("side", "full", *last))
+            self.assertEqual(layouts("long.png"), ("full", "side", *last))
         named = {**self.facts, "image_led": {**self.facts["image_led"], "wide_layout": "side"}}
         self.assertEqual(news_bill.wide_layouts(named, "object", base / "photo.jpg"), ("side",))
         named["image_led"]["wide_layout"] = "collage"
-        with self.assertRaisesRegex(ValueError, "wide_layout is 'collage' and the object cover has full and side"):
+        with self.assertRaisesRegex(ValueError, "wide_layout is 'collage' and the object cover has full and side and headline"):
             news_bill.wide_layouts(named, "object", base / "photo.jpg")
 
-    def test_the_nearest_quote_covers_of_a_month_never_share_a_page(self):
-        # Monday, Wednesday and Friday. No family is drawn twice running, so a quote cover comes back two pieces later.
-        monday = date(2026, 11, 2)
-        days = [monday + timedelta(weeks=week, days=day) for week in range(9) for day in (0, 2, 4)]
-        turns = [news_bill.quote_turn(day) for day in days]
-        for first, second in zip(turns, turns[2:]):
-            self.assertNotEqual(first, second)
+    def test_a_wide_cover_is_one_of_three_pages_picked_by_what_fills_it(self):
+        # Until round ten the quote page came in two layouts that took turns by date, and the one with the quote beside the words
+        # left blank cream wherever its lines were short. The page is now the picture's wherever there is one, whatever the day is.
+        self.assertFalse(hasattr(news_bill, "quote_turn"))
+        self.assertEqual(news_bill.LAYOUTS["evidence"], news_bill.wide_layouts(self.facts, "evidence"))
+        self.assertNotIn("side", news_bill.LAYOUTS["evidence"])
+        for day in ("2026-11-02", "2026-11-04", "2026-11-06"):
+            self.facts["date"] = day
+            self.assertNotEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "evidence")
+        del self.facts["image_led"]["stills"]
+        self.assertEqual(cover_facts.pick(self.facts, self.base, "wide", {}, "news-bill"), "evidence")
+        # Without a picture the headline stands alone, and never on a page with an empty place for one.
+        self.assertEqual(news_bill.wide_layouts(self.facts, "object"), ("headline",))
 
     def test_a_full_colour_logo_with_a_one_colour_file_on_record_is_refused_by_name(self):
         logos = ROOT / "assets/logos"

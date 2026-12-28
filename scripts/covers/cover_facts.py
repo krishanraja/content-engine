@@ -29,7 +29,7 @@ SHARE_ALIKE = {name.casefold(): name for name in ("CC BY-SA 1.0", "CC BY-SA 2.0"
 # What the license field may say of a picture that was bought, beside a whole paid_licence record. It is never editorial use.
 BOUGHT = {"paid licence": "", "royalty free": "", "royalty-free": ""}
 # Everything a picture's record may say. A field nobody reads is a doubt nobody sees.
-PICTURE_FIELDS = {"file", "src", "subject", "backdrop", "position", "cutout", "artist", "license", "file_page", "made_for", "paid_licence", "share_alike_accepted"}
+PICTURE_FIELDS = {"file", "src", "subject", "backdrop", "position", "cutout", "artist", "license", "file_page", "made_for", "paid_licence", "share_alike_accepted", "shows"}
 RIGHTS = re.compile(r"rights reserved|\u00a9|\(c\)|copyright|licen[cs]e|editorial use|permission|disput|unclear|unknown|unconfirmed|claimed", re.I)
 # Why the commonest others are refused, said plainly. This list refuses nothing by itself: what is not in LICENCES is refused.
 WHY_NOT = (
@@ -439,6 +439,12 @@ def quote_too_long(facts):
     return max(0, len(said) - WIDE_QUOTE)
 
 
+def wide_still(facts):
+    """(file, its record) of the picture a wide cover shows, or (None, None)."""
+    stills = (facts.get("image_led") or {}).get("stills") or {}
+    return still_entry(stills.get("wide") or stills.get("existing") or facts.get("still"))
+
+
 def pick(facts, base, system, previous, look="v5"):
     art = facts.get("image_led", {})
     cover = facts.get("cover", {})
@@ -453,11 +459,12 @@ def pick(facts, base, system, previous, look="v5"):
         # This look sets evidence from the source's own words, and draws no cover with a face (those stay on v5).
         quoted = bool(source_quote(facts) and proof.get("source"))
         supported.update(portrait=False, evidence=quoted, receipt=quoted)
-        if system == "wide" and quoted and quote_too_long(facts):
-            # A quote too long for a wide cover gives way to the piece's number, or to its headline beside its picture.
-            still, _ = still_entry((art.get("stills") or {}).get("wide") or (art.get("stills") or {}).get("existing") or facts.get("still"))
-            if have_figure and previous.get(system) != "number" or still and previous.get(system) != "object":
-                supported["evidence"] = False
+        if system == "wide":
+            # A wide cover shows the piece's picture whenever it has one, under its number or its headline, turn about where it has
+            # both. Without one it is the source's words, and not twice running, or the headline alone (news_bill.wide_layouts).
+            if wide_still(facts)[0]:
+                return "number" if have_figure and previous.get(system) != "number" else "object"
+            return "evidence" if quoted and not quote_too_long(facts) and previous.get(system) != "evidence" else "object"
     for family in FAMILIES[system]:
         if supported[family] and family != previous.get(system):
             return family
