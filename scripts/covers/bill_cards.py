@@ -12,12 +12,13 @@ answered. The routes are listed in docs/ve/cards/library/NEWS-BILL.md ("Every wa
 when one appears that is not on the list.
 
     python3 scripts/covers/bill_cards.py FOLDER                                   every card, and which are unanswered
-    python3 scripts/covers/bill_cards.py FOLDER --page review.html                the same, each card beside its picture
+    python3 scripts/covers/bill_cards.py FOLDER --page review.html                the same, each card beside its pictures
+    python3 scripts/covers/bill_cards.py FOLDER --sit --by "Ada Reed"             one sitting: each open card in turn, y, n or s
     python3 scripts/covers/bill_cards.py FOLDER --answer 3f9a1c20 --by "Ada Reed" --yes
     python3 scripts/covers/bill_cards.py FOLDER --answer 3f9a1c20 --by "Ada Reed" --no "the page says 74 trillion"
 
 FOLDER holds the receipts: covers.json, bill-carousel.json, carousel-receipt.json, or the <file>.bill-cards.json that stands beside
-a cut and an article figure. The answers are kept beside them in bill-answers.json. There is no way to answer them all at once. The name is typed by the person who read the source, for
+a cut and an article figure. The answers are kept beside them in bill-answers.json. There is no way to answer them all at once: a sitting asks for each card by itself, at a keyboard. The name is typed by the person who read the source, for
 themselves. No session, builder or judge answers one, in any name.
 """
 import argparse
@@ -43,13 +44,16 @@ PICTURES, VIDEOS = (".png", ".jpg", ".jpeg", ".webp"), (".mp4", ".mov", ".m4v")
 ASKS = {
     "figure": "Open the source. Does it give this figure for the same thing, over the same time, and in the same direction as the printed words say?",
     "words": "Do the printed words say no more than the recorded sentence and its source do?",
-    "quote": "Open the source. Are these its own words, and does the part that is printed mean what the whole sentence means?",
+    "quote": "Open the source. Are these this person's own words, in this place, on this date? Does the part that is printed mean what the whole sentence means?",
     "picture": "Open the picture's page. Is this that picture, by that artist, under that licence?",
     "made": "Was this picture made for this piece, and does nobody else own it?",
-    "mark": "Are these words about that company, and is this its own mark?",
+    "mark": "Is each of these that company's own mark, on a page that is about it?",
+    "own": "Is each of these true, and does the article say it?",
     "look": "Look at the picture. Is it right as it stands?",
 }
+OWN = "Our own words. Nothing has compared these with a source."
 WORDED = ("figure", "words", "quote")
+LISTED = ("own", "mark")   # one card a set, with every line or company of it on a line of its own
 LINKED = ("figure", "quote", "picture")   # a claim with somewhere to open; without a link its card says so
 NOBODY = re.compile(r"(?:a |an |the |some)?(?:reader|person|human|someone|somebody|anyone|nobody|none|n/?a|me|i|x+|tbd|todo|test|unknown|name|editor|session|agent|ai"
                     r"|(?:the |a )?(?:claude|codex|chatgpt|gpt|gemini|builder|judge|reviewer|assistant|bot)(?: (?:session|agent|code|cowork|opus|sonnet|haiku|builder|judge|reviewer|ai|bot|\d)\b.*)?)\W*", re.I)
@@ -65,41 +69,70 @@ def _when(source):
     return "-".join(f"{part:02d}" for part in (year, month, day) if part)
 
 
-def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), also=()):
+def _front_page(link):
+    """What to say of an address that is only an outlet's front page, where nobody will find the sentence."""
+    from urllib.parse import urlsplit
+    parts = urlsplit(link)
+    if parts.scheme in ("http", "https") and not parts.path.strip("/") and not parts.query:
+        return "the address on record is only the front page of the site. Find the page itself, and record its address"
+    return None
+
+
+def card(kind, printed, recorded=None, source="", link="", doubts=(), adds=(), also=(), credit="", labels=(), lines=()):
     """One claim of one picture. `recorded` is the whole sentence the piece records for it, or None when it records none. `also` is
     [(sentence, source, link)] for each further sentence its words lean on. What was added and what was left out is worked out
-    here, by comparing the words (bill_truth.wording), and is never typed."""
+    here, by comparing the words (bill_truth.wording), and is never typed. `credit` is the line printed to sign a quote or a picture,
+    `labels` are the short words drawn round a figure (the ends of its scale), and `lines` the lines of a card that lists them."""
     printed, recorded = " ".join(str(printed).split()), " ".join(recorded.split()) if recorded else None
+    import cover_facts
+    for address in (link, *(address for _, _, address in also)):
+        wrong = cover_facts.stand_in(address)
+        if wrong:
+            raise cover_facts.Wrong([f"the source of \"{printed[:80]}\" is recorded at {address}, {wrong}"])
     also = [{"recorded": " ".join(line.split()), "source": title, "date": _when(title), "link": address} for line, title, address in also]
     if link and "://" not in link and (ROOT / link).is_file():   # a test of our own: its record is here, so its words are looked up in it
-        import cover_facts
         if recorded and not cover_facts.own_test_says({"file": link}, recorded):
             doubts = [*doubts, "the file our own test is recorded in does not hold this sentence word for word. Find the result in it"]
         link = f"{link} (sha256 {cover_facts.sha_of_text(ROOT / link)[:12]})"
     out = {"kind": kind, "asks": ASKS[kind], "printed": printed, "recorded": recorded, "source": source, "date": _when(source), "link": link,
            "words_added": list(adds), "doubts": [line for line in doubts if line]}
+    if kind in LINKED and (front := _front_page(link)):
+        out["doubts"].append(front)
     if also:
         out["also"] = also
+    if credit:
+        out["credit"] = " ".join(credit.split())
+    if labels:
+        out["labels"] = [" ".join(label.split()) for label in labels]
+    if lines or kind == "mark":
+        out["lines"] = [" ".join(line.split()) for line in lines or [printed]]
     if kind in WORDED:
         import bill_truth
         said = bill_truth.wording(printed, [line for line in (recorded, *(row["recorded"] for row in also)) if line])
         out["wording"] = said
         out["words_added"] = [printed[a:b] for a, b in said["printed_marks"]]
+        if kind != "quote":
+            out["doubts"] += [line for line in bill_truth.limits(printed, [line for line in (recorded, *(row["recorded"] for row in also)) if line]) if line not in out["doubts"]]
     return out
 
 
 def _claim(one):
     """What makes two claims one question: their words, the sentence and the source. The same words in capitals are the same words,
-    and every company's mark is one question."""
-    if one["kind"] == "mark":
-        return "mark"
+    and every company's mark is one question, as every line of ours is."""
+    if one["kind"] in LISTED:
+        return one["kind"]
     return [one["kind"] in WORDED or one["kind"], one["printed"].casefold(), one["recorded"], one["source"], one["link"], one.get("also") or [],
-            one["doubts"] if one["kind"] == "look" else []]
+            one.get("credit") or "", one.get("labels") or [], one["doubts"] if one["kind"] == "look" else []]
 
 
 def identity(one):
-    """The sha256 of a card's question. Which pictures were answered for is kept in the answer (`answer`, `standing`)."""
-    return _sha(_claim(one))
+    """The sha256 of a card's question. Which pictures were answered for is kept in the answer (`answer`, `standing`). The card of our own
+    lines is known by the lines it lists, so one word changed is another card."""
+    return _sha([_claim(one), sorted(_said(row).casefold() for row in one.get("lines") or [])] if one["kind"] == "own" else _claim(one))
+
+
+def _said(row):
+    return row["words"] if isinstance(row, dict) else row
 
 
 def _sha(value):
@@ -109,6 +142,8 @@ def _sha(value):
 def rank(one):
     """Where a card stands in the list: our own words, then a sentence cut short, then the source's words whole, then pictures, then
     the companies' marks."""
+    if one["kind"] == "own":
+        return -1
     if one["kind"] in WORDED:
         state = (one.get("wording") or {}).get("state")
         return 0 if state not in ("whole", "cut") or one["doubts"] else 1 if state == "cut" else 2
@@ -126,18 +161,25 @@ def gather(pictures):
                 known["files"].append({"file": file, "sha256": digest})
             known["seen"].append((file, claim))
     cards = []
-    for same, one in out.items():
+    for one in out.values():
         seen = one.pop("seen")
-        if one["kind"] == "mark":
-            one["words_added"] = list(dict.fromkeys(name for _, claim in seen for name in claim["words_added"]))
-            one["printed"] = ", ".join(one["words_added"]) or one["printed"]
+        if one["kind"] in LISTED:
+            listed = {}
+            for file, claim in seen:   # a line in capitals and the same line without are one line, shown as a sentence is written
+                for words in claim.get("lines") or [claim["printed"]]:
+                    row = listed.setdefault(words.casefold(), {"words": words, "files": []})
+                    row["words"] = words if row["words"].isupper() and not words.isupper() else row["words"]
+                    row["files"] += [file] if file not in row["files"] else []
+            one["lines"] = list(listed.values())
+            one["printed"] = (", " if one["kind"] == "mark" else " / ").join(row["words"] for row in one["lines"])
+            one["words_added"] = [row["words"] for row in one["lines"]] if one["kind"] == "mark" else []
         doubts = {}
         for file, claim in seen:
             for line in claim["doubts"]:
                 doubts.setdefault(line, []).append(file)
         named = len({file for file, _ in seen}) > 1
         one["doubts"] = [f'{", ".join(dict.fromkeys(files))}: {line}' if named and len(set(files)) < len(one["files"]) else line for line, files in doubts.items()]
-        cards.append({"id": same, **one})
+        cards.append({"id": identity(one), **one})
     return sorted(cards, key=rank)
 
 
@@ -157,6 +199,11 @@ def mark(path, claims=()):
     data = path.read_bytes()
     if stated(path) is not None:
         return
+    if path.suffix.lower() in PAGES:
+        if PAGE_LOOK not in data[:4096]:
+            raise ValueError(f"{path.name} is no page of this look")
+        path.write_bytes(data.replace(PAGE_LOOK, PAGE_LOOK + b'\n<meta name="look-claims" content="' + claims_sha(claims).encode("ascii") + b'">', 1))
+        return
     note = MARK + b" " + claims_sha(claims).encode("ascii")
     if data[:8] == b"\x89PNG\r\n\x1a\n":
         end = 8 + 12 + int.from_bytes(data[8:12], "big")   # the header chunk always comes first
@@ -172,6 +219,11 @@ def mark(path, claims=()):
     path.write_bytes(data)
 
 
+# The weekly email is a page and no picture. It says the same of itself in its head.
+PAGES = (".html", ".htm")
+PAGE_LOOK, PAGE_MARK = b'<meta name="look" content="news-bill">', re.compile(rb'<meta name="look-claims" content="([0-9a-f]{64})">')
+
+
 def stated(path):
     """What a file says of itself: the sha256 of the claims it prints, "" when it was drawn before that was kept, or None for a file
     of any other look."""
@@ -181,6 +233,9 @@ def stated(path):
         if path.suffix.lower() in VIDEOS or head[4:8] == b"ftyp":
             file.seek(max(0, path.stat().st_size - 4096))
             head = file.read(4096)
+    if path.suffix.lower() in PAGES:
+        said = PAGE_MARK.search(head)
+        return said[1].decode("ascii") if said else None
     return _says(head)
 
 
@@ -324,16 +379,25 @@ def reader(name):
 def standing(one, answers, digests=None):
     """("yes", who, when), ("no", why, who) or ("open", "", ""). A card stands when each picture that prints it was answered for; of
     `digests` alone when some are given. The newest answer about a picture counts."""
-    needed = [{row["sha256"], *(row.get("holds") or [])} for row in one["files"] if digests is None or row["sha256"] in digests]
+    files = [row for row in one["files"] if digests is None or row["sha256"] in digests]
+    needed = [{row["sha256"], *(row.get("holds") or [])} for row in files]
+    # A yes about our own lines is a yes to the lines it listed. A set's covers and its slides may be answered in two sittings, and
+    # a cut with its cover built in needs an answer only for the lines the cover did not have.
+    unread = [{row["words"].casefold() for row in one["lines"] if file["file"] in row["files"]} if one["kind"] == "own" else set() for file in files]
     settled = [None] * len(needed)
     for row in reversed(answers):
-        if row.get("card") != one["id"] or row.get("answer") not in ("yes", "no"):
+        heard = {str(line).casefold() for line in row.get("lines") or []}
+        if row.get("answer") not in ("yes", "no") or row.get("card") != one["id"] and not (heard and one["kind"] == "own"):
             continue
         try:
             said = row["answer"], reader(row.get("by")), date.fromisoformat(str(row.get("on"))).isoformat(), str(row.get("why") or "no reason given")
         except ValueError:
             continue
-        settled = [known or (said if shas & set(row.get("pictures") or []) else None) for known, shas in zip(settled, needed)]
+        for at, shas in enumerate(needed):
+            if settled[at] or not shas & set(row.get("pictures") or []) or unread[at] and not unread[at] & heard:
+                continue
+            unread[at] -= heard
+            settled[at] = said if said[0] == "no" or not unread[at] else None
     wrong = next((said for said in settled if said and said[0] == "no"), None)
     if wrong:
         return "no", wrong[3], wrong[1]
@@ -361,8 +425,16 @@ def in_words(one):
     was added or left out in brackets."""
     said = one.get("wording") or {}
     lines = [f'[{one["id"][:8]}] {one["kind"]} on {", ".join(row["file"] for row in one["files"])}']
-    lines += [f'  {said["lead"]}'] if said else []
-    lines.append(f'  printed:  {_bracketed(one["printed"], said.get("printed_marks") or [])}')
+    lines += [f'  {said["lead"]}'] if said else [f"  {OWN}"] if one["kind"] == "own" else []
+    if one["kind"] in LISTED:
+        quote = '"' if one["kind"] == "own" else ""
+        lines += [f'  - {quote}{row["words"]}{quote}, on {", ".join(row["files"])}' for row in one["lines"]]
+    else:
+        lines.append(f'  printed:  {_bracketed(one["printed"], said.get("printed_marks") or [])}')
+    if one.get("credit"):
+        lines.append(f'  signed:   {one["credit"]}')
+    if one.get("labels"):
+        lines.append(f'  beside it: {", ".join(one["labels"])}')
     if one["kind"] in WORDED:
         lines += [f"  recorded: {_bracketed(line, marks)}" + (f' (from {row["source"]})' if row is not one and row["source"] else "") for line, marks, row in sentences(one)] \
             or ["  recorded: nothing. The piece records no sentence for it, so find it in the source"]
@@ -412,7 +484,8 @@ def problems(folder, digests=None, answers=None, files=None):
     return out
 
 
-HOW = "Answer each with: python3 scripts/covers/bill_cards.py {} --answer ID --by \"NAME\" --yes (or --no \"what is wrong\"). The name is whoever opened the source and read the card"
+HOW = ("Answer them one after another at a keyboard with: python3 scripts/covers/bill_cards.py {0} --sit --by \"NAME\", or one with --answer ID --by \"NAME\" --yes "
+       "(or --no \"what is wrong\"). The name is whoever opened the source and read the card")
 
 
 def _homes(folder):
@@ -425,6 +498,8 @@ def _drawing(path):
     """Whether a file is a picture or a video, by its name or by its first bytes, so one under another ending is known too."""
     if path.suffix.lower() in (*PICTURES, *VIDEOS):
         return True
+    if path.suffix.lower() in PAGES:
+        return stated(path) is not None
     with path.open("rb") as file:
         head = file.read(12)
     return head.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")) or head[4:8] == b"ftyp"
@@ -454,7 +529,7 @@ def gate(files, root=None, shas=None, homes=()):
     files = [(str(name), Path(path)) for name, path in files if Path(path).is_file()]
     seen = [(name, path) for name, path in files if path.suffix.lower() == ".json" or _drawing(path)]
     inside = [(f"{name} (a picture inside it)", hashlib.sha256(data).hexdigest(), _says(data[:4096]) if data[4:8] != b"ftyp" else _says(data[-4096:]))
-              for name, path in files if not _drawing(path) for data in _held_in(path)]
+              for name, path in files if not _drawing(path) or path.suffix.lower() in PAGES for data in _held_in(path)]
     folders = [home for _, path in seen for home in _homes(path.parent)] + [home for folder in homes for home in _homes(folder)]
     if root is not None:
         folders += [path.parent for path in sorted(Path(root).rglob("*.json")) if path.name in RECEIPTS or path.name.endswith(BESIDE)]
@@ -515,7 +590,7 @@ def refusal(files, root=None, shas=None, homes=()):
     if not found:
         return None
     return ("a set in the News Bill look leaves its working folder only when a named reader has compared every figure, quote and picture with its "
-            f"source. {len(found)} to settle:\n" + "\n".join(found) + "\n" + HOW.format(" or ".join(str(home) for home in asked) or "FOLDER"))
+            f"source, and every line of ours with the article. {len(found)} to settle:\n" + "\n".join(found) + "\n" + HOW.format(" or ".join(str(home) for home in asked) or "FOLDER"))
 
 
 def answer(folder, card_id, by, yes, why="", on=None):
@@ -530,7 +605,7 @@ def answer(folder, card_id, by, yes, why="", on=None):
     if not yes and not str(why or "").strip():
         raise ValueError("say what is wrong with it")
     row = {"card": hits[0]["id"], "answer": "yes" if yes else "no", "by": who, "on": date.fromisoformat(on).isoformat() if on else date.today().isoformat(),
-           "pictures": [row["sha256"] for row in hits[0]["files"]],
+           "pictures": [row["sha256"] for row in hits[0]["files"]], **({"lines": [row["words"] for row in hits[0]["lines"]]} if hits[0]["kind"] == "own" else {}),
            **({"why": " ".join(why.split())} if not yes else {}), "printed": hits[0]["printed"], "recorded": hits[0]["recorded"], "link": hits[0]["link"]}
     target = folder / ANSWERS
     if target.is_symlink():
@@ -542,11 +617,35 @@ def answer(folder, card_id, by, yes, why="", on=None):
     return row
 
 
+def sit(folder, by, ask=input, out=print):
+    """One sitting: each card without an answer in turn, once, with the files it is printed on, and one key for each: y, n or s. The name is given
+    once. It is still one person reading one card, and there is no key for all of them."""
+    who, folder = reader(by), Path(folder)
+    waiting = [one for one in cards_of(folder) if standing(one, answers_of(folder))[0] == "open"]
+    out(f"{len(waiting)} cards to answer. y: yes. n: no, and what is wrong. s: skip it for now. q: stop.")
+    for at, one in enumerate(waiting, 1):
+        out(f"\n{at} of {len(waiting)}\n{in_words(one)}")
+        while True:
+            said = str(ask("  y, n, s or q: ")).strip().casefold()
+            if said in ("y", "yes", "n", "no", "s", "q"):
+                break
+        if said == "q":
+            break
+        if said == "s":
+            continue
+        why = ""
+        while said[0] == "n" and not why:
+            why = str(ask("  What is wrong with it? ")).strip()
+        answer(folder, one["id"], who, said[0] == "y", why)
+        out(f"  Kept: {'yes' if said[0] == 'y' else 'no'}, by {who}.")
+
+
 STYLE = """.sources { list-style: none; margin: 0; padding: 0 } .sources > li { border-top: 2px solid; padding: 1rem 0 1.2rem }
 .sources .said { font-weight: 700 } .sources dl { margin: .5rem 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .3rem 1rem } .sources dt { opacity: .75 }
-.compared img { width: 100%; height: auto; display: block }
-.sources dd { margin: 0; overflow-wrap: anywhere } .sources .open { font-weight: 700; background: #ff6a4d; padding: .1rem .5rem; display: inline-block }
-.sources .yes { background: #7ef0c0; padding: .1rem .5rem; display: inline-block } .sources .doubt { font-weight: 700 } .sources .lead { font-weight: 700; font-size: 1.15em; margin: .5rem 0 } .sources mark { background: #ffd84d; color: inherit }"""
+.compared img { width: 100%; height: auto; display: block } .sources a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px }
+.sources .lines { margin: .5rem 0; padding: 0 0 0 1.1rem } .sources .lines li { margin: .3rem 0 }
+.sources dd { margin: 0; overflow-wrap: anywhere } .sources .open { font-weight: 700; background: #ff6a4d; color: #0c1512; padding: .1rem .5rem; display: inline-block }
+.sources .yes { background: #7ef0c0; color: #0c1512; padding: .1rem .5rem; display: inline-block } .sources .doubt { font-weight: 700 } .sources .lead { font-weight: 700; font-size: 1.15em; margin: .5rem 0 } .sources mark { background: #ffd84d; color: inherit }"""
 
 
 def _shown(text, marks):
@@ -556,52 +655,95 @@ def _shown(text, marks):
     return out + escape(text[at:])
 
 
+def _places(folder):
+    """{sha256: [x, y, w, h]}: where a receipt says the part of a photograph that must be seen stands on the drawn page, in shares of it."""
+    return {row["sha256"]: at for _, data in receipts(folder) for row in [*(data.get("files") or []), *(data.get("slides") or [])]
+            if isinstance(row, dict) and row.get("sha256") and isinstance(at := (row.get("picture") or {}).get("seen_at"), list) and len(at) == 4}
+
+
+def _outlined(shot, at):
+    """A drawn picture on the page, with a line round the part of its photograph that must be seen, where its receipt says where that is."""
+    if not at:
+        return shot
+    x, y, w, h = (f"{100 * float(v):.2f}%" for v in at)
+    return shot.replace("></div>", f'><i class="must" style="left:{x};top:{y};width:{w};height:{h}"></i></div>')
+
+
+def _row(one, answers, outlined=False):
+    """One card as a list item, with the files it is printed on. Nothing in it can answer it. `outlined` says its picture carries
+    the box that must be seen, so the words do not give it again in percentages."""
+    state, who, when = standing(one, list(answers))
+    said = {"open": '<p class="open">Not answered yet</p>', "yes": f'<p class="yes">Yes, by {escape(who)}, {escape(when)}</p>',
+            "no": f'<p class="open">No, by {escape(when)}: {escape(who)}</p>'}[state]
+    link = f'<a href="{escape(one["link"], quote=True)}">{escape(one["link"])}</a>' if one["link"].startswith("https://") else escape(one["link"] or "none recorded")
+    words = one.get("wording") or {}
+    lead = f'<p class="lead">{escape(words.get("lead") or OWN)}</p>' if words or one["kind"] == "own" else ""
+    facts, listed = [], ""
+    if one["kind"] in LISTED:
+        listed = '<ul class="lines">' + "".join(f'<li>{escape(row["words"])}<br><small>on {escape(", ".join(row["files"]))}</small></li>' for row in one["lines"]) + "</ul>"
+    else:
+        facts.append(("Printed", _shown(one["printed"], words.get("printed_marks") or [])))
+    facts += [("Signed", escape(one["credit"]))] if one.get("credit") else []
+    facts += [("Beside it", escape(", ".join(one["labels"])))] if one.get("labels") else []
+    if one["kind"] in WORDED:
+        facts += [("Recorded", _shown(line, marks)) for line, marks, _ in sentences(one)] or [("Recorded", "Nothing. Find it in the source")]
+    facts += [("Outlined", "What must be seen in it")] if outlined else [("Source", escape(one["source"]))] if one["source"] else []
+    facts += [("Date", escape(one["date"]))] if one["date"] else []
+    facts += [("Link", link)] if one["link"] or one["kind"] in LINKED else []
+    facts += [("Printed on", escape(", ".join(row["file"] for row in one["files"])))] if one["kind"] not in LISTED else []
+    return (f'<li>{said}{lead}<p class="said">{escape(one["asks"])}</p>{listed}' + (f'<dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in facts)}</dl>' if facts else "")
+            + "".join(f'<p class="doubt">Look at this: {escape(line)}</p>' for line in one["doubts"]) + f'<p class="note"><code>{one["id"][:8]}</code></p></li>')
+
+
 def as_html(cards, answers=()):
-    """The cards of one picture, for a private review page. Nothing in it can answer one."""
-    if not cards:
-        return ""
-    rows = []
-    for one in cards:
-        state, who, when = standing(one, list(answers))
-        said = {"open": '<p class="open">Not answered yet</p>', "yes": f'<p class="yes">Yes, by {escape(who)}, {escape(when)}</p>',
-                "no": f'<p class="open">No, by {escape(when)}: {escape(who)}</p>'}[state]
-        link = f'<a href="{escape(one["link"], quote=True)}">{escape(one["link"])}</a>' if one["link"].startswith("https://") else escape(one["link"] or "none recorded")
-        words = one.get("wording") or {}
-        lead = f'<p class="lead">{escape(words["lead"])}</p>' if words else ""
-        facts = [("Printed", _shown(one["printed"], words.get("printed_marks") or []))]
-        if one["kind"] in WORDED:
-            facts += [("Recorded", _shown(line, marks)) for line, marks, _ in sentences(one)] or [("Recorded", "Nothing. Find it in the source")]
-        facts += [("Source", escape(one["source"]))] if one["source"] else []
-        facts += [("Date", escape(one["date"]))] if one["date"] else []
-        facts += [("Link", link)] if one["link"] or one["kind"] in LINKED else []
-        rows.append(f'<li>{said}{lead}<p class="said">{escape(one["asks"])}</p><dl>{"".join(f"<dt>{a}</dt><dd>{b}</dd>" for a, b in facts)}</dl>'
-                    + "".join(f'<p class="doubt">Look at this: {escape(line)}</p>' for line in one["doubts"]) + f'<p class="note"><code>{one["id"][:8]}</code></p></li>')
-    return f'<h3 class="label">Compare with the source</h3><ul class="sources">{"".join(rows)}</ul>'
+    """The cards of one picture, for a private review page."""
+    return f'<h3 class="label">Compare with the source</h3><ul class="sources">{"".join(_row(one, answers) for one in cards)}</ul>' if cards else ""
+
+
+def _held(folder):
+    """Why a folder has nothing drawn in it: what its receipts say stopped the maker."""
+    return [str(line) for _, data in receipts(folder) for line in data.get("issues") or data.get("problems") or []]
+
+
+NOTHING = "Nothing is drawn here, so there is nothing to answer"
 
 
 def page(folder, target):
-    """A private page with each picture of a folder and its cards beside it. It opens offline and sends nothing."""
+    """A private page with each card of a folder once, beside the pictures it is printed on. It opens offline and sends nothing."""
     folder = Path(folder)
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "post-pack"))
     from pack_review import PRIVATE_MARKER, private_path, stylesheet, write_private_html
+    from PIL import Image
     path = private_path(target, [folder])
-    cards, answers, parts = cards_of(folder), answers_of(folder), []
+    cards, answers, seen, kept = cards_of(folder), answers_of(folder), {}, []
     for digest, name in drawn_in(folder).items():
         file = folder / name
-        if not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
+        if file.suffix.lower() not in PICTURES or not file.is_file() or hashlib.sha256(file.read_bytes()).hexdigest() != digest:
             continue
+        with Image.open(file) as image:
+            shape = image.width / image.height
         kind = "jpeg" if file.suffix.lower() in (".jpg", ".jpeg") else "png"
-        mine = [one for one in cards if any(row["sha256"] == digest for row in one["files"])]
-        parts.append(f'<section class="card"><h2>{escape(name)}</h2><div class="spread"><div><img alt="{escape(name)} as drawn" '
-                     f'src="data:image/{kind};base64,{base64.b64encode(file.read_bytes()).decode("ascii")}"></div>'
-                     f'<div>{as_html(mine, answers) or "<p>This picture prints no figure, no quote and no picture credit.</p>"}</div></div></section>')
+        # Each picture is in the page once, however many cards it is printed under.
+        kept.append(f'--p{len(seen)}:url("data:image/{kind};base64,{base64.b64encode(file.read_bytes()).decode("ascii")}")')
+        seen[digest] = f'<div class="shot" role="img" aria-label="{escape(name)} as drawn" style="background-image:var(--p{len(seen)});aspect-ratio:{shape:.4f}"></div>'
+    parts, places = [], _places(folder)
+    for one in cards:
+        shots = [(seen[row["sha256"]], places.get(row["sha256"]) if one["kind"] in ("picture", "made") else None) for row in one["files"] if row["sha256"] in seen]
+        parts.append(f'<section class="card"><div class="spread"><div class="shots">{"".join(_outlined(*shot) for shot in shots)}</div><ul class="sources">{_row(one, answers, any(at for _, at in shots))}</ul></div></section>')
     left = sum(standing(one, answers)[0] != "yes" for one in cards)
-    own = STYLE + "main{width:min(100% - 2.4rem,72rem)}.spread{display:grid;gap:1.5rem 2.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.spread img{width:100%;height:auto;display:block}@media(max-width:48rem){.spread{grid-template-columns:minmax(0,1fr)}}"
+    held, drawn = _held(folder), bool(drawn_in(folder))
+    status = NOTHING if not drawn else f"{left} not answered" if left else "Every card is answered" if cards else "These pictures print nothing to compare"
+    own = STYLE + ("main{width:min(100% - 2.4rem,72rem)}.spread{display:grid;gap:1.5rem 2.2rem;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}"
+                   ".shots{display:grid;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}.shots>:first-child{grid-column:1/-1}.shot{background-size:cover;width:100%;position:relative}"
+                   ".must{position:absolute;box-sizing:border-box;border:3px solid #0c1512;outline:2px solid #f4efe4}"
+                   "main>section.card{padding:2rem 0 2.4rem;margin-top:1.6rem}.sources>li{border-top:0;padding-top:0}@media(max-width:48rem){.spread{grid-template-columns:minmax(0,1fr)}}") + (f":root{{{';'.join(kept)}}}" if kept else "")
+    how = (f'<p>Open each link, read the sentence, and answer the cards one after another, at a keyboard:<br><code>python3 scripts/covers/bill_cards.py FOLDER --sit --by&nbsp;"YOUR&nbsp;NAME"</code></p>' if drawn else
+           "<p>The maker stopped before it drew anything:</p><ul>" + "".join(f"<li>{escape(line)}</li>" for line in held or ["it left no reason"]) + "</ul>")
     return write_private_html(path, f'''<!doctype html><html lang="en"><head><meta charset="utf-8">{PRIVATE_MARKER}<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Compare with the sources</title><style>{stylesheet(LOOK, own)}</style></head><body class="{"hold" if left else "verified"}"><main>
-<header><p>Content Engine</p><p class="status">{f"{left} not answered" if left else "All answered"}</p></header>
-<h1>Compare with the sources</h1><p>Open each link, read the sentence, and answer the card with its id: python3 scripts/covers/bill_cards.py FOLDER --answer ID --by "YOUR NAME" --yes</p>
+<title>Compare with the sources</title><style>{stylesheet(LOOK, own)}</style></head><body class="{"hold" if left or not drawn else "verified"}"><main>
+<header><p>Content Engine</p><p class="status">{status}</p></header>
+<h1>Compare with the sources</h1>{how}
 {"".join(parts)}<footer><p>Private review</p><p>Nothing sent</p></footer></main></body></html>''')
 
 
@@ -612,11 +754,18 @@ def main(argv=None):
     parser.add_argument("--by", help="the name of whoever opened the source and read the card")
     parser.add_argument("--yes", action="store_true")
     parser.add_argument("--no", metavar="WHY")
-    parser.add_argument("--page", type=Path, help="write a private page with each card beside its picture")
+    parser.add_argument("--sit", action="store_true", help="answer the open cards one after another at a keyboard, with --by")
+    parser.add_argument("--page", type=Path, help="write a private page with each card beside its pictures")
     args = parser.parse_args(argv)
     try:
         if args.page:
             print(f"Private page saved to {page(args.folder, args.page)}")
+        if args.sit:
+            if args.answer or args.yes or args.no:
+                raise ValueError("a sitting asks for each answer itself: give it --by and nothing else")
+            if not sys.stdin.isatty():   # answers piped in were read off no card
+                raise ValueError("a sitting needs a person at a keyboard, and nobody is at one here. Run it in a terminal, or answer one card with --answer")
+            sit(args.folder, args.by)
         if args.answer:
             if args.yes == bool(args.no):
                 raise ValueError("answer with --yes, or with --no and what is wrong")
@@ -624,13 +773,18 @@ def main(argv=None):
             print(f'{row["answer"]} kept for {row["card"][:8]}, by {row["by"]}: "{row["printed"]}"')
         remember(args.folder)
         cards, answers = cards_of(args.folder), answers_of(args.folder)
-        for one in cards if not args.answer else []:
+        for one in cards if not args.answer and not args.sit else []:
             state, who, when = standing(one, answers)
             print({"yes": f"answered yes by {who}, {when}", "no": f"answered no by {when}: {who}", "open": "NOT ANSWERED"}[state])
             print(in_words(one) + "\n")
         held = problems(args.folder)
     except (ValueError, OSError) as error:
         parser.exit(2, f"bill_cards: {error}\n")
+    if not drawn_in(args.folder):
+        print(NOTHING + ". The maker stopped before it drew anything:")
+        for line in _held(args.folder) or ["it left no reason"]:
+            print(f"  {line}")
+        return 1
     open_ = sum(standing(one, answers)[0] != "yes" for one in cards)
     print(f"{len(cards)} cards, {open_} without a yes." + ("" if held else " Every card is answered."))
     for line in held if not cards else []:

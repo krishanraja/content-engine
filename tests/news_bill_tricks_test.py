@@ -41,7 +41,7 @@ except ImportError:  # pragma: no cover
 QUOTE = 'A worker built a board so the team can compete to be the top user'
 SENTENCE = 'In all, 60 trillion tokens went by in 30 days on one board in the office.'
 EVIDENCE, FIGURE = {'wide': 'number', 'vertical': 'figure'}, {'wide': 'evidence', 'vertical': 'receipt'}   # what was published last
-RECORD = {'file': 'scene.png', 'subject': [.38, .36, .24, .28], 'artist': 'Ada Reed', 'license': 'CC0 1.0', 'file_page': 'https://example.org/scene'}
+RECORD = {'file': 'scene.png', 'subject': [.38, .36, .24, .28], 'artist': 'Ada Reed', 'license': 'CC0 1.0', 'file_page': 'https://thejournalpaper.net/scene'}
 
 
 def mark(path, solid=False):
@@ -49,6 +49,13 @@ def mark(path, solid=False):
     image = Image.new('RGBA', (400, 300), (255, 255, 255, 255 if solid else 0))
     ImageDraw.Draw(image).ellipse((40, 40, 260, 260), fill=(20, 20, 20, 255))
     image.save(path)
+
+
+def says(facts, line):
+    """One more sentence on record from the piece's first source."""
+    entry, address = facts['sources']['s1']
+    producer, title = entry.split(': ', 1)
+    facts['sources']['s1'] = {'title': title, 'producer': producer, 'url': address, 'facts': [line]}
 
 
 @unittest.skipIf(sync_playwright is None, 'Playwright is not installed')
@@ -72,8 +79,8 @@ class Tricks(unittest.TestCase):
         tall.save(self.base / 'tall.png')
         self.facts = {
             'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'headline': 'Piece',
-            'sources': {'s1': [f'The Journal, 9 April 2026: {QUOTE}', 'https://example.org/board'],
-                        's2': ['CNBC, 27 October 2026: A memo to the engineers', 'https://example.org/memo']},
+            'sources': {'s1': [f'The Journal, 9 April 2026: {QUOTE}', 'https://thejournalpaper.net/board'],
+                        's2': ['CNBC, 27 October 2026: A memo to the engineers', 'https://thejournalpaper.net/memo']},
             'cover': {'headline': ['Staff were ranked by use.', 'They gamed it.'],
                       'proof': {'source': 's1', 'tag': 'Journal', 'alt': f'The Journal, 9 April 2026: {QUOTE}'}},
             'thumbs': {'headline': ['THEY FAKED', 'THE USE']},
@@ -191,7 +198,7 @@ class Tricks(unittest.TestCase):
         self.refused(self.cover(lambda f: f['image_led']['figure'].pop('source')), 'names no source|value, caption, source')
         record = self.cover()
         self.assertEqual((record['status'], record['issues']), ('passed', []))
-        self.assertTrue(any(line.startswith('compare this figure with the source: "60 trillion tokens in 30 days on one board"') and 'https://example.org/board' in line
+        self.assertTrue(any(line.startswith('compare this figure with the source: "60 trillion tokens in 30 days on one board"') and 'https://thejournalpaper.net/board' in line
                             for line in record['compare']), record['compare'])
         records, _ = self.number('60 trillion', 'tokens in 30 days on one board in the office', {'rows': [{'n': 60}]})
         self.assertTrue(any('compare this figure with the source: "60 trillion tokens in 30 days' in line for line in bc.compare_with(records)))
@@ -220,7 +227,7 @@ class Tricks(unittest.TestCase):
                 self.refused(self.number('60 trillion', said, {'rows': [{'n': 60}]}), 'CNBC|Reuters')
 
     def test_a_date_is_read_whole_however_it_is_written(self):
-        entry = {'title': QUOTE, 'producer': 'The Journal', 'published': '2026-04-09', 'url': 'https://example.org/board'}
+        entry = {'title': QUOTE, 'producer': 'The Journal', 'published': '2026-04-09', 'url': 'https://thejournalpaper.net/board'}
         wrong = lambda line: lambda f: (f['sources'].update(s1=entry), f['image_led'].update(proof_caption=line))
         for line, words in (('The Journal, 3 March 2026', 'not one the source'), ('The Journal, 10 April 2026', 'not one the source'), ('The Journal, 2026-04-10', 'not one the source'),
                             ('The Journal, 09/04/2026', 'one day to one reader'), ('The Journal, 31 April 2026', 'not a day in any calendar')):
@@ -312,13 +319,29 @@ class Tricks(unittest.TestCase):
         self.assertEqual(record['status'], 'passed', record['issues'])
         self.assertFalse(any(row.get('logos') for row in record['files']), [row.get('logos') for row in record['files']])
         self.refused(self.cover(lambda f: (google(f), f['image_led'].update(logo_names=['Meta']))), "the mark is Meta's and the words beside it name Google")
-        tools = lambda f: f.update(tools=[{'name': 'Meta', 'logo': 'logos/meta.png'}])
+        tools = lambda f: (f.update(tools=[{'name': 'Meta', 'logo': 'logos/meta.png'}]), says(f, 'Google backed down on Friday.'))
         self.refused(self.slides({'carousel-nb-why': [{'headline_1': 'Google backed down', 'body_1': 'It said so on Friday.', 'logos': ['Meta']}]}, tools), "the mark is Meta's")
 
     def test_a_mark_beside_words_that_name_nobody_is_put_to_a_person(self):
         record = self.cover(lambda f: f['cover'].update(rows=[{'name': 'Meta', 'logo': 'logos/meta.png'}]))
         self.assertTrue(any(row.get('logos') for row in record['files']))
-        self.assertTrue(any('the Meta mark stands beside words that do not name Meta' in line for line in record['warnings']), record['warnings'])
+        card, = [one for one in record['cards'] if one['kind'] == 'mark']
+        self.assertEqual(([row['words'] for row in card['lines']], card['doubts']), (['Meta'], []))   # asked once a set, with no doubt: the words name no other company
+
+    def test_a_line_of_ours_with_no_number_is_shown_to_a_person_from_the_page_itself(self):
+        # "Meta fired its AI fakers." stood across a finished cover, and the only question was about the cup's photograph.
+        record = self.cover(lambda f: (f['thumbs'].update(headline=['META FIRED ITS', 'AI FAKERS']), says(f, 'Meta shut the board.')))
+        self.assertEqual(record['status'], 'passed', record['issues'])
+        ours = [row['words'].casefold() for one in record['cards'] if one['kind'] == 'own' for row in one['lines']]
+        self.assertIn('meta fired its ai fakers', ours)
+        self.refused(self.cover(lambda f: f['thumbs'].update(headline=['GOOGLE STAFF', 'FAKED IT'])), 'names Google, and no source of the piece does')
+        records, said = self.slides({})
+        self.assertEqual(said, '')
+        for row in records:   # a slide with only words carries them, so it cannot pass the gate with nothing to answer
+            self.assertTrue(row['claims'], row['file'])
+        ours = [line for row in records for one in row['claims'] if one['kind'] == 'own' for line in one['lines']]
+        self.assertEqual(ours, ['They gamed it.', 'Nobody needed the tasks, only the tokens', 'The chart counted use.', 'Then the firm backed down', 'It shut the board.', 'Whatever you count, people learn to make.'])
+        self.refused(self.slides({'carousel-nb-why': [{'headline_1': 'Then the firm backed down', 'body_1': 'It said sorry to Zuckerberg.'}]}), 'names Zuckerberg, and no source')
 
     def test_a_logo_file_is_that_companys_and_has_a_clear_ground(self):
         self.refused(self.cover(lambda f: (f['cover'].update(rows=[{'name': 'Meta', 'logo': 'logos/google.png'}]))), "which is Google's")
@@ -338,7 +361,7 @@ class Tricks(unittest.TestCase):
         self.refused(self.slides(photo(license='Public domain (disputed)')), 'licence|license')
         records, said = self.slides(photo(license='CC-BY-4.0'))
         self.assertEqual(said, '')
-        self.assertTrue(any('https://example.org/scene' in line and 'Photo: Ada Reed, CC BY 4.0' in line for line in bc.compare_with(records)), bc.compare_with(records))
+        self.assertTrue(any('https://thejournalpaper.net/scene' in line and 'Photo: Ada Reed, CC BY 4.0' in line for line in bc.compare_with(records)), bc.compare_with(records))
         # A picture made for the piece that also names somebody's rights is held to those rights.
         self.refused(self.cover(lambda f: f['image_led']['stills']['existing'].update(made_for='this piece, by Ada Reed', license='All rights reserved, Getty Images')), 'licence|license')
 
@@ -375,7 +398,8 @@ class Tricks(unittest.TestCase):
         self.assertGreater(text[1]['top'], text[0]['bottom'])
         gap = [y for y in range(int(text[0]['bottom']) - 2, int(text[1]['top']) + 3) if not any(sum(image.getpixel((x, y))) < 90 for x in range(80, 1000, 2))]
         self.assertGreaterEqual(len(gap), 3)
-        records, said = self.slides({'carousel-nb-why': [{'headline_1': 'What the makers of Nestl\u00e9 \u00c5de gamed', 'body_1': 'Nobody needed the tasks.'}]})
+        records, said = self.slides({'carousel-nb-why': [{'headline_1': 'What the makers of Nestl\u00e9 \u00c5de gamed', 'body_1': 'Nobody needed the tasks.'}]},
+                                    lambda f: says(f, 'The makers of Nestl\u00e9 \u00c5de gamed the board.'))
         self.assertEqual(said, '')
         self.assertEqual(len(records), 5)
 

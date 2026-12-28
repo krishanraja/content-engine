@@ -295,6 +295,33 @@ def _logos(facts, base, named, slot, item_id):
     return out
 
 
+def _labels(data) -> set[str]:
+    """Every word a scale and its two ends may say: the numbers and the noun of the slide's own figure and its whole."""
+    whole = data.get('whole') or {}
+    said = f'0 1 block of {data["said"]} {data.get("of") or ""} {data.get("block") or ""}% 50% 100% {whole.get("words", "")} {whole.get("number", "")} {whole.get("unit", "")} {data.get("unit", "")}'
+    return {word for word in re.findall(r'[^\W_]+|%', _typeset(said).casefold())}
+
+
+def claims_on(slide, facts, page) -> list[dict]:
+    """What a named reader answers for a slide, from the page as it is printed: the cards of its figure, quote and picture, with the
+    labels of a scale on the figure's own, and one for every other line on the page, which is a line of ours (bill_printed.py)."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_printed
+    import cover_facts
+    claims = [dict(one) for one in slide.get('claims') or []]
+    data, quote = slide.get('data'), slide.get('quote')
+    figure = next((one for one in claims if one['kind'] == 'figure'), None)
+    if data and data.get('whole') and figure:
+        said = _labels(data)
+        labels = [line for line in bill_printed.unclaimed(page, claims) if {word for word in re.findall(r'[^\W_]+|%', line.casefold()) if not word.isdigit()} <= said]
+        if labels:
+            figure['labels'] = labels
+    more = [row['sentence'] for row in (data, quote) if row and row.get('sentence')]
+    entries = [line for entry in (facts.get('sources') or {}).values() for line in cover_facts.source_entry(entry)]
+    return claims + bill_printed.claim(page, claims, [*bill_printed.on_file(facts), *more, *entries], slide['template'],
+                                       also=[str(slide['why']['n'])] if slide.get('why') else ())
+
+
 def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[dict]]:
     """(what a person compares on every slide, what is in doubt about this one, a card for each that a named reader answers). Refuses a slide whose words, marks, letters or
     credit are not its sources' and the faces' own."""
@@ -302,6 +329,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
     import bill_cards
     import bill_letters
     import bill_picture
+    import bill_printed
     import bill_truth
     import cover_facts
     sources, text, slots = facts.get('sources') or {}, slide['text'], slide['item']['slots']
@@ -332,7 +360,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
         mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']})]
         doubts += mine
-        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:]))   # the card marks what was left out
+        cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:], credit=_typeset(text.get('source') or quote.get('outlet') or '')))   # the card marks what was left out
     if data:
         # From the start of the figure's own sentence ("Up 9%"), unless another amount stands before it there.
         at = claim.find(data['said'])
@@ -353,6 +381,10 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         ends = re.search(r'[.!?]\s', claim[at + len(data['said']):])
         rest = ' '.join(part for part in (claim[:opens], claim[at + len(data['said']) + ends.end():] if ends else '') if part.strip())
     dated = [cover_facts.source_entry(entry)[0] for entry in sources.values()]
+    known = [*lines(), *(line for entry in sources.values() for line in cover_facts.source_entry(entry))]
+    for name, said in text.items():
+        if slots[name]['deck'] in ('glance', 'support', 'takeaway', 'counter') or name in ('prompt', 'works'):
+            bill_printed.names(said, f'{item_id}.{name}', known)
     loose = bill_truth.loose(rest, lines(), item_id, dated, bill_truth.ours(facts))
     doubt = f'the slide states {" and ".join(loose)}, which the piece gives as our own number. Check that no source should stand behind it' if loose else ''
     if doubt:
@@ -364,17 +396,18 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         given = [named(line, data['source']) for line in bill_truth.in_record(own, lines(data['source']), data['sentence'])] if data else []
         given += [named(line) for line in bill_truth.in_record(rest, lines()) if line not in [one[0] for one in given]] if any(bill_truth.counts(q) for q in bill_truth.amounts(rest)) else []
         first = given[0] if given else (None, *(cover_facts.source_entry(backed) if data else ('', '')))
-        cards.append(bill_cards.card('figure' if data else 'words', claim, *first, doubts=[*(asked if data else []), doubt], also=given[1:]))
+        cards.append(bill_cards.card('figure' if data else 'words', claim, *first, doubts=[*(asked if data else []), doubt], also=given[1:],
+                                     credit=_typeset(text.get('source') or '') if data else ''))
     marks = slide.get('logos') or []
     for name, path in [*marks, *([slide['company']] if slide.get('company') else [])]:
         whose = bill_truth.check_logo_file(name, path, item_id)
-        note = bill_truth.check_mark(' '.join(text.values()), name, f'{item_id}.logos', [other for other, _ in marks])
-        doubts += [line for line in (whose, note) if line]
-        if whose or note:
-            cards.append(bill_cards.card('mark', name, doubts=[f'{line} ("{claim or text.get("headline_1", "")}")' for line in (whose, note) if line], adds=[name]))
+        bill_truth.check_mark(' '.join(text.values()), name, f'{item_id}.logos', [other for other, _ in marks])
+        doubts += [whose] if whose else []
+        if whose or not bill_truth.named_in(' '.join(text.values()), name):
+            cards.append(bill_cards.card('mark', name, doubts=[whose] if whose else [], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
-        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], source=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or ''))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], source=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or '', credit=_typeset(text.get('credit') or '')))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -924,7 +957,11 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
         # The figure is the first word of the glance line; any words after it are a second bill under it, or finish the
         # figure's own line when they are too short to fill one ("50% AI", "8 of 10"). The piece's company mark stands beside the
         # figure when it gives one. The bars draw the number those words state.
-        figure, _, rest = _typeset(text['headline_1']).partition(' ')
+        # A word that limits the number ("Over 50%") is the small line in front of it, as it is on the covers: set as a bill of its own
+        # it would be the larger of the two.
+        said_1 = _typeset(text['headline_1'])
+        limit = re.match(r'(?:Over|Under|Nearly|Almost|About|Around|Only|Just|Up to|At least|At most|More than|Less than|Fewer than) (?=\S*\d)', said_1, re.IGNORECASE)
+        figure, _, rest = said_1[limit.end() if limit else 0:].partition(' ')
         if len(rest) <= 3 or rest.casefold().startswith('of ') and len(rest) <= 6:
             figure, rest = f'{figure} {rest}'.strip(), ''
         # A part of a whole stands on a band of the series colour, over its scale. A number that is the whole has no scale to
@@ -938,7 +975,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                  f'<div class="lab" data-scale style="flex:0 0 58px;margin-top:14px;position:relative">{_ticks(shown["of"], _typeset(shown.get("unit") or ""), worth, shown.get("cur", ""))}</div>')
         # The company's mark stands beside the figure as it does on the covers, where the figure leaves its line short. A
         # headline whose every line fills the measure leaves it no room, and the receipt says it was left out.
-        data.update(part='part' if part else '',
+        data.update(part='part' if part else '', before=f'<div class="slab mid" style="flex:none;text-align:center;font-size:72px;line-height:1;margin-bottom:22px;letter-spacing:-.01em;font-weight:620">{escape(limit[0].strip())}</div>' if limit else '',
                     lines=''.join(f'<span class="ln">{escape(line)}</span>' for line in (figure, rest) if line),
                     beside='data-beside="company" data-share=".5"' if logos else '', company=_company(*logos[0]) if logos else '',
                     )
@@ -961,7 +998,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                          f'<div class="onseries col" style="flex:1 0 auto;min-height:330px;margin:60px -86px {"0" if foot else "-84px"};padding:52px 86px {"56px" if foot else "84px"};justify-content:center">'
                          # The words stand in the middle of what the band has, and their source at its foot. Over a band of marks they take
                          # less, so the figure stays the largest thing on the page.
-                         f'<div class="col" style="flex:1 0 auto;justify-content:center">{said(118, 300, 0, "data-tall") if rest else said(*((216, 800) if long else (170, 430 if foot else 660)), 0, "data-tall data-use=.9", 5 if long else 4)}</div>'
+                         f'<div class="col" style="flex:1 0 auto;justify-content:center">{said(118, 300, 0, "data-tall") if rest else said(*((216, 800) if long else (122 if limit else 170, 430 if foot else 660)), 0, "data-tall data-use=.9", 5 if long else 4)}</div>'
                          f'{source}</div>' + foot)
     if item['id'] in ('carousel-nb-document', 'carousel-nb-howto-step'):
         data['source'] = _source_row(text['source'])
@@ -1116,6 +1153,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
     sys.path.insert(0, str(ROOT / 'scripts'))
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
     import bill_cards
+    import bill_picture
     import carousel_layout
     bars_set = carousel_layout.bars()
     body_ink = bars_set['body']['body_min_ink_px']
@@ -1147,7 +1185,8 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                 page_file = work / f'slide-{n:02d}.html'
                 held = keeps(n)
                 split = _split(browser, slide, facts, colour, index, *held, work, carousel_layout)
-                page_file.write_text(document(slide, facts, colour, index, *held, split, level), encoding='utf-8')
+                printed = document(slide, facts, colour, index, *held, split, level)
+                page_file.write_text(printed, encoding='utf-8')
                 page = browser.new_page(viewport={'width': CANVAS[0], 'height': CANVAS[1]}, device_scale_factor=1, offline=True)
                 try:
                     page.goto(page_file.as_uri())
@@ -1273,7 +1312,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                     problems.append(f'slide {n} ({slide["template"]}): the labels of the scale run into each other: use a shorter data.whole.unit')
                 if spill:
                     problems.append(f'slide {n} ({slide["template"]}): the words do not fit the page at their smallest size')
-                claims = [one for one in slide.get('claims') or [] if one['kind'] != 'mark' or one['words_added'][0] not in gone]
+                claims = [one for one in claims_on(slide, facts, printed) if one['kind'] != 'mark' or one['words_added'][0] not in gone]
                 bill_cards.mark(output, claims)
                 records.append({'slide': n, 'template': slide['template'], 'file': f'carousel/slide-{n:02d}.png',
                                 'sha256': hashlib.sha256(output.read_bytes()).hexdigest(),
@@ -1286,6 +1325,7 @@ def draw(drawn: list[dict], facts: dict, out_dir: Path, set_name: str = '', firs
                                 **({'compare': slide['compare']} if slide.get('compare') else {}),
                                 **({'doubts': kept} if (kept := [line for line in slide.get('doubts') or [] if not any(line.startswith((f'the {name} mark', f'the logo file recorded for {name} ')) for name in gone)]) else {}),
                                 'claims': claims,
+                                **({'picture': {'seen_at': at}} if (at := bill_picture.seen_at(regions, *CANVAS)) else {}),
                                 **({'quote_source': slide['quote']['source'],
                                     'quote': {**{key: slide['quote'].get(key, '') for key in ('words', 'outlet', 'source_entry', 'address')},
                                               **{key: slide['quote'][key] for key in ('sentence', 'cut', 'left_out')}}} if slide.get('quote') else {})})

@@ -995,6 +995,12 @@ async function fitBill() {
     element.style.height = 'auto';
   }
   for (const element of document.querySelectorAll('[data-fit]:not([data-flush]):not([data-rest])')) plain(element);
+  // A credit breaks at its commas ("HUGEL, We Rave You, / 27 September 2026"), so no outlet and no date is parted, where that takes no more lines.
+  for (const credit of document.querySelectorAll('.bal')) {
+    const before = credit.innerHTML, high = credit.offsetHeight, walk = document.createTreeWalker(credit, NodeFilter.SHOW_TEXT);
+    while (walk.nextNode()) walk.currentNode.data = walk.currentNode.data.replace(/([^,;:\s]) (?=\S)/g, '$1\u00a0');
+    if (credit.scrollWidth > credit.clientWidth + 1 || credit.offsetHeight > high) credit.innerHTML = before;
+  }
   untrack(document.body);
   // Every picture keeps the whole of what it is of in view, and none is enlarged past its own pixels. A photograph fills its box from
   // edge to edge, cropped round its subject. An object cut out of its photograph stands whole on the flat ground of its box. Nothing

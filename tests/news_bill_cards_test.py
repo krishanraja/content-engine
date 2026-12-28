@@ -24,7 +24,7 @@ import pack_cover  # noqa: E402
 import pack_review  # noqa: E402
 import piece_manifest  # noqa: E402
 
-LINK = "https://example.org/fortune"
+LINK = "https://thejournalpaper.net/fortune"
 
 
 class Cards(unittest.TestCase):
@@ -74,7 +74,8 @@ class Cards(unittest.TestCase):
         said = str(held.exception)
         for one in record["cards"]:
             self.assertIn(one["id"][:8], said)
-            self.assertIn(one["printed"], said.replace("[", "").replace("]", ""))
+            for words in [row["words"] for row in one["lines"]] if "lines" in one else [one["printed"]]:
+                self.assertIn(words, said.replace("[", "").replace("]", ""))
         # What was added, left out or moved stands in brackets, in our words and in the source's.
         self.assertIn("These are our words, not the source's.", said)
         self.assertIn("printed:  3 of 60 sessions [with the wrong data]", said)
@@ -110,9 +111,10 @@ class Cards(unittest.TestCase):
         self.facts["image_led"]["figure"]["sentence"] = "In 3 of 60 sessions novices found the wrong data."
         self.drawn()   # the claim is kept inside each file, so the three files it stands on are new, and so is every question about them
         held = bill_cards.problems(folder)
-        self.assertEqual(len(held), 2)
-        self.assertIn("recorded: [In] 3 of 60 sessions [novices found] the wrong data.", held[0])
-        self.assertIn("Was this picture made for this piece", held[1])
+        self.assertEqual(len(held), 3)
+        self.assertIn("Our own words. Nothing has compared these with a source.", held[0])
+        self.assertIn("recorded: [In] 3 of 60 sessions [novices found] the wrong data.", held[1])
+        self.assertIn("Was this picture made for this piece", held[2])
         # A picture changed on disk is not the one anybody compared.
         self.facts["image_led"]["figure"]["sentence"] = "Novices found the wrong data in 3 of 60 sessions."
         self.drawn()
@@ -193,7 +195,7 @@ class Cards(unittest.TestCase):
         self.assertIn("Yes, by Ada Reed", html)
         self.assertNotIn("<script", html)
         self.assertNotIn("<form", html)
-        self.assertEqual(html.count("<img "), len(record["files"]))
+        self.assertEqual(html.count("data:image/"), len(record["files"]), "each picture is in the page once")
 
     def test_v5_and_every_other_look_is_not_asked(self):
         proof = self.base / "proof.png"

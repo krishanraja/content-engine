@@ -197,6 +197,16 @@ def words(box):
     return f"what must be seen in it: from {x:.0%} to {x + w:.0%} across and {y:.0%} to {y + h:.0%} down"
 
 
+def seen_at(regions, width, height):
+    """Where the subject of a photograph stands on the drawn page, [x, y, w, h] in shares of it, from the boxes the page reported,
+    or None. The private card page draws it on the picture (bill_cards.page)."""
+    box = next((one for one in regions if one.get("role") == "subject"), None)
+    if not box:
+        return None
+    x, y, right, foot = (max(0., min(1., box[side] / size)) for side, size in (("left", width), ("top", height), ("right", width), ("bottom", height)))
+    return [round(v, 4) for v in (x, y, right - x, foot - y)]
+
+
 def attributes(path, record=None, position=None):
     """The data-* a page's <img> carries for bill-fit.js: the subject, and a point the piece asked for."""
     said = f'data-subject="{",".join(f"{v:.5f}" for v in subject(path, record))}"'

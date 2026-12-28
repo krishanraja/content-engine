@@ -91,11 +91,12 @@ def save(target, paths, deck, result, cards, issues, *, exclude=()):
         held = result.get('cards') or [one for home in homes for one in bill_cards.cards_of(home)]
         answers = [row for home in homes for row in bill_cards.answers_of(home)]
         own += bill_cards.STYLE
-    sections, links = [], []
+    sections, links, shown = [], [], set()
     for i, (source, slide, file, card) in enumerate(zip(paths, deck['slides'], result['slides'], cards), 1):
         digest = file['sha256']
         image = picture(source, digest, card, i, margin)
-        mine = [one for one in held if any(row['sha256'] == digest for row in one['files'])]
+        mine = [one for one in held if one['id'] not in shown and any(row['sha256'] == digest for row in one['files'])]
+        shown |= {one['id'] for one in mine}   # each card once, beside the first slide it is on: it lists the others
         sections.append(section(i, slide, image, card, groups[i], digest, bill_cards.as_html(mine, answers) if mine else ''))
         count = len(groups[i])
         suffix = f' · {count} finding{"s" if count != 1 else ""}' if count else ''

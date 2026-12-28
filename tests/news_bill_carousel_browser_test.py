@@ -39,7 +39,9 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
     def setUp(self):
         self.base = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.facts = {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'headline': 'Piece',
-                      'sources': {'s1': ['The Journal, 9 April 2026', 'https://example.org/a']},
+                      # The second records who the headlines below may name.
+                      'sources': {'s1': ['The Journal, 9 April 2026', 'https://thejournalpaper.net/april'],
+                                  'who': ['The Journal, 9 April 2026: Disney, the firm Tall and the Grammys', 'https://thejournalpaper.net/names']},
                       'cover': {'headline': ['Staff were ranked by use.', 'They gamed it.'],
                                 'proof': {'source': 's1', 'tag': 'Journal',
                                           'alt': 'The Journal, 9 April 2026: A worker built a board so the team can '
@@ -122,7 +124,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                  {'headline_1': 'A river ran clean again', 'body_1': 'Fish came back within a year', 'credit': 'Photo: A. Person'}]
         slides, records = self.draw('good-news-nb', {
             'order': ['carousel-nb-news-item'] * 4, 'carousel-nb-news-item': items, 'carousel-nb-close': CLOSE,
-            'images': {'carousel-nb-news-item': [{'photo_1': {'src': name, 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+            'images': {'carousel-nb-news-item': [{'photo_1': {'src': name, 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://thejournalpaper.net/photograph'}}
                                                  for name in ('story.png', 'story-2.png', 'story-3.png', 'story-4.png')]}})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
         self.assertEqual([len(r.get('credits', [])) for r in records], [1, 1, 1, 1, 0])
@@ -347,6 +349,13 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
         slide = self.filled('carousel-nb-chart', {'headline_1': '60 trillion', 'body_1': 'tokens in 30 days on one board', 'data': {'rows': [{'n': 60}], 'source': 's1'}})
         self.assertEqual(self.look(slide, "() => document.querySelectorAll('[data-scale], svg rect').length"), 0)
 
+    def test_a_word_that_limits_a_number_is_the_small_line_over_it(self):
+        # "Over 50% AI" once set OVER as the largest word on the slide.
+        slide = self.filled('carousel-nb-chart', {'headline_1': 'Over 60 AI', 'body_1': 'boards in 30 days on one floor', 'data': {'rows': [{'n': 60}], 'source': 's1'}})
+        size = "() => ['Over', '60 AI'].map(words => { const e = [...document.querySelectorAll('.slab, .hl .ln')].find(one => one.textContent.replace(/\\s/g, ' ').trim() === words); return e && parseFloat(getComputedStyle(e).fontSize); })"
+        over, figure = self.look(slide, size)
+        self.assertGreater(figure, 3 * over)
+
     def test_the_number_of_a_why_ends_on_the_foot_of_its_blocks_and_on_the_margin(self):
         # Under short words the band over them is tall, and a wide digit such as a 2 or a 4 met the side of its box
         # before its foot, while the blocks beside it went on down.
@@ -406,7 +415,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
 
     def test_the_photograph_under_a_why_takes_the_room_its_words_leave(self):
         said = {'headline_1': 'Neither one runs your life', 'body_1': 'You still say yes to the payment'}
-        picture = {'photo_1': {'src': 'story.png', 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+        picture = {'photo_1': {'src': 'story.png', 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://thejournalpaper.net/photograph'}}
         filled = self.filled('carousel-nb-why', said)
         self.facts['library']['images'] = {'carousel-nb-why': [picture, {'photo_1': {**picture['photo_1'], 'src': 'story-2.png'}}]}
         slide = next(s for s in bc.slides(on_record(self.facts), self.base, 'piece-nb') if s['template'] == filled['template'])
@@ -452,7 +461,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
 
     def test_a_long_publisher_and_its_date_never_meet(self):
         f = self.facts
-        f['sources']['s2'] = ['Amazon memo, via CNBC, 27 October 2026', 'https://example.org/memo']
+        f['sources']['s2'] = ['Amazon memo, via CNBC, 27 October 2026', 'https://thejournalpaper.net/memo']
         f['library'] = {'order': ['carousel-nb-howto-step'], 'carousel-nb-close': CLOSE,
                         'carousel-nb-howto-step': {'step_1': 'Ask what the work was for', 'prompt': 'Who needed this?', 'source': 'Amazon memo, via CNBC, 27 October 2026',
                                                    'quote': {'words': 'Please do not use AI just for the sake of using AI', 'sentence': 'Please do not use AI just for the sake of using AI', 'source': 's2', 'mark': 'just for the sake'}}}

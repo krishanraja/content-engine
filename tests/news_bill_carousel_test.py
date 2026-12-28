@@ -34,7 +34,7 @@ QUOTE = 'A worker built a board so the team can compete <to be> the top user'
 
 def facts():
     return {'subchannel': 'mind.the.gap', 'date': '2026-11-13', 'piece_id': 'story', 'our_numbers': ['Three firms', 'One, two and three'],
-            'sources': {'s1': ['The Journal, 9 April 2026', 'https://example.org/a']},
+            'sources': {'s1': ['The Journal, 9 April 2026', 'https://thejournalpaper.net/april']},
             'cover': {'proof': {'source': 's1', 'tag': 'Journal', 'alt': 'The Journal, 9 April 2026: ' + QUOTE}},
             'image_led': {'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete <to be> the top user'},
             'library': {
@@ -258,7 +258,7 @@ class FillTest(unittest.TestCase):
         self.assertEqual([s['template'] for s in drawn], ['carousel-nb-chart', 'carousel-nb-document', 'carousel-nb-why',
                                                           'carousel-nb-why', 'carousel-nb-close'])
         self.assertEqual(drawn[1]['quote'], {'words': QUOTE, 'mark': 'compete <to be> the top user', 'source': 's1', 'outlet': 'The Journal, 9 April 2026',
-                                             'source_entry': 'The Journal, 9 April 2026', 'address': 'https://example.org/a',
+                                             'source_entry': 'The Journal, 9 April 2026', 'address': 'https://thejournalpaper.net/april',
                                              'sentence': QUOTE, 'cut': [False, False], 'left_out': ['', '']})
         # With no ladder in the facts, the meter says which why of this carousel's whys.
         self.assertEqual([s['why'] for s in drawn[2:4]], [{'n': 1, 'of': 2}, {'n': 2, 'of': 2}])
@@ -276,12 +276,12 @@ class FillTest(unittest.TestCase):
     def test_a_quotes_outlet_and_date_are_the_named_sources_own(self):
         self.refused(lambda f: f['library']['carousel-nb-document'].update(source='The Post, 9 April 2026'), 'carousel-nb-document.source')
         self.refused(lambda f: f['library']['carousel-nb-document'].update(source='The Journal, 8 April 2026'), 'the date in')
-        self.refused(lambda f: f['sources'].update(s1=['The Post, 9 April 2026', 'https://example.org/a']), 'carousel-nb-document.source')
+        self.refused(lambda f: f['sources'].update(s1=['The Post, 9 April 2026', 'https://thejournalpaper.net/april']), 'carousel-nb-document.source')
         slide = bc.slides(facts(), self.base, 'piece-nb')[1]
         note = bc.compare_with([{'slide': 3, **slide}])
         self.assertEqual(bc.look_at([{'slide': 3, **slide}]), [])   # a whole quote is compared, and nothing is in doubt
         self.assertEqual(len(note), 1)
-        for part in ('slide 3: compare these words with the source', QUOTE, 'The Journal, 9 April 2026', 'https://example.org/a'):
+        for part in ('slide 3: compare these words with the source', QUOTE, 'The Journal, 9 April 2026', 'https://thejournalpaper.net/april'):
             self.assertIn(part, note[0])
 
     def test_a_how_to_step_says_whose_words_it_quotes(self):
@@ -315,14 +315,14 @@ class FillTest(unittest.TestCase):
         with contextlib.redirect_stdout(said):
             make_piece.news_bill(self.base / 'cover-facts.json', 'piece-nb', out, None, False)
         # What is compared on every carousel reads apart from what is in doubt about this one.
-        self.assertIn(f'compare: slide 3: compare these words with the source: "{QUOTE}" printed as The Journal, 9 April 2026, from https://example.org/a', said.getvalue())
+        self.assertIn(f'compare: slide 3: compare these words with the source: "{QUOTE}" printed as The Journal, 9 April 2026, from https://thejournalpaper.net/april', said.getvalue())
         self.assertIn('look at this: slide 3: this one is in doubt', said.getvalue())
         kept = (out / 'bill-carousel.json').read_text(encoding='utf-8')
         self.assertIn('It\u2019s the top user', kept)
-        self.assertEqual(json.loads(kept)['slides'][0]['quote']['address'], 'https://example.org/a')
+        self.assertEqual(json.loads(kept)['slides'][0]['quote']['address'], 'https://thejournalpaper.net/april')
         # The receipt holds the card a named reader answers, with the whole sentence and the picture it is on.
         card = next(one for one in json.loads(kept)['cards'] if one['kind'] == 'quote')
-        self.assertEqual((card['recorded'], card['link'], card['date'], card['files']), (QUOTE, 'https://example.org/a', '2026-04-09',
+        self.assertEqual((card['recorded'], card['link'], card['date'], card['files']), (QUOTE, 'https://thejournalpaper.net/april', '2026-04-09',
                          [{'file': 'carousel/slide-03.png', 'sha256': hashlib.sha256(b'x').hexdigest()}]))
         # Each picture's own claims are kept beside its sha256, and the cards are worked out from them (bill_cards.cards_of).
         self.assertEqual([one['recorded'] for one in json.loads(kept)['slides'][0]['claims'] if one['kind'] == 'quote'], [QUOTE])
@@ -443,12 +443,12 @@ class FillTest(unittest.TestCase):
         f['library']['images'] = {'carousel-nb-why': [{'photo_1': photo}, {}]}
         with self.assertRaisesRegex(bc.BillError, 'photo_1: .*licen'):
             bc.slides(f, self.base, 'piece-nb')
-        photo.update(artist='A. Person', license='CC BY-SA 4.0', file_page='https://example.org/p')
+        photo.update(artist='A. Person', license='CC BY-SA 4.0', file_page='https://thejournalpaper.net/photograph')
         with self.assertRaisesRegex(bc.BillError, 'whatever is made from it must be shared'):
             bc.slides(f, self.base, 'piece-nb')
         photo['license'] = 'CC BY 4.0'
         credit = bc.slides(f, self.base, 'piece-nb')[2]['images']['photo_1']['credit']
-        self.assertEqual((credit['line'], credit['file_page']), ('Photo: A. Person, CC BY 4.0', 'https://example.org/p'))
+        self.assertEqual((credit['line'], credit['file_page']), ('Photo: A. Person, CC BY 4.0', 'https://thejournalpaper.net/photograph'))
 
     def test_the_meter_takes_the_pieces_ladder_when_it_gives_one(self):
         f = facts()
@@ -470,7 +470,7 @@ class FillTest(unittest.TestCase):
                         'carousel-nb-news-item': {'headline_1': 'Half the target', 'body_1': 'Sales went up by 7%', 'mark': 'up by 7%'}}
         with self.assertRaisesRegex(bc.BillError, 'says Half, and no sentence the piece records says so'):
             bc.slides(f, self.base, 'good-news-nb')
-        f['sources']['s2'] = ['The Journal, 1 May 2026: Half the target was met, and sales went up by 7%', 'https://example.org/b']
+        f['sources']['s2'] = ['The Journal, 1 May 2026: Half the target was met, and sales went up by 7%', 'https://thejournalpaper.net/may']
         with self.assertRaisesRegex(bc.BillError, "the story's own picture"):
             bc.slides(f, self.base, 'good-news-nb')
         f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png', 'subject': [.3, .2, .4, .6], 'made_for': 'this piece'}}}

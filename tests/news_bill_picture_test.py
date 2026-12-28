@@ -12,6 +12,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers"), str(ROOT / "tests")]
+import bill_cards
 import bill_picture
 import cover_facts
 import cover_outputs
@@ -138,6 +139,9 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
                 self.assertTrue(left > 0 and top > 0 and right < image.width - 2 and foot < image.height - 2, (left, top, right, foot))
                 self.assertLessEqual(right - left, own + 3)
                 self.assertLessEqual(float(row["picture"]["scale"]), 1)
+                if row["picture"]["how"] != "cut-out":   # and the receipt says where it stands, which the card page outlines
+                    for said, drawn in zip(row["picture"]["seen_at"], (left / image.width, top / image.height, (right - left) / image.width, (foot - top) / image.height)):
+                        self.assertAlmostEqual(said, drawn, delta=.012)
         return seen
 
     def test_a_landscape_a_very_wide_and_an_upright_photograph(self):
@@ -151,6 +155,16 @@ class TheWholeSubjectIsInEveryFrame(unittest.TestCase):
                     out, record = self.build(name, subject, previous, systems)
                     self.assertGreaterEqual(self.whole(out, record, (box[2] - box[0]) / (box[3] - box[1]), box[2] - box[0]), 2 * len(systems))
             self.facts["cover"]["proof"]["alt"] = "The Journal, 9 April 2026: A worker built a board so the team can compete to be the top user"
+
+    def test_the_card_page_outlines_what_must_be_seen(self):
+        out, record = self.build("scene.png", photograph(self.base / "scene.png", (2400, 1600), (900, 560, 1500, 1040)), artist="A. Person", license="CC0", file_page="https://thejournalpaper.net/photograph")
+        page = Path(bill_cards.page(out, out.parent / "cards.html") or out.parent / "cards.html").read_text(encoding="utf-8")
+        shown = [row for row in record["files"] if row.get("picture")]
+        card = next(part for part in page.split('<section class="card">')[1:] if "Is this that picture" in part)
+        self.assertEqual(card.count('<i class="must"'), len({row["sha256"] for row in shown}))
+        for row in shown:
+            self.assertIn(f'left:{100 * row["picture"]["seen_at"][0]:.2f}%', card)
+        self.assertNotRegex(card, r"from \d+% to \d+% across")
 
     # Red follows x and green follows y, in even steps, and blue never moves: a px says where in the photograph it came from.
     CODE, BLUE = (40, 180), 90

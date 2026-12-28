@@ -383,8 +383,9 @@ def reader_problems(spec, base=Path('.')):
     """Why SPEC's assets may not be handed to Growth yet: any one drawn in the News Bill look, a cover, a thumbnail, a slide, a cut
     or a figure, needs a named reader's answer to each of its cards (scripts/covers/bill_cards.py). An asset here is only a
     sha256, so it is looked up in the receipts of the folders SPEC names ("receipts": ["covers", ...] and its carousel receipt),
-    beside SPEC, and wherever it was drawn on this machine. When the News Bill is the look every piece is drawn in, a picture that
-    none of those knows is refused too."""
+    beside SPEC, and wherever it was drawn on this machine. A picture with no receipt is refused where it can be told to be one of this
+    look: its file is in one of those folders, with the look's mark inside it. A sha256 whose file is nowhere here says nothing of its
+    look, and is let through while the look is not the default (NEWS-BILL.md says so too). When the News Bill is the look every piece is drawn in, any picture that no receipt knows is refused."""
     scripts = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(scripts), str(scripts / 'covers')]
     import bill_cards
@@ -397,6 +398,14 @@ def reader_problems(spec, base=Path('.')):
     shas = {a.get('sha256'): str(a.get('name')) for a in spec.get('assets') or [] if isinstance(a, dict) and a.get('sha256')}
     held = bill_cards.refusal([], shas=shas, homes=homes)
     out = [held] if held else []
+    lost = {}
+    for file in sorted({path for home in dict.fromkeys(homes) if home.is_dir() for path in home.iterdir()
+                        if path.suffix.lower() in (*bill_cards.PICTURES, *bill_cards.VIDEOS) and path.is_file() and bill_cards.stated(path) is not None}):
+        digest = hashlib.sha256(file.read_bytes()).hexdigest()
+        if digest in shas:
+            lost[digest] = file
+    known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
+    out += [f'{shas[sha]}: {file.name} was drawn in the News Bill, and its receipt is not beside it: name the folder it was made in under "receipts"' for sha, file in lost.items() if sha not in known and bill_cards.drawn_at(sha) is None]
     if look.config()['default'] == bill_cards.LOOK:
         known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
         out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts"' for sha, name in shas.items()

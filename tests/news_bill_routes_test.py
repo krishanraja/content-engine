@@ -86,7 +86,7 @@ class EveryWayOutStops(unittest.TestCase):
         self.plain.parent.mkdir()
         Image.new('RGB', (108, 192), '#FF6A4D').save(self.bill)
         shutil.copyfile(self.bill, self.plain)
-        self.claims = [bill_cards.card('figure', '31% rise in junk', LINE, 'The Journal, 9 April 2026: The count', 'https://example.org/count')]
+        self.claims = [bill_cards.card('figure', '31% rise in junk', LINE, 'The Journal, 9 April 2026: The count', 'https://thejournalpaper.net/count')]
         bill_cards.beside(self.bill, self.claims)
 
     def answer(self, folder=None):
@@ -271,7 +271,7 @@ class EveryWayOutStops(unittest.TestCase):
     @through('scripts/post-pack/judge_assets.py')
     def test_the_judges(self):
         import judge_assets
-        self.held_then_let_go(lambda path: judge_assets.body_of({'format': 'short-video', 'words': 'Words.', 'piece_id': 'x', 'assets': [{'name': 'one', 'file': str(path), 'view_url': 'https://example.org'}]}, self.base),
+        self.held_then_let_go(lambda path: judge_assets.body_of({'format': 'short-video', 'words': 'Words.', 'piece_id': 'x', 'assets': [{'name': 'one', 'file': str(path), 'view_url': 'https://thejournalpaper.net'}]}, self.base),
                               judge_assets.NotAsked)
 
     @through('scripts/post-pack/board_session.py')

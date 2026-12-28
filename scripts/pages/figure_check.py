@@ -523,7 +523,8 @@ def _within(node, classes):
 
 def claims(path, article_path=None):
     """What a named reader compares on a figure in the News Bill look (scripts/covers/bill_cards.py): each line with a number and each
-    bar with the names of its two parts, over the sentences of the article they are from, each picture, and each company's logo."""
+    bar with the names of its two parts, over the sentences of the article they are from, each picture, each company's logo, and every
+    other line the figure prints, its title and its notes, which are our own words (scripts/covers/bill_printed.py)."""
     path = Path(path)
     html = path.read_text(encoding='utf-8')
     art = article_path or parse(html).meta.get('figure-article')
@@ -533,6 +534,7 @@ def claims(path, article_path=None):
     given = sentences(article.read_text(encoding='utf-8'))
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
     import bill_cards
+    import bill_printed
     import bill_truth
     tree = Tree()
     tree.feed(html)
@@ -540,11 +542,11 @@ def claims(path, article_path=None):
     source = next((said(node) for node in every if 'src' in node['classes']), '') or f'the article, {article.name}'
     out, steps, held = [], _steps(every), set()
 
-    def add(words, first=None, doubts=()):
+    def add(words, first=None, doubts=(), labels=()):
         words = ' '.join(words.split())
         if words not in [one['printed'] for one in out]:
             lines = bill_truth.in_record(words, given, first)
-            out.append(bill_cards.card('figure', words, lines[0] if lines else None, source, '', doubts, also=[(line, source, '') for line in lines[1:]]))
+            out.append(bill_cards.card('figure', words, lines[0] if lines else None, source, '', doubts, also=[(line, source, '') for line in lines[1:]], labels=labels))
     for bar in (node for node in every if 'bar' in node['classes']):
         card = _within(bar, {'card', 'bars', 'wrap'}) or bar['up']
         if 'wrap' not in card['classes']:
@@ -559,7 +561,7 @@ def claims(path, article_path=None):
         inside = lambda name: bool(content(name, set())) and set(content(name, set())) <= set(content(line or '', set()))
         swapped = len(names) == 2 and inside(names[1]) and not inside(names[0])
         add(f'{beside}. The solid part of the bar: {names[0] if names else "no name"}. The rest: {names[1] if len(names) > 1 else "none"}', line,
-            [f'the words of the sentence stand under the pale part ("{names[1]}"), and not under the solid one'] if swapped else [])
+            [f'the words of the sentence stand under the pale part ("{names[1]}"), and not under the solid one'] if swapped else [], [one for one in (beside, *names) if one])
     for node in every:
         if _within(node, {'src'}) or any(id(up) in held for up in _ups(node)) or node['tag'] in ('style', 'script', 'title'):
             continue
@@ -576,7 +578,8 @@ def claims(path, article_path=None):
         if node['tag'] == 'img':
             alt = node['attrs'].get('alt') or node['attrs'].get('src') or 'a picture'
             out.append(bill_cards.card('mark', alt, adds=[alt]) if 'logo' in node['classes'] else bill_cards.card('picture', alt, source=source))
-    return out
+    # The names in these lines are held to the article already (article_problems).
+    return out + bill_printed.claim(html, out, None, path.name)
 
 
 def _ups(node):

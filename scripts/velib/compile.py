@@ -1348,20 +1348,22 @@ def landing_said(beats: list, words: list, claims: list | None = None) -> list[s
     """Under the News Bill the landing is the largest type in the cut, so a figure on it is one he says in the cut, by its
     number, its multiplier, its currency or percent sign, its unit of time and its year. "Sixty trillion" and "60 trillion" are
     one figure (scripts/covers/bill_numbers.py reads both). One he never says is refused, and so is a letter its face does not
-    hold. Returns the lines a person compares, or nothing when the landing states no figure. `claims` is given one card for each
-    landing line with a figure: the line, and the sentences he says it in (scripts/covers/bill_cards.py)."""
+    hold, and a company he never names. Returns the lines a person compares, or nothing when the landing states no figure. `claims` is
+    given one card for each landing line with a figure, the line and the sentences he says it in, and one for the lines with none,
+    which are our own words (scripts/covers/bill_cards.py, bill_printed.py)."""
     covers = str(ROOT / 'scripts' / 'covers')
     if covers not in sys.path:
         sys.path.insert(0, covers)
     import bill_cards  # noqa: PLC0415
     import bill_letters  # noqa: PLC0415
+    import bill_printed  # noqa: PLC0415
     import bill_truth  # noqa: PLC0415
     said = ' '.join(str(word.get('w') or word.get('word') or word.get('text') or '') for word in words)
     spoken = [' '.join(line.split()) for line in re.split(r'(?<=[.?!])\s+', said) if line.strip()]
-    out = []
+    out, own = [], []
     for beat in beats:
-        for key, face in (('shows', 'Epunda Slab'), ('open_question', 'Anton')):
-            text = ' '.join(str((beat.get('landing') or {}).get(key) or '').split())
+        for key, given in (beat.get('landing') or {}).items():   # whatever the landing carries, so a new field cannot go unread
+            text, face = ' '.join(str(given or '').split()), 'Anton' if key == 'open_question' else 'Epunda Slab'
             lacks = bill_letters.refusal(text, f'landing.{key}', face)
             if lacks:
                 raise ValueError(lacks)
@@ -1377,12 +1379,19 @@ def landing_said(beats: list, words: list, claims: list | None = None) -> list[s
                 near = f'. What he says is {" and ".join(dict.fromkeys(like))}' if like else ''
                 raise ValueError(f'landing.{key} says {" and ".join(dict.fromkeys(strange))}, which he never says in this cut: "{text}"{near}. '
                                  'A figure on the landing is one the cut has already said, in the same unit')
+            strange = bill_truth.strangers(text, said)
+            if strange:
+                raise ValueError(f'landing.{key} names {" and ".join(strange)}, and he never does in this cut: "{text}". Name on the landing only what the cut has named')
+            if text and not figures:
+                own.append(text)
             if figures:
                 his = bill_truth.in_record(text, spoken) or [said]
                 card = bill_cards.card('words', text, his[0], 'what he says in this cut', also=[(line, 'what he says in this cut', '') for line in his[1:]])
                 if claims is not None:
                     claims.append(card)
                 out.append(f'compare landing.{key} with what he says: "{text}", where he says {" and ".join(json.dumps(line, ensure_ascii=False) for line in his)}. {card["wording"]["lead"]}')
+    if own and claims is not None:
+        claims.append(bill_printed.card(list(dict.fromkeys(own))))
     return out
 
 
