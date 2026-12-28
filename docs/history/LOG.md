@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-28
+
+- stamped at `ba502d5`: NOW.md re-stamped from `bfe5f8f` (120 non-steward commits, #1234 to #1263: the canon sync to v2026.12.26.7, #1235; the weekly package for the growth repository turned on, with the final yes on off-day posts, explainers counted as practical advice and good news allowed up to 21 days old; the rejection floor from what Krish rejected and the week's floor standards grouped for the check-in; the Sunday ideas for the week of 2027-01-04; the measured numbers, the headline subjects and tool costs, and the busiest-day headlines served to makeyourmindup.ai; a Save link on every story in Brain Food; the eight new video graphics built by Codex and held until Krish says yes to their looks; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
+
 ## 2026-12-26
 
 - stamped at `bfe5f8f`: NOW.md re-stamped from `e863f6d` (50 non-steward commits: the canon sync to v2026.12.25.4, #1226; the rejection floor, #1227; the `ve qc` page and craft checks, the HyperFrames moving layers, the `ve assets` plan and record, the Library's single cards, chapter cards and cover in a cut, the device catalogue and eight data-device cards, #1230 and #1231; the daily Note and the news-only Saturday email, #1232; the weekly package for the growth repository and the off-day filing step, #1233; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
