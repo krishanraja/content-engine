@@ -65,7 +65,7 @@ class Cards(unittest.TestCase):
         self.assertEqual(by["made"]["printed"], "Made for this piece: this test")
         # Each names the exact pictures it is on, by the bytes on disk.
         shas = {row["file"]: row["sha256"] for row in record["files"]}
-        self.assertEqual([len(by[kind]["files"]) for kind in ("quote", "figure", "made")], [2, 3, 3])
+        self.assertEqual([len(by[kind]["files"]) for kind in ("quote", "figure", "made")], [1, 3, 3])   # the quote is on YouTube alone
         self.assertTrue(all(shas[row["file"]] == row["sha256"] for one in record["cards"] for row in one["files"]))
 
     def test_nothing_is_filed_until_every_card_is_answered(self):

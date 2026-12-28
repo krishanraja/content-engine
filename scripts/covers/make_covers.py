@@ -18,11 +18,12 @@ import bill_cards
 import bill_picture
 import bill_printed
 import bill_records
+import bill_sheets
 import cover_outputs
 import his_face
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import WIDE_QUOTE, Wrong, person_eligible, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, wide_still
+from cover_facts import WIDE_QUOTE, Wrong, person_eligible, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, tall_stills, wide_still
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -67,13 +68,40 @@ def browser_session():
             browser.close()
 
 
+def size_of(fmt, crop_holds=None):
+    """The size of one format. Only the News Bill turns the crops on, and its Substack cover has a size of its own."""
+    return cover_outputs.outputs(bill_cards.LOOK if crop_holds else None)[fmt][1]
+
+
+def two_sheets(regions):
+    """What leaves the box a two-sheet Substack cover keeps in every crop, or stands under a video's play button (bill_sheets.SAFE, BUTTON)."""
+    left, top, right, bottom = bill_sheets.SAFE
+    button = next((r for r in regions if r["role"] == "button"), None)
+    out = []
+    for r in regions:
+        if r["role"] not in ("text", "mark", "proof", "subject"):
+            continue
+        if r["left"] < left - 3 or r["right"] > right + 3 or r["top"] < top - 10 or r["bottom"] > bottom + 10:
+            out.append(f"{r['role']} outside {left},{top} to {right},{bottom}, which every crop of a Substack cover keeps: it stands at "
+                       f"{r['left']:.0f},{r['top']:.0f} to {r['right']:.0f},{r['bottom']:.0f}. Shorten the words, or show another ground (image_led.substack_ground)")
+        if button and r["role"] != "subject":
+            x, y, round_ = (button["left"] + button["right"]) / 2, (button["top"] + button["bottom"]) / 2, (button["right"] - button["left"]) / 2
+            if (max(r["left"] - x, 0, x - r["right"]) ** 2 + max(r["top"] - y, 0, y - r["bottom"]) ** 2) ** .5 < round_ - 3:
+                out.append(f"{r['role']} under the play button Substack lays over a video's cover")
+    return out
+
+
 def safe_area(fmt, regions, crop_holds=None):
-    width, height = OUTPUTS[fmt][1]
+    width, height = size_of(fmt, crop_holds)
     issues = []
-    if fmt == "substack" and (cover_outputs.SUBSTACK_3X2_HOLDS if crop_holds is None else crop_holds):
+    if fmt == "substack" and crop_holds:
+        issues.extend(two_sheets(regions))
+    elif fmt == "substack" and (cover_outputs.SUBSTACK_3X2_HOLDS if crop_holds is None else crop_holds):
         issues.extend(cover_outputs.crop_3x2(regions))
     for rect in regions:
         role = rect["role"]
+        if role == "button":
+            continue
         top, bottom, left, right = 0, height, 0, width
         if fmt == "vertical":
             if role in ("text", "mark"):
@@ -99,7 +127,7 @@ def safe_area(fmt, regions, crop_holds=None):
 
 
 def screenshot(browser, html, fmt, output, crop_holds=None):
-    width, height = OUTPUTS[fmt][1]
+    width, height = size_of(fmt, crop_holds)
     pg = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=1, offline=True)
     try:
         pg.goto(html.as_uri())
@@ -110,6 +138,8 @@ def screenshot(browser, html, fmt, output, crop_holds=None):
         if fitted is not None:
             fitted["words"] = pg.evaluate("""() => (document.querySelector('.hl.fit') ||
                 document.querySelector('.fit'))?.innerText || ''""")
+        if fitted is not None and crop_holds:   # a page of two sheets may set its headline in two parts
+            fitted["words"] = pg.evaluate("() => Array.from(document.querySelectorAll('.hl.fit'), e => e.innerText).join(' ')") or fitted["words"]
         if fmt == "vertical":
             fitted = {"words": pg.evaluate("""() => Array.from(document.querySelectorAll('.fit'),
                 e => e.innerText).join(' ')""")}
@@ -178,27 +208,30 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
     breaks is broken again over more lines."""
     wide = fmt in news_bill.WIDE
     gate = dict(vertical_family=None if wide else vertical_family, sidebar=fmt != "substack")
+    if fmt == "substack":
+        family = "object"   # its pages print no quote of the family's and no figure (bill_sheets.py)
     options = [(name, picture, family, False) for name, picture in news_bill.pages(facts, base, fmt, family, still)]
     if wide and family == "number":
         options += [(name, picture, "object", False) for name, picture in news_bill.pages(facts, base, fmt, "object", still)]
-    if fmt == "carousel" and not (facts.get("image_led", {}).get("breaks") or {}).get(fmt):
+    if fmt == "carousel" and family != "marks" and not (facts.get("image_led", {}).get("breaks") or {}).get(fmt):
         options = [(name, picture, kind, again) for name, picture, kind, _ in options for again in (False, True)]
     refused, unfit, best, passed_over, asked = None, None, None, {}, family
     for at, (name, picture, family, again) in enumerate(options):
         if name == "headline" and best and not best[0][0]:
             break   # a picture is given up for a page that is refused, never for a line of the headline that could break better
-        page_name = ("headline and " if family != asked and name != "headline" else "") + (name or "band") + (" with the cut-out" if picture != still else "") + (" on other breaks" if again else "")
-        if at:
+        page_name = ("headline and " if family != asked and name != "headline" else "") + (name or "band") + (" with the cut-out" if picture != still and name != "person" else "") + (" on other breaks" if again else "")
+        if at or name in bill_sheets.GROUNDS:
             html = news_bill.document(facts, base, fmt, family, picture, None, name)[0]
             doc.write_text(news_bill.broken_again(html) if again else html, encoding="utf-8")
         try:
-            crossed = None if name == "headline" else news_bill.check_owner(facts, base, fmt, family, picture)
+            crossed = None if name == "headline" or name in bill_sheets.GROUNDS else news_bill.check_owner(facts, base, fmt, family, picture)
             if name == "headline":
                 largest_headline(get_browser(), facts, fmt, family, doc, dest, gate)
             drawn = screenshot(get_browser(), doc, fmt, dest, crop_holds=True)
             # The words under a bill start as large as their box allows. Where that is too busy at stamp size they step
-            # down, never below the template's floor, and the first size that passes is kept.
-            for leaner in news_bill.leaner(doc.read_text(encoding="utf-8")):
+            # down, never below the template's floor, and the first size that passes is kept. So do a page's company marks.
+            smaller = bill_sheets.calmer if name in ("marks", "marks-over") else news_bill.leaner
+            for leaner in smaller(doc.read_text(encoding="utf-8")):
                 if "busy" not in measure(dest, drawn[1] if wide else None, **gate)[1]:
                     break
                 doc.write_text(leaner, encoding="utf-8")
@@ -298,16 +331,31 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         record.update(piece_id=facts.get("piece_id"), date=facts["date"])
         previous = previous_families(facts, facts_path.parent)
         record["previous_published"] = previous
+        if look == "news-bill":
+            sheets = bill_sheets.pair(facts, previous.get("sheets"))
+            facts["image_led"]["sheets"] = record["sheets"] = sheets   # the next piece reads them, so no two neighbours share a sheet
+        if look == "news-bill" and "wide" in systems:
+            if facts["image_led"].get("source_frame") is True and not facts["image_led"].get("proof_capture"):
+                try:
+                    with ExitStack() as own:
+                        facts["image_led"]["proof_capture"] = str(capture(lambda: own.enter_context(browser_session()), facts, base, ROOT / ".cache/image-led-proofs"))
+                    facts["image_led"]["proof_photo_free"] = True   # proof.py takes every picture off the page before it photographs it
+                except Exception as error:
+                    record.setdefault("notes", []).append(f"substack: the source's page could not be photographed ({(str(error) or type(error).__name__).splitlines()[0]}), so its cover shows the next thing the piece has")
+            record.setdefault("notes", []).extend(f"substack: {line}" for line in bill_sheets.pages(facts, base, "substack", bill_sheets.words_of(facts, "substack"))[1])
         if look == "news-bill" and person_eligible(facts.get("image_led", {}).get("person"), base):
-            record.setdefault("notes", []).append("this piece holds a portrait (image_led.person), and the News Bill draws no cover with a person of the story, so these "
-                                                  f"covers have none. For that portrait, draw the whole piece in v5: {looks.way_to(facts_path)}. A cover with Krish's own "
+            record.setdefault("notes", []).append("this piece holds a portrait (image_led.person): the News Bill shows it on the Substack cover alone. For a cover with it on every "
+                                                  f"channel, draw the whole piece in v5: {looks.way_to(facts_path)}. A cover with the maker's own "
                                                   "face needs no such move: ask for it in image_led.his_face")
         families = record["families"]
         for system in systems:
             families[system] = pick(facts, base, system, previous["families"], look)
         if look == "news-bill" and families.get("wide") == "object" and quote_too_long(facts) and not wide_still(facts)[0]:
-            record.setdefault("notes", []).append(f"the quote is {quote_too_long(facts) + WIDE_QUOTE} characters and a wide cover takes {WIDE_QUOTE}, so the wide covers are the "
-                                                  "headline alone. For a quote cover, record a shorter run of the same words that keeps their meaning in image_led.proof_quote_wide")
+            record.setdefault("notes", []).append(f"the quote is {quote_too_long(facts) + WIDE_QUOTE} characters and a wide cover takes {WIDE_QUOTE}, so the wide covers carry "
+                                                  "no quote. For a quote cover, record a shorter run of the same words that keeps their meaning in image_led.proof_quote_wide")
+        if look == "news-bill" and "vertical" in systems and families["vertical"] != "marks" and not any(tall_stills(facts)):
+            why = bill_sheets.tried("marks", bill_sheets.marks_of, facts, base, bill_sheets.words_of(facts, "vertical"))[1]
+            record.setdefault("notes", []).extend([f"tall covers: {why}"] if why else [])
         art = facts.get("image_led", {})
         record["inputs"].update(series=facts["subchannel"], thumbnails=facts["thumbs"]["headline"],
                                 cover=facts["cover"]["headline"], figure=art.get("figure"))
@@ -378,7 +426,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 else:
                     proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
                     record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}
-            jobs = []
+            jobs, named = [], cover_outputs.outputs(look)
             picture_of = lambda fmt, system: None if look == "news-bill" and news_bill.no_picture(facts, fmt) else stills.get(fmt) or stills.get(system)
             for system, family in families.items():
                 for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
@@ -389,7 +437,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         shutil.copyfile(doc, review / doc.name)
                     jobs.append((fmt, doc, logos))
             for fmt, doc, logos in jobs:
-                name, size = OUTPUTS[fmt]
+                name, size = named[fmt]
                 dest = stage / name
                 dest.parent.mkdir(exist_ok=True)
                 family = families[system_of(fmt)]
@@ -409,7 +457,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 drawn = fitted.pop("drawn", None) if fitted else None
                 files = [(fmt, dest)]
                 if fmt == "vertical":
-                    tall = stage / OUTPUTS["tall"][0]
+                    tall = stage / named["tall"][0]
                     with Image.open(dest) as image:
                         image.convert("RGB").save(tall, quality=95)
                     files.append(("tall", tall))
@@ -418,15 +466,27 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                         # What it prints is worked out first, because the file itself says the sha256 of its claims.
                         notes = news_bill.receipt(facts, channel, family, drawn, base)
                         whose = (owners.get(fmt) or owners.get(system_of(fmt))) if drawn.get("picture") else None
-                        claims = notes.pop("claims") + ([news_bill.picture_card(facts, base, still, fmt, whose, seen.get(fmt) or seen.get(system_of(fmt)) or "")] if whose else [])
+                        people = []
+                        if drawn.get("layout") == "person":
+                            person = bill_sheets.person_of(facts, base)
+                            whose, people = person["credit"], [person["said"]]
+                            record["inputs"]["portrait"] = {"file": person["file"].name, "sha256": digest(person["file"])}
+                            if whose not in record["credits"]:
+                                record["credits"].append(whose)
+                                record.setdefault("compare", []).append(picture_line(whose))
+                        if drawn.get("layout") == "source":
+                            piece = bill_sheets.source_piece(facts, base)
+                            record["inputs"]["source_frame"] = {"file": piece["file"].name, "sha256": digest(piece["file"]), "says": piece["says"], "line": piece["line"]}
+                        claims = notes.pop("claims") + ([news_bill.picture_card(facts, base, still, fmt, whose, f"this is {people[0]}, and the story is about them" if people else seen.get(fmt) or seen.get(system_of(fmt)) or "")]
+                                                         if whose else [])
                         # Every other line the finished page prints is a line of ours, and goes on the set's one card for those.
-                        claims += bill_printed.claim(doc.read_text(encoding="utf-8"), claims, bill_printed.on_file(facts), f"the {channel} cover", article=bill_records.article(facts, base))
+                        claims += bill_printed.claim(doc.read_text(encoding="utf-8"), claims, bill_printed.on_file(facts, people), f"the {channel} cover", article=bill_records.article(facts, base))
                         bill_cards.mark(path, claims)
-                    item = {"format": channel, "file": OUTPUTS[channel][0], "dimensions": list(size),
+                    item = {"format": channel, "file": named[channel][0], "dimensions": list(size),
                             "sha256": digest(path), "logos": logos, "safe_area": problems}
                     if channel == "substack":
                         # Measured always; it holds only once SUBSTACK_3X2_HOLDS is on (cover_outputs.py).
-                        item["crop_3x2"] = cover_outputs.crop_3x2(regions)
+                        item["crop_3x2"] = cover_outputs.crop_3x2(regions, look)
                     if channel == "vertical":
                         # The tall JPEG is encoded directly from this PNG and shares its geometry.
                         item["regions"] = regions
@@ -439,7 +499,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                                              vertical_family=vertical_family,
                                              sidebar=channel != "substack")
                     item["gate_160"] = {"metrics": metrics, "fails": fails}
-                    record["issues"].extend(news_bill.held(facts, channel, family, failure, metrics) if look == "news-bill"
+                    record["issues"].extend(news_bill.held(facts, channel, "marks" if ((drawn or {}).get("layout") or "").startswith("marks") else family, failure, metrics) if look == "news-bill"
                                             else f"{channel}: 160 px {failure}" for failure in fails)
                     if channel == "youtube" and path.stat().st_size > 2 * 1024 * 1024:
                         record["issues"].append("YouTube thumbnail exceeds 2 MiB")
@@ -587,7 +647,9 @@ def main():
         print(way, end="")
     if result["still_briefs"] and result["status"] != "passed":
         # Neither look draws a tall cover without a picture, so the way on is a picture, or the wide covers alone.
-        print(f"No picture: a tall cover needs one in either look (docs/ve/cards/library/IMAGERY.md). The wide covers need none: add --wide."
+        print(("No picture, and no company whose mark could stand in its place: a tall cover needs one or the other. Record a licensed still (docs/ve/cards/library/IMAGERY.md), or list "
+               "the company the piece names in cover.rows with its logo. The wide covers need neither: add --wide." if look == bill_cards.LOOK else
+               "No picture: a tall cover needs one in this look (docs/ve/cards/library/IMAGERY.md). The wide covers need none: add --wide.")
               + (f" v5 can draw a tall cover from a licensed portrait of a person in the story (image_led.person) and a wide one from the source's own page: {looks.way_to(args.piece)}"
                  if look == bill_cards.LOOK else ""))
     if (result.get("held") or {}).get("drawn"):

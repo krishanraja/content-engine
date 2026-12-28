@@ -362,6 +362,20 @@ SUBSTACK_COVER_FILE = COVER_SET[0][1]
 COVER_ROUTE = visual_gate.COVER_ROUTE
 
 
+def own_size(source, kind, size):
+    """The size a cover is held to: that of its kind, or the one its look gives it, where the set's own receipt beside it says which look
+    drew it and the file is that look's (cover_outputs.OF_LOOK). The bytes are held to that receipt by the visual gate."""
+    receipt = Path(source).with_name('covers.json')
+    if kind != 'substack-cover' or not receipt.is_file():
+        return size
+    try:
+        look = json.loads(receipt.read_text(encoding='utf-8')).get('look')
+    except (OSError, ValueError, AttributeError):
+        return size
+    name, own = visual_gate.cover_outputs.outputs(look if isinstance(look, str) else None)['substack']
+    return own if Path(source).name == name else size
+
+
 def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
     """The covers' repeat gate receipt (scripts/repeat_gate.py --format cover, written beside covers.json as
     repeat-gate.json): a blocked one refuses the pack whatever the day; from the gate's start date a missing one, a
@@ -374,7 +388,7 @@ def cover_repeat_gate_or_refuse(cover_set, day, *, data=None):
     cover_set = Path(cover_set)
     if data is None:
         data = json.loads(cover_set.read_text(encoding='utf-8'))
-    images = [cover_set.parent / name for name, _ in cover_outputs.OUTPUTS.values()]
+    images = [cover_set.parent / name for name, _ in cover_outputs.outputs(data.get('look')).values()]
     files = {file.name: sha256_of(file) for file in images if file.is_file()}
     receipt = repeat_gate.read_receipt(cover_set.parent / 'repeat-gate.json')
     required = repeat_gate.binds(day)
@@ -417,6 +431,10 @@ class CoverRun:
         if path.name != 'covers.json' or is_link(path.parent) or is_link(path):
             raise PackError('Choose the original covers.json and its enclosing directory.')
         self.path = path = path.resolve()
+        try:
+            self.look = json.loads(path.read_text(encoding='utf-8')).get('look')   # which files the set holds; the receipt is checked whole below
+        except (OSError, ValueError, AttributeError):
+            self.look = None
         self.inputs = self.snapshot()
         self.entries = visual_gate.cover_outputs.pack_entries(path, piece)
         data = visual_gate.cover_outputs.receipt(path)
@@ -451,7 +469,7 @@ class CoverRun:
         folder = self.path.parent
         if (folder / '.covers-running').exists() or is_link(folder / '.covers-running'):
             raise PackError('A cover render may still be running. Wait for the writer and inspect the set.')
-        names = [name for name, _ in visual_gate.cover_outputs.OUTPUTS.values()]
+        names = [name for name, _ in visual_gate.cover_outputs.outputs(self.look if isinstance(self.look, str) else None).values()]
         names.append(self.path.name)
         if (folder / 'repeat-gate.json').exists() or is_link(folder / 'repeat-gate.json'):
             names.append('repeat-gate.json')
@@ -507,9 +525,10 @@ def cover_set_or_refuse(planned):
                     got = im.size
             except Exception as e:  # noqa: BLE001
                 raise PackError(f'the cover {item["source"].name} could not be opened as a picture ({e})')
-            if got != size:
-                raise PackError(f'the cover {item["source"].name} is {got[0]} x {got[1]}; as {KINDS[kind][1]} it must be '
-                                f'{size[0]} x {size[1]}. {COVER_ROUTE}')
+            held_to = own_size(item['source'], kind, size)
+            if got != held_to:
+                raise PackError(f'the cover {item["source"].name} is {got[0]} x {got[1]}; as {item["name"]} it must be '
+                                f'{held_to[0]} x {held_to[1]}. {COVER_ROUTE}')
     if missing:
         raise PackError(f'the cover has none of these beside it ({cover["source"].parent}): {", ".join(missing)}. Every post carries a cover '
                         'for every place it is shown. ' + COVER_ROUTE)

@@ -26,7 +26,8 @@ before FFmpeg touches them. `LOCKING.md` says to compare the browser build, the 
 and the Library inputs in that case. This page records each comparison and what it showed.
 
 The hold matters more than the two endings. `render.py --carousel-pack` checks the locks before it draws anything, so
-on a machine where they fail no carousel and no card can be made at all.
+on a machine where they fail no carousel and no card can be made at all. That is every cloud machine tested. One of Krish's home
+computers passes since 28 December 2026 and can make them.
 
 ## What was tested, and what each test showed
 

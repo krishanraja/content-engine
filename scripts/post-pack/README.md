@@ -173,7 +173,7 @@ outside the pack.
 | `fact-checked-text` | 1 Article | `text-that-passed-the-fact-check.md` | the body whose fact check passed (or `"text"`) |
 | `email-pictures-off` | 1 Article | `email-pictures-off.html` | `scripts/pages`' email with pictures hidden |
 | `cover` | 2 Covers and images | `substack-feed-1200x800.png` | Legacy 3:2 feed cover. Keep out of the Substack upload box. |
-| `substack-cover` | 2 Covers and images | `substack-cover-1200x630.png` | `cover-1200x630.png`: upload it in Substack's post settings |
+| `substack-cover` | 2 Covers and images | `substack-cover-1200x630.png` | `cover-1200x630.png`: upload it in Substack's post settings. A News Bill set's is `substack-cover-1800x1200.png` |
 | `share-card-cover` | 2 Covers and images | `share-card-1200x675.png` | `cover-1200x675.png`: LinkedIn and link previews |
 | `square-cover` | 2 Covers and images | `square-1080x1080.png` | `cover-1080x1080.png`: the Instagram feed and the archive |
 | `vertical-cover` | 2 Covers and images | `vertical-cover-1080x1920-shorts-tiktok-reels.png` | `cover-1080x1920.png`: the cover on Shorts, TikTok and Reels |

@@ -78,7 +78,7 @@ class FromDrawingToTheManifest(unittest.TestCase):
 
         channel = lambda asset, name: {'words': 'Made up.', 'alt_text': None, 'assets': [name], 'cover': {'asset': asset, 'sha256': files_of[asset], 'cover_offset_ms': None}}
         picture = lambda asset: {'words': 'Made up.', 'alt_text': ['Made up.'], 'assets': [asset]}
-        files_of = {'vertical_cover': sha(out / 'cover-1080x1920.png'), 'thumb_wide': sha(out / 'thumb-wide-1280x720.jpg'), 'share_card_cover': sha(out / 'cover-1200x630.png'),
+        files_of = {'vertical_cover': sha(out / 'cover-1080x1920.png'), 'thumb_wide': sha(out / 'thumb-wide-1280x720.jpg'), 'share_card_cover': sha(out / 'cover-1800x1200.png'),
                     'face_cover_tall': sha(out / 'his-face/cover-1080x1920.png'), 'face_cover_wide': sha(out / 'his-face/thumb-wide-1280x720.jpg')}
         videos = {'short_video': 'a' * 64, 'long_video': 'b' * 64}
         spec = {'piece_id': PIECE, 'qa': {'state': 'passed', 'checked_at': '2027-01-06T07:00:00Z'}, 'receipts': ['covers'],

@@ -56,6 +56,18 @@ class Composition(unittest.TestCase):
         self.assertEqual(composition.check(spec('mint-word', look='hand-and-phone')), [])
         self.assertEqual(composition.check(spec(None, ['scene_plate'])), [])            # the house build
 
+    def test_a_news_bill_cut_has_a_quiet_caption_picked_or_not(self):
+        # Two or three small words on one still block with one heavier word: quiet, by the table's own meaning of it.
+        self.assertEqual(composition.caption_weight('news-bill-quiet'), 'quiet')
+        for theme in ('news-bill-quiet', None):   # with no style picked a cut in this look has the same caption
+            cut = spec(theme, ['scene_plate'])
+            cut['style']['look'] = 'news-bill'
+            self.assertEqual(composition.check(cut), [])
+        loud = spec('beast', ['scene_plate'])
+        loud['style']['look'] = 'news-bill'
+        self.assertIn('harmony.one_loud_thing', composition.check(loud)[0])
+        self.assertIn('harmony.one_heavy_a_beat', composition.check(spec('news-bill-quiet', ['scene_plate', 'toy_object'], together=True))[0])
+
     def test_one_heavy_picture_a_beat(self):
         two = composition.check(spec('outfit-quiet', ['scene_plate', 'toy_object'], together=True))
         self.assertEqual(len(two), 1)

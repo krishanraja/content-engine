@@ -1,5 +1,5 @@
 {
- "about": "The News Bill carousel templates, beside the locked v5 Library and never inside it (docs/ve/cards/library/NEWS-BILL.md). Ruling (Krish, 2026-12-25): \"The rest you can upgrade\". Every item is status proposed: he has seen pictures, not these recomposed renders, and no carousel ships while the carousel hold in NOW.md stands. scripts/carousel_format.py reads this file with library.json as one registry; scripts/library/bill_carousel.py draws the items; library.json, library.html and lock.json are not touched, so the two locked endings cannot move.",
+ "about": "The News Bill carousel templates, beside the locked v5 Library and never inside it (docs/ve/cards/library/NEWS-BILL.md). Ruling (Krish, 2026-12-25): \"The rest you can upgrade\". Every item is status proposed: he has seen pictures, not these recomposed renders, and a carousel ships only from a machine that draws the two signed endings exactly, which one of his home computers does since 28 December 2026 and no cloud machine does. scripts/carousel_format.py reads this file with library.json as one registry; scripts/library/bill_carousel.py draws the items; library.json, library.html and lock.json are not touched, so the two locked endings cannot move.",
  "schema": "content-engine-news-bill-registry/1",
  "look": "news-bill",
  "twins": {

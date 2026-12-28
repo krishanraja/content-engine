@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "scripts/covers"), str(ROOT / "scripts/post-pack")]
 import cover_facts
-from cover_outputs import OUTPUTS, pack_entries
+from cover_outputs import OUTPUTS, outputs, pack_entries
 import layout
 import make_covers
 import news_bill
@@ -58,9 +58,10 @@ class NewsBillCoversTest(unittest.TestCase):
         files = sorted(TEMPLATES.glob("*"))
         self.assertEqual({f.name for f in files if f.suffix == ".html"},
                          {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
-                          for fmt in (("youtube", "substack") if family == "evidence" else ("youtube", "substack", "side-youtube", "side-substack")
+                          for fmt in (("youtube",) if family == "evidence" else ("youtube", "side-youtube")
                                       if family in cover_facts.FAMILIES["wide"] else ("vertical", "carousel"))}
-                         | {"receipt-side-carousel.html", "bare-carousel.html", "headline-youtube.html", "headline-substack.html"})
+                         | {"receipt-side-carousel.html", "bare-carousel.html", "headline-youtube.html", "headline-substack.html"}
+                         | {"sheets-substack.html", "sheets-over-substack.html", "sheets-youtube.html", "sheets-vertical.html", "sheets-carousel.html"})   # bill_sheets.py
         css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
         # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
         self.assertEqual(re.findall(r'@font-face\{font-family:"([^"]+)"', css), ["Anton", "Epunda Slab"])
@@ -97,6 +98,11 @@ class NewsBillCoversTest(unittest.TestCase):
                 self.assertIn('class="ln"', body)
                 self.assertEqual(len(re.findall(r"data-box", body)) >= 1, True)
                 self.assertRegex(body, r'data-box[^>]*>\s*<div class="bill fit')
+                if fmt == "substack":   # a page of two sheets, whatever the family: the headline, and no quote or figure
+                    self.assertIn("Article &lt;&amp;&gt;", body)
+                    self.assertNotIn("27%", body)
+                    self.assertNotIn("Fortune", body)
+                    continue
                 if family in ("evidence", "receipt"):
                     self.assertIn("compete &lt;to be&gt; No.\u00a01", body)
                     self.assertEqual("A Meta employee" in body, fmt in ("vertical", "carousel"))
@@ -106,7 +112,7 @@ class NewsBillCoversTest(unittest.TestCase):
                     self.assertIn("Chart &lt;2026&gt;", body)
                     self.assertIn("27%", body)
                 if family in ("object", "evidence"):
-                    self.assertIn("Video &amp; hook" if fmt == "youtube" else "Article &lt;&amp;&gt;", body)
+                    self.assertIn("Video &amp; hook", body)
                 if family == "receipt" or (family == "figure" and fmt == "carousel"):
                     self.assertIn('<span class="ln">Video &amp; hook</span><span class="ln">two</span>', body)
                 if family == "figure" and fmt == "vertical":
@@ -140,11 +146,11 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertIsNone(cover_facts.source_quote(described))
         described["image_led"]["proof_quote"] = " The table lists three active models "
         self.assertEqual(cover_facts.source_quote(described), "The table lists three active models")
-        doc = layout.document(self.facts, self.base, "substack", "evidence", None, None, "news-bill")[0]
+        doc = layout.document(self.facts, self.base, "youtube", "evidence", None, None, "news-bill")[0]
         self.assertIn('<span class="mk">compete &lt;to be&gt; No.\u00a01</span>', doc)
         self.facts["image_led"]["proof_mark"] = "words the source never wrote"
         with self.assertRaisesRegex(ValueError, "proof_mark"):
-            layout.document(self.facts, self.base, "substack", "evidence", None, None, "news-bill")
+            layout.document(self.facts, self.base, "youtube", "evidence", None, None, "news-bill")
 
     def test_the_highlight_is_a_named_part_of_the_quote_and_covers_its_full_stop(self):
         with self.assertRaisesRegex(ValueError, "Name the clause to highlight"):
@@ -363,7 +369,7 @@ class NewsBillCoversTest(unittest.TestCase):
 
         def shot(browser, html, fmt, dest, crop_holds=None):
             seen.append((fmt, crop_holds, html.read_text(encoding="utf-8")))
-            im = Image.new("RGB", OUTPUTS[fmt][1], "black")
+            im = Image.new("RGB", outputs("news-bill" if crop_holds else None)[fmt][1], "black")
             w, h = im.size
             d = ImageDraw.Draw(im)
             d.rectangle((0, 0, w // 3, h), fill="red")

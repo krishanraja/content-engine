@@ -35,9 +35,10 @@ face, with a receipt of their own. Each row says it is v5, why, and the channels
 (28 December 2026), it is drawn from COVERS-PLAYBOOK.md 4A, and Krish has not seen it, so his pick comes first, as for every cover. It draws the plan's real
 variant without the figure card beside him. The generated variant of the even weeks has no template.
 
-**A piece with no picture.** The wide covers need none in this look: `make_covers.py <piece> --wide` sets the headline alone.
-The carousel needs none when its facts say `"stills": {"carousel": false}` under `image_led`. A tall cover needs a picture in both looks, and
-v5's portrait of a licensed Commons person is the one that needs no other: choose v5 for that. Otherwise the receipt holds a brief for the missing still.
+**A piece with no picture.** List the companies it names in `cover.rows`, each with its logo file. Their marks then stand on a second flat sheet
+beside the headline on every cover: Substack, YouTube, the tall cover and the carousel's first slide ("The two-sheet covers", below). A piece that
+names no company whose mark is on file has the headline alone on its wide covers (`--wide`), and its tall cover waits for a picture: the receipt holds
+a brief for the missing still. The slides need no picture when the facts say `"stills": {"carousel": false}` under `image_led`.
 
 ## The look in one paragraph
 
@@ -51,11 +52,10 @@ headline, a coloured strip down the side of a callout, a tilted receipt, glow, g
 
 ## Make one, start to finish
 
-**Read this first.** Covers can be made in this look today. A finished carousel cannot: `carousel_make.py`
-stops at "signed frames", because the two signed endings of the v5 Library draw differently on Linux (NOW.md, 23
-December). Krish lifts it, by checking those two endings on the computer where they were signed or by approving them
-again from a Linux render. Until then `make_piece.py` draws the slides for review only, with no receipt, and nothing
-drawn that way may be handed to Growth.
+**Read this first.** Covers can be made in this look on any machine. A finished carousel can be made on one: one of Krish's two home computers (Windows 11 on an ARM64 processor),
+where the two signed endings of the v5 Library match since the check of 28 December 2026. On a cloud machine `carousel_make.py` still
+stops at "signed frames", because those endings draw differently on Linux; `make_piece.py` draws the slides there for review only, with no
+receipt, and nothing drawn that way may be handed to Growth. No full carousel of a real story has been made on that computer yet, in either look.
 
 The worked example is a real piece, 13 November's "Meta staff were ranked by AI use. They gamed it.", in
 `docs/ve/cards/library/news-bill/example/`:
@@ -191,7 +191,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | Cover field in `cover-facts.json` | Least | Most |
 |---|---|---|
 | `thumbs.headline` (YouTube, the tall covers, slide one) | one word on a line, see above | tall: 13 characters a line on a number cover, 15 on slide one, 3 lines. YouTube: about 75 characters, 3 lines of 27 (one line of 32 under evidence) |
-| `cover.headline` (Substack) | the same | about 75 characters: 3 lines of 27. "A 14-word headline" was refused; ten words fit |
+| The Substack headline | two words | **seven words**, as on the covers that are live. It is `image_led.wide_headline.substack`, or else the first of these with seven words or fewer: `cover.headline`, `image_led.wide_headline.youtube`, `thumbs.headline`. A longer one is refused |
 | `image_led.wide_headline.youtube`, `.substack` | the same | one format's own headline, when the piece's is too long for it |
 | `image_led.proof_quote`, or `cover.proof.alt` written `<proof_caption>: <the source's line>` | one clause | 120 characters for the slides and tall covers |
 | `image_led.proof_sentence` | the source's whole sentence | needed when the quote is part of a sentence that neither the source's title nor `cover.proof.alt` holds whole. Copied from the page, never from memory |
@@ -509,7 +509,7 @@ address itself. Neither passes through this repository's scripts.
 | `does not say what must be seen in it` | Give the picture's record its `subject` box: see Photographs |
 | `is too small for this cover` | Get the cut-out at the size the message names. No picture is enlarged |
 | `was not cut clean` | Its edge still holds the ground it was cut from, or a scrap of it lies beside the object. Cut it again from the original at full size |
-| `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
+| `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on YouTube a shorter headline or a shorter `proof_quote_wide`. On a page of company marks, fewer marks (`image_led.logo_names`) or a shorter headline |
 | `160 px light` | A photograph with some white in it |
 | `160 px colour`, `160 px contrast` | A more colourful, or a plainer, photograph |
 | `No licence is on record`, `The licence of the photograph ...` | See Photographs |
@@ -566,7 +566,7 @@ address itself. Neither passes through this repository's scripts.
 | `outside the safe box`, `the words do not fit the page` | Shorten that slide's words |
 | `picture on 9% of the card` | Give the slide its picture, its bars or its logos |
 | `an empty band`, `% of the rows in the safe box are empty` | The message ends with what to change: a why slide takes a line of body text, a picture or one company in place of several; the evidence slide a shorter or longer run of the source, or a headline long enough for two lines; the number slide a longer support line or its source line |
-| `signed frames` | The carousel hold, above. It is Krish's |
+| `signed frames` | This machine draws the two signed endings differently, as every cloud machine does. Make the carousel on the home computer where they match, above |
 | `give the deck for this piece` | The deck's `piece` is not the path you gave, which a copied deck always shows: the message prints both paths, so change the deck's `piece` line |
 
 ## The switch
@@ -597,10 +597,33 @@ approves a picture of one. `font-rule.json` therefore still lists both of its en
 ## Covers and thumbnails
 
 `python scripts/covers/make_covers.py <piece> --out <folder>` draws the usual set (YouTube
-1280x720, Substack 1200x630, vertical and tall 1080x1920, the carousel's first slide 1080x1350) under the usual
+1280x720, Substack 1800x1200, vertical and tall 1080x1920, the carousel's first slide 1080x1350) under the usual
 names, with the usual `covers.json`, which also records `look` (an older piece's v5 receipt has no `look` key and is what it was). The builder is `scripts/covers/news_bill.py`;
 its layouts, stylesheet and fit are in `scripts/covers/templates/news-bill/`. The v5 templates are untouched, and a
 v5 set is byte for byte what it was.
+
+### The two-sheet covers
+
+The Substack cover is a page of two flat sheets at 1800x1200, the design and shape of the 51 covers that went live on home.makeyourmindup.ai on 28
+December 2026 (krishanraja/makeyourmindup, `apps/cover/substack-kit/look/LOOK.md`), because it stands among them. It is drawn here, by
+`scripts/covers/bill_sheets.py` and the `sheets-*.html` templates. The sheets meet at the series' own edge: a torn receipt for follow.the.money, a
+lifted lid for under.the.hood, a platform gap for mind.the.gap. The headline stands on the first sheet. The second shows the first of these the piece has:
+
+1. **A person the story is about** (`image_led.person`): a photograph from Wikimedia Commons with `own_story` true, `company_accusation` false, its
+   licence, and `subject` round the face. The name and the credit are printed. The piece must name them, or their company, which is then a doubt on the card.
+2. **A framed piece of the real source** (`image_led.proof_capture`, or `cover.proof.image`), once somebody has looked and set `proof_photo_free`.
+   `proof_shows` holds every word that can be read in it, and the outlet and date stand under it. `"source_frame": true` takes the piece from the page itself.
+3. **The companies' marks** (`cover.rows`), all of those the headline names. A headline that names none takes the listed ones, each a doubt on
+   the card. Refused: a company the piece never names, one the headline names that is not listed, and one with no logo file. Four at the most.
+4. The piece's own licensed still, and last of all the headline alone between two rules.
+
+A `note` says why anything the piece records is not shown. What a maker may set under `image_led`: `sheets` (two of butter, coral, lilac, mint and
+cream, the headline's first; one of the two is butter, mint or cream, or the cover is too dark at 160 px), `flip` (the second sheet on the left),
+`substack_ground` (person, source, marks, photo or headline), and `substack_post` ("video" or "article"). With no `sheets` the first is the
+series colour, or the next where the last published piece (`previous_published`) had that one. A video post keeps its words and marks clear of Substack's play button and
+running time. An article may split its headline over the edge at its last sentence. Marks and words step down in size only where the 160 px gate finds the page too busy.
+
+A piece with no picture has the marks page on YouTube (after its quote, where it has one that fills the page), on the tall cover and on slide one as well.
 
 What a builder needs to know:
 
@@ -612,19 +635,20 @@ What a builder needs to know:
   around a line of type. `tests/news_bill_covers_browser_test.py` proves from the drawn pixels that no ink lies
   outside a reported box and no box is larger than its ink. The limits themselves (vertical words y 330 to 1180,
   carousel x 34 to 1046) are `make_covers.safe_area`, unchanged.
-- **Substack's 3:2 crop holds in this look.** Every word sits inside x 128 to 1072, and a word outside it holds the
-  set. v5 still only measures it (`cover_outputs.SUBSTACK_3X2_HOLDS`).
-- **A wide cover is one of three pages, picked by what fills it and never by the date** (`cover_facts.pick`,
+- **Every crop of the Substack cover holds in this look.** Words, marks, a face and a framed source sit inside x 72 to 1728 and y 162 to 1038
+  (`bill_sheets.SAFE`), and anything outside holds the set. v5 keeps its 1200x630 cover and only measures its 3:2 crop.
+- **A YouTube cover is one of these pages, picked by what fills it and never by the date** (`cover_facts.pick`,
   `news_bill.wide_layouts`, `make_covers.bill_page`):
   1. **The picture page**, whenever the piece has a picture for its wide covers. It has two layouts, `full` (the picture across the
      cover over the words) and `side` (words and picture beside each other); the first that fits and passes the 160 px gate is kept.
      A picture is given up only for a page that is refused, never because a line of the headline could break better.
   2. **The quote page**, when there is no such picture: the source's words across the full width over the headline's band. It is drawn only where
      its shortest line fills 85% of the measure and its lines fill half of the band (`make_covers.ACROSS`, `FILLED`).
-  3. **The headline page**, when neither will do: the headline alone on the series colour, as large as the gate lets it be, the series and its date small under it.
+  3. **The marks page**, when neither will do and the piece names a company whose mark is on file (above).
+  4. **The headline page**, when nothing else will do: the headline alone on the series colour, as large as the gate lets it be, the series and its date small under it.
      Two lines that run from edge to edge are over the gate's `busy` limit, so the maker draws the largest size that passes, and there is ground round it.
 
-  A `note` says which page was passed over and why. The quote beside its headline, a fourth page until 28 December, is gone: short lines left blank cream round it.
+  A `note` says which page was passed over and why. The quote beside its headline, one more page until 28 December, is gone: short lines left blank cream round it.
 - **A source is named only where the cover carries what it says**: its figure, its quote or its fact. Under our own headline alone stands the
   series and its date ("mind.the.gap, 6 November 2026"), on the headline page and on a strip of paper beside a photograph. "Source: AI for
   Mortals" once stood under a headline that said "I tested both". An object cut out on cream takes no line.
@@ -640,7 +664,7 @@ What a builder needs to know:
   sentence itself starts in the middle.
 - **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the
   headline leaves room for them, so it can still be read as a stamp.
-- **No cover with a face is drawn in this look.** The portrait family is never picked and `news_bill.document` refuses it. A cover with his face is drawn in v5 beside the set ("Which look a piece takes").
+- **The one cover with a face in this look is the Substack one**, of a person the story is about. The portrait family is never picked and `news_bill.document` refuses it. A cover with his face is drawn in v5 beside the set ("Which look a piece takes").
 - **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
   (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
   set on a series colour. No Substack cover carries one, the quote cover included (Krish, 3 Dec 2026). On YouTube it stands on
@@ -687,9 +711,9 @@ campus), the approved compositions pass:
 | Cover | Approved picture | Drawn here | Why |
 |---|---|---|---|
 | YouTube number | photo band, the figure on one line, caption and mark on the series colour | the same, with the caption and the mark on an ink strip; an object, or a photograph whose words need two lines, stands beside the words at the cover's full height | the ink strip takes the bottom edge out of the `busy` count; the mark stops clear of the length badge |
-| Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
-| Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, and only where the quote fills it; otherwise the headline alone | blank cream round a short quote read as an unfinished page |
-| Object, both wide covers | (pictured only with his face, so not approved) | the photograph across the top and one line under it, or the object whole beside the words | one picture and one line |
+| Substack | (not pictured) | the two-sheet cover, no wordmark | the 51 covers live since 28 Dec 2026; his ruling of 3 Dec 2026 |
+| Evidence, YouTube | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, and only where the quote fills it; otherwise the marks, or the headline alone | blank cream round a short quote read as an unfinished page |
+| Object, YouTube | (pictured only with his face, so not approved) | the photograph across the top and one line under it, or the object whole beside the words | one picture and one line |
 | Vertical figure | photo on top, words to y 1750 | the words on the series colour inside y 330 to 1180, the date and the mark on an ink band, and the picture from there to the foot | the profile grid and Reels chrome cover the rest, and the grid would cut a picture at the top away |
 | Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, the mark on an ink band, and the photo | the approved evidence cover, set tall |
 | Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the photo, the mark on an ink band at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
@@ -715,7 +739,7 @@ twins, the second order and the look's own rows are in `config/carousel-format.j
 and `config/asset-routes.json` (`commands.carousel.looks`), and `scripts/library/bill_carousel.py` draws the slides
 with the covers' own `bill.css` and `bill-fit.js`. Every template is status `proposed`.
 
-**No carousel ships in this look while the carousel hold in NOW.md stands.** The v5 renderer checks the signed
+**A carousel ships only from a machine that draws the two signed endings exactly** (one home computer does, no cloud machine does). The v5 renderer checks the signed
 frames before any carousel; `carousel_make.py` runs the same check (`render.py --check-locks`) before it draws in
 this look, and stops at "signed frames" when it fails. `make_piece.py` alone draws the slides for
 review and gives them no receipt, and a carousel without a passing receipt cannot be approved.
@@ -853,12 +877,13 @@ decided or edited here, and each needs his own typed words, recorded in the comm
 4. **Each `carousel-nb-*` template by name**, so it can be locked. And the takeaway in mint, where his picture showed
    the series colour; and a how-to step showing the source's words in type, where his format asks for the real
    screenshot (`config/carousel-format.json`, `looks.news-bill.how_to`).
-5. **The carousel hold.** The two signed endings differ when drawn on Linux, on main and here alike, so no carousel in any
-   look can be made on this route. What was measured (`LOCK-MISMATCH-LINUX.md`): the frames already differ before any
+5. **The carousel hold.** The two signed endings differ when drawn on Linux, on main and here alike, so no cloud machine can make a
+   carousel in any look. On one of Krish's two home computers (Windows 11 on an ARM64 processor) both match since 28 December 2026, and the crash that
+   stopped slides there is fixed: five standard v5 slides with sample words were drawn there, and no full carousel of a real story yet. What was measured (`LOCK-MISMATCH-LINUX.md`): the frames already differ before any
    video encoding; the opening frames hold no type, so the fonts are not the cause there; six browser versions draw those
    frames to the same pixels, so the version is not either; and nothing committed to the Library since draws anything
-   else, so the design did not change. What is left is the machine they were signed on, or files on it that were never
-   committed, and the lock did not record which machine that was. The honest cure is to draw the two endings in one named
+   else, so the design did not change. What is left is how the graphics
+   card paints the faint grain. The cure for the cloud is to draw the two endings in one named
    environment and have him approve those frames again, by the steps in `LOCKING.md`. The lock itself stays an exact match.
 6. **Covers with his face.** He was shown one in this look and it is not in the approved set, so those covers are v5 beside the
    piece's own. The v5 one is new and he has not seen it. The question for him is what his face looks like in the News Bill.

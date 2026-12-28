@@ -13,6 +13,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 FAMILIES = {"wide": ("portrait", "evidence", "number", "object"),
             "vertical": ("portrait", "receipt", "figure")}
+# What a look adds to a system. The News Bill's tall covers of a piece with no picture are the marks of the companies it names.
+LOOK_FAMILIES = {"vertical": ("marks",)}
 SERIES = {"mind.the.gap": "#FF6A4D", "under.the.hood": "#B7A6FF",
           "follow.the.money": "#FFD84D"}
 LICENSE = re.compile(r"(?:public domain|cc0(?: 1\.0)?|cc by(?:-sa)?(?: [1-4]\.0| 2\.5)?)", re.I)
@@ -445,6 +447,8 @@ def previous_families(facts, base):
                 if prior_receipt.get("status") != "passed":
                     raise ValueError("The preceding published post points to a held cover receipt.")
                 record["families"] = prior_receipt["families"]
+                if prior_receipt.get("sheets"):
+                    record["sheets"] = prior_receipt["sheets"]
     if not record:
         return {"families": {}, "source": "No previous image-led family recorded"}
     if isinstance(record, str):
@@ -452,9 +456,9 @@ def previous_families(facts, base):
         prior = read(path)
         if prior.get("status") not in (None, "passed", "published"):
             raise ValueError("The previous published piece must reference a completed cover set.")
-        record = {"source": str(record), "families": prior["families"], "date": prior.get("date")}
+        record = {"source": str(record), "families": prior["families"], "date": prior.get("date"), **({"sheets": prior["sheets"]} if prior.get("sheets") else {})}
     families = record["families"]
-    if any(k not in FAMILIES or v not in FAMILIES[k] for k, v in families.items()):
+    if any(k not in FAMILIES or v not in (*FAMILIES[k], *LOOK_FAMILIES.get(k, ())) for k, v in families.items()):
         raise ValueError("Unrecognised family in previous_published.")
     return record
 
@@ -473,6 +477,18 @@ def wide_still(facts):
     """(file, its record) of the picture a wide cover shows, or (None, None)."""
     stills = (facts.get("image_led") or {}).get("stills") or {}
     return still_entry(stills.get("wide") or stills.get("existing") or facts.get("still"))
+
+
+def tall_stills(facts):
+    """The files a tall cover's picture may be, as the piece records them."""
+    stills = (facts.get("image_led") or {}).get("stills") or {}
+    return [still_entry(value)[0] for value in (stills.get("vertical"), stills.get("existing"), facts.get("still")) if value]
+
+
+def marked(facts, base):
+    """Whether the piece names a company whose mark can stand on its tall cover (bill_sheets.marks_of)."""
+    import bill_sheets
+    return bool(bill_sheets.tried("marks", bill_sheets.marks_of, facts, base, " ".join(lines((facts.get("thumbs") or {})["headline"])))[0])
 
 
 def pick(facts, base, system, previous, look="v5"):
@@ -495,6 +511,9 @@ def pick(facts, base, system, previous, look="v5"):
             if wide_still(facts)[0]:
                 return "number" if have_figure and previous.get(system) != "number" else "object"
             return "evidence" if quoted and not quote_too_long(facts) and previous.get(system) != "evidence" else "object"
+        # A tall cover opens on a picture. With none, the marks of the companies the piece names stand in its place.
+        if system == "vertical" and not any(tall_stills(facts)) and marked(facts, base):
+            return "marks"
     for family in FAMILIES[system]:
         if supported[family] and family != previous.get(system):
             return family

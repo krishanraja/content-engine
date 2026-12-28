@@ -13,6 +13,7 @@ from pack_integrity import CHANNEL_NAMES, preview_bytes
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'covers'))
 import bill_cards  # noqa: E402
+import cover_outputs  # noqa: E402
 
 CARD_STYLE = bill_cards.STYLE
 
@@ -42,7 +43,7 @@ def _image(current, data, fmt, label):
     digest = row['sha256']
     name = next(f['path'] for f in current.data['files'] if f['sha256'] == digest)
     raw = preview_bytes(current, name, 8 * 1024 * 1024)
-    width, height = (1200, 630) if fmt == 'substack' else (1080, 1920)
+    width, height = cover_outputs.outputs(data.get('look'))['substack'][1] if fmt == 'substack' else (1080, 1920)
     kind = 'jpeg' if fmt == 'tall' else 'png'
     signature = b'\xff\xd8\xff' if kind == 'jpeg' else b'\x89PNG\r\n\x1a\n' + struct.pack('>I4sII', 13, b'IHDR', width, height)
     if not raw or not raw.startswith(signature):

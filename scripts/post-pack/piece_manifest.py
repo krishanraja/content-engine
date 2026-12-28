@@ -350,7 +350,7 @@ def carousel_problems(spec, base=Path('.')):
     import carousel_format
     if not isinstance(rec, dict) or rec.get('schema') != 'carousel-receipt/1':
         # The real cause first: while the v5 Library is not on this checkout, carousel_make.py (the only receipt writer)
-        # refuses, so no carousel can carry a receipt yet.
+        # refuses, so no carousel made there can carry a receipt.
         absent = carousel_format.absent_refusal()
         if absent:
             return [f'the carousel carries no receipt because {absent}']

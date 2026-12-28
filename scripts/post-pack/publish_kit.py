@@ -41,7 +41,9 @@ vertical cover thumbnail for the shorts/tiktok etc as well"): the vertical
 cover on Shorts, TikTok and Reels, the square on the Instagram feed, the
 16:9 share card on LinkedIn. The Substack post's cover image is the 1200 x 630 cover
 (substack-cover-1200x630.png), the 1.91:1 Substack's upload box asks for: it
-crops any other shape itself (Krish, 2026-10-12).
+crops any other shape itself (Krish, 2026-10-12). A News Bill piece's is
+substack-cover-1800x1200.png, the shape of the covers live on the site since
+28 December 2026: name it in "files": {"cover": ...}.
 
 A piece Krish called a 15-minute feature for (house rule FEATURE; Krish,
 2026-10-21: "From time to time I might do a special 15 min feature";
