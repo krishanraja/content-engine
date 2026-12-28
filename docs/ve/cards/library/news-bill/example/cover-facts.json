@@ -99,6 +99,7 @@
   },
   "still_subject": "A racing trophy of 1792: the prize for being number one",
   "figure": {
+   "before": "Over",
    "value": [
     "60",
     "trillion"
@@ -112,26 +113,15 @@
   ],
   "proof_caption": "Fortune, 9 April 2026",
   "stills": {
-   "wide": {
-    "file": "cover-assets/trophy-cut.png",
-    "artist": "The Cleveland Museum of Art",
-    "license": "CC0",
-    "file_page": "https://clevelandart.org/art/1968.30.a"
-   },
-   "vertical": {
-    "file": "cover-assets/trophy-tall.png",
-    "artist": "The Cleveland Museum of Art",
-    "license": "CC0",
-    "file_page": "https://clevelandart.org/art/1968.30.a"
-   },
-   "carousel": {
-    "file": "cover-assets/trophy-wide.png",
+   "existing": {
+    "file": "cover-assets/trophy.png",
+    "backdrop": "#9c9991",
     "artist": "The Cleveland Museum of Art",
     "license": "CC0",
     "file_page": "https://clevelandart.org/art/1968.30.a"
    }
   },
-  "proof_mark": "AI agents to work for hours",
+  "proof_mark": "to maximize their token usage",
   "previous_published": {
    "families": {
     "wide": "evidence",
@@ -140,25 +130,6 @@
    "source": "docs/plans/2026-11-11-wednesday",
    "date": "2026-11-11"
   },
-  "positions": {
-   "youtube": [
-    50,
-    50
-   ],
-   "substack": [
-    50,
-    50
-   ],
-   "carousel": [
-    50,
-    50
-   ],
-   "vertical": [
-    50,
-    50
-   ]
-  },
-  "proof_quote_wide": "Some employees have put AI agents to work for hours",
   "proof_quote": "Some employees have put AI agents to work for hours to maximize their token usage.",
   "proof_sentence": "Some employees have put AI agents to work for hours to maximize their token usage."
  },
@@ -170,12 +141,12 @@
    "carousel-nb-why"
   ],
   "carousel-nb-chart": {
-   "headline_1": "60 trillion",
-   "body_1": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
+   "headline_1": "281 billion",
+   "body_1": "tokens averaged by the one person at the top of the board",
    "data": {
     "rows": [
      {
-      "n": 60
+      "n": 281
      }
     ],
     "source": "s1",
@@ -192,7 +163,7 @@
   "carousel-nb-why": [
    {
     "headline_1": "Nobody needed the tasks, only the tokens",
-    "body_1": "That's rat farming with a laptop"
+    "body_1": "Hanoi paid for rat tails. People farmed rats."
    },
    {
     "headline_1": "Then three companies backed down",
@@ -212,7 +183,6 @@
     {
      "photo_1": {
       "src": "cover-assets/rat.png",
-      "cutout": true,
       "position": [
        50,
        50

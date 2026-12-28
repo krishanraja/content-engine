@@ -27,7 +27,7 @@ SHARE_ALIKE = {name.casefold(): name for name in ("CC BY-SA 1.0", "CC BY-SA 2.0"
 # What the license field may say of a picture that was bought, beside a whole paid_licence record. It is never editorial use.
 BOUGHT = {"paid licence": "", "royalty free": "", "royalty-free": ""}
 # Everything a picture's record may say. A field nobody reads is a doubt nobody sees.
-PICTURE_FIELDS = {"file", "src", "position", "cutout", "artist", "license", "file_page", "made_for", "paid_licence", "share_alike_accepted"}
+PICTURE_FIELDS = {"file", "src", "subject", "backdrop", "position", "cutout", "artist", "license", "file_page", "made_for", "paid_licence", "share_alike_accepted"}
 RIGHTS = re.compile(r"rights reserved|\u00a9|\(c\)|copyright|licen[cs]e|editorial use|permission|disput|unclear|unknown|unconfirmed|claimed", re.I)
 # Why the commonest others are refused, said plainly. This list refuses nothing by itself: what is not in LICENCES is refused.
 WHY_NOT = (
@@ -299,19 +299,17 @@ def picture_line(credit):
     return f'this picture is recorded as made for the piece ("{credit["made_for"]}"): check that it was, and that nobody else owns it'
 
 
-def colour_share(path, box, position):
-    """The share of a cover's `box` (width, height) that would show clear colour once the photograph fills it: the 160 px
-    gate's own measure of a coloured pixel (docs/ve/cards/library/thumb_gate.py)."""
+def coloured(path):
+    """How many of a picture's own pixels show clear colour, by the 160 px gate's measure of one (docs/ve/cards/library/
+    thumb_gate.py). A picture is never enlarged, so no page can show more of them than this."""
     with Image.open(path) as image:
-        image = image.convert("RGB")
-        scale = max(box[0] / image.width, box[1] / image.height)
-        # Rounding can make the crop a hair larger than the picture, which Pillow refuses: it is held to the picture.
-        w, h = min(image.width, box[0] / scale), min(image.height, box[1] / scale)
-        x, y = max(0, (image.width - w) * position[0] / 100), max(0, (image.height - h) * position[1] / 100)
-        crop = (x, y, min(image.width, x + w), min(image.height, y + h))
-        small = image.resize((160, max(1, round(160 * box[1] / box[0]))), Image.LANCZOS, box=crop)
-    pixels = [colorsys.rgb_to_hsv(r / 255, g / 255, b / 255) for r, g, b in small.getdata()]
-    return sum(s >= .35 and v >= .45 for _, s, v in pixels) / len(pixels)
+        area, small = image.width * image.height, image.convert("RGBA")
+    small.thumbnail((320, 320), Image.LANCZOS)
+    seen = 0
+    for r, g, b, a in small.getdata():
+        _, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+        seen += a >= 128 and s >= .35 and v >= .45
+    return seen / (small.width * small.height) * area
 
 
 def latest_published(entries, facts):
@@ -359,6 +357,16 @@ def previous_families(facts, base):
     return record
 
 
+WIDE_QUOTE = 70  # characters: two lines of a wide cover, where the 160 px gate's busy score stays near .38
+
+
+def quote_too_long(facts):
+    """How many characters the quote of a wide News Bill cover is over what one takes, or 0: the piece's own shorter run of it
+    (image_led.proof_quote_wide), or the whole of it."""
+    said = " ".join(str((facts.get("image_led") or {}).get("proof_quote_wide") or source_quote(facts) or "").split())
+    return max(0, len(said) - WIDE_QUOTE)
+
+
 def pick(facts, base, system, previous, look="v5"):
     art = facts.get("image_led", {})
     cover = facts.get("cover", {})
@@ -373,6 +381,11 @@ def pick(facts, base, system, previous, look="v5"):
         # This look sets evidence from the source's own words, and draws no cover with a face (those stay on v5).
         quoted = bool(source_quote(facts) and proof.get("source"))
         supported.update(portrait=False, evidence=quoted, receipt=quoted)
+        if system == "wide" and quoted and quote_too_long(facts):
+            # A quote too long for a wide cover gives way to the piece's number, or to its headline beside its picture.
+            still, _ = still_entry((art.get("stills") or {}).get("wide") or (art.get("stills") or {}).get("existing") or facts.get("still"))
+            if have_figure and previous.get(system) != "number" or still and previous.get(system) != "object":
+                supported["evidence"] = False
     for family in FAMILIES[system]:
         if supported[family] and family != previous.get(system):
             return family

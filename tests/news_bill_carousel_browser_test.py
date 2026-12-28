@@ -47,7 +47,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                       'image_led': {'figure': {'value': ['60', 'trillion'], 'caption': 'tokens in 30 days on one board',
                                                'source': 's1'},
                                     'proof_caption': 'The Journal, 9 April 2026', 'proof_mark': 'compete to be the top user',
-                                    'stills': {'existing': {'file': 'scene.png', 'made_for': 'this test'}},
+                                    'stills': {'existing': {'file': 'scene.png', 'made_for': 'this test', 'subject': [.3, .2, .4, .6]}},
                                     'previous_published': {'families': {'wide': 'evidence', 'vertical': 'receipt'}}}}
         # A calm, light still: one flat sky. The measures then come from the layout alone.
         Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'scene.png')
@@ -121,7 +121,7 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
                  {'headline_1': 'A river ran clean again', 'body_1': 'Fish came back within a year', 'credit': 'Photo: A. Person'}]
         slides, records = self.draw('good-news-nb', {
             'order': ['carousel-nb-news-item'] * 4, 'carousel-nb-news-item': items, 'carousel-nb-close': CLOSE,
-            'images': {'carousel-nb-news-item': [{'photo_1': {'src': name, 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+            'images': {'carousel-nb-news-item': [{'photo_1': {'src': name, 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
                                                  for name in ('story.png', 'story-2.png', 'story-3.png', 'story-4.png')]}})
         self.assertEqual(carousel_layout.problems([str(path) for path in slides])[0], [])
         self.assertEqual([len(r.get('credits', [])) for r in records], [1, 1, 1, 1, 0])
@@ -405,11 +405,12 @@ class NewsBillCarouselBrowserTest(unittest.TestCase):
 
     def test_the_photograph_under_a_why_takes_the_room_its_words_leave(self):
         said = {'headline_1': 'Neither one runs your life', 'body_1': 'You still say yes to the payment'}
-        picture = {'photo_1': {'src': 'story.png', 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
+        picture = {'photo_1': {'src': 'story.png', 'subject': [.3, .2, .4, .6], 'artist': 'A. Person', 'license': 'CC BY 4.0', 'file_page': 'https://example.org/p'}}
         filled = self.filled('carousel-nb-why', said)
         self.facts['library']['images'] = {'carousel-nb-why': [picture, {'photo_1': {**picture['photo_1'], 'src': 'story-2.png'}}]}
         slide = next(s for s in bc.slides(self.facts, self.base, 'piece-nb') if s['template'] == filled['template'])
-        words, photo = self.look(slide, """() => ['.page > .band', '.page img'].map(at => Math.round(document.querySelector(at).getBoundingClientRect().height))""", 143)
+        words, photo = self.look(slide, """() => [document.querySelector('.page > .band'), document.querySelector('.page img').parentElement]
+            .map(at => Math.round(at.getBoundingClientRect().height))""", 143)
         # The picture is as tall as the page allows under the blocks and the words, never the strip it may shrink to.
         self.assertGreaterEqual(photo, 380)
         self.assertLessEqual(290 + words + photo, 1351)

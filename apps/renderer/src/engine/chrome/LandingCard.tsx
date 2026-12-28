@@ -45,10 +45,11 @@ export function landingCardLayout(aspect: EngineRenderProps['aspect'], shows: st
 export const BILL_LANDING = {
   // The question: Anton capitals. Each line grows from the size the words were broken at until it fills the measure, or
   // until it is lineGrow times that size, so a short last line is never a shout.
-  questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.92, questionLetterSpacingEm: 0,
+  questionSize: 137, lineGrow: 1.35, questionLineHeight: 0.95, questionLetterSpacingEm: 0,
   // What this shows: Epunda Slab 480.
   showsSize: 69, showsLineHeight: 1.03, showsLetterSpacingEm: -0.01, showsWeight: 480,
-  gap: 10, paddingTop: 44, paddingBottom: 16,
+  // The colour stands as far over the capitals as it does under the last line's descenders.
+  gap: 12, paddingTop: 24, paddingBottom: 28,
   // Where the band has not the height for the question at the whole measure, its lines are set to one narrower width, so
   // they still make a block with two straight sides.
   blockWidths: [1, 0.98, 0.96, 0.94, 0.92, 0.9, 0.88, 0.86, 0.84, 0.82, 0.8],

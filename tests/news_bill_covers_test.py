@@ -42,7 +42,7 @@ class NewsBillCoversTest(unittest.TestCase):
                       "image_led": {"figure": {"value": ["27%", "less"], "caption": "Chart <2026>", "source": "s1"},
                                     "proof_caption": "Fortune, 9 April 2026", "proof_mark": "compete <to be> No. 1",
                                     "proof_quote_wide": "coworkers can compete <to be> No. 1",
-                                    "stills": {"existing": {"file": "scene.jpg", "made_for": "this test"}}}}
+                                    "stills": {"existing": {"file": "scene.jpg", "made_for": "this test", "subject": [.3, .2, .4, .6]}}}}
         Image.new("RGB", (100, 60), "#776644").save(self.base / "scene.jpg")
         (self.base / "logo.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 2"><rect width="4" height="2"/></svg>')
 
@@ -60,7 +60,7 @@ class NewsBillCoversTest(unittest.TestCase):
         self.assertEqual({f.name for f in files if f.suffix == ".html"},
                          {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
                           for fmt in (("youtube", "substack", "side-youtube", "side-substack") if family in cover_facts.FAMILIES["wide"]
-                                      else ("vertical", "carousel"))})
+                                      else ("vertical", "carousel"))} | {"receipt-side-carousel.html"})
         css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
         # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
         self.assertEqual(re.findall(r'@font-face\{font-family:"([^"]+)"', css), ["Anton", "Epunda Slab"])
@@ -90,9 +90,8 @@ class NewsBillCoversTest(unittest.TestCase):
             seen += 1
             with self.subTest(family=family, fmt=fmt):
                 body = doc[doc.index("<body>"):doc.index("<script>")]
-                # Substack post covers carry no mark (Krish, 3 Dec 2026), but for the evidence cover he approved with one on
-                # 25 Dec 2026. Every other format carries one.
-                self.assertEqual(body.count('class="wm"'), 0 if fmt == "substack" and family != "evidence" else 1)
+                # Substack post covers carry no mark, the quote cover included (Krish, 3 Dec 2026). Every other format carries one.
+                self.assertEqual(body.count('class="wm"'), 0 if fmt == "substack" else 1)
                 self.assertNotIn("fonts.googleapis", doc)
                 self.assertNotIn("<text", body)
                 self.assertIn('class="ln"', body)
@@ -169,13 +168,13 @@ class NewsBillCoversTest(unittest.TestCase):
         stills = self.facts["image_led"]["stills"]
         self.facts["image_led"]["previous_published"] = {"families": {"wide": "evidence", "vertical": "receipt"}}
         for entry, said in (("scene.jpg", "No licence is on record for the photograph scene.jpg"),
-                            ({"file": "scene.jpg", "artist": "A. Person", "license": "CC BY-SA 4.0",
+                            ({"file": "scene.jpg", "artist": "A. Person", "license": "CC BY-SA 4.0", "subject": [.3, .2, .4, .6],
                               "file_page": "https://example.org/p"}, "must be shared under the same licence")):
             stills["existing"] = entry
             record, seen = self.render(self.base / "refused", "news-bill")
             self.assertEqual((record["status"], seen), ("held", []))
             self.assertRegex(" ".join(record["issues"]), said)
-        stills["existing"] = {"file": "scene.jpg", "artist": "A. Person", "license": "CC BY 4.0", "file_page": "https://example.org/p"}
+        stills["existing"] = {"file": "scene.jpg", "artist": "A. Person", "license": "CC BY 4.0", "file_page": "https://example.org/p", "subject": [.3, .2, .4, .6]}
         record, _ = self.render(self.base / "credited", "news-bill")
         self.assertEqual([c for c in record["credits"] if c["line"] == "Photo: A. Person, CC BY 4.0"][0]["file_page"], "https://example.org/p")
         # Whoever makes a v5 cover is asked for nothing new.
@@ -216,12 +215,12 @@ class NewsBillCoversTest(unittest.TestCase):
             credit("All rights reserved", made_for="Drawn for this piece by Codex")
         self.assertEqual(cover_facts.still_credit("a.jpg", {"made_for": "Drawn for this piece by Codex"})["line"], "Made for this piece: Drawn for this piece by Codex")
 
-    def test_the_colour_of_a_crop_is_read_at_every_common_photograph_size(self):
-        for size in ((1200, 800), (2400, 1600), (4800, 3200), (600, 400), (1500, 1000)):
-            Image.new("RGB", size, "#C03020").save(self.base / "still.jpg")
-            for box in ((1080, 1004), (1080, 520), (1080, 1920)):
-                for position in ([0, 0], [50, 50], [55, 62], [100, 100]):
-                    self.assertGreater(cover_facts.colour_share(self.base / "still.jpg", box, position), .99, (size, box, position))
+    def test_the_colour_a_photograph_can_give_a_page_is_its_own_coloured_pixels(self):
+        for size in ((1200, 800), (4800, 3200), (600, 400)):
+            still = Image.new("RGB", size, "#777777")
+            still.paste("#C03020", (0, 0, size[0] // 2, size[1]))
+            still.save(self.base / "still.jpg", quality=95)
+            self.assertAlmostEqual(cover_facts.coloured(self.base / "still.jpg") / (size[0] * size[1]), .5, delta=.02)
 
     def test_a_shortened_quote_says_so_and_the_receipt_keeps_the_whole_line(self):
         self.assertEqual(news_bill.sentence_of(self.facts, "youtube")["cut"], [True, False])
@@ -310,7 +309,7 @@ class NewsBillCoversTest(unittest.TestCase):
         record, seen = self.render(self.base / "grey", "news-bill")
         self.assertEqual((record["status"], seen), ("held", []))
         self.assertRegex(" ".join(record["issues"]), "This series needs a coloured photograph for a number cover")
-        Image.new("RGB", (100, 60), "#C03020").save(self.base / "scene.jpg")
+        Image.new("RGB", (1000, 600), "#C03020").save(self.base / "scene.jpg")
         record, _ = self.render(self.base / "red", "news-bill")
         self.assertEqual(record["issues"], [])
         # The evidence cover needs none, and the other two series bring their own colour.
@@ -353,7 +352,7 @@ class NewsBillCoversTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "No cover templates"):
             layout.document(self.facts, self.base, "youtube", "number", self.base / "scene.jpg", None, "someday")
 
-    def render(self, out, look=None):
+    def render(self, out, look=None, picture=None):
         (self.base / "cover-facts.json").write_text(json.dumps(self.facts))
         seen = []
 
@@ -368,7 +367,7 @@ class NewsBillCoversTest(unittest.TestCase):
             wide = {"cap_height_px": 9, "local_contrast": 8} if fmt in ("youtube", "substack") else None
             fitted = {"words": "The fitted title", "px": 121} if fmt == "carousel" else wide
             if crop_holds:
-                fitted = {**(fitted or {}), "drawn": {"lines": ["The fitted", "title"], "logos": []}}
+                fitted = {**(fitted or {}), "drawn": {"lines": ["The fitted", "title"], "logos": [], **({"picture": picture} if picture else {})}}
             return [], fitted, [{"role": "text", "left": 200, "top": 400, "right": 600, "bottom": 500}]
 
         with patch.object(make_covers, "browser_session", return_value=nullcontext(object())), \
@@ -451,20 +450,22 @@ class NewsBillCoversTest(unittest.TestCase):
         # A maker can see, and override, the breaks and the photograph's position.
         self.facts["image_led"]["previous_published"] = {"families": {"wide": "evidence", "vertical": "receipt"}}
         self.facts["image_led"]["positions"] = {"youtube": [40, 20]}
-        record, _ = self.render(self.base / "number", "news-bill")
+        cropped = {"file": "scene.jpg", "how": "crop", "scale": .5}
+        record, _ = self.render(self.base / "number", "news-bill", cropped)
         rows = {row["format"]: row for row in record["files"]}
         self.assertEqual(rows["youtube"]["still_position"], {"at": [40, 20], "from": "image_led.positions.youtube"})
         self.assertEqual(rows["youtube"]["lines"], ["The fitted", "title"])
-        self.assertEqual(rows["substack"]["still_position"], {"at": [50, 50], "from": "default"})
+        # A place nobody asked for is not recorded: the subject box decides, and the receipt says how the picture was used.
+        self.assertNotIn("still_position", rows["substack"])
+        self.assertEqual(rows["substack"]["picture"], cropped)
         # What is compared on every cover is apart from what is in doubt about this one.
         self.assertRegex(record["compare"][0], "compare this figure with the source: \"27% less Chart <2026>\", for which the piece records no sentence, from https://example.org/fortune")
         counted = [line for line in record["warnings"] if "the headline states two" in line]
         self.assertEqual(len(counted), 3, record["warnings"])   # the headline's own number is asked about too
         warned = [line for line in record["warnings"] if line not in counted]
-        self.assertEqual(len(warned), 3, warned)
+        self.assertEqual(len(warned), 2, warned)
         self.assertRegex(warned[0], "recorded as made for the piece")
         self.assertRegex(warned[1], "the piece records no words of its source")
-        self.assertRegex(warned[2], "substack: the cover shows part of the photograph and no position was given")
         held, _ = self.render(self.base / "other", "someday")
         self.assertEqual(held["status"], "held")
         self.assertRegex(held["issues"][0], "Unknown look")

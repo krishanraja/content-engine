@@ -23,14 +23,12 @@ PAGE = (LIBRARY / 'NEWS-BILL.md').read_text(encoding='utf-8')
 
 
 def lay_out(base):
-    """The example's folder with stand-ins for the pictures the page says to fetch: a bright room, and an object
-    on a clear ground."""
+    """The example's folder with stand-ins for the pictures the page says to fetch: two objects on a clear ground."""
     shutil.copytree(EXAMPLE, base)
     (base / 'cover-assets').mkdir()
-    room = Image.new('RGB', (1600, 1067), '#F2F1EA')
-    ImageDraw.Draw(room).rectangle((560, 420, 1050, 800), fill='#2F6FD0')
-    for name in ('trophy-cut.png', 'trophy-wide.png', 'trophy-tall.png'):
-        room.save(base / 'cover-assets' / name)
+    cup = Image.new('RGBA', (1500, 1800), (0, 0, 0, 0))
+    ImageDraw.Draw(cup).ellipse((100, 60, 1400, 1740), fill=(200, 150, 42, 255))
+    cup.save(base / 'cover-assets/trophy.png')
     rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
     ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
     rat.save(base / 'cover-assets/rat.png')
@@ -60,7 +58,7 @@ class NewsBillExampleTest(unittest.TestCase):
         cover = self.facts['cover']
         for row in [*cover['rows'], *cover['strip']]:
             self.assertIsNotNone(cover_facts.logo_path(EXAMPLE, row['logo']), row['name'])
-        for name in ('trophy-cut.png', 'trophy-wide.png', 'trophy-tall.png', 'trophy.py', 'rat.png'):
+        for name in ('trophy.png', 'trophy.py', 'rat.png'):
             self.assertIn(name, PAGE)
 
     def test_the_page_lists_every_slot_at_the_length_the_registry_holds(self):
@@ -78,7 +76,7 @@ class NewsBillExampleTest(unittest.TestCase):
 
     def test_every_refusal_the_page_explains_is_one_the_code_gives(self):
         code = ' '.join((ROOT / f).read_text(encoding='utf-8') for f in (
-            'scripts/covers/news_bill.py', 'scripts/covers/cover_facts.py', 'scripts/covers/bill_truth.py', 'scripts/covers/bill_numbers.py', 'scripts/covers/bill_letters.py', 'scripts/covers/make_covers.py', 'scripts/carousel_layout.py',
+            'scripts/covers/news_bill.py', 'scripts/covers/bill_picture.py', 'scripts/covers/cover_facts.py', 'scripts/covers/bill_truth.py', 'scripts/covers/bill_numbers.py', 'scripts/covers/bill_letters.py', 'scripts/covers/make_covers.py', 'scripts/carousel_layout.py',
             'scripts/covers/templates/news-bill/bill-fit.js', 'scripts/library/bill_carousel.py', 'scripts/library/make_piece.py',
             'scripts/carousel_make.py')).replace("\\'", "'")
         code = re.sub(r"['\"]\s*\n\s*f?['\"]", '', code)
@@ -90,9 +88,9 @@ class NewsBillExampleTest(unittest.TestCase):
                        'has no logo file in the piece', 'needs its whole named in full', 'is never a share of a whole', 'label is gone', 'cannot be read in full as an amount',
                        'no whole sentence is on record', 'starts or ends inside a word', 'cut_confirmed', 'A deck shows each picture once', 'numbered slides count up by one',
                        'the counter outweighs the headline', "has other words beside the licence's own name", 'states no figure', "its source's recorded entry says",
-                       'has lettering too small to read', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
+                       'has lettering too small to read', 'cannot show the whole of its subject here', 'does not say what must be seen in it', 'is too small for this cover', 'was not cut clean', 'outside the safe box', 'the words do not fit the page', 'picture on ', 'signed frames',
                        'give the deck for this piece', 'he tall covers need a figure or the source\'s own words', 'his quote will not set evenly',
-                       'of their band empty and the most is 120 px', 'The licence of the photograph', 'look at this'):
+                       'The licence of the photograph', 'look at this'):
             self.assertIn(phrase, code)
             self.assertIn(phrase, PAGE)
 

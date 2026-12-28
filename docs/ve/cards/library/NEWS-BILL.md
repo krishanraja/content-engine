@@ -35,11 +35,9 @@ example/
   deck.json               the carousel's plan: the same words, slide by slide, for the format check
   logos/SAME-AS.txt       where each logo file already is in this repository
   logos/meta-symbol.svg   Meta's symbol, the mark beside "60 TRILLION" on the tall cover
-  trophy.py               cuts the trophy from the museum's photograph: on a clear ground for the wide covers, whole on a plain one for the tall
+  trophy.py               cuts the trophy out of the museum's photograph, once, for every cover
   cover-assets/           not in the repository (media never is): put the pictures here before drawing
-    trophy-cut.png        the trophy alone on a clear ground, for the wide covers, drawn by trophy.py
-    trophy-wide.png       the same on a plain ground, drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
-    trophy-tall.png       the same, for the tall covers
+    trophy.png            the trophy alone on a clear ground, drawn by trophy.py from https://clevelandart.org/art/1968.30.a (a racing trophy of 1792, CC0)
     rat.png               https://archive.org/details/mammaliatheirva00figu, the engraving cut out on a clear ground
 ```
 
@@ -68,9 +66,11 @@ A maker prints two kinds of line, and they are not the same. **`compare`** lines
 included: each quote, figure and picture beside the entry and the address it is from, for you to open and read. They are
 the routine check (`compare these words with the source`), and the receipts keep them under `compare`. **`look at this`** lines come only when something is in
 doubt: a quote that was cut, a figure its source's entry does not hold, a picture nobody has a page for, a mark beside
-words that name nobody. A piece that records everything it prints gets none, so stop at each one. Both kinds are also
-cards, and `scripts/post-pack/build.py` refuses the set until each has a yes. For a position, look at what the crop cut and set `image_led.positions.<format>`, even to `[50, 50]` when
-the middle is right. For a cut quote, read what was left out, which the line gives in full, and lengthen the quote when
+words that name nobody. A piece that records everything it prints gets none, so stop at each one. **`note`** lines say what you can still change for
+a better cover while the words are in hand: a caption a few letters too long for the page with the big picture, a headline the
+carousel will refuse later. The first two kinds are also
+cards, and `scripts/post-pack/build.py` refuses the set until each has a yes. For a picture, look that what its `subject`
+box names is what a reader must see. For a cut quote, read what was left out, which the line gives in full, and lengthen the quote when
 the meaning moved. The code cannot open a page, so whether the page says what the piece recorded is yours to settle.
 
 `--review-dir` keeps the page and the picture of a file a gate held, which is how you see what went wrong.
@@ -102,6 +102,27 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   does not: it passes every measure and says "a hospital, somewhere". Shrink the picture alone to 120 px and
   ask someone what it is. If the answer is a place or a mood, not a thing, go closer or find another. The checks measure
   light, colour and calm. They cannot measure this, so a person looks.
+- **When to reach for a real photograph first.** When the story happened somewhere or to something that can be photographed:
+  the building, the product, the machine, the crowd, the document on a desk. A real photograph of the thing itself reads as
+  news, and it is what Krish approved (his campus from the air, running to three edges). A museum object is an idea about the
+  story: use one when the story is a habit, a rule or a number with nothing to point a camera at, or when no photograph of
+  the thing can be licensed. Look for the photograph first, and write down that you looked.
+- **What it is of is never cut.** Every picture on record carries `subject`: `[x, y, w, h]`, shares of the picture from its left
+  and top, round the part that must be seen for the thing to be recognised. For a chair that is the whole chair. For an
+  aerial view it is the building the story is about. Draw it and look:
+  `python3 scripts/covers/bill_picture.py PICTURE --subject 0.12 0.05 0.76 0.9 --out look.png`. It is a line on the
+  picture's card, so whoever answers the card sees it. Every cover and slide then keeps the whole box in view, in this order:
+  1. **cropped** round the subject, the picture running to every edge;
+  2. **whole on its own ground**: where the backdrop is plain, it runs on past the photograph's edge to fill the space;
+  3. **a cut-out**, whole, on cream, or on a block of the series colour at the foot of a tall cover;
+  4. **refused**, saying what shape of picture would do.
+
+  No picture is ever drawn larger than its own pixels: one that would fill less than half its room is refused with the size
+  that would do. The receipt's `picture` says which of these each file used and its scale.
+- **An object cut out of its photograph** is a PNG with a clear ground. Cut it from the largest file its owner offers. It is all
+  subject, so it takes no `subject`; it takes `backdrop`, the colour it was photographed on
+  (`bill_picture.py ORIGINAL --backdrop` prints it). One whose edge still carries that colour, or with loose scraps of it beside the
+  object, is refused, and the message says which. An engraving in one ink needs neither.
 - **On a wide cover the picture is half of it or more.** The maker chooses between two pages by the picture's shape and
   the headline's length, and keeps the first that passes the 160 px gate. A **photograph** runs the whole width of the
   cover over one line of words, never under half its height; where the words need two lines it stands down the
@@ -109,12 +130,9 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   background, taller than 1.25 times its width does best) stands whole beside the words, as tall as the cover.
   `image_led.wide_layout` (`full` or `side`) names the page when a person wants the other one. The receipt's `layout`
   says which was drawn, and `passed_over` why the other was not.
-- **Its shape.** Each slot has its own shape, and a photograph is cropped to fill it. `image_led.stills` takes `wide` (a YouTube
-  or Substack cover: 1600 px wide or more, its subject in the middle and clear of its edges, so it holds in both pages), `vertical` (the foot of a 9:16 cover,
-  about one and a half times) and, for a subject that must stand whole on the carousel's first slide, `carousel` (about
-  three times). Without `carousel` the first slide uses `vertical`. Each one needs its own licence and credit.
-- **Where it is cropped.** Set `image_led.positions.youtube` to the subject's x and y percentages; the receipt says how much of
-  the photograph the cover shows when it was left to the middle, and which position it used for every file.
+- **One picture does for every format.** `image_led.stills.existing` is drawn on all of them. `wide`, `vertical` and `carousel`
+  each name another for one kind of page, with its own licence, credit and subject, when a story has a better one for it.
+- **To move a crop**, set `image_led.positions.<format>` to x and y percentages. The subject still stays whole.
 
 ### Every slot
 
@@ -130,11 +148,12 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `image_led.proof_quote`, or `cover.proof.alt` written `<proof_caption>: <the source's line>` | one clause | 120 characters for the slides and tall covers |
 | `image_led.proof_sentence` | the source's whole sentence | needed when the quote is part of a sentence that neither the source's title nor `cover.proof.alt` holds whole. Copied from the page, never from memory |
 | `image_led.proof_cut_confirmed` | none | only for a cut that leaves out a word that limits or reverses the sentence: `{"printed", "left_out": [before, after], "by", "on"}`, written by the person who read both. It answers for that exact cut and no other |
-| `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote. A shortened quote is set in quotation marks with three dots wherever words were left out |
+| `image_led.proof_quote_wide` | one clause | 70 characters: two lines of a wide cover. One unbroken run of the same quote, and it must still carry the point: when it cannot, leave this out, and the wide covers are the number or the headline, which the maker says in a `note`. A shortened quote is set in quotation marks with three dots wherever words were left out |
 | `image_led.proof_keep` | none | a list of runs of the quote's words that stay on one line together, when the chosen break parts them (`["stalking horse purchaser"]`). On a slide it is `quote.keep` |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
 | `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. Both must be the ones the named source's own entry in `sources` gives: a publisher or a date that is not there is refused |
 | `image_led.logo_names` | none | the company whose mark stands beside words that name nobody, when the story has several (see Logos) |
+| `image_led.figure.before` | the word the source puts in front of it | 16 characters, "Over" or "Up to". It stands small in front of the figure on every cover. Needed when the source says the number was passed: "exceeded 60 trillion" is printed "Over 60 TRILLION" |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
 | `image_led.figure.sentence` | none | the source's own sentence that holds the figure, when its title does not |
 | `image_led.figure.caption` | what is counted, and who says so | about 60 characters |
@@ -317,6 +336,10 @@ adds, the doubts, and the pictures that carry it. A headline that states a numbe
 | `names no source of the piece`, `a number with no source` | Add the source to `sources` and name its key |
 | `is not one the source's own entry gives`, `leaves out the date the source's own entry gives`, `names no publisher` | The outlet or the date printed is not the one in `sources`. Open the page: write the line from the entry, or correct the entry if the page says otherwise |
 | `This series needs a coloured photograph for a number cover` | A photograph with strong colour, or the source's words for an evidence cover |
+| `cannot show the whole of its subject here` | The message gives the room and the shape of picture that would do: one with more backdrop round its subject, one on a plain backdrop, or the object cut out |
+| `does not say what must be seen in it` | Give the picture's record its `subject` box: see Photographs |
+| `is too small for this cover` | Get the picture at the size the message names. No picture is enlarged |
+| `was not cut clean` | Its edge still holds the ground it was cut from, or a scrap of it lies beside the object. Cut it again from the original at full size |
 | `160 px busy` | The line prints the number, the limit and the cure. A calmer photograph or another part of it (`positions`). On an evidence cover there is no photograph: on Substack a shorter `image_led.wide_headline.substack`, not a shorter quote; on YouTube a shorter headline or a shorter `proof_quote_wide` |
 | `160 px light` | A photograph with some white in it |
 | `160 px colour`, `160 px contrast` | A more colourful, or a plainer, photograph |
@@ -324,7 +347,6 @@ adds, the doubts, and the pictures that carry it. A headline that states a numbe
 | `The tall covers need a figure or the source's own words` | Add `image_led.figure` (its value, caption and source), or `image_led.proof_quote` with its source |
 | `The last published piece used the receipt cover on its tall covers` | The look never repeats a cover two pieces running: add the other kind, a figure or a quote, as the message says |
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
-| `The words leave 180 px of their band empty and the most is 120 px` | Write a longer figure caption, or name the company in `cover.rows` |
 | `overflows at the smallest size (52 px)` | The message names the field, its length and how many characters the room holds: shorten that field to it |
 | `draws a mark in one ink` | The message names the company's one-colour logo file: put that one in the piece |
 | `sets a second colour inside its own shape` | The logo would print as a blank shape. Use the company's one-colour file, or leave the mark out |
@@ -420,8 +442,7 @@ What a builder needs to know:
 - **No cover with a face.** The portrait family is never picked in this look and `news_bill.document` refuses it.
 - **The mark** is the locked one-line mark exactly as it is, cream and mint, and it always stands on a band of ink
   (`news_bill.wordmark`; the floor's "the wordmark on ink", his words of 24 Nov 2026). It is never recoloured and never
-  set on a series colour. Substack covers carry no mark (Krish, 3 Dec 2026), but for the evidence cover, whose approved
-  picture of 25 December shows one: the two disagree, so his word is asked for below. On YouTube it stands on
+  set on a series colour. No Substack cover carries one, the quote cover included (Krish, 3 Dec 2026). On YouTube it stands on
   the left margin of the foot on every cover, clear of the length badge, so covers side by side read as one set.
 
 - **Line breaks are chosen.** `data-wrap` tries every way to break the words and keeps the one whose lines fill the
@@ -442,10 +463,15 @@ What a builder needs to know:
   that passes. A bill never shrinks for this.
 - **YouTube's length badge.** In this look nothing may sit right of x 1080 and below y 630, where YouTube prints the
   video's length (`make_covers.safe_area`, on with the crop holds; v5 is as it was).
-- **Where the subject sits.** `image_led.positions` gives one format its own `[x, y]` when a crop three times as wide
-  as another needs it: `{"carousel": [50, 55]}`.
-  **A tall cover never cuts its subject in two.** The strip over the words is flat series colour on every tall cover, and
-  the photograph is shown whole under them (`news_bill.STRIP`).
+- **The picture on a tall cover.** The words stand first, from y 338, the ink strip under them, and the picture has everything from
+  there to the foot. The strip over the words is flat series colour: the platforms' own bars cover it. The other way up, the
+  picture over the words, was drawn for six real pieces on 28 December and dropped. A phone's profile grid shows only y 240 to 1680,
+  which cut that picture away and left 700 px of empty colour under the words, and the longest headline did not fit.
+- **A short headline gives its room to the picture.** On the tall covers and the carousel's first slide the headline keeps its size and the
+  picture takes what is left (`data-keep`).
+- **A quote fills its band.** It is set to the room. Where that is too busy at 160 px the maker draws the other page and keeps the
+  one the quote fills better, and the receipt's `passed_over` says so. No line of a quote of five words or more
+  holds one word, and a wide cover's quote takes four lines at most.
   **Nothing in the picture is cut through the middle** (the floor's "every element whole"): give a wide cover a part of the
   picture that fits whole, a sign's name and not half its symbol, and render again, because another crop has another `busy` score.
 
@@ -462,7 +488,7 @@ campus), the approved compositions pass:
 | Substack number | (not pictured) | the YouTube cover inside x 128 to 1072, no mark | the 3:2 crop; his ruling of 3 Dec 2026 |
 | Evidence, both wide covers | cream band with the quote, the bill under it, source and mark at the foot | the same with the source on an ink strip, or the bill beside the quote | as above, and so a month's quote covers are not one page |
 | Object, both wide covers | (pictured only with his face, so not approved) | the photograph across the top and one line under it, or the object whole beside the words | one picture and one line |
-| Vertical figure | photo on top, words to y 1750 | one photograph behind the whole page, the words on a block inside y 330 to 1180, the date and the mark on an ink band | the profile grid and Reels chrome cover the rest, so only picture stands there |
+| Vertical figure | photo on top, words to y 1750 | the words on the series colour inside y 330 to 1180, the date and the mark on an ink band, and the picture from there to the foot | the profile grid and Reels chrome cover the rest, and the grid would cut a picture at the top away |
 | Vertical and carousel receipt | (pictured only with his face) | the headline, the quote on a cream band, the source, the mark on an ink band, and the photo | the approved evidence cover, set tall |
 | Carousel | headline, dek, one-line mark, one object at the foot | the headline, the figure and its caption, the photo, the mark on an ink band at the foot | the same order; a roundup and a how-to put the photo first (`news_bill.photo_first`), because their slides open on a headline at the top and a cover must not |
 
@@ -509,8 +535,8 @@ What the piece supplies, in `cover-facts.json` under `library` (nothing is inven
   Every numbered slide of a set draws its meter and number at one size (`bill_carousel._level`): a second reason twice the
   size of the first reads as twice the reason. Where no one size suits them all, a `look at this` line names what to add.
 - `mark` on a slide: the words of its support line that take the heavier weight.
-- Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample. `cutout: true` is an object cut out on
-  nothing (a PNG with a clear ground), which stands on the slide's flat colour in place of a photograph to the edges.
+- Pictures (`images.<template id>.<slot>.src`): the story's own, never a sample, each with its `subject` (see Photographs). An object cut out on
+  nothing (a PNG with a clear ground) stands on the slide's flat colour in place of a photograph to the edges.
 - `logos` on the number slide (one, beside the figure), a why slide (up to four, on an ink band) and a how-to step (up
   to four, beside its `works` label): companies the piece names in `cover.rows`, `cover.strip` or `tools`, each from its
   own logo file, drawn in one ink and sized to cover the same area.
@@ -636,5 +662,3 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
 8. **The mark on ink or on the colour.** The pictures he approved set the mark in one ink straight on coral and mint.
    His written rule ("the wordmark on ink", 24 Nov 2026) still stands, so the mark is drawn as it is on a band of ink.
    If he prefers the pictures, he says so and the band goes from the vertical and carousel covers and the edition's head.
-9. **The mark on Substack's evidence cover.** The picture he approved on 25 December carries it. His ruling of 3 December says
-   a Substack post cover carries no wordmark. It is drawn as in the picture until he says which one stands.

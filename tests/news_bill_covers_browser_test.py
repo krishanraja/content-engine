@@ -52,7 +52,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                                     "wide_headline": {"youtube": "They faked it."},
                                     "proof_caption": "The Journal, 9 April 2026", "proof_mark": "the top user",
                                     "proof_quote_wide": "the team can compete to be the top user",
-                                    "stills": {"existing": {"file": "scene.png", "made_for": "this test"}}}}
+                                    "stills": {"existing": {"file": "scene.png", "made_for": "this test", "subject": [.3, .2, .4, .6]}}}}
         # A calm, light still: one flat sky. The gate's numbers then come from the layout alone.
         Image.new("RGB", (1600, 900), "#DDE6EC").save(self.base / "scene.png")
 
@@ -108,13 +108,13 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
                     pixels = image.convert("RGB").load()
                     covered = lambda x, y: any(r["left"] - 3 <= x <= r["right"] + 3 and r["top"] - 3 <= y <= r["bottom"] + 3
                                                for r in regions)
-                    # The date and the mark stand on one band of ink, edge to edge, from under the words to the
-                    # picture. Over the words the photograph shows behind the platforms' bars. There ink is the ground, so type outside its box is any pixel that is not ink.
+                    # The date and the mark stand on one band of ink, edge to edge, from under the words to the picture, which
+                    # has everything below it. There ink is the ground, so type outside its box is any pixel that is not ink.
                     band = [y for y in range(0, 1205) if is_ink(pixels[0, y]) and is_ink(pixels[1079, y])]
                     mark = next(r for r in regions if r["role"] == "mark")
-                    self.assertEqual(band, list(range(band[0], 1205)))
-                    self.assertTrue(1100 <= band[0] <= mark["top"] - 12)
-                    stray = [(x, y) for y in range(300, 1205, 2) for x in range(0, 1080, 2)
+                    self.assertEqual(band, list(range(band[0], band[0] + 109)))
+                    self.assertTrue(940 <= band[0] <= mark["top"] - 12)
+                    stray = [(x, y) for y in range(300, band[-1] + 1, 2) for x in range(0, 1080, 2)
                              if is_ink(pixels[x, y]) != (y >= band[0]) and not covered(x, y)]
                     self.assertEqual(stray[:5], [])
                     bills = [r for r in regions if r["role"] == "text" and r["bottom"] - r["top"] > 130]  # a slab line's box is 125 at most
@@ -152,18 +152,19 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         ImageDraw.Draw(cup).rectangle((1180, 40, 1380, 560), fill="#1450D2")
         cup.save(self.base / "cup.png")
         stills = self.facts["image_led"]["stills"]
-        stills["carousel"] = {"file": "cup.png", "made_for": "this test"}
+        stills["carousel"] = {"file": "cup.png", "made_for": "this test", "subject": [.46, .06, .08, .88]}
         out, record = self.build({}, ["vertical"])
         self.assertEqual(record["issues"], [])
         self.assertEqual(record["inputs"]["stills"]["carousel"]["file"], "cup.png")
         page = Image.open(out / "carousel/slide-01.png").convert("RGB")
-        blue = [y for y in range(1350) if page.getpixel((540, y)) == (20, 80, 210)]
-        above, below = page.getpixel((540, blue[0] - 6)), page.getpixel((540, blue[-1] + 6))
+        middle = next(x for x in range(1080) if any(page.getpixel((x, y)) == (20, 80, 210) for y in range(0, 1350, 10))) + 30
+        blue = [y for y in range(1350) if page.getpixel((middle, y)) == (20, 80, 210)]
+        above, below = page.getpixel((middle, blue[0] - 6)), page.getpixel((middle, blue[-1] + 6))
         self.assertEqual((above, below), ((244, 239, 228), (244, 239, 228)), "the whole cup, with its ground over and under it")
         tall = Image.open(out / "cover-1080x1920.png").convert("RGB")
         self.assertNotIn((20, 80, 210), {tall.getpixel((540, y)) for y in range(0, 1920, 4)})
-        for wrong, words in (({"file": "none.png", "made_for": "this test"}, "not in the piece's folder"),
-                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "file_page": "https://example.org/p"}, "CC0, claim disputed")):
+        for wrong, words in (({"file": "none.png", "made_for": "this test", "subject": [.46, .06, .08, .88]}, "not in the piece's folder"),
+                             ({"file": "cup.png", "artist": "A. Person", "license": "CC0, claim disputed", "subject": [.46, .06, .08, .88], "file_page": "https://example.org/p"}, "CC0, claim disputed")):
             stills["carousel"] = wrong
             _, record = self.build({}, ["vertical"])
             self.assertEqual(record["status"], "held")
@@ -189,7 +190,7 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         for headline in (["WHO GETS", "PAID?"], ["THEY FAKED", "THE USE"], ["HIGGSFIELD", "USED THE MODEL"]):
             self.cover(headline)
             text = [r for r in seen["carousel"] if r["role"] == "text" and r["bottom"] - r["top"] > 110]
-            self.assertGreaterEqual(len(text), 2)
+            self.assertGreaterEqual(len(text), 1)   # a short headline may take one full line, and give the picture the rest
             for r in text:
                 self.assertLessEqual(abs(r["left"] - 86), 1.5, headline)
                 self.assertGreaterEqual(r["right"] - r["left"], .7 * 908 - 2, headline)
@@ -292,7 +293,8 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
             with self.subTest(words=words, fmt=fmt):
                 # Across the full width. Beside a headline the clause may take two lines, for the size (the test above).
                 set_as = self.quote(words, mark, fmt, family, "full" if family == "evidence" else None)
-                self.assertEqual(set_as["marks"], 1)
+                # No line of it holds one word, and for that a long clause may run on to a second line of the shallow first slide.
+                self.assertLessEqual(set_as["marks"], 2 if fmt == "carousel" else 1)
                 self.assertGreaterEqual(min(set_as["fill"][:-1] or [1]), .6, set_as)
 
     def test_a_lilac_number_cover_is_drawn_from_a_common_photograph_size(self):

@@ -29,31 +29,41 @@ import mimetypes
 from pathlib import Path
 import re
 from string import Template
+import sys
 
 from PIL import Image, ImageFont
 
 import bill_cards
 import bill_letters
+import bill_picture
 import bill_truth
+from bill_picture import cut_out
 from cover_outputs import OUTPUTS
-from cover_facts import (SERIES, Wrong, colour_share, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
+from cover_facts import (SERIES, WIDE_QUOTE, Wrong, coloured, compare_line, lines, logo_path, names_company, source_entry, source_mismatch,
                          source_quote, still_credit, still_entry)
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES = Path(__file__).with_name("templates") / "news-bill"
 FONTS = ROOT / "assets/fonts/makeyourmindup"
 INK = "#0C1512"
-WIDE_QUOTE = 70  # characters: two lines of a wide cover, where the 160 px gate's busy score stays near .38
-STRIP, PANE = 296, 708  # px of the tall cover over its words, always the series colour, and of the photograph under them
 MAGNITUDE = re.compile(r"\d (?:thousand|million|billion|trillion)$", re.I)
 FAMILIES = ("evidence", "number", "object", "receipt", "figure")
 WIDE = ("youtube", "substack")
 LAYOUTS = {"object": ("full", "side"), "number": ("full", "side"), "evidence": ("bands", "side")}
 # The room round an object cut out of its photograph, in px of its box: top, right, bottom, left, and where it stands.
-# On YouTube's side layout it stands on the strip of ink, over its edge. On Substack it is whole inside the 3:2 crop.
-CUT_IN = {("side", "youtube"): ("28,34,28,34", ""), ("side", "substack"): ("40,138,40,10", "data-mid"),
-          ("full", "youtube"): ("18,44,0,44", ""), ("full", "substack"): ("20,130,0,130", "")}
-SHELF = '<div class="abs onink" style="left:0;right:0;bottom:0;height:96px"></div>'
+# On YouTube's side layout it stands on the strip of ink, over its edge. On Substack it is whole inside the 3:2 crop. On a tall
+# cover it is whole over the line where the platforms' own words begin, and on the first slide it stands on the strip of ink.
+CUT_IN = {("side", "youtube"): ("28,34,28,34", ""), ("side", "substack"): ("40,138,40,36", "data-mid"),
+          ("full", "youtube"): ("18,44,0,44", ""), ("full", "substack"): ("20,130,0,130", ""),
+          (None, "vertical"): ("26,60,262,60", ""),
+          (None, "carousel"): ("36,60,0,60", ""), ("side", "carousel"): ("36,34,0,34", "")}
+# The same for the subject of a photograph, whose ground fills the box.
+SEEN_IN = {("side", "substack"): "0,130,0,0", ("full", "substack"): "0,130,0,130", (None, "vertical"): "0,0,262,0"}
+# What an object stands on where the page has room under it: the ink strip of a YouTube thumbnail, and on a tall cover the series colour,
+# from inside a phone's own 3:4 crop of it down to the foot.
+SHELF = {"youtube": '<div class="abs onink" style="left:0;right:0;bottom:0;height:96px"></div>',
+         "vertical": '<div class="abs" style="left:0;right:0;bottom:0;height:316px;background:var(--series)"></div>'}
+INSIDE_LEAST = 108   # px: the middle headline of a carousel's inside slides seldom stands under this (bill_carousel.inside_cap goes to 96)
 UPRIGHT = 1.25   # an object wider than this for its height is small in a column, and large across the cover
 # The figure of the side layout: the tallest capitals of one line, the room of a figure in two, and the words' largest size.
 SIDE_FIGURE = {"youtube": (330, 420, 84), "substack": (240, 330, 60)}
@@ -106,22 +116,6 @@ def image_uri(path):
     return escape(Path(path).resolve(strict=True).as_uri())
 
 
-def cut_out(path):
-    """(left, top, right, bottom) of an object cut out of its photograph, in the file's px, or None for a photograph with
-    its own ground. A cut-out's corners are clear, and so is a twentieth of the file or more."""
-    with Image.open(path) as image:
-        if "A" not in image.getbands():
-            return None
-        alpha = image.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
-        corners = [alpha.getpixel(at) for at in ((0, 0), (image.width - 1, 0), (0, image.height - 1), (image.width - 1, image.height - 1))]
-        if any(corners) or alpha.histogram()[0] < .05 * image.width * image.height:
-            return None
-        box = alpha.getbbox()
-    if not box:
-        raise ValueError(f"The picture {Path(path).name} has nothing in it to draw.")
-    return box
-
-
 def one_ink(path):
     """The logo file itself, once it may be drawn in one ink. A registered full-colour file whose company has a registered
     one-colour file is refused with that file's name; bill-fit.js looks inside every other one (lostInside)."""
@@ -159,6 +153,17 @@ def wide_layouts(facts, family, still=None):
         box = still and cut_out(still)
         turn = not box or (box[2] - box[0]) / (box[3] - box[1]) > UPRIGHT
     return (first, other) if turn else (other, first)
+
+
+def first_slide_layouts(facts, base, family, still):
+    """The layouts a carousel's first slide may take. Under a quote an upright subject is small in a band as wide as the page and
+    large in a column beside the words: that is drawn first, and the band only where it is refused. A roundup's and a how-to's
+    first slide opens on its picture, so its slides after it do not look the same (photo_first)."""
+    if family != "receipt" or still is None or photo_first(facts):
+        return (None,)
+    x, y, w, h = bill_picture.subject(still, picture_record(facts, base, still))
+    with Image.open(still) as image:
+        return ("side", None) if w * image.width <= UPRIGHT * h * image.height else (None, "side")
 
 
 PARTED = re.compile(r"(?:^|\s)(?:a|an|the|my|our|your|his|her|its|their|no\.?)$", re.I)
@@ -299,9 +304,9 @@ def entry_of(facts, line):
 
 
 def figure_said(facts):
-    """The figure as the cover prints it, with the words after it."""
+    """The figure as the cover prints it, with the words before and after it."""
     figure = facts["image_led"]["figure"]
-    return " ".join([*lines(figure["value"]), figure["caption"]])
+    return " ".join([*([figure["before"]] if figure.get("before") else []), *lines(figure["value"]), figure["caption"]])
 
 
 def check_figure(facts):
@@ -370,6 +375,10 @@ def shape_problems(facts, base, families):
         else:
             words(fig, "value", "image_led.figure.value", 'the figure as it is printed, "60 trillion" or ["60", "trillion"]')
             words(fig, "caption", "image_led.figure.caption", "what the figure counts, in a few words")
+            if fig.get("before") is not None:
+                words(fig, "before", "image_led.figure.before", 'the word or two the source puts in front of the figure, "Over" or "Up to", or leave it out')
+                if isinstance(fig["before"], str) and len(fig["before"]) > 16:
+                    out.append(f'image_led.figure.before is "{fig["before"]}", {len(fig["before"])} characters, and the small line in front of the figure takes 16: "Over" or "Up to"')
             if fig.get("source") not in sources:
                 out.append(f"image_led.figure.source names no source of the piece ({', '.join(sources) or 'none recorded'}): a figure says where it is from, so it can be checked")
             if fig.get("sentence") is not None:
@@ -402,10 +411,11 @@ def shape_problems(facts, base, families):
         if not isinstance(name, str) or not (base / name).is_file():
             out.append(f"image_led.stills.{key} names {name or 'no file'}, which is not in the piece's folder")
             continue
-        try:
-            still_credit(name, record)
-        except ValueError as error:
-            out.append(f"image_led.stills.{key}: {error}")
+        for held_to in (lambda: still_credit(name, record), lambda: bill_picture.check(base / name, record)):
+            try:
+                held_to()
+            except (ValueError, OSError) as error:
+                out.append(f"image_led.stills.{key}: {error}")
     return out
 
 
@@ -432,7 +442,8 @@ def check_facts(facts, family, fmt=None):
         held_to(check_figure, facts)
         figure = art["figure"]
         value = " ".join(lines(figure["value"]))
-        printed += [(value, "image_led.figure.value", "Anton"), (figure["caption"], "image_led.figure.caption", "Epunda Slab")]
+        printed += [(value, "image_led.figure.value", "Anton"), (figure["caption"], "image_led.figure.caption", "Epunda Slab"),
+                    *([(figure["before"], "image_led.figure.before", "Epunda Slab")] if figure.get("before") else [])]
         for where, others in (("image_led.figure.caption", figure["caption"]), *(("the headline", words) for words in headlines.values())):
             again = bill_truth.repeated(value, others)
             if again and family == "number" or again and where != "the headline":
@@ -456,12 +467,10 @@ def still_position(facts, fmt, family):
     return (art[key], "image_led." + key) if key in art else ([50, 50], "default")
 
 
-def notes(facts, fmt, family, shown=None, marked_with=None, across=None, whole=False, lines=()):
+def notes(facts, fmt, family, marked_with=None, lines=()):
     """({what a person compares on every cover}, {what is in doubt about this one}, {a card for each, which a named reader
     answers before the cover is filed: bill_cards}). The first is the same few lines each time. The second is empty on a cover
-    whose every value the piece records, so a line in it is worth stopping for. `shown` is the share of the photograph's
-    height the page kept and `across` of its width; `whole` is an object drawn whole, whose place is its layout's own;
-    `lines` is the headline as it was broken; `marked_with` is what to compare about the company's mark."""
+    whose every value the piece records, so a line in it is worth stopping for. `lines` is the headline as it was broken; `marked_with` is what to compare about the company's mark."""
     routine, doubts, cards = [], [], []
     headline = " ".join(headline_rows(facts, fmt, family)[0])
     backed = records(facts)
@@ -494,15 +503,6 @@ def notes(facts, fmt, family, shown=None, marked_with=None, across=None, whole=F
         title, address = source_entry(entry) if entry is not None else ("", "")
         cards.append(bill_cards.card("words", headline, given, title, address, [doubt], bill_truth.added(headline, given, title)))
     at = len(doubts)
-    if family in ("figure", "receipt") and fmt == "carousel" and shown is not None and shown < .5 \
-            and still_position(facts, fmt, family)[1] == "default":
-        doubts.append(f"carousel: the cover shows {shown:.0%} of the photograph's height and no position was given. Look at what it "
-                      "cut, and set image_led.positions.carousel to the subject's x and y percentages.")
-    if fmt in WIDE and family != "evidence" and not whole and still_position(facts, fmt, family)[1] == "default":
-        seen = min((share, name) for share, name in ((shown, "height"), (across, "width")) if share is not None) if shown is not None or across is not None else (0, "")
-        if seen[0] < .7:
-            doubts.append(f"{fmt}: the cover shows {f'{seen[0]:.0%} of the photograph' + chr(39) + f's {seen[1]}' if seen[1] else 'part of the photograph'} and no position was given. "
-                          f"Look at what it cut, and set image_led.positions.{fmt} to the subject's x and y percentages.")
     split = parted(lines) if fmt in WIDE else None
     if split:
         doubts.append(f"{fmt}: {split}. Set image_led.breaks.{fmt}, or a shorter image_led.wide_headline.{fmt} in words Krish approved.")
@@ -520,24 +520,22 @@ NEEDS_COLOUR = ("This series needs a coloured photograph for a number cover: its
                 "Use a still with strong colour in it, or record the source's own words, so the piece takes the evidence cover.")
 
 
-def check_still(facts, path, family, fmts=("vertical", "carousel")):
-    """Refuse, before anything is drawn, a photograph that cannot give a pale series' number cover its colour. The floor
-    is the gate's own (10% of a tall page). The boxes are the photograph's largest in each layout, so only a still that
-    could never pass is stopped here; held() says the same when the drawn page falls short."""
-    if family != "figure" or not pale(facts):
-        return
-    for fmt, box in (("vertical", (1080, PANE)), ("carousel", (1080, 520))):
-        if fmt not in fmts:
-            continue
-        share = colour_share(path, box, still_position(facts, fmt, family)[0]) * box[1] / OUTPUTS[fmt][1][1]
-        if share < .10:
-            raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
-
-
 # The 160 px gate's floors and ceilings, as docs/ve/cards/library/thumb_gate.py holds them, in a maker's words.
 LIMITS = {"busy": ("busy", "the limit is under .42"), "colour": ("colour", "the floor is .10"), "contrast": ("contrast", "the floor is .55"),
           "light": ("light", "the floor is .025"), "cap_height_px": ("headline capitals in px", "the floor is 7"),
           "local_contrast": ("headline contrast", "the floor is 4.5")}
+
+
+def check_still(facts, path, family, fmts=("vertical", "carousel")):
+    """Refuse, before anything is drawn, a photograph that can never give a pale series' number cover its colour. The floor is
+    the gate's own (10% of the page), and held() says the same when the drawn page falls short."""
+    if family != "figure" or not pale(facts):
+        return
+    for fmt in fmts:
+        width, height = OUTPUTS[fmt][1]
+        share = coloured(path) / (width * height)
+        if share < .10:
+            raise ValueError(f"{NEEDS_COLOUR} ({Path(path).name} would colour {share:.0%} of the {fmt} page, and 10% is the floor.)")
 
 
 def held(facts, channel, family, fail, metrics):
@@ -598,9 +596,12 @@ def receipt(facts, channel, family, drawn, base=None):
         item["layout"] = drawn["layout"]
     if drawn.get("passed_over"):
         item["passed_over"] = drawn["passed_over"]
-    if family not in ("evidence",) and not drawn.get("cut"):
-        position, source = still_position(facts, fmt, family)
-        item["still_position"] = {"at": position, "from": source}
+    if drawn.get("picture"):
+        item["picture"] = drawn["picture"]
+        if drawn["picture"]["how"] != "cut-out":
+            position, source = still_position(facts, fmt, family)
+            if source != "default":
+                item["still_position"] = {"at": position, "from": source}
     if family in ("evidence", "receipt"):
         line, entry = source_of(facts)
         title, address = source_entry(entry)
@@ -614,9 +615,29 @@ def receipt(facts, channel, family, drawn, base=None):
         name, why = drawn["left_out"]
         item["notes"] = [f"the {name} logo is left out: " + ("beside these words its own lettering would be too small to read" if why == "print" else
                          "beside these words it would stand under 40% of their height") + ". Its symbol may fit where its wordmark does not"]
-    routine, doubts, cards = notes(facts, fmt, family, drawn.get("photo_share"), beside, drawn.get("photo_across"), drawn.get("cut"),
-                                   drawn.get("lines") or [])
+    routine, doubts, cards = notes(facts, fmt, family, beside, drawn.get("lines") or [])
     return {"item": item, "compare": routine, "warnings": doubts, "claims": cards}
+
+
+def remarks(channel, family, drawn, path):
+    """What the person at the desk can still change for a better cover, said while the words are in hand: the page the maker had
+    to pass over for a few letters, and a first slide whose headline the rest of its carousel will not fit under."""
+    out = []
+    over = re.search(r"figure caption overflows[^.]*?: it is (\d+) characters and there is room for about (\d+)", str((drawn.get("passed_over") or {}).get("side", "")))
+    if over and family == "number":
+        long, room = int(over[1]), int(over[2])
+        letters = long - room
+        out.append(f"{channel}: the picture is drawn small, over the number, because the caption is {letters} letter{'s' * (letters > 1)} too long for the page with the large picture: "
+                   f"it is {long} and that page takes {room}. Shorten image_led.figure.caption and draw again")
+    if channel == "carousel":
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import carousel_layout
+        tall = carousel_layout.measure(Path(path))["headline_px"]
+        ratio = json.loads((ROOT / "config" / "carousel-layout.json").read_text(encoding="utf-8"))["cover"]["headline_ratio"]
+        if tall and tall < ratio * INSIDE_LEAST:
+            out.append(f"carousel: the first slide's headline stands {tall} px tall, and the check of the whole carousel wants it {ratio} times the headlines after it, which rarely "
+                       f"stand under {INSIDE_LEAST} px. That check will refuse these slides: give the first slide a shorter headline (thumbs.headline), in words Krish approved")
+    return out
 
 
 def photo_first(facts):
@@ -673,7 +694,7 @@ def company_beside(facts, fmt, family, rows, base=None):
     if art.get("logo_names") is not None:
         named = [next(row for row in named if row["name"] == name) for name in art["logo_names"]]
     fig = art["figure"] if family in ("figure", "number") else None
-    figure = " ".join([*lines(fig["value"]), fig["caption"]]) if fig else ""
+    figure = figure_said(facts) if fig else ""
     words = figure if family == "figure" and fmt == "vertical" else " ".join(rows)
     known = [*named, *(row for row in cover.get("strip") or [] if art.get("logo_names") is None)]
     said = {row["name"]: row for row in known if bill_truth.named_in(words, row["name"])}
@@ -701,6 +722,28 @@ def company_beside(facts, fmt, family, rows, base=None):
     return lead, " and ".join(line for line in (note, file_note(lead[0])) if line) or None
 
 
+def picture_record(facts, base, path):
+    """What the piece records about the picture at `path`: whose it is, and what must be seen in it."""
+    for value in ((facts.get("image_led") or {}).get("stills") or {}).values():
+        name, record = still_entry(value)
+        if isinstance(name, str) and (Path(base) / name).resolve() == Path(path).resolve():
+            return record or {}
+    return {}
+
+
+def picture(facts, base, path, fmt, family, layout):
+    """The page's picture: whole, by the one rule of bill_picture.py and bill-fit.js."""
+    (x, y), given = still_position(facts, fmt, family)
+    if not 0 <= x <= 100 or not 0 <= y <= 100:
+        raise ValueError("Still position must give x and y percentages between 0 and 100.")
+    said, box = bill_picture.attributes(path, picture_record(facts, base, path), None if given == "default" else (x, y)), cut_out(path)
+    if box:
+        room, stands = CUT_IN[layout, fmt]
+        return f'<img class="ph cut" src="{image_uri(path)}" data-cut="{",".join(map(str, box))}" data-in="{room}" {stands}>'
+    room = SEEN_IN.get((layout, fmt), "0,0,0,0")
+    return f'<img class="ph" src="{image_uri(path)}" {said} data-in="{room}"{"" if fmt in WIDE else " data-zoom"}>'
+
+
 def document(facts, base, fmt, family, still=None, proof=None, layout=None):
     if family not in FAMILIES:
         raise ValueError(f"The News Bill look has no {family} cover. Draw this piece with --look v5.")
@@ -713,8 +756,10 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
     wide = fmt in WIDE
     if wide and layout is None:
         layout = wide_layouts(facts, family, still)[0]
-    # A Substack cover carries no mark (Krish, 3 Dec 2026), but for the evidence cover he approved with one on 25 Dec 2026.
-    data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" and family != "evidence" else wordmark(),
+    if fmt == "carousel" and layout is None:
+        layout = first_slide_layouts(facts, base, family, still)[0]
+    # A Substack cover carries no mark (Krish, 3 Dec 2026).
+    data = {"series": escape(facts["subchannel"]), "wordmark": "" if fmt == "substack" else wordmark(),
             "date": f"{when:%a} {when.day} {when:%b}", "headline": bill(rows),
             "headline_rows": bill(rows if fixed else [" ".join(rows)])}
     if fmt == "carousel":
@@ -724,22 +769,8 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
                     # Under a picture the headline starts at least a tenth of the page over the close's own last line.
                     photo_max="540px" if first else "none", words_flex="1" if first else "0")
     if still:
-        x, y = still_position(facts, fmt, family)[0]
-        if not 0 <= x <= 100 or not 0 <= y <= 100:
-            raise ValueError("Still position must give x and y percentages between 0 and 100.")
-        data.update(still=image_uri(still), position=f"{x}% {y}%")
-        box = cut_out(still) if wide else None
-        if box:
-            room, stands = CUT_IN[layout, fmt]
-            data.update(picture=f'<img class="cut abs" src="{data["still"]}" data-cut="{",".join(map(str, box))}" data-in="{room}" {stands}>',
-                        shelf=SHELF if fmt == "youtube" else "")
-        elif wide:
-            data.update(picture=f'<img class="ph abs" src="{data["still"]}" style="inset:0;object-position:{data["position"]}">', shelf="")
-        # A tall cover's words stand on a block. Over it, behind the platforms' own bars, is the series colour: a strip of the
-        # photograph there is an empty piece of its ground, or a subject the words would cut in two. The photograph stands
-        # whole under the words.
-        data["panes"] = (f'<div class="abs" style="left:0;right:0;bottom:0;height:calc({PANE}px + var(--lift));overflow:hidden">'
-                         f'<img class="ph" src="{data["still"]}" style="height:calc({PANE}px + var(--lift));object-position:{data["position"]}"></div>')
+        data.update(picture=picture(facts, base, still, fmt, family, layout), shelf=SHELF.get(fmt, "") if cut_out(still) else "",
+                    picture_ground="paper" if cut_out(still) else "")
     logos = []
     check_facts(facts, family, fmt)
     lead, _ = company_beside(facts, fmt, family, rows, base)
@@ -765,13 +796,20 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
                 MAGNITUDE.search(number[0]) or full_capital(number, 920) < 200):
             # A money figure on one line stands too low for a phone: the number is one line and its unit the next.
             number = number[0].split(" ", 1)
-        data.update(figure_caption=escape(typeset(fig["caption"])), figure_words=escape(" ".join(number)))
+        before = escape(typeset(fig.get("before") or ""))
+        size, under = {"youtube": (48, 16), "substack": (44, 18), "vertical": (52, 18)}.get(fmt, (0, 0))
+        data.update(figure_caption=escape(typeset(fig["caption"])), figure_words=escape(" ".join(number)), figure_before=before + " " * bool(before),
+                    before_line=f'<div class="slab" data-before style="flex:none;font-size:{size}px;line-height:1;margin-bottom:{under}px;{"padding:0 80px;" if fmt == "vertical" else ""}letter-spacing:-.01em;font-weight:620">{before}</div>' if before else
+                    # A caption beside the figure may stand a hair over it, and the safe box begins at 330.
+                    '<div style="flex:0 0 12px"></div>' if fmt == "vertical" else "")
         if wide:
             one, two, words = SIDE_FIGURE[fmt]
+            lost = size + under if before else 0   # the words in front of the figure stand in its room
+            data["band_room"] = (246 if fmt == "youtube" else 200) - lost
             amount = " ".join(number).split(" ", 1)
             # A figure in millions stands on two lines, the number over its unit; one digit is too narrow to stand on its own.
             stack = bool(MAGNITUDE.search(" ".join(amount))) and len(re.findall(r"\d", amount[0])) > 1
-            data.update(figure_rows=bill(amount if stack else [" ".join(amount)]), figure_room=two if stack else one + 60,
+            data.update(figure_rows=bill(amount if stack else [" ".join(amount)]), figure_room=(two if stack else one + 60) - lost * (fmt == "youtube"), figure_least=".3" if before else ".45",
                         figure_cap=two if stack else one, caption_fit=words)
         if family == "figure" and fmt == "vertical":
             pair = bool(lead) and len(number) > 1
@@ -780,8 +818,8 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
                         logo=company("flex:1 1 0;margin-left:64px;height:100%") if pair else "",
                         # Beside the company's mark a short numeral has its companion already; alone, the caption joins it.
                         lead_least="" if pair else 'data-least=".7" data-beside="caption"',
-                        figure_max="236" if pair else "1000",
-                        figure_rest=(f'<div data-box data-give="{min(290, full_capital(number[1:], 920))}" style="margin-top:32px"><div class="bill fit" data-bill '
+                        figure_max="1000" if not pair else "200" if before else "236",
+                        figure_rest=(f'<div data-box data-give="{min(290, full_capital(number[1:], 920))}" style="flex:0 0 auto;padding:32px 80px 0"><div class="bill fit" data-bill '
                                      f'data-under="28" data-max="290" data-min="110" data-gap="24" data-least=".7">{bill(number[1:])}</div></div>'
                                      if pair else ""))
     body = Template((TEMPLATES / f"{family}-{'side-' if layout == 'side' else ''}{fmt}.html").read_text(encoding="utf-8")).substitute(data)

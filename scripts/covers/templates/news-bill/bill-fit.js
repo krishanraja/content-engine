@@ -20,6 +20,7 @@
 //                          none, the same words are broken over other lines, and refused if no break fills them. So
 //                          are words too long for their own breaks, over up to four lines; the slab text under them
 //                          steps down to give them the room
+//     data-keep            it keeps its size, and the picture in its column takes only what it has to spare
 //     data-hold            no line over data-max: one that would land past it is held there and its letters opened a hair
 //     data-even            an inside slide's headline, centred. Every line meets both edges where any break of the words
 //                          can. Where none can, one short line takes the mark of a company the headline names, and only
@@ -49,12 +50,14 @@
 //     data-side            the id of the company's mark, set at the right of a quote whose longest line stops under 75%
 //                          of the measure
 //     data-rest            words under a figure: they take the height it left in their [data-stack] column
+//   [data-subject]         a photograph, and the box in it that must be seen (x, y, w, h in shares of the picture). data-plain names the
+//                          sides whose backdrop can run on, data-at a point the piece asked for (percentages), data-in the px of its
+//                          room nothing of the subject may stand in (top, right, bottom, left), and data-zoom crops close round it
 //   [data-cut]             an object cut out of its photograph (left, top, right and bottom of its own ink in the file, in px).
-//                          It is drawn whole, as large as the px in data-in (top, right, bottom, left) leave it, on the foot
+//                          It is drawn whole, as large as the px in data-in leave it and no larger than its file, on the foot
 //                          of its box or, with data-mid, half way down
 //   [data-logos]           a band of company marks. Each is measured by its own ink and all cover the same area; they
 //                          stand in one row or two, whichever sets them larger, across the whole measure
-//   [data-foot]            the strip under a tall cover's words: it rises to them, and the photograph takes the room
 async function fitBill() {
   await Promise.all([...document.images].map(image => image.decode()));
   await Promise.all([...document.fonts].map(font => font.load()));
@@ -362,8 +365,9 @@ async function fitBill() {
     };
     const all = set.map((_, i) => i), options = [lay([all])];
     for (let cut = 1; cut < set.length; cut++) options.push(lay([all.slice(0, cut), all.slice(cut)]));
-    // Two rows only where they set the marks clearly larger; of two that do, the more even split.
-    const best = options.slice(1).reduce((kept, one) => one.least > kept.least * (kept === options[0] ? 1.15 : 1.02) ? one : kept, options[0]);
+    // One level row reads as one line-up. Two rows only where they set the marks half as large again, for two take twice the
+    // height and the headline is given its own first; of two that do, the more even split.
+    const best = options.slice(1).reduce((kept, one) => one.least > kept.least * (kept === options[0] ? 1.5 : 1.02) ? one : kept, options[0]);
     const pads = vertical(getComputedStyle(band));
     band.dataset.like = Math.round(best.height + pads);
     band.dataset.give = Math.round(best.height * .7 + pads);
@@ -571,7 +575,13 @@ async function fitBill() {
   const STAGES = ['like', 'give', 'spare'];
   const planned = (box, tried) => {
     let first = null;
-    for (const stage of box.dataset.room === 'column' ? STAGES : [STAGES[1]]) {
+    // A cover's headline or figure keeps its size, and the picture takes what it has to spare: the picture's larger room is
+    // given only where every line stands as tall in what that leaves.
+    if ('keep' in box.dataset) {
+      const [large, own] = ['like', 'give'].map(stage => plan(box, stage, []));
+      if (large && own && !large.near && large.set.rows.length === own.set.rows.length && large.set.caps.every((c, i) => c >= .96 * own.set.caps[i])) return large;
+    }
+    for (const stage of box.dataset.room !== 'column' ? [STAGES[1]] : 'keep' in box.dataset ? STAGES.slice(1) : STAGES) {
       const found = plan(box, stage, tried);
       if (found && !found.near) return found;
       if (found && (!first || found.near < first.near)) first = found;
@@ -731,12 +741,16 @@ async function fitBill() {
     const split = lines => lines.slice(0, -1).some(([, b]) => united(said[b - 1], said[b]));
     const WIDEST = .05, over = Number(element.dataset.over || 0);
     let best = null, ragged = null, uneven = null, across = null;
+    // One word alone on a line of somebody's sentence reads as a fault, but in a quote of four words or fewer.
+    const lone = element.dataset.field === 'quote' && words.length > 4 ? lines => lines.some(([a, b]) => b - a === 1) : () => false;
+    let barred = false;
     const fuller = [], stacks = [];   // every setting of more than one line that reads whole, for a page the first choice leaves empty
     for (let count = 1; count <= Math.min(most, words.length); count++) {
       for (const lines of breaks(count)) {
         const sizes = lines.map(([a, b]) => width / natural(a, b));
         const size = Math.min(top, height / tight / count, ...sizes);
         if (size < low || size * tight * count > height + .5) continue;
+        if (lone(lines)) { barred = true; continue; }
         // A short line first takes up to 6% more size, which no eye catches, then opens its spaces by a fifth at most.
         const grow = lines.map(([a, b]) => Math.min(1.06, width / size / natural(a, b)));
         const open = lines.map(([a, b], i) => b - a > 1 ? (width / size / grow[i] - natural(a, b)) / (b - a - 1) : (width / size / grow[i] - natural(a, b)) * 9);
@@ -786,7 +800,7 @@ async function fitBill() {
     }
     const unbroken = best || ragged;
     if (across && (over || !unbroken || unbroken.size * tight * unbroken.lines.length < .36 * height) && across.size >= (over || 1.35) * (unbroken ? unbroken.size : 0)) [best, ragged] = [null, across];
-    if (!best && !ragged && uneven && key.length) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
+    if (!best && !ragged && (uneven && key.length || !uneven && barred)) throw new Error("This quote will not set evenly: choose a shorter run of the source's words");
     const chosen = best || ragged || uneven;
     if (!chosen) {
       // How many characters the room does hold at the smallest size, so the maker knows how much to take out.
@@ -958,28 +972,130 @@ async function fitBill() {
     element.style.height = 'auto';
   }
   for (const element of document.querySelectorAll('[data-fit]:not([data-flush]):not([data-rest])')) plain(element);
-  // The strip under a tall cover's words rises to them: the photograph takes the room they left, and none stands empty.
-  const foot = document.querySelector('[data-foot]');
-  if (foot) {
-    const said = document.getElementById('caption'), range = document.createRange(), column = document.querySelector('[data-column]');
-    range.selectNodeContents(said);
-    const under = Math.max(...bills.map(({line}) => line.getBoundingClientRect().bottom), ...[...range.getClientRects()].map(r => r.bottom));
-    const lift = Math.max(0, foot.getBoundingClientRect().top - under - 44);
-    document.body.style.setProperty('--lift', Math.round(lift) + 'px');
-    column.style.height = column.offsetHeight - Math.round(lift) + 'px';
-    const empty = foot.getBoundingClientRect().top - under;
-    if (empty > 120) throw new Error(`The words leave ${Math.round(empty)} px of their band empty and the most is 120 px`);
-  }
   untrack(document.body);
-  for (const image of document.querySelectorAll('[data-cut]')) {
-    const [l, t, right, b] = image.dataset.cut.split(',').map(Number), [over, east, under, west] = image.dataset.in.split(',').map(Number);
-    const box = image.parentElement, wide = box.clientWidth - east - west, high = box.clientHeight - over - under;
-    const k = Math.min(wide / (right - l), high / (b - t)), w = (right - l) * k, h = (b - t) * k;
-    const x = west + (wide - w) / 2, y = over + (high - h) * ('mid' in image.dataset ? .5 : 1);
-    Object.assign(image.style, {width: image.naturalWidth * k + 'px', height: image.naturalHeight * k + 'px', left: x - l * k + 'px', top: y - t * k + 'px'});
-    const frame = box.getBoundingClientRect();
-    bounds('object', {left: frame.left + x, top: frame.top + y, right: frame.left + x + w, bottom: frame.top + y + h});
-  }
+  // Every picture keeps the whole of what it is of in view, and none is enlarged past its own pixels: cropped round its subject,
+  // or whole on a ground that runs on from its own plain backdrop, or cut out and whole, or refused with the shape that would do.
+  const AIR = .05;   // of the room's shorter side: what stands clear round a subject that has it to give
+  const place = image => {
+    const box = image.parentElement, W = box.clientWidth, H = box.clientHeight, nw = image.naturalWidth, nh = image.naturalHeight;
+    const [over, east, under, west] = (image.dataset.in || '0,0,0,0').split(',').map(Number), wide = W - east - west, high = H - over - under;
+    const frame = box.getBoundingClientRect(), name = decodeURIComponent(image.src.split('/').at(-1)), cut = image.dataset.cut;
+    const [sx, sy, sw, sh] = cut ? cut.split(',').map(Number).map((v, i, all) => i > 1 ? v - all[i - 2] : v)
+      : image.dataset.subject.split(',').map((v, i) => Number(v) * (i % 2 ? nh : nw));
+    const set = (k, x, y, how) => {
+      Object.assign(image.style, {position: 'absolute', inset: 'auto', width: nw * k + 'px', height: nh * k + 'px', maxWidth: 'none', objectFit: 'fill', left: x + 'px', top: y + 'px'});
+      Object.assign(image.dataset, {how, scale: k.toFixed(4)});
+      bounds(cut ? 'object' : 'subject', {left: frame.left + x + sx * k, top: frame.top + y + sy * k, right: frame.left + x + (sx + sw) * k, bottom: frame.top + y + (sy + sh) * k});
+    };
+    // An object half the size of its room is a small file, and drawing it larger would show it.
+    const small = k => k === 1 && Math.max(sw * k / wide, sh * k / high) < .5;
+    const larger = k => new Error(`The picture ${name} is too small for this cover: what it shows is ${Math.round(sw * k)} by ${Math.round(sh * k)} px, in a room of ${Math.round(wide)} by ${Math.round(high)}, and no picture is enlarged past its own pixels. `
+      + `Use the same picture at ${Math.ceil(1.6 * Math.min(wide / sw, high / sh) * 10) / 10} times its size or more`);
+    if (cut) {
+      const k = Math.min(1, wide / sw, high / sh);
+      if (small(k)) throw larger(k);
+      set(k, west + (wide - sw * k) / 2 - sx * k, over + (high - sh * k) * ('mid' in image.dataset ? .5 : 1) - sy * k, 'cut-out');
+      return;
+    }
+    const air = AIR * Math.min(wide, high), cover = Math.max(W / nw, H / nh);
+    // What stands clear on each side: the air, or as much as the picture itself has there.
+    const clear = k => ({left: Math.min(air, sx * k), right: Math.min(air, (nw - sx - sw) * k), top: Math.min(air, sy * k), bottom: Math.min(air, (nh - sy - sh) * k)});
+    const holds = k => { const c = clear(k); return sw * k + c.left + c.right <= wide + .5 && sh * k + c.top + c.bottom <= high + .5; };
+    const largest = () => { let low = 0, up = 1; if (holds(1)) return 1; for (let i = 0; i < 40; i++) { const mid = (low + up) / 2; if (holds(mid)) low = mid; else up = mid; } return low; };
+    // Where the picture stands along one side: about the subject or the point the piece asked for, with the subject always in, and
+    // the picture's own edge in view only where its backdrop runs on.
+    const along = (k, size, room, from, length, near, far, first, second, asked, runs) => {
+      const c = clear(k), covers = size * k >= room - .5;
+      // A picture that fills the side is moved inside its own edges first, and past one only where the subject needs it.
+      for (const past of covers ? [false, true] : [true]) {
+        const least = Math.max(near + c[first] - from * k, past && runs[second] ? -Infinity : room - size * k);
+        const most = Math.min(room - far - c[second] - (from + length) * k, past && runs[first] ? Infinity : 0);
+        if (least > most + .5) continue;
+        const wish = asked === undefined ? near + (room - near - far - length * k) / 2 - from * k : (room - size * k) * asked / 100;
+        return Math.min(most, Math.max(least, wish));
+      }
+      return null;
+    };
+    const at = image.dataset.at ? image.dataset.at.split(',').map(Number) : [], plain = new Set((image.dataset.plain || '').split(' ').filter(Boolean));
+    const none = {}, all = {left: plain.has('left'), right: plain.has('right'), top: plain.has('top'), bottom: plain.has('bottom')};
+    const spot = (k, runs) => {
+      const x = along(k, nw, W, sx, sw, west, east, 'left', 'right', at[0], runs), y = along(k, nh, H, sy, sh, over, under, 'top', 'bottom', at[1], runs);
+      return x === null || y === null ? null : {x, y};
+    };
+    const best = largest();
+    if (cover <= 1) for (const k of new Set([Math.max(cover, 'zoom' in image.dataset ? Math.min(1, best) : 0), cover])) {
+      const found = holds(k) && spot(k, none);
+      if (found) return set(k, found.x, found.y, 'crop');
+    }
+    const found = best > 0 && spot(best, all);
+    if (!found) {
+      const need = `a picture at least ${Math.ceil(W)} by ${Math.ceil(H)} px whose subject stands inside ${Math.floor(wide)} by ${Math.floor(high)} of it`;
+      throw new Error(`The picture ${name} cannot show the whole of its subject here: the room is ${Math.round(W)} by ${Math.round(H)} px, `
+        + (cover > 1 ? `the file is ${nw} by ${nh} and is never enlarged, ` : `its subject is ${(sw / sh).toFixed(2)} times as wide as it is tall, `)
+        + `and its backdrop cannot run on past the file (it is not plain, or the subject meets the edge). What will do: ${need}, a picture of the object on a plain backdrop, or the object cut out of its photograph`);
+    }
+    if (small(best)) throw larger(best);
+    set(best, found.x, found.y, 'ground');
+    // The backdrop runs on from the picture's own edge: a strip of it is brought down to its slow shading, so no speck is
+    // stretched into a streak, drawn out to the edge of the room, and faded over the join.
+    const canvas = (width, height) => Object.assign(document.createElement('canvas'), {width: Math.max(1, Math.round(width)), height: Math.max(1, Math.round(height))});
+    const fresh = made => { const pen_ = made.getContext('2d'); pen_.imageSmoothingEnabled = true; pen_.imageSmoothingQuality = 'high'; return pen_; };
+    const beyond = canvas(W, H), brush = fresh(beyond), w = nw * best, h = nh * best, {x, y} = found;
+    // The join is faded as far in as the subject leaves clear.
+    const JOIN = Math.max(24, Math.min(160, .95 * Math.min(x > .5 ? sx * best : 1e9, x + w < W - .5 ? (nw - sx - sw) * best : 1e9, y > .5 ? sy * best : 1e9, y + h < H - .5 ? (nh - sy - sh) * best : 1e9)));
+    const SOFT = 320;   // px over which the ground beside a picture loses the last of its detail
+    beyond.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
+    const strip = (source, from, to, side) => {
+      const across = side === 'left' || side === 'right', long = across ? to.h : to.w;
+      const shading = steps => {
+        let held = canvas(across ? 64 : long, across ? long : 64);
+        fresh(held).drawImage(source, from.x, from.y, from.w, from.h, 0, 0, held.width, held.height);
+        // Down in halves: one long step would read a few of its px and not their average.
+        while (Math.min(held.width, held.height) > 1 && (across ? held.width : held.height) > 1 || (across ? held.height : held.width) > steps) {
+          const thin = (across ? held.width : held.height) > 1, longer = (across ? held.height : held.width) > steps;
+          const [i, j] = across ? [thin, longer] : [longer, thin], half = canvas(i ? held.width / 2 : held.width, j ? held.height / 2 : held.height);
+          fresh(half).drawImage(held, 0, 0, half.width, half.height);
+          held = half;
+        }
+        return held;
+      };
+      const layer = canvas(W, H), paint = fresh(layer), near_ = shading(Math.max(4, across ? long / 28 : long / 120));
+      paint.drawImage(near_, 0, 0, near_.width, near_.height, to.x, to.y, to.w, to.h);
+      if (across) {
+        // Away from the picture its shading grows softer still, as a studio wall does: drawn out as it is, it reads as streaks.
+        const soft = canvas(W, H), wash = fresh(soft), far_ = shading(Math.max(3, long / 160)), edge = side === 'left' ? to.x + to.w - JOIN : to.x + JOIN;
+        wash.drawImage(far_, 0, 0, far_.width, far_.height, to.x, to.y, to.w, to.h);
+        wash.globalCompositeOperation = 'destination-in';
+        const out = wash.createLinearGradient(edge, 0, side === 'left' ? edge - SOFT : edge + SOFT, 0);
+        for (let t = 0; t <= 1.001; t += .125) out.addColorStop(Math.min(1, t), `rgba(0,0,0,${(t * t * (3 - 2 * t)).toFixed(4)})`);
+        wash.fillStyle = out;
+        wash.fillRect(0, 0, soft.width, soft.height);
+        paint.drawImage(soft, 0, 0);
+      }
+      paint.globalCompositeOperation = 'destination-in';
+      const line = {left: [to.x + to.w - JOIN, 0, to.x + to.w, 0], right: [to.x + JOIN, 0, to.x, 0], top: [0, to.y + to.h - JOIN, 0, to.y + to.h], bottom: [0, to.y + JOIN, 0, to.y]}[side];
+      const fade = paint.createLinearGradient(...line);
+      // Eased at both ends: a straight ramp shows a line where it starts and where it stops.
+      for (let t = 0; t <= 1.001; t += .125) fade.addColorStop(Math.min(1, t), `rgba(0,0,0,${(1 - t * t * (3 - 2 * t)).toFixed(4)})`);
+      paint.fillStyle = fade;
+      paint.fillRect(0, 0, layer.width, layer.height);
+      brush.drawImage(layer, 0, 0);
+    };
+    const slim = Math.max(8, .03 * nw), low = Math.max(8, .03 * nh), top = Math.max(0, y), end = Math.min(H, y + h);
+    const rows = {y: (top - y) / best, h: (end - top) / best};
+    if (x > .5) strip(image, {x: 0, w: slim, ...rows}, {x: 0, y: top, w: x + JOIN, h: end - top}, 'left');
+    if (x + w < W - .5) strip(image, {x: nw - slim, w: slim, ...rows}, {x: x + w - JOIN, y: top, w: W - x - w + JOIN, h: end - top}, 'right');
+    if (y > .5 || y + h < H - .5) {
+      // Over and under run the whole width, from the picture and the sides it has just been given.
+      const whole = canvas(W, H), all_ = fresh(whole);
+      all_.drawImage(image, x, y, w, h);
+      all_.drawImage(beyond, 0, 0);
+      if (y > .5) strip(whole, {x: 0, y: y + 1, w: W, h: low * best}, {x: 0, y: 0, w: W, h: y + JOIN}, 'top');
+      if (y + h < H - .5) strip(whole, {x: 0, y: y + h - low * best - 1, w: W, h: low * best}, {x: 0, y: y + h - JOIN, w: W, h: H - y - h + JOIN}, 'bottom');
+    }
+    image.after(beyond);
+  };
+  for (const image of document.querySelectorAll('[data-cut], [data-subject]')) place(image);
   // A scale's labels keep 24 px between them: the two thirds goes first, then the third. The ends always stand.
   for (const scale of document.querySelectorAll('[data-scale]')) {
     const near = (a, b) => b.getBoundingClientRect().left - a.getBoundingClientRect().right < 24;
@@ -1030,16 +1146,6 @@ async function fitBill() {
   });
   const mark = document.querySelector('.wm');
   if (mark) bounds('mark', mark.getBoundingClientRect());
-  const photo = [...document.querySelectorAll('.ph')];
-  if (photo.length) {
-    const [px, py] = getComputedStyle(photo[0]).objectPosition.split(' ').map(v => parseFloat(v) / 100);
-    // A picture cut in two by the words shows its upper part over them and the rest under: the subject is in whichever
-    // window its point falls.
-    const seen = photo.map(image => ({rect: image.getBoundingClientRect(), pane: image.parentElement.getBoundingClientRect()}))
-      .map(({rect, pane}) => ({x: rect.left + rect.width * px, y: rect.top + rect.height * py, pane}));
-    const at = seen.find(({y, pane}) => y >= pane.top && y <= pane.bottom) || seen.at(-1);
-    bounds('subject', {left: at.x, right: at.x, top: at.y, bottom: at.y});
-  }
   // Everything in a cover's column of words ends inside it: what runs past would stand under the next block, or off the page.
   for (const column of document.querySelectorAll('.abs[data-column]')) {
     const end = column.getBoundingClientRect().bottom;

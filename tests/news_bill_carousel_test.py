@@ -16,6 +16,8 @@ import sys
 import tempfile
 import unittest
 
+from PIL import Image, ImageDraw
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / 'scripts'), str(ROOT / 'scripts/library'), str(ROOT / 'scripts/post-pack'),
                 str(ROOT / 'scripts/covers')]
@@ -433,8 +435,8 @@ class FillTest(unittest.TestCase):
 
     def test_a_photograph_names_whose_it_is(self):
         f = facts()
-        (self.base / 'p.png').write_bytes(b'x')
-        photo = {'src': 'p.png'}
+        Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'p.png')
+        photo = {'src': 'p.png', 'subject': [.3, .2, .4, .6]}
         f['library']['images'] = {'carousel-nb-why': [{'photo_1': photo}, {}]}
         with self.assertRaisesRegex(bc.BillError, 'photo_1: .*licen'):
             bc.slides(f, self.base, 'piece-nb')
@@ -465,10 +467,10 @@ class FillTest(unittest.TestCase):
                         'carousel-nb-news-item': {'headline_1': 'Half the target', 'body_1': 'Sales went up by 7%', 'mark': 'up by 7%'}}
         with self.assertRaisesRegex(bc.BillError, "the story's own picture"):
             bc.slides(f, self.base, 'good-news-nb')
-        f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png', 'made_for': 'this piece'}}}
+        f['library']['images'] = {'carousel-nb-news-item': {'photo_1': {'src': 'photo.png', 'subject': [.3, .2, .4, .6], 'made_for': 'this piece'}}}
         with self.assertRaisesRegex(bc.BillError, 'the picture is missing'):
             bc.slides(f, self.base, 'good-news-nb')
-        (self.base / 'photo.png').write_bytes(b'png')
+        Image.new('RGB', (1600, 900), '#DDE6EC').save(self.base / 'photo.png')
         self.assertEqual(bc.slides(f, self.base, 'good-news-nb')[0]['mark'], 'up by 7%')
         f['library']['carousel-nb-news-item']['mark'] = 'words not in it'
         with self.assertRaisesRegex(bc.BillError, 'take the heavier weight'):
@@ -525,15 +527,17 @@ class PagesTest(unittest.TestCase):
     def test_logos_and_objects_are_the_pieces_own_files(self):
         base = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (base / 'a.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100"><path d="M0 0h400v100z"/></svg>', encoding='utf-8')
-        (base / 'rat.png').write_bytes(b'x')
+        rat = Image.new('RGBA', (900, 600), (0, 0, 0, 0))
+        ImageDraw.Draw(rat).ellipse((60, 90, 840, 520), fill=(12, 21, 18, 255))
+        rat.save(base / 'rat.png')
         f = facts()
         f['cover']['rows'] = [{'name': 'Acme', 'logo': 'a.svg'}]
         f['library']['carousel-nb-why'][0]['logos'] = ['Acme']
-        f['library']['images'] = {'carousel-nb-why': [{}, {'photo_1': {'src': 'rat.png', 'cutout': True, 'made_for': 'this piece'}}]}
+        f['library']['images'] = {'carousel-nb-why': [{}, {'photo_1': {'src': 'rat.png', 'made_for': 'this piece'}}]}
         drawn = bc.slides(f, base, 'piece-nb')
         with_logo, with_object = bc.document(drawn[2], f, '#FF6A4D'), bc.document(drawn[3], f, '#FF6A4D')
         self.assertIn('aria-label="Acme"', with_logo)
-        self.assertIn('class="ph abs cut"', with_object)
+        self.assertIn('class="ph cut"', with_object)
         # The marks stand in a band the page sizes to them (bill-fit.js); the browser test proves how large they come out.
         self.assertRegex(with_logo, r'data-logos[^>]*><div class="mask" role="img" aria-label="Acme" data-shape="4.0000"')
         # A logo kept once and pointed at from logos/SAME-AS.txt is the file it points at.

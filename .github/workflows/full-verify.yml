@@ -156,6 +156,8 @@ jobs:
         run: python tests/news_bill_covers_browser_test.py
       - name: The News Bill carousels drawn for real and passed by the carousel layout check, its limits untouched (docs/ve/cards/library/NEWS-BILL.md)
         run: python tests/news_bill_carousel_browser_test.py
+      - name: One rule for every News Bill picture, the whole of its subject on every cover, read from the drawn pixels (NEWS-BILL.md, "Photographs")
+        run: python tests/news_bill_picture_test.py
       - name: Trick inputs for every value the News Bill prints, each drawn for real and refused or read back from its pixels (NEWS-BILL.md, "Every value it prints")
         run: python tests/news_bill_tricks_test.py
 

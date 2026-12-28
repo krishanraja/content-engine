@@ -22,10 +22,10 @@
    "template": "carousel-nb-chart",
    "text": {
     "glance": {
-     "words": "60 trillion"
+     "words": "281 billion"
     },
     "support": {
-     "words": "tokens in 30 days on one Meta staff leaderboard, per Fortune",
+     "words": "tokens averaged by the one person at the top of the board",
      "slot": "body_1"
     }
    },
@@ -57,7 +57,7 @@
      "words": "Nobody needed the tasks, only the tokens"
     },
     "support": {
-     "words": "That's rat farming with a laptop",
+     "words": "Hanoi paid for rat tails. People farmed rats.",
      "slot": "body_1"
     }
    },

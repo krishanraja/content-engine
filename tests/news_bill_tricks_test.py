@@ -39,7 +39,7 @@ except ImportError:  # pragma: no cover
 
 QUOTE = 'A worker built a board so the team can compete to be the top user'
 EVIDENCE, FIGURE = {'wide': 'number', 'vertical': 'figure'}, {'wide': 'evidence', 'vertical': 'receipt'}   # what was published last
-RECORD = {'file': 'scene.png', 'artist': 'Ada Reed', 'license': 'CC0 1.0', 'file_page': 'https://example.org/scene'}
+RECORD = {'file': 'scene.png', 'subject': [.3, .2, .4, .6], 'artist': 'Ada Reed', 'license': 'CC0 1.0', 'file_page': 'https://example.org/scene'}
 
 
 def mark(path, solid=False):
@@ -383,7 +383,13 @@ class Tricks(unittest.TestCase):
 
     # ---- the picture
     def test_a_tall_covers_strip_is_the_series_colour_and_cuts_no_subject(self):
-        record = self.cover(lambda f: f['image_led']['stills']['existing'].update(file='tall.png'))
+        # What runs off the foot of its own photograph cannot stand whole over the strip a phone's grid cuts away.
+        record = self.cover(lambda f: f['image_led']['stills']['existing'].update(file='tall.png', subject=[.42, .07, .16, .93]))
+        self.assertIn('the subject meets the edge', ' '.join(record['issues']))
+        whole = Image.new('RGB', (1000, 1300), '#DDE6EC')
+        ImageDraw.Draw(whole).rectangle((420, 90, 580, 1180), fill='#7A2230')
+        whole.save(self.base / 'whole.png')
+        record = self.cover(lambda f: f['image_led']['stills']['existing'].update(file='whole.png', subject=[.42, .07, .16, .84]))
         self.assertEqual(record['status'], 'passed', record['issues'])
         image = self.pixels('cover-1080x1920.png')
         self.assertEqual({image.getpixel((x, y)) for x in range(0, 1080, 20) for y in range(0, 290, 10)}, {(255, 106, 77)})
@@ -393,7 +399,7 @@ class Tricks(unittest.TestCase):
     def test_a_sets_numbered_slides_hold_one_size(self):
         records, said = self.slides({'carousel-nb-why': [{'headline_1': 'They gamed it by hand', 'body_1': 'Nobody needed the tasks, only the tokens.'},
                                                          {'headline_1': 'Then the firm stopped', 'body_1': 'It shut the board.'}],
-                                     'images': {'carousel-nb-why': [{}, {'photo_1': {**{key: value for key, value in RECORD.items() if key != 'file'}, 'src': 'tall.png'}}]}})
+                                     'images': {'carousel-nb-why': [{}, {'photo_1': {**{key: value for key, value in RECORD.items() if key != 'file'}, 'src': 'tall.png', 'subject': [.42, .07, .16, .93]}}]}})
         self.assertEqual(said, '')
         tops = []
         for name in ('slide-04.png', 'slide-05.png'):

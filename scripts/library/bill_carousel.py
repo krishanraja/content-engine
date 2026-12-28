@@ -294,6 +294,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
     import bill_cards
     import bill_letters
+    import bill_picture
     import bill_truth
     import cover_facts
     sources, text, slots = facts.get('sources') or {}, slide['text'], slide['item']['slots']
@@ -367,7 +368,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
             cards.append(bill_cards.card('mark', ' '.join(text.values()), doubts=[whose, note], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
-        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], link=photo['credit'].get('file_page') or ''))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], bill_picture.words(photo['subject']) if photo['subject'] else None, link=photo['credit'].get('file_page') or ''))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -431,6 +432,7 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
     images_by = {item_id: _uses({item_id: given.get('images', {}).get(item_id, {} if n == 1 else [{}] * n)}, item_id, n, 'images.')
                  for item_id, n in counts.items()}
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_picture
     import bill_truth
     import cover_facts
     seen, out, problems = {}, [], []
@@ -459,17 +461,16 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
                     src = (base / record['src']).resolve()
                     if not src.is_file():
                         raise BillError(f'{item_id}.{name}: the picture is missing: {src}')
-                    position = record.get('position', [50, 50])
-                    if (not isinstance(position, list) or len(position) != 2
+                    position = record.get('position')
+                    if position is not None and (not isinstance(position, list) or len(position) != 2
                             or not all(isinstance(v, (int, float)) and 0 <= v <= 100 for v in position)):
                         raise BillError(f'{item_id}.{name}: position is x and y percentages between 0 and 100')
-                    if not isinstance(record.get('cutout', False), bool):
-                        raise BillError(f'{item_id}.{name}: cutout is true for an object cut out on nothing, else leave it off')
                     try:
                         credit = cover_facts.still_credit(src, record)
-                    except ValueError as error:
+                        bill_picture.check(src, record)
+                    except (ValueError, OSError) as error:
                         raise BillError(f'{item_id}.{name}: {error}') from None
-                    slide['images'][name] = {'src': src, 'position': position, 'cutout': record.get('cutout', False), 'credit': credit}
+                    slide['images'][name] = {'src': src, 'position': position, 'subject': record.get('subject'), 'credit': credit}
                 elif role in ('data', 'meter'):
                     continue
                 else:
@@ -729,15 +730,16 @@ def _companion(slide):
     return {'beside': 'data-beside="company" data-share=".5"' if lead else '', 'company': _company(*lead) if lead else ''}
 
 
-def _picture(photo, least, pad='0 60px 40px', stand=''):
-    """The story's picture: a photograph runs to the page's edges, an object cut out on nothing stands on the ground."""
-    x, y = photo['position']
-    src = escape(photo['src'].as_uri())
-    if photo.get('cutout'):
-        return (f'<div class="grow {stand}" data-give="{least}" style="min-height:{least}px;padding:{pad};display:flex"><div style="position:relative;flex:1 1 0">'
-                f'<img class="ph abs cut" src="{src}" style="inset:0;object-position:{x}% {y}%"></div></div>')
-    return (f'<div class="grow" data-give="{least}" style="min-height:{least}px;position:relative"><img class="ph abs" src="{src}" '
-            f'style="inset:0;object-position:{x}% {y}%"></div>')
+def _picture(photo, least, room='0,60,40,60', stand=''):
+    """The story's picture, whole by the covers' own rule (bill_picture.py): a photograph runs to the page's edges round its
+    subject, an object cut out on nothing stands on the ground inside `room`."""
+    sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
+    import bill_picture
+    src, box = escape(photo['src'].as_uri()), bill_picture.cut_out(photo['src'])
+    said = (f'class="ph cut" data-cut="{",".join(map(str, box))}" data-in="{room}"' if box else
+            f'class="ph" {bill_picture.attributes(photo["src"], photo, photo["position"])} data-zoom')
+    return (f'<div class="grow {stand if box else ""}" data-give="{least}" style="min-height:{least}px;position:relative;overflow:hidden">'
+            f'<img {said} src="{src}"></div>')
 
 
 def _ticks(of, unit, worth=0, cur=''):
@@ -982,7 +984,7 @@ def document(slide: dict, facts: dict, colour: str, index: int = 0, cap: int = C
                          f'<span>{data["works"]}</span><span style="display:flex;gap:28px">{marks}</span></div>' if data.get('works') else '')
     if item['id'] == 'carousel-nb-news-item':
         # An object stands on the other ground, so the slide has one block of picture whatever the object's shape.
-        data['photo_1'] = _picture(slide['images']['photo_1'], 460, '44px 60px 0', 'oncream' if ground == 'series' else 'onseries')
+        data['photo_1'] = _picture(slide['images']['photo_1'], 460, '44,60,0,60', 'oncream' if ground == 'series' else 'onseries')
     body = Template((HOME / item['template']).read_text(encoding='utf-8')).substitute(data)
     width, height = CANVAS
     return (f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--W:{width}px;--H:{height}px;'
