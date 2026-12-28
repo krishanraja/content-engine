@@ -75,6 +75,9 @@ explainer preview triggered 19 layout refusals. The fixed closing site line meas
 Recheck `python3 docs/ve/cards/library/render.py --check-locks` on the signing host,
 most likely one of Krish's home computers ([steps](ve/cards/library/LOCK-MISMATCH-LINUX.md#check-a-home-computer)),
 and [check the actual slides](CAROUSEL-STANDARD.md) before any promotion.
+On 28 December 2026 one of his home computers passed that check for both endings, and
+`render.py --carousel-pack` then drew five standard slides there with sample words. No
+full carousel from a real story has been made there yet.
 The 36 known static shrink-limit findings did not increase.
 
 ## What runs

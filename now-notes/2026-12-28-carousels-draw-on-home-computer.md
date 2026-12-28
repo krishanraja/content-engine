@@ -1,0 +1,3 @@
+Status: One of Krish's two home computers draws both approved video endings exactly, so carousel slides can be drawn there. The lock check answered `match` for both, and the probe said it paints on the graphics path (Windows 11 on an ARM64 processor, Chromium 156.0.8078.4). The slide command still crashed there, because it opened a second browser session while the lock check's own was open; that is fixed, and the normal command then drew five standard slides with sample words. No full carousel from a real story has been made there yet, and the cloud still cannot draw them.
+Next: Make one full carousel from a real story on that home computer with `scripts/carousel_make.py`, and look at every slide.
+North Star check (2026-12-28): holds.

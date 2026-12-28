@@ -1,5 +1,5 @@
 """The optional report must describe the real lock verdict and leave approvals alone."""
-from contextlib import nullcontext, redirect_stderr, redirect_stdout
+from contextlib import contextmanager, nullcontext, redirect_stderr, redirect_stdout
 import io
 import json
 from pathlib import Path
@@ -14,6 +14,7 @@ LIBRARY = Path(__file__).resolve().parents[1] / 'docs/ve/cards/library'
 sys.path.insert(0, str(LIBRARY))
 import lock_report
 import render
+import render_cache
 import render_lock
 
 
@@ -38,7 +39,7 @@ class EncoderEnvironment(unittest.TestCase):
                 self.assertIsNone(lock_report.ffmpeg_cores())
 
 
-class CheckReport(unittest.TestCase):
+class LibraryCase(unittest.TestCase):
     def setUp(self):
         self.base = Path(self.enterContext(tempfile.TemporaryDirectory())).resolve()
         self.here = self.base / 'checkout/docs/ve/cards/library'
@@ -68,6 +69,8 @@ class CheckReport(unittest.TestCase):
         with patch.object(sys, 'argv', ['render.py', *(args or ['--check-locks', '--report', str(self.output)])]):
             render.main()
 
+
+class CheckReport(LibraryCase):
     def result(self, verdict):
         raw = self.output.read_text(encoding='utf-8')
         self.assertNotIn('private', raw)
@@ -147,6 +150,62 @@ class CheckReport(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             self.run_check()
         self.assertEqual(self.output.read_text(), 'keep')
+
+
+class OneBrowserSession(LibraryCase):
+    """Playwright refuses a second session while one is open, so the lock check closes its own before slides are drawn."""
+
+    def setUp(self):
+        super().setUp()
+        self.open = 0
+        page = SimpleNamespace(context=SimpleNamespace(browser=SimpleNamespace(version='141.0')))
+
+        @contextmanager
+        def session():
+            self.open += 1
+            try:
+                yield page
+            finally:
+                self.open -= 1
+        self.enterContext(patch.object(render, 'capture_page', session))
+        self.enterContext(patch.object(render, 'OUT', self.base / 'out'))
+
+    def draw(self, *args):
+        seen = []
+        with patch.object(render, 'render_full', side_effect=lambda *_: seen.append(self.open)):
+            self.run_check(*args)
+        self.assertEqual(seen, [0])
+        self.assertEqual(self.open, 0)
+
+    def test_closed_before_a_carousel_pack(self):
+        pack = self.base / 'pack.json'
+        pack.write_text('{}')
+        checked = []
+
+        def fingerprint(*_):
+            checked.append(self.open)
+            return self.fp
+        with patch.object(render_lock, 'fingerprint', side_effect=fingerprint):
+            self.draw('--carousel-pack', str(pack), '--items', 'one')
+        self.assertEqual(checked, [1, 1])  # one session serves the whole lock check
+
+    def test_closed_before_a_full_export(self):
+        def export(here, out, backend, book, capture, *, full, **_):
+            capture(backend)
+            self.assertEqual(self.open, 1)
+            full(out)
+        with patch.object(render_cache, 'export', side_effect=export):
+            self.draw('--rasterizer', 'browser')
+
+    def test_a_failed_lock_draws_nothing(self):
+        pack = self.base / 'pack.json'
+        pack.write_text('{}')
+        bad = dict(self.fp, source_rgb24_sha256='a' * 64)
+        with patch.object(render_lock, 'fingerprint', return_value=bad), \
+                patch.object(render, 'render_full') as drawn, self.assertRaisesRegex(ValueError, 'one, two'):
+            self.run_check('--carousel-pack', str(pack), '--items', 'one')
+        drawn.assert_not_called()
+        self.assertEqual(self.open, 0)
 
 
 if __name__ == '__main__':
