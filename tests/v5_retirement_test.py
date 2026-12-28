@@ -43,6 +43,9 @@ class RetirementTest(unittest.TestCase):
             # The old cover drawers: a module in scripts/pages that draws the post's covers or thumbnails.
             'cover_path': {p.stem for p in (ROOT / 'scripts/pages').glob('*.py')
                            if 'def draw_covers' in p.read_text(encoding='utf-8') and 'def draw_thumbs' in p.read_text(encoding='utf-8')},
+            # What the News Bill replaced as a new piece's look (Ruling, Krish, 2026-12-28: "put everything live"): still drawn by these.
+            'default_look': {name for name, script in {'v5-covers': 'scripts/covers/make_covers.py', 'v5-slides': 'scripts/library/make_piece.py'}.items()
+                             if 'looks.settle(' in (ROOT / script).read_text(encoding='utf-8')},
         }
         for kind, name in retirement.registry():
             with self.subTest(kind=kind, name=name):
