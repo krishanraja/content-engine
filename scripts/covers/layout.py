@@ -66,7 +66,7 @@ def wide_headline(facts, fmt, family, text):
 
 def document(facts, base, fmt, family, still=None, proof=None, look="v5"):
     if look == "news-bill":
-        # The opt-in look beside v5 (config/look.json). Its templates and fit live in templates/news-bill.
+        # The News Bill, the look beside v5 (config/look.json). Its templates and fit live in templates/news-bill.
         import news_bill
         return news_bill.document(facts, base, fmt, family, still, proof)
     if look != "v5":

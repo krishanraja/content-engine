@@ -693,7 +693,7 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
   const spec = (s => (s && (typeof s.piece_id !== 'string' || !UUID.test(s.piece_id) || s.piece_id.toLowerCase() === id) ? s : null))(i.specs?.[day] ?? null)
   const points = spec && isObj(spec.style) && Array.isArray(spec.style.points) ? spec.style.points.filter((p): p is string => typeof p === 'string') : []
   path.style = dayStyle({ pieceId: id, meta, formats: SERIES_FORMATS, points: points.length ? points : null, motion: i.motion || [],
-    looks: i.formats?.production || [], recommendedLook: path.look.recommended.production?.id ?? null, gate: live.gates.style, spec,
+    looks: i.formats?.production || [], recommendedLook: path.look.recommended.production?.id ?? null, gate: live.gates.style, spec, date,
     recommendedMotion: typeof style?.motion === 'string' ? style.motion : null, recommendedCaptions: typeof style?.captions === 'string' ? style.captions : null,
     motionAlternatives: planAlternatives(style, 'motion_alternatives'), captionsAlternatives: planAlternatives(style, 'captions_alternatives'),
     lookAlternatives: planAlternatives(style, 'production_alternatives') })
@@ -1114,7 +1114,7 @@ export function buildView(i: ViewInputs): WeekView {
     const planRow = isObj(i.ideas) && isObj(i.ideas.days) ? Object.values(i.ideas.days as Body).flatMap(l => (Array.isArray(l) ? l : []).filter(isObj))
       .find(x => String(x.id).toLowerCase() === p.id) : undefined
     const st = planRow && isObj(planRow.style) ? planRow.style as Body : null
-    return [p.id, dayStyle({ pieceId: p.id, meta, formats: SERIES_FORMATS, points: null, motion: i.motion || [], looks: i.formats?.production || [],
+    return [p.id, dayStyle({ pieceId: p.id, meta, date: d.date, formats: SERIES_FORMATS, points: null, motion: i.motion || [], looks: i.formats?.production || [],
       recommendedLook: typeof st?.production === 'string' ? st.production : null,
       recommendedMotion: typeof st?.motion === 'string' ? st.motion : null, recommendedCaptions: typeof st?.captions === 'string' ? st.captions : null,
       motionAlternatives: planAlternatives(st, 'motion_alternatives'), captionsAlternatives: planAlternatives(st, 'captions_alternatives'),
@@ -1139,7 +1139,7 @@ export function buildView(i: ViewInputs): WeekView {
   const recentOut = recentOutOf({ week: i.week, ideas: i.ideas, plans: i.plans, pieces: i.pieces }, days, i.all_items ?? null, i.recent_pieces ?? [])
   // An off-day video post's look, motion and caption choices, from its own record's meta (_offdayPiece.ts; Krish,
   // 2026-11-17: "at no point does a voiceover short give me the same controls as a mon/wed/fri piece"). A short only.
-  const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
+  const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, date: i.week, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
   const built = weekModel(days, { week: i.week, notes: i.notes, now: i.now, work: workByScope(i.overlay ?? null),
     research: i.overlay ? { docs: researchDocs(i.overlay), elsewhere: i.research_elsewhere ?? {} } : null, today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The News Bill carousels: the inside slides and the close, drawn beside the locked v5 Library.
 
-Ruling (Krish, 2026-12-25): "The rest you can upgrade". The look is opt-in (config/look.json, scripts/look.py) and
+Ruling (Krish, 2026-12-25): "The rest you can upgrade". The look is every new piece's (config/look.json, scripts/look.py) and
 every template here is `proposed`: he approved pictures, and these are those pictures recomposed until the carousel
 layout check passes (docs/ve/cards/library/NEWS-BILL.md says what moved and why).
 
@@ -18,7 +18,7 @@ What it holds, the same as v5:
   {"rows": [{"n"}], "source", "sentence", "whole": {"words", "number", "unit"}}. Nothing is worked out from a sentence.
 - The meter on a why slide says which why this is and of how many: `why` {"n", "of"} from the piece's ladder, or
   the slide's place among this carousel's why slides when the piece gives none.
-- The first slide is never drawn here: it comes from scripts/covers/make_covers.py --look news-bill.
+- The first slide is never drawn here: it comes from scripts/covers/make_covers.py.
 """
 from __future__ import annotations
 
@@ -79,13 +79,13 @@ def twin(set_name: str, look: str) -> str:
     reg = registry()
     if look != LOOK:
         if set_name in reg['carousel_sets']:
-            raise BillError(f'{set_name} is a News Bill set: ask for it with --look {LOOK}, or name the v5 set')
+            raise BillError(f'{set_name} is a News Bill set: and this piece is drawn in v5: name the v5 set')
         return set_name
     if set_name in reg['carousel_sets']:
         return set_name
     if set_name in reg['twins']:
         return reg['twins'][set_name]
-    raise BillError(f'the News Bill has no {set_name} carousel yet ({reg["not_yet_why"]}) Draw it with --look v5.')
+    raise BillError(f'the News Bill has no {set_name} carousel yet ({reg["not_yet_why"]}) Draw the whole piece in v5.')
 
 
 def _plain(value) -> str:

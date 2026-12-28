@@ -365,8 +365,8 @@ export const ProductionSpecV2Schema = z.object({
     // focus: the graphics layer pushes onto the line a device reports, for a motion style that does not already.
     camera: z.object({ move: z.enum(['none', 'drift', 'phased', 'punch']), hits: z.boolean().optional(), focus: z.boolean().optional(), reason: z.string().min(1) }).strict().optional(),
     energy: z.enum(['calm', 'medium', 'high']).optional(),
-    // The look the cut is drawn in (config/look.json, read by scripts/look.py). Absent, v5. The News Bill is opt-in: a
-    // cut takes it only when its own spec says so (Ruling, Krish, 2026-12-25: "The rest you can upgrade").
+    // The look the cut is drawn in (config/look.json, read by scripts/look.py). Absent, v5: the
+    // look every spec was signed in before 28 December 2026. ve lint asks a new spec to name it.
     look: z.enum(['v5', 'news-bill']).optional(),
     // IDs are checked against Krish's approved sounds by ve lint and compile.
     sound: z.object({ handover: z.string().min(1).optional(), hit: z.string().min(1).optional(),

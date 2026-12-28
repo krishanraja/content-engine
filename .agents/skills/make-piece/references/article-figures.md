@@ -2,7 +2,7 @@
 
 Krish, 19 Nov 2026 (Fri 20 production session): "these dont look visually good enough and they have the wrong brand mark. Are these to go inside, in line, in the Substack article? If so, we don't even need the brand mark." (`config/failures.json`, `article-figure-typed-mark-and-word-cards`)
 
-1. Draw each figure as HTML on the house look (`scripts/pages/figure.css`; for a piece made in the News Bill look, opt-in, `scripts/pages/figure-news-bill.css` with the series colour as the page's class, `docs/ve/cards/library/NEWS-BILL.md`), with two meta lines in its head:
+1. Draw each figure as HTML in the piece's own look (a new piece takes the News Bill: `scripts/pages/figure-news-bill.css`; a v5 piece takes `scripts/pages/figure.css`), the first with the series colour as the page's class, `docs/ve/cards/library/NEWS-BILL.md`), with two meta lines in its head:
    - `<meta name="figure-form" content="...">`: one picture form, `source-page` (the real page, cropped, with its date), `scale` (bars or areas to the true ratio), `timeline`, `ledger` (rows of real entries), `map` or `comparison`. Never a card of words: at most 40 words of running text outside the labels.
    - `<meta name="figure-article" content="<path to the article, relative to the figure>">`.
 2. Render with `node scripts/pages/render_figure.mjs <figure.html> <out.png>`. It runs the three checks first (`scripts/pages/figure_check.py`, rules in `config/article-figures.json`) and draws nothing that fails:

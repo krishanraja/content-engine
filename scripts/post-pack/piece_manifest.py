@@ -67,6 +67,7 @@ SPEC.json (written by the session from the piece's record and its library folder
     {"piece_id": "<uuid>", "qa": {"state": "passed", "checked_at": "2026-11-09T07:00:00Z"},
      "assets": [{"name": "short_video", "drive_id": "...", "sha256": "..."}, ...],   # in the order he uses them
      "channels": {"tiktok": {"words": "...", "alt_text": null, "assets": ["short_video"]}, ...},
+     "look": "v5",                                  # only for a piece drawn in v5 whose pictures have no receipt here
      "carousel_receipt": "carousel-receipt.json",   # when it carries carousel_slide_<n>: scripts/carousel_make.py's
                                                     # passing receipt, or the draft is refused (not approvable)
      "repeat_gate": ["carousel/repeat-gate.json", "cut/repeat-gate.json"],
@@ -384,8 +385,10 @@ def reader_problems(spec, base=Path('.')):
     or a figure, needs a named reader's answer to each of its cards (scripts/covers/bill_cards.py). An asset here is only a
     sha256, so it is looked up in the receipts of the folders SPEC names ("receipts": ["covers", ...] and its carousel receipt),
     beside SPEC, and wherever it was drawn on this machine. A picture with no receipt is refused where it can be told to be one of this
-    look: its file is in one of those folders, with the look's mark inside it. A sha256 whose file is nowhere here says nothing of its
-    look, and is let through while the look is not the default (NEWS-BILL.md says so too). When the News Bill is the look every piece is drawn in, any picture that no receipt knows is refused."""
+    look: its file is in one of those folders, with the look's mark inside it. A sha256 that no receipt knows is refused, because
+    the News Bill is the look a new piece is drawn in: name the folder it was made in, or say "look": "v5" in SPEC when the piece is
+    a v5 one. A SPEC whose final checks ran before 28 December 2026 is v5, as every piece of then is (config/look.json, before). One
+    piece is in one look, so a v5 piece with a News Bill picture in it is refused, and so is a News Bill piece with a v5 one."""
     scripts = Path(__file__).resolve().parents[1]
     sys.path[:0] = [str(scripts), str(scripts / 'covers')]
     import bill_cards
@@ -407,9 +410,34 @@ def reader_problems(spec, base=Path('.')):
     known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
     out += [f'{shas[sha]}: {file.name} was drawn in the News Bill, and its receipt is not beside it: name the folder it was made in under "receipts"' for sha, file in lost.items() if sha not in known and bill_cards.drawn_at(sha) is None]
     if look.config()['default'] == bill_cards.LOOK:
-        known = {sha for home in dict.fromkeys(homes) for sha in bill_cards.drawn_in(home)}
-        out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts"' for sha, name in shas.items()
-                if sha not in known and bill_cards.drawn_at(sha) is None and asset_spec.asset_kind(name) not in VIDEO_ASSETS]
+        try:
+            v5 = bool(spec.get('look')) and look.canonical(spec['look']) == 'v5'
+        except look.LookError as error:
+            return [*out, f'SPEC: {error}']
+        stills = {sha: name for sha, name in shas.items() if asset_spec.asset_kind(name) not in VIDEO_ASSETS}
+        bill = {sha for sha in stills if sha in known or sha in lost or bill_cards.drawn_at(sha) is not None}
+        plain = {sha for home in dict.fromkeys(homes) for sha in v5_drawn(home)} & set(stills)
+        if bill and (v5 or plain):
+            out.append(f'one piece is in one look, and {", ".join(stills[s] for s in sorted(bill, key=stills.get))} was drawn in the News Bill while '
+                       + (f'{", ".join(stills[s] for s in sorted(plain, key=stills.get))} was drawn in v5' if plain else 'SPEC says the piece is v5')
+                       + '. Draw the whole piece in one: python3 scripts/look.py --piece <piece> --look <look>')
+        checked = str((spec.get('qa') or {}).get('checked_at') or '')
+        v5 = v5 or not bill and bool(checked) and checked < look.config()['before']['day']
+        out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts", or, when the whole '
+                'piece is v5, say "look": "v5" in SPEC' for sha, name in stills.items() if not v5 and sha not in bill and sha not in plain]
+    return out
+
+
+def v5_drawn(folder):
+    """The sha256 of every picture a folder's receipts say they drew in v5. A receipt that names no look is one."""
+    out = set()
+    for name in ('covers.json', 'carousel-receipt.json', 'library-receipt.json'):
+        try:
+            data = json.loads((Path(folder) / name).read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if isinstance(data, dict) and data.get('look') in (None, 'v5'):
+            out |= {row['sha256'] for key in ('files', 'slides') for row in data.get(key) or [] if isinstance(row, dict) and row.get('sha256')}
     return out
 
 

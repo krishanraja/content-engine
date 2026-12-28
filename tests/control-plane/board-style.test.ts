@@ -144,11 +144,28 @@ describe('the caption styles on a piece', () => {
     }
   })
 
-  it('recommends his pick, art-directed, with his own words, unless he said Not this to it here', () => {
-    const s = dayStyle(inputs())
+  // Ruling (Krish, 2026-12-28): "put everything live". The News Bill is the look of a new piece, and older ones stay v5.
+  it('offers and recommends the News Bill\'s caption on a new piece, and only there', () => {
+    const bill = (extra: Partial<StyleInputs>) => dayStyle(inputs(extra)).captions.options.filter(o => o.id === 'news-bill-quiet').map(o => o.recommended)
+    expect(ids(dayStyle(inputs({ date: '2026-12-28' })).captions.options)).toEqual(['news-bill-quiet'])
+    expect(dayStyle(inputs()).captions.options.find(o => o.id === 'news-bill-quiet')!.why).toMatch(/put everything live/)
+    expect(bill({ spec: { piece_id: PIECE, style: { look: 'news-bill' } } })).toEqual([true])
+    // A v5 piece is never offered it: dated before the change, or its spec says v5 or, being older than looks, names none.
+    expect(bill({ date: '2026-12-25' })).toEqual([])
+    expect(bill({ date: '2026-12-30', spec: { piece_id: PIECE, style: { look: 'v5' } } })).toEqual([])
+    expect(bill({ date: '2026-12-30', spec: { piece_id: PIECE, signed: { by: 'Krish', on: '2026-11-15' }, style: {} } })).toEqual([])
+    // Turned down, the next is the one with his words. Every other style stays his to pick.
+    const no = dayStyle(inputs({ meta: { style: { rejected: { captions: ['news-bill-quiet'] } } } }))
+    expect(ids(no.captions.options)).toEqual(['art-directed'])
+    expect(no.captions.options.length).toBe(CAPTIONS.length)
+    expect(stylePick({ piece_id: PIECE, captions: 'news-bill-quiet' }, null)).toEqual({ captions: 'news-bill-quiet' })
+  })
+
+  it('recommends his pick, art-directed, with his own words, on a v5 piece, unless he said Not this to it here', () => {
+    const s = dayStyle(inputs({ date: '2026-12-25' }))
     expect(ids(s.captions.options)).toEqual(['art-directed'])
     expect(s.captions.options.find(o => o.id === 'art-directed')!.why).toMatch(/like an art director would do them/)
-    const no = dayStyle(inputs({ meta: { style: { rejected: { captions: ['art-directed'] } } } }))
+    const no = dayStyle(inputs({ date: '2026-12-25', meta: { style: { rejected: { captions: ['art-directed'] } } } }))
     expect(ids(no.captions.options)).toEqual([])
     expect(no.captions.options.find(o => o.id === 'art-directed')!.rejected).toBe(true)
     expect(s.captions.options[0]!.presses.yes.body).toEqual({ piece_id: PIECE, captions: 'karaoke' })

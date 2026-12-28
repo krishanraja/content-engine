@@ -15,7 +15,8 @@
   should be decoupled from the animation styles").
 - **33 caption styles**, any of which can sit over any motion style, in the lower band, the centre or the upper strip.
   Captions are set in Outfit from 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit): `outfit-quiet` and
-  `depth-split`, one family a frame, colour by the ground ("Outfit captions" below).
+  `depth-split`, one family a frame, colour by the ground ("Outfit captions" below). That is a v5 cut: a cut in the News Bill, which every new
+  piece takes from 28 Dec 2026, has its captions in Epunda Slab (`news-bill-quiet`).
   The three depth styles (29 Nov 2026) set type behind his head, on anchor or canvas only.
 - **Captions keep clear of the mark, on every layout** (Ruling, Krish, 2026-11-15: "keep captions clear of the mark").
   Wherever the cut draws the brand mark, full-screen STAGE included, the mark stays where it is, at its size, and
@@ -186,11 +187,11 @@ with the two before it. Ruling (Krish, 2026-11-14): caption pages are 2 to 5 wor
 else until Batch 6"); the rejection floor's entry, endorsed on 8 Sep as "two to four words per caption", now says two to
 five.
 
-## The News Bill look in a cut (25 Dec 2026, opt-in)
+## The News Bill look in a cut (25 Dec 2026; the default for new pieces from 28 Dec 2026)
 
 Ruling (Krish, 2026-12-25): "The rest you can upgrade", approved from the pictures caption-quiet-dark, caption-quiet-pale
-and caption-card-landing. The look is off unless a piece's own spec says `style.look: "news-bill"`; `config/look.json`
-keeps the default at v5 and holds no date that changes it. With it on:
+and caption-card-landing; the default since Ruling (Krish, 2026-12-28): "put everything live". A new spec names its look
+(`style.look: "news-bill"`, or `"v5"` by name) and `ve lint` asks for it; a signed spec that names none is v5. With it on:
 
 - **Type.** Headlines stay Anton and every other house role is Epunda Slab (`house/geometry.ts setHouseLook`). With it
   off every role is what it was, which `houseGolden.test.ts` proves without a new digest. compile refuses
@@ -209,6 +210,8 @@ keeps the default at v5 and holds no date that changes it. With it on:
 Proved on his 29 Nov take with `ve lab looks --only just-him-news-bill`; no cut has shipped in it.
 
 ## Outfit captions, one family a frame, colour by the ground (1 Dec 2026)
+
+This is the rule of a v5 cut. A News Bill cut takes Epunda Slab (above; Ruling, Krish, 2026-12-28: "put everything live").
 
 Ruling (Krish, 2026-12-01): captions in Outfit ("Yes ... continue with your work", in answer to "Shall I build that test
 clip in Outfit"), from the Skool x Jack Roberts reference he liked on 1 Dec ("I quite like them for a lot of reasons").

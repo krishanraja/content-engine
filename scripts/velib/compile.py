@@ -1014,7 +1014,7 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # A picked caption style (style.captions; Krish, 2026-11-13: "the captions should be decoupled from the animation
     # styles") draws ve's phrase pages itself: one word a page would undo it (rack-focus racks focus along the phrase), so
     # the word build applies to the house caption only (18 Nov 2026, Wed 18, his rack-focus pick of 17 Nov).
-    # With no style picked the caption is the look's own: the house caption, or under the News Bill (style.look, opt-in)
+    # With no style picked the caption is the look's own: the house caption, or under the News Bill (style.look)
     # its quiet caption.
     look = spec_look(spec)
     picked_theme = (((spec.get('style') or {}).get('captions') or {}).get('theme')
@@ -1412,15 +1412,14 @@ def look_channel(look: str, series: str, channel_colour: str, off: bool) -> str:
     return cover_facts.SERIES[series]
 
 
-# The caption a look draws when a spec picks none (config/look.json; the News Bill is opt-in, style.look).
+# The caption a look draws when a spec picks none (config/look.json; style.look).
 LOOK_CAPTION = {'v5': 'house-v5', 'news-bill': 'news-bill-quiet'}
 
 
 def spec_look(spec: dict) -> str:
     """The look a spec asks for: style.look, checked against config/look.json by the one resolver (scripts/look.py).
-    Absent, it is v5: a spec written before looks existed was signed as v5, and while the News Bill is opt-in a cut
-    takes it only when its own spec says so. (What an unsigned spec with no look gets after a switch of the default is
-    that change's own decision, not made here.)"""
+    Absent, it is v5: a spec written before looks existed was signed as v5 and must draw as it was signed. A new spec names
+    its look, and ve lint asks for it (style.look; the default changed on 28 December 2026)."""
     value = (spec.get('style') or {}).get('look')
     if value is None:
         return 'v5'

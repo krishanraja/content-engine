@@ -10,7 +10,7 @@ import { quietCase } from './styles/outfit-quiet'
 import fixture from '../../../../../fixtures/ve/engine-core/props.json'
 
 /** news-bill-quiet, the News Bill look's caption (Ruling, Krish, 2026-12-25: "The rest you can upgrade", approved from
- *  the pictures caption-quiet-dark and caption-quiet-pale), and the look switch it arrives with. The look is opt-in
+ *  the pictures caption-quiet-dark and caption-quiet-pale), and the look switch it arrives with. A spec names the look
  *  (config/look.json): nothing here may move a cut that does not ask for it. */
 
 const SAFE_TALL = { top: 270, right: 880, bottom: 1320 }   // config/channel-safe-zones.json, every platform

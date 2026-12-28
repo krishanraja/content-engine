@@ -34,6 +34,8 @@ meme rules in `docs/CAROUSEL-STANDARD.md`); it grows as he judges finished memes
 
 **Static meme**
 
+Drawn in v5 by name, `--look v5`, as a piece of its own; a new News Bill piece has cards a named person answers (`.agents/skills/make-piece/references/look.md`).
+
 8. Meets the carousel card floor (the `carousel` skill, lines 6 to 8 and 11): sharp picture, house type and palette,
    the mark rule, no subchannel colour; made in the v5 Library, checked at full and phone size.
 

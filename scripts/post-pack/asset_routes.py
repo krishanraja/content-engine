@@ -70,7 +70,8 @@ def library_present(routes, command, root=ROOT):
 
 def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None, look=None):
     """The argv that makes `kind` for the piece, or Refused: absent Library (2), a gap or a retired kind (3).
-    `look` asks for a look by name (scripts/look.py); the command names the same set and the maker draws its twin."""
+    `look` asks for a look by name (scripts/look.py); the command names the same set and the maker draws its twin. With no
+    look asked for, a kind the default look has no form of (a single card, a quiz) is given its command in v5, by name."""
     row = kind_row(routes, kind)
     status = row['status']
     if status == 'gap':
@@ -90,12 +91,26 @@ def command_for(routes, kind, piece, out, root=ROOT, deck=None, cut=None, look=N
     # make_piece.py draws anything (Krish, 2026-11-26: enforce the carousel format); never make_piece.py alone.
     spec = routes['commands'][row['command']]
     argv = [part.format(**fill) for part in spec.get('via') or spec['argv']]
+    if 'looks' not in spec:   # a cover built into a cut has the look it was drawn in
+        if look:
+            raise Refused(f'{kind}: this takes no look. It is in the look its cover was drawn in', 3)
+        return argv
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import look as looks
+
+    def drawn(name):
+        twins = spec['looks'].get(name)
+        return name == 'v5' or twins is not None and (row['command'] != 'carousel' or row.get('set') in twins['sets'])
     if look:
-        twins = (spec.get('looks') or {}).get(look)
-        if twins is None or (row['command'] == 'carousel' and row.get('set') not in twins['sets']):
-            raise Refused(f'{kind}: the {look} look does not draw this yet. Make it in v5, or leave --look off.', 3)
-        argv += ['--look', look]
-    return argv
+        try:
+            look = looks.canonical(look)
+        except looks.LookError as error:
+            raise Refused(f'{kind}: {error}', 3) from error
+        if not drawn(look):
+            raise Refused(f'{kind}: the {look} look does not draw this yet. {looks.NEEDS_V5}\n{looks.way_out(looks.NEEDS_V5, piece)}'.strip(), 3)
+    elif not drawn(looks.config()['default']):
+        look = 'v5'
+    return argv + (['--look', look] if look else [])
 
 
 def problems(routes, library=None):
@@ -191,7 +206,7 @@ def main(argv=None):
         p.add_argument('--piece', required=True)
         p.add_argument('--out', required=True)
         p.add_argument('--deck', help='a carousel\'s carousel-deck/3 file (config/carousel-format.json)')
-        p.add_argument('--look', help='a look to draw in by name (config/look.json); default: what the piece records, else v5')
+        p.add_argument('--look', help='a look to draw in by name (config/look.json); default: what the piece states, else the default; a kind with no News Bill form is v5')
         p.add_argument('--cut', help='the delivered cut a cover is built into (video-cover-in-cut)')
     c = sub.add_parser('check')
     c.add_argument('--library', type=Path, help='a library.json to check the routes against (default: the checkout\'s, when present)')

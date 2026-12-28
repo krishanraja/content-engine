@@ -1,6 +1,7 @@
 import retirement from '../../../../config/retired-styles.json' with { type: 'json' }
 export const retiredStyle = (kind: string, id: unknown) => retirement.some(row => row.kind === kind && row.id === id)
 import captionThemes from '../../../../config/caption-themes.json' with { type: 'json' }
+import lookConfig from '../../../../config/look.json' with { type: 'json' }
 import styleSamples from '../../../../config/ve/style-samples.json' with { type: 'json' }
 import recipeBank from '../../../../config/ve/recipe-bank.json' with { type: 'json' }
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -120,15 +121,18 @@ function creditOf(c: unknown): { maker: string; handle: string; url: string } | 
 }
 export interface Look { id: string; name: string; pitch: string; status: string }
 
-interface CaptionTheme { name: string; line: string; rules: string[]; recommended_why?: string }
-/** A style that belongs to one look (its `look`) is drawn when a spec names that look and is not offered here: the News
- *  Bill is opt-in until Krish has seen it recomposed (config/look.json, docs/ve/cards/library/NEWS-BILL.md). */
-const ofALook = (t: unknown) => isObj(t) && typeof t.look === 'string'
-const LOOK_CAPTIONS = new Set(Object.entries(captionThemes as Record<string, unknown>).filter(([, t]) => ofALook(t)).map(([id]) => id))
-/** The caption styles, in names.ts order. */
+interface CaptionTheme { name: string; line: string; rules: string[]; recommended_why?: string; look?: string }
+/** The look a piece is drawn in, by scripts/look.py's order for a spec: the look its spec names, v5 when a spec names
+ *  none, v5 before the day the default changed, else the default (config/look.json; Ruling, Krish, 2026-12-28: "put
+ *  everything live"). */
+export function pieceLook(spec: Body | null | undefined, date: string | null | undefined): string {
+  if (spec) return isObj(spec.style) && typeof spec.style.look === 'string' ? spec.style.look : lookConfig.before.look
+  return date && date < lookConfig.before.day ? lookConfig.before.look : lookConfig.default
+}
+/** The caption styles, in names.ts order. One that belongs to a look (its `look`) is offered only on a piece in it. */
 export const CAPTIONS: Array<{ id: string } & CaptionTheme> = Object.entries(captionThemes as Record<string, unknown>)
-  .filter((e): e is [string, CaptionTheme] => !e[0].startsWith('_') && !retiredStyle('caption_theme', e[0]) && isObj(e[1]) && !ofALook(e[1]))
-  .map(([id, t]) => ({ id, name: String(t.name), line: String(t.line), rules: strings(t.rules), ...(typeof t.recommended_why === 'string' ? { recommended_why: t.recommended_why } : {}) }))
+  .filter((e): e is [string, CaptionTheme] => !e[0].startsWith('_') && !retiredStyle('caption_theme', e[0]) && isObj(e[1]))
+  .map(([id, t]) => ({ id, name: String(t.name), line: String(t.line), rules: strings(t.rules), ...(typeof t.recommended_why === 'string' ? { recommended_why: t.recommended_why } : {}), ...(typeof t.look === 'string' ? { look: t.look } : {}) }))
 const CAPTION_IDS = new Set(CAPTIONS.map(c => c.id))
 
 /** The motion layer of the style bank (config/style-references.json), in bank order. */
@@ -251,6 +255,8 @@ export interface StyleInputs {
   gate?: LiveGate
   /** The piece's creative direction (ve spec), when one is on file. */
   spec?: Body | null
+  /** The day the piece goes on, which says its look when no spec does. */
+  date?: string | null
   /** The production pick a session recommends for this piece, from its row in the week's plan (`style.motion`,
    *  `style.captions`): the one recommended, first, in place of the channel's own three. */
   recommendedMotion?: string | null
@@ -321,20 +327,24 @@ export function dayStyle(i: StyleInputs): DayStyle {
     ...motionPick,
   }
 
-  // Captions: the one with his reason recommended, unless he said "Not this" to it here.
+  // Captions: the ones its look can draw. Its look's own is recommended, else the one with his reason, unless he said
+  // "Not this" to it here.
+  const itsLook = pieceLook(i.spec, i.date)
+  const offered = CAPTIONS.filter(c => !c.look || c.look === itsLook)
+  const ownCaption = offered.find(c => c.look && c.recommended_why && !mine.rejected.captions.includes(c.id)) ?? offered.find(c => !c.look && c.recommended_why && !mine.rejected.captions.includes(c.id))
   const specCaption = signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
-  const recordedCaption = (id: string) => CAPTION_IDS.has(id) || LOOK_CAPTIONS.has(id) || retiredStyle('caption_theme', id)
+  const recordedCaption = (id: string) => CAPTION_IDS.has(id) || retiredStyle('caption_theme', id)
   const captionPick: Pick<StyleLayer, 'picked' | 'picked_by' | 'picked_at'> = mine.captions && recordedCaption(mine.captions) ? { picked: mine.captions, picked_by: 'Krish', picked_at: mine.at }
     : specCaption && recordedCaption(specCaption) && !mine.rejected.captions.includes(specCaption) ? { picked: specCaption, picked_by: 'spec', picked_at: signedOn }
     : { picked: null, picked_by: null, picked_at: null }
-  const captionNo = (id: string) => !CAPTION_IDS.has(id) ? 'is not a caption style' : mine.rejected.captions.includes(id) ? 'is one you turned down' : ''
+  const captionNo = (id: string) => !offered.some(c => c.id === id) ? 'is not a caption style for this piece' : mine.rejected.captions.includes(id) ? 'is one you turned down' : ''
   const captionPlan = i.recommendedCaptions ? [i.recommendedCaptions, ...(i.captionsAlternatives ?? [])] : []
   const plannedCaption = captionPlan.find(id => !captionNo(id)) ?? null
   const captionName = (id: string) => CAPTIONS.find(c => c.id === id)?.name ?? id
   const captions: StyleLayer = {
-    options: CAPTIONS.map(c => {
+    options: offered.map(c => {
       const rejected = mine.rejected.captions.includes(c.id)
-      const rec = plannedCaption ? c.id === plannedCaption : Boolean(c.recommended_why) && !rejected
+      const rec = plannedCaption ? c.id === plannedCaption : c.id === ownCaption?.id
       const why = plannedCaption ? (rec ? plannedWhy(captionPlan[0]!, plannedCaption, captionName, captionNo) : null) : rec ? c.recommended_why! : null
       return { id: c.id, name: c.name, line: CAPTION_LINES[c.id] ?? c.line, rules: c.rules, recommended: rec, why, sample_url: sampleUrl('captions', c.id), sample_drive: sampleDrive('captions', c.id), still_url: stillUrl('captions', c.id), rejected,
         presses: { yes: press('Yes', 'style', { captions: c.id }, `Chosen. ${c.name} is now the caption style for this piece.`),

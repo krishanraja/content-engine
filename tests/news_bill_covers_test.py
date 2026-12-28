@@ -1,4 +1,4 @@
-"""The News Bill covers (scripts/covers/news_bill.py, templates/news-bill): the opt-in look beside v5.
+"""The News Bill covers (scripts/covers/news_bill.py, templates/news-bill): the look beside v5.
 
 Ruling (Krish, 2026-12-25): "The rest you can upgrade". What these hold: the look is chosen only through
 scripts/look.py and recorded on the receipt; v5 is what a maker draws when nobody asks; the templates carry none of

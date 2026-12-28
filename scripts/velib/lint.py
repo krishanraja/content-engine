@@ -351,6 +351,19 @@ def caption_steady_problems(spec: dict) -> list[str]:
             'pick a style whose words land in one place']
 
 
+def look_named_problems(spec):
+    """An unsigned spec for a piece from the day the default look changed names its look, so a new cut is never drawn in
+    v5 only because nobody said (config/look.json). A signed spec, or an older piece, is read as it was signed: v5."""
+    import sys  # noqa: PLC0415
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    import look as looks  # noqa: PLC0415
+    config = looks.config()
+    if spec.get('signed') or (spec.get('style') or {}).get('look') or (spec.get('publish_day') or '') < config['before']['day']:
+        return []
+    return [f'look.named style.look: a new piece says which look it is drawn in: "{config["default"]}", the default, or "v5" by name '
+            '(docs/ve/cards/library/NEWS-BILL.md)']
+
+
 def motion_lints(spec: dict) -> list[str]:
     """The premium motion standard (docs/ve/MOTION_STANDARD.md) where a spec alone can show it."""
     out = []
@@ -375,6 +388,7 @@ def motion_lints(spec: dict) -> list[str]:
         look_caption(spec)
     except ValueError as exc:
         out.append(f'captions.look {exc}')
+    out.extend(look_named_problems(spec))
     out.extend(f'motion.required {problem}' for problem in motion_style_problems(spec))
     out.extend(motion_not_drawable(spec))
     from . import palettes  # noqa: PLC0415

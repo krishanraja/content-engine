@@ -26,11 +26,14 @@ def fixture():
 
 
 class LookInACutTest(unittest.TestCase):
-    def test_the_default_look_is_still_v5_and_no_date_flips_it(self):
+    def test_a_new_spec_names_its_look_and_a_signed_or_older_one_is_left_alone(self):
+        from velib import lint
         cfg = json.loads((ROOT / 'config/look.json').read_text(encoding='utf-8'))
-        self.assertEqual(cfg['default'], 'v5')
-        self.assertEqual(cfg['looks']['news-bill']['status'], 'opt-in')
-        self.assertNotIn('from', cfg)
+        self.assertEqual(cfg['default'], 'news-bill')
+        self.assertRegex(lint.look_named_problems({'publish_day': '2026-12-28'})[0], 'look.named .*"news-bill", the default, or "v5" by name')
+        for spec in ({'publish_day': '2026-12-25'}, {}, {'publish_day': '2027-01-04', 'signed': {'by': 'Krish'}},
+                     {'publish_day': '2027-01-04', 'style': {'look': 'v5'}}, {'publish_day': '2027-01-04', 'style': {'look': 'news-bill'}}):
+            self.assertEqual(lint.look_named_problems(spec), [], spec)
 
     def test_a_spec_with_no_look_is_v5_and_an_unknown_look_is_refused(self):
         self.assertEqual(ve_compile.spec_look({}), 'v5')
@@ -86,16 +89,17 @@ class LookInACutTest(unittest.TestCase):
 
 
 class QuietCaptionTest(unittest.TestCase):
-    def test_it_is_described_for_the_board_last_and_never_recommended_while_the_look_waits(self):
+    def test_it_is_described_for_the_board_last_and_recommended_in_his_own_words(self):
         names = [k for k in THEMES if not k.startswith('_')]
         self.assertEqual(names[-1], STYLE)
         entry = THEMES[STYLE]
         self.assertTrue(entry['name'] and entry['line'] and entry['rules'])
-        self.assertNotIn('recommended_why', entry, 'the board recommends his pick; this style waits on his word on the look')
+        self.assertIn('put everything live', entry['recommended_why'])
+        self.assertEqual(entry['look'], 'news-bill', 'the board offers it only on a piece in this look')
         told = ' '.join([entry['name'], entry['line'], *entry['rules']])
         self.assertNotIn('\u2014', told)
         self.assertIn('Ruling, Krish, 2026-12-25', told)
-        self.assertEqual([k for k, v in THEMES.items() if isinstance(v, dict) and 'recommended_why' in v], ['art-directed'])
+        self.assertEqual([k for k, v in THEMES.items() if isinstance(v, dict) and 'recommended_why' in v], ['art-directed', STYLE])
 
     def test_it_is_one_family_the_looks_own_and_one_typeface_refuses_it(self):
         self.assertEqual(ve_compile.caption_families(STYLE), ['epunda'])

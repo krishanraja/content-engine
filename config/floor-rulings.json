@@ -1,5 +1,5 @@
 {
-  "about": "Krish's rulings on the wording of a rejection floor record, kept over every rebuild of config/rejection-floor.json. The Rejections engine (krishanraja/inspirationhouse) rebuilds that file from records that cannot be edited once written; scripts/floor_rulings.py applies each ruling below when any reader here loads the floor. A ruling replaces a field only while it still holds one of the wordings in replaces (or already the ruled one); any other wording is reported, never overwritten. Each entry carries the ruling line and his words. Changed only by a pull request that carries his ruling.",
+  "about": "Krish's rulings on the wording of a rejection floor record, kept over every rebuild of config/rejection-floor.json. The Rejections engine (krishanraja/inspirationhouse) rebuilds that file from records that cannot be edited once written; scripts/floor_rulings.py applies each ruling below when any reader here loads the floor. A ruling replaces a field only while it still holds one of the wordings in replaces (or already the ruled one); any other wording is reported, never overwritten. Each entry carries the ruling line and his words. Changed only by a pull request that carries his ruling. The standards section rewords a standard the same way, field by field.",
   "records": {
     "r0e552d8de3": {
       "field": "wanted_instead",
@@ -20,6 +20,80 @@
           "where": "relayed by the fleet integration session: how the ruling survives the engine's rebuild"
         }
       ]
+    }
+  },
+  "standards": {
+    "s198ca9a21b": {
+      "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)",
+      "his_words": [
+        {
+          "said": "put everything live",
+          "on": "2026-12-28",
+          "where": "the coordinating session of the News Bill, typed when the set waiting for him named the covers, carousels, captions and email"
+        }
+      ],
+      "fields": {
+        "never_beneath": {
+          "ruled": "Always use the Fraunces typeface for all carousel text; never substitute a generic font like Arial. [Added by the ruling of 28 December 2026: that is a v5 piece. A new piece is in the News Bill, and all its carousel text is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Always use the Fraunces typeface for all carousel text; never substitute a generic font like Arial."
+          ]
+        },
+        "check_before_delivery": {
+          "ruled": "Check the font rendered on the carousel cards; confirm it is Fraunces, not a generic substitute like Arial. [Added by the ruling of 28 December 2026: that is a v5 piece. In a News Bill piece confirm it is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Check the font rendered on the carousel cards; confirm it is Fraunces, not a generic substitute like Arial."
+          ]
+        }
+      }
+    },
+    "s1fef930774": {
+      "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)",
+      "his_words": [
+        {
+          "said": "put everything live",
+          "on": "2026-12-28",
+          "where": "the coordinating session of the News Bill, typed when the set waiting for him named the covers, carousels, captions and email"
+        }
+      ],
+      "fields": {
+        "never_beneath": {
+          "ruled": "Always render carousel text in the Fraunces brand font; never substitute a generic font like Arial. [Added by the ruling of 28 December 2026: that is a v5 piece. A new piece is in the News Bill, and all its carousel text is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Always render carousel text in the Fraunces brand font; never substitute a generic font like Arial."
+          ]
+        },
+        "check_before_delivery": {
+          "ruled": "Zoom into the text on a sample of cards and compare the letterforms against the Fraunces reference file before export. [Added by the ruling of 28 December 2026: that is a v5 piece. In a News Bill piece confirm it is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Zoom into the text on a sample of cards and compare the letterforms against the Fraunces reference file before export."
+          ]
+        }
+      }
+    },
+    "sa73d07da47": {
+      "ruling": "Ruling (Krish, 2026-12-28): \"put everything live\" (the News Bill becomes the default look for new Make Your Mind Up pieces)",
+      "his_words": [
+        {
+          "said": "put everything live",
+          "on": "2026-12-28",
+          "where": "the coordinating session of the News Bill, typed when the set waiting for him named the covers, carousels, captions and email"
+        }
+      ],
+      "fields": {
+        "never_beneath": {
+          "ruled": "Never change the carousel's typeface from the approved Fraunces font; always set carousel text in Fraunces. [Added by the ruling of 28 December 2026: that is a v5 piece. A new piece is in the News Bill, and all its carousel text is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Never change the carousel's typeface from the approved Fraunces font; always set carousel text in Fraunces."
+          ]
+        },
+        "check_before_delivery": {
+          "ruled": "Inspect the carousel's font settings or zoom into the rendered text and confirm it matches Fraunces, not a default sans-serif like Arial. [Added by the ruling of 28 December 2026: that is a v5 piece. In a News Bill piece confirm it is Epunda Slab with Anton headlines, never a generic font like Arial.]",
+          "replaces": [
+            "Inspect the carousel's font settings or zoom into the rendered text and confirm it matches Fraunces, not a default sans-serif like Arial."
+          ]
+        }
+      }
     }
   },
   "retired": {
@@ -87,10 +161,10 @@
       "statement": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question."
     },
     "v5_groups": {
-      "covers_stop_scroll": "Use a full-bleed photo burning into ink, with a cream Anton headline and V4 below it.",
+      "covers_stop_scroll": "From 28 December 2026 a new piece is in the News Bill: one real picture, flat series colour, and a few Anton words set to the full measure, large enough to stop a thumb at 160 px. A v5 piece: Use a full-bleed photo burning into ink, with a cream Anton headline and V4 below it.",
       "house_brand": "Use the v5 palette and the wordmark on ink.",
-      "wordmark_placement": "Place V4 under the headline on the same left edge, including the title frame.",
-      "brand_book_type": "Use Anton for headlines, Fraunces for the human line and DM Mono for evidence labels. Feed covers carry no badges.",
+      "wordmark_placement": "From 28 December 2026 a new piece is in the News Bill: the one-line mark, cream and mint, on a band of ink at the left margin of the foot, never on a series colour, and on no Substack cover. A v5 piece: Place V4 under the headline on the same left edge, including the title frame.",
+      "brand_book_type": "From 28 December 2026 a new piece is in the News Bill: Anton for headlines and figures, Epunda Slab for every other line, captions included, and no badges on a feed cover. A v5 piece: Use Anton for headlines, Fraunces for the human line and DM Mono for evidence labels. Feed covers carry no badges.",
       "plain_words": "Every line is read aloud before recording; every actor is named, every term explained, every analogy whole, and the reading age is 12. Copy like that which is vague and smart arse needs to be banned."
     }
   },

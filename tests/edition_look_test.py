@@ -33,13 +33,26 @@ class EditionLook(unittest.TestCase):
     def section(self, kind, day=None):
         return next(s for s in self.pkg['sections'] if s['kind'] == kind and day in (None, s.get('day')))
 
-    def test_it_is_drawn_only_when_asked(self):
-        plain = ed.render(self.pkg)
+    def test_a_new_edition_is_drawn_in_it_and_an_older_one_stays_plain(self):
+        plain = ed.render(self.pkg)   # dated before 28 December 2026
         self.assertNotIn('Epunda', plain)
         self.assertEqual(plain, ed.render(self.pkg, look='v5'))
-        self.assertFalse(ed.config()['template']['approved'])
+        new = {**self.pkg, 'edition_date': '2027-01-02'}
+        self.assertIn('<meta name="look" content="news-bill">', ed.render(new))
+        self.assertNotIn('Epunda', ed.render(new, look='v5'), 'the plain preview is there by name for any week')
+        # approved is what lets it be drawn, and nothing else reads it.
+        cfg = copy.deepcopy(ed.config())
+        self.assertTrue(cfg['template']['approved'])
+        cfg['template']['approved'] = False
+        self.assertNotIn('Epunda', ed.render(new, cfg=cfg))
         with self.assertRaises(Exception):
             ed.render(self.pkg, look='no such look')
+
+    def test_the_unattended_friday_job_draws_the_plain_preview_by_name(self):
+        """A News Bill page is filed only when a named person has answered the card of its headings, and nobody is there."""
+        job = (ROOT / '.github/workflows/weekly-edition.yml').read_text(encoding='utf-8')
+        self.assertRegex(job, r'edition\.py render "\$out/0 Publish/edition\.draft\.json" .*--look v5')
+        self.assertIn('add `--look v5` here and in step 8', (ROOT / '.agents/skills/weekly-edition/SKILL.md').read_text(encoding='utf-8'))
 
     def test_every_word_of_the_package_is_on_the_page_as_text(self):
         said = words(self.page).casefold()

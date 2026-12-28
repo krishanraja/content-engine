@@ -259,10 +259,10 @@
     "rule": "One press, Approve for send, bound to the draft's sha256; a press bound to another sha256 is refused (409 edition_changed). It proposes; only his press sends."
   },
   "template": {
-    "name": "newsletter-weekly-edition",
-    "library": "the v5 Library on main, docs/ve/cards/library/ (newsletter-weekly-edition)",
-    "approved": false,
-    "rule": "The template is in the v5 Library, whose look Krish locked on 25 Nov 2026. Wiring it into render is the next step, done as part of the v5 Substack branding, which lands before anything sends. Until then the preview is structure only, plain and accessible, real text throughout, and TEMPLATES in scripts/edition/edition.py is empty. approved turns true here only when that wiring lands and the template is registered there; render refuses a template until both hold, and nothing of the template is copied in or invented."
+    "name": "news-bill",
+    "library": "scripts/edition/template.py (docs/ve/cards/library/NEWS-BILL.md, \"The weekly edition's preview\")",
+    "approved": true,
+    "rule": "The preview of an edition dated from 28 December 2026 is drawn in the News Bill (Ruling, Krish, 2026-12-28: \"put everything live\"; approved from the rendered picture email-weekly-edition). approved only lets it be drawn: nothing is sent, filed or approved by it, and the page is filed only when a named person has answered the card of its headings. An older edition stays the plain preview, and --look v5 draws the plain one for any week: the Friday job does, because nobody is there to answer the card."
   },
   "optional_sections": [
     "news"

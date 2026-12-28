@@ -1,6 +1,6 @@
 """Fill the News Bill cover layouts (docs/ve/cards/library/NEWS-BILL.md). Only the templates supply markup.
 
-The look is opt-in (config/look.json, scripts/look.py). It draws the same facts as v5 under the same output names,
+The look is every new piece's (config/look.json, scripts/look.py). It draws the same facts as v5 under the same output names,
 checked by the same gates. What differs from layout.py:
 
 - A headline is an Anton bill: capitals, each line scaled until its ink fills the measure (templates/news-bill/
@@ -903,7 +903,7 @@ def picture(facts, base, path, fmt, family, layout):
 
 def document(facts, base, fmt, family, still=None, proof=None, layout=None):
     if family not in FAMILIES:
-        raise ValueError(f"The News Bill look has no {family} cover. Draw this piece with --look v5.")
+        raise ValueError(f"The News Bill look has no {family} cover. Draw the whole piece in v5.")
     width, height = OUTPUTS[fmt][1]
     art = facts.get("image_led", {})
     cover = facts["cover"]

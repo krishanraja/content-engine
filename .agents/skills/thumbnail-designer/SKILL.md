@@ -17,13 +17,14 @@ Every option is held to these, and none of them is the session's to relax:
   asset every time"): wide 1280 x 720 for the long cut, tall 1080 x 1920 for the short cut, both or neither.
 - **THE COVER SYSTEMS** (Ruling, Krish, 2026-11-26: "I approve the new cover thumbnail systems, go"). Every option is
   rendered by `python3 scripts/covers/make_covers.py <piece> --out DIR`, which writes the wide and tall thumbnails in
-  the same run as the Substack cover, the vertical cover and the carousel first slide, with a `covers.json` receipt.
+  the same run as the other covers and the carousel's first slide, with a `covers.json` receipt.
   The wide system walks portrait, evidence, number and object; the vertical system walks portrait window, receipt and
   figure; each takes the first family the piece's facts support that differs from the previous published piece's.
-  Read `docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. The old Library cover templates
+  Read `docs/ve/cards/library/COVERS-PLAYBOOK.md` and `ART-DIRECTION.md` first. The old templates
   (`cover-receipt-*`, `cover-face-*`, `cover-scene-*`) and the old drawer (`scripts/pages/build.py --thumbs`, the skins)
-  are retired; the drawer refuses without `--legacy`, which is only for an archived piece.
-- **Words.** Wide: Fraunces sentence case, `image_led.wide_headline.youtube`, else the piece's title. Vertical:
+  are retired; the drawer refuses without `--legacy`, for archived pieces.
+- **THE LOOK.** News Bill, or v5 by name (`.agents/skills/make-piece/references/look.md`).
+- **Words.** Wide (v5): Fraunces sentence case, `image_led.wide_headline.youtube`, else the piece's title. Vertical:
   `thumbs.headline` as one Anton kicker.
 - **The proof** (THE_RECEIPT, Krish, 2026-11-02: "inviolable") is the evidence and receipt families: the piece's
   checked proof named in its facts, the wordmark and the real logos. A portrait is only a licensed Commons photo of a
@@ -102,7 +103,7 @@ hold and record why (`references/qa.md`, "Repair"). Never put options below the 
 
 ## 6. On the final review
 
-File them as `.agents/skills/thumbnail-designer/references/board-pick.md` says (a person answers News Bill cards first): review copies in Drive,
+File them as `.agents/skills/thumbnail-designer/references/board-pick.md` says: review copies in Drive,
 the set recorded with their Drive ids by sha256, one final-review line with the critic's best as the default (never
 `--ask`). His Pick is on the record by itself; his Not this sends you back to step 5 with his words. Until his
 pick is on the record nothing is the thumbnail, and the cuts never wait.

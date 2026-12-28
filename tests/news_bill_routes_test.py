@@ -181,11 +181,21 @@ class EveryWayOutStops(unittest.TestCase):
                     self.assertRegex(piece_manifest.reader_problems(spec(self.bill), self.base)[0], 'no reader has answered this card')
                 self.answer()
                 self.assertEqual(piece_manifest.reader_problems(spec(self.bill), self.base), [])
-                self.assertEqual(piece_manifest.reader_problems(spec(self.plain), self.base), [])
-        # Once every piece is drawn in this look, a sha256 no receipt knows is no longer taken on trust.
-        import look
-        with mock.patch.object(look, 'config', return_value={**look.config(), 'default': 'news-bill'}):
-            self.assertRegex(piece_manifest.reader_problems(spec(self.plain), self.base)[0], 'no receipt of the look it is drawn in was found')
+                # A new piece is drawn in this look, so a sha256 no receipt knows is not taken on trust. A v5 piece says so, a
+                # v5 receipt says it, and a SPEC checked before the look changed is v5.
+                plain = spec(self.plain)
+                self.assertRegex(piece_manifest.reader_problems(plain, self.base)[0], 'no receipt of the look it is drawn in was found.*"look": "v5" in SPEC')
+                self.assertEqual(piece_manifest.reader_problems({**plain, 'look': 'v5'}, self.base), [])
+                self.assertEqual(piece_manifest.reader_problems({**plain, 'qa': {'checked_at': '2026-12-27T09:00:00Z'}}, self.base), [])
+                older = self.base / 'older'
+                older.mkdir(exist_ok=True)
+                (older / 'covers.json').write_text(json.dumps({'status': 'passed', 'files': [{'file': 'x.png', 'sha256': sha(self.plain)}]}), encoding='utf-8')
+                self.assertEqual(piece_manifest.reader_problems(plain, self.base), [])
+                # One piece is in one look.
+                both = {**plain, 'assets': [*plain['assets'], {**spec(self.bill)['assets'][0], 'name': 'meme'}]}
+                self.assertRegex(' '.join(piece_manifest.reader_problems(both, self.base)), 'one piece is in one look')
+                self.assertRegex(' '.join(piece_manifest.reader_problems({**spec(self.bill), 'look': 'v5'}, self.base)), 'one piece is in one look')
+                shutil.rmtree(older)
         post = {'assets': [{'name': 'meme', 'file': 'cover-1080x1920.png'}]}
         self.assertEqual([line for line in piece_manifest.offday_file_problems(post, self.made) if 'reader' in line], [])
         (self.made / 'bill-answers.json').unlink()

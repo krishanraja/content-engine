@@ -27,12 +27,12 @@ Read the immediately preceding **published** piece's `families` from its packed 
 
 **Stills.** Supply `image_led.stills.wide` and `vertical`, or `existing` for an already approved scene. The optional `still_position` and `figure_position` give the focal point as two percentages. If a selected family needs a missing still, the receipt holds a Codex brief based on `still_subject` or the piece headline. Generate editorial photojournalism of the specific thing, with natural light, no people and no readable logos or text. Compose each new still natively at 16:9 or 9:16. The default `generate_still(brief, aspect)` stops for that input.
 
-## The News Bill look (opt-in)
+## The News Bill look (the default for new pieces)
 
-`python scripts/covers/make_covers.py <piece> --look news-bill --out <folder>` draws the same set, under the same
-names, in the News Bill (Ruling, Krish, 2026-12-25: "The rest you can upgrade"). Without `--look` a new set is v5,
-and a set drawn again keeps the look its `covers.json` records. `--legacy` is `--look v5`. The look, its layouts and
-what waits on Krish: [NEWS-BILL.md](NEWS-BILL.md). Covers with a face are not drawn in this look.
+`python scripts/covers/make_covers.py <piece> --out <folder>` draws a new piece's set, under the same names, in the
+News Bill (Ruling, Krish, 2026-12-28: "put everything live"). A piece made or signed before 28 December 2026 stays v5.
+A cover with a face is not drawn in this look: `python3 scripts/look.py --piece <piece> --look v5` first, for the
+whole piece. `--legacy` is `--look v5`. The look, its layouts and what waits on Krish: [NEWS-BILL.md](NEWS-BILL.md).
 
 ## Delivery and checks
 

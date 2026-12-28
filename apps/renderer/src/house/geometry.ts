@@ -32,8 +32,8 @@ export const displayWeight = (weight = 400) => (oneFace ? 800 : weight)
 /** The News Bill look's text face (Ruling, Krish, 2026-12-25: "The rest you can upgrade", approved from rendered
  *  pictures): every line that is not an Anton headline, emphasis by weight (850), never a slant or a colour. */
 export const SLAB_FONT = '"MYMU Epunda Slab", Rockwell, Georgia, serif'
-/** The look a cut is drawn in (spec style.look, props.look; config/look.json). The default is v5 and the News Bill is
- *  opt-in: only a cut whose own spec names it takes it. FormatMaster sets it on each frame, as it does the data face and
+/** The look a cut is drawn in (spec style.look, props.look; config/look.json). Absent, v5: only a cut whose own
+ *  spec names the News Bill takes it, and ve lint asks every new spec to name its look. FormatMaster sets it on each frame, as it does the data face and
  *  the one face. Under the News Bill the display role stays Anton and every other role resolves to Epunda Slab; with it
  *  off every role is exactly the house face it always was (houseGolden.test.ts). One face still wins where a spec asks
  *  for it, though compile refuses the two together (velib/compile.py one_typeface). */

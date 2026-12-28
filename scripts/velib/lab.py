@@ -776,7 +776,7 @@ def _override_problem(path: str, value) -> str | None:
         'style.finish': lambda v: isinstance(v, dict) and set(v) <= set(FINISH_KEYS) and all(isinstance(x, bool) for x in v.values()),
         'style.energy': lambda v: v in ('calm', 'medium', 'high'),
         'style.layout.one_typeface': lambda v: v is True,
-        # The look the cut is drawn in (config/look.json; the News Bill is opt-in, and a lab item asks for it by name).
+        # The look the cut is drawn in (config/look.json; a lab item asks for the News Bill by name).
         'style.look': lambda v: v in _look_names(),
         # The plate look a generated plate is made in (config/ve/plate-looks.json; 1 Dec 2026), so the harmony rules see it.
         'style.plates': lambda v: isinstance(v, dict) and set(v) == {'look', 'reason'}

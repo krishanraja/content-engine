@@ -1,4 +1,4 @@
-"""The News Bill carousels (scripts/library/bill_carousel.py, docs/ve/cards/library/news-bill): the opt-in look
+"""The News Bill carousels (scripts/library/bill_carousel.py, docs/ve/cards/library/news-bill): the look
 beside the locked v5 Library.
 
 Ruling (Krish, 2026-12-25): "The rest you can upgrade". What these hold: the look's templates and sets sit beside
@@ -162,7 +162,7 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(bc.twin('good-news-nb', 'news-bill'), 'good-news-nb')
         with self.assertRaisesRegex(bc.BillError, 'no quiz carousel yet'):
             bc.twin('quiz', 'news-bill')
-        with self.assertRaisesRegex(bc.BillError, 'ask for it with --look news-bill'):
+        with self.assertRaisesRegex(bc.BillError, 'name the v5 set'):
             bc.twin('piece-nb', 'v5')
 
     def test_the_one_route_checks_the_signed_frames_before_it_draws_in_this_look(self):

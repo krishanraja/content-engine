@@ -20,7 +20,7 @@ import bill_records
 import cover_outputs
 import news_bill
 from cover_outputs import OUTPUTS
-from cover_facts import WIDE_QUOTE, Wrong, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, wide_still
+from cover_facts import WIDE_QUOTE, Wrong, person_eligible, pick, picture_line, previous_families, quote_too_long, resolve_stills, source_entry, source_quote, still_credit, still_entry, wide_still
 from layout import ROOT, credit, document
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -246,8 +246,8 @@ def bill_page(get_browser, facts, base, fmt, family, still, doc, dest, vertical_
 
 
 def build(facts_path, out, systems, assets=None, review=None, look=None):
-    """`look` is a name asked for (scripts/look.py). Without one, a set already made here keeps its look and a
-    new set takes the default in config/look.json."""
+    """`look` is a name asked for (scripts/look.py). Without one the piece's own look is drawn, then the look of the set
+    already made here, then the default in config/look.json."""
     facts_path = facts_path.resolve()
     if facts_path.is_dir():
         facts_path /= "cover-facts.json"
@@ -279,9 +279,8 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 prior = None
             if isinstance(prior, dict) and prior.get("status") == "passed":
                 write_record(out / "covers-previous.json", prior)
-        # A redraw keeps the look this set was last made in unless another is asked for by name.
-        look = looks.look_for(look, [prior] if isinstance(prior, dict) and prior.get("status") == "passed" else [])
-        if look != "v5":
+        look = looks.look_for(look, [prior] if isinstance(prior, dict) and prior.get("status") == "passed" else [], piece=facts_path)
+        if looks.names_itself(look, facts_path):
             record["look"] = look   # a receipt that names no look is v5, as every receipt was before looks existed
         write_record(target, record)
         facts_bytes = facts_path.read_bytes()
@@ -297,6 +296,9 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
         record.update(piece_id=facts.get("piece_id"), date=facts["date"])
         previous = previous_families(facts, facts_path.parent)
         record["previous_published"] = previous
+        if look == "news-bill" and person_eligible(facts.get("image_led", {}).get("person"), base):
+            record.setdefault("notes", []).append("this piece holds a portrait (image_led.person), and the News Bill draws no cover with a face, so these covers "
+                                                  f"have none. For the face, draw the whole piece in v5: {looks.way_to(facts_path)}")
         families = record["families"]
         for system in systems:
             families[system] = pick(facts, base, system, previous["families"], look)
@@ -496,10 +498,16 @@ def main():
     facts = args.piece / "cover-facts.json" if args.piece.is_dir() else args.piece
     out = args.out or ROOT / ".cache/covers" / facts.parent.name / facts.stem
     systems = [k for k in ("wide", "vertical") if getattr(args, k)] or ["wide", "vertical"]
+    undo = lambda: None  # noqa: E731
     try:
-        result = build(facts, out, systems, args.assets, args.review_dir, args.look)
+        # One look for the whole piece: this settles it in cover-facts.json, and every other maker reads it there.
+        look, undo = looks.settle(facts, args.look, [out / "covers.json", out / "carousel-receipt.json"])
+        result = build(facts, out, systems, args.assets, args.review_dir, look)
     except (ValueError, OSError, KeyError) as exc:
-        parser.exit(2, f"Cover render held: {exc}\n")
+        undo()
+        parser.exit(2, f"Cover render held: {exc}\n" + looks.way_out(exc, args.piece))
+    if result["status"] != "passed":
+        undo()
     print(f"{result['status']}: {out / 'covers.json'}")
     for note in result.get("compare", []):
         print("compare:", note)
@@ -509,6 +517,13 @@ def main():
         print("note:", note)
     for issue in result["issues"]:
         print(issue)
+    if way := looks.way_out(" ".join(result["issues"]), args.piece):
+        print(way, end="")
+    if result["still_briefs"] and result["status"] != "passed":
+        # Neither look draws a tall cover without a picture, so the way on is a picture, or the wide covers alone.
+        print(f"No picture: a tall cover needs one in either look (docs/ve/cards/library/IMAGERY.md). The wide covers need none: add --wide."
+              + (f" v5 can draw a tall cover from a licensed portrait of a person in the story (image_led.person) and a wide one from the source's own page: {looks.way_to(args.piece)}"
+                 if look == bill_cards.LOOK else ""))
     if (result.get("held") or {}).get("drawn"):
         print(f"held: {', '.join(result['held']['formats'])}. The other formats passed and are drawn in {out / NOT_FILED}, to look at. A set is filed only when every format of it passes")
     if result.get("look") == bill_cards.LOOK and result["status"] == "passed":

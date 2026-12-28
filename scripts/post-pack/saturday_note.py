@@ -129,7 +129,7 @@ def not_the_library_card(image, cfg, saturday=None):
     template = cfg['image']['library_template']
     image = Path(image)
     folder = image.parent.parent
-    how = f'python scripts/library/make_piece.py <piece> --card {template} --out <folder>'
+    how = f'python scripts/library/make_piece.py <piece> --card {template} --look v5 --out <folder> (the Note is a piece of its own: give it its own folder and cover-facts.json)'
 
     def refused(why):
         return f'{cfg["image"]["rule"]} {image.name} is not that card: {why} Give card/{template}.png from {how}.'

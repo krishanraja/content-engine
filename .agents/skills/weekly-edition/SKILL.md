@@ -102,9 +102,9 @@ how each section is written, the pictures and what to do when the week goes wron
    a fact to fit a word budget: cut a sentence. Say each warning in the done report. It runs the repeat gate too.
 
 7. **Render and read it.** `python3 scripts/edition/edition.py render docs/plans/<Monday>-week/edition/edition.json --out docs/plans/<Monday>-week/edition/edition.preview.html`,
-   then read the preview whole, as Krish will, and fix anything that does not read plainly. The preview is structure
-   only: the v5 Library's newsletter template is not wired into render yet (that lands with the v5 Substack
-   branding, before anything sends), so render draws none (it refuses a template name).
+   then read the preview whole, as Krish will, and fix anything that does not read plainly. It is drawn in the
+   News Bill, and a named person answers its card before it is filed (`docs/ve/cards/library/NEWS-BILL.md`).
+   **In the Friday run nobody is there to answer: add `--look v5` here and in step 8.**
 
 8. **Package.** `python3 scripts/edition/edition.py package docs/plans/<Monday>-week/edition/edition.json --out docs/plans/<Monday>-week/edition/pack`.
    It refuses while check finds a problem, fills the `checks`, writes the contract's canonical bytes, and prints the

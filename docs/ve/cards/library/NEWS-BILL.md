@@ -1,12 +1,28 @@
-# The News Bill: the look beside v5
+# The News Bill: the look of every new piece
 
 Ruling (Krish, 2026-12-25): "The rest you can upgrade". He approved the News Bill from rendered pictures for
 carousels, covers, thumbnails, captions and the weekly email preview.
 
-It is **opt-in**. `config/look.json` keeps `default: "v5"` and holds no date that flips it. The approved pictures
-fail this repository's own gates as drawn (the 160 px thumbnail gate, the carousel layout check, the safe areas),
-so the look is recomposed inside the same grammar until every gate passes, and Krish sees the recomposed renders
-before any default changes. Nothing here loosens a gate.
+It is **the default for new pieces** (Ruling, Krish, 2026-12-28: "put everything live"). He typed that when covers, carousels,
+captions and the email were the set waiting for his word, before the finished sheet was sent to him, so nothing here says
+he has seen that sheet. The pictures he approved fail this repository's own gates as drawn (the 160 px thumbnail gate, the
+carousel layout check, the safe areas), so the look is recomposed inside the same grammar until every gate passes.
+Nothing here loosens a gate.
+
+**Which look a piece takes.** A new piece takes the News Bill. A piece made or signed before 28 December 2026 stays v5, and so
+does any piece whose own receipt, spec or `cover-facts.json` says v5. One piece is in one look: the first asset drawn writes
+`"look"` into its `cover-facts.json`, and every maker reads it there. To draw a new piece in v5, choose it for the whole piece:
+
+```sh
+python3 scripts/look.py --piece <piece> --look v5
+```
+
+Do that for a cover with his face, a quiz, meme, simple advice or explainer carousel, and a card posted by itself (its own folder and
+`cover-facts.json`). Every refusal that ends in v5 prints this command with the piece's own path.
+
+**A piece with no picture.** The wide covers need none in this look: `make_covers.py <piece> --wide` sets the headline alone.
+The carousel needs none when its facts say `"stills": {"carousel": false}` under `image_led`. A tall cover needs a picture in both looks, and
+v5's portrait of a licensed Commons person is the one that needs no other: choose v5 for that. Otherwise the receipt holds a brief for the missing still.
 
 ## The look in one paragraph
 
@@ -20,7 +36,7 @@ headline, a coloured strip down the side of a callout, a tilted receipt, glow, g
 
 ## Make one, start to finish
 
-**Read this first.** Covers can be made in this look today, by name. A finished carousel cannot: `carousel_make.py`
+**Read this first.** Covers can be made in this look today. A finished carousel cannot: `carousel_make.py`
 stops at "signed frames", because the two signed endings of the v5 Library draw differently on Linux (NOW.md, 23
 December). Krish lifts it, by checking those two endings on the computer where they were signed or by approving them
 again from a Linux render. Until then `make_piece.py` draws the slides for review only, with no receipt, and nothing
@@ -43,13 +59,13 @@ example/
 
 ```sh
 # 1. The covers, the thumbnails and the carousel's first slide, with covers.json beside them.
-python scripts/covers/make_covers.py <piece> --look news-bill --out <folder> --review-dir <another folder>
+python scripts/covers/make_covers.py <piece> --out <folder> --review-dir <another folder>
 
 # 2. The slides, for review (what works while the hold stands). The deck's "piece" is the same path as <piece>.
-python scripts/library/make_piece.py <piece> --set piece --look news-bill --deck <piece>/deck.json --out <folder>
+python scripts/library/make_piece.py <piece> --set piece --deck <piece>/deck.json --out <folder>
 
 # 3. The finished carousel with its receipt, once the hold is lifted. It does 1 and 2 itself and runs every check.
-python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --out <folder> --look news-bill
+python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --out <folder>
 ```
 
 ```sh
@@ -452,7 +468,7 @@ These handle files too, and nothing leaves by them:
 | It writes a private page or packet for a person to review, never a file to publish | `scripts/carousel_review.py`, `scripts/post-pack/pack_cover.py`, `scripts/post-pack/pack_review.py`, `scripts/velib/packet.py`, `scripts/velib/proof.py`, `scripts/velib/signoffs.py`, `scripts/velib/eyeline_review.py`, `scripts/velib/lab.py`, `scripts/calendar/make_calendar.py`, `scripts/standards_checkin.py`, `scripts/post-pack/plan_scene.py` |
 | It carries no picture of this look: words only, web addresses, the channel's own art, or another look's drawer | `scripts/post-pack/daily_note.py`, `scripts/pages/broadcast.py`, `scripts/channel-kit/build.py`, `scripts/channel-kit/profiles.py`, `scripts/pages/brand.py`, `scripts/pages/build.py`, `scripts/pages/receipt.py`, `scripts/pages/video_card.py`, `scripts/pages/skins/*` |
 | It hands its files to `send.py`, which asks, and which looks at the pictures set inside the email too | `scripts/produce_day.py`, `scripts/edition/edition.py`, `scripts/edition/template.py` |
-| It reads or records a file and sends none | `scripts/post-pack/visual_gate.py`, `scripts/post-pack/making.py`, `scripts/post-pack/board_materials.py`, `scripts/repeat_gate.py`, `scripts/post-pack/buttons_in_browser.py`, `scripts/check_skill_core.py`, `scripts/validate-skills.py`, `scripts/recover_research.py`, `scripts/gen-repo-map.mjs`, `scripts/windowless.ps1` |
+| It reads or records a file and sends none | `scripts/look.py`, `scripts/post-pack/visual_gate.py`, `scripts/post-pack/making.py`, `scripts/post-pack/board_materials.py`, `scripts/repeat_gate.py`, `scripts/post-pack/buttons_in_browser.py`, `scripts/check_skill_core.py`, `scripts/validate-skills.py`, `scripts/recover_research.py`, `scripts/gen-repo-map.mjs`, `scripts/windowless.ps1` |
 | It brings files in, or carries what already came from Drive | `scripts/post-pack/working.py`, `scripts/post-pack/photos.py`, `scripts/post-pack/recording_match.py`, `scripts/recordings-upload.ps1`, `scripts/library-sync.ps1` |
 | It makes part of a cut, before the cut is filed | `scripts/quick-edit/hyperframes_film.py`, `scripts/quick-edit/intro.py`, `scripts/quick-edit/kit.py`, `scripts/quick-edit/make.py`, `scripts/quick-edit/music.py`, `scripts/quick-edit/story_io.py`, `scripts/quick-edit/syncnet_fetch.py`, `scripts/velib/character_library.py`, `scripts/velib/clone_voice.py`, `scripts/velib/codex_route.py`, `scripts/velib/depth.py`, `scripts/velib/designlock.py`, `scripts/velib/faceflags.py`, `scripts/velib/fonts.py`, `scripts/velib/matte.py`, `scripts/velib/matte_pod.py`, `scripts/velib/maxine_pod.py`, `scripts/velib/sfx.py`, `scripts/rotate-runner-signing-key.ts` |
 
@@ -540,8 +556,14 @@ address itself. Neither passes through this repository's scripts.
 ## The switch
 
 `scripts/look.py` is the one resolver. In order: the look asked for by name (`--look news-bill`, `--look v5`, or
-`--legacy`); the look the piece's own receipt or spec already records; a receipt or spec with no look is v5; else
-the default in `config/look.json`. Two records of one piece that disagree are refused.
+`--legacy`); the look the piece states (`"look"` in its `cover-facts.json`, `style.look` in its spec); the look its receipts record,
+a receipt or spec with no look being v5; v5 for a piece whose own date is before 28 December 2026; else the default in
+`config/look.json`. Two records of one piece that disagree are refused, and so is a name that contradicts the piece: the
+message prints the command that changes the whole piece. A new video spec names its look (`style.look`, asked by `ve lint`);
+a signed spec that names none is v5 and draws as it was signed.
+
+At the hand-off (`scripts/post-pack/piece_manifest.py`) every still picture needs the receipt of the look it is drawn in. A v5
+piece whose receipts are not on the machine says `"look": "v5"` in SPEC, a SPEC checked before 28 December 2026 is v5, and a piece that holds pictures of both looks is refused.
 
 ## The faces
 
@@ -556,9 +578,9 @@ approves a picture of one. `font-rule.json` therefore still lists both of its en
 
 ## Covers and thumbnails
 
-`python scripts/covers/make_covers.py <piece> --look news-bill --out <folder>` draws the usual set (YouTube
+`python scripts/covers/make_covers.py <piece> --out <folder>` draws the usual set (YouTube
 1280x720, Substack 1200x630, vertical and tall 1080x1920, the carousel's first slide 1080x1350) under the usual
-names, with the usual `covers.json`, which also records `look` (a v5 receipt has no `look` key and is what it was). The builder is `scripts/covers/news_bill.py`;
+names, with the usual `covers.json`, which also records `look` (an older piece's v5 receipt has no `look` key and is what it was). The builder is `scripts/covers/news_bill.py`;
 its layouts, stylesheet and fit are in `scripts/covers/templates/news-bill/`. The v5 templates are untouched, and a
 v5 set is byte for byte what it was.
 
@@ -660,13 +682,13 @@ supplies also decide `light` on coral and lilac, whose own luminance is under th
 
 ## Carousels
 
-`python3 scripts/carousel_make.py <piece> --set piece --deck DECK.json --out <folder> --look news-bill` is still
+`python3 scripts/carousel_make.py <piece> --set piece --deck DECK.json --out <folder>` is still
 the one route. In this look `--set piece` is drawn as `piece-nb`, `good-news` as `good-news-nb` and `how-to` as
 `how-to-nb`; the deck names that twin set and its `carousel-nb-*` templates. **A story with no number** has its own order,
-`--set piece-words-nb --look news-bill`: `carousel-nb-document`, then `carousel-nb-why` three times, the same six slides and
+`--set piece-words-nb`: `carousel-nb-document`, then `carousel-nb-why` three times, the same six slides and
 the same templates. Its slide 2 stands alone, so its headline names its subject. Nobody has to find a number to have a
 carousel. The sets Krish was shown no picture of
-(simple advice, explainer, quiz, meme) have no twin and are refused by name in this look. They stay v5.
+(simple advice, explainer, quiz, meme) have no twin and are refused by name in this look, with the command that draws the whole piece in v5.
 
 Where it lives. The templates, their stylesheet and their registry are `docs/ve/cards/library/news-bill/`, a folder
 the v5 renderer never reads: `library.json`, `library.html` and `lock.json` are untouched, so the two locked endings
@@ -677,7 +699,7 @@ with the covers' own `bill.css` and `bill-fit.js`. Every template is status `pro
 
 **No carousel ships in this look while the carousel hold in NOW.md stands.** The v5 renderer checks the signed
 frames before any carousel; `carousel_make.py` runs the same check (`render.py --check-locks`) before it draws in
-this look, and stops at "signed frames" when it fails. `make_piece.py --look news-bill` alone draws the slides for
+this look, and stops at "signed frames" when it fails. `make_piece.py` alone draws the slides for
 review and gives them no receipt, and a carousel without a passing receipt cannot be approved.
 
 What the piece supplies, in `cover-facts.json` under `library` (nothing is invented, no template carries a word):
@@ -729,10 +751,12 @@ covers and passes all three through `carousel_layout.problems`.
 
 ## The weekly edition's preview
 
-`python3 scripts/edition/edition.py render <draft.json> --look news-bill --out <page.html>` draws the page he approves
-the Saturday edition from in this look (`scripts/edition/template.py`, approved from the picture email-weekly-edition).
-Left off, the preview is the plain one it was, and `config/weekly-edition.json` `template.approved` is still false:
-turning it on is his decision, with the look.
+`python3 scripts/edition/edition.py render <draft.json> --out <page.html>` draws the page he approves
+the Saturday edition from in this look (`scripts/edition/template.py`, approved from the picture email-weekly-edition), for an
+edition dated from 28 December 2026. `config/weekly-edition.json` `template.approved` lets it be drawn and does nothing else: it
+sends, files and approves nothing. An older edition stays the plain preview, and `--look v5` draws the plain one for any week.
+**The unattended Friday job draws the plain one, by name**: the page's headings are a card that a named person answers before it is filed, and
+nobody is there to answer it. A session with a person there draws this page, answers the card and files it.
 
 **Substack sends a plainer email, and the page says so above the edition.** Our HTML never reaches an inbox: Growth's
 step types the approved words into Substack's own editor, which sets them in its type on a white page. The words, links
@@ -758,7 +782,7 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 
 ## In a cut
 
-`style.look: "news-bill"` in the spec, and only that, gives a cut this look: its quiet caption (`news-bill-quiet`) and its
+`style.look: "news-bill"` in the spec, and only that, gives a cut this look (`ve lint` asks every new spec to name its look): its quiet caption (`news-bill-quiet`) and its
 landing card. The caption belongs to the look, so a spec that names it without the look is refused by `ve lint` and by
 compile. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
 question as a bill. On the tall frame its words keep to x 100 to 860 and end by y 1320, clear of every button and caption
@@ -791,24 +815,23 @@ and its band on his chin.
 - **Review pages.** A carousel or a pack made in this look is reviewed in it: `scripts/carousel_review.py` reads the
   look from the deck's set, `scripts/post-pack/pack_review.py` from the pack's `covers.json`. The pages, controls and
   words are the same; `pack_review_news_bill.css` is laid over `pack_review.css`.
-- **Not done, on purpose:** the content calendar, the channel kit and the quick-edit fallback stay on v5 until the
-  look is the default. They are listed here so nobody reports them as a fault.
+- **Not done, on purpose:** the content calendar's mocks, the channel kit and the quick-edit fallback stay on v5.
+  They are listed here so nobody reports them as a fault.
 
-## What is still Krish's, and what each yes changes
+## What his word of 28 December changed, and what is still his
 
-Nothing below is decided or edited here. Each needs his own typed words, recorded in the commit body as a ruling.
+Items 1 to 3 are done (Ruling, Krish, 2026-12-28: "put everything live"). Items 4 to 8 are as they were: nothing below them is
+decided or edited here, and each needs his own typed words, recorded in the commit body as a ruling.
 
-1. **The look becomes the default**, from the finished sheet of approved picture beside real render. Then, and only
-   then: `config/look.json` `default` to `news-bill`; `config/weekly-edition.json` `template.approved` and the edition's
-   default look; `config/caption-themes.json` moves the recommended caption; `_style.ts` offers it on the board; rows in
-   `config/retired-styles.json` for the v5 covers and slides it replaces. Pieces already made or signed stay v5.
-2. **The type rulings it replaces.** `config/floor-rulings.json` `brand_book_type` ("Use Anton for headlines, Fraunces
-   for the human line and DM Mono for evidence labels"), `covers_stop_scroll` and `wordmark_placement` (a full-bleed
-   photograph burning into ink, a cream headline, the V4 mark), the Fraunces-on-carousels entries in
-   `config/rejection-floor.json`, and his 1 December ruling that captions are set in Outfit. Until he says so,
-   `scripts/floor.py` keeps printing all of them, and this look disagrees with them on purpose.
-3. **The days' colours in the edition.** `config/brand-palette.json` keeps coral, butter and lilac for a climb. The
-   picture he approved colours Monday, Wednesday and Friday with them.
+1. **Done: the look is the default.** `config/look.json`; the edition's page (`config/weekly-edition.json`); the recommended
+   caption of a new piece (`config/caption-themes.json`, offered by `_style.ts` only on a piece in this look); and rows in
+   `config/retired-styles.json` (kind `default_look`) for the v5 covers and slides it replaces, which still draw older pieces and any piece that asks by name.
+2. **Done: the type rulings name this look.** `brand_book_type`, `covers_stop_scroll` and `wordmark_placement`, and the three
+   Fraunces-on-carousels standards, say what a new piece takes and keep their old words for a v5 piece (`config/floor-rulings.json`,
+   which `scripts/floor_rulings.py` applies over the floor; `config/rejection-floor.json` is not edited by hand). Captions
+   in Outfit (1 December) stay the rule of a v5 cut; a News Bill cut takes Epunda Slab. Nothing else on the floor moved.
+3. **Done: the days' colours in the edition** are the picture's: Monday butter, Wednesday lilac, Friday coral.
+   `config/brand-palette.json` keeps coral, butter and lilac for a climb in a video.
 4. **Each `carousel-nb-*` template by name**, so it can be locked. And the takeaway in mint, where his picture showed
    the series colour; and a how-to step showing the source's words in type, where his format asks for the real
    screenshot (`config/carousel-format.json`, `looks.news-bill.how_to`).
@@ -819,7 +842,8 @@ Nothing below is decided or edited here. Each needs his own typed words, recorde
    else, so the design did not change. What is left is the machine they were signed on, or files on it that were never
    committed, and the lock did not record which machine that was. The honest cure is to draw the two endings in one named
    environment and have him approve those frames again, by the steps in `LOCKING.md`. The lock itself stays an exact match.
-6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5.
+6. **Covers with his face.** He was shown one and it is not in the approved set, so those covers stay v5, and a piece that
+   takes one is v5 whole, because one piece is in one look.
 7. **The left edge of the inside slides.** Covers set their words from the left; inside slides are centred, because
    `config/carousel-layout.json` (his ruling of 15 Nov 2026) holds the centre of every line within 24 px of the middle.
    The slides now choose breaks whose lines reach both edges, where the two look the same, but a short quote line still

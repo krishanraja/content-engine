@@ -1,6 +1,7 @@
 """The weekly edition's preview in the News Bill look (Ruling, Krish, 2026-12-25: "The rest you can upgrade", approved
-from the rendered picture email-weekly-edition). Opt-in: edition.py render(look='news-bill') draws it; the default preview
-is unchanged (config/look.json, docs/ve/cards/library/NEWS-BILL.md).
+from the rendered picture email-weekly-edition). edition.py render() draws it for an edition dated from
+28 December 2026, when the look became the default (config/look.json, docs/ve/cards/library/NEWS-BILL.md). The day colours
+are the picture's: Monday butter, Wednesday lilac, Friday coral. config/brand-palette.json's order for a climb is a video's.
 
 This is the page he approves from, never the email. Substack takes no pasted HTML and sets the email in its own type, so
 readers get these words, links and pictures plainer than they look here, and the page says so above the edition.

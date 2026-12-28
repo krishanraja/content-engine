@@ -62,6 +62,23 @@ class FloorRulings(unittest.TestCase):
             self.assertIn('Two to five words per caption', out)
             self.assertNotIn('Two to four words per caption', out)
 
+    def test_the_carousel_typeface_standards_name_both_looks_and_keep_his_words(self):
+        """Ruling (Krish, 2026-12-28): "put everything live". Fraunces stays the rule of a v5 piece, word for word."""
+        raw = json.loads((ROOT / 'config/rejection-floor.json').read_text(encoding='utf-8'))['standards']
+        read = floor.load()['standards']
+        rulings = floor_rulings.load_rulings()['standards']
+        self.assertEqual(set(rulings), {'s198ca9a21b', 's1fef930774', 'sa73d07da47'})
+        for ref, ruling in rulings.items():
+            self.assertIn('put everything live', ruling['ruling'])
+            for field in ('never_beneath', 'check_before_delivery'):
+                self.assertTrue(read[ref][field].startswith(raw[ref][field]), ref)
+                self.assertRegex(read[ref][field], 'Fraunces.*Epunda Slab with Anton headlines, never a generic font like Arial')
+        doc = json.loads((ROOT / 'config/rejection-floor.json').read_text(encoding='utf-8'))
+        doc['standards']['s198ca9a21b']['never_beneath'] = 'Another wording.'
+        doc, problems = floor_rulings.apply(doc)
+        self.assertEqual(doc['standards']['s198ca9a21b']['never_beneath'], 'Another wording.')
+        self.assertTrue(any('s198ca9a21b' in p for p in problems))
+
     def test_a_new_wording_from_the_engine_is_reported_never_overwritten(self):
         doc = rebuilt_floor()
         doc['records'][CAPTIONS]['wanted_instead'] = 'Three words per caption.'

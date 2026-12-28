@@ -28,7 +28,11 @@ the 26 October split, the Canva lane (retired), the 28 October ruling that Growt
 memes and off-day posts, and the 19 November captions ruling. Read docs/GROWTH-HANDOFF.md, the contract. Do not build a
 social scheduler here; public posting authority stays with Growth's approved publishing route, not this repository.
 
-How assets are made: only from the locked v5 Library (26 Nov 2026), whose templates are the only artwork. Covers and
+Which look: a new piece is drawn in the News Bill, and a piece made or signed before 28 December 2026 stays v5 (Ruling, Krish,
+2026-12-28: "put everything live"; `docs/ve/cards/library/NEWS-BILL.md`). v5 is chosen by name for the whole piece with
+`python3 scripts/look.py --piece <piece> --look v5`, and a named person answers a News Bill set's cards before any file leaves.
+
+How assets are made: only from the Library, the News Bill's templates and the locked v5 ones (26 Nov 2026), which are the only artwork. Covers and
 thumbnails come only from `python scripts/covers/make_covers.py <piece> --out <folder>`; carousels only from
 `python scripts/library/make_piece.py <piece> --set <set>`, through `python3 scripts/carousel_make.py`, which enforces
 the carousel format (`config/carousel-format.json`) as refusals. `config/asset-routes.json` maps every asset kind to

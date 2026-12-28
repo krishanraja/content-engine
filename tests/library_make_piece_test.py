@@ -1,5 +1,7 @@
 """scripts/library/make_piece.py: a piece's facts become a Library carousel pack, covers and thumbnails are refused
 in favour of scripts/covers/make_covers.py, and the retired cover drawer refuses without --legacy. No browser: the renderer itself is exercised by the Library's gates."""
+import contextlib
+import io
 import json
 import subprocess
 import sys
@@ -90,7 +92,15 @@ class DeckPackTest(unittest.TestCase):
         path = self.base / 'deck.json'
         path.write_text(json.dumps(self.deck), encoding='utf-8')
         args = [str(self.base), '--set', 'explainer', '--deck', str(path), '--out', str(self.out), '--pack-only']
+        # The News Bill, a new piece's look, has no explainer: refused with the command that draws the whole piece in v5.
+        said = io.StringIO()
+        with contextlib.redirect_stderr(said):
+            self.assertEqual(make_piece.main(args), 1)
+        self.assertIn('scripts/look.py --piece', said.getvalue())
+        self.assertNotIn('look', json.loads((self.base / 'cover-facts.json').read_text(encoding='utf-8')))
+        args += ['--look', 'v5']
         self.assertEqual(make_piece.main(args), 0)
+        self.assertEqual(json.loads((self.base / 'cover-facts.json').read_text(encoding='utf-8'))['look'], 'v5')
         self.assertEqual(json.loads((self.out / 'library-pack.json').read_text()), pack)
         self.assertFalse((self.out / 'carousel').exists())
 

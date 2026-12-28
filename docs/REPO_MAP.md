@@ -3346,6 +3346,7 @@ The one state every item on a day is in (docs/PUBLISH_BOARDS.md, "Where everythi
 - `const RECIPES: BankRecipe[]`
 - `interface MotionModule`
 - `interface Look`
+- `function pieceLook(spec: Body | null | undefined, date: string | null | undefined): string`
 - `const CAPTIONS: Array<{ id: string } & CaptionTheme>`
 - `function motionBank(styles: unknown): MotionModule[]`
 - `function sampleUrl(layer: StyleLayerKey, id: string, samples: unknown = styleSamples): string | null`
