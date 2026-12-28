@@ -400,7 +400,7 @@ idea is left out, and counted under its code, when:
 | `lane_not_decided` | Nothing says which of the growth repository's lanes it belongs to ("Lanes", below) |
 | `source_missing` | It is good news with no https source, or a carousel whose past piece has an address the growth repository cannot name |
 | `source_date_missing` | It is good news, and the story its source tells has no recorded date, or more than one |
-| `source_old` | It is good news, and its source is dated more than 7 days before the week's Monday, or after the week's Sunday. This is the growth repository's own limit (`fresh_days` of `positive_news` in `vendor/makeyourmindup/mix.json`) |
+| `source_old` | It is good news, and its source is dated more than 21 days before the week's Monday, or after the week's Sunday. This is the growth repository's own limit (`fresh_days` of `positive_news` in `vendor/makeyourmindup/mix.json`) |
 | `same_name` | Its name in the package is the same as one he approved earlier |
 | `too_many_ideas` | The package already lists 200 ideas, the most the growth repository reads |
 

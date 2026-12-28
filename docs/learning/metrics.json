@@ -124,6 +124,27 @@
         "tested": 91,
         "open": 19
       }
+    },
+    {
+      "date": "2026-12-27",
+      "metrics": {
+        "items": 0,
+        "repeats": 0,
+        "repeat_rate": null,
+        "by_stage": {},
+        "modes": 0,
+        "repeating_modes": 0
+      },
+      "rounds": {
+        "pieces": 0,
+        "mean": null,
+        "one_round": 0
+      },
+      "register": {
+        "guarded": 130,
+        "tested": 94,
+        "open": 19
+      }
     }
   ]
 }

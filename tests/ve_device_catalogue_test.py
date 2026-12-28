@@ -36,15 +36,15 @@ class DeviceCatalogue(unittest.TestCase):
         self.assertIn(f'leaderboard: no entry in {dc.CATALOGUE}', self.edit(lambda d: d.pop('leaderboard')))
 
     def test_a_new_device_in_only_one_registry_is_caught(self):
-        found = self.edit(lambda d: d.update(bar_race={'verbs': ['enter']}), dc.DEVICES)
-        self.assertTrue(any(p.startswith('bar_race: registered in only one') for p in found))
-        self.assertTrue(any(p.startswith('bar_race: no entry') for p in found))
+        found = self.edit(lambda d: d.update(tide_chart={'verbs': ['enter']}), dc.DEVICES)
+        self.assertTrue(any(p.startswith('tide_chart: registered in only one') for p in found))
+        self.assertTrue(any(p.startswith('tide_chart: no entry') for p in found))
 
     def test_a_device_drawn_but_not_listed_is_caught(self):
         path = self.root / dc.REGISTRY
         text = path.read_text(encoding='utf-8')
-        path.write_text(re.sub(r'^  leaderboard:', '  bar_race: Leaderboard,\n  leaderboard:', text, flags=re.M), encoding='utf-8')
-        self.assertTrue(any(p.startswith('bar_race: registered in only one') for p in dc.problems(self.root)))
+        path.write_text(re.sub(r'^  leaderboard:', '  tide_chart: Leaderboard,\n  leaderboard:', text, flags=re.M), encoding='utf-8')
+        self.assertTrue(any(p.startswith('tide_chart: registered in only one') for p in dc.problems(self.root)))
 
     def test_an_entry_for_no_device_is_caught(self):
         found = self.edit(lambda d: d.update(ghost=d['headline']))
