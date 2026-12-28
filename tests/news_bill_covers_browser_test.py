@@ -248,14 +248,16 @@ class NewsBillCoversBrowserTest(unittest.TestCase):
         row = next(r for r in record["files"] if r["format"] == "substack")
         self.assertEqual([line.lower() for line in row["lines"][:2]], [line.lower() for line in fixed])
 
-    def test_a_picture_stays_when_only_a_line_break_is_weak_and_its_page_says_where_the_headline_is_from(self):
+    def test_a_picture_stays_when_only_a_line_break_is_weak_and_its_page_signs_our_headline_with_our_series(self):
         self.facts["cover"]["headline"] = ["When an AI agent does your shopping, who gets paid?"]
         self.facts["image_led"]["wide_headline"] = {}
         out, record = self.build({"wide": "number"}, ["wide"])
         self.assertEqual((record["families"]["wide"], record["issues"]), ("object", []))
         self.assertTrue(all(row["layout"] in ("full", "side") and row["picture"] for row in record["files"]), record["files"])
         for row in record["files"]:
-            self.assertIn("Source: The Journal, 9 April 2026", json.dumps(row["claims"]))
+            # The headline is ours, so no source stands under it (finishing list, 28 Dec 2026).
+            self.assertNotIn("The Journal, 9 April 2026", json.dumps(row["claims"]))
+            self.assertNotIn("Source:", json.dumps(row["claims"]))
 
     def test_a_quote_that_leaves_its_page_empty_gives_way_to_the_headline_and_says_so(self):
         self.without_a_picture_on_wide_covers()

@@ -177,6 +177,10 @@ def cutout_of(record):
 
 def check(path, record=None, base=None):
     """Everything about one picture that is refused before a page is drawn, its cut-out's file included. Returns its subject box."""
+    import cover_facts
+    said = " ".join(str((record or {}).get("license") or "").split())
+    if cover_facts.nasa_page((record or {}).get("file_page")) and said.casefold() != cover_facts.NASA.casefold():
+        raise ValueError(f'The picture {Path(path).name} is NASA\'s and is recorded as "{said}", which NASA does not say of it: write "{cover_facts.NASA}" in license.')
     check_cut(path, record)
     cut = cutout_of(record)
     if cut:

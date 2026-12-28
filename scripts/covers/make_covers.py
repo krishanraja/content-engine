@@ -374,9 +374,10 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                     proof = capture(get_browser, facts, base, ROOT / ".cache/image-led-proofs")
                     record["inputs"]["proof"] = {"source": spec, "file": proof.name, "sha256": digest(proof)}
             jobs = []
+            picture_of = lambda fmt, system: None if look == "news-bill" and news_bill.no_picture(facts, fmt) else stills.get(fmt) or stills.get(system)
             for system, family in families.items():
                 for fmt in (("youtube", "substack") if system == "wide" else ("vertical", "carousel")):
-                    html, logos = document(facts, base, fmt, family, stills.get(fmt) or stills.get(system), proof, look)
+                    html, logos = document(facts, base, fmt, family, picture_of(fmt, system), proof, look)
                     doc = stage / f"{fmt}.html"
                     doc.write_text(html, encoding="utf-8")
                     if review:
@@ -388,7 +389,7 @@ def build(facts_path, out, systems, assets=None, review=None, look=None):
                 dest.parent.mkdir(exist_ok=True)
                 family = families[system_of(fmt)]
                 if look == "news-bill":
-                    still = stills.get(fmt) or stills.get(system_of(fmt))
+                    still = picture_of(fmt, system_of(fmt))
                     try:
                         news_bill.check_still(facts, still, family, (fmt,))
                         problems, fitted, regions = bill_page(get_browser, facts, base, fmt, family, still, doc, dest, families.get("vertical"))

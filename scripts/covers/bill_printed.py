@@ -15,7 +15,8 @@ from cover_facts import SERIES
 
 # The page's own furniture: the same on every piece, or a date and a count. (The wordmark is a drawing, and has no text.)
 FURNITURE = ("makeyourmindup.ai", "makeyourmindup")
-DAY = re.compile(rf"(?:{'|'.join(map(re.escape, SERIES))}) (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{{1,2}} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)")
+DAY = re.compile(rf"(?:{'|'.join(map(re.escape, SERIES))}) (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \d{{1,2}} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+                 rf"|(?:{'|'.join(map(re.escape, SERIES))}), \d{{1,2}} (?:January|February|March|April|May|June|July|August|September|October|November|December) \d{{4}}")
 INLINE = {"span", "b", "strong", "i", "em", "a", "small", "q", "mark", "u", "s", "sub", "sup", "br", "wbr", "img"}
 UNSEEN = {"script", "style", "title", "desc", "template", "noscript"}
 VOID = {"br", "wbr", "img", "meta", "link", "input", "hr", "source", "area", "base", "col", "embed", "track"}

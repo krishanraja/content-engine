@@ -93,6 +93,10 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   from it must carry its licence, unless `share_alike_accepted` holds Krish's own words and their date. `made_for` keeps
   its own credit, and never excuses a licence written beside it: a record that names both is held to both. A field nobody
   reads is refused too, so no doubt can sit in one unseen.
+- **A picture of NASA's** is recorded as `NASA media usage guidelines`, with NASA first in `artist` and its page on nasa.gov.
+  NASA gives no licence and does not say "public domain": it says its content generally is not subject to copyright in the
+  United States, that NASA should be named as the source, and that a picture with a NASA logo or a NASA employee may need
+  clearance on a cover. The card asks a person to look for both, and any other licence on a nasa.gov picture is refused.
 - **Which one.** One subject that belongs to the story, whole, calm round its edges, with some white in it. The example's
   story is a contest to be number one, and its picture is a trophy. At 160 px a cover needs 10% clear colour and
   2.5% near white. The coral and butter bands give the colour; **under.the.hood's lilac counts as almost none**, so a
@@ -125,7 +129,9 @@ the meaning moved. The code cannot open a page, so whether the page says what th
   (or bring a larger file), record a cut-out, or choose another picture. No picture is ever drawn larger than its own pixels. The
   receipt's `picture` says which way each file used it, and its scale.
 - **One photograph, a subject for each shape.** The wide covers and the tall ones are different rooms. `stills.wide` and
-  `stills.carousel` may name the same file as `stills.existing` with a `subject` of their own.
+  `stills.carousel` may name the same file as `stills.existing` with a `subject` of their own. Where no crop of it fits the
+  first slide's low band, `"stills": {"carousel": false}` leaves the picture off that one slide: the headline, the figure and
+  the series with its date fill it. Only a number cover's first slide can go without.
 - **When one format is refused.** The others are still drawn and checked, and the ones that pass are copied to `drawn-not-filed/`
   beside the receipt, to look at. The receipt stays `held`, names the refused formats, and nothing of it can be filed until every
   format passes.
@@ -163,7 +169,7 @@ neither. A line within 10% of the width is set a little larger, so it lands on t
 | `image_led.proof_keep` | none | a list of runs of the quote's words that stay on one line together, when the chosen break parts them (`["stalking horse purchaser"]`). On a slide it is `quote.keep` |
 | `image_led.proof_mark` | one word | 60% of the quote. Always needed on an evidence or receipt cover |
 | `image_led.proof_caption` | the outlet and the date | about 40 characters on one line. Both must be the ones the named source's own entry in `sources` gives: a publisher or a date that is not there is refused |
-| `image_led.proof_by` | none | who said the quote, when it says "we", "I" or "our". The name must stand in `proof_caption` too |
+| `image_led.proof_by` | none | who said the quote: always when it is a named person's words, and whenever it says "we", "I" or "our". The name must stand in `proof_caption` too, or the set is refused. When the source's record does not hold the name, the card asks a person to check it |
 | `image_led.logo_names` | none | the company whose mark stands beside words that name nobody, when the story has several (see Logos) |
 | `image_led.figure.before` | the word the source puts in front of it | 16 characters, "Over" or "Up to". It stands small in front of the figure on every cover. Needed when the source says the number was passed: "exceeded 60 trillion" is printed "Over 60 TRILLION" |
 | `image_led.figure.value` | one figure | two lines: the figure, then its unit |
@@ -281,6 +287,7 @@ leave the name out. Code cannot be sure of the first word of a sentence, or of a
 two samples were false that way in December 2026. Each source in `sources` therefore says how its words were got, as an object with
 `"got": {"how": "copied", "by": "Ada Reed", "on": "2026-12-28"}`. `copied` means taken from the open page. Anything else, `typed` or no
 `got` at all, is said on the card in plain words ("these words may be from memory"). A record that names no reader or no day is refused.
+A long document takes `"page": "12 of 58"` too, and the card prints it. A PDF with none says "page not recorded".
 
 **The article beside our own words.** Give the piece its article: `"article": {"file": "<its text>", "link": "<where it is published>"}`. The card of our own words
 then links it and shows, under each line, the closest sentence in it, or "no sentence found". A shorter cover headline is compared with the
@@ -479,6 +486,8 @@ address itself. Neither passes through this repository's scripts.
 | `leaves out "DeepSeek", which says who or what the line of our own test is about` | Print the name on that page, or quote the whole line |
 | `and the published headline goes on` | The shorter headline claims more than the published one. Use the published words |
 | `the line under it does not name who is speaking` | Record who said it in `image_led.proof_by` or `quote.by`, and name them in the line under the quote |
+| `who said this, and the line under the quote is` | The record names the speaker and the cover does not: put the name first in `proof_caption`, or in the slide's `source` |
+| `which NASA does not say of it` | Write `NASA media usage guidelines` in `license` |
 | `Whoever sees the cover small reads it as Disney's` | The picture or the mark is one company's and the figure is another's. Use a figure about the first, or put the second in the large words |
 | `has a `got` that is not` | Write who read the page, how and on which day, as in "How the words were got" |
 | `This quote will not set evenly` | Choose a shorter or longer run of the source's words: `proof_quote_wide` on the wide covers, `cover.proof` on the tall ones, the slide's `quote` on a slide |
@@ -572,19 +581,21 @@ What a builder needs to know:
      A picture is given up only for a page that is refused, never because a line of the headline could break better.
   2. **The quote page**, when there is no such picture: the source's words across the full width over the headline's band. It is drawn only where
      its shortest line fills 85% of the measure and its lines fill half of the band (`make_covers.ACROSS`, `FILLED`).
-  3. **The headline page**, when neither will do: the headline alone on the series colour, as large as the gate lets it be, its source small under it.
+  3. **The headline page**, when neither will do: the headline alone on the series colour, as large as the gate lets it be, the series and its date small under it.
      Two lines that run from edge to edge are over the gate's `busy` limit, so the maker draws the largest size that passes, and there is ground round it.
 
   A `note` says which page was passed over and why. The quote beside its headline, a fourth page until 28 December, is gone: short lines left blank cream round it.
-- **A photograph's page says where its headline is from**, in one small line on a strip of paper ("Source: Fortune, 9 April 2026"), when the
-  piece names one source. An object cut out on cream takes no line.
+- **A source is named only where the cover carries what it says**: its figure, its quote or its fact. Under our own headline alone stands the
+  series and its date ("mind.the.gap, 6 November 2026"), on the headline page and on a strip of paper beside a photograph. "Source: AI for
+  Mortals" once stood under a headline that said "I tested both". An object cut out on cream takes no line.
 - **Evidence is the source's own words, set in type.** `cover_facts.source_quote`: `image_led.proof_quote`, else
   the proof's `alt` when it is written `<proof_caption>: <the source's line>`. A page that is only described has no
   evidence or receipt cover in this look, and the next family is picked. `image_led.proof_mark` names the clause
   that takes the solid block: words from the quote, always given, 60% of it at most. The block covers a full stop or a
   quote mark that follows the clause.
 - **Every quote stands in quotation marks, whole or cut**, on every cover and slide. A quote that says "we", "I" or "our" names who is speaking in
-  the line under it: record the name in `image_led.proof_by` (`quote.by` on a slide). Without it the set is refused.
+  the line under it: record the name in `image_led.proof_by` (`quote.by` on a slide). Without it the set is refused, and so is any quote whose
+  speaker is on record and not in that line. A long line takes two lines on a tall cover.
 - **A cut quote opens with dots** (`news_bill.cuts`): where the piece took a run out of a sentence, and where the recorded
   sentence itself starts in the middle.
 - **A quote on one line stands at 84 px or more on a wide cover.** A smaller one takes two larger lines where the

@@ -167,11 +167,11 @@ def _said(quote) -> str:
     return '\u201c' + '\u2026' * before + quote['words'] + '\u2026' * after + '\u201d'
 
 
-def _outlet(facts, line, source, item_id):
+def _outlet(facts, line, source, item_id, by=None):
     """The outlet and date printed beside a quote or a number, held to the named source's own entry."""
     sys.path.insert(0, str(ROOT / 'scripts' / 'covers'))
     import cover_facts
-    wrong = cover_facts.source_mismatch(line, (facts.get('sources') or {})[source])
+    wrong = cover_facts.source_mismatch(line, (facts.get('sources') or {})[source], by)
     if wrong:
         raise BillError(f'{item_id}.source: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise')
 
@@ -372,7 +372,7 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
         if unnamed:
             raise BillError(f'{item_id}.source: {unnamed}')
         routine.append(cover_facts.compare_line(quote['words'], text.get('source') or quote['source_entry'], [quote['source_entry'], quote['address']]))
-        mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']}), *crossed(f"{quote.get('by') or ''} {quote['words']}".strip())]
+        mine = [bill_truth.left_out_line('this slide', _said(quote), {'cut': quote['cut'], 'left_out': quote['left_out']}), bill_truth.small_start({'whole': quote['sentence']}), cover_facts.unnamed_in(quote.get('by'), sources[quote['source']]), *crossed(f"{quote.get('by') or ''} {quote['words']}".strip())]
         doubts += mine
         cards.append(bill_cards.card('quote', _said(quote), quote['sentence'], quote['source_entry'], quote['address'], mine[1:], credit=_typeset(text.get('source') or quote.get('outlet') or ''),
                                      got=bill_records.got_line(sources[quote['source']]), page=claim))   # the card marks what was left out
@@ -425,7 +425,8 @@ def _held_to_sources(facts, slide, item_id) -> tuple[list[str], list[str], list[
             cards.append(bill_cards.card('mark', name, doubts=[whose] if whose else [], adds=[name]))
     for photo in slide['images'].values():
         (routine if photo['credit'].get('file_page') else doubts).append(cover_facts.picture_line(photo['credit']))
-        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], seen=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or '', credit=_typeset(text.get('credit') or '')))
+        cards.append(bill_cards.card('picture' if photo['credit'].get('file_page') else 'made', photo['credit']['line'], seen=bill_picture.words(photo['subject']) if photo['subject'] else '', link=photo['credit'].get('file_page') or '', credit=_typeset(text.get('credit') or ''),
+                                     doubts=[cover_facts.picture_terms(photo['credit'])]))
     if text.get('prompt'):
         # The prompt is the largest type on its page, so it says something the page has not said yet.
         again = bill_truth.repeated(text['prompt'], ' '.join([text.get('step_1', ''), quote['words'] if quote else '', text.get('works', '')]))
@@ -554,7 +555,7 @@ def slides(facts: dict, base: Path, set_name: str) -> list[dict]:
             # The outlet and the date printed on a slide are the named source's own, whether they stand by a quote or a number.
             backed = (slide.get('quote') or slide.get('data') or {}).get('source')
             if slide['text'].get('source') and backed:
-                _outlet(facts, slide['text']['source'], backed, item_id)
+                _outlet(facts, slide['text']['source'], backed, item_id, (slide.get('quote') or {}).get('by'))
                 if slide.get('quote'):
                     slide['quote']['outlet'] = slide['text']['source']
             if 'why' in item['slots']:

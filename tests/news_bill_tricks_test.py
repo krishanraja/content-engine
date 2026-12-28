@@ -12,6 +12,7 @@ to a person in words; and what is allowed is drawn and read back from its pixels
 new row here.
 Runs in CI's browser job; without Playwright it skips here and fails there."""
 import copy
+import html
 import json
 import os
 from pathlib import Path
@@ -29,6 +30,7 @@ import bill_cards
 import bill_carousel as bc
 import figure_check
 import make_covers
+import news_bill
 from velib import compile as ve_compile
 
 try:
@@ -345,6 +347,35 @@ class Tricks(unittest.TestCase):
         ours = [line for row in records for one in row['claims'] if one['kind'] == 'own' for line in one['lines']]
         self.assertEqual(ours, ['They gamed it.', 'Nobody needed the tasks, only the tokens', 'The chart counted use.', 'Then the firm backed down', 'It shut the board.', 'Whatever you count, people learn to make.'])
         self.refused(self.slides({'carousel-nb-why': [{'headline_1': 'Then the firm backed down', 'body_1': 'It said sorry to Zuckerberg.'}]}), 'names Zuckerberg, and no source')
+
+    def test_our_own_headline_is_never_signed_with_somebody_elses_name(self):
+        # 24 October: "I tested both", which Krish wrote, stood over "Source: AI for Mortals, 6 October 2026".
+        def tested(facts, picture):
+            facts['sources'] = {'s1': {'title': 'Three assistants, the same jobs', 'publisher': 'AI for Mortals', 'date': '6 October 2026', 'url': 'https://www.aiformortals.co/blog/a'}}
+            facts['cover'].update(headline=['Can an agent run my life?', 'I tested both.'], proof={'source': 's1'})
+            facts['image_led'] = {'wide_headline': {'youtube': 'Can an agent run my life?'}, 'previous_published': facts['image_led']['previous_published'],
+                                  **({'stills': {'existing': dict(RECORD)}} if picture else {})}
+        for picture in (True, False):
+            with self.subTest(picture=picture):
+                record = self.cover(lambda f: tested(f, picture), last=EVIDENCE, systems=('wide',))
+                self.assertEqual(record['status'], 'passed', record['issues'])
+                for row in record['files']:
+                    self.assertNotIn('Mortals', json.dumps([row['claims'], row.get('lines')], ensure_ascii=False), row['file'])
+                page = news_bill.document(json.loads((self.base / 'cover-facts.json').read_text()), self.base, 'youtube', 'object',
+                                          self.base / 'scene.png' if picture else None, None, 'side' if picture else 'headline')[0]
+                self.assertNotIn('Mortals', page)
+                self.assertNotIn('Source:', page)
+                self.assertIn('mind.the.gap, 13 November 2026', html.unescape(page).replace('\xa0', ' '))
+
+    def test_a_first_slide_that_takes_no_picture_says_so_and_draws_none(self):
+        record = self.cover(lambda f: f['image_led']['stills'].update(carousel=False))
+        self.assertEqual(record['status'], 'passed', record['issues'])
+        slide, = [row for row in record['files'] if row['format'] == 'carousel']
+        self.assertFalse(slide.get('picture'))
+        self.assertNotIn('<img class="ph', self.bare_page())
+
+    def bare_page(self):
+        return news_bill.document(json.loads((self.base / 'cover-facts.json').read_text()), self.base, 'carousel', 'figure', None)[0]
 
     def test_a_logo_file_is_that_companys_and_has_a_clear_ground(self):
         self.refused(self.cover(lambda f: (f['cover'].update(rows=[{'name': 'Meta', 'logo': 'logos/google.png'}]))), "which is Google's")

@@ -42,7 +42,7 @@ import bill_records
 import bill_truth
 from bill_picture import cut_out
 from cover_outputs import OUTPUTS
-from cover_facts import (SERIES, WIDE_QUOTE, Wrong, coloured, compare_line, lines, logo_path, names_company, own_test, own_test_problem, source_entry, source_mismatch,
+from cover_facts import (SERIES, WIDE_QUOTE, Wrong, coloured, compare_line, lines, logo_path, names_company, own_test, own_test_problem, picture_terms, source_entry, unnamed_in, source_mismatch,
                          source_quote, stand_in, still_credit, still_entry)
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,7 +67,7 @@ SEEN_IN = {("side", "substack"): "0,130,0,0", ("full", "substack"): "0,130,0,130
 # series colour. The floor's edge is at the object's own foot, so no line runs behind it in mid air.
 SHELF = {"youtube": '<div class="abs onink" style="left:0;right:0;bottom:0;height:96px"></div>',
          "vertical": '<div class="abs" style="left:0;right:0;bottom:0;height:128px;background:var(--series)"></div>'}
-# The strip of paper a photograph's page prints the headline's source on: where it stands, and the width of its words.
+# The strip of paper a photograph's page prints the series and its day on: where it stands, and the width of its words.
 SOURCE_STRIP = {("full", "youtube"): ("flex:1 1 0;padding:0 44px", "width:620px"), ("full", "substack"): ("flex:0 0 72px;padding:0 128px", "width:944px"),
                 ("side", "youtube"): ("position:absolute;left:640px;right:0;bottom:0;height:96px;padding:0 40px", "width:396px"),
                 ("side", "substack"): ("position:absolute;left:636px;right:0;bottom:0;height:80px;padding:0 136px 0 36px", "width:392px;max-height:60px")}
@@ -296,17 +296,10 @@ def source_of(facts):
 
 
 def source_said(facts):
-    """The small line of the headline page: where the piece's evidence is from, or its series and its day when it names one source
-    for nothing it prints."""
-    art, sources = facts.get("image_led", {}), facts.get("sources") or {}
-    # A test of our own backs the one answer it tested, and never a whole headline.
-    sources = {key: entry for key, entry in sources.items() if not own_test(entry)}
-    if source_quote(facts) and (facts["cover"].get("proof") or {}).get("source") in sources:
-        return f"Source: {source_of(facts)[0]}"
-    entry = sources.get((art.get("figure") or {}).get("source")) or (next(iter(sources.values())) if len(sources) == 1 else None)
-    said = source_entry(entry)[0].partition(": ")[0] if entry is not None else ""
+    """The small line of a page that carries only our own headline: its series and its day. It never names a source, because nothing on
+    the page is that source's: "I tested both" stood over "Source: AI for Mortals", and reads as somebody else's test (28 December 2026)."""
     when = date.fromisoformat(facts["date"])
-    return f"Source: {said}" if said and len(said) <= 60 else f"{facts['subchannel']}, {when.day} {when:%B %Y}"
+    return f"{facts['subchannel']}, {when.day} {when:%B %Y}"
 
 
 def check_source(facts):
@@ -316,7 +309,7 @@ def check_source(facts):
     if entry is None:
         raise ValueError(f"cover.proof.source names no source of the piece ({', '.join(facts.get('sources') or {}) or 'none recorded'}): "
                          "a quote says where it is from, so the outlet, the date and the address can be checked.")
-    wrong = source_mismatch(line, entry)
+    wrong = source_mismatch(line, entry, facts.get("image_led", {}).get("proof_by"))
     if wrong:
         raise ValueError(f"image_led.proof_caption: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise.")
 
@@ -433,7 +426,7 @@ def shape_problems(facts, base, families):
                 words(fig, "sentence", "image_led.figure.sentence", "the source's own sentence that gives the figure, word for word")
     if isinstance(proof, dict) and proof.get("source") in sources and isinstance(art.get("proof_caption"), str) and art["proof_caption"].strip() and not source_quote(facts):
         # The source line is wrong whatever else is missing, and a wrong date or outlet is what a person needs to hear first.
-        wrong = source_mismatch(art["proof_caption"], sources[proof["source"]])
+        wrong = source_mismatch(art["proof_caption"], sources[proof["source"]], art.get("proof_by"))
         if wrong:
             out.append(f"image_led.proof_caption: {wrong}. Write the line from that entry, or correct the entry if the page says otherwise")
     stills = art.get("stills")
@@ -525,7 +518,8 @@ def still_position(facts, fmt, family):
 
 def picture_card(facts, base, path, fmt, whose, seen=""):
     """The card of the photograph on a page: the picture's own page is its source, and what must be seen in it is said beside it."""
-    return bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], link=whose.get("file_page") or "", seen=seen)
+    return bill_cards.card("picture" if whose.get("file_page") else "made", whose["line"], link=whose.get("file_page") or "", seen=seen,
+                           doubts=[picture_terms(whose)])
 
 
 def check_owner(facts, base, fmt, family, still):
@@ -565,8 +559,9 @@ def notes(facts, fmt, family, marked_with=None, lines=(), crossed=None):
         routine.append(compare_line(source_quote(facts), typeset(line), entry))
         known = sentence_of(facts, fmt)
         opens = bill_truth.small_start(known)
-        doubts += [bill_truth.left_out_line(fmt, quote_record(facts, fmt)["set"], known), opens]
-        cards.append(bill_cards.card("quote", quote_record(facts, fmt)["set"], known["whole"], *source_entry(entry), [opens, crossed], credit=typeset(line),
+        speaker = unnamed_in(facts["image_led"].get("proof_by"), entry)
+        doubts += [bill_truth.left_out_line(fmt, quote_record(facts, fmt)["set"], known), opens, speaker]
+        cards.append(bill_cards.card("quote", quote_record(facts, fmt)["set"], known["whole"], *source_entry(entry), [opens, crossed, speaker], credit=typeset(line),
                                      got=bill_records.got_line(entry), page=headline))   # the card marks what was left out
     elif family in ("figure", "number"):
         routine, doubts = check_figure(facts)
@@ -612,6 +607,12 @@ NEEDS_COLOUR = ("This series needs a coloured photograph for a number cover: its
 LIMITS = {"busy": ("busy", "the limit is under .42"), "colour": ("colour", "the floor is .10"), "contrast": ("contrast", "the floor is .55"),
           "light": ("light", "the floor is .025"), "cap_height_px": ("headline capitals in px", "the floor is 7"),
           "local_contrast": ("headline contrast", "the floor is 4.5")}
+
+
+def no_picture(facts, fmt):
+    """Whether the piece says its first slide takes no picture (`stills.carousel` is false): the slide's band is a third as tall as the
+    9:16 cover's, and a photograph that shows its subject whole on every other page may not fit it. Only a number cover's slide can."""
+    return fmt == "carousel" and ((facts.get("image_led") or {}).get("stills") or {}).get("carousel") is False
 
 
 def check_still(facts, path, family, fmts=("vertical", "carousel")):
@@ -924,17 +925,18 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
                     text_foot="46px" if first else "40px",
                     # Under a picture the headline starts at least a tenth of the page over the close's own last line.
                     photo_max="540px" if first else "none", words_flex="1" if first else "0")
-    if layout == "headline":
+    bare = fmt == "carousel" and family == "figure" and not still
+    if layout == "headline" or bare:
         data.update(source_said=escape(typeset(source_said(facts))))
     elif still:
         data.update(picture=picture(facts, base, still, fmt, family, layout), shelf=SHELF.get(fmt, "") if cut_out(still) else "",
                     picture_ground="paper" if cut_out(still) else "")
     if wide and family == "object":
-        # Over a photograph the headline stands on its source, as it does on the page without a picture. A cut-out has cream ground
-        # of its own round it, and takes no line.
+        # Over a photograph the headline stands on its series and its day, as it does on the page without a picture. A cut-out has cream
+        # ground of its own round it, and takes no line.
         line = source_said(facts) if still and not cut_out(still) and layout != "headline" else ""
         data.update(source_foot="0", source_strip="")
-        if line.startswith("Source: "):
+        if line:
             style, words = SOURCE_STRIP[layout, fmt]
             data.update(source_foot="96px" if fmt == "youtube" else "80px", source_strip=(
                 f'<div class="paper" style="{style};display:flex;align-items:center"><div class="slab bal" data-field="source line" data-min="26" data-fit="36" '
@@ -956,7 +958,9 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
         # The band a tall cover's headline leaves the quote: 72 px a line of 34 characters, and its source under it.
         data["quote_band"] = min(404, 116 + 72 * math.ceil(len(re.sub(r"<[^>]+>|&#?\w+;", "", said)) / 34))
         data.update(quote=said,
-                    source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])))
+                    source=escape(typeset(art.get("proof_caption") or cover["proof"]["tag"])),
+                    # A line that names who is speaking, their firm, the outlet and the day takes two lines on a tall cover.
+                    source_lines="max-height:96px;text-wrap:balance" if len(source_of(facts)[0]) > 56 else "max-height:60px;white-space:nowrap")
     if family in ("number", "figure"):
         fig = art["figure"]
         number = lines(fig["value"])
@@ -980,11 +984,13 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
             data.update(figure_rows=bill(amount if stack else [" ".join(amount)]), figure_room=(two if stack else one + 60) - lost * (fmt == "youtube"), figure_least=".3" if before else ".45",
                         figure_cap=two if stack else one, caption_fit=words)
         if family == "figure" and fmt == "vertical":
-            pair = bool(lead) and len(number) > 1
-            logos = lead if pair else []
             most = 200 if before else 236
+            # The mark stands beside a short numeral. First words that fill the page have no room for it, and stand as lines of one width.
+            beside = math.ceil(most * 100 / full_capital(number[:1], 100)) + 6
+            pair = bool(lead) and len(number) > 1 and beside <= 640
+            logos = lead if pair else []
             # The mark stands as near to the numeral as two words of the headline stand to each other, never at the far edge of the page.
-            data.update(figure_lead=bill(number[:1] if pair else number), lead_width=f"{math.ceil(most * 100 / full_capital(number[:1], 100)) + 6}px" if pair else "100%",
+            data.update(figure_lead=bill(number[:1] if pair else number), lead_width=f"{beside}px" if pair else "100%",
                         logo=company("flex:1 1 0;margin-left:52px;height:100%;-webkit-mask-position:left center;mask-position:left center") if pair else "",
                         # Beside the company's mark a short numeral has its companion already; alone, the caption joins it.
                         lead_least="" if pair else 'data-least=".7" data-beside="caption"',
@@ -992,7 +998,7 @@ def document(facts, base, fmt, family, still=None, proof=None, layout=None):
                         figure_rest=(f'<div data-box data-give="{min(290, full_capital(number[1:], 920))}" style="flex:0 0 auto;padding:32px 80px 0"><div class="bill fit" data-bill '
                                      f'data-under="28" data-max="290" data-min="110" data-gap="24" data-least=".7">{bill(number[1:])}</div></div>'
                                      if pair else ""))
-    body = Template((TEMPLATES / f"{'headline' if layout == 'headline' else family}-{'side-' if layout == 'side' else ''}{fmt}.html").read_text(encoding="utf-8")).substitute(data)
+    body = Template((TEMPLATES / f"{'headline' if layout == 'headline' else 'bare' if bare else family}-{'side-' if layout == 'side' else ''}{fmt}.html").read_text(encoding="utf-8")).substitute(data)
     fit = (TEMPLATES / "bill-fit.js").read_text(encoding="utf-8")
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>:root{{--W:{width}px;--H:{height}px;'
             f'--series:{colour}}}{stylesheet()}</style></head><body>{body}<script>{fit}</script></body></html>')

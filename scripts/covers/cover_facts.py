@@ -26,6 +26,11 @@ LICENCES = {name.casefold(): name for name in (
     "CC BY 3.0 Unported", "CC BY 4.0 International")}
 # What is made from one of these must carry its licence, so it also needs Krish's own words in share_alike_accepted.
 SHARE_ALIKE = {name.casefold(): name for name in ("CC BY-SA 1.0", "CC BY-SA 2.0", "CC BY-SA 2.5", "CC BY-SA 3.0", "CC BY-SA 4.0")}
+# NASA gives no licence and calls nothing public domain. It sets terms, so its pictures are recorded by the name of those terms, and
+# only from a page of its own: "generally are not subject to copyright in the United States", NASA named as the source, no endorsement.
+NASA = "NASA media usage guidelines"
+NASA_TERMS = ("NASA's guidelines say its pictures generally are not subject to copyright in the United States, that NASA should be named as the source, and that one "
+              "showing a NASA logo or a NASA employee may need clearance on a cover: check that this one shows neither, and that nothing beside it reads as NASA's approval")
 # What the license field may say of a picture that was bought, beside a whole paid_licence record. It is never editorial use.
 BOUGHT = {"paid licence": "", "royalty free": "", "royalty-free": ""}
 # Everything a picture's record may say. A field nobody reads is a doubt nobody sees.
@@ -217,11 +222,12 @@ def stand_in(address):
     return None
 
 
-def source_mismatch(line, entry):
+def source_mismatch(line, entry, by=None):
     """Why the outlet and date printed beside a quote are not the named source's own, or None when they agree.
 
     `sources` records a source as "Fortune, 9 April 2026: <its title>". The line under a quote must name that publisher
-    and no other date. A part of the line that is not the publisher ("Amazon memo, via CNBC") must be words of the entry."""
+    and no other date. A part of the line that is not the publisher ("Amazon memo, via CNBC") must be words of the entry, or the
+    name the piece records for whoever is speaking (`by`), which an entry seldom holds and a person is asked about (unnamed_in)."""
     title, _ = source_entry(entry)
     if not title:
         return "the piece records nothing about this source, so its outlet and date cannot be checked"
@@ -259,10 +265,19 @@ def source_mismatch(line, entry):
         owned = parts[0] <= whole
     if not owned:
         return f'"{line}" does not name the publisher the source\'s own entry names ("{title}")'
-    strange = sorted(word for part in parts for word in part - whole if part not in publishers)
+    speaker = {word for part in re.split(r"[,()]", _dates(str(by or ""))[1]) for word in _names(part)}
+    strange = sorted(word for part in parts for word in part - whole - speaker if part not in publishers)
     if strange:
         return f'"{line}" says "{" ".join(strange)}", which the source\'s own entry does not ("{title}")'
     return None
+
+
+def unnamed_in(by, entry):
+    """What to tell a person whose card signs a quote with somebody its source's entry does not name, or None."""
+    lacks = {word for part in re.split(r"[,()]", str(by or "")) for word in _names(part)} - _names(re.sub(r"[,():]", " ", source_entry(entry)[0]))
+    said = " ".join(line for line in ((entry.get("facts") or []) if isinstance(entry, dict) else []) if isinstance(line, str))
+    if by and lacks - _names(re.sub(r"[,():]", " ", said)):
+        return f"the line under the quote names {by}, and nothing recorded from the source does: check that the page gives these words to them"
 
 
 # First words of company names that are also plain words, so on their own they name nobody.
@@ -355,6 +370,10 @@ def still_credit(name, record):
                          "the same licence. Use one in the public domain, under CC0 or CC BY, or licensed; or give "
                          "Krish's own words accepting it, with their date, in share_alike_accepted.")
     named = named or share
+    if " ".join(licence.split()).casefold() == NASA.casefold():
+        if not nasa_page(page) or not re.match(r"NASA\b", artist):
+            raise ValueError(f"The photograph {file} is recorded under {NASA}, which covers a picture on NASA's own pages alone: give its page on nasa.gov, and NASA first in artist.")
+        named = NASA
     if not named:
         why = next((said for shape, said in WHY_NOT if shape.search(licence)), "is not one this look knows")
         raise ValueError(f"The licence of the photograph {file} ({licence}) {why}. Use a photograph in the public "
@@ -362,6 +381,17 @@ def still_credit(name, record):
                          "paid_licence (from, reference, date).")
     return {"line": f"Photo: {artist}, {named}", "file_page": page, "license": named, **({"made_for": made} if made else {}),
             **({"paid_licence": paid} if paid else {})}
+
+
+def nasa_page(address):
+    """Whether an address is a page of NASA's own."""
+    host = (urlsplit(str(address or "")).hostname or "").casefold()
+    return host == "nasa.gov" or host.endswith(".nasa.gov")
+
+
+def picture_terms(credit):
+    """What a person must look for in a picture used on its owner's terms and not under a licence, or ""."""
+    return NASA_TERMS if credit.get("license") == NASA else ""
 
 
 def picture_line(credit):

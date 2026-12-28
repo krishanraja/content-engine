@@ -60,7 +60,7 @@ class NewsBillCoversTest(unittest.TestCase):
                          {f"{family}-{fmt}.html" for family in news_bill.FAMILIES
                           for fmt in (("youtube", "substack") if family == "evidence" else ("youtube", "substack", "side-youtube", "side-substack")
                                       if family in cover_facts.FAMILIES["wide"] else ("vertical", "carousel"))}
-                         | {"receipt-side-carousel.html", "headline-youtube.html", "headline-substack.html"})
+                         | {"receipt-side-carousel.html", "bare-carousel.html", "headline-youtube.html", "headline-substack.html"})
         css = (TEMPLATES / "bill.css").read_text(encoding="utf-8")
         # Two faces only, both local: Anton for the bill and Epunda Slab for every other line.
         self.assertEqual(re.findall(r'@font-face\{font-family:"([^"]+)"', css), ["Anton", "Epunda Slab"])

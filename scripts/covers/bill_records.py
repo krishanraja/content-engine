@@ -27,15 +27,28 @@ def got_problem(entry):
     return None
 
 
+def page_line(entry):
+    """Where in a long document the words stand, as the card says it, or None for a source that is a page of its own. `page` is what the
+    record gives ("12 of 58"). A document with none says so, because nobody finds one sentence in 58 pages."""
+    if not isinstance(entry, dict) or own_test(entry):
+        return None
+    said = " ".join(str(entry.get("page") or "").split())
+    if said:
+        return f"page {said}"
+    return "page not recorded" if entry.get("document") or re.search(r"\.pdf(?:$|[?#])", str(entry.get("url") or ""), re.I) else None
+
+
 def got_line(entry):
-    """(what the card says of how a source's words were got, whether they were copied off the page) from its entry in `sources`."""
+    """(what the card says of how a source's words were got and where they stand in it, whether they were copied off the page) from its
+    entry in `sources`."""
     if own_test(entry):
         return "Read from the file of our own test, line by line", True
-    got = entry.get("got") if isinstance(entry, dict) else None
+    got, page = entry.get("got") if isinstance(entry, dict) else None, page_line(entry)
+    page = f"; {page}" if page else ""
     if not got:
-        return "Nobody recorded how these words were got", False
+        return f"Nobody recorded how these words were got{page}", False
     when = date.fromisoformat(str(got["on"]))
-    return f'{"Copied from the page" if got["how"] == "copied" else "Typed"} by {got["by"]}, {when.day} {when:%B %Y}', got["how"] == "copied"
+    return f'{"Copied from the page" if got["how"] == "copied" else "Typed"} by {got["by"]}, {when.day} {when:%B %Y}{page}', got["how"] == "copied"
 
 
 UNREAD = "these words may be from memory: nobody has recorded that they were copied from the page. Find them there, word for word"
@@ -92,10 +105,13 @@ FIRST = re.compile(r"(?<![^\W_])(?:I|we|our|ours|us|my|mine|me)(?![^\W_])(?!\.)"
 
 
 def speaker_missing(quote, signed, by, field):
-    """Why a quote that says "we" or "I" cannot be printed under this line, or None. A reader takes an unnamed "we" for the outlet's, or ours."""
+    """Why a quote cannot be printed over this line, or None: the record names who said it and the line does not, or it says "we" or "I"
+    and nobody is on record. A reader takes an unnamed "we" for the outlet's, or ours, and an unnamed judgement for the outlet's own."""
     first = next((hit[0] for hit in FIRST.finditer(str(quote)) if hit[0] != "US"), None)
-    if not first or by and bill_truth.places(by, signed):
+    if by and bill_truth.places(by, signed) or not (first or by):
         return None
+    if not first:
+        return f'{field} names {by}, who said this, and the line under the quote is "{signed}": put the name in it'
     return (f'the quote says "{first}", and the line under it does not name who is speaking. ' + (f'{field} names {by}, and the line is "{signed}": put the name in it'
             if by else f"Record who said it in {field}, and name them in the line under the quote"))
 

@@ -102,8 +102,8 @@ class Covers(unittest.TestCase):
         record = self.drawn()
         self.assertEqual(record['issues'], [])
         youtube = next(row for row in record['files'] if 'youtube' in row['file'] or row.get('format') == 'youtube')
-        # The line that says where the headline is from is ours as well (round ten): a person checks that it is from there.
-        self.assertEqual(own(youtube['claims']), ['Staff were fired.', 'Source: Fortune, 9 April 2026'])
+        # The line under our own headline is the series and its day, so nothing says that Fortune wrote it (finishing list, 28 Dec 2026).
+        self.assertEqual(own(youtube['claims']), ['Staff were fired.'])
 
     def test_a_company_the_sources_do_not_name_is_refused_in_a_line_with_no_number(self):
         for words in ('Google staff faked their AI use', 'GOOGLE STAFF FAKED IT', 'Altman gamed it.'):
