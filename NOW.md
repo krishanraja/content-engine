@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- The Instagram pointer export understands the backfilled claim labels. New or missing claim kinds surface as a count in the daily sync. (2026-12-29)
 - The weekly planner separates fresh inspiration from backfill and compares related stories across feeds with questions to check. (2026-12-29)
 - LORIMER passed the live overnight preflight. The read-only test now checks the role helper alongside its caller. (2026-12-29)
 - LORIMER owns both overnight cuts and the Monday board. SURFACE can stay offline. (2026-12-29)
@@ -48,19 +49,17 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - The News Bill is the look of every new Make Your Mind Up piece since 28 December 2026 (Ruling, Krish, 2026-12-28: "put everything live"). A piece made or signed before that day stays v5, and v5 is still there by name for a whole piece with `python3 scripts/look.py --piece <piece> --look v5`. Nothing is sent, posted, filed or approved by this change, and no card was answered. (2026-12-28)
 - The News Bill look Krish approved from pictures on 25 December is built beside v5, and since 28 December it is the default for new pieces (now-notes/2026-12-28-news-bill-default.md): covers and thumbnails, the piece, good-news and how-to carousels, the quiet caption, the landing card, the Saturday edition's preview, article figures and the private review pages. Until 28 December a piece took it only by name. The covers and slides were redrawn on 26 December because the first builds passed the gates by giving up what the pictures had; the approved compositions are back, every cover of the finished sample passes the 160 px gate, the vertical safe area and Substack's 3:2 crop, and its six-slide carousel passes the layout check with no finding, on limits nobody changed. No News Bill carousel can ship while the carousel hold of 23 December stands: `carousel_make.py` stops at the signed frames in this look too. (2026-12-25)
 - One of Krish's two home computers draws both approved video endings exactly, so carousel slides can be drawn there. The lock check answered `match` for both, and the probe said it paints on the graphics path (Windows 11 on an ARM64 processor, Chromium 156.0.8078.4). The slide command still crashed there, because it opened a second browser session while the lock check's own was open; that is fixed, and the normal command then drew five standard slides with sample words. No full carousel from a real story has been made there yet, and the cloud still cannot draw them. (2026-12-28)
-- Carousels still cannot be drawn in the cloud, because the two approved video endings come out different there. Git's records point to one of Krish's home computers as the place they were signed. The likeliest cause, not yet proven, is that its graphics card paints the faint grain differently: a graphics path moves the opening picture here by at most 2 levels of 255. The words Krish was given for the check on his computer could not run, because both commands refuse a report saved inside the project folder. The steps in `docs/ve/cards/library/LOCK-MISMATCH-LINUX.md`, "Check a home computer", replace them. (2026-12-28)
-- Krish said yes on 28 December to the racing bars with the year moved off the title, so all eight new video graphics may be used in videos. (2026-12-28)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-29 The board stops refilling Saturday at four stories. Drafts refuse conflicting looks and invalid covers. The production prompts, copy rules and test discovery are current. Evidence is in docs/plans/2026-12-29-engine-audit/README.md.
-Older lines: `docs/history/2026-12-29-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-29-NOW-moved-2.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Krish chooses the story for the first approved overnight run on LORIMER.
+- Next (2026-12-29): Review any new unknown claim labels on the next workbook refresh.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
