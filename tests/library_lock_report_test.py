@@ -208,5 +208,34 @@ class OneBrowserSession(LibraryCase):
         self.assertEqual(self.open, 0)
 
 
+class StillInputs(unittest.TestCase):
+    def test_pinned_artwork_matches_and_a_change_to_a_signed_input_stops_stills(self):
+        import still_lock
+        still_lock.verify_still_sources(LIBRARY)
+        inputs = still_lock.inputs(LIBRARY)
+        for name in ('lock.json', 'motion.js', 'library.html', 'Anton-Regular.ttf'):
+            key = next(k for k in inputs if k.endswith('/' + name))
+            with self.subTest(key=key), patch.object(still_lock, 'inputs', return_value={**inputs, key: 'changed'}):
+                with self.assertRaisesRegex(ValueError, 'STILL SOURCES FAILED'):
+                    still_lock.verify_still_sources(LIBRARY)
+
+    def test_no_motion_or_mixed_job_takes_the_still_path(self):
+        from still_lock import still_only
+        items = {'slide': {'family': 'carousel'}, 'card': {'family': 'social'},
+                 'clip': {'family': 'social', 'motion': {'tracks': ['one']}},
+                 'outro': {'family': 'video-wide'}}
+        args = dict(carousel_pack='pack', items=['slide', 'card'], motion=False, phone=False, alignment_only=False, check_only=False)
+        self.assertTrue(still_only(SimpleNamespace(**args), items))
+        for override in ({'motion': True}, {'items': []}, {'items': ['slide', 'unknown']},
+                         {'items': ['outro']}, {'items': ['clip']}, {'carousel_pack': None}):
+            with self.subTest(override=override):
+                self.assertFalse(still_only(SimpleNamespace(**{**args, **override}), items))
+
+    def test_standalone_source_check_cannot_be_combined_with_a_render(self):
+        with redirect_stderr(io.StringIO()), patch.object(sys, 'argv', ['render.py', '--check-still-sources', '--motion']):
+            with self.assertRaises(SystemExit):
+                render.main()
+
+
 if __name__ == '__main__':
     unittest.main()

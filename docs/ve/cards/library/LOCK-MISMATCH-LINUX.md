@@ -25,9 +25,8 @@ maintainer. None of it is applied.
 before FFmpeg touches them. `LOCKING.md` says to compare the browser build, the operating system, Playwright, the fonts
 and the Library inputs in that case. This page records each comparison and what it showed.
 
-The hold matters more than the two endings. `render.py --carousel-pack` checks the locks before it draws anything, so
-on a machine where they fail no carousel and no card can be made at all. That is every cloud machine tested. One of Krish's home
-computers passes since 28 December 2026 and can make them.
+**Update on 29 December 2026.** The hold now applies to motion and full exports. Still packs check their
+sources separately as described in [Locking](LOCKING.md). The original comparison below concerns video.
 
 ## What was tested, and what each test showed
 

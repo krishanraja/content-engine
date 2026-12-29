@@ -21,6 +21,7 @@ def report(found):
     if args.errors_json:args.errors_json.write_text(json.dumps(found,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
     raise SystemExit(bool(found))
 HERE=Path(__file__).resolve().parent
+subprocess.run([sys.executable, '-B', str(HERE/'render.py'), '--check-still-sources'], check=True)
 if args.no_lock_check:
     print('Skipped the lock check (--no-lock-check): run python render.py --check-locks where Playwright is installed.')
 else:

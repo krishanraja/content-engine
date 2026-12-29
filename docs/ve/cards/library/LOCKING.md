@@ -20,6 +20,18 @@ python render.py --check-locks
 
 The gate recaptures only the approved IDs into temporary storage. It reports every mismatch by ID and exits non-zero. Verification leaves the saved exports and approval records in place. With zero approvals it exits without capturing a frame. The round verifier, `python verify_static.py`, runs this gate too.
 
+### Still-only exports
+
+Krish approved separate still verification on 29 December 2026. `python render.py --check-still-sources`
+checks the artwork, registry, scripts, signed approval ledger and fonts against `still-sources.json` from
+`981b144a`. Text uses LF line endings. A missing or changed input stops the job. Review any intended change
+with the Library maintainer before updating the source list. Never regenerate it just to pass a failed check.
+
+A selected carousel or static social card pack and the News Bill carousel maker verify those inputs before
+drawing and again before delivery. Layout, ink, cover and editorial checks still apply. A video item, a motion
+request, a mixed or unbounded export and `--check-locks` keep the full frame check. A still result cannot
+certify a video. No signed frame hash changed.
+
 A round that revises an approved template must name its exact ID in its Markdown brief. Before editing, record that file as the unlock reason.
 
 ```text

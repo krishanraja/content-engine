@@ -1,0 +1,30 @@
+{
+  "reference": "981b144a",
+  "files": {
+    "assets/fonts/makeyourmindup/Anton-Regular.ttf": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab",
+    "assets/fonts/makeyourmindup/Anton-latin.woff2": "ef292c1899c75c14986d150109d1717fcddbd099d1fd7f4e84546ebf5ceec3f6",
+    "assets/fonts/makeyourmindup/Archivo-Variable.ttf": "0e094a7d3c7c4c25cf1310c4b30014f1dae9332220b1c2c88f4fa996f0b05053",
+    "assets/fonts/makeyourmindup/DMMono-Medium.ttf": "fd327daf461db87b44a87def475d251bf03b997f7c07d9680592d75dbbfaad0b",
+    "assets/fonts/makeyourmindup/DMMono-Regular.ttf": "55b4c98f123daebb3ed27947ba47b2af00554fc6284d639a540bcef5e6258ad2",
+    "assets/fonts/makeyourmindup/EpundaSlab-Variable.ttf": "a0e338c2514c6f6511466131b1dfb2cc20d03dfd408bbcd759fbca8ad3b1210c",
+    "assets/fonts/makeyourmindup/EpundaSlab-latin.woff2": "542081fb6135f7a155789dcb29cf3159b3b06353017f74ed2b1b3d6998163190",
+    "assets/fonts/makeyourmindup/Fraunces-Italic-Variable.ttf": "b24448c43702fac4ee856781d461a0dfba8d8e594b6e8e190234b75fed2c0e01",
+    "assets/fonts/makeyourmindup/Fraunces-Upright-Variable.ttf": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+    "assets/fonts/makeyourmindup/IBMPlexMono-Bold.ttf": "ac27abd6450a64dd94467580a02fe6235156d5b92f2926ebbc8e7489df64e0be",
+    "assets/fonts/makeyourmindup/IBMPlexMono-Medium.ttf": "a9b4c49bb299e05b5f6c481e7fb5e78943d2793249a0c8874ab574a2d1ea6755",
+    "assets/fonts/makeyourmindup/IBMPlexMono-Regular.ttf": "6a3412f058c7d8dfd9170c41e85ade48e5156ecb89356110ca57a0a27734af46",
+    "assets/fonts/makeyourmindup/IBMPlexMono-SemiBold.ttf": "d3c38e55c78f5b0f28009fddba4834ec503278936a5986032424c9bd2d23aa46",
+    "assets/fonts/makeyourmindup/Outfit-Variable.ttf": "fc7287273e66929776e2ba54f144fe699080bec29f61bf649d70d871468aeade",
+    "docs/ve/cards/library/alignment.js": "71453b1c94c3219e690829d0dd7f7af4c26f61debb6d5a6f8ac380cd352d5233",
+    "docs/ve/cards/library/edition.js": "4f62d360de2bb8d5cfcea21176edf9a605b27cced17d5fccf5c286582cbbd62f",
+    "docs/ve/cards/library/encode_motion.py": "2be8b13a3a2274c264849afa27292281d5716d2f6858a919384923370273cb3c",
+    "docs/ve/cards/library/font_metrics.py": "ce4a8611e1e0f945448ba04ba8e24d960d977220bf1b47f8bec33bd416b023c4",
+    "docs/ve/cards/library/frame_capture.py": "7053725f398b7eb57e0436bdca29ff43955393882a9b89a9b43bb378cd4b8a43",
+    "docs/ve/cards/library/imagery.js": "c204f14984da081d0010b6c758deebc9c811fe08c7eb9b3841aef2045955a222",
+    "docs/ve/cards/library/library.html": "893989034c83165330509ea85345cf7a320dbf373a96b43ee60b457f4b445e3b",
+    "docs/ve/cards/library/library.json": "2882e765cc7ad0ff4e1a53eed685d05f4bd9f48b67d9d69a27747e726ea30b52",
+    "docs/ve/cards/library/lock.json": "baceeeb96b43b1fe483878b9fcc7a2939eb8d3ef329d71bb0201a1fcb3067e7e",
+    "docs/ve/cards/library/motion.js": "68eadb4c8a36778a6e8d9ba40c2ebf6c7762f42ee04a4972cd8603d1fdcc4bc5",
+    "docs/ve/cards/library/review.js": "4f322407fc26f3f05dcc9021d8a65266e2b78a6c280923e44d447144c9f69a65"
+  }
+}

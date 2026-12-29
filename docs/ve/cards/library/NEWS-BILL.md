@@ -52,10 +52,9 @@ headline, a coloured strip down the side of a callout, a tilted receipt, glow, g
 
 ## Make one, start to finish
 
-**Read this first.** Covers can be made in this look on any machine. A finished carousel can be made on one: one of Krish's two home computers (Windows 11 on an ARM64 processor),
-where the two signed endings of the v5 Library match since the check of 28 December 2026. On a cloud machine `carousel_make.py` still
-stops at "signed frames", because those endings draw differently on Linux; `make_piece.py` draws the slides there for review only, with no
-receipt, and nothing drawn that way may be handed to Growth. No full carousel of a real story has been made on that computer yet, in either look.
+**Read this first.** A still carousel can be made in the cloud. Run the whole maker below. It checks
+the signed source inputs before drawing and before installation. Video continues to require the exact signed frames.
+The Windows ARM host passed that check on 28 December. Linux still paints the two endings differently.
 
 The worked example is a real piece, 13 November's "Meta staff were ranked by AI use. They gamed it.", in
 `docs/ve/cards/library/news-bill/example/`:
@@ -76,10 +75,10 @@ example/
 # 1. The covers, the thumbnails and the carousel's first slide, with covers.json beside them.
 python scripts/covers/make_covers.py <piece> --out <folder> --review-dir <another folder>
 
-# 2. The slides, for review (what works while the hold stands). The deck's "piece" is the same path as <piece>.
+# 2. The slides, for review. The deck's "piece" is the same path as <piece>.
 python scripts/library/make_piece.py <piece> --set piece --deck <piece>/deck.json --out <folder>
 
-# 3. The finished carousel with its receipt, once the hold is lifted. It does 1 and 2 itself and runs every check.
+# 3. The finished carousel with its receipt. It does 1 and 2 itself and runs every check.
 python3 scripts/carousel_make.py <piece> --set piece --deck <piece>/deck.json --out <folder>
 ```
 
@@ -566,7 +565,8 @@ address itself. Neither passes through this repository's scripts.
 | `outside the safe box`, `the words do not fit the page` | Shorten that slide's words |
 | `picture on 9% of the card` | Give the slide its picture, its bars or its logos |
 | `an empty band`, `% of the rows in the safe box are empty` | The message ends with what to change: a why slide takes a line of body text, a picture or one company in place of several; the evidence slide a shorter or longer run of the source, or a headline long enough for two lines; the number slide a longer support line or its source line |
-| `signed frames` | This machine draws the two signed endings differently, as every cloud machine does. Make the carousel on the home computer where they match, above |
+| `signed sources` | A pinned input changed. Compare with the reviewed version in `still-sources.json` and resolve it before drawing. |
+| `signed frames` | The video renderer differs. Draw video on the host where both endings match. |
 | `give the deck for this piece` | The deck's `piece` is not the path you gave, which a copied deck always shows: the message prints both paths, so change the deck's `piece` line |
 
 ## The switch
@@ -739,10 +739,8 @@ twins, the second order and the look's own rows are in `config/carousel-format.j
 and `config/asset-routes.json` (`commands.carousel.looks`), and `scripts/library/bill_carousel.py` draws the slides
 with the covers' own `bill.css` and `bill-fit.js`. Every template is status `proposed`.
 
-**A carousel ships only from a machine that draws the two signed endings exactly** (one home computer does, no cloud machine does). The v5 renderer checks the signed
-frames before any carousel; `carousel_make.py` runs the same check (`render.py --check-locks`) before it draws in
-this look, and stops at "signed frames" when it fails. `make_piece.py` alone draws the slides for
-review and gives them no receipt, and a carousel without a passing receipt cannot be approved.
+**A carousel requires a passing receipt.** The maker runs `render.py --check-still-sources` on the signed
+artwork inputs. It also measures the cover and every slide. Drawing review slides alone cannot issue the receipt.
 
 What the piece supplies, in `cover-facts.json` under `library` (nothing is invented, no template carries a word):
 
@@ -877,14 +875,8 @@ decided or edited here, and each needs his own typed words, recorded in the comm
 4. **Each `carousel-nb-*` template by name**, so it can be locked. And the takeaway in mint, where his picture showed
    the series colour; and a how-to step showing the source's words in type, where his format asks for the real
    screenshot (`config/carousel-format.json`, `looks.news-bill.how_to`).
-5. **The carousel hold.** The two signed endings differ when drawn on Linux, on main and here alike, so no cloud machine can make a
-   carousel in any look. On one of Krish's two home computers (Windows 11 on an ARM64 processor) both match since 28 December 2026, and the crash that
-   stopped slides there is fixed: five standard v5 slides with sample words were drawn there, and no full carousel of a real story yet. What was measured (`LOCK-MISMATCH-LINUX.md`): the frames already differ before any
-   video encoding; the opening frames hold no type, so the fonts are not the cause there; six browser versions draw those
-   frames to the same pixels, so the version is not either; and nothing committed to the Library since draws anything
-   else, so the design did not change. What is left is how the graphics
-   card paints the faint grain. The cure for the cloud is to draw the two endings in one named
-   environment and have him approve those frames again, by the steps in `LOCKING.md`. The lock itself stays an exact match.
+5. **Video endings.** The Linux frame mismatch is documented in `LOCK-MISMATCH-LINUX.md`. Video locks remain
+   exact. The separate check for stills is described in `LOCKING.md`.
 6. **Covers with his face.** He was shown one in this look and it is not in the approved set, so those covers are v5 beside the
    piece's own. The v5 one is new and he has not seen it. The question for him is what his face looks like in the News Bill.
 7. **The left edge of the inside slides.** Covers set their words from the left; inside slides are centred, because
