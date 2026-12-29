@@ -7,12 +7,15 @@ Read with `.agents/skills/plan-week/SKILL.md`, step 1 (the gather). Every block 
 
 Deep research is sometimes done and filed days or weeks before a week's own run (Krish, 2026-12-22: "Get my content
 engine all the head start that you possibly can"). `filed_research` lists every document on file for this week or one of
-its days that no idea on its board shows yet: its `id`, `day`, the short name of its idea (`ideas`), when it was filed
+its days that is still loose or belongs to an open idea: its `id`, `day`, the short name of its idea (`ideas`), when it was filed
 (`at`) and where to read it (`read`). Its title and note are left out on purpose, because `sources.json` is committed to
 a public repository. Until 23 December 2026 the run never looked, so work done ahead of a week would have gone unused.
 
 - **Read each one whole before you look for anything new**: `python3 scripts/engine.py GET "<read>" --full`. It is
-  finished work: sources opened, quotes copied, a second reader's check, and its weakest point said.
+  research input. Distinguish an unanswered question from a verified claim and check the original evidence.
+- Entries with `attached_to` name existing open cards. Read a shared document once. Use it to check those ideas
+  when they are in scope. Never create a copy, reopen a decision, or change an idea outside the requested days.
+  The instructions below about offering an idea and keeping its name apply only to loose documents.
 - **Offer an idea from each one that still holds.** It passes every rule any other idea passes: what he refused, no
   repeat, the mix, the trend's dates. Open the source of every figure you use again on the day, and look for anything
   newer: the document says when it was researched and what to watch.
@@ -112,3 +115,12 @@ with the receipts and note any failures or missing Friday file. A manual recover
 connection is `POST /api/inspiration/drops` with `{"action":"import_pending"}`. It checks only the
 named Markdown, costs no model call, and does not update the board. A failed check needs the file
 corrected or the scan retried. Keep the original and private identifiers out of the repository.
+
+## Turning news comparisons into an idea
+
+1. A change in a feed is a lead. Check the publication clock against intake and confirm tagging coverage. Two clocks measuring one topic count as one observation. The full comparison and replay method lives in the Observatory's `docs/NEWS_METHOD.md`.
+2. Use only publicly checkable sources and permitted counts. Never copy an open forecast, internal analysis, private pitch or the text of a restricted source into the board. Find the first producer for each event, capture dates and terms, and look for common reporting or words with unrelated meanings.
+3. Write a research question for a decision a reader has to make. Give a comparison, a plausible alternative and the missing observation that would change the answer. If both stories describe the same event, count it once. Reject a coincidence rather than filling a slot.
+4. Check the live week's model and prior weeks. Use the existing card rather than a duplicate. A research note can name multiple exact model document ids on one `idea: id1, id2` line. Read it back under each card's `read.research_docs` and check the gather lists a single pointer. Keep all private material out of the public repository.
+5. For a new idea, follow the usual lane, source, curation, repeat and judgement checks. A document can suggest an angle. Only Krish's approval moves an idea to production.
+6. After an authorised release compare qualified replies, source citations and sign-ups with recent pieces of the same format. Check for corrections and follow up on the named question. Never treat publishing performance as evidence that a forecast was correct.

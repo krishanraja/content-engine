@@ -293,7 +293,8 @@ def read_week(wk, call):
         outcomes = get(call, f'/api/board/{wk}/outcomes')
     except (FeedError, making.MakingError) as error:
         return {}, [], str(error)
-    return option_status(view, outcomes), filed_research(view), None
+    status = option_status(view, outcomes)
+    return status, filed_research(view, status), None
 
 
 def read_status(wk, call):
@@ -302,15 +303,34 @@ def read_status(wk, call):
     return status, error
 
 
-def filed_research(view):
-    """[{id, day, ideas, at, size, read}]: the research on file for the week that no idea on its board shows
-    (model.research_loose; docs/PUBLISH_BOARDS.md, "Research on an idea"), which is work done ahead of the run (Krish,
-    2026-12-22: "Get my content engine all the head start that you possibly can"). Never a title or a note: sources.json is
-    committed to a public repository, and the store gives both with the key."""
+def filed_research(view, status=None):
+    """One pointer per loose or open-idea document. No private title, note or body in the public gather."""
     model = view.get('model') if isinstance(view, dict) and isinstance(view.get('model'), dict) else {}
-    return [{'id': str(d['id']), 'day': d.get('day'), 'ideas': [str(x) for x in d.get('ideas') or []], 'at': d.get('at'), 'size': d.get('size'),
-             'read': f'/api/content-ideas/store?op=read&id={d["id"]}'}
-            for d in model.get('research_loose') or [] if isinstance(d, dict) and d.get('id')]
+    status = option_status(view, {}) if status is None else status
+    refs = {}
+
+    def add(doc, linked=None):
+        if not isinstance(doc, dict) or not doc.get('id'):
+            return
+        key = str(doc['id'])
+        ref = refs.setdefault(key, {'id': key, 'day': doc.get('day'), 'ideas': [] if linked else [str(x) for x in doc.get('ideas') or []],
+                                    'at': doc.get('at'), 'size': doc.get('size'), 'read': f'/api/content-ideas/store?op=read&id={key}'})
+        if linked and linked not in ref.setdefault('attached_to', []):
+            ref['attached_to'].append(linked)
+
+    for doc in model.get('research_loose') or []:
+        add(doc)
+    for idea in model.get('ideas') or []:
+        if not isinstance(idea, dict) or not isinstance(idea.get('read'), dict) or not idea.get('doc_id'):
+            continue
+        doc_id = str(idea['doc_id'])
+        match = OFF_KEY.match(doc_id)
+        key = (f'off:{match.group(1)}:{match.group(2).lower()}' if match
+               else 'idea:' + str(idea.get('piece_id') or '').lower())
+        if status.get(key) == 'open':
+            for doc in idea['read'].get('research_docs') or []:
+                add(doc, doc_id)
+    return list(refs.values())
 
 
 HUB_FIELDS = ('id', 'subsector', 'trend', 'date', 'source', 'url', 'headline', 'dek', 'why', 'companies', 'coverage',
@@ -1760,6 +1780,14 @@ def self_test():
                                                                                           {'doc_id': 'mon-1', 'piece_id': 'P1', 'why': 'open'}],
         'research_loose': [{'id': 'doc-1', 'title': 'Dossier: private title', 'note': 'private words', 'day': 'mon', 'ideas': ['who-keeps-it'],
                             'at': '2026-10-20T09:00:00Z', 'size': 900, 'where': 'day', 'by': 'someone'}]}}
+    linked = {'id': 'study', 'title': 'private', 'note': 'private', 'ideas': ['private'], 'content': 'private'}
+    sample = {'model': {'ideas': [{'doc_id': 'off-tue-a', 'why': 'open', 'read': {'research_docs': [linked]}},
+                                  {'doc_id': 'off-thu-b', 'why': 'open', 'read': {'research_docs': [linked]}}]}}
+    refs = filed_research(sample)
+    if len(refs) != 1 or refs[0].get('attached_to') != ['off-tue-a', 'off-thu-b'] or 'private' in json.dumps(refs):
+        problems.append('attached research must reach the gather once, by pointer only, naming both open cards')
+    if filed_research(sample, {'off:tue:a': 'approved', 'off:thu:b': 'rejected'}):
+        problems.append('attached research must not reopen an answered card')
     answers['/api/board/2026-10-26/outcomes'] = {'ok': True, 'outcomes': [{'doc': 'queue/mon-1', 'idea_id': 'P1', 'outcome': 'filed', 'decided_at': '2026-10-25T10:00:00Z'}]}
     # The curation mix in force, read once and stamped (Ruling, Krish, 2026-12-04: sliders replace the bans).
     answers['/api/board/mix?venture=publication'] = {'ok': True, 'mix': dict(mix_gate.curation.default_mix(), version=3, decided_by='Krish')}
