@@ -142,6 +142,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/inspiration/candidates`
 - `/api/inspiration/cards`
 - `/api/inspiration/drive-scan`
+- `/api/inspiration/drops`
 - `/api/inspiration/instagram-sheet`
 - `/api/inspiration/uses`
 - `/api/investigations/[run_id]/draft-check`
@@ -4046,6 +4047,21 @@ The inspiration board as ve reads it: a card by its id, the cards to offer for a
 - `async function readUses(db: any, ids: string[]): Promise<{ uses: Map<string, CardUse[]>; pending: boolean; error?: stri…`
 - `async function markPublished(db: any, pieceId: string, now: string): Promise<string | null>`
 
+### `apps/control-plane/api/inspiration/_drops.ts`
+
+- `async function processDrops(files: DriveFile[], now: Date, write: boolean)`
+
+### `apps/control-plane/api/inspiration/_markdown.ts`
+
+- `function dropKind(f: DriveFile)`
+- `type Item`
+- `function linksIn(line: string): string[]`
+- `function parseDrop(name: string, text: string): Item[]`
+- `const identity = (item: Item) =>`
+- `const key = (url: string) =>`
+- `function seedInput(item: Item, id: string, run: string)`
+- `function dropHints(row: Record<string, any>)`
+
 ### `apps/control-plane/api/inspiration/_prompt.ts`
 
 The reading brief for a folder full of screenshots.
@@ -4118,6 +4134,10 @@ What the Drive scan decides, with no Drive, no model and no database.
 ### `apps/control-plane/api/inspiration/drive-scan.ts`
 
 - `export default withContentRun('inspiration_scan', handler)`
+
+### `apps/control-plane/api/inspiration/drops.ts`
+
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
 
 ### `apps/control-plane/api/inspiration/instagram-sheet.ts`
 

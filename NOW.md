@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- The two-hour scan handles the weekly digest and one-off pitches in the normal ideas pool. A receipt records each story, and the Observatory can check dated digest links without reading pitch text. (2026-12-29)
 - The test video reached the Growth reader with its designed cover. Both live boards are readable. The inspiration sheet ends on 21 December and January needs three more fresh meme templates. Both signed endings still differ on Linux. (2026-12-29)
 - A new piece's Substack cover is drawn as the 51 covers that went live on home.makeyourmindup.ai on 28 December 2026 are: 1800 by 1200, two flat sheets with the headline on one and the person of the story, a framed piece of the source or the companies' marks on the other. A piece with no picture now has a YouTube, a tall and a first-slide cover from its companies' marks. Nothing is posted, filed or approved by this change, no limit moved, and a v5 piece draws as before. (2026-12-28)
 - The News Bill is the look of every new Make Your Mind Up piece since 28 December 2026 (Ruling, Krish, 2026-12-28: "put everything live"). A piece made or signed before that day stays v5, and v5 is still there by name for a whole piece with `python3 scripts/look.py --piece <piece> --look v5`. Nothing is sent, posted, filed or approved by this change, and no card was answered. (2026-12-28)
@@ -54,7 +55,7 @@ Older lines: `docs/history/2026-12-28-NOW-moved-4.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): The ideas session should refresh the sheet and replace the three removed January memes with new options that pass the humour check before Krish picks.
+- Next (2026-12-29): Read the live receipts after deployment, recover pending files and compare the results to the 4 January gather.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
