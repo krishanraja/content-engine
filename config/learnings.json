@@ -3524,6 +3524,26 @@
           "how": "the rule every card for a new data graphic is written from"
         }
       ]
+    },
+    {
+      "id": "check-still-sources-keep-video-locks",
+      "on": "2026-12-29",
+      "krish": "Yes, separate still-only exports and keep video locks exact",
+      "why": "Linux draws the signed endings differently. Requiring those video frames for a still blocked the whole carousel.",
+      "means": "Verify the pinned artwork inputs for still packs. Keep exact signed frames for video and mixed exports.",
+      "status": "encoded",
+      "encoded": [
+        {
+          "file": "tests/library_lock_report_test.py",
+          "contains": "test_no_motion_or_mixed_job_takes_the_still_path",
+          "how": "The still route excludes motion and mixed jobs."
+        },
+        {
+          "file": "tests/news_bill_carousel_test.py",
+          "contains": "test_the_one_route_checks_the_signed_sources_before_it_draws_in_this_look",
+          "how": "A changed source stops News Bill before the first drawing."
+        }
+      ]
     }
   ]
 }

@@ -677,9 +677,18 @@ class NoRouteBypassesTheCheck(unittest.TestCase):
         self.assertEqual(sorted(runners), ['scripts/carousel_make.py', 'scripts/post-pack/asset_routes.py', 'scripts/velib/cards.py'])
 
     def test_the_make_route_checks_the_deck_before_it_draws(self):
-        src = (ROOT / 'scripts' / 'carousel_make.py').read_text(encoding='utf-8')
-        self.assertIn('import carousel_check', src)
-        self.assertLess(src.index('carousel_check.problems(deck)'), src.index("_run(_argv(route['carousel']"))
+        for look in ('v5', 'news-bill'):
+            with self.subTest(look=look), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'deck.json'
+                deck = piece_deck()
+                path.write_text(json.dumps(deck), encoding='utf-8')
+                run = mock.Mock()
+                with mock.patch.object(carousel_check, 'problems', return_value=['deck check refused']) as check:
+                    with self.assertRaisesRegex(carousel_make.Refused, 'deck check refused'):
+                        carousel_make.make(deck['piece'], 'piece', path, Path(tmp) / 'out',
+                                           run=run, root=fake_root(tmp), look=look)
+                check.assert_called_once_with(deck)
+                run.assert_not_called()
 
     def test_every_carousel_asset_kind_routes_through_the_make_route(self):
         import asset_routes

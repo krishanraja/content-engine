@@ -88,6 +88,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--lock', metavar='ID', help='Record approval for this template and its exact frames')
     mode.add_argument('--unlock', metavar='ID', help='Withdraw an approval and retain the reason')
+    mode.add_argument('--check-still-sources', action='store_true', help='Verify the signed source inputs for stills only')
     mode.add_argument('--check-locks', action='store_true', help='Verify only approved templates')
     parser.add_argument('--report', type=Path, help='With --check-locks, write a new private JSON report outside this checkout')
     mode.add_argument('--changed', action='store_true', help='Render missing or changed item exports')
@@ -106,7 +107,7 @@ def main():
     if (not args.lock and (args.approved_by is not None or args.words is not None)
             or not args.unlock and args.reason is not None):
         parser.error('Approval metadata belongs to --lock and the withdrawal reason to --unlock')
-    locking = args.lock or args.unlock or args.check_locks
+    locking = args.lock or args.unlock or args.check_locks or args.check_still_sources
     if ((locking or args.changed) and (args.alignment_only or args.carousel_pack or args.check_only)
             or locking and (args.motion or args.phone)):
         parser.error('Select one lock, render or review job')
@@ -114,6 +115,11 @@ def main():
         parser.error('--items selects templates for a --carousel-pack render')
     if not locking and not args.changed and args.rasterizer=='resvg' and not args.alignment_only:
         parser.error('Use resvg with --changed, --lock or --alignment-only')
+    from still_lock import still_only, verify_still_sources
+    if args.check_still_sources:
+        verify_still_sources(HERE)
+        print('Still sources match. Video frames were not checked.')
+        return
     from render_inputs import load_registry, active_items
     from render_lock import guard, ledger, verify, change_lock
     from render_cache import export
@@ -172,7 +178,10 @@ def main():
                 export(HERE,OUT,'browser',book,capture,full=draw,
                        phone=args.phone,motion=args.motion,only_motion=args.motion)
             else:
-                if book['locked']:
+                still = still_only(args, items)
+                if still:
+                    verify_still_sources(HERE)
+                elif book['locked']:
                     verify(book['locked'],items,capture,HERE/'.scratch/library')
                 # A story pack may replace photos and copy on an approved template.
                 target = OUT
@@ -181,6 +190,8 @@ def main():
                     target = OUT/'packs'/pack_id
                     print(f'Story pack outputs: {target}',flush=True)
                 draw(target)
+                if still:
+                    verify_still_sources(HERE)
 
 
 @contextmanager

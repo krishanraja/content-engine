@@ -74,15 +74,15 @@ headless model run or a template engine. The Studio's old carousel commands are 
    order in `docs/ve/cards/library/ART-DIRECTION.md`. Use licensed photos first. Where that guide allows a still
    through the Codex plugin, depict the specific object without generated people, readable logos or text.
    Keep credits with the evidence and use no badges.
-3. **Run the one maker** from the checkout root on a host where the Library locks verify.
+3. **Run the one maker** from the checkout root with the signed source check.
 
    ```sh
-   python3 docs/ve/cards/library/render.py --check-locks
+   python3 docs/ve/cards/library/render.py --check-still-sources
    python3 scripts/carousel_make.py "$piece" --set "$set" --deck "$deck" --out "$out"
    ```
 
-   The maker calls `scripts/library/make_piece.py` for slide 2 through the close, then `scripts/covers/make_covers.py`
-   for slide 1 and `covers.json`. A missing Library, failed lock, fixed sample data or missing input stops the run.
+   For News Bill, `scripts/covers/make_covers.py` draws slide 1 and records its measurements in `covers.json`.
+   Then `scripts/library/make_piece.py` sizes slide 2 through the close against that cover. v5 draws the inside slides first. A missing Library, failed lock, fixed sample data or missing input stops the run.
    Review the refusal before trying again. Never draw replacement cards elsewhere.
 4. **Inspect the result.** The maker checks the fitted cover headline, the cover receipt and the actual numbered PNGs,
    then runs the repeat gate. Inspect every slide at full size and at 390 px. Check the approved copy against the
@@ -203,8 +203,7 @@ one is v5 when it is chosen for the whole piece (`python3 scripts/look.py --piec
 explainer, quiz and meme sets need. `--set piece`, `good-news` and `how-to` are drawn as
 `piece-nb`, `good-news-nb` and `how-to-nb` from `docs/ve/cards/library/news-bill/`, and the deck names those sets and
 their `carousel-nb-*` templates. Every count and size above still holds, and the layout bars are unchanged. Its
-templates are `proposed`, and the route checks the signed frames before it draws in this look too, so the carousel
-hold holds it as well. A story with no number runs as `--set piece-words-nb`, which opens on the source's own words. Each
+templates are `proposed`. The route checks the same signed source inputs for both looks. A story with no number runs as `--set piece-words-nb`, which opens on the source's own words. Each
 figure, quote and picture is a card that a named reader answers before `scripts/post-pack/build.py` files the set. What the piece supplies, and how the slides differ from the pictures he approved:
 `docs/ve/cards/library/NEWS-BILL.md`, "Carousels".
 
@@ -219,9 +218,7 @@ with its clip (`social-meme-video`) still has no command and is listed as a gap,
 card is one image with a route (Ruling, Krish, 2026-12-17: build the single-image command): `python
 scripts/library/make_piece.py <piece> --card social-quote` (the 4:5 feed card; `social-receipt` is the wide one), filled
 by the same rules as a carousel, the producer's own page as the evidence and a label naming that producer
-(`config/asset-routes.json` kinds `sourced-news-card` and `sourced-news-card-wide`). Like every Library render, it runs
-where the Library's locks verify (`render.py --check-locks`): a host whose renderer paints the locked templates
-differently is refused before anything is drawn. Off-day voiceover shorts, and meme videos, take the video engine's route in a
+(`config/asset-routes.json` kinds `sourced-news-card` and `sourced-news-card-wide`). A still card checks the same signed source inputs as a carousel. Any filmed card also requires the full frame verification. Off-day voiceover shorts, and meme videos, take the video engine's route in a
 content-engine session: the session writes the script and the signed spec, Codex builds the devices and plates from
 cards, `ve` renders, and a separate reviewer watches and listens before it is called ready (`docs/ve/ENGINE.md`,
 `docs/ve/RUNBOOK.md`). The voice is an ElevenLabs voice from `config/voice-bank.json` (his Krish v2 voice by default,

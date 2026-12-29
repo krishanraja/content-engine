@@ -5,7 +5,7 @@ Ruling (Krish, 2026-12-25): "The rest you can upgrade". What these hold: the loo
 v5's in their own folder and share no name with them; the registry, config/carousel-format.json and
 config/asset-routes.json agree; a set is drawn in this look only when asked or when the piece's own records say so;
 every word is the piece's own and escaped; evidence names a source of the piece; bars draw only a sourced number the
-slide states; the templates carry none of the things the look bans; and the one route checks the signed frames
+slide states; the templates carry none of the things the look bans; and the one route checks the signed sources
 before it draws in any look. The drawn pixels are checked in tests/news_bill_carousel_browser_test.py."""
 import hashlib
 import copy
@@ -165,7 +165,7 @@ class SwitchTest(unittest.TestCase):
         with self.assertRaisesRegex(bc.BillError, 'name the v5 set'):
             bc.twin('piece-nb', 'v5')
 
-    def test_the_one_route_checks_the_signed_frames_before_it_draws_in_this_look(self):
+    def test_the_one_route_checks_the_signed_sources_before_it_draws_in_this_look(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             deck_file = tmp / 'deck.json'
@@ -174,14 +174,14 @@ class SwitchTest(unittest.TestCase):
 
             def run(argv, **_):
                 calls.append([str(part) for part in argv])
-                held = any('--check-locks' in part for part in calls[-1])
-                return type('Done', (), {'returncode': 1 if held else 0, 'stdout': '', 'stderr': 'LOCK FAILED video-wide-outro'})()
+                held = any('--check-still-sources' in part for part in calls[-1])
+                return type('Done', (), {'returncode': 1 if held else 0, 'stdout': '', 'stderr': 'STILL SOURCES FAILED: motion.js'})()
 
             with self.assertRaises(carousel_make.Refused) as refused:
                 carousel_make.make('docs/plans/x', 'piece', deck_file, tmp / 'out', run=run, look='news-bill')
             self.assertEqual(len(calls), 1)
             self.assertIn('docs/ve/cards/library/render.py', calls[0])
-            self.assertIn('Stopped at signed frames', str(refused.exception))
+            self.assertIn('Stopped at signed sources', str(refused.exception))
             receipt = json.loads((tmp / 'out/carousel-receipt.json').read_text(encoding='utf-8'))
             self.assertFalse(receipt['passed'])
             self.assertEqual((receipt['look'], receipt['set']), ('news-bill', 'piece-nb'))
@@ -200,7 +200,7 @@ class SwitchTest(unittest.TestCase):
             (Path(tmp) / 'covers.json').write_text('{"look": "news-bill"}', encoding='utf-8')
             self.assertEqual(look_of(tmp), 'news-bill')
 
-    def test_the_route_passes_the_look_to_both_makers(self):
+    def test_news_bill_draws_the_cover_first_and_passes_the_look_to_both_makers(self):
         fmt = cf.rules()
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
@@ -215,9 +215,9 @@ class SwitchTest(unittest.TestCase):
             with self.assertRaises(carousel_make.Refused):
                 carousel_make.make('docs/plans/x', 'piece', deck_file, tmp / 'out', run=run, look='news-bill')
             self.assertEqual(len(calls), 3)
-            self.assertEqual(calls[1][1], fmt['route']['carousel'][1])
-            self.assertIn('piece-nb', calls[1])
-            self.assertEqual(calls[2][1], fmt['route']['covers'][1])
+            self.assertEqual(calls[1][1], fmt['route']['covers'][1])
+            self.assertEqual(calls[2][1], fmt['route']['carousel'][1])
+            self.assertIn('piece-nb', calls[2])
             for call in calls[1:]:
                 self.assertEqual(call[-2:], ['--look', 'news-bill'])
 

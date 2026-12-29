@@ -68,7 +68,8 @@ The [September archive](../editions/README.md) retains the original checked body
 historical figures and unpublished status. Local Chromium and Firefox tests cover
 small screens, keyboard use and blocked storage.
 
-**Production artwork is held on the tested Linux host.** Both approved Library outro
+**Video ending checks still fail on the tested Linux host.** Stills use a separate source check as of 29 December 2026.
+Both approved Library outro
 hashes differed, including with the original signing revision. A separate five-slide
 explainer preview triggered 19 layout refusals. The fixed closing site line measured
 27 px of ink against a 35 px floor. Keep the signed frames and thresholds intact.

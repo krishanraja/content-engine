@@ -47,8 +47,8 @@ line broken, ask him first; a new device goes to the Library first, never into o
 
 ## Steps
 
-Check the drawing machine first with `python3 docs/ve/cards/library/render.py --check-locks`. If either ending
-differs, prepare and check the deck here. Draw on a machine that matches both endings. Keep the signatures intact.
+Run `python3 docs/ve/cards/library/render.py --check-still-sources` before drawing stills. A source mismatch
+stops the export. Only video jobs require the exact signed frames on this machine. Keep both signatures intact.
 
 1. Read the brief, the reader (`references/reader.md`), the inspiration cards he ticked and
    `python3 scripts/floor.py --format carousel`.
@@ -56,7 +56,7 @@ differs, prepare and check the deck here. Draw on a machine that matches both en
    shapes; pass `python3 scripts/carousel_check.py DECK.json`. The two older deck schemas are retired and refused.
 3. Make it only with `python3 scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder>`: it
    checks the deck, calls `scripts/library/make_piece.py <piece> --set <set>` and `scripts/covers/make_covers.py`
-   by path, checks the drawn slides and writes `carousel-receipt.json`. Absent Library: stop and say "the v5 Library
+   by path, checks the drawn slides and writes `carousel-receipt.json`. News Bill draws the cover first to size inside headlines. Absent Library: stop and say "the v5 Library
    is not on this checkout yet"; never another renderer, never a Codex carousel card (`ve card` refuses the kind).
    It then runs the repeat gate on the slides (`python3 scripts/repeat_gate.py --format carousel`, receipt
    `repeat-gate.json`): a failed check for a correction he gave twice or more, traced to his words, stops the run; a

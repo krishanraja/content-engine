@@ -60,6 +60,7 @@ RECOVERY = {
     'dependencies': ('Library maintainer', 'Check that both Library and cover tools are present on this checkout.'),
     'deck': ('Editor', 'Match the piece, set and text slots to the deck before drawing any slides.'),
     'library': ('Library maintainer', 'Check the Library refusal below. Keep the previous images aside.'),
+    'signed sources': ('Library maintainer', 'Run python3 docs/ve/cards/library/render.py --check-still-sources and reconcile the changed artwork with the reviewed source.'),
     'signed frames': ('Library maintainer', 'Run python3 docs/ve/cards/library/render.py --check-locks --report <new-private-file.json> on the signing host. Preserve the signed hashes.'),
     'cover': ('Cover maker', 'Check the fitted cover words, source and measured cover receipt together.'),
     'slide set': ('Editor', 'Rebuild the complete deck in a fresh output folder. Never mix slides across runs.'),
@@ -171,6 +172,8 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         with tempfile.TemporaryDirectory(dir=out.parent, prefix='.carousel-') as folder:
             stage = Path(folder)
             rec = _draw(piece, set_name, Path(deck_path).resolve(), stage, out, run, gate, fmt, held, report, look)
+            if look != 'v5':
+                _run([sys.executable, '-B', 'docs/ve/cards/library/render.py', '--check-still-sources'], run)
             held['stage'] = 'installation'
             _record(stage / target.name, rec)
             _install(stage, out, Path(target.name))
@@ -181,6 +184,8 @@ def make(piece, set_name, deck_path, out, run=subprocess.run, root=ROOT, gate=re
         stage_name = held.get('stage', 'installation')
         if stage_name == 'library' and ('LOCK FAILED' in str(error) or 'Lock check failed' in str(error)):
             stage_name = 'signed frames'
+        if 'STILL SOURCES FAILED' in str(error):
+            stage_name = 'signed sources'
         owner, action = RECOVERY[stage_name]
         held.update(passed=False, stage=stage_name, owner=owner, next_action=action, problems=[str(error)])
         _record(target, held)
@@ -211,12 +216,16 @@ def _draw(piece, set_name, deck_path, stage, out, run, gate, fmt, held, report, 
     # Said to both makers, so the slides and the cover are in one look. A piece dated before the switch is v5 with nothing said.
     asked = ['--look', held['look']] if held.get('look') else []
     if look != 'v5':
-        # The v5 renderer checks the signed frames before any carousel. A set drawn beside it is held to the same
-        # check, so a carousel hold on the signed frames holds every look.
-        _run([sys.executable, '-B', 'docs/ve/cards/library/render.py', '--check-locks'], run)
-    _run(_argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)] + asked, run)
-    held['stage'] = 'cover'
-    _run(_argv(route['covers'], piece=piece, out=stage) + asked, run)
+        # News Bill stills use their own renderer. Check the same source baseline as a v5 still pack.
+        _run([sys.executable, '-B', 'docs/ve/cards/library/render.py', '--check-still-sources'], run)
+    # News Bill sizes inside headlines from the actual cover. The v5 pack still precedes its cover.
+    jobs = {
+        'library': _argv(route['carousel'], piece=piece, set=set_name, out=stage) + ['--deck', str(deck_path)] + asked,
+        'cover': _argv(route['covers'], piece=piece, out=stage) + asked,
+    }
+    for job in (('library', 'cover') if look == 'v5' else ('cover', 'library')):
+        held['stage'] = job
+        _run(jobs[job], run)
     held['stage'] = 'slide set'
     slides = sorted(stage.glob(route['slides_glob']))
     paths = [str(p) for p in slides]
