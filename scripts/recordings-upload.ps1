@@ -64,7 +64,7 @@ ENGINE_BASE_URL, else the one scripts/engine.py uses. It authenticates with the
 runner's own bearer, read from Windows Credential Manager through
 scripts/get-credential.ps1 exactly as the runner reads it, and never shows it.
 
-Once each Saturday after 18:00 local, a pass also runs the overnight preflight
+Each Saturday after 18:00 local and on reassignment, a pass runs the overnight preflight
 (scripts\overnight\preflight.ps1, plan Wave 1: the clock's "Sat 18:00
 Preflight" row), with no window. It only reads: whether this machine could run
 the overnight production unattended (Claude Code installed, never started,
@@ -143,7 +143,7 @@ $PreflightRetryMinutes = 20
 $PreflightFailedHours = 48
 $script:Preflight = $null
 # The overnight run (scripts\overnight\overnight.py, plan Wave 2, W2.6): started by his Titles press, once a week, as this
-# machine's role (MINDMAKE_OVERNIGHT_ROLE: primary or standby); what this machine last started is kept here.
+# machine's role from config/overnight.json. What this machine last started is kept here.
 $OvernightScript = Join-Path $RepoRoot 'scripts\overnight\overnight.py'
 $OvernightStatePath = Join-Path $StateRoot 'overnight.json'
 $script:Overnight = $null
@@ -1095,7 +1095,19 @@ function Test-PreflightDue($Last, [DateTime]$Now) {
 function Invoke-Preflight {
   $last = Read-JsonFile $PreflightStatePath
   $script:Preflight = $last
-  if ((Test-PreflightDue $last (Get-Date)) -and (Test-Path -LiteralPath $PreflightScript -PathType Leaf)) {
+  $role = Get-OvernightRole
+  $previousRole = [string](Get-Field (Get-Field $last 'report') 'role')
+  if (-not $role) { $role = 'none' }
+  # Refresh on reassignment, even midweek. A machine asleep on Saturday checks on waking.
+  $checked = ConvertTo-UtcTime ([string](Get-Field $last 'at'))
+  $refresh = $role -ne $previousRole -or ($role -eq 'primary' -and
+    ($null -eq $checked -or ([DateTime]::UtcNow - $checked).TotalDays -ge 7))
+  # A local codex_home.py build writes the Studio settings. Recheck after that repair.
+  if ($role -eq 'primary' -and $null -ne $checked -and (Get-Field $last 'failed') -contains 'codex_profile') {
+    $settings = Join-Path $env:USERPROFILE 'Documents\MindmakeVideoStudio\runtime\codex-home\config.toml'
+    if ([System.IO.File]::GetLastWriteTimeUtc($settings) -gt $checked.AddSeconds(1)) { $refresh = $true }
+  }
+  if (($refresh -or (Test-PreflightDue $last (Get-Date))) -and (Test-Path -LiteralPath $PreflightScript -PathType Leaf)) {
     Write-Log 'the Saturday overnight preflight is running (scripts\overnight\preflight.ps1: it reads, and changes nothing)'
     # Under Continue, as every child here runs: Windows PowerShell turns a line on stderr into an error under Stop.
     $previous = $ErrorActionPreference
@@ -1116,7 +1128,7 @@ function Invoke-Preflight {
         schema_version = 1; kind = 'overnight_preflight'; at = $at
         local_date = $now.ToString('yyyy-MM-dd', [System.Globalization.CultureInfo]::InvariantCulture)
         ok = $false; failed = @('preflight_stopped')
-        report = [pscustomobject][ordered]@{ at = $at; ok = $false; failed = @('preflight_stopped') }
+        report = [pscustomobject][ordered]@{ at = $at; role = $role; ok = $false; failed = @('preflight_stopped') }
       }
     }
     $attempt = 1
@@ -1127,26 +1139,15 @@ function Invoke-Preflight {
     if ([bool](Get-Field $result 'ok')) { Write-Log 'the Saturday overnight preflight passed: this machine could run the overnight production unattended' }
     else { Write-Log "the Saturday overnight preflight failed: $(@(Get-Field $result 'failed') -join ', ') (preflight.json beside this log says why)" }
   }
-  if ($null -ne $script:Preflight -and -not [bool](Get-Field $script:Preflight 'ok')) {
+  if ($role -eq 'primary' -and $null -ne $script:Preflight -and -not [bool](Get-Field $script:Preflight 'ok')) {
     $at = ConvertTo-UtcTime ([string](Get-Field $script:Preflight 'at'))
     if ($null -ne $at -and ([DateTime]::UtcNow - $at).TotalHours -lt $PreflightFailedHours) { Add-Problem 'preflight_failed' }
   }
 }
 
 # ---- the overnight run ---------------------------------------------------------
-# Plan Wave 2, W2.6: "His titles press tells the engine. The home runner starts the overnight run on the primary
-# computer, and the standby computer takes the shorts." No Claude runs on a timer (Ruling, Krish, 2026-10-29: "FYI, I
-# want zero Claude routines. No Claude schedules of any kind in this architecture"): this pass, already polling the
-# engine every five minutes with no window, asks scripts\overnight\overnight.py due from Saturday to Monday noon, and
-# once every picked day of the week has its Titles press it starts the run once, as this machine's role, with no window
-# (Krish, 2026-10-28: "HIDE ALL CONSOLE POP UPS FOREVER"). A machine with no role set starts nothing. The run's own
-# record rides on every lane report after, as codes and times only. Nothing here stops a pass.
-
-function Get-OvernightRole {
-  $role = ([string](Get-Setting 'MINDMAKE_OVERNIGHT_ROLE')).Trim().ToLowerInvariant()
-  if (@('primary', 'standby') -contains $role) { return $role }
-  return $null
-}
+# The roster assigns both cuts and the board to the primary. A standby never starts the run.
+. (Join-Path $PSScriptRoot 'overnight\role.ps1')
 
 function Test-OvernightWindow([DateTime]$Now) {
   # Saturday, Sunday, or Monday before noon: when a Titles press can start the night.
@@ -1174,8 +1175,12 @@ function Read-LastJson([string]$Text) {
 
 function Invoke-Overnight {
   $role = Get-OvernightRole
-  if (-not $role -or -not (Test-Path -LiteralPath $OvernightScript -PathType Leaf) -or -not (Test-Path -LiteralPath $StudioPython -PathType Leaf)) { return }
-  if (Test-OvernightWindow (Get-Date)) {
+  if ($role -ne 'primary' -or -not (Test-Path -LiteralPath $OvernightScript -PathType Leaf) -or -not (Test-Path -LiteralPath $StudioPython -PathType Leaf)) { return }
+  $report = Get-Field $script:Preflight 'report'
+  $at = ConvertTo-UtcTime ([string](Get-Field $report 'at'))
+  $ready = (Get-Field $report 'role') -eq $role -and (Get-Field $report 'ok') -eq $true -and
+    $null -ne $at -and $at -le [DateTime]::UtcNow -and ([DateTime]::UtcNow - $at).TotalDays -lt 7
+  if ($ready -and (Test-OvernightWindow (Get-Date))) {
     $due = Invoke-StudioPython @($OvernightScript, 'due', '--json')
     $answer = Read-LastJson $due.out
     $week = [string](Get-Field $answer 'week')

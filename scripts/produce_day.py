@@ -59,6 +59,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -77,9 +78,7 @@ import plan_files  # noqa: E402
 TZ = ZoneInfo('America/New_York')  # system_config.operator_timezone (docs/CADENCE.md)
 SERIES = {0: 'follow_the_money', 2: 'under_the_hood', 4: 'mind_the_gap'}
 SHAPE = {'long': '16x9', 'short': '9x16'}
-# --cut: one cut of the two, for the overnight run (scripts/overnight/overnight.py: the primary computer makes the long
-# cuts and the standby the shorts, plan Wave 2, W2.6). Both kits are still built, since the music is sized to the long
-# cut as it will run; only the named cut is rendered, filed and recorded. None makes both.
+# The overnight run makes one cut at a time. Both kits are built because music is sized to the long cut.
 ONLY = None
 
 
@@ -146,7 +145,7 @@ def the_piece(when):
         for item in (series.get('scheduled') or series.get('in_flight') or []):
             if item.get('scheduled_for') == when.isoformat() and item.get('id'):
                 return item['id']
-    raise Stop(f'no piece is scheduled for {when:%A %-d %B}')
+    raise Stop(f'no piece is scheduled for {when:%A} {when.day} {when:%B}')
 
 
 def plan_of(piece):
@@ -199,7 +198,7 @@ def takes(piece, wait_minutes):
             return found
         missing = ', '.join(c for c in ('long', 'short') if c not in found)
         if time.time() >= deadline:
-            raise Stop(f'no take of the {missing} cut reached the engine by {datetime.now(TZ):%-I:%M %p}: '
+            raise Stop(f'no take of the {missing} cut reached the engine by {datetime.now(TZ):%I:%M %p}: '
                        'drop it at the top of the Video Engine Inbox and press Run workflow (produce-day) again')
         log(f'waiting for the {missing} take (the Inbox lane places it within about ten minutes)')
         time.sleep(300)
@@ -622,6 +621,14 @@ def bound_folder(piece):
 
 
 def file_and_record(post_path, piece, rendered, thumb, work):
+    # send.py walks the whole folder. Never send the previous cut or a held receipt alongside this cut.
+    if len(rendered) == 1:
+        with tempfile.TemporaryDirectory(dir=work, prefix='send-') as folder:
+            return _file_and_record(post_path, piece, rendered, thumb, work, Path(folder))
+    return _file_and_record(post_path, piece, rendered, thumb, work, work / 'send')
+
+
+def _file_and_record(post_path, piece, rendered, thumb, work, staged):
     post = plan_files.load_post(post_path)
     # One piece, one folder (Krish, 2026-11-18: "bound to the piece in a bullet proof way"): the bound folder wins over
     # the one the post's subject names; a piece nothing bound yet is bound to this one once its cuts are sent.
@@ -629,7 +636,6 @@ def file_and_record(post_path, piece, rendered, thumb, work):
     folder = bound or plan_files.pack_folder(post)
     subject = post.get('subject') or folder
     names = delivery_names(folder, subject)
-    staged = work / 'send'
     staged.mkdir(parents=True, exist_ok=True)
     cuts = {}
     for cut, src in rendered.items():
@@ -685,7 +691,7 @@ def main():
     ap.add_argument('--dry-run', action='store_true', help='everything up to the plans; nothing rendered, sent or recorded')
     ap.add_argument('--file-only', action='store_true',
                     help='file and record the cuts an earlier run made here, once their receipts pass the delivery gates')
-    ap.add_argument('--cut', choices=sorted(SHAPE), help='make, file and record this cut only (the overnight run splits the two between the computers)')
+    ap.add_argument('--cut', choices=sorted(SHAPE), help='make, file and record this cut only (the overnight run makes each cut separately)')
     a = ap.parse_args()
     global ONLY
     ONLY = a.cut
@@ -701,13 +707,13 @@ def main():
             raise Stop(off)
         work = WORK_ROOT / f'{when.isoformat()}-{piece[:8]}'
         work.mkdir(parents=True, exist_ok=True)
-        log(f'{when:%A %-d %B}: piece {piece}, plan {post_path.parent.name}')
+        log(f'{when:%A} {when.day} {when:%B}: piece {piece}, plan {post_path.parent.name}')
         made = making(piece).get('video_assets') or []
         made = {v.get('cut') for v in made if isinstance(v, dict)} if isinstance(made, list) else set(made)
         if all(c in made for c in wanted()) and not a.dry_run and not a.redo:
             # Already made (a run started by hand earlier, as on 13 October for
             # Wednesday): the scheduled run never makes a day's videos twice.
-            log('both cuts are already on the record; nothing to do')
+            log('the requested cuts are already on the record; nothing to do')
             return 0
         if a.file_only:
             rendered = made_cuts(work)
@@ -730,13 +736,17 @@ def main():
         # Nothing is written on the board: the video step is on the record now, so
         # Control Center's done-check sweep closes an earlier stop's item by itself
         # (closes_on video), and a new item about a step already done is refused.
-        log(f'both cuts are in 3 Posts/{folder}/3 Video and on the record')
+        log(f'Filed {", ".join(rendered)} in 3 Posts/{folder}/3 Video and on the record')
         # Made is not reviewed: this item stays until someone has looked at both
         # review sheets frame by frame and closed it (produce-video, "Never call a
         # video good without watching it").
+        review = (f'Watch the {ONLY} cut and check "review - {ONLY} cut.png" in 3 Posts/{folder}/3 Video.'
+                  if ONLY else f'Watch both cuts and check both review sheets in 3 Posts/{folder}/3 Video.')
         board(f'videos-review-{when.isoformat()}', 'in_progress', f'Review {when:%A}\'s videos before posting',
-              f'Both cuts are made. Look at "review - long cut.png" and "review - short cut.png" in 3 Posts/{folder}/3 Video, '
-              'every frame, before anyone calls them ready.', piece, closes_on=None)
+              review + ' Check every frame before calling the videos ready.', piece, closes_on=None)
+        if ONLY:
+            # The overnight Critic needs the local video. Only report it after delivery checks and filing succeed.
+            print(json.dumps({'file': str(rendered[ONLY])}))
         log('done')
         return 0
     except (Stop, engine.NoKey, engine.Unreachable, plan_files.PlanFilesError) as e:

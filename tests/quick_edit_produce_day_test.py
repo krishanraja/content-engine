@@ -4,6 +4,7 @@ given the exact file. Ruling (Krish, 2026-10-28): "record the entire week on a
 Sunday, but it does not go live until the Monday after (8 days later)"; the
 run is by hand now, and it fails loudly rather than skipping green.
 """
+import io
 import json
 import sys
 import tempfile
@@ -69,6 +70,36 @@ class FilingTests(unittest.TestCase):
                 patch('visual_clarity.delivery_problems', return_value=[]), patch('media_standard.enforced', return_value=False), \
                 patch('quality.motion_problems', return_value=[]), patch('opening_gate.delivery_problems', return_value=[]):
             return produce_day.file_and_record(self.work / 'post.json', 'p1', self.cuts, self.thumb, self.work)
+
+    def test_single_cut_filing_never_includes_a_previously_held_cut(self):
+        for video in self.cuts.values():
+            self.receipt(video)
+        both = self.cuts
+        self.cuts = {'long': both['long']}
+        self.receipt(both['long'], passing=False)
+        with self.assertRaises(produce_day.Stop):
+            self.file([])
+        self.cuts = {'short': both['short']}
+        sent = []
+        self.file(sent)
+        self.assertEqual(len(sent), 2)
+        self.assertIn('short', sent[1])
+        self.assertFalse(Path(sent[0][2]).exists())
+
+    def test_single_cut_reports_the_file_to_overnight_only_after_success(self):
+        with patch.object(sys, 'argv', ['produce_day.py', '--piece', 'p1', '--date', '2026-11-02', '--file-only', '--cut', 'short']), \
+                patch.object(produce_day, 'WORK_ROOT', self.work), patch.object(produce_day, 'ONLY', None), \
+                patch.object(produce_day, 'offday_reason', return_value=None), patch.object(produce_day, 'making', return_value={}), \
+                patch.object(produce_day, 'plan_of', return_value=self.work / 'post.json'), patch.object(produce_day, 'board'), \
+                patch.object(produce_day, 'thumbs', return_value=self.thumb), \
+                patch.object(produce_day, 'made_cuts', return_value={'short': self.cuts['short']}), \
+                patch.object(produce_day, 'file_and_record', side_effect=[produce_day.Stop('held'), 'pack']), \
+                patch.object(sys, 'stdout', new_callable=io.StringIO) as output:
+            self.assertEqual(produce_day.main(), 1)
+            self.assertNotIn('{"file":', output.getvalue())
+            self.assertEqual(produce_day.main(), 0)
+            result = next(json.loads(line) for line in output.getvalue().splitlines() if line.startswith('{'))
+            self.assertEqual(result, {'file': str(self.cuts['short'])})
 
     def test_the_bound_post_folder_wins_and_a_first_filing_binds_its_own(self):
         # One piece, one folder (Krish, 2026-11-18: "every resource along the way for a single piece needs to be bound to

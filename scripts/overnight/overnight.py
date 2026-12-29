@@ -5,8 +5,8 @@ Ruling (Krish, 2026-10-29): "FYI, I want zero Claude routines. No Claude schedul
 So nothing here is on a timer of its own. His Titles press starts it: the recordings pass on each computer
 (scripts/recordings-upload.ps1, the windowless task that already polls the engine every five minutes) asks `due`, and
 when every picked day of the week has its Titles press it starts `run` once, with no window (Krish, 2026-10-28:
-"HIDE ALL CONSOLE POP UPS FOREVER"). The primary computer makes the long cuts and reports the run on the live board by 06:30; the
-standby makes the shorts (config/overnight.json, the setting MINDMAKE_OVERNIGHT_ROLE on each).
+"HIDE ALL CONSOLE POP UPS FOREVER"). The primary computer makes both cuts and reports the run on the live board
+by 06:30. config/overnight.json assigns the computers. The standby can stay offline.
 
 For each cut:
   1. produce it (at reduced scale when the route takes a scale);
@@ -301,6 +301,8 @@ def run(role, week, pressed, config, runner=default_runner, clock=now_utc) -> di
     """Makes this computer's cuts for the week, once. Returns the run record (also kept at run_path)."""
     if role not in config['roles']:
         raise RunError(f'role must be one of {", ".join(config["roles"])}')
+    if not config['roles'][role]['cuts']:
+        raise RunError(f'no cuts assigned to {role}')
     path = run_path(week, role)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -504,6 +506,8 @@ def main(argv=None) -> int:
         print('overnight: --week must be a Monday, YYYY-MM-DD', file=sys.stderr)
         return 2
     try:
+        if args.cmd == 'run' and os.environ.get('COMPUTERNAME', '').upper() != config['roles'][args.role]['machine']:
+            raise RunError(f'this computer is not assigned the {args.role} role')
         answer = due(board_read(args.week, 'picks'), board_read(args.week, 'titles'))
         if not answer['due']:
             print(f'overnight: not due: waiting on {", ".join(answer["waiting"]) or "a pick"}', file=sys.stderr)
@@ -515,7 +519,9 @@ def main(argv=None) -> int:
             print(json.dumps(lane_block(record)))
             return 0
         other = 'standby' if mine == 'primary' else 'primary'
-        records = [record, unfinished(wait_for_other(args.week, other, config), other, args.week, pressed, config)]
+        records = [record]
+        if config['roles'][other]['cuts']:
+            records.append(unfinished(wait_for_other(args.week, other, config), other, args.week, pressed, config))
         print(json.dumps(board(args.week, records, config, dry_run=getattr(args, 'dry_run', False))))
         return 0
     except RunError as error:

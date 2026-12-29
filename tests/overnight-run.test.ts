@@ -39,8 +39,11 @@ describe('the overnight run', () => {
     const hidden = fn(upload, 'Start-Hidden')
     expect(hidden).toContain('$start.CreateNoWindow = $true')
     expect(hidden).toContain('$start.UseShellExecute = $false')
-    expect(fn(upload, 'Get-OvernightRole')).toContain("@('primary', 'standby') -contains $role")
-    expect(upload).toContain("'MINDMAKE_OVERNIGHT_ROLE')")
+    expect(start).toContain("$role -ne 'primary'")
+    expect(start).toContain("if ($ready -and (Test-OvernightWindow (Get-Date)))")
+    expect(fn(upload, 'Invoke-Preflight')).toContain('$role -ne $previousRole')
+    expect(upload).toContain("overnight\\role.ps1")
+    expect(read('scripts/overnight/preflight.ps1')).toContain("'role.ps1'")
     expect(fn(upload, 'Send-LaneReport')).toContain("$report['overnight'] = $script:Overnight")
     for (const path of ['scripts/overnight/overnight.py', 'scripts/overnight/critic.py', 'scripts/overnight/critic_run.py', 'scripts/overnight/codex_profile.py']) {
       const text = read(path)
@@ -81,16 +84,22 @@ describe('the overnight run', () => {
     expect(reasons).toEqual([...OVERNIGHT_REASONS])
   })
 
-  it('says whether both computers passed their last preflight, by role', () => {
+  it('requires a fresh primary check and allows SURFACE to stay offline', () => {
     const at = '2026-11-07T18:05:00Z'
     const now = Date.parse('2026-11-08T12:00:00Z')
     const report = (machine: string, role: string, ok: boolean) => parseLaneReport({ machine, problems: [], preflight: { at, ok, failed: ok ? [] : ['disk'], role } }, at)!
-    expect(overnightReadiness([report('DESK', 'primary', true), report('SURFACE', 'standby', true)], now).ready).toBe(true)
-    const one = overnightReadiness([report('DESK', 'primary', true), report('SURFACE', 'standby', false)], now)
-    expect(one.ready).toBe(false)
+    const primary = report('LORIMER', 'primary', true)
+    expect(overnightReadiness([primary], now)).toMatchObject({ standby: null, ready: true })
+    const one = overnightReadiness([primary, report('SURFACE', 'standby', false)], now)
+    expect(one.ready).toBe(true)
     expect(one.standby).toEqual({ machine: 'SURFACE', ok: false, at, failed: ['disk'] })
-    expect(overnightReadiness([report('DESK', 'primary', true)], now)).toMatchObject({ standby: null, ready: false })
-    expect(overnightReadiness([report('DESK', 'none', true)], now).primary).toBeNull()
+    for (const bad of [report('SURFACE', 'primary', true), report('LORIMER', 'standby', true),
+      report('LORIMER', 'primary', false), report('LORIMER', 'none', true)]) {
+      expect(overnightReadiness([bad], now).ready).toBe(false)
+    }
+    for (const date of ['2026-11-01', '2026-11-10']) {
+      expect(overnightReadiness([{ ...primary, preflight: { ...primary.preflight!, at: date } }], now).ready).toBe(false)
+    }
   })
 
   it('a repair round is one bounded GitHub job, started by the board or his press, writing records only', () => {

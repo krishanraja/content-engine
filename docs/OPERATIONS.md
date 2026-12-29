@@ -491,7 +491,12 @@ one folder, carried out by his own machine, and it covers that folder only.
 
 The plan of 28 October 2026 (Wave 1, the clock's "Sat 18:00 Preflight" row, checkpoint `preflight_ok`) has a home
 computer produce the week's final assets overnight after Krish records on Sunday (`scripts/overnight/overnight.py`). The
-preflight proves a week early whether each machine could run it unattended.
+preflight checks whether the assigned computer can run unattended.
+
+LORIMER makes both cuts and builds the live board. SURFACE can stay off. The primary needs a passing preflight
+less than seven days old. The operator can opt in with `MINDMAKE_OVERNIGHT_ROLE` set to `primary` or `standby`.
+`config/overnight.json` assigns the actual role by computer name so an old local value cannot start a second run.
+The older Studio runner and its identity are separate.
 
 - **What it checks.** `scripts/overnight/preflight.ps1` checks the following:
   - Claude Code is installed (`claude --version` only). It never starts a Claude turn. Ruling (Krish, 2026-10-29):
@@ -512,15 +517,15 @@ preflight proves a week early whether each machine could run it unattended.
   sends or spends, and it writes no file of its own. Every program it starts has no window, its input closed and
   its output read (`tests/overnight-preflight.test.ts` pins every program and argument it may start).
 - **When it runs.** The recordings pass (`scripts/recordings-upload.ps1`) runs it once each Saturday from 18:00
-  local on both machines, from its hidden task.
+  local on both machines, from its hidden task. A changed role or expired primary check also triggers a fresh check.
   - It keeps the result as `preflight.json` beside its log (`Documents\MindmakeVideoStudio\recordings-upload`).
-  - A failed run is tried once more 20 minutes later.
+  - A failed Saturday check is tried once more 20 minutes later.
   - Nothing else in the pass changes.
 - **Where the result goes.** Every lane report after the run carries its summary (`preflight`: names, versions,
   counts and times, never a path, a message or an account). It goes on the runner key the pass already uses, so no
   new secret is needed.
   - Read it with `GET /api/library/recordings/lane` on the engine key.
-  - A failed preflight adds `preflight_failed` to that machine's problems for 48 hours. That fails the runner watch (`runner_watch`),
+  - A failed primary preflight adds `preflight_failed` to that machine's problems for 48 hours. That fails the runner watch (`runner_watch`),
     so Control Center shows it before Sunday night.
 - **By hand.** Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\overnight\preflight.ps1`. It prints
   the full result and changes nothing.

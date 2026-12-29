@@ -1,10 +1,10 @@
 {
   "schema": "overnight/1",
-  "about": "The overnight run (plan Wave 2, W2.6), on Krish's two home computers, with no Claude on a timer: Codex and scripts only. His Titles press starts it: the recordings pass on each computer (scripts/recordings-upload.ps1, the windowless task already polling the engine) asks scripts/overnight/overnight.py due, and starts the run with no window. The primary computer makes the long cuts and reports the run on the live board; the standby makes the shorts. Which computer is which is the setting MINDMAKE_OVERNIGHT_ROLE (primary or standby) on each. Steps are argument lists; a step set to null is not wired, and the run says so on the board instead of guessing.",
+  "about": "The recordings pass checks for the Titles press every five minutes over the weekend. MINDMAKE_OVERNIGHT_ROLE opts each computer in. The roster below assigns both cuts and the live board to LORIMER. SURFACE can stay off. Only scripts and Codex run unattended.",
   "days": ["mon", "wed", "fri"],
   "roles": {
-    "primary": { "cuts": ["long"], "builds_board": true },
-    "standby": { "cuts": ["short"], "builds_board": false }
+    "primary": { "machine": "LORIMER", "cuts": ["long", "short"], "builds_board": true },
+    "standby": { "machine": "SURFACE", "cuts": [], "builds_board": false }
   },
   "repair": {
     "max_rounds": 2,
