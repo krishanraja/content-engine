@@ -46,7 +46,7 @@ export function makeRoute(kind: string | null | undefined, format: string | null
 }
 
 /** The ruling, in the words every prompt carries. */
-export const ROUTE_RULING = 'Ruling (Krish, 2026-11-26): content-engine makes every asset in a Claude session, from the locked v5 Library, '
+export const ROUTE_RULING = 'Ruling (Krish, 2026-11-26): content-engine makes every asset in a Claude session, from the Library, '
   + 'with its captions; Growth posts it and makes nothing. Carousels, memes, Notes images and off-day voiceover shorts are made in a Claude session (Ruling, Krish, 2026-11-13).'
 
 /** Never made any other way, said once in each route's words. */
@@ -60,13 +60,16 @@ const JUDGE_AND_CAPTIONS = 'Ask the 10/10 judges yourself before anything goes t
   + '(op judge; every judge must pass, and a hold is never a pass). Then write each channel\'s caption and title: python3 scripts/post-pack/channel_captions.py brief, '
   + 'a separate reviewer who has seen nothing else answers its review-brief blind, and record writes the words into the manifest SPEC (voice check and copy lint included). '
 
-const STILL = `Make it in this Claude session in krishanraja/content-engine, from the locked v5 Library. ${ROUTE_RULING} `
+const STILL = `Make it in this Claude session in krishanraja/content-engine. ${ROUTE_RULING} `
   + 'The route is content-engine docs/CAROUSEL-STANDARD.md, "How a carousel is made". '
+  + 'For a single image use the --card command from scripts/post-pack/asset_routes.py in its own v5 piece folder. Skip the carousel deck and slide checks. '
+  + 'For a carousel, first check the drawing machine with python3 docs/ve/cards/library/render.py --check-locks. If either ending differs, prepare the deck here and draw only on a machine that matches both. '
+  + 'Read .agents/skills/make-piece/references/look.md for the News Bill deck names, including piece-words-nb for a story without a number. '
   + '1. Write the words and the story yourself. A carousel\'s deck comes first, as carousel-deck/3 (config/carousel-format.json, the Library\'s CAROUSEL-FORMAT.md; Krish, 2026-11-26: enforce the carousel format), '
   + 'and passes python3 scripts/carousel_check.py DECK.json: 4 to 7 slides in the Library set\'s order (the piece carousel is 6), the cover from make_covers.py with a headline of 10 words or fewer and 50 characters or fewer in his title shapes, '
   + 'each inside slide one glance line of 8 words or fewer at 96 px or more, 15 words at most a slide and 50 across the inside, one dominant visual on at least half the slide, every inside slide a statement, '
   + 'and the close the takeaway (44 characters or fewer, two lines, its payoff in mint) with the S3h wordmark and the site, never "Follow for more" (the follow ask goes in the caption); nothing below 34 px. A refusal fails the run. '
-  + '2. Make it only with python3 scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder>: it checks the deck again, draws the set with python scripts/library/make_piece.py <piece> --set <set> and the first slide with '
+  + '2. Make the carousel only with python3 scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder>: it checks the deck again, draws the set with python scripts/library/make_piece.py <piece> --set <set> and the first slide with '
   + 'python scripts/covers/make_covers.py <piece> --out <folder> (it writes covers.json, which post-pack reads as cover_set), checks the drawn slides and writes carousel-receipt.json. '
   + 'python3 scripts/post-pack/asset_routes.py command <kind> --piece <piece> --out <folder> --deck DECK.json names the route and set for each kind (config/asset-routes.json), '
   + `and refuses a kind the Library has no command for yet. If the command is not on this checkout, stop and say "${LIBRARY_ABSENT}"; never draw it another way. `
@@ -76,12 +79,15 @@ const STILL = `Make it in this Claude session in krishanraja/content-engine, fro
   + `the inspiration cards Krish ticked held beside them. ${JUDGE_AND_CAPTIONS}`
   + `4. File them in the post's 3 Posts folder. Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`
 
+const VIDEO_COVER = 'For a video posted through Buffer, use scripts/covers/cover_in_cut.py with the matching cover from scripts/covers/make_covers.py. '
+  + 'Include its .cover-in-cut.json receipt under cover_in_cut in the manifest SPEC and review the new cut. '
+
 const MOTION = `Make it in a Claude session in krishanraja/content-engine on the ve route, with the Codex plugin building its pictures. ${ROUTE_RULING} `
   + 'Read docs/ve/ENGINE.md, then follow docs/ve/RUNBOOK.md. You write the script, the story and the signed spec '
   + '(creative-direction.json, schema_version 2); Codex builds its devices and plates from cards (ve card, ve dispatch, '
   + 've verify-card) inside the Library\'s video templates, never a look of its own; ve renders the cut; a separate reviewer watches and listens before it is called ready. '
   + 'Its cover and thumbnails come only from python scripts/covers/make_covers.py <piece> --out <folder>. The voice '
-  + 'comes from where it comes from today. '
+  + 'comes from where it comes from today. ' + VIDEO_COVER
   + `${JUDGE_AND_CAPTIONS}`
   + `File it in the post's 3 Posts folder. Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`
 
@@ -92,6 +98,7 @@ const RESKIN = 'This is a MEME made from an existing video, not a carousel and n
   + 'the makeyourmindup wordmark small at the bottom right, just under the clip and right-aligned to the clip\'s right edge, never over the clip or in the band, from the house brand files only; a small credit line naming the original; no subchannel colour, no other branding. '
   + 'His caption is his note on this post (below, and in "Your notes for Claude"): set exactly his words, verbatim where he put them in quotation marks. If there is no caption yet, ask him for it once and do nothing else until you have it; the caption ideas on the board are only ideas. '
   + '3. Make both shapes, each laid out for itself: 9:16 (meme_tall, centred: python3 scripts/layout_centre.py FILE) and 4:5. Keep the clip\'s own sound, no music bed, loudness at the house target; every word and mark clear of each channel\'s buttons (config/channel-safe-zones.json). '
+  + VIDEO_COVER + 'Keep the 4:5 version on hold for a frame-based post until it has a matching cover. Never crop or stretch the 9:16 cover onto it. '
   + '4. A separate reviewer who did not make it watches it with sound at full size and phone size before it is called ready. File each cut only with a passing social_clip receipt that names the clip it reskins (scripts/quick-edit/quality.py, with full_frame, caption_band and credit_line). '
   + 'Then write each channel\'s caption: python3 scripts/post-pack/channel_captions.py (his caption on the meme stays his words; the post\'s own words are written and read blind). '
   + `5. File the cuts in the post's 3 Posts folder, then write the board record and read the board back before you stop (the close-the-loop rule below). Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`

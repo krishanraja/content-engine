@@ -1,6 +1,8 @@
 # The cover and thumbnail standard (headline first, fewest parts)
 
-For new artwork use the [Library playbook](../ve/cards/library/COVERS-PLAYBOOK.md#hand-off-five-files)
+New pieces use the [News Bill](../ve/cards/library/NEWS-BILL.md). Earlier or explicitly selected v5 pieces keep
+their look. The face-led exception uses a recorded v5 cover only on the channels and test arms in `config/look.json`.
+For the five output files use the [Library playbook](../ve/cards/library/COVERS-PLAYBOOK.md#hand-off-five-files)
 and [inspect the crops and channel guides](../CHECKED_PACKS.md#inspect-the-artwork).
 The November drawer references below document the earlier decisions. The 26 November ruling
 retired those commands for production.
@@ -106,7 +108,7 @@ It runs four weeks, then Krish decides from the numbers. This narrows THE_RECEIP
 brand accounts.
 
 **The routes are retired (Krish, 2026-11-26: "I approve the new cover thumbnail systems, go").** Every cover and
-thumbnail, face-led or not, comes only from the v5 Library: `python scripts/covers/make_covers.py <piece> --out
+thumbnail, face-led or not, comes only from the Library: `python scripts/covers/make_covers.py <piece> --out
 <folder>` (routed by `config/asset-routes.json`). The Codex face-led cover from a `ve card` of kind `cover` is retired
 (`scripts/velib/cards.py` refuses the kind and names make_covers.py), and so is the Receipt drawer
 (`scripts/pages/build.py`, `--legacy` only). Files are still checked with `scripts/channel_safe.py` and judged by the

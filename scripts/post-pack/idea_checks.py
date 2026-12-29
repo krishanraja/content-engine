@@ -1441,7 +1441,13 @@ def aim_findings(ideas, week, patterns=None, feed_urls=None, warnings=(), feed_t
         if patterns is not None and look.get('pattern') not in pats:
             out.append({'code': 'aim', 'ref': ref, 'line': f'aim: {label} names its lookalike pattern (lookalike.pattern, one of '
                         f'{", ".join(sorted(pats)) or "the patterns in lookalike.json"})'})
-        if canon_url(look.get('beats')) not in feed:
+        beats = canon_url(look.get('beats'))
+        if beats and not feed:
+            # The sheet input is deliberately untracked. Keep each option held so partial reruns
+            # still check the right days, but tell the maker to restore the evidence first.
+            out.append({'code': 'aim', 'ref': ref, 'line': f'aim: {label} cannot verify lookalike.beats because lookalike-input.json '
+                        f'has no readable post URLs. Run python3 scripts/post-pack/lookalike.py prepare {week} and check the input.'})
+        elif beats not in feed:
             out.append({'code': 'aim', 'ref': ref, 'line': f'aim: {label} names the feed post it beats (lookalike.beats, a post URL in '
                         'lookalike-input.json)'})
         # Krish, 2026-11-16: "You are more than welcome to copy any ideas but we just change the copy, we change the

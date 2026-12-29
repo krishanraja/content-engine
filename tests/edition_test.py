@@ -1050,10 +1050,6 @@ class TheHoldAsk(unittest.TestCase):
         self.assertNotRegex(step, r'claude-code-action|send\.py|TOKEN')
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class PreviewTwin(unittest.TestCase):
     """The news route's preview (apps/control-plane/api/board/_editionPreview.ts) is this module's twin: both answer
     tests/fixtures/edition/preview-twin.json, so the week Krish steers in Control Centre's Brain Food drawer is the week
@@ -1070,3 +1066,7 @@ class PreviewTwin(unittest.TestCase):
             self.assertEqual([[x['id'], x['bucket'], x.get('kept_by_krish', False)] for x in c], case['candidates'], case['mix'] + case['steer'])
             self.assertEqual(left, case['left_out'])
             self.assertEqual({k: h['mix_fill'][k] for k in ('ids', 'want', 'got', 'short', 'kept')}, case['fill'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -96,7 +96,7 @@ carries it; its self-test fails without it.
 **A thumbnail for every video size.** Krish, 2026-10-12: "I always want a
 video thumbnail for all video sizes produced as an asset every time".
 `python scripts/covers/make_covers.py <piece> --out <folder>` draws both
-from the v5 Library (`docs/production/COVER-STANDARD.md`); for a recorded
+from the Library in the piece’s look (`docs/production/COVER-STANDARD.md`); for a recorded
 piece he picks one of two or three options (`docs/PUBLISH_BOARDS.md`,
 "Thumbnail options and his pick").
 The wide one (1280 x 720,

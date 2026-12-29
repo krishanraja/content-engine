@@ -81,7 +81,10 @@ channel, covers, thumbnails, cuts, the weekly edition package) and hands Growth 
 captions in the piece manifest. growth-makeyourmindup posts, schedules in Buffer, places the edition in Substack,
 distributes, runs the subscribe route, measures and reports performance back. It makes nothing.
 
-### The pictures: the v5 Library only
+### The pictures come only from the Library
+
+Read `.agents/skills/make-piece/references/look.md` first. New pieces use the News Bill.
+Use v5 for earlier pieces and the forms listed in `config/look.json`.
 
 The Library is locked (26 Nov 2026; Krish: "I approve the new cover thumbnail systems, go"). Its templates are the only
 artwork: fill the slots, never move the frame, no per-piece look, no second renderer.

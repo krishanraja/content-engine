@@ -93,7 +93,7 @@ function parsePost(ch: string, e: unknown, byName: Map<string, ManifestAsset>, t
     || !(e.alt_text === null || (Array.isArray(e.alt_text) && e.alt_text.length === e.assets.length && e.alt_text.every(text)))) return null
   if ('title' in e && (!titled || !readable(e.title) || [...e.title].length > 100)) return null
   let cover: DraftPost['cover'] = null
-  if (e.cover != null) {
+  if ('cover' in e) {
     const c = e.cover
     if (!isObj(c) || !exact(c, ['asset', 'sha256', 'cover_offset_ms']) || typeof c.asset !== 'string' || !covers.has(c.asset)
       || typeof c.sha256 !== 'string' || byName.get(c.asset)?.sha256 !== c.sha256

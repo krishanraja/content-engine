@@ -205,9 +205,11 @@ describe('repository operating contracts', () => {
     const hits: string[] = []
     for (const file of files) {
       if (allowed.has(file)) continue
-      let body: string
-      try { body = readFileSync(join(repoRoot, file), 'utf8') } catch { continue }
-      if (body.includes('\u0000')) continue
+      let bytes: Buffer
+      try { bytes = readFileSync(join(repoRoot, file)) } catch { continue }
+      if (bytes.includes(0)) continue
+      const body = bytes.toString('utf8')
+      if (!renamed.test(body)) continue
       body.split(/\r?\n/).forEach((line, i) => { if (renamed.test(line)) hits.push(`${file}:${i + 1}`) })
     }
     expect(hits).toEqual([])

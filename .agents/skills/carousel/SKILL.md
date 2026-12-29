@@ -1,6 +1,6 @@
 ---
 name: carousel
-description: "Make any makeyourmindup carousel (off-day utility, AI tips, Saturday good news, a series piece's carousel) from the locked v5 Library, held to the 3-second carousel format as a refusal floor, with creative freedom only above it. The floor is checked, never trusted: the deck check, the one make route, the drawn-slide check, the 10/10 judges and a full look at phone size. Use whenever a carousel is made, redrawn or reviewed, by any session, Growth's included. Not for covers or thumbnails (cover-art), memes (meme) or Notes images."
+description: "Make any makeyourmindup carousel (off-day utility, AI tips, Saturday good news, a series piece's carousel) from the Library (News Bill by default, v5 by name or for older work), held to the 3-second carousel format as a refusal floor, with creative freedom only above it. The floor is checked, never trusted: the deck check, the one make route, the drawn-slide check, the 10/10 judges and a full look at phone size. Use whenever a carousel is made, redrawn or reviewed, by any session, Growth's included. Not for covers or thumbnails (cover-art), memes (meme) or Notes images."
 model: opus
 ---
 
@@ -18,7 +18,8 @@ are `references/reader.md`; read it once per session.
 
 1. **4 to 7 slides**: the cover, 3 to 5 inside, the close, in the Library set's registry order (`library.json`
    `carousel_sets`: piece, good-news, simple-advice, how-to, explainer, quiz, meme). The piece carousel is 6: cover,
-   chart (slide 2 carries the answer on its own), document, why-3, why-1, close. Good news carries 4 items.
+   chart (slide 2 carries the answer on its own), document, why-3, why-1, close. For a News Bill story without
+   a number use `--set piece-words-nb` (cover, document, three reasons, close). Good news carries 4 items.
 2. **The cover** comes only from `make_covers.py`: a headline of 10 words or fewer and 50 characters or fewer, in one
    of his title shapes (`TITLES.md`), 120 px or more at 1080 wide; one dominant hero visual plus the wordmark.
 3. **Each inside slide**: one glance line of 8 words or fewer at 96 px or more; 15 words at most on the slide, 50
@@ -30,7 +31,8 @@ are `references/reader.md`; read it once per session.
    or fewer.
 6. **Nothing below 34 px anywhere.** No badges, labels, pills or toasts; no em dashes or exclamation marks; never his
    name, mind/make, Mindmake, CTRL or "AI Brain".
-7. **The Library is the only artwork.** Headlines in Fraunces (Anton only as one cover kicker); imagery in the
+7. **The Library is the only artwork.** Use Anton headlines and Epunda Slab text for News Bill. The Fraunces
+   headline and Anton cover kicker belong to v5. Choose imagery in the
    Library's order: a licensed photo of the named person in their own story, the real thing, then a photoreal still
    (no generated people, no readable logos or text).
 
@@ -44,6 +46,9 @@ bolder number, a different hero. Name the experiment in one line in the report t
 line broken, ask him first; a new device goes to the Library first, never into one piece.
 
 ## Steps
+
+Check the drawing machine first with `python3 docs/ve/cards/library/render.py --check-locks`. If either ending
+differs, prepare and check the deck here. Draw on a machine that matches both endings. Keep the signatures intact.
 
 1. Read the brief, the reader (`references/reader.md`), the inspiration cards he ticked and
    `python3 scripts/floor.py --format carousel`.

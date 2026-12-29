@@ -683,6 +683,15 @@ class AimTest(unittest.TestCase):
         self.assertEqual(ic.aim_findings({'days': {'mon': [his]}}, '2026-11-23', ['p1'], [FEED_POST]), [])
         self.assertEqual([f['ref'] for f in ic.aim_findings({'days': {}}, '2026-11-23', None, [])], ['lookalike'])
 
+    def test_a_missing_feed_holds_the_option_and_explains_how_to_restore_the_evidence(self):
+        ideas = {'days': {'mon': [main_option()]}}
+        missing = ic.aim_findings(ideas, '2026-11-23', ['p1'], [])
+        self.assertEqual([(f['code'], f['ref']) for f in missing], [('aim', 'mon-1')])
+        self.assertIn('lookalike.py prepare 2026-11-23', missing[0]['line'])
+        other = ic.aim_findings(ideas, '2026-11-23', ['p1'], ['https://example.com/other'])
+        self.assertIn('names the feed post', other[0]['line'])
+        self.assertEqual(ic.aim_findings(ideas, '2026-11-23', ['p1'], [FEED_POST]), [])
+
     def test_an_option_may_take_a_posts_idea_but_says_its_own_take_in_its_own_words(self):
         # Krish, 2026-11-16: "You are more than welcome to copy any ideas but we just change the copy, we change the
         # branding, we change the imagery, and ideally we have our own take on the card".

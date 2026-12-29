@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""asset_routes: which v5 Library command makes an asset, and a clear refusal when the Library is not here.
+"""asset_routes: which Library command makes an asset, and a clear refusal when the Library is not here.
 
 Ruling (Krish, 2026-11-26): "I believe that growth should move all asset production to Content Engine." Every asset
 kind growth-makeyourmindup used to make is a row in config/asset-routes.json, mapped to the Library command and set that

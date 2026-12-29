@@ -618,10 +618,6 @@ class LintTest(unittest.TestCase):
         self.assertEqual(grammar.depth_caption_lints(self.base('band', 'mint-word'), 'short', 'band', False), [])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class PerWordTest(unittest.TestCase):
     """1 Dec 2026 (plan items C and C3b; Krish, 30 Nov: "Important words should not go behind my head to the point where
     you cannot read them" and "considering how much space there is to work with")."""
@@ -694,3 +690,7 @@ class PerWordTest(unittest.TestCase):
         self.assertAlmostEqual(spans[0][1], 100)
         self.assertAlmostEqual(spans[-1][2], 900, delta=1)
         self.assertLess(spans[0][2], spans[1][1])
+
+
+if __name__ == '__main__':
+    unittest.main()

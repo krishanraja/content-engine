@@ -124,6 +124,8 @@ describe('the board refuses a press bound to anything but the draft as it stands
       d => { d.channels = {} }, d => { d.channels.tiktok.words = ' ' }, d => { d.channels.tiktok.assets = ['missing'] },
       d => { d.channels.linkedin.alt_text = [] }, d => { d.channels.tiktok.cover.sha256 = '3'.repeat(64) },
       d => { d.channels.tiktok.assets.push('short_video') }, d => { d.extra = true }, d => { d.qa.checked_at = '2026-02-31T00:00:00Z' },
+      // Growth rejects a present null cover, even on an image-only post. Omit it instead.
+      d => { d.channels.linkedin.cover = null },
       d => { delete d.channels.tiktok.cover }, d => { d.channels.tiktok.cover.cover_offset_ms = -1 },
       d => { d.channels.unknown = d.channels.linkedin }, d => { d.assets[1].name = 'unsupported' },
       d => { d.assets[0].order = '1' }, d => { d.assets[1].order = 1 }, d => { d.assets.push(null) },

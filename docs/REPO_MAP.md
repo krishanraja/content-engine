@@ -3505,6 +3505,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function thursdayOf(week: string): string`
 - `function ideasRunOf(week: string): string`
 - `const GOOD_NEWS_FORMAT`
+- `function goodNewsCount(date: string): number`
 - `const EARLY_RUN_DAYS`
 - `function storiesFresh(week: string, o: Body): boolean`
 - `function dayPieces(pieces: Body[], date: string, shown: string | null, approvalOf: Map<string, Approval> = new Map(), n…`
@@ -3536,7 +3537,6 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `const PIECE_KIND`
 - `const PIECE_PATH`
 - `const POST_PATH`
-- `const GOOD_NEWS_STORIES`
 - `const CLAUDE_LABEL`
 - `const PUBLISH_LABEL`
 - `const NOTES_HEADING`

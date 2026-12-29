@@ -244,13 +244,13 @@ def cover_problems(ch, entry, by_name):
     """Every posted video carries its designed cover (Ruling, Krish, 2026-11-15): [] when it does or posts no video."""
     posts_video = any(asset_spec.asset_kind(n) in VIDEO_ASSETS for n in entry.get('assets') or [])
     cover = entry.get('cover')
-    if cover is None:
+    if 'cover' not in entry:
         if posts_video and ch in COVER_CHANNELS:
             return [f'{ch}: a posted video carries its designed cover ("cover": {{"asset", "sha256", "cover_offset_ms"}}); '
                     'never an auto-picked frame (Ruling, Krish, 2026-11-15)']
         return []
     if not isinstance(cover, dict) or set(cover) != {'asset', 'sha256', 'cover_offset_ms'}:
-        return [f'{ch}: cover is {{asset, sha256, cover_offset_ms}}']
+        return [f'{ch}: cover is {{asset, sha256, cover_offset_ms}}. Omit the field for a post without a cover.']
     out = []
     held = by_name.get(cover['asset']) if isinstance(cover['asset'], str) else None
     if held is None or asset_spec.asset_kind(cover['asset']) not in COVER_ASSETS:
@@ -420,18 +420,23 @@ def reader_problems(spec, base=Path('.')):
                               {ch: {**e, 'cover': built_in[ch]} if ch in built_in else e for ch, e in (spec.get('channels') or {}).items()}, faces, spec.get('piece_id'))
     if look.config()['default'] == bill_cards.LOOK:
         try:
-            v5 = bool(spec.get('look')) and look.canonical(spec['look']) == 'v5'
+            declared = look.canonical(spec['look']) if 'look' in spec else None
         except look.LookError as error:
             return [*out, f'SPEC: {error}']
         stills = {sha: name for sha, name in shas.items() if asset_spec.asset_kind(name) not in VIDEO_ASSETS}
         bill = {sha for sha in stills if sha in known or sha in lost or bill_cards.drawn_at(sha) is not None}
         plain = {sha for home in dict.fromkeys(homes) for sha in his_face.drawn_in_v5(home)} & set(stills) - set(faces)
-        if bill and (v5 or plain):
+        v5 = declared == 'v5'
+        if declared == bill_cards.LOOK and plain:
+            names = ', '.join(sorted(stills[s] for s in plain))
+            out.append(f'one piece is in one look. SPEC says news-bill but the v5 receipt lists {names}. '
+                       'Redraw those assets in the News Bill or choose v5 for the whole piece.')
+        elif bill and (v5 or plain):
             out.append(f'one piece is in one look, and {", ".join(stills[s] for s in sorted(bill, key=stills.get))} was drawn in the News Bill while '
                        + (f'{", ".join(stills[s] for s in sorted(plain, key=stills.get))} was drawn in v5' if plain else 'SPEC says the piece is v5')
                        + '. Draw the whole piece in one: python3 scripts/look.py --piece <piece> --look <look>')
         checked = str((spec.get('qa') or {}).get('checked_at') or '')
-        v5 = v5 or not bill and bool(checked) and checked < look.config()['before']['day']
+        v5 = v5 or declared is None and not bill and bool(checked) and checked < look.config()['before']['day']
         out += [f'{name}: no receipt of the look it is drawn in was found: name the folder it was made in under "receipts", or, when the whole '
                 'piece is v5, say "look": "v5" in SPEC' for sha, name in stills.items() if not v5 and sha not in bill and sha not in plain and sha not in faces]
     return out

@@ -52,8 +52,9 @@ His words, asked whether to retire the Studio's old carousel commands: "all the 
 using the Codex plug in as per the other usual workflows". Then, the same day: "memes and Notes images should go the
 same way", and "Off-day voiceover shorts should go the same way too".
 
-**From 26 November 2026 the pictures come only from the locked v5 Library** (Krish: "I approve the new cover thumbnail
-systems, go"). The approved templates live in `docs/ve/cards/library/`. The cover comes from the approved cover system.
+**Use the Library for every carousel.** New pieces use the News Bill since 28 December 2026. The locked v5
+templates remain for earlier pieces and the sets named in `config/look.json`. Read the News Bill section below
+before choosing the deck's set. The templates live in `docs/ve/cards/library/`. The cover comes from the approved cover system.
 Use `config/asset-routes.json` for the command and set assigned to each kind of asset.
 
 So there is one route. A carousel is made in a Claude session that someone opens, usually from the board item's "Copy

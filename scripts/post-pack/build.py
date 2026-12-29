@@ -358,7 +358,7 @@ COVER_SET = (
     ('vertical-cover', 'cover-1080x1920.png', (1080, 1920)),
 )
 SUBSTACK_COVER_FILE = COVER_SET[0][1]
-# Covers and thumbnails come only from the v5 Library's cover systems (Ruling, Krish, 2026-11-26; config/asset-routes.json):
+# Covers and thumbnails come only from the Library's cover systems (Ruling, Krish, 2026-11-26; config/asset-routes.json):
 COVER_ROUTE = visual_gate.COVER_ROUTE
 
 

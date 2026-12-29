@@ -100,6 +100,15 @@ test('paid tier may name CTRL and nothing else is relaxed', () => {
   assert.ok(ids(paid('A line — with an em dash.')).includes('em_dash'), 'em dashes stay vetoed in the paid tier')
 })
 
+test('the brain door may name CTRL and nothing else is relaxed', () => {
+  const door = body => `---\nkill_list_scope: brain_door\n---\n${body}\n`
+  assert.deepEqual(ids(door('name: CTRL')), [], 'the reader is told whose site it is')
+  assert.ok(ids('This opens CTRL.\n').includes('product_in_editorial'), 'CTRL stays vetoed everywhere else')
+  assert.ok(ids(door('Built by Mindmake.')).includes('product_in_editorial'), 'Mindmake stays vetoed in the scope')
+  assert.ok(ids(door('Ask Krish.')).includes('personal_name'), 'the scope does not relax the name')
+  assert.ok(ids(door('A line \u2014 with an em dash.')).includes('em_dash'), 'em dashes stay vetoed in the scope')
+})
+
 test('the legal entity scope allows the two company names and nothing else', () => {
   const legal = body => `---\nkill_list_scope: legal_entity\n---\n${body}\n`
   assert.deepEqual(ids(legal('Mindmaker LLC').replaceAll('\n','\r\n')), [], 'Windows checkouts keep the legal scope')

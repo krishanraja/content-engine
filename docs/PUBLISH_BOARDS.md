@@ -131,23 +131,22 @@ Publish Board draws `model` and nothing else on a day.
   that answer it; a day says only how many wait there (`ideas`). The day's own presses never carry an idea's Approve
   any more, and `yours` holds only his real decisions.
 - **One next action per item** (`next`): a press that does the thing (It's live, Approve for publish, a run on GitHub
-  such as "Find the other 4 stories") or the one prompt, "Copy prompt for Claude", which names the item and tells the
+  such as "Find the other 3 stories") or the one prompt, "Copy prompt for Claude", which names the item and tells the
   session to report back to the board as it works (`writeBack`). Never a page of the archive, never the old look
   picker or review. A live item has none; a scheduled one waits on Growth. An off-day post's prompt also says how it is
   made (`makeRoute` and `routeLine`, `apps/control-plane/api/board/_makeRoute.ts`; Rulings, Krish, 2026-11-13): a
-  carousel, a meme or a Notes image in that Claude session, from the locked v5 Library since 26 Nov 2026
+  carousel, a meme or a Notes image in that Claude session, from the Library in the piece’s look (News Bill by default, v5 for earlier or explicitly selected work)
   (`docs/CAROUSEL-STANDARD.md`, "How a carousel is made"), and a voiceover short or a meme video on the ve route from a
   Claude session (`docs/ve/ENGINE.md`). Never a scheduled job, a headless model run or a template engine
   (`tests/control-plane/make-route.test.ts`).
 - **His decisions on a day** are only his real ones (`decision`): Approve for publish on a made piece, and a choice an
   approved post is still missing (its direction, with the other answers in `others`). Never an idea.
-- **Good news is one post, five stories on one topic.** The Saturday item lists its stories in full (headline, what,
-  why it matters, source, date) and how many of five it holds (`stories`, `stories_planned`; the board says "1 of 5 stories
-  found"). One that holds fewer has as its next action "Find
-  the other N stories", `saturday-goodnews.yml` with `fill: off-<day>-<id>`, which fills that approved post to four (config/carousel-format.json good_news)
-  on its own topic and changes none of the words his Approve is bound to (plan-week `references/offdays.md`, "Filling
-  an approved post to four"). The board's own count is still five (`GOOD_NEWS_STORIES` in `_weekModel.ts`), so a post
-  filled to four keeps asking for one more until it is made.
+- **Good news is one post on one topic.** Since the week of 30 Nov 2026 the Saturday carousel carries four stories.
+  The idea can keep a fifth as a spare. The approved post lists the four it will use, with headline, what happened,
+  why it matters, source and date. Earlier weeks keep their five. The count and next action use the same rule as
+  the idea’s freshness check (`goodNewsCount`, tested against `config/carousel-format.json`). When stories are
+  missing, `saturday-goodnews.yml` with `fill: off-<day>-<id>` finds the rest on that topic and keeps the approved
+  words intact. See plan-week `references/offdays.md`, “Filling an approved post to four”.
 - **The read sheet** (`read` on every item and idea): its story, why now, the fact, its sources and the research on
   file, read-only, with its one action. Control Centre opens it from a card, and `#/content?idea=<id>` opens it for
   that idea; the old content composer is never reached from the board.

@@ -214,6 +214,10 @@ export function ideasRunOf(week: string): string {
  *  for five, a week they had filled never read as built, and the run's next firing would have made its board again. */
 export const GOOD_NEWS_FORMAT = { from: '2026-11-30', items: 4, before: 5 } as const
 
+export function goodNewsCount(date: string): number {
+  return date >= GOOD_NEWS_FORMAT.from ? GOOD_NEWS_FORMAT.items : GOOD_NEWS_FORMAT.before
+}
+
 /** Whether a weekly good-news option holds this week's stories: as many as its week's carousel carries
  *  (GOOD_NEWS_FORMAT), found for a due date on or after the day the week's ideas run fills its board (ideasRunOf), or up
  *  to EARLY_RUN_DAYS before it, when the run was started by hand ahead of its Saturday (the week of 23 Nov's went on
@@ -225,8 +229,7 @@ export function storiesFresh(week: string, o: Body): boolean {
   const due = typeof o.stories_due === 'string' ? o.stories_due : ''
   const from = new Date(`${ideasRunOf(week)}T00:00:00Z`)
   from.setUTCDate(from.getUTCDate() - EARLY_RUN_DAYS)
-  const needed = week >= GOOD_NEWS_FORMAT.from ? GOOD_NEWS_FORMAT.items : GOOD_NEWS_FORMAT.before
-  return stories.length >= needed && /^\d{4}-\d{2}-\d{2}$/.test(due) && due >= from.toISOString().slice(0, 10)
+  return stories.length >= goodNewsCount(week) && /^\d{4}-\d{2}-\d{2}$/.test(due) && due >= from.toISOString().slice(0, 10)
 }
 
 /** Every piece on the day his approval holds there, the one the day shows first marked, each with that approval. The

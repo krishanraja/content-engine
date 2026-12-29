@@ -13,6 +13,13 @@
     "allows": { "product_in_editorial": ["CTRL"] },
     "why": "The media kit makes CTRL beta access in the paid tier the one permitted connection between the channel and mind/make. Paid-tier copy names it; every other rule still runs, Mindmake included."
   },
+  "brain_door_exemption": {
+    "front_matter_key": "kill_list_scope",
+    "value": "brain_door",
+    "allows": { "product_in_editorial": ["CTRL"] },
+    "why": "A reader can take what they saved into an AI Brain of their own, which is in CTRL, so the button that takes them there and the privacy page must say whose site it is. The name lives in one file, apps/cover/content/brain-door.md, and no piece, headline or email reads it: CTRL stays vetoed in all of them. Every other rule still runs, Mindmake included.",
+    "ruling": "Krish, 2026-12-27: \"make sure this is interconnected to CTRL where a user can make their own AI Brain fed from whatever they save to it, and that the Substack Brain Food interconnects with this too.\""
+  },
   "legal_entity_exemption": {
     "front_matter_key": "kill_list_scope",
     "value": "legal_entity",

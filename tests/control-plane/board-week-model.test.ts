@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { approval } from './_approvals'
 import { buildView, viewProblems, type ViewInputs, type WeekView } from '../../apps/control-plane/api/board/_view'
-import { CLAUDE_LABEL, GOOD_NEWS_STORIES, OFFDAY_KINDS, PIECE_PATH, POST_PATH, kindLabel, modelProblems, offdayKind } from '../../apps/control-plane/api/board/_weekModel'
+import { CLAUDE_LABEL, OFFDAY_KINDS, PIECE_PATH, POST_PATH, kindLabel, modelProblems, offdayKind } from '../../apps/control-plane/api/board/_weekModel'
 import { SCHEMA_PATH, validate } from '../../scripts/check-view-contract'
 import { offdaySides } from '../../apps/control-plane/api/board/_offdaySides'
 import { assetsOf, type DriveFile } from '../../apps/control-plane/api/board/_drivePosts'
@@ -320,7 +320,7 @@ describe('the week model (contract 1.12.0)', () => {
     const sat = dayOf(v, 'sat')
     expect(sat.items).toHaveLength(1)
     const gn = sat.items[0]
-    expect(gn).toMatchObject({ key: 'off-sat-oldproof', kind: 'good_news', kind_label: 'Good news', stories_planned: GOOD_NEWS_STORIES })
+    expect(gn).toMatchObject({ key: 'off-sat-oldproof', kind: 'good_news', kind_label: 'Good news', stories_planned: 5 })
     expect(gn.stories).toEqual([{ headline: 'AI found a mistake in a maths proof from 1986, its makers say.', what: expect.stringContaining('15,000-page'),
       why: 'AI is a great checker when something strict checks it.', date: null, source: 'Axiom, The enormous theorem formalized', href: 'https://axiommath.ai/research/the-enormous-theorem-formalized/' }])
     expect(gn.stories!.length).toBeLessThan(gn.stories_planned!)

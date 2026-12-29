@@ -50,10 +50,6 @@ class Tie(unittest.TestCase):
         self.assertEqual(trend_tie.trend_findings(board(mon=mine), WEEK), [])
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 FULL = {'status': 'ok', 'scope': 'full', 'run_id': 'run-1', 'reported_at': '2026-12-03T06:00:00Z', 'reading': {
     'as_of': '2026-12-01',
     'domains': [{'domain': 'money_power', 'observations': 41, 'momentum': 0.4, 'summary': 'Spend is moving to inference.'}],
@@ -121,3 +117,7 @@ class AiTrends(unittest.TestCase):
             bad = trend_tie.read_ai_trends(lambda u, t: (status, {}), environ={'ENGINE_OPERATOR_TOKEN': 'k'})
             self.assertEqual(bad['status'], 'not_read')
         self.assertFalse(hasattr(trend_tie, '_get_directive'), 'a growth engine directive is never fetched')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -601,9 +601,9 @@ def story_problems(stories, short=None):
     """Why a weekly good-news option's stories are not ready to show, or []: four real stories (a fifth a spare), each with its headline,
     what happened, why it matters, its date, its source and its own photo or clip (Krish, 2026-11-02, Improve on the
     7 Nov good news: "I want actual news items and the content we are going to use here - embedded real world images or
-    videos"). Fewer than five, never none, when `short` (the option's stories_short) says why: the run found no more on
+    videos"). Fewer than four, never none, when `short` (the option's stories_short) says why: the run found no more on
     the topic in the window and never pads with a story off it (plan-week references/offdays.md); the board's "Find the
-    other story" press fills it to five (saturday_goodnews.stories_fresh still counts it short)."""
+    other story" press fills it to four (saturday_goodnews.stories_fresh still counts it short)."""
     have = len(stories) if isinstance(stories, list) else -1
     if not (STORY_COUNT <= have <= STORIES_FOUND_MAX or (_line(short, 2000) and 1 <= have < STORY_COUNT)):
         return [f'is a list of {STORY_COUNT} stories (a fifth found is a spare; the carousel carries {STORY_COUNT}), or '

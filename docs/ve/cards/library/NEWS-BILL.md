@@ -579,7 +579,7 @@ message prints the command that changes the whole piece. A new video spec names 
 a signed spec that names none is v5 and draws as it was signed.
 
 At the hand-off (`scripts/post-pack/piece_manifest.py`) every still picture needs the receipt of the look it is drawn in. A v5
-piece whose receipts are not on the machine says `"look": "v5"` in SPEC, a SPEC checked before 28 December 2026 is v5, and a piece that holds pictures of both looks is refused.
+piece whose receipts are not on the machine says `"look": "v5"` in SPEC, a SPEC with no declared look or News Bill receipt checked before 28 December 2026 is v5, and a piece that holds pictures of both looks is refused.
 The one pair it takes is a News Bill piece with a cover with his face. That file must be recorded as one by `make_covers.py`, for this piece, under its own asset name, and
 every channel it is the cover of must be one the plan gives it. On YouTube the piece's own `thumb_wide` must be there as the other arm.
 

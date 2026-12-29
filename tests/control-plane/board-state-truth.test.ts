@@ -95,6 +95,21 @@ describe('the Buffer send the done-check saw is the post going out, said as Buff
 })
 
 describe('good news that is scheduled is made: no run to find more stories', () => {
+  it.each([3, 4, 5])('uses the current carousel size for an approved post with %i stories', count => {
+    const week = '2026-12-28'
+    const stories = Array.from({ length: count }, (_, i) => ({ headline: 'Story ' + i, what: 'Evidence', source: oldproof.source }))
+    const option = { ...oldproof, stories, stories_due: '2026-12-27' }
+    const item = row(option, week, 'sat', '2027-01-02', { week })
+    const approvals = [approval(week, 'sat', option.id, { doc: item.doc!, decided_at: item.placed_at })]
+    const view = buildView(weekOf('2026-12-29T12:00:00Z', [item], { offdays: { sat: [option] } }, { week, approvals }))
+    const post = model(view, 'sat').items.find(i => i.key === item.doc!.slice('queue/'.length))!
+    expect(post.stories_planned).toBe(4)
+    expect(post.stories!.map(s => s.headline)).toEqual(stories.slice(0, 4).map(s => s.headline))
+    expect(option.stories).toHaveLength(count)
+    if (count === 3) expect(post.next).toMatchObject({ job: 'saturday-goodnews', label: 'Find the other story' })
+    else expect(post.next).not.toMatchObject({ job: 'saturday-goodnews' })
+  })
+
   it('Sat 14: scheduled in Buffer, so its next step is Growth\'s, never "Find the other 4 stories"', () => {
     const sched = { state: 'scheduled' as const, channel: 'instagram', url: null, at: '2026-11-13T22:44:00Z', due_at: '2026-11-14T10:00:00Z', buffer_post_id: 'b9', check: 'buffer_sent' }
     const items = [row(oldproof, W09, 'sat', '2026-11-14', { posts: [sched] })]

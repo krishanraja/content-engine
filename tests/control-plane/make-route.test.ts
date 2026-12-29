@@ -119,6 +119,13 @@ describe('the one route for carousels, memes, Notes images and off-day voiceover
     }
     // No Codex-built card for the pictures, no Growth renderer, no retired Library set.
     for (const gone of ['scripts/ve.py card (kind carousel', 'codex/queue', '--set covers', '--set video', 'carousel-deck/1', '8 to 20 words', 'at most 10 cards']) expect(still.prompt).not.toContain(gone)
+    expect(still.prompt).toContain('render.py --check-locks')
+    expect(still.prompt).toContain('piece-words-nb')
+    expect(still.prompt).toContain('--card')
+    expect(motion.prompt).toContain('cover_in_cut.py')
+    for (const prompt of [still.prompt, motion.prompt, offdayHead(null)]) {
+      expect(prompt).not.toMatch(/from the (locked )?v5 Library/)
+    }
     expect(routeLine('still')).not.toBe(routeLine('motion'))
     // A post neither route makes says the split: content-engine makes it, Growth posts it.
     expect(offdayHead(null)).toContain('content-engine makes this off-day post')
@@ -218,6 +225,9 @@ describe('a meme template is reskinned, never made as a carousel', () => {
       'right-aligned to the clip', 'When you realize your translator is also a lawyer', 'docs/MEME-STANDARD.md', 'social_clip receipt', 'Keep the board current as you work']) {
       expect(a.prompt).toContain(words)
     }
+    expect(a.prompt).toContain('cover_in_cut.py')
+    expect(a.prompt).toContain('4:5 version on hold')
+    expect(a.prompt.indexOf('cover_in_cut.py')).toBeLessThan(a.prompt.indexOf('social_clip receipt'))
     expect(a.prompt).not.toContain('carousel-deck/1')
     expect(a.prompt).not.toContain('scripts/carousel_check.py DECK.json')
     expect(a.prompt).not.toContain('docs/CAROUSEL-STANDARD.md, "How a carousel is made"')

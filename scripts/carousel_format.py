@@ -138,7 +138,7 @@ def deck_problems(deck: dict, fmt: dict | None = None, lib: dict | None = None) 
     fmt = fmt or rules()
     out: list[str] = []
     if not isinstance(deck, dict) or deck.get('schema') != SCHEMA:
-        return [f'not a {SCHEMA} deck: every carousel is written as the v5 Library will draw it (config/carousel-format.json)']
+        return [f'not a {SCHEMA} deck: every carousel is written as the Library will draw it (config/carousel-format.json)']
     sets = sets_of(fmt, lib)
     name = deck.get('set')
     if not isinstance(name, str) or name not in sets:
