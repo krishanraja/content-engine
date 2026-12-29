@@ -296,6 +296,9 @@ jobs:
             The lookalike step, after the gather (Krish, 2026-11-16: "build a lookalike model of stories that pull from
             the latest in [the Instagram inspo sheet] and then go and find similar if not better stories on the web";
             .agents/skills/plan-week/references/lookalike.md): run python3 scripts/post-pack/lookalike.py prepare <Monday>,
+            read idea_leads in the private input and follow its pool_ids into the gathered ideas. Test a comparison
+            against the original records and a counterexample. Older posts give context only. Keep the editorial
+            restrictions. Drop weak links and use only eligible posts from posts as pattern examples. Then
             write docs/plans/<Monday>-week/lookalike.json from lookalike-input.json, and run lookalike.py check <Monday>
             until it passes. Then search the web for each pattern's briefs: this week's similar or better stories, dated
             within 7 days, each checked against its primary source. Every option is one clear theme with many stories
