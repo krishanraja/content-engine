@@ -96,6 +96,24 @@ class PrepareTest(unittest.TestCase):
         self.assertIn('sheet, 100 of 109 posts, 1 themes', lines[0])
         self.assertIn('newest retrieved 2026-11-16T06:00:00Z (capture history)', lines[0])
 
+    def test_reels_survive_a_busy_week_of_photo_posts_without_changing_the_lookalike_sample(self):
+        import meme_templates as mt
+        rows = [row(n, published=datetime(2026, 11, 15), kind='Post', pages=None) for n in range(120)]
+        rows += [row(200, published=datetime(2026, 11, 12), kind='Video', pages=None, headline='POV: agent at work'),
+                 row(201, published=datetime(2026, 11, 11), kind='Video', pages=None, headline='Relatable meme',
+                     status='Caption and exact time captured. Audio reviewed.'),
+                 row(202, published=datetime(2026, 8, 1), kind='Video', pages=None, headline='Old meme')]
+        with tempfile.TemporaryDirectory() as tmp:
+            path, _ = lookalike.prepare('2026-11-23', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
+            data = json.loads(path.read_text())
+            self.assertEqual(len(data['posts']), lookalike.NEWEST)
+            self.assertEqual(len(data['meme_videos']), 2)
+            path, _ = mt.gather('2026-11-23', plans=tmp, today=TODAY, network=False)
+            got = json.loads(path.read_text())
+            self.assertEqual(len(got['candidates']), 1)
+            self.assertIn('post201', got['candidates'][0]['clip']['page'])
+            self.assertEqual(got['needs_audio_review'], [{'url': rows[-3][-2], 'published': '2026-11-12'}])
+
     def test_a_fresh_capture_of_old_posts_is_still_a_stale_sheet(self):
         # Retrieved today, Published a month ago: the capture is new, the news is not.
         old = [row(1, published=datetime(2026, 10, 14), retrieved=datetime(2026, 11, 16, 6))]

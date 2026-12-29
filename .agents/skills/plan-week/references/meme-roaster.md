@@ -30,6 +30,11 @@ traits, so this file cannot stand in for them. Never copy them into this reposit
 
 ## The steps
 
+The gather now checks the full thirty-day video window, even when newer photos pushed clips
+out of the comparison sample. Its private `needs_audio_review` lists links that have a humour
+signal and a reliable date but still need a listen. Check the audio in the original and update
+the workbook review before gathering again. Those links do not count as candidates.
+
 1. **Gather.** `python3 scripts/post-pack/meme_templates.py gather <Monday>` (after `board_feed.py gather` and
    `lookalike.py prepare`) writes `docs/plans/<Monday>-week/meme-template-candidates.json`, never committed: video posts
    from his sheet and his video cards with a meme or humour signal, and the top video posts of the week on
