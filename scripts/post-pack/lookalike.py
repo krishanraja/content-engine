@@ -1048,10 +1048,12 @@ POST_URL = re.compile(r'instagram\.com/(?:[A-Za-z0-9._]+/)?(p|reels?|tv)/([A-Za-
 # The Insights tab's claim kinds as short codes, in one fixed order: a post may carry several ("Future claim or
 # prediction; Evidence or source cited" is prediction_cited).
 CLAIM_KINDS = {'report or commentary': 'report', 'future claim or prediction': 'prediction', 'demonstration or example': 'demo',
-               'evidence or source cited': 'cited', 'release or announcement': 'release'}
-CLAIM_ORDER = ('report', 'prediction', 'demo', 'cited', 'release', 'other')
+               'evidence or source cited': 'cited', 'release or announcement': 'release',
+               'reported story or commentary': 'report', 'reported roundup': 'report', 'demonstration': 'demo',
+               'tutorial': 'tutorial', 'product announcement': 'release', 'prediction': 'prediction', 'satire': 'satire'}
+CLAIM_ORDER = ('report', 'prediction', 'demo', 'cited', 'release', 'tutorial', 'satire', 'other')
 CLAIM_LABELS = {'report': 'reported or commentary', 'prediction': 'prediction', 'demo': 'demonstration or example',
-                'cited': 'names its evidence or source', 'release': 'release or announcement', 'other': 'another label'}
+                'cited': 'names its evidence or source', 'release': 'release or announcement', 'tutorial': 'tutorial', 'satire': 'satire', 'other': 'another label'}
 
 
 def claim_kind_code(label):
@@ -1295,6 +1297,9 @@ def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post
         rows = [r for r in rows if r['raw']['reliance'] in DATED and _utc(r['published_at']) <= now
                 and r['observed_on'] <= now.date().isoformat()]
         lines = [f'{len(rows)} reliable pointers eligible. The weekly reading is unchanged.']
+        unmapped = sum('other' in (r['raw']['claim_kind'] or 'other').split('_') for r in rows)
+        if unmapped:
+            lines.append(f'::warning title=Instagram labels::{unmapped} of {len(rows)} pointers have missing or unrecognised claim labels.')
         if not write or not rows:
             return 0, lines + ['No records posted.']
         import engine

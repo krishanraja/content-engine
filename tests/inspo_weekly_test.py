@@ -105,6 +105,15 @@ class PointerTest(unittest.TestCase):
         self.assertEqual(a[3], b[3])
         self.assertEqual(lookalike.reading_material(WEEK, a[2], a[3]), lookalike.reading_material(WEEK, b[2], b[3]))
 
+    def test_backfill_vocabulary_and_legacy_claims_can_mix(self):
+        cases = {'Reported story or commentary': 'report', 'Reported roundup': 'report',
+                 'Demonstration': 'demo', 'Tutorial': 'tutorial', 'Product announcement': 'release',
+                 'Prediction': 'prediction', 'Satire': 'satire',
+                 'Prediction; Demonstration or example; Future claim or prediction': 'prediction_demo',
+                 'Tutorial; Unseen value': 'tutorial_other'}
+        for label, expected in cases.items():
+            self.assertEqual(lookalike.claim_kind_code(label), expected, label)
+
     def test_claim_kinds_become_short_codes(self):
         self.assertEqual(lookalike.claim_kind_code('Report or commentary'), 'report')
         self.assertEqual(lookalike.claim_kind_code('Demonstration or example; Future claim or prediction'), 'prediction_demo')
