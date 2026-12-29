@@ -392,6 +392,25 @@ def empty_line(e):
     return f'{e.get("source")}: {e.get("why")}' if isinstance(e, dict) else str(e)
 
 
+def drop_summary(call, today):
+    """Check the actual Friday delivery separately from the shared pool. Only counts go into sources.json."""
+    try:
+        data = get(call, '/api/inspiration/drops')
+        files = data.get('files')
+        if not isinstance(files, list):
+            raise FeedError('no receipt list')
+        # Saturday's planner must see this Friday, even when the previous Friday is still inside the Drive window.
+        friday = today - timedelta(days=(today.weekday() - 4) % 7)
+        fresh = [f for f in files if isinstance(f, dict) and friday.isoformat() <= str(f.get('day')) <= today.isoformat()]
+        pending = sum(f.get('status') != 'settled' for f in fresh)
+        weekly = [f for f in fresh if f.get('kind') == 'weekly' and f.get('status') == 'settled']
+        return {'status': 'pending' if pending else 'received' if weekly else 'no_digest_since_friday',
+                'pending': pending, 'weekly_items': sum(int(f.get('items') or 0) for f in weekly),
+                'pitches': sum(f.get('kind') == 'seed' and f.get('status') == 'settled' for f in fresh)}
+    except (FeedError, making.MakingError, OSError, ValueError, TypeError):
+        return {'status': 'unread'}
+
+
 def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     """(path written, summary lines). call: (method, path, body) -> (status, text), the engine key by default."""
     import mission_research
@@ -429,6 +448,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
                'is in some idea\'s covers or in ideas.json accounted with a reason (board_feed.py cover); write combine.json; '
                'build with --ideas --queue --combine.',
         'counts': sources.get('counts') or {},
+        'mymu_delivery': drop_summary(call, datetime.now(timezone.utc).date()),
         'empty': sources.get('empty') or [],
         'series': [dict(s, mandate=next((x.get('mandate') for x in options.get('series') or [] if x.get('slug') == s.get('slug')), None))
                    for s in sources.get('series') or []],
@@ -500,6 +520,10 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     counts = out['counts']
     lines = [f'sources for the week of {wk}: his {counts.get("his", 0)}, inspo {counts.get("inspo", 0)}, engine {counts.get("engine", 0)}; '
              f'queue {len(out["queue"])}, could combine {len(out["combine"])} group(s); his relayed words {len(out["his_relayed"])}']
+    delivery = out['mymu_delivery']
+    lines.append('  MYMU since Friday: ' + ', '.join(f'{k} {v}' for k, v in delivery.items()))
+    if delivery['status'] != 'received':
+        lines.append('  WARNING: check the MYMU Markdown receipts before calling the inspiration gather complete.')
     ic = inspo.get('counts') or {}
     lines.append('  inspiration house: ' + ', '.join(f'{k} {ic.get(k, 0)}' for k in ('routed', 'study_style', 'liked', 'fresh', 'corpora', 'creators', 'claims', 'asks')))
     lines.append('  beside the cards: ' + ', '.join(f'{k.replace("_", " ")} {ic.get(k, 0)}' for k in ('positive', 'feed', 'corrections', 'hindsight', 'fresh_left_out_bulk_wordless'))
@@ -1764,8 +1788,10 @@ def self_test():
         if 'mission_research' in json.loads(path.read_text()):
             problems.append('a later gather retained old receipt questions')
         data = json.loads(Path(path).read_text(encoding='utf-8'))
-        if {m for m, _ in calls} != {'GET'} or len(calls) != 8:
-            problems.append(f'gather must only read, its two sources, three past boards, this week\'s board and the curation mix ({len(calls)} reads)')
+        if {m for m, _ in calls} != {'GET'} or len(calls) != 9:
+            problems.append(f'gather must only read, its two sources, the MYMU receipts, three past boards, this week\'s board and the curation mix ({len(calls)} reads)')
+        if data.get('mymu_delivery') != {'status': 'unread'}:
+            problems.append('a missing MYMU read must be visible')
         if (data.get('curation_mix') or {}).get('version') != 3 or data['curation_mix'].get('source') != 'engine':
             problems.append(f'the gather stamps the curation mix in force, its version and where it came from ({data.get("curation_mix")})')
         if [p['key'] for p in data['recent_posts']] != ['off-tue-a1', 'off-tue-a2', 'off-tue-a3'] or data['recent_posts'][0]['primary'] != 'https://www.e.com/1/?utm_source=x' \
@@ -1807,6 +1833,13 @@ def self_test():
         data = json.loads(Path(path).read_text(encoding='utf-8'))
         if data['filed_research'] != [] or not data.get('option_status_error') or not any('research already filed on the week: NOT READ' in x for x in lines):
             problems.append('research on a week whose board could not be read is said to be unread, never none')
+    answers['/api/inspiration/drops'] = {'files': [
+        {'kind': 'weekly', 'day': '2026-10-16', 'status': 'settled', 'items': 7},
+        {'kind': 'weekly', 'day': '2026-10-23', 'status': 'settled', 'items': 10},
+        {'kind': 'seed', 'day': '2026-10-23', 'status': 'settled', 'items': 1},
+    ]}
+    if drop_summary(call, date(2026, 10, 24)) != {'status': 'received', 'weekly_items': 10, 'pitches': 1, 'pending': 0}:
+        problems.append('only the current Friday delivery counts towards this gather')
     no_cues = json.loads(json.dumps(answers))
     no_cues['/api/week/options?week_start=2026-10-26&include=sources']['sources'].pop('cues')
     with tempfile.TemporaryDirectory() as tmp:

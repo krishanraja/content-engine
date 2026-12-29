@@ -117,7 +117,7 @@ def candidate(*, title, url, page, poster=None, seconds=None, place, label, foun
 SHEET_RELIANCE = ('full_media', 'caption_and_time')  # lookalike.DATED: an exact Published time, never a partial capture
 
 
-def sheet_candidates(posts, today=None):
+def sheet_candidates(posts, today=None, *, needs_audio=None):
     """Candidates from his Instagram inspo sheet (lookalike-input.json posts): videos with a meme or humour signal,
     from the last SHEET_DAYS days by Published (never Retrieved: a capture date is not when the clip was posted). A
     clip is offered only when its audio was reviewed (`audio_reviewed`, lookalike.py): a meme is its sound as much as
@@ -133,10 +133,14 @@ def sheet_candidates(posts, today=None):
         words = ' '.join(str(x or '') for x in (p.get('headline'), summary, p.get('caption'), p.get('account')))
         if not page or not VIDEO_TYPE.search(str(p.get('type') or '')) or not MEME_SIGNAL.search(words):
             continue
-        if p.get('audio_reviewed') is not True or p.get('reliance', SHEET_RELIANCE[0]) not in SHEET_RELIANCE:
+        if p.get('reliance', SHEET_RELIANCE[0]) not in SHEET_RELIANCE:
             continue
         when = day_of(p.get('published'))
-        if when and date.fromisoformat(when) < today - timedelta(days=SHEET_DAYS):
+        if when and not today - timedelta(days=SHEET_DAYS) <= date.fromisoformat(when) <= today:
+            continue
+        if p.get('audio_reviewed') is not True:
+            if needs_audio is not None and when:
+                needs_audio.append({'url': page, 'published': when})
             continue
         account = line(p.get('account'), 80)
         account = account if not account or account.startswith('@') else '@' + account  # the sheet's spelling has no '@'
@@ -273,11 +277,13 @@ def gather(week, plans=None, today=None, network=True, reddit_files=None, apify=
         except (OSError, ValueError, urllib.error.URLError, TypeError, KeyError) as error:
             sources.append({'source': name, 'count': 0, 'error': f'{type(error).__name__}: {error}'})
 
+    needs_audio = []
+
     def sheet():
         data, err = read_json(folder / 'lookalike-input.json')
         if err:
             raise GatherError(f'{err}; run lookalike.py prepare <Monday> first')
-        return sheet_candidates(data.get('posts'), today)
+        return sheet_candidates(data.get('meme_videos', data.get('posts')), today, needs_audio=needs_audio)
 
     def cards():
         data, err = read_json(folder / 'sources.json')
@@ -326,13 +332,20 @@ def gather(week, plans=None, today=None, network=True, reddit_files=None, apify=
             dropped += 1
             continue
         out.append(c)
+    held = {}
+    for clip in needs_audio:
+        page = idea_checks.canon_url(clip['url'])
+        if page and page not in before and page not in seen:
+            held.setdefault(page, clip)
     doc = {'week_start': wk.isoformat(), 'gathered_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
            '_about': 'Meme template candidates for the roaster step (references/meme-roaster.md). Never committed: other '
                      'people\'s titles and clips. Each needs why_it_works, mechanism and caption ideas before it is an option.',
-           'write_for': write_for(), 'sources': sources, 'offered_before': dropped, 'candidates': out}
+           'write_for': write_for(), 'sources': sources, 'offered_before': dropped, 'needs_audio_review': list(held.values()), 'candidates': out}
     path = folder / 'meme-template-candidates.json'
     path.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
     lines = [f'{s["source"]}: {s["count"]}' + (f' (not read: {s["error"]})' if s['error'] else '') for s in sources]
+    if held:
+        lines.append(f'{len(held)} sheet clips need an audio review before use (needs_audio_review in the private file)')
     lines.append(f'{len(out)} candidates, {dropped} left out as offered on the last {idea_checks.TEMPLATE_WEEKS} boards')
     return path, lines
 

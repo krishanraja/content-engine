@@ -762,7 +762,14 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
         book = read_sheet(wk, call_bytes, plans, today, sheet_file)
         posts, themes, total, source = book['posts'], book['themes'], book['rows_total'], 'sheet'
         src_lines = source_warnings(book['sources'], posts)
-        extras = {'held': held_rows(posts), 'insights': book['insights'], 'theme_urls': book['theme_urls'],
+        # The lookalike sample is not the whole thirty-day clip pool. Keep a compact, private
+        # video list so a newer run of photo posts cannot push eligible reels out of the gather.
+        from meme_templates import SHEET_DAYS, VIDEO_TYPE
+        videos = [{**{k: p.get(k) for k in ('url', 'published', 'type', 'account', 'headline', 'caption',
+                                            'audio_reviewed', 'reliance')}, 'summary': (p.get('analysis') or {}).get('summary')}
+                  for p in dated_first(posts) if VIDEO_TYPE.search(str(p.get('type') or ''))
+                  and (today - timedelta(days=SHEET_DAYS)).isoformat() <= p['published'][:10] <= today.isoformat()]
+        extras = {'meme_videos': videos, 'held': held_rows(posts), 'insights': book['insights'], 'theme_urls': book['theme_urls'],
                   'sources': book['sources'], 'source_warnings': src_lines}
     except (LookalikeError, OSError) as error:
         reason = ' '.join(str(error).split())[:300]
