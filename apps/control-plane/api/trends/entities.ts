@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { guardCronRoute } from '../_auth.js'
 import { supabase } from '../_supabase.js'
 import { withContentRun } from '../_runs.js'
-import { matchEntities, type Entity } from './_entities.js'
+import { tagPages, type Entity } from './_entities.js'
 
 // Tag observations with the entities they mention.
 //
@@ -27,8 +27,8 @@ import { matchEntities, type Entity } from './_entities.js'
 //
 //   GET (CRON_SECRET) — daily 02:00 UTC   ·   POST — manual backfill
 
-const LOOKBACK_DAYS = 7
-const MAX_OBSERVATIONS = 5000
+// Cover both sides of the Observatory’s seven-day comparison.
+const LOOKBACK_DAYS = 14
 
 async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader('Cache-Control', 'no-store')
@@ -50,64 +50,22 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     }
 
     const since = new Date(Date.now() - LOOKBACK_DAYS * 86_400_000).toISOString().slice(0, 10)
-    const { data: observations, error: obsErr } = await supabase
-      .from('trend_observations')
-      .select('id, title, snippet')
-      .gte('observed_on', since)
-      .order('id', { ascending: true })
-      .limit(MAX_OBSERVATIONS)
-    if (obsErr) throw new Error(obsErr.message)
-    if (!observations?.length) return res.json({ ok: true, scanned: 0, tagged: 0, already: 0 })
-
-    // Already-tagged ids in this window. The id column is ascending, so one
-    // bounded range query answers it without a NOT EXISTS PostgREST cannot
-    // express and without paging the whole join table.
-    const minId = observations[0].id as number
-    const { data: existing, error: exErr } = await supabase
-      .from('trend_observation_entities')
-      .select('observation_id')
-      .eq('extractor', 'alias')
-      .gte('observation_id', minId)
-    if (exErr) throw new Error(exErr.message)
-    const done = new Set((existing || []).map(r => r.observation_id as number))
-
-    const rows: Array<Record<string, unknown>> = []
-    let scanned = 0
-    for (const o of observations) {
-      if (done.has(o.id as number)) continue
-      scanned++
-      const text = `${o.title ?? ''} ${o.snippet ?? ''}`
-      for (const hit of matchEntities(text, entities)) {
-        rows.push({
-          observation_id: o.id,
-          entity_slug: hit.slug,
-          extractor: 'alias',
-          confidence: 1,
-          matched_on: hit.matchedOn,
-        })
-      }
-    }
-
-    let tagged = 0
-    for (let i = 0; i < rows.length; i += 500) {
-      const { error, count } = await supabase
-        .from('trend_observation_entities')
-        .upsert(rows.slice(i, i + 500), {
-          onConflict: 'observation_id,entity_slug,extractor',
-          ignoreDuplicates: true,
-          count: 'exact',
-        })
-      if (error) throw new Error(error.message)
-      tagged += count ?? 0
-    }
-
-    return res.json({
-      ok: true,
-      entities: entities.length,
-      scanned,
-      already: observations.length - scanned,
-      tagged,
+    const totals = await tagPages(entities, async before => {
+      let query = supabase.from('trend_observations')
+        .select('id,title,snippet,tags:trend_observation_entities(extractor,entity_slug)')
+        .gte('observed_on', since)
+        .order('id', { ascending: false }).limit(500)
+      if (before !== null) query = query.lt('id', before)
+      const { data, error } = await query
+      if (error || !data) throw new Error(error?.message || 'Missing entity scan page')
+      return data
+    }, async rows => {
+      const { error, count } = await supabase.from('trend_observation_entities')
+        .upsert(rows, { onConflict: 'observation_id,entity_slug,extractor', ignoreDuplicates: true, count: 'exact' })
+      if (error || count == null) throw new Error(error?.message || 'Missing entity insert count')
+      return count
     })
+    return res.json({ ok: true, entities: entities.length, since, ...totals })
   } catch (e: any) {
     return res.status(500).json({ ok: false, error: String(e?.message || e) })
   }

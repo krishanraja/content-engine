@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { aliasMatcher, matchEntities } from '../apps/control-plane/api/trends/_entities.js'
+import { aliasMatcher, matchEntities, tagPages } from '../apps/control-plane/api/trends/_entities.js'
 import { weekLabelBack } from '../apps/control-plane/api/_weeks.js'
 
 // The alias matcher is the whole quality of the entity series. A false
@@ -99,5 +99,25 @@ describe('weekLabelBack', () => {
     // 2027-01-04 is the Monday of 2027-W01, so one week back is the last week
     // of 2026 under ISO week-numbering rather than '2027-W00'.
     expect(weekLabelBack(1, new Date('2027-01-07T12:00:00Z'))).toBe('2026-W53')
+  })
+})
+
+describe('entity scan', () => {
+  it('reaches both ends beyond 5,000 rows, repairs partial matches and replays cleanly', async () => {
+    const rows = Array.from({length: 5013}, (_, i) => ({
+      id:5013-i, title:'OpenAI and Anthropic', snippet:null, tags:[{ extractor:'alias', entity_slug:'openai' }],
+    }))
+    const run = () => tagPages(entities,async before => rows.filter(r => before == null || r.id < before).slice(0,317),
+      async batch => {
+        for (const r of batch) rows[5013-r.observation_id].tags.push(r)
+        return batch.length
+      })
+    expect(await run()).toMatchObject({ tagged:5013, scanned:5013, pages:16 })
+    expect(await run()).toMatchObject({ tagged:0, already:5013 })
+  })
+  it('fails on repeated pages or an interrupted read', async () => {
+    const p = [{ id:3,title:'test',snippet:null,tags:[] }]
+    await expect(tagPages(entities,async () => p,async () => 0)).rejects.toThrow('cursor')
+    await expect(tagPages(entities,async () => { throw new Error('offline') },async () => 0)).rejects.toThrow('offline')
   })
 })
