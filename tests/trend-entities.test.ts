@@ -109,7 +109,7 @@ describe('entity scan', () => {
     }))
     const run = () => tagPages(entities,async before => rows.filter(r => before == null || r.id < before).slice(0,317),
       async batch => {
-        for (const r of batch) rows[5013-r.observation_id].tags.push(r)
+        for (const r of batch) rows[5013-r.observation_id]!.tags.push(r)
         return batch.length
       })
     expect(await run()).toMatchObject({ tagged:5013, scanned:5013, pages:16 })
