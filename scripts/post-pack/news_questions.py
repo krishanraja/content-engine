@@ -35,18 +35,26 @@ def counts(raw):
 
 # Require two different aspects of the same decision on different sites.
 ANGLES = {
-    'verification': (r'\b(?:ai agents?|agentic|autonomous|automation|claude code)\b', r'\b(?:oversight|approvals?|evaluat\w+|testing|audit\w*|verif\w+|cheating|safeguards?)\b',
+    'verification': (r'\b(?:ai agents?|agentic|autonomous|automation|claude code)\b', r'\b(?:oversight|approvals?|evaluat\w+|test results?|audit\w*|verif\w+|cheating|safeguards?)\b',
                      'What should a team independently check before accepting completed work?',
                      'A benchmark can differ from work in production. Compare destination records and review time.'),
     'rights': (r'\b(?:training|pretraining|datasets?|catalogue)\b', r'\b(?:licen[cs]\w+|royalties|copyright|permission|rights holders?)\b',
                'Whose permission does a maker need to reuse this work?',
                'Check dated terms, scope and direct testimony. The restriction may predate the dispute.'),
-    'distribution': (r'\b(?:shopping|retail\w*|merchants?|checkout|ecommerce)\b', r'\b(?:referrals?|payments?|commissions?|traffic|attribution|conversion)\b',
+    'distribution': (r'\b(?:shopping|retail\w*|merchants?|checkout|ecommerce)\b', r'\b(?:referrals?|payments?|commissions?|referral traffic|attribution|conversion)\b',
                      'Who gets paid when a buyer goes through an AI intermediary?',
                      'Compare completed orders with referrals. Attribution rules alone may have changed.'),
     'cost': (r'\b(?:inference|tokens?|compute|gpus?)\b', r'\b(?:pricing|prices?|costs?|subscriptions?|per seat)\b',
              'Does a cheaper model reduce the total cost per accepted result?',
              'Hold task quality fixed and count retries and review time.'),
+}
+
+
+ANCHORS = {
+    'verification': r'agent(?:s|ic)?|claude code|automation|autonomous',
+    'rights': r'copyright|licen[cs]\w+|pretraining|training|royalties|datasets?|catalogue|publishers?|songwriters?',
+    'distribution': r'shopping|checkout|ecommerce|merchants?|retailers?|orders?|referrals?',
+    'cost': r'inference|tokens?|gpus?|compute|data cent(?:re|er)s?|api pricing',
 }
 
 
@@ -73,10 +81,14 @@ def questions(gather, end):
                 add(row, f'{key}[{j}]', 'mymu')
     leads = []
     for topic, (left, right, question, alternative) in ANGLES.items():
-        a = [x for x in items if re.search(left, x[3])]
-        b = [x for x in items if re.search(right, x[3])]
+        # A decision must have the same object in both stories. Testing infrastructure
+        # is not evidence about a reviewer, nor is network traffic a shopping referral.
+        eligible = [x for x in items if re.search(r'\b(?:' + ANCHORS[topic] + r')\b', x[3]) and
+                    not re.search(r'\b(?:breach|scammers?|data leaks?|traffic interception|network traffic|sports agent|nfl agent)\b', x[3])]
+        a = [x for x in eligible if re.search(left, x[3])]
+        b = [x for x in eligible if re.search(right, x[3])]
         pairs = ((x, y) for x in a for y in b if x[2] != y[2] and x[3] != y[3]
-                 and {x[1], y[1]} & {'hub', 'radar'} and not (re.search(right, x[3]) and re.search(left, y[3])))
+                 and {x[1], y[1]} & {'hub', 'radar'} and (not re.search(right, x[3]) or not re.search(left, y[3])))
         pair = max(pairs, key=lambda p: (p[0][1] != p[1][1], min(p[0][4], p[1][4])), default=None)
         if pair:
             leads.append({'topic': topic, 'sources': [x[0] for x in pair], 'feeds': [x[1] for x in pair],

@@ -94,11 +94,14 @@ class WeeklyChecks(unittest.TestCase):
     def test_questions_keep_only_pointers_and_need_separate_sources(self):
         import news_questions
         a = dict(item(1, '2026-11-23'), headline='AI agent costs secret')
-        b = {'title': 'Audit findings secret', 'at': '2026-11-25', 'url': 'https://two.example/a'}
+        b = {'title': 'Agent audit findings secret', 'at': '2026-11-25', 'url': 'https://two.example/a'}
         gather = {'hub': {'items': [a]}, 'inspiration': {'feed': [b]}, 'series': []}
         result = news_questions.questions(gather, ON_THE_DAY)
         self.assertEqual(result[0]['sources'], ['hub.items[0]', 'inspiration.feed[0]'])
         self.assertNotIn('secret', str(result))
+        b['title'] = 'Cloud testing environment breach'
+        self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
+        b['title'] = 'Agent audit findings secret'
         b['url'] = a['url']
         self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
 

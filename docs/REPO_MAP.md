@@ -183,6 +183,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/signals/news`
 - `/api/trends/entities`
 - `/api/trends/metrics`
+- `/api/trends/planning`
 - `/api/triage/sweep`
 - `/api/ux-feedback/claim`
 - `/api/ux-feedback/drive`
@@ -4584,6 +4585,16 @@ Alias matching for the entity layer. Pure, no client, no I/O.
 - `function matchEntities( text: string, entities: Entity[], ): Array<{ slug: string; matchedOn: string }>`
 - `async function tagPages( entities: Entity[], page: (before: number | null) => Promise<Array<{ id: number; title: string…`
 
+### `apps/control-plane/api/trends/_newsCounts.ts`
+
+Counts only. Both clocks measure the same archive, not independent evidence.
+
+- `const NEWS_KINDS`
+- `type NewsWindow`
+- `type NewsCounts`
+- `function validNews(v: unknown): v is NewsCounts`
+- `function planningCounts(block: any)`
+
 ### `apps/control-plane/api/trends/entities.ts`
 
 - `export default withContentRun('trend_entities', handler)`
@@ -4591,6 +4602,10 @@ Alias matching for the entity layer. Pure, no client, no I/O.
 ### `apps/control-plane/api/trends/metrics.ts`
 
 - `export default withContentRun('trend_metrics', handler)`
+
+### `apps/control-plane/api/trends/planning.ts`
+
+- `default async function handler(req: VercelRequest, res: VercelResponse)`
 
 ### `apps/control-plane/api/triage/sweep.ts`
 
