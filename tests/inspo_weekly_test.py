@@ -180,6 +180,29 @@ class CommandTest(unittest.TestCase):
             self.assertEqual(filed[0]['kind'], 'research')
             self.assertIn(f'reading: filed on {WEEK} (mon) as research', lines)
 
+    def test_daily_sync_is_reliable_only_and_never_files_the_reading(self):
+        from datetime import timezone
+        with tempfile.TemporaryDirectory() as tmp:
+            now = datetime(2026, 12, 26, tzinfo=timezone.utc)
+            path = Path(tmp) / 'sheet.xlsx'
+            path.write_bytes(book_bytes())
+            posted = []
+            for write in (False, True):
+                code, lines = lookalike.weekly(
+                    WEEK, sheet_file=str(path), pointers_only=True, now=now, write=write, token='fake',
+                    post=lambda url, body, token: posted.append(body) or (200, {'observations': {'inserted': 2}}),
+                    store=lambda body: self.fail('daily sync tried to file a reading'))
+                self.assertEqual(code, 0, lines)
+                self.assertNotIn('instagram.com', str(lines))
+                self.assertEqual(len(posted), int(write))
+            self.assertEqual(len(posted[0]['observations']), 2)
+
+    def test_silent_short_write_fails(self):
+        for tally in ({}, {'inserted': 1}, {'inserted': 1, 'refused': 1}):
+            _, ok = lookalike.post_pointers([{}, {}], 'fake', origin='https://cc.example',
+                                             post=lambda *a: (200, {'observations': tally}))
+            self.assertFalse(ok)
+
     def test_the_cli_refuses_write_with_dry_run(self):
         self.assertEqual(lookalike.main(['weekly', WEEK, '--write', '--dry-run', '--file', '/nonexistent']), 1)
 

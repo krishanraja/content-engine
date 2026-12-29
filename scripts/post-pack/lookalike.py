@@ -1271,14 +1271,18 @@ def post_pointers(rows, token, origin=None, post=None):
                          f'{status or "nothing (unreachable)"} {str((body or {}).get("error") or "")[:80]}'.rstrip())
             continue
         refused = tally.get('refusals') or []
-        ok = ok and not refused
+        counts = [tally.get(k, 0) for k in ('inserted', 'duplicate')]
+        if (refused or tally.get('refused') or not all(type(n) is int and n >= 0 for n in counts)
+                or sum(counts) != len(rows[i:i + POINTER_BATCH])):
+            ok = False
+            lines.append('Control Center did not acknowledge every pointer as inserted or already present.')
         lines.append(f"pointers {i + 1} to {i + len(rows[i:i + POINTER_BATCH])}: {tally.get('inserted', 0)} inserted, "
                      f"{tally.get('duplicate', 0)} already there, {tally.get('refused', 0)} refused")
         lines += [f"  refused row {i + int(r.get('index', 0)) + 1}: {r.get('reason')}" for r in refused[:20] if isinstance(r, dict)]
     return lines, ok
 
 
-def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post=None, store=None, token=None, summary=False):
+def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post=None, store=None, token=None, summary=False, pointers_only=False, now=None):
     """(exit code, lines): builds the week's pointer records and Signals reading; prints both payloads on a dry run
     (the default), or with write posts the pointers to Control Center and files the reading. `summary` prints counts
     only (the workflow's public log)."""
@@ -1286,6 +1290,16 @@ def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post
     data = Path(sheet_file).read_bytes() if sheet_file else download(call_bytes)
     book = parse_book(data, date.fromisoformat(wk))
     rows = pointer_rows(book['posts'], wk, since)
+    if pointers_only:
+        now = now or datetime.now(timezone.utc)
+        rows = [r for r in rows if r['raw']['reliance'] in DATED and _utc(r['published_at']) <= now
+                and r['observed_on'] <= now.date().isoformat()]
+        lines = [f'{len(rows)} reliable pointers eligible. The weekly reading is unchanged.']
+        if not write or not rows:
+            return 0, lines + ['No records posted.']
+        import engine
+        posted, ok = post_pointers(rows, token or engine.operator_key(), post=post)
+        return (0 if ok else 1), lines + posted
     title, content = weekly_reading(book, wk, len(data), rows)
     material = reading_material(wk, title, content)
     start, end = weekly_window(wk, since)
@@ -1422,6 +1436,7 @@ def main(argv=None):
                    f'before the Monday; never before {GO_LIVE})')
     w.add_argument('--write', action='store_true', help='post the pointers and file the reading (default: a dry run that prints both)')
     w.add_argument('--dry-run', action='store_true', help='print both payloads and write nothing (the default)')
+    w.add_argument('--pointers-only', action='store_true', help='sync reliable pointers only, without filing a weekly reading')
     w.add_argument('--summary', action='store_true', help='print counts only, never a payload (for a public log)')
     args = ap.parse_args(argv)
     try:
@@ -1430,7 +1445,7 @@ def main(argv=None):
                 raise LookalikeError('--write and --dry-run together: choose one')
             today = datetime.now(timezone.utc).date()
             week = args.week or (today + timedelta(days=(7 - today.weekday()) % 7 or 7)).isoformat()
-            code, lines = weekly(week, sheet_file=args.file, since=args.since, write=args.write, summary=args.summary)
+            code, lines = weekly(week, sheet_file=args.file, since=args.since, write=args.write, summary=args.summary, pointers_only=args.pointers_only)
             print('\n'.join(lines))
             return code
         if args.cmd == 'goodnews':
