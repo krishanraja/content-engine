@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- The weekly planner separates fresh inspiration from backfill and compares related stories across feeds with questions to check. (2026-12-29)
 - LORIMER passed the live overnight preflight. The read-only test now checks the role helper alongside its caller. (2026-12-29)
 - LORIMER owns both overnight cuts and the Monday board. SURFACE can stay offline. (2026-12-29)
 - The Studio watch runs every three hours. Its empty queue and News velocity's empty subject list now count as completed checks. Missing runs, failed preflights and waiting work on a silent runner still alert. (2026-12-29)
@@ -59,7 +60,7 @@ Older lines: `docs/history/2026-12-29-NOW-moved-1.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-29): Observe the first approved overnight run on LORIMER.
+- Next (2026-12-29): Krish chooses the story for the first approved overnight run on LORIMER.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
