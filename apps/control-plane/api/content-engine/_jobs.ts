@@ -43,7 +43,7 @@ export const JOBS: Readonly<Record<string, JobEntry>> = Object.freeze({
   learning_compile: { path: '/api/learning/compile', safety: 'replayable', note: 'Proposes; it never writes config.' },
   runner_watch: { path: '/api/video-studio/runner/watch', safety: 'replayable', note: 'Read-only over heartbeats, queues and the home computers\' last reports.' },
   aeo_ingest: { path: '/api/aeo/ingest', safety: 'manual_only', note: 'Spends roughly $0.70 of probe budget per run and has no schedule.' },
-  trend_entities: { path: '/api/trends/entities', safety: 'replayable', note: 'Tags only observations with no alias extraction yet; a second run finds none.' },
+  trend_entities: { path: '/api/trends/entities', safety: 'replayable', note: 'Scans both comparison weeks and adds only missing alias matches.' },
   trend_metrics: { path: '/api/trends/metrics', safety: 'replayable', note: 'Appends a fresh snapshot beside the old one rather than replacing it, which is the point: a moved number stays attributable.' },
   purge: { path: '/api/purge/run', safety: 'manual_only', note: 'Hard-deletes. To undo a purge use POST /api/purge/restore, never a second run.' },
   judge_sweep: { path: '/api/judge/sweep', safety: 'replayable', note: 'Runs every 10 minutes and re-judges only rows whose text changed, so a replay spends only on work the next tick would do anyway.' },

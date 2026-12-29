@@ -60,3 +60,35 @@ export function matchEntities(
   }
   return out
 }
+
+// A server can return fewer than the requested number of rows. Only an empty
+// page ends the scan. Descending ids put fresh observations first on a retry.
+export async function tagPages(
+  entities: Entity[],
+  page: (before: number | null) => Promise<Array<{
+    id: number; title: string | null; snippet: string | null
+    tags: Array<{ extractor: string; entity_slug: string }>
+  }>>,
+  insert: (rows: Array<{ observation_id: number; entity_slug: string; extractor: string; confidence: number; matched_on: string }>) => Promise<number>,
+) {
+  let before: number | null = null
+  let scanned = 0, tagged = 0, already = 0, pages = 0
+  for (;;) {
+    const batch = await page(before)
+    if (!batch.length) return { scanned, tagged, already, pages }
+    pages++
+    const pending = []
+    for (const o of batch) {
+      if (!Number.isSafeInteger(o.id) || o.id < 1 || (before !== null && o.id >= before)) throw new Error('Entity scan cursor did not advance')
+      before = o.id
+      const known = new Set(o.tags.filter(t => t.extractor === 'alias').map(t => t.entity_slug))
+      const hits = matchEntities([o.title, o.snippet].join(' '), entities).filter(hit => !known.has(hit.slug))
+      if (known.size && !hits.length) already++
+      else scanned++
+      for (const hit of hits) pending.push({
+        observation_id: o.id, entity_slug: hit.slug, extractor: 'alias', confidence: 1, matched_on: hit.matchedOn,
+      })
+    }
+    for (let i = 0; i < pending.length; i += 500) tagged += await insert(pending.slice(i, i + 500))
+  }
+}
