@@ -90,6 +90,8 @@ jobs:
         # Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a
         # correction traced to his own words; everything else is flagged, never stopped.
         run: node tests/repeat-checks-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
+      - name: December entity repair preserves old matches on both runs
+        run: node tests/december-aliases-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
 
   control-plane-sql:
     # The Video Studio control plane's projection CAS, ancestry and race

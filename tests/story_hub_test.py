@@ -31,7 +31,7 @@ class Hub(unittest.TestCase):
             reads.append(path)
             return week if 'edition/news' in path else today
         got = board_feed.hub_source(WEEK, read, today=ON_THE_DAY)
-        self.assertEqual(reads, [f'/api/board/{WEEK}/edition/news', '/api/hub/today'])
+        self.assertEqual(reads, ['/api/board/2026-11-23/edition/news', f'/api/board/{WEEK}/edition/news', '/api/hub/today'])
         self.assertIsNone(got['skipped'])
         self.assertEqual(sorted(i['id'] for i in got['items']), ['h1', 'h2', 'h4'], 'the same story once, the week before only')
         self.assertNotIn('image', got['items'][0], 'only what the session reads')
@@ -88,6 +88,28 @@ class Hub(unittest.TestCase):
         self.assertEqual([(t['key'], t['moving']) for t in got['trends']], [('money', 'Spending on AI is rising.')], 'a lane with no line is left out')
         old = dict(snap, edition_date='2026-11-01')
         self.assertEqual(board_feed.hub_source('2026-12-07', lambda p: old, today=date(2026, 11, 27))['trends'], [], 'only this week\'s lines')
+
+
+class WeeklyChecks(unittest.TestCase):
+    def test_questions_keep_only_pointers_and_need_separate_sources(self):
+        import news_questions
+        a = dict(item(1, '2026-11-23'), headline='AI agent costs secret')
+        b = {'title': 'Audit findings secret', 'at': '2026-11-25', 'url': 'https://two.example/a'}
+        gather = {'hub': {'items': [a]}, 'inspiration': {'feed': [b]}, 'series': []}
+        result = news_questions.questions(gather, ON_THE_DAY)
+        self.assertEqual(result[0]['sources'], ['hub.items[0]', 'inspiration.feed[0]'])
+        self.assertNotIn('secret', str(result))
+        b['url'] = a['url']
+        self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
+
+    def test_counts_reject_text_and_impossible_totals(self):
+        import news_questions
+        week = dict(recent=2, prior=1, tagged=1, tagged_prior=0, comparable=False, types={'policy': [2, 1]})
+        counts = dict(published=week, seen=week, stories=4, dated=3, selections=2, shifts=0, pairings=0, sequences=0,
+                      cutoff='2026-11-20T01:02:03.000Z')
+        self.assertTrue(news_questions.counts(counts))
+        self.assertIsNone(news_questions.counts(dict(counts, claim='private')))
+        self.assertIsNone(news_questions.counts(dict(counts, dated=1)))
 
 
 if __name__ == '__main__':

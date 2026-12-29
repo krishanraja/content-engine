@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import making  # noqa: E402
+import news_questions  # noqa: E402
 import idea_checks  # noqa: E402
 import lens  # noqa: E402
 import mix_gate  # noqa: E402
@@ -384,14 +385,21 @@ def hub_source(wk, read, today=None):
     if read is None:
         return {'read_from': [], 'items': [], 'skipped': 'no board reader (a test or an offline run)'}
     got, read_from, why, trends = {}, [], [], []
-    for route in HUB_ROUTES:
-        path = route.format(week=wk)
+    # Brain Food editions close Friday afternoon. Read both editions
+    # touching a Friday, even when the target board is weeks ahead.
+    first = end - timedelta(days=7)
+    friday = first + timedelta(days=(4 - first.weekday()) % 7)
+    editions = [friday - timedelta(days=4), friday + timedelta(days=3)]
+    for path in [HUB_ROUTES[0].format(week=d) for d in editions] + [HUB_ROUTES[1]]:
         try:
             answer = read(path)
+            if not isinstance(answer, dict) or answer.get('ok') is False:
+                raise ValueError('news unavailable')
             items = hub_items(answer)
             trends += [t for t in hub_trends(answer) if window[0] <= str(t.get('date') or window[0])[:10] < window[1]]
         except Exception as error:  # an unreachable or unmerged route is a reason, never a failed gather
-            why.append(f'{path}: {str(error)[:120]}')
+            status = re.search(r'HTTP [0-9]{3}', str(error))
+            why.append(path + ' ' + (status.group() if status else 'unavailable'))
             continue
         read_from.append(path)
         for it in items:
@@ -402,7 +410,7 @@ def hub_source(wk, read, today=None):
     if read_from and not items:
         skipped = f'the hub answered with no stories dated {window[0]} to {window[1]}'
     trends = list({(t.get('key'), str(t.get('date'))[:10]): t for t in trends}.values())  # both routes can answer with one edition
-    return {'read_from': read_from, 'items': items, 'trends': trends, 'skipped': skipped}
+    return {'read_from': read_from, 'items': items, 'trends': trends, 'skipped': skipped, 'unread': why}
 
 
 def empty_line(e):
@@ -439,7 +447,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     wk = monday(week).isoformat()
     if read is None:
         import board_web
-        read = lambda path: board_web.call('GET', path)
+        read = lambda path: board_web.call('GET', path, base=os.environ.get('BOARD_BASE_URL') or making.engine.BASE)
     options = get(call, f'/api/week/options?week_start={wk}&include=sources')
     queue = get(call, '/api/idea-queue?combine=1')
     posts, post_errors = recent_posts(wk, call)
@@ -533,6 +541,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
         # is stamped with source 'unread' and the gate says so (mix_gate.py).
         'curation_mix': mix_gate.stamp(mix_gate.read_via(lambda path: get(call, path))),
     }
+    out['research_questions'] = news_questions.questions(out, min(monday(week), date.today() + timedelta(days=1)))
     folder = Path(out_dir) if out_dir else ROOT / 'docs' / 'plans' / f'{wk}-week'
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / 'sources.json'
@@ -557,6 +566,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
     lines.append(f'  curation mix: version {cm.get("version")}, {cm.get("source")}; '
                  + ', '.join(f'{b} {v}' for b, v in (cm.get('shares') or {}).items()))
     hub = out['hub']
+    lines.append(f'  archive research questions: {len(out["research_questions"])}, unread news routes: {len(hub.get("unread", []))}, weekly archive counts: {"read" if out["ai_trends"].get("news") else "unavailable"}')
     lines.append(f'  daily hub: {len(hub["items"])} stories from the week before' + (f'; skipped: {hub["skipped"]}' if hub['skipped'] else ''))
     lines.append('  house rules: ' + (', '.join(str(r.get('id')) for r in out['house_rules']) or 'none in the engine\'s answer (the route predates them)'))
     ac = (out['audience'] or {}).get('counts') or {}
@@ -1411,7 +1421,7 @@ def taps(week, read=None):
     wk = monday(week).isoformat()
     if read is None:
         import board_web
-        read = lambda path: board_web.call('GET', path)
+        read = lambda path: board_web.call('GET', path, base=os.environ.get('BOARD_BASE_URL') or making.engine.BASE)
     answer = read(f'/api/board/{wk}/queue')
     return his_taps((answer or {}).get('documents') if isinstance(answer, dict) else [])
 
