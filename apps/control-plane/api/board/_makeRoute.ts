@@ -79,13 +79,15 @@ const STILL = `Make it in this Claude session in krishanraja/content-engine. ${R
   + `the inspiration cards Krish ticked held beside them. ${JUDGE_AND_CAPTIONS}`
   + `4. File them in the post's 3 Posts folder. Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`
 
+const VIDEO_COVER = 'For a video posted through Buffer, use scripts/covers/cover_in_cut.py with the matching cover from scripts/covers/make_covers.py. '
+  + 'Include its .cover-in-cut.json receipt under cover_in_cut in the manifest SPEC and review the new cut. '
+
 const MOTION = `Make it in a Claude session in krishanraja/content-engine on the ve route, with the Codex plugin building its pictures. ${ROUTE_RULING} `
   + 'Read docs/ve/ENGINE.md, then follow docs/ve/RUNBOOK.md. You write the script, the story and the signed spec '
   + '(creative-direction.json, schema_version 2); Codex builds its devices and plates from cards (ve card, ve dispatch, '
   + 've verify-card) inside the Library\'s video templates, never a look of its own; ve renders the cut; a separate reviewer watches and listens before it is called ready. '
   + 'Its cover and thumbnails come only from python scripts/covers/make_covers.py <piece> --out <folder>. The voice '
-  + 'comes from where it comes from today. For a video posted through Buffer, use scripts/covers/cover_in_cut.py and review the new cut. '
-  + 'Include its .cover-in-cut.json receipt under cover_in_cut in the manifest SPEC so Growth gets the correct frame. '
+  + 'comes from where it comes from today. ' + VIDEO_COVER
   + `${JUDGE_AND_CAPTIONS}`
   + `File it in the post's 3 Posts folder. Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`
 
@@ -96,6 +98,7 @@ const RESKIN = 'This is a MEME made from an existing video, not a carousel and n
   + 'the makeyourmindup wordmark small at the bottom right, just under the clip and right-aligned to the clip\'s right edge, never over the clip or in the band, from the house brand files only; a small credit line naming the original; no subchannel colour, no other branding. '
   + 'His caption is his note on this post (below, and in "Your notes for Claude"): set exactly his words, verbatim where he put them in quotation marks. If there is no caption yet, ask him for it once and do nothing else until you have it; the caption ideas on the board are only ideas. '
   + '3. Make both shapes, each laid out for itself: 9:16 (meme_tall, centred: python3 scripts/layout_centre.py FILE) and 4:5. Keep the clip\'s own sound, no music bed, loudness at the house target; every word and mark clear of each channel\'s buttons (config/channel-safe-zones.json). '
+  + VIDEO_COVER + 'Keep the 4:5 version on hold for a frame-based post until it has a matching cover. Never crop or stretch the 9:16 cover onto it. '
   + '4. A separate reviewer who did not make it watches it with sound at full size and phone size before it is called ready. File each cut only with a passing social_clip receipt that names the clip it reskins (scripts/quick-edit/quality.py, with full_frame, caption_band and credit_line). '
   + 'Then write each channel\'s caption: python3 scripts/post-pack/channel_captions.py (his caption on the meme stays his words; the post\'s own words are written and read blind). '
   + `5. File the cuts in the post's 3 Posts folder, then write the board record and read the board back before you stop (the close-the-loop rule below). Krish approves; Growth posts it through its approved route. ${NEVER_HEADLESS}`

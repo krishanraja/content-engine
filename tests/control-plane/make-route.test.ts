@@ -225,6 +225,9 @@ describe('a meme template is reskinned, never made as a carousel', () => {
       'right-aligned to the clip', 'When you realize your translator is also a lawyer', 'docs/MEME-STANDARD.md', 'social_clip receipt', 'Keep the board current as you work']) {
       expect(a.prompt).toContain(words)
     }
+    expect(a.prompt).toContain('cover_in_cut.py')
+    expect(a.prompt).toContain('4:5 version on hold')
+    expect(a.prompt.indexOf('cover_in_cut.py')).toBeLessThan(a.prompt.indexOf('social_clip receipt'))
     expect(a.prompt).not.toContain('carousel-deck/1')
     expect(a.prompt).not.toContain('scripts/carousel_check.py DECK.json')
     expect(a.prompt).not.toContain('docs/CAROUSEL-STANDARD.md, "How a carousel is made"')

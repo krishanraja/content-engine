@@ -35,6 +35,9 @@ model run or a template engine.
   inside the safe area.
 - **Two shapes.** 9:16 (the palette's `meme_tall`, centred as "The tall meme is centred" says, `scripts/layout_centre.py`)
   and 4:5, each laid out for its own shape, never one cropped from the other.
+- **Posted cover.** For a channel that takes a frame time, use `scripts/covers/cover_in_cut.py` before the final review.
+  Supply its receipt under `cover_in_cut` in the manifest SPEC. The vertical cover fits 9:16. A 4:5 version needs its
+  own matching cover before that placement can proceed. Never crop or stretch a cover to force a match.
 - **Sound.** Loudness normalised to the house target the ve route measures, the clip's own sound kept unless his note
   says otherwise.
 - **Safe areas.** Every word and mark clear of each channel's buttons and caption area
