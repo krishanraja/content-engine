@@ -48,7 +48,7 @@ export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
   { job: 'arcs_surface',     path: '/api/arcs/surface',                  label: 'Weekly surfacing',      everyHours: WEEK, graceHours: DAY },
   { job: 'briefs_assemble',  path: '/api/briefs/assemble',               label: 'Weekly brief',          everyHours: WEEK, graceHours: DAY },
   { job: 'purge',            path: '/api/purge/run',                     label: 'Monday purge',          everyHours: WEEK, graceHours: DAY },
-  { job: 'runner_watch',     path: '/api/video-studio/runner/watch',     label: 'Studio runner watch',   everyHours: DAY,  graceHours: 12 },
+  { job: 'runner_watch',     path: '/api/video-studio/runner/watch',     label: 'Studio runner watch',   everyHours: 3,    graceHours: 1 },
   { job: 'learning_compile', path: '/api/learning/compile',              label: 'Learning compiler',     everyHours: WEEK, graceHours: DAY },
   // The heartbeat is a completed scan, including a quiet folder.
   { job: 'inspiration_scan', path: '/api/inspiration/drive-scan', label: 'Drive inspiration scan', everyHours: 2, graceHours: 1 },
@@ -111,7 +111,14 @@ export function contentEngineAttention(rows: ContentEngineRunRow[], now: Date = 
   const newestOk = new Map<string, ContentEngineRunRow>()
   for (const row of rows) {
     if (!newest.has(row.job)) newest.set(row.job, row)
-    if ((row.status === 'ok' || (row.job === 'inspiration_scan' && row.status === 'skipped')) && !newestOk.has(row.job)) newestOk.set(row.job, row)
+    // These handlers completed their checks and found no work. Keep the original skip and
+    // runner state visible. Failures (including a silent runner with work) still alert below.
+    const idle = row.status === 'skipped' && (
+      row.job === 'inspiration_scan' ||
+      (row.job === 'runner_watch' && row.reason === 'runner silent, nothing waiting for it') ||
+      (row.job === 'signals_news' && row.reason === 'no piece in review, approved or published in the last thirty days')
+    )
+    if ((row.status === 'ok' || idle) && !newestOk.has(row.job)) newestOk.set(row.job, row)
   }
   const attention: ContentEngineAttention[] = []
   let unrecorded = 0

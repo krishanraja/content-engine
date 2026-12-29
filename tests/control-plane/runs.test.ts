@@ -165,3 +165,17 @@ test('the taste engine: daily jobs go stale on silence, on-demand jobs are said 
   const failed = contentEngineAttention([{ job: 'taste_retro', status: 'failed', reason: 'model refused', finished_at: ago(24 * 30) }], now)
   assert.deepEqual(failed.attention.map(a => [a.job, a.kind]), [['taste_retro', 'failed']])
 })
+
+test('idle watches prove the job ran, but unknown skips, failures and missed runs still alert', () => {
+  const idle = [
+    { job: 'runner_watch', reason: 'runner silent, nothing waiting for it', expires: 4 },
+    { job: 'signals_news', reason: 'no piece in review, approved or published in the last thirty days', expires: 36 },
+  ]
+  for (const { job, reason, expires } of idle) {
+    const row = { job, status: 'skipped' as const, reason, finished_at: hoursAgo(1) }
+    assert.deepEqual(contentEngineAttention([row], now).attention, [])
+    assert.equal(contentEngineAttention([{ ...row, reason: 'connection unavailable' }], now).attention[0].kind, 'stale')
+    assert.equal(contentEngineAttention([{ ...row, finished_at: hoursAgo(expires + 1) }], now).attention[0].kind, 'stale')
+    assert.equal(contentEngineAttention([{ ...row, status: 'failed' }, row], now).attention[0].kind, 'failed')
+  }
+})
