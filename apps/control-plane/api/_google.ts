@@ -266,19 +266,25 @@ export async function driveListFolder(folderId: string, lookbackDays: number): P
   const since = new Date(Date.now() - Math.max(1, lookbackDays) * 86_400_000).toISOString()
   const params = new URLSearchParams({
     q: `'${folderId}' in parents and trashed = false and modifiedTime > '${since}'`,
-    fields: 'files(id,name,mimeType,modifiedTime,size)',
+    fields: 'nextPageToken,incompleteSearch,files(id,name,mimeType,modifiedTime,size)',
     orderBy: 'modifiedTime desc',
     pageSize: '100',
     supportsAllDrives: 'true',
     includeItemsFromAllDrives: 'true',
   })
   try {
-    const r = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-    const j: any = await r.json().catch(() => ({}))
-    if (!r.ok) return { ok: false, files: [], reason: `drive_${r.status}:${String(j?.error?.message || '').slice(0, 160)}` }
-    return { ok: true, files: Array.isArray(j?.files) ? j.files : [] }
+    const files: DriveListResult['files'] = []
+    for (let page = 0; page < 20; page++) {
+      const r = await fetch(`https://www.googleapis.com/drive/v3/files?${params}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const j: any = await r.json().catch(() => null)
+      if (!r.ok || !Array.isArray(j?.files) || j.incompleteSearch) return { ok: false, files: [], reason: `drive_${r.status}_incomplete` }
+      files.push(...j.files)
+      if (!j.nextPageToken) return { ok: true, files }
+      params.set('pageToken', j.nextPageToken)
+    }
+    return { ok: false, files: [], reason: 'drive_listing_over_limit' }
   } catch (e) {
     return { ok: false, files: [], reason: (e as Error)?.message?.slice(0, 160) || 'drive_list_threw' }
   }

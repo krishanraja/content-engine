@@ -171,7 +171,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   return res.status(200).json({ ok: true, week_start, series, written, cleared, curation_version: curationVersion })
 }
 
-const SOURCE_COLS = 'id,idea,thesis,state,lane_slot,source_type,source_url,source_ref,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,embedding,meta'
+const SOURCE_COLS = 'id,idea,thesis,state,lane_slot,source_type,source_url,source_ref,source_snippet,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,embedding,meta'
 const TASTE_COLS = 'id,idea,state,scheduled_for,embedding,meta'
 
 /** The reads behind `sources`: candidates from the last fifteen days, the rows that may carry his marks, and the

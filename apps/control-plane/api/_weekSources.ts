@@ -24,6 +24,7 @@
 // that close to a Drop carries `near_drop`. An idea whose latest answer is his Reject leaves the pool the moment he
 // presses (`skipped.rejected`), never only at the next clean-up sweep (the ideas quality plan, item 1).
 
+import { dropHints } from './inspiration/_markdown.js'
 import { cosine, parseVec } from './_vectors.js'
 
 export const LIKED_COSINE = 0.75
@@ -158,6 +159,7 @@ export function candidate(row: Row, taste: TasteItem[]): Candidate {
     id: String(row.id), idea: String(row.idea || ''), thesis: row.thesis || null, lane_slot: row.lane_slot || null,
     source_type: row.source_type || null, source_kind: kind, his_via: via, source_url: row.source_url || null,
     created_at: String(row.created_at || ''), score: ladderScore(row),
+    ...dropHints(row),
     why_here: liked ? describe(liked.item) : null,
     near: liked ? { id: liked.item.id, kind: liked.item.kind, similarity: round(liked.similarity) } : null,
     near_drop: dropped ? { id: dropped.item.id, idea: dropped.item.idea, similarity: round(dropped.similarity) } : null,
@@ -239,7 +241,7 @@ export function buildSources(input: { weekStart: string; series: string[]; rows:
 
 /** The columns the pool reader reads: what buildSources needs, without the embedding (the preview never ranks by
  *  nearness to his taste, which needs every row's vector), plus the title the classifier reads first. */
-export const POOL_COLS = 'id,idea,title,thesis,state,lane_slot,source_type,source_url,source_ref,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,meta'
+export const POOL_COLS = 'id,idea,title,thesis,state,lane_slot,source_type,source_url,source_ref,source_snippet,origin,created_at,scheduled_for,published_at,buried_at,library_at,queued_at,meta'
 
 export interface PoolRow { row: Row; candidate: Candidate }
 

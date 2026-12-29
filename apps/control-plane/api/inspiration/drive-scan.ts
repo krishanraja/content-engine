@@ -14,6 +14,8 @@ import {
   DEFAULT_LOOKBACK_DAYS, DEFAULT_MAX_IMAGES, DEFAULT_MAX_IMAGE_BYTES,
   type Candidate, type Seed,
 } from './_scan.js'
+import { processDrops } from './_drops.js'
+import { dropKind } from './_markdown.js'
 import { INSTAGRAM_SHEET_ID } from './instagram-sheet.js'
 
 // The screenshot lane, in the engine.
@@ -66,7 +68,7 @@ function settledKeys(rows: LedgerRow[], now: Date): Set<string> {
 async function markLedger(c: Candidate, skipReason: string | null, attempts: number, runRef: string) {
   const transient = skipReason !== null && TRANSIENT_SKIPS.has(skipReason)
   const exhausted = attempts >= MAX_DOWNLOAD_ATTEMPTS
-  await supabase.from('inspiration_drive_files').upsert({
+  const { error } = await supabase.from('inspiration_drive_files').upsert({
     file_key: c.file_key,
     file_id: c.id,
     name: c.name,
@@ -83,6 +85,7 @@ async function markLedger(c: Candidate, skipReason: string | null, attempts: num
       ? new Date(Date.now() + RETRY_AFTER_MINUTES * 60_000).toISOString()
       : null,
   }, { onConflict: 'file_key' })
+  if (error) throw new Error('drive_ledger_write_failed')
 }
 
 interface ReadFile { hash: string; candidate: Candidate; mime: string; bytes: number }
@@ -156,7 +159,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   const runRef = `drive-scan-${now.toISOString().slice(0, 16)}`
 
   if (!googleConfigured()) {
-    return res.status(200).json({ ok: true, skipped: 'google_service_account_not_configured' })
+    return res.status(200).json({ ok: false, error: 'google_service_account_not_configured' })
   }
 
   const cfg = await loadConfig([
@@ -167,7 +170,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     'cleo_inspiration_min_brand_fit',
   ])
   const folderId = String(cfg['cleo_inspiration_folder_id'] || '').trim()
-  if (!folderId) return res.status(200).json({ ok: true, skipped: 'no_inspiration_folder_configured' })
+  if (!folderId) return res.status(200).json({ ok: false, error: 'no_inspiration_folder_configured' })
 
   const lookbackDays = Number(cfg['cleo_inspiration_drive_lookback_days']) || DEFAULT_LOOKBACK_DAYS
   const maxImages = Number(cfg['cleo_inspiration_max_images_per_run']) || DEFAULT_MAX_IMAGES
@@ -177,12 +180,23 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   const listing = await driveListFolder(folderId, lookbackDays)
   if (!listing.ok) return res.status(200).json({ ok: false, error: 'drive_list_failed', reason: listing.reason })
 
-  const other = sortUnreadable(listing.files, now, STANDING_FEEDS)
+  const drops = await processDrops(listing.files, now, true)
+  const failures = drops.filter(f => f.status === 'failed')
+  const imported = drops.filter(f => f.items && f.status === 'settled')
+  const other = sortUnreadable(listing.files.filter(f => !dropKind(f)), now, STANDING_FEEDS)
   const { candidates, listed, unreadable } = toCandidates(other.files)
   const besides = listing.files.some(f => STANDING_FEEDS.has(f.id)) ? ' but the standing Instagram sheet' : ''
   // Every answer from here carries what the scan could not read, and a new file nothing reads fails the run by its type.
   const answer = (body: Record<string, unknown>) => res.status(200).json({
     ...body,
+    ...(drops.length ? {
+      mymu_files: drops.length, mymu_processed: imported.length, mymu_failed: failures.length,
+      mymu_inserted: drops.reduce((sum, r) => sum + (r.inserted || 0), 0),
+      mymu_existing: drops.reduce((sum, r) => sum + (r.existing || 0), 0),
+      mymu_pointers: imported.reduce((sum, r) => sum + (r.pointers || 0), 0),
+    } : {}),
+    ...(imported.length && body.skipped === 'nothing_new_to_read' ? { skipped: undefined } : {}),
+    ...(failures.length ? { ok: false, error: 'mymu_' + failures[0].error } : {}),
     ...(unreadable ? { unreadable_types: other.types, for_content_watcher: other.watcher, unhandled: other.unhandled } : {}),
     ...(other.fresh && body.ok === true
       ? { ok: false, error: `${other.fresh} new file(s) in the inspiration folder are of a type neither this scan nor content-watcher reads (${other.types}). Save a document as a PDF, a sheet as a Google Sheet, or a page as a picture, and drop that instead.` }
@@ -200,6 +214,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     // not touch any file's modifiedTime, so a fixed grant stays invisible to
     // the filtered list until somebody edits a file, and the job would have
     // gone on printing the same ambiguous line over a folder it could now read.
+    if (listed === 0 && drops.length) return answer({ ok: true, listed: drops.length, ...(!imported.length ? { skipped: 'nothing_new_to_read' } : {}) })
     if (listed === 0) {
       const probe = await driveProbeFolder(folderId)
       if (!probe.reachable) {
@@ -229,12 +244,15 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     })
   }
 
-  const { data: ledgerRows } = await supabase
-    .from('inspiration_drive_files')
-    .select('file_key, skip_reason, retry_after, attempts')
-    .in('file_key', candidates.map(c => c.file_key))
-
-  const priorRows = (ledgerRows || []) as LedgerRow[]
+  const priorRows: LedgerRow[] = []
+  for (let i = 0; i < candidates.length; i += 50) {
+    const { data, error } = await supabase.from('inspiration_drive_files')
+      .select('file_key, skip_reason, retry_after, attempts')
+      .in('file_key', candidates.slice(i, i + 50).map(c => c.file_key))
+    if (error || !data) return answer({ ok: false, error: 'drive_ledger_read_failed' })
+    priorRows.push(...data)
+  }
+  const exhausted = priorRows.filter(r => r.skip_reason && TRANSIENT_SKIPS.has(r.skip_reason) && (r.attempts || 0) >= MAX_DOWNLOAD_ATTEMPTS)
   const selection = selectWithinBudget({
     candidates,
     settled: settledKeys(priorRows, now),
@@ -245,7 +263,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   if (!selection.selected.length) {
     return answer({
       ok: true,
-      skipped: 'nothing_new_to_read',
+      ...(exhausted.length ? { ok: false, error: 'drive_files_exhausted', exhausted: exhausted.length } : { skipped: 'nothing_new_to_read' }),
       listed, unreadable,
       seen_before: selection.seen_before,
       deferred: selection.deferred.length,
@@ -306,7 +324,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
 
   if (!docs.length && !images.length && !pdfs.length) {
     return answer({
-      ok: true,
+      ok: !downloadFailed,
       skipped: downloadFailed ? 'every_selected_file_failed_to_download' : 'nothing_readable_downloaded',
       listed, unreadable, selected: selection.selected.length, download_failed: downloadFailed,
     })
@@ -343,8 +361,10 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     model = reply.model
     stopReason = reply.stopReason
   } catch (e) {
-    // The files stay unregistered on purpose: an API failure is not evidence
-    // that this screenshot holds nothing.
+    for (const c of readOk) {
+      const prior = priorRows.find(r => r.file_key === c.file_key)
+      await markLedger(c, 'extraction_failed', (prior?.attempts || 0) + 1, runRef)
+    }
     return answer({ ok: false, error: 'extraction_failed', reason: (e as Error)?.message?.slice(0, 200) })
   }
 
@@ -371,6 +391,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   const { survivors, rejected, reasons, raw_count } = filterSeeds(parsed, minBrandFit)
 
   // ── Keep ──────────────────────────────────────────────────────────────────
+  let ideaFailures = 0
   let inserted = 0
   let recurrence = 0
   const creatorHits: string[] = []
@@ -387,7 +408,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     const url = storyUrl(seed.source_url, hash)
     if (!url) { reasons['no_identifiable_source'] = (reasons['no_identifiable_source'] || 0) + 1; continue }
 
-    const { data: rpc } = await supabase.rpc('upsert_inspiration_seed', {
+    const { data: rpc, error: rpcError } = await supabase.rpc('upsert_inspiration_seed', {
       p: {
         idea: seed.idea,
         thesis: seed.thesis,
@@ -411,6 +432,10 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     })
     const action = (rpc as { action?: string } | null)?.action
     const ideaId = (rpc as { id?: string } | null)?.id || null
+    if (rpcError || !ideaId || (action !== 'inserted' && action !== 'recurrence')) {
+      ideaFailures++
+      continue
+    }
     if (action === 'inserted') inserted++
     else if (action === 'recurrence') recurrence++
 
@@ -463,15 +488,18 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     else withArtifact.add(f.candidate.file_key)
   }
 
-  // Everything that read is now settled: re-sending it tomorrow buys nothing
-  // and costs a vision call.
-  for (const c of readOk) await markLedger(c, null, 0, runRef)
-
-  const writesFailed = artifactErrors.length + storeFailed
+  // A partial write cannot settle a batch. The bounded retry also covers an unattributed model result.
+  const writesFailed = artifactErrors.length + storeFailed + ideaFailures
+  for (const c of readOk) {
+    const prior = priorRows.find(r => r.file_key === c.file_key)
+    await markLedger(c, writesFailed ? 'write_failed' : null, writesFailed ? (prior?.attempts || 0) + 1 : 0, runRef)
+  }
   return answer({
     // A run whose writes failed is a failed run, whatever else it did.
-    ok: writesFailed === 0,
-    ...(writesFailed ? { error: 'artifact_write_failed', reason: artifactErrors[0] || 'storage upload failed' } : {}),
+    ok: writesFailed === 0 && downloadFailed === 0,
+    idea_write_failed: ideaFailures,
+    ...(downloadFailed ? { error: 'download_failed' } : {}),
+    ...(writesFailed ? { error: ideaFailures ? 'idea_write_failed' : 'artifact_write_failed' } : {}),
     stop_reason: stopReason,
     parse_shape: shape,
     artifacts_written: withArtifact.size,
