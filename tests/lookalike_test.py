@@ -77,6 +77,54 @@ XLSX = lookalike.XLSX_TYPE
 
 
 class PrepareTest(unittest.TestCase):
+    def test_backfills_do_not_refresh_the_week_or_crowd_out_a_stronger_capture(self):
+        rows = [row(1, datetime(2026, 11, 10)), row(2, datetime(2026, 11, 9)),
+                row(3, datetime(2026, 11, 17)), row(4, datetime(2026, 11, 15), status=GRID,
+                                                    url='https://www.instagram.com/reel/post1/?ref=abc')]
+        posts = lookalike.parse_sheet(workbook(rows))[0]
+        for order in (posts, posts[::-1]):
+            fresh = lookalike.freshness(order, TODAY)
+            self.assertEqual(fresh['rows_last_7_days'], 1)
+            self.assertEqual(fresh['newest_published'][:10], '2026-11-10')
+            self.assertEqual(fresh['capture']['retrieved_last_7_days'], 2)
+
+    def test_comparisons_use_the_whole_sheet_and_only_public_eligible_pool_ids(self):
+        rows = [row(n, datetime(2026, 11, 16), kind='Post', pages=1) for n in range(110)]
+        rows.extend([row(201, datetime(2026, 11, 11), headline='A music licence for singers', entities='Sound', kind='Post', pages=1),
+                     row(202, datetime(2026, 10, 15), headline='Authors ask for royalties', entities='Sound'),
+                     row(203, datetime(2026, 11, 15), status=GRID, headline='Unusable licence')])
+        item = {'source_kind': 'inspo', 'inspiration_origin': 'mymu_weekly', 'idea': 'A newspaper wins copyright case',
+                'id': 'digest', 'source_url': 'https://example.com/press'}
+        sources = {'week_start': '2026-11-23', 'series': [{'pool': [item]}], 'unassigned': [
+            dict(item, id='other', inspiration_origin='newsletter', idea='Press licence changed'),
+            dict(item, id='private', inspiration_origin='content_seed', idea='Restricted licence', source_url=''),
+            dict(item, id='dropped', near_drop={'id': 'x'}, idea='Rejected licence', source_url=None)]}
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / '2026-11-23-week'
+            folder.mkdir()
+            (folder / 'sources.json').write_text(json.dumps(sources))
+            path, lines = lookalike.prepare('2026-11-23', call_bytes=lambda p: (200, workbook(rows), XLSX), plans=tmp, today=TODAY)
+            data = json.loads(path.read_text())
+        self.assertNotIn('p201', [p['post_id'] for p in data['posts']])
+        leads = data['idea_leads']
+        self.assertEqual(leads['coverage']['permission']['this_week'], 1)
+        self.assertEqual(leads['backfilled_context'], 1)
+        self.assertEqual(len(leads['comparisons']), 1)
+        pair = leads['comparisons'][0]
+        self.assertEqual(pair['pool_ids'], ['digest'])
+        self.assertTrue(pair['context_only'])
+        self.assertIn('post201', pair['lead']['url'])
+        self.assertIn('post202', pair['compare']['url'])
+        self.assertNotIn('licence', str(lines))
+
+    def test_an_old_story_repeated_this_week_is_not_a_new_story(self):
+        older = {'story_id': 'one', 'headline': 'The same agent', 'reliance': 'caption_and_time',
+                 'url': 'https://www.instagram.com/p/first/', 'published': '2026-11-08', 'retrieved': '2026-11-16'}
+        again = dict(older, published='2026-11-15', url='https://www.instagram.com/p/second/')
+        got = lookalike.idea_leads([again, older], {}, TODAY)
+        self.assertEqual((got['stories'], got['previous_stories']), (0, 1))
+        self.assertEqual(got['comparisons'], [])
+
     def test_the_newest_posts_by_published_only_with_how_fresh_the_sheet_is(self):
         # Published dates events; Retrieved dates captures. A row with no Published date is never ranked.
         rows = [row(1, published=datetime(2026, 11, 14, 9)), row(2, published=datetime(2026, 10, 1)), row(3)]  # row 3: no Published

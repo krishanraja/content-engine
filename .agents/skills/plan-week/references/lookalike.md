@@ -23,6 +23,14 @@ scripts for pieces and all suggestions for off days."
    `inspiration.lookalike_feed`, the same sheet's rows over 45 days), with `source: "feed_fallback"` and the reason. Say
    its counts, its freshness, its held count, its Sources lines and every warning in your reply.
 
+   Read `idea_leads` before picking the patterns. It searches beyond the 100 examples. Compare the week's
+   distinct stories with the prior seven days. The counts describe coverage in this sheet. An older item
+   marked `context_only` can explain what changed, never supply the fresh event. Follow `pool_ids` back to
+   the gathered series or unassigned ideas and keep every source restriction. If `pool_read` is false, refresh
+   the gather before relying on the comparisons. Test the suggested question against a named primary record for
+   each side. Look for the strongest counterexample. Drop a pairing that only shares a word. When one holds,
+   say what a reader can do differently. Keep the original sample for pattern examples and all existing checks.
+
    Read the input by his evidence rules (Ruling, Krish, 2026-12-17: the AI Circle chat may steer content angles but is
    never quoted, named or cited; every public claim needs its own named public producer):
 

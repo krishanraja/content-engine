@@ -643,9 +643,10 @@ def held_rows(posts, keep=30):
 def freshness(posts, today):
     """How fresh the sheet is, by Published only: its newest Published time, its rows, how many have a Published date
     and how many are from the last seven days. Retrieved is capture history, reported apart under `capture`."""
+    posts = available_posts(posts, today)
     pub = max((p['published'] for p in posts if p.get('published')), default=None)
     ret = max((p['retrieved'] for p in posts if p.get('retrieved')), default=None)
-    since = (today - timedelta(days=7)).isoformat()
+    since = (today - timedelta(days=6)).isoformat()
     return {'clock': 'published', 'newest_published': pub, 'rows_total': len(posts),
             'rows_dated': sum(1 for p in posts if p.get('published')),
             'rows_last_7_days': sum(1 for p in posts if str(p.get('published') or '')[:10] >= since),
@@ -751,6 +752,141 @@ def read_sheet(week, call_bytes=None, plans=None, today=None, sheet_file=None):
     return book
 
 
+# A shared business question is a reason to investigate two events together. It is never corroboration.
+# Match the headline itself. A broad tag (especially "Frontier models and labs") cannot create a link.
+LENSES = {
+    'permission': (r'\b(?:copyright|licens\w*|licenc\w*|royalt\w*|consent|opt[- ]out|likeness|rights holders?)\b',
+                   'Who can say no, and who gets paid when they say yes?',
+                   'Compare the actual permissions and payment terms. Do the same rights change hands?'),
+    'disclosure': (r'\b(?:disclos\w*|label(?:s|led|ling|ed|ing)?|watermark\w*|provenance|(?:filter|hide|hides|flag)\w* .{0,30}AI[- ]generated|AI[- ]generated (?:tracks|songs|games|content) (?:filter|label)\w*)\b',
+                   'Does telling people how something was made change what gets seen or bought?',
+                   'Check the platform rules and compare reach or sales before and after the change.'),
+    'delegation': (r'\b(?:agents?|agentic|checkouts?|shopping assistant|autonomous\w*)\b',
+                   'What can the software finish without asking again?',
+                   'Find the last step a person must approve in each product and who pays for a mistake.'),
+    'price': (r'\b(?:pric(?:e|es|ing)|subscription\w*|per (?:user|seat|token)|cheaper|free tier|paywall\w*|discount\w*)\b',
+              'Is the same piece of work getting cheaper for the buyer?',
+              'Reprice one real task under both sets of terms, including the usage limits.'),
+    'work': (r'\b(?:job (?:cuts?|losses|openings?|ads?|vacancies)|hire[sd]?|hiring|layoffs?|redundan\w*|freelanc\w*|wages?|replac\w* (?:workers|employees))\b',
+             'Which bit of the job has moved, and who does it now?',
+             'Compare actual duties, headcount and pay. Check whether a hiring freeze predates the tool.'),
+    'capacity': (r'\b(?:chip (?:orders?|sales|exports?|ban|supply)|GPU (?:capacity|prices?|shortage)|data cent(?:re|er)s?|power grid|electricity|megawatts?|gigawatts?|compute capacity)\b',
+                 'What is in short supply, and who has first claim on it?',
+                 'Compare contracted capacity with what is actually switched on and available.'),
+    'distribution': (r'\b(?:search results?|default (?:provider|search|browser)|app store|rankings?|recommendation\w*|algorithm\w*|referrals?|traffic)\b',
+                     'Who gets to put a product in front of a buyer now?',
+                     'Check the placement rule and referral data. Look for a channel where it did not change.'),
+}
+
+
+def idea_leads(posts, sources, today):
+    """Private search prompts for plan-week. Work on every dated story before trimming the style sample."""
+    since = (today - timedelta(days=6)).isoformat()
+    oldest = (today - timedelta(days=55)).isoformat()
+    previous = (today - timedelta(days=13)).isoformat()
+    stories = {}
+    for p in dated_first(posts):
+        if not oldest <= p['published'][:10] <= today.isoformat() or not p.get('headline') or not exact_published(p):
+            continue
+        stories.setdefault(p.get('story_id') or canonical_post_url(p['url']), []).append(p)
+    # The first reliable post dates a story. A new account repeating last month's launch is not a new event.
+    groups = [(min(p['published'][:10] for p in group), group) for group in stories.values()]
+    pool = list(sources.get('unassigned') or [])
+    for series in sources.get('series') or []:
+        pool.extend(series.get('pool') or [])
+    pool = [r for r in pool if r.get('source_kind') == 'inspo' and r.get('id') and not r.get('near_drop')
+            and r.get('inspiration_origin') in ('mymu_weekly', 'newsletter') and not r.get('editorial_constraints')]
+    # A resubmitted URL or title is one lead even when it arrived by two routes.
+    unique, seen_links, seen_titles = [], set(), set()
+    for r in sorted(pool, key=lambda r: (r.get('inspiration_origin') != 'mymu_weekly', str(r['id']))):
+        link, title = canonical_post_url(r.get('source_url')), tuple(_words(r.get('idea')))
+        if not title or title in seen_titles or (link and link in seen_links):
+            continue
+        unique.append(r)
+        seen_links.add(link)
+        seen_titles.add(title)
+    pool = unique
+    cards, coverage = [], {}
+    for name, (pattern, question, check) in LENSES.items():
+        match = re.compile(pattern, re.I).search
+        examples = []
+        for day, group in groups:
+            hits = [p for p in group if match(p['headline'])]
+            if not hits:
+                continue
+            best = max(hits, key=lambda p: (p.get('account_role') == 'producer', p['reliance'] == 'full_media',
+                                            bool(p.get('analysis', {}).get('evidence')), p['published'], p['url']))
+            examples.append((day, best))
+        examples.sort(key=lambda x: (x[0], x[1]['url']), reverse=True)
+        recent = [p for day, p in examples if day >= since]
+        coverage[name] = {'this_week': len(recent), 'previous_week': sum(previous <= d < since for d, _ in examples)}
+        linked = sorted((r for r in pool if match(str(r.get('idea') or ''))),
+                        key=lambda r: (r.get('inspiration_origin') != 'mymu_weekly', str(r['id'])))
+        if not recent:
+            # Drive and newsletters can still suggest a question the sheet has missed.
+            # The gather dates an arrival, so the researcher must verify both publication dates.
+            if len(linked) > 1:
+                cards.append({'lens': name, 'question': question, 'check': check, 'lead': None,
+                              'compare': None, 'context_only': False, 'pool_ids': [r['id'] for r in linked[:3]]})
+            continue
+        lead = max(recent, key=lambda p: (p.get('account_role') == 'producer',
+                                         not re.search(r'\b(apparently|reportedly|rumou?red)\b', p['headline'], re.I),
+                                         bool(p.get('entities')), p['published']))
+        words = set(_words(lead['headline'])) - STOP
+        def different(title):
+            other = set(_words(title)) - STOP
+            return len(words & other) / max(1, len(words | other)) < 0.55
+        # Prefer a comparison from another subject, then one from another account. Show both links for inspection.
+        def subjects(p):
+            return {s.strip().lower() for s in str((p.get('analysis') or {}).get('topic_tags') or '').split(';')
+                    if s.strip() and not s.lower().strip().startswith(('unclassified', 'needs classification'))}
+        alternatives = [(d, p) for d, p in examples if p['url'] != lead['url'] and different(p['headline'])]
+        alternative = max(alternatives, key=lambda x: (x[0] >= since, bool(subjects(x[1]) - subjects(lead)),
+                                                       x[1]['account'] != lead['account'], x[0]), default=None)
+        # Old material is useful only where there is a specific comparison, not just a broad lens.
+        if alternative and alternative[0] < since and not (subjects(lead) & subjects(alternative[1])
+                or entity_tokens(lead) & entity_tokens(alternative[1])):
+            alternative = None
+        links = [r for r in linked if different(r['idea'])
+                 and canonical_post_url(r.get('source_url')) != canonical_post_url(lead['url'])]
+        if not links and (not alternative or alternative[0] < since):
+            continue
+        def ref(p):
+            return {k: p.get(k) for k in ('url', 'headline', 'published', 'story_id')}
+        cards.append({'lens': name, 'question': question, 'check': check, 'lead': ref(lead),
+                      'compare': ref(alternative[1]) if alternative else None,
+                      'context_only': bool(alternative and alternative[0] < since),
+                      'pool_ids': [r['id'] for r in links[:3]]})
+    # A headline triggering three lenses gets at most one slot.
+    seen, selected = set(), []
+    for c in sorted(cards, key=lambda c: (not c['pool_ids'], c['context_only'], c['lens'])):
+        url = c['lead']['url'] if c['lead'] else tuple(c['pool_ids'])
+        if url not in seen:
+            seen.add(url)
+            selected.append(c)
+    return {'since': since, 'stories': sum(d >= since for d, _ in groups),
+            'previous_stories': sum(previous <= d < since for d, _ in groups),
+            'backfilled_context': sum(d < since and any(since <= str(p.get('retrieved') or '')[:10] <= today.isoformat()
+                                                       for p in group) for d, group in groups),
+            'coverage': coverage, 'comparisons': selected}
+
+
+def available_posts(posts, today):
+    """One usable capture per Instagram post. Future rows cannot refresh the sheet or take a slot."""
+    def quality(row):
+        return (row.get('reliance') in DATED and exact_published(row), row.get('reliance') == 'full_media',
+                row.get('reliance') in RELIED, row.get('retrieved') or '', row.get('url') or '')
+
+    best = {}
+    for p in posts:
+        if any(str(p.get(key) or '')[:10] > today.isoformat() for key in ('published', 'retrieved')):
+            continue
+        key = shortcode(p.get('url')) or canonical_post_url(p.get('url'))
+        if key not in best or quality(p) > quality(best[key]):
+            best[key] = p
+    return list(best.values())
+
+
 def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
     """(path written, summary lines): docs/plans/<Monday>-week/lookalike-input.json."""
     wk = monday(week)
@@ -761,6 +897,15 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
     try:
         book = read_sheet(wk, call_bytes, plans, today, sheet_file)
         posts, themes, total, source = book['posts'], book['themes'], book['rows_total'], 'sheet'
+        posts = available_posts(posts, today)
+        try:
+            gathered = json.loads((folder / 'sources.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            gathered = {}
+        if not isinstance(gathered, dict) or gathered.get('week_start') != wk:
+            gathered = {}
+        leads = idea_leads(posts, gathered, today)
+        leads['pool_read'] = bool(gathered)
         src_lines = source_warnings(book['sources'], posts)
         # The lookalike sample is not the whole thirty-day clip pool. Keep a compact, private
         # video list so a newer run of photo posts cannot push eligible reels out of the gather.
@@ -769,7 +914,7 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
                                             'audio_reviewed', 'reliance')}, 'summary': (p.get('analysis') or {}).get('summary')}
                   for p in dated_first(posts) if VIDEO_TYPE.search(str(p.get('type') or ''))
                   and (today - timedelta(days=SHEET_DAYS)).isoformat() <= p['published'][:10] <= today.isoformat()]
-        extras = {'meme_videos': videos, 'held': held_rows(posts), 'insights': book['insights'], 'theme_urls': book['theme_urls'],
+        extras = {'idea_leads': leads, 'meme_videos': videos, 'held': held_rows(posts), 'insights': book['insights'], 'theme_urls': book['theme_urls'],
                   'sources': book['sources'], 'source_warnings': src_lines}
     except (LookalikeError, OSError) as error:
         reason = ' '.join(str(error).split())[:300]
@@ -778,6 +923,7 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
         except (OSError, ValueError):
             raise LookalikeError(f'the sheet could not be read ({reason}) and there is no sources.json to fall back on; gather first')
         (posts, which), themes, source = feed_posts(sources), [], 'feed_fallback'
+        posts = available_posts(posts, today)
         story_groups(posts)
         total = len(posts)
         if posts:
@@ -807,6 +953,8 @@ def prepare(week, call_bytes=None, plans=None, today=None, sheet_file=None):
              f'newest published {fresh["newest_published"] or "none"}, {fresh["rows_last_7_days"]} published in the last 7 days; '
              f'newest retrieved {fresh["capture"]["newest_retrieved"] or "none"} (capture history)']
     if extras:
+        lines.append(f'  idea leads: {leads["stories"]} distinct new stories, {leads["backfilled_context"]} older stories captured, '
+                     f'{len(leads["comparisons"])} questions to investigate, weekly pool read: {leads["pool_read"]}')
         lines.append(f'  held (partial captures): {extras["held"]["count"]}; insights joined {extras["insights"]["joined"]} of '
                      f'{extras["insights"]["rows"]}; theme URLs {extras["theme_urls"]["in_posts"]} of {extras["theme_urls"]["listed"]} in Posts')
         lines += [f'  SOURCE: {w}' for w in extras['source_warnings']]
@@ -849,6 +997,7 @@ def goodnews_input(week, call_bytes=None, plans=None, today=None, sheet_file=Non
     try:
         book = read_sheet(wk, call_bytes, plans, today, sheet_file)
         posts, themes, total = book['posts'], book['themes'], book['rows_total']
+        posts = available_posts(posts, today)
         reason, warnings = None, []
     except (LookalikeError, OSError) as error:
         posts, themes, total = [], [], 0
@@ -968,16 +1117,14 @@ def pointer_rows(posts, week, since=None):
     """The pointer records for the week: rows retrieved strictly after GO_LIVE (and in weekly_window), each with an exact
     Published time, one per post, in a fixed order."""
     start, end = weekly_window(week, since)
-    keep, seen = [], set()
+    eligible = []
     for p in posts:
         got = p.get('retrieved')
-        if not got or not exact_published(p) or not (start < _utc(got) < end):
+        if not got or not exact_published(p) or not (start <= _utc(got) < end and _utc(got) > _utc(GO_LIVE)):
             continue
-        url = canonical_post_url(p.get('url'))
-        if url in seen:
-            continue
-        seen.add(url)
-        keep.append(p)
+        if _utc(p['published']) < end:
+            eligible.append(p)
+    keep = available_posts(eligible, end.date() - timedelta(days=1))
     keep.sort(key=lambda p: (p['retrieved'], canonical_post_url(p.get('url'))))
     return [pointer_observation(p) for p in keep]
 
@@ -1124,14 +1271,18 @@ def post_pointers(rows, token, origin=None, post=None):
                          f'{status or "nothing (unreachable)"} {str((body or {}).get("error") or "")[:80]}'.rstrip())
             continue
         refused = tally.get('refusals') or []
-        ok = ok and not refused
+        counts = [tally.get(k, 0) for k in ('inserted', 'duplicate')]
+        if (refused or tally.get('refused') or not all(type(n) is int and n >= 0 for n in counts)
+                or sum(counts) != len(rows[i:i + POINTER_BATCH])):
+            ok = False
+            lines.append('Control Center did not acknowledge every pointer as inserted or already present.')
         lines.append(f"pointers {i + 1} to {i + len(rows[i:i + POINTER_BATCH])}: {tally.get('inserted', 0)} inserted, "
                      f"{tally.get('duplicate', 0)} already there, {tally.get('refused', 0)} refused")
         lines += [f"  refused row {i + int(r.get('index', 0)) + 1}: {r.get('reason')}" for r in refused[:20] if isinstance(r, dict)]
     return lines, ok
 
 
-def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post=None, store=None, token=None, summary=False):
+def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post=None, store=None, token=None, summary=False, pointers_only=False, now=None):
     """(exit code, lines): builds the week's pointer records and Signals reading; prints both payloads on a dry run
     (the default), or with write posts the pointers to Control Center and files the reading. `summary` prints counts
     only (the workflow's public log)."""
@@ -1139,6 +1290,16 @@ def weekly(week, sheet_file=None, since=None, write=False, call_bytes=None, post
     data = Path(sheet_file).read_bytes() if sheet_file else download(call_bytes)
     book = parse_book(data, date.fromisoformat(wk))
     rows = pointer_rows(book['posts'], wk, since)
+    if pointers_only:
+        now = now or datetime.now(timezone.utc)
+        rows = [r for r in rows if r['raw']['reliance'] in DATED and _utc(r['published_at']) <= now
+                and r['observed_on'] <= now.date().isoformat()]
+        lines = [f'{len(rows)} reliable pointers eligible. The weekly reading is unchanged.']
+        if not write or not rows:
+            return 0, lines + ['No records posted.']
+        import engine
+        posted, ok = post_pointers(rows, token or engine.operator_key(), post=post)
+        return (0 if ok else 1), lines + posted
     title, content = weekly_reading(book, wk, len(data), rows)
     material = reading_material(wk, title, content)
     start, end = weekly_window(wk, since)
@@ -1275,6 +1436,7 @@ def main(argv=None):
                    f'before the Monday; never before {GO_LIVE})')
     w.add_argument('--write', action='store_true', help='post the pointers and file the reading (default: a dry run that prints both)')
     w.add_argument('--dry-run', action='store_true', help='print both payloads and write nothing (the default)')
+    w.add_argument('--pointers-only', action='store_true', help='sync reliable pointers only, without filing a weekly reading')
     w.add_argument('--summary', action='store_true', help='print counts only, never a payload (for a public log)')
     args = ap.parse_args(argv)
     try:
@@ -1283,7 +1445,7 @@ def main(argv=None):
                 raise LookalikeError('--write and --dry-run together: choose one')
             today = datetime.now(timezone.utc).date()
             week = args.week or (today + timedelta(days=(7 - today.weekday()) % 7 or 7)).isoformat()
-            code, lines = weekly(week, sheet_file=args.file, since=args.since, write=args.write, summary=args.summary)
+            code, lines = weekly(week, sheet_file=args.file, since=args.since, write=args.write, summary=args.summary, pointers_only=args.pointers_only)
             print('\n'.join(lines))
             return code
         if args.cmd == 'goodnews':

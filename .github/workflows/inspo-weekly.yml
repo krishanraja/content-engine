@@ -17,19 +17,24 @@ name: Inspo weekly
 # and read back) or by the repository variable INSPO_WEEKLY_ENABLED = 'true'. While neither is on, the scheduled run
 # does nothing; a hand run is a dry run unless dry_run is unticked, and even a hand run writes only when it is on.
 #
-# When: Saturday 09:43 UTC, before the Sunday ideas run (sunday-ideas.yml, Saturday 12:17 and 20:47 UTC).
+# Reliable pointers refresh daily. The full reading runs on Saturday 09:43 UTC, before the Sunday ideas run (sunday-ideas.yml, Saturday 12:17 and 20:47 UTC).
 #
 # This repository is public, so the log carries counts only (--summary), never a payload, a headline or a link.
 
 on:
   schedule:
     - cron: '43 9 * * 6'
+    - cron: '43 9 * * 0-5'
   workflow_dispatch:
     inputs:
       dry_run:
         description: 'Dry run: build both payloads and print their counts; post nothing, file nothing'
         type: boolean
         default: true
+      pointers_only:
+        description: 'Refresh reliable links without filing the weekly reading'
+        type: boolean
+        default: false
       week:
         description: 'The Monday the reading is filed on, YYYY-MM-DD (empty: the coming Monday)'
         required: false
@@ -94,6 +99,7 @@ jobs:
         if: steps.gate.outputs.go == 'true'
         env:
           ENGINE_OPERATOR_TOKEN: ${{ secrets.ENGINE_OPERATOR_TOKEN }}
+          POINTERS_ONLY: ${{ github.event.schedule == '43 9 * * 0-5' || inputs.pointers_only || 'false' }}
           WEEK: ${{ inputs.week }}
           DRY_RUN: ${{ steps.gate.outputs.dry_run }}
           ENABLED: ${{ steps.gate.outputs.enabled }}
@@ -105,4 +111,10 @@ jobs:
           fi
           mode=--dry-run
           if [ "$DRY_RUN" != "true" ] && [ "$ENABLED" = "true" ]; then mode=--write; fi
-          python3 scripts/post-pack/lookalike.py weekly ${WEEK:+"$WEEK"} "$mode" --summary
+          options=()
+          if [ "$POINTERS_ONLY" = "true" ]; then options+=(--pointers-only); fi
+          python3 scripts/post-pack/lookalike.py weekly ${WEEK:+"$WEEK"} "$mode" --summary "${options[@]}" > "$RUNNER_TEMP/counts" || { echo "::error::Inspiration sync failed"; exit 1; }
+          cat "$RUNNER_TEMP/counts"
+          if [ "$POINTERS_ONLY" = "true" ]; then
+            echo "::notice title=Instagram sync::$(head -1 "$RUNNER_TEMP/counts")"
+          fi
