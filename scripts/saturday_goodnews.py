@@ -3,7 +3,7 @@
 
 Ruling (Krish, 2026-11-11): the ideas board fills once a week in full, Saturday's good news included; the Thursday
 good-news schedule is retired. The Sunday ideas run (scripts/sunday_ideas.py, .github/workflows/sunday-ideas.yml) finds
-the week's five stories with the rest of its ideas, and saturday-goodnews.yml stays as a run by hand (the board's "Find
+the week's stories with the rest of its ideas, and saturday-goodnews.yml stays as a run by hand (the board's "Find
 the stories now" press, or Run workflow) that finds them again for a week. Its earlier rulings (Krish, 2026-11-07:
 "Saturday's good news run should be done later in the week so the good news is fresh") are history.
 
@@ -12,15 +12,14 @@ the stories now" press, or Run workflow) that finds them again for a week. Its e
 
 prints, for $GITHUB_OUTPUT, `monday=<the week>`, `go=true|false` and `due=<today>`, the day the stories are found up
 to, and says why on stderr. The week is the one whose Saturday comes next, unless a week is typed. It goes while that
-week's ideas.json holds the weekly good-news option, the option does not hold this week's stories (five, found for a
-due date on or after the day the week's ideas run fills its board, ideas_run_of: the view's storiesFresh says the
-same) and the live board does not show them yet. A scheduled firing does nothing at all: the job has no schedule, and
+week's ideas.json holds the weekly good-news option, the option does not hold this week's stories (four from the current format,
+found within the board's window for the week) and the live board does not show them yet. A scheduled firing does nothing at all: the job has no schedule, and
 one added by mistake still finds nothing to do. `--force` goes whenever the option exists, stories or not. It exits 1
 when it cannot read the board, so a run never goes or skips on a guess, and 2 on a typed week that is not a Monday.
 
 `--fill off-<day>-<id>` (the board's "Find the other N stories" press) goes whenever it names an off-day option of the
-week: the good-news post he approved holds fewer than five stories, so the run finds the rest on its own topic and
-writes them onto that option (Ruling, Krish, 2026-11-13: the Saturday carousel is five good-news stories on one topic).
+week: the good-news post he approved is short of stories, so the run finds the rest on its own topic and
+writes them onto that option. The carousel holds four stories and any fifth is a spare.
 It prints `fill=<the option>` for the run's prompt.
 
 The live board is Control Centre's (Ruling, Krish, 2026-11-11: one live board, in Control Centre; the old board is a
@@ -50,7 +49,8 @@ from sunday_ideas import monday_arg  # noqa: E402  the one check of a typed Mond
 NEW_YORK = ZoneInfo('America/New_York')
 # The weekly good news holds the carousel's four items (week_plan.STORY_COUNT, config/carousel-format.json good_news;
 # Krish, 2026-11-26: enforce the carousel format); it held five before.
-STORY_COUNT = json.loads((ROOT / 'config' / 'carousel-format.json').read_text(encoding='utf-8'))['good_news']['items']
+FORMAT = json.loads((ROOT / 'config' / 'carousel-format.json').read_text(encoding='utf-8'))
+STORY_COUNT = FORMAT['good_news']['items']
 
 
 FILL = re.compile(r'^off-(mon|tue|wed|thu|fri|sat)-[A-Za-z0-9][A-Za-z0-9_.:-]{0,59}$')
@@ -88,14 +88,17 @@ def ideas_run_of(monday: dt.date) -> dt.date:
 
 
 def stories_fresh(monday: dt.date, o: dict) -> bool:
-    """Whether the option holds this week's stories: five or more, found for a due date on or after the day the week's
-    ideas run fills its board (the view's storiesFresh says the same). Stories found before it were for another week."""
+    """Use the same count and two-day head start as the board for the current format."""
+    if monday.isoformat() >= FORMAT['from']:
+        from board_feed import goodnews_in
+        return goodnews_in(monday.isoformat(), o)
+    # Earlier runs required five stories found on or after their Saturday.
     stories = [s for s in o.get('stories') or [] if isinstance(s, dict)]
     try:
         due = dt.date.fromisoformat(str(o.get('stories_due')))
     except ValueError:
         return False
-    return len(stories) >= STORY_COUNT and due >= ideas_run_of(monday)
+    return len(stories) >= 5 and due >= ideas_run_of(monday)
 
 
 def goodnews_due(monday: dt.date, today: dt.date, plans: Path | None = None) -> bool:
@@ -156,7 +159,7 @@ def main() -> int:
     check.add_argument('--week', help='a typed Monday, YYYY-MM-DD; default: the week whose Saturday comes next')
     check.add_argument('--event', default='workflow_dispatch', help="GitHub's event name; a 'schedule' firing does nothing")
     check.add_argument('--force', action='store_true')
-    check.add_argument('--fill', help='off-<day>-<id>: the approved good-news post to fill to five stories on its topic')
+    check.add_argument('--fill', help=f'off-<day>-<id>: the approved good-news post to fill to {STORY_COUNT} stories on its topic')
     args = parser.parse_args()
     if args.fill and not FILL.match(args.fill):
         print(f'saturday good news: {args.fill!r} is not an off-day option (off-<day>-<id>)', file=sys.stderr)
@@ -168,7 +171,7 @@ def main() -> int:
         print(f'saturday good news: {error}', file=sys.stderr)
         return 2
     try:
-        go, why = (True, f'filling {args.fill} to five stories on its topic') if args.fill and args.event != 'schedule' else decide(monday, today, args.event, args.force)
+        go, why = (True, f'filling {args.fill} to {STORY_COUNT} stories on its topic') if args.fill and args.event != 'schedule' else decide(monday, today, args.event, args.force)
     except Exception as error:  # an unreadable board is never read as filled or as empty
         print(f'saturday good news: could not read the week board for {monday}: {error}', file=sys.stderr)
         return 1

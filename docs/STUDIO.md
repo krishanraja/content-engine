@@ -234,10 +234,12 @@ placeholder `PENDING_CC_COMMIT`. An active theme cannot carry the placeholder
 at all. The theme now pins control-center `7dac4ce` (on `main` since
 2026-09-28), the commit that added the stacked logo.
 
-Where the brand lives: since Krish locked the v5 look on 25 Nov 2026, the
-one brand kit is `krishanraja/makeyourmindup`, `brand-kit/`:
-`makeyourmindup-brand-kit.zip` holds the logos, fonts (Anton, Archivo,
-Fraunces, DM Mono), colours and channel art, and
+Where the brand lives. Since 28 December 2026 new pieces use the News Bill.
+Use `scripts/look.py` and `config/look.json` to choose the look, including the
+v5 exceptions. The job-based Studio theme below still supplies shared marks.
+The one brand kit is `krishanraja/makeyourmindup`, `brand-kit/`:
+`makeyourmindup-brand-kit.zip` holds the logos, fonts (Anton and Epunda Slab,
+plus Archivo, Fraunces and DM Mono for older work), colours and channel art, and
 `scripts/brand-kit-v5/build.py` in that repository rebuilds it. The same kit
 is in Drive as "1 Brand kit (permanent)". The marks the engine draws are in
 this repository at `assets/brand/makeyourmindup/v5`: `d-face-off.svg` (the

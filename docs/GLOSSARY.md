@@ -357,7 +357,7 @@ Video is made with the ve engine (`docs/ve/ENGINE.md`, `docs/ve/RUNBOOK.md`); th
   finished, approved assets with their captions in the piece manifest;
   growth-makeyourmindup grows the channel and reports performance back
   (Ruling, Krish, 2026-11-26).
-- **v5 Library.** The locked set of templates that is the only artwork for every
+- **Library.** The News Bill templates for new work and the locked v5 templates for earlier or explicitly selected work. They supply every
   still (covers, thumbnails, carousels, memes, Notes images), drawn by
   `scripts/covers/make_covers.py` and `scripts/library/make_piece.py --set <set>`.
   It lives in `docs/ve/cards/library/`.

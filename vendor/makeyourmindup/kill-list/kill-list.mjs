@@ -22,6 +22,11 @@
  * beta access in the paid tier is the one permitted connection. Every other
  * rule still runs on it, Mindmake included.
  *
+ * A file declaring `kill_list_scope: brain_door` may name CTRL too, because a
+ * reader can take their saves into a Brain there and must be told whose site it
+ * is (Krish, 2026-12-27). On the cover the only such file is
+ * apps/cover/content/brain-door.md. Every other rule still runs on it.
+ *
  * A file declaring `kill_list_scope: legal_entity` may write the two exact
  * company names Mindmaker LLC and Mindmaker Ltd, which operate the site and are
  * not the retired publication name. Nothing else is relaxed: bare Mindmaker
@@ -88,8 +93,8 @@ export function check(text, { path = '<stdin>', formats = null } = {}) {
     return { path, canon: true, findings }
   }
 
-  const paid = RULES.paid_tier_exemption
-  const allowed = front.kill_list_scope === paid.value ? paid.allows : {}
+  const named = [RULES.paid_tier_exemption, RULES.brain_door_exemption].find(scope => scope.value === front.kill_list_scope)
+  const allowed = named ? named.allows : {}
 
   for (const rule of RULES.vetoes) {
     if (rule.id === 'em_dash') continue

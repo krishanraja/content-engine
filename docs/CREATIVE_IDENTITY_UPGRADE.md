@@ -426,9 +426,10 @@ signature device per Short (`config/techniques.json`) holds: this is that one.
 
 **The felt robot: retired.** Krish locked the v5 look on 25 Nov 2026, and v5
 retires the felt robot (`config/retired-styles.json`, brand asset
-`felt-robot`). A piece's picture is now a real photo or a v5 still, never the
-felt robot and never a generic robot (`docs/ve/cards/library/FLOOR.md`). The
-brand reference is the v5 brand kit (`krishanraja/makeyourmindup`,
+`felt-robot`). For a new piece follow the picture rules in
+`docs/ve/cards/library/NEWS-BILL.md`. Never use the felt robot or a generic
+robot (`docs/ve/cards/library/FLOOR.md`). The
+brand reference is the News Bill kit (`krishanraja/makeyourmindup`,
 `brand-kit/`) and the marks in `assets/brand/makeyourmindup/v5`. The next
 paragraph is the record of what the robot was, and is not to be used.
 

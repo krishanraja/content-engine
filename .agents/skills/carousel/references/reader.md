@@ -26,18 +26,17 @@ No topic is refused for itself any more. How many of each kind of story reach th
 the ideas gate refuses a suggestion only when its bucket is at 0 in the mix in force (`board_feed.py gate`, code
 `off_beat`), and a carousel made from an approved option still checks its own words against the reader before drawing.
 
-## The v5 Library is the only artwork
+## The Library is the only artwork
 
-The v5 Library is locked (26 Nov 2026; Krish approved the cover systems: "I approve the new cover thumbnail systems,
-go"). Once it is on this checkout, a carousel is made only from its templates, one set per kind
-(`library.json` `carousel_sets`: `piece`, `good-news`, `simple-advice`, `how-to`, `explainer`, `quiz`, `meme`):
+Read `.agents/skills/make-piece/references/look.md` before choosing a set. New pieces use the News Bill
+(`Anton` headlines and `Epunda Slab` text). The deck names the set from
+`docs/ve/cards/library/news-bill/registry.json`. Use `piece-words-nb` for a story without a number.
+The v5 sets in `library.json` retain their own type, including Fraunces headlines. A quiz, meme, explainer
+or simple-advice carousel uses v5 for the whole piece.
 
-    python scripts/library/make_piece.py <piece> --set <set>
-
-and its cover and thumbnails only from `python scripts/covers/make_covers.py <piece> --out <folder>` (it writes
-`covers.json`, which post-pack reads as `cover_set`). That replaces steps 3 and 4 (the Higgsfield scenes and the Codex
-card): no second renderer, no per-piece look. Its rules hold: headlines in Fraunces (Anton only as one cover kicker), no
-badges, labels, pills or toasts anywhere, sources as plain links and credits as quiet captions, and the imagery order: a
+The checked route below calls `scripts/library/make_piece.py` and `scripts/covers/make_covers.py`.
+Post-pack reads `covers.json` as `cover_set`. Use only the chosen set's templates. Keep
+badges, labels, pills and toasts out. Use plain source links and quiet credits. Choose imagery in this order. First a
 licensed photo of a named person in their own story (never beside an accusation against their company), then the real
 object, company or venue, then a photoreal still of the specific thing (no generated people, no readable logos or text).
 

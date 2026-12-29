@@ -74,6 +74,7 @@ describe('every test file is started by something', () => {
     ['a Python test under another name', 'tests/test_hidden.py', 'sys.exit(0)\n'],
     ['a TestCase in a file not named as a test', 'scripts/hidden.py', 'class T(unittest.TestCase): pass\n'],
     ['a Python test that runs nothing when started as a file', 'tests/hidden_test.py', 'def test_x(): pass\n'],
+    ['a TestCase declared after discovery', 'tests/hidden_test.py', 'if __name__ == "__main__":\n    unittest.main()\n\nclass Late(unittest.TestCase): pass\n'],
     ['a browser test no workflow names', 'tests/hidden_test.py', 'from playwright.sync_api import sync_playwright\nsys.exit(0)\n'],
     ['a vitest file no include pattern matches', 'packages/x/hidden.test.ts', ''],
     ['a database test no workflow names', 'tests/hidden-db.mjs', ''],

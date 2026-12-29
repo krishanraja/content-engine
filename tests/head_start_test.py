@@ -24,6 +24,7 @@ import humour_resume as hr  # noqa: E402
 import idea_checks as ic  # noqa: E402
 import regather  # noqa: E402
 import story_score as ss  # noqa: E402
+import saturday_goodnews as sg  # noqa: E402
 import sunday_ideas as si  # noqa: E402
 from story_score_test import CLEAN, analysis  # noqa: E402
 
@@ -266,6 +267,10 @@ class Finished(unittest.TestCase):
         items = int(re.search(r'GOOD_NEWS_FORMAT = \{[^}]*items: (\d+)', view)[1])
         good = {'weekly': 'good_news', 'stories': [{}] * items, 'stories_due': bf.goodnews_from(WEEK)}
         self.assertTrue(bf.goodnews_in(WEEK, good))
+        monday = sg.dt.date.fromisoformat(WEEK)
+        self.assertTrue(sg.stories_fresh(monday, good))
+        self.assertFalse(sg.stories_fresh(monday, dict(good, stories=[{}] * (items - 1))))
+        self.assertFalse(sg.stories_fresh(monday, dict(good, stories_due='2026-12-02')))
         self.assertFalse(bf.goodnews_in(WEEK, dict(good, stories=[{}] * (items - 1))))
         self.assertEqual(bf.goodnews_from('2027-01-04'), '2026-12-24')
 

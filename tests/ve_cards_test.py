@@ -62,9 +62,6 @@ class WriteAllowListsMatch(unittest.TestCase):
                 (wt / 'stray.txt').write_text('')
                 self.assertIn('outside write_allow: stray.txt', cards.verify(card, wt))
 
-if __name__ == '__main__':
-    unittest.main()
-
 
 class VisualCardsTakeTheOneRoute(unittest.TestCase):
     """Ruling (Krish, 2026-11-13): every carousel is made in a Claude session, as in the other usual workflows; memes
@@ -123,3 +120,7 @@ class VisualCardsTakeTheOneRoute(unittest.TestCase):
         self.assertNotRegex(roles, r'Codex generates the visual assets')
         for named in ('scripts/carousel_make.py', 'make_covers.py', 'config/asset-routes.json', 'photoreal still'):
             self.assertIn(named, roles)
+
+
+if __name__ == '__main__':
+    unittest.main()

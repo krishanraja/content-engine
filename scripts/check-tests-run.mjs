@@ -68,7 +68,11 @@ export const pythonTests = () => readdirSync('tests').filter((n) => n.endsWith('
   .filter((f) => !CARD_ONLY_PY.has(f) && !browserOnly(f))
 // The Python tests that nothing else starts: `npm run test` runs vitest alone, and some vitest tests run a Python test
 // themselves.
-export const pythonAlone = (ts = vitestFiles()) => pythonTests().filter((f) => !ts.some((t) => code(read(t)).includes(basename(f))))
+export function pythonAlone(ts = vitestFiles()) {
+  // Strip comments once per source file, even when hundreds of Python tests need checking.
+  const sources = ts.map((t) => code(read(t)))
+  return pythonTests().filter((f) => !sources.some((source) => source.includes(basename(f))))
+}
 
 // A vitest include pattern as a regular expression: ** any folders, * within a name, {a,b} either.
 export function globRegex(glob) {
@@ -120,6 +124,10 @@ export function routes() {
       else if (other?.hand) rows.push({ file: f, by: `by hand: ${other.hand}` })
       else if (other?.by) rows.push(existsSync(other.by) && code(read(other.by)).includes(basename(f)) ? { file: f, by: other.by } : { file: f, missing: `${other.by} no longer starts it` })
       else if (!/^tests\/[^/]+_test\.py$/.test(f)) rows.push({ file: f, missing: 'it is not tests/<name>_test.py, the only name the runner picks up' })
+      // Direct execution starts discovery immediately. Test cases declared below main never make it into the run.
+      else if (/^[ \t]*unittest\.main\([ \t]*\)[ \t]*(?:#.*)?\r?\n[\s\S]*?^class\s+\w+\([^)]*\bTestCase\b/m.test(read(f))) {
+        rows.push({ file: f, missing: 'a TestCase follows unittest.main(). Move the runner below every class' })
+      }
       else if (browserOnly(f)) rows.push(inWorkflow(f) ? { file: f, by: inWorkflow(f) } : { file: f, missing: 'it needs a browser and no workflow step names it' })
       else if (!/__main__|\bsys\.exit\(/.test(read(f))) rows.push({ file: f, missing: 'run as a file it runs no test: it needs unittest.main() under __main__' })
       else rows.push({ file: f, by: alone.has(f) ? 'verify-quick.mjs --python' : 'a vitest test' })

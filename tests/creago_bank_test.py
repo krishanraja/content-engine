@@ -97,10 +97,6 @@ class CreagoRoute(unittest.TestCase):
         self.assertNotIn('Creago', house)
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class CreagoStill(unittest.TestCase):
     """A Creago style's board still is cut from Creago's own render of it, never a frame of his recordings, and is
     recorded only once its home computer is set."""
@@ -180,3 +176,7 @@ class CreagoStill(unittest.TestCase):
         with patch.object(creago_bank, 'STYLES', bank), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(creago_bank.main(['creago_bank.py', 'import']), 0)
         self.assertNotIn(b'\r\n', bank.read_bytes())
+
+
+if __name__ == '__main__':
+    unittest.main()

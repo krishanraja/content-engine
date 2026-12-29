@@ -7,7 +7,7 @@ import { CHANNEL_NAME, KEYWORD_CHANNELS, SCHEDULE_CONFIG, bufferUrl, channelWord
 import { asWritten, backDocId, takenBackAt, wordsBody, wordsDocId } from './_contracts.js'
 import { spokenTitle, type FiledScript, type PieceDecisions } from './_decisions.js'
 import type { MoveSpec, OffdayItem } from './_offdayItems.js'
-import { templateOf, thoughtPress, type PressAction, type ViewOption, type ViewTemplate } from './_viewExtras.js'
+import { goodNewsCount, templateOf, thoughtPress, type PressAction, type ViewOption, type ViewTemplate } from './_viewExtras.js'
 import type { Action, DayView, LockToSign, PromptAction } from './_view.js'
 import { thumbsPress } from './_thumbs.js'
 import { lateLine, lateOn, missedOn } from './_stage.js'
@@ -87,9 +87,6 @@ export const POST_PATH = [
   { key: 'scheduled', label: 'Scheduled' },
   { key: 'live', label: 'Live' },
 ] as const
-/** How many stories a week's good news carries: five, on one topic (Krish, 2026-11-13: "The Saturday carousel is
- *  supposed to be five good news stories on that same topic"). */
-export const GOOD_NEWS_STORIES = 5
 /** The one label every hand-off to a Claude session wears (Ruling, Krish, 2026-11-17: "We can distinguish the buttons by
  *  changing 'copy prompt for Claude' to \"Claude production prompt\" and the other button to \"Perplexity research prompt\""). */
 export const CLAUDE_LABEL = 'Claude production prompt'
@@ -493,7 +490,7 @@ function readOf(raw: Body | null, extra: { title?: string; text?: string | null;
  *  Library in a Claude session; a voiceover short or a meme video on the ve route; Rulings, Krish, 2026-11-13 and
  *  2026-11-26; _makeRoute.ts), else the plain split: content-engine makes it, Growth posts it. */
 export function offdayHead(route: MakeRoute | null, template: ViewTemplate | null = null, caption: string | null = null): string {
-  if (!route) return 'content-engine makes this off-day post in a Claude session, from the locked v5 Library (config/asset-routes.json), to content-engine docs/CAROUSEL-STANDARD.md and the rejection floor, with its captions; Growth (krishanraja/growth-makeyourmindup) posts it and makes nothing. Make exactly what Krish approved, nothing else.\n\n'
+  if (!route) return 'content-engine makes this off-day post in a Claude session, from the Library (config/asset-routes.json and config/look.json), to content-engine docs/CAROUSEL-STANDARD.md and the rejection floor, with its captions; Growth (krishanraja/growth-makeyourmindup) posts it and makes nothing. Make exactly what Krish approved, nothing else.\n\n'
   const clip = route === 'reskin' && template
     ? `The clip to download and reskin: ${template.clip.url}\nIts page: ${template.clip.page}\nFound on ${template.found.label || template.found.place}${template.found.url ? ` (${template.found.url})` : ''}; credit: ${template.credit || 'name the original poster from the page'}.\n`
       + `${template.what_happens ? `What happens in it: ${template.what_happens}\n` : ''}${template.clip.seconds ? `Its length: about ${template.clip.seconds} seconds.\n` : ''}`
@@ -1081,7 +1078,9 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   const doneOf: Record<string, number> = { approved: 1, made: 2, scheduled: 3, live: 4 }
   const done = state === 'missed' ? (scheduled ? 3 : made ? 2 : 1) : doneOf[state] ?? 1
   const path = steps(POST_PATH, done, [o.outcome?.at?.slice(0, 10) ?? null, null, o.stage?.state === 'scheduled' ? o.stage.at?.slice(0, 10) ?? null : null, o.stage?.state === 'live' ? o.stage.at?.slice(0, 10) ?? null : null])
-  const stories = kind === 'good_news' ? storiesOf(raw, o) : null
+  // The idea keeps the spare. Only the stories that fit the carousel belong on the approved post.
+  const planned = goodNewsCount(m.week)
+  const stories = kind === 'good_news' ? storiesOf(raw, o).slice(0, planned) : null
   // An off-day piece he records has its own record in the engine (placeOffday): its reports and materials, and its
   // prompt's write-back, go to that piece; the day's scope is read beside it, where sessions reported before it had one.
   const own = recordedPiece(m, raw) ?? linkedPiece(m, offdayPieceId(m.week, o.doc_id, raw))
@@ -1094,10 +1093,10 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   const passed = lapsed && Boolean(making)
   const base = { key: o.doc_id, type: 'post' as const, day: d.day, date: d.date, kind, kind_label, title: cut(o.title, 200), approved: o.outcome?.label ?? null,
     stage: stageOf(POST_PATH, done), path, missed, read, piece_id: null, ...(filed.length ? { assets: filed } : {}),
-    item: o.item?.key ?? null, supports, move: o.move ?? null, links: o.stage?.links ?? [], stories, stories_planned: kind === 'good_news' ? GOOD_NEWS_STORIES : null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
+    item: o.item?.key ?? null, supports, move: o.move ?? null, links: o.stage?.links ?? [], stories, stories_planned: stories ? planned : null, others: [] as PressAction[], ...(passed ? { passed: true } : {}) }
   if (state === 'live') return { ...base, line: o.stage!.label, next: null, decision: false }
   const where = `${passed ? `Its day, ${d.label}, has passed, but it is still being made: ${making!.line}. ` : ''}${o.stage?.label ?? 'Approved by you'}`
-  // How many of its five stories good news holds is said by its stories (`stories`, `stories_planned`), never twice.
+  // How many of its stories good news holds is said by its stories (`stories`, `stories_planned`), never twice.
   const line = (missed ? `Missed: ${d.label} has passed. If you posted it, press It's live and add its link.` : `${where}.`).replace(/\.\./g, '.')
   // A choice the approved post is still missing: its direction (the look), offered as his presses after his Approve.
   const choice = (o.actions || []).filter(a => /direction/i.test(a.label))
@@ -1107,10 +1106,10 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
   }
   const live = d.actions.find(a => isLive(a, { option: o.doc_id }))
   if (live && (missed || state === 'scheduled')) return { ...base, line, next: { ...live, label: "It's live" } as Action, decision: false }
-  // Good news short of its five stories: the run finds the rest on its topic.
-  if (stories && stories.length < GOOD_NEWS_STORIES && !made && !missed) {
+  // Good news short of its stories: the run finds the rest on its topic.
+  if (stories && stories.length < planned && !made && !missed) {
     return { ...base, line, decision: false,
-      next: { kind: 'run', label: `Find the other ${GOOD_NEWS_STORIES - stories.length} stories`, job: 'saturday-goodnews', input: { week: m.week, fill: o.doc_id }, runs_on: 'GitHub · saturday-goodnews.yml' } }
+      next: { kind: 'run', label: planned - stories.length === 1 ? 'Find the other story' : `Find the other ${planned - stories.length} stories`, job: 'saturday-goodnews', input: { week: m.week, fill: o.doc_id }, runs_on: 'GitHub · saturday-goodnews.yml' } }
   }
   if (state === 'scheduled') return { ...base, line, next: null, decision: false }
   // Its final files made and filed in its post folder, with their draft manifest (the cut, covers and thumbnails, and each
@@ -1706,7 +1705,7 @@ function noteItem(d: DayView, n: NoteRead, picks: NonNullable<ModelInputs['picks
 }
 
 /** Every rule the model keeps, for the tests and the guard: nothing on a day he did not approve, one action an item,
- *  a kind from the list, a path from the list, and good news with its five stories or saying how many it has. */
+ *  a kind from the list, a path from the list, and good news with its stories or saying how many it has. */
 export function modelProblems(model: WeekModel, days: DayView[]): string[] {
   const out: string[] = []
   const kinds = new Set(model.kinds.map(k => k.key))
@@ -1739,7 +1738,7 @@ export function modelProblems(model: WeekModel, days: DayView[]): string[] {
       if (it.next?.kind === 'prompt' && it.next.label !== CLAUDE_LABEL && it.next.label !== PUBLISH_LABEL) out.push(`${md.day} ${it.key}: a prompt not named ${CLAUDE_LABEL} or ${PUBLISH_LABEL}`)
       if (it.next && (it.next.kind === 'open' && !/^https:\/\//.test(it.next.href))) out.push(`${md.day} ${it.key}: an action that opens the archive`)
       if (it.next && (it.next.kind === 'look' || it.next.kind === 'review')) out.push(`${md.day} ${it.key}: an action of the old board`)
-      if (it.kind === 'good_news' && (!it.stories || it.stories_planned !== GOOD_NEWS_STORIES)) out.push(`${md.day} ${it.key}: good news without its stories`)
+      if (it.kind === 'good_news' && (!it.stories || it.stories_planned !== goodNewsCount(it.date) || it.stories.length > it.stories_planned)) out.push(`${md.day} ${it.key}: good news without its stories`)
     }
     if (model.ideas.some(i => md.items.some(it => it.key === i.doc_id))) out.push(`${md.day}: an idea on the day`)
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The one route a carousel is made by: the deck checked, the v5 Library called by path, the drawn slides checked.
+"""The one route a carousel is made by: the deck checked, the Library called by path, the drawn slides checked.
 
 Krish, 26 Nov 2026: "Tell the Content-engine story intelligence for makeyourmindup v5 session that it is to enforce
 carousel formatting." Every carousel content-engine makes goes through here (config/carousel-format.json route):

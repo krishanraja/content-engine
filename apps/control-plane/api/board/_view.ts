@@ -871,7 +871,7 @@ function offDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore
         actions: [{ kind: 'run', label: 'Find the stories now', job: 'saturday-goodnews', input: { week }, runs_on: GH('saturday-goodnews') }] }
     }
     const n = Array.isArray(weekly.o.stories) ? weekly.o.stories.length : 0
-    return { ...base, kind: gnKind, title: String(weekly.o.hook || "This week's good news").slice(0, 140), stop: 2, who: date <= todayNY(i.now) ? 'growth' : 'engine', runs_on: 'content-engine makes the post from the stories shown, in a Claude session from the v5 Library',
+    return { ...base, kind: gnKind, title: String(weekly.o.hook || "This week's good news").slice(0, 140), stop: 2, who: date <= todayNY(i.now) ? 'growth' : 'engine', runs_on: 'content-engine makes the post from the stories shown, in a Claude session from the Library in the piece’s chosen look',
       next: `This week's good news stories are here (${n}). The content program makes the post, and a sample comes back for you to approve`,
       actions: [{ kind: 'open', label: 'Read the stories', href: optionsTab(week, day) },
         { kind: 'prompt', label: 'Copy the prompt that makes this post', prompt: `Make the ${DAY_NAME[day]} ${date} good-news post ${String(weekly.o.id)} from the ${n} stories on the content-engine board (week of ${week}).\n\n${offdayHead(makeRoute('good_news', String(weekly.o.format || ''))).trimEnd()}` }] }

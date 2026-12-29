@@ -101,11 +101,10 @@ Krish, 2026-10-13, after Wednesday's runner video went out with a title running
 off the page: "Did you actually watch these? ... I'm pissed off that you didn't
 pick them up." The runner's preview stills (one frame per beat) are not a
 review. Before telling Krish a video is ready, download both finished files and
-look at a frame every second of the whole cut, plus every quarter second of the
-intro and the outro, as one contact sheet per shape. Check: every word inside
-the frame at every moment of every animation, the brand faces only (Anton,
-Archivo, Fraunces, DM Mono), logos people recognise, badges and labels drawn the
-same way, nothing half-built in the 9:16 layout, no kicker that uses another
+inspect one contact sheet per shape, sampling every second and every quarter
+second in the intro and outro. Check every word stays in frame throughout,
+fonts match each look (Anton and Epunda Slab for News Bill, v5 fonts for v5),
+logos are recognisable, badges and labels consistent, nothing half-built in the 9:16 layout, no kicker that uses another
 series' ground. If anything fails, say so and fix the engine, not just the file.
 
 Krish, 2026-10-19: "these eyebrows and source citations are prohibited".

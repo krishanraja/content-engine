@@ -187,10 +187,15 @@ class EveryWayOutStops(unittest.TestCase):
                 self.assertRegex(piece_manifest.reader_problems(plain, self.base)[0], 'no receipt of the look it is drawn in was found.*"look": "v5" in SPEC')
                 self.assertEqual(piece_manifest.reader_problems({**plain, 'look': 'v5'}, self.base), [])
                 self.assertEqual(piece_manifest.reader_problems({**plain, 'qa': {'checked_at': '2026-12-27T09:00:00Z'}}, self.base), [])
+                # An explicit News Bill choice takes precedence over the date fallback.
+                earlier = {**plain, 'look': 'news-bill', 'qa': {'checked_at': '2026-12-27T09:00:00Z'}}
+                self.assertIn('no receipt of the look', ' '.join(piece_manifest.reader_problems(earlier, self.base)))
                 older = self.base / 'older'
                 older.mkdir(exist_ok=True)
                 (older / 'covers.json').write_text(json.dumps({'status': 'passed', 'files': [{'file': 'x.png', 'sha256': sha(self.plain)}]}), encoding='utf-8')
                 self.assertEqual(piece_manifest.reader_problems(plain, self.base), [])
+                self.assertRegex(' '.join(piece_manifest.reader_problems({**plain, 'look': 'news-bill'}, self.base)), 'SPEC says news-bill')
+                self.assertEqual(piece_manifest.reader_problems({**plain, 'look': 'legacy'}, self.base), [])
                 # One piece is in one look.
                 both = {**plain, 'assets': [*plain['assets'], {**spec(self.bill)['assets'][0], 'name': 'meme'}]}
                 self.assertRegex(' '.join(piece_manifest.reader_problems(both, self.base)), 'one piece is in one look')

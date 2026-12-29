@@ -223,7 +223,7 @@ starts a revision run (`.github/workflows/offday-revise.yml`, below), whose
 revised card goes live at the board's next build. A content-engine make
 session reads each option whose idea and direction he approved (`GET
 /api/board/<Monday>/pieces`, `offdays`), makes the mock from the direction
-exactly as shown, from the locked v5 Library by its route (`config/asset-routes.json`;
+exactly as shown, from the Library in the piece’s look by its route (`config/asset-routes.json`;
 a carousel through `scripts/carousel_make.py`, `docs/CAROUSEL-STANDARD.md`, "How a
 carousel is made"), writes its captions and asks the judges, and returns it on the
 option as `mock` for his final yes; Growth posts it once he approves (Ruling, Krish,
@@ -461,5 +461,5 @@ It never writes a second good-news option, never approves anything and never mov
 the topic in the window is said on the option (`"stories_short": "<why>"`) and on the board, never padded with a story
 off the topic.
 
-content-engine makes the carousel from the stories as shown, in a Claude session from the v5 Library's `good-news` set (`python scripts/library/make_piece.py <piece> --set good-news`, its cover from `scripts/covers/make_covers.py`; `docs/CAROUSEL-STANDARD.md`, "How a carousel is made"; Ruling, Krish, 2026-11-26), and its mock comes back for his final yes as with any off day. Growth posts it. When the Library is not on the checkout the session says "the v5 Library is not on this checkout yet" and draws nothing another way.
+content-engine makes the carousel from the stories as shown, in a Claude session through the Library’s `good-news` route (new decks name `good-news-nb`, run `python3 scripts/carousel_make.py <piece> --set good-news --deck DECK.json --out <folder>`, its cover from `scripts/covers/make_covers.py`; `docs/CAROUSEL-STANDARD.md`, "How a carousel is made"; Ruling, Krish, 2026-11-26), and its mock comes back for his final yes as with any off day. Growth posts it. When the Library is not on the checkout the session says "the v5 Library is not on this checkout yet" and draws nothing another way.
 

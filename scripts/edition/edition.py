@@ -31,10 +31,8 @@ config/weekly-edition.json; the topic heads are the hub's subsectors, read from 
         The one ask for Krish when a Saturday's edition is held, under one key a Saturday (config hold_ask), or the same
         ask closed once the edition is filed. It writes the record only: this repository has no route to his actions list.
     python3 scripts/edition/edition.py render  DRAFT --out preview.html
-        A plain, accessible preview: real text throughout, structure only. The v5 Library's newsletter template is
-        not wired into render yet (that is part of the v5 Substack branding, before anything sends), so nothing of it
-        is drawn here; render() takes a template name and refuses one that is not approved in
-        config/weekly-edition.json and registered in TEMPLATES (the hook it plugs into).
+        The approved News Bill preview for current editions. Older editions keep their plain v5 preview.
+        Use --look to choose by name. The separate --template hook refuses unregistered templates.
     python3 scripts/edition/edition.py package DRAFT --out DIR
         The package as the contract says: canonical bytes (UTF-8, keys sorted, two-space indent, a trailing newline)
         with its checks filled in, its sha256 over those exact bytes, the preview beside it, and the library path

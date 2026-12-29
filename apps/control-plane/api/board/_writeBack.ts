@@ -56,9 +56,11 @@ export const APPROVAL_RULE = 'When Krish approves the narrative lock or the scri
  *  Library (Krish, 2026-11-26: "I approve the new cover thumbnail systems, go") its templates are the only artwork: a
  *  carousel, meme, Notes image, cover or thumbnail comes only from a Library command (config/asset-routes.json), never a
  *  Codex card, so a prompt names no second renderer. */
-export const ROLES = 'Who does what: carousels, memes, Notes images, covers and thumbnails come only from the v5 Library commands, by '
+export const ROLES = 'Who does what: carousels, memes, Notes images, covers and thumbnails come only from the Library commands in '
   + 'config/asset-routes.json (python3 scripts/post-pack/asset_routes.py): python3 scripts/carousel_make.py, which runs make_piece.py --set '
   + '<set> and make_covers.py, and make_covers.py for every cover and thumbnail; a kind the routes mark a gap is not made another way. '
+  + 'Run python3 scripts/look.py --piece <piece> first. New pieces use the News Bill. Keep earlier work in v5 and use config/look.json for v5 exceptions. '
+  + 'A named reader must answer the News Bill cards before any file leaves. '
   + 'Codex builds only a photoreal still of the specific thing when no licensed photo exists (no generated people, no readable logos '
   + 'or text) and the video devices and plates from their cards. Claude writes the words and the creative direction, makes the article '
   + 'figures, arbitrates the standards (python3 scripts/check_failures.py, python3 scripts/floor.py --format <maker>, get_approved_taste) and '

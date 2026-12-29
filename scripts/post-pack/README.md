@@ -43,7 +43,7 @@ always on and mirror Drive. So:
 ```
 makeyourmindup\
   READ ME FIRST.txt
-  1 Brand kit (permanent)\      the unpacked v5 brand kit: logos, fonts, colours, and Channel art\ (every profile image
+  1 Brand kit (permanent)\      the unpacked News Bill kit: logos, fonts, colours, and Channel art\ (every profile image
                                  and its copy); Music, Photos, character, Intro sting, Style references
   3 Posts\
     2026-10-05 Mon follow.the.money - Who gets paid\

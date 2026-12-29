@@ -100,10 +100,6 @@ class OffFace(unittest.TestCase):
         self.assertEqual(report['status'], 'not_run')
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 SEAM = 760
 
 
@@ -197,3 +193,7 @@ class HeadInBand(unittest.TestCase):
         for beats, aspect in (([beat('STAGE')], '9:16'), ([beat(source='none')], '9:16'), ([beat()], '16:9'), ([], '9:16')):
             with self.subTest(beats=beats, aspect=aspect):
                 self.assertEqual(head(beats, (390, 100, 300, 380), aspect=aspect)['status'], 'not applicable')
+
+
+if __name__ == '__main__':
+    unittest.main()

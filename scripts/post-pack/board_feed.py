@@ -663,7 +663,7 @@ def wide_problems(label, candidates):
 def goodnews_problems(ideas, sources, today=None, plans=None):
     """A weekly series option (the Saturday good news) names when its stories are found (stories_due, the Sunday before
     its week until 7 November, the Thursday of its week since: Krish, 2026-11-07, "Saturday's good news run should be done
-    later in the week so the good news is fresh"). Once that day has come it holds its five stories, each dated in the
+    later in the week so the good news is fresh"). Once that day has come it holds four stories and optionally a spare, each dated in the
     GOODNEWS_DAYS up to it, or the SHEET_DAYS when it was found in his Instagram inspo sheet (Krish, 2026-11-16: "Good
     news stories can come from the Instagram inspo as well. There's absolutely tonnes in there"; his Yes to thirty days
     the same day), none a story a recent off day already ran."""

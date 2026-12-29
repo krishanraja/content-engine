@@ -130,10 +130,10 @@ def _piece_motion(fields: dict) -> None:
 # holds the card to the brand palette for its day and to the inspiration cards Krish ticked (F26).
 VISUAL_KINDS = ('carousel', 'meme', 'notes_image', 'cover')
 # A carousel card is retired (Krish, 2026-11-26: "Tell the Content-engine story intelligence for makeyourmindup v5 session
-# that it is to enforce carousel formatting"): a carousel is made only by the v5 Library's make_piece.py --set <set>, its
+# that it is to enforce carousel formatting"): a carousel is made only by the Library's make_piece.py --set <set>, its
 # first slide by make_covers.py, through scripts/carousel_make.py, which holds it to config/carousel-format.json. A Codex
 # card that draws a carousel would be a second renderer, so ve card refuses the kind.
-CAROUSEL_RETIRED = ('ve card: a carousel card is retired. A carousel is made only by the v5 Library: python3 '
+CAROUSEL_RETIRED = ('ve card: a carousel card is retired. A carousel is made only by the Library: python3 '
                     'scripts/carousel_make.py <piece> --set <set> --deck DECK.json --out <folder> (make_piece.py --set '
                     '<set>, its first slide from make_covers.py, held to config/carousel-format.json by '
                     'scripts/carousel_check.py). Codex builds only a photoreal still of the specific thing.')
@@ -147,7 +147,7 @@ FACE_CHANNELS = ('tiktok', 'x', 'linkedin', 'threads', 'substack-notes', 'youtub
 # thumbnail systems, go"; the Library's templates are the only artwork). Covers and thumbnails come only from
 # make_covers.py; a single meme image and a Notes image come only from the Library's own card command
 # (config/asset-routes.json, filled on 26 Dec 2026), never drawn another way.
-COVER_RETIRED = ('ve card: a cover card is retired. Every cover and thumbnail comes only from the v5 Library: python '
+COVER_RETIRED = ('ve card: a cover card is retired. Every cover and thumbnail comes only from the Library: python '
                  'scripts/covers/make_covers.py <piece> --out <folder> (routed by config/asset-routes.json). No Codex face-led '
                  'cover and no Receipt drawer.')
 

@@ -41,10 +41,6 @@ class ProfanityTest(unittest.TestCase):
         self.assertLess(abs(out[int(0.37 * sr), 0]), 0.01)               # ramps in: no click
 
 
-if __name__ == '__main__':
-    unittest.main()
-
-
 class CompileMasksTest(unittest.TestCase):
     def test_a_profane_word_never_reaches_the_screen_unmasked(self):
         import copy
@@ -61,3 +57,7 @@ class CompileMasksTest(unittest.TestCase):
         shown = json.dumps(props)
         self.assertNotIn('fucking', shown)
         self.assertIn('f******', shown)
+
+
+if __name__ == '__main__':
+    unittest.main()

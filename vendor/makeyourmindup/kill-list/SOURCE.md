@@ -16,15 +16,15 @@ Exit 1 on any veto. Warnings never fail the run.
 ## Where it came from
 
 - Repository: `krishanraja/makeyourmindup`
-- Commit: `be03bded93422f7c8346c5e2f933b5e4e218b206` (main, 21 Dec 2026; first vendored from `54cd67d7795499e259fa4c400448b3e0bf809484` on main, 28 Oct 2026)
-- Last changed upstream: `kill-list.mjs` and `kill-list-self-test.mjs` in `64f771fe906b58c08020fff47a9bea6607bbbe61` (26 Nov 2026, Windows line endings in the front matter); `kill-list.v1.json` in `aed9b26a4210b3b20956764304c6e3fb54eb23e7` (29 Oct 2026, the `personal_name` veto)
+- Commit: `e052a52df18afc785382077407e23b9ad9873b38` (main, checked 29 Dec 2026; first vendored from `54cd67d7795499e259fa4c400448b3e0bf809484` on main, 28 Oct 2026)
+- This revision includes the website’s Brain door disclosure. Ordinary editorial copy still refuses CTRL.
 - Rules version: `kill-list.v1`, adopted 2026-09-17
 
 | Vendored file | Upstream path | Upstream sha256 | Vendored sha256 |
 |---|---|---|---|
-| `kill-list.mjs` | `scripts/qa/kill-list.mjs` | `efc9d13e8eb536c2ceb04e89f6aba04bfe153f67756cde36c7b8e9ed5689524a` | `c29975ea8442bd1a9fb9ef9ea1b9e440c41ab6fcc0badd8d3fd929b8d29922ca` |
-| `kill-list.v1.json` | `quality/panel/kill-list.v1.json` | `87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0` | `87f1698f78fc1cdaa36d93a259c7175c55a7215cc80a0eb7f4e4c481e48a40b0` |
-| `kill-list-self-test.mjs` | `scripts/qa/kill-list-self-test.mjs` | `08304aad55c9a7ec6960950321afebb89bbe3dee52487dd3e2b65ec3bdfdee37` | `08304aad55c9a7ec6960950321afebb89bbe3dee52487dd3e2b65ec3bdfdee37` |
+| `kill-list.mjs` | `scripts/qa/kill-list.mjs` | `96b135e2fbd0e8b5b4939a9f2d254638bd84db086a648e2ab86acc349d8027ae` | `1424420f9a0307ab0469a3558a8940ce860a71e03f6b006d4e2a15d5d21396ab` |
+| `kill-list.v1.json` | `quality/panel/kill-list.v1.json` | `07c670096d7032f11ba92f444731b5a0de73fc96e15529fc82908253b8f82235` | `07c670096d7032f11ba92f444731b5a0de73fc96e15529fc82908253b8f82235` |
+| `kill-list-self-test.mjs` | `scripts/qa/kill-list-self-test.mjs` | `8816209e293f5fef1630d97de72b84410f2f04e36db4aedf556fb600f1d9cab1` | `8816209e293f5fef1630d97de72b84410f2f04e36db4aedf556fb600f1d9cab1` |
 
 ## The one local change
 

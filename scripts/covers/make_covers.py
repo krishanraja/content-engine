@@ -646,7 +646,7 @@ def main():
     if way := looks.way_out(" ".join(result["issues"]), args.piece):
         print(way, end="")
     if result["still_briefs"] and result["status"] != "passed":
-        # Neither look draws a tall cover without a picture, so the way on is a picture, or the wide covers alone.
+        # A tall News Bill cover can use company marks in place of a picture.
         print(("No picture, and no company whose mark could stand in its place: a tall cover needs one or the other. Record a licensed still (docs/ve/cards/library/IMAGERY.md), or list "
                "the company the piece names in cover.rows with its logo. The wide covers need neither: add --wide." if look == bill_cards.LOOK else
                "No picture: a tall cover needs one in this look (docs/ve/cards/library/IMAGERY.md). The wide covers need none: add --wide.")
