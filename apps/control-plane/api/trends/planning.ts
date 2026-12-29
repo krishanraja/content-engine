@@ -13,7 +13,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         headers: { Authorization: 'Bearer ' + token }, redirect: 'error', signal: AbortSignal.timeout(10000),
       })
       if (response.ok) {
-        const result = planningCounts((await response.json()).ai_trends)
+        const data = await response.json() as { ai_trends?: unknown }
+        const result = planningCounts(data?.ai_trends)
         if (result) return res.json({ ok: true, ai_trends: result })
       }
     } catch { /* no provider response in public logs */ }
