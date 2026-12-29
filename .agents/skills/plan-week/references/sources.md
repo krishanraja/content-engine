@@ -124,3 +124,14 @@ corrected or the scan retried. Keep the original and private identifiers out of 
 4. Check the live week's model and prior weeks. Use the existing card rather than a duplicate. A research note can name multiple exact model document ids on one `idea: id1, id2` line. Read it back under each card's `read.research_docs` and check the gather lists a single pointer. Keep all private material out of the public repository.
 5. For a new idea, follow the usual lane, source, curation, repeat and judgement checks. A document can suggest an angle. Only Krish's approval moves an idea to production.
 6. After an authorised release compare qualified replies, source citations and sign-ups with recent pieces of the same format. Check for corrections and follow up on the named question. Never treat publishing performance as evidence that a forecast was correct.
+
+### Check each research question
+
+Resolve both pointers in `sources.json.research_questions` against this gather. They compare different aspects
+of a decision. Check the original producer, date, scope and challenge for each. Two sites can repeat one claim.
+Never quote a private suggestion. Check constraints on the original. Treat selections as leads only.
+Use `ai_trends.news` when available for seven-day counts by publication and first intake, each against the
+preceding seven days. Each type carries [recent, prior]. Compare shares using the corresponding totals.
+A false comparable flag rules out that window. Check tag coverage separately. Never infer cause or adoption.
+If there is no reading, state the gap. Keep only a verifiable question. File it on the matching open idea
+or pass it through the normal proposal gate. Give each question a disposition in the private run summary.

@@ -150,10 +150,12 @@ def ai_trends_counts(block):
                'last_observed_on': _day(s.get('last_observed_on')), 'momentum': _num(s.get('momentum'))}
               for s in r.get('series') or [] if isinstance(s, dict) and _slug(s.get('series_key'))]
     cs = r.get('calls_summary') if isinstance(r.get('calls_summary'), dict) else {}
+    import news_questions
+    news = news_questions.counts(r.get('news'))
     at = block.get('reported_at')
     return {'status': 'ok', 'as_of': _day(r['as_of']), 'run_id': _slug(block.get('run_id')),
             'reported_at': at if isinstance(at, str) and STAMP.fullmatch(at) else None,
-            'domains': domains, 'movers': movers, 'series': series,
+            **({'news': news} if news else {}), 'domains': domains, 'movers': movers, 'series': series,
             'calls_count': {k: cs[k] for k in CALL_COUNTS if _whole(cs.get(k)) is not None}}
 
 
@@ -192,6 +194,10 @@ def read_ai_trends(fetch=None, environ=None):
         return {'status': 'not_read', 'reason': f'no {TOKEN_ENV} in this run, so the trends route was not called'}
     url = (env.get('CONTROL_CENTER_URL') or ORIGIN).rstrip('/') + '/api/trends/' + CALLER
     status, body = (fetch or _get)(url, token)
+    if fetch is None and environ is None and status is None and url == ORIGIN + '/api/trends/' + CALLER:
+        import engine
+        if engine.BASE == engine.PROXY_KEYED_BASE:
+            status, body = _get(engine.BASE + '/api/trends/planning', token)
     if status != 200 or not isinstance(body, dict):
         return {'status': 'not_read', 'reason': f'the trends route answered {status if status else "nothing (unreachable)"}'}
     return ai_trends_counts(body.get('ai_trends'))
