@@ -4582,6 +4582,7 @@ Alias matching for the entity layer. Pure, no client, no I/O.
 - `interface Entity`
 - `function aliasMatcher(alias: string): RegExp`
 - `function matchEntities( text: string, entities: Entity[], ): Array<{ slug: string; matchedOn: string }>`
+- `async function tagPages( entities: Entity[], page: (before: number | null) => Promise<Array<{ id: number; title: string…`
 
 ### `apps/control-plane/api/trends/entities.ts`
 
