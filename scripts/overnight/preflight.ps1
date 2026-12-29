@@ -37,9 +37,8 @@ The checks, each { ok, detail, ... }:
   drive            the Video Engine, Inbox, Archive and library folders that config\studio.json names are reachable.
 
 The result also carries "report": the same findings as names, versions and counts only (never a path, a message or
-an account), which the recordings pass sends with its lane report, and this machine's overnight role (the setting
-MINDMAKE_OVERNIGHT_ROLE: primary makes the long cuts and builds the Monday board, standby makes the shorts), so the
-engine can say whether both computers could run the night (api/library/_lanes.ts, overnightReadiness). Exit 0 when every check passes, 1 when one fails.
+an account), which the recordings pass sends with its lane report, and this machine's overnight role from config/overnight.json.
+The engine checks readiness on the computer assigned the cuts (api/library/_lanes.ts, overnightReadiness). Exit 0 when every check passes, 1 when one fails.
 
   powershell -NoProfile -ExecutionPolicy Bypass -File scripts\overnight\preflight.ps1
 
@@ -444,8 +443,9 @@ Invoke-Check 'drive' {
 
 # ---- the result ---------------------------------------------------------------------------------------------------
 
-$Role = ([string](Get-Setting 'MINDMAKE_OVERNIGHT_ROLE')).Trim().ToLowerInvariant()
-if (@('primary', 'standby') -notcontains $Role) { $Role = 'none' }
+. (Join-Path $PSScriptRoot 'role.ps1')
+$Role = Get-OvernightRole
+if (-not $Role) { $Role = 'none' }
 $failed = @($Checks.Keys | Where-Object { -not [bool](Get-Field $Checks[$_] 'ok') })
 $at = $Started.ToString("yyyy-MM-dd'T'HH:mm:ss'Z'", $Invariant)
 $report = [ordered]@{

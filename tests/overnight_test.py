@@ -578,15 +578,38 @@ class RunTests(unittest.TestCase):
         self.config['steps']['critic'] = None
         self.config['steps']['repair'] = None
         with mock.patch.object(overnight, 'calibrated', return_value=False):
-            record = overnight.run('standby', '2026-11-16', {'mon': PIECE, 'fri': PIECE}, self.config, self.runner([]))
-        self.assertEqual([(c['day'], c['cut'], c['status']) for c in record['cuts']], [('mon', 'short', 'made'), ('fri', 'short', 'made')])
-        self.assertEqual(overnight.read_json(overnight.run_path('2026-11-16', 'standby'))['state'], 'finished')
+            record = overnight.run('primary', '2026-11-16', {'mon': PIECE, 'fri': PIECE}, self.config, self.runner([]))
+        self.assertEqual([(c['day'], c['cut'], c['status']) for c in record['cuts']],
+                         [(day, cut, 'made') for day in ('mon', 'fri') for cut in ('long', 'short')])
+        self.assertEqual(overnight.read_json(overnight.run_path('2026-11-16', 'primary'))['state'], 'finished')
         with self.assertRaises(overnight.RunError):
-            overnight.run('standby', '2026-11-16', {'mon': PIECE}, self.config, self.runner([]))
+            overnight.run('primary', '2026-11-16', {'mon': PIECE}, self.config, self.runner([]))
         block = overnight.lane_block(record)
         self.assertNotIn('file', block['cuts'][0])
 
+    def test_only_lorimer_runs_and_never_waits_for_surface(self):
+        args = ['run', '--role', 'primary', '--week', '2026-11-16']
+        with mock.patch.object(overnight, 'board_read'), \
+                mock.patch.object(overnight, 'due', return_value={'due': True, 'pieces': {'mon': PIECE}}), \
+                mock.patch.object(overnight, 'run', return_value={'cuts': []}) as start, \
+                mock.patch.object(overnight, 'board', return_value={}) as board, \
+                mock.patch.object(overnight, 'wait_for_other', side_effect=AssertionError):
+            for machine in ('SURFACE', 'unknown', ''):
+                os.environ['COMPUTERNAME'] = machine
+                self.assertEqual(overnight.main(args), 1)
+            start.assert_not_called()
+            os.environ['COMPUTERNAME'] = 'lorimer'
+            self.assertEqual(overnight.main(args), 0)
+            start.assert_called_once()
+            self.assertEqual(board.call_args.args[1], [start.return_value])
+        with self.assertRaisesRegex(overnight.RunError, 'no cuts'):
+            overnight.run('standby', '2026-11-16', {'mon': PIECE}, self.config, self.runner([]))
+        self.assertFalse(overnight.run_path('2026-11-16', 'standby').parent.exists())
+
     def test_the_run_names_every_held_cut_on_the_live_board_and_builds_no_page(self):
+        # Reproduce the earlier split for boards built from historical run records.
+        self.config['roles']['primary']['cuts'] = ['long']
+        self.config['roles']['standby']['cuts'] = ['short']
         # Ruling (Krish, 2026-11-11): one live board, in Control Centre; the old board is a read-only archive; Ruling, Krish, 2026-11-13: the old boards are retired for good and redirect to it.
         records = [{'critic_calibrated': True, 'cuts': [
             {'day': 'mon', 'cut': 'long', 'piece_id': PIECE, 'status': 'made', 'url': 'https://drive.google.com/file/d/' + 'y' * 25 + '/view'}]},

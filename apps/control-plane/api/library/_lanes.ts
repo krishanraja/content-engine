@@ -1,3 +1,4 @@
+import overnightConfig from '../../../../config/overnight.json' with { type: 'json' }
 import { supabase } from '../_supabase.js'
 
 // What each home computer's recordings upload found on its last pass, kept so
@@ -133,8 +134,7 @@ export interface PreflightHealth {
    *  production-asked-to-publish), and how many it has of that kind. */
   codex_profile: boolean | null
   codex_flagged: number | null
-  /** The machine's part in the overnight run (MINDMAKE_OVERNIGHT_ROLE): primary makes the long cuts and builds the
-   *  Monday board, standby makes the shorts. */
+  /** config/overnight.json assigns both cuts and the Monday board to the primary. */
   role: 'primary' | 'standby' | 'none' | null
   ffmpeg: string | null
   tesseract: string | null
@@ -160,8 +160,7 @@ export interface OvernightCut {
   url: string | null
 }
 
-/** The overnight run on one machine (plan Wave 2, W2.6), as its recordings pass sends it, so the primary computer
- *  builds the Monday board with the standby's shorts and a session reads the night without a log. */
+/** The recordings pass reports progress without exposing the machine's logs. */
 export interface OvernightHealth {
   week: string
   role: 'primary' | 'standby'
@@ -303,23 +302,26 @@ export function parseOvernightHealth(value: unknown): OvernightHealth | undefine
   }
 }
 
-/** Whether both computers could run the night: the last fresh preflight of each role (Saturday's checks, W2.6
- *  "Preflight ... on both machines"). Pure. */
+/** Only the assigned primary is required. A new upload cannot refresh an old preflight. */
 export function overnightReadiness(reports: readonly LaneReport[], now: number): {
   primary: { machine: string; ok: boolean; at: string | null; failed: string[] } | null
   standby: { machine: string; ok: boolean; at: string | null; failed: string[] } | null
   ready: boolean
 } {
   const pick = (role: 'primary' | 'standby') => {
-    const fresh = reports.filter((r) => r.preflight?.role === role && Number.isFinite(Date.parse(r.at))
-      && now - Date.parse(r.at) <= 7 * 24 * 3_600_000)
+    const recent = (at: string | null) => {
+      const age = now - Date.parse(at ?? '')
+      return age >= 0 && age < 7 * 24 * 3_600_000
+    }
+    const fresh = reports.filter((r) => r.machine.toUpperCase() === overnightConfig.roles[role].machine
+      && r.preflight?.role === role && recent(r.at) && recent(r.preflight.at))
     fresh.sort((a, b) => Date.parse(b.preflight?.at || b.at) - Date.parse(a.preflight?.at || a.at))
     const r = fresh[0]
     return r ? { machine: r.machine, ok: r.preflight!.ok, at: r.preflight!.at, failed: r.preflight!.failed } : null
   }
   const primary = pick('primary')
   const standby = pick('standby')
-  return { primary, standby, ready: !!primary?.ok && !!standby?.ok }
+  return { primary, standby, ready: !!primary?.ok }
 }
 
 const MACHINE_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$/

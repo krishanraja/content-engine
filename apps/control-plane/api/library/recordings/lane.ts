@@ -12,7 +12,7 @@ import { RECORDINGS_SENDER } from '../_recordings.js'
 //   { machine, problems: [code, ...], watch?, windows?, preflight?, overnight? }
 //
 // What a home computer's recordings upload found on this pass; an empty list
-// says it is healthy. preflight is the last Saturday overnight preflight that
+// says it is healthy. preflight is the last overnight preflight that
 // machine ran (scripts/overnight/preflight.ps1), sent again with every pass.
 // The Inbox job reads these and fails, naming the machine, while a fresh
 // report holds a problem (api/library/_lanes.ts says why). A failed pull of
@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (!store.config) return res.status(503).json({ ok: false, error: store.error || 'library_store_unavailable' })
     const { reports, error } = await readLaneReports(store.config.bucket)
     if (error) return res.status(503).json({ ok: false, error: 'library_store_unavailable' })
-    // overnight: whether a primary and a standby computer both passed their last preflight (plan Wave 2, W2.6).
+    // overnight: whether the assigned primary passed a recent preflight.
     return res.status(200).json({ ok: true, reports, overnight: overnightReadiness(reports, Date.now()) })
   }
   if (guardVideoStudioRunner(req, res, ['POST'])) return

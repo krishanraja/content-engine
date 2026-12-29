@@ -17,7 +17,7 @@ const { LANE_PROBLEMS, PREFLIGHT_CHECKS, parseLaneReport } = await import('../ap
 const ROOT = join(__dirname, '..')
 const SCRIPT = join(ROOT, 'scripts', 'overnight', 'preflight.ps1')
 const read = (path: string) => readFileSync(join(ROOT, path), 'utf8').replace(/\r\n/g, '\n')
-const preflight = read('scripts/overnight/preflight.ps1')
+const preflight = read('scripts/overnight/preflight.ps1') + '\n' + read('scripts/overnight/role.ps1')
 const upload = read('scripts/recordings-upload.ps1')
 // What the script runs, with its help block and its comment lines taken out.
 const code = preflight.slice(preflight.indexOf('#>') + 2).split('\n').filter((line) => !/^\s*#/.test(line)).join('\n')
@@ -239,6 +239,29 @@ $functions = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Lan
     expect(result.commands.filter((name: string) => !allowed.has(name))).toEqual([])
     expect(result.members.filter((name: string) => /^(WriteAll\w*|AppendAll\w*|CreateDirectory|CreateText|Delete|Move|Copy|SetEnvironmentVariable|OpenWrite|Kill|Upload\w*|SendAsync|PostAsync|PutAsync)$/.test(name))).toEqual([])
   }, 240_000)
+
+  it.runIf(process.platform === 'win32')('uses the roster even when both local role settings are stale', () => {
+    const home = mkdtempSync(join(tmpdir(), 'pf-'))
+    const result = powershell(home, `
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+$RepoRoot = '${ps(ROOT)}'
+. (Join-Path $RepoRoot 'scripts/overnight/role.ps1')
+function Get-Setting([string]$Name) { return $setting }
+$setting = 'standby'
+$env:COMPUTERNAME = 'lorimer'
+$active = Get-OvernightRole
+$setting = 'primary'
+$env:COMPUTERNAME = 'SURFACE'
+$idle = Get-OvernightRole
+$env:COMPUTERNAME = 'UNLISTED'
+$unknown = Get-OvernightRole
+$env:COMPUTERNAME = 'LORIMER'
+$setting = ''
+[ordered]@{ active = $active; idle = $idle; unknown = $unknown; off = Get-OvernightRole } | ConvertTo-Json -Compress
+`)
+    expect(result).toEqual({ active: 'primary', idle: 'standby', unknown: null, off: null })
+  })
 
   it.runIf(process.platform === 'win32')('runs on Saturdays from 18:00, once, and once more 20 minutes after a failure', () => {
     const home = mkdtempSync(join(tmpdir(), 'pf-'))
