@@ -16,6 +16,9 @@ const { LANE_PROBLEMS, PREFLIGHT_CHECKS, parseLaneReport } = await import('../ap
 
 const ROOT = join(__dirname, '..')
 const SCRIPT = join(ROOT, 'scripts', 'overnight', 'preflight.ps1')
+const ROLE = join(dirname(SCRIPT), 'role.ps1')
+const shell = process.platform === 'win32' ? 'powershell.exe' : 'pwsh'
+const hasShell = process.platform === 'win32' || spawnSync(shell, ['-Version']).status === 0
 const read = (path: string) => readFileSync(join(ROOT, path), 'utf8').replace(/\r\n/g, '\n')
 const preflight = read('scripts/overnight/preflight.ps1') + '\n' + read('scripts/overnight/role.ps1')
 const upload = read('scripts/recordings-upload.ps1')
@@ -33,7 +36,7 @@ const ps = (path: string) => path.replace(/'/g, "''")
 function powershell(dir: string, script: string): Record<string, any> {
   const file = join(dir, 'test.ps1')
   writeFileSync(file, '\ufeff' + script, 'utf8')
-  const run = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', file],
+  const run = spawnSync(shell, ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', file],
     { encoding: 'utf8', windowsHide: true, timeout: 240_000 })
   return JSON.parse(String(run.stdout).trim().split(/\r?\n/).pop()!)
 }
@@ -221,26 +224,32 @@ describe('the preflight in the lane report', () => {
     expect(due).toContain("[int](Get-Field $Last 'attempt') -ge 2")
   })
 
-  // Real Windows PowerShell, on the Windows CI machine only.
-  it.runIf(process.platform === 'win32')('parses in Windows PowerShell, and calls only reading commands and its own functions', () => {
+  // Parse both files independently so a shared helper is subject to the same read-only checks as its caller.
+  it.runIf(hasShell)('parses the preflight and role helper and calls only reading commands and their own functions', () => {
     const home = mkdtempSync(join(tmpdir(), 'pf-'))
-    const result = powershell(home, `
+    const files = [SCRIPT, ROLE].map(path => powershell(home, `
 $ErrorActionPreference = 'Stop'
 $tokens = $null; $errors = $null
-$ast = [System.Management.Automation.Language.Parser]::ParseFile('${ps(SCRIPT)}', [ref]$tokens, [ref]$errors)
+$ast = [System.Management.Automation.Language.Parser]::ParseFile('${ps(path)}', [ref]$tokens, [ref]$errors)
 $commands = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true) | ForEach-Object { $_.GetCommandName() } | Where-Object { $_ } | Sort-Object -Unique)
 $members = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.InvokeMemberExpressionAst] }, $true) | ForEach-Object { $_.Member.Extent.Text } | Sort-Object -Unique)
 $functions = @($ast.FindAll({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] }, $true) | ForEach-Object { $_.Name })
 [ordered]@{ errors = @($errors | ForEach-Object { $_.Message }); commands = $commands; members = $members; functions = $functions } | ConvertTo-Json -Compress
-`)
-    expect(result.errors).toEqual([])
+`))
+    const result = {
+      commands: files.flatMap(file => file.commands),
+      members: files.flatMap(file => file.members),
+      functions: files.flatMap(file => file.functions),
+    }
+    for (const file of files) expect(file.errors).toEqual([])
+    expect(files[1]!.functions).toContain('Get-OvernightRole')
     const allowed = new Set([...result.functions, 'Set-StrictMode', 'Split-Path', 'Join-Path', 'ForEach-Object', 'Where-Object', 'Select-Object',
       'New-Object', 'Test-Path', 'Get-ChildItem', 'ConvertFrom-Json', 'ConvertTo-Json', 'Write-Output'])
     expect(result.commands.filter((name: string) => !allowed.has(name))).toEqual([])
     expect(result.members.filter((name: string) => /^(WriteAll\w*|AppendAll\w*|CreateDirectory|CreateText|Delete|Move|Copy|SetEnvironmentVariable|OpenWrite|Kill|Upload\w*|SendAsync|PostAsync|PutAsync)$/.test(name))).toEqual([])
   }, 240_000)
 
-  it.runIf(process.platform === 'win32')('uses the roster even when both local role settings are stale', () => {
+  it.runIf(hasShell)('uses the roster even when both local role settings are stale', () => {
     const home = mkdtempSync(join(tmpdir(), 'pf-'))
     const result = powershell(home, `
 $ErrorActionPreference = 'Stop'
