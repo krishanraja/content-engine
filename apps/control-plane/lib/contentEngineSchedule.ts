@@ -50,10 +50,8 @@ export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
   { job: 'purge',            path: '/api/purge/run',                     label: 'Monday purge',          everyHours: WEEK, graceHours: DAY },
   { job: 'runner_watch',     path: '/api/video-studio/runner/watch',     label: 'Studio runner watch',   everyHours: DAY,  graceHours: 12 },
   { job: 'learning_compile', path: '/api/learning/compile',              label: 'Learning compiler',     everyHours: WEEK, graceHours: DAY },
-  // Every two hours, but a screenshot dropped on a quiet day is still a quiet
-  // day: the expectation is that it succeeds daily, not that Krish saves
-  // something twelve times.
-  { job: 'inspiration_scan', path: '/api/inspiration/drive-scan',         label: 'Drive inspiration scan', everyHours: DAY, graceHours: 12 },
+  // The heartbeat is a completed scan, including a quiet folder.
+  { job: 'inspiration_scan', path: '/api/inspiration/drive-scan', label: 'Drive inspiration scan', everyHours: 2, graceHours: 1 },
   // Fortnightly since 2026-10-15 (odd ISO weeks, AEO-Engine 6041cb5): about $10 a probe run.
   { job: 'aeo_ingest',       path: '/api/aeo/ingest',                    label: 'AEO research',          everyHours: FORTNIGHT, graceHours: DAY, trigger: 'external' },
   // The trend record's own jobs. Entity tagging is cheap and daily; the weekly
@@ -113,7 +111,7 @@ export function contentEngineAttention(rows: ContentEngineRunRow[], now: Date = 
   const newestOk = new Map<string, ContentEngineRunRow>()
   for (const row of rows) {
     if (!newest.has(row.job)) newest.set(row.job, row)
-    if (row.status === 'ok' && !newestOk.has(row.job)) newestOk.set(row.job, row)
+    if ((row.status === 'ok' || (row.job === 'inspiration_scan' && row.status === 'skipped')) && !newestOk.has(row.job)) newestOk.set(row.job, row)
   }
   const attention: ContentEngineAttention[] = []
   let unrecorded = 0
@@ -130,10 +128,11 @@ export function contentEngineAttention(rows: ContentEngineRunRow[], now: Date = 
       })
     } else if (!job.onDemand && okAge > allowanceMs) {
       const days = Math.floor(okAge / 86_400_000)
+      const elapsed = days ? `${days} day${days === 1 ? '' : 's'}` : `${Math.floor(okAge / 3_600_000)} hours`
       attention.push({
         job: job.job, label: job.label, kind: 'stale',
         line: ok
-          ? `${job.label} has not succeeded in ${days} day${days === 1 ? '' : 's'}${last.reason ? ` (last run: ${last.reason})` : ''}.`
+          ? `${job.label} has not succeeded in ${elapsed}${last.reason ? ` (last run: ${last.reason})` : ''}.`
           : `${job.label} has never succeeded${last.reason ? ` (last run: ${last.reason})` : ''}.`,
       })
     }

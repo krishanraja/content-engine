@@ -57,7 +57,7 @@ export const RETRY_AFTER_MINUTES = 180
 export const MAX_DOWNLOAD_ATTEMPTS = 4
 
 /** A failure worth trying again, as opposed to a file that will never read. */
-export const TRANSIENT_SKIPS = new Set(['download_failed', 'rate_limited', 'extraction_failed'])
+export const TRANSIENT_SKIPS = new Set(['download_failed', 'rate_limited', 'extraction_failed', 'write_failed'])
 
 export interface DriveFile {
   id: string
