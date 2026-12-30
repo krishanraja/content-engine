@@ -1,3 +1,4 @@
+import { researchContext } from '../../inspiration/_research.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { guardEngine } from '../../_auth.js'
@@ -80,7 +81,7 @@ export function judgeContext(input: {
       : '',
     input.channel ? `### The channel this is for\n${input.channel}` : '',
     draft
-      ? `### The sources on file\nWhat the piece was written from. Check its claims against these: a claim found here is sourced, a claim found nowhere here is not.\n\n${curationBlock(input.row, null, SOURCE_BUDGET)}`
+      ? `### The sources on file\nCheck each claim against original passages. The seed, interpretation, treatments, headline and objections are leads only. Never accept them as evidence for themselves.\n\n${curationBlock(input.row, null, SOURCE_BUDGET)}`
       : '',
   ].filter(Boolean).join('\n\n')
 }
@@ -98,18 +99,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { data, error } = await supabase
     .from('content_ideas')
-    .select('id, idea, thesis, body, lane, lane_slot, state, source_type, meta')
+    .select('id, idea, thesis, source_ref, source_url, source_snippet, body, lane, lane_slot, state, source_type, meta')
     .eq('id', id)
     .maybeSingle()
   if (error) return res.status(500).json({ ok: false, error: 'read_failed' })
   if (!data) return res.status(404).json({ ok: false, error: 'not_found' })
   const row = data as IdeaRow
+  const contextNote = researchContext(data)
+  if (contextNote === null) return res.status(409).json({ ok:false, error:'observatory_evidence_on_hold' })
 
   // What exactly is being judged. The idea gate reads the claim; the draft gate
   // reads the piece. Judging the wrong artifact is the easiest way to make a
   // panel useless, so it is explicit rather than inferred.
   const artifact = gate === 'idea'
-    ? [row.idea, row.thesis].filter(Boolean).join('\n\n')
+    ? [row.idea, row.thesis, contextNote].filter(Boolean).join('\n\n')
     : (row.body || '')
   if (!artifact.trim()) {
     return res.status(400).json({ ok: false, error: gate === 'draft' ? 'no_draft_to_judge' : 'no_idea_to_judge' })
@@ -152,7 +155,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     recentIdeas: (recent || []).map(r => String((r as { idea: string }).idea)),
     channel,
     sub,
-    row: { idea: row.idea, thesis: row.thesis, meta: row.meta as Record<string, any> | null, lane_slot: row.lane_slot },
+    row: { idea: row.idea, thesis: contextNote ? [row.thesis,contextNote].join('\n') : row.thesis, meta: row.meta as Record<string, any> | null, lane_slot: row.lane_slot },
   })
 
   let panel: PanelResult

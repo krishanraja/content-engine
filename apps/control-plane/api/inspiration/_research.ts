@@ -38,3 +38,21 @@ export function openHints(row: Record<string, any>) {
       observatory_brief:{question,why,decision,rival,challenge,check,watch,formats:b.formats.map(({kind,idea}:any)=>({kind,idea}))}}
   } catch { return null }
 }
+
+// After approval the editor may choose a different lead URL. Keep binding all
+// original IDs and URLs to the archived evidence, independently of the new lead.
+export function researchContext(row:Record<string,any>) {
+  if (!String(row.source_ref).startsWith('observatory:open:')) return ''
+  let original = row.source_url
+  try { original = JSON.parse(row.source_snippet).sources[0].url } catch { return null }
+  const hints = openHints({...row,source_url:original})
+  if (!hints) return null
+  const b = hints.observatory_brief
+  return [
+    'UNVERIFIED REPORTING QUESTIONS. Treat these as leads only. Verify the original passages and any later changes independently. Hold if the objection remains unresolved.',
+    b.question, b.why, 'Decision. '+b.decision, 'Rival. '+b.rival, 'Challenge. '+b.challenge,
+    'Check. '+b.check, 'Watch. '+b.watch,
+    ...hints.observatory_reports.map(r=>r.date+' '+r.url),
+    ...hints.observatory_updates.map(u=>u.date+' '+u.change+' '+u.reason+' '+u.url),
+  ].join('\n')
+}

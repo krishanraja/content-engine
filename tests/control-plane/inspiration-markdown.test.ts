@@ -1,3 +1,5 @@
+import { researchContext } from '../../apps/control-plane/api/inspiration/_research.js'
+import { newWords } from '../../apps/control-plane/api/board/_ideaRecord.js'
 import { describe, expect, it, vi } from 'vitest'
 import { dropHints, dropKind, parseDrop, seedInput } from '../../apps/control-plane/api/inspiration/_markdown.js'
 import { buildSources } from '../../apps/control-plane/api/_weekSources.js'
@@ -114,12 +116,17 @@ it('binds three reports, preserves the rival and removes an overturned idea from
     formats:[{kind:'recorded',idea:'Talk to a reviewer.'},{kind:'explainer',idea:'Draw the queue.'}]}
   const row = {source_type:'inspiration_sweep',meta:{source_label:'AI Observatory'},source_ref:'observatory:open:1:2:3',
     source_url:sources[0]!.url,source_snippet:JSON.stringify({v:2,sources,brief,updates:[]}),state:'seeded',created_at:'2026-12-28',id:'one'}
+  const edited=newWords(row,{story:'Headline: Edited after review. Hook: x'},'2026-12-29')
+  expect(edited?.source_snippet).toBe(row.source_snippet)
+  expect(researchContext({...row,...edited})).toContain(brief.challenge)
   const read = ()=>buildSources({weekStart:'2027-01-04',series:[],rows:[row],tasteRows:[]})
   expect(read().unassigned[0]).toMatchObject({observatory_brief:{formats:brief.formats,rival:brief.rival},source_links:sources.map(s=>s.url)})
   for (const change of ['weakens','overturns','invalid']) {
     const source = {id:4,date:'2026-12-29',host:'a.example',url:'https://a.example/post'}
     row.source_snippet=JSON.stringify({v:2,sources,brief,updates:[{key:brief.key,id:4,change,source,reason:'Later data challenges this.'}]})
     expect(read().unassigned).toHaveLength(change==='weakens'?1:0)
+    if(change==='weakens') expect(researchContext(row)).toContain('Later data challenges this.')
+    else expect(researchContext(row)).toBeNull()
   }
   row.source_snippet='missing'
   expect(read().skipped.held_research).toBe(1)

@@ -93,6 +93,7 @@ carousels should be aligned to what is actually happening in the world."). The n
 its sectors, money, behaviour and technology (`config/hub-sources.json` `trends`), each with its checked stories and a
 line of what is moving and why; the gather reads them into `sources.json` as `hub.trends` and the lanes' stories into
 `hub.items` with their `trend`. Start the week's research there, then from the big trends of the fortnight.
+Check current research_questions and format_routes against independent originals before choosing the beat. Read any changes first. The discovery counts describe the idea pool only.
 The gather also reads the AI observatory's weekly reading into `sources.json` as `ai_trends` (`trend_tie.read_ai_trends`):
 momentum and counts only, by domain, mover and series, `not_read` with its reason when Control Center cannot be read. It
 says which way things are moving; it is never a trend's source, and no call, claim or score from the observatory ever

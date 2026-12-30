@@ -1,3 +1,4 @@
+import { researchContext } from '../../inspiration/_research.js'
 import { FORECAST_RULE } from '../../../../../packages/contracts/src/whys.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
@@ -103,12 +104,14 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const { data, error } = await supabase
     .from('content_ideas')
-    .select('id, idea, thesis, body, lane, lane_slot, state, updated_at, meta')
+    .select('id, idea, thesis, source_ref, source_url, source_snippet, body, lane, lane_slot, state, updated_at, meta')
     .eq('id', id)
     .maybeSingle()
   if (error) return res.status(500).json({ ok: false, error: 'read_failed' })
   if (!data) return res.status(404).json({ ok: false, error: 'not_found' })
   const row = data as Row
+  const contextNote = researchContext(data)
+  if (contextNote === null) return res.status(409).json({ ok:false, error:'observatory_evidence_on_hold' })
   if (['published', 'dropped', 'absorbed'].includes(row.state)) {
     return res.status(409).json({ ok: false, error: `not_draftable_in_state_${row.state}` })
   }
@@ -130,7 +133,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     `=== THE CORPUS: house register and this subchannel's playbook ===\n${corpusForChannel(corpus, sub.slug)}`,
   ].filter(Boolean).join('\n\n')
 
-  const user = curationBlock(row, instruction) + '\n\n' +
+  const user = (contextNote ? contextNote + '\n\n' : '') + curationBlock(row, instruction) + '\n\n' +
     'Write the piece. 700 to 1000 words, markdown, ready to read. No title card, no notes to Krish, no meta commentary.\n' +
     'Return ONLY one JSON object: {"body": string, "sources_cited": [the URLs of the sources on file you actually drew on], ' +
     '"labelled_inferences": [each claim in the body that is inference rather than sourced fact, quoted exactly as it appears], ' +

@@ -395,7 +395,9 @@ export function sourceParts(meta: Record<string, any>): string[] {
     const body = m.kind === 'link' ? (m.url || '') : (m.content || '')
     if (body.trim()) parts.push(`${SOURCE_MARK}${m.verbatim && m.url ? `verbatim excerpt from ${m.url}` : (m.title || m.kind)}\n${body}`)
   }
-  const stories = Array.isArray(meta.adjacent_stories) ? meta.adjacent_stories : []
+  // Observatory links are a reporting assignment. Check the passages filed
+  // from the originals and independent verification, never the seed headlines.
+  const stories = meta.source_label !== 'AI Observatory' && Array.isArray(meta.adjacent_stories) ? meta.adjacent_stories : []
   for (const s of stories) parts.push(`${SOURCE_MARK}${s?.title || 'source'} (${s?.published_date_iso || 'undated'}) ${s?.url || ''}\n${s?.why_relevant || ''}\n${s?.summary || ''}`)
   const research = meta.research
   if (Array.isArray(research)) for (const r of research) parts.push(`${SOURCE_MARK}research\n${typeof r === 'string' ? r : `${r?.title || ''} ${r?.url || ''}\n${r?.summary || r?.text || ''}`}`)
@@ -687,6 +689,7 @@ export function summarise(claims: CheckedClaim[], setAside: Array<{ sentence: st
 // A plain shape rather than a union: this tsconfig runs with strict off, which
 // widens `ok: true` to boolean and stops a union narrowing (see judge/ladder.ts).
 export function gateStatus(meta: Record<string, any> | null, body: string, options: { requireSources?: boolean } = {}): { ok: boolean; reason: string | null } {
+  if (meta?.observatory_withdrawn === true) return { ok:false, reason:'New reporting overturned this idea. Hold for editorial review.' }
   const fc = meta?.fact_check as FactCheck | undefined
   if (!fc || fc.version !== FACT_GATE_VERSION) return { ok: false, reason: 'The facts in this piece have not been checked yet. Run the fact check first.' }
   if (fc.body_hash !== bodyHash(body)) return { ok: false, reason: 'The words changed after the fact check. Run it again on this version.' }
