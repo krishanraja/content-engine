@@ -4080,8 +4080,6 @@ The reading brief for a folder full of screenshots.
 
 ### `apps/control-plane/api/inspiration/_research.ts`
 
-The Observatory's open briefs are private planning inputs. Project only known
-
 - `function openHints(row: Record<string, any>)`
 - `function researchContext(row:Record<string,any>)`
 
@@ -4127,6 +4125,13 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `function normaliseHandle(handle: unknown): string`
 - `function handleKey(value: unknown): string`
 - `function creatorMatches( creator: { slug?: string | null; linkedin_slug?: string | null; name?: string | null }, seen: …`
+
+### `apps/control-plane/api/inspiration/_scenario.ts`
+
+- `const horizons`
+- `type Horizon = typeof horizons[number]`
+- `type Scenario`
+- `function scenario(value:unknown):value is Scenario`
 
 ### `apps/control-plane/api/inspiration/actions.ts`
 

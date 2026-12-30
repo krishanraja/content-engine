@@ -110,6 +110,9 @@ def questions(gather, end):
                               'question': row['idea'], 'challenge': 'Check the alternative in the thesis against both original sources. Identify the decision that would change.'})
                 if brief:
                     leads[-1].update({k: brief[k] for k in ('question', 'decision', 'rival', 'challenge', 'check', 'watch')})
+                    if brief.get('future'):
+                        leads[-1]['scenario'] = f'{ref}.observatory_brief.future'
+                        leads[-1]['filed'] = when.isoformat()
                     leads[-1]['changes'] = [f'{ref}.observatory_updates[{i}]' for i in range(len(changes))]
                 seen.add(key_id)
     for topic, (left, right, question, alternative) in ANGLES.items():
@@ -145,8 +148,14 @@ TREATMENTS = {
 }
 
 
+# Reporting horizon per treatment. These are investigation prompts, never written pitches.
+FOCUS = dict(follow_the_money='year', under_the_hood='month', mind_the_gap='quarter',
+             supporting='month', voiceover='month', recorded='quarter', explainer='three_years',
+             good_news='month', meme='month', newsletter='quarter', podcast='three_years', social='month')
+
+
 def format_routes(gather):
-    routes = {kind: {'test': test, 'pitches': []} for kind, test in TREATMENTS.items()}
+    routes = {kind: {'test': test, 'pitches': [], 'scenarios': []} for kind, test in TREATMENTS.items()}
     questions_by_ref = {q['idea_ref']: i for i, q in enumerate(gather['research_questions']) if 'idea_ref' in q}
     pools = [('unassigned', gather.get('unassigned') or [])]
     pools.extend((f'series[{i}].pool', s.get('pool') or []) for i, s in enumerate(gather['series']))
@@ -155,6 +164,17 @@ def format_routes(gather):
             ref = f'{prefix}[{j}]'
             if ref not in questions_by_ref:
                 continue
+            q = questions_by_ref[ref]
+            future = (row.get('observatory_brief') or {}).get('future')
+            mix = gather.get('curation_mix') or {}
+            if future and gather['research_questions'][q].get('scenario') and mix.get('source') != 'unread':
+                share = mix.get('shares', {}).get(future['bucket'], 0)
+                if share > 0:
+                    for kind, horizon in FOCUS.items():
+                        routes[kind]['scenarios'].append(dict(
+                            question=f'research_questions[{q}]', path=f'{ref}.observatory_brief.future.{horizon}',
+                            priority=share, sector_match=bool(set(future['sectors']).intersection(mix.get('sectors') or [])),
+                            recheck=True, challenged=any(u['change'] == 'weakens' for u in row.get('observatory_updates', []))))
             for i, pitch in enumerate((row.get('observatory_brief') or {}).get('formats', [])):
                 if pitch.get('kind') in routes:
                     routes[pitch['kind']]['pitches'].append({
@@ -163,4 +183,6 @@ def format_routes(gather):
                         'recheck': bool(row.get('near_drop') or any(
                             u['change'] == 'weakens' for u in row.get('observatory_updates', []))),
                     })
+    for route in routes.values():
+        route['scenarios'].sort(key=lambda s: (s['challenged'], -s['priority'], not s['sector_match']))
     return routes

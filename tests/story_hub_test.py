@@ -128,6 +128,15 @@ class WeeklyChecks(unittest.TestCase):
         for route in routes.values():
             self.assertEqual(len(route['pitches']), 1)
             self.assertTrue(route['pitches'][0]['recheck'])
+        row['observatory_brief']['future'] = dict(bucket='practical', sectors=['music'])
+        gather['curation_mix'] = dict(shares=dict(practical=15), sectors=['music'])
+        gather['research_questions'] = news_questions.questions(gather, ON_THE_DAY)
+        routes = news_questions.format_routes(gather)
+        self.assertEqual({r['scenarios'][0]['path'].split('.')[-1] for r in routes.values()},
+                         {'month', 'quarter', 'year', 'three_years'})
+        self.assertTrue(all(r['scenarios'][0]['challenged'] for r in routes.values()))
+        gather['curation_mix']['shares']['practical'] = 0
+        self.assertFalse(any(r['scenarios'] for r in news_questions.format_routes(gather).values()))
         row['observatory_updates'][0]['change'] = 'overturns'
         self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
         row.pop('observatory_brief')

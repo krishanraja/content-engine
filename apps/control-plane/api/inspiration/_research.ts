@@ -1,3 +1,4 @@
+import { scenario, horizons } from './_scenario.js'
 // The Observatory's open briefs are private planning inputs. Project only known
 // fields, bind each link to its stored observation, and fail closed on withdrawal.
 const kinds = new Set(['follow_the_money','under_the_hood','mind_the_gap','supporting','voiceover','recorded',
@@ -22,6 +23,7 @@ export function openHints(row: Record<string, any>) {
         b.ids.length > 5 || new Set(b.ids).size !== b.ids.length || row.source_ref !== 'observatory:open:'+b.ids.join(':') ||
         !Array.isArray(sources) || sources.length !== b.ids.length || !Array.isArray(updates) || updates.length > 8 ||
         ![b.question,b.why,b.decision,b.rival,b.challenge,b.check,b.watch].every(text)) return null
+    if (b.future !== undefined && !scenario(b.future)) return null
     const reports = sources.map((s,i) => source(s,b.ids[i]))
     const links = reports.map(s=>s.url)
     if (!links.includes(row.source_url) || new Set(links).size !== links.length || new Set(reports.map(s=>s.host)).size < 2) return null
@@ -35,7 +37,7 @@ export function openHints(row: Record<string, any>) {
         b.formats.some((f:any)=>!kinds.has(f.kind) || !text(f.idea))) return null
     const {question,why,decision,rival,challenge,check,watch} = b
     return {observatory_angle:b.key, source_links:links, observatory_reports:reports, observatory_updates:changes,
-      observatory_brief:{question,why,decision,rival,challenge,check,watch,formats:b.formats.map(({kind,idea}:any)=>({kind,idea}))}}
+      observatory_brief:{question,why,decision,rival,challenge,check,watch,...(scenario(b.future)?{future:b.future}:{}),formats:b.formats.map(({kind,idea}:any)=>({kind,idea}))}}
   } catch { return null }
 }
 
@@ -52,6 +54,8 @@ export function researchContext(row:Record<string,any>) {
     'UNVERIFIED REPORTING QUESTIONS. Treat these as leads only. Verify the original passages and any later changes independently. Hold if the objection remains unresolved.',
     b.question, b.why, 'Decision. '+b.decision, 'Rival. '+b.rival, 'Challenge. '+b.challenge,
     'Check. '+b.check, 'Watch. '+b.watch,
+    ...(b.future ? ['Conditional paths from '+String(row.created_at??'filing').slice(0,10)+'. Check the latest Future review before reuse. Never state as fact.',
+      ...horizons.map(h=>h.replace('_',' ')+' · '+b.future![h]), 'Drop this argument if the following happens. '+b.future.invalidation] : []),
     ...hints.observatory_reports.map(r=>r.date+' '+r.url),
     ...hints.observatory_updates.map(u=>u.date+' '+u.change+' '+u.reason+' '+u.url),
   ].join('\n')
