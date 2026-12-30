@@ -26,6 +26,16 @@ exception to "No Claude artifact, ever". On 15 Nov he decided the 23 new floor g
   (`<parent>_e<yymmdd>`, titled "(evolution, week of ...)", starting from the parent's decided words); the rest form new
   groups by theme. Each is seeded as a proposal (batch `standards-checkin-<date>`) and the grouping goes to main as a
   pull request that merges itself.
+  A question is filed once (Ruling, Krish, 2026-12-30: one sitting of the distinct open questions replaces the waiting
+  taste proposals; nothing is asked twice). While a proposal for the same group still waits on his answer (the same
+  parent, the same new theme, or the unanswered group the standard is nearest to, whatever day it was filed), the run
+  files nothing and changes nothing he has seen: the proposal and its `taste_floor_groups` row stay as filed. The new
+  standards join that group in `config/floor-groups.json` and are listed on its `draft` (`added`, `as_of`, and the
+  parent's newer words when he amended the parent), and the week's payload carries the draft so the next check-in
+  shows the latest. Once he decides the group, the standards its draft added, which he was never asked about, leave it
+  and are proposed once as its next evolution. A group whose proposal was folded into a newer one (below) leaves the
+  grouping and its standards join the question still open. On 30 Dec, 228 proposals waited and they were 25 questions:
+  each run had filed its day's standards under a new dated key, on up to 17 days.
 - **Evolutions.** His amendments since the last check-in, and standards that supersede an older version.
 - **Why.** For every item his quotes (text, when, where), the piece and item they were about, and up to two stills,
   each a JPEG of 60 KB or less, and 400 KB of stills at most across the whole payload (the management API refuses a

@@ -6,7 +6,8 @@ name: Standards check-in weekly
 # Code only, no model: scripts/standards_checkin.py applies his answers from last week's check-in through the one
 # decision write, proposes every floor standard config/floor-groups.json does not place into a group (a decided
 # group's evolution under a new key, or a new group by theme), seeds those groups as proposals, and stores the week's
-# payload in standards_checkins. The page itself is refreshed by a session; this job builds no page and no publish
+# payload in standards_checkins. A group is put to him once: while its proposal waits on his answer, later standards
+# are recorded on its draft and nothing new is filed (Ruling, Krish, 2026-12-30). The page itself is refreshed by a session; this job builds no page and no publish
 # board. A changed config/floor-groups.json goes out as a pull request that merges itself on green CI, like every
 # other (Ruling, Krish, 2026-11-03: "Change everything to auto-merge all the time. No manual merging").
 #
@@ -136,7 +137,7 @@ jobs:
           groups=$(python3 -c "import json;print(len(json.load(open('config/floor-groups.json'))['groups']))")
           note="now-notes/$TODAY-standards-checkin-$RUN_ID.md"
           {
-            echo "Status: The standards check-in of $TODAY grouped the new floor standards; config/floor-groups.json holds $groups groups, each new one seeded as a proposal for Krish on the pinned check-in page."
+            echo "Status: The standards check-in of $TODAY grouped the new floor standards; config/floor-groups.json holds $groups groups. A new group is filed as a proposal for Krish only when no proposal for the same group still waits on his answer; otherwise its standards are recorded on that group's draft."
             echo "Next: Krish answers the new items on the standards check-in page."
             echo "North Star check ($TODAY): holds."
           } > "$note"

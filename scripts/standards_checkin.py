@@ -18,6 +18,11 @@ Code only, deterministic, no model. Each run, in order:
    evolution (a new key, "<parent>_e<yymmdd>", titled as adding to it, so the 4 Nov decision is never rewritten); else
    into a new group by theme. --apply seeds those groups as proposals (scripts/floor_group.py's seed, the week's
    batch) and writes config/floor-groups.json for the workflow's pull request.
+   A question is filed once (Ruling, Krish, 2026-12-30): while a proposal for the same group still waits on his
+   answer (the same parent, or the same new theme, whatever day it was filed), the run files nothing and changes
+   nothing he has seen. The new standards join that group in config/floor-groups.json as its `draft`, with its newer
+   words when the parent's words changed, and the week's payload shows the draft. Once he decides the group, the
+   standards its draft added, which he was never asked about, are proposed as its next evolution.
 3. Evolutions. His amendments, and standards that supersede an older version, since the last check-in.
 4. Why. For every item: his quotes (taste_rejection_quotes: text, said_at, said_where), the piece and item they were
    about (taste_rejections), and up to two stills (taste_rejection_media) as JPEGs of 60 KB or less.
@@ -121,14 +126,142 @@ def prune(floor, groups):
     # by key and title, in retired_groups, never dropped silently (19 Nov: bold_predictions_e261118 was emptied by the new
     # floor and the check-in stopped with "no members", so every pull request stayed red on check:floor-groups). Its
     # standards' successors are new ids on the floor and are proposed below like any new standard.
+    drop_empty(groups, 'every member was retired by a newer floor')
+    return dict(sorted(retired.items()))
+
+
+def question(key):
+    """Which question a dated group key asks, whatever day it was filed: ('evolution', parent key) for
+    "<parent>_e<yymmdd>", ('new', theme) for "new_<theme>_<yymmdd>", and None for a group named by hand."""
+    m = re.match(r'^(.+)_e\d{6}$', str(key or ''))
+    if m:
+        return ('evolution', m.group(1))
+    m = re.match(r'^new_(.+)_\d{6}$', str(key or ''))
+    if m:
+        return ('new', m.group(1))
+    return None
+
+
+def open_question(key, db_groups):
+    """The key of the group still waiting on his answer that asks the same question as `key`, the newest when there
+    are several, or None. On 30 Dec 2026, 228 proposals waited and they were 25 questions: every run filed its day's
+    new standards under a new dated key, so the same group was put to him on up to 17 days."""
+    q = question(key)
+    if q is None:
+        return None
+    same = [k for k, row in db_groups.items() if (row or {}).get('status') == 'proposed' and question(k) == q]
+    return max(same, key=lambda k: (str(db_groups[k].get('filed_at') or ''), k)) if same else None
+
+
+def drop_empty(groups, why):
+    """Take every group with no members out of the grouping, listed by key and title in retired_groups."""
     emptied = [g for g in groups.get('groups') or [] if not g.get('members')]
     if emptied:
         groups['groups'] = [g for g in groups.get('groups') or [] if g.get('members')]
         kept = groups.setdefault('retired_groups', [])
         known = {r.get('key') for r in kept}
-        kept += [{'key': g.get('key'), 'title': g.get('title'), 'why': 'every member was retired by a newer floor'}
-                 for g in emptied if g.get('key') not in known]
-    return dict(sorted(retired.items()))
+        kept += [{'key': g.get('key'), 'title': g.get('title'), 'why': why} for g in emptied if g.get('key') not in known]
+    return [g.get('key') for g in emptied]
+
+
+def release(groups, db_groups):
+    """Standards that go back to being ungrouped, in place, so propose() places them again. Returns
+    {'folded_groups': n, 'draft_members': n}.
+
+    A group whose proposal was folded into a newer one (status superseded, scripts/fold_duplicate_proposals.py) holds
+    a question nobody will answer. It leaves the grouping, listed in retired_groups, and its standards are proposed
+    again, which puts them on the draft of the question that is still open.
+
+    A group he has decided keeps the standards its proposal carried. The ones its draft added after it was filed
+    were never put to him, so they leave it and are proposed as its next evolution."""
+    folded = [g for g in groups.get('groups') or [] if (db_groups.get(g.get('key')) or {}).get('status') == 'superseded']
+    if folded:
+        gone = {g['key'] for g in folded}
+        groups['groups'] = [g for g in groups['groups'] if g.get('key') not in gone]
+        kept = groups.setdefault('retired_groups', [])
+        known = {r.get('key') for r in kept}
+        kept += [{'key': g['key'], 'title': g.get('title'), 'why': 'its question was folded into a newer one'}
+                 for g in folded if g['key'] not in known]
+    freed = 0
+    for g in groups.get('groups') or []:
+        status = (db_groups.get(g.get('key')) or {}).get('status')
+        if g.get('draft') and status in DECIDED + ('rejected',):
+            added = set(g['draft'].get('added') or [])
+            freed += len([m for m in g.get('members') or [] if m in added])
+            g['members'] = [m for m in g.get('members') or [] if m not in added]
+            del g['draft']
+    drop_empty(groups, 'every standard left on it was added after he was asked')
+    return {'folded_groups': len(folded), 'draft_members': freed}
+
+
+def settle(new_groups, groups, db_groups, floor, week_of):
+    """Sort the groups propose() made into the ones that are new questions and the ones that only add to a question
+    already open. Returns (to_file, joined): to_file are filed as proposals; joined maps each open group's key to the
+    standards this run added to its draft. For a joined group nothing he has seen changes: its proposal and its
+    database row stay as filed, and config/floor-groups.json records the newer draft (`draft.added`, `draft.as_of`).
+
+    An open group the file does not hold (its grouping pull request has not merged, or the run started from the floor
+    branch) is written back from the database row, so the same standards are never filed under a second key."""
+    to_file, joined = [], {}
+    ids = set(floor.get('standards') or {})
+    by_key = {g['key']: g for g in groups.get('groups') or []}
+    for e in new_groups:
+        # A standard that shares its theme most with a group he has not answered yet is that group's, not a new
+        # group "near" it: 87 of the 228 open proposals on 30 Dec were such "New: <theme>" groups, 12 themes in all.
+        near = e.get('near') if (db_groups.get(e.get('near')) or {}).get('status') == 'proposed' else None
+        target = near or open_question(e['key'], db_groups)
+        if target is None:
+            to_file.append(e)
+            continue
+        row = db_groups[target]
+        filed = {sid(fp) for fp in row.get('member_fingerprints') or []}
+        entry = by_key.get(target)
+        if entry is None:
+            where = placed(groups)
+            entry = {'key': target, 'title': plain(row.get('title') or e['title']),
+                     'never_beneath': plain(row.get('never_beneath') or e['never_beneath']),
+                     'check': plain(row.get('check_text') or e['check']),
+                     'members': sorted(m for m in filed if m in ids and m not in where)}
+            if e.get('evolves'):
+                entry['evolves'] = e['evolves']
+            groups.setdefault('groups', []).append(entry)
+            by_key[target] = entry
+        prior = list((entry.get('draft') or {}).get('added') or [])
+        fresh = [m for m in e['members'] if m not in entry['members']]
+        added = prior + [m for m in fresh if m not in filed and m not in prior]
+        entry['members'] = entry['members'] + fresh
+        if added != prior:
+            entry['draft'] = dict(entry.get('draft') or {}, added=added, as_of=week_of)
+            joined[target] = [m for m in added if m not in prior]
+    return to_file, joined
+
+
+def redraft(groups, db_groups, week_of):
+    """Record the newer words on every evolution still waiting on his answer whose parent's words changed since it
+    was filed (he amended the parent, or a ruling replaced its statement). The filed words stay where he saw them;
+    the newer ones go on the group's `draft`. Returns the keys whose draft changed."""
+    by_key = {g['key']: g for g in groups.get('groups') or []}
+    changed = []
+    for g in groups.get('groups') or []:
+        parent = by_key.get(g.get('evolves'))
+        row = db_groups.get(g.get('key')) or {}
+        if not parent or row.get('status') != 'proposed' or (db_groups.get(parent['key']) or {}).get('status') not in DECIDED:
+            continue
+        now = {'never_beneath': plain(ruled_words(g['key']) or decided_words(parent, db_groups.get(parent['key']))),
+               'check': plain(parent.get('check'))}
+        draft = dict(g.get('draft') or {})
+        for field, words in now.items():
+            if words and words != g.get(field):
+                draft[field] = words
+            else:
+                draft.pop(field, None)
+        if {k: v for k, v in draft.items() if k != 'as_of'} != {k: v for k, v in (g.get('draft') or {}).items() if k != 'as_of'}:
+            if set(draft) - {'as_of'}:
+                g['draft'] = dict(draft, as_of=week_of)
+            else:
+                g.pop('draft', None)
+            changed.append(g['key'])
+    return changed
 
 
 def propose(floor, groups, db_groups, week_of):
@@ -273,7 +406,7 @@ def text_array(values):
 
 def read_live(since):
     groups = sql("""select g.key, g.title, g.never_beneath, g.check_text, g.member_fingerprints, p.id as proposal_id,
-        p.status, p.decided_at, p.decision_note,
+        p.status, p.decided_at, p.decision_note, p.created_at as filed_at,
         (select a.statement from public.taste_floor_group_amendments a where a.group_key = g.key and a.decided_by = 'Krish'
           order by a.decided_at desc limit 1) as amendment
         from public.taste_floor_groups g left join public.mindmake_studio_learning_proposals p on p.id = g.proposal_id""")
@@ -338,13 +471,18 @@ def apply_decisions():
 def build(week_of, apply):
     floor = floor_group.load(floor_group.FLOOR)
     groups = floor_group.load(floor_group.GROUPS)
+    untouched = json.dumps(groups, sort_keys=True)
     retired = prune(floor, groups)
     last = sql('select max(built_at) as at from public.standards_checkins')
     since = (last[0]['at'] if last and last[0].get('at') else
              (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=7)).isoformat())
     applied = apply_decisions() if apply else {}
     db_groups, fresh, amendments = read_live(since)
-    new_groups, evolves = propose(floor, groups, db_groups, week_of)
+    released = release(groups, db_groups)
+    proposed, _ = propose(floor, groups, db_groups, week_of)
+    # A question is filed once: a group that asks what an open proposal already asks adds to that proposal's draft.
+    new_groups, joined = settle(proposed, groups, db_groups, floor, week_of)
+    redrafted = redraft(groups, db_groups, week_of)
     # Every group still waiting on his answer is on the page, not only those proposed by this run: a second run the
     # same week (18 Nov) would otherwise store a week with no items over the one he has not answered yet.
     fresh_keys = {g['key'] for g in new_groups}
@@ -381,7 +519,7 @@ def build(week_of, apply):
         items.append({
             'key': f'{"evolution" if g.get("evolves") else "group"}:{g["key"]}',
             'kind': f'evolution of {g["evolves"]}' if g.get('evolves') else 'new group',
-            'group': {k: g.get(k) for k in ('key', 'title', 'never_beneath', 'check', 'evolves', 'near')},
+            'group': {k: g.get(k) for k in ('key', 'title', 'never_beneath', 'check', 'evolves', 'near', 'draft')},
             'members': [{'id': m, 'never_beneath': floor['standards'][m].get('never_beneath'),
                          'check': floor['standards'][m].get('check_before_delivery'),
                          'theme': floor['standards'][m].get('theme')} for m in g['members']],
@@ -407,13 +545,18 @@ def build(week_of, apply):
 
     payload['counts']['retired_from_grouping'] = len(retired)
     payload['retired'] = retired
+    payload['counts'].update({
+        'questions_already_open': len(joined), 'standards_added_to_open_drafts': sum(len(v) for v in joined.values()),
+        'drafts_reworded': len(redrafted), 'folded_groups_released': released['folded_groups'],
+        'draft_standards_released': released['draft_members']})
     if apply:
-        if new_groups or retired:
-            groups['groups'] = (groups.get('groups') or []) + new_groups
+        groups['groups'] = (groups.get('groups') or []) + new_groups
+        if json.dumps(groups, sort_keys=True) != untouched:
             problems = floor_group.check(floor, groups)
             if problems:
                 raise SystemExit('standards_checkin: the proposed grouping is not whole: ' + '; '.join(problems[:5]))
             floor_group.GROUPS.write_text(json.dumps(groups, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+        if new_groups:
             rows = sql(f"select fingerprint, quote_ids, how_to_check from public.taste_floor_standards "
                        f"where venture = '{VENTURE}' and status in ('candidate', 'proposed')")
             seeded = []
@@ -471,6 +614,16 @@ def self_test():
             [{'piece': 'p', 'item': 'card 2', 'quote_ids': ['q1'], 'media_sha256': []}], {})
     ok = ok and len(w) == 1 and w[0]['content'] == [{'piece': 'p', 'item': 'card 2'}]
     ok = ok and emptied_ok
+    # A question is filed once: while covers_e261122 waits on his answer, the next day's cover standard joins its draft.
+    floor['standards']['s0000000005'] = {'theme': 'cover', 'never_beneath': 'A cover is one idea.', 'check_before_delivery': 'Look.'}
+    asked = {'groups': groups['groups'] + new, 'operating': groups['operating']}
+    waiting = dict(db, covers_e261122={'status': 'proposed', 'member_fingerprints': ['0000000003' + 'f' * 30]},
+                   new_pace_261122={'status': 'approved'})
+    again, _ = propose(floor, asked, waiting, '2026-11-23')
+    to_file, joined = settle(again, asked, waiting, floor, '2026-11-23')
+    ok = ok and [g['key'] for g in again] == ['covers_e261123'] and to_file == [] and joined == {'covers_e261122': ['s0000000005']}
+    ok = ok and asked['groups'][1]['draft'] == {'added': ['s0000000005'], 'as_of': '2026-11-23'}
+    ok = ok and floor_group.check(floor, asked) == []
     print('standards_checkin self-test: ' + ('ok' if ok else 'FAILED'))
     return 0 if ok else 1
 
