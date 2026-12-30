@@ -10,8 +10,15 @@ import { guardEngine } from '../_auth.js'
 //   POST /api/repeat-gate  { runs: [...] }       one repeat_gate_runs row per asset and correction a gate run checked
 //
 // taste-engine writes taste_repeat_checks; this repository only reads it and writes repeat_gate_runs. Both tables are
-// service role only (supabase/migrations/20270101090400_repeat_checks.sql). Nothing here carries Krish's words: a row
-// holds a slug, its count, the standards it links to and their how-to-check.
+// service role only (supabase/migrations/20270101090400_repeat_checks.sql). A repeat row carries none of Krish's words:
+// it holds a slug, its count, the standards it links to and their how-to-check.
+//
+// The GET also answers `in_force`: his lasting instructions for the venture, in his exact words, from the view
+// taste_in_force (supabase/migrations/20270102090000_taste_judgements.sql), newest first, so scripts/floor.py and the
+// repeat gate can put them in front of a maker (Ruling, Krish, 2026-12-30: an instruction he types is in force for
+// that venture the same day, in his exact words). These are his words, so they go only to a caller with the operator's
+// key and are never logged. A view that is not there yet, or cannot be read, answers an empty list with
+// `in_force_note`; it never fails the route.
 //
 // Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction
 // traced to his own words; everything else is flagged, never stopped.
@@ -23,6 +30,65 @@ export type RepeatRow = {
 export type GateRun = {
   venture: string, piece: string | null, format: string, asset_sha256: string, slug: string,
   mode: 'deterministic' | 'judge' | 'flag', verdict: 'pass' | 'fail' | 'pending' | 'flagged', blocked: boolean, detail: string | null,
+}
+
+/** One row of the view taste_in_force: a lasting instruction of his, not struck. */
+export type InForceRow = {
+  id?: string | null, venture: string, instruction: string | null, about_kind: string | null, about_label: string | null,
+  about_part: string | null, reader: string | null, scope: Record<string, unknown> | null, why: string | null,
+  why_origin: string | null, lane: string | null, said_at: string | null, said_where: string | null,
+}
+/** One in-force instruction as a maker reads it. his_reason is his own reason only; a guessed reason is never served. */
+export type InForceItem = {
+  instruction: string, about_kind: string | null, about_label: string | null, about_part: string | null, reader: string | null,
+  scope: Record<string, unknown>, his_reason: string | null, lane: string | null, said_at: string | null, said_where: string | null,
+  applies_to: 'this venture' | 'every venture',
+}
+/** The venture name an instruction carries when it is for every venture (the shared layer). */
+export const SHARED_VENTURE = 'shared'
+/** How many in-force instructions one answer carries, newest first; the rest are counted. */
+export const IN_FORCE_MAX = 40
+const IN_FORCE_COLUMNS = 'id, venture, instruction, about_kind, about_label, about_part, reader, scope, why, why_origin, lane, said_at, said_where'
+
+const forEveryVenture = (r: InForceRow) => r.venture === SHARED_VENTURE || r.scope?.venture === SHARED_VENTURE
+
+/** The venture's own instructions and those for every venture, never another venture's: newest first, each once, at
+ *  most IN_FORCE_MAX, the rest counted. Pure. */
+export function inForceView(rows: InForceRow[], venture: string): { in_force: InForceItem[], in_force_more: number } {
+  const seen = new Set<string>()
+  const mine = rows.filter(r => {
+    const said = typeof r.instruction === 'string' ? r.instruction.trim() : ''
+    if (!said || (r.venture !== venture && !forEveryVenture(r))) return false
+    const key = r.id || `${said}|${r.said_at ?? ''}`
+    if (seen.has(key)) return false
+    seen.add(key)
+    return true
+  }).sort((a, b) => String(b.said_at ?? '').localeCompare(String(a.said_at ?? '')))
+  const in_force = mine.slice(0, IN_FORCE_MAX).map(r => ({
+    instruction: String(r.instruction).trim(), about_kind: r.about_kind ?? null, about_label: r.about_label ?? null,
+    about_part: r.about_part ?? null, reader: r.reader ?? null, scope: r.scope && typeof r.scope === 'object' ? r.scope : {},
+    his_reason: r.why_origin === 'krish' && r.why ? r.why : null, lane: r.lane ?? null, said_at: r.said_at ?? null,
+    said_where: r.said_where ?? null, applies_to: forEveryVenture(r) ? 'every venture' as const : 'this venture' as const,
+  }))
+  return { in_force, in_force_more: mine.length - in_force.length }
+}
+
+/** His in-force instructions for the venture. Never throws and never fails the route: a view that is not there yet
+ *  (the migration is not applied) or a read that fails answers an empty list and says why. */
+export async function readInForce(db: SupabaseClient, venture: string): Promise<{ in_force: InForceItem[], in_force_more: number, in_force_note?: string }> {
+  try {
+    const view = () => db.from('taste_in_force').select(IN_FORCE_COLUMNS)
+    const [own, everywhere] = await Promise.all([
+      view().in('venture', [...new Set([venture, SHARED_VENTURE])]).order('said_at', { ascending: false }).limit(500),
+      view().eq('scope->>venture', SHARED_VENTURE).order('said_at', { ascending: false }).limit(500),
+    ])
+    if (own.error) {
+      const code = (own.error as { code?: string }).code
+      return { in_force: [], in_force_more: 0, in_force_note: code === 'PGRST205' || code === '42P01' ? 'taste_in_force is not there yet' : 'taste_in_force could not be read' }
+    }
+    const rows = [...(own.data ?? []), ...(everywhere.error ? [] : everywhere.data ?? [])] as unknown as InForceRow[]
+    return { ...inForceView(rows, venture), ...(everywhere.error ? { in_force_note: 'the instructions for every venture could not be read' } : {}) }
+  } catch { return { in_force: [], in_force_more: 0, in_force_note: 'taste_in_force could not be read' } }
 }
 
 const DAY = 86_400_000
@@ -98,7 +164,7 @@ export function createRepeatGateHandler(getDb: () => Promise<SupabaseClient>, no
           .select('venture, slug, week_start, evidence_count, standard_ids, linked_by, how_to_check, computed_at')
           .eq('venture', venture).gte('week_start', since).order('week_start', { ascending: false }).limit(2000)
         if (error) return res.status(503).json({ ok: false, error: 'repeat_checks_unreadable' })
-        return res.status(200).json({ ok: true, venture, today, ...repeatView((data ?? []) as RepeatRow[], today) })
+        return res.status(200).json({ ok: true, venture, today, ...repeatView((data ?? []) as RepeatRow[], today), ...await readInForce(db, venture) })
       } catch { return res.status(503).json({ ok: false, error: 'repeat_checks_unreadable' }) }
     }
     const parsed = validRuns(req.body)

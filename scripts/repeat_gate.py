@@ -31,6 +31,12 @@ his words stops an asset; an unread list is flagged). Each run's
 rows are posted to POST /api/repeat-gate when it is reachable; a failed post never fails the hand-off, and the gate
 says so.
 
+The same live read carries Krish's in-force instructions for the venture (the view taste_in_force: the lasting
+instructions he typed, in his exact words; Ruling, Krish, 2026-12-30). After the verdicts the gate prints the ones that
+match the format, marked as said by him and in force, for the maker and the critic to hold the asset to. They are never
+a check and never change a verdict or the receipt. In a GitHub Actions log, which is public, only their count is
+printed; when the view is not there yet or the live read failed, nothing is printed and the gate runs as before.
+
 The receipt binds each asset's sha256 and lists every correction's mode and verdict. Hand-offs read it through
 handoff_problems(): a blocked receipt always refuses; from the map's `from` date a missing or failed one refuses too;
 a flag passes and is shown on the hand-off.
@@ -94,11 +100,17 @@ def _fallback(venture: str, floor_path: Path = FLOOR) -> dict | None:
     return {'week_start': section.get('week_start'), 'rows': rows}
 
 
+IN_FORCE: dict = {'rows': [], 'more': 0}  # his in-force instructions, as the last live read answered them
+
+
 def load_rows(venture: str, *, fetch=None, floor_path: Path = FLOOR) -> tuple[list[dict], str, str | None, str]:
     """The latest whole week's rows: live, else the floor's copy, else RowsUnreadable. Returns (rows, source, week,
-    why the live read failed, or '')."""
+    why the live read failed, or ''). A live answer's in-force instructions are kept in IN_FORCE for in_force_notice()."""
+    IN_FORCE.update(rows=[], more=0)
     try:
         answer = _live(venture, fetch)
+        if isinstance(answer.get('in_force'), list):
+            IN_FORCE.update(rows=answer['in_force'], more=answer.get('in_force_more') if isinstance(answer.get('in_force_more'), int) else 0)
         return answer['rows'], 'live', answer.get('week_start'), ''
     except Exception as error:  # noqa: BLE001  any failure of the live read falls back, never passes
         why = f'{type(error).__name__}: {error}'
@@ -107,6 +119,18 @@ def load_rows(venture: str, *, fetch=None, floor_path: Path = FLOOR) -> tuple[li
         raise RowsUnreadable(f'the live repeat list could not be read ({why}) and config/rejection-floor.json has no '
                              '`repeats` section')
     return copy['rows'], 'fallback', copy.get('week_start'), why
+
+
+def in_force_notice(fmt: str, *, public_log: bool | None = None) -> list[str]:
+    """The lines the gate prints for his in-force instructions that match the format (scripts/floor.py words them).
+    In a public log, only the count. Never raises: these lines are a reminder, never a check."""
+    try:
+        import floor
+        if public_log is None:
+            public_log = os.environ.get('GITHUB_ACTIONS') == 'true'
+        return floor.in_force_lines(IN_FORCE['rows'], fmt, IN_FORCE['more'], words=not public_log)
+    except Exception:  # noqa: BLE001  a reminder that cannot be worded never fails the gate
+        return []
 
 
 def rows_sha(rows: list[dict]) -> str:
@@ -645,6 +669,8 @@ def main(argv=None, *, fetch=None, floor_path: Path = FLOOR, out=print) -> int:
             + (' BLOCKED' if s['blocked'] else '') + f" | {s['detail'][:240]}")
     if card:
         out(f'  the critic\'s card: {card}')
+    for line in in_force_notice(a.format):
+        out(line)
     out(f"repeat gate: {'BLOCKED' if receipt['blocked'] else 'passed'} ({len(receipt['slugs'])} repeated correction(s) for "
         f"{a.format}, source {source}, {len(receipt['flags'])} flag(s)); {note}; receipt {a.receipt}")
     return 1 if receipt['blocked'] else 0
