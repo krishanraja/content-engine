@@ -152,9 +152,13 @@ def ai_trends_counts(block):
     cs = r.get('calls_summary') if isinstance(r.get('calls_summary'), dict) else {}
     import news_questions
     news = news_questions.counts(r.get('news'))
+    metrics = ('active', 'open', 'revised', 'held', 'reports')
+    d = r.get('discovery')
+    discovery = {k: d[k] for k in metrics} if isinstance(d, dict) and all(_whole(d.get(k)) is not None for k in metrics) else None
     at = block.get('reported_at')
     return {'status': 'ok', 'as_of': _day(r['as_of']), 'run_id': _slug(block.get('run_id')),
             'reported_at': at if isinstance(at, str) and STAMP.fullmatch(at) else None,
+            **({'discovery': discovery} if discovery else {}),
             **({'news': news} if news else {}), 'domains': domains, 'movers': movers, 'series': series,
             'calls_count': {k: cs[k] for k in CALL_COUNTS if _whole(cs.get(k)) is not None}}
 

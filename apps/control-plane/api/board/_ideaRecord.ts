@@ -100,6 +100,9 @@ export function newWords(row: Body, option: Body, now: string): Body | null {
   const { columns, curation } = wordColumns({ ...w, thesis: w.thesis ?? had.thesis }, now)
   const were = { at: now, idea: row.idea ?? null, thesis: row.thesis ?? null, source_url: row.source_url ?? null, canonical_url: row.canonical_url ?? null,
     source_snippet: row.source_snippet ?? null, curation: meta.curation ?? null }
+  // Keep the cited archive record alongside the approved copy. Its IDs and
+  // later corrections still matter after the headline and thesis change.
+  if (meta.source_label === 'AI Observatory' && typeof row.source_snippet === 'string') columns.source_snippet = row.source_snippet
   return { ...columns, ...(moved ? { source_url: w.source_url, canonical_url: null } : {}),
     meta: { ...meta, curation, words_were: [...(Array.isArray(meta.words_were) ? meta.words_were : []), were] } }
 }

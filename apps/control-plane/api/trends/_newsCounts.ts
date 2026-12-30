@@ -49,6 +49,7 @@ export function validNews(v: unknown): v is NewsCounts {
 export function planningCounts(block: any) {
   if (block?.scope !== 'counts' || block?.status !== 'ok' || !block.reading) return null
   const r = block.reading
+  const metrics = ['active','open','revised','held','reports']
   const code = (s: unknown) => typeof s === 'string' && /^[a-z0-9][a-z0-9_.:-]{0,119}$/.test(s) ? s : null
   const number = (n: unknown) => typeof n === 'number' && Number.isFinite(n) ? n : null
   const day = (s: unknown) => typeof s === 'string' && /^\d{4}-\d\d-\d\d$/.test(s) ? s : null
@@ -56,6 +57,7 @@ export function planningCounts(block: any) {
   return {
     status: 'ok', scope: 'counts', reading: {
       as_of: r.as_of,
+      ...(metrics.every(k => count(r.discovery?.[k])) ? {discovery:Object.fromEntries(metrics.map(k=>[k,r.discovery[k]]))} : {}),
       domains: r.domains.map((d: any) => ({ domain: code(d.domain), observations: number(d.observations), momentum: number(d.momentum) })),
       movers: r.movers.map((m: any) => ({ key: code(m.key), domain: code(m.domain), direction: ['up', 'down'].includes(m.direction) ? m.direction : null, momentum: number(m.momentum) })),
       series: r.series.map((s: any) => ({ series_key: code(s.series_key), points: number(s.points), last_observed_on: day(s.last_observed_on), momentum: number(s.momentum) })),

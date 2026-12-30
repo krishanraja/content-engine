@@ -12,6 +12,8 @@ and build it"; he had asked for "Ideas and a suggested creative direction to
 approve or improve or flat out reject for a reason, and the machine can learn
 over time").
 
+Apply the format_routes test in references/sources.md to each option. Verify a benefit separately for each good news story. A promising trend alone cannot fill the four places.
+
 **Every off-day option names its kind** (Ruling, Krish, 2026-11-13: the publish board shows only what he approved,
 in one week model, three pieces and off-day posts of fixed kinds; his words: "In general, we have carousels that
 support Monday, Wednesday, or Friday. We have voiceovers, explainers, uplifting carousels, and memes."). Write

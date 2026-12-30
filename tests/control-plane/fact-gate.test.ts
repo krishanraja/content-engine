@@ -1070,3 +1070,9 @@ describe('verbatim evidence keeps each amount whole', () => {
     expect(checkedArticle({ fact_check }, sentence)).toBeNull()
   })
 })
+
+test('an Observatory headline cannot verify itself and an overturned idea stays on hold',()=>{
+  const meta={source_label:'AI Observatory',adjacent_stories:[{title:'The invented result',url:'https://one.example'}]}
+  assert.doesNotMatch(sourcesText(meta),/invented result/)
+  assert.match(gateStatus({...meta,observatory_withdrawn:true},'body').reason||'',/overturned/)
+})

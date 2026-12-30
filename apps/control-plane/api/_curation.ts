@@ -34,7 +34,10 @@ export function curationBlock(
   }
   const stories = Array.isArray(meta.adjacent_stories) ? meta.adjacent_stories.slice(0, 8) : []
   if (stories.length) {
-    parts.push('SOURCES ON FILE. Cite only these, or the research below, by publication name; where the record stops, say so:\n' +
+    const label = meta.source_label === 'AI Observatory'
+      ? 'Reporting leads only. Do not cite a headline as proof. Check the underlying passages before using a claim.\n'
+      : 'SOURCES ON FILE. Cite only these, or the research below, by publication name; where the record stops, say so:\n'
+    parts.push(label +
       stories.map((s: any) => `- ${s?.title || 'untitled'} (${s?.published_date_iso || 'undated'}) ${s?.url || ''}\n  ${s?.why_relevant || ''}`).join('\n'))
   }
   const research = meta.research

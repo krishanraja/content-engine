@@ -4078,6 +4078,13 @@ The reading brief for a folder full of screenshots.
 - `interface ReadableBinary`
 - `function buildUserContent(docs: ReadableDoc[], images: ReadableBinary[], pdfs: ReadableBinary[]): ContentBlock[]`
 
+### `apps/control-plane/api/inspiration/_research.ts`
+
+The Observatory's open briefs are private planning inputs. Project only known
+
+- `function openHints(row: Record<string, any>)`
+- `function researchContext(row:Record<string,any>)`
+
 ### `apps/control-plane/api/inspiration/_scan.ts`
 
 What the Drive scan decides, with no Drive, no model and no database.

@@ -84,20 +84,33 @@ def questions(gather, end):
                 continue
             ref, key_id = f'{key}[{j}]', row.get('id')
             links = row.get('source_links')
-            if not key_id or key_id in seen or not row.get('observatory_angle') or not isinstance(links, list) or len(links) != 2:
+            brief = row.get('observatory_brief')
+            if not key_id or key_id in seen or not row.get('observatory_angle') or not isinstance(links, list) or not 2 <= len(links) <= (5 if brief else 2):
                 continue
             try:
                 when = date.fromisoformat(str(row.get('created_at'))[:10])
                 urls = [urlsplit(link) for link in links]
-                if any(u.scheme != 'https' or not u.hostname or u.username or u.password for u in urls) or urls[0].hostname == urls[1].hostname:
+                if any(u.scheme != 'https' or not u.hostname or u.username or u.password for u in urls) or len(set(links)) != len(links):
                     continue
-            except (TypeError, ValueError, AttributeError):
+                if brief:
+                    reports = row.get('observatory_reports') or []
+                    changes = row.get('observatory_updates') or []
+                    if ([r['url'] for r in reports] != links or len({r['host'] for r in reports}) < 2 or
+                            any(date.fromisoformat(r['date']) >= end for r in reports + changes) or
+                            any(u['change'] not in ('strengthens', 'weakens') for u in changes)):
+                        continue
+                elif urls[0].hostname == urls[1].hostname:
+                    continue
+            except (TypeError, ValueError, AttributeError, KeyError):
                 continue
             if end - timedelta(days=14) <= when < end:
                 leads.append({'topic': row['observatory_angle'], 'idea_ref': ref,
-                              'sources': [f'{ref}.source_links[{k}]' for k in (0, 1)],
-                              'feeds': ['observatory', 'observatory'],
+                              'sources': [f'{ref}.source_links[{k}]' for k in range(len(links))],
+                              'feeds': ['observatory'] * len(links),
                               'question': row['idea'], 'challenge': 'Check the alternative in the thesis against both original sources. Identify the decision that would change.'})
+                if brief:
+                    leads[-1].update({k: brief[k] for k in ('question', 'decision', 'rival', 'challenge', 'check', 'watch')})
+                    leads[-1]['changes'] = [f'{ref}.observatory_updates[{i}]' for i in range(len(changes))]
                 seen.add(key_id)
     for topic, (left, right, question, alternative) in ANGLES.items():
         # A decision must have the same object in both stories. Testing infrastructure
@@ -113,3 +126,41 @@ def questions(gather, end):
             leads.append({'topic': topic, 'sources': [x[0] for x in pair], 'feeds': [x[1] for x in pair],
                           'question': question, 'challenge': alternative})
     return leads
+
+
+# Treatments are different reporting tasks. A blank list is a legitimate result.
+TREATMENTS = {
+    'follow_the_money': 'Trace a payment before and after the change. Identify who pays for a failed outcome.',
+    'under_the_hood': 'Reproduce one task. Show the handoff that changes the result and a case where it fails.',
+    'mind_the_gap': 'Compare the promise with a measured outcome on the same population and dates.',
+    'supporting': 'Extend one named hero with a worked example its reader can use. Keep the parent day.',
+    'voiceover': 'Open on a visible consequence. Demonstrate one move and show how to check it.',
+    'recorded': 'Ask Krish for the specific trade-off he faced. Require his actual answer before quoting him.',
+    'explainer': 'Draw the mechanism from input to outcome. Show where the competing explanation would diverge.',
+    'good_news': 'Verify a concrete benefit for a named group. It can earn one place among four and a spare.',
+    'meme': 'Find the recognisable friction between promise and reality. Aim the joke at the process.',
+    'newsletter': 'Revisit an earlier position with dated evidence. Say what changes for a reader this week.',
+    'podcast': 'Find two people with opposing incentives and the one document that could settle their disagreement.',
+    'social': 'Give a reader one decision, one attributable observation and a question they can answer from experience.',
+}
+
+
+def format_routes(gather):
+    routes = {kind: {'test': test, 'pitches': []} for kind, test in TREATMENTS.items()}
+    questions_by_ref = {q['idea_ref']: i for i, q in enumerate(gather['research_questions']) if 'idea_ref' in q}
+    pools = [('unassigned', gather.get('unassigned') or [])]
+    pools.extend((f'series[{i}].pool', s.get('pool') or []) for i, s in enumerate(gather['series']))
+    for prefix, pool in pools:
+        for j, row in enumerate(pool):
+            ref = f'{prefix}[{j}]'
+            if ref not in questions_by_ref:
+                continue
+            for i, pitch in enumerate((row.get('observatory_brief') or {}).get('formats', [])):
+                if pitch.get('kind') in routes:
+                    routes[pitch['kind']]['pitches'].append({
+                        'question': f"research_questions[{questions_by_ref[ref]}]",
+                        'treatment': f'{ref}.observatory_brief.formats[{i}]',
+                        'recheck': bool(row.get('near_drop') or any(
+                            u['change'] == 'weakens' for u in row.get('observatory_updates', []))),
+                    })
+    return routes
