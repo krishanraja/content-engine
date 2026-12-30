@@ -134,6 +134,12 @@ it('binds three reports, preserves the rival and removes an overturned idea from
   row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[]})
   expect(researchContext(row)).toContain(future.three_years)
   expect(read().unassigned[0]).toMatchObject({observatory_brief:{future}})
+  const futureFiledAt='2026-12-26T12:00:00.000Z'
+  row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[],futureFiledAt})
+  expect(read().unassigned[0]).toMatchObject({observatory_brief:{filed_at:futureFiledAt}})
+  expect(researchContext(row)).toContain('Conditional paths from 2026-12-26.')
+  row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[],futureFiledAt:'bad'})
+  expect(researchContext(row)).toBeNull()
   future.year='Costs will certainly fall.'
   row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[]})
   expect(researchContext(row)).toBeNull()

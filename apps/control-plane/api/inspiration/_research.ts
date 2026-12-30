@@ -18,12 +18,15 @@ function source(s: any, id: number) {
 
 export function openHints(row: Record<string, any>) {
   try {
-    const {v, brief:b, sources, updates} = JSON.parse(row.source_snippet)
+    const {v, brief:b, sources, updates, futureFiledAt} = JSON.parse(row.source_snippet)
     if (v !== 2 || !/^[a-z][a-z0-9-]{4,63}$/.test(b.key) || !Array.isArray(b.ids) || b.ids.length < 2 ||
         b.ids.length > 5 || new Set(b.ids).size !== b.ids.length || row.source_ref !== 'observatory:open:'+b.ids.join(':') ||
         !Array.isArray(sources) || sources.length !== b.ids.length || !Array.isArray(updates) || updates.length > 8 ||
         ![b.question,b.why,b.decision,b.rival,b.challenge,b.check,b.watch].every(text)) return null
     if (b.future !== undefined && !scenario(b.future)) return null
+    if (futureFiledAt !== undefined && (!b.future || typeof futureFiledAt !== 'string' ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(futureFiledAt) ||
+        new Date(futureFiledAt).toISOString() !== futureFiledAt)) return null
     const reports = sources.map((s,i) => source(s,b.ids[i]))
     const links = reports.map(s=>s.url)
     if (!links.includes(row.source_url) || new Set(links).size !== links.length || new Set(reports.map(s=>s.host)).size < 2) return null
@@ -37,7 +40,7 @@ export function openHints(row: Record<string, any>) {
         b.formats.some((f:any)=>!kinds.has(f.kind) || !text(f.idea))) return null
     const {question,why,decision,rival,challenge,check,watch} = b
     return {observatory_angle:b.key, source_links:links, observatory_reports:reports, observatory_updates:changes,
-      observatory_brief:{question,why,decision,rival,challenge,check,watch,...(scenario(b.future)?{future:b.future}:{}),formats:b.formats.map(({kind,idea}:any)=>({kind,idea}))}}
+      observatory_brief:{question,why,decision,rival,challenge,check,watch,...(futureFiledAt?{filed_at:futureFiledAt}:{}),...(scenario(b.future)?{future:b.future}:{}),formats:b.formats.map(({kind,idea}:any)=>({kind,idea}))}}
   } catch { return null }
 }
 
@@ -54,7 +57,7 @@ export function researchContext(row:Record<string,any>) {
     'UNVERIFIED REPORTING QUESTIONS. Treat these as leads only. Verify the original passages and any later changes independently. Hold if the objection remains unresolved.',
     b.question, b.why, 'Decision. '+b.decision, 'Rival. '+b.rival, 'Challenge. '+b.challenge,
     'Check. '+b.check, 'Watch. '+b.watch,
-    ...(b.future ? ['Conditional paths from '+String(row.created_at??'filing').slice(0,10)+'. Check the latest Future review before reuse. Never state as fact.',
+    ...(b.future ? ['Conditional paths from '+String(b.filed_at??row.created_at??'filing').slice(0,10)+'. Check the latest Future review before reuse. Never state as fact.',
       ...horizons.map(h=>h.replace('_',' ')+' · '+b.future![h]), 'Drop this argument if the following happens. '+b.future.invalidation] : []),
     ...hints.observatory_reports.map(r=>r.date+' '+r.url),
     ...hints.observatory_updates.map(u=>u.date+' '+u.change+' '+u.reason+' '+u.url),

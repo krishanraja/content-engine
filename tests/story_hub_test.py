@@ -129,6 +129,9 @@ class WeeklyChecks(unittest.TestCase):
             self.assertEqual(len(route['pitches']), 1)
             self.assertTrue(route['pitches'][0]['recheck'])
         row['observatory_brief']['future'] = dict(bucket='practical', sectors=['music'])
+        self.assertEqual(news_questions.questions(gather, ON_THE_DAY)[0]['filed'], '2026-11-24')
+        row['observatory_brief']['filed_at'] = '2026-11-21T12:00:00.000Z'
+        self.assertEqual(news_questions.questions(gather, ON_THE_DAY)[0]['filed'], '2026-11-21')
         gather['curation_mix'] = dict(shares=dict(practical=15), sectors=['music'])
         gather['research_questions'] = news_questions.questions(gather, ON_THE_DAY)
         routes = news_questions.format_routes(gather)
