@@ -4126,6 +4126,13 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `function handleKey(value: unknown): string`
 - `function creatorMatches( creator: { slug?: string | null; linkedin_slug?: string | null; name?: string | null }, seen: …`
 
+### `apps/control-plane/api/inspiration/_scenario.ts`
+
+- `const horizons`
+- `type Horizon = typeof horizons[number]`
+- `type Scenario`
+- `function scenario(value:unknown):value is Scenario`
+
 ### `apps/control-plane/api/inspiration/actions.ts`
 
 - `default async function handler(req: VercelRequest, res: VercelResponse)`
