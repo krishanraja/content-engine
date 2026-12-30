@@ -93,6 +93,9 @@ def questions(gather, end):
                 if any(u.scheme != 'https' or not u.hostname or u.username or u.password for u in urls) or len(set(links)) != len(links):
                     continue
                 if brief:
+                    filed = date.fromisoformat(str(brief['filed_at'])[:10]) if 'filed_at' in brief else when
+                    if filed >= end:
+                        continue
                     reports = row.get('observatory_reports') or []
                     changes = row.get('observatory_updates') or []
                     if ([r['url'] for r in reports] != links or len({r['host'] for r in reports}) < 2 or
@@ -112,7 +115,7 @@ def questions(gather, end):
                     leads[-1].update({k: brief[k] for k in ('question', 'decision', 'rival', 'challenge', 'check', 'watch')})
                     if brief.get('future'):
                         leads[-1]['scenario'] = f'{ref}.observatory_brief.future'
-                        leads[-1]['filed'] = when.isoformat()
+                        leads[-1]['filed'] = filed.isoformat()
                     leads[-1]['changes'] = [f'{ref}.observatory_updates[{i}]' for i in range(len(changes))]
                 seen.add(key_id)
     for topic, (left, right, question, alternative) in ANGLES.items():
