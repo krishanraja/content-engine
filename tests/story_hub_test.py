@@ -116,6 +116,22 @@ class WeeklyChecks(unittest.TestCase):
         self.assertEqual(result[0]['sources'], ['unassigned[0].source_links[0]', 'unassigned[0].source_links[1]'])
         self.assertNotIn('private', str(result))
         self.assertFalse(news_questions.questions(gather, date(2026, 12, 14)))
+        row['source_links'].append('https://three.example/report')
+        row['observatory_reports'] = [dict(host=s.split('/')[2], url=s, date='2026-11-24') for s in row['source_links']]
+        row['observatory_brief'] = dict(question='Where?', decision='Wait?', rival='Scope', challenge='Units',
+                                        check='Compare', watch='Rates', formats=[dict(kind=k) for k in news_questions.TREATMENTS])
+        row['observatory_updates'] = [dict(change='weakens', date='2026-11-24')]
+        gather['research_questions'] = news_questions.questions(gather, ON_THE_DAY)
+        self.assertEqual(len(gather['research_questions'][0]['sources']), 3)
+        routes = news_questions.format_routes(gather)
+        self.assertEqual(len(routes), 12)
+        for route in routes.values():
+            self.assertEqual(len(route['pitches']), 1)
+            self.assertTrue(route['pitches'][0]['recheck'])
+        row['observatory_updates'][0]['change'] = 'overturns'
+        self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
+        row.pop('observatory_brief')
+        row['source_links'].pop()
         row['source_links'].pop()
         self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
 

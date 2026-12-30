@@ -106,3 +106,21 @@ it('keeps both original reports in comparison order and holds a broken reference
     expect(dropHints({...row,source_snippet})).toMatchObject({source_links:[]})
   }
 })
+
+it('binds three reports, preserves the rival and removes an overturned idea from both planning paths',()=>{
+  const sources = [1,2,3].map(id=>({id,host:id+'.example',url:'https://'+id+'.example/story',date:'2026-12-26'}))
+  const brief = {key:'review-time',ids:[1,2,3],question:'Where is the review time?',why:'The queue could shift.',decision:'Pay for independent review.',
+    rival:'The cases may differ.',challenge:'Check the original sample.',check:'Match cases by severity.',watch:'Look for new roles.',
+    formats:[{kind:'recorded',idea:'Talk to a reviewer.'},{kind:'explainer',idea:'Draw the queue.'}]}
+  const row = {source_type:'inspiration_sweep',meta:{source_label:'AI Observatory'},source_ref:'observatory:open:1:2:3',
+    source_url:sources[0]!.url,source_snippet:JSON.stringify({v:2,sources,brief,updates:[]}),state:'seeded',created_at:'2026-12-28',id:'one'}
+  const read = ()=>buildSources({weekStart:'2027-01-04',series:[],rows:[row],tasteRows:[]})
+  expect(read().unassigned[0]).toMatchObject({observatory_brief:{formats:brief.formats,rival:brief.rival},source_links:sources.map(s=>s.url)})
+  for (const change of ['weakens','overturns','invalid']) {
+    const source = {id:4,date:'2026-12-29',host:'a.example',url:'https://a.example/post'}
+    row.source_snippet=JSON.stringify({v:2,sources,brief,updates:[{key:brief.key,id:4,change,source,reason:'Later data challenges this.'}]})
+    expect(read().unassigned).toHaveLength(change==='weakens'?1:0)
+  }
+  row.source_snippet='missing'
+  expect(read().skipped.held_research).toBe(1)
+})

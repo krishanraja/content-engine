@@ -542,6 +542,7 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
         'curation_mix': mix_gate.stamp(mix_gate.read_via(lambda path: get(call, path))),
     }
     out['research_questions'] = news_questions.questions(out, min(monday(week), date.today() + timedelta(days=1)))
+    out['format_routes'] = news_questions.format_routes(out)
     folder = Path(out_dir) if out_dir else ROOT / 'docs' / 'plans' / f'{wk}-week'
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / 'sources.json'

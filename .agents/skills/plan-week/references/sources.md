@@ -128,12 +128,12 @@ corrected or the scan retried. Keep the original and private identifiers out of 
 ### Check each research question
 
 Start with Observatory comparisons. Follow `idea_ref` to the existing idea and its thesis. Keep that ID
-when proposing it. The pair may span months. Check whether both reports rely on the same study and
+when proposing it. The reports may span months. Check whether the reports rely on the same study and
 whether the measures, dates and population actually match. Name the decision, the competing explanation
-and what would overturn the idea. Hold it if either original cannot be checked. Skip duplicate angles.
+and what would overturn the idea. Hold it if any necessary original cannot be checked. Skip duplicate angles.
 No reviewer exercise is needed.
 
-Resolve both pointers in `sources.json.research_questions` against this gather. They compare different aspects
+Resolve all pointers in `sources.json.research_questions` against this gather. They compare different aspects
 of a decision. Check the original producer, date, scope and challenge for each. Two sites can repeat one claim.
 Never quote a private suggestion. Check constraints on the original. Treat selections as leads only.
 Use `ai_trends.news` when available for seven-day counts by publication and first intake, each against the
@@ -141,3 +141,12 @@ preceding seven days. Each type carries [recent, prior]. Compare shares using th
 A false comparable flag rules out that window. Check tag coverage separately. Never infer cause or adoption.
 If there is no reading, state the gap. Keep only a verifiable question. File it on the matching open idea
 or pass it through the normal proposal gate. Give each question a disposition in the private run summary.
+
+
+### Choose the strongest treatment
+
+Use `format_routes` for every planned format, including formats without a suggested pitch. For each, compare the best archive idea with the strongest alternative from Krish, the feed, MYMU, makers and the wider pool. Follow each question and treatment pointer to the same idea. Read every change first. A weakened idea needs fresh evidence addressing the objection. Hold any withdrawn premise. Missing discovery counts mean unknown coverage.
+
+Check the producer behind each account and seek a contrary case outside the shortlist. Record the exact passage, event date, relevant denominator and source link in the private evidence notes. Separate observation, interpretation and speculation. Reject a shared press release, a recycled argument, incompatible measures, a sensational hook without a decision, or a causal claim based on sequence. Preserve every seed restriction and verify the original before drafting.
+
+Give the strongest version a second pass against earlier posts, near drops, feedback and the best alternative. Show the audience's specific choice, what would make Krish change his mind and one observation a reader can check. Rewrite or hold it if another commentator could say the same thing without reading the sources. Log the winner or reason to pass per planned format privately. Keep existing slate limits and approval steps. A downstream treatment reuses the evidence and corrections, with a distinct job for its audience. It never creates an extra slot, duplicate idea, invite or release.

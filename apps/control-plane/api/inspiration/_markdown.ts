@@ -1,3 +1,4 @@
+import { openHints } from './_research.js'
 import { BUCKET_IDS } from '../_curationMix.js'
 import { normalizeUrl, sha256 } from '../_observation-shape.js'
 import type { DriveFile } from './_scan.js'
@@ -97,6 +98,7 @@ export function dropHints(row: Record<string, any>) {
   if (label === 'AI Observatory') {
     const match = /^observatory:([a-z]+):([1-9]\d*):([1-9]\d*)$/.exec(String(row.source_ref || ''))
     const held = { inspiration_origin: 'observatory', source_links: [] as string[], verify_primary: true }
+    if (String(row.source_ref).startsWith('observatory:open:')) return { ...held, ...openHints(row) }
     if (!match || match[2] === match[3]) return held
     try {
       const sources = JSON.parse(row.source_snippet)

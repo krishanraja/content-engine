@@ -89,6 +89,7 @@ export function excluded(row: Row): string | null {
   if (row.scheduled_for) return 'scheduled'
   if (row.published_at || row.state === 'published') return 'published'
   if (!OFFERABLE.includes(String(row.state))) return String(row.state || 'no state')
+  if (String(row.source_ref).startsWith('observatory:open:') && !('observatory_brief' in dropHints(row))) return 'held_research'
   return null
 }
 
