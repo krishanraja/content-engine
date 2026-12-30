@@ -26,6 +26,16 @@ first). The v5 format's count comes first (config/carousel-format.json, 4 to 7 s
     L6  body type no smaller than the house mobile floor: 14 CSS px on a 390 px phone, a line of type at least 35 px
         of ink on the 1080 px card (decades 14 Nov: about 32 px).
 
+  The finish, on any card (F), named by finish_flags() for the repeat gate (scripts/repeat_gate.py), which records them
+  as flags and never stops an asset on them: a reading of pixels can be wrong, and only a failed check traced to his
+  own words stops an asset (Ruling, Krish, 2026-12-07).
+    F1  type cut off: a line of type that runs to the edge of the picture (its ink within 1.2% of the width of it).
+    F2  one word alone on the last line of a block of type, under a line of two words or more at least twice as wide.
+    F3  type outside the safe box, the same measure as L1.
+  Where a card is drawn in the News Bill, its own page script refuses these before a file exists
+  (scripts/covers/templates/news-bill/bill-fit.js: words that overflow or run past their block, a word alone on a
+  line, the safe areas); F1 to F3 read the finished picture, whatever drew it.
+
 Proxies, never approval: a deck that passes still needs the look at full size and at phone size, and the reviewer.
 Standard library plus Pillow and NumPy (requirements-ci.txt).
 """
@@ -66,6 +76,23 @@ def _runs(flags, gap: int):
     if start is not None:
         out.append((start, last))
     return out
+
+
+def _words(inked, height: int) -> int:
+    """How many words a line of type holds, from its inked columns: a word space is a gap well wider than the line's
+    usual gap between letters (1.8 times the median gap, and at least a fifth of the line's ink height). Measured on
+    the brand faces and a system face at 44 and 56 px: letter gaps reach a quarter of the height, word spaces start
+    just above it, so only the line's own rhythm tells them apart."""
+    letters = _runs(inked, 0)
+    gaps = sorted(letters[i + 1][0] - letters[i][1] - 1 for i in range(len(letters) - 1))
+    if not gaps:
+        return 1 if letters else 0
+    wide = max(1.8 * gaps[len(gaps) // 2], 0.2 * height)
+    words = _runs(inked, int(wide))
+    # A full stop or a comma set wide of its word is not a word of its own.
+    if len(words) > 1 and words[-1][1] - words[-1][0] + 1 < 0.3 * height:
+        words = words[:-1]
+    return len(words)
 
 
 def measure(path: str | Path, b: dict | None = None, *, canvas=None) -> dict:
@@ -117,8 +144,9 @@ def measure(path: str | Path, b: dict | None = None, *, canvas=None) -> dict:
                 or float(trans[s:e + 1].mean()) < b['type_row_transitions'] * 1.5:
             continue
         mark = s >= h * b['mark_zone'][1] and x0 >= w * b['mark_zone'][0]
+        words = _words(tmask[s:e + 1, x0:x1 + 1].any(0), e - s + 1)
         lines.append({'y': [int(s), int(e)], 'x': [x0, x1], 'height': int(e - s + 1),
-                      'centre_offset': round((x0 + x1) / 2 - w / 2), 'mark': bool(mark)})
+                      'centre_offset': round((x0 + x1) / 2 - w / 2), 'mark': bool(mark), 'words': int(words)})
     story = [ln for ln in lines if not ln['mark']]
     heads = [ln['height'] for ln in story if ln['height'] >= b['headline_min_px']]
     body = [ln['height'] for ln in story if b['body']['body_min_ink_px'] // 2 <= ln['height'] < b['headline_min_px']]
@@ -142,6 +170,48 @@ def measure(path: str | Path, b: dict | None = None, *, canvas=None) -> dict:
         'type_outside_safe': [ln for ln in story + [ln for ln in lines if ln['mark']]
                               if ln['x'][0] < sx0 or ln['x'][1] > sx1 or ln['y'][0] < sy0 or ln['y'][1] > sy1],
     }
+
+
+def blocks(lines: list[dict]) -> list[list[dict]]:
+    """The story's lines as blocks of type: lines of like size set no more than a line and a half apart. A line with no tall or
+    hanging letters has as little as 55% of the ink height of its neighbour in the same size, so that is the bar."""
+    out: list[list[dict]] = []
+    for ln in sorted((ln for ln in lines if not ln.get('mark')), key=lambda ln: ln['y'][0]):
+        last = out[-1][-1] if out else None
+        if last and min(ln['height'], last['height']) >= 0.55 * max(ln['height'], last['height']) \
+                and 0 <= ln['y'][0] - last['y'][1] <= 1.5 * max(ln['height'], last['height']):
+            out[-1].append(ln)
+        else:
+            out.append([ln])
+    return out
+
+
+def finish_flags(n, c: dict) -> list[str]:
+    """F1 to F3 for one card, from its measure(): each fault named in plain words, with where it is. `n` is the
+    card's place in the deck, or the file's name when the repeat gate asks about one file."""
+    n = n if isinstance(n, str) else f'card {n}'
+    w, h = c['size']
+    edge = max(2, round(0.012 * w))  # a letter cut in half leaves its last ink a few pixels short of the edge
+
+    def at_edge(ln):
+        return ln['x'][0] < edge or ln['x'][1] >= w - edge or ln['y'][0] < edge or ln['y'][1] >= h - edge
+    out = []
+    for ln in c['lines']:
+        if at_edge(ln):
+            out.append(f'{n}: type at x {ln["x"][0]} to {ln["x"][1]}, y {ln["y"][0]} to {ln["y"][1]} runs to the '
+                       'edge of the picture: the words are cut off')
+    for block in blocks(c['lines']):
+        if len(block) < 2:
+            continue
+        last, widest = block[-1], max(ln['x'][1] - ln['x'][0] for ln in block[:-1])
+        if last.get('words') == 1 and (block[-2].get('words') or 0) >= 2 and 2 * (last['x'][1] - last['x'][0]) <= widest:
+            out.append(f'{n}: one word stands alone on the last line of a block of type (y {last["y"][0]} to '
+                       f'{last["y"][1]}): reset the lines so the last one carries two words or more')
+    for ln in c['type_outside_safe'][:2]:
+        if not at_edge(ln):
+            out.append(f'{n}: type at x {ln["x"][0]} to {ln["x"][1]}, y {ln["y"][0]} to {ln["y"][1]} is outside the '
+                       'safe box (80 px in from every edge)')
+    return out
 
 
 def card_problems(n: int, c: dict, b: dict | None = None) -> list[str]:

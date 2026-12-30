@@ -37,6 +37,12 @@ match the format, marked as said by him and in force, for the maker and the crit
 a check and never change a verdict or the receipt. In a GitHub Actions log, which is public, only their count is
 printed; when the view is not there yet or the live read failed, nothing is printed and the gate runs as before.
 
+On a carousel the gate also reads the finish of every picture, whatever corrections the week holds
+(config/repeat-checks.json `finish`; scripts/carousel_layout.py finish_flags): type cut off at the edge of the picture,
+one word alone on the last line of a block of type, and type outside the safe box. Each is named with its file, kept
+on the receipt as `preflight` and shown on the hand-off as a flag. None of them stops an asset: they are a reading of
+pixels, and the ruling above stops an asset only for a failed check traced to his own words.
+
 The receipt binds each asset's sha256 and lists every correction's mode and verdict. Hand-offs read it through
 handoff_problems(): a blocked receipt always refuses; from the map's `from` date a missing or failed one refuses too;
 a flag passes and is shown on the hand-off.
@@ -167,6 +173,26 @@ def _verdict_for(results: list[dict], row: dict, fmt: str, cfg: dict) -> tuple[s
     return 'flag', 'flagged', False, f'{why}: no critic for this format, so flagged for Krish'
 
 
+def finish_flags(fmt: str, files: list, cfg: dict, ctx: dict) -> list[str]:
+    """The finish of each picture, read whatever correction is being checked (config/repeat-checks.json `finish`):
+    type cut off at the edge, one word alone on a last line, type outside the safe box, each named with its file.
+    Flags only, never a verdict; a picture the measure cannot read adds nothing here (its own checks say so)."""
+    if fmt not in ((cfg.get('finish') or {}).get('formats') or []):
+        return []
+    out = []
+    for f in files:
+        if repeat_checks.kind_of(f) != 'image':
+            continue
+        try:
+            import carousel_layout
+            measured = repeat_checks._layout(f, ctx)
+            if 'error' not in measured:
+                out += carousel_layout.finish_flags(Path(f).name, measured)
+        except Exception:  # noqa: BLE001  a flag that cannot be read never fails the gate
+            continue
+    return out
+
+
 def run_gate(fmt: str, venture: str, piece: str | None, files: list, rows: list[dict], *, cfg: dict | None = None,
              layout: dict | None = None, qc: dict | None = None, words: str | None = None, ctx_extra: dict | None = None,
              source: str = 'live', week_start: str | None = None) -> dict:
@@ -209,6 +235,7 @@ def run_gate(fmt: str, venture: str, piece: str | None, files: list, rows: list[
         'assets': [{'file': f.name, 'sha256': shas[str(f)]} for f in files],
         'slugs': slugs, 'blocked': blocked,
         'flags': [f"{s['slug']}: {s['verdict']} ({s['mode']})" for s in slugs if s['verdict'] in ('flagged', 'pending')],
+        'preflight': finish_flags(fmt, files, cfg, ctx),
         'passed': not blocked,
     }
 
@@ -378,7 +405,13 @@ def file_handoff(receipt, files, *, fmt, piece, need=True):
             expected_flags.append(f"{row['slug']}: {row['verdict']} ({row['mode']})")
     if flags != expected_flags:
         return invalid, []
-    return [], flags
+    return [], flags + _finish(receipt)
+
+
+def _finish(receipt: dict) -> list[str]:
+    """The receipt's finish flags as a hand-off shows them: flags, never a refusal."""
+    found = receipt.get('preflight') if isinstance(receipt, dict) else None
+    return [f'finish: {p}' for p in found if isinstance(p, str)] if isinstance(found, list) else []
 
 
 def handoff_problems(where, shas=(), *, need: bool = True) -> tuple[list[str], list[str]]:
@@ -388,7 +421,7 @@ def handoff_problems(where, shas=(), *, need: bool = True) -> tuple[list[str], l
     if receipt is None or receipt.get('schema') != SCHEMA:
         return ([('no repeat gate receipt: run python3 scripts/repeat_gate.py --format <maker> --venture publication '
                   '--piece <id> --files <the files> --receipt <folder>/repeat-gate.json')] if need else []), []
-    problems, flags = [], list(receipt.get('flags') or [])
+    problems, flags = [], list(receipt.get('flags') or []) + _finish(receipt)
     if receipt.get('blocked'):
         stopped = [s for s in receipt.get('slugs') or [] if s.get('blocked')]
         problems.append('the repeat gate stopped it: ' + '; '.join(f"{s['slug']} ({s.get('detail')})" for s in stopped)
@@ -669,6 +702,8 @@ def main(argv=None, *, fetch=None, floor_path: Path = FLOOR, out=print) -> int:
             + (' BLOCKED' if s['blocked'] else '') + f" | {s['detail'][:240]}")
     if card:
         out(f'  the critic\'s card: {card}')
+    for flag in receipt.get('preflight') or []:
+        out(f'  finish (flagged, never stopped): {flag}')
     for line in in_force_notice(a.format):
         out(line)
     out(f"repeat gate: {'BLOCKED' if receipt['blocked'] else 'passed'} ({len(receipt['slugs'])} repeated correction(s) for "
