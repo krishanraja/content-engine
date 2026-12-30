@@ -5,6 +5,10 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2026-12-30
+
+- stamped at `2b1c714`: NOW.md re-stamped from `ba502d5` (71 non-steward commits, #1264 to #1292: the failure loop's week to 2026-12-27, #1264; the canon syncs to v2026.12.27.5 and v2026.12.28.2, #1265 and #1277; the internal auditor's fix, #1267; the rejection floor from what Krish rejected, #1268 and #1280; the lock check and slide drawing on a home computer and eight graphics cleared for videos, #1270 to #1273; the News Bill as the look of every new piece, #1228; Substack covers matching the live ones, #1275; the ideas from his ticked inspiration cards for the week of 2027-01-04, #1276 and #1278; production aligned with the News Bill, the four-story board and the Growth handoff, #1281; the Sunday pool, clip readiness, still export checks, idle monitoring, LORIMER as the overnight runner, Instagram pointers, entity paging and research by reference, #1282 to #1292; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
+
 ## 2026-12-28
 
 - stamped at `ba502d5`: NOW.md re-stamped from `bfe5f8f` (120 non-steward commits, #1234 to #1263: the canon sync to v2026.12.26.7, #1235; the weekly package for the growth repository turned on, with the final yes on off-day posts, explainers counted as practical advice and good news allowed up to 21 days old; the rejection floor from what Krish rejected and the week's floor standards grouped for the check-in; the Sunday ideas for the week of 2027-01-04; the measured numbers, the headline subjects and tool costs, and the busiest-day headlines served to makeyourmindup.ai; a Save link on every story in Brain Food; the eight new video graphics built by Codex and held until Krish says yes to their looks; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
