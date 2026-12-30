@@ -127,6 +127,12 @@ corrected or the scan retried. Keep the original and private identifiers out of 
 
 ### Check each research question
 
+Start with Observatory comparisons. Follow `idea_ref` to the existing idea and its thesis. Keep that ID
+when proposing it. The pair may span months. Check whether both reports rely on the same study and
+whether the measures, dates and population actually match. Name the decision, the competing explanation
+and what would overturn the idea. Hold it if either original cannot be checked. Skip duplicate angles.
+No reviewer exercise is needed.
+
 Resolve both pointers in `sources.json.research_questions` against this gather. They compare different aspects
 of a decision. Check the original producer, date, scope and challenge for each. Two sites can repeat one claim.
 Never quote a private suggestion. Check constraints on the original. Treat selections as leads only.

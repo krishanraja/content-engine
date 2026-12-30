@@ -105,6 +105,20 @@ class WeeklyChecks(unittest.TestCase):
         b['url'] = a['url']
         self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
 
+    def test_observatory_keeps_both_pointers_once_across_pools(self):
+        import news_questions
+        row = dict(id='a', idea='What is the cost per fix?', inspiration_origin='observatory',
+                   created_at='2026-11-24', observatory_angle='code', thesis='private',
+                   source_links=['https://one.example/story', 'https://two.example/news'])
+        gather = {'hub': {'items': []}, 'inspiration': {}, 'series': [{'pool': [row]}], 'unassigned': [row]}
+        result = news_questions.questions(gather, ON_THE_DAY)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]['sources'], ['unassigned[0].source_links[0]', 'unassigned[0].source_links[1]'])
+        self.assertNotIn('private', str(result))
+        self.assertFalse(news_questions.questions(gather, date(2026, 12, 14)))
+        row['source_links'].pop()
+        self.assertFalse(news_questions.questions(gather, ON_THE_DAY))
+
     def test_counts_reject_text_and_impossible_totals(self):
         import news_questions
         week = dict(recent=2, prior=1, tagged=1, tagged_prior=0, comparable=False, types={'policy': [2, 1]})

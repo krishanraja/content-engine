@@ -75,11 +75,30 @@ def questions(gather, end):
         add(row, f'hub.items[{i}]', 'radar' if str(row.get('id')).startswith('radar-') else 'hub')
     for i, row in enumerate(gather['inspiration'].get('feed') or []):
         add(row, f'inspiration.feed[{i}]', 'feed')
+    leads, seen = [], set()
     for key, rows in [('unassigned', gather.get('unassigned') or [])] + [(f'series[{i}].pool', s.get('pool') or []) for i, s in enumerate(gather['series'])]:
         for j, row in enumerate(rows):
             if row.get('inspiration_origin') == 'mymu_weekly':
                 add(row, f'{key}[{j}]', 'mymu')
-    leads = []
+            if row.get('inspiration_origin') != 'observatory':
+                continue
+            ref, key_id = f'{key}[{j}]', row.get('id')
+            links = row.get('source_links')
+            if not key_id or key_id in seen or not row.get('observatory_angle') or not isinstance(links, list) or len(links) != 2:
+                continue
+            try:
+                when = date.fromisoformat(str(row.get('created_at'))[:10])
+                urls = [urlsplit(link) for link in links]
+                if any(u.scheme != 'https' or not u.hostname or u.username or u.password for u in urls) or urls[0].hostname == urls[1].hostname:
+                    continue
+            except (TypeError, ValueError, AttributeError):
+                continue
+            if end - timedelta(days=14) <= when < end:
+                leads.append({'topic': row['observatory_angle'], 'idea_ref': ref,
+                              'sources': [f'{ref}.source_links[{k}]' for k in (0, 1)],
+                              'feeds': ['observatory', 'observatory'],
+                              'question': row['idea'], 'challenge': 'Check the alternative in the thesis against both original sources. Identify the decision that would change.'})
+                seen.add(key_id)
     for topic, (left, right, question, alternative) in ANGLES.items():
         # A decision must have the same object in both stories. Testing infrastructure
         # is not evidence about a reviewer, nor is network traffic a shopping referral.
