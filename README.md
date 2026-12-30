@@ -54,6 +54,7 @@ A manual post can be recorded separately on the live board.
 | work on ideas, judging, drafting, rewriting, channel copy or the ledger | `docs/CONTENT_ENGINE.md` |
 | find the full wording of a rule that `AGENTS.md` gives in short | `docs/AGENTS-REFERENCE.md` |
 | work on the daily news hub | `docs/HUB-PIPELINE.md` |
+| use AI Observatory evidence to plan any content format | [From news to a weekly choice](docs/HUB-PIPELINE.md#from-news-to-a-weekly-choice) |
 | work on video | `docs/ve/ENGINE.md`, then `docs/ve/RUNBOOK.md` (quick-edit is the fallback until ve passes Phase 3); `docs/ve/STATUS.md` says what ve can and cannot do today, `docs/ve/WORLD_CLASS.md` how to bring a short up to its references |
 | review a piece's production plan, or change how one is made | `docs/production/PRODUCTION_PLAN.md` |
 | check a video or carousel against the production contract, or a picture that has to be understood in three seconds | `docs/MEDIA_STANDARD.md`, `docs/VISUAL_CLARITY.md` |
