@@ -50,7 +50,9 @@ A --format read of the real floor also gives the maker Krish's in-force instruct
 lasting instructions he typed, in his exact words and dated, marked as said by him and in force (Ruling, Krish,
 2026-12-30: an instruction he types is in force for that venture the same day, in his exact words). They come from the
 engine (GET /api/repeat-gate, the view taste_in_force), are printed on stderr like the every-maker failures, and never
-stop a read: with no engine key, no network or no view yet, one line says they were not read. In a GitHub Actions log,
+stop a read: with no engine key, no network or no view yet, one line says they were not read. What an instruction was
+about is printed as "about" only when the engine says the subject is firm; a subject the taste engine's judge named
+from context is printed as "probably about ... (the engine's guess, not his words)". In a GitHub Actions log,
 which is public, only their count is printed.
 
 Standard library only, and the floor itself is read offline: it runs in Codex's sandbox, which has no internet.
@@ -1203,7 +1205,8 @@ def in_force_for(rows, fmt):
 
 def in_force_lines(rows, fmt, more=0, words=True):
     """What a maker reads: each instruction in his exact words, with the day he said it, where, what it was about and
-    who it was for. `words` False (a public log) gives the count alone. Pure."""
+    who it was for. A subject is his, or proven by where he said it, only when the engine says so (about_is_guess is
+    False); any other subject is printed as the engine's guess. `words` False (a public log) gives the count alone. Pure."""
     mine = in_force_for(rows, fmt)
     if not mine:
         return []
@@ -1217,7 +1220,8 @@ def in_force_lines(rows, fmt, more=0, words=True):
         tail = [f'said {str(r.get("said_at") or "")[:10] or "on a day not recorded"}'
                 + (f', {r["said_where"]}' if r.get('said_where') else '')]
         if about:
-            tail.append(f'about {about}')
+            tail.append(f'about {about}' if r.get('about_is_guess') is False
+                        else f"probably about {about} (the engine's guess, not his words)")
         if r.get('reader'):
             tail.append(f'for {r["reader"]}')
         if r.get('applies_to') == 'every venture':

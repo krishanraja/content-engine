@@ -17,6 +17,9 @@ import { guardEngine } from '../_auth.js'
 // taste_in_force (supabase/migrations/20270102090000_taste_judgements.sql), newest first, so scripts/floor.py and the
 // repeat gate can put them in front of a maker (Ruling, Krish, 2026-12-30: an instruction he types is in force for
 // that venture the same day, in his exact words). These are his words, so they go only to a caller with the operator's
+// key and are never logged. What an instruction was about is not always his: about_origin says where the subject came
+// from (supabase/migrations/20270102090200_in_force_subject_origin.sql), and about_is_guess marks every subject that
+// is not from the reporting session, the source or the conversation, so a maker never reads the engine's guess as his.
 // key and are never logged. A view that is not there yet, or cannot be read, answers an empty list with
 // `in_force_note`; it never fails the route.
 //
@@ -37,18 +40,24 @@ export type InForceRow = {
   id?: string | null, venture: string, instruction: string | null, about_kind: string | null, about_label: string | null,
   about_part: string | null, reader: string | null, scope: Record<string, unknown> | null, why: string | null,
   why_origin: string | null, lane: string | null, said_at: string | null, said_where: string | null,
+  about_origin?: string | null,
 }
-/** One in-force instruction as a maker reads it. his_reason is his own reason only; a guessed reason is never served. */
+/** One in-force instruction as a maker reads it. his_reason is his own reason only; a guessed reason is never served.
+ *  about_is_guess says whether the subject is the engine's guess: true unless the view says it came from the session
+ *  that reported it, the source it was filed in or the conversation he said it in. */
 export type InForceItem = {
   instruction: string, about_kind: string | null, about_label: string | null, about_part: string | null, reader: string | null,
   scope: Record<string, unknown>, his_reason: string | null, lane: string | null, said_at: string | null, said_where: string | null,
-  applies_to: 'this venture' | 'every venture',
+  applies_to: 'this venture' | 'every venture', about_origin: string | null, about_is_guess: boolean,
 }
+/** Where a subject can come from and be firm. Anything else, or an origin that could not be read, is shown as a guess. */
+export const FIRM_SUBJECT_ORIGINS = ['session', 'source', 'transcript']
 /** The venture name an instruction carries when it is for every venture (the shared layer). */
 export const SHARED_VENTURE = 'shared'
 /** How many in-force instructions one answer carries, newest first; the rest are counted. */
 export const IN_FORCE_MAX = 40
-const IN_FORCE_COLUMNS = 'id, venture, instruction, about_kind, about_label, about_part, reader, scope, why, why_origin, lane, said_at, said_where'
+const IN_FORCE_COLUMNS_BEFORE_ORIGIN = 'id, venture, instruction, about_kind, about_label, about_part, reader, scope, why, why_origin, lane, said_at, said_where'
+const IN_FORCE_COLUMNS = `${IN_FORCE_COLUMNS_BEFORE_ORIGIN}, about_origin`
 
 const forEveryVenture = (r: InForceRow) => r.venture === SHARED_VENTURE || r.scope?.venture === SHARED_VENTURE
 
@@ -69,6 +78,8 @@ export function inForceView(rows: InForceRow[], venture: string): { in_force: In
     about_part: r.about_part ?? null, reader: r.reader ?? null, scope: r.scope && typeof r.scope === 'object' ? r.scope : {},
     his_reason: r.why_origin === 'krish' && r.why ? r.why : null, lane: r.lane ?? null, said_at: r.said_at ?? null,
     said_where: r.said_where ?? null, applies_to: forEveryVenture(r) ? 'every venture' as const : 'this venture' as const,
+    about_origin: r.about_origin ?? null,
+    about_is_guess: Boolean(r.about_label) && !FIRM_SUBJECT_ORIGINS.includes(String(r.about_origin ?? '')),
   }))
   return { in_force, in_force_more: mine.length - in_force.length }
 }
@@ -77,11 +88,17 @@ export function inForceView(rows: InForceRow[], venture: string): { in_force: In
  *  (the migration is not applied) or a read that fails answers an empty list and says why. */
 export async function readInForce(db: SupabaseClient, venture: string): Promise<{ in_force: InForceItem[], in_force_more: number, in_force_note?: string }> {
   try {
-    const view = () => db.from('taste_in_force').select(IN_FORCE_COLUMNS)
-    const [own, everywhere] = await Promise.all([
-      view().in('venture', [...new Set([venture, SHARED_VENTURE])]).order('said_at', { ascending: false }).limit(500),
-      view().eq('scope->>venture', SHARED_VENTURE).order('said_at', { ascending: false }).limit(500),
-    ])
+    const read = (columns: string) => {
+      const view = () => db.from('taste_in_force').select(columns)
+      return Promise.all([
+        view().in('venture', [...new Set([venture, SHARED_VENTURE])]).order('said_at', { ascending: false }).limit(500),
+        view().eq('scope->>venture', SHARED_VENTURE).order('said_at', { ascending: false }).limit(500),
+      ])
+    }
+    let [own, everywhere] = await read(IN_FORCE_COLUMNS)
+    // A view from before 20270102090200_in_force_subject_origin.sql has no about_origin. His instructions are still
+    // served, read without it, and every subject is then shown as a guess because nothing says it is firm.
+    if ((own.error as { code?: string } | null)?.code === '42703') [own, everywhere] = await read(IN_FORCE_COLUMNS_BEFORE_ORIGIN)
     if (own.error) {
       const code = (own.error as { code?: string }).code
       return { in_force: [], in_force_more: 0, in_force_note: code === 'PGRST205' || code === '42P01' ? 'taste_in_force is not there yet' : 'taste_in_force could not be read' }

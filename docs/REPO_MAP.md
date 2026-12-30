@@ -4534,6 +4534,7 @@ A copy of every row the Monday purge is about to hard-delete.
 - `type GateRun`
 - `type InForceRow`
 - `type InForceItem`
+- `const FIRM_SUBJECT_ORIGINS`
 - `const SHARED_VENTURE`
 - `const IN_FORCE_MAX`
 - `function inForceView(rows: InForceRow[], venture: string): { in_force: InForceItem[], in_force_more: number }`

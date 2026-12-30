@@ -21,7 +21,8 @@ import repeat_gate  # noqa: E402
 def said(instruction, at='2026-12-30T09:00:00Z', **more):
     return dict({'instruction': instruction, 'about_kind': 'asset', 'about_label': 'An invented carousel', 'about_part': 'the cover',
                  'reader': None, 'scope': {}, 'his_reason': None, 'lane': 'production', 'said_at': at,
-                 'said_where': 'an invented session', 'applies_to': 'this venture'}, **more)
+                 'said_where': 'an invented session', 'applies_to': 'this venture', 'about_origin': 'session',
+                 'about_is_guess': False}, **more)
 
 
 ROWS = [said('Invented: never crop the face.'),
@@ -53,6 +54,24 @@ class WhatTheMakerReads(unittest.TestCase):
         self.assertIn('His reason: "Invented reason of his."', '\n'.join(floor.in_force_lines(ROWS, 'carousel')))
         self.assertEqual(floor.in_force_lines([], 'cover'), [])
         self.assertIn('3 older ones not shown', floor.in_force_lines(ROWS, 'cover', more=3)[0])
+
+    def test_a_subject_the_engine_guessed_is_printed_as_a_guess_and_never_as_his(self):
+        firm = ' '.join('\n'.join(floor.in_force_lines([said('Invented: firm subject.')], 'cover')).split())
+        self.assertIn('; about An invented carousel, the cover', firm)
+        self.assertNotIn('guess', firm)
+        guessed = ' '.join('\n'.join(floor.in_force_lines(
+            [said('Invented: guessed subject.', about_origin='model_guess', about_is_guess=True)], 'cover')).split())
+        self.assertIn("probably about An invented carousel, the cover (the engine's guess, not his words)", guessed)
+        self.assertNotIn('; about An invented', guessed)
+        # An answer from before the engine said where a subject came from carries no such field: nothing says the
+        # subject is firm, so it is printed as a guess too.
+        old = said('Invented: subject of unknown origin.')
+        del old['about_is_guess'], old['about_origin']
+        self.assertIn('probably about An invented carousel', ' '.join('\n'.join(floor.in_force_lines([old], 'cover')).split()))
+        # No subject at all prints neither form.
+        bare = ' '.join('\n'.join(floor.in_force_lines(
+            [said('Invented: no subject.', about_label=None, about_part=None, about_is_guess=False)], 'cover')).split())
+        self.assertNotIn('about', bare.split('[Krish, in force;')[1])
 
     def test_a_public_log_gets_the_count_and_none_of_his_words(self):
         lines = floor.in_force_lines(ROWS, 'cover', words=False)
