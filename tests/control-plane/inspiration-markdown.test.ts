@@ -128,6 +128,15 @@ it('binds three reports, preserves the rival and removes an overturned idea from
     if(change==='weakens') expect(researchContext(row)).toContain('Later data challenges this.')
     else expect(researchContext(row)).toBeNull()
   }
+  const future={bucket:'practical',sectors:['music'],impact:'direct',month:'Teams may log time per review.',
+    quarter:'Labels could pay for verification.',year:'Auditors might offer fixed fees.',
+    three_years:'Buyers could demand independent audits.',invalidation:'Matched cases show no difference in time.'}
+  row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[]})
+  expect(researchContext(row)).toContain(future.three_years)
+  expect(read().unassigned[0]).toMatchObject({observatory_brief:{future}})
+  future.year='Costs will certainly fall.'
+  row.source_snippet=JSON.stringify({v:2,sources,brief:{...brief,future},updates:[]})
+  expect(researchContext(row)).toBeNull()
   row.source_snippet='missing'
   expect(read().skipped.held_research).toBe(1)
 })

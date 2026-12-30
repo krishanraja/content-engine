@@ -4080,8 +4080,6 @@ The reading brief for a folder full of screenshots.
 
 ### `apps/control-plane/api/inspiration/_research.ts`
 
-The Observatory's open briefs are private planning inputs. Project only known
-
 - `function openHints(row: Record<string, any>)`
 - `function researchContext(row:Record<string,any>)`
 

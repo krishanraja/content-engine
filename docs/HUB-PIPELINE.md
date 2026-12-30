@@ -63,3 +63,7 @@ Invoke-RestMethod http://localhost:3000/api/hub/prices -Headers $headers
 ```
 
 The first successful daily run seeds the public endpoint. The 15:00 route requires an existing edition. Look at `hub_feed_health`, `hub_runs` and the two entries in `content_engine_runs` to diagnose a hold.
+
+### Conditional scenarios
+
+An optional `observatory_brief.future` carries a four-stage conditional argument, its dimension, sectors, commercial relevance and falsifier. The original question binds it to sources and updates. Every format gets a reporting route for eligible scenarios, ordered by objections, stamped share and sector preference. No scenario recommendations on an unread mix or zero share. This leaves archive discovery independent of the weekly board. The ordinary 14-day intake window still applies. For longer-term reviews open Content → Insights → Future in Control Center. Consult the dated evidence there before using a saved draft. Never republish private analysis automatically. See the plan-week sources guide for the reporting test.
