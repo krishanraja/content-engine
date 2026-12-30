@@ -66,6 +66,25 @@ python3 scripts/standards_checkin.py --self-test
 
 Both need `SUPABASE_ACCESS_TOKEN` and `SUPABASE_PROJECT_REF` in the environment (repository secrets for the job).
 
+## Folding the copies already filed (30 Dec 2026)
+
+`scripts/fold_duplicate_proposals.py` clears the pile the daily refiling left: of the open taste proposals that ask
+the same question (the same source and venture, and the same floor group key or the same title once its date is
+taken out), it keeps the newest untouched and marks each older one `superseded`, with a `decision_note` naming the
+proposal that replaced it. `decided_by` stays empty, because a fold is the engine's housekeeping and never his
+decision; a proposal he has answered is never read or written. Measured read-only on 30 Dec: 251 open, 45 distinct
+questions, 206 older copies.
+
+```
+python3 scripts/fold_duplicate_proposals.py            # dry run: counts only, nothing written
+python3 scripts/fold_duplicate_proposals.py --apply    # Krish's go-ahead first; needs the migration below
+```
+
+The database required his name on every proposal that is not open, so `--apply` writes nothing until
+`supabase/migrations/20270102090100_superseded_without_his_name.sql` is applied (`.github/workflows/apply-migration.yml`).
+After a fold, the next check-in run takes each folded group out of `config/floor-groups.json` and puts its standards
+on the draft of the question still open.
+
 
 ## Grouped whenever the floor changes (19 Nov 2026)
 
