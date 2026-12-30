@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createRepeatGateHandler, latestWholeWeek, repeatView, validRuns, MAX_RUNS, type RepeatRow } from '../../apps/control-plane/api/repeat-gate/index.js'
+import { createRepeatGateHandler, inForceView, latestWholeWeek, repeatView, validRuns, IN_FORCE_MAX, MAX_RUNS, type InForceRow, type RepeatRow } from '../../apps/control-plane/api/repeat-gate/index.js'
 
 // The repeat gate's routes (scripts/repeat_gate.py reads the first and writes the second), on the engine operator's key.
 // Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction
@@ -96,6 +96,82 @@ describe('GET /api/repeat-gate', () => {
     const down = await call(createRepeatGateHandler(async () => fakeDb(ROWS, { readError: true }).db as never), 'GET', { query: { venture: 'publication' } })
     expect(down.statusCode).toBe(503)
     expect(down.body).toEqual({ ok: false, error: 'repeat_checks_unreadable' })
+  })
+})
+
+// His in-force instructions ride on the same GET (Ruling, Krish, 2026-12-30: an instruction he types is in force for
+// that venture the same day, in his exact words). Every instruction below is invented.
+const said = (id: string, venture: string, instruction: string, said_at: string, extra: Partial<InForceRow> = {}): InForceRow =>
+  ({ id, venture, instruction, about_kind: 'asset', about_label: 'An invented carousel', about_part: 'the cover', reader: null,
+    scope: {}, why: null, why_origin: 'none', lane: 'production', said_at, said_where: 'an invented session', ...extra })
+const SAID = [
+  said('1', 'publication', 'Invented: keep one idea on a slide.', '2026-12-28T09:00:00Z', { why: 'Invented reason of his.', why_origin: 'krish' }),
+  said('2', 'publication', 'Invented: never crop the face.', '2026-12-30T09:00:00Z', { why: 'A guess.', why_origin: 'model_guess' }),
+  said('3', 'mindmake', 'Invented: another venture\'s instruction.', '2026-12-29T09:00:00Z'),
+  said('4', 'mindmake', 'Invented: for every venture.', '2026-12-29T10:00:00Z', { scope: { venture: 'shared' } }),
+]
+
+/** The repeat rows as fakeDb serves them, and taste_in_force: its rows, a Postgres error code, or a thrown fault. */
+function withInForce(rows: InForceRow[] | { code: string } | 'throws') {
+  const { db } = fakeDb(ROWS)
+  const asked: Record<string, unknown>[] = []
+  return { asked, db: { from(table: string) {
+    if (table !== 'taste_in_force') return db.from(table)
+    if (rows === 'throws') throw new Error('synthetic fault')
+    const q: Record<string, unknown> = { table }
+    const chain = {
+      select() { return chain },
+      in(col: string, v: string[]) { q[`in:${col}`] = v; return chain },
+      eq(col: string, v: string) { q[`eq:${col}`] = v; return chain },
+      order() { return chain },
+      limit() {
+        asked.push(q)
+        if (!Array.isArray(rows)) return Promise.resolve({ data: null, error: rows })
+        const wanted = q['in:venture'] as string[] | undefined
+        return Promise.resolve({ error: null, data: rows.filter(r => wanted ? wanted.includes(r.venture) : r.scope?.venture === q['eq:scope->>venture']) })
+      },
+    }
+    return chain
+  } } }
+}
+const get = (db: unknown) => call(createRepeatGateHandler(async () => db as never, () => new Date('2026-12-07T10:00:00Z')), 'GET', { query: { venture: 'publication' } })
+
+describe('GET /api/repeat-gate, his in-force instructions', () => {
+  it('serves the venture\'s own and those for every venture, newest first, never another venture\'s', async () => {
+    process.env.ENGINE_OPERATOR_TOKEN = TOKEN
+    const { db, asked } = withInForce(SAID)
+    const res = await get(db)
+    expect(res.statusCode).toBe(200)
+    const body = res.body as { in_force: { instruction: string, applies_to: string, his_reason: string | null, said_at: string }[], in_force_more: number, in_force_note?: string }
+    expect(body.in_force.map(i => i.instruction)).toEqual(['Invented: never crop the face.', 'Invented: for every venture.', 'Invented: keep one idea on a slide.'])
+    expect(body.in_force.map(i => i.applies_to)).toEqual(['this venture', 'every venture', 'this venture'])
+    expect(body.in_force_more).toBe(0)
+    expect(body.in_force_note).toBeUndefined()
+    expect(asked[0]).toMatchObject({ 'in:venture': ['publication', 'shared'] })
+  })
+
+  it('serves his reason only when it is his, never a guessed one', async () => {
+    const view = inForceView(SAID, 'publication')
+    expect(view.in_force.find(i => i.instruction.includes('one idea'))!.his_reason).toBe('Invented reason of his.')
+    expect(view.in_force.find(i => i.instruction.includes('crop'))!.his_reason).toBeNull()
+  })
+
+  it('caps the list and counts the rest', () => {
+    const many = Array.from({ length: IN_FORCE_MAX + 5 }, (_, i) => said(`m${i}`, 'publication', `Invented instruction ${i}.`, `2026-12-${String(1 + (i % 28)).padStart(2, '0')}T09:00:00Z`))
+    const view = inForceView(many, 'publication')
+    expect(view.in_force).toHaveLength(IN_FORCE_MAX)
+    expect(view.in_force_more).toBe(5)
+  })
+
+  it('answers the repeat list with an empty list and a plain note while the view is not there yet', async () => {
+    process.env.ENGINE_OPERATOR_TOKEN = TOKEN
+    for (const [state, note] of [[{ code: 'PGRST205' }, 'taste_in_force is not there yet'], [{ code: '42P01' }, 'taste_in_force is not there yet'],
+      [{ code: 'XX000' }, 'taste_in_force could not be read'], ['throws', 'taste_in_force could not be read']] as const) {
+      const res = await get(withInForce(state as never).db)
+      expect(res.statusCode).toBe(200)
+      expect(res.body).toMatchObject({ ok: true, week_start: '2026-11-30', in_force: [], in_force_more: 0, in_force_note: note })
+      expect((res.body as { rows: RepeatRow[] }).rows).toHaveLength(2)
+    }
   })
 })
 

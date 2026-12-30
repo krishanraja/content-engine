@@ -46,7 +46,14 @@ ruling must quote its answer or name it. The printed bar carries no hashes or fi
 file) and no measured value: those describe the references, never targets. Only --check and a --format read it, so a
 broken file never stops another maker's floor or the summary.
 
-Standard library only, offline: it runs in Codex's sandbox, which has no internet.
+A --format read of the real floor also gives the maker Krish's in-force instructions that match the format: the
+lasting instructions he typed, in his exact words and dated, marked as said by him and in force (Ruling, Krish,
+2026-12-30: an instruction he types is in force for that venture the same day, in his exact words). They come from the
+engine (GET /api/repeat-gate, the view taste_in_force), are printed on stderr like the every-maker failures, and never
+stop a read: with no engine key, no network or no view yet, one line says they were not read. In a GitHub Actions log,
+which is public, only their count is printed.
+
+Standard library only, and the floor itself is read offline: it runs in Codex's sandbox, which has no internet.
 """
 import argparse
 import json
@@ -1092,7 +1099,8 @@ def self_test():
     return 0
 
 
-def main(argv=None):
+def main(argv=None, *, in_force=False):
+    """`in_force` is set by the command line run only, so a test that calls main() never reaches the engine."""
     p = argparse.ArgumentParser(description='The rejection floor, by maker.')
     p.add_argument('--format', help='the maker you are: short_video, long_video, cover, card, script ...')
     p.add_argument('--formats', action='store_true', help='list the makers')
@@ -1148,6 +1156,8 @@ def main(argv=None):
     if a.format:
         code = show_format(doc, a.format, a.approved_only, None if a.all else 40, bar=bar)
         show_every_maker(a.format)
+        if in_force and a.file == FLOOR:  # the real floor, read from the command line
+            show_in_force(a.format)
         record_read(a.format, a.piece, a.file)
         return code
     return summary(doc)
@@ -1169,6 +1179,95 @@ def show_every_maker(fmt):
         print(f'The failure register could not be read here ({error}).', file=sys.stderr)
 
 
+IN_FORCE_ROUTE = '/api/repeat-gate'
+IN_FORCE_VENTURE = 'publication'
+IN_FORCE_TIMEOUT = 6
+
+
+def in_force_for(rows, fmt):
+    """The in-force instructions that match a maker: every one whose scope names no format, and each whose scope
+    names this one (scope.formats, scope.format, scope.makers or scope.maker). --format all takes every one. Pure."""
+    out = []
+    for r in rows or []:
+        if not isinstance(r, dict) or not str(r.get('instruction') or '').strip():
+            continue
+        scope = r.get('scope') if isinstance(r.get('scope'), dict) else {}
+        named = []
+        for key in ('formats', 'format', 'makers', 'maker'):
+            value = scope.get(key)
+            named += [value] if isinstance(value, str) else [v for v in value if isinstance(v, str)] if isinstance(value, list) else []
+        if fmt == 'all' or not named or fmt in named:
+            out.append(r)
+    return out
+
+
+def in_force_lines(rows, fmt, more=0, words=True):
+    """What a maker reads: each instruction in his exact words, with the day he said it, where, what it was about and
+    who it was for. `words` False (a public log) gives the count alone. Pure."""
+    mine = in_force_for(rows, fmt)
+    if not mine:
+        return []
+    head = (f'In force, said by Krish ({len(mine)} for {fmt}'
+            + (f'; {more} older ones not shown' if more else '') + '): his exact words, each in force from the day he typed it.')
+    if not words:
+        return [head + ' Not printed in a public log: read them in a session with python3 scripts/floor.py --format ' + fmt + '.']
+    lines = [head + ' Follow them as you follow the floor.']
+    for r in mine:
+        about = ', '.join(str(r[k]) for k in ('about_label', 'about_part') if r.get(k))
+        tail = [f'said {str(r.get("said_at") or "")[:10] or "on a day not recorded"}'
+                + (f', {r["said_where"]}' if r.get('said_where') else '')]
+        if about:
+            tail.append(f'about {about}')
+        if r.get('reader'):
+            tail.append(f'for {r["reader"]}')
+        if r.get('applies_to') == 'every venture':
+            tail.append('for every venture')
+        lines.append(para(f'{quote(r["instruction"])} [Krish, in force; {"; ".join(tail)}]', indent='  - ', then='    '))
+        if r.get('his_reason'):
+            lines.append(para(f'His reason: {quote(r["his_reason"])}', indent='    '))
+    return lines
+
+
+def read_in_force(venture=IN_FORCE_VENTURE, fetch=None):
+    """(rows, more, note) from the engine. Never raises: with no key, no network, a refusal or no view yet, the rows
+    are empty and the note says why in plain words. `fetch` is the request, for a test."""
+    import os  # noqa: PLC0415
+    try:
+        if fetch is None:
+            key = os.environ.get('ENGINE_OPERATOR_TOKEN')
+            if not key:
+                return [], 0, 'this session has no engine key'
+            base = os.environ.get('BOARD_BASE_URL', 'https://content.krishraja.com').rstrip('/')
+            if not base.startswith('https://'):
+                return [], 0, 'BOARD_BASE_URL must use HTTPS'
+
+            def fetch(path):
+                import urllib.request  # noqa: PLC0415
+                request = urllib.request.Request(base + path, headers={'Authorization': 'Bearer ' + key})
+                with urllib.request.urlopen(request, timeout=IN_FORCE_TIMEOUT) as response:
+                    return json.load(response)
+        answer = fetch(f'{IN_FORCE_ROUTE}?venture={venture}')
+        if not isinstance(answer, dict) or not isinstance(answer.get('in_force'), list):
+            return [], 0, 'the engine did not answer with them'
+        more = answer.get('in_force_more') if isinstance(answer.get('in_force_more'), int) else 0
+        return answer['in_force'], more, str(answer.get('in_force_note') or '')
+    except Exception as error:  # noqa: BLE001 - his instructions never stop the floor being read
+        return [], 0, f'the engine could not be reached ({type(error).__name__})'
+
+
+def show_in_force(fmt, venture=IN_FORCE_VENTURE, fetch=None):
+    """His in-force instructions for the maker, on stderr like the every-maker failures (the floor's own text is held
+    byte for byte by tests/floor_bar_test.py). A GitHub Actions log is public, so there only the count is printed."""
+    import os  # noqa: PLC0415
+    rows, more, note = read_in_force(venture, fetch)
+    lines = in_force_lines(rows, fmt, more, words=os.environ.get('GITHUB_ACTIONS') != 'true')
+    if lines:
+        print('\n' + '\n'.join(lines), file=sys.stderr)
+    if note:
+        print(f'\nHis in-force instructions were not all read here: {note}. Control Center\'s get_approved_taste also '
+              'serves them (in_force).', file=sys.stderr)
+
+
 def record_read(fmt, piece=None, path=FLOOR):
     """The read as the piece's preflight receipt (scripts/preflight.py), when a piece is named; never fails the read."""
     try:
@@ -1182,7 +1281,7 @@ def record_read(fmt, piece=None, path=FLOOR):
 
 if __name__ == '__main__':
     try:
-        sys.exit(main())
+        sys.exit(main(in_force=True))
     except BrokenPipeError:
         # Read through a pager or `head`: the reader stopped, which is not a failure.
         sys.exit(0)

@@ -36,6 +36,10 @@
     "thumbnail": {"min_long_edge": 1280},
     "meme": {"min_long_edge": 1080}
   },
+  "finish": {
+    "about": "Three faults of set type the gate reads on the finished picture, whatever correction is being checked (scripts/carousel_layout.py finish_flags): type cut off at the edge of the picture, one word alone on the last line of a block of type, and type outside the safe box. They are recorded on the receipt as `preflight` and shown on the hand-off as flags. They never stop an asset: a reading of pixels can be wrong, and the ruling above stops an asset only for a failed check traced to his own words.",
+    "formats": ["carousel"]
+  },
   "slugs": {
     "graphics.clarity": {"checks": ["sharpness", "text_height", "contrast"], "judge": "Is every element legible at phone size, sharp and clear at a glance?", "formats": ["carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
     "graphics.consistent_tokens": {"checks": ["palette", "fonts"], "judge": "Does every colour and face come from the brand tokens?", "formats": ["carousel", "cover", "thumbnail", "meme", "short_video", "long_video"]},
