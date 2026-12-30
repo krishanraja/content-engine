@@ -13,10 +13,10 @@
   - the energy.
 - **A motion style never picks the captions, the transitions or the camera** (Krish, 13 Nov 2026: "the captions
   should be decoupled from the animation styles").
-- **35 caption styles in the renderer.** The board filters out retired options and respects the look of the piece.
+- **36 caption styles in the renderer.** The board filters out retired options and respects the look of the piece.
   Captions are set in Outfit from 1 Dec 2026 (Ruling, Krish, 2026-12-01: captions in Outfit): `outfit-quiet` and
   `depth-split`, one family a frame, colour by the ground ("Outfit captions" below). That is a v5 cut: a cut in the News Bill, which every new
-  piece takes from 28 Dec 2026, offers three captions in Epunda Slab (see “The News Bill look in a cut” below).
+  piece takes from 28 Dec 2026, offers four captions in Epunda Slab (see “The News Bill look in a cut” below).
   The three depth styles (29 Nov 2026) set type behind his head, on anchor or canvas only.
 - **Captions keep clear of the mark, on every layout** (Ruling, Krish, 2026-11-15: "keep captions clear of the mark").
   Wherever the cut draws the brand mark, full-screen STAGE included, the mark stays where it is, at its size, and
@@ -28,7 +28,7 @@
   per beat (`mark_clearance`) once Codex card `docs/ve/cards/motion-standard/ve-motion-2-mark-clearance.fields.json`
   (card id `ve-motion-2b-mark-clear-every-layout`) builds it. It is not built yet (16 Nov 2026): no `mark_clearance`
   row exists in `ve qc`, so nothing checks this today.
-- **16 drawable motion styles, plus the Creago styles** (a second renderer: below the table). Three of them are taken from Krish's own cuts:
+- **17 drawable motion styles, plus the Creago styles** (a second renderer: below the table). Three of them are taken from Krish's own cuts:
 
 | Motion style | Taken from |
 |---|---|
@@ -88,8 +88,8 @@
 
 | Ingredient | Spec | Props | Drawn by | What it offers |
 |---|---|---|---|---|
-| Motion style | `style.motion.module` | `motion` | `kit/motionProfiles.ts`, `kit/motion-profiles.json`, devices | 16 drawable: `measure-line`, `source-fold`, `swiss-kinetic-type`, `data-story`, `dark-keynote`, `living-ui`, `hud-terminal`, `riso-halftone`, `paper-cutout`, `vertical-captions`, `single-line-drawing`, `line-boil`, `full-visual`, `character-ai-receipts`, `eating-jobs-ladder`, `ai-music-slam`. 9 more need a device of their own: `flat-vector-explainer`, `isometric-world`, `toy-3d`, `shape-morph`, `watercolour-ink`, `pixel-retro`, `film-crt`, `ladder`, `living-screen`. The 15 Creago styles (`renderer: "creago"`, ids `creago-c0NN`, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry no profile: compile writes `{style, renderer, creago_id}` and their pictures arrive as plates drawn on the Creago home computer, composed with the house frame. They are drawable since 3 Dec 2026, when that computer was registered (`config/ve/tools.json` `creago.host`); with no host there, lint refuses them. |
-| Captions | `style.captions.theme`, `.placement` | `captionTheme`, `captionPlacement` | `captions/themes.tsx` and one file each in `captions/styles/`, on `captions/kit.ts` and `captions/draw.tsx` | the 35 styles below |
+| Motion style | `style.motion.module` | `motion` | `kit/motionProfiles.ts`, `kit/motion-profiles.json`, devices | 17 drawable: `speech-only`, `measure-line`, `source-fold`, `swiss-kinetic-type`, `data-story`, `dark-keynote`, `living-ui`, `hud-terminal`, `riso-halftone`, `paper-cutout`, `vertical-captions`, `single-line-drawing`, `line-boil`, `full-visual`, `character-ai-receipts`, `eating-jobs-ladder`, `ai-music-slam`. 9 more need a device of their own: `flat-vector-explainer`, `isometric-world`, `toy-3d`, `shape-morph`, `watercolour-ink`, `pixel-retro`, `film-crt`, `ladder`, `living-screen`. The 15 Creago styles (`renderer: "creago"`, ids `creago-c0NN`, `scripts/ve/creago_bank.py`; Krish, 2026-12-03) carry no profile: compile writes `{style, renderer, creago_id}` and their pictures arrive as plates drawn on the Creago home computer, composed with the house frame. They are drawable since 3 Dec 2026, when that computer was registered (`config/ve/tools.json` `creago.host`); with no host there, lint refuses them. |
+| Captions | `style.captions.theme`, `.placement` | `captionTheme`, `captionPlacement` | `captions/themes.tsx` and one file each in `captions/styles/`, on `captions/kit.ts` and `captions/draw.tsx` | the 36 styles below |
 | Transitions | `style.transitions.kind`, `.lead` | `ingredients.transition`, `.lead` | `kit/ingredients.ts`, `FormatMaster.tsx` | `cut`, `whip`, `push`, `zoom-through`, `flash`, `punch`, `crossfade`. `lead` on the four that travel: the exit leads the entrance |
 | Camera | `style.camera.move`, `.hits`, `.focus` | `ingredients.camera`, `.hits`, `.focus` | `kit/ingredients.ts`, `kit/beatMotion.ts` | `none`, `drift` (the living drift), `phased`, `punch`. Device events kick it: a punch-in, a shake above calm, a cream flash at high. `focus` pushes the graphics layer onto the line a device reports. Every move blurs by its speed, at most 18 px |
 | Energy | `style.energy` | `ingredients.energy` | `kit/ingredients.ts` | `calm`, `medium`, `high`: the handover lasts 16, 10 or 6 frames, and blur, punch, shake and flash scale with it |
@@ -127,7 +127,7 @@ word-mode cut from 18 Nov. Rule 2 is kept only by `podcast` and `art-directed`; 
 the next lands. That is a known gap, listed in the same file as `previous_word_kept: false`, not yet a refusal: a new style, or a
 change to one, is measured again before it is offered.
 
-## All 35 caption styles
+## All 36 caption styles
 
 Choose one with `style.captions.theme`. The words below are what the publish board shows (`config/caption-themes.json`).
 
@@ -167,6 +167,7 @@ Faces named in these rows are each style's own design. A v5 cut with `style.layo
 | `depth-dek` | Depth: word and dek | Big Anton words stand behind his head, and the last word lands in front of him in Fraunces italic. Anchor or canvas only, with the matte. |
 | `depth-chip` | Depth: kicker, hero and chip | A small capital kicker, one huge Fraunces italic word his head can pass in front of, and the last word on a chip in the channel colour or mint. Anchor or canvas only, with the matte. |
 | `outfit-quiet` | Quiet, in Outfit | Two or three words at a time, lower case and small, under his chin in Outfit; the key word is Black and slanted, and the colour follows the wall behind it (ink on pale, cream on dark or busy), with a soft glow and no box. |
+| `news-bill-underline` | The underline | Ink on cream. A short rule in the series colour draws under the one stressed word without moving the type. |
 | `news-bill-column` | The column | The words appear in cream on ink at a steady left margin. A thin rule in the series colour advances underneath as each word arrives. |
 | `news-bill-turn` | The turn | A phrase breaks across two lines. The first and second lines enter from opposite sides and settle on the same centre. |
 | `news-bill-quiet` | Quiet, on a block | Two or three words at a time, lower case, in ink Epunda Slab on one flat block of the series colour; the block reaches out to each word as he says it, and the key word is set heavier. For a cut in the News Bill look only (`style.look`, below). |
@@ -212,12 +213,15 @@ The original quiet caption was tested on the 29 Nov take with `ve lab looks --on
 
 ### Choosing a caption and a motion style
 
-These four optional studies use the existing News Bill faces and series colours. Choose the two layers separately on
-the board or in the spec. A useful test is to mute the opening. Can a new viewer see what the evidence proves,
-and does the spoken line give them a reason to care?
+Use the [visual picker](../../lab/styles/picker/README.md) to audition six News Bill pairings before filming.
+`python3 scripts/ve.py lab picker --out .ve-work/styles.html` builds it. The camera guide shows the raw take
+and the preview shows the crop, captions and motion. The board recommends a companion caption for these motions.
+Each layer still has its own control. Quiet stays the default. Mute the opening and check what the evidence proves.
 
 | What needs to land | Choice | How to use it |
 |---|---|---|
+| One consequential word | The underline | Stress the word once. Give it a beat before the next phrase. |
+| A direct address | Speech only | Use a steady vertical anchor shot, the take’s audio and a timed News Bill caption at the chin. Keep other graphics and camera moves out. |
 | An explanation over busy footage | The column | Give the viewer a steady place to read. The rule moves and the type stays still. |
 | A reversal on a simple shot | The turn | Mark the first or last word for a line of its own. A middle emphasis keeps its neighbours. Long phrases wrap to fit. A heavy picture needs a quieter caption. |
 | A number with a source | Measure line | Cue `enter` and `count_to` on the same visible `kinetic_stat`. A bar shows the fraction only when the dataset supplies a valid whole. |
@@ -233,10 +237,10 @@ For example, a spec showing a licence clause can use these fields inside `style`
 }
 ```
 
-Use `just-him-news-bill-column` or `just-him-news-bill-turn` in `ve lab looks --only` for a private take comparison.
+Use `just-him-news-bill-column`, `just-him-news-bill-turn` or `just-him-news-bill-underline` in `ve lab looks --only` for a private take comparison.
 For motion, use `ve styles` on a window with the matching device. A motion style needs its cues in each full cut.
-Check the opening, the change and the hold at phone size. Use `ve lab covers` for schematic previews of the three
-captions and both motions. These studies await review. Their board sample links stay empty until the files are approved and filed.
+Check the opening, the change and the hold at phone size. Use `ve lab covers` for schematic previews of the four
+captions and three motions. These studies await review. Their board sample links stay empty until the files are approved and filed.
 
 ## Outfit captions, one family a frame, colour by the ground (1 Dec 2026)
 

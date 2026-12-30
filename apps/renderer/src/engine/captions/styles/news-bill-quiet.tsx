@@ -99,6 +99,8 @@ export function billLayout(words: string[], key: number, box: Box, aspect: Engin
   // If a deliberate break would make the type tiny, use the normal balanced wrap instead.
   const turn = theme === 'news-bill-turn' && words.length > 1
   const split = key === 0 ? 1 : key === words.length - 1 || (key < 0 && !isStop(words.at(-1)!)) ? words.length - 1 : -1
+  // Leave a clear gap below descending letters for the key word's rule, even on the first of two lines.
+  const extraGap = theme === 'news-bill-underline' ? 0.16 : 0
   const fits = (s: number) => {
     const measure = box.width - 2 * PAD.x * s
     let rows = rowsAt(words, key, s, measure)
@@ -108,14 +110,15 @@ export function billLayout(words: string[], key: number, box: Box, aspect: Engin
       if (pair.every(row => rowWidth(words, row, key, s) <= measure)) rows = pair
     }
     const width = Math.max(...rows.map((r) => rowWidth(words, r, key, s))) + 2 * PAD.x * s
-    return { size: s, rows, width, height: billBlockHeight(rows.length, s), ok: rows.length <= 2 && width <= box.width && billBlockHeight(rows.length, s) <= box.height }
+    const height = billBlockHeight(rows.length, s) + (rows.length - 1) * extraGap * s
+    return { size: s, rows, width, height, ok: rows.length <= 2 && width <= box.width && height <= box.height }
   }
   const done = ({ size, rows, width, height }: ReturnType<typeof fits>) => ({ size, rows, width, height,
     blocks: rows.map((row, r): BillRow => {
       const own = rowWidth(words, row, key, size) + 2 * PAD.x * size
       let x = PAD.x * size
       const ends = row.map((i, j) => { x += (j ? size * GAP : 0) + wordWidth(words[i]!, i === key, size); return j === row.length - 1 ? own : x + PAD.x * size })
-      return { words: row, left: (width - own) / 2, top: r * size * (1 + ROW_GAP), width: own, height: billBlockHeight(1, size), ends }
+      return { words: row, left: (width - own) / 2, top: r * size * (1 + ROW_GAP + extraGap), width: own, height: billBlockHeight(1, size), ends }
     }) })
   if (turn) {
     for (let s = max; s >= Math.max(MIN_SIZE, max * 0.64); s -= 2) {
@@ -132,7 +135,7 @@ export function billLayout(words: string[], key: number, box: Box, aspect: Engin
   return done(at)
 }
 
-export const BLOCK_THEMES = ['news-bill-quiet', 'news-bill-column', 'news-bill-turn'] as const
+export const BLOCK_THEMES = ['news-bill-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline'] as const
 type BillTheme = typeof BLOCK_THEMES[number]
 
 const billCaption = (theme: BillTheme): Draw => (props, frame) => {
@@ -140,16 +143,21 @@ const billCaption = (theme: BillTheme): Draw => (props, frame) => {
   const { page } = live, box = billBox(props, theme), kw = quietKey(page)
   const words = page.words.map((w) => quietCase(w.text))
   const column = theme === 'news-bill-column'
+  const underline = theme === 'news-bill-underline'
   const { size, width, height, blocks } = billLayout(words, kw, box, props.aspect, theme)
   const left = (b: BillRow) => column ? 0 : b.left
   const t = props.tokens
   const said = (i: number) => frame >= page.words[i]!.atFrame - 1
   const px = (n: number) => Math.round(n * 100) / 100
+  const wordLeft = (b: BillRow, j: number, wide: number) => px(left(b) + b.ends[j]! - PAD.x * size - wide)
+  const keyRow = underline ? blocks.find(b => b.words.includes(kw)) : undefined
+  const keyCue = page.words[kw]?.atFrame ?? Infinity
+  const keyWidth = keyRow ? wordWidth(words[kw]!, true, size) : 0
   return root(theme, box, (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: column ? 'flex-start' : 'center', alignItems: 'center' }}>
       <div data-bill-block style={{ position: 'relative', flex: 'none', width: px(width), height: px(height) }}>
         {/* The grounds first, so a second line's block never covers the tails of the first line's letters. */}
-        {blocks.map((b, r) => {
+        {underline ? <div data-bill-ground style={{ position: 'absolute', inset: 0, background: t.cream }} /> : blocks.map((b, r) => {
           const reached = b.words.filter(said).length
           if (!reached) return null
           const end = b.ends[reached - 1]!
@@ -162,12 +170,15 @@ const billCaption = (theme: BillTheme): Draw => (props, frame) => {
               width: px(from + progress * (end - from)), background: t.channel }} />}
           </div>
         })}
+        {keyRow && frame >= keyCue && <div data-bill-underline style={{ position: 'absolute', height: 3, background: t.channel,
+          left: wordLeft(keyRow, keyRow.words.indexOf(kw), keyWidth), top: px(keyRow.top + (PAD.top + 1.07) * size),
+          width: px(keyWidth * outCubic(since(frame + 1, keyCue, props.fps) / 0.18)) }} />}
         {blocks.map((b) => b.words.map((i, j) => {
           const w = page.words[i]!, key = i === kw, shown = said(i)
           const wide = wordWidth(words[i]!, key, size)
           const rest = 1 - outCubic(since(frame, w.atFrame, props.fps) / 0.18)
-          const rise = column ? 0 : rest * size * 0.1
-          return <span key={i} data-bill-key={key || undefined} style={{ position: 'absolute', left: px(left(b) + b.ends[j]! - PAD.x * size - wide),
+          const rise = column || underline ? 0 : rest * size * 0.1
+          return <span key={i} data-bill-key={key || undefined} style={{ position: 'absolute', left: wordLeft(b, j, wide),
             top: px(b.top + PAD.top * size), width: px(wide), height: size, whiteSpace: 'nowrap', fontFamily: SLAB_FONT, fontSize: size,
             lineHeight: 1, fontWeight: key ? BILL_KEY_WEIGHT : BILL_WEIGHT, letterSpacing: `${BILL_TRACKING_EM}em`,
             fontVariantNumeric: 'lining-nums', color: column ? t.cream : t.ink, visibility: shown ? 'visible' : 'hidden', opacity: shown ? 1 : 0,
@@ -181,6 +192,7 @@ const billCaption = (theme: BillTheme): Draw => (props, frame) => {
 export const newsBillQuiet = billCaption('news-bill-quiet')
 export const newsBillColumn = billCaption('news-bill-column')
 export const newsBillTurn = billCaption('news-bill-turn')
+export const newsBillUnderline = billCaption('news-bill-underline')
 
 /** Themes that carry their own flat ground: no halo is laid over them (BrandFrame TAKE_HALO), since a shadow round a
  *  flat block is exactly what the look leaves out. */

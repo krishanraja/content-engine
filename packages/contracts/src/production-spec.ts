@@ -319,7 +319,7 @@ export const ProductionSpecV2Schema = z.object({
     // in to the engine, so future productions can select from them"). Names as apps/renderer/src/engine/captions/names.ts.
     caption_theme: z.enum(['pop', 'karaoke', 'kinetic-01', 'kinetic-02', 'hustle', 'grape', 'beast', 'poppin', 'aarit',
       'soft-ai', 'gaming-stream', 'simple-one-word', 'podcast', 'art-directed', 'cinematic', 'slam', 'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
-      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-quiet']).optional(),
+      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline', 'news-bill-quiet']).optional(),
     title: z.string().min(3).max(48).optional(),
     // The logo rule (config/brand-palette.json logo_rule: no logo in a cut's body, only on the title frame and the close)
     // applied to a piece ahead of the rule's date, on Krish's word for that piece (Tue 17, 18 Nov 2026: "we have a strict
@@ -357,7 +357,7 @@ export const ProductionSpecV2Schema = z.object({
     // should be decoupled from the animation styles"). captions wins over brand.caption_theme.
     captions: z.object({ theme: z.enum(['pop', 'karaoke', 'kinetic-01', 'kinetic-02', 'hustle', 'grape', 'beast', 'poppin', 'aarit',
       'soft-ai', 'gaming-stream', 'simple-one-word', 'podcast', 'art-directed', 'cinematic', 'slam', 'georgia-build', 'stair-flash', 'tuck-stack', 'anchor-quote', 'rack-focus', 'flip-hinge', 'slice', 'slot-roll', 'receipt-chip', 'ink-block', 'mint-word', 'house-v5',
-      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-quiet']),
+      'depth-split', 'depth-dek', 'depth-chip', 'outfit-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline', 'news-bill-quiet']),
       placement: z.enum(['lower', 'centre', 'upper', 'seam', 'chin']).optional(), reason: z.string().min(1) }).strict().optional(),
     // lead: the exit leads the entrance, on a handover that travels (docs/ve/INGREDIENTS.md, 15 Nov 2026).
     transitions: z.object({ kind: z.enum(['cut', 'whip', 'push', 'zoom-through', 'flash', 'punch', 'crossfade']), lead: z.boolean().optional(), reason: z.string().min(1) }).strict()

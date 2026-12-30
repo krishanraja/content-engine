@@ -548,7 +548,7 @@ def _too_wide(row: dict, aspect: str, emphasis=()) -> bool:
 # or three (the Skool x Jack Roberts reference Krish liked on 1 Dec 2026: 2 to 3 words at a time on his chest).
 # news-bill-quiet, the News Bill look's caption, pages the same way: two or three words on its block (the approved
 # pictures, 25 Dec 2026: "they gamed it", "ranked by AI use").
-BILL_CAPTIONS = ('news-bill-quiet', 'news-bill-column', 'news-bill-turn')
+BILL_CAPTIONS = ('news-bill-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline')
 CAPTION_MAX_WORDS = {'outfit-quiet': 4, **dict.fromkeys(BILL_CAPTIONS, 4)}
 # ...and set three as the rule: a fourth word only where the reading asks for it (a page ending on its emphasised word,
 # "that you haven't read"), at this cost; and an emphasised word not last on its page costs EMPHASIS_INSIDE, so the

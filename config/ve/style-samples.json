@@ -19,6 +19,7 @@
     "line-boil": "",
     "measure-line": "",
     "source-fold": "",
+    "speech-only": "",
     "living-ui": "",
     "paper-cutout": "",
     "riso-halftone": "",
@@ -60,6 +61,7 @@
     "outfit-quiet": "",
     "news-bill-column": "",
     "news-bill-turn": "",
+    "news-bill-underline": "",
     "news-bill-quiet": ""
   },
   "staging": {
@@ -93,6 +95,7 @@
       "line-boil": "The style lab's render of line-boil on the pinned take (ve lab render --only line-boil), on a home computer, then filed in Drive.",
       "measure-line": "An original motion study for kinetic_stat. The StyleStill cover is for private review.",
       "source-fold": "An original motion study for quote_card. The StyleStill cover is for private review.",
+      "speech-only": "A fixed shot with captions beneath the chin. The StyleStill cover is for private review.",
       "living-ui": "The style lab's render of living-ui on the pinned take (ve lab render --only living-ui), on a home computer, then filed in Drive.",
       "paper-cutout": "The style lab's render of paper-cutout on the pinned take (ve lab render --only paper-cutout), on a home computer, then filed in Drive.",
       "riso-halftone": "The style lab's render of riso-halftone on the pinned take (ve lab render --only riso-halftone), on a home computer, then filed in Drive.",
@@ -134,6 +137,7 @@
       "outfit-quiet": "The board's sample waits for its own StyleStill cover: a cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-outfit is for his rating only.",
       "news-bill-column": "The StyleStill cover is for private review. The ve lab looks render just-him-news-bill-column is for his rating only.",
       "news-bill-turn": "The StyleStill cover is for private review. The ve lab looks render just-him-news-bill-turn is for his rating only.",
+      "news-bill-underline": "The StyleStill cover is for private review. The ve lab looks render just-him-news-bill-underline is for his rating only.",
       "news-bill-quiet": "The News Bill look's default caption. Its StyleStill cover is for private review. A cut of his take is never an example on the board (Krish, 2026-11-16). The ve lab looks render just-him-news-bill is for his rating only."
     },
     "staging": {
@@ -171,6 +175,7 @@
       "line-boil": "/api/board/sign-offs?file=1e4rY1aew-7H_i20kFmu9uk0K3fJQSriK",
       "measure-line": "",
       "source-fold": "",
+      "speech-only": "",
       "living-ui": "/api/board/sign-offs?file=1kl9OYNeMvR8PayNgE9Clw9QBu0ISW97x",
       "paper-cutout": "/api/board/sign-offs?file=1EY4BdP1VvzRXveXKuMODJ0PspJ-NiACD",
       "riso-halftone": "/api/board/sign-offs?file=1X0LGy4QkGhUnIyTvG04yIWVbtehSq9d4",
@@ -228,6 +233,7 @@
       "outfit-quiet": "",
       "news-bill-column": "",
       "news-bill-turn": "",
+      "news-bill-underline": "",
       "news-bill-quiet": ""
     }
   },

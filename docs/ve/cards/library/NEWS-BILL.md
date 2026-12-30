@@ -824,9 +824,9 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 ## In a cut
 
 `style.look: "news-bill"` in the spec, and only that, gives a cut this look (`ve lint` asks every new spec to name its look): its default quiet caption (`news-bill-quiet`) and its
-landing card. The column and The turn are optional alternatives within the same look
+landing card. The column, The turn and The underline are optional alternatives within the same look
 ([choosing a caption and a motion style](../../INGREDIENTS.md#choosing-a-caption-and-a-motion-style)).
-Both `ve lint` and compile refuse any of the three on a v5 piece. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
+Both `ve lint` and compile refuse any of the four on a v5 piece. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
 question as a bill. On the tall frame its words keep to x 100 to 860 and end by y 1320, clear of every button and caption
 in `config/channel-safe-zones.json`. The band stands over his hair or at least 80 px under his chin, by the beat's own face
 box. That box stops near his hairline, so over his head the band leaves a fifth of the box's height clear. Where little

@@ -25,6 +25,8 @@ export const MotionProfileSchema = z.object({
   onTwos: z.boolean(),
   /** Device-specific motion for a sourced figure or a quotation. Captions remain an independent choice. */
   evidence: z.enum(['measure-line', 'source-fold']).optional(),
+  /** The speaker stays in frame. Only the timed captions move. */
+  speechOnly: z.literal(true).optional(),
   camera: z.object({
     kind: z.enum(['none', 'push', 'zoomToFocus', 'followPen']),
     scaleTo: z.number().positive(),

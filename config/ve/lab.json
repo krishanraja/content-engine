@@ -804,6 +804,28 @@
         }
       },
       {
+        "id": "just-him-news-bill-underline",
+        "cut": "short",
+        "kind": "spec",
+        "title": "Just him, The underline in the News Bill, no devices",
+        "override": {
+          "style.layout.mode": "house",
+          "style.look": "news-bill",
+          "style.captions.theme": "news-bill-underline",
+          "style.captions.placement": "chin"
+        },
+        "devices": false,
+        "takes": [
+          "wide-1129",
+          "close-1128",
+          "walk-1129"
+        ],
+        "sample": {
+          "layer": "captions",
+          "id": "news-bill-underline"
+        }
+      },
+      {
         "id": "just-him-news-bill",
         "cut": "short",
         "kind": "spec",

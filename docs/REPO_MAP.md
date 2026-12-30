@@ -5667,6 +5667,7 @@ Run a Vercel serverless handler locally against the real environment.
 
 ### `apps/renderer/src/engine/FormatMaster.tsx`
 
+- `export { FACE_LIFT, faceLift } from './kit/faceLift'`
 - `function backdropFocus(beats: readonly EngineBeat[], beat: EngineBeat, frame: number): number`
 - `function anchorScrim(staging: { region: Box } | undefined, beat: EngineBeat, mode: string | undefined, tokens: EngineRe…`
 - `function beatStaging<S extends { region: Box }>(staging: S, beat: Pick<EngineBeat, 'deviceRegion'>): S`
@@ -5674,8 +5675,6 @@ Run a Vercel serverless handler locally against the real environment.
 - `function anchorSlots(uses: readonly string[], isProp: (id: string) => boolean, staging: { region: Box; props?: Box[] | …`
 - `function titleWordmark(props: EngineRenderProps)`
 - `function FormatMaster({ stem = true, ...props }: EngineRenderProps & { stem?: boolean })`
-- `const FACE_LIFT`
-- `function faceLift(aspect: string, windowed: number): number`
 
 ### `apps/renderer/src/engine/VeCut.tsx`
 
@@ -5811,6 +5810,7 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 - `const newsBillQuiet`
 - `const newsBillColumn`
 - `const newsBillTurn`
+- `const newsBillUnderline`
 - `const ownGround = (theme: string | undefined) =>`
 
 ### `apps/renderer/src/engine/captions/styles/outfit-quiet.tsx`
@@ -7024,6 +7024,13 @@ Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
 - `function shareOfWhole({ value, target, denominator }: Stat): number | null`
 - `function MeasureLine({ bill = houseLook() === 'news-bill', box, tokens, aspect, stat, enter, figures, ghost }: Sheet & …`
 - `function SourceFold({ bill = houseLook() === 'news-bill', box, tokens, aspect, quote }: Sheet & { quote: Quote })`
+
+### `apps/renderer/src/engine/kit/faceLift.ts`
+
+His full-frame take on a tall cut is framed FACE_LIFT from its bottom edge, so his face sits about 85 px higher and
+
+- `const FACE_LIFT`
+- `function faceLift(aspect: string, windowed: number): number`
 
 ### `apps/renderer/src/engine/kit/flags.tsx`
 

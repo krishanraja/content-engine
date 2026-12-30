@@ -82,7 +82,7 @@ class LookInACutTest(unittest.TestCase):
         self.assertFalse([p for p in ve_lint.motion_lints(plain) if p.startswith('captions.look ')])
 
     def test_news_bill_options_follow_the_look_and_preserve_the_transcript(self):
-        for theme in ('news-bill-column', 'news-bill-turn'):
+        for theme in ('news-bill-column', 'news-bill-turn', 'news-bill-underline'):
             for via_board in (True, False):
                 spec, words = fixture()
                 style = spec.setdefault('style', {})

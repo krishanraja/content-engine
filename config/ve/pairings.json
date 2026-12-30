@@ -1,0 +1,56 @@
+{
+  "schema": "ve-pairings/1",
+  "pairings": [
+    {
+      "id": "key-word", "name": "Key word", "theme": "news-bill-underline", "motion": "speech-only", "accent": "lilac",
+      "reason": "A single underline follows the word that matters. Your face stays in view throughout.",
+      "delivery": "Lean on the word that changes the meaning. Give it a beat before you carry on.",
+      "lines": [["read the", 0], ["small print", 1], ["before you", 0], ["sign anything", 0]],
+      "refs": [20,47,"orange_ink"],
+      "layouts": {"9:16":{"mode":"anchor","placement":"chin"}}
+    },
+    {
+      "id": "show-the-number", "name": "The number", "theme": "news-bill-column", "motion": "measure-line", "accent": "butter",
+      "reason": "The bar and figure move together. A steady left edge makes the spoken explanation easy to follow.",
+      "delivery": "Say the number once. Pause for a second so the viewer can read the bar. Keep the source and total handy.",
+      "lines": [["of a hundred", 2], ["just twelve", 1], ["were cleared", 1], ["for release", 1]],
+      "stat": {"value":12,"denominator":100,"unit":"tracks cleared","source":"Sample rights register"},
+      "refs": [7,36,"two_tone"],
+      "layouts": {"9:16":{"mode":"band","placement":"seam"},"16:9":{"mode":"band","placement":"seam"}}
+    },
+    {
+      "id": "the-reversal", "name": "The reversal", "theme": "news-bill-turn", "motion": "speech-only", "accent": "coral",
+      "reason": "Two short lines settle from opposite sides. The second line gets the turn of the story to itself.",
+      "delivery": "Pause before the punchline. Look straight at the lens and hold still as you land it.",
+      "lines": [["the price", 1], ["went down", 1], ["the bill", 1], ["went up", 1]],
+      "refs": [10,48,"two_tone"],
+      "layouts": {"9:16":{"mode":"anchor","placement":"chin"}}
+    },
+    {
+      "id": "in-writing", "name": "In writing", "theme": "news-bill-quiet", "motion": "source-fold", "accent": "mint",
+      "reason": "The source appears first. A quiet caption leaves the quoted words easy to pick out.",
+      "delivery": "Explain why the clause matters in your own words. Allow two seconds to read the original. Bring the exact quote and source.",
+      "lines": [["one photo", 1], ["one campaign", 1], ["what about", 0], ["next year?", 1]],
+      "quote": {"label":"Sample licence","text":"“One campaign only.”"},
+      "refs": [17,49,"paper_cut"],
+      "layouts": {"9:16":{"mode":"band","placement":"seam"},"16:9":{"mode":"band","placement":"seam"}}
+    },
+    {
+      "id": "straight-talk", "name": "Straight talk", "theme": "news-bill-quiet", "motion": "speech-only", "accent": "butter",
+      "reason": "One colour block grows as you speak. Nothing else competes with your expression.",
+      "delivery": "Speak to one person. Keep your shoulders relaxed and leave a moment of silence at each end.",
+      "lines": [["would you", 0], ["take the job?", 2], ["I nearly", 1], ["said yes", 1]],
+      "refs": [4,50,"black_stage"],
+      "layouts": {"9:16":{"mode":"anchor","placement":"chin"}}
+    },
+    {
+      "id": "the-drop", "name": "A price drop", "theme": "news-bill-underline", "motion": "measure-line", "accent": "lilac",
+      "reason": "The first figure stays visible as the second lands. An underline picks out the consequence below.",
+      "delivery": "Name the old figure first. Leave a beat, then give the new figure in the same unit. Bring both readings and their source.",
+      "lines": [["last month", 0], ["it was eighty", 2], ["now it’s", 0], ["just twenty", 1]],
+      "stat":{"before":80,"value":20,"denominator":null,"unit":"pounds per month","source":"Sample price list"},
+      "refs": [19,23,"blueprint"],
+      "layouts": {"9:16":{"mode":"band","placement":"seam"},"16:9":{"mode":"band","placement":"seam"}}
+    }
+  ]
+}

@@ -176,8 +176,8 @@ describe('news-bill-quiet, the News Bill caption', () => {
   })
 
   it('can draw a private style cover for each News Bill option', () => {
-    expect(STILL_CAPTIONS).toEqual(expect.arrayContaining(['news-bill-quiet', 'news-bill-turn', 'news-bill-column']))
-    expect(STILL_CAPTIONS).toHaveLength(31)
+    expect(STILL_CAPTIONS).toEqual(expect.arrayContaining(['news-bill-quiet', 'news-bill-turn', 'news-bill-column', 'news-bill-underline']))
+    expect(STILL_CAPTIONS).toHaveLength(32)
   })
 })
 
@@ -211,7 +211,7 @@ describe('the look switch (house/geometry.ts setHouseLook)', () => {
 
 describe('News Bill alternatives', () => {
   const cue = page(['the', 'fee', 'doubled'], 2)
-  it.each(['news-bill-column', 'news-bill-turn'] as const)('%s holds the spoken text and clears the whole page on time', theme => {
+  it.each(['news-bill-column', 'news-bill-turn', 'news-bill-underline'] as const)('%s holds the spoken text and clears the whole page on time', theme => {
     const p = { ...props([cue]), captionTheme: theme }
     const paint = THEMES[theme]
     expect(ownGround(theme)).toBe(true)
@@ -234,6 +234,34 @@ describe('News Bill alternatives', () => {
       }
       expect(() => billLayout(['W'.repeat(100)], 0, box, aspect, theme)).toThrow(/does not fit/)
     }
+  })
+
+  it.each([
+    [['the', 'fee', 'doubled'], 2],
+    [['sixty', 'trillion', 'tokens', 'counted'], 1],
+    [['sixty', 'trillion', 'tokens', 'counted'], 3],
+  ] as [string[], number][])('underlines only the spoken key on a fixed cream page for %j at index %i', (texts, index) => {
+    const phrase = page(texts, index), start = phrase.words[index]!.atFrame
+    const paint = (frame: number) => THEMES['news-bill-underline'](props([phrase]), frame)
+    const rule = (frame: number) => all(paint(frame)).find(e => e.props['data-bill-underline'])?.props.style
+    const final = paint(50), words = spans(final).map(s => s.props.style)
+    const key = words[index]
+    expect(grounds(paint(0))).toHaveLength(1)
+    expect(grounds(paint(0))[0].props.style).toMatchObject({ inset: 0, background: base.tokens.cream })
+    expect(block(paint(0)).props.style).toEqual(block(final).props.style)
+    expect(key.color).toBe(base.tokens.ink)
+    expect(rule(start - 1)).toBeUndefined()
+    expect(rule(start).width).toBeGreaterThan(0)
+    expect(rule(start).width).toBeLessThan(key.width)
+    expect(rule(50)).toMatchObject({ height: 3, background: base.tokens.channel, left: key.left, width: key.width })
+    expect(rule(50).top).toBeGreaterThan(key.top + key.height)
+    const below = words.find(w => w.top > key.top)
+    expect(rule(50).top + 3).toBeLessThan(below?.top ?? block(final).props.style.height)
+  })
+
+  it('leaves an unaccented page free of underlines', () => {
+    const plain = THEMES['news-bill-underline'](props([page(['it', 'is', 'so'])]), 50)
+    expect(all(plain).some(e => e.props['data-bill-underline'])).toBe(false)
   })
 
   it('sets the turn on a separate line, in spoken order, from either end of the phrase', () => {

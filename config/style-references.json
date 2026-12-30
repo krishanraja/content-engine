@@ -1012,6 +1012,20 @@
       "krish_verdict": "untested"
     },
     {
+      "id": "speech-only",
+      "layer": "motion",
+      "name": "Speech only",
+      "how": "The camera stays still. Each word lands below the speaker’s chin as they say it.",
+      "from": "Original News Bill study for direct speech",
+      "fits": "sometimes",
+      "point_types": ["claim"],
+      "formats": ["short_video"],
+      "ve_route": ["captions"],
+      "rules": ["Use a vertical take with the speaker centred.", "Choose a News Bill caption beneath the chin.", "Keep the body of the shot clear of other graphics."],
+      "avoid": ["camera pushes", "cutaways", "charts and overlays"],
+      "krish_verdict": "untested"
+    },
+    {
       "id": "measure-line",
       "layer": "motion",
       "name": "Measure line",

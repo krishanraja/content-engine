@@ -148,7 +148,7 @@ describe('the caption styles on a piece', () => {
   it('offers and recommends the News Bill\'s caption on a new piece, and only there', () => {
     const bill = (extra: Partial<StyleInputs>) => dayStyle(inputs(extra)).captions.options.filter(o => o.id === 'news-bill-quiet').map(o => o.recommended)
     expect(ids(dayStyle(inputs({ date: '2026-12-28' })).captions.options)).toEqual(['news-bill-quiet'])
-    expect(dayStyle(inputs()).captions.options.slice(0, 3).map(o => o.id)).toEqual(['news-bill-quiet', 'news-bill-column', 'news-bill-turn'])
+    expect(dayStyle(inputs()).captions.options.slice(0, 4).map(o => o.id)).toEqual(['news-bill-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline'])
     expect(dayStyle(inputs()).captions.options.find(o => o.id === 'news-bill-quiet')!.why).toMatch(/put everything live/)
     expect(bill({ spec: { piece_id: PIECE, style: { look: 'news-bill' } } })).toEqual([true])
     // A v5 piece is never offered it: dated before the change, or its spec says v5 or, being older than looks, names none.
@@ -162,7 +162,7 @@ describe('the caption styles on a piece', () => {
     expect(stylePick({ piece_id: PIECE, captions: 'news-bill-quiet' }, null)).toEqual({ captions: 'news-bill-quiet' })
   })
 
-  it.each([['news-bill-column', 'source-fold'], ['news-bill-turn', 'measure-line']])(
+  it.each([['news-bill-column', 'source-fold'], ['news-bill-turn', 'measure-line'], ['news-bill-underline', 'measure-line']])(
     'keeps %s and %s independent through planning, picking and sign-off', (captions, motion) => {
       const bank = motionBank(JSON.parse(readFileSync('config/style-references.json', 'utf8')))
       const plan = dayStyle(inputs({ motion: bank, recommendedCaptions: captions, recommendedMotion: motion }))
@@ -178,6 +178,29 @@ describe('the caption styles on a piece', () => {
       const rejected = dayStyle(inputs({ recommendedCaptions: captions, meta: { style: { rejected: { captions: [captions] } } } }))
       expect(ids(rejected.captions.options)).toEqual(['news-bill-quiet'])
     })
+
+  it('uses the picker’s companion caption without changing a pick, rejection or explicit plan', () => {
+    const bank = motionBank(JSON.parse(readFileSync('config/style-references.json', 'utf8')))
+    const model = (extra: Partial<StyleInputs>) => dayStyle(inputs({ motion: bank, recommendedMotion: 'measure-line', ...extra }))
+    const options = model({}).captions
+    expect(ids(options.options)).toEqual(['news-bill-column'])
+    expect(options.options.find(o => o.recommended)?.why).toContain('Measure line')
+    expect(options.picked).toBeNull()
+    expect(ids(model({ recommendedCaptions: 'news-bill-turn' }).captions.options)).toEqual(['news-bill-turn'])
+    const no = model({ meta: { style: { rejected: { captions: ['news-bill-column'] } } } })
+    expect(ids(no.captions.options)).toEqual(['news-bill-quiet'])
+    const comparison = model({ spec: { style: { look: 'news-bill' }, objects: [{ device: 'kinetic_stat', params: { ghost: true } }] } })
+    expect(ids(comparison.captions.options)).toEqual(['news-bill-underline'])
+    const speech = (extra: Partial<StyleInputs>) => model({ recommendedMotion: 'speech-only', formats: ['short_video'], ...extra })
+      .motion.options.find(o => o.id === 'speech-only')
+    expect(speech({})).toMatchObject({ recommended: true, ready: true })
+    expect(speech({ spec: { style: { look: 'news-bill' }, audio: { master: 'vo' } } })).toMatchObject({ recommended: false, ready: false })
+    const face = model({ formats: ['short_video'], recommendedMotion: 'speech-only', recommendedCaptions: 'art-directed',
+      meta: { style: { rejected: { captions: ['news-bill-quiet'] } } } })
+    expect(ids(face.captions.options)).toEqual(['news-bill-underline'])
+    expect(speech({ formats: ['long_video'] })).toMatchObject({ recommended: false, ready: false })
+    expect(speech({ spec: { style: { look: 'v5' } } })).toMatchObject({ recommended: false, ready: false })
+  })
 
   it('recommends his pick, art-directed, with his own words, on a v5 piece, unless he said Not this to it here', () => {
     const s = dayStyle(inputs({ date: '2026-12-25' }))

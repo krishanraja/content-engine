@@ -95,7 +95,7 @@ function sampleFinish(node:React.ReactNode,id:string,p:Palette):React.ReactNode 
 // A trail: earlier frames of the move, laid faintly under the sampled one (the hit behind the landed word).
 const trails:Record<string,number[]> = {'slam':[1]}
 // Themes whose slab is part of the caption: measured with their text, so the slab stays inside the frame.
-const SLABS=new Set(['ink-block','news-bill-quiet','news-bill-column','news-bill-turn'])
+const SLABS=new Set(['ink-block','news-bill-quiet','news-bill-column','news-bill-turn','news-bill-underline'])
 function CaptionSample({id,props,p}:{id:string;props:React.ComponentProps<typeof ArtDirectedCaption>['props'];p:Palette}) {
  const last=props.captions[0]!.words.at(-1)!.atFrame, frame=id in sampleOffsets?last+sampleOffsets[id]!:90
  const draw=(f:number)=>id==='art-directed'?ArtDirectedCaption({props,frame:f}):THEMES[id as Exclude<CaptionThemeName,'art-directed'>](props,f)
@@ -136,9 +136,10 @@ function BillStill({layer,id,p,name,beat,children}:Props & {p:Palette;name:strin
  const tokens = tokensFor(p)
  const sheet = { bill:true, tokens, aspect:'9:16' as const, box:{left:140, top:id==='measure-line'?696:800, width:800, height:580} }
  const caption = layer==='captions'
- const ink = caption ? p.ink : p.paper
- return <AbsoluteFill style={{background:caption?p.paper:p.ink,color:ink,fontFamily:SLAB_FONT}}>
-   {caption && children}
+ const paper = caption || id==='speech-only'
+ const ink = paper ? p.ink : p.paper
+ return <AbsoluteFill style={{background:paper?p.paper:p.ink,color:ink,fontFamily:SLAB_FONT}}>
+   {paper && children}
    <svg width={1080} height={1920} style={{position:'absolute',inset:0}}>
      <text x={60} y={250} fontSize={180} fill={ink} fontFamily={F.display} textLength={960} lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
      <path d="M60 310H1020 M60 1680H1020" stroke={ink} strokeWidth={3}/>
@@ -157,8 +158,13 @@ export function StyleStill({layer,id}:Props) {
  captions:[{fromFrame:0,toFrame:240,words:plan.beat.split(' ').map((text,i)=>({text,atFrame:i*10})),swipeIndex:id==='news-bill-quiet'?1:Math.max(0,plan.beat.split(' ').length-1)}]})
  const name=bank.bank.find(b=>b.id===id&&b.layer===layer)?.name ?? id.replaceAll('-',' ')
  if(plan.palette.startsWith('bill-')) return <BillStill layer={layer} id={id} beat={plan.beat} p={p}
-   name={id==='news-bill-quiet'?'Quiet, on a block':id==='news-bill-turn'?'The turn':id==='news-bill-column'?'The column':name}>
-   <CaptionBackdrop index={captionIndex} p={p} bill/><CaptionSample id={id} props={captionProps} p={p}/>
+   name={id==='news-bill-quiet'?'Quiet, on a block':id==='news-bill-turn'?'The turn':id==='news-bill-column'?'The column':id==='news-bill-underline'?'The underline':name}>
+   {id==='speech-only' ? <>
+     <svg width={1080} height={1920} style={{position:'absolute',inset:0}}>
+       <DrawnPresenter p={{...p,signal:p.ink}} y={365} scale={1.32}/>
+     </svg>
+     {THEMES['news-bill-quiet']({...captionProps,captionTheme:'news-bill-quiet',captionPlacement:'chin'},90)}
+   </> : <><CaptionBackdrop index={captionIndex} p={p} bill/><CaptionSample id={id} props={captionProps} p={p}/></>}
  </BillStill>
  return <AbsoluteFill style={{background:p.ground,overflow:'hidden'}}>
   {layer==='captions'? <><CaptionBackdrop index={captionIndex} p={p}/><CaptionSample id={id} props={captionProps} p={p}/></> : <Art id={id} layer={layer} p={p}/>}

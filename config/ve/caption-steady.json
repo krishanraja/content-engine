@@ -233,6 +233,12 @@
       "previous_word_kept": false,
       "anchor_moves": false
     },
+    "news-bill-underline": {
+      "x_anchor_spread_px": 0,
+      "y_anchor_spread_px": 0,
+      "previous_word_kept": false,
+      "anchor_moves": false
+    },
     "news-bill-quiet": {
       "x_anchor_spread_px": 0,
       "y_anchor_spread_px": 0,

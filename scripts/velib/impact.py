@@ -399,7 +399,10 @@ def plan(spec: dict, cut_id: str, rows: list[dict], words: list[dict], props: di
     out_report = {'hits': 0, 'skipped': {}}
     if report is not None:
         report['impact'] = out_report
-    if spec_cut.get('impact_off'):
+    locked = ((spec.get('style') or {}).get('motion') or {}).get('module') == 'speech-only'
+    if locked and spec_cut.get('impact'):
+        raise ValueError(f'cuts.{cut_id}.impact: speech-only keeps the camera still')
+    if spec_cut.get('impact_off') or locked:
         out_report['off'] = True
         return None
     cut = _Cut(spec, cut_id, rows, words, props, edl, faces, take_frame, fps, cfg)

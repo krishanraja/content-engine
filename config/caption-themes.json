@@ -112,6 +112,9 @@
     "news-bill-turn": [
       "epunda"
     ],
+    "news-bill-underline": [
+      "epunda"
+    ],
     "news-bill-quiet": [
       "epunda"
     ]
@@ -439,6 +442,16 @@
       "Use on a clear talking head when a price, a name or a reversal matters.",
       "Mark the first or last word for its own line. Long phrases wrap to fit.",
       "Keep the picture simple. Avoid a full-frame effect or a 3D object."
+    ]
+  },
+  "news-bill-underline": {
+    "look": "news-bill",
+    "name": "The underline",
+    "line": "Ink on a cream block. A fine line in the series colour draws under the key word as you say it.",
+    "rules": [
+      "Use for a short claim where one word matters.",
+      "Keep the cream block still. Each word appears in its own place.",
+      "Underline only the key word and hold the line until the phrase ends."
     ]
   },
   "news-bill-quiet": {

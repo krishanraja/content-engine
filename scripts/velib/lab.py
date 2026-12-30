@@ -208,6 +208,17 @@ def props_for(look: dict, window: dict, spec: dict) -> dict:
         trial = json.loads(json.dumps(spec))
         trial.setdefault('style', {})['motion'] = {'module': look['module'], 'reason': 'the lab'}
         props['motion'] = motion_props(trial)
+        if (props['motion'].get('profile') or {}).get('speechOnly'):
+            # Audition the pinned take itself, with its real word timings and no graphics from the old cut.
+            if props['aspect'] != '9:16' or not props.get('segments') or not props.get('captions'):
+                raise ValueError('speech-only needs a vertical take with timed captions')
+            for key in ('ingredients', 'impact', 'titleMoment', 'title', 'captionStyle'):
+                props.pop(key, None)
+            props.update(look='news-bill', captionTheme='news-bill-quiet', captionPlacement='chin',
+                         bodyLogo=False, layout={'mode': 'anchor', 'grammar': True}, objects=[], events=[],
+                         beats=[{'id': 'speech', 'role': 'hook', 'layout': 'P1', 'shot': 'anchor', 'uses': [],
+                                 'plate': {'source': 'take'}, 'fromFrame': 0, 'toFrame': props['durationFrames'],
+                                 'transitionOut': 'cut', 'sectionBeat': True}])
     return props
 
 

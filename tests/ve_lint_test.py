@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts' / 'post-pack'))
-from velib.lint import lint, motion_not_drawable, no_name_pattern  # noqa: E402
+from velib.lint import crew_lints, lint, motion_not_drawable, no_name_pattern  # noqa: E402
 
 FIXTURE = json.loads((ROOT / 'fixtures/ve/my-test-19s/spec-v5.json').read_text(encoding='utf-8'))
 
@@ -47,6 +47,78 @@ def mutate(fn) -> dict:
 def whole_tall(spec):
     """Make the tall cut a whole cut (not a proof excerpt) so whole-cut story rules apply."""
     spec['cuts']['proof-tall']['excerpt'] = False
+
+
+class SpeechOnlyTest(unittest.TestCase):
+    def setUp(self):
+        self.spec = copy.deepcopy(FIXTURE)
+        self.spec['audio']['master'] = 'take'
+        self.spec['style'] = {
+            'look': 'news-bill', 'motion': {'module': 'speech-only', 'reason': 'Hold on his face for the question.'},
+            'layout': {'mode': 'anchor'}, 'captions': {'theme': 'news-bill-quiet', 'placement': 'chin'}}
+        del self.spec['cuts']['proof-wide']
+        self.cut = self.spec['cuts']['proof-tall']
+        for beat in self.cut['beats']:
+            beat.update(plate={'source': 'take'}, uses=[], events=[], shot='anchor', layout='P1')
+        self.cut['beats'][-1]['point'] = 'The answer disappears from the screen.'
+
+    def test_no_competing_graphics_or_camera_on_an_excerpt_either(self):
+        self.assertEqual(motion_not_drawable(self.spec), [])
+        style = self.spec['style']
+        for where, change in [
+            (self.spec['audio'], {'master': 'vo'}),
+            (self.spec, {'character': {'cuts': ['proof-tall']}}),
+            (style, {'look': 'v5'}), (style['captions'], {'placement': 'seam'}),
+            (style['captions'], {'theme': 'outfit-quiet'}), (style, {'camera': {'move': 'punch'}}),
+            (style['layout'], {'cuts': {'proof-tall': 'stage'}}), (self.cut, {'aspect': '16:9'}),
+            (self.cut, {'impact': [{'at_w': 0}]}), (self.cut['beats'][0], {'shot': 'cutaway'}),
+            (self.cut['beats'][0], {'uses': ['grid']}), (self.cut['beats'][1], {'plate': {'source': 'none'}}),
+            (self.cut['beats'][1], {'transition_out': 'zoom_out'}), (self.cut['beats'][1], {'why': {'n': 1}}),
+            (self.cut['beats'][0], {'world': {'text': '20'}}), (self.cut['beats'][0], {'chapter': {'mark': 'I'}}),
+        ]:
+            with self.subTest(change=change), patch.dict(where, change):
+                self.assertIn('speech-only', motion_not_drawable(self.spec)[0])
+
+    def test_only_live_caption_cues_count_and_only_on_speech_only(self):
+        expected = {'story.hook_event', 'motion.event_cadence', 'creative.no_repeat'}
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+
+            def problems():
+                return {p.split()[0] for p in crew_lints(self.spec, directory=directory)} & expected
+
+            self.assertEqual(problems(), expected)
+            self.cut['captions']['emphasis'] = [0, 8, 10, 14, 19, 26, 33, 43, 50]
+            self.assertEqual(problems(), set())
+            path = directory / 'words.proof-tall.json'
+            words = json.loads((ROOT / 'fixtures/ve/my-test-19s/words.frames.json').read_text())
+            path.write_text('[]')
+            self.assertEqual(problems(), expected, 'empty alignment cannot fall back to authored marks')
+            path.write_text(json.dumps([dict(w, onset_s=0) for w in words]))
+            self.assertEqual(problems(), expected - {'story.hook_event'}, 'one frame can carry only one cue')
+            path.write_text(json.dumps(words[19:]))
+            self.assertEqual(problems(), expected, 'the alignment wins over missing emphasis words')
+            path.write_text(json.dumps(words))
+            self.assertEqual(problems(), set())
+            self.cut['edit']['remove'] = [{'from_w': 0, 'to_w': 18}]
+            self.assertEqual(problems(), expected, 'deleted words never count')
+            self.cut['edit']['remove'] = []
+            self.spec['style']['motion']['module'] = 'data-story'
+            self.assertEqual(problems(), expected)
+
+    def test_speech_only_compiles_to_timed_words_on_the_take(self):
+        from velib.compile import compile_cut
+        fixture = ROOT / 'fixtures/ve/my-test-19s'
+        self.spec['objects'] = []
+        words = [dict(w, end_s=w['onset_s'] + 0.2) for w in json.loads((fixture / 'words.frames.json').read_text())]
+        for caption in ('news-bill-quiet', 'news-bill-underline', 'news-bill-turn'):
+            self.spec['style']['captions']['theme'] = caption
+            props = compile_cut(self.spec, 'proof-tall', words, fixture, matte=None)
+            self.assertEqual((props['captionTheme'], props['captionPlacement']), (caption, 'chin'))
+            self.assertEqual(props['motion']['profile']['camera']['kind'], 'none')
+            self.assertEqual([w['atFrame'] for p in props['captions'] for w in p['words']], [w['frame'] for w in words])
+            self.assertTrue(props['segments'])
+            self.assertFalse(props['events'] or props['objects'] or props.get('impact'))
 
 
 class FridayFailuresAreRefused(unittest.TestCase):

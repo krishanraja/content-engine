@@ -25,8 +25,10 @@ const types = ['Anton tilted verdict','Plex receipt columns','Anton counter abov
 export const BILL_STILLS = [
  { layer:'captions', id:'news-bill-column', beat:'one photo', palette:'bill-mint' },
  { layer:'captions', id:'news-bill-turn', beat:'which songs', palette:'bill-butter' },
+ { layer:'captions', id:'news-bill-underline', beat:'who gets paid', palette:'bill-lilac' },
  { layer:'captions', id:'news-bill-quiet', beat:'they gamed it', palette:'bill-coral' },
  { layer:'motion', id:'measure-line', beat:'tracks cleared for release', palette:'bill-butter' },
+ { layer:'motion', id:'speech-only', beat:'said yes', palette:'bill-coral' },
  { layer:'motion', id:'source-fold', beat:'The licence covers all future uses.', palette:'bill-mint' },
 ] as const
 export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id) && !selfLit(id))

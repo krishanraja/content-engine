@@ -482,6 +482,20 @@
       "countFrames": 27,
       "note": "From Krish's eating-its-own-jobs cut (Mon 2 Nov, Who trains your 2030 seniors, mon02-tall, sha256 2cdff09a), measured 13 Nov: 3.91 events a second, 20 cuts a minute. One through-line object carries the piece; numbers roll onto it on the enter curve, a slow push holds every panel, every change is a 10-frame crossfade on its word and nothing holds still. The ladder object itself and the butter tray over his chest need devices (through_line card, docs/ve/cards/through-line/) and draw as the house devices until built."
     },
+    "speech-only": {
+      "speechOnly": true,
+      "entrance": { "kind": "rise", "frames": 6, "easing": "enter", "distancePx": 0, "overshootPct": 0 },
+      "stagger": { "frames": 0, "unit": "word" },
+      "exitFrames": 4,
+      "onTwos": false,
+      "camera": { "kind": "none", "scaleTo": 1, "dimOthers": false, "easing": "hero" },
+      "transition": "cut",
+      "typeReveal": { "kind": "word" },
+      "ground": { "kind": "house", "sweepFrames": 0, "texture": "none" },
+      "driftPct": 0.5,
+      "countFrames": 18,
+      "note": "The caption track carries the movement. Device settings are unused on this clean shot."
+    },
     "measure-line": {
       "evidence": "measure-line",
       "entrance": { "kind": "rise", "frames": 6, "easing": "enter", "distancePx": 48, "overshootPct": 0 },
