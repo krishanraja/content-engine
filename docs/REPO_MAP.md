@@ -4532,6 +4532,12 @@ A copy of every row the Monday purge is about to hard-delete.
 
 - `type RepeatRow`
 - `type GateRun`
+- `type InForceRow`
+- `type InForceItem`
+- `const SHARED_VENTURE`
+- `const IN_FORCE_MAX`
+- `function inForceView(rows: InForceRow[], venture: string): { in_force: InForceItem[], in_force_more: number }`
+- `async function readInForce(db: SupabaseClient, venture: string): Promise<{ in_force: InForceItem[], in_force_more: numb…`
 - `const MAX_RUNS`
 - `function latestWholeWeek(rows: Pick<RepeatRow, 'week_start'>[], today: string): string | null`
 - `function repeatView(rows: RepeatRow[], today: string)`
