@@ -94,6 +94,19 @@ export function seedInput(item: Item, id: string, run: string) {
 export function dropHints(row: Record<string, any>) {
   if (row.source_type !== 'inspiration_sweep') return {}
   const label = row.meta?.source_label
+  if (label === 'AI Observatory') {
+    const match = /^observatory:([a-z]+):([1-9]\d*):([1-9]\d*)$/.exec(String(row.source_ref || ''))
+    const held = { inspiration_origin: 'observatory', source_links: [] as string[], verify_primary: true }
+    if (!match || match[2] === match[3]) return held
+    try {
+      const sources = JSON.parse(row.source_snippet)
+      if (!Array.isArray(sources) || sources.length !== 2) return held
+      const urls = match.slice(2).map(id => new URL(sources.find(s => String(s.id) === id).url))
+      if (urls.some(u => u.protocol !== 'https:' || u.username || u.password) ||
+          urls[0]!.hostname === urls[1]!.hostname || !urls.some(u => u.href === row.source_url)) return held
+      return { ...held, observatory_angle: match[1], source_links: urls.map(u => u.href) }
+    } catch { return held }
+  }
   if (label !== 'MYMU weekly' && label !== 'Content seed') {
     return { inspiration_origin: row.meta?.drive_file_id ? 'drive' : row.meta?.newsletter_key ? 'newsletter' : 'sweep' }
   }

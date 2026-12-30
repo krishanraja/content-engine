@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { dropKind, parseDrop, seedInput } from '../../apps/control-plane/api/inspiration/_markdown.js'
+import { dropHints, dropKind, parseDrop, seedInput } from '../../apps/control-plane/api/inspiration/_markdown.js'
 import { buildSources } from '../../apps/control-plane/api/_weekSources.js'
 import { contentEngineAttention } from '../../apps/control-plane/lib/contentEngineSchedule.js'
 
@@ -94,4 +94,15 @@ describe('MYMU uses the existing ideas pool', () => {
     expect(contentEngineAttention([row], now).attention).toEqual([])
     expect(contentEngineAttention([row], new Date(now.getTime() + 4 * 3600000)).attention[0].line).toContain('4 hours')
   })
+})
+
+it('keeps both original reports in comparison order and holds a broken reference', () => {
+  const a = {id: 1, url: 'https://one.example/report'}
+  const b = {id: 2, url: 'https://two.example/findings'}
+  const row = {source_type:'inspiration_sweep', meta:{source_label:'AI Observatory'}, source_ref:'observatory:code:1:2',
+    source_url:b.url, source_snippet:JSON.stringify([b, a])}
+  expect(dropHints(row)).toEqual({inspiration_origin:'observatory', observatory_angle:'code', source_links:[a.url,b.url], verify_primary:true})
+  for (const source_snippet of ['broken', JSON.stringify([b,b]), JSON.stringify([b,{...a,url:'javascript:alert()'}])]) {
+    expect(dropHints({...row,source_snippet})).toMatchObject({source_links:[]})
+  }
 })
