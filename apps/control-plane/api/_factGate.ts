@@ -692,6 +692,8 @@ export function gateStatus(meta: Record<string, any> | null, body: string, optio
   if (meta?.observatory_withdrawn === true) return { ok:false, reason:'New reporting overturned this idea. Hold for editorial review.' }
   const fc = meta?.fact_check as FactCheck | undefined
   if (!fc || fc.version !== FACT_GATE_VERSION) return { ok: false, reason: 'The facts in this piece have not been checked yet. Run the fact check first.' }
+  if (meta?.observatory_revision && !(Date.parse(fc.ran_at) >= Date.parse(meta.observatory_revision)))
+    return { ok:false, reason:'New Observatory evidence arrived after this check. Recheck the current sources.' }
   if (fc.body_hash !== bodyHash(body)) return { ok: false, reason: 'The words changed after the fact check. Run it again on this version.' }
   // Old records may predate the ledger. Where evidence was pinned, use the
   // same additive-source rule as carryForward, including for signed lines.

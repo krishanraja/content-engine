@@ -169,7 +169,7 @@ describe('the one route for carousels, memes, Notes images and off-day voiceover
       return findings(f, text, RETIRED)
     })
     expect(found).toEqual([])
-  })
+  }, 20_000) // Reads every tracked text file on disk, including on a cold cloud checkout.
 
   it('makes none of them in a scheduled job, a headless model run or a template engine', () => {
     const flows = execFileSync('git', ['ls-files', '.github/workflows'], { encoding: 'utf8' }).split('\n').filter(f => /\.ya?ml$/.test(f))
