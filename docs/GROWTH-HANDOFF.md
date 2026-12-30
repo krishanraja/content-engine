@@ -256,6 +256,9 @@ piece's sealed manifest) by word range, cut in and out only in gaps at least
 changed or put out of sync. `render --plan P --out FILE` cuts it; nothing is
 posted. Growth's off-day lane takes the file from there.
 
+`scripts/quick-edit/clip_finder.py` finds the word range: it shortlists the stretches of a long cut that could stand
+alone, and `pick --master` writes this plan. A wide master is refused; its Short is made as a new tall cut on ve.
+
 ## Return a production package
 
 - Source piece identity/version, canonical article/video URLs and claims.

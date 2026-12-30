@@ -498,6 +498,9 @@ after reading a script out loud than I do creating a script."
   step. Finish to publish-ready, filing included, without coming back to
   him; only publishing waits, on his final Approve.
 
+To edit a take by its words, or find Shorts in an approved long cut:
+`.agents/skills/produce-video/references/edit-by-words-and-shorts.md`.
+
 ## 3. Build the kit, once per cut
 
 Use a local work folder per piece, such as `.cache/produce/DATE-SUBJECT`
@@ -881,19 +884,19 @@ its thumbnail. `archive.py` refuses a thumbnail of the wrong shape too.
 
 ## 10. The board and the workbench
 
-Read `.agents/skills/produce-video/references/board-and-workbench.md` before you write or close a board item about the piece, and at the end of the run; it holds this section in full (`idea_id`, `closes_on`, what an item on Krish must carry, the ticks, `WORKBENCH.md` and the link every reply ends with).
+Read `.agents/skills/produce-video/references/board-and-workbench.md` before you write or close a board item about the piece, and at the end of the run (`idea_id`, `closes_on`, what an item on Krish must carry, the ticks, `WORKBENCH.md` and the link every reply ends with).
 
 ## The backup machine
 
-Read `.agents/skills/produce-video/references/backup-machine.md` before running on the backup machine or failing over to it; it holds this section in full.
+Read `.agents/skills/produce-video/references/backup-machine.md` before running on the backup machine or failing over to it.
 
 ## The music
 
-Read `.agents/skills/produce-video/references/music.md` before you choose or lay the licensed music bed from the ledger (step 4); it holds this section in full. House rules it carries: MUSIC_BED.
+Read `.agents/skills/produce-video/references/music.md` before you choose or lay the licensed music bed from the ledger (step 4). House rules it carries: MUSIC_BED.
 
 ## The opening
 
-Read `.agents/skills/produce-video/references/opening.md` before you plan a cut's opening (step 4); it holds this section in full. House rules it carries: HOOK_IS_THE_INTRO (nothing before the hook, ever; the retired INTRO_STING with it).
+Read `.agents/skills/produce-video/references/opening.md` before you plan a cut's opening (step 4). House rules it carries: HOOK_IS_THE_INTRO (nothing before the hook, ever; the retired INTRO_STING with it).
 
 ## Walls
 

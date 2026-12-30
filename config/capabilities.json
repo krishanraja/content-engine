@@ -875,6 +875,32 @@
    "status": "working",
    "proposal": "keep",
    "overlaps": []
+  },
+  {
+   "id": "word-editor",
+   "name": "Edit a recording by its words",
+   "purpose": "A page he opens in his browser to strike words, false starts, fillers and long pauses from a recording's transcript; the cut is made by edit_cut.py, only in clean gaps, or becomes a ve cut's edit.remove. Not yet used on a real edit of his",
+   "stage": "cut",
+   "decided": "post-record",
+   "location": "scripts/quick-edit/word_editor.py",
+   "status": "partial",
+   "proposal": "keep",
+   "overlaps": [
+    "produce-video"
+   ]
+  },
+  {
+   "id": "clip-finder",
+   "name": "Shorts finder",
+   "purpose": "Shortlists the stretches of a long cut that could stand alone as a Short; the session picks by reading, and the pick feeds ve or snackable.py. No Short has been published from it yet",
+   "stage": "cut",
+   "decided": "post-record",
+   "location": "scripts/quick-edit/clip_finder.py",
+   "status": "partial",
+   "proposal": "keep",
+   "overlaps": [
+    "produce-video"
+   ]
   }
  ]
 }
