@@ -3395,6 +3395,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function unclearLine(groups: string[]): string`
 - `function takesPress(pieceId: string, item: string | null = null): Body`
 - `function takesLine(t: TakesIn): string`
+- `function presenterPairing(meta: Body, style: DayStyle | null | undefined, spec: Body | null | undefined, date: string, …`
 - `interface BriefInputs`
 - `function productionBrief(b: BriefInputs): string`
 

@@ -1,3 +1,3 @@
-Status: Reviewed all four Drive files. The News Bill picker links 110 references to six caption and motion pairings, with camera guides and nine tested preset exports. Quiet stays the default.
-Next: Krish to check one five-second take against the eye line and caption position in the picker before recording the full piece.
+Status: Mapped four Drive files and 110 references to six News Bill pairings. The Control Centre Content tab saves both layers in one press. Matching presenter briefs include framing and delivery notes. Quiet remains the default.
+Next: Review one five-second take against the Content tab camera guide before recording the full piece. Release both local changes together after approval.
 North Star check (2026-12-30): holds.
