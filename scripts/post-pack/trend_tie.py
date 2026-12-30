@@ -97,15 +97,14 @@ def trend_findings(ideas, week, status=None, before=None, cfg=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# The AI observatory's weekly reading, as plan-week's gather reads it (control-center src/lib/aiTrends.ts, protocol
-# 1.56.0, a directive's ai_trends). Momentum and counts only: calls are internal only and never reach content (Ruling,
-# Krish, 2026-12-03), so no call, claim, probability, Brier score, summary or note is kept, even from a full reading.
-# Context for finding the trend an option follows, never a trend's source: the gate above still wants a dated https page.
+# Read aggregate momentum, weekly news coverage and current discovery counts. Keep private research,
+# forecasts and scores out of this read. A scored call needs separate publication approval (25 Dec 2026).
+# The authenticated idea pool supplies the editor's research questions, evidence and treatments separately.
+# A trend still needs a dated https source. Missing coverage is unknown.
 #
-# Read from Control Center's read-only route on content-engine's own operator key (GET /api/trends/content-engine,
-# control-center api/trends/[caller].ts): one select, no directive ensured or marked, Cache-Control: no-store. A growth
-# engine's directive is never fetched and its bearer never borrowed. No key, a refusal or a network failure answers
-# not_read with the reason, so the gather goes on and a thin context is said, never silent.
+# GET /api/trends/content-engine on the operator key. If the default Control Center route cannot be reached
+# from the keyed proxy environment, GET /api/trends/planning reads the same counts through the engine.
+# Never borrow a growth engine's bearer. A refusal stays a refusal. The gather can continue with not_read.
 
 ORIGIN = 'https://controlcenter.krishraja.com'
 TOKEN_ENV = 'ENGINE_OPERATOR_TOKEN'

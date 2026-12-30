@@ -531,9 +531,8 @@ def gather(week, call=None, out_dir=None, read=None, ai=None, missions=None):
         # The week's stories from the daily news hub, curated per subsector (Ruling, Krish, 2026-11-26: a thin pool is
         # never an empty board; hub_source). Skipped with its reason when the hub cannot be read.
         'hub': hub_source(wk, read),
-        # The AI observatory's weekly reading, momentum and counts only (trend_tie.read_ai_trends; calls are internal only,
-        # Ruling, Krish, 2026-12-03): context for finding the trend an option follows, never its source. not_read with
-        # its reason when Control Center cannot be read.
+        # Weekly momentum and current discovery counts give context. Verify the original reports on the
+        # idea separately. trend_tie.read_ai_trends records not_read when the counts cannot be read.
         'ai_trends': trend_tie.read_ai_trends(ai),
         # The curation mix in force, read once for the whole run (Ruling, Krish, 2026-12-04: sliders replace the bans; the
         # reader is business leaders broadly, and one curation mix of bucket shares, set by him and versioned, steers
