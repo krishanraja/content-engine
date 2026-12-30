@@ -4213,6 +4213,12 @@
         },
         {
           "file": "apps/renderer/src/engine/FormatMaster.tsx",
+          "contains": "scale(${faceLift(props.aspect, faceState?.windowed ?? 0)})",
+          "how": "the presenter transform uses the shared lift for the current aspect and window position",
+          "test": "npx vitest run apps/renderer/src/engine/faceLift.test.ts"
+        },
+        {
+          "file": "apps/renderer/src/engine/kit/faceLift.ts",
           "contains": "export const FACE_LIFT = 1.1",
           "how": "his full-frame take on a tall cut is framed 1.1x from its bottom edge (face about 85 px higher), easing out into the window",
           "test": "npx vitest run apps/renderer/src/engine/faceLift.test.ts"
