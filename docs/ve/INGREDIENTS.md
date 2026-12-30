@@ -213,10 +213,14 @@ The original quiet caption was tested on the 29 Nov take with `ve lab looks --on
 
 ### Choosing a caption and a motion style
 
-Use the [visual picker](../../lab/styles/picker/README.md) to audition six News Bill pairings before filming.
-`python3 scripts/ve.py lab picker --out .ve-work/styles.html` builds it. The camera guide shows the raw take
-and the preview shows the crop, captions and motion. The board recommends a companion caption for these motions.
-Each layer still has its own control. Quiet stays the default. Mute the opening and check what the evidence proves.
+Plan in **Control Centre → Content → Video styles** (Styles on a phone). From a video, open **Look → Video styles**.
+Play a pairing, then open **Camera guide** and try five seconds of your own take. Check the crop and eye line.
+For a regular series video, check both cuts. The other three pairings need a self-recorded short.
+**Save pairing** sets the motion and captions together for the selected piece. Each layer still has its own
+control. Quiet stays the default. Mute the opening and check what the evidence proves.
+
+The [offline style lab](../../lab/styles/picker/README.md) can also print the recording guide. Changes in that
+copy stay local. The board reads its choices from the piece.
 
 | What needs to land | Choice | How to use it |
 |---|---|---|

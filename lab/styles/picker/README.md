@@ -1,5 +1,11 @@
 # Pick a video style before filming
 
+Use **Control Centre → Content → Video styles** for the weekly plan, or **Look → Video styles** inside a piece.
+Choose the pairing, check the guide and save it on the video. The pairing sets motion and captions in one
+board press. Where the treatment is available, the engine carries the framing notes into the recording brief.
+
+## Offline reference and print copy
+
 Open the generated HTML in a browser. Pick the point the viewer should take away, press Play and switch to
 **Camera guide**. Record five seconds vertically with the lens at eye level. **Try my photo or clip** puts that
 shot behind the guides. Switch to **Cut preview** to check the crop. The words, timing and evidence are examples.
