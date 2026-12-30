@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import { createRepeatGateHandler, inForceView, latestWholeWeek, repeatView, validRuns, IN_FORCE_MAX, MAX_RUNS, type InForceRow, type RepeatRow } from '../../apps/control-plane/api/repeat-gate/index.js'
+import { createRepeatGateHandler, inForceView, latestWholeWeek, repeatView, validRuns, IN_FORCE_MAX, MAX_RUNS, type InForceRow, type RepeatRow, FIRM_SUBJECT_ORIGINS } from '../../apps/control-plane/api/repeat-gate/index.js'
 
 // The repeat gate's routes (scripts/repeat_gate.py reads the first and writes the second), on the engine operator's key.
 // Ruling (Krish, 2026-12-07): the repeat gate stops an asset only when a deterministic check fails for a correction
@@ -103,7 +103,7 @@ describe('GET /api/repeat-gate', () => {
 // that venture the same day, in his exact words). Every instruction below is invented.
 const said = (id: string, venture: string, instruction: string, said_at: string, extra: Partial<InForceRow> = {}): InForceRow =>
   ({ id, venture, instruction, about_kind: 'asset', about_label: 'An invented carousel', about_part: 'the cover', reader: null,
-    scope: {}, why: null, why_origin: 'none', lane: 'production', said_at, said_where: 'an invented session', ...extra })
+    scope: {}, why: null, why_origin: 'none', lane: 'production', said_at, said_where: 'an invented session', about_origin: 'session', ...extra })
 const SAID = [
   said('1', 'publication', 'Invented: keep one idea on a slide.', '2026-12-28T09:00:00Z', { why: 'Invented reason of his.', why_origin: 'krish' }),
   said('2', 'publication', 'Invented: never crop the face.', '2026-12-30T09:00:00Z', { why: 'A guess.', why_origin: 'model_guess' }),
@@ -120,7 +120,7 @@ function withInForce(rows: InForceRow[] | { code: string } | 'throws') {
     if (rows === 'throws') throw new Error('synthetic fault')
     const q: Record<string, unknown> = { table }
     const chain = {
-      select() { return chain },
+      select(columns?: string) { q.columns = columns; return chain },
       in(col: string, v: string[]) { q[`in:${col}`] = v; return chain },
       eq(col: string, v: string) { q[`eq:${col}`] = v; return chain },
       order() { return chain },
@@ -154,6 +154,47 @@ describe('GET /api/repeat-gate, his in-force instructions', () => {
     const view = inForceView(SAID, 'publication')
     expect(view.in_force.find(i => i.instruction.includes('one idea'))!.his_reason).toBe('Invented reason of his.')
     expect(view.in_force.find(i => i.instruction.includes('crop'))!.his_reason).toBeNull()
+  })
+
+  it('says where each subject came from, and marks every subject that is not firm as a guess', () => {
+    const rows = [
+      said('s', 'publication', 'Invented: from the session.', '2026-12-30T09:00:00Z', { about_origin: 'session' }),
+      said('o', 'publication', 'Invented: from the source.', '2026-12-29T09:00:00Z', { about_origin: 'source' }),
+      said('t', 'publication', 'Invented: from the conversation.', '2026-12-28T09:00:00Z', { about_origin: 'transcript' }),
+      said('g', 'publication', 'Invented: guessed.', '2026-12-27T09:00:00Z', { about_origin: 'model_guess' }),
+      said('u', 'publication', 'Invented: origin not read.', '2026-12-26T09:00:00Z', { about_origin: undefined }),
+      said('n', 'publication', 'Invented: no subject.', '2026-12-25T09:00:00Z', { about_label: null, about_part: null, about_origin: 'none' }),
+    ]
+    const view = inForceView(rows, 'publication').in_force
+    expect(view.map(i => i.about_is_guess)).toEqual([false, false, false, true, true, false])
+    expect(view.map(i => i.about_origin)).toEqual(['session', 'source', 'transcript', 'model_guess', null, 'none'])
+    expect(FIRM_SUBJECT_ORIGINS).toEqual(['session', 'source', 'transcript'])
+  })
+
+  it('still serves his instructions from a view that has no subject origin yet, each subject as a guess', async () => {
+    process.env.ENGINE_OPERATOR_TOKEN = TOKEN
+    const { db } = fakeDb(ROWS)
+    const selected: string[] = []
+    const older = { from(table: string) {
+      if (table !== 'taste_in_force') return db.from(table)
+      let columns = ''
+      const chain = {
+        select(c: string) { columns = c; selected.push(c); return chain },
+        in() { return chain }, eq() { return chain }, order() { return chain },
+        limit() {
+          if (columns.includes('about_origin')) return Promise.resolve({ data: null, error: { code: '42703' } })
+          return Promise.resolve({ error: null, data: SAID.filter(r => r.venture === 'publication').map(({ about_origin: _gone, ...r }) => r) })
+        },
+      }
+      return chain
+    } }
+    const res = await get(older)
+    expect(res.statusCode).toBe(200)
+    const body = res.body as { in_force: { instruction: string, about_is_guess: boolean, about_origin: string | null }[], in_force_note?: string }
+    expect(body.in_force.length).toBeGreaterThan(0)
+    expect(body.in_force.every(i => i.about_is_guess && i.about_origin === null)).toBe(true)
+    expect(selected.some(c => c.includes('about_origin'))).toBe(true)
+    expect(selected.some(c => !c.includes('about_origin'))).toBe(true)
   })
 
   it('caps the list and counts the rest', () => {
