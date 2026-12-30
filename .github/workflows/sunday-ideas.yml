@@ -375,7 +375,7 @@ jobs:
 
             Research already filed on this week comes first (sources.json filed_research): read each document whole before
             you look for anything new, as .agents/skills/plan-week/references/sources.md says.
-            Check research_questions and ai_trends.news as that reference describes. Trace both originals, test the rival explanation and file useful research once on the matching open ideas. Keep private text out of logs.
+            Check research_questions and ai_trends.news as that reference describes. For Observatory comparisons reuse the existing idea_ref. Trace both originals, test the rival explanation and file useful research once on the matching open ideas. Keep private text out of logs.
 
             Read every source the gather gives (board_feed.py gather, sources.json) and say each one's count in your
             reply: his answers on the ideas boards of the last eight weeks (outcomes: what he approved, filed, rejected
