@@ -85,9 +85,16 @@ describe('motion style profiles', () => {
   it('draws every motion style a profile can express, and names the nine that need their own device', () => {
     const drawable = bank.filter(style => !style.ve_route.includes('needs_device')).map(style => style.id).sort()
     expect(Object.keys(MOTION_PROFILES).sort()).toEqual(drawable)
-    expect(drawable).toHaveLength(14)
+    expect(drawable).toHaveLength(17)
+    expect(drawable).toEqual(expect.arrayContaining(['measure-line', 'source-fold', 'speech-only']))
     expect([...NEEDS_DEVICE].sort()).toEqual(bank.filter(style => style.ve_route.includes('needs_device')).map(style => style.id).sort())
     expect(NEEDS_DEVICE).toHaveLength(9)
+  })
+
+  it('keeps the speech-only camera still and the caption choice independent', () => {
+    const profile = resolveMotion({ style: 'speech-only' })
+    expect(profile).toMatchObject({ speechOnly: true, camera: { kind: 'none', scaleTo: 1 }, transition: 'cut' })
+    expect(profile?.captions).toBeUndefined()
   })
 
   it('takes a Creago style as props.motion with no profile, and nothing else beside it', () => {

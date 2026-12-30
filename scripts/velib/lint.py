@@ -7,7 +7,7 @@ import math
 import re
 from pathlib import Path
 
-from .common import CONFIG, ROOT, load_json, run
+from .common import picked_caption, CONFIG, ROOT, load_json, run
 
 HEX = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b')
 DIGIT = re.compile(r'\d')
@@ -321,7 +321,94 @@ def motion_not_drawable(spec: dict) -> list[str]:
     if module in table.get('needs_device', []):
         return [f'motion.not_drawable style.motion.module: {module} waits on its own device (kit/motion-profiles.json '
                 'needs_device), so the cut would render in the house motion; pick a style the renderer draws']
+    if module == 'speech-only':
+        return speech_only_problems(spec)
+    evidence = table.get('profiles', {}).get(module, {}).get('evidence')
+    if evidence:
+        return evidence_motion_problems(spec, evidence, style['ve_route'])
     return []
+
+
+def speech_only_problems(spec: dict) -> list[str]:
+    """The only moving text on the take is the spoken line. The title and close remain separate."""
+    from .compile import BILL_CAPTIONS, cut_layout_mode  # noqa: PLC0415
+    style = spec['style']
+    camera = style.get('camera') or {}
+    errors = []
+    if (style.get('look') != 'news-bill' or picked_caption(spec) not in BILL_CAPTIONS
+            or (style.get('captions') or {}).get('placement') != 'chin'):
+        errors.append('select a News Bill caption with placement chin')
+    if (camera.get('move', 'none') != 'none' or camera.get('hits') or camera.get('focus')
+            or (style.get('transitions') or {}).get('kind', 'cut') != 'cut'):
+        errors.append('keep the camera still and cut directly between beats')
+    if (spec.get('audio') or {}).get('master') != 'take':
+        errors.append('use audio.master take so the presenter stays on screen')
+    for cid, cut in spec['cuts'].items():
+        if (cut.get('aspect') != '9:16' or not cut.get('take') or cut_layout_mode(spec, cid) != 'anchor'
+                or cut.get('impact') or spec.get('format') in ('voice-led-pictures', 'why-ladder-v5')):
+            errors.append(f'cuts.{cid} needs a vertical 9:16 anchor take without zooms')
+        if cid in (spec.get('character') or {}).get('cuts', []):
+            errors.append(f'cuts.{cid} cannot include a character track')
+        for i, beat in enumerate(cut['beats']):
+            if (beat.get('uses') or beat.get('events') or beat.get('shot') not in ('anchor', 'title', 'end')
+                    or beat.get('layout') in ('SPLIT', 'WINDOW') or beat.get('face', 'full') != 'full'
+                    or beat.get('plate', {}).get('source') != 'take' or beat.get('transition_out', 'cut') != 'cut'
+                    or any(beat.get(k) for k in ('why', 'landing', 'world', 'chapter', 'cutaway', 'backdrop'))):
+                errors.append(f'cuts.{cid}.beats.{i} must keep the speaker on screen without other graphics')
+    return [f'motion.not_drawable speech-only: {e}' for e in errors]
+
+
+def speech_cues(cut: dict, cut_id: str, title: dict | None, directory: Path | None) -> set[int]:
+    """Count a spoken word once, even when emphasised. Before alignment only authored emphases are known.
+    A held title hides the words between its last cue and the end of its beat."""
+    from . import grammar  # noqa: PLC0415
+    from .compile import _frame  # noqa: PLC0415
+    if directory is None or not (directory / f'words.{cut_id}.json').is_file():
+        cues = set(cut['captions'].get('emphasis', []))
+    else:
+        frames = {}
+        for w, row in sorted((grammar._words(directory, cut_id) or {}).items()):
+            onset = row['onset_s']
+            text = row.get('word') or row.get('text')
+            if (type(onset) in (int, float) and math.isfinite(onset) and onset >= 0
+                    and isinstance(text, str) and text.strip()):
+                frames.setdefault(_frame(onset), w)
+        cues = set(frames.values())
+    for removed in (cut.get('edit') or {}).get('remove', []):
+        cues = {w for w in cues if not removed['from_w'] <= w <= removed['to_w']}
+    if title:
+        end = next((b['span']['to_w'] for b in cut['beats'] if b['span']['to_w'] >= title['to_w']), title['to_w'])
+        cues = {w for w in cues if not title['to_w'] < w <= end}
+    return cues
+
+
+def evidence_motion_problems(spec: dict, evidence: str, devices: list[str]) -> list[str]:
+    """A device-specific style must visibly run in each full cut. A proof excerpt can miss its beat."""
+    matching = {o['obj'] for o in spec.get('objects', []) if o['device'] in devices}
+    count = evidence == 'measure-line'
+    out = []
+    for cut_id, cut in spec.get('cuts', {}).items():
+        if cut.get('excerpt'):
+            continue
+        events = [e for b in cut['beats'] for e in b.get('events', [])
+                  if e['obj'] in matching and e['obj'] in b.get('uses', [])]
+        # Enter and count_to can land on the same word. They must belong to the same object while it is visible.
+        visible = set()
+        for event in sorted(events, key=lambda e: (e['at_w'], e['verb'] != 'enter')):
+            obj, verb = event['obj'], event['verb']
+            if verb == 'enter':
+                visible.add(obj)
+                if not count:
+                    break
+            elif verb == 'exit':
+                visible.discard(obj)
+            elif verb == 'count_to' and obj in visible:
+                break
+        else:
+            cues = 'enter and count_to on the same visible object' if count else 'an enter cue'
+            out.append(f'motion.not_drawable cuts.{cut_id}: {evidence} needs {" or ".join(devices)} with {cues} '
+                       'or its motion will never appear in this cut')
+    return out
 
 
 STEADY_FROM = '2026-11-18'   # the caption rules bind from the day Krish gave them; an earlier piece is not refused mid-piece (F33)
@@ -374,7 +461,7 @@ def motion_lints(spec: dict) -> list[str]:
     # No captions.word_default: it forced brand.captions "word" on face-with-proof while compile turns word mode off the
     # moment a caption style is picked (compile.py, word_mode), so it refused specs for a build that is never drawn.
     day = spec.get('publish_day')
-    picked = ((spec.get('style') or {}).get('captions') or {}).get('theme')
+    picked = picked_caption(spec)
     if (spec['format'] == 'face-with-proof' and spec['brand'].get('captions') != 'word' and not picked
             and not (day and day < REFERENCE_FROM)):
         # A picked caption style draws its own phrase pages (compile turns word mode off), so the rule asks only of a cut
@@ -701,10 +788,12 @@ def clone_voice_lints(spec: dict) -> list[str]:
     return out
 
 
-def crew_lints(spec: dict, history: list[dict] | None = None) -> list[str]:
+def crew_lints(spec: dict, history: list[dict] | None = None, *, directory: Path | None = None) -> list[str]:
     from . import guards
     out: list[str] = (reference_lints(spec) + motion_lints(spec) + guards.spec_lints(spec) + palette_lints(spec)
                       + title_moment_lints(spec) + clone_voice_lints(spec) + synthetic_lints(spec))
+    speech = (((spec.get('style') or {}).get('motion') or {}).get('module') == 'speech-only'
+              and not any(p.startswith('motion.not_drawable') for p in out))
     from . import character
     out.extend(character.spec_lints(spec))  # nothing unless the spec names a character
     from . import designlock
@@ -789,11 +878,17 @@ def crew_lints(spec: dict, history: list[dict] | None = None) -> list[str]:
         # A vertical wins its first two seconds (house rule FIRST_TWO_SECONDS): its first visual event lands by the
         # hook's second word, about 0.8 s at his pace, so the concrete thing and its words are on screen inside a second.
         reach = 1 if vertical_now else 4
-        if not any(e['at_w'] <= first['span']['from_w'] + reach for e in first['events']):
+        title = ((spec.get('title_moment') or {}).get('spans') or {}).get(cut_id)
+        cues = speech_cues(cut, cut_id, title, directory) if speech else set()
+        cue_help = ('. Check the aligned caption words. Before alignment, mark the spoken word indices in '
+                    f'{where}.captions.emphasis.' if speech else '')
+        hook_end = first['span']['from_w'] + reach
+        if (not any(e['at_w'] <= hook_end for e in first['events'])
+                and not any(first['span']['from_w'] <= w <= min(hook_end, first['span']['to_w']) for w in cues)):
             out.append(f'story.hook_event {where}.beats.0: the first visual event must land within the first {reach + 1} words of '
                        'the hook (' + ('by his second word, inside the first second, on a vertical: house rule FIRST_TWO_SECONDS'
                                        if vertical_now else 'about 1.5 s after his first word') +
-                       '; the cut\'s first frame: nothing goes before the hook)')
+                       '; the cut\'s first frame: nothing goes before the hook)' + cue_help)
         roles = [b['role'] for b in beats]
         whole = not cut.get('excerpt')
         if whole and roles.count('payoff') != 1:
@@ -809,18 +904,20 @@ def crew_lints(spec: dict, history: list[dict] | None = None) -> list[str]:
         for index, beat in enumerate(beats):
             at = f'{where}.beats.{index}'
             words = beat['span']['to_w'] - beat['span']['from_w'] + 1
+            cue_count = sum(beat['span']['from_w'] <= w <= beat['span']['to_w'] for w in cues)
             if index and not beat.get('override_reason'):
                 prev = beats[index - 1]
                 new_state = [e for e in beat['events'] if e['verb'] != 'carry']
-                if prev['layout'] == beat['layout'] and prev['uses'] == beat['uses'] and not new_state:
+                if prev['layout'] == beat['layout'] and prev['uses'] == beat['uses'] and not new_state and not cue_count:
                     out.append(f'creative.no_repeat {at}: same layout and devices as the beat before with no new state change')
             if DIGIT.search(beat['point']) and not beat.get('override_reason'):
                 devices = {objects[u]['device'] if u in objects else u.split('@')[0] for u in beat['uses']}
                 if not devices & DATA_DEVICES:
                     out.append(f'creative.decision_engine {at}: the point carries a number, so a data device shows it (kinetic_stat, bar_compare, test_grid, record_card) or give override_reason')
             needed = max(1, math.ceil(words / (WORDS_PER_SECOND * 3)))
-            if beat['role'] not in ('landing',) and len(beat['events']) < needed and not beat.get('override_reason'):
-                out.append(f'motion.event_cadence {at}: {words} words need at least {needed} events (one every 3 s), found {len(beat["events"])}')
+            found = len(beat['events']) + cue_count
+            if beat['role'] not in ('landing',) and found < needed and not beat.get('override_reason'):
+                out.append(f'motion.event_cadence {at}: {words} words need at least {needed} events (one every 3 s), found {found}{cue_help}')
             for j, event in enumerate(beat['events']):
                 obj = objects.get(event['obj'])
                 if obj and event['obj'] not in beat['uses'] and f"{obj['device']}@" not in ' '.join(beat['uses']):
@@ -932,7 +1029,7 @@ def lint(spec_path: Path) -> tuple[dict | None, list[str]]:
     try:
         from . import floor, grammar, harmony, impact, piece_guards  # noqa: PLC0415
         from .retirement import problems as retired_choices
-        return spec, (retired_choices(spec) + impact.spec_lints(spec) + crew_lints(spec) + title_line_lints(spec, spec_path) + guards.pre_critic_lints(spec, spec_path)
+        return spec, (retired_choices(spec) + impact.spec_lints(spec) + crew_lints(spec, directory=ve_dir(spec_path)) + title_line_lints(spec, spec_path) + guards.pre_critic_lints(spec, spec_path)
                       + piece_guards.lints(spec, guards.bind_day(spec), Path(spec_path).parent)
                       + floor.lints(spec, Path(spec_path)) + grammar.lints(spec, Path(spec_path))
                       + harmony.lints(spec))

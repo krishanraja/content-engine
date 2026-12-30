@@ -601,6 +601,12 @@ export function postingStarted(live: Pick<LiveDay, 'steps'>): boolean {
   return step?.state === 'now' && Boolean(step.note)
 }
 
+/** Keep an earlier piece's spec out of both this card's choices and its recording instructions. */
+function pieceSpec(i: ViewInputs, day: PostedDay, id: string): Body | null {
+  const s = i.specs?.[day]
+  return s && (typeof s.piece_id !== 'string' || !UUID.test(s.piece_id) || s.piece_id.toLowerCase() === id) ? s : null
+}
+
 /** One series day (Mon, Wed, Fri): its piece's next step from the record, the lock and the runs. */
 function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayCore {
   const week = i.week, date = dayDate(week, day)
@@ -690,7 +696,7 @@ function seriesDay(i: ViewInputs, day: PostedDay, piece: Body | undefined): DayC
     }),
   }
   // The style choices (contract 1.4.0): a spec on file for another piece is never read as this one's.
-  const spec = (s => (s && (typeof s.piece_id !== 'string' || !UUID.test(s.piece_id) || s.piece_id.toLowerCase() === id) ? s : null))(i.specs?.[day] ?? null)
+  const spec = pieceSpec(i, day, id)
   const points = spec && isObj(spec.style) && Array.isArray(spec.style.points) ? spec.style.points.filter((p): p is string => typeof p === 'string') : []
   path.style = dayStyle({ pieceId: id, meta, formats: SERIES_FORMATS, points: points.length ? points : null, motion: i.motion || [],
     looks: i.formats?.production || [], recommendedLook: path.look.recommended.production?.id ?? null, gate: live.gates.style, spec, date,
@@ -1142,6 +1148,7 @@ export function buildView(i: ViewInputs): WeekView {
   const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, date: i.week, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
   const built = weekModel(days, { week: i.week, notes: i.notes, now: i.now, work: workByScope(i.overlay ?? null),
+    pieceSpec: (day, id) => pieceSpec(i, day, id),
     research: i.overlay ? { docs: researchDocs(i.overlay), elsewhere: i.research_elsewhere ?? {} } : null, today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
     // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
     drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,

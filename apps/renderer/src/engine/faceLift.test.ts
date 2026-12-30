@@ -4,7 +4,8 @@ import { overTake } from './BrandFrame'
 
 describe('his face on a tall cut (Ruling, Krish, 2026-11-19: "Halo + frame me higher")', () => {
   it('frames the full-frame take higher on 9:16 only', () => {
-    expect(faceLift('9:16', 0)).toBeCloseTo(FACE_LIFT)
+    expect(FACE_LIFT).toBe(1.1)
+    expect(faceLift('9:16', 0)).toBeCloseTo(1.1)
     expect(faceLift('16:9', 0)).toBe(1)
   })
   it('eases the lift out as the take shrinks into its window, so the two meet without a jump', () => {

@@ -68,6 +68,14 @@ class Composition(unittest.TestCase):
         self.assertIn('harmony.one_loud_thing', composition.check(loud)[0])
         self.assertIn('harmony.one_heavy_a_beat', composition.check(spec('news-bill-quiet', ['scene_plate', 'toy_object'], together=True))[0])
 
+    def test_board_and_storyboard_themes_are_weighed_in_compile_order(self):
+        cut = spec(None, ['scene_plate'])
+        cut['style']['look'] = 'news-bill'
+        cut['brand'] = {'caption_theme': 'news-bill-turn'}
+        self.assertIn('harmony.one_loud_thing', composition.lints(cut)[0])
+        cut['style']['captions'] = {'theme': 'news-bill-column'}
+        self.assertEqual(composition.lints(cut), [])
+
     def test_one_heavy_picture_a_beat(self):
         two = composition.check(spec('outfit-quiet', ['scene_plate', 'toy_object'], together=True))
         self.assertEqual(len(two), 1)

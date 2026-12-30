@@ -569,6 +569,21 @@ class DistinctOptions(unittest.TestCase):
         rules = styles.distinct_rules()
         typed = {'objects': [{'obj': 'q', 'device': 'query_chip'}], 'beats': [{'uses': ['q']}]}
         self.assertTrue(styles.touches(table['hud-terminal'], typed, rules)[0])
+        speech = table['speech-only']
+        self.assertEqual(styles.signature(speech), ['speech-only'])
+        clean = dict(segments=[{'src': 't.mp4'}], beats=[{'uses': [], 'shot': 'anchor', 'plate': {'source': 'take'}}],
+                     layout={'mode': 'anchor'}, durationFrames=30,
+                     aspect='9:16', look='news-bill', captionTheme='news-bill-quiet', captionPlacement='chin',
+                     captions=[{'words': [{'text': 'yes', 'atFrame': 0}]}])
+        self.assertTrue(styles.touches(speech, clean, rules)[0])
+        for change in (typed, {'captions': []}, {'aspect': '16:9'}, {'segments': []}, {'captionPlacement': 'upper'},
+                       {'beats': []}, {'captions': [{'words': [{'text': 'late', 'atFrame': 30}]}]}):
+            self.assertFalse(styles.touches(speech, {**clean, **change}, rules)[0])
+        for module, device in [('measure-line', 'kinetic_stat'), ('source-fold', 'quote_card')]:
+            self.assertEqual(styles.signature(table[module]), [module])
+            self.assertFalse(styles.touches(table[module], typed, rules)[0])
+            matching = {**typed, 'objects': [{'obj': 'q', 'device': device}]}
+            self.assertTrue(styles.touches(table[module], matching, rules)[0])
         take = {'objects': [{'obj': 'g', 'device': 'test_grid'}], 'beats': [{'uses': ['g']}], 'segments': [{'src': 't.mp4'}]}
         self.assertTrue(styles.touches(table['riso-halftone'], take, rules)[0])
         self.assertFalse(styles.touches(table['riso-halftone'], {**take, 'segments': []}, rules)[0])

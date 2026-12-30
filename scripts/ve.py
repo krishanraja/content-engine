@@ -37,6 +37,8 @@
   python scripts/ve.py lab still treatment|motion|captions <id> --drive <ID> [--file <the jpg>]   the still the board shows on hover
   python scripts/ve.py lab looks [--only <id,...>] [--take <take id,...>] [--scale <s>]   each look of the bank as a 5 s mock on each take
   python scripts/ve.py lab reel [--out <folder>]   one reel of a lab or looks folder, a label card before each clip
+  python scripts/ve.py lab picker --out picker.html [--references <folder>]   build the local pairing selector
+  python scripts/ve.py lab pair <id or export.json> --spec <unsigned spec> --out <new draft.json>
   python scripts/ve.py looks   the looks catalogue: stagings, caption styles, finishes and recipes, each with its sample
   python scripts/ve.py sfx approve --id <id> --words "<his words>" --on <date> --audition <ve>/sfx-audition.json | sfx stage --assets-dir <dir>
   python scripts/ve.py brief <piece> [--cut <cut>]   one brief per plate, with card fields; never dispatches
@@ -1638,6 +1640,22 @@ def cmd_lab(args) -> int:
     any piece (Krish, 4 Nov 2026: "experiment carefully"); the same reel is the engine's regression check."""
     from velib import lab
     try:
+        if args.action == 'picker':
+            if args.target or not args.out:
+                raise ValueError('picker needs --out <file.html> [--references <folder>]')
+            command = ['node', str(ROOT / 'lab/styles/picker/build.mjs'), '--out', args.out]
+            if args.references:
+                command.extend(['--references', args.references])
+            return subprocess.run(command).returncode
+        if args.action == 'pair':
+            from velib import pairings
+            if len(args.target) != 1 or not args.spec or not args.out:
+                raise ValueError('pair needs <id or export.json> --spec <unsigned spec> --out <new draft.json>')
+            draft = pairings.write_draft(args.target[0], Path(args.spec), Path(args.out))
+            print(f've lab pair: unsigned draft at {args.out}. Run ve lint before storyboard review.')
+            if not (draft['style'].get('recipe') or draft['style'].get('experiment')):
+                print('Recipe undecided. Choose a compatible approved recipe or name the experiment before review.')
+            return 0
         cfg = lab.config()
         args.only = [name for given in args.only or [] for name in given.split(',') if name] or None
         if args.action in ('looks', 'reel'):
@@ -3231,8 +3249,10 @@ def main() -> int:
     p.add_argument('--audition', help="the piece's sfx-audition.json he heard the sound in")
     p.set_defaults(fn=cmd_sfx)
     p = sub.add_parser('lab', help='every drawable style and caption look on one window of his pinned take, outside any piece')
-    p.add_argument('action', choices=('render', 'diff', 'record', 'verdict', 'sample', 'stills', 'still', 'covers', 'looks', 'reel'))
-    p.add_argument('target', nargs='*', metavar='NAME', help='still: the layer (treatment, motion or captions) and the id')
+    p.add_argument('action', choices=('render', 'diff', 'record', 'verdict', 'sample', 'stills', 'still', 'covers', 'looks', 'reel', 'picker', 'pair'))
+    p.add_argument('target', nargs='*', metavar='NAME', help='still: layer and id. pair: pairing id or exported JSON')
+    p.add_argument('--references', help='picker: folder of local reference packs')
+    p.add_argument('--spec', help='pair: unsigned News Bill spec to copy into a new draft')
     p.add_argument('--take'); p.add_argument('--brand-dir'); p.add_argument('--out'); p.add_argument('--against')
     p.add_argument('--layer', choices=('motion', 'captions', 'staging', 'finish'))
     p.add_argument('--drive-id', '--drive', dest='drive_id', help='its file id in Drive'); p.add_argument('--clip')

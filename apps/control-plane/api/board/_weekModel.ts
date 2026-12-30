@@ -17,7 +17,7 @@ import { RECORD_MYSELF, audioPresses, soundLine, voiceOf } from './_audio.js'
 import { canonicalUrl, titleNorm } from '../_text.js'
 import { offdayPieceId, videoOffday } from './_offdayPiece.js'
 import { filesVerdict } from './_offdayFinal.js'
-import { productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from './_takesIn.js'
+import { presenterPairing, productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from './_takesIn.js'
 import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './_productionPlan.js'
 import { NOTE_ITEM_KIND, NOTE_ITEM_LABEL, NOTE_PATH, noteView, type NoteRead } from './_note.js'
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
@@ -275,6 +275,8 @@ export interface ModelInputs {
   signedLocks?: string[]
   /** The look choices of a piece on a day that is not its series day, by piece id (_view.ts placedStyles). */
   placedStyles?: Record<string, DayStyle>
+  /** The existing production spec, if this day's file belongs to the piece. Never sent with the view. */
+  pieceSpec?: (day: PostedDay, id: string) => Body | null
   /** His decisions on each approved piece, by piece id (_view.ts weekDecisions; _decisions.ts, F46): every Claude prompt
    *  carries them, and a placed piece's step comes from them. */
   decisions?: Record<string, PieceDecisions>
@@ -1238,14 +1240,17 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   const takes: TakesIn | null = takesInOf(meta) ?? (placed.length ? { confirmed_at: String(placed[0].at || ''), by: 'the take-placing job', since: null,
     files: placed.map(r => ({ name: String(r.path), drive_id: String(r.path), bytes: null, sha256: /([0-9a-f]{64})/.exec(String(r.path))?.[1] ?? null, md5: null, modified: String(r.at || '') })) } : null)
   const promptOf = (line: string, head: string | null) => itemPrompt(m.week, { ...p.base, line }, 'produce', p.offday ? 'motion' : null, null, p.decided, p.reportAs, head) as unknown as PressAction
+  const pairing = presenterPairing(meta, p.style, m.pieceSpec?.(p.base.day, p.pieceId), p.base.date, p.offday, takes)
   if (!takes || !takes.files.length) {
-    const sent = sentNote(scriptsApproval(m.picks || [], p.pieceId))
-    const line = (p.offday ? 'Your script is approved. Record it from your Teleprompter and put the recording in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.'
-      : 'Your scripts are approved. Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox. Then press My takes are in the Inbox.')
-      .replace(/^Your scripts? (is|are) approved\. /, sent ? `${sent} ` : '$&')
+    const approved = scriptsApproval(m.picks || [], p.pieceId)
+    const sent = sentNote(approved) ?? (p.offday ? 'Your script is approved.' : 'Your scripts are approved.')
+    const framing = pairing ? `For “${pairing.name}”, set the camera vertically with the lens at eye level. Centre your face with your eyes ${pairing.motion === 'speech-only' ? 40 : 47}% down the frame. ${pairing.delivery}` : null
+    const recordLine = p.offday
+      ? 'Record it from your Teleprompter and put the recording in the Google Drive folder called Video Engine Inbox.'
+      : 'Record the long video and the short video from your Teleprompter, and put the recordings in the Google Drive folder called Video Engine Inbox.'
+    const line = [sent, framing, recordLine, 'Then press My takes are in the Inbox.'].filter(Boolean).join(' ')
     // His own press sent words no check has seen yet (F49): the next session runs those checks first and reports them to
     // him, so the card's promise is kept (review of F49).
-    const approved = scriptsApproval(m.picks || [], p.pieceId)
     const checksHead = approved?.send === 'sent' && approved.checks ? checksFirst(approved) : null
     const record = itemPrompt(m.week, { ...p.base, line }, 'record', p.offday ? 'motion' : null, null, p.decided, p.reportAs,
       [checksHead, p.recordHead ?? null].filter(Boolean).join('\n\n') || null) as unknown as PressAction
@@ -1280,7 +1285,7 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   const made = m.productionPlans?.[p.pieceId.toLowerCase()] ?? null
   const plan = planView(made, { picks: m.picks || [], run: planRunOf(meta.takes_in), now: m.now ?? new Date() })
   const line = plan ? `${takesLine(takes).replace(/ Next: .*$/, '')} ${String(plan.line)}` : takesLine(takes)
-  const head = productionBrief({ pieceId: p.pieceId, title: p.title, takes, decisions, research: p.read.research, scripts: approval?.texts ?? {}, offday: p.offday,
+  const head = productionBrief({ pieceId: p.pieceId, title: p.title, takes, decisions, research: p.read.research, scripts: approval?.texts ?? {}, offday: p.offday, pairing,
     plan: made ? planBrief(made, swapsOf(m.picks || [], made)) : null })
   const next = promptOf(line, head) as unknown as PromptAction
   // A ready plan asks the one question only he can answer before he copies the prompt (VISUAL_POINTS_ASK): its own

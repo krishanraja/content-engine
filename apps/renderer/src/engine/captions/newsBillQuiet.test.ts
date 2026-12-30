@@ -175,9 +175,9 @@ describe('news-bill-quiet, the News Bill caption', () => {
     expect(haloed('news-bill-quiet')).toBe(false)
   })
 
-  it('has no cover on his board yet, so the covers already there keep their plans', () => {
-    expect(STILL_CAPTIONS as readonly string[]).not.toContain('news-bill-quiet')
-    expect(STILL_CAPTIONS).toHaveLength(28)
+  it('can draw a private style cover for each News Bill option', () => {
+    expect(STILL_CAPTIONS).toEqual(expect.arrayContaining(['news-bill-quiet', 'news-bill-turn', 'news-bill-column', 'news-bill-underline']))
+    expect(STILL_CAPTIONS).toHaveLength(32)
   })
 })
 
@@ -206,5 +206,94 @@ describe('the look switch (house/geometry.ts setHouseLook)', () => {
   it('names no banned face and no italic', () => {
     expect(SLAB_FONT).toMatch(/^"MYMU Epunda Slab"/)
     expect(SLAB_FONT).not.toMatch(/italic/i)
+  })
+})
+
+describe('News Bill alternatives', () => {
+  const cue = page(['the', 'fee', 'doubled'], 2)
+  it.each(['news-bill-column', 'news-bill-turn', 'news-bill-underline'] as const)('%s holds the spoken text and clears the whole page on time', theme => {
+    const p = { ...props([cue]), captionTheme: theme }
+    const paint = THEMES[theme]
+    expect(ownGround(theme)).toBe(true)
+    expect(paint({ ...p, captions: [] }, 0)).toBeNull()
+    const initial = spans(paint(p, 6))
+    const end = spans(paint(p, 52))
+    expect(initial.filter(s => s.props.style.visibility === 'visible').map(s => s.props.children)).toEqual(['the'])
+    expect(initial[0].props.style).toEqual(end[0].props.style)
+    expect(end.map(s => s.props.style.fontWeight)).toEqual([560, 560, 850])
+    expect(end.every(s => s.props.style.fontFamily === SLAB_FONT)).toBe(true)
+    expect(paint(p, 60)).toBeNull()
+    for (const aspect of ['9:16', '16:9'] as const) for (const captionPlacement of ['lower', 'chin', 'upper', 'seam', 'centre'] as const) {
+      const box = billBox({ aspect, captionPlacement }, theme)
+      for (const [texts, key] of PAGES) {
+        const layout = billLayout(texts.map(quietCase), key ?? -1, box, aspect, theme)
+        expect(layout.width).toBeLessThanOrEqual(box.width)
+        expect(layout.height).toBeLessThanOrEqual(box.height)
+        expect(layout.rows.flat()).toEqual(texts.map((_, i) => i))
+        expect(layout.rows.length).toBeLessThanOrEqual(2)
+      }
+      expect(() => billLayout(['W'.repeat(100)], 0, box, aspect, theme)).toThrow(/does not fit/)
+    }
+  })
+
+  it.each([
+    [['the', 'fee', 'doubled'], 2],
+    [['sixty', 'trillion', 'tokens', 'counted'], 1],
+    [['sixty', 'trillion', 'tokens', 'counted'], 3],
+  ] as [string[], number][])('underlines only the spoken key on a fixed cream page for %j at index %i', (texts, index) => {
+    const phrase = page(texts, index), start = phrase.words[index]!.atFrame
+    const paint = (frame: number) => THEMES['news-bill-underline'](props([phrase]), frame)
+    const rule = (frame: number) => all(paint(frame)).find(e => e.props['data-bill-underline'])?.props.style
+    const final = paint(50), words = spans(final).map(s => s.props.style)
+    const key = words[index]
+    expect(grounds(paint(0))).toHaveLength(1)
+    expect(grounds(paint(0))[0].props.style).toMatchObject({ inset: 0, background: base.tokens.cream })
+    expect(block(paint(0)).props.style).toEqual(block(final).props.style)
+    expect(key.color).toBe(base.tokens.ink)
+    expect(rule(start - 1)).toBeUndefined()
+    expect(rule(start).width).toBeGreaterThan(0)
+    expect(rule(start).width).toBeLessThan(key.width)
+    expect(rule(50)).toMatchObject({ height: 3, background: base.tokens.channel, left: key.left, width: key.width })
+    expect(rule(50).top).toBeGreaterThan(key.top + key.height)
+    const below = words.find(w => w.top > key.top)
+    expect(rule(50).top + 3).toBeLessThan(below?.top ?? block(final).props.style.height)
+  })
+
+  it('leaves an unaccented page free of underlines', () => {
+    const plain = THEMES['news-bill-underline'](props([page(['it', 'is', 'so'])]), 50)
+    expect(all(plain).some(e => e.props['data-bill-underline'])).toBe(false)
+  })
+
+  it('sets the turn on a separate line, in spoken order, from either end of the phrase', () => {
+    const box = billBox(base)
+    const words = cue.words.map(w => w.text)
+    expect(billLayout(words, 2, box, '9:16').rows).toEqual([[0, 1, 2]])
+    expect(billLayout(words, 2, box, '9:16', 'news-bill-turn').rows).toEqual([[0, 1], [2]])
+    expect(billLayout(words, 0, box, '9:16', 'news-bill-turn').rows).toEqual([[0], [1, 2]])
+    expect(grounds(THEMES['news-bill-turn'](props([cue]), 14))).toHaveLength(1)
+    expect(grounds(THEMES['news-bill-turn'](props([cue]), 16))).toHaveLength(2)
+  })
+
+  it('keeps the same margin across short and long pages on every placement', () => {
+    for (const aspect of ['9:16', '16:9'] as const) for (const captionPlacement of ['lower', 'chin', 'upper', 'seam', 'centre'] as const) {
+      const start = (words: string[]) => {
+        const node = THEMES['news-bill-column'](props([page(words)], { aspect, captionPlacement }), 50)!
+        const [root, wrapper] = all(node)
+        expect(wrapper.props.style.justifyContent).toBe('flex-start')
+        return root.props.style.left + (wrapper.props.style.paddingLeft ?? 0) + grounds(node)[0].props.style.left
+      }
+      expect(start(['he', 'left'])).toBe(start(['three', 'companies', 'backed', 'down']))
+    }
+  })
+
+  it('keeps the column fixed and advances the line only on the spoken cue', () => {
+    const at = (frame: number) => THEMES['news-bill-column'](props([cue]), frame)
+    const line = (frame: number) => all(at(frame)).find(e => e.props['data-bill-rule']).props.style
+    expect(grounds(at(0))[0].props.style).toMatchObject({ left: 0, background: base.tokens.ink })
+    expect(spans(at(52))[0].props.style.color).toBe(base.tokens.cream)
+    expect(line(6).background).toBe(base.tokens.channel)
+    expect(line(6).width).toBeLessThan(line(9).width)
+    expect(line(9).width).toBeLessThan(line(14).width)
+    expect(line(24).width).toBe(line(52).width)
   })
 })

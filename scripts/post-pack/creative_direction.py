@@ -127,6 +127,8 @@ def drawn_by(module, devices):
         return []
     if module.get('renderer') == CREAGO:
         return [] if NEEDS_HOST in route else [CREAGO]
+    if route == ['captions']:
+        return route  # The timed caption track draws independently of the device registry.
     return [d for d in route if d in devices]
 
 

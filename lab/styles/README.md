@@ -1,5 +1,8 @@
 # The style lab
 
+[Pick a caption and motion pairing before filming](picker/README.md) for a News Bill cut. Build the offline selector with
+`python3 scripts/ve.py lab picker --out .ve-work/styles.html`.
+
 Each library style drawn frame by frame in code, outside the frozen ve renderer, so a style can be proved on Krish's
 own take before it is moved into the engine (Krish, 10 Nov 2026: "Separate style lab"). The catalogue design is
 `docs/plans/2026-11-10-video-style-system/STYLE-CATALOGUE.md`; every style wears the brand skin (its section 2a).

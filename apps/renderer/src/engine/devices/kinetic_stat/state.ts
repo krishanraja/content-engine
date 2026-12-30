@@ -1,4 +1,4 @@
-import { HERO, MOTION, progress, stateAt } from '../../clock'
+import { HERO, MOTION, motionProfile, progress, stateAt } from '../../clock'
 import type { EngineEvent, EngineObject } from '../../props'
 import { ParamsSchema } from './schema'
 import { formatAmount } from './money'
@@ -13,7 +13,12 @@ export function kineticState(object: EngineObject, events: readonly EngineEvent[
   // A row label selects another authored value; otherwise the first row is the hero.
   const row = dataset.rows.find((item) => item.label === count?.toState) ?? dataset.rows[0]!
   if (!Number.isFinite(row.value) || (dataset.denominator !== null && !Number.isFinite(dataset.denominator))) throw new Error('kinetic_stat requires finite values')
-  const amount = count ? progress(stateAt([count], object.obj, frame).sinceFrames, MOTION.countFrames, HERO) : 0
+  // A measure on the opening frame must already state the sourced number. Keep later cues on their own clock,
+  // including a drop that interrupts the count. Unstyled cuts retain their original count from zero.
+  const countProgress = (cue: EngineEvent, at: number) =>
+    cue.atFrame === 0 && motionProfile()?.evidence === 'measure-line' ? 1
+      : progress(stateAt([cue], object.obj, at).sinceFrames, MOTION.countFrames, HERO)
+  const amount = count ? countProgress(count, frame) : 0
   // Whole-number targets count in whole numbers (3/3, never 2.57/3); decimals keep the target's precision.
   const places = Number.isInteger(row.value) ? 0 : Math.min(2, (String(row.value).split('.')[1] ?? '').length)
   let value = amount === 1 ? row.value : Math.round(row.value * amount * 10 ** places) / 10 ** places
@@ -26,7 +31,7 @@ export function kineticState(object: EngineObject, events: readonly EngineEvent[
     let cue: EngineEvent | undefined
     const sample = (at: number) => {
       if (!cue) return 0
-      const p = progress(stateAt([cue], object.obj, at).sinceFrames, MOTION.countFrames, HERO)
+      const p = countProgress(cue, at)
       const precision = Number.isInteger(target) ? 0 : Math.min(2, (String(target).split('.')[1] ?? '').length)
       return p === 1 ? target : Math.round((from + (target - from) * p) * 10 ** precision) / 10 ** precision
     }

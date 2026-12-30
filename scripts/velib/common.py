@@ -15,6 +15,11 @@ CONFIG = ROOT / 'config' / 've'
 WORK = ROOT / '.ve-work'
 
 
+def picked_caption(spec: dict) -> str | None:
+    """The same explicit choice for compile and the gates. A storyboard pick overrides the board default."""
+    return ((spec.get('style') or {}).get('captions') or {}).get('theme') or (spec.get('brand') or {}).get('caption_theme')
+
+
 def load_json(path: Path | str):
     return json.loads(Path(path).read_text(encoding='utf-8'))
 

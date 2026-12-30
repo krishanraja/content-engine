@@ -1,0 +1,157 @@
+:root{--ink:#0c1512;--cream:#f4efe4;--butter:#ffd84d;--mint:#7ef0c0;--lilac:#b7a6ff;--coral:#ff6a4d;--line:#c0bfb2;--display:"MYMU Anton",Impact,sans-serif;font:520 16px/1.38 "MYMU Epunda Slab",Georgia,serif;color:var(--ink);background:var(--cream)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+button,input{color:inherit;font:inherit;border-radius:0}
+button{background:none;cursor:pointer;border:0;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:8px}
+button,summary{font-weight:720}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px dashed #0b7551;outline-offset:4px}
+svg,img{display:block}
+.icon{width:19px;height:19px;flex:none}
+small,.fine{font-size:.88rem;line-height:1.37;color:#46534c}
+.page{max-width:1470px;margin:auto;padding:0 clamp(20px,3.8vw,72px)}
+header,footer,.label,.format,.controls,.tabs,nav,.actions,.mini,.searchbar{display:flex;align-items:center}
+header,footer,.label,.searchbar{justify-content:space-between}
+header{height:84px;border-bottom:3px solid}
+.logo{width:252px}
+nav{gap:30px;height:100%}
+nav button{height:100%;font-size:17px;position:relative}
+nav span{font-size:.8em;background:var(--ink);color:var(--cream);padding:1px 6px}
+nav button[aria-pressed=true]:after,nav button:hover:after{content:'';position:absolute;inset:auto 0 0;height:6px;background:var(--coral)}
+main{display:grid;grid-template-columns:1.22fr minmax(276px,.94fr) 1fr;align-items:start;gap:clamp(22px,3.3vw,60px);padding:32px 0 28px}
+h1,h2,h3,.amount,.price,.promptname{font:400 1em/1.06 var(--display);text-transform:uppercase;letter-spacing:-.012em}
+h1{font-size:clamp(45px,4.5vw,75px);margin:2px 0 9px}
+h2{font-size:clamp(39px,3.4vw,55px);margin:14px 0 8px}
+h3{font-size:29px;margin-bottom:16px}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:25px 0 18px}
+.option{display:block;position:relative;text-align:left;container-type:inline-size}
+.art{display:grid;place-items:center;width:100%;height:clamp(95px,8.4vw,137px);position:relative;overflow:hidden;border:1px solid var(--ink);font-size:14cqw;line-height:1.05;letter-spacing:-.045em;font-weight:540}
+.title{display:flex;align-items:center;gap:9px;padding-top:7px;line-height:1.2;font-size:clamp(15px,1.19vw,20px)}
+.title>span{font-size:.78em;font-weight:560}
+.option[aria-pressed=true] .art{outline:3px solid var(--ink);outline-offset:3px}
+.option[aria-pressed=true] .title{padding-top:10px;font-weight:870}
+.option[aria-pressed=true]{align-self:start}
+.option:hover .title{text-decoration:underline;text-underline-offset:3px}
+.check{display:grid;place-items:center;position:absolute;right:0;top:0;background:var(--ink);color:var(--mint);width:26px;height:26px}
+.art b{font-weight:850}
+.key-word{background:var(--lilac)}
+.highlight,.still{display:block;padding:.17em .32em .24em;background:var(--cream)}
+.highlight b{border-bottom:.11em solid var(--lilac)}
+.show-the-number{background:var(--butter)}
+.amount{display:block;font-size:1.82em;letter-spacing:-.03em}
+.amount span{display:block;height:.097em;background:var(--cream);margin:.13em 0 0}
+.amount span:before{content:'';display:block;background:var(--ink);width:12%;height:100%}
+.the-reversal{background:var(--ink)}
+.twist{text-align:center;background:var(--coral);padding:3px .31em .25em;font-size:1.2em;line-height:1}
+.in-writing{background:var(--mint)}
+.quote{display:flex;align-items:start;font-size:2.42em;font-weight:850;line-height:1}
+.quote span{margin-top:4px;font-size:.308em;font-weight:690;line-height:1.02;letter-spacing:-.04em;background:var(--cream);border-block:2px solid;padding:.37em}
+.straight-talk{background:var(--ink)}
+.still{background:var(--butter);font-size:1.1em}
+.the-drop{background:var(--lilac)}
+.price{font-size:1.85em;letter-spacing:-.03em}
+.price s{display:inline-block;font:750 .5em/1 'MYMU Epunda Slab';text-decoration:line-through 3px;vertical-align:middle}
+.view{align-self:start;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:11px}
+.tabs{border:1.6px solid var(--ink)}
+.tabs button{padding:8px 14px;white-space:nowrap;min-height:39px}
+.tabs button[aria-pressed=true],.solid,.ref:hover .promptname{background:var(--ink);color:var(--cream)}
+.tabs button:not([aria-pressed=true]):hover,.try:hover,.print:hover{background:var(--mint)}
+.mode button{flex:1;font-size:15px;padding-inline:5px;gap:6px}
+.viewer{display:grid;place-items:center;background:var(--ink);position:relative;overflow:hidden;border:2px solid}
+.stage{width:100%;aspect-ratio:9/16;overflow:hidden;position:relative;container-type:inline-size}
+.stage.wide{aspect-ratio:16/9}
+.pixels,.shot,.take,.guide-lines{position:absolute;overflow:hidden}
+.pixels{top:0;left:0;transform-origin:0 0;background:var(--ink);font:400 16px/normal "MYMU Epunda Slab",Georgia,serif}
+.pixels *{box-sizing:content-box;letter-spacing:normal}
+.take,.guide-lines{inset:0;width:100%;height:100%;transform-origin:50% 100%}
+.take>*{position:absolute;top:50%;left:50%;width:100%;height:auto;transform:translate(-50%,-50%);aspect-ratio:9/16;object-fit:cover}
+.guide-lines{font-family:"MYMU Epunda Slab",Georgia,serif}
+.controls{gap:6px;height:29px}
+.controls button{width:32px;height:32px}
+.controls input{flex:1;min-width:24px;width:0;accent-color:var(--ink);cursor:pointer}
+.controls span{font-variant-numeric:tabular-nums;min-width:43px;text-align:center;font-size:14px}
+.try,.print{border:1.5px solid;padding:10px;font-size:15px}
+body:has(.view.expanded){overflow:hidden}
+.view.expanded{position:fixed;inset:0;background:var(--cream);z-index:5;align-items:center;padding:14px;overflow:auto}
+.expanded .viewer{width:min(calc((100dvh - 190px)*.5625),100%)}
+.expanded .viewer:has(.wide){width:min(calc((100dvh - 190px)*1.777),100%)}
+.expanded .controls,.expanded .try,.expanded .mode{width:min(100%,430px)}
+.label,.caption,footer{font-size:13px;font-weight:750;letter-spacing:.075em;text-transform:uppercase}
+.label{border-block:1.5px solid;padding:7px 0}
+.swatch{width:46px;height:14px;border:1px solid}
+.ingredients{font-weight:820;font-size:18px;line-height:1.16}
+.ingredients span{margin-inline:3px}
+.plan>p,.plan .notes p,.refdetail p{margin-top:12px}
+.format{gap:12px;margin-top:18px}
+.format .tabs button{padding:6px 14px;min-height:34px}
+.line{border-bottom:1px solid;margin:21px 0}
+.mini{gap:16px;align-items:flex-start}
+.mini button{display:block;flex:0 0 78px;position:relative;border:1px solid var(--ink)}
+.mini strong{font-size:18px;font-weight:800}
+.mini p{margin:3px 0 0}
+.actions{gap:8px;margin-top:20px;flex-wrap:wrap}
+.solid,.print{font-size:15px;padding:12px 11px;white-space:nowrap}
+.solid{background:var(--mint);border:2px solid var(--ink);color:var(--ink);font-weight:840;flex:auto}
+.solid:hover{background:var(--ink);color:var(--mint)}
+summary{cursor:pointer}
+.notes{font-size:14px;margin-top:15px}
+.notes button{text-decoration:underline;margin-right:12px;padding:6px 0}
+footer{border-top:2px solid;padding:14px 0 22px}
+.library{padding:38px 0}
+.searchbar{gap:14px;margin:25px 0;flex-wrap:wrap}
+.searchbar input{border:1px solid;padding:9px 11px;background:transparent;min-width:min(100%,300px)}
+.library-grid{display:grid;gap:22px 18px;grid-template-columns:repeat(auto-fill,minmax(172px,1fr))}
+.library-grid.looks,.library-grid.prompts{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+.ref{display:block;text-align:left;align-self:start}
+.ref strong,.ref small{display:block;margin-top:5px}
+.ref:hover strong{text-decoration:underline}
+.sourcecard{width:100%;aspect-ratio:220/420.4;background-size:1000% 500%;background-repeat:no-repeat}
+.lookboard{width:100%}
+.promptname{font-size:32px;padding:10px;background:var(--butter);border-bottom:2px solid}
+dialog{max-width:min(94vw,750px);max-height:88dvh;background:var(--cream);color:var(--ink);padding:40px 32px;border:3px solid}
+dialog::backdrop{background:#0c1512b3}
+.dismiss{position:absolute;top:4px;right:4px;width:36px;height:36px}
+.refdetail{display:grid;grid-template-columns:190px 1fr;gap:24px;align-items:center}
+.refdetail.looks{grid-template-columns:1fr 1fr}
+.refdetail.prompts{display:block}
+.refdetail details,.refdetail button,.refdetail .promptname{margin:14px 0}
+.refdetail .caption{margin-top:24px}
+@media screen and (min-width:1100px){.view:has(.wide){grid-column:2/4;grid-row:1;display:grid;grid-template-columns:1fr 1fr;align-items:center}.view:has(.wide) .viewer{grid-column:1/3;grid-row:2}.view:has(.wide) .try{grid-row:1;grid-column:2}.view:has(.wide) .controls{grid-column:1/3}.view:has(.wide) + .plan{grid-column:2/4;columns:2;column-gap:42px}.view:has(.wide) + .plan .line{break-after:column;border:none}.choices{grid-row:1/3}.view.expanded:has(.wide){display:flex}}
+@media screen and (max-width:1099px){main{grid-template-columns:minmax(0,1fr) minmax(290px,.88fr)}.plan{grid-column:1/3;columns:2;column-gap:32px}.plan .line{break-after:column;border:none}.art{height:11vw}.actions{break-inside:avoid}.view:has(.wide) .viewer{margin:auto 0}.viewer:has(.wide){width:100%}.options{gap:15px}.title{font-size:16px}}
+@media screen and (max-width:760px){.page{padding:0 18px}header{height:auto;padding-top:20px;align-items:start;flex-direction:column;gap:14px}.logo{width:218px}nav{gap:22px}nav button{font-size:16px;padding:8px 0 12px}main{display:flex;flex-direction:column;gap:26px;padding-top:20px}.choices,.plan,.view{width:100%;columns:1}.art{height:23vw}.options{margin-top:18px;gap:14px}.title{font-size:15px;gap:6px}.view:not(.expanded){width:min(100%,360px);align-self:center;scroll-margin-top:8px}.view:not(.expanded):has(.wide){width:100%}.view.expanded{padding:12px}.view .tabs button{font-size:15px}.format .tabs button{min-width:60px}.plan h2{font-size:43px}.mini button{flex-basis:85px}.tabs button{padding:8px;font-size:14px}footer{font-size:12px;gap:20px}.library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.library .searchbar input,.searchbar .tabs{width:100%}.searchbar .tabs button{flex:1;padding:9px 4px;font-size:13px}.refdetail,.refdetail.looks{display:block}.refdetail .sourcecard{max-width:145px;margin:0 auto 20px}.refdetail .lookboard{margin-bottom:15px}dialog{padding:35px 17px}.library{padding-top:22px}}
+.print-only{display:none}
+.guide-caption{text-align:center}
+.sourceguide{margin:16px 0}
+.sourceguide img{max-width:min(100%,900px);margin-top:12px}
+.sourceguide p{margin-top:10px}
+.promptpage{width:100%;height:auto}
+.refdetail.prompts:has(img){display:grid;grid-template-columns:1fr 1fr}
+.view.expanded:has(.wide){display:flex;align-items:center}
+.view.expanded:has(.wide) .controls{width:min(96vw,750px)}
+@media screen and (min-width:1100px){main:not(:has(.wide)){grid-template-columns:1.15fr minmax(290px,min(25vw,calc(56.25vh - 108px))) 1fr}.choices{grid-row:1}.option[aria-pressed=true] .title{padding-top:9px}}
+@media screen and (max-width:760px){.plan .line{break-after:auto}.refdetail.prompts:has(img){display:block}.refdetail .promptpage{max-width:245px;margin:0 auto 15px}.format,.mini{flex-wrap:nowrap}.actions button{flex:auto}.plan .actions{gap:8px}.solid,.print{padding-inline:9px}}
+.print-comparison{display:none}
+@media print{
+ @page{size:A4 portrait;margin:12mm 16mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ nav,.choices,.view,.view.expanded,.view:has(.wide),.actions,.notes,.swatch{display:none!important}
+ .page{padding:0;position:relative;height:271mm;overflow:hidden}
+ .plan{columns:auto!important;width:100%}
+ .plan .mini{align-items:center}
+ .plan .mini strong{font-size:24px}
+ .print-only{display:block}
+ header{height:52px;align-items:flex-start}
+ main{display:block;position:absolute;top:52px;left:0;right:0;padding:17px 0 0}
+ .plan h2{font-size:39px;margin-block:12px 5px}
+ .plan h3,.plan .mini button,.plan .saved,.plan .format,.plan .line{display:none}
+ .plan .mini p,.plan>p,.plan .print-only{font-size:16px;margin:8px 0;line-height:1.34}
+ .plan .mini{margin-top:15px}
+ .print-comparison{display:flex;gap:27px;justify-content:center;padding:12px 0 16px;margin-top:15px;border-block:1.5px solid}
+ .print-comparison strong{font-size:15px}
+ .print-comparison .stage{width:222px;height:394.67px;margin-top:6px;background:var(--ink)}
+ .print-comparison .stage.wide{width:368px;height:207px}
+ .print-comparison .stage .pixels{transform:scale(.20555)!important}
+ .print-comparison .stage.wide .pixels{transform:scale(.19166)!important}
+ .plan>p.print-only:last-of-type{font-size:14px;font-weight:750;margin-top:11px}
+ footer{font-size:12px;padding-top:9px;position:absolute;bottom:0;left:0;right:0}
+ .print-comparison path[fill^="url"]{fill:none}
+}

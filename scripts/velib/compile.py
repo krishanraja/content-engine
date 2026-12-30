@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path, PureWindowsPath
 
-from .common import ROOT, load_json, sha256_file
+from .common import picked_caption, ROOT, load_json, sha256_file
 from .lint import pending_devices_error
 from . import palettes, takes
 
@@ -548,11 +548,12 @@ def _too_wide(row: dict, aspect: str, emphasis=()) -> bool:
 # or three (the Skool x Jack Roberts reference Krish liked on 1 Dec 2026: 2 to 3 words at a time on his chest).
 # news-bill-quiet, the News Bill look's caption, pages the same way: two or three words on its block (the approved
 # pictures, 25 Dec 2026: "they gamed it", "ranked by AI use").
-CAPTION_MAX_WORDS = {'outfit-quiet': 4, 'news-bill-quiet': 4}
+BILL_CAPTIONS = ('news-bill-quiet', 'news-bill-column', 'news-bill-turn', 'news-bill-underline')
+CAPTION_MAX_WORDS = {'outfit-quiet': 4, **dict.fromkeys(BILL_CAPTIONS, 4)}
 # ...and set three as the rule: a fourth word only where the reading asks for it (a page ending on its emphasised word,
 # "that you haven't read"), at this cost; and an emphasised word not last on its page costs EMPHASIS_INSIDE, so the
 # emphasis lands at the end of the line, where the reference puts it.
-CAPTION_LONG_PAGE = {'outfit-quiet': (4, 3), 'news-bill-quiet': (4, 3)}
+CAPTION_LONG_PAGE = dict.fromkeys(CAPTION_MAX_WORDS, (4, 3))
 EMPHASIS_INSIDE = 4
 
 
@@ -1017,8 +1018,7 @@ def compile_cut(spec: dict, cut_id: str, words: list[dict], assets_dir: str | Pa
     # With no style picked the caption is the look's own: the house caption, or under the News Bill (style.look)
     # its quiet caption.
     look = spec_look(spec)
-    picked_theme = (((spec.get('style') or {}).get('captions') or {}).get('theme')
-                    or spec['brand'].get('caption_theme')
+    picked_theme = (picked_caption(spec)
                     or (LOOK_CAPTION.get(look, 'house-v5') if spec['brand'].get('captions') != 'word' else None))
     look_caption(spec)
     word_mode = spec['brand'].get('captions') == 'word' and not picked_theme
@@ -1435,12 +1435,12 @@ def spec_look(spec: dict) -> str:
 
 # A caption that belongs to one look and is drawn in no other: the News Bill's block in Epunda Slab beside v5's cards and
 # faces would be the new look leaking into a cut that never asked for it. Every other style is his pick in any look.
-CAPTION_LOOK = {'news-bill-quiet': 'news-bill'}
+CAPTION_LOOK = dict.fromkeys(BILL_CAPTIONS, 'news-bill')
 
 
 def look_caption(spec: dict) -> None:
     """Refuses a caption style that belongs to a look the spec does not ask for. Read by compile and by ve lint."""
-    theme = ((spec.get('style') or {}).get('captions') or {}).get('theme') or (spec.get('brand') or {}).get('caption_theme')
+    theme = picked_caption(spec)
     needs = CAPTION_LOOK.get(theme)
     if needs and spec_look(spec) != needs:
         raise ValueError(f'style.captions.theme: {theme} is the {needs} look\'s own caption and this cut is {spec_look(spec)}: '

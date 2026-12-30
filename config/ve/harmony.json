@@ -11,6 +11,8 @@
     "quiet": [
       "outfit-quiet",
       "news-bill-quiet",
+      "news-bill-column",
+      "news-bill-underline",
       "karaoke",
       "podcast",
       "soft-ai",
@@ -21,6 +23,7 @@
       "depth-split"
     ],
     "loud": [
+      "news-bill-turn",
       "pop",
       "kinetic-01",
       "kinetic-02",

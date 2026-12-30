@@ -23,6 +23,10 @@ export const MotionProfileSchema = z.object({
   stagger: z.object({ frames: z.number().int().nonnegative(), unit: z.enum(['line', 'word', 'char']) }).strict(),
   exitFrames: z.number().int().positive(),
   onTwos: z.boolean(),
+  /** Device-specific motion for a sourced figure or a quotation. Captions remain an independent choice. */
+  evidence: z.enum(['measure-line', 'source-fold']).optional(),
+  /** The speaker stays in frame. Only the timed captions move. */
+  speechOnly: z.literal(true).optional(),
   camera: z.object({
     kind: z.enum(['none', 'push', 'zoomToFocus', 'followPen']),
     scaleTo: z.number().positive(),

@@ -21,14 +21,27 @@ const layouts = ['stage-1236-cream-band','desk-portrait-band','hero-216-object-5
 const types = ['Anton tilted verdict','Plex receipt columns','Anton counter above object','Anton 800px numeral','Plex axis + Anton delta','Archivo lane hierarchy','Plex locked value','handwritten serif marginalia','Archivo form zoom','slab serif paper stamp','bold grotesk spot-print','Plex causal labels','Anton grid headline','Archivo voice ladder','serif question + mono proof','serif panorama caption','mono provenance taxonomy','Fraunces conversational question','condensed ranked figures','Anton diagonal command','Plex itemised bill']
 /** The caption styles a still can show: a depth style needs his matted take to cross, and outfit-quiet takes its colour
  *  from the pixels measured behind it on his take (velib/caption_tone.py), so neither has a schematic still.
- *  news-bill-quiet is the News Bill look's caption (config/look.json): its own still waits to be drawn,
- *  so it has no cover on his board yet and the covers already there keep their plans. */
-const NO_COVER_YET: readonly string[] = ['news-bill-quiet']
-export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id) && !selfLit(id) && !NO_COVER_YET.includes(id))
+ *  The News Bill covers have their own plans. They leave every earlier plan at its original index. */
+export const BILL_STILLS = [
+ { layer:'captions', id:'news-bill-column', beat:'one photo', palette:'bill-mint' },
+ { layer:'captions', id:'news-bill-turn', beat:'which songs', palette:'bill-butter' },
+ { layer:'captions', id:'news-bill-underline', beat:'who gets paid', palette:'bill-lilac' },
+ { layer:'captions', id:'news-bill-quiet', beat:'they gamed it', palette:'bill-coral' },
+ { layer:'motion', id:'measure-line', beat:'tracks cleared for release', palette:'bill-butter' },
+ { layer:'motion', id:'speech-only', beat:'said yes', palette:'bill-coral' },
+ { layer:'motion', id:'source-fold', beat:'The licence covers all future uses.', palette:'bill-mint' },
+] as const
+export const STILL_CAPTIONS = CAPTION_THEMES.filter(id=>!isDepthTheme(id) && !selfLit(id))
 export function stillIds(): {layer:Layer; id:string}[] {
- return [...MOTION_IDS.map(id=>({layer:'motion' as const,id})), ...TREATMENT_IDS.map(id=>({layer:'treatment' as const,id})), ...STILL_CAPTIONS.map(id=>({layer:'captions' as const,id}))]
+ return [...MOTION_IDS.map(id=>({layer:'motion' as const,id})), ...TREATMENT_IDS.map(id=>({layer:'treatment' as const,id})), ...STILL_CAPTIONS.map(id=>({layer:'captions' as const,id})),
+  ...BILL_STILLS.filter(x=>x.layer==='motion').map(({layer,id})=>({layer,id}))]
 }
 export function coverPlan(layer:Layer,id:string) {
+ const bill=BILL_STILLS.find(x=>x.layer===layer && x.id===id)
+ if(bill) return {scene:bill.beat,beat:bill.beat,layout:id,type:`${id} native`,palette:bill.palette,
+  zones:layer==='captions'
+   ? [{name:'device',x0:0,y0:0,x1:1080,y1:320},{name:'caption',x0:60,y0:820,x1:1020,y1:1540},{name:'device',x0:0,y0:1660,x1:1080,y1:1920}]
+   : [{name:'device',x0:0,y0:0,x1:1080,y1:1920}]}
  const index=stillIds().findIndex(s=>s.layer===layer&&s.id===id)
  if(index<0) throw new Error(`Unknown StyleStill ${layer}/${id}`)
  const caption=index>=21, n=index-21

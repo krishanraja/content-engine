@@ -3,6 +3,7 @@ export const retiredStyle = (kind: string, id: unknown) => retirement.some(row =
 import captionThemes from '../../../../config/caption-themes.json' with { type: 'json' }
 import lookConfig from '../../../../config/look.json' with { type: 'json' }
 import styleSamples from '../../../../config/ve/style-samples.json' with { type: 'json' }
+import pairings from '../../../../config/ve/pairings.json' with { type: 'json' }
 import recipeBank from '../../../../config/ve/recipe-bank.json' with { type: 'json' }
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { patchMeta, StoreError, type StoreDb } from '../_pieceStore.js'
@@ -282,10 +283,15 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const press = (label: string, op: 'style' | 'look', body: Body, done: string): StylePress => ({ label, op, body: { piece_id: i.pieceId, ...body }, done })
 
   // Motion: up to three recommended, in their rank order, then every other option in bank order.
+  const itsLook = pieceLook(i.spec, i.date)
+  const speechFits = itsLook === 'news-bill' && i.formats.every(f => f === 'short_video')
+    && (!isObj(i.spec?.audio) || i.spec.audio.master !== 'vo')
+    && (!isObj(i.spec?.cuts) || Object.values(i.spec.cuts).every(c => isObj(c) && c.aspect === '9:16'))
+  const available = (m: MotionModule) => ready(m) && (m.id !== 'speech-only' || speechFits)
   const known = i.points && i.points.length ? i.points : null
   const motionOptions = i.motion.filter(m => !retiredStyle('motion_style', m.id))
   const ranked = motionOptions.map((m, n) => ({ m, n, hits: known ? m.point_types.filter(p => known.includes(p)) : [] }))
-    .filter(x => ready(x.m) && !mine.rejected.motion.includes(x.m.id) && !NOT_FOR_US.has(x.m.krish_verdict))
+    .filter(x => available(x.m) && !mine.rejected.motion.includes(x.m.id) && !NOT_FOR_US.has(x.m.krish_verdict))
     .filter(x => i.formats.every(f => x.m.formats.includes(f)) && (!known || x.hits.length > 0))
     .sort((a, b) => (FITS_ORDER[a.m.fits] ?? 3) - (FITS_ORDER[b.m.fits] ?? 3) || Number(LIKED.has(b.m.krish_verdict)) - Number(LIKED.has(a.m.krish_verdict))
       || b.hits.length - a.hits.length || a.n - b.n)
@@ -299,7 +305,8 @@ export function dayStyle(i: StyleInputs): DayStyle {
   const motionNo = (id: string) => {
     const m = motionOptions.find(x => x.id === id)
     return !m ? 'is not in the list of styles' : mine.rejected.motion.includes(id) ? 'is one you turned down'
-      : NOT_FOR_US.has(m.krish_verdict) ? 'is one you said is not right for you' : !ready(m) ? 'is not ready to use yet' : ''
+      : NOT_FOR_US.has(m.krish_verdict) ? 'is one you said is not right for you' : !ready(m) ? 'is not ready to use yet'
+        : !available(m) ? 'needs a vertical News Bill take' : ''
   }
   const motionPlan = i.recommendedMotion ? [i.recommendedMotion, ...(i.motionAlternatives ?? [])] : []
   const planned = motionPlan.find(id => !motionNo(id)) ?? null
@@ -318,7 +325,7 @@ export function dayStyle(i: StyleInputs): DayStyle {
     : [...ranked.map(x => x.m), ...motionOptions.filter(m => !recommended.has(m.id))])
     .sort((a, b) => Number(a.id === LAST_MOTION) - Number(b.id === LAST_MOTION))
   const motion: StyleLayer = {
-    options: order.map(m => ({ id: m.id, name: m.name, line: MOTION_LINES[m.id] ?? m.how, rules: m.rules, point_types: m.point_types, formats: m.formats, ready: ready(m),
+    options: order.map(m => ({ id: m.id, name: m.name, line: MOTION_LINES[m.id] ?? m.how, rules: m.rules, point_types: m.point_types, formats: m.formats, ready: available(m),
       recommended: recommended.has(m.id), why: recommended.get(m.id) ?? null, sample_url: sampleUrl('motion', m.id), sample_drive: sampleDrive('motion', m.id), still_url: stillUrl('motion', m.id),
       ...(m.credit ? { credit: m.credit } : {}),
       rejected: mine.rejected.motion.includes(m.id) || NOT_FOR_US.has(m.krish_verdict),
@@ -329,23 +336,40 @@ export function dayStyle(i: StyleInputs): DayStyle {
 
   // Captions: the ones its look can draw. Its look's own is recommended, else the one with his reason, unless he said
   // "Not this" to it here.
-  const itsLook = pieceLook(i.spec, i.date)
   const offered = CAPTIONS.filter(c => !c.look || c.look === itsLook)
+    // Put the piece's own family together, starting with its house default. Preserve the rest of the catalogue order.
+    .sort((a, b) => Number(!!b.look) - Number(!!a.look) || (a.look && b.look ? Number(!!b.recommended_why) - Number(!!a.recommended_why) : 0))
   const ownCaption = offered.find(c => c.look && c.recommended_why && !mine.rejected.captions.includes(c.id)) ?? offered.find(c => !c.look && c.recommended_why && !mine.rejected.captions.includes(c.id))
-  const specCaption = signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
+  // Match the renderer when the storyboard carries an explicit theme over the board default.
+  const storyboard = signed && isObj(signed.style) && isObj(signed.style.captions) ? signed.style.captions.theme : null
+  const specCaption = typeof storyboard === 'string' && storyboard ? storyboard
+    : signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
   const recordedCaption = (id: string) => CAPTION_IDS.has(id) || retiredStyle('caption_theme', id)
   const captionPick: Pick<StyleLayer, 'picked' | 'picked_by' | 'picked_at'> = mine.captions && recordedCaption(mine.captions) ? { picked: mine.captions, picked_by: 'Krish', picked_at: mine.at }
     : specCaption && recordedCaption(specCaption) && !mine.rejected.captions.includes(specCaption) ? { picked: specCaption, picked_by: 'spec', picked_at: signedOn }
     : { picked: null, picked_by: null, picked_at: null }
-  const captionNo = (id: string) => !offered.some(c => c.id === id) ? 'is not a caption style for this piece' : mine.rejected.captions.includes(id) ? 'is one you turned down' : ''
+  const motionId = motion.picked ?? planned
+  const onlySpeech = motionId === 'speech-only' && !motionNo(motionId)
+  const captionNo = (id: string) => !offered.some(c => c.id === id && (!onlySpeech || c.look === 'news-bill'))
+    ? 'is not a caption style for this piece' : mine.rejected.captions.includes(id) ? 'is one you turned down' : ''
   const captionPlan = i.recommendedCaptions ? [i.recommendedCaptions, ...(i.captionsAlternatives ?? [])] : []
   const plannedCaption = captionPlan.find(id => !captionNo(id)) ?? null
+  // A recommendation leaves both picks independent. Reserve the price comparison for a two-reading treatment.
+  const comparison = Array.isArray(i.spec?.objects) && i.spec.objects.some(o =>
+    isObj(o) && o.device === 'kinetic_stat' && isObj(o.params) && o.params.ghost === true)
+  const companions = itsLook === 'news-bill' && motionId && !motionNo(motionId) && !plannedCaption
+    ? pairings.pairings.filter(p => p.motion === motionId && !captionNo(p.theme)
+        && (motionId !== 'measure-line' || (p.id === 'the-drop') === comparison)) : []
+  const paired = companions.find(p => p.theme === 'news-bill-quiet') ?? companions[0]
+  const fallback = ownCaption && !captionNo(ownCaption.id) ? ownCaption : undefined
   const captionName = (id: string) => CAPTIONS.find(c => c.id === id)?.name ?? id
   const captions: StyleLayer = {
     options: offered.map(c => {
       const rejected = mine.rejected.captions.includes(c.id)
-      const rec = plannedCaption ? c.id === plannedCaption : c.id === ownCaption?.id
-      const why = plannedCaption ? (rec ? plannedWhy(captionPlan[0]!, plannedCaption, captionName, captionNo) : null) : rec ? c.recommended_why! : null
+      const rec = c.id === (plannedCaption ?? paired?.theme ?? fallback?.id)
+      const why = !rec ? null : plannedCaption ? plannedWhy(captionPlan[0]!, plannedCaption, captionName, captionNo)
+        : paired ? `${paired.name} pairs this caption with ${motionName(paired.motion)}. ${paired.reason} ${paired.delivery}`
+        : c.recommended_why!
       return { id: c.id, name: c.name, line: CAPTION_LINES[c.id] ?? c.line, rules: c.rules, recommended: rec, why, sample_url: sampleUrl('captions', c.id), sample_drive: sampleDrive('captions', c.id), still_url: stillUrl('captions', c.id), rejected,
         presses: { yes: press('Yes', 'style', { captions: c.id }, `Chosen. ${c.name} is now the caption style for this piece.`),
           not_this: press('Not this', 'style', { reject: { layer: 'captions', id: c.id } }, 'Saved. It will not be recommended for this piece again.') } }

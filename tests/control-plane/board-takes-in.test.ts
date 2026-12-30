@@ -6,7 +6,9 @@ import { createBoardHandler } from '../../apps/control-plane/api/board/_handler'
 import { TAKES_OP, TAKES_SLACK_MS, boardNames, newTakes, pickTakes, productionBrief, takesInOf, takesPress } from '../../apps/control-plane/api/board/_takesIn'
 import { approval } from './_approvals'
 import { parsePlan, planBrief, swapsOf } from '../../apps/control-plane/api/board/_productionPlan'
-import { VISUAL_POINTS_ASK, VISUAL_POINTS_HEADING } from '../../apps/control-plane/api/board/_weekModel'
+import { productionStage, VISUAL_POINTS_ASK, VISUAL_POINTS_HEADING } from '../../apps/control-plane/api/board/_weekModel'
+import { dayStyle } from '../../apps/control-plane/api/board/_style'
+import pairings from '../../config/ve/pairings.json'
 import { validBody } from '../../apps/control-plane/api/board/_contracts'
 
 // Krish, 2026-11-17: "whenever I press approve script, the new board state should be waiting for me to confirm the videos
@@ -237,6 +239,59 @@ describe('after his Approve scripts, every card waits on his takes, then makes o
     expect(takesPress(TUE, 'off-tue-x')).toMatchObject({ op: TAKES_OP, body: { piece_id: TUE, item: 'off-tue-x' } })
     const brief = productionBrief({ pieceId: TUE, title: 'T', takes: TAKES, decisions: ['A'], research: ['R'], scripts: {}, offday: true })
     expect(brief).toContain('finished short in one go')
+  })
+})
+
+describe('a saved News Bill pairing follows the speaker from the Teleprompter to the production brief', () => {
+  const week = '2027-01-04'
+  const presenter = (id: string, offday: boolean, extra: Body = {}, spec: Body | null = null) => {
+    const p = pairings.pairings.find(x => x.id === id)!
+    const meta = { ...PICKED, style: { ...PICKED.style, motion: p.motion, captions: p.theme }, ...extra }
+    const date = '2027-01-05'
+    const style = dayStyle({ pieceId: TUE, meta, date, spec, formats: offday ? ['short_video'] : ['long_video', 'short_video'],
+      points: null, motion: [mod(p.motion, p.name)], looks: [], recommendedLook: null })
+    const card = productionStage({ week, today: date, ideas: null, pieces: [{ id: TUE, meta }], picks: [SCRIPTS], pieceSpec: () => spec }, {
+      pieceId: TUE, title: 'Presenter', item: offday ? 'off-tue-example' : null, style, offday, decided: null, reportAs: null,
+      base: { day: 'tue', date, title: 'Presenter', kind_label: offday ? 'Voiceover short' : 'The piece', piece_id: TUE, key: TUE },
+      read: { so_what: null, story: null, why_now: null, fact: null, text: null, sources: [], research: [], said: null },
+    })!
+    return { ...card, prompt: String((card.next as Body).prompt || '') }
+  }
+
+  it.each(pairings.pairings)('keeps $name on the recording card and issues only an unsigned draft command after recording', p => {
+    const offday = p.motion === 'speech-only'
+    const record = presenter(p.id, offday)
+    expect(record.next).toMatchObject({ op: 'takes-in', body: { piece_id: TUE, ...(offday ? { item: 'off-tue-example' } : {}) } })
+    expect(record.line).toContain('Teleprompter')
+    expect(record.line).toContain(p.delivery)
+    expect(record.line).toContain(offday ? '40%' : '47%')
+    expect(JSON.stringify(record.others)).not.toContain('lab pair')
+    const { prompt } = presenter(p.id, offday, { takes_in: TAKES })
+    expect(prompt).toContain(`lab pair ${p.id} --spec draft.json --out styled.json`)
+    expect(prompt).toContain('Before sign-off')
+    expect(prompt).toContain('ve lint')
+    expect(prompt).toContain('a separate reviewer')
+    if (offday) {
+      expect(prompt).toContain('captions below his chin')
+      expect(prompt).not.toContain('generated scene')
+    } else expect(prompt).toContain('presenter band')
+  })
+
+  it('keeps wide cuts, audio-only takes, existing templates and locked or legacy work safe', () => {
+    const withVideo = { takes_in: TAKES }
+    expect(presenter('straight-talk', false, withVideo).prompt).not.toContain('lab pair')
+    const audio = { ...TAKES, files: [{ ...TAKES.files[0], name: 'short.aac' }] }
+    expect(presenter('straight-talk', true, { takes_in: audio }).prompt).not.toContain('lab pair')
+    expect(presenter('key-word', true, { look: { production: 'voice-led-pictures' } }).line).not.toContain('lens')
+    const style = { motion: 'speech-only', captions: 'news-bill-quiet', recipe: 'just-him-clean' }
+    expect(presenter('straight-talk', true, { ...withVideo, style }).prompt).not.toContain('lab pair')
+    const making = { gates: { storyboard: { by: 'Krish', sha256: 'a'.repeat(64) } } }
+    expect(presenter('the-drop', false, { ...withVideo, making }).prompt).not.toContain('lab pair')
+    for (const change of [{ style: {} }, { style: { look: 'v5' } }, { style: { look: 'news-bill', recipe: 'old' } },
+      { signed: { by: 'Krish' } }, { approvals: [{}] }, { locked: true }, { audio: { master: 'vo' } }]) {
+      const spec = { style: { look: 'news-bill' }, ...change }
+      expect(presenter('the-drop', false, withVideo, spec).prompt).not.toContain('lab pair')
+    }
   })
 })
 

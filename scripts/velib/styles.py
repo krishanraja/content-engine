@@ -158,6 +158,10 @@ def signature(profile: dict) -> list[str]:
         own.append('hero')
     if (profile.get('captions') or {}).get('mode') == 'lead':
         own.append('lead')
+    if profile.get('evidence'):
+        own.append(profile['evidence'])
+    if profile.get('speechOnly'):
+        own.append('speech-only')
     if profile.get('boil'):
         own.append('boil')
     if camera == 'push' or not own:
@@ -167,6 +171,19 @@ def signature(profile: dict) -> list[str]:
 
 def touches(profile: dict, window: dict, rules: dict) -> tuple[bool, str]:
     """(True, '') when one of the style's own effects touches something in the window, else (False, why)."""
+    if profile.get('speechOnly'):
+        from .compile import BILL_CAPTIONS  # noqa: PLC0415
+        beats = window.get('beats') or []
+        live = any(w.get('text') and 'atFrame' in w and 0 <= w['atFrame'] < window.get('durationFrames', 0)
+                   for page in window.get('captions', []) for w in page.get('words', []))
+        if (window.get('aspect') != '9:16' or window.get('look') != 'news-bill'
+                or window.get('captionTheme') not in BILL_CAPTIONS or window.get('captionPlacement') != 'chin'
+                or (window.get('layout') or {}).get('mode') != 'anchor' or not window.get('segments')
+                or not live or not beats or window.get('events')
+                or any(b.get('uses') or b.get('shot') != 'anchor' or b.get('plate', {}).get('source') != 'take'
+                       or b.get('why') or b.get('landing') or b.get('backdrop') for b in beats)):
+            return False, 'speech-only needs a vertical anchor take with timed News Bill captions under the chin'
+        return True, ''
     by_obj = {o['obj']: o['device'] for o in window.get('objects') or []}
     present = {by_obj[u] for b in window.get('beats') or [] for u in b.get('uses') or [] if u in by_obj}
     own = signature(profile)
@@ -254,6 +271,9 @@ def make(spec: dict, cut: str, directory: Path, props: dict, render_fn, top: int
         write_json(folder / f'spec.{mid}.json', trial)
         # The same window, drawn in this style: the renderer reads props.motion (compile.motion_props).
         styled = dict(window, motion=motion_props(trial))
+        if (styled['motion'].get('profile') or {}).get('speechOnly'):
+            styled.pop('impact', None)
+            styled.pop('ingredients', None)
         props_out = write_json(folder / f'props.{mid}.json', styled)
         clip = folder / f'{mid}.mp4'
         render_fn(props_out, clip, trial)

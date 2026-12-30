@@ -3395,6 +3395,7 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `function unclearLine(groups: string[]): string`
 - `function takesPress(pieceId: string, item: string | null = null): Body`
 - `function takesLine(t: TakesIn): string`
+- `function presenterPairing(meta: Body, style: DayStyle | null | undefined, spec: Body | null | undefined, date: string, …`
 - `interface BriefInputs`
 - `function productionBrief(b: BriefInputs): string`
 
@@ -5667,6 +5668,7 @@ Run a Vercel serverless handler locally against the real environment.
 
 ### `apps/renderer/src/engine/FormatMaster.tsx`
 
+- `export { FACE_LIFT, faceLift } from './kit/faceLift'`
 - `function backdropFocus(beats: readonly EngineBeat[], beat: EngineBeat, frame: number): number`
 - `function anchorScrim(staging: { region: Box } | undefined, beat: EngineBeat, mode: string | undefined, tokens: EngineRe…`
 - `function beatStaging<S extends { region: Box }>(staging: S, beat: Pick<EngineBeat, 'deviceRegion'>): S`
@@ -5674,8 +5676,6 @@ Run a Vercel serverless handler locally against the real environment.
 - `function anchorSlots(uses: readonly string[], isProp: (id: string) => boolean, staging: { region: Box; props?: Box[] | …`
 - `function titleWordmark(props: EngineRenderProps)`
 - `function FormatMaster({ stem = true, ...props }: EngineRenderProps & { stem?: boolean })`
-- `const FACE_LIFT`
-- `function faceLift(aspect: string, windowed: number): number`
 
 ### `apps/renderer/src/engine/VeCut.tsx`
 
@@ -5803,12 +5803,15 @@ The caption styles ve can draw, picked per piece with brand.caption_theme; with 
 - `const BILL_WEIGHT`
 - `const BILL_KEY_WEIGHT`
 - `const BILL_TRACKING_EM`
-- `function billBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>): Box`
+- `function billBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>, theme: BillTheme = 'news-bill-quiet'): …`
 - `const billBlockHeight = (rows: number, size: number) =>`
 - `interface BillRow`
-- `function billLayout(words: string[], key: number, box: Box, aspect: EngineRenderProps['aspect']): { size: number; rows:…`
-- `const newsBillQuiet: Draw`
+- `function billLayout(words: string[], key: number, box: Box, aspect: EngineRenderProps['aspect'], theme: BillTheme = 'ne…`
 - `const BLOCK_THEMES`
+- `const newsBillQuiet`
+- `const newsBillColumn`
+- `const newsBillTurn`
+- `const newsBillUnderline`
 - `const ownGround = (theme: string | undefined) =>`
 
 ### `apps/renderer/src/engine/captions/styles/outfit-quiet.tsx`
@@ -6634,7 +6637,7 @@ Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
 
 ### `apps/renderer/src/engine/devices/quote_card/index.tsx`
 
-- `function Device({ object, events, box, tokens, frame }: DeviceProps)`
+- `function Device({ object, events, box, tokens, aspect, frame }: DeviceProps)`
 
 ### `apps/renderer/src/engine/devices/quote_card/schema.ts`
 
@@ -7016,6 +7019,20 @@ Annotation idea: HyperFrames vox-annotate and marker-highlight, commit
 - `function chapterPlace(arrangement: ChapterArrangement, width: number, height: number, head: Head): ChapterPlace`
 - `function titleBox(width: number, height: number, head: Head): Box`
 
+### `apps/renderer/src/engine/kit/editorialMotion.tsx`
+
+- `function evidenceBox(box: Box, aspect: DeviceProps['aspect'], captionPlacement?: EngineRenderProps['captionPlacement'])…`
+- `function shareOfWhole({ value, target, denominator }: Stat): number | null`
+- `function MeasureLine({ bill = houseLook() === 'news-bill', box, tokens, aspect, stat, enter, figures, ghost }: Sheet & …`
+- `function SourceFold({ bill = houseLook() === 'news-bill', box, tokens, aspect, quote }: Sheet & { quote: Quote })`
+
+### `apps/renderer/src/engine/kit/faceLift.ts`
+
+His full-frame take on a tall cut is framed FACE_LIFT from its bottom edge, so his face sits about 85 px higher and
+
+- `const FACE_LIFT`
+- `function faceLift(aspect: string, windowed: number): number`
+
 ### `apps/renderer/src/engine/kit/flags.tsx`
 
 - `function PrintedFlag({ kind, tokens, width = 214, height = 113 }: { kind: 'usa' | 'china' | 'unknown'; tokens: EngineTo…`
@@ -7355,6 +7372,7 @@ Spot inks, paper and shadow. All still colour values live here, including device
 - `type Zone = {name:string; x0:number; y0:number; x1:number; y1:number}`
 - `const MOTION_IDS`
 - `const TREATMENT_IDS`
+- `const BILL_STILLS`
 - `const STILL_CAPTIONS`
 - `function stillIds(): {layer:Layer; id:string}[]`
 - `function coverPlan(layer:Layer,id:string)`

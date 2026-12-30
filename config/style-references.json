@@ -1012,6 +1012,48 @@
       "krish_verdict": "untested"
     },
     {
+      "id": "speech-only",
+      "layer": "motion",
+      "name": "Speech only",
+      "how": "The camera stays still. Each word lands below the speaker’s chin as they say it.",
+      "from": "Original News Bill study for direct speech",
+      "fits": "sometimes",
+      "point_types": ["claim"],
+      "formats": ["short_video"],
+      "ve_route": ["captions"],
+      "rules": ["Use a vertical take with the speaker centred.", "Choose a News Bill caption beneath the chin.", "Keep the body of the shot clear of other graphics."],
+      "avoid": ["camera pushes", "cutaways", "charts and overlays"],
+      "krish_verdict": "untested"
+    },
+    {
+      "id": "measure-line",
+      "layer": "motion",
+      "name": "Measure line",
+      "how": "A printed figure counts into place. For a fraction, an ink bar follows the count against the full measure.",
+      "from": "Original house study for a sourced quantity in the News Bill, 30 Dec 2026",
+      "fits": "sometimes",
+      "point_types": ["number", "comparison"],
+      "formats": ["long_video", "short_video"],
+      "ve_route": ["kinetic_stat"],
+      "rules": ["Put the count on the word that names the figure.", "Keep the unit and the source still.", "Show a share only with a positive denominator and a value between zero and the whole."],
+      "avoid": ["a bar without a denominator", "invented totals", "more than one figure competing for attention"],
+      "krish_verdict": "untested"
+    },
+    {
+      "id": "source-fold",
+      "layer": "motion",
+      "name": "Source fold",
+      "how": "A source strip draws across the page. The quotation opens beneath it and holds.",
+      "from": "Original house study for a short attributed quotation in the News Bill, 30 Dec 2026",
+      "fits": "sometimes",
+      "point_types": ["quote", "claim"],
+      "formats": ["long_video", "short_video"],
+      "ve_route": ["quote_card"],
+      "rules": ["Name the source on the strip.", "Use a short verbatim extract that adds evidence to the narration.", "Hold the quotation still once the page opens."],
+      "avoid": ["repeating the transcript", "unattributed paraphrases"],
+      "krish_verdict": "untested"
+    },
+    {
       "id": "creago-c008",
       "layer": "motion",
       "name": "Chart to toy city",

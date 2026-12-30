@@ -76,7 +76,8 @@ class LabTest(unittest.TestCase):
         self.assertIn('captions-word', ids)
         self.assertIn('paper-cutout', ids)
         self.assertIn('full-visual', ids)  # keyframes@0.2.13, drawable from 6 Nov 2026
-        self.assertEqual(len([l for l in looks if l['kind'] == 'style']), 14)  # +3 from his own cuts, 13 Nov 2026
+        self.assertEqual(len([l for l in looks if l['kind'] == 'style']), 17)
+        self.assertTrue({'measure-line', 'source-fold', 'speech-only'} <= set(ids))
 
     def test_render_draws_each_look_on_the_pinned_window_and_writes_a_manifest(self):
         seen = []
@@ -93,6 +94,14 @@ class LabTest(unittest.TestCase):
         self.assertEqual(word['captionStyle'], 'word')
         paper = next(p for p, l in zip(seen, manifest['looks']) if l['id'] == 'paper-cutout')
         self.assertEqual(paper['motion']['style'], 'paper-cutout')
+        speech = next(p for p, l in zip(seen, manifest['looks']) if l['id'] == 'speech-only')
+        self.assertEqual(speech['captions'], house['captions'])
+        self.assertEqual(speech['segments'], house['segments'])
+        self.assertEqual(speech['captionTheme'], 'news-bill-quiet')
+        self.assertEqual(speech['captionPlacement'], 'chin')
+        self.assertEqual(speech['beats'][0]['plate']['source'], 'take')
+        self.assertEqual(speech['beats'][0]['shot'], 'anchor')
+        self.assertFalse(speech['events'] or speech['objects'])
         # Thursday's house look already uses word captions: the same picture is recorded once more, shown once.
         self.assertIn('captions: word', manifest['looks'][0]['title'])
         self.assertEqual(next(l for l in manifest['looks'] if l['id'] == 'captions-word').get('same_as'), 'house')

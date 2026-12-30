@@ -16,6 +16,8 @@
 //   production pick still missing comes first, as his press, so the session never decides one for him.
 
 import { SHORT_CAP_SECONDS } from './_productionPlan.js'
+import { pieceLook, type DayStyle } from './_style.js'
+import pairings from '../../../../config/ve/pairings.json' with { type: 'json' }
 
 type Body = Record<string, unknown>
 const isObj = (v: unknown): v is Body => Boolean(v) && typeof v === 'object' && !Array.isArray(v)
@@ -151,6 +153,47 @@ export function takesLine(t: TakesIn): string {
   return `Your recording${t.files.length > 1 ? 's are' : ' is'} in: ${names.join(', ')}. Next: one AI session makes the finished video from ${t.files.length > 1 ? 'them' : 'it'}.`
 }
 
+type Pairing = typeof pairings.pairings[number]
+
+/** The board records two independent choices. Only both saved choices can identify a presenter pairing.
+ *  A recommendation, an existing template or a signed production spec never becomes a new draft. */
+export function presenterPairing(meta: Body, style: DayStyle | null | undefined, spec: Body | null | undefined,
+  date: string, shortOnly: boolean, takes: TakesIn | null): Pairing | null {
+  const saved = isObj(meta.style) ? meta.style : null
+  const existing = isObj(spec?.style) ? spec.style : null
+  const gates = isObj(meta.making) && isObj(meta.making.gates) ? meta.making.gates : {}
+  const locked = [spec, existing].some(s => s?.signed || s?.locked || s?.lock || (Array.isArray(s?.approvals) && s.approvals.length))
+  if (!style || !saved || saved.recipe || style.recipe?.picked || existing?.recipe
+    || pieceLook(null, date) !== 'news-bill' || pieceLook(spec, date) !== 'news-bill'
+    || locked || gates.storyboard || gates.proof || gates.final || (isObj(gates.creative) && gates.creative.approved)
+    || spec?.format === 'why-ladder-v5' || spec?.format === 'voice-led-pictures' || (isObj(spec?.audio) && spec.audio.master === 'vo')
+    || style.treatment.picked === 'voice-led-pictures' || style.treatment.picked === 'why-ladder-v5'
+    || (takes && !takes.files.some(f => /\.(mp4|mov|m4v|webm|mkv)$/i.test(f.name)))) return null
+  for (const key of ['motion', 'captions'] as const) {
+    const layer = style[key]
+    if (saved[key] !== layer.picked || !layer.options.some(o => o.id === layer.picked && o.ready !== false && !o.rejected)) return null
+  }
+  const found = pairings.pairings.filter(p => p.motion === saved.motion && p.theme === saved.captions)
+  const pair = found.length === 1 ? found[0] : null
+  if (!pair || (!shortOnly && !pair.layouts['16:9'])) return null
+  if (isObj(spec?.cuts) && Object.values(spec.cuts).some(c => !isObj(c) || !Object.hasOwn(pair.layouts, String(c.aspect)))) return null
+  return pair
+}
+
+function pairingBrief(p: Pairing): string {
+  const cue = p.motion === 'speech-only'
+    ? 'Use a locked vertical anchor shot with captions below his chin. Keep the take clear of other graphics, cutaways and zooms.'
+    : 'Keep him in the presenter band with captions at the seam. ' + (p.motion === 'source-fold'
+      ? 'Cue the exact quote and its source on a quote_card.'
+      : p.stat?.before !== undefined
+        ? 'Cue two decreasing values in the same unit on distinct words of one sourced kinetic_stat, without a denominator.'
+        : 'Cue a sourced kinetic_stat with its count and denominator.')
+  return `News Bill pairing “${p.name}”. ${p.reason} ${cue} Use the presenter video with audio.master set to take and align the caption words to his speech. `
+    + 'Use only evidence from this piece. Before sign-off, on an unsigned, unlocked draft with no named recipe, write a fresh file with '
+    + `\`python3 scripts/ve.py lab pair ${p.id} --spec draft.json --out styled.json\`. `
+    + 'Keep signed work and existing templates intact. Run ve lint and the usual storyboard review. A rated recipe or a named experiment is still required. The pairing grants no approval.\n'
+}
+
 export interface BriefInputs {
   pieceId: string
   title: string
@@ -163,6 +206,7 @@ export interface BriefInputs {
   scripts: Record<string, string>
   /** Whether this is an off-day post (one short) or a series piece (the long cut and the short cut). */
   offday: boolean
+  pairing?: Pairing | null
   /** The production plan he reviewed, with his swaps applied (_productionPlan.ts planBrief), when it is on file. */
   plan?: string | null
 }
@@ -188,7 +232,12 @@ export function productionBrief(b: BriefInputs): string {
     + 'Make it in one shot:\n'
     + '1. Fetch every take, check each says the approved words, and measure picture against sound (scripts/av_sync.py) before anything is built on it.\n'
     + `2. The edit pass, before any picture (python3 scripts/post-pack/edit_pass.py on the take's word timings): find every place he restarted a sentence and keep only his last full attempt; cut the empty, awkward silences (leave a breath, about a quarter second); then measure the total. ${b.offday ? `A short must run under ${SHORT_CAP_SECONDS} seconds: if the kept take is longer, speed the whole of it up evenly (pitch kept, never past 1.25x) until it fits.` : `The short cut must run under ${SHORT_CAP_SECONDS} seconds: if its kept take is longer, speed it up evenly (pitch kept, never past 1.25x) until it fits. The long cut has no length limit and is never sped up.`} Listen to every cut and the sped-up result before going on.\n`
-    + '3. Plan the cut beat by beat in the signed spec (creative-direction.json, schema_version 2) in his picked look, motion style and captions, on the timings of the edited take. '
+    + (b.pairing ? pairingBrief(b.pairing) : '')
+    + (b.pairing?.motion === 'speech-only'
+      ? '3. Plan each beat around the approved words and the expression on his face. Verify caption clearance against the face track.\n'
+        + '4. Ask divergent-thinker and the humour engine for suggestions on emphasis and comic timing within that single shot.\n'
+        + '5. Use the real take throughout the body. Only the captions move. After review, run the Virality Predictor (brain_activity --video) and report the hook and sustain scores as advisory.\n'
+      : '3. Plan the cut beat by beat in the signed spec (creative-direction.json, schema_version 2) in his picked look, motion style and captions, on the timings of the edited take. '
     + 'Draw each picture from his own words in the approved script or from the research on the piece (read every research material first; a number, a place, '
     + 'a named person or a real document there is often the strongest picture), and say which. Push each beat\'s picture to the top of one lever, '
     + 'impact, hilarity, absurdity, exaggeration or beauty, never at the cost of clarity: ask what would make it a 100 out of 10 and not a 7, and make that. '
@@ -220,7 +269,7 @@ export function productionBrief(b: BriefInputs): string {
     + 'the reviewer\'s verdict, as a signal, never a gate. His face in a generated scene '
     + 'comes only from a likeness approved in krishanraja/krish-clone\'s registry (config/synthetic-approvals.json, read live; any active likeness entry, including the approved Higgsfield headshots), never '
     + 'from a new face model; judge every such still or clip with clone likeness against his own photos, and ve lint (voice.synthetic) must pass. '
-    + 'Codex builds the devices and plates from cards (ve card, ve dispatch, ve verify-card).\n'
+    + 'Codex builds the devices and plates from cards (ve card, ve dispatch, ve verify-card).\n')
     + '6. Show him mocks along the way, never only at the end (Krish, 2026-11-18: "the prompt should have the session show me mocks along the way"): '
     + 'once the beats are planned, a still of each key beat in his picked look (python3 scripts/post-pack/plan_scene.py on a real frame or a real image); '
     + 'then each generated still and each Codex plate as it is made, before anything moves; then a low-resolution proof of the cut before the full render. '

@@ -269,6 +269,14 @@ class PinsTest(unittest.TestCase):
         self.assertIsNone(out)
         self.assertTrue(report['impact']['off'])
 
+    def test_speech_only_never_pushes_and_rejects_a_pin(self):
+        case = build(emphasis=[10])
+        case[0]['style'] = {'motion': {'module': 'speech-only'}}
+        self.assertIsNone(plan(case)[0])
+        case[0]['cuts']['c']['impact'] = [{'at_w': 10}]
+        with self.assertRaisesRegex(ValueError, 'speech-only'):
+            plan(case)
+
     def test_lint_names_a_pin_on_a_beat_that_never_carries_one(self):
         case = build(layout='WINDOW')
         case[0]['cuts']['c']['impact'] = [{'at_w': 3}]

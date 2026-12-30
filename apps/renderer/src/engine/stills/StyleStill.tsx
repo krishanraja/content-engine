@@ -1,12 +1,13 @@
 import React from 'react'
 import { AbsoluteFill } from 'remotion'
 import { z } from 'zod'
-import { HOUSE_FONTS as F } from '../../house/geometry'
+import { HOUSE_FONTS as F, SLAB_FONT } from '../../house/geometry'
 import { CAPTION_THEMES, type CaptionThemeName } from '../captions/names'
 import { THEMES } from '../captions/themes'
 import { ArtDirectedCaption } from '../chrome/ArtDirectedCaption'
 import { EngineRenderPropsSchema } from '../props'
 import { Device as Arrangement } from '../devices/arrangement'
+import { MeasureLine, SourceFold } from '../kit/editorialMotion'
 import { PALETTES, tokensFor, type Palette } from './palettes'
 import { coverPlan, type Layer } from './plan'
 import bank from '../../../../../config/style-references.json'
@@ -58,10 +59,10 @@ const CAPTION_W = 940              // the width a fitted caption may take
 const CAPTION_H = 700              // and its height
 const CAPTION_Y = 1180             // the centre it sits on: over the presenter's chest, as captions play
 /** The video frame a caption plays over: his drawn character to camera, quiet behind the caption. */
-function CaptionBackdrop({index,p}:{index:number;p:Palette}) {
+function CaptionBackdrop({index,p,bill=false}:{index:number;p:Palette;bill?:boolean}) {
  return <svg data-caption-backdrop="talking-head" width={1080} height={1920} viewBox="0 0 1080 1920" style={{position:'absolute',inset:0}}>
  <rect width={1080} height={1920} fill={p.ground}/>
- <g opacity={.3}><DrawnPresenter p={p} y={200 + (index % 3) * 20} scale={1.5}/></g>
+ <g opacity={.3}><DrawnPresenter p={p} y={bill?365:200 + (index % 3) * 20} scale={bill?1.32:1.5}/></g>
  </svg>
 }
 /** Schematic drawn presenter; no external character media is loaded. */
@@ -94,7 +95,7 @@ function sampleFinish(node:React.ReactNode,id:string,p:Palette):React.ReactNode 
 // A trail: earlier frames of the move, laid faintly under the sampled one (the hit behind the landed word).
 const trails:Record<string,number[]> = {'slam':[1]}
 // Themes whose slab is part of the caption: measured with their text, so the slab stays inside the frame.
-const SLABS=new Set(['ink-block'])
+const SLABS=new Set(['ink-block','news-bill-quiet','news-bill-column','news-bill-turn','news-bill-underline'])
 function CaptionSample({id,props,p}:{id:string;props:React.ComponentProps<typeof ArtDirectedCaption>['props'];p:Palette}) {
  const last=props.captions[0]!.words.at(-1)!.atFrame, frame=id in sampleOffsets?last+sampleOffsets[id]!:90
  const draw=(f:number)=>id==='art-directed'?ArtDirectedCaption({props,frame:f}):THEMES[id as Exclude<CaptionThemeName,'art-directed'>](props,f)
@@ -118,8 +119,10 @@ function CaptionSample({id,props,p}:{id:string;props:React.ComponentProps<typeof
   const box=el.getBoundingClientRect()
   const x0=Math.min(...rects.map(r=>r.left))-box.left, x1=Math.max(...rects.map(r=>r.right))-box.left
   const y0=Math.min(...rects.map(r=>r.top))-box.top, y1=Math.max(...rects.map(r=>r.bottom))-box.top
-  const s=Math.min(CAPTION_ZOOM,CAPTION_W/Math.max(1,x1-x0),CAPTION_H/Math.max(1,y1-y0))
-  setFit({s,x:540-(x0+x1)/2*s,y:CAPTION_Y-(y0+y1)/2*s})
+  // Keep a two-line break clear of the presenter’s mouth, even at thumbnail scale.
+  const turn=id==='news-bill-turn'
+  const s=Math.min(CAPTION_ZOOM,CAPTION_W/Math.max(1,x1-x0),(turn?460:CAPTION_H)/Math.max(1,y1-y0))
+  setFit({s,x:540-(x0+x1)/2*s,y:(turn?1300:CAPTION_Y)-(y0+y1)/2*s})
  },[])
  return <div data-caption-zone style={{position:'absolute',left:0,top:0,width:1080,height:1920,overflow:'hidden'}}>
   <div ref={ref} style={{position:'absolute',left:0,top:0,width:1080,height:1920,transformOrigin:'0 0',
@@ -128,12 +131,41 @@ function CaptionSample({id,props,p}:{id:string;props:React.ComponentProps<typeof
 }
 /** Looks whose drawing runs to the foot: their style label sits on a band of the ground colour. */
 const BANDED=['face-with-proof','voice-led-pictures','data-story','fry-talking-head']
+// A native frame of each option, made entirely from illustrative copy. No take or source media.
+function BillStill({layer,id,p,name,beat,children}:Props & {p:Palette;name:string;beat:string;children:React.ReactNode}) {
+ const tokens = tokensFor(p)
+ const sheet = { bill:true, tokens, aspect:'9:16' as const, box:{left:140, top:id==='measure-line'?696:800, width:800, height:580} }
+ const caption = layer==='captions'
+ const paper = caption || id==='speech-only'
+ const ink = paper ? p.ink : p.paper
+ return <AbsoluteFill style={{background:paper?p.paper:p.ink,color:ink,fontFamily:SLAB_FONT}}>
+   {paper && children}
+   <svg width={1080} height={1920} style={{position:'absolute',inset:0}}>
+     <text x={60} y={250} fontSize={180} fill={ink} fontFamily={F.display} textLength={960} lengthAdjust="spacingAndGlyphs">{name.toUpperCase()}</text>
+     <path d="M60 310H1020 M60 1680H1020" stroke={ink} strokeWidth={3}/>
+     <text x={60} y={1780} fontSize={54} fill={ink} fontWeight={560}>{caption?'Captions':'Motion'}</text>
+   </svg>
+   {id==='measure-line' && <MeasureLine {...sheet} figures={['72/100']} ghost={false} enter={1}
+     stat={{producerLabel:'Sample rights register',unit:beat,text:'72/100',value:72,target:72,denominator:100,ghostText:null}}/>}
+   {id==='source-fold' && <SourceFold {...sheet} quote={{age:90,exit:0,label:'Sample photo licence',quote:`“${beat}”`}}/>}
+ </AbsoluteFill>
+}
+
 export function StyleStill({layer,id}:Props) {
  const plan=coverPlan(layer,id), p=PALETTES[plan.palette]!, captionIndex=CAPTION_THEMES.indexOf(id as CaptionThemeName)
  const tokens=tokensFor(p)
  const captionProps=EngineRenderPropsSchema.parse({...fixture,tokens,captionTheme:layer==='captions'?id:'pop',captionPlacement:'centre',
- captions:[{fromFrame:0,toFrame:240,words:plan.beat.split(' ').map((text,i)=>({text,atFrame:i*10})),swipeIndex:Math.max(0,plan.beat.split(' ').length-1)}]})
+ captions:[{fromFrame:0,toFrame:240,words:plan.beat.split(' ').map((text,i)=>({text,atFrame:i*10})),swipeIndex:id==='news-bill-quiet'?1:Math.max(0,plan.beat.split(' ').length-1)}]})
  const name=bank.bank.find(b=>b.id===id&&b.layer===layer)?.name ?? id.replaceAll('-',' ')
+ if(plan.palette.startsWith('bill-')) return <BillStill layer={layer} id={id} beat={plan.beat} p={p}
+   name={id==='news-bill-quiet'?'Quiet, on a block':id==='news-bill-turn'?'The turn':id==='news-bill-column'?'The column':id==='news-bill-underline'?'The underline':name}>
+   {id==='speech-only' ? <>
+     <svg width={1080} height={1920} style={{position:'absolute',inset:0}}>
+       <DrawnPresenter p={{...p,signal:p.ink}} y={365} scale={1.32}/>
+     </svg>
+     {THEMES['news-bill-quiet']({...captionProps,captionTheme:'news-bill-quiet',captionPlacement:'chin'},90)}
+   </> : <><CaptionBackdrop index={captionIndex} p={p} bill/><CaptionSample id={id} props={captionProps} p={p}/></>}
+ </BillStill>
  return <AbsoluteFill style={{background:p.ground,overflow:'hidden'}}>
   {layer==='captions'? <><CaptionBackdrop index={captionIndex} p={p}/><CaptionSample id={id} props={captionProps} p={p}/></> : <Art id={id} layer={layer} p={p}/>}
   {layer==='motion'&&id==='full-visual'&&<Arrangement object={{obj:'song',device:'arrangement',meaning:'Who made each layer of the song',fromFrame:0,toFrame:240,variants:{},params:{title:'Who made which bit',lanes:[{id:'lyrics',name:'Lyrics',kind:'human',who:'Reiki healer'},{id:'production',name:'Production',kind:'human',who:'Producer'},{id:'voice',name:'Lead vocal',kind:'human',who:'Ultra Naté'},{id:'ai',name:'Thin vocal layer',kind:'ai',who:'AI singer'}]}}} events={[{id:'enter',obj:'song',verb:'enter',toState:'all',atFrame:0}]} box={{left:35,top:510,width:1010,height:990}} tokens={tokens} aspect="9:16" frame={90}/>}

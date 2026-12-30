@@ -238,6 +238,12 @@ class CompileTest(unittest.TestCase):
         styled = compile_cut(spec, 'proof-tall', words, FIXTURE)
         self.assertEqual(styled['motion'], {'style': 'dark-keynote', 'profile': table['profiles']['dark-keynote']})
         self.assertEqual({k: v for k, v in styled.items() if k != 'motion'}, house, 'the style changes nothing else')
+        for module in ('measure-line', 'source-fold'):
+            spec['style']['motion']['module'] = module
+            custom = compile_cut(spec, 'proof-tall', words, FIXTURE)
+            self.assertEqual(custom['motion'], {'style': module, 'profile': table['profiles'][module]})
+            self.assertEqual(custom['motion']['profile']['evidence'], module)
+            self.assertEqual({k: v for k, v in custom.items() if k != 'motion'}, house)
         spec['style']['motion']['module'] = 'toy-3d'
         with self.assertRaisesRegex(ValueError, 'toy-3d.*retired'):
             compile_cut(spec, 'proof-tall', words, FIXTURE)

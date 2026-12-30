@@ -2,6 +2,9 @@ import { formatAmount } from './money'
 import React from 'react'
 import { HOUSE_FONTS } from '../../../house/geometry'
 import { textWidth } from '../../../house/metrics'
+import { motionProfile } from '../../clock'
+import { MeasureLine } from '../../kit/editorialMotion'
+import { overlayState } from '../../kit/overlay'
 import { fitBox, fitScale } from '../../fit'
 import { fillsWidth } from '../../kit/layout'
 import type { Box, DeviceProps } from '../types'
@@ -33,9 +36,12 @@ export function Device({ object, events, box, tokens, aspect, frame }: DevicePro
   if (!state.visible) return null
   // Size against the final value, so counting never changes the geometry.
   const target = state.targetText
-  const ghostTexts = object.params.ghost === true ? object.dataset!.rows.map(row =>
+  const measured = motionProfile()?.evidence === 'measure-line'
+  const figures = measured || object.params.ghost === true ? object.dataset!.rows.map(row =>
     state.denominator === null ? formatAmount(row.value, object.dataset!.unit).text : `${row.value}/${state.denominator}`) : []
-  const l = kineticLayout(box, target, state.unit, state.producerLabel, aspect, ghostTexts)
+  if (measured) return <MeasureLine {...{ box, tokens, aspect, figures }} stat={state}
+    enter={overlayState(object, events, frame).enter} ghost={object.params.ghost === true} />
+  const l = kineticLayout(box, target, state.unit, state.producerLabel, aspect, figures)
   return <div style={{ color: tokens.cream, textAlign: 'center' }}>
     {state.ghostText !== null && <div data-kinetic-ghost="" style={{ position: 'absolute', ...l.number,
       top: l.number.top - 8 * l.scale, opacity: 0.25, textDecoration: 'line-through',
