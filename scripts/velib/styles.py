@@ -158,6 +158,8 @@ def signature(profile: dict) -> list[str]:
         own.append('hero')
     if (profile.get('captions') or {}).get('mode') == 'lead':
         own.append('lead')
+    if profile.get('evidence'):
+        own.append(profile['evidence'])
     if profile.get('boil'):
         own.append('boil')
     if camera == 'push' or not own:

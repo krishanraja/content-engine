@@ -1,6 +1,8 @@
 import React from 'react'
 import { HOUSE_FONTS } from '../../../house/geometry'
 import { wrapWords } from '../../../house/metrics'
+import { motionProfile } from '../../clock'
+import { SourceFold } from '../../kit/editorialMotion'
 import { isRegion } from '../../kit/layout'
 import { RegionFit, bestNatural } from '../../kit/regionFit'
 import { font } from '../../kit/typeRole'
@@ -9,9 +11,10 @@ import { quoteCardState } from './state'
 
 /** A verbatim pull quote beside real footage: evidence text too small to read in frame is carried here, attributed,
  *  never retyped into the footage itself. Brutal card: square, 2 px border, hard offset shadow, no blur. */
-export function Device({ object, events, box, tokens, frame }: DeviceProps) {
+export function Device({ object, events, box, tokens, aspect, frame }: DeviceProps) {
   const s = quoteCardState(object, events, frame)
   if (!s.visible) return null
+  if (motionProfile()?.evidence === 'source-fold') return <SourceFold {...{ box, tokens, aspect }} quote={s} />
   // In a layout region the card lays out at the natural width that grows most, then fills and centres in the region.
   if (isRegion(box)) {
     const face = font('structure') === HOUSE_FONTS.data ? 'mono' : 'archivo600'

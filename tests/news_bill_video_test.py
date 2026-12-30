@@ -81,6 +81,28 @@ class LookInACutTest(unittest.TestCase):
             self.assertFalse([p for p in ve_lint.motion_lints(asked) if p.startswith('captions.look ')], where)
         self.assertFalse([p for p in ve_lint.motion_lints(plain) if p.startswith('captions.look ')])
 
+    def test_news_bill_options_follow_the_look_and_preserve_the_transcript(self):
+        for theme in ('news-bill-column', 'news-bill-turn'):
+            for via_board in (True, False):
+                spec, words = fixture()
+                style = spec.setdefault('style', {})
+                if via_board:
+                    spec['brand']['caption_theme'] = theme
+                else:
+                    style['captions'] = {'theme': theme, 'reason': 'a test of the two caption routes'}
+                with self.assertRaisesRegex(ValueError, 'set style.look to news-bill'):
+                    ve_compile.compile_cut(copy.deepcopy(spec), 'proof-tall', words, FIXTURE)
+                self.assertTrue(any(p.startswith('captions.look ') for p in ve_lint.motion_lints(spec)))
+                style['look'] = 'news-bill'
+                props = ve_compile.compile_cut(spec, 'proof-tall', words, FIXTURE)
+                self.assertEqual(props['captionTheme'], theme)
+                self.assertFalse(any(p.startswith(('captions.look ', 'captions.word_default ')) for p in ve_lint.motion_lints(spec)))
+                baseline, _ = fixture()
+                baseline.setdefault('style', {})['look'] = 'news-bill'
+                self.assertEqual(props['captions'], ve_compile.compile_cut(baseline, 'proof-tall', words, FIXTURE)['captions'])
+                self.assertEqual(ve_compile.caption_families(theme), ['epunda'])
+                self.assertEqual(THEMES[theme]['look'], 'news-bill')
+
     def test_the_look_and_one_typeface_are_refused_together(self):
         spec, words = fixture()
         spec.setdefault('style', {}).update({'look': 'news-bill', 'layout': {'mode': 'house', 'one_typeface': True, 'reason': 'test'}})

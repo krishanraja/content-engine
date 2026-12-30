@@ -7,7 +7,7 @@ import math
 import re
 from pathlib import Path
 
-from .common import CONFIG, ROOT, load_json, run
+from .common import picked_caption, CONFIG, ROOT, load_json, run
 
 HEX = re.compile(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b')
 DIGIT = re.compile(r'\d')
@@ -321,7 +321,39 @@ def motion_not_drawable(spec: dict) -> list[str]:
     if module in table.get('needs_device', []):
         return [f'motion.not_drawable style.motion.module: {module} waits on its own device (kit/motion-profiles.json '
                 'needs_device), so the cut would render in the house motion; pick a style the renderer draws']
+    evidence = table.get('profiles', {}).get(module, {}).get('evidence')
+    if evidence:
+        return evidence_motion_problems(spec, evidence, style['ve_route'])
     return []
+
+
+def evidence_motion_problems(spec: dict, evidence: str, devices: list[str]) -> list[str]:
+    """A device-specific style must visibly run in each full cut. A proof excerpt can miss its beat."""
+    matching = {o['obj'] for o in spec.get('objects', []) if o['device'] in devices}
+    count = evidence == 'measure-line'
+    out = []
+    for cut_id, cut in spec.get('cuts', {}).items():
+        if cut.get('excerpt'):
+            continue
+        events = [e for b in cut['beats'] for e in b.get('events', [])
+                  if e['obj'] in matching and e['obj'] in b.get('uses', [])]
+        # Enter and count_to can land on the same word. They must belong to the same object while it is visible.
+        visible = set()
+        for event in sorted(events, key=lambda e: (e['at_w'], e['verb'] != 'enter')):
+            obj, verb = event['obj'], event['verb']
+            if verb == 'enter':
+                visible.add(obj)
+                if not count:
+                    break
+            elif verb == 'exit':
+                visible.discard(obj)
+            elif verb == 'count_to' and obj in visible:
+                break
+        else:
+            cues = 'enter and count_to on the same visible object' if count else 'an enter cue'
+            out.append(f'motion.not_drawable cuts.{cut_id}: {evidence} needs {" or ".join(devices)} with {cues} '
+                       'or its motion will never appear in this cut')
+    return out
 
 
 STEADY_FROM = '2026-11-18'   # the caption rules bind from the day Krish gave them; an earlier piece is not refused mid-piece (F33)
@@ -374,7 +406,7 @@ def motion_lints(spec: dict) -> list[str]:
     # No captions.word_default: it forced brand.captions "word" on face-with-proof while compile turns word mode off the
     # moment a caption style is picked (compile.py, word_mode), so it refused specs for a build that is never drawn.
     day = spec.get('publish_day')
-    picked = ((spec.get('style') or {}).get('captions') or {}).get('theme')
+    picked = picked_caption(spec)
     if (spec['format'] == 'face-with-proof' and spec['brand'].get('captions') != 'word' and not picked
             and not (day and day < REFERENCE_FROM)):
         # A picked caption style draws its own phrase pages (compile turns word mode off), so the rule asks only of a cut

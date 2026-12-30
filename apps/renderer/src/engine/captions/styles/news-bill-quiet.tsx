@@ -2,7 +2,7 @@ import { HOUSE, SLAB_FONT } from '../../../house/geometry'
 import { textWidth, typeset } from '../../../house/metrics'
 import type { EngineRenderProps } from '../../props'
 import { band, livePage, outCubic, scale, since, type Box } from '../kit'
-import { root, type Draw } from '../draw'
+import { isStop, root, type Draw } from '../draw'
 import { quietCase, quietKey } from './outfit-quiet'
 
 /** news-bill-quiet, the News Bill look's talking-head caption (Ruling, Krish, 2026-12-25: "The rest you can upgrade",
@@ -49,13 +49,19 @@ const ONE_LINE_FLOOR = 0.9
  *  sits under him and never drifts sideways from page to page. On the tall frame, under the action rail, the band's
  *  right edge is held to the locked caption zone's (x 860); and on its lower band the box is the locked zone at the
  *  band's foot (y 1090 to 1320), so two lines never climb onto his chin. */
-export function billBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>): Box {
+export function billBox(props: Pick<EngineRenderProps, 'aspect' | 'captionPlacement'>,
+                        theme: BillTheme = 'news-bill-quiet'): Box {
   const box = band(props), tall = props.aspect === '9:16', frameWidth = tall ? 1080 : 1920
+  // The wide seam is intentionally off-centre. Centre these options on the seam itself:
+  // centring on the frame would leave only 464 of its 1000 px and break long phrases.
+  if (!tall && props.captionPlacement === 'seam' && theme !== 'news-bill-quiet') return box
   const railed = tall && box.top + box.height > 520
   const right = Math.min(box.left + box.width, railed ? HOUSE.width - HOUSE.caption.right : frameWidth)
   const left = Math.max(box.left, frameWidth - right)
   const lower = tall && (props.captionPlacement ?? 'lower') === 'lower'
-  return { left, width: right - left, top: lower ? box.top + box.height - ZONE_HEIGHT : box.top, height: lower ? ZONE_HEIGHT : box.height }
+  // A column's margin belongs to the shot. Never recalculate it from a phrase's width.
+  const width = theme === 'news-bill-column' ? Math.min(right - left, tall ? 640 : 1000) : right - left
+  return { left: (frameWidth - width) / 2, width, top: lower ? box.top + box.height - ZONE_HEIGHT : box.top, height: lower ? ZONE_HEIGHT : box.height }
 }
 
 const wordWidth = (word: string, key: boolean, size: number) => textWidth(key ? 'epunda850' : 'epunda560', word, size, BILL_TRACKING_EM)
@@ -86,10 +92,21 @@ export interface BillRow { words: number[]; left: number; top: number; width: nu
  *  than BILL_SIZE, at which it takes two lines at most and the blocks, padding included, fit the box both ways. Each
  *  row is its own block, centred; `ends` is where each of its words ends inside the block, padding included, which is
  *  how far the block has reached once that word is said. Positions are within the page's own box (width, height). */
-export function billLayout(words: string[], key: number, box: Box, aspect: EngineRenderProps['aspect']): { size: number; rows: number[][]; width: number; height: number; blocks: BillRow[] } {
-  const max = Math.round(BILL_SIZE * scale(aspect))
+export function billLayout(words: string[], key: number, box: Box, aspect: EngineRenderProps['aspect'],
+                           theme: BillTheme = 'news-bill-quiet'): { size: number; rows: number[][]; width: number; height: number; blocks: BillRow[] } {
+  const max = Math.round((theme === 'news-bill-column' ? 76 : BILL_SIZE) * scale(aspect))
+  // Break before a final result or after an opening contrast. Keep a middle emphasis in context.
+  // If a deliberate break would make the type tiny, use the normal balanced wrap instead.
+  const turn = theme === 'news-bill-turn' && words.length > 1
+  const split = key === 0 ? 1 : key === words.length - 1 || (key < 0 && !isStop(words.at(-1)!)) ? words.length - 1 : -1
   const fits = (s: number) => {
-    const rows = rowsAt(words, key, s, box.width - 2 * PAD.x * s)
+    const measure = box.width - 2 * PAD.x * s
+    let rows = rowsAt(words, key, s, measure)
+    if (turn && split > 0) {
+      const indices = words.map((_, i) => i)
+      const pair = [indices.slice(0, split), indices.slice(split)]
+      if (pair.every(row => rowWidth(words, row, key, s) <= measure)) rows = pair
+    }
     const width = Math.max(...rows.map((r) => rowWidth(words, r, key, s))) + 2 * PAD.x * s
     return { size: s, rows, width, height: billBlockHeight(rows.length, s), ok: rows.length <= 2 && width <= box.width && billBlockHeight(rows.length, s) <= box.height }
   }
@@ -100,44 +117,71 @@ export function billLayout(words: string[], key: number, box: Box, aspect: Engin
       const ends = row.map((i, j) => { x += (j ? size * GAP : 0) + wordWidth(words[i]!, i === key, size); return j === row.length - 1 ? own : x + PAD.x * size })
       return { words: row, left: (width - own) / 2, top: r * size * (1 + ROW_GAP), width: own, height: billBlockHeight(1, size), ends }
     }) })
+  if (turn) {
+    for (let s = max; s >= Math.max(MIN_SIZE, max * 0.64); s -= 2) {
+      const at = fits(s)
+      if (at.ok && at.rows.length === 2) return done(at)
+    }
+  }
   for (let s = max; s >= max * ONE_LINE_FLOOR; s -= 2) { const at = fits(s); if (at.ok && at.rows.length === 1) return done(at) }
   let at = fits(max)
-  while (!at.ok && at.size > MIN_SIZE) at = fits(at.size - 2)
+  while (!at.ok && at.size > MIN_SIZE) at = fits(theme === 'news-bill-quiet' ? at.size - 2 : Math.max(MIN_SIZE, at.size - 2))
+  if (!at.ok && theme !== 'news-bill-quiet') {
+    throw new Error(`${theme}: caption does not fit at ${MIN_SIZE}px. Shorten the page or choose a wider placement.`)
+  }
   return done(at)
 }
 
-export const newsBillQuiet: Draw = (props, frame) => {
-  const live = livePage(props, frame); if (!live) return null
-  const { page } = live, box = billBox(props), kw = quietKey(page)
+export const BLOCK_THEMES = ['news-bill-quiet', 'news-bill-column', 'news-bill-turn'] as const
+type BillTheme = typeof BLOCK_THEMES[number]
+
+const billCaption = (theme: BillTheme): Draw => (props, frame) => {
+  const live = livePage(props, frame); if (!live?.page.words.length) return null
+  const { page } = live, box = billBox(props, theme), kw = quietKey(page)
   const words = page.words.map((w) => quietCase(w.text))
-  const { size, width, height, blocks } = billLayout(words, kw, box, props.aspect)
+  const column = theme === 'news-bill-column'
+  const { size, width, height, blocks } = billLayout(words, kw, box, props.aspect, theme)
+  const left = (b: BillRow) => column ? 0 : b.left
   const t = props.tokens
   const said = (i: number) => frame >= page.words[i]!.atFrame - 1
   const px = (n: number) => Math.round(n * 100) / 100
-  return root('news-bill-quiet', box, (
-    <div style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+  return root(theme, box, (
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', justifyContent: column ? 'flex-start' : 'center', alignItems: 'center' }}>
       <div data-bill-block style={{ position: 'relative', flex: 'none', width: px(width), height: px(height) }}>
         {/* The grounds first, so a second line's block never covers the tails of the first line's letters. */}
         {blocks.map((b, r) => {
           const reached = b.words.filter(said).length
-          return reached ? <div key={`g${r}`} data-bill-ground style={{ position: 'absolute', left: px(b.left), top: px(b.top),
-            width: px(b.ends[reached - 1]!), height: px(b.height), background: t.channel }} /> : null
+          if (!reached) return null
+          const end = b.ends[reached - 1]!
+          const from = b.ends[reached - 2] ?? 0
+          const cue = page.words[b.words[reached - 1]!]!.atFrame
+          const progress = outCubic(since(frame + 1, cue, props.fps) / 0.18)
+          return <div key={`g${r}`} data-bill-ground style={{ position: 'absolute', left: px(left(b)), top: px(b.top),
+            width: px(end), height: px(b.height), background: column ? t.ink : t.channel }}>
+            {column && <div data-bill-rule style={{ position: 'absolute', left: 0, bottom: 0, height: 3,
+              width: px(from + progress * (end - from)), background: t.channel }} />}
+          </div>
         })}
         {blocks.map((b) => b.words.map((i, j) => {
           const w = page.words[i]!, key = i === kw, shown = said(i)
           const wide = wordWidth(words[i]!, key, size)
-          const rise = (1 - outCubic(since(frame, w.atFrame, props.fps) / 0.18)) * size * 0.1
-          return <span key={i} data-bill-key={key || undefined} style={{ position: 'absolute', left: px(b.left + b.ends[j]! - PAD.x * size - wide),
+          const rest = 1 - outCubic(since(frame, w.atFrame, props.fps) / 0.18)
+          const rise = column ? 0 : rest * size * 0.1
+          return <span key={i} data-bill-key={key || undefined} style={{ position: 'absolute', left: px(left(b) + b.ends[j]! - PAD.x * size - wide),
             top: px(b.top + PAD.top * size), width: px(wide), height: size, whiteSpace: 'nowrap', fontFamily: SLAB_FONT, fontSize: size,
             lineHeight: 1, fontWeight: key ? BILL_KEY_WEIGHT : BILL_WEIGHT, letterSpacing: `${BILL_TRACKING_EM}em`,
-            fontVariantNumeric: 'lining-nums', color: t.ink, visibility: shown ? 'visible' : 'hidden', opacity: shown ? 1 : 0,
-            transform: `translateY(${rise.toFixed(2)}px)` }}>{typeset(words[i]!)}</span>
+            fontVariantNumeric: 'lining-nums', color: column ? t.cream : t.ink, visibility: shown ? 'visible' : 'hidden', opacity: shown ? 1 : 0,
+            transform: theme === 'news-bill-turn' ? `translateX(${((b.top ? 1 : -1) * rest * size * 0.15).toFixed(2)}px)`
+              : `translateY(${rise.toFixed(2)}px)` }}>{typeset(words[i]!)}</span>
         }))}
       </div>
     </div>))
 }
 
+export const newsBillQuiet = billCaption('news-bill-quiet')
+export const newsBillColumn = billCaption('news-bill-column')
+export const newsBillTurn = billCaption('news-bill-turn')
+
 /** Themes that carry their own flat ground: no halo is laid over them (BrandFrame TAKE_HALO), since a shadow round a
  *  flat block is exactly what the look leaves out. */
-export const BLOCK_THEMES = ['news-bill-quiet'] as const
 export const ownGround = (theme: string | undefined) => (BLOCK_THEMES as readonly string[]).includes(theme ?? '')

@@ -331,8 +331,13 @@ export function dayStyle(i: StyleInputs): DayStyle {
   // "Not this" to it here.
   const itsLook = pieceLook(i.spec, i.date)
   const offered = CAPTIONS.filter(c => !c.look || c.look === itsLook)
+    // Put the piece's own family together, starting with its house default. Preserve the rest of the catalogue order.
+    .sort((a, b) => Number(!!b.look) - Number(!!a.look) || (a.look && b.look ? Number(!!b.recommended_why) - Number(!!a.recommended_why) : 0))
   const ownCaption = offered.find(c => c.look && c.recommended_why && !mine.rejected.captions.includes(c.id)) ?? offered.find(c => !c.look && c.recommended_why && !mine.rejected.captions.includes(c.id))
-  const specCaption = signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
+  // Match the renderer when the storyboard carries an explicit theme over the board default.
+  const storyboard = signed && isObj(signed.style) && isObj(signed.style.captions) ? signed.style.captions.theme : null
+  const specCaption = typeof storyboard === 'string' && storyboard ? storyboard
+    : signed && isObj(signed.brand) && typeof signed.brand.caption_theme === 'string' ? signed.brand.caption_theme : null
   const recordedCaption = (id: string) => CAPTION_IDS.has(id) || retiredStyle('caption_theme', id)
   const captionPick: Pick<StyleLayer, 'picked' | 'picked_by' | 'picked_at'> = mine.captions && recordedCaption(mine.captions) ? { picked: mine.captions, picked_by: 'Krish', picked_at: mine.at }
     : specCaption && recordedCaption(specCaption) && !mine.rejected.captions.includes(specCaption) ? { picked: specCaption, picked_by: 'spec', picked_at: signedOn }

@@ -74,9 +74,9 @@ export function freeRegion(aspect: Aspect, placement: Placement, themed: boolean
 
 /** The boxes for a beat's devices under a layout, or undefined to keep the layout's own slots. */
 export function layoutSlots(layout: EngineLayout | undefined, aspect: Aspect, placement: Placement, themed: boolean,
-  count: number): Box[] | undefined {
+  count: number, reserved?: Box): Box[] | undefined {
   if (!layout || layout.mode === 'house' || count < 1) return undefined
-  const r = freeRegion(aspect, placement, themed)
+  const r = reserved ?? freeRegion(aspect, placement, themed)
   // Under a staging a graphics-only beat is a full-frame takeover: its devices fill the free region.
   if (layout.mode !== 'stack' || count === 1) return Array.from({ length: count }, () => mark({ ...r }))
   const h = (r.height - GAP * (count - 1)) / count

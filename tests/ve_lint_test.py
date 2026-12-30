@@ -11,7 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts' / 'post-pack'))
-from velib.lint import lint, no_name_pattern  # noqa: E402
+from velib.lint import lint, motion_not_drawable, no_name_pattern  # noqa: E402
 
 FIXTURE = json.loads((ROOT / 'fixtures/ve/my-test-19s/spec-v5.json').read_text(encoding='utf-8'))
 
@@ -355,6 +355,30 @@ class ReferencesAreRequired(unittest.TestCase):
         self.assertIn('motion.not_drawable', codes_for(styled('ladder')))
         self.assertIn('motion.not_drawable', codes_for(styled('living-screen')))
         self.assertNotIn('motion.not_drawable', codes_for(styled('eating-jobs-ladder')))
+
+    def test_evidence_motion_needs_the_device_and_its_cues_in_each_full_cut(self):
+        spec = copy.deepcopy(FIXTURE)
+        spec['style'] = {'motion': {'module': 'measure-line'}}
+        for cut in spec['cuts'].values():
+            cut['excerpt'] = False
+        # Both full cuts use runs, with enter and count_to on the same word.
+        self.assertEqual(motion_not_drawable(spec), [])
+        tall = spec['cuts']['proof-tall']
+        beat = tall['beats'][-1]
+        count = next(e for e in beat['events'] if e['verb'] == 'count_to')
+        count['at_w'] -= 1
+        errors = motion_not_drawable(spec)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('cuts.proof-tall', errors[0])
+        self.assertIn('count_to', errors[0])
+        tall['excerpt'] = True
+        self.assertEqual(motion_not_drawable(spec), [])
+        spec['style']['motion']['module'] = 'source-fold'
+        self.assertIn('quote_card', motion_not_drawable(spec)[0])
+        next(o for o in spec['objects'] if o['obj'] == 'runs')['device'] = 'quote_card'
+        self.assertEqual(motion_not_drawable(spec), [])
+        spec['cuts']['proof-wide']['beats'][-1]['uses'].remove('runs')
+        self.assertIn('enter', motion_not_drawable(spec)[0])
 
     def test_a_reference_without_its_board_id_is_refused(self):
         bare = {k: v for k, v in JACK.items() if k != 'id'}

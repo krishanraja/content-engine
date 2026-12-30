@@ -7,7 +7,7 @@ Two rules, read from the spec alone:
 - one_heavy_a_beat: at most one heavy device on a beat."""
 from __future__ import annotations
 
-from .common import CONFIG, load_json
+from .common import picked_caption, CONFIG, load_json
 
 
 def table() -> dict:
@@ -53,7 +53,7 @@ def heavy_reasons(spec: dict, cut_id: str, cfg: dict | None = None) -> list[str]
 def check(spec: dict, cfg: dict | None = None) -> list[str]:
     cfg = cfg or table()
     out = []
-    theme = ((spec.get('style') or {}).get('captions') or {}).get('theme')
+    theme = picked_caption(spec)
     weight = caption_weight(theme, cfg)
     objects = {o['obj']: o['device'] for o in spec.get('objects', [])}
     heavy = cfg['visuals']['heavy_devices']

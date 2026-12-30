@@ -15,7 +15,7 @@ export const CAPTION_THEMES = [
   'depth-split', 'depth-dek', 'depth-chip',
   'outfit-quiet',
   // The News Bill look's caption (Ruling, Krish, 2026-12-25); config/look.json.
-  'news-bill-quiet',
+  'news-bill-column', 'news-bill-turn', 'news-bill-quiet',
 ] as const
 export type CaptionThemeName = typeof CAPTION_THEMES[number]
 

@@ -26,6 +26,8 @@
     "lead": {"captions": true, "what": "makes his captions the main graphic"},
     "brackets": {"devices": ["typing_bubble", "query_chip", "code_card"], "what": "locks bracket corners onto the line a device reports"},
     "torn": {"devices": ["typing_bubble", "query_chip", "evidence_card", "quote_card", "record_card", "thread_card", "logo_card", "sticker", "stamp", "passport_page"], "what": "cuts cards and logo tiles out with a torn edge and a soft shadow"},
+    "measure-line": {"devices": ["kinetic_stat"], "what": "sets the figure against its whole, where one is given"},
+    "source-fold": {"devices": ["quote_card"], "what": "opens the quotation under its source"},
     "boil": {"devices": ["scribble"], "what": "boils a drawn line"}
   }
 }

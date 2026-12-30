@@ -25,6 +25,7 @@ import { FOCUS_SCALE, LEAD_AFTER, TRANSITION_FRAMES, cameraAt, cameraStyle, flas
 import { GRAMMAR_GROW, regionSlots } from './kit/layout'
 import { boxStyle, featherMask, isStaging, staged, stagingGeometry, trayRise } from './kit/staging'
 import { layoutSlots } from './kit/layout'
+import { evidenceBox } from './kit/editorialMotion'
 import {LadderSequence} from './v5/Sequence'
 import { EngineAudio } from './audio'
 import { GradedBackdrop } from './treatments/Grade'
@@ -305,8 +306,14 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
         // Anchor: a real image or document stands beside him at his scale (its prop box); the rest share the space above
         // his head (kit/staging.ts). Elsewhere every device shares the staging's region.
         const isProp = (id: string) => !!stagedBeat?.props?.length && realImage(objects.get(id))
+        const usesEvidence = (device?: string) =>
+          (profile?.evidence === 'measure-line' && device === 'kinetic_stat') ||
+          (profile?.evidence === 'source-fold' && device === 'quote_card')
+        // Reserve the caption band before dividing a wide graphics stage between stacked devices.
+        const reserved = graphicsOnly && props.aspect === '16:9' && beat.uses.some(id => usesEvidence(objects.get(id)?.device))
+          ? evidenceBox({ left: 0, top: 0, width, height }, props.aspect, props.captionPlacement) : undefined
         const slots = (stagedBeat ? anchorSlots(beat.uses, isProp, stagedBeat, props.layout?.mode === 'stage') : undefined)
-          ?? (graphicsOnly ? layoutSlots(props.layout, props.aspect, props.captionPlacement, !!props.captionTheme, beat.uses.length) : undefined)
+          ?? (graphicsOnly ? layoutSlots(props.layout, props.aspect, props.captionPlacement, !!props.captionTheme, beat.uses.length, reserved) : undefined)
           ?? slotsFor(beat.layout, props.aspect, beat.uses.length)
         if (beat.layout === 'WINDOW' && slots.length)
           slots[0] = { left: 0, top: 0, width, height }
@@ -387,6 +394,8 @@ export function FormatMaster({ stem = true, ...props }: EngineRenderProps & { st
               if (object.device === 'scene_plate' && beat.layout === 'STAGE' && object.params.full !== false)
                 box = { left: 0, top: 0, width, height }
               if (!box) throw new Error(`ve: no slot ${index} in ${beat.layout}`)
+              if (usesEvidence(object.device))
+                box = evidenceBox(box, props.aspect, props.captionPlacement)
               if (beat.layout === 'STAGE' && object.device === 'cursor_buddy') {
                 let bottom = 0
                 for (const peerId of beat.uses) {

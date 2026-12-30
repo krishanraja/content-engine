@@ -9,10 +9,10 @@ const ids=stillIds()
 const meets=(a:{x0:number;y0:number;x1:number;y1:number},b:typeof a)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0
 
 describe('StyleStill full bank',()=>{
- it('covers exactly 14 motion, 7 treatment and all 28 native captions',()=>{
-  expect(ids).toHaveLength(49)
-  expect(new Set(ids.map(x=>`${x.layer}/${x.id}`)).size).toBe(49)
-  expect(ids.filter(x=>x.layer==='motion')).toHaveLength(14)
+ it('covers exactly 16 motion, 7 treatment and all 31 native captions',()=>{
+  expect(ids).toHaveLength(54)
+  expect(new Set(ids.map(x=>`${x.layer}/${x.id}`)).size).toBe(54)
+  expect(ids.filter(x=>x.layer==='motion')).toHaveLength(16)
   expect(ids.filter(x=>x.layer==='treatment')).toHaveLength(7)
   expect(ids.filter(x=>x.layer==='captions').map(x=>x.id)).toEqual([...CAPTION_THEMES])
  })
@@ -38,7 +38,7 @@ describe('StyleStill full bank',()=>{
  it('uses no more than five colours per palette, with no duplicate palette tuples',()=>{
   const palettes=Object.values(PALETTES)
   palettes.forEach(p=>expect(new Set(Object.values(p)).size).toBeLessThanOrEqual(5))
-  expect(new Set(palettes.map(p=>JSON.stringify(p))).size).toBe(48)
+  expect(new Set(palettes.map(p=>JSON.stringify(p))).size).toBe(51)
  })
  for(const x of ids) it(`renders ${x.layer}/${x.id} deterministically without media`,()=>{
   const a=renderToStaticMarkup(React.createElement(StyleStill,x)), b=renderToStaticMarkup(React.createElement(StyleStill,x))
@@ -46,6 +46,8 @@ describe('StyleStill full bank',()=>{
   expect(a).not.toMatch(/<(?:img|video|audio)\b/)
   expect(a).not.toContain('NaN')
   expect(a).toContain('<svg')
+  if(x.id==='measure-line') expect(a).toContain('data-share="0.72"')
+  if(x.id==='source-fold') expect(a).toContain('The licence')
   if(x.layer==='captions') expect(a).toContain(x.id==='art-directed'?'font-size:168':`data-caption-theme="${x.id}"`)
  })
  it('fails explicitly for an unknown selection',()=>expect(()=>coverPlan('motion','unknown')).toThrow('Unknown StyleStill'))

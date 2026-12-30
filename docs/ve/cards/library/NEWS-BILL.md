@@ -483,6 +483,7 @@ These handle files too, and nothing leaves by them:
 | It writes a private page or packet for a person to review, never a file to publish | `scripts/carousel_review.py`, `scripts/post-pack/pack_cover.py`, `scripts/post-pack/pack_review.py`, `scripts/velib/packet.py`, `scripts/velib/proof.py`, `scripts/velib/signoffs.py`, `scripts/velib/eyeline_review.py`, `scripts/velib/lab.py`, `scripts/calendar/make_calendar.py`, `scripts/standards_checkin.py`, `scripts/post-pack/plan_scene.py` |
 | It carries no picture of this look: words only, web addresses, the channel's own art, or another look's drawer | `scripts/post-pack/daily_note.py`, `scripts/pages/broadcast.py`, `scripts/channel-kit/build.py`, `scripts/channel-kit/profiles.py`, `scripts/pages/brand.py`, `scripts/pages/build.py`, `scripts/pages/receipt.py`, `scripts/pages/video_card.py`, `scripts/pages/skins/*` |
 | It hands its files to `send.py`, which asks, and which looks at the pictures set inside the email too | `scripts/produce_day.py`, `scripts/edition/edition.py`, `scripts/edition/template.py` |
+| It embeds the house fonts in a local browser for measurement. Only the caption measurements are written to disk | `scripts/audit-caption-steady.ts` |
 | It reads or records a file and sends none | `scripts/look.py`, `scripts/post-pack/visual_gate.py`, `scripts/post-pack/making.py`, `scripts/post-pack/board_materials.py`, `scripts/repeat_gate.py`, `scripts/post-pack/buttons_in_browser.py`, `scripts/check_skill_core.py`, `scripts/validate-skills.py`, `scripts/recover_research.py`, `scripts/gen-repo-map.mjs`, `scripts/windowless.ps1` |
 | It brings files in, or carries what already came from Drive | `scripts/post-pack/working.py`, `scripts/post-pack/photos.py`, `scripts/post-pack/recording_match.py`, `scripts/recordings-upload.ps1`, `scripts/library-sync.ps1` |
 | It makes part of a cut, before the cut is filed | `scripts/quick-edit/hyperframes_film.py`, `scripts/quick-edit/intro.py`, `scripts/quick-edit/kit.py`, `scripts/quick-edit/make.py`, `scripts/quick-edit/music.py`, `scripts/quick-edit/story_io.py`, `scripts/quick-edit/syncnet_fetch.py`, `scripts/velib/character_library.py`, `scripts/velib/clone_voice.py`, `scripts/velib/codex_route.py`, `scripts/velib/depth.py`, `scripts/velib/designlock.py`, `scripts/velib/faceflags.py`, `scripts/velib/fonts.py`, `scripts/velib/matte.py`, `scripts/velib/matte_pod.py`, `scripts/velib/maxine_pod.py`, `scripts/velib/sfx.py`, `scripts/rotate-runner-signing-key.ts` |
@@ -822,9 +823,10 @@ and pictures readers get are these; the coloured bands, Anton and Epunda Slab ar
 
 ## In a cut
 
-`style.look: "news-bill"` in the spec, and only that, gives a cut this look (`ve lint` asks every new spec to name its look): its quiet caption (`news-bill-quiet`) and its
-landing card. The caption belongs to the look, so a spec that names it without the look is refused by `ve lint` and by
-compile. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
+`style.look: "news-bill"` in the spec, and only that, gives a cut this look (`ve lint` asks every new spec to name its look): its default quiet caption (`news-bill-quiet`) and its
+landing card. The column and The turn are optional alternatives within the same look
+([choosing a caption and a motion style](../../INGREDIENTS.md#choosing-a-caption-and-a-motion-style)).
+Both `ve lint` and compile refuse any of the three on a v5 piece. The landing (`LandingCard.tsx`, `billLandingLayout`) is a band of the series colour across the frame with the open
 question as a bill. On the tall frame its words keep to x 100 to 860 and end by y 1320, clear of every button and caption
 in `config/channel-safe-zones.json`. The band stands over his hair or at least 80 px under his chin, by the beat's own face
 box. That box stops near his hairline, so over his head the band leaves a fifth of the box's height clear. Where little

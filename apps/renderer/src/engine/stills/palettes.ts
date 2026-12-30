@@ -29,3 +29,8 @@ export type Palette = { ground: string; ink: string; signal: string; paper: stri
 export const PALETTES: Record<string, Palette> = Object.fromEntries(inks.map(([ink,signal,paper], i) =>
   [`ink-${i}`, { ground: ink, ink, signal, paper, shade: ink }]))
 export const tokensFor = (p: Palette) => ({ ink:p.ink, inkDeep:p.ink, inkSoft:p.ink, cream:p.paper, mint:p.signal, channel:p.signal })
+
+// Flat paper behind the drawing, house ink and one signal per study.
+for (const [name, signal] of Object.entries({ mint: '#7EF0C0', butter: '#FFD84D', coral: '#FF6A4D' })) {
+  PALETTES['bill-' + name] = { ...PALETTES['ink-0']!, ground: PALETTES['ink-0']!.paper, signal }
+}

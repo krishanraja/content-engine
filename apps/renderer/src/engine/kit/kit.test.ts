@@ -85,7 +85,8 @@ describe('motion style profiles', () => {
   it('draws every motion style a profile can express, and names the nine that need their own device', () => {
     const drawable = bank.filter(style => !style.ve_route.includes('needs_device')).map(style => style.id).sort()
     expect(Object.keys(MOTION_PROFILES).sort()).toEqual(drawable)
-    expect(drawable).toHaveLength(14)
+    expect(drawable).toHaveLength(16)
+    expect(drawable).toEqual(expect.arrayContaining(['measure-line', 'source-fold']))
     expect([...NEEDS_DEVICE].sort()).toEqual(bank.filter(style => style.ve_route.includes('needs_device')).map(style => style.id).sort())
     expect(NEEDS_DEVICE).toHaveLength(9)
   })

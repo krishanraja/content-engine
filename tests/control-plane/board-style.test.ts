@@ -148,6 +148,7 @@ describe('the caption styles on a piece', () => {
   it('offers and recommends the News Bill\'s caption on a new piece, and only there', () => {
     const bill = (extra: Partial<StyleInputs>) => dayStyle(inputs(extra)).captions.options.filter(o => o.id === 'news-bill-quiet').map(o => o.recommended)
     expect(ids(dayStyle(inputs({ date: '2026-12-28' })).captions.options)).toEqual(['news-bill-quiet'])
+    expect(dayStyle(inputs()).captions.options.slice(0, 3).map(o => o.id)).toEqual(['news-bill-quiet', 'news-bill-column', 'news-bill-turn'])
     expect(dayStyle(inputs()).captions.options.find(o => o.id === 'news-bill-quiet')!.why).toMatch(/put everything live/)
     expect(bill({ spec: { piece_id: PIECE, style: { look: 'news-bill' } } })).toEqual([true])
     // A v5 piece is never offered it: dated before the change, or its spec says v5 or, being older than looks, names none.
@@ -160,6 +161,23 @@ describe('the caption styles on a piece', () => {
     expect(no.captions.options.length).toBe(CAPTIONS.length)
     expect(stylePick({ piece_id: PIECE, captions: 'news-bill-quiet' }, null)).toEqual({ captions: 'news-bill-quiet' })
   })
+
+  it.each([['news-bill-column', 'source-fold'], ['news-bill-turn', 'measure-line']])(
+    'keeps %s and %s independent through planning, picking and sign-off', (captions, motion) => {
+      const bank = motionBank(JSON.parse(readFileSync('config/style-references.json', 'utf8')))
+      const plan = dayStyle(inputs({ motion: bank, recommendedCaptions: captions, recommendedMotion: motion }))
+      const option = plan.captions.options.find(o => o.id === captions)!
+      expect(option).toMatchObject({ recommended: true, rejected: false, sample_url: null })
+      expect(stylePick(option.presses.yes.body, null)).toEqual({ captions })
+      expect(plan.motion.options.find(o => o.id === motion)).toMatchObject({ recommended: true, ready: true })
+      const spec = { signed: { by: 'Krish' }, style: { look: 'news-bill', captions: { theme: captions } },
+        brand: { caption_theme: 'news-bill-quiet' } }
+      expect(dayStyle(inputs({ spec })).captions).toMatchObject({ picked: captions, picked_by: 'spec' })
+      const old = dayStyle(inputs({ spec: { style: { look: 'v5' } }, recommendedCaptions: captions }))
+      expect(old.captions.options.some(o => o.id === captions)).toBe(false)
+      const rejected = dayStyle(inputs({ recommendedCaptions: captions, meta: { style: { rejected: { captions: [captions] } } } }))
+      expect(ids(rejected.captions.options)).toEqual(['news-bill-quiet'])
+    })
 
   it('recommends his pick, art-directed, with his own words, on a v5 piece, unless he said Not this to it here', () => {
     const s = dayStyle(inputs({ date: '2026-12-25' }))
