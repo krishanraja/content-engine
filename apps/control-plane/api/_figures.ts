@@ -64,16 +64,56 @@ function figures(input: string): Figure[] {
   return out
 }
 
-/** A compound sentence can use several independent excerpts, in any order. */
-export function missingFigures(line: string, passages: string[]): string[] {
-  const required = figures(line)
-  if (!required.length) return []
-  const found = passages.flatMap(figures)
+const UNITS = ['two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen']
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety']
+const ONES = ['one', ...UNITS.slice(0, 8)]
+// Only a whole count is read. "Two hundred", "two thirds", "twenty-first" and the five of "one hundred and five" say
+// another number, and "one" is most often no number at all, so each of them is left as words.
+const COUNT = new RegExp(String.raw`(?<!(?:hundred|thousand|million|billion|trillion)(?:\s+and)?\s+)(?<![\p{L}\d.-])` +
+  String.raw`(?:(?<tens>${TENS.join('|')})(?:[\s-](?<one>${ONES.join('|')}))?|(?<unit>${UNITS.join('|')}))` +
+  String.raw`(?![\p{L}\d-]|\s+(?:hundreds?|dozen|half|halves|thirds?|quarters?|fifths?|sixths?|sevenths?|eighths?|ninths?|tenths?)\b)`, 'giu')
+const WORTH = String.raw`(\s*(?:thousand|million|billion|trillion|mn|bn)\b|[kmbt]\b)?`
+const RANGE = new RegExp(String.raw`(?<![\d.,-])(${NUMBER.source})\s*(?:[-–]|to)\s*(${NUMBER.source})\s*(?:%|(?:per cent|percent)\b)`, 'gi')
+// "Canadian dollars" is another currency and "pounds of beef" is a weight.
+const CURRENCY_AFTER = new RegExp(String.raw`(?<![\d.,$€£-])(${NUMBER.source})${WORTH}\s+(dollars|euros|pounds)\b(?!\s+of\b)`, 'gi')
+const SIGNS: Record<string, string> = { dollars: '$', euros: '€', pounds: '£' }
+
+/** The same passage with its figures written the way the desk writes them. */
+function deskForms(text: string): string {
+  return text.replace(COUNT, (...m) => {
+    const { tens, one, unit } = m.at(-1) as Record<string, string | undefined>
+    return String(unit ? UNITS.indexOf(unit.toLowerCase()) + 2 : (TENS.indexOf(tens!.toLowerCase()) + 2) * 10 + (one ? ONES.indexOf(one.toLowerCase()) + 1 : 0))
+  }).replace(RANGE, '$1% to $2%')
+    .replace(CURRENCY_AFTER, (_, digits: string, worth: string | undefined, word: string) => SIGNS[word.toLowerCase()] + digits + (worth ?? ''))
+}
+
+const ZEROS: Record<string, number> = { thousand: 3, million: 6, billion: 9, trillion: 12 }
+/** 1.5 million and 1,500,000 are one amount. Moved as text, so nothing is rounded. */
+function whole(f: Figure): Figure {
+  const zeros = ZEROS[f.scale]
+  if (!zeros) return f
+  const [, sign, int, tail = ''] = f.value.match(/^(-?)(\d+)(?:\.(\d+))?$/)!
+  const digits = int! + tail.slice(0, zeros).padEnd(zeros, '0') + (tail.length > zeros ? '.' + tail.slice(zeros) : '')
+  return { ...f, scale: '', value: sign + decimal(digits) }
+}
+
+function notAmong(required: Figure[], found: Figure[]): Figure[] {
   return required.filter(want => {
     const named = want.label && found.some(f => f.label === want.label)
     return !found.some(f => f.value === want.value && f.scale === want.scale &&
       (!want.currency || f.currency === want.currency) && (!named || f.label === want.label))
-  }).map(f => f.value)
+  })
+}
+
+/** A compound sentence can use several independent excerpts, in any order. A figure missing as written is looked for
+ *  once more in the desk's own forms, by the same rule for unit and label: "5 billion euros" carries €5bn. */
+export function missingFigures(line: string, passages: string[]): string[] {
+  const required = figures(line)
+  if (!required.length) return []
+  const missing = notAmong(required, passages.flatMap(figures))
+  if (!missing.length) return []
+  const again = passages.flatMap(p => figures(deskForms(p))).map(whole)
+  return missing.filter(want => notAmong([whole(want)], again).length).map(f => f.value)
 }
 
 export function figuresCovered(line: string, passages: string[]): boolean {
