@@ -676,7 +676,8 @@ records that Krish published a piece (and a ship); it does not post anything.
 | `PATCH /api/content-ideas` | the single choke point for body edits and state moves; writes `manual_edit`, `approved`, `binned` and `published` events |
 | `/api/learning/compile` (cron, Sundays) | the weekly compiler. Proposes, never changes config: presets he never keeps, judges that never change an outcome, hand rewrites after an accepted machine edit. Reads only `actor = 'Krish'` rows that are not `observation_only` |
 | `/api/learning/incidents`, `spoken-rules`, `script-audit` | the failure loop's incidents and its proposals; the read-aloud rules Krish kept; the ledger that compares each script with what he approved and what he said |
-| `judge_calibration` (a view) | joins each judge's verdict to Krish's decision on the same panel run (`panel_run_id`) |
+| the judges' report card (`api/learning/_calibration.ts`) | how often each judge called what Krish then decided, read by the weekly compiler from both records of his decisions: `idea_outcomes` (his presses on the ideas board) and the decisions in `content_edit_events` that name a panel run. Same piece, the verdict finished before he first gave the answer, one decision a piece, approve and decline only; the run's counts carry `judge_decisions`, `judge_decisions_compared` and `judge_calls_settled` |
+| `judge_calibration` (a view) | the older half of that card: each judge's verdict joined to a `content_edit_events` decision on the same panel run (`panel_run_id`). It cannot see `idea_outcomes`, which is closed to the browser's key, so nothing in the engine scores from it now |
 | `/api/trends/entities`, `/api/trends/metrics` (crons) | trend tagging and weekly snapshots |
 
 **Whose event it is.** A request on the operator bearer acts as itself: its

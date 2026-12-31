@@ -5,8 +5,9 @@ import { supabase } from '../_supabase.js'
 import {
   LOOKBACK_DAYS, MIN_INSTANCES,
   presetProposals, judgeProposals, handRewriteProposals, repeatedEditClassProposals, spokenProposals, toProposalRow,
-  type CalibrationRow, type EditRow, type SpokenRow,
+  type EditRow, type SpokenRow,
 } from './_patterns.js'
+import { readCalibration } from './_calibration.js'
 import { auditRows, swapProposals } from './_scriptAudit.js'
 
 // The weekly compiler ADR-017 deferred.
@@ -25,7 +26,8 @@ import { auditRows, swapProposals } from './_scriptAudit.js'
 //   The proposal is to retire it, and the counterexample is the times he did
 //   keep it.
 //
-//   Judges that never change an outcome. The panel's own report card. A judge
+//   Judges that never change an outcome. The panel's own report card, read from
+//   both places his decisions are kept (_calibration.ts). A judge
 //   whose verdict never differs from the rest, or never predicts his call, is
 //   ceremony; retiring it makes the panel cheaper and its disagreement more
 //   meaningful. This is the mechanism that stops the panel becoming theatre.
@@ -61,18 +63,20 @@ async function handler(req: VercelRequest, res: VercelResponse) {
       .neq('confirmation_state', 'observation_only')
       .gte('occurred_at', since)
       .limit(5000),
-    supabase
-      .from('judge_calibration')
-      .select('panel_run_id, judge, verdict, agreed')
-      .limit(5000),
+    readCalibration(supabase).catch(e => { console.warn(`[learning] ${(e as Error).message}`); return null }),
   ])
 
-  if (edits.error || calibration.error) {
+  if (edits.error || !calibration) {
     return res.status(500).json({ ok: false, error: 'read_failed' })
   }
 
   const editRows = (edits.data || []) as EditRow[]
-  const calibrationRows = (calibration.data || []) as CalibrationRow[]
+  // How much the report card rests on, in every answer, so the run record shows it (content_engine_runs.counts).
+  const card = { judge_decisions: calibration.decisions, judge_decisions_compared: calibration.compared,
+    judge_calls_settled: calibration.rows.filter(r => r.agreed !== null).length }
+  // The card has its own floor (MIN_INSTANCES settled calls a judge), so a week with few edits never silences it: his
+  // decisions on ideas are made on the board and are not edits.
+  const judges = judgeProposals(calibration.rows)
 
   // What he changed reading his scripts aloud, as the place-takes job recorded it on each piece (making.spoken_delta;
   // Krish, 2026-10-31: "build the learner proposals onto my list"). A failed read leaves these out, never the week.
@@ -113,28 +117,29 @@ async function handler(req: VercelRequest, res: VercelResponse) {
   // events teaches Krish to ignore the whole surface, which costs far more
   // than a quiet week. A thin week of edits still lets the read-aloud evidence speak.
   const thinEdits = editRows.length < MIN_INSTANCES
-  if (thinEdits && !spokenNew.length && !swapNew.length) {
+  if (thinEdits && !judges.length && !spokenNew.length && !swapNew.length) {
     return res.status(200).json({
       ok: true,
       skipped: `only ${editRows.length} edit events in ${LOOKBACK_DAYS} days: too thin to propose anything`,
       proposals: 0,
       spoken_pieces: spokenRows.length,
+      ...card,
     })
   }
 
   const proposals = [
     ...(thinEdits ? [] : [
       ...presetProposals(editRows),
-      ...judgeProposals(calibrationRows),
       ...handRewriteProposals(editRows),
       ...repeatedEditClassProposals(editRows),
     ]),
+    ...judges,
     ...spokenNew,
     ...swapNew,
   ]
 
   if (!proposals.length) {
-    return res.status(200).json({ ok: true, proposals: 0, edits_read: editRows.length, spoken_pieces: spokenRows.length, audited_pieces: auditedRows.length, note: 'nothing recurred often enough to propose' })
+    return res.status(200).json({ ok: true, proposals: 0, edits_read: editRows.length, spoken_pieces: spokenRows.length, audited_pieces: auditedRows.length, ...card, note: 'nothing recurred often enough to propose' })
   }
 
   // Every row is checked against the table's own rules before the insert, so
@@ -158,7 +163,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ ok: false, error: `write_failed: ${error.message}`.slice(0, 500), proposals: rows.length })
   }
 
-  return res.status(200).json({ ok: true, proposals: rows.length, set_aside: setAside, edits_read: editRows.length, spoken_pieces: spokenRows.length, audited_pieces: auditedRows.length })
+  return res.status(200).json({ ok: true, proposals: rows.length, set_aside: setAside, edits_read: editRows.length, spoken_pieces: spokenRows.length, audited_pieces: auditedRows.length, ...card })
 }
 
 export default withContentRun('learning_compile', handler)

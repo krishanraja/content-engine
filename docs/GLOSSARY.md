@@ -102,8 +102,10 @@ this repository start with a retired name.
 - **Router.** Picks the subchannel; it writes `lane_slot` only when the slot
   is empty and the pick is uncontested.
 - **`judge_calibration`.** A view pairing each judge's pass or kill with
-  Krish's decision on the same panel run. The measure of whether the panel
-  predicts him.
+  a `content_edit_events` decision on the same panel run. The measure of whether
+  the panel predicts him is now the report card in
+  `api/learning/_calibration.ts`, which reads his board answers
+  (`idea_outcomes`) as well.
 - **Final pass.** The ship-moment check against the mandate: instant fails,
   autofixes, suggestions, a verify list, and the Five Standards (unique,
   researched, thoughtful, kind, helpful).
