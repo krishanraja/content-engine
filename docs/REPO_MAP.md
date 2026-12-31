@@ -1901,6 +1901,7 @@ One question answered from many research documents in the documents' own sentenc
 - `interface ReadPassage<P>`
 - `interface ShownSentence`
 - `interface Answer`
+- `function readablePassages<P extends FoundText>(passages: P[], texts: Map<string, string>, want: number): { read: ReadPa…`
 - `function passagesToRead<P extends FoundText>(passages: P[], texts: Map<string, string>): ReadPassage<P>[]`
 - `function buildAnswerPrompt(question: string, passages: ReadPassage[]): { system: string; user: string }`
 - `function chosenSentences(raw: unknown, passages: ReadPassage[]): { sentences: ShownSentence[]; dropped: number }`
