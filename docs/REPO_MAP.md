@@ -3650,6 +3650,14 @@ His takes are in the Inbox (view contract 1.23.0; Krish, 2026-11-17: "whenever I
 - `interface ModelWhys`
 - `function whysView(meta: unknown): ModelWhys | null`
 
+### `apps/control-plane/api/board/_wordEdits.ts`
+
+Edit by words on the card (view contract 1.43.0; Krish, 2026-12-31: "add the Edit by words button to Control Centre").
+
+- `interface WordEditTake`
+- `function wordEditsOf(overlay: { materials?: unknown[] } | null | undefined): Record<string, WordEditTake[]>`
+- `function wordEditsBrief(pieceId: string, takes: WordEditTake[] | undefined): string | null`
+
 ### `apps/control-plane/api/board/_writeBack.ts`
 
 What every prompt the board copies out says about reporting back, and what the board shows of the sessions and the

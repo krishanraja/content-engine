@@ -120,6 +120,34 @@ class WordEditor(unittest.TestCase):
         got = word_editor.ve_edit(words, [(1, 1)], 6)['remove']
         self.assertEqual([(r['from_w'], r['to_w']) for r in got], [(1, 2), (5, 5)])
 
+    def test_the_board_gets_the_editor_and_gives_his_edit_back(self):
+        store = []
+
+        def call(method, path, body):
+            if method == 'POST':
+                store.append({**body, 'id': f'm{len(store)}', 'key': body['material_key'], 'added_by': body['by'], 'at': f'2026-12-31T00:00:{len(store):02d}Z'})
+                return 201, json.dumps({'ok': True, 'material': {'id': store[-1]['id']}})
+            if 'op=read' in path:
+                return 200, json.dumps({'content': next(m['content'] for m in store if m['id'] == path.split('id=')[1])})
+            return 200, json.dumps({'materials': [{k: m[k] for k in ('id', 'key', 'added_by', 'at')} for m in store]})
+        with tempfile.TemporaryDirectory() as tmp:
+            clock = Path(tmp) / 'take.words.json'
+            clock.write_text(json.dumps({'words': [{'w': w, 's': s, 'e': e} for w, s, e in WORDS]}), encoding='utf-8')
+            sha = word_clock.sha256_file(clock)
+            word_editor.file_on_piece('AB', 'long', clock, call, 'Place takes')
+            self.assertEqual([(m['role'], m['kind'], m['key'], m['piece_id']) for m in store],
+                             [('word_clock', 'file', f'word-clock:long:{sha[:16]}', 'ab'), ('word_editor', 'file', f'word-editor:long:{sha[:16]}', 'ab')])
+            with self.assertRaises(word_clock.ClockError):
+                word_editor.fetch('ab', 'long', tmp, call)
+            edit = {'schema': word_editor.SCHEMA, 'clock_sha256': sha, 'struck': [{'from': 2, 'to': 2, 'words': 'um'}]}
+            filed = {'material_key': f'word-edit:long:{sha[:16]}', 'content': json.dumps(edit)}
+            call('POST', '', {**filed, 'by': 'Claude Code'})
+            with self.assertRaises(word_clock.ClockError):  # an edit a session filed is not his
+                word_editor.fetch('ab', 'long', tmp, call)
+            call('POST', '', {**filed, 'by': 'Krish'})
+            self.assertEqual(word_editor.fetch('ab', 'long', Path(tmp) / 'got', call), {'runs': [(2, 2)], 'struck': ['um']})
+            self.assertEqual(word_clock.sha256_file(Path(tmp) / 'got' / 'clock.json'), sha)
+
     def test_finder(self):
         self.assertEqual(clip_finder.self_test(), [])
 

@@ -12,6 +12,14 @@ transcribe the new file afresh before any caption or cue, and listen to it.
 On a cut ve already conformed, `apply --script-words` writes the spec's
 `edit.remove` instead. Never strike a word on the page for him.
 
+On the board he does this himself: the take-placing job puts the editor on the
+piece (`word_editor.py file PIECE --cut long --clock-a TAKE.words.json`; run it
+by hand for a take placed before 31 December 2026), the card shows **Edit by words**, and
+his Save files the edit on the piece. The production prompt names it, and
+`word_editor.py fetch PIECE --cut long --out DIR` writes `edit.json` and the
+`clock.json` it was made on, which `apply` needs as `--clock-a` with a second
+clock of the same recording as `--clock-b`.
+
 ## Shorts inside a long cut
 
 Once the long cut is approved, run

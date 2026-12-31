@@ -84,7 +84,8 @@ export const bareIdea = (id: string): string => id.toLowerCase().replace(/^off-(
 
 /** The roles of the texts a card shows in a place of their own, never as research (docs/PUBLISH_BOARDS.md, "Roles the piece
  *  sheet reads"). A role this list does not know is shown: a document is never hidden for a word nobody listed. */
-const OWN_PLACE = new Set(['article', 'written_edition', 'script', 'krish_notes', 'narrative_lock', 'production_plan', 'plan_scene', 'storyboard', 'proof', 've_asset', 'krish_got', 'show_receipt', 'caption', 'captions', 'thumbnail', 'mock'])
+const OWN_PLACE = new Set(['article', 'written_edition', 'script', 'krish_notes', 'narrative_lock', 'production_plan', 'plan_scene', 'storyboard', 'proof', 've_asset', 'krish_got', 'show_receipt', 'caption', 'captions', 'thumbnail', 'mock',
+  'word_clock', 'word_editor', 'word_edit'])
 
 /** Whether a material is research, by the research library's rule: a research kind or a research role. */
 export function isResearch(m: { kind?: unknown; role?: unknown }): boolean {

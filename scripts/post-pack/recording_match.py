@@ -13,7 +13,7 @@ without me having to give the exact filename)".
     python scripts/post-pack/recording_match.py --record --board --by "Recordings lane" --json
                                                                   ... and ask Krish about each unsure take on the
                                                                   board, once (what the runners run each pass)
-    python scripts/post-pack/recording_match.py --record --board --clock --spoken --by "Place takes" --json
+    python scripts/post-pack/recording_match.py --record --board --clock --spoken --editor --by "Place takes" --json
                                                                   ... and build each placed take's word clock
                                                                   first (what .github/workflows/place-takes.yml
                                                                   runs, on GitHub's machine)
@@ -568,6 +568,17 @@ def spoken_for(piece_id, cut, script, words_file, call, by, post=None):
     except (OSError, ValueError, spoken_delta.DeltaError, making.MakingError) as error:
         return {'piece_id': piece_id, 'cut': cut, 'skipped': f'the comparison failed: {error}'[:200]}
     return {'piece_id': piece_id, 'cut': cut, 'changes_per_100_words': result['changes_per_100_words'], 'changes': result['changes']}
+
+
+def editor_for(piece_id, cut, script, words_file, call, by):
+    """The take's Edit by words page and its word clock, put on the piece (scripts/quick-edit/word_editor.py), so its card
+    on the board opens it. Returns what was filed, or why it was not; it never stops the take being placed."""
+    sys.path.insert(0, str(REPO / 'scripts' / 'quick-edit'))
+    import word_editor
+    try:
+        return {'piece_id': piece_id, 'cut': cut, **word_editor.file_on_piece(piece_id, cut, words_file, call, by, (script or {}).get('text') or None)}
+    except Exception as error:  # noqa: BLE001 the take is placed whether or not its editor is
+        return {'piece_id': piece_id, 'cut': cut, 'skipped': f'its editor was not put on the piece: {error}'[:200]}
 
 
 def scripts_for(piece, plans=PLANS, roots=None, show=committed):
@@ -1547,6 +1558,10 @@ def run(opts, call, list_items, get_file=local_copy, transcribe=transcribe_head,
                 report.setdefault('spoken', []).append(spoke)
                 out(f'spoken: {label(piece)} {answer["cut"]} cut, ' + (f'{spoke["changes_per_100_words"]} changes per 100 script words'
                                                                       if 'changes' in spoke else spoke['skipped']))
+            if opts.get('editor') and opts.get('clock'):
+                edited = editor_for(answer['piece_id'], answer['cut'], (scripts.get(answer['piece_id']) or {}).get(answer['cut']), built['words_file'], call, by)
+                report.setdefault('editors', []).append(edited)
+                out(f'edit by words: {label(piece)} {answer["cut"]} cut, ' + (edited['skipped'] if 'skipped' in edited else 'its editor is on the piece'))
             report['recorded'].append({'piece_id': answer['piece_id'], 'cut': answer['cut'], 'path': answer['path'], 'by': by,
                                        **({'script_sha256': patch['recordings'][0]['script_sha256']} if 'script_sha256' in patch['recordings'][0] else {})})
             out(f'recorded on the board, by {by}: {label(piece)} {answer["cut"]} cut, "{answer["name"]}" ({answer["path"]})')
@@ -2134,6 +2149,17 @@ def self_test():
         check('--spoken: a script not matched by its hash is never compared, so a later edit is never counted as his change',
               (spoken_for(MON, 'long', {'text': 'Other words.', 'current': False}, sp_words, None, 'Place takes', post=keep)['skipped'],
                len(sp_posts)), ('the script he read is not on file by its hash', 1))
+        # --editor: the Edit by words page beside each placed take, and a refusal that never undoes the placing.
+        ed_words, ed_posts = tmp / 'editor.words.json', []
+        ed_words.write_text(json.dumps({'words': [{'w': w, 's': n * 0.4, 'e': n * 0.4 + 0.3} for n, w in enumerate(mon_long[:20])]}))
+
+        def store(method, path, body):
+            ed_posts.append((path, body['role'], body['by']))
+            return 201, json.dumps({'ok': True, 'material': {'id': f'm{len(ed_posts)}'}})
+        check('--editor: the take\'s words and its editor go on the piece', (editor_for(MON, 'long', None, ed_words, store, 'Place takes'), [x[1:] for x in ed_posts]),
+              ({'piece_id': MON, 'cut': 'long', 'word_clock': 'm1', 'word_editor': 'm2'}, [('word_clock', 'Place takes'), ('word_editor', 'Place takes')]))
+        check('--editor: a board that refuses it is said, never raised',
+              'was not put on the piece' in editor_for(MON, 'long', None, ed_words, lambda *_: (503, '{"error": "down"}'), 'Place takes')['skipped'], True)
         # A clock that cannot be built: the take is not recorded, so the next run tries again.
         events.clear()
         before_posts = len(posts)
@@ -2389,6 +2415,7 @@ def main(argv=None):
                     'and record a take only once its clock is built')
     ap.add_argument('--by', help=f'who is recording it: Codex, Claude Code (default: {making.BY_ENV}, else {making.DEFAULT_BY})')
     ap.add_argument('--words', action='append', metavar='NAME=FILE', help='what was said in a take\'s first 45 seconds, instead of hearing it (for tests)')
+    ap.add_argument('--editor', action='store_true', help='with --record and --clock: put each recorded take\'s Edit by words page on its piece')
     ap.add_argument('--spoken', action='store_true', help='with --record and --clock: compare each recorded take with the exact '
                     'script it was read from and record spoken_delta on its piece (scripts/voice/spoken_delta.py)')
     ap.add_argument('--json', action='store_true', help='print the whole answer as JSON')
@@ -2419,7 +2446,7 @@ def main(argv=None):
             except recording.RecordingError as error:
                 raise MatchError(str(error))
             list_items = lambda: items
-        code, report = run({'week': a.week, 'by': a.by, 'record': a.record, 'board': a.board, 'clock': a.clock, 'spoken': a.spoken, 'words': a.words},
+        code, report = run({'week': a.week, 'by': a.by, 'record': a.record, 'board': a.board, 'clock': a.clock, 'spoken': a.spoken, 'editor': a.editor, 'words': a.words},
                            making._engine_call, list_items, out=out)
     except (MatchError, making.MakingError) as error:
         print(f'recording_match: {error}', file=sys.stderr)
