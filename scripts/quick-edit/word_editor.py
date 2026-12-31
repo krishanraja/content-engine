@@ -166,7 +166,7 @@ def fetch(piece: str, cut: str, out, call) -> dict:
     if not editor:
         raise ClockError(f'no {cut} recording on this piece has an editor')
     tail = editor['key'].split(':', 1)[1]
-    edit = next((m for m in rows if m.get('key') == f'word-edit:{tail}' and m.get('added_by') == 'Krish'), None)
+    edit = next((m for m in rows if m.get('key') == f'word-edit:{tail}' and m.get('added_by') == 'Krish' and m.get('source') == 'board'), None)
     clock = next((m for m in rows if m.get('key') == f'word-clock:{tail}'), None)
     if not edit or not clock:
         raise ClockError(f'Krish has saved no edit of the newest {cut} recording' if not edit else 'the clock this edit was made on is not on the piece')

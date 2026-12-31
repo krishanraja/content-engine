@@ -125,11 +125,11 @@ class WordEditor(unittest.TestCase):
 
         def call(method, path, body):
             if method == 'POST':
-                store.append({**body, 'id': f'm{len(store)}', 'key': body['material_key'], 'added_by': body['by'], 'at': f'2026-12-31T00:00:{len(store):02d}Z'})
+                store.append({**body, 'id': f'm{len(store)}', 'key': body['material_key'], 'added_by': body['by'], 'source': body.get('src', 'session'), 'at': f'2026-12-31T00:00:{len(store):02d}Z'})
                 return 201, json.dumps({'ok': True, 'material': {'id': store[-1]['id']}})
             if 'op=read' in path:
                 return 200, json.dumps({'content': next(m['content'] for m in store if m['id'] == path.split('id=')[1])})
-            return 200, json.dumps({'materials': [{k: m[k] for k in ('id', 'key', 'added_by', 'at')} for m in store]})
+            return 200, json.dumps({'materials': [{k: m[k] for k in ('id', 'key', 'added_by', 'source', 'at')} for m in store]})
         with tempfile.TemporaryDirectory() as tmp:
             clock = Path(tmp) / 'take.words.json'
             clock.write_text(json.dumps({'words': [{'w': w, 's': s, 'e': e} for w, s, e in WORDS]}), encoding='utf-8')
@@ -142,9 +142,10 @@ class WordEditor(unittest.TestCase):
             edit = {'schema': word_editor.SCHEMA, 'clock_sha256': sha, 'struck': [{'from': 2, 'to': 2, 'words': 'um'}]}
             filed = {'material_key': f'word-edit:long:{sha[:16]}', 'content': json.dumps(edit)}
             call('POST', '', {**filed, 'by': 'Claude Code'})
+            call('POST', '', {**filed, 'by': 'Krish'})
             with self.assertRaises(word_clock.ClockError):  # an edit a session filed is not his
                 word_editor.fetch('ab', 'long', tmp, call)
-            call('POST', '', {**filed, 'by': 'Krish'})
+            call('POST', '', {**filed, 'by': 'Krish', 'src': 'board'})
             self.assertEqual(word_editor.fetch('ab', 'long', Path(tmp) / 'got', call), {'runs': [(2, 2)], 'struck': ['um']})
             self.assertEqual(word_clock.sha256_file(Path(tmp) / 'got' / 'clock.json'), sha)
 

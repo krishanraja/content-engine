@@ -26,7 +26,8 @@ export interface WordEditTake {
   saved: { id: string; at: string | null } | null
 }
 
-/** Each piece's recordings that can be edited by their words, by piece id. The newest recording of each cut only. */
+/** An edit is his only when his own sign-in saved it on the board (source 'board'): a session can write any name.
+ * Each piece's recordings that can be edited by their words, by piece id. The newest recording of each cut only. */
 export function wordEditsOf(overlay: { materials?: unknown[] } | null | undefined): Record<string, WordEditTake[]> {
   const rows = (overlay?.materials ?? []).filter(isObj).filter(m => m.storage === 'text' && !m.archived_at).flatMap(m => {
     const k = typeof m.key === 'string' ? KEY.exec(m.key) : null
@@ -36,7 +37,7 @@ export function wordEditsOf(overlay: { materials?: unknown[] } | null | undefine
   for (const e of rows.filter(r => r.kind === 'word-editor')) {
     const list = (out[e.scope] ??= [])
     if (list.some(t => t.cut === e.cut)) continue
-    const mine = rows.find(r => r.kind === 'word-edit' && r.scope === e.scope && r.cut === e.cut && r.clock === e.clock && r.m.added_by === 'Krish')
+    const mine = rows.find(r => r.kind === 'word-edit' && r.scope === e.scope && r.cut === e.cut && r.clock === e.clock && r.m.added_by === 'Krish' && r.m.source === 'board')
     list.push({ cut: e.cut, label: LABEL[e.cut], editor: String(e.m.id), save_key: `word-edit:${e.cut}:${e.clock}`,
       saved: mine ? { id: String(mine.m.id), at: mine.at || null } : null })
   }
