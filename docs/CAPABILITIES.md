@@ -82,6 +82,8 @@ and a keep, merge or retire proposal that is Krish's to decide.
 | ve S3 to S8 (`ve-cut`) | Eyeline, ingest, conform, compile, proof, render, QC, file | post-record | partial | keep | `scripts/ve.py` | produce-video |
 | Studio V2 stations (`studio-v2`) | Job-based Studio: 9:16 cuts, carousels, hash-bound approval gates and the mindmake-studio MCP stations | post-record | working | decide | `packages/core/src/runner.ts` | produce-video, ve-cut |
 | produce_day and the Sunday-night run (`produce-day`) | Scripted overnight cuts | post-record | partial | keep | `scripts/produce_day.py` |  |
+| Edit a recording by its words (`word-editor`) | A page he opens in his browser to strike words, false starts, fillers and long pauses from a recording's transcript; the cut is made by edit_cut.py, only in clean gaps, or becomes a ve cut's edit.remove. Not yet used on a real edit of his | post-record | partial | keep | `scripts/quick-edit/word_editor.py` | produce-video |
+| Shorts finder (`clip-finder`) | Shortlists the stretches of a long cut that could stand alone as a Short; the session picks by reading, and the pick feeds ve or snackable.py. No Short has been published from it yet | post-record | partial | keep | `scripts/quick-edit/clip_finder.py` | produce-video |
 
 ## motion
 
@@ -159,4 +161,4 @@ and a keep, merge or retire proposal that is Krish's to decide.
 
 ## Totals
 
-66 capabilities. Proposals: keep 57, merge 6, retire 0, decide 3.
+68 capabilities. Proposals: keep 59, merge 6, retire 0, decide 3.

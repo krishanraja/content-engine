@@ -128,7 +128,22 @@ def plan(take: str, edit: dict, a: list[dict], b: list[dict], removes: list[tupl
     quiet_ceiling = speech_db - QUIET_DB_UNDER_SPEECH
     first = min(w['start'] for w in a)
     last = max(w['end'] for w in a)
-    segments = [{'in': max(0.0, spans[0][0] - 0.12), 'out': None}]
+    if not spans:
+        raise ValueError('nothing of the take is left to keep')
+    head, tail = max(0.0, spans[0][0] - 0.12), min(spans[-1][1] + 0.5, last + 0.5)
+    # Words removed from the very start or end: the cut opens or closes inside the clean gap beside them, or is refused.
+    # Without this the 0.12 s before the first kept word, and the 0.5 s after the last, still held the removed words.
+    if any(hi <= spans[0][0] + 0.05 for _, hi, _ in removes) and first < spans[0][0] - 0.01:
+        gap = gap_between(a, b, max(w['end'] for w in a if w['start'] < spans[0][0] - 0.01), spans[0][0])
+        if gap is None:
+            raise ValueError(f'no agreed gap before the first kept word at {spans[0][0]:.2f} s: the start cannot be cut there cleanly')
+        head = max(head, math.ceil(gap[0] * fps) / fps + 1e-6)
+    if any(lo >= spans[-1][1] - 0.05 for lo, _, _ in removes) and last > spans[-1][1] + 0.01:
+        gap = gap_between(a, b, spans[-1][1], min(w['start'] for w in a if w['start'] >= spans[-1][1] - 0.01))
+        if gap is None:
+            raise ValueError(f'no agreed gap after the last kept word at {spans[-1][1]:.2f} s: the end cannot be cut there cleanly')
+        tail = min(tail, math.floor(gap[1] * fps) / fps - 1e-6)
+    segments = [{'in': head, 'out': None}]
     joins, kept_whole = [], []
     def quiet_run(lo: float, hi: float) -> tuple[float, float]:
         """The longest quiet run in [lo, hi]: only quiet is ever cut, so a sound the transcript left out (an aside, a
@@ -197,7 +212,7 @@ def plan(take: str, edit: dict, a: list[dict], b: list[dict], removes: list[tupl
                       'pause_heard_s': round((next_start - last_end) - (in_t - out_t), 3),
                       **({'restart_removed': removal[2]} if removal else {})})
         segments.append({'in': in_t, 'out': None})
-    segments[-1]['out'] = min(spans[-1][1] + 0.5, last + 0.5)
+    segments[-1]['out'] = tail
     for seg in segments:
         seg['in'] = math.floor(seg['in'] * fps) / fps
         seg['out'] = math.ceil(seg['out'] * fps) / fps
@@ -276,7 +291,10 @@ def main() -> int:
         if not why.strip():
             sys.exit(f'edit_cut: removal {r} needs its reason after a colon')
         removes.append((float(lo), float(hi), why.strip()))
-    p = plan(args.take, json.loads(Path(args.edit).read_text()), clock_words(args.clock_a), clock_words(args.clock_b), removes)
+    try:
+        p = plan(args.take, json.loads(Path(args.edit).read_text()), clock_words(args.clock_a), clock_words(args.clock_b), removes)
+    except ValueError as error:
+        sys.exit(f'edit_cut: {error}')
     kept = sum(s['out_s'] - s['in_s'] for s in p['segments'])
     p.update(speed=args.speed, speed_said=args.speed_said, fps_out=args.fps, kept_s=round(kept, 3),
              final_s=round(kept / args.speed, 3))
