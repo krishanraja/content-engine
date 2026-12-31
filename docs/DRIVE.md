@@ -222,14 +222,18 @@ the text's sha256, with where each chunk starts and ends and never a copy of its
 `20261231090000_material_text_chunks.sql`, applied 3 December). Each run reads only the newest twelve texts, so on 31
 December 1,052 of the 1,218 research documents had no vector. With `RESEARCH_CHUNKS_BACKFILL=on` (off until Krish turns
 it on, and it needs the migration below) a run asks the database what is still to embed and moves on to the older ones.
+A run also stops at twelve texts, so what is waiting takes about 120 runs, or five days.
 
 **One question over every document (31 Dec).** `GET /api/research-library/ask?q=<question>` on the engine key answers the
-passages that best match, from the whole library, each with its document, its place and its words. It searches by words,
-so it is free and reaches a document with no vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that
-shelf alone, as `find` does. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one answer: every
-claim in it names its passage and quotes it, a claim whose quote, figures or names are not in that passage is left out,
-and with none left it says `answered: false` and why. A quote shows where a claim came from; read it before relying on
-the claim. The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
+passages that best match, from every research text on one shelf, each with its document, its place and its words. It
+searches by words, first character to last (`find` stops at 200,000), so it is free and reaches a document with no vector.
+What it can reach: on 31 December the library held 1,331 research records, of which 1,218 (92%) are text and are searched
+by words, and 113 (8%) are files or links and are not. The search by meaning reaches only the 166 (12%) that have a
+vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that shelf alone, as `find` does; any field a
+method does not act on is refused with a 400. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one answer: every
+claim in it names its passage and quotes it. A claim is left out when its quote is not in that passage, or when a figure
+or a name in it, its first word included, is not in the quote itself. With none left it says `answered: false` and why. A
+quote shows where a claim came from; read it before relying on the claim, above all when it names two companies. The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
 which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
 is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it
 is searched by words at once. A PDF or Word file kept in the bucket is not searched, because nothing takes its text out.

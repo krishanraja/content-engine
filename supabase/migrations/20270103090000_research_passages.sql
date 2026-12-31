@@ -1,16 +1,20 @@
 -- The research library searched passage by passage (2026-12-31; api/_researchPassages.ts, GET and POST
 -- /api/research-library/ask). material_text_chunks (20261231090000_material_text_chunks.sql) has held passage vectors
--- since 3 December and nothing searched them. Four functions, all read only:
+-- since 3 December and nothing searched them. Five functions, all read only, and one index:
 --
 --   - research_docs_on: the documents research_find_on searches (the newest version of each research, corpus, note or
 --     paste text, never an archived one, on one shelf at a time), each text once. The other two read it.
---   - research_passage_docs: the documents holding a question's rarest words, by the text index that already exists. A
+--   - research_later_words: a text's word stems past its first 200,000 characters, which is where the text index that
+--     already exists stops. On 31 December 18 research documents ran past it, with 22% of the library's characters.
+--     material_texts_search_later indexes them, for the texts that long only.
+--   - research_passage_docs: the documents holding a question's rarest words anywhere in them, by those two indexes. A
 --     document with no vector is found too. The planner reads every document for this search unless told not to (31
 --     seconds against 0.07 on 31 December, past the 8 second limit), so sequential scans are off inside it.
 --   - research_passages_near: the stored passages nearest a question's vector, made by the same model as theirs.
 --   - research_chunks_pending: the texts with passages still to embed, newest first, for the sweep's backfill.
 --
--- It changes no table and no row. Written here and applied by Krish's say-so through the Supabase MCP apply_migration
+-- It changes no row. Building the index holds off writes to material_texts while it runs: reading and cutting up every
+-- long text took 3.5 seconds on 31 December. Written here and applied by Krish's say-so through the Supabase MCP apply_migration
 -- (supabase/migrations/ORIGIN.md); never applied by the session that wrote it. Until then the route answers
 -- passage_index_unavailable.
 
@@ -37,12 +41,26 @@ language sql stable security definer set search_path = public, pg_temp as $$
   order by l.text_sha256, l.added_at desc;
 $$;
 
+-- In stretches of 200,000 characters, so no text is too long for one tsvector, each starting 200 characters early so a
+-- word on the line between two is whole in one of them.
+-- Its cost is set high so the planner reads the index rather than cut up every long text on every question.
+create or replace function public.research_later_words(p_content text)
+returns text[]
+language sql immutable parallel safe cost 100000 set search_path = pg_catalog, pg_temp as $$
+  select coalesce(array_agg(distinct w), '{}'::text[])
+  from generate_series(200001, length(p_content), 200000) at
+  cross join lateral unnest(tsvector_to_array(to_tsvector('pg_catalog.english'::regconfig, substr(p_content, at - 200, 200200)))) w;
+$$;
+
+create index if not exists material_texts_search_later on public.material_texts
+  using gin (public.research_later_words(content)) where length(content) > 200000;
+
 create or replace function public.research_passage_docs(p_terms text[], p_limit integer, p_venture text, p_shelf text)
 returns table (material_id uuid, scope text, piece_id uuid, piece_title text, title text, sha256 text, added_at timestamptz, score double precision)
 language sql stable security definer set search_path = public, pg_temp set enable_seqscan = off as $$
   with docs as materialized (select * from public.research_docs_on(p_venture, p_shelf)),
   terms as materialized (
-    select distinct plainto_tsquery('english', t) as q from unnest(p_terms[1:12]) t
+    select distinct plainto_tsquery('english', t) as q, tsvector_to_array(to_tsvector('english', t)) as stems from unnest(p_terms[1:12]) t
     where numnode(plainto_tsquery('english', t)) > 0
   ),
   -- offset 0 keeps each term its own index lookup, before the join to the shelf.
@@ -51,6 +69,11 @@ language sql stable security definer set search_path = public, pg_temp set enabl
     from terms cross join lateral (
       select mt.sha256 from public.material_texts mt
       where to_tsvector('english', left(mt.content, 200000)) @@ terms.q offset 0) x
+    union
+    select terms.q::text, x.sha256
+    from terms cross join lateral (
+      select mt.sha256 from public.material_texts mt
+      where length(mt.content) > 200000 and public.research_later_words(mt.content) @> terms.stems offset 0) x
     union
     select terms.q::text, d.sha256 from terms join docs d on to_tsvector('english', d.title) @@ terms.q
   ),
@@ -111,10 +134,13 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 
 revoke all on function public.research_docs_on(text, text) from public, anon, authenticated;
+revoke all on function public.research_later_words(text) from public, anon, authenticated;
 revoke all on function public.research_passage_docs(text[], integer, text, text) from public, anon, authenticated;
 revoke all on function public.research_passages_near(vector, text, integer, text, text) from public, anon, authenticated;
 revoke all on function public.research_chunks_pending(integer) from public, anon, authenticated;
 grant execute on function public.research_docs_on(text, text) to service_role;
+-- The server adds texts, and the index calls this for each long one.
+grant execute on function public.research_later_words(text) to service_role;
 grant execute on function public.research_passage_docs(text[], integer, text, text) to service_role;
 grant execute on function public.research_passages_near(vector, text, integer, text, text) to service_role;
 grant execute on function public.research_chunks_pending(integer) to service_role;

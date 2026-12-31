@@ -48,7 +48,7 @@ export function memoryStore(docs: { title: string; content: string }[]): Passage
   const held = docs.map(d => ({
     doc: { material_id: d.title, scope: 'memory', piece_id: null, piece_title: null, title: d.title, sha256: createHash('sha256').update(d.content).digest('hex'), added_at: '' } satisfies ResearchDoc,
     content: d.content,
-    has: new Set((`${d.title} ${normalizeSpan(d.content.slice(0, 200_000))}`.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(stem)),
+    has: new Set((`${d.title} ${normalizeSpan(d.content)}`.toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).map(stem)),
   }))
   return {
     async docsByWords(terms, limit) {

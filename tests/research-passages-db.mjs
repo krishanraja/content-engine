@@ -1,6 +1,6 @@
 // The passage search on its real migration (supabase/migrations/20270103090000_research_passages.sql), read only.
 //   node tests/research-passages-db.mjs /abs/path/@electric-sql/pglite/dist/index.js
-// One shelf never shows another's research, the text index finds a document with no vector, the nearest passage comes
+// One shelf never shows another's research, the text index finds a document with no vector and by its last words, the nearest passage comes
 // first and only among vectors of the same model, and the backfill lists what is still to embed, newest first.
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
@@ -47,6 +47,13 @@ await chunk('leases', 0, 0, 10, vec(1, 1)) // stopped part way through its text
 await chunk('other', 0, 0, 15, vec(1, 0), 'another-model')
 await chunk('book', 0, 0, 29, vec(1, 0))
 
+// Words only past the first 200,000 characters: far in, and one cut in two by the 200,000 mark itself.
+const filler = 'Filler words go here. '.repeat(30_000)
+await add('deep', `${filler}The Zephyr covenant expires in 2031.`, { at: '2026-11-03' })
+await add('split', `${'x '.repeat(99_998)}Quokkas ${'y '.repeat(50)}`, { at: '2026-11-04' })
+await chunk('deep', 0, 0, 700_000, vec(0, 1), 'done')
+await chunk('split', 0, 0, 200_200, vec(0, 1), 'done')
+
 await db.exec('set role service_role')
 const shas = async (q, p) => (await db.query(q, p)).rows.map(r => r.sha256)
 const docs = (terms, venture = null, shelf = null) => shas('select * from research_passage_docs($1, 10, $2, $3)', [terms, venture, shelf])
@@ -55,6 +62,9 @@ assert.deepEqual(await docs(['northwind', 'lease']), ['lease', 'leases', 'other'
 assert.deepEqual(await docs(['northwind'], null, 'book'), ['book'])
 assert.deepEqual(await docs(['northwind'], 'mindmake'), ['mind'])
 assert.deepEqual(await docs(['the']), [])
+assert.deepEqual(await docs(['zephyr', 'covenants']), ['deep'])
+assert.deepEqual(await docs(['quokka']), ['split'])
+assert.deepEqual(await docs(['zephyr'], null, 'book'), [])
 assert.equal((await db.query("select piece_title from research_passage_docs(array['centre'], 1, null, null)")).rows[0].piece_title, 'The lease piece')
 
 const near = (model, shelf = null) => shas('select * from research_passages_near($1, $2, 10, null, $3)', [vec(1, 0), model, shelf])
@@ -68,11 +78,18 @@ assert.deepEqual(await shas('select * from research_chunks_pending(1)', []), ['l
 // Only the server may read any of them.
 await db.exec('reset role')
 const { rows: open } = await db.query(`select p.proname, r.rolname from pg_proc p cross join pg_roles r
-  where p.proname in ('research_docs_on', 'research_passage_docs', 'research_passages_near', 'research_chunks_pending')
+  where p.proname in ('research_docs_on', 'research_later_words', 'research_passage_docs', 'research_passages_near', 'research_chunks_pending')
     and r.rolname in ('anon', 'authenticated', 'service_role') and has_function_privilege(r.oid, p.oid, 'execute')`)
-assert.deepEqual([open.length, new Set(open.map(o => o.rolname))], [4, new Set(['service_role'])])
+assert.deepEqual([open.length, new Set(open.map(o => o.rolname))], [5, new Set(['service_role'])])
 // Without this the planner reads the whole library, which is past the database time limit there.
 const settings = (await db.query("select proconfig from pg_proc where proname = 'research_passage_docs'")).rows[0].proconfig
 assert.ok(settings.includes('enable_seqscan=off'))
+// Both halves of the word search go through their own index: without the second, every long text is cut up on every question.
+await db.exec("insert into material_texts select 'f' || i, repeat('plain words ' || i || ' ', 500) from generate_series(1, 1500) i; analyze material_texts")
+const { prosrc } = (await db.query("select prosrc from pg_proc where proname = 'research_passage_docs'")).rows[0]
+const body = prosrc.replaceAll('p_terms', "(array['zephyr', 'lease'])").replaceAll('p_limit', '10').replaceAll('p_venture', 'null::text').replaceAll('p_shelf', 'null::text')
+await db.exec('set enable_seqscan = off')
+const plan = (await db.query(`explain ${body}`)).rows.map(r => r['QUERY PLAN']).join('\n')
+for (const index of ['material_texts_search', 'material_texts_search_later']) assert.match(plan, new RegExp(`Bitmap Index Scan on ${index}\\b`))
 await db.close()
 console.log('research passages: one shelf at a time, words and meaning, and the backfill list, all passed')

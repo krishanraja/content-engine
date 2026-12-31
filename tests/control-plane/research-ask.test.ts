@@ -12,7 +12,7 @@ delete process.env.RESEARCH_ASK
 
 const { createAskHandler, askSwitchedOn } = await import('../../apps/control-plane/api/research-library/ask.js')
 const { questionTerms, rankByWords, joinRanks, searchPassages, supabasePassageStore, PER_DOCUMENT } = await import('../../apps/control-plane/api/_researchPassages.js')
-const { citedClaims, passagesToRead, ANSWER_MAX_CHARS } = await import('../../apps/control-plane/api/_researchAnswer.js')
+const { buildAnswerPrompt, citedClaims, passagesToRead, ANSWER_MAX_CHARS, CLAIM_OPENERS } = await import('../../apps/control-plane/api/_researchAnswer.js')
 const { embedPending } = await import('../../apps/control-plane/api/_researchChunks.js')
 const { memoryStore, rankOfRight, runInMemory, summarise } = await import('../../apps/control-plane/scripts/eval/retrieval.js')
 
@@ -77,8 +77,8 @@ describe('the switch', () => {
 
 describe('an answer over many documents', () => {
   const two = { answered: true, claims: [
-    { claim: 'The Northwind lease is worth $9.2 billion.', passage: 1, quote: 'The lease is worth $9.2 billion in all.' },
-    { claim: 'Contoso revenue rose 11%.', passage: 2, quote: 'revenue rose 11% in the third quarter' },
+    { claim: 'The Northwind lease is worth $9.2 billion.', passage: 1, quote: TEXTS.a },
+    { claim: 'Contoso revenue rose 11%.', passage: 2, quote: 'Contoso reported that revenue rose 11% in the third quarter' },
   ] }
 
   it('searches by words and meaning, and ties each claim to its passage', async () => {
@@ -114,9 +114,9 @@ describe('an answer over many documents', () => {
 describe('which claims are kept', () => {
   const on = [passage('a'), passage('b')]
   const one = (c: Record<string, unknown>) => citedClaims({ claims: [c] }, on)
-  const lease = { claim: 'The Northwind lease is worth $9.2 billion.', passage: 1, quote: 'The lease is worth $9.2 billion in all.' }
+  const lease = { claim: 'The Northwind lease is worth $9.2 billion.', passage: 1, quote: TEXTS.a }
 
-  it('keeps one whose quote, figures and names are in the passage it names', () => {
+  it('keeps one whose quote is in the passage it names, with its figures and names in that quote', () => {
     expect(one(lease)).toEqual({ claims: [{ claim: lease.claim, quote: lease.quote, cites: 1 }], dropped: 0 })
   })
   it.each([
@@ -124,10 +124,37 @@ describe('which claims are kept', () => {
     ['cites a passage that was never sent', { ...lease, passage: 3 }],
     ['cites none', { claim: lease.claim, quote: lease.quote }],
     ['gives a figure its quote does not', { ...lease, claim: 'The Northwind lease is worth $9.7 billion.' }],
+    ['gives a figure in words its quote does not', { ...lease, claim: 'The Northwind lease is worth nine trillion dollars.' }],
     ['quotes words that are not there', { ...lease, quote: 'The lease is worth $9.2 billion in total.' }],
     ['names someone the passage does not', { ...lease, claim: 'The lease Contoso signed is worth $9.2 billion.' }],
+    ['opens with a company the passage does not name', { ...lease, claim: 'Contoso signed a lease worth $9.2 billion.' }],
+    ['opens with a person the passage does not name', { ...lease, claim: 'Ada Bell says the lease is worth $9.2 billion.' }],
+    ['opens with a wrong name in the possessive', { ...lease, claim: "Contoso's lease is worth $9.2 billion." }],
+    ['opens with a wrong name written without a capital', { ...lease, claim: 'adidas signed a lease worth $9.2 billion.' }],
+    ['opens with a wrong name after a mark', { ...lease, claim: '"Contoso" signed a lease worth $9.2 billion.' }],
+    ['puts a wrong name straight after an opening word', { ...lease, claim: 'In March Contoso signed a lease worth $9.2 billion.' }],
   ])('drops one that %s', (_, c) => {
     expect(one(c)).toEqual({ claims: [], dropped: 1 })
+  })
+
+  it('drops a wrong name that the passage or its title gives elsewhere, but the quote does not', () => {
+    const both = [{ ...passage('a'), title: 'Contoso and its rivals', text: `Contoso is a rival. ${TEXTS.a}` }]
+    for (const claim of ['Contoso signed a lease worth $9.2 billion.', 'The lease Contoso signed is worth $9.2 billion.']) {
+      expect(citedClaims({ claims: [{ claim, passage: 1, quote: 'The lease is worth $9.2 billion in all.' }] }, both)).toEqual({ claims: [], dropped: 1 })
+    }
+  })
+  it('drops a name that is only an ordinary word in the quote', () => {
+    const plain = [{ ...passage('a'), text: 'The target lease for us is worth $9.2 billion in all.' }]
+    for (const claim of ['Target has a lease worth $9.2 billion.', 'The lease Target has is worth $9.2 billion.', 'The US lease is worth $9.2 billion.']) {
+      expect(citedClaims({ claims: [{ claim, passage: 1, quote: plain[0].text }] }, plain).claims).toEqual([])
+    }
+  })
+  it.each(['The lease is worth $9.2 billion.', 'It is worth $9.2 billion.', 'NORTHWIND has a lease worth $9.2 billion.', 'In all, the lease is worth $9.2 billion.'])('keeps "%s"', claim => {
+    expect(one({ ...lease, claim }).claims).toHaveLength(1)
+  })
+  it('tells the reader the rules its claims are held to', () => {
+    const { system } = buildAnswerPrompt(LEASE, on)
+    expect(system).toContain([...CLAIM_OPENERS].join(', '))
   })
 })
 
@@ -139,6 +166,16 @@ describe('the route', () => {
       expect((await call({}, { method: 'GET', query: bad })).statusCode).toBe(400)
     }
     expect((await call({}, { method: 'POST', body: {} })).statusCode).toBe(400)
+  })
+
+  it('refuses anything it does not act on, in the body, the address or a repeated field, rather than ignore it', async () => {
+    for (const more of [{ since: '2026-12-01' }, { kinds: 'note' }, { fresh: '1' }, { limit: '20' }, { meaning: '1' }, { nonsense: 1 }]) {
+      expect((await call({}, ask(LEASE, more))).statusCode, JSON.stringify(more)).toBe(400)
+      expect((await call({}, { ...ask(LEASE), query: more })).statusCode, JSON.stringify(more)).toBe(400)
+    }
+    expect((await call({}, { ...ask(LEASE), query: { shelf: 'book' } })).statusCode).toBe(400)
+    for (const bad of [{ kind: 'note' }, { shelf: ['book', 'other'] }]) expect((await call({}, { method: 'GET', query: { q: LEASE, ...bad } })).statusCode).toBe(400)
+    expect((await call({}, ask(LEASE, { venture: null, shelf: null }))).statusCode).toBe(200)
   })
 
   it('searches the one shelf it was asked for, and pays for nothing on an unknown one', async () => {
@@ -173,8 +210,8 @@ describe('ranking passages', () => {
     const long = Array.from({ length: 9 }, (_, i) => cut('long', i, `part ${i}`))
     expect(joinRanks([{ by: 'words', cuts: [...long, p] }], 9).map(j => j.sha256)).toEqual([...Array(PER_DOCUMENT).fill('long'), 'p'])
   })
-  it('reads a passage from deep inside a long document, where the word search used to stop at the opening', async () => {
-    const store = memoryStore([{ title: 'Filing', content: `Zephyr filing. ${'Filler words go here. '.repeat(12_000)}The Zephyr covenant expires in 2031.` }])
+  it('finds a document by words that come only after its first 200,000 characters', async () => {
+    const store = memoryStore([{ title: 'Filing', content: `Annual filing. ${'Filler words go here. '.repeat(12_000)}The Zephyr covenant expires in 2031.` }])
     const { passages } = await searchPassages(store, 'When does the Zephyr covenant expire?', { on: { venture: null, shelf: null } })
     expect(passages[0].text).toContain('covenant expires in 2031')
     expect(passages[0].char_start).toBeGreaterThan(200_000)

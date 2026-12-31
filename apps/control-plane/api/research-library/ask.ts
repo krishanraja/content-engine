@@ -14,7 +14,7 @@ import { parseFindQuery } from './find.js'
 //        searches the stored vectors, which pays for one embedding of the question.
 //   POST /api/research-library/ask { question, venture?, shelf? }
 //        One answer made only of claims traced to a passage, each with its quote and the number of the passage it cites,
-//        or answered: false with the reason. One embedding and one read on Control Center's fleet route.
+//        or answered: false with the reason. It takes nothing else: any other field is a 400. One embedding and one read on Control Center's fleet route.
 //
 // Every model call here waits on RESEARCH_ASK, which ships off: until it is set to `on` nothing is spent, meaning=1 is
 // refused, and POST answers `answers_switched_off` with the passages the free search found. Once on, each call is held to
@@ -27,17 +27,22 @@ export const askSwitchedOn = (env: Record<string, string | undefined> = process.
 
 interface Deps { db: () => Promise<RpcDb>; embed: Embed; chat: Chat; on: () => boolean }
 
+// What each method acts on. Anything else is refused, never ignored: find's since, kinds and fresh, or a misspelt shelf,
+// would otherwise answer a wider question than was asked.
+const TAKES = { GET: ['q', 'limit', 'venture', 'shelf', 'meaning'], POST: ['question', 'venture', 'shelf'] }
+
 export function createAskHandler(deps: Deps) {
   return async function handler(req: VercelRequest, res: VercelResponse) {
     if (guardEngine(req, res, ['GET', 'POST'])) return
     res.setHeader('Cache-Control', 'no-store')
     const asking = req.method === 'POST'
     const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body as Record<string, unknown> : {}
+    const sent = asking ? body : req.query
+    const heeded = Object.entries(sent).every(([k, v]) => TAKES[asking ? 'POST' : 'GET'].includes(k) && !Array.isArray(v)) && (!asking || !Object.keys(req.query || {}).length)
     const given = asking ? { q: body.question, venture: body.venture ?? undefined, shelf: body.shelf ?? undefined } : req.query
     const parsed = parseFindQuery({ limit: String(PASSAGES_DEFAULT), ...given })
     const meaning = asking ? undefined : req.query.meaning
-    // since, kinds and fresh are find's filters; ignoring one here would answer a wider question than was asked.
-    if (!parsed || parsed.limit > PASSAGES_MAX || parsed.since || parsed.kinds || parsed.fresh !== null || (meaning !== undefined && meaning !== '1')) {
+    if (!heeded || !parsed || parsed.limit > PASSAGES_MAX || (meaning !== undefined && meaning !== '1')) {
       return res.status(400).json({ ok: false, error: 'invalid_query' })
     }
     const on = deps.on()

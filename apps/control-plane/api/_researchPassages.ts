@@ -3,7 +3,8 @@
 // research_find answers which documents match; this answers which passages do, so a session can read or cite the
 // paragraph that holds the answer. Two searches feed it:
 //   - by words, free: research_passage_docs picks the documents whose words match the question's rarest terms (the text
-//     index already in the database, so an unembedded document is searched too), then each one is cut with the same
+//     index already in the database for a document's first 200,000 characters and a second one for the rest, so every
+//     word on file counts and an unembedded document is searched too), then each one is cut with the same
 //     chunkText the embedder uses and its passages are ranked here (BM25).
 //   - by meaning, one paid embedding of the question (Titan V2 on Control Center's fleet route, a fraction of a cent):
 //     research_passages_near ranks the stored vectors. Only a caller that passes `embed` pays for it.

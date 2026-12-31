@@ -496,6 +496,7 @@ The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on 
 - `const CLAIM_READ_MAX_CLAIMS`
 - `const CLAIM_READ_MAX_TOKENS`
 - `const MIN_QUOTE_CHARS`
+- `const MAX_QUOTE_CHARS`
 - `function forMatch(s: string): string`
 - `function anchorClaims(raw: unknown, pageText: string): AnchoredClaim[]`
 - `function buildClaimReadPrompt(page: { url: string; title?: string | null; text: string }): { system: string; user: stri…`
@@ -1895,11 +1896,13 @@ One cited answer from many research documents (2026-12-31).
 - `const ANSWER_MAX_CHARS`
 - `const ANSWER_MAX_TOKENS`
 - `const ANSWER_MAX_CLAIMS`
+- `const CLAIM_OPENERS`
 - `interface CitedClaim`
 - `interface Answer`
 - `function passagesToRead(passages: Passage[]): Passage[]`
 - `function buildAnswerPrompt(question: string, passages: Passage[]): { system: string; user: string }`
-- `function missingNames(claim: string, source: string): string[]`
+- `function missingNames(claim: string, quote: string): string[]`
+- `function missingNumberWords(claim: string, quote: string): string[]`
 - `function citedClaims(raw: unknown, passages: Passage[]): { claims: CitedClaim[]; dropped: number }`
 - `async function answerFrom(question: string, passages: Passage[], chat: Chat): Promise<Answer>`
 
