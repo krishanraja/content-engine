@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- A story the daily edition's fact check refuses now keeps, on its own record, the words that were refused, each failed claim with what both checkers said, and one cause; the run's counts carry a number for each cause. The judges' report card now reads his answers on the ideas board as well as the edit ledger. Neither changes what is refused or approved, and no migration is needed. (2026-12-31)
 - The fact check now accepts a true figure in a few other whole forms, so "5 billion euros" carries €5bn, "forty people" carries 40 people, "5-8%" carries 5% to 8% and 1,500 million carries 1.5 billion. Anything unclear is still refused, an amount written only as "pounds" included, because it may be a weight. A reviewer attacked two earlier versions and found 196 wrong figures that got through; two of those still do, both unclear wording. In a set of 19 invented right stories, 17 are accepted, up from 10. How many real stories this returns is not known yet. (2026-12-31)
 - The standards check-in of 2026-12-31 grouped the new floor standards; config/floor-groups.json holds 66 groups. A new group is filed as a proposal for Krish only when no proposal for the same group still waits on his answer; otherwise its standards are recorded on that group's draft. (2026-12-31)
 - Every recording the engine places on its piece from now on also gets its words and an Edit by words page (`recording_match.py --editor`), and the board view carries it as `word_edits` (contract 1.43.0). Control Centre draws the button. What Krish saves there rides in the piece's production prompt as final. Not yet tried on a real recording. (2026-12-31)
@@ -46,13 +47,14 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-31 apps/control-plane/lib/hub/factRefusal.ts, apps/control-plane/api/learning/_calibration.ts
 - 2026-12-31 apps/control-plane/api/_figures.ts, tests/control-plane/figure-forms.test.ts
 Older lines: `docs/history/2026-12-31-NOW-moved-3.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-31): After the next daily edition, compare the share of stories refused as fact_failed with the days before, and read the largest cause that is left.
+- Next (2026-12-31): After the next daily edition, read the fact_refused counts in its run record and the largest cause's claims, then decide which to fix first: the writer, the check or the provider.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
