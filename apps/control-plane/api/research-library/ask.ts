@@ -3,7 +3,7 @@ import { guardEngine } from '../_auth.js'
 import { fleetChat, fleetEmbed } from '../_fleet.js'
 import type { Chat } from '../_claimReader.js'
 import type { Embed } from '../_researchChunks.js'
-import { answerFrom, passagesToRead } from '../_researchAnswer.js'
+import { ANSWER_NOTE, answerFrom, passagesToRead } from '../_researchAnswer.js'
 import { PASSAGES_DEFAULT, PASSAGES_MAX, searchPassages, supabasePassageStore, type RpcDb } from '../_researchPassages.js'
 import { parseFindQuery } from './find.js'
 
@@ -13,8 +13,10 @@ import { parseFindQuery } from './find.js'
 //        The passages that best match, each with its document, place and words. Free: it searches by words. meaning=1 also
 //        searches the stored vectors, which pays for one embedding of the question.
 //   POST /api/research-library/ask { question, venture?, shelf? }
-//        One answer made only of claims traced to a passage, each with its quote and the number of the passage it cites,
-//        or answered: false with the reason. It takes nothing else: any other field is a 400. One embedding and one read on Control Center's fleet route.
+//        One answer made only of whole sentences from those passages, each exactly as its document has it, with the one
+//        before and the one after, the title, the day it was filed and its links; or answered: false with the reason. A model
+//        chooses the sentences by id and writes none of the answer (api/_researchAnswer.ts). It takes nothing else: any other
+//        field is a 400. One embedding and one read on Control Center's fleet route.
 //
 // Every model call here waits on RESEARCH_ASK, which ships off: until it is set to `on` nothing is spent, meaning=1 is
 // refused, and POST answers `answers_switched_off` with the passages the free search found. Once on, each call is held to
@@ -61,14 +63,15 @@ export function createAskHandler(deps: Deps) {
       // An unreadable library is never an empty one.
       return res.status(503).json({ ok: false, error: 'passage_index_unavailable' })
     }
-    const passages = asking ? passagesToRead(found.passages) : found.passages
+    const read = asking ? passagesToRead(found.passages, found.texts) : []
+    const passages = asking ? read.map(r => r.passage) : found.passages
     const searched = {
       ok: true, ...asked, shelf_size: Number(size.data), searched_by: found.searched_by, meaning_error: found.meaning_error,
       passages: passages.map((p, i) => ({ number: i + 1, ...p })),
     }
     if (!asking) return res.status(200).json({ ...searched, cost_usd: found.cost_usd })
-    if (!on) return res.status(200).json({ ...searched, answered: false, why: 'answers_switched_off', claims: [], cost_usd: 0 })
-    const answer = await answerFrom(parsed.q, passages, deps.chat)
+    if (!on) return res.status(200).json({ ...searched, answered: false, why: 'answers_switched_off', note: ANSWER_NOTE, sentences: [], cost_usd: 0 })
+    const answer = await answerFrom(parsed.q, read, deps.chat)
     return res.status(200).json({ ...searched, ...answer, cost_usd: Number((found.cost_usd + answer.cost_usd).toFixed(6)) })
   }
 }

@@ -58,6 +58,7 @@ export function memoryStore(docs: { title: string; content: string }[]): Passage
         .filter(h => h.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(h => h.doc)
     },
     async chunksNear() { return [] },
+    async sources() { return new Map() },
     async texts(shas) { return new Map(held.filter(h => shas.includes(h.doc.sha256)).map(h => [h.doc.sha256, h.content])) },
   }
 }

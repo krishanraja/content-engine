@@ -40,6 +40,13 @@ export interface Passage extends ResearchDoc {
   text: string
   found_by: ('words' | 'meaning')[]
 }
+/** A passage with where to read its document. */
+export interface FoundText extends Passage {
+  /** The whole document in the engine's own store. */
+  link: string
+  /** The page its words were copied from, when it was filed with one. */
+  source_url: string | null
+}
 /** Which documents to search: Make Your Mind Up's (both null), one venture's shelf, or one research shelf. */
 export interface Shelf { venture: string | null; shelf: string | null }
 
@@ -47,10 +54,14 @@ export interface PassageStore {
   docsByWords(terms: string[], limit: number, on: Shelf): Promise<ResearchDoc[]>
   chunksNear(vector: number[], model: string, limit: number, on: Shelf): Promise<NearChunk[]>
   texts(shas: string[]): Promise<Map<string, string>>
+  /** The page each document was copied from, by material id, for those filed with one. */
+  sources(ids: string[]): Promise<Map<string, string>>
 }
 
 export interface PassageSearch {
-  passages: Passage[]
+  passages: FoundText[]
+  /** The whole text of every document read, by sha256. */
+  texts: Map<string, string>
   searched_by: ('words' | 'meaning')[]
   /** Why the search by meaning was not used, when one was asked for. */
   meaning_error: string | null
@@ -139,7 +150,7 @@ export async function searchPassages(store: PassageStore, question: string, opts
   const limit = Math.max(1, Math.min(opts.limit ?? PASSAGES_DEFAULT, PASSAGES_MAX))
   // More than is asked for, so joining, repeats and the per-document limit still leave enough.
   const deep = limit * 4
-  const out: PassageSearch = { passages: [], searched_by: ['words'], meaning_error: null, cost_usd: 0 }
+  const out: PassageSearch = { passages: [], texts: new Map(), searched_by: ['words'], meaning_error: null, cost_usd: 0 }
   const terms = questionTerms(question)
   const docs = terms.length ? await store.docsByWords(terms, DOCS_READ, opts.on) : []
   let near: NearChunk[] = []
@@ -152,14 +163,16 @@ export async function searchPassages(store: PassageStore, question: string, opts
       out.searched_by.push('meaning')
     }
   }
-  const texts = await store.texts([...new Set([...docs, ...near].map(d => d.sha256))])
+  const texts = out.texts = await store.texts([...new Set([...docs, ...near].map(d => d.sha256))])
   const byWords = docs.flatMap((doc): Cut[] => chunkText(texts.get(doc.sha256) || '')
     .map(c => ({ ...doc, chunk_index: c.index, char_start: c.start, char_end: c.end, text: c.text })))
   const byMeaning = near.flatMap(({ similarity: _similarity, ...n }): Cut[] => {
     const text = (texts.get(n.sha256) || '').slice(n.char_start, n.char_end)
     return text ? [{ ...n, text }] : []
   })
-  out.passages = joinRanks([{ by: 'words', cuts: rankByWords(terms, byWords, deep) }, { by: 'meaning', cuts: byMeaning }], limit)
+  const found = joinRanks([{ by: 'words', cuts: rankByWords(terms, byWords, deep) }, { by: 'meaning', cuts: byMeaning }], limit)
+  const sources = await store.sources([...new Set(found.map(p => p.material_id))])
+  out.passages = found.map(p => ({ ...p, link: `/api/content-ideas/store?op=read&id=${encodeURIComponent(p.material_id)}`, source_url: sources.get(p.material_id) ?? null }))
   return out
 }
 
@@ -193,6 +206,12 @@ export function supabasePassageStore(db: RpcDb): PassageStore {
       const { data, error } = await db.from('material_texts').select('sha256, content').in('sha256', shas)
       if (error || !Array.isArray(data)) throw new Error(`material_texts: ${error?.message || 'unreadable'}`)
       return new Map((data as { sha256: string; content: string }[]).map(r => [r.sha256, r.content]))
+    },
+    async sources(ids) {
+      if (!ids.length) return new Map()
+      const { data, error } = await db.from('piece_materials').select('id, url').in('id', ids)
+      if (error || !Array.isArray(data)) throw new Error(`piece_materials: ${error?.message || 'unreadable'}`)
+      return new Map((data as { id: string; url: string | null }[]).flatMap(r => (r.url ? [[r.id, r.url] as const] : [])))
     },
   }
 }

@@ -35,7 +35,7 @@ export const CLAIM_READ_MAX_CLAIMS = 12
 export const CLAIM_READ_MAX_TOKENS = 1500
 /** A quote shorter than this, or under three words, anchors nothing ("the", "AI"). */
 export const MIN_QUOTE_CHARS = 16
-export const MAX_QUOTE_CHARS = 400
+const MAX_QUOTE_CHARS = 400
 const MAX_CLAIM_CHARS = 300
 
 /** Text compared for the verbatim check: NFKC, curly quotes straightened, zero width dropped, whitespace collapsed. */

@@ -230,15 +230,17 @@ searches by words, first character to last (`find` stops at 200,000), so it is f
 What it can reach: on 31 December the library held 1,331 research records, of which 1,218 (92%) are text and are searched
 by words, and 113 (8%) are files or links and are not. The search by meaning reaches only the 166 (12%) that have a
 vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that shelf alone, as `find` does; any field a
-method does not act on is refused with a 400. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one answer: every
-claim in it names its passage and quotes it. A claim is left out when its quote is not in that passage, or when the claim is not
-an unbroken run of the quote's own words and numbers, starting where a sentence or clause starts, or after its "said"
-(`api/_claimCheck.ts` lists the few words that may be added or left out). A number is read whole, in digits or in words,
-so "$9.2 billion" does not hold "one billion", nor "twenty years" "twenty-one years". The check refuses most true claims
-that use other words than the quote: on its test quotes it shows 18 of 47 such claims, all 19 written the way the reader
-is told to write, and none of 249 wrong claims listed by kind nor of 3,173 made by changing, swapping or dropping words
-(`tests/control-plane/research-claims.test.ts`). With none left it says `answered: false` and why. A quote shows where a
-claim came from; read it before relying on the claim, because the words around a run can change what it means.
+method does not act on is refused with a 400. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one
+answer. It is made only of whole sentences from those passages, at most eight, each exactly as its document has it, with the sentence before
+and the one after, the document's title, the day it was filed here, a link to the stored document and, when one is on file,
+the page it was copied from. A model chooses the sentences by id and writes no word of the answer: an id that was not sent
+to it is dropped, and anything else in its reply is not read (`api/_researchAnswer.ts`). With none chosen it says `answered: false` and why.
+Every answer carries a note that these are the sources' words, that a model chose them, and that a source can be wrong. Nothing
+checks that a sentence answers the question, so read it with its neighbours. A document that is itself a research note
+gives the note's words, not those of the pages behind it.
+Sentences are cut by `api/_sentences.ts`, which keeps the larger piece in any doubt (abbreviations, figures, quotations,
+brackets, lists), so a piece can hold several sentences. One over 6,000 characters is left out whole: on the 424 public
+pages of the check below that is 87 of 36,548 pieces, with 25% of the characters, most of them in one data file.
 The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
 which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
 is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it

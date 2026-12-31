@@ -486,13 +486,6 @@ The instants compared at a pack, QA and approval boundary use the same
 - `function validCheck(value: unknown): value is string`
 - `function atOrAfter(value: unknown, earlier: unknown): boolean`
 
-### `apps/control-plane/api/_claimCheck.ts`
-
-Is a claim held by its quote? (2026-12-31)
-
-- `const LINK_WORDS`
-- `function holds(claim: string, quote: string): boolean`
-
 ### `apps/control-plane/api/_claimReader.ts`
 
 The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on the fleet route (Control Center's
@@ -503,7 +496,6 @@ The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on 
 - `const CLAIM_READ_MAX_CLAIMS`
 - `const CLAIM_READ_MAX_TOKENS`
 - `const MIN_QUOTE_CHARS`
-- `const MAX_QUOTE_CHARS`
 - `function forMatch(s: string): string`
 - `function anchorClaims(raw: unknown, pageText: string): AnchoredClaim[]`
 - `function buildClaimReadPrompt(page: { url: string; title?: string | null; text: string }): { system: string; user: stri…`
@@ -1898,17 +1890,20 @@ _relevance — shared topic/vertical relevance classifier for triage clearing.
 
 ### `apps/control-plane/api/_researchAnswer.ts`
 
-One cited answer from many research documents (2026-12-31).
+One question answered from many research documents in the documents' own sentences (2026-12-31).
 
 - `const ANSWER_MAX_CHARS`
 - `const ANSWER_MAX_TOKENS`
-- `const ANSWER_MAX_CLAIMS`
-- `interface CitedClaim`
+- `const ANSWER_MAX_SENTENCES`
+- `const SENTENCE_MAX_CHARS`
+- `const ANSWER_NOTE`
+- `interface ReadPassage<P>`
+- `interface ShownSentence`
 - `interface Answer`
-- `function passagesToRead(passages: Passage[]): Passage[]`
-- `function buildAnswerPrompt(question: string, passages: Passage[]): { system: string; user: string }`
-- `function citedClaims(raw: unknown, passages: Passage[]): { claims: CitedClaim[]; dropped: number }`
-- `async function answerFrom(question: string, passages: Passage[], chat: Chat): Promise<Answer>`
+- `function passagesToRead<P extends FoundText>(passages: P[], texts: Map<string, string>): ReadPassage<P>[]`
+- `function buildAnswerPrompt(question: string, passages: ReadPassage[]): { system: string; user: string }`
+- `function chosenSentences(raw: unknown, passages: ReadPassage[]): { sentences: ShownSentence[]; dropped: number }`
+- `async function answerFrom(question: string, passages: ReadPassage[], chat: Chat): Promise<Answer>`
 
 ### `apps/control-plane/api/_researchChunks.ts`
 
@@ -2018,6 +2013,7 @@ The research library searched passage by passage (2026-12-31): one question over
 - `interface ResearchDoc`
 - `interface NearChunk`
 - `interface Passage`
+- `interface FoundText`
 - `interface Shelf`
 - `interface PassageStore`
 - `interface PassageSearch`
