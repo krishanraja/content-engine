@@ -11,17 +11,17 @@
     "groups are the groups of standards he decided at /standards, approved or reworded (a group he rejected is left out): statement is the words he decided for the whole group, his latest amendment, else his correction when he decided it, else the group's never_beneath he approved; members are the file's standards that take the group's decision. A maker holds work to a group's statement as well as to each member's own never_beneath.",
     "Media are kept in the floor database (content-engine taste_rejection_media) by sha256: a still, a six-frame strip or a 4 s clip, never a master."
   ],
-  "version": "275d2ad88a3af495f00ec99180173e32",
+  "version": "2aa7c0f00bf3e98b54c71d7aa0ad774a",
   "as_of": "2026-12-26",
   "counts": {
     "standards": 1107,
     "approved": 321,
-    "patterns": 155,
+    "patterns": 153,
     "floor": 43,
     "aims": 372,
     "examples": 692,
     "blocking": 23,
-    "records": 447,
+    "records": 441,
     "groups": 48,
     "liked_nearby": 21
   },
@@ -228,7 +228,6 @@
     "s61501640cc",
     "s67cd0d6d7f",
     "s727a0f7bcd",
-    "s749c8944b1",
     "s79d6a9609c",
     "s7c56ff0a94",
     "s8d6d046616",
@@ -303,7 +302,6 @@
     "s198ca9a21b",
     "s19d601422e",
     "s1a1ed7a8b7",
-    "s1bc69a08a4",
     "s1da1086741",
     "s1f4e2b63e3",
     "s1f63c88a89",
@@ -325,7 +323,6 @@
     "s2dbe412ef7",
     "s2e3a302ca6",
     "s2e78d4ae40",
-    "s2f0b4c4638",
     "s2f339576ac",
     "s309dd6d74d",
     "s332f38721f",
@@ -391,9 +388,9 @@
     "s734ada4d81",
     "s73624a9cb7",
     "s73d693be1c",
+    "s749c8944b1",
     "s74dce65084",
     "s74e19f78e0",
-    "s7534a4addb",
     "s765650ac22",
     "s7735994047",
     "s785ad4c85d",
@@ -458,9 +455,7 @@
     "sae39706b0f",
     "sae6dcab61e",
     "safac62a712",
-    "safc1726a70",
     "saff592525c",
-    "sb03363e2c0",
     "sb03e56da41",
     "sb2d26b5966",
     "sb372bc8973",
@@ -525,7 +520,6 @@
     "see6247e3dd",
     "seea3a219e7",
     "sef368a3146",
-    "sf074c3bf07",
     "sf2c9f0869b",
     "sf35bd843d6",
     "sf421b6b31a",
@@ -550,7 +544,13 @@
     "sb8e8f61511",
     "se583e79d9b",
     "sec41c9469d",
-    "sf5535ccb46"
+    "sf5535ccb46",
+    "s1bc69a08a4",
+    "s2f0b4c4638",
+    "s7534a4addb",
+    "safc1726a70",
+    "sb03363e2c0",
+    "sf074c3bf07"
   ],
   "examples": [
     "s9f0e6b7107",
@@ -577,7 +577,6 @@
     "s23b742ddc3",
     "s452287e8cb",
     "s5ed55ae1ad",
-    "s6355854d20",
     "s9706fc86a9",
     "saf44b88890",
     "sd9c5f3f69f",
@@ -655,6 +654,7 @@
     "s3fab36c666",
     "s47f6d8e773",
     "s5fda4e27c5",
+    "s6355854d20",
     "s64af64aef1",
     "s6d8985030c",
     "s7b11dc167c",
@@ -1120,7 +1120,6 @@
     "sc7150cdea1",
     "sc7930f6940",
     "sc7ac87cdca",
-    "sc7dafc293f",
     "sc84587b48f",
     "sc84679f127",
     "sca0ba4e090",
@@ -1162,7 +1161,6 @@
     "sd8ba275187",
     "sd9d0adddfe",
     "sda2514228d",
-    "sdbd12c5605",
     "sdc032ac619",
     "sdc87b94c6c",
     "sdcd3002d0e",
@@ -1244,7 +1242,9 @@
     "sc04d91e083",
     "se0af88f5fd",
     "s4951b8ec06",
-    "s864ce391d9"
+    "s864ce391d9",
+    "sdbd12c5605",
+    "sc7dafc293f"
   ],
   "groups": [
     {
@@ -2163,7 +2163,6 @@
         "s67cd0d6d7f",
         "s693cb5c24c",
         "s6edb5d06df",
-        "s749c8944b1",
         "s79d6a9609c",
         "s7e5a1e9947",
         "s98d0b87491",
@@ -2321,7 +2320,7 @@
         "s73d693be1c",
         "s73dff1c745",
         "s7463bc9c4b",
-        "s7534a4addb",
+        "s749c8944b1",
         "s78303b1958",
         "s785ad4c85d",
         "s79cc505b23",
@@ -2384,7 +2383,6 @@
         "saf11475f68",
         "saf80f59828",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb3317fd3cd",
@@ -2420,7 +2418,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc7ac87cdca",
-        "sc7dafc293f",
         "sc84587b48f",
         "sc84679f127",
         "sca1aaf3015",
@@ -2441,7 +2438,6 @@
         "sd725b64bd0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdcd3002d0e",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -2480,7 +2476,11 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sfe4a641317",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s06298699d4",
@@ -2546,7 +2546,6 @@
         "se04ccf3df6",
         "s2ae590a163",
         "s67cd0d6d7f",
-        "s749c8944b1",
         "s79d6a9609c",
         "s98d0b87491",
         "s9a1885d334",
@@ -2596,8 +2595,8 @@
         "s6d471eb3c4",
         "s734ada4d81",
         "s73d693be1c",
+        "s749c8944b1",
         "s74e19f78e0",
-        "s7534a4addb",
         "s785ad4c85d",
         "s7a58e3bf29",
         "s7bb8ef9c9a",
@@ -2630,7 +2629,6 @@
         "sa3f4f47875",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sba60e83d08",
@@ -2669,7 +2667,9 @@
         "sf8bff8d75e",
         "sfe4a641317",
         "saa66d875d3",
-        "sf5535ccb46"
+        "sf5535ccb46",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -2920,7 +2920,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc7ac87cdca",
-        "sc7dafc293f",
         "sc84587b48f",
         "sc84679f127",
         "sca1aaf3015",
@@ -2937,7 +2936,6 @@
         "sd725b64bd0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdcd3002d0e",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -2972,7 +2970,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r621de3e411",
@@ -3231,7 +3231,6 @@
         "s49830ddd26",
         "s693cb5c24c",
         "s6edb5d06df",
-        "s749c8944b1",
         "s7e5a1e9947",
         "s98d0b87491",
         "sa56df377b4",
@@ -3375,7 +3374,7 @@
         "s73d693be1c",
         "s73dff1c745",
         "s7463bc9c4b",
-        "s7534a4addb",
+        "s749c8944b1",
         "s78303b1958",
         "s785ad4c85d",
         "s79cc505b23",
@@ -3445,7 +3444,6 @@
         "saf1010e300",
         "saf80f59828",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb3317fd3cd",
@@ -3473,7 +3471,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sc84587b48f",
         "sc84679f127",
         "sca1aaf3015",
@@ -3492,7 +3489,6 @@
         "sd808737c14",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdcd3002d0e",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -3531,7 +3527,11 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sfe4a641317",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s06298699d4",
@@ -3593,7 +3593,6 @@
         "sa902a86233",
         "se04ccf3df6",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s9a1885d334",
         "sa56df377b4",
@@ -3642,8 +3641,8 @@
         "s6d471eb3c4",
         "s734ada4d81",
         "s73d693be1c",
+        "s749c8944b1",
         "s74e19f78e0",
-        "s7534a4addb",
         "s785ad4c85d",
         "s7a58e3bf29",
         "s7bb8ef9c9a",
@@ -3676,7 +3675,6 @@
         "saab5a6101c",
         "sadf6c912b8",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sba7513bed8",
@@ -3712,7 +3710,9 @@
         "sfe4a641317",
         "s49d9a93e99",
         "saa66d875d3",
-        "sf5535ccb46"
+        "sf5535ccb46",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -3941,7 +3941,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sc84587b48f",
         "sc84679f127",
         "sca1aaf3015",
@@ -3957,7 +3956,6 @@
         "sd808737c14",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdcd3002d0e",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -3991,7 +3989,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -4175,7 +4175,6 @@
         "s61501640cc",
         "s6edb5d06df",
         "s738f586518",
-        "s749c8944b1",
         "s79d6a9609c",
         "s98d0b87491",
         "sd5b97ae8e1",
@@ -4286,7 +4285,7 @@
         "s735dc61ecd",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s78303b1958",
         "s785ad4c85d",
         "s79cc505b23",
@@ -4339,7 +4338,6 @@
         "saf1010e300",
         "saf80f59828",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -4367,7 +4365,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -4384,7 +4381,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se02919f384",
@@ -4404,7 +4400,6 @@
         "see6247e3dd",
         "seee5797f56",
         "seef484fd78",
-        "sf074c3bf07",
         "sf0c0e3f67e",
         "sf2fa6c08b4",
         "sf4ea7d262a",
@@ -4417,7 +4412,12 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "s299453151c",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f",
+        "sf074c3bf07"
       ],
       "blocking": [
         "s48893355a6",
@@ -4450,7 +4450,6 @@
         "s350393e3c6",
         "s61501640cc",
         "s727a0f7bcd",
-        "s749c8944b1",
         "s79d6a9609c",
         "s98d0b87491",
         "s9a1885d334",
@@ -4489,7 +4488,7 @@
         "s67ceeba702",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7a58e3bf29",
         "s7c0f2aa5e7",
@@ -4518,7 +4517,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sba60e83d08",
@@ -4545,13 +4543,15 @@
         "sea32fb62d1",
         "sec828b0f20",
         "see6247e3dd",
-        "sf074c3bf07",
         "sf2c9f0869b",
         "sf4ea7d262a",
         "sf70db3b1bb",
         "sf8bff8d75e",
         "s299453151c",
-        "s49d9a93e99"
+        "s49d9a93e99",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sf074c3bf07"
       ],
       "examples": [
         "s0a8540625d",
@@ -4712,7 +4712,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -4725,7 +4724,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se02919f384",
@@ -4752,7 +4750,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r0e552d8de3",
@@ -4803,7 +4803,6 @@
         "r4a71b7a3db",
         "re31021adf4",
         "rdf35f3631e",
-        "r02e0e47828",
         "r85f739b42e"
       ]
     },
@@ -4893,7 +4892,6 @@
         "s5b08083faa",
         "s6edb5d06df",
         "s70d6ffb370",
-        "s749c8944b1",
         "s8d6d046616",
         "s98d0b87491",
         "sab0f76d67d",
@@ -5014,7 +5012,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s766d3a1b4c",
         "s7735994047",
         "s77c7df9aa2",
@@ -5075,7 +5073,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -5100,7 +5097,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -5121,7 +5117,6 @@
         "sd7810e3d23",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -5148,7 +5143,11 @@
         "sfe1d1697d5",
         "sfe7ebdeede",
         "sfe8e5e672a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -5178,7 +5177,6 @@
         "s2ae590a163",
         "s56099d733f",
         "s5b08083faa",
-        "s749c8944b1",
         "s7c56ff0a94",
         "s8d6d046616",
         "s98d0b87491",
@@ -5239,7 +5237,7 @@
         "s70876d2e26",
         "s70ba0b553c",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s7735994047",
         "s785ad4c85d",
         "s79a6d369e4",
@@ -5271,7 +5269,6 @@
         "saab5a6101c",
         "sae1fc8cfb6",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb72a7f6226",
         "sb9e1526606",
@@ -5304,7 +5301,9 @@
         "sef368a3146",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -5459,7 +5458,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -5475,7 +5473,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -5498,7 +5495,9 @@
         "sfe7ebdeede",
         "sfe8e5e672a",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -5651,7 +5650,6 @@
         "s49830ddd26",
         "s513413c012",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sca456026d0",
         "sd5b97ae8e1",
@@ -5685,7 +5683,6 @@
         "s19d601422e",
         "s1a53e7e7ee",
         "s1b9b9a5e51",
-        "s1bc69a08a4",
         "s1d075448bd",
         "s1daff251be",
         "s1fde7f82e9",
@@ -5699,7 +5696,6 @@
         "s2dbece2101",
         "s2dc9707788",
         "s2de122e11a",
-        "s2f0b4c4638",
         "s2f3799d490",
         "s30973f7d76",
         "s30ec3f84e6",
@@ -5759,7 +5755,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s7780417a27",
         "s785ad4c85d",
         "s79cc505b23",
@@ -5816,9 +5812,7 @@
         "sae6dcab61e",
         "saeddd5c2e5",
         "saf1010e300",
-        "safc1726a70",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -5841,7 +5835,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -5861,7 +5854,6 @@
         "sd3fa8c99d4",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "sdfa4ba1b7f",
@@ -5888,7 +5880,14 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sfe825de39b",
-        "s4951b8ec06"
+        "s1bc69a08a4",
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s2f0b4c4638",
+        "s7534a4addb",
+        "safc1726a70",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -5923,7 +5922,6 @@
         "s2ae590a163",
         "s3da6ad084f",
         "s4fc495dbd2",
-        "s749c8944b1",
         "s7c56ff0a94",
         "s98d0b87491",
         "s9c2e936c58",
@@ -5948,10 +5946,8 @@
         "s16f1b931da",
         "s17fecc224e",
         "s19d601422e",
-        "s1bc69a08a4",
         "s24360c136e",
         "s28d94d166e",
-        "s2f0b4c4638",
         "s2f339576ac",
         "s34d7e76682",
         "s35546b6be5",
@@ -5975,7 +5971,7 @@
         "s70876d2e26",
         "s708b06c87d",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7ae9ce21fa",
         "s7c0f2aa5e7",
@@ -6013,8 +6009,6 @@
         "sae39706b0f",
         "sae6dcab61e",
         "safac62a712",
-        "safc1726a70",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb72a7f6226",
         "sb9e1526606",
@@ -6049,7 +6043,12 @@
         "s0e9283ef32",
         "s2874957e20",
         "s72bf7915f6",
-        "sb784eaae44"
+        "sb784eaae44",
+        "s1bc69a08a4",
+        "s2f0b4c4638",
+        "s7534a4addb",
+        "safc1726a70",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -6189,7 +6188,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -6203,7 +6201,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "sdfa4ba1b7f",
@@ -6229,7 +6226,9 @@
         "sfe1d1697d5",
         "sfe825de39b",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -6292,10 +6291,7 @@
         "r99a6bf5a62",
         "r6130f5a542",
         "rb94c722c1d",
-        "r02e0e47828",
-        "r50a7b6ff5c",
         "rb9915b052e",
-        "rb0fbd5f97d",
         "re7cf73ef4d"
       ]
     },
@@ -6397,7 +6393,6 @@
         "s49830ddd26",
         "s513413c012",
         "s6edb5d06df",
-        "s749c8944b1",
         "s9832539591",
         "s98d0b87491",
         "sab0f76d67d",
@@ -6495,7 +6490,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s7735994047",
         "s785ad4c85d",
         "s79a6d369e4",
@@ -6551,7 +6546,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -6572,7 +6566,6 @@
         "sc637fd1b90",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -6588,7 +6581,6 @@
         "sd7810e3d23",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -6612,7 +6604,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s461de72a1a",
@@ -6645,7 +6641,6 @@
         "s2ae590a163",
         "s42e07de946",
         "s4fc495dbd2",
-        "s749c8944b1",
         "s9832539591",
         "s98d0b87491",
         "sc229c1c091",
@@ -6688,7 +6683,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s7735994047",
         "s785ad4c85d",
         "s79a6d369e4",
@@ -6717,7 +6712,6 @@
         "saab5a6101c",
         "sad5b132848",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -6760,7 +6754,9 @@
         "sa707eb4469",
         "sb784eaae44",
         "sb8e8f61511",
-        "se583e79d9b"
+        "se583e79d9b",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -6902,7 +6898,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -6915,7 +6910,6 @@
         "sd835686dc5",
         "sd8ba275187",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -6938,7 +6932,9 @@
         "sfe1d1697d5",
         "sff11b3194a",
         "se0af88f5fd",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -7067,7 +7063,6 @@
         "s6555fe8ebd",
         "s6edb5d06df",
         "s738f586518",
-        "s749c8944b1",
         "s7a33240bf4",
         "s7e5a1e9947",
         "s920f1cc58b",
@@ -7175,7 +7170,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s78303b1958",
         "s785ad4c85d",
         "s7967947ba6",
@@ -7235,7 +7230,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb418bfa745",
@@ -7261,7 +7255,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sc84587b48f",
         "sca1aaf3015",
         "scb13e71536",
@@ -7280,7 +7273,6 @@
         "sd725b64bd0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -7312,7 +7304,11 @@
         "sfcc68bac2e",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s06298699d4",
@@ -7343,7 +7339,6 @@
         "s416fa4731b",
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s02e50c3abc",
         "s038fc8b398",
@@ -7366,7 +7361,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -7389,7 +7384,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -7414,7 +7408,9 @@
         "see6247e3dd",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -7596,7 +7592,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sc84587b48f",
         "sca1aaf3015",
         "scb63fa47f9",
@@ -7612,7 +7607,6 @@
         "sd725b64bd0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -7642,7 +7636,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -7768,12 +7764,10 @@
         "se35f37a262",
         "sb4490b995d",
         "s452287e8cb",
-        "s6355854d20",
         "sebed854834",
         "s2ae590a163",
         "s49830ddd26",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -7787,6 +7781,7 @@
         "s3fab36c666",
         "s47f6d8e773",
         "s5fda4e27c5",
+        "s6355854d20",
         "sa4d2852c1e",
         "sa69e00fd4e",
         "sb30b2c766a",
@@ -7866,7 +7861,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s765650ac22",
         "s785ad4c85d",
         "s79cc505b23",
@@ -7913,7 +7908,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -7934,7 +7928,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -7952,7 +7945,6 @@
         "sd552d799d3",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -7975,7 +7967,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -7998,7 +7994,6 @@
         "se40d2c08f5",
         "sebed854834",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s90e5526a5a",
         "s03fe153b8e",
@@ -8032,8 +8027,8 @@
         "s6d471eb3c4",
         "s6e9a47bfa5",
         "s73d693be1c",
+        "s749c8944b1",
         "s74dce65084",
-        "s7534a4addb",
         "s765650ac22",
         "s785ad4c85d",
         "s7c0f2aa5e7",
@@ -8058,7 +8053,6 @@
         "sa4bc19d1f8",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb74c3ac75e",
         "sb9e1526606",
@@ -8091,7 +8085,9 @@
         "sf2c9f0869b",
         "sf70db3b1bb",
         "sf8bff8d75e",
-        "sec41c9469d"
+        "sec41c9469d",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s9f0e6b7107",
@@ -8100,7 +8096,6 @@
         "sa3d700e467",
         "sb4490b995d",
         "s452287e8cb",
-        "s6355854d20",
         "s49830ddd26",
         "s6edb5d06df",
         "sd5b97ae8e1",
@@ -8113,6 +8108,7 @@
         "s3fab36c666",
         "s47f6d8e773",
         "s5fda4e27c5",
+        "s6355854d20",
         "s7f008cbd3d",
         "s812be1325f",
         "sa4d2852c1e",
@@ -8228,7 +8224,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scbc87a961f",
@@ -8241,7 +8236,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "sdfc2b0826d",
@@ -8262,7 +8256,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -8305,8 +8301,7 @@
         "re73bb7cbbd",
         "r7da81f86ad",
         "rec6a7eed2e",
-        "r3572fb0cc4",
-        "rb0fbd5f97d"
+        "r3572fb0cc4"
       ]
     },
     "thumbnail": {
@@ -8382,7 +8377,6 @@
         "s2ae590a163",
         "s49830ddd26",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -8474,7 +8468,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -8519,7 +8513,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -8539,7 +8532,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -8555,7 +8547,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se01d1dc0c4",
@@ -8579,7 +8570,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -8600,7 +8595,6 @@
         "se35f37a262",
         "sd78a219f58",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s03fe153b8e",
         "s9a22c6027e",
@@ -8632,8 +8626,8 @@
         "s6d471eb3c4",
         "s6e9a47bfa5",
         "s73d693be1c",
+        "s749c8944b1",
         "s74dce65084",
-        "s7534a4addb",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -8657,7 +8651,6 @@
         "sa4bc19d1f8",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb74c3ac75e",
         "sb9e1526606",
@@ -8688,7 +8681,9 @@
         "sf2c9f0869b",
         "sf70db3b1bb",
         "sf8bff8d75e",
-        "sec41c9469d"
+        "sec41c9469d",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s9f0e6b7107",
@@ -8823,7 +8818,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scbc87a961f",
@@ -8836,7 +8830,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "sdfc2b0826d",
@@ -8857,7 +8850,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -8959,7 +8954,6 @@
         "s2ae590a163",
         "s49830ddd26",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -9047,7 +9041,7 @@
         "s73624a9cb7",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -9092,7 +9086,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -9112,7 +9105,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -9131,7 +9123,6 @@
         "sd835686dc5",
         "sd9c4513f99",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -9153,7 +9144,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -9174,7 +9169,6 @@
         "s83a4f1d932",
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s02e50c3abc",
         "s038fc8b398",
@@ -9200,7 +9194,7 @@
         "s6d471eb3c4",
         "s73624a9cb7",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -9224,7 +9218,6 @@
         "sa4bc19d1f8",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -9253,7 +9246,9 @@
         "sf2c9f0869b",
         "sf70db3b1bb",
         "sf8bff8d75e",
-        "sec41c9469d"
+        "sec41c9469d",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -9384,7 +9379,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scbc87a961f",
@@ -9397,7 +9391,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "sdfc2b0826d",
@@ -9418,7 +9411,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -9538,7 +9533,6 @@
         "s49830ddd26",
         "s6a8142d9da",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sba63d95787",
         "sd5b97ae8e1",
@@ -9641,8 +9635,8 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
+        "s749c8944b1",
         "s752b74c7ce",
-        "s7534a4addb",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -9691,7 +9685,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb2d26b5966",
@@ -9717,7 +9710,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc70e429b53",
-        "sc7dafc293f",
         "sca0ba4e090",
         "sca1aaf3015",
         "scb13e71536",
@@ -9733,7 +9725,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -9764,7 +9755,11 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff25a9f482",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -9793,7 +9788,6 @@
         "s72f9356fa2",
         "s26ab13022c",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s65dc096e24",
         "s8c158404ea",
@@ -9832,7 +9826,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -9856,7 +9850,6 @@
         "sa73d07da47",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb2d26b5966",
         "sb9e1526606",
@@ -9888,7 +9881,9 @@
         "sf421b6b31a",
         "sf70db3b1bb",
         "sf8bff8d75e",
-        "sfcbfc4a498"
+        "sfcbfc4a498",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -10038,7 +10033,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc70e429b53",
-        "sc7dafc293f",
         "sca0ba4e090",
         "sca1aaf3015",
         "scb63fa47f9",
@@ -10051,7 +10045,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -10079,7 +10072,9 @@
         "sfe1d1697d5",
         "sff11b3194a",
         "sff25a9f482",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -10200,7 +10195,6 @@
         "s6a8142d9da",
         "s6b395cb2b6",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -10292,7 +10286,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -10340,7 +10334,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -10362,7 +10355,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc7b03af8a0",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -10378,7 +10370,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -10405,7 +10396,11 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff25a9f482",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -10433,7 +10428,6 @@
         "s5eb9cac64a",
         "s72f9356fa2",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "sf2879c9a75",
         "s38d9993176",
@@ -10460,7 +10454,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -10483,7 +10477,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -10509,7 +10502,9 @@
         "see6247e3dd",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -10657,7 +10652,6 @@
         "sc62c163869",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -10672,7 +10666,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -10698,7 +10691,9 @@
         "sfe1d1697d5",
         "sff11b3194a",
         "sff25a9f482",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r8b16b34bad",
@@ -10823,7 +10818,6 @@
         "s49830ddd26",
         "s6a8142d9da",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "s9a613f5d76",
         "sd5b97ae8e1",
@@ -10926,7 +10920,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s77168a2583",
         "s785ad4c85d",
         "s79cc505b23",
@@ -10979,7 +10973,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -11000,7 +10993,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -11016,7 +11008,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -11044,7 +11035,11 @@
         "sfe1d1697d5",
         "sff25a9f482",
         "s4951b8ec06",
-        "s864ce391d9"
+        "s864ce391d9",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -11064,7 +11059,6 @@
       "aims": [
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s8c158404ea",
         "s02e50c3abc",
@@ -11090,7 +11084,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -11113,7 +11107,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -11138,7 +11131,9 @@
         "see6247e3dd",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -11304,7 +11299,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -11318,7 +11312,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -11346,7 +11339,9 @@
         "sff11b3194a",
         "sff25a9f482",
         "s4951b8ec06",
-        "s864ce391d9"
+        "s864ce391d9",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -11458,7 +11453,6 @@
         "s49830ddd26",
         "s6a8142d9da",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -11541,7 +11535,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -11588,7 +11582,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -11608,7 +11601,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -11623,7 +11615,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -11649,7 +11640,11 @@
         "sfcfd3463e6",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -11669,7 +11664,6 @@
       "aims": [
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s02e50c3abc",
         "s038fc8b398",
@@ -11692,7 +11686,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -11715,7 +11709,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -11740,7 +11733,9 @@
         "see6247e3dd",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -11873,7 +11868,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -11885,7 +11879,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdc87b94c6c",
         "sdd75aec960",
         "sdeaf9be5c5",
@@ -11909,7 +11902,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -11994,7 +11989,6 @@
         "s2ae590a163",
         "s49830ddd26",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -12075,7 +12069,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -12120,7 +12114,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -12139,7 +12132,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -12154,7 +12146,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -12176,7 +12167,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -12196,7 +12191,6 @@
       "aims": [
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s02e50c3abc",
         "s038fc8b398",
@@ -12220,7 +12214,7 @@
         "s6d471eb3c4",
         "s71488aaa63",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -12244,7 +12238,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -12271,7 +12264,9 @@
         "sf70db3b1bb",
         "sf8bff8d75e",
         "sf9f862f329",
-        "s30a79854fc"
+        "s30a79854fc",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -12390,7 +12385,6 @@
         "sc64c555ef4",
         "sc67c18629c",
         "sc7930f6940",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -12402,7 +12396,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -12422,7 +12415,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r8d45a6ee0d",
@@ -12882,7 +12877,6 @@
         "s2ae590a163",
         "s49830ddd26",
         "s6edb5d06df",
-        "s749c8944b1",
         "s98d0b87491",
         "sd5b97ae8e1",
         "se95d0fd170",
@@ -12962,7 +12956,7 @@
         "s72e6537a00",
         "s73d693be1c",
         "s73dff1c745",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s79cc505b23",
         "s7c0f2aa5e7",
@@ -13006,7 +13000,6 @@
         "saeddd5c2e5",
         "saf1010e300",
         "safcb3efc54",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb263f3b7dd",
         "sb42604af58",
@@ -13025,7 +13018,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb13e71536",
         "scb9f83d120",
@@ -13040,7 +13032,6 @@
         "sd28c5be9f0",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -13062,7 +13053,11 @@
         "sfae133926f",
         "sfdb0d18b9f",
         "sfe1d1697d5",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "s7534a4addb",
+        "sb03363e2c0",
+        "sc7dafc293f"
       ],
       "blocking": [
         "s48893355a6",
@@ -13082,7 +13077,6 @@
       "aims": [
         "se35f37a262",
         "s2ae590a163",
-        "s749c8944b1",
         "s98d0b87491",
         "s02e50c3abc",
         "s038fc8b398",
@@ -13105,7 +13099,7 @@
         "s64c5908ccc",
         "s6d471eb3c4",
         "s73d693be1c",
-        "s7534a4addb",
+        "s749c8944b1",
         "s785ad4c85d",
         "s7c0f2aa5e7",
         "s7ccda5d12f",
@@ -13128,7 +13122,6 @@
         "sa3dd0c9694",
         "saab5a6101c",
         "sae39706b0f",
-        "sb03363e2c0",
         "sb03e56da41",
         "sb9e1526606",
         "sbb29aa5c32",
@@ -13153,7 +13146,9 @@
         "see6247e3dd",
         "sf2c9f0869b",
         "sf70db3b1bb",
-        "sf8bff8d75e"
+        "sf8bff8d75e",
+        "s7534a4addb",
+        "sb03363e2c0"
       ],
       "examples": [
         "s0a8540625d",
@@ -13270,7 +13265,6 @@
         "sc4f13fa353",
         "sc64c555ef4",
         "sc67c18629c",
-        "sc7dafc293f",
         "sca1aaf3015",
         "scb63fa47f9",
         "scc85351914",
@@ -13282,7 +13276,6 @@
         "sd6b5d7c66a",
         "sd835686dc5",
         "sda2514228d",
-        "sdbd12c5605",
         "sdd75aec960",
         "sdeaf9be5c5",
         "se26e9ff707",
@@ -13302,7 +13295,9 @@
         "sfdb0d18b9f",
         "sfe1d1697d5",
         "sff11b3194a",
-        "s4951b8ec06"
+        "s4951b8ec06",
+        "sdbd12c5605",
+        "sc7dafc293f"
       ],
       "rejected": [
         "r592bfbf859",
@@ -13417,13 +13412,10 @@
         "rbae7f57029",
         "r9b880dbe56",
         "rdcf36cd1ed",
-        "r2e714539af",
         "r4eb558ab09",
-        "r2b593077dd",
         "r93c78807f4",
         "rce94288f69",
         "rd7e65e49ea",
-        "r00dc3ef388",
         "r13385feedc",
         "r23f4f727b4",
         "r3ae22a7323",
@@ -16507,46 +16499,6 @@
       ],
       "boundary": []
     },
-    "s6355854d20": {
-      "taste_layer": "example",
-      "blocks": false,
-      "on": "2026-12-03",
-      "weight": "pattern",
-      "productions": 2,
-      "standing": "draft",
-      "never_beneath": "Always produce a separate cover asset sized correctly for each delivery placement; never ship one cover size expecting it to fit every slot.",
-      "check_before_delivery": "Upload or preview the asset in each real placement (Substack upload box, feed, share card) and confirm nothing is cropped or stretched.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "cover"
-      ],
-      "theme": "packaging",
-      "layer": "packaging",
-      "kind": "form",
-      "support": 3,
-      "his_words": [
-        {
-          "said": "Once again, the Substack cover image is incorrect. Why did this not get fixed last time?",
-          "on": "2026-10-12",
-          "is": "his words"
-        },
-        {
-          "said": "Once again, the Substack cover image is incorrect. Why is this? Why did this not get fixed last time?",
-          "on": "2026-10-12",
-          "is": "his words"
-        },
-        {
-          "said": "I don't like the fact that we're using our main font for this nor do I like the fact that it's not in quotation marks. I find it a bit annoying that on desktop the quotes are just another section with nothing to the left of it. It makes what used to be a neat and tidy set of components all of a sudden look a bit messy and sprawly. I'm also noticing that the new Substack cover art that has been uploaded now does not fit the page and gets cut off at the sides. Given all of this I would like you to find a holistically clever approach which doesn't just add stuff like sellotape onto the end of other stuff but really thinks from the ground up, like a UI/an experience designer.",
-          "on": "2026-12-03",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r87943cb4af",
-        "rb0fbd5f97d"
-      ],
-      "boundary": []
-    },
     "s699a80a872": {
       "taste_layer": "aim",
       "blocks": false,
@@ -18760,41 +18712,6 @@
       "records": [
         "r7b0fdec166",
         "r8328c56983"
-      ],
-      "boundary": []
-    },
-    "s749c8944b1": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "pattern",
-      "productions": 2,
-      "standing": "draft",
-      "never_beneath": "Never use a boring, literal visual metaphor to represent an idea; always find a sharper, real-world visual treatment that captures the actual meaning intended.",
-      "check_before_delivery": "Look at the chosen visual metaphor and ask if it's a flat literal illustration (like a fake email) versus something sharp and true to the feeling intended; swap if it reads as boring or tacky.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "all"
-      ],
-      "theme": "clipart_generic",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 2,
-      "in_his_words": "boring as hell",
-      "his_words": [
-        {
-          "said": "its amazing how you have managed to make it tacky and boring simultaneously",
-          "on": "2026-11-24",
-          "is": "his words"
-        },
-        {
-          "said": "I dont like it when different parts of a sentence are physically so far apart from one another. The 1-2-3 table looks boring, tacky and cheap. I would suggest a visual of someone looking the other way whilst something is on fire in a \"not my job\" kind of way instead of this boring as hell \"FWD: AI Work\" pretend email. Think about what I am actually saying in terms of visual treatment expectations with that feedback, don't take it literally. I like the ones i have screen shotted",
-          "on": "2026-12-01",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r15ec3bea8f",
-        "r2b593077dd"
       ],
       "boundary": []
     },
@@ -22213,6 +22130,40 @@
       "records": [
         "rcfd58cabee",
         "rf1ef896176"
+      ],
+      "boundary": []
+    },
+    "s6355854d20": {
+      "taste_layer": "example",
+      "blocks": false,
+      "on": "2026-10-12",
+      "weight": "one_off",
+      "productions": 1,
+      "standing": "draft",
+      "never_beneath": "Always produce a separate cover asset sized correctly for each delivery placement; never ship one cover size expecting it to fit every slot.",
+      "check_before_delivery": "Upload or preview the asset in each real placement (Substack upload box, feed, share card) and confirm nothing is cropped or stretched.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "cover"
+      ],
+      "theme": "packaging",
+      "layer": "packaging",
+      "kind": "form",
+      "support": 2,
+      "his_words": [
+        {
+          "said": "Once again, the Substack cover image is incorrect. Why did this not get fixed last time?",
+          "on": "2026-10-12",
+          "is": "his words"
+        },
+        {
+          "said": "Once again, the Substack cover image is incorrect. Why is this? Why did this not get fixed last time?",
+          "on": "2026-10-12",
+          "is": "his words"
+        }
+      ],
+      "records": [
+        "r87943cb4af"
       ],
       "boundary": []
     },
@@ -26431,36 +26382,6 @@
       ],
       "boundary": []
     },
-    "s1bc69a08a4": {
-      "home": "engine",
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Always ensure uploaded cover art fits fully within the page without cropping; never let cover images get cut off at the edges.",
-      "check_before_delivery": "View the cover on the live page at the actual breakpoint and confirm no part of the image is cropped at the sides.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "card"
-      ],
-      "theme": "layout",
-      "layer": "packaging",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "gets cut off at the sides",
-      "his_words": [
-        {
-          "said": "I don't like the fact that we're using our main font for this nor do I like the fact that it's not in quotation marks. I find it a bit annoying that on desktop the quotes are just another section with nothing to the left of it. It makes what used to be a neat and tidy set of components all of a sudden look a bit messy and sprawly. I'm also noticing that the new Substack cover art that has been uploaded now does not fit the page and gets cut off at the sides. Given all of this I would like you to find a holistically clever approach which doesn't just add stuff like sellotape onto the end of other stuff but really thinks from the ground up, like a UI/an experience designer.",
-          "on": "2026-12-03",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "rb0fbd5f97d"
-      ],
-      "boundary": []
-    },
     "s1c3b0fe6f0": {
       "home": "engine",
       "taste_layer": "example",
@@ -28400,35 +28321,6 @@
       ],
       "records": [
         "rbc90cd7020"
-      ],
-      "boundary": []
-    },
-    "s2f0b4c4638": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Always give quoted text its own distinct typographic treatment separate from the primary brand heading font; never set quotes in the main brand font.",
-      "check_before_delivery": "Open the card and compare the quote's font against the main heading font; confirm they are visibly distinct before publishing.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "card"
-      ],
-      "theme": "layout",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "I don't like the fact that we're using our main font for this",
-      "his_words": [
-        {
-          "said": "I don't like the fact that we're using our main font for this nor do I like the fact that it's not in quotation marks. I find it a bit annoying that on desktop the quotes are just another section with nothing to the left of it. It makes what used to be a neat and tidy set of components all of a sudden look a bit messy and sprawly. I'm also noticing that the new Substack cover art that has been uploaded now does not fit the page and gets cut off at the sides. Given all of this I would like you to find a holistically clever approach which doesn't just add stuff like sellotape onto the end of other stuff but really thinks from the ground up, like a UI/an experience designer.",
-          "on": "2026-12-03",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "rb0fbd5f97d"
       ],
       "boundary": []
     },
@@ -35492,6 +35384,34 @@
       ],
       "boundary": []
     },
+    "s749c8944b1": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 1,
+      "standing": "draft",
+      "never_beneath": "Never use a boring, literal visual metaphor to represent an idea; always find a sharper, real-world visual treatment that captures the actual meaning intended.",
+      "check_before_delivery": "Look at the chosen visual metaphor and ask if it's a flat literal illustration (like a fake email) versus something sharp and true to the feeling intended; swap if it reads as boring or tacky.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "all"
+      ],
+      "theme": "clipart_generic",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 1,
+      "his_words": [
+        {
+          "said": "its amazing how you have managed to make it tacky and boring simultaneously",
+          "on": "2026-11-24",
+          "is": "his words"
+        }
+      ],
+      "records": [
+        "r15ec3bea8f"
+      ],
+      "boundary": []
+    },
     "s74dce65084": {
       "taste_layer": "aim",
       "blocks": false,
@@ -35631,35 +35551,6 @@
       ],
       "records": [
         "raccb6fdfe7"
-      ],
-      "boundary": []
-    },
-    "s7534a4addb": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never place a critical word or text behind the presenter's head; always position text where it's legible and makes sense given available space.",
-      "check_before_delivery": "Scan each frame with on-screen text for any critical word obscured or placed directly behind the presenter's head; reposition using available empty space.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "all"
-      ],
-      "theme": "words_on_screen",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "critical word is just placed behind my head",
-      "his_words": [
-        {
-          "said": "Here's another scenario where a critical word is just placed behind my head and in this instance it makes even less sense, considering how much space there is to work with.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r2e714539af"
       ],
       "boundary": []
     },
@@ -41769,35 +41660,6 @@
         }
       ]
     },
-    "safc1726a70": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never mix more than a couple of font styles on a single card; always keep a card's typography to a small, consistent set so the eye isn't pulled all over the image.",
-      "check_before_delivery": "Count the distinct font styles visible on the finished card; confirm there are no more than two before delivery.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "card"
-      ],
-      "theme": "layout",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "too many different things to look at",
-      "his_words": [
-        {
-          "said": "There are too many different things to look at and my eyes have to go all over the place and consume lots of different font styles in this image.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r50a7b6ff5c"
-      ],
-      "boundary": []
-    },
     "safcb3efc54": {
       "home": "engine",
       "taste_layer": "example",
@@ -41895,35 +41757,6 @@
       ],
       "records": [
         "r69e0b0591a"
-      ],
-      "boundary": []
-    },
-    "sb03363e2c0": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never split a single sentence's words far apart across a layout; always keep a sentence's parts close together for easy reading.",
-      "check_before_delivery": "Trace each sentence across the layout; confirm its words sit near each other rather than scattered to distant parts of the design.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "all"
-      ],
-      "theme": "layout",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "physically so far apart from one another",
-      "his_words": [
-        {
-          "said": "I dont like it when different parts of a sentence are physically so far apart from one another. The 1-2-3 table looks boring, tacky and cheap. I would suggest a visual of someone looking the other way whilst something is on fire in a \"not my job\" kind of way instead of this boring as hell \"FWD: AI Work\" pretend email. Think about what I am actually saying in terms of visual treatment expectations with that feedback, don't take it literally. I like the ones i have screen shotted",
-          "on": "2026-12-01",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r2b593077dd"
       ],
       "boundary": []
     },
@@ -44916,36 +44749,6 @@
         }
       ]
     },
-    "sc7dafc293f": {
-      "taste_layer": "example",
-      "blocks": false,
-      "on": "2026-12-02",
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never write copy in generic AI-slop phrasing that no real person would say; always write in natural, human speech matching his voice.",
-      "check_before_delivery": "Read every line of copy aloud and flag any phrase that sounds like stock AI filler rather than something he'd actually say.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "all"
-      ],
-      "theme": "voice_tone",
-      "layer": "tone",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "classic AI slop diahhrea",
-      "his_words": [
-        {
-          "said": "\"The verdict is yours\" and \"thats the whole point of the name\" is classic AI slop diahhrea that is not how humans on earth speak",
-          "on": "2026-12-02",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r00dc3ef388"
-      ],
-      "boundary": []
-    },
     "sc84587b48f": {
       "home": "engine",
       "taste_layer": "example",
@@ -46905,37 +46708,6 @@
       ],
       "boundary": []
     },
-    "sdbd12c5605": {
-      "home": "engine",
-      "taste_layer": "example",
-      "blocks": false,
-      "on": "2026-12-01",
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never implement feedback literally without considering its underlying intent; always interpret feedback for the creative direction it points to, not its literal wording.",
-      "check_before_delivery": "Before executing a feedback note, restate the underlying creative intent and confirm the planned change serves that intent, not just the literal words.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "all"
-      ],
-      "theme": "process",
-      "layer": "production",
-      "kind": "workflow",
-      "support": 1,
-      "in_his_words": "don't take it literally",
-      "his_words": [
-        {
-          "said": "I dont like it when different parts of a sentence are physically so far apart from one another. The 1-2-3 table looks boring, tacky and cheap. I would suggest a visual of someone looking the other way whilst something is on fire in a \"not my job\" kind of way instead of this boring as hell \"FWD: AI Work\" pretend email. Think about what I am actually saying in terms of visual treatment expectations with that feedback, don't take it literally. I like the ones i have screen shotted",
-          "on": "2026-12-01",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r2b593077dd"
-      ],
-      "boundary": []
-    },
     "sdc032ac619": {
       "home": "engine",
       "taste_layer": "example",
@@ -48892,35 +48664,6 @@
       ],
       "records": [
         "r038d0267bc"
-      ],
-      "boundary": []
-    },
-    "sf074c3bf07": {
-      "taste_layer": "aim",
-      "blocks": false,
-      "weight": "one_off",
-      "productions": 1,
-      "standing": "draft",
-      "never_beneath": "Never reuse a caption or card visual treatment he has already rejected; always design and test an alternative treatment before shipping.",
-      "check_before_delivery": "Compare the delivered caption treatment against the list of previously rejected treatments and confirm a genuinely new option has been tested.",
-      "check_by": "the engine, a draft he has not seen",
-      "formats": [
-        "captions"
-      ],
-      "theme": "words_on_screen",
-      "layer": "graphics",
-      "kind": "form",
-      "support": 1,
-      "in_his_words": "absolutely hate this visual treatment",
-      "his_words": [
-        {
-          "said": "I absolutely hate this visual treatment and I'm not overly keen on this font in a caption setting either. But it might be worth making it look not so awful and retrying.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "records": [
-        "r02e0e47828"
       ],
       "boundary": []
     },
@@ -51090,6 +50833,28 @@
       ],
       "boundary": []
     },
+    "s1bc69a08a4": {
+      "home": "engine",
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Always ensure uploaded cover art fits fully within the page without cropping; never let cover images get cut off at the edges.",
+      "check_before_delivery": "View the cover on the live page at the actual breakpoint and confirm no part of the image is cropped at the sides.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "card"
+      ],
+      "theme": "layout",
+      "layer": "packaging",
+      "kind": "form",
+      "support": 1,
+      "in_his_words": "gets cut off at the sides",
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
     "s4951b8ec06": {
       "home": "engine",
       "taste_layer": "example",
@@ -51130,6 +50895,148 @@
       "kind": "workflow",
       "support": 1,
       "in_his_words": "the approve scripts button auto sends to teleprompter",
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "sdbd12c5605": {
+      "home": "engine",
+      "taste_layer": "example",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never implement feedback literally without considering its underlying intent; always interpret feedback for the creative direction it points to, not its literal wording.",
+      "check_before_delivery": "Before executing a feedback note, restate the underlying creative intent and confirm the planned change serves that intent, not just the literal words.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "all"
+      ],
+      "theme": "process",
+      "layer": "production",
+      "kind": "workflow",
+      "support": 1,
+      "in_his_words": "don't take it literally",
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "s2f0b4c4638": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Always give quoted text its own distinct typographic treatment separate from the primary brand heading font; never set quotes in the main brand font.",
+      "check_before_delivery": "Open the card and compare the quote's font against the main heading font; confirm they are visibly distinct before publishing.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "card"
+      ],
+      "theme": "layout",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 0,
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "s7534a4addb": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never place a critical word or text behind the presenter's head; always position text where it's legible and makes sense given available space.",
+      "check_before_delivery": "Scan each frame with on-screen text for any critical word obscured or placed directly behind the presenter's head; reposition using available empty space.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "all"
+      ],
+      "theme": "words_on_screen",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 0,
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "safc1726a70": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never mix more than a couple of font styles on a single card; always keep a card's typography to a small, consistent set so the eye isn't pulled all over the image.",
+      "check_before_delivery": "Count the distinct font styles visible on the finished card; confirm there are no more than two before delivery.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "card"
+      ],
+      "theme": "layout",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 0,
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "sb03363e2c0": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never split a single sentence's words far apart across a layout; always keep a sentence's parts close together for easy reading.",
+      "check_before_delivery": "Trace each sentence across the layout; confirm its words sit near each other rather than scattered to distant parts of the design.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "all"
+      ],
+      "theme": "layout",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 0,
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "sc7dafc293f": {
+      "taste_layer": "example",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never write copy in generic AI-slop phrasing that no real person would say; always write in natural, human speech matching his voice.",
+      "check_before_delivery": "Read every line of copy aloud and flag any phrase that sounds like stock AI filler rather than something he'd actually say.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "all"
+      ],
+      "theme": "voice_tone",
+      "layer": "tone",
+      "kind": "form",
+      "support": 0,
+      "his_words": [],
+      "records": [],
+      "boundary": []
+    },
+    "sf074c3bf07": {
+      "taste_layer": "aim",
+      "blocks": false,
+      "weight": "one_off",
+      "productions": 0,
+      "standing": "draft",
+      "never_beneath": "Never reuse a caption or card visual treatment he has already rejected; always design and test an alternative treatment before shipping.",
+      "check_before_delivery": "Compare the delivered caption treatment against the list of previously rejected treatments and confirm a genuinely new option has been tested.",
+      "check_by": "the engine, a draft he has not seen",
+      "formats": [
+        "captions"
+      ],
+      "theme": "words_on_screen",
+      "layer": "graphics",
+      "kind": "form",
+      "support": 0,
       "his_words": [],
       "records": [],
       "boundary": []
@@ -62905,28 +62812,6 @@
       "liked_nearby": [],
       "media": []
     },
-    "r2e714539af": {
-      "on": "2026-11-30",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "other"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "Here's another scenario where a critical word is just placed behind my head and in this instance it makes even less sense, considering how much space there is to work with.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
     "r4eb558ab09": {
       "on": "2026-11-30",
       "kind": "rejected",
@@ -62941,73 +62826,6 @@
         {
           "said": "Important words should not go behind my head to the point where you cannot read them.",
           "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
-    "r02e0e47828": {
-      "on": "2026-11-30",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "captions",
-        "card"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "I absolutely hate this visual treatment and I'm not overly keen on this font in a caption setting either. But it might be worth making it look not so awful and retrying.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
-    "r50a7b6ff5c": {
-      "on": "2026-11-30",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "card"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "There are too many different things to look at and my eyes have to go all over the place and consume lots of different font styles in this image.",
-          "on": "2026-11-30",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
-    "r2b593077dd": {
-      "on": "2026-12-01",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "other"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "I dont like it when different parts of a sentence are physically so far apart from one another. The 1-2-3 table looks boring, tacky and cheap. I would suggest a visual of someone looking the other way whilst something is on fire in a \"not my job\" kind of way instead of this boring as hell \"FWD: AI Work\" pretend email. Think about what I am actually saying in terms of visual treatment expectations with that feedback, don't take it literally. I like the ones i have screen shotted",
-          "on": "2026-12-01",
           "is": "his words"
         }
       ],
@@ -63150,28 +62968,6 @@
       "liked_nearby": [],
       "media": []
     },
-    "r00dc3ef388": {
-      "on": "2026-12-02",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "other"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "\"The verdict is yours\" and \"thats the whole point of the name\" is classic AI slop diahhrea that is not how humans on earth speak",
-          "on": "2026-12-02",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
     "r13385feedc": {
       "on": "2026-12-02",
       "kind": "rejected",
@@ -63274,29 +63070,6 @@
       "his_words": [
         {
           "said": "so the mobile experience is just a headline, with an abstract question and some youtube comments?",
-          "on": "2026-12-03",
-          "is": "his words"
-        }
-      ],
-      "what": null,
-      "wanted_instead": null,
-      "liked_nearby": [],
-      "media": []
-    },
-    "rb0fbd5f97d": {
-      "on": "2026-12-03",
-      "kind": "rejected",
-      "theme": "other",
-      "formats": [
-        "card",
-        "cover"
-      ],
-      "kept_as": "words",
-      "strength": "unstated",
-      "piece": null,
-      "his_words": [
-        {
-          "said": "I don't like the fact that we're using our main font for this nor do I like the fact that it's not in quotation marks. I find it a bit annoying that on desktop the quotes are just another section with nothing to the left of it. It makes what used to be a neat and tidy set of components all of a sudden look a bit messy and sprawly. I'm also noticing that the new Substack cover art that has been uploaded now does not fit the page and gets cut off at the sides. Given all of this I would like you to find a holistically clever approach which doesn't just add stuff like sellotape onto the end of other stuff but really thinks from the ground up, like a UI/an experience designer.",
           "on": "2026-12-03",
           "is": "his words"
         }
