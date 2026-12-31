@@ -486,6 +486,13 @@ The instants compared at a pack, QA and approval boundary use the same
 - `function validCheck(value: unknown): value is string`
 - `function atOrAfter(value: unknown, earlier: unknown): boolean`
 
+### `apps/control-plane/api/_claimCheck.ts`
+
+Is a claim held by its quote? (2026-12-31)
+
+- `const LINK_WORDS`
+- `function holds(claim: string, quote: string): boolean`
+
 ### `apps/control-plane/api/_claimReader.ts`
 
 The quote-anchored claim reader (2026-12-03): one cheap read of a whole page on the fleet route (Control Center's
@@ -1896,13 +1903,10 @@ One cited answer from many research documents (2026-12-31).
 - `const ANSWER_MAX_CHARS`
 - `const ANSWER_MAX_TOKENS`
 - `const ANSWER_MAX_CLAIMS`
-- `const CLAIM_OPENERS`
 - `interface CitedClaim`
 - `interface Answer`
 - `function passagesToRead(passages: Passage[]): Passage[]`
 - `function buildAnswerPrompt(question: string, passages: Passage[]): { system: string; user: string }`
-- `function missingNames(claim: string, quote: string): string[]`
-- `function missingNumberWords(claim: string, quote: string): string[]`
 - `function citedClaims(raw: unknown, passages: Passage[]): { claims: CitedClaim[]; dropped: number }`
 - `async function answerFrom(question: string, passages: Passage[], chat: Chat): Promise<Answer>`
 

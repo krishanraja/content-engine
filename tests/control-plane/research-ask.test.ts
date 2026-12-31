@@ -12,7 +12,8 @@ delete process.env.RESEARCH_ASK
 
 const { createAskHandler, askSwitchedOn } = await import('../../apps/control-plane/api/research-library/ask.js')
 const { questionTerms, rankByWords, joinRanks, searchPassages, supabasePassageStore, PER_DOCUMENT } = await import('../../apps/control-plane/api/_researchPassages.js')
-const { buildAnswerPrompt, citedClaims, passagesToRead, ANSWER_MAX_CHARS, CLAIM_OPENERS } = await import('../../apps/control-plane/api/_researchAnswer.js')
+const { buildAnswerPrompt, citedClaims, passagesToRead, ANSWER_MAX_CHARS } = await import('../../apps/control-plane/api/_researchAnswer.js')
+const { LINK_WORDS } = await import('../../apps/control-plane/api/_claimCheck.js')
 const { embedPending } = await import('../../apps/control-plane/api/_researchChunks.js')
 const { memoryStore, rankOfRight, runInMemory, summarise } = await import('../../apps/control-plane/scripts/eval/retrieval.js')
 
@@ -149,12 +150,18 @@ describe('which claims are kept', () => {
       expect(citedClaims({ claims: [{ claim, passage: 1, quote: plain[0].text }] }, plain).claims).toEqual([])
     }
   })
-  it.each(['The lease is worth $9.2 billion.', 'It is worth $9.2 billion.', 'NORTHWIND has a lease worth $9.2 billion.', 'In all, the lease is worth $9.2 billion.'])('keeps "%s"', claim => {
+  it.each(['The lease is worth $9.2 billion.', 'The lease is worth $9.2bn in all.', 'The NORTHWIND lease is worth $9.2 billion.', 'Northwind said its data centre lease runs for 15 years.'])('keeps "%s"', claim => {
     expect(one({ ...lease, claim }).claims).toHaveLength(1)
+  })
+  it('drops a claim long enough to have been cut short, because the part cut off may change it', () => {
+    const quote = `The lease of the ${'old '.repeat(66)}site is worth much`.slice(0, 300)
+    const from = [{ ...passage('a'), text: `${quote}.` }]
+    const kept = (claim: string) => citedClaims({ claims: [{ claim, passage: 1, quote }] }, from).claims.length
+    expect([quote.length < 300, kept(quote), kept(`${quote} ${'less than was said '.repeat(3)}`)]).toEqual([true, 1, 0])
   })
   it('tells the reader the rules its claims are held to', () => {
     const { system } = buildAnswerPrompt(LEASE, on)
-    expect(system).toContain([...CLAIM_OPENERS].join(', '))
+    expect(system).toContain(LINK_WORDS.join(', '))
   })
 })
 

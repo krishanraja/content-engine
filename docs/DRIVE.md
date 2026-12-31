@@ -231,9 +231,15 @@ What it can reach: on 31 December the library held 1,331 research records, of wh
 by words, and 113 (8%) are files or links and are not. The search by meaning reaches only the 166 (12%) that have a
 vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that shelf alone, as `find` does; any field a
 method does not act on is refused with a 400. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one answer: every
-claim in it names its passage and quotes it. A claim is left out when its quote is not in that passage, or when a figure
-or a name in it, its first word included, is not in the quote itself. With none left it says `answered: false` and why. A
-quote shows where a claim came from; read it before relying on the claim, above all when it names two companies. The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
+claim in it names its passage and quotes it. A claim is left out when its quote is not in that passage, or when the claim is not
+an unbroken run of the quote's own words and numbers, starting where a sentence or clause starts, or after its "said"
+(`api/_claimCheck.ts` lists the few words that may be added or left out). A number is read whole, in digits or in words,
+so "$9.2 billion" does not hold "one billion", nor "twenty years" "twenty-one years". The check refuses most true claims
+that use other words than the quote: on its test quotes it shows 18 of 47 such claims, all 19 written the way the reader
+is told to write, and none of 249 wrong claims listed by kind nor of 3,173 made by changing, swapping or dropping words
+(`tests/control-plane/research-claims.test.ts`). With none left it says `answered: false` and why. A quote shows where a
+claim came from; read it before relying on the claim, because the words around a run can change what it means.
+The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
 which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
 is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it
 is searched by words at once. A PDF or Word file kept in the bucket is not searched, because nothing takes its text out.
