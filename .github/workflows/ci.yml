@@ -92,6 +92,8 @@ jobs:
         run: node tests/repeat-checks-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
       - name: December entity repair preserves old matches on both runs
         run: node tests/december-aliases-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
+      - name: The passage search on the real migration (one shelf at a time, read only)
+        run: node tests/research-passages-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
 
   control-plane-sql:
     # The Video Studio control plane's projection CAS, ancestry and race

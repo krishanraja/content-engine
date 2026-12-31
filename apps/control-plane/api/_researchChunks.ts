@@ -1,5 +1,5 @@
 // The research library's whole documents, embedded in chunks (2026-12-03; migration
-// 20261231090000_material_text_chunks.sql, written and not yet applied).
+// 20261231090000_material_text_chunks.sql). api/_researchPassages.ts searches them.
 //
 // research_find ranks a document by full text over its first 200,000 characters, and no research text had a vector, so
 // a long filing was found by its opening alone. Here every research text is cut into overlapping chunks from its first
@@ -58,6 +58,8 @@ export interface ChunkStore {
   ready(): Promise<boolean>
   /** The research texts, newest first, each once: their sha256. */
   researchShas(limit: number): Promise<string[]>
+  /** The research texts with a chunk still to embed, newest first (research_chunks_pending). Throws when unreadable. */
+  pendingShas(limit: number): Promise<string[]>
   /** The chunk indexes already stored for these texts. */
   stored(shas: string[]): Promise<Map<string, Set<number>>>
   /** One text's words, or null when it cannot be read. */
@@ -87,15 +89,18 @@ export const vectorLiteral = (v: number[]) => `[${v.join(',')}]`
 
 /** Embeds the chunks still missing from the newest research texts, at most maxChunks, in calls of EMBED_BATCH, and
  *  writes each call's rows before the next. Stops at the first refusal (a daily cap, the monthly ceiling), a failed
- *  write, or the deadline, before a call it has no time for. Never throws. */
-export async function embedPending(store: ChunkStore, embed: Embed, opts: { maxChunks?: number; maxTexts?: number; deadline?: number; now?: () => number } = {}): Promise<EmbedReport> {
+ *  write, or the deadline, before a call it has no time for. `backfill` asks the database which texts still have chunks to
+ *  embed, so every run moves on to older ones until none is left. Never throws. */
+export async function embedPending(store: ChunkStore, embed: Embed, opts: { maxChunks?: number; maxTexts?: number; deadline?: number; now?: () => number; backfill?: boolean } = {}): Promise<EmbedReport> {
   const now = opts.now ?? Date.now
   const maxChunks = Math.max(0, Math.min(opts.maxChunks ?? EMBED_MAX_CHUNKS_PER_RUN, EMBED_MAX_CHUNKS_PER_RUN))
   const maxTexts = Math.max(0, Math.min(opts.maxTexts ?? EMBED_MAX_TEXTS_PER_RUN, EMBED_MAX_TEXTS_PER_RUN))
   const report: EmbedReport = { ok: true, skipped: null, texts_read: 0, chunks_pending: 0, chunks_embedded: 0, calls: 0, cost_usd: 0, stopped: null, texts_left: 0 }
   try {
     if (!(await store.ready())) return { ...report, ok: false, skipped: 'chunk_table_unavailable' }
-    const shas = await store.researchShas(200)
+    // Without backfill a run reads the newest texts whether or not they are done, so once maxTexts of them are it reaches
+    // no older one: on 31 December 2026 that had left 1,052 of 1,218 research documents with no vector.
+    const shas = opts.backfill ? await store.pendingShas(maxTexts) : await store.researchShas(200)
     if (!shas.length) return report
     const done = await store.stored(shas)
     const todo: { sha: string; chunk: Chunk }[] = []
@@ -137,7 +142,7 @@ export async function embedPending(store: ChunkStore, embed: Embed, opts: { maxC
   }
 }
 
-type Db = { from(t: string): any }
+type Db = { from(t: string): any; rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message?: string } | null }> }
 
 /** The store on the engine's database: research texts by the research_find rule, chunks in material_text_chunks. */
 export function supabaseChunkStore(db: Db): ChunkStore {
@@ -166,6 +171,11 @@ export function supabaseChunkStore(db: Db): ChunkStore {
         if (shas.length >= limit) break
       }
       return shas
+    },
+    async pendingShas(limit) {
+      const { data, error } = await db.rpc('research_chunks_pending', { p_limit: limit })
+      if (error || !Array.isArray(data)) throw new Error(`research_chunks_pending: ${error?.message || 'unreadable'}`)
+      return (data as { sha256: string }[]).map(r => r.sha256)
     },
     async stored(shas) {
       const out = new Map<string, Set<number>>()

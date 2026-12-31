@@ -219,8 +219,45 @@ also cuts every research text, first character to last, into overlapping chunks 
 each with Titan V2 on Control Center's fleet model route (`api/_researchChunks.ts`, `api/_fleet.ts`; at most 64 chunks a
 run, newest research first, stopped by the engine's daily cap there). The vectors go to `material_text_chunks`, keyed by
 the text's sha256, with where each chunk starts and ends and never a copy of its words (migration
-`20261231090000_material_text_chunks.sql`, written and not yet applied: until it is, the sweep spends nothing and its
-answer's `chunks` says `chunk_table_unavailable`). Nothing searches the vectors yet.
+`20261231090000_material_text_chunks.sql`, applied 3 December). Each run reads only the newest twelve texts, so on 31
+December 1,052 of the 1,218 research documents had no vector. With `RESEARCH_CHUNKS_BACKFILL=on` (off until Krish turns
+it on, and it needs the migration below) a run asks the database what is still to embed and moves on to the older ones.
+A run also stops at twelve texts, so what is waiting takes about 120 runs, or five days.
+
+**One question over every document (31 Dec).** `GET /api/research-library/ask?q=<question>` on the engine key answers the
+passages that best match, from every research text on one shelf, each with its document, its place and its words. It
+searches by words, first character to last (`find` stops at 200,000), so it is free and reaches a document with no vector.
+What it can reach: on 31 December the library held 1,331 research records, of which 1,218 (92%) are text and are searched
+by words, and 113 (8%) are files or links and are not. The search by meaning reaches only the 166 (12%) that have a
+vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that shelf alone, as `find` does; any field a
+method does not act on is refused with a 400. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one
+answer. It is made only of whole sentences from those passages, at most eight, each exactly as its document has it, with the sentence before
+and the one after, the document's title, the day it was filed here, a link to the stored document and, when one is on file,
+the page it was copied from. A model chooses the sentences by id and writes no word of the answer: an id that was not sent
+to it is dropped, and anything else in its reply is not read (`api/_researchAnswer.ts`). With none chosen it says `answered: false` and why.
+Each passage in that reply has `not_read`: `too_long` when the model could not be sent it, `part_too_long` when a part of it
+was left out, `no_room` when the read was full (it takes about 40,000 characters), and null when all of it fits
+in a read. The marks are worked out before anything is sent, so null does not say that a model read the passage: with
+`why: answers_switched_off` nothing was sent, and when the model call was refused or failed `why` holds that error. `why`
+also keeps three cases apart: `nothing_found` (no passage at all), `passages_too_long_to_read` (passages were found and none could
+be read) and `not_in_the_part_read` (the model says no sentence it was sent answers it, and some of what was found was not read).
+Every answer carries a note that these are the sources' words, that a model chose them, and that a source can be wrong. Nothing
+checks that a sentence answers the question, so read it with its neighbours. A document that is itself a research note
+gives the note's words, not those of the pages behind it.
+Sentences are cut by `api/_sentences.ts`, which keeps the larger piece in any doubt (abbreviations, figures, quotations,
+brackets, lists, the number in "Item 1." or "Note 3."), so a piece can hold several sentences. It
+knows an abbreviation from a list, or by its form (no vowel, a stop inside it, or at most three letters with a capital), so
+it can still cut after another one. It can also cut after the number when the word for a part is shortened
+or not on its list, as in "Fig. 2.", "Sec. 3." or "Clause 4.", so the number and its title become two pieces. A piece over
+6,000 characters is left out whole: on the 424 public pages of the check below that is 87 of 36,489 pieces, with 25% of the characters, most of them in one data file.
+The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
+which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
+is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it
+is searched by words at once. A PDF or Word file kept in the bucket is not searched, because nothing takes its text out.
+
+How often the right passage comes back is measured by `npx tsx scripts/eval/retrieval.ts` in `apps/control-plane`: 32
+questions about public pages in this repository, no network and no model call. For the real library give it a file of
+your own questions with `--live --set <file>`, and `--meaning` to measure the stored vectors too.
 
 **How.** The engine writes as the owner of his Drive (`GOOGLE_DRIVE_OWNER`, the delegated `drive` scope, as the feedback
 lane does). In Drive it adds week, piece, day and `Sources` folders inside the library and files inside them, and makes
