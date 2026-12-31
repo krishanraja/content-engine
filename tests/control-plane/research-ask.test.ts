@@ -1,9 +1,12 @@
 import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
 // GET and POST /api/research-library/ask: many research documents questioned at once. The database is a fixture and the
 // two model calls are fakes, so nothing here spends; tests/research-passages-db.mjs runs the SQL itself.
 
+// Not .pathname, which on Windows reads /D:/a and is then looked for as D:\\D:\\a.
+const ROOT = fileURLToPath(new URL('../..', import.meta.url))
 const ENGINE = 'eot_' + 'f'.repeat(40)
 process.env.ENGINE_OPERATOR_TOKEN = ENGINE
 process.env.SUPABASE_URL = 'https://store.example'
@@ -313,7 +316,7 @@ describe('cutting a document into sentences', () => {
   })
   it('loses no word and changes none, on every public page of the retrieval check', () => {
     const lengths: number[] = []
-    for (const { content } of corpusOf(JSON.parse(readFileSync(new URL('../../apps/control-plane/scripts/eval/cases/retrieval.json', import.meta.url), 'utf8')), new URL('../..', import.meta.url).pathname)) {
+    for (const { content } of corpusOf(JSON.parse(readFileSync(new URL('../../apps/control-plane/scripts/eval/cases/retrieval.json', import.meta.url), 'utf8')), ROOT)) {
       const got = splitSentences(content)
       let at = 0
       for (const s of got) {
@@ -332,7 +335,7 @@ describe('cutting a document into sentences', () => {
   it('leaves the right words choosable for at least 27 of the 32 public questions', async () => {
     const file = new URL('../../apps/control-plane/scripts/eval/cases/retrieval.json', import.meta.url)
     const set = JSON.parse(readFileSync(file, 'utf8'))
-    const store = memoryStore(corpusOf(set, new URL('../..', import.meta.url).pathname))
+    const store = memoryStore(corpusOf(set, ROOT))
     let held = 0
     for (const q of set.questions) {
       const got = await searchPassages(store, q.question, { on: { venture: null, shelf: null } })
@@ -422,7 +425,6 @@ describe('ranking passages', () => {
 })
 
 describe('the retrieval check', () => {
-  const root = new URL('../..', import.meta.url).pathname
   const set = JSON.parse(readFileSync(new URL('../../apps/control-plane/scripts/eval/cases/retrieval.json', import.meta.url), 'utf8'))
   it('finds the right passage by any of its words, and counts a miss as one', () => {
     const q = { id: 'x', question: '', right: ['it’s   here'] }
@@ -431,7 +433,7 @@ describe('the retrieval check', () => {
     expect(summarise([{ id: 'a', rank: 1 }, { id: 'b', rank: 4 }, { id: 'c', rank: null }])).toMatchObject({ questions: 3, first: 1, top3: 1, top8: 2, missed: ['c'] })
   })
   it('brings back the right passage for at least 27 of the 32 public questions, with no model call', async () => {
-    const got = summarise(await runInMemory(set, root))
+    const got = summarise(await runInMemory(set, ROOT))
     expect(got.questions).toBe(32)
     expect(got.top8).toBeGreaterThanOrEqual(27)
   }, 60_000)
