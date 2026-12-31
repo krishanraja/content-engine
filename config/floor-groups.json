@@ -633,40 +633,6 @@
       ]
     },
     {
-      "key": "clean_picture_e261118",
-      "title": "A clean picture and seamless joins (evolution, week of 2026-11-18)",
-      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
-      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
-      "members": [
-        "s0fdeba76f2",
-        "s2de122e11a",
-        "s3b50062c42",
-        "s4c8d880846"
-      ],
-      "evolves": "clean_picture"
-    },
-    {
-      "key": "covers_personality_e261118",
-      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-11-18)",
-      "never_beneath": "Covers and thumbnails are bold and on-brand, with plainly dressed people, drawn for each platform's real crop (wide and vertical), labelled by surface, and end cards designed into the reader's flow.",
-      "check": "One cover per surface and crop; passes the visual gate; no raw URL over a photo.",
-      "members": [
-        "s816ae6d75a",
-        "s86b28843d1"
-      ],
-      "evolves": "covers_personality"
-    },
-    {
-      "key": "frame_whole_e261118",
-      "title": "Every element whole, apart, and filling the frame (adds to Composed frames) (evolution, week of 2026-11-18)",
-      "never_beneath": "Every animation, card, label and line of text sits fully inside the frame and its safe area, apart from every other element, and the frame is filled deliberately top to bottom; never a cropped animation, a clipped component, overlapping titles, large empty areas, visuals cramped into corners, or a vertical template with a third cut off.",
-      "check": "Scrub every frame at full size in the tall and wide exports: nothing clipped or overlapping, no dead band or empty area, and every line inside the safe-area guide.",
-      "members": [
-        "scb9f83d120"
-      ],
-      "evolves": "frame_whole"
-    },
-    {
       "key": "house_brand_e261118",
       "title": "The house brand on everything (evolution, week of 2026-11-18)",
       "never_beneath": "Every asset and page carries the makeyourmindup wordmark, the brand book's fonts and colours, and a bold, colourful look; never a muted corporate one. On video the wordmark appears only at the close, never during the animated content; on a carousel, meme or Notes image it sits small in the bottom-right corner; a wide thumbnail carries none.",
@@ -678,39 +644,6 @@
         "sec828b0f20"
       ],
       "evolves": "house_brand"
-    },
-    {
-      "key": "sound_bed_voice_e261118",
-      "title": "A steady bed that fits the piece, and a treated voice (adds to Always a music bed) (evolution, week of 2026-11-18)",
-      "never_beneath": "The music runs one steady arc, loud at the open, soft and steady under speech, loud again at the close, with the opening bed fading out around 18 seconds into the next track, which stays audible; its tone matches the piece, and his voice is treated to sound deep, clear and professional; never volume rising and falling throughout, music burying the voice, dance music under a serious piece, or raw voice audio.",
-      "check": "Listen to the whole mix on speakers and headphones: one arc with no pumping, the voice clear above the bed, the bed's tone right for the script, and the voice track processed.",
-      "members": [
-        "s30355752f3",
-        "s38c5b1fe7a",
-        "se54b6bc210"
-      ],
-      "evolves": "sound_bed_voice"
-    },
-    {
-      "key": "clean_picture_e261119",
-      "title": "A clean picture and seamless joins (evolution, week of 2026-11-19)",
-      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
-      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
-      "members": [
-        "s67cd0d6d7f",
-        "s6d471eb3c4"
-      ],
-      "evolves": "clean_picture"
-    },
-    {
-      "key": "clear_on_one_hearing_e261119",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-19)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s4a2c868aa3"
-      ],
-      "evolves": "clear_on_one_hearing"
     },
     {
       "key": "house_brand_e261119",
@@ -725,29 +658,6 @@
       "evolves": "house_brand"
     },
     {
-      "key": "new_process_261119",
-      "title": "New: process (week of 2026-11-19)",
-      "never_beneath": "Never leave working or superseded files in a post's Drive publish folder; always keep only the current approved version there and store drafts elsewhere.",
-      "check": "Open the post's Drive publish folder: confirm it holds exactly one current approved file per deliverable with no dated or 'working' copies.",
-      "members": [
-        "s580c13364a",
-        "s72d85ac617",
-        "s9e939ac915",
-        "scccb208cb5"
-      ],
-      "near": "clean_picture_e261118"
-    },
-    {
-      "key": "words_add_e261119",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-11-19)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "se8c333ef28"
-      ],
-      "evolves": "words_add"
-    },
-    {
       "key": "bold_predictions_e261123",
       "title": "No predictions: an insight and an open question (evolution, week of 2026-11-23)",
       "never_beneath": "No piece makes a prediction: no call, dated forecast, odds, confidence number or score. A piece lands on an insight and an open question.",
@@ -757,17 +667,6 @@
         "s08e19e659c"
       ],
       "evolves": "bold_predictions"
-    },
-    {
-      "key": "clear_on_one_hearing_e261123",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-23)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s23b742ddc3",
-        "s549d035737"
-      ],
-      "evolves": "clear_on_one_hearing"
     },
     {
       "key": "frame_whole_e261123",
@@ -812,116 +711,6 @@
       "evolves": "house_brand"
     },
     {
-      "key": "motion_fast_full_e261123",
-      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-11-23)",
-      "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
-      "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
-      "members": [
-        "sf0c751523f"
-      ],
-      "evolves": "motion_fast_full"
-    },
-    {
-      "key": "new_process_261123",
-      "title": "New: process (week of 2026-11-23)",
-      "never_beneath": "Never test a capability with one vague prompt; always test with several concrete, everyday jobs.",
-      "check": "Review the test plan before running it and confirm it lists multiple specific tasks rather than a single generic question.",
-      "members": [
-        "s025a945f28",
-        "s10bd3dbc6c",
-        "s1112dd360d",
-        "s1679eac005",
-        "s1c3b0fe6f0",
-        "s24f48d45fe",
-        "s29bae0dbdc",
-        "s2b48aa87b1",
-        "s35a9fa18f2",
-        "s3824287d12",
-        "s3a9dae466e",
-        "s40443f5ac3",
-        "s43dee8648b",
-        "s4951b8ec06",
-        "s4fd0e3c20d",
-        "s5101c807c3",
-        "s53744ea42e",
-        "s5437e24561",
-        "s59e7c66f4e",
-        "s5aee01dc87",
-        "s5c3f622b91",
-        "s5ea62fd0b2",
-        "s6556db5afd",
-        "s6e17e96cfd",
-        "s6ff8337153",
-        "s7089ec7779",
-        "s72e6537a00",
-        "s746fbd4b7a",
-        "s7511f1f29d",
-        "s766ad7cb22",
-        "s776678c86b",
-        "s7a97500129",
-        "s7b11dc167c",
-        "s7e87425d31",
-        "s80e6d61270",
-        "s864ce391d9",
-        "s8b9d9a89b9",
-        "s8e1090d7ab",
-        "s92dcccfb9e",
-        "s95d352ffa6",
-        "s984b03e225",
-        "s9ba46a969a",
-        "s9d13bb873f",
-        "s9e05416c33",
-        "s9f91601ba1",
-        "sb263f3b7dd",
-        "sb5fde33d6a",
-        "sb6e739ba8a",
-        "sbcd17506bf",
-        "sc100bd6730",
-        "sc36e0ed3c8",
-        "sc677f5bd3b",
-        "sc6ba558a70",
-        "scaa7cd5c9c",
-        "sce76e7d5e3",
-        "scf328281c5",
-        "sdc032ac619",
-        "se001de5aab",
-        "se63f91bbbe",
-        "se6efc3b31b",
-        "se6fc2e496e",
-        "se846a19f51",
-        "seb229b6be5",
-        "seef484fd78",
-        "sf1ef6c1f19",
-        "sf27ef73fcc",
-        "sf8c303ba2f",
-        "sf8ff4bbd63",
-        "sfae133926f",
-        "sfcbd941b94"
-      ],
-      "near": "clean_picture_e261118"
-    },
-    {
-      "key": "real_evidence_e261123",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-11-23)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "sfc49872456"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "shape_e261123",
-      "title": "Hook first, one story, one close (evolution, week of 2026-11-23)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s5dae43ecd2",
-        "se09aca9d0e"
-      ],
-      "evolves": "shape"
-    },
-    {
       "key": "sound_bed_voice_e261123",
       "title": "A steady bed that fits the piece, and a treated voice (adds to Always a music bed) (evolution, week of 2026-11-23)",
       "never_beneath": "The music runs one steady arc, loud at the open, soft and steady under speech, loud again at the close, with the opening bed fading out around 18 seconds into the next track, which stays audible; its tone matches the piece, and his voice is treated to sound deep, clear and professional; never volume rising and falling throughout, music burying the voice, dance music under a serious piece, or raw voice audio.",
@@ -939,44 +728,186 @@
         "sd03c4e00a4",
         "sd423c792e9",
         "sd808737c14",
-        "sf77ed5d2fe"
-      ],
-      "evolves": "sound_bed_voice"
-    },
-    {
-      "key": "words_add_e261123",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-11-23)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
+        "sf77ed5d2fe",
+        "s00b411d9c7",
+        "s09d58c535b",
+        "s1128148e31",
+        "s16639a9d01",
+        "s17dcd886b2",
+        "s1b35490762",
+        "s1d64d4b048",
+        "s1daff251be",
         "s1fde7f82e9",
-        "s299453151c"
+        "s246bba0047",
+        "s26d2969c2d",
+        "s2dc40acfc6",
+        "s2e5a34676f",
+        "s30355752f3",
+        "s30ec3f84e6",
+        "s323f559df7",
+        "s3357537cf1",
+        "s38c5b1fe7a",
+        "s3939e2b919",
+        "s39a45f5653",
+        "s3aaaabbb89",
+        "s452287e8cb",
+        "s4f4c771640",
+        "s552ebefe80",
+        "s552ec1f819",
+        "s589fd059c0",
+        "s5ba17b14c7",
+        "s5bf6f3104c",
+        "s5c822bb509",
+        "s61b262112e",
+        "s6555fe8ebd",
+        "s6e4e6306a6",
+        "s71a2b4e5b5",
+        "s7967947ba6",
+        "s7a33240bf4",
+        "s816ae6d75a",
+        "s81be7b1961",
+        "s87ef844918",
+        "s8a9dd5e7cf",
+        "s8b5312a779",
+        "s8ba19f5727",
+        "s8d8ed9df4a",
+        "s90af2e37c9",
+        "s920f1cc58b",
+        "s950ea8f7d1",
+        "s9a613f5d76",
+        "s9a7953ce63",
+        "s9aee5f881f",
+        "s9bebe8cb90",
+        "s9dcb4b3544",
+        "sa67cedd757",
+        "sab0f76d67d",
+        "sad74ee9cfe",
+        "safcb3efc54",
+        "sb3317fd3cd",
+        "sb76af571a9",
+        "sb77060117b",
+        "sbafea037cf",
+        "sbc1ed28608",
+        "sbea0795183",
+        "sc09478a1b8",
+        "sc0e27ae245",
+        "sc1aae8574a",
+        "sc4731beb25",
+        "scb92b42014",
+        "scc2207ba04",
+        "scc85351914",
+        "scf9b6e3980",
+        "scfb270aba5",
+        "sd28bbc3b7f",
+        "sd534f3b537",
+        "sd725b64bd0",
+        "sdb5b75b4fd",
+        "sdd75aec960",
+        "se2824f70d3",
+        "se54b6bc210",
+        "se68016a4b9",
+        "sed658a0b8d",
+        "sedc15d7530",
+        "sf0c751523f",
+        "sf6ee50c880",
+        "sfa7072f55c",
+        "sfaa87e2aac",
+        "sfcc68bac2e",
+        "sfe7ebdeede",
+        "sfe8e5e672a"
       ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "clear_on_one_hearing_e261126",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-26)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s64af64aef1",
-        "s655b550858",
-        "sb66990fefb"
-      ],
-      "evolves": "clear_on_one_hearing"
-    },
-    {
-      "key": "covers_personality_e261126",
-      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-11-26)",
-      "never_beneath": "Covers and thumbnails are bold and on-brand, with plainly dressed people, drawn for each platform's real crop (wide and vertical), labelled by surface, and end cards designed into the reader's flow.",
-      "check": "One cover per surface and crop; passes the visual gate; no raw URL over a photo.",
-      "members": [
-        "sa69c28cd88",
-        "sb45aef7fcb",
-        "sbaa67b9f34"
-      ],
-      "evolves": "covers_personality"
+      "evolves": "sound_bed_voice",
+      "draft": {
+        "added": [
+          "s00b411d9c7",
+          "s09d58c535b",
+          "s1128148e31",
+          "s16639a9d01",
+          "s17dcd886b2",
+          "s1b35490762",
+          "s1d64d4b048",
+          "s1daff251be",
+          "s1fde7f82e9",
+          "s246bba0047",
+          "s26d2969c2d",
+          "s2dc40acfc6",
+          "s2e5a34676f",
+          "s30355752f3",
+          "s30ec3f84e6",
+          "s323f559df7",
+          "s3357537cf1",
+          "s38c5b1fe7a",
+          "s3939e2b919",
+          "s39a45f5653",
+          "s3aaaabbb89",
+          "s452287e8cb",
+          "s4f4c771640",
+          "s552ebefe80",
+          "s552ec1f819",
+          "s589fd059c0",
+          "s5ba17b14c7",
+          "s5bf6f3104c",
+          "s5c822bb509",
+          "s61b262112e",
+          "s6555fe8ebd",
+          "s6e4e6306a6",
+          "s71a2b4e5b5",
+          "s7967947ba6",
+          "s7a33240bf4",
+          "s816ae6d75a",
+          "s81be7b1961",
+          "s87ef844918",
+          "s8a9dd5e7cf",
+          "s8b5312a779",
+          "s8ba19f5727",
+          "s8d8ed9df4a",
+          "s90af2e37c9",
+          "s920f1cc58b",
+          "s950ea8f7d1",
+          "s9a613f5d76",
+          "s9a7953ce63",
+          "s9aee5f881f",
+          "s9bebe8cb90",
+          "s9dcb4b3544",
+          "sa67cedd757",
+          "sab0f76d67d",
+          "sad74ee9cfe",
+          "safcb3efc54",
+          "sb3317fd3cd",
+          "sb76af571a9",
+          "sb77060117b",
+          "sbafea037cf",
+          "sbc1ed28608",
+          "sbea0795183",
+          "sc09478a1b8",
+          "sc0e27ae245",
+          "sc1aae8574a",
+          "sc4731beb25",
+          "scb92b42014",
+          "scc2207ba04",
+          "scc85351914",
+          "scf9b6e3980",
+          "scfb270aba5",
+          "sd28bbc3b7f",
+          "sd534f3b537",
+          "sd725b64bd0",
+          "sdb5b75b4fd",
+          "sdd75aec960",
+          "se2824f70d3",
+          "se54b6bc210",
+          "se68016a4b9",
+          "sed658a0b8d",
+          "sedc15d7530",
+          "sf0c751523f",
+          "sf6ee50c880",
+          "sfa7072f55c",
+          "sfaa87e2aac",
+          "sfcc68bac2e",
+          "sfe7ebdeede",
+          "sfe8e5e672a"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "house_brand_e261123_e261126",
@@ -1010,671 +941,6 @@
       "evolves": "house_brand_e261123"
     },
     {
-      "key": "new_edit_av_261126",
-      "title": "New: edit av (week of 2026-11-26)",
-      "never_beneath": "Always choreograph motion design movements to track and respond to what the narration is saying; never let motion stay static or merely pulse regardless of the script.",
-      "check": "Play the cut with sound: at each beat where the narration makes a new point, confirm the motion graphic changes, builds, or reacts, not just holds a static pulse or loop regardless of what's being said.",
-      "members": [
-        "s30ec3f84e6",
-        "s39a45f5653",
-        "s452287e8cb",
-        "s61b262112e",
-        "s8a9dd5e7cf",
-        "s8ba19f5727",
-        "s9a7953ce63",
-        "sab0f76d67d",
-        "sb3317fd3cd",
-        "scc85351914",
-        "sd534f3b537",
-        "se68016a4b9",
-        "sed658a0b8d"
-      ],
-      "near": "sound_bed_voice_e261123"
-    },
-    {
-      "key": "new_layout_261126",
-      "title": "New: layout (week of 2026-11-26)",
-      "never_beneath": "Never let screen components overlap each other in a screenshot or visual; always keep each component in its own clear space.",
-      "check": "Inspect the screenshot or card at full resolution and trace each component's bounding area; confirm no two elements visually collide or obscure each other.",
-      "members": [
-        "s038fc8b398",
-        "s1fd11f570a",
-        "s37289e7afe",
-        "s4b580519e9",
-        "s639268e42e",
-        "s65161622ce",
-        "s73624a9cb7",
-        "s79d6a9609c",
-        "s7bdc9ecac6",
-        "s974551c8c6",
-        "s9cecc365d5",
-        "sb9e1526606",
-        "se01d1dc0c4",
-        "se035e68f92",
-        "se35f37a262"
-      ],
-      "near": "frame_whole_e261123"
-    },
-    {
-      "key": "new_process_261126",
-      "title": "New: process (week of 2026-11-26)",
-      "never_beneath": "Always copy production prompts to the clipboard, never open a new browser window for prompt buttons.",
-      "check": "Click each production prompt button and confirm it copies to clipboard without launching a new tab or window.",
-      "members": [
-        "s12019779e3",
-        "s123402c8d7",
-        "s13a5bf9f31",
-        "s2667b5fcc3",
-        "s2dc9707788",
-        "s3b36dc02ec",
-        "s3e32c2731e",
-        "s4d5ca07f88",
-        "s4f515791e1",
-        "s55539b93d9",
-        "s5f15e0297c",
-        "s62c09e1a3c",
-        "s6410002b1e",
-        "s66eee1bb44",
-        "s697aec81c9",
-        "s8e42234c11",
-        "s95fe915bf1",
-        "sb42604af58",
-        "sbb498bd298",
-        "sbc7000651d",
-        "sc64c555ef4",
-        "sca0ba4e090",
-        "scdb993cd1f",
-        "sd9d0adddfe",
-        "sdeaf9be5c5",
-        "se775f65dfb",
-        "sf0ed6adcb2",
-        "sf3af37ce19",
-        "sfe1d1697d5",
-        "sfe825de39b"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "new_whole_cut_261126",
-      "title": "New: whole cut (week of 2026-11-26)",
-      "never_beneath": "Never let an entire cut run boring and flat from start to finish; always vary pace, visuals, and energy so every section sustains engagement.",
-      "check": "Watch the full export start to finish without skipping and flag any stretch where pace, visuals, or energy go flat for more than a few seconds.",
-      "members": [
-        "sdcd3002d0e"
-      ]
-    },
-    {
-      "key": "real_evidence_e261126",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-11-26)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "s98153b585a"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "shape_e261126",
-      "title": "Hook first, one story, one close (evolution, week of 2026-11-26)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s166666f8d4"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "words_add_e261126",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-11-26)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "s926d5988da",
-        "sc221553e65",
-        "se1623dd349"
-      ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "clear_on_one_hearing_e261127",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-27)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "sd177676bc5"
-      ],
-      "evolves": "clear_on_one_hearing"
-    },
-    {
-      "key": "his_voice_e261127",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-11-27)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s546d8134e2"
-      ],
-      "evolves": "his_voice"
-    },
-    {
-      "key": "new_edit_av_261127",
-      "title": "New: edit av (week of 2026-11-27)",
-      "never_beneath": "Never run two competing visual styles trying to say the same thing over one another in the same cut; always commit to a single coherent visual treatment for each point.",
-      "check": "Scrub the finished cut and flag any moment where two different animation or graphic treatments run together making the same point; strip it back to one treatment.",
-      "members": [
-        "s3357537cf1",
-        "s8d8ed9df4a",
-        "s90af2e37c9",
-        "sbc1ed28608",
-        "scc2207ba04"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261127",
-      "title": "New: layout (week of 2026-11-27)",
-      "never_beneath": "Never leave a carousel card bland with page space unused; always use the full page space with deliberate, centered visual treatment.",
-      "check": "View each card at full frame; confirm text and graphics fill the space with intentional hierarchy and centering rather than sitting sparse or off to one side.",
-      "members": [
-        "s16a16d0459",
-        "s20d3af44c3",
-        "s44b4771842",
-        "s56099d733f",
-        "s70876d2e26",
-        "s98d0b87491",
-        "sa5109e44f8",
-        "sbb29aa5c32",
-        "sea32fb62d1"
-      ],
-      "near": "new_layout_261126"
-    },
-    {
-      "key": "new_packaging_261127",
-      "title": "New: packaging (week of 2026-11-27)",
-      "never_beneath": "Never ship a poor-quality thumbnail; always give thumbnails the same visual effort and polish as the carousel itself.",
-      "check": "Preview the thumbnail at actual feed size and compare it against recent high-rated thumbnails; redo it if it looks rough or unfinished.",
-      "members": [
-        "s99f58edd06"
-      ],
-      "near": "covers_personality_e261126"
-    },
-    {
-      "key": "new_process_261127",
-      "title": "New: process (week of 2026-11-27)",
-      "never_beneath": "Never finalize a new batch of scripts without auditing the recent week's scripts for clarity and tone drift; always re-check each one against the followability and humility standards before delivery.",
-      "check": "Before sending a new batch, re-read the past week's scripts against the clarity and humility standard and flag any drift.",
-      "members": [
-        "s131ca363bd",
-        "s3285d0af8f",
-        "s3924fe327d",
-        "s39da24ccf3",
-        "s3bfa532d8e",
-        "s44f89674e4",
-        "s48d7ad730f",
-        "s49830ddd26",
-        "s6a8142d9da",
-        "s7780417a27",
-        "s783ae343b8",
-        "s91111d6b0d",
-        "saf80f59828",
-        "sbb0ea44002",
-        "sc036258f2a",
-        "sc67c18629c",
-        "sdc87b94c6c",
-        "sdfa4ba1b7f",
-        "se287694b9b",
-        "sfbdb8668a3"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "new_whole_cut_261127",
-      "title": "New: whole cut (week of 2026-11-27)",
-      "never_beneath": "Never deliver a video without checking it against the quality and style examples already given in the Inspiration House; always match delivered work to those approved references before sending.",
-      "check": "Before publishing any cut or article, open the Inspiration House references and compare the finished piece's layout, motion, and tone side by side; withhold delivery if it falls short.",
-      "members": [
-        "se65cec14df"
-      ]
-    },
-    {
-      "key": "shape_e261127",
-      "title": "Hook first, one story, one close (evolution, week of 2026-11-27)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s5aa43fd4cc"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "clear_on_one_hearing_e261202",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-02)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s4d7eb7760b",
-        "sb7ab028633"
-      ],
-      "evolves": "clear_on_one_hearing"
-    },
-    {
-      "key": "his_voice_e261202",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-02)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s3995d6e769",
-        "s65aef09d02"
-      ],
-      "evolves": "his_voice"
-    },
-    {
-      "key": "new_brand_261202",
-      "title": "New: brand (week of 2026-12-02)",
-      "never_beneath": "Never add a decorative play button or duplicate wordmark into the intro's drop-down or title element; always keep intro interface elements clean with a single brand mark.",
-      "check": "Inspect the intro's drop-down or title area and confirm there is no extraneous button or second wordmark beyond the single brand mark.",
-      "members": [
-        "s41876a63c0",
-        "sad5b132848"
-      ],
-      "near": "house_brand_e261123_e261126"
-    },
-    {
-      "key": "new_edit_av_261202",
-      "title": "New: edit av (week of 2026-12-02)",
-      "never_beneath": "Never let background music overpower the narration; always mix it so it supports rather than dominates the voice.",
-      "check": "Listen to the final mix on headphones and confirm the narration stays clearly forward in the mix whenever music is playing underneath it.",
-      "members": [
-        "s09d58c535b",
-        "s323f559df7",
-        "s5ba17b14c7",
-        "s5bf6f3104c",
-        "s8b5312a779",
-        "sa67cedd757",
-        "sb76af571a9",
-        "sbea0795183",
-        "sc1aae8574a",
-        "scb92b42014",
-        "scf9b6e3980",
-        "sd725b64bd0"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261202",
-      "title": "New: layout (week of 2026-12-02)",
-      "never_beneath": "Never let a card or graphic render directly over the presenter's face; always position overlays so the presenter's face stays unobstructed.",
-      "check": "Scrub through every card appearance and check whether any part of it covers the presenter's face on screen.",
-      "members": [
-        "s1f63c88a89",
-        "s21b7deee70",
-        "s24360c136e",
-        "s3db166db03",
-        "s3f3cce8a4d",
-        "s46d5460369",
-        "s4a4e15e803",
-        "s5b5b3546fb",
-        "s61501640cc",
-        "s6b1e3b9433",
-        "s849edf1520",
-        "sa258eb256a",
-        "saa55da106e",
-        "sb629ca0d08",
-        "sbb4e82fe69",
-        "sc7150cdea1",
-        "scf02fec255",
-        "sd3fa8c99d4",
-        "sd496bdc686",
-        "se5d6378265",
-        "sf0c0e3f67e"
-      ],
-      "near": "new_layout_261126"
-    },
-    {
-      "key": "new_process_261202",
-      "title": "New: process (week of 2026-12-02)",
-      "never_beneath": "Never require clicking outside a drawer to close it; always let a drawer be closed by sliding it back directly.",
-      "check": "On mobile, open a drawer and try sliding it closed directly without tapping outside; confirm it closes smoothly.",
-      "members": [
-        "s079aa6555c",
-        "s0b4f51504c",
-        "s12ebbbd1ef",
-        "s21908219f3",
-        "s28f21f65ad",
-        "s2b023934f4",
-        "s342eaf4d45",
-        "s3805273e52",
-        "s3a291ca227",
-        "s3df475f11d",
-        "s598f88ee26",
-        "s6dfc63ba13",
-        "s6edb5d06df",
-        "s80ef6c9f13",
-        "s8536f46cd8",
-        "s9221f26e0b",
-        "s9a045e5797",
-        "sa0a4f5bb6f",
-        "sa4d2852c1e",
-        "saeddd5c2e5",
-        "sb6a3a5de28",
-        "sb9138813ca",
-        "sb94e123a55",
-        "sce3dcc1349",
-        "se86341026c",
-        "se995579f33",
-        "sfc478dc42d",
-        "sfcfd3463e6"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "real_evidence_e261202",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-02)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "s47b03e1eee"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "words_add_e261202",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-12-02)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "sd4a0886c11"
-      ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "covers_personality_e261203",
-      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-12-03)",
-      "never_beneath": "Covers and thumbnails are bold and on-brand, with plainly dressed people, drawn for each platform's real crop (wide and vertical), labelled by surface, and end cards designed into the reader's flow.",
-      "check": "One cover per surface and crop; passes the visual gate; no raw URL over a photo.",
-      "members": [
-        "sd5b97ae8e1"
-      ],
-      "evolves": "covers_personality"
-    },
-    {
-      "key": "new_edit_av_261203",
-      "title": "New: edit av (week of 2026-12-03)",
-      "never_beneath": "Always keep background music present and audible across the full cut, fading it in or out as needed; never leave stretches of the video with no music or audio too quiet to notice.",
-      "check": "Listen through the entire cut on speakers and headphones, noting any silent or near-inaudible-music sections.",
-      "members": [
-        "s17dcd886b2",
-        "s26d2969c2d",
-        "s3939e2b919",
-        "s7967947ba6",
-        "sad74ee9cfe",
-        "sb77060117b",
-        "sdb5b75b4fd"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261203",
-      "title": "New: layout (week of 2026-12-03)",
-      "never_beneath": "Never couple caption styling to the background animation style; always treat captions and motion design as independent layers so each works on its own terms.",
-      "check": "Check whether changing the animation style would force a caption style change; if so, decouple them so each layer stands independently.",
-      "members": [
-        "s12b3ed2ac1",
-        "s60d1e4dd05",
-        "s616811cbe7",
-        "s65c845c781",
-        "s67ceeba702",
-        "s82bf74d223",
-        "s8d6d046616",
-        "sa902a86233",
-        "scc8c769186",
-        "sd67669b744"
-      ],
-      "near": "new_layout_261202"
-    },
-    {
-      "key": "new_process_261203",
-      "title": "New: process (week of 2026-12-03)",
-      "never_beneath": "Never pad a script deliverable with internal commentary like beat headings, on-screen directions, or joke-option notes; always deliver only the spoken words.",
-      "check": "Open the final script file and confirm it contains nothing but spoken lines, no headings, stage directions, or option notes.",
-      "members": [
-        "s012b9d3730",
-        "s0e5cbeb973",
-        "s1a53e7e7ee",
-        "s2de0607d23",
-        "s39114fc5ad",
-        "s3c1fa92b8b",
-        "s50566d34be",
-        "s513413c012",
-        "s5fa5712f53",
-        "s9984458b4e",
-        "sb7824acfde",
-        "sc3466b5fe1",
-        "se2c4bf8acd",
-        "se7f2126166"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "new_unclear_copy_261203",
-      "title": "New: unclear copy (week of 2026-12-03)",
-      "never_beneath": "Never let a title or cover line assert or imply something inaccurate, exaggerated, or out of sequence; always verify every claim and date against the story before publishing.",
-      "check": "Cross-check each factual claim and timeline reference in the title/cover against the article's sourced facts and dates before delivery.",
-      "members": [
-        "s7463bc9c4b",
-        "sb9b02567bf",
-        "sd9c5f3f69f",
-        "sf52b3c9bf1",
-        "sf710b481e1"
-      ],
-      "near": "clear_on_one_hearing_e261202"
-    },
-    {
-      "key": "shape_e261203",
-      "title": "Hook first, one story, one close (evolution, week of 2026-12-03)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "sc4731beb25"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "words_add_e261203",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-12-03)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "sacbaefa14a"
-      ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "motion_fast_full_e261205",
-      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-05)",
-      "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
-      "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
-      "members": [
-        "s16a2265dad"
-      ],
-      "evolves": "motion_fast_full"
-    },
-    {
-      "key": "new_edit_av_261205",
-      "title": "New: edit av (week of 2026-12-05)",
-      "never_beneath": "Never leave an AI voiceover sounding thin or unclear; always treat it to sound deeper and clearer like a professional voice.",
-      "check": "Listen to the voice track on good speakers or headphones and confirm it sounds full-bodied and broadcast-clear, not thin or muffled.",
-      "members": [
-        "s1b35490762",
-        "s1d64d4b048",
-        "s246bba0047",
-        "s2dc40acfc6",
-        "s9aee5f881f",
-        "scfb270aba5",
-        "sd28bbc3b7f",
-        "sedc15d7530",
-        "sf6ee50c880",
-        "sfa7072f55c",
-        "sfaa87e2aac"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261205",
-      "title": "New: layout (week of 2026-12-05)",
-      "never_beneath": "Never print a raw URL over a photo on an end card; always design the end card as a polished graphic that fits the reader flow.",
-      "check": "Open the final card and look for any plain text URL sitting over a photo; if present, replace it with a designed graphic element.",
-      "members": [
-        "s1bc69a08a4",
-        "s64c5908ccc",
-        "s6e9a47bfa5",
-        "s7ae9ce21fa"
-      ],
-      "near": "new_layout_261202"
-    },
-    {
-      "key": "new_packaging_261205",
-      "title": "New: packaging (week of 2026-12-05)",
-      "never_beneath": "Never open a vertical video with a bizarre, unintentional visual; always confirm the opening frame is coherent and deliberate before publishing.",
-      "check": "Watch the first 2 seconds of the exported vertical video in isolation; confirm the opening visual reads as intentional, not a glitch or leftover frame.",
-      "members": [
-        "s03c11fddbe",
-        "s6d8985030c",
-        "sedfe837203"
-      ],
-      "near": "covers_personality_e261203"
-    },
-    {
-      "key": "new_process_261205",
-      "title": "New: process (week of 2026-12-05)",
-      "never_beneath": "Never add a piece he's rejected to the examples or gold-standard reference board; always remove disliked work from reference material once flagged.",
-      "check": "Before adding anything to the gold-standard or example board, confirm it hasn't been previously flagged as disliked, and remove any rejected pieces already on the board.",
-      "members": [
-        "s37dd411431",
-        "s383d0d8339",
-        "s38d746673b",
-        "s42ec0d3166",
-        "s5d31963966",
-        "s6e35e65fc6",
-        "s6e38ed9182",
-        "s72224ac470",
-        "s73dff1c745",
-        "s7c0ffdbd94",
-        "s7d6467a63c",
-        "s819ec338a9",
-        "s900441d9d0",
-        "scd457636d1",
-        "sd835686dc5",
-        "se2ed9a6743",
-        "seb714eb4f7",
-        "sf51b7543dd"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "shape_e261205",
-      "title": "Hook first, one story, one close (evolution, week of 2026-12-05)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s253427953d",
-        "s5074f4924e"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "clean_picture_e261220",
-      "title": "A clean picture and seamless joins (evolution, week of 2026-12-20)",
-      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
-      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
-      "members": [
-        "se44ef18a1d"
-      ],
-      "evolves": "clean_picture"
-    },
-    {
-      "key": "his_voice_e261220",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-20)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s93a8ea0667"
-      ],
-      "evolves": "his_voice"
-    },
-    {
-      "key": "new_edit_av_261220",
-      "title": "New: edit av (week of 2026-12-20)",
-      "never_beneath": "Never mix caption, animation, and motion treatments inconsistently within a cut; always make caption, animation, and motion styles match the script, shot style, and agreed template for one coherent, minimal look.",
-      "check": "Review the full cut for any moment where caption style, 3D motion, and shot style clash or feel bolted together; confirm every element follows the same agreed template.",
-      "members": [
-        "s1128148e31",
-        "s1daff251be",
-        "s4f4c771640",
-        "s5c822bb509",
-        "s920f1cc58b",
-        "s950ea8f7d1",
-        "s9bebe8cb90",
-        "s9dcb4b3544",
-        "sfe7ebdeede"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261220",
-      "title": "New: layout (week of 2026-12-20)",
-      "never_beneath": "Never render a structured comparison as a plain boring numbered table; always use a creative visual metaphor that captures the same content more engagingly.",
-      "check": "Look at the structured-comparison visual and ask if it reads as a flat table; if so, redesign it around a more engaging visual metaphor.",
-      "members": [
-        "s34d7e76682",
-        "s6dd549ebd8",
-        "s765650ac22",
-        "s7bb8ef9c9a",
-        "sa3dd0c9694",
-        "sb6ecf749ed",
-        "sc19c679cf4",
-        "sccb8d51c23",
-        "se9729edea4"
-      ],
-      "near": "new_layout_261202"
-    },
-    {
-      "key": "new_packaging_261220",
-      "title": "New: packaging (week of 2026-12-20)",
-      "never_beneath": "Never deliver an intro sting that is colourless, static, or looks like old PowerPoint; always make the intro colourful and full of motion from the very first frame, using brand colours.",
-      "check": "Watch the intro's first frame alone and ask if it reads as flat or 2008-era PowerPoint; confirm colour and motion are present from frame one, not introduced later.",
-      "members": [
-        "s47f6d8e773"
-      ],
-      "near": "new_packaging_261205"
-    },
-    {
-      "key": "new_process_261220",
-      "title": "New: process (week of 2026-12-20)",
-      "never_beneath": "Always make every produced and approved carousel's assets directly viewable or linked to Google Drive within the publish board; never require downloading a zip or leave approved assets invisible.",
-      "check": "Open the publish board for each day and confirm every listed carousel has a visible asset or Drive link before requesting or giving approval.",
-      "members": [
-        "s12937a0033",
-        "s16c2ebd150",
-        "s1d075448bd",
-        "s21cc73aaae",
-        "s21d6430f69",
-        "s614f12e3ab",
-        "s77c7df9aa2",
-        "s79cc505b23",
-        "s86c8d515d2",
-        "s8fdf4288d8",
-        "s913618ee7c",
-        "s9eb354552c",
-        "sc37828832b",
-        "sca1aaf3015",
-        "sdbd12c5605",
-        "seafe1b58d9",
-        "sf2fa6c08b4",
-        "sfdb0d18b9f"
-      ],
-      "near": "new_process_261123"
-    },
-    {
       "key": "new_unclear_copy_261220",
       "title": "New: unclear copy (week of 2026-12-20)",
       "never_beneath": "Never use an analogy whose parts don't match how they're actually used in reality; always verify each analogy element is accurate before using it.",
@@ -1685,235 +951,6 @@
         "s9706fc86a9"
       ],
       "near": "clear_on_one_hearing_e261205"
-    },
-    {
-      "key": "new_whole_cut_261220",
-      "title": "New: whole cut (week of 2026-12-20)",
-      "never_beneath": "Never ship a patched version of an article after a full-session rejection; always scrap it entirely and redo the whole piece from scratch.",
-      "check": "If the prior session ended in a total rejection, open the new article file and confirm no sentences, figures, or structure survive from the scrapped draft; the piece should read as freshly built, not edited.",
-      "members": [
-        "s24b05b1556",
-        "sac68112fe9",
-        "sc30f41a93b"
-      ]
-    },
-    {
-      "key": "words_add_e261220",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-12-20)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "s62f734b1b3"
-      ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "clean_picture_e261223",
-      "title": "A clean picture and seamless joins (evolution, week of 2026-12-23)",
-      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
-      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
-      "members": [
-        "see130d16ae"
-      ],
-      "evolves": "clean_picture"
-    },
-    {
-      "key": "clear_on_one_hearing_e261223",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-23)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s04307daf5a",
-        "s9efeb723c5",
-        "sc1e5d12f0a",
-        "sf14b2de72f",
-        "sf63446606e"
-      ],
-      "evolves": "clear_on_one_hearing"
-    },
-    {
-      "key": "his_voice_e261223",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-23)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s0ebecbc3b3",
-        "s2d9ce2c5e2",
-        "s42d0060211",
-        "s54b2b7d981",
-        "s6c328ac6e6"
-      ],
-      "evolves": "his_voice"
-    },
-    {
-      "key": "motion_fast_full_e261223",
-      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-23)",
-      "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
-      "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
-      "members": [
-        "s806482020a"
-      ],
-      "evolves": "motion_fast_full"
-    },
-    {
-      "key": "new_brand_261223",
-      "title": "New: brand (week of 2026-12-23)",
-      "never_beneath": "Never flatten a piece's colour and variety into one homogenous look; always keep the vibrant, varied colour that carries the brand's joy.",
-      "check": "View the finished piece and compare colour variety against prior approved work to confirm it isn't uniformly muted or same-toned.",
-      "members": [
-        "s00b411d9c7",
-        "s07ebc4d866",
-        "s247f4e2b4a",
-        "s699157d1ee",
-        "s7eb5664f9a"
-      ],
-      "near": "house_brand_e261123_e261126"
-    },
-    {
-      "key": "new_edit_av_261223",
-      "title": "New: edit av (week of 2026-12-23)",
-      "never_beneath": "Never reuse the same split-screen edit and typography for every video; always draw from a varied bank of edit styles.",
-      "check": "Pull up the last 3-4 published cuts side by side; if the layout, typography, and caption treatment look identical, pick a different style from the bank before exporting.",
-      "members": [
-        "s16639a9d01",
-        "s3aaaabbb89",
-        "s552ebefe80",
-        "s552ec1f819",
-        "s589fd059c0",
-        "s71a2b4e5b5",
-        "s7a33240bf4",
-        "s81be7b1961",
-        "s87ef844918",
-        "sbafea037cf",
-        "sc0e27ae245",
-        "sfe8e5e672a"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261223",
-      "title": "New: layout (week of 2026-12-23)",
-      "never_beneath": "Never force feedback into Y/N buttons when open reflection is wanted; always provide an open text box for retrospective comments.",
-      "check": "Open the feedback component and confirm it is a free-text field, not a binary button pair, wherever reflective input is expected.",
-      "members": [
-        "s2a45f11921",
-        "s407979705d",
-        "s62e29fca7e",
-        "s9563739fbd",
-        "sadbd1eecd6",
-        "sc27806f469",
-        "sc7b03af8a0"
-      ],
-      "near": "new_layout_261202"
-    },
-    {
-      "key": "new_packaging_261223",
-      "title": "New: packaging (week of 2026-12-23)",
-      "never_beneath": "Never force one cover image across every platform's crop box; always produce cover art sized correctly for each platform's exact dimensions.",
-      "check": "Upload the cover to the actual platform (Substack, feed, share) and confirm no edge or text is cropped before publishing.",
-      "members": [
-        "s3d435afa8e"
-      ],
-      "near": "new_packaging_261205"
-    },
-    {
-      "key": "new_process_261223",
-      "title": "New: process (week of 2026-12-23)",
-      "never_beneath": "Always present mockups of audio, motion, and caption options before producing the final cut.",
-      "check": "Before final production starts, confirm mocks for audio options, motion treatment, and caption style have been shared and approved.",
-      "members": [
-        "s00d34b1bfe",
-        "s0d90d71375",
-        "s0d9e259753",
-        "s142269b093",
-        "s1b9b9a5e51",
-        "s1dfac1eacb",
-        "s2fb699e2a9",
-        "s32d64e6134",
-        "s56dc8c4774",
-        "s5c1f2cea59",
-        "s63b456d91c",
-        "s6b5e0537e6",
-        "s8d3cea9526",
-        "sa4b21c4597",
-        "sa5a4b02c3b",
-        "sa98a721538",
-        "saa0a836989",
-        "sb5acdb84cf",
-        "sba63d95787",
-        "scd58288287"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "new_whole_cut_261223",
-      "title": "New: whole cut (week of 2026-12-23)",
-      "never_beneath": "Never publish a cut without screening its opening frames for visual errors; always review the full export start to finish before release.",
-      "check": "Watch the first 3 seconds of the exported file on the target platform and listen with captions on; confirm the opening image makes sense and subtitles match the transcript before it goes out.",
-      "members": [
-        "sc4f13fa353"
-      ],
-      "near": "new_whole_cut_261220"
-    },
-    {
-      "key": "real_evidence_e261223",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-23)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "s699a80a872",
-        "sfcbfc4a498"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "shape_e261223",
-      "title": "Hook first, one story, one close (evolution, week of 2026-12-23)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s53720acb5a",
-        "sa73066462e"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "words_add_e261223",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-12-23)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "s1282ff98a5"
-      ],
-      "evolves": "words_add"
-    },
-    {
-      "key": "clean_picture_e261224",
-      "title": "A clean picture and seamless joins (evolution, week of 2026-12-24)",
-      "never_beneath": "Stable, well-framed footage with his head centred, untouched room treatment, and joins and transitions with no glitch, flash or doubled frame; a visual Critic checks before he sees it.",
-      "check": "Stabilisation check on every take; frame-check every join; Critic pass.",
-      "members": [
-        "s9161a058e4",
-        "see6247e3dd"
-      ],
-      "evolves": "clean_picture"
-    },
-    {
-      "key": "clear_on_one_hearing_e261224",
-      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-24)",
-      "never_beneath": "Every script, card and brief is clear on one read: each line is read aloud and smoothed before recording, every company or thing is named on first mention, every label and number is explained as it is heard, the precise term is used, an analogy stays whole, and pros and cons are plain; never a cryptic card, an ambiguous sentence, a vague pronoun or garbled shorthand.",
-      "check": "Read the whole script and every brief aloud as if to someone with no context; flag any line that needs a second read, any unnamed 'it' or 'the company', any unexplained term or number, and any blended analogy.",
-      "members": [
-        "s16940f423c",
-        "s2306adf9d4",
-        "s31c90e069c",
-        "s97c6634624",
-        "saab5a6101c",
-        "sc3d4c0fbe6",
-        "sd1836b6a3d",
-        "sf8d79bb622"
-      ],
-      "evolves": "clear_on_one_hearing"
     },
     {
       "key": "covers_personality_e261224",
@@ -1930,154 +967,6 @@
         "se6aeaa122b"
       ],
       "evolves": "covers_personality"
-    },
-    {
-      "key": "his_voice_e261224",
-      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-24)",
-      "never_beneath": "A script is only the words he will say, in his natural joined phrasing, with dry wit and opinion, in a reflective tone, for the leader of a medium-sized company; no stage directions, no AI disclosure line.",
-      "check": "Read it in his voice: no headings, no clipped robotic runs, no disclosure line.",
-      "members": [
-        "s1ba864e39c",
-        "s1d6d6d4698",
-        "s1db557bebf",
-        "s1dc688a628",
-        "s1e9883d939",
-        "s3b9f32f5d1",
-        "s3fab36c666",
-        "s83a4f1d932",
-        "sc7dafc293f",
-        "se26e9ff707"
-      ],
-      "evolves": "his_voice"
-    },
-    {
-      "key": "motion_fast_full_e261224",
-      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-24)",
-      "never_beneath": "Motion design keeps moving across every panel, advances the narrative with real objects changing state, paces briskly and fills the frame, and text highlights finish cleanly in time with their words; never symbols that arrive and hold, a still with a couple of arrow circles, animation ten times too slow, or a typing effect.",
-      "check": "Play the cut at full speed and list each motion beat: something changes to make a point, nothing sits idle or sluggish, every underline lands on its word, and no text types itself on.",
-      "members": [
-        "s07262b3b8d",
-        "safcb3efc54"
-      ],
-      "evolves": "motion_fast_full"
-    },
-    {
-      "key": "new_brand_261224",
-      "title": "New: brand (week of 2026-12-24)",
-      "never_beneath": "Never substitute a parent company's logo for the actual product's brand mark on a cover; always use the real, current logo of the specific entity shown.",
-      "check": "Check each logo on the cover against the current official logo or wordmark of the exact product, bot, or service being depicted; swap out any parent-company or unrelated mark standing in for it.",
-      "members": [
-        "s03fe153b8e",
-        "s06fda188e7",
-        "s226a886bf1",
-        "s9832539591",
-        "sa14416a92c",
-        "sac1ea398c8",
-        "sbafe20d201"
-      ],
-      "near": "house_brand_e261123_e261126"
-    },
-    {
-      "key": "new_edit_av_261224",
-      "title": "New: edit av (week of 2026-12-24)",
-      "never_beneath": "Never let caption styling be locked to a single animation template; always keep captions and motion as separate layers so each can be refined independently.",
-      "check": "Confirm captions can be adjusted without forcing a change to the underlying animation template, and vice versa.",
-      "members": [
-        "s2e5a34676f",
-        "s6555fe8ebd",
-        "s6e4e6306a6",
-        "s9a613f5d76",
-        "sc09478a1b8",
-        "sdd75aec960",
-        "se2824f70d3",
-        "sfcc68bac2e"
-      ],
-      "near": "new_edit_av_261126"
-    },
-    {
-      "key": "new_layout_261224",
-      "title": "New: layout (week of 2026-12-24)",
-      "never_beneath": "Always position captions lower on the safe-area caption ladder rather than high on screen; never let captions sit too high leaving the frame feeling empty above.",
-      "check": "Check caption vertical placement against the platform's caption-safe ladder guide on export and confirm captions sit in the lower band, not near the top.",
-      "members": [
-        "s350393e3c6",
-        "s60a7efd322",
-        "s67cb11a8a7",
-        "s7f526b0462",
-        "s8bf459fdd7",
-        "s8c1074952a",
-        "sb03e56da41",
-        "sd185fa41d6",
-        "sf074c3bf07"
-      ],
-      "near": "new_layout_261202"
-    },
-    {
-      "key": "new_process_261224",
-      "title": "New: process (week of 2026-12-24)",
-      "never_beneath": "Always test a headline or cover line with a fresh outside reader before publishing; never approve it using only the team's own judgment.",
-      "check": "Show the finished headline or cover line to someone outside the production team who has no context, and only ship once they understand it instantly.",
-      "members": [
-        "s04a07dea97",
-        "s099fd29a4b",
-        "s2f3799d490",
-        "s30973f7d76",
-        "s41faddca3d",
-        "s448f98967f",
-        "s5064df3dcb",
-        "s647cba14cc",
-        "s654d5c85c2",
-        "s735dc61ecd",
-        "sa8e94d0de5",
-        "sbfde8c23e9"
-      ],
-      "near": "new_process_261123"
-    },
-    {
-      "key": "real_evidence_e261224",
-      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-24)",
-      "never_beneath": "Show the real thing: dated screenshots, real products, real interactions and sourced charts; never clipart, emoji icons, stock gimmicks or a literal cartoon of a script analogy.",
-      "check": "Every visual is a real artefact or real imagery blended with the brand; no generic icon or invented analogy picture.",
-      "members": [
-        "s1981076b48",
-        "s332f38721f",
-        "s46be9e8aa5",
-        "s9fe26fef52"
-      ],
-      "evolves": "real_evidence"
-    },
-    {
-      "key": "shape_e261224",
-      "title": "Hook first, one story, one close (evolution, week of 2026-12-24)",
-      "never_beneath": "Open straight on a provocative hook (no preamble, no 'I'm Krish'), tell one story, use one opening and one closing screen, end on a spoken outro to the article, and keep each format to its length.",
-      "check": "First line is the hook; one intro, one close; short under 89 s; article 1,000 to 1,400 words.",
-      "members": [
-        "s139ad016e4",
-        "s28a3a5be48",
-        "s55ceca433d",
-        "s693cb5c24c",
-        "s9be57c62be",
-        "safe26c7570"
-      ],
-      "evolves": "shape"
-    },
-    {
-      "key": "words_add_e261224",
-      "title": "On-screen words add, never repeat (evolution, week of 2026-12-24)",
-      "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
-      "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
-      "members": [
-        "s2d61bb5d9f",
-        "s734ada4d81",
-        "s8c158404ea",
-        "s9419d685d1",
-        "s956662af6d",
-        "scefde4cc00",
-        "se04ccf3df6",
-        "se12cf1addb",
-        "se6219ce67b"
-      ],
-      "evolves": "words_add"
     },
     {
       "key": "bold_predictions_e261227",
@@ -2101,9 +990,24 @@
         "s59b66576ea",
         "s73d693be1c",
         "seea3a219e7",
-        "sf1f5cb1138"
+        "sf1f5cb1138",
+        "s67cd0d6d7f",
+        "s9161a058e4",
+        "se44ef18a1d",
+        "see130d16ae",
+        "see6247e3dd"
       ],
-      "evolves": "clean_picture"
+      "evolves": "clean_picture",
+      "draft": {
+        "added": [
+          "s67cd0d6d7f",
+          "s9161a058e4",
+          "se44ef18a1d",
+          "see130d16ae",
+          "see6247e3dd"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "clear_on_one_hearing_e261227",
@@ -2132,9 +1036,66 @@
         "sde5b1ad4b3",
         "seae644b9d1",
         "sf71b2e9249",
-        "sfa56a106a8"
+        "sfa56a106a8",
+        "s04307daf5a",
+        "s2306adf9d4",
+        "s23b742ddc3",
+        "s31c90e069c",
+        "s4a2c868aa3",
+        "s4d7eb7760b",
+        "s549d035737",
+        "s64af64aef1",
+        "s655b550858",
+        "s6c328ac6e6",
+        "s7463bc9c4b",
+        "s97c6634624",
+        "s9efeb723c5",
+        "sb66990fefb",
+        "sb7ab028633",
+        "sb9b02567bf",
+        "sc1e5d12f0a",
+        "sc3d4c0fbe6",
+        "sd177676bc5",
+        "sd1836b6a3d",
+        "sd9c5f3f69f",
+        "sf14b2de72f",
+        "sf52b3c9bf1",
+        "sf63446606e",
+        "sf710b481e1",
+        "sf8d79bb622"
       ],
-      "evolves": "clear_on_one_hearing"
+      "evolves": "clear_on_one_hearing",
+      "draft": {
+        "added": [
+          "s04307daf5a",
+          "s2306adf9d4",
+          "s23b742ddc3",
+          "s31c90e069c",
+          "s4a2c868aa3",
+          "s4d7eb7760b",
+          "s549d035737",
+          "s64af64aef1",
+          "s655b550858",
+          "s6c328ac6e6",
+          "s7463bc9c4b",
+          "s97c6634624",
+          "s9efeb723c5",
+          "sb66990fefb",
+          "sb7ab028633",
+          "sb9b02567bf",
+          "sc1e5d12f0a",
+          "sc3d4c0fbe6",
+          "sd177676bc5",
+          "sd1836b6a3d",
+          "sd9c5f3f69f",
+          "sf14b2de72f",
+          "sf52b3c9bf1",
+          "sf63446606e",
+          "sf710b481e1",
+          "sf8d79bb622"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "his_voice_e261227",
@@ -2160,9 +1121,48 @@
         "sf40aee393a",
         "sf576a67135",
         "sf64c9496ec",
-        "sff25a9f482"
+        "sff25a9f482",
+        "s0ebecbc3b3",
+        "s1ba864e39c",
+        "s1d6d6d4698",
+        "s1db557bebf",
+        "s1dc688a628",
+        "s2d9ce2c5e2",
+        "s3995d6e769",
+        "s3b9f32f5d1",
+        "s3fab36c666",
+        "s42d0060211",
+        "s546d8134e2",
+        "s54b2b7d981",
+        "s65aef09d02",
+        "s93a8ea0667",
+        "sc7dafc293f",
+        "scccb208cb5",
+        "se26e9ff707"
       ],
-      "evolves": "his_voice"
+      "evolves": "his_voice",
+      "draft": {
+        "added": [
+          "s0ebecbc3b3",
+          "s1ba864e39c",
+          "s1d6d6d4698",
+          "s1db557bebf",
+          "s1dc688a628",
+          "s2d9ce2c5e2",
+          "s3995d6e769",
+          "s3b9f32f5d1",
+          "s3fab36c666",
+          "s42d0060211",
+          "s546d8134e2",
+          "s54b2b7d981",
+          "s65aef09d02",
+          "s93a8ea0667",
+          "sc7dafc293f",
+          "scccb208cb5",
+          "se26e9ff707"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "motion_fast_full_e261227",
@@ -2177,9 +1177,20 @@
         "s4f83d7ca23",
         "s5bdad3ff4f",
         "s5f2cb660d2",
-        "s7f2336a74a"
+        "s7f2336a74a",
+        "s07262b3b8d",
+        "s16a2265dad",
+        "s806482020a"
       ],
-      "evolves": "motion_fast_full"
+      "evolves": "motion_fast_full",
+      "draft": {
+        "added": [
+          "s07262b3b8d",
+          "s16a2265dad",
+          "s806482020a"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "new_brand_261227",
@@ -2210,9 +1221,40 @@
         "sc3633ee513",
         "sc637fd1b90",
         "scb13e71536",
-        "se4b69fa604"
+        "se4b69fa604",
+        "s03fe153b8e",
+        "s06fda188e7",
+        "s07ebc4d866",
+        "s226a886bf1",
+        "s247f4e2b4a",
+        "s41876a63c0",
+        "s699157d1ee",
+        "s7eb5664f9a",
+        "s7f526b0462",
+        "s9832539591",
+        "sa14416a92c",
+        "sad5b132848",
+        "sbafe20d201"
       ],
-      "near": "house_brand_e261123_e261126"
+      "near": "house_brand_e261123_e261126",
+      "draft": {
+        "added": [
+          "s03fe153b8e",
+          "s06fda188e7",
+          "s07ebc4d866",
+          "s226a886bf1",
+          "s247f4e2b4a",
+          "s41876a63c0",
+          "s699157d1ee",
+          "s7eb5664f9a",
+          "s7f526b0462",
+          "s9832539591",
+          "sa14416a92c",
+          "sad5b132848",
+          "sbafe20d201"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "new_edit_av_261227",
@@ -2258,9 +1300,186 @@
         "sbd1acdef89",
         "sd0e803885d",
         "sd552d799d3",
-        "se3fc3d56bc"
+        "se3fc3d56bc",
+        "s038fc8b398",
+        "s12b3ed2ac1",
+        "s139ad016e4",
+        "s16a16d0459",
+        "s1bc69a08a4",
+        "s1f63c88a89",
+        "s1fd11f570a",
+        "s20d3af44c3",
+        "s21b7deee70",
+        "s24360c136e",
+        "s2a45f11921",
+        "s34d7e76682",
+        "s350393e3c6",
+        "s37289e7afe",
+        "s3d435afa8e",
+        "s3db166db03",
+        "s3f3cce8a4d",
+        "s407979705d",
+        "s44b4771842",
+        "s46d5460369",
+        "s4a4e15e803",
+        "s4b580519e9",
+        "s56099d733f",
+        "s5b5b3546fb",
+        "s60a7efd322",
+        "s60d1e4dd05",
+        "s61501640cc",
+        "s616811cbe7",
+        "s639268e42e",
+        "s64c5908ccc",
+        "s65161622ce",
+        "s65c845c781",
+        "s67cb11a8a7",
+        "s67ceeba702",
+        "s6b1e3b9433",
+        "s6d471eb3c4",
+        "s6dd549ebd8",
+        "s6e9a47bfa5",
+        "s70876d2e26",
+        "s73624a9cb7",
+        "s765650ac22",
+        "s79d6a9609c",
+        "s7ae9ce21fa",
+        "s7bb8ef9c9a",
+        "s7bdc9ecac6",
+        "s82bf74d223",
+        "s849edf1520",
+        "s8bf459fdd7",
+        "s8c1074952a",
+        "s8d6d046616",
+        "s9563739fbd",
+        "s974551c8c6",
+        "s98d0b87491",
+        "s9cecc365d5",
+        "sa258eb256a",
+        "sa3dd0c9694",
+        "sa5109e44f8",
+        "sa69c28cd88",
+        "sa902a86233",
+        "saa55da106e",
+        "sadbd1eecd6",
+        "sb03e56da41",
+        "sb629ca0d08",
+        "sb6ecf749ed",
+        "sb9e1526606",
+        "sbb29aa5c32",
+        "sbb4e82fe69",
+        "sc19c679cf4",
+        "sc27806f469",
+        "sc7150cdea1",
+        "sc7b03af8a0",
+        "scb9f83d120",
+        "scc8c769186",
+        "sccb8d51c23",
+        "scf02fec255",
+        "sd185fa41d6",
+        "sd3fa8c99d4",
+        "sd496bdc686",
+        "sd67669b744",
+        "se01d1dc0c4",
+        "se035e68f92",
+        "se35f37a262",
+        "se5d6378265",
+        "se9729edea4",
+        "sea32fb62d1",
+        "sf0c0e3f67e"
       ],
-      "near": "new_layout_261202"
+      "near": "new_layout_261202",
+      "draft": {
+        "added": [
+          "s038fc8b398",
+          "s12b3ed2ac1",
+          "s139ad016e4",
+          "s16a16d0459",
+          "s1bc69a08a4",
+          "s1f63c88a89",
+          "s1fd11f570a",
+          "s20d3af44c3",
+          "s21b7deee70",
+          "s24360c136e",
+          "s2a45f11921",
+          "s34d7e76682",
+          "s350393e3c6",
+          "s37289e7afe",
+          "s3d435afa8e",
+          "s3db166db03",
+          "s3f3cce8a4d",
+          "s407979705d",
+          "s44b4771842",
+          "s46d5460369",
+          "s4a4e15e803",
+          "s4b580519e9",
+          "s56099d733f",
+          "s5b5b3546fb",
+          "s60a7efd322",
+          "s60d1e4dd05",
+          "s61501640cc",
+          "s616811cbe7",
+          "s639268e42e",
+          "s64c5908ccc",
+          "s65161622ce",
+          "s65c845c781",
+          "s67cb11a8a7",
+          "s67ceeba702",
+          "s6b1e3b9433",
+          "s6d471eb3c4",
+          "s6dd549ebd8",
+          "s6e9a47bfa5",
+          "s70876d2e26",
+          "s73624a9cb7",
+          "s765650ac22",
+          "s79d6a9609c",
+          "s7ae9ce21fa",
+          "s7bb8ef9c9a",
+          "s7bdc9ecac6",
+          "s82bf74d223",
+          "s849edf1520",
+          "s8bf459fdd7",
+          "s8c1074952a",
+          "s8d6d046616",
+          "s9563739fbd",
+          "s974551c8c6",
+          "s98d0b87491",
+          "s9cecc365d5",
+          "sa258eb256a",
+          "sa3dd0c9694",
+          "sa5109e44f8",
+          "sa69c28cd88",
+          "sa902a86233",
+          "saa55da106e",
+          "sadbd1eecd6",
+          "sb03e56da41",
+          "sb629ca0d08",
+          "sb6ecf749ed",
+          "sb9e1526606",
+          "sbb29aa5c32",
+          "sbb4e82fe69",
+          "sc19c679cf4",
+          "sc27806f469",
+          "sc7150cdea1",
+          "sc7b03af8a0",
+          "scb9f83d120",
+          "scc8c769186",
+          "sccb8d51c23",
+          "scf02fec255",
+          "sd185fa41d6",
+          "sd3fa8c99d4",
+          "sd496bdc686",
+          "sd67669b744",
+          "se01d1dc0c4",
+          "se035e68f92",
+          "se35f37a262",
+          "se5d6378265",
+          "se9729edea4",
+          "sea32fb62d1",
+          "sf0c0e3f67e"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "new_packaging_261227",
@@ -2285,9 +1504,44 @@
         "scd00c3e16e",
         "sd134e3e12e",
         "sd28c5be9f0",
-        "se95d0fd170"
+        "se95d0fd170",
+        "s03c11fddbe",
+        "s16940f423c",
+        "s1e9883d939",
+        "s47f6d8e773",
+        "s53720acb5a",
+        "s62e29fca7e",
+        "s6d8985030c",
+        "s86b28843d1",
+        "s99f58edd06",
+        "sac1ea398c8",
+        "sb45aef7fcb",
+        "sbaa67b9f34",
+        "scefde4cc00",
+        "sd5b97ae8e1",
+        "sedfe837203"
       ],
-      "near": "covers_personality_e261224"
+      "near": "covers_personality_e261224",
+      "draft": {
+        "added": [
+          "s03c11fddbe",
+          "s16940f423c",
+          "s1e9883d939",
+          "s47f6d8e773",
+          "s53720acb5a",
+          "s62e29fca7e",
+          "s6d8985030c",
+          "s86b28843d1",
+          "s99f58edd06",
+          "sac1ea398c8",
+          "sb45aef7fcb",
+          "sbaa67b9f34",
+          "scefde4cc00",
+          "sd5b97ae8e1",
+          "sedfe837203"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "new_process_261227",
@@ -2308,9 +1562,490 @@
         "s99095e3258",
         "s9c56b1958d",
         "sda2514228d",
-        "se97fce833b"
+        "se97fce833b",
+        "s00d34b1bfe",
+        "s012b9d3730",
+        "s025a945f28",
+        "s04a07dea97",
+        "s079aa6555c",
+        "s099fd29a4b",
+        "s0b4f51504c",
+        "s0d90d71375",
+        "s0d9e259753",
+        "s0e5cbeb973",
+        "s0fdeba76f2",
+        "s10bd3dbc6c",
+        "s1112dd360d",
+        "s12019779e3",
+        "s123402c8d7",
+        "s12937a0033",
+        "s12ebbbd1ef",
+        "s131ca363bd",
+        "s13a5bf9f31",
+        "s142269b093",
+        "s1679eac005",
+        "s16c2ebd150",
+        "s1a53e7e7ee",
+        "s1b9b9a5e51",
+        "s1c3b0fe6f0",
+        "s1d075448bd",
+        "s1dfac1eacb",
+        "s21908219f3",
+        "s21cc73aaae",
+        "s21d6430f69",
+        "s24f48d45fe",
+        "s2667b5fcc3",
+        "s28f21f65ad",
+        "s29bae0dbdc",
+        "s2b023934f4",
+        "s2b48aa87b1",
+        "s2dc9707788",
+        "s2de0607d23",
+        "s2de122e11a",
+        "s2f3799d490",
+        "s2fb699e2a9",
+        "s30973f7d76",
+        "s3285d0af8f",
+        "s32d64e6134",
+        "s342eaf4d45",
+        "s35a9fa18f2",
+        "s37dd411431",
+        "s3805273e52",
+        "s3824287d12",
+        "s383d0d8339",
+        "s38d746673b",
+        "s39114fc5ad",
+        "s3924fe327d",
+        "s39da24ccf3",
+        "s3a291ca227",
+        "s3a9dae466e",
+        "s3b36dc02ec",
+        "s3b50062c42",
+        "s3bfa532d8e",
+        "s3c1fa92b8b",
+        "s3df475f11d",
+        "s3e32c2731e",
+        "s40443f5ac3",
+        "s41faddca3d",
+        "s42ec0d3166",
+        "s43dee8648b",
+        "s448f98967f",
+        "s44f89674e4",
+        "s48d7ad730f",
+        "s4951b8ec06",
+        "s49830ddd26",
+        "s4c8d880846",
+        "s4d5ca07f88",
+        "s4f515791e1",
+        "s4fd0e3c20d",
+        "s50566d34be",
+        "s5064df3dcb",
+        "s5101c807c3",
+        "s513413c012",
+        "s53744ea42e",
+        "s5437e24561",
+        "s55539b93d9",
+        "s56dc8c4774",
+        "s580c13364a",
+        "s598f88ee26",
+        "s59e7c66f4e",
+        "s5aee01dc87",
+        "s5c1f2cea59",
+        "s5c3f622b91",
+        "s5d31963966",
+        "s5ea62fd0b2",
+        "s5f15e0297c",
+        "s5fa5712f53",
+        "s614f12e3ab",
+        "s62c09e1a3c",
+        "s63b456d91c",
+        "s6410002b1e",
+        "s647cba14cc",
+        "s654d5c85c2",
+        "s6556db5afd",
+        "s66eee1bb44",
+        "s697aec81c9",
+        "s6a8142d9da",
+        "s6b5e0537e6",
+        "s6dfc63ba13",
+        "s6e17e96cfd",
+        "s6e35e65fc6",
+        "s6e38ed9182",
+        "s6edb5d06df",
+        "s6ff8337153",
+        "s7089ec7779",
+        "s72224ac470",
+        "s72d85ac617",
+        "s72e6537a00",
+        "s735dc61ecd",
+        "s73dff1c745",
+        "s746fbd4b7a",
+        "s7511f1f29d",
+        "s766ad7cb22",
+        "s776678c86b",
+        "s7780417a27",
+        "s77c7df9aa2",
+        "s783ae343b8",
+        "s79cc505b23",
+        "s7a97500129",
+        "s7b11dc167c",
+        "s7c0ffdbd94",
+        "s7d6467a63c",
+        "s7e87425d31",
+        "s80e6d61270",
+        "s80ef6c9f13",
+        "s819ec338a9",
+        "s8536f46cd8",
+        "s864ce391d9",
+        "s86c8d515d2",
+        "s8b9d9a89b9",
+        "s8d3cea9526",
+        "s8e1090d7ab",
+        "s8e42234c11",
+        "s8fdf4288d8",
+        "s900441d9d0",
+        "s91111d6b0d",
+        "s913618ee7c",
+        "s9221f26e0b",
+        "s92dcccfb9e",
+        "s95d352ffa6",
+        "s95fe915bf1",
+        "s984b03e225",
+        "s9984458b4e",
+        "s9a045e5797",
+        "s9ba46a969a",
+        "s9d13bb873f",
+        "s9e05416c33",
+        "s9e939ac915",
+        "s9eb354552c",
+        "s9f91601ba1",
+        "sa0a4f5bb6f",
+        "sa4b21c4597",
+        "sa4d2852c1e",
+        "sa5a4b02c3b",
+        "sa8e94d0de5",
+        "sa98a721538",
+        "saa0a836989",
+        "saeddd5c2e5",
+        "saf80f59828",
+        "sb263f3b7dd",
+        "sb42604af58",
+        "sb5acdb84cf",
+        "sb5fde33d6a",
+        "sb6a3a5de28",
+        "sb6e739ba8a",
+        "sb7824acfde",
+        "sb9138813ca",
+        "sb94e123a55",
+        "sba63d95787",
+        "sbb0ea44002",
+        "sbb498bd298",
+        "sbc7000651d",
+        "sbcd17506bf",
+        "sbfde8c23e9",
+        "sc036258f2a",
+        "sc100bd6730",
+        "sc3466b5fe1",
+        "sc36e0ed3c8",
+        "sc37828832b",
+        "sc64c555ef4",
+        "sc677f5bd3b",
+        "sc67c18629c",
+        "sc6ba558a70",
+        "sca0ba4e090",
+        "sca1aaf3015",
+        "scaa7cd5c9c",
+        "scd457636d1",
+        "scd58288287",
+        "scdb993cd1f",
+        "sce3dcc1349",
+        "sce76e7d5e3",
+        "scf328281c5",
+        "sd835686dc5",
+        "sd9d0adddfe",
+        "sdbd12c5605",
+        "sdc032ac619",
+        "sdc87b94c6c",
+        "sdeaf9be5c5",
+        "sdfa4ba1b7f",
+        "se001de5aab",
+        "se287694b9b",
+        "se2c4bf8acd",
+        "se2ed9a6743",
+        "se63f91bbbe",
+        "se6efc3b31b",
+        "se6fc2e496e",
+        "se775f65dfb",
+        "se7f2126166",
+        "se846a19f51",
+        "se86341026c",
+        "se8c333ef28",
+        "se995579f33",
+        "seafe1b58d9",
+        "seb229b6be5",
+        "seb714eb4f7",
+        "seef484fd78",
+        "sf0ed6adcb2",
+        "sf1ef6c1f19",
+        "sf27ef73fcc",
+        "sf2fa6c08b4",
+        "sf3af37ce19",
+        "sf51b7543dd",
+        "sf8c303ba2f",
+        "sf8ff4bbd63",
+        "sfae133926f",
+        "sfbdb8668a3",
+        "sfc478dc42d",
+        "sfcbd941b94",
+        "sfcfd3463e6",
+        "sfdb0d18b9f",
+        "sfe1d1697d5",
+        "sfe825de39b"
       ],
-      "near": "new_process_261123"
+      "near": "new_process_261123",
+      "draft": {
+        "added": [
+          "s00d34b1bfe",
+          "s012b9d3730",
+          "s025a945f28",
+          "s04a07dea97",
+          "s079aa6555c",
+          "s099fd29a4b",
+          "s0b4f51504c",
+          "s0d90d71375",
+          "s0d9e259753",
+          "s0e5cbeb973",
+          "s0fdeba76f2",
+          "s10bd3dbc6c",
+          "s1112dd360d",
+          "s12019779e3",
+          "s123402c8d7",
+          "s12937a0033",
+          "s12ebbbd1ef",
+          "s131ca363bd",
+          "s13a5bf9f31",
+          "s142269b093",
+          "s1679eac005",
+          "s16c2ebd150",
+          "s1a53e7e7ee",
+          "s1b9b9a5e51",
+          "s1c3b0fe6f0",
+          "s1d075448bd",
+          "s1dfac1eacb",
+          "s21908219f3",
+          "s21cc73aaae",
+          "s21d6430f69",
+          "s24f48d45fe",
+          "s2667b5fcc3",
+          "s28f21f65ad",
+          "s29bae0dbdc",
+          "s2b023934f4",
+          "s2b48aa87b1",
+          "s2dc9707788",
+          "s2de0607d23",
+          "s2de122e11a",
+          "s2f3799d490",
+          "s2fb699e2a9",
+          "s30973f7d76",
+          "s3285d0af8f",
+          "s32d64e6134",
+          "s342eaf4d45",
+          "s35a9fa18f2",
+          "s37dd411431",
+          "s3805273e52",
+          "s3824287d12",
+          "s383d0d8339",
+          "s38d746673b",
+          "s39114fc5ad",
+          "s3924fe327d",
+          "s39da24ccf3",
+          "s3a291ca227",
+          "s3a9dae466e",
+          "s3b36dc02ec",
+          "s3b50062c42",
+          "s3bfa532d8e",
+          "s3c1fa92b8b",
+          "s3df475f11d",
+          "s3e32c2731e",
+          "s40443f5ac3",
+          "s41faddca3d",
+          "s42ec0d3166",
+          "s43dee8648b",
+          "s448f98967f",
+          "s44f89674e4",
+          "s48d7ad730f",
+          "s4951b8ec06",
+          "s49830ddd26",
+          "s4c8d880846",
+          "s4d5ca07f88",
+          "s4f515791e1",
+          "s4fd0e3c20d",
+          "s50566d34be",
+          "s5064df3dcb",
+          "s5101c807c3",
+          "s513413c012",
+          "s53744ea42e",
+          "s5437e24561",
+          "s55539b93d9",
+          "s56dc8c4774",
+          "s580c13364a",
+          "s598f88ee26",
+          "s59e7c66f4e",
+          "s5aee01dc87",
+          "s5c1f2cea59",
+          "s5c3f622b91",
+          "s5d31963966",
+          "s5ea62fd0b2",
+          "s5f15e0297c",
+          "s5fa5712f53",
+          "s614f12e3ab",
+          "s62c09e1a3c",
+          "s63b456d91c",
+          "s6410002b1e",
+          "s647cba14cc",
+          "s654d5c85c2",
+          "s6556db5afd",
+          "s66eee1bb44",
+          "s697aec81c9",
+          "s6a8142d9da",
+          "s6b5e0537e6",
+          "s6dfc63ba13",
+          "s6e17e96cfd",
+          "s6e35e65fc6",
+          "s6e38ed9182",
+          "s6edb5d06df",
+          "s6ff8337153",
+          "s7089ec7779",
+          "s72224ac470",
+          "s72d85ac617",
+          "s72e6537a00",
+          "s735dc61ecd",
+          "s73dff1c745",
+          "s746fbd4b7a",
+          "s7511f1f29d",
+          "s766ad7cb22",
+          "s776678c86b",
+          "s7780417a27",
+          "s77c7df9aa2",
+          "s783ae343b8",
+          "s79cc505b23",
+          "s7a97500129",
+          "s7b11dc167c",
+          "s7c0ffdbd94",
+          "s7d6467a63c",
+          "s7e87425d31",
+          "s80e6d61270",
+          "s80ef6c9f13",
+          "s819ec338a9",
+          "s8536f46cd8",
+          "s864ce391d9",
+          "s86c8d515d2",
+          "s8b9d9a89b9",
+          "s8d3cea9526",
+          "s8e1090d7ab",
+          "s8e42234c11",
+          "s8fdf4288d8",
+          "s900441d9d0",
+          "s91111d6b0d",
+          "s913618ee7c",
+          "s9221f26e0b",
+          "s92dcccfb9e",
+          "s95d352ffa6",
+          "s95fe915bf1",
+          "s984b03e225",
+          "s9984458b4e",
+          "s9a045e5797",
+          "s9ba46a969a",
+          "s9d13bb873f",
+          "s9e05416c33",
+          "s9e939ac915",
+          "s9eb354552c",
+          "s9f91601ba1",
+          "sa0a4f5bb6f",
+          "sa4b21c4597",
+          "sa4d2852c1e",
+          "sa5a4b02c3b",
+          "sa8e94d0de5",
+          "sa98a721538",
+          "saa0a836989",
+          "saeddd5c2e5",
+          "saf80f59828",
+          "sb263f3b7dd",
+          "sb42604af58",
+          "sb5acdb84cf",
+          "sb5fde33d6a",
+          "sb6a3a5de28",
+          "sb6e739ba8a",
+          "sb7824acfde",
+          "sb9138813ca",
+          "sb94e123a55",
+          "sba63d95787",
+          "sbb0ea44002",
+          "sbb498bd298",
+          "sbc7000651d",
+          "sbcd17506bf",
+          "sbfde8c23e9",
+          "sc036258f2a",
+          "sc100bd6730",
+          "sc3466b5fe1",
+          "sc36e0ed3c8",
+          "sc37828832b",
+          "sc64c555ef4",
+          "sc677f5bd3b",
+          "sc67c18629c",
+          "sc6ba558a70",
+          "sca0ba4e090",
+          "sca1aaf3015",
+          "scaa7cd5c9c",
+          "scd457636d1",
+          "scd58288287",
+          "scdb993cd1f",
+          "sce3dcc1349",
+          "sce76e7d5e3",
+          "scf328281c5",
+          "sd835686dc5",
+          "sd9d0adddfe",
+          "sdbd12c5605",
+          "sdc032ac619",
+          "sdc87b94c6c",
+          "sdeaf9be5c5",
+          "sdfa4ba1b7f",
+          "se001de5aab",
+          "se287694b9b",
+          "se2c4bf8acd",
+          "se2ed9a6743",
+          "se63f91bbbe",
+          "se6efc3b31b",
+          "se6fc2e496e",
+          "se775f65dfb",
+          "se7f2126166",
+          "se846a19f51",
+          "se86341026c",
+          "se8c333ef28",
+          "se995579f33",
+          "seafe1b58d9",
+          "seb229b6be5",
+          "seb714eb4f7",
+          "seef484fd78",
+          "sf0ed6adcb2",
+          "sf1ef6c1f19",
+          "sf27ef73fcc",
+          "sf2fa6c08b4",
+          "sf3af37ce19",
+          "sf51b7543dd",
+          "sf8c303ba2f",
+          "sf8ff4bbd63",
+          "sfae133926f",
+          "sfbdb8668a3",
+          "sfc478dc42d",
+          "sfcbd941b94",
+          "sfcfd3463e6",
+          "sfdb0d18b9f",
+          "sfe1d1697d5",
+          "sfe825de39b"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "new_whole_cut_261227",
@@ -2319,9 +2054,26 @@
       "check": "Watch the full cut and check that caption style, motion style and the way it was shot all feel like one coherent design language, not a mix of competing loud treatments.",
       "members": [
         "s100652f299",
-        "s4203c9e001"
+        "s4203c9e001",
+        "s24b05b1556",
+        "sac68112fe9",
+        "sc30f41a93b",
+        "sc4f13fa353",
+        "sdcd3002d0e",
+        "se65cec14df"
       ],
-      "near": "new_whole_cut_261220"
+      "near": "new_whole_cut_261220",
+      "draft": {
+        "added": [
+          "s24b05b1556",
+          "sac68112fe9",
+          "sc30f41a93b",
+          "sc4f13fa353",
+          "sdcd3002d0e",
+          "se65cec14df"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "real_evidence_e261227",
@@ -2346,9 +2098,34 @@
         "sc6238eef6f",
         "sebed854834",
         "sf70db3b1bb",
-        "sfe4a641317"
+        "sfe4a641317",
+        "s1981076b48",
+        "s332f38721f",
+        "s46be9e8aa5",
+        "s47b03e1eee",
+        "s699a80a872",
+        "s98153b585a",
+        "s9fe26fef52",
+        "saab5a6101c",
+        "sfc49872456",
+        "sfcbfc4a498"
       ],
-      "evolves": "real_evidence"
+      "evolves": "real_evidence",
+      "draft": {
+        "added": [
+          "s1981076b48",
+          "s332f38721f",
+          "s46be9e8aa5",
+          "s47b03e1eee",
+          "s699a80a872",
+          "s98153b585a",
+          "s9fe26fef52",
+          "saab5a6101c",
+          "sfc49872456",
+          "sfcbfc4a498"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "shape_e261227",
@@ -2370,9 +2147,38 @@
         "sd0b6bc90eb",
         "sf5458bc795",
         "sf7c7573de9",
-        "sf94a5a9079"
+        "sf94a5a9079",
+        "s166666f8d4",
+        "s253427953d",
+        "s28a3a5be48",
+        "s5074f4924e",
+        "s55ceca433d",
+        "s5aa43fd4cc",
+        "s5dae43ecd2",
+        "s693cb5c24c",
+        "s9be57c62be",
+        "sa73066462e",
+        "safe26c7570",
+        "se09aca9d0e"
       ],
-      "evolves": "shape"
+      "evolves": "shape",
+      "draft": {
+        "added": [
+          "s166666f8d4",
+          "s253427953d",
+          "s28a3a5be48",
+          "s5074f4924e",
+          "s55ceca433d",
+          "s5aa43fd4cc",
+          "s5dae43ecd2",
+          "s693cb5c24c",
+          "s9be57c62be",
+          "sa73066462e",
+          "safe26c7570",
+          "se09aca9d0e"
+        ],
+        "as_of": "2026-12-31"
+      }
     },
     {
       "key": "words_add_e261227",
@@ -2398,9 +2204,50 @@
         "sc4a78270ea",
         "sca456026d0",
         "sd9c4513f99",
-        "sf4ea7d262a"
+        "sf4ea7d262a",
+        "s1282ff98a5",
+        "s299453151c",
+        "s2d61bb5d9f",
+        "s62f734b1b3",
+        "s734ada4d81",
+        "s83a4f1d932",
+        "s8c158404ea",
+        "s926d5988da",
+        "s9419d685d1",
+        "s956662af6d",
+        "sacbaefa14a",
+        "sc221553e65",
+        "sd4a0886c11",
+        "se04ccf3df6",
+        "se12cf1addb",
+        "se1623dd349",
+        "se6219ce67b",
+        "sf074c3bf07"
       ],
-      "evolves": "words_add"
+      "evolves": "words_add",
+      "draft": {
+        "added": [
+          "s1282ff98a5",
+          "s299453151c",
+          "s2d61bb5d9f",
+          "s62f734b1b3",
+          "s734ada4d81",
+          "s83a4f1d932",
+          "s8c158404ea",
+          "s926d5988da",
+          "s9419d685d1",
+          "s956662af6d",
+          "sacbaefa14a",
+          "sc221553e65",
+          "sd4a0886c11",
+          "se04ccf3df6",
+          "se12cf1addb",
+          "se1623dd349",
+          "se6219ce67b",
+          "sf074c3bf07"
+        ],
+        "as_of": "2026-12-31"
+      }
     }
   ],
   "operating": {
@@ -2710,6 +2557,426 @@
       "key": "new_whole_cut_261224",
       "title": "New: whole cut (week of 2026-12-24)",
       "why": "every member was retired by a newer floor"
+    },
+    {
+      "key": "clean_picture_e261118",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-11-18)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "covers_personality_e261118",
+      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-11-18)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "frame_whole_e261118",
+      "title": "Every element whole, apart, and filling the frame (adds to Composed frames) (evolution, week of 2026-11-18)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "sound_bed_voice_e261118",
+      "title": "A steady bed that fits the piece, and a treated voice (adds to Always a music bed) (evolution, week of 2026-11-18)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clean_picture_e261119",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-11-19)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261119",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-19)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261119",
+      "title": "New: process (week of 2026-11-19)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261119",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-11-19)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261123",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "motion_fast_full_e261123",
+      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261123",
+      "title": "New: process (week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "real_evidence_e261123",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261123",
+      "title": "Hook first, one story, one close (evolution, week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261123",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-11-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261126",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "covers_personality_e261126",
+      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261126",
+      "title": "New: edit av (week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261126",
+      "title": "New: layout (week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261126",
+      "title": "New: process (week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_whole_cut_261126",
+      "title": "New: whole cut (week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "real_evidence_e261126",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261126",
+      "title": "Hook first, one story, one close (evolution, week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261126",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-11-26)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261127",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "his_voice_e261127",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261127",
+      "title": "New: edit av (week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261127",
+      "title": "New: layout (week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_packaging_261127",
+      "title": "New: packaging (week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261127",
+      "title": "New: process (week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_whole_cut_261127",
+      "title": "New: whole cut (week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261127",
+      "title": "Hook first, one story, one close (evolution, week of 2026-11-27)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261202",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "his_voice_e261202",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_brand_261202",
+      "title": "New: brand (week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261202",
+      "title": "New: edit av (week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261202",
+      "title": "New: layout (week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261202",
+      "title": "New: process (week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "real_evidence_e261202",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261202",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-02)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "covers_personality_e261203",
+      "title": "Covers with the house's personality, for every crop (evolution, week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261203",
+      "title": "New: edit av (week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261203",
+      "title": "New: layout (week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261203",
+      "title": "New: process (week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_unclear_copy_261203",
+      "title": "New: unclear copy (week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261203",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261203",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-03)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "motion_fast_full_e261205",
+      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261205",
+      "title": "New: edit av (week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261205",
+      "title": "New: layout (week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_packaging_261205",
+      "title": "New: packaging (week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261205",
+      "title": "New: process (week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261205",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-05)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clean_picture_e261220",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "his_voice_e261220",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261220",
+      "title": "New: edit av (week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261220",
+      "title": "New: layout (week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_packaging_261220",
+      "title": "New: packaging (week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261220",
+      "title": "New: process (week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_whole_cut_261220",
+      "title": "New: whole cut (week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261220",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-20)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clean_picture_e261223",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261223",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "his_voice_e261223",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "motion_fast_full_e261223",
+      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_brand_261223",
+      "title": "New: brand (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261223",
+      "title": "New: edit av (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261223",
+      "title": "New: layout (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_packaging_261223",
+      "title": "New: packaging (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261223",
+      "title": "New: process (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_whole_cut_261223",
+      "title": "New: whole cut (week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "real_evidence_e261223",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261223",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261223",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-23)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clean_picture_e261224",
+      "title": "A clean picture and seamless joins (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "clear_on_one_hearing_e261224",
+      "title": "Every line clear on one hearing (adds to Words a stranger and a 12-year-old follow) (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "his_voice_e261224",
+      "title": "Scripts are his spoken words, with personality (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "motion_fast_full_e261224",
+      "title": "Motion that is fast, full and always moving (adds to Motion that explains) (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_brand_261224",
+      "title": "New: brand (week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_edit_av_261224",
+      "title": "New: edit av (week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_layout_261224",
+      "title": "New: layout (week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "new_process_261224",
+      "title": "New: process (week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "real_evidence_e261224",
+      "title": "Real, dated evidence, never clipart (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "shape_e261224",
+      "title": "Hook first, one story, one close (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
+    },
+    {
+      "key": "words_add_e261224",
+      "title": "On-screen words add, never repeat (evolution, week of 2026-12-24)",
+      "why": "its question was folded into a newer one"
     }
   ]
 }
