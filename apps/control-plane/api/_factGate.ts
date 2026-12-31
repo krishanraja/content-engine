@@ -472,6 +472,12 @@ export function quotesFail(quotes: Array<string | null> | null, sourcesText: str
   return checkPassages(quotes, sourcesText, claim, sourceBodies(sourcesText).map(sourceWords))
 }
 
+/** Whether an on-file note says the checker's own passage did not hold: the words quotesFail returns, which the on-file
+ *  check puts first in its note (fact-check.ts onFile). Tested against quotesFail itself, so the two cannot drift. */
+export function quoteFailed(note: unknown): boolean {
+  return typeof note === 'string' && /^(?:no passage long enough to trust|passage not found word for word in the sources|the passages do not carry )/.test(note)
+}
+
 function checkPassages(quotes: Array<string | null> | null, sourcesText: string, claim: string, src: string[]): string | null {
   // A passage too short to trust is dropped, never counted: one run failed a
   // correct claim because the checker added the heading "## GPT-5" as a

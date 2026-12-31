@@ -756,6 +756,7 @@ OpenAI text-embedding-3-small. Used for two purposes:
 - `function passageWords(s: string): string`
 - `function sourceWords(s: string): string`
 - `function quotesFail(quotes: Array<string | null> | null, sourcesText: string, claim: string): string | null`
+- `function quoteFailed(note: unknown): boolean`
 - `function inOrder(passage: string, text: string): boolean`
 - `function quoteHolds(quote: string | null, sourcesText: string, claim: string): boolean`
 - `function resolveLeftovers( leftovers: Claim[], answers: Array<{ i: number; claims: Array<{ claim: string; kind: string …`
@@ -4218,6 +4219,19 @@ What the Drive scan decides, with no Drive, no model and no database.
 - `export default withContentRun('judge_sweep', handler)`
 - `const config`
 
+### `apps/control-plane/api/learning/_calibration.ts`
+
+- `interface OutcomeRow`
+- `interface LedgerDecision`
+- `interface PanelRun`
+- `interface Verdict`
+- `interface PieceDecision`
+- `function pieceDecisions(outcomes: OutcomeRow[], ledger: LedgerDecision[]): PieceDecision[]`
+- `function settledRun(d: PieceDecision, runs: PanelRun[]): PanelRun | null`
+- `function calibrationRows(settled: Array<{ decision: PieceDecision; run: PanelRun }>, verdicts: Verdict[]): CalibrationR…`
+- `interface Calibration`
+- `async function readCalibration(db: Pick<SupabaseClient, 'from'>): Promise<Calibration>`
+
 ### `apps/control-plane/api/learning/_patterns.ts`
 
 What the compiler looks for, as pure functions.
@@ -5280,6 +5294,17 @@ After the daily edition is saved, makeyourmindup.ai is asked to tell IndexNow th
 - `const BATCH`
 - `const EDITORIAL_WINDOW_MS`
 - `async function writeEdition(rows: Candidate[], now: number = Date.now()): Promise<Edition>`
+
+### `apps/control-plane/lib/hub/factRefusal.ts`
+
+- `const REFUSAL_CAUSES`
+- `type RefusalCause = typeof REFUSAL_CAUSES[number]`
+- `type RefusedClaim`
+- `type FactRefusal`
+- `function claimStanding(c: CheckedClaim, why: string, news: string): 'fact' | 'held' | 'unresolved' | 'failed'`
+- `function refusalCause(fact: FactCheck | null, body: string, why: string): RefusalCause`
+- `const MAX_CLAIMS`
+- `function factRefusal(fact: FactCheck | null, item: { headline: string; dek: string; why: string }, body: string, error?…`
 
 ### `apps/control-plane/lib/hub/feeds.ts`
 
