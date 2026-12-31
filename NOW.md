@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- The standards check-in of 2026-12-31 grouped the new floor standards; config/floor-groups.json holds 66 groups. A new group is filed as a proposal for Krish only when no proposal for the same group still waits on his answer; otherwise its standards are recorded on that group's draft. (2026-12-31)
 - Every recording the engine places on its piece from now on also gets its words and an Edit by words page (`recording_match.py --editor`), and the board view carries it as `word_edits` (contract 1.43.0). Control Centre draws the button. What Krish saves there rides in the piece's production prompt as final. Not yet tried on a real recording. (2026-12-31)
 - Two tools are added after recording. The transcript editor is a page Krish opens in his browser to strike words from a recording; the existing cutter then makes the cut, only in clean gaps. The Shorts finder shortlists the stretches of a long cut that could stand alone, and the picked one feeds the video engine or the snackable cutter. Tested on a made recording and on real word timings from November; no real recording has been cut and no Short published with either yet. (2026-12-30)
 - The planner and drafting brief preserve the original Future date on a delayed transfer. The idea date still controls admission to the weekly pool. Existing records without a separate timestamp keep their original behaviour. (2026-12-30)
@@ -44,21 +45,17 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 - Routed conditional reporting questions through weekly planning and private draft context. (2026-12-30)
 - The planner source comments document the primary counts read, the limited proxy fallback and separate evidence checks. (2026-12-30)
 - The weekly planning guide now connects Observatory counts, questions, revisions and treatments to the existing source checks for all twelve formats. (2026-12-30)
-- The weekly planner follows open questions, evidence revisions and distinct treatments across formats. Overturned premises stay out of the pool. (2026-12-30)
-- Mapped four Drive files and 110 references to six News Bill pairings. The Control Centre Content tab saves both layers in one press. Matching presenter briefs include framing and delivery notes. Quiet remains the default. (2026-12-30)
-- Sunday receives both original links and the existing Observatory idea once, with the competing explanation and the decision to check. Content approval stays with Krish. (2026-12-30)
 - **ve is the video engine on main; quick-edit stays the fallback until ve passes Phase 3**, at 0 of 3 counted cuts (`docs/ve/STATUS.md`, "Phase 3 count", dated 14 Nov 2026 and still 0 when read back on 2026-12-20). Procedure: `docs/ve/ENGINE.md` and `docs/ve/RUNBOOK.md`; `ve render` refuses a whole cut until he presses Approve proof. (2026-12-20)
 
 ## What changed recently
 
 - 2026-12-31 Edit by words reaches the board: Krish asked to "add the Edit by words button to Control Centre". Only an edit saved from the board under his sign-in counts, since a session can write any name (PR #1308).
-- 2026-12-30 `scripts/post-pack/edit_cut.py` now cuts words removed from the very start or end of a take cleanly; before, a trace of them could stay in. `ws` moved to 8.23.4, which fixes two security advisories published on 30 December that were stopping every merge.
-Older lines: `docs/history/2026-12-31-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
+Older lines: `docs/history/2026-12-31-NOW-moved-2.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-31): When Krish's next recording is placed on its piece, open Edit by words on its card, save one edit, and check the cut takes out exactly those words.
+- Next (2026-12-31): Krish answers the new items on the standards check-in page.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
