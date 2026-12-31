@@ -1,5 +1,0 @@
-Status: The research search and its answers are live, and both switches (RESEARCH_ASK, RESEARCH_CHUNKS_BACKFILL) are on with Krish's yes of 31 December. The first real question read one of its eight passages, because a document made of headings and lists was cut as one piece and stored JSON records took the other places. A long list is now cut between its items, each shown with the line it stands under, and the answer looks past stored data. On 239 documents drawn from the live library, 83% of the characters were in pieces too long to read before; of the text that is not stored data, 16% still is. How often the chosen sentence is the right one is not measured.
-Next: Write 20 questions Krish would really ask of the library, run them on the live route, and have Krish mark each answer right or wrong.
-Changed: apps/control-plane/api/_sentences.ts, apps/control-plane/api/_researchAnswer.ts, apps/control-plane/api/research-library/ask.ts, tests/control-plane/research-ask.test.ts
-
-North Star check (2026-12-31): holds.
