@@ -235,6 +235,9 @@ answer. It is made only of whole sentences from those passages, at most eight, e
 and the one after, the document's title, the day it was filed here, a link to the stored document and, when one is on file,
 the page it was copied from. A model chooses the sentences by id and writes no word of the answer: an id that was not sent
 to it is dropped, and anything else in its reply is not read (`api/_researchAnswer.ts`). With none chosen it says `answered: false` and why.
+The search looks at up to 20 matches and passes over those with nothing to quote, such as a stored JSON record, until it has
+the number asked for; `passed_over` counts them. On 239 documents drawn from the live library on 31 December, 83% of the
+characters were in pieces too long to read before this. Of the text that is not stored data, 16% still is.
 Each passage in that reply has `not_read`: `too_long` when the model could not be sent it, `part_too_long` when a part of it
 was left out, `no_room` when the read was full (it takes about 40,000 characters), and null when all of it fits
 in a read. The marks are worked out before anything is sent, so null does not say that a model read the passage: with
@@ -245,14 +248,16 @@ Every answer carries a note that these are the sources' words, that a model chos
 checks that a sentence answers the question, so read it with its neighbours. A document that is itself a research note
 gives the note's words, not those of the pages behind it.
 Sentences are cut by `api/_sentences.ts`, which keeps the larger piece in any doubt (abbreviations, figures, quotations,
-brackets, lists, the number in "Item 1." or "Note 3."), so a piece can hold several sentences. It
-knows an abbreviation from a list, or by its form (no vowel, a stop inside it, or at most three letters with a capital), so
+brackets, short lists, the number in "Item 1." or "Note 3."), so a piece can hold several sentences. A list or table past 600 characters is cut between its items, and each item
+comes with `under`, the line it stands under (for a table, the header row too): read them together, because an item under
+"These are false:" says the opposite of its own words. A fenced block of code or data stays whole.
+It knows an abbreviation from a list, or by its form (no vowel, a stop inside it, or at most three letters with a capital), so
 it can still cut after another one. It can also cut after the number when the word for a part is shortened
 or not on its list, as in "Fig. 2.", "Sec. 3." or "Clause 4.", so the number and its title become two pieces. A piece over
 6,000 characters is left out whole: on the 424 public pages of the check below that is 87 of 36,489 pieces, with 25% of the characters, most of them in one data file.
 The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
-which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
-is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it
+which Krish turned on, with `RESEARCH_CHUNKS_BACKFILL`, on 31 December 2026. The search is in migration
+`20270103090000_research_passages.sql`, applied the same day. To question a new document, file its text first with `add_piece_material`; it
 is searched by words at once. A PDF or Word file kept in the bucket is not searched, because nothing takes its text out.
 
 How often the right passage comes back is measured by `npx tsx scripts/eval/retrieval.ts` in `apps/control-plane`: 32

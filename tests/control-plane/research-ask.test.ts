@@ -12,7 +12,7 @@ delete process.env.RESEARCH_ASK
 
 const { createAskHandler, askSwitchedOn } = await import('../../apps/control-plane/api/research-library/ask.js')
 const { questionTerms, rankByWords, joinRanks, searchPassages, supabasePassageStore, PER_DOCUMENT } = await import('../../apps/control-plane/api/_researchPassages.js')
-const { answerFrom, passagesToRead, ANSWER_MAX_CHARS, ANSWER_MAX_SENTENCES, ANSWER_NOTE, SENTENCE_MAX_CHARS } = await import('../../apps/control-plane/api/_researchAnswer.js')
+const { answerFrom, passagesToRead, readablePassages, ANSWER_MAX_CHARS, ANSWER_MAX_SENTENCES, ANSWER_NOTE, SENTENCE_MAX_CHARS } = await import('../../apps/control-plane/api/_researchAnswer.js')
 const { splitSentences } = await import('../../apps/control-plane/api/_sentences.js')
 const { embedPending } = await import('../../apps/control-plane/api/_researchChunks.js')
 const { corpusOf, memoryStore, rankOfRight, runInMemory, summarise } = await import('../../apps/control-plane/scripts/eval/retrieval.js')
@@ -88,9 +88,9 @@ describe('an answer over many documents', () => {
     const { body } = await call({ ...on, db: async () => db(calls), chat: says({ answered: true, sentences: ['1.2', '2.1'] }) }, ask(LEASE))
     expect(body).toMatchObject({ answered: true, why: null, dropped: 0, searched_by: ['words', 'meaning'], cost_usd: 0.00201, note: ANSWER_NOTE })
     expect(body.sentences).toEqual([
-      { before: 'Northwind said its data centre lease runs for fifteen years.', sentence: 'The lease is worth $9.2 billion in all.', after: null, before_left_out: false, after_left_out: false,
+      { under: null, before: 'Northwind said its data centre lease runs for fifteen years.', sentence: 'The lease is worth $9.2 billion in all.', after: null, before_left_out: false, after_left_out: false,
         cites: 1, char_start: 61, char_end: 100, title: 'Notes a', filed_at: '2026-12-01T00:00:00Z', link: '/api/content-ideas/store?op=read&id=m-a', source_url: 'https://news.example/lease' },
-      { before: null, sentence: 'Contoso reported that revenue rose 11% in the third quarter.', after: 'Its chief executive, Ada Bell, credited subscriptions.', before_left_out: false, after_left_out: false,
+      { under: null, before: null, sentence: 'Contoso reported that revenue rose 11% in the third quarter.', after: 'Its chief executive, Ada Bell, credited subscriptions.', before_left_out: false, after_left_out: false,
         cites: 2, char_start: 0, char_end: 60, title: 'Notes b', filed_at: '2026-12-01T00:00:00Z', link: '/api/content-ideas/store?op=read&id=m-b', source_url: null },
     ])
     expect(calls.find(c => c.fn === 'research_passages_near')!.args).toMatchObject({ p_model: 'titan', p_embedding: '[0.1,0.2]' })
@@ -205,7 +205,7 @@ describe('no word of the model reaches the answer', () => {
   })
   it('says so in the reply of the route, beside the passage', async () => {
     const kept = TEXTS.a
-    TEXTS.a = `Northwind lease\n${Array.from({ length: 400 }, (_, i) => `- Site ${i}: the Northwind lease is worth $${i} million`).join('\n')}`
+    TEXTS.a = JSON.stringify(Array.from({ length: 400 }, (_, i) => ({ site: i, note: `the Northwind lease is worth $${i} million` })), null, 1)
     try {
       const refused = async () => ({ ok: false as const, error: 'refused', status: 503 })
       const { body } = await call({ on: () => true, embed: refused as any, chat: never }, ask(LEASE))
@@ -253,6 +253,57 @@ describe('cutting a document into sentences', () => {
     ['a heading and what it heads', '## Is it a myth?\n\nContoso lost $4 million.'],
   ])('never cuts inside %s', (_, text) => {
     expect(pieces(text)).toEqual([text])
+  })
+  // A long list is cut between its items, and an item can mean the opposite without the line it stands under.
+  const items = (n: number, say: string) => Array.from({ length: n }, (_, i) => `- Site ${i}: ${say} It closed in 2031.`).join('\n')
+  it('cuts a long list between its items, each carrying the line it stands under', () => {
+    const got = splitSentences(`These claims are false:\n\n${items(20, 'Contoso lost $4 million.')}\n\nNobody spoke.`)
+    expect(got[0]!.text).toBe('These claims are false:\n\n- Site 0: Contoso lost $4 million. It closed in 2031.')
+    expect(got.slice(1, 20).map(s => s.under)).toEqual(Array(19).fill('These claims are false:'))
+    expect(got[5]!.text).toBe('- Site 5: Contoso lost $4 million. It closed in 2031.')
+    expect(got.at(-1)).toMatchObject({ text: 'Nobody spoke.' })
+    expect(got.at(-1)!.under).toBeUndefined()
+  })
+  it.each([
+    ['after a blank line', '\n\nThese are false:\n\n'],
+    ['straight after an item', '\nThese are false:\n'],
+    ['as a heading', '\n\n## These are false:\n\n'],
+  ])('never gives an item the line of another list, when the second one starts %s', (_, between) => {
+    const got = splitSentences(`These are true:\n${items(25, 'It opened.')}${between}${items(25, 'It leaked.')}`)
+    const leaked = got.filter(s => s.text.includes('It leaked.'))
+    expect(leaked.length).toBeGreaterThan(10)
+    for (const s of leaked) expect(s.under ?? s.text).toContain('These are false:')
+    for (const s of got.filter(s => s.under?.includes('false'))) expect(s.text).not.toContain('It opened.')
+  })
+  it('gives every row of a long table its header, and leaves a table with none whole', () => {
+    const rows = Array.from({ length: 40 }, (_, i) => `| Site ${i} | ${i} | not sold |`).join('\n')
+    const got = splitSentences(`Offers we refused.\n\n| Site | Millions | State |\n|---|---|---|\n${rows}`)
+    expect(got.at(-1)).toMatchObject({ text: '| Site 39 | 39 | not sold |', under: 'Offers we refused.\n\n| Site | Millions | State |\n|---|---|---|' })
+    expect(splitSentences(`Offers we refused.\n\n${rows}`)).toHaveLength(1)
+  })
+  it('leaves a long list whole when no line leads into it', () => {
+    expect(splitSentences(items(30, 'It opened.'))).toHaveLength(1)
+  })
+  it('keeps a block of data whole and apart from the words around it', () => {
+    const block = '```json\n{"a": "One. Two."}\n```'
+    expect(pieces(`It fell by 4%\n\n${block}\nNobody spoke.`)).toEqual(['It fell by 4%', block, 'Nobody spoke.'])
+  })
+  it('sends the reader the line an item stands under, and shows it with the item', async () => {
+    const text = `These claims are false:\n\n${items(20, 'Contoso lost $4 million.')}`
+    const read = passagesToRead([found('l', text)], new Map([['l', text]]))
+    let sent = ''
+    const got = await answerFrom('What did Contoso lose?', read, async req => { sent = req.user; return says({ answered: true, sentences: ['1.6'] })() })
+    expect(JSON.parse(sent).passages[0].sentences[5]).toMatchObject({ under: 'These claims are false:' })
+    expect(got.sentences[0]).toMatchObject({ under: 'These claims are false:', sentence: '- Site 5: Contoso lost $4 million. It closed in 2031.' })
+  })
+  it('looks past stored data to passages that can be read, and counts what it passed over', () => {
+    const data = JSON.stringify(Array.from({ length: 400 }, (_, i) => ({ i, note: 'the lease is worth a lot' })), null, 1)
+    const texts = new Map([['d1', data], ['d2', data], ['a', TEXTS.a!], ['b', TEXTS.b!]])
+    const all = [found('d1', data), found('d2', data), found('a', TEXTS.a!), found('b', TEXTS.b!)]
+    const two = readablePassages(all, texts, 2)
+    expect(two.read.map(r => [r.passage.sha256, r.not_read])).toEqual([['a', null], ['b', null]])
+    expect(two.passed_over).toBe(2)
+    expect(readablePassages(all, texts, 3).read.map(r => r.not_read)).toEqual([null, null, 'too_long'])
   })
   it('is not undone by one stray mark in a long text with no paragraphs', () => {
     for (const stray of ['‘controlled company', '“controlled company', 'controlled company”', '(controlled company', "'controlled company", '- a list item']) {

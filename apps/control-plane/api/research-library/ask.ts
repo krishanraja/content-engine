@@ -3,7 +3,7 @@ import { guardEngine } from '../_auth.js'
 import { fleetChat, fleetEmbed } from '../_fleet.js'
 import type { Chat } from '../_claimReader.js'
 import type { Embed } from '../_researchChunks.js'
-import { ANSWER_NOTE, answerFrom, passagesToRead } from '../_researchAnswer.js'
+import { ANSWER_NOTE, answerFrom, readablePassages } from '../_researchAnswer.js'
 import { PASSAGES_DEFAULT, PASSAGES_MAX, searchPassages, supabasePassageStore, type RpcDb } from '../_researchPassages.js'
 import { parseFindQuery } from './find.js'
 
@@ -59,21 +59,22 @@ export function createAskHandler(deps: Deps) {
       size = where.shelf ? await db.rpc('research_size_of_shelf', { p_shelf: where.shelf }) : await db.rpc('research_shelf_size', { p_venture: where.venture })
       if (size.error) throw new Error('shelf size unreadable')
       if (size.data === null || size.data === undefined) return res.status(404).json({ ok: false, error: 'unknown_shelf', shelf: where.shelf })
-      found = await searchPassages(supabasePassageStore(db), parsed.q, { on: where, limit: parsed.limit, embed: on && (asking || meaning) ? deps.embed : undefined })
+      found = await searchPassages(supabasePassageStore(db), parsed.q, { on: where, limit: asking ? PASSAGES_MAX : parsed.limit, embed: on && (asking || meaning) ? deps.embed : undefined })
     } catch {
       // An unreadable library is never an empty one.
       return res.status(503).json({ ok: false, error: 'passage_index_unavailable' })
     }
-    const read = asking ? passagesToRead(found.passages, found.texts) : []
+    const { read, passed_over } = asking ? readablePassages(found.passages, found.texts, parsed.limit) : { read: [], passed_over: 0 }
     const passages = asking ? read.map(r => ({ ...r.passage, not_read: r.not_read })) : found.passages
     const searched = {
       ok: true, ...asked, shelf_size: Number(size.data), searched_by: found.searched_by, meaning_error: found.meaning_error,
       passages: passages.map((p, i) => ({ number: i + 1, ...p })),
     }
     if (!asking) return res.status(200).json({ ...searched, cost_usd: found.cost_usd })
-    if (!on) return res.status(200).json({ ...searched, answered: false, why: 'answers_switched_off', note: ANSWER_NOTE, sentences: [], cost_usd: 0 })
+    if (!on) return res.status(200).json({ ...searched, answered: false, passed_over, why: 'answers_switched_off', note: ANSWER_NOTE, sentences: [], cost_usd: 0 })
+    // Of the best matches, how many the reader could not be sent and the search looked past.
     const answer = await answerFrom(parsed.q, read, deps.chat)
-    return res.status(200).json({ ...searched, ...answer, cost_usd: Number((found.cost_usd + answer.cost_usd).toFixed(6)) })
+    return res.status(200).json({ ...searched, passed_over, ...answer, cost_usd: Number((found.cost_usd + answer.cost_usd).toFixed(6)) })
   }
 }
 
