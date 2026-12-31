@@ -268,6 +268,7 @@ describe('the research library embeds whole documents in chunks', () => {
       store: {
         ready: async () => opts.ready !== false,
         researchShas: async () => Object.keys(texts),
+        pendingShas: async () => [],
         stored: async () => new Map(Object.entries(opts.have || {}).map(([k, v]) => [k, new Set(v)])),
         text: async (sha: string) => texts[sha] ?? null,
         write: async (rows: any[]) => { written.push(...rows); return { ok: true } },

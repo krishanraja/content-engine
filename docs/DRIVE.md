@@ -219,8 +219,24 @@ also cuts every research text, first character to last, into overlapping chunks 
 each with Titan V2 on Control Center's fleet model route (`api/_researchChunks.ts`, `api/_fleet.ts`; at most 64 chunks a
 run, newest research first, stopped by the engine's daily cap there). The vectors go to `material_text_chunks`, keyed by
 the text's sha256, with where each chunk starts and ends and never a copy of its words (migration
-`20261231090000_material_text_chunks.sql`, written and not yet applied: until it is, the sweep spends nothing and its
-answer's `chunks` says `chunk_table_unavailable`). Nothing searches the vectors yet.
+`20261231090000_material_text_chunks.sql`, applied 3 December). Each run reads only the newest twelve texts, so on 31
+December 1,052 of the 1,218 research documents had no vector. With `RESEARCH_CHUNKS_BACKFILL=on` (off until Krish turns
+it on, and it needs the migration below) a run asks the database what is still to embed and moves on to the older ones.
+
+**One question over every document (31 Dec).** `GET /api/research-library/ask?q=<question>` on the engine key answers the
+passages that best match, from the whole library, each with its document, its place and its words. It searches by words,
+so it is free and reaches a document with no vector. `limit` is 1 to 20; `venture=<slug>` or `shelf=<slug>` searches that
+shelf alone, as `find` does. `POST` the same address with `{ "question": "...", "shelf": "book" }` for one answer: every
+claim in it names its passage and quotes it, a claim whose quote, figures or names are not in that passage is left out,
+and with none left it says `answered: false` and why. A quote shows where a claim came from; read it before relying on
+the claim. The answer's two model calls (one embedding, one read) and `meaning=1` on the search wait on `RESEARCH_ASK=on`,
+which ships off. The search is in migration `20270103090000_research_passages.sql`, written and not yet applied: until it
+is, both answer `passage_index_unavailable`. To question a new document, file its text first with `add_piece_material`; it
+is searched by words at once. A PDF or Word file kept in the bucket is not searched, because nothing takes its text out.
+
+How often the right passage comes back is measured by `npx tsx scripts/eval/retrieval.ts` in `apps/control-plane`: 32
+questions about public pages in this repository, no network and no model call. For the real library give it a file of
+your own questions with `--live --set <file>`, and `--meaning` to measure the stored vectors too.
 
 **How.** The engine writes as the owner of his Drive (`GOOGLE_DRIVE_OWNER`, the delegated `drive` scope, as the feedback
 lane does). In Drive it adds week, piece, day and `Sources` folders inside the library and files inside them, and makes

@@ -174,6 +174,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/purge/restore`
 - `/api/purge/run`
 - `/api/repeat-gate`
+- `/api/research-library/ask`
 - `/api/research-library/export`
 - `/api/research-library/find`
 - `/api/research-library/sweep`
@@ -1887,6 +1888,21 @@ _relevance — shared topic/vertical relevance classifier for triage clearing.
 - `async function classifyRelevance(items: RelevanceItem[], opts: ClassifyOpts): Promise<RelevanceVerdict[]>`
 - `function relevanceReasonCode(prefix: string, verdict: Verdict): string`
 
+### `apps/control-plane/api/_researchAnswer.ts`
+
+One cited answer from many research documents (2026-12-31).
+
+- `const ANSWER_MAX_CHARS`
+- `const ANSWER_MAX_TOKENS`
+- `const ANSWER_MAX_CLAIMS`
+- `interface CitedClaim`
+- `interface Answer`
+- `function passagesToRead(passages: Passage[]): Passage[]`
+- `function buildAnswerPrompt(question: string, passages: Passage[]): { system: string; user: string }`
+- `function missingNames(claim: string, source: string): string[]`
+- `function citedClaims(raw: unknown, passages: Passage[]): { claims: CitedClaim[]; dropped: number }`
+- `async function answerFrom(question: string, passages: Passage[], chat: Chat): Promise<Answer>`
+
 ### `apps/control-plane/api/_researchChunks.ts`
 
 The research library's whole documents, embedded in chunks (2026-12-03; migration
@@ -1983,6 +1999,28 @@ What a writer is given of a research document too long to give whole (docs/PUBLI
 - `function googleLinkReader(token: string, f: typeof fetch = fetch): LinkReader`
 - `async function driveLinkReader(): Promise<LinkReader | null>`
 - `const isResearchLink = (body: Record<string, unknown>) =>`
+
+### `apps/control-plane/api/_researchPassages.ts`
+
+The research library searched passage by passage (2026-12-31): one question over every document at once.
+
+- `const PASSAGES_DEFAULT`
+- `const PASSAGES_MAX`
+- `const DOCS_READ`
+- `const PER_DOCUMENT`
+- `interface ResearchDoc`
+- `interface NearChunk`
+- `interface Passage`
+- `interface Shelf`
+- `interface PassageStore`
+- `interface PassageSearch`
+- `function stem(w: string): string`
+- `function questionTerms(question: string): string[]`
+- `function rankByWords(terms: string[], cuts: Cut[], limit: number): Cut[]`
+- `function joinRanks(lists: { by: 'words' | 'meaning'; cuts: Cut[] }[], limit: number): Passage[]`
+- `async function searchPassages(store: PassageStore, question: string, opts: { on: Shelf; limit?: number; embed?: Embed }…`
+- `type RpcDb`
+- `function supabasePassageStore(db: RpcDb): PassageStore`
 
 ### `apps/control-plane/api/_retry.ts`
 
@@ -4554,6 +4592,13 @@ A copy of every row the Monday purge is about to hard-delete.
 - `function createRepeatGateHandler(getDb: () => Promise<SupabaseClient>, now: () => Date = () => new Date())`
 - `export default createRepeatGateHandler(async () => (await import('../_supab`
 
+### `apps/control-plane/api/research-library/ask.ts`
+
+- `const config`
+- `const askSwitchedOn = (env: Record<string, string | undefined> = process.env) =>`
+- `function createAskHandler(deps: Deps)`
+- `export default createAskHandler({ db: async () => (await import('../_supaba`
+
 ### `apps/control-plane/api/research-library/export.ts`
 
 - `const EXPORT_LIMIT_DEFAULT`
@@ -5613,6 +5658,19 @@ The contract a prompt experiment implements.
 ### `apps/control-plane/scripts/eval/report.ts`
 
 Re-render a saved run.
+
+### `apps/control-plane/scripts/eval/retrieval.ts`
+
+How often does the research search bring back the right passage?
+
+- `interface Question`
+- `interface RetrievalSet`
+- `interface Result`
+- `function rankOfRight(q: Question, passages: { text: string }[]): number | null`
+- `function summarise(results: Result[])`
+- `function memoryStore(docs: { title: string; content: string }[]): PassageStore`
+- `function corpusOf(set: RetrievalSet, root: string)`
+- `async function runInMemory(set: RetrievalSet, root: string): Promise<Result[]>`
 
 ### `apps/control-plane/scripts/eval/run.ts`
 

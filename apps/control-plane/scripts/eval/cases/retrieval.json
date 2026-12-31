@@ -1,0 +1,42 @@
+{
+  "about": "Questions about pages already public in this repository, each with the words that answer it. A passage is right when it holds any of a question's `right` words, whichever document it comes from (whitespace, quote marks and case aside). The questions were written from the pages before the search was run on them, and are never edited to make the search look better: a miss stays in the set.",
+  "corpus": [
+    "docs/plans/2026-11-30-week/probe/pages",
+    "docs/plans/2026-12-07-week/probe/pages",
+    "docs/plans/2026-12-21-week/probe/pages"
+  ],
+  "questions": [
+    { "id": "nectar-price", "question": "How much does iZotope Nectar 5 cost once the introductory sale ends?", "right": ["after which it’ll cost $249"] },
+    { "id": "tor-cover", "question": "Which publisher withdrew a fantasy novel's cover after readers suspected the art was machine made?", "right": ["Tor Publishing Group has withdrawn the cover art", "Tor Pulls Ilona Andrews Cover"] },
+    { "id": "settlement-fund", "question": "What is the size of the Anthropic copyright settlement fund?", "right": ["one-billion-five-hundred-million dollars", "$1.5 billion settlement", "$1.5 billion Anthropic"] },
+    { "id": "settlement-deadline", "question": "By when did authors have to file their claim in the book piracy settlement?", "right": ["deadline to submit a claim was March 30, 2026"] },
+    { "id": "ubisoft-pitch", "question": "Do Ubisoft teams have to explain themselves if they choose not to use generative AI?", "right": ["requiring internal teams pitching projects to explain how they will leverage generative AI", "justify their decision not to use AI when pitching"] },
+    { "id": "wmg-savings", "question": "How much a year does Warner Music expect to save by 2027?", "right": ["$300 million in annualized savings by 2027"] },
+    { "id": "wmg-ai-licences", "question": "When will licensing deals with AI companies start lifting Warner Music's streaming revenue?", "right": ["contribute materially to our subscription streaming revenue growth starting in fiscal ’27", "starting from WMG’s 2027 fiscal year"] },
+    { "id": "itv-new-advertisers", "question": "How many businesses that had never bought television adverts did ITV's AI tool bring in?", "right": ["16 new-to-TV"] },
+    { "id": "tencent-ai-streams", "question": "Is AI-generated music a big share of listening on Tencent Music?", "right": ["AI content stream volume remains negligible"] },
+    { "id": "bulgarian-song", "question": "Which musician had her cover of a Bulgarian folk song hit by a copyright strike on YouTube?", "right": ["Samantha Shokin noticed her cover of a public domain Bulgarian folk song"] },
+    { "id": "cafe-music", "question": "What can a small cafe or gym use to avoid paying background music royalties?", "right": ["cut heavy copyright collection fees for independent businesses", "bypass traditional copyright collection repertoires"] },
+    { "id": "grimes-album", "question": "Did Grimes use generative AI to make Psy Opera?", "right": ["confirming that she didn’t use any generative AI", "apparently won't include any generative AI"] },
+    { "id": "ai-film-cinema", "question": "What will be the first AI-generated film shown in American cinemas?", "right": ["will be the first AI-generated film to get a theatrical release in the U.S"] },
+    { "id": "designers-weekly", "question": "What share of designers use AI at least once a week?", "right": ["91% using AI for design tasks at least weekly"] },
+    { "id": "etsy-opt-out", "question": "Can sellers in the United States stop Etsy training AI on their listings?", "right": ["still hasn't identified a way for US sellers to opt out"] },
+    { "id": "chatgpt-water", "question": "How much water does one ChatGPT query use?", "right": ["median onsite water consumption was 0.002 milliliters per query"] },
+    { "id": "november-ai-cuts", "question": "How many American job cuts were blamed on artificial intelligence in November 2026?", "right": ["cited for 20,992 cuts in November"] },
+    { "id": "oecd-headcount", "question": "Are companies that adopt AI more likely to grow or to shrink their workforce?", "right": ["AI adopters are more than three times as likely to report headcount growth"] },
+    { "id": "genz-quit", "question": "How many young frontline workers plan to leave because of the way their employer brought in AI?", "right": ["58% of Gen Z frontline workers reported planning to quit"] },
+    { "id": "ey-workflows", "question": "What proportion of employees have had their work redesigned around AI?", "right": ["only 35% of employees surveyed have seen workflows redesigned alongside AI"] },
+    { "id": "samsung-cooling", "question": "Which cooling company is Samsung buying in its biggest foreign takeover?", "right": ["biggest overseas acquisition in Korean firm Samsung’s history"] },
+    { "id": "query-quota", "question": "What happened when a company forced staff to run a set number of AI queries each month?", "right": ["employees were rushing to meet a quota rather than using the tool for ongoing work needs"] },
+    { "id": "cognition-revenue", "question": "What annualised revenue has the maker of Devin reached?", "right": ["Cognition crossed $1B in annualized revenue run rate", "crossed $1B in annualized revenue"] },
+    { "id": "search-smuggling", "question": "What is it called when a chatbot guesses the answer first and then looks for pages that agree with it?", "right": ["This is search smuggling: guessing an answer, then searching for websites that support your guess"] },
+    { "id": "search-ad-cpc", "question": "What does a click on a search advert cost on average in 2026?", "right": ["average CPC for search advertising across all industries in 2026 is"] },
+    { "id": "adobe-arr", "question": "What was Adobe's annualised recurring revenue at the end of fiscal 2026?", "right": ["ARR exiting the year was $28.10 billion", "exiting the quarter was $28.10 billion"] },
+    { "id": "speck-prs", "question": "How many code changes did Slack's own coding agent merge in a week?", "right": ["Speck merged over 5,000 pull requests"] },
+    { "id": "rogo-round", "question": "Who led the latest funding round of the AI company that serves investment bankers?", "right": ["co-leads Rogo's $400M Series E", "co-leading Rogo's $400M Series E"] },
+    { "id": "ai-shop-manager", "question": "Has an AI ever sacked a person who worked in a shop?", "right": ["AI manager of a San Francisco store that fired a human employee"] },
+    { "id": "cart-abandonment", "question": "What percentage of online shoppers leave without buying what is in their basket?", "right": ["70.22%"] },
+    { "id": "gemini-price-rise", "question": "Which Gemini models doubled in price at the start of December?", "right": ["Gemini 4 Carbon and Gemini 4 Argon double from"] },
+    { "id": "american-bitcoin", "question": "How much will Hut 8 pay American Bitcoin to free up space for AI computing?", "right": ["Hut 8 to pay $460M to free AI computing space", "Up to $460M"] }
+  ]
+}

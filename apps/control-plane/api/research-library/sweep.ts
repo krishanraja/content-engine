@@ -31,6 +31,8 @@ import { runMirror } from '../_researchLibraryGoogle.js'
 // missing from the newest research texts, at most 64 a run, with Titan V2 on Control Center's fleet route, into
 // material_text_chunks (migration 20261231090000_material_text_chunks.sql). It never fails the mirror; the answer's
 // chunks says what it embedded, or why it spent nothing (the table missing before that migration, a daily cap reached).
+// With RESEARCH_CHUNKS_BACKFILL=on (it ships off, and needs 20270103090000_research_passages.sql) it embeds the older
+// documents too, the same 64 chunks a run, until none is left.
 
 export const config = { maxDuration: 120 }
 
@@ -61,7 +63,7 @@ async function handler(req: VercelRequest, res: VercelResponse) {
     // Inside the function's 120 seconds: no embed call starts past 100, and none may run past 110.
     const deadline = startedAt + 100_000
     return embedPending(supabaseChunkStore(supabase as never),
-      (input, opts) => fleetEmbed(input, opts, { timeoutMs: Math.max(1_000, startedAt + 110_000 - Date.now()) }), { deadline })
+      (input, opts) => fleetEmbed(input, opts, { timeoutMs: Math.max(1_000, startedAt + 110_000 - Date.now()) }), { deadline, backfill: process.env.RESEARCH_CHUNKS_BACKFILL === 'on' })
   })().catch(e => ({ ok: false, stopped: String((e as Error)?.message || e).slice(0, 160) }))
   // The ledger keeps counts, never payloads: the links stay in the answer only.
   return res.status(200).json({ ...report, failed: report.failed.slice(0, 20), copies: report.copies.filter(c => c.created).slice(0, 50), ...(post_folders ? { post_folders } : {}), ...(chunks ? { chunks } : {}) })
