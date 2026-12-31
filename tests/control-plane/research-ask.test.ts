@@ -188,6 +188,31 @@ describe('no word of the model reaches the answer', () => {
     const read = passagesToRead([found('d', text)], new Map([['d', text]]))
     expect(read[0].sentences.map(s => s.id)).toEqual(['1.1', '1.3'])
     expect((await answerFrom('What closed?', read, says({ answered: true, sentences: ['1.3'] }))).sentences[0]).toMatchObject({ before: null, before_left_out: true, sentence: 'Then it closed.', after: null, after_left_out: false })
+    expect(read[0].not_read).toBe('part_too_long')
+  })
+  it('says when a found passage was too long to be read, never that nothing was found', async () => {
+    const list = Array.from({ length: 400 }, (_, i) => `- Site ${i}: the rent is $${i} million`).join('\n')
+    const texts = new Map([['list', list], ['a', TEXTS.a]])
+    const only = passagesToRead([found('list', list)], texts)
+    expect(only[0]).toMatchObject({ not_read: 'too_long', sentences: [], passage: { text: list } })
+    expect(await answerFrom('What is the rent at site 100?', only, never)).toMatchObject({ answered: false, why: 'passages_too_long_to_read', cost_usd: 0 })
+    const both = passagesToRead([found('list', list), found('a', TEXTS.a)], texts)
+    expect(both.map(p => p.not_read)).toEqual(['too_long', null])
+    let sent = ''
+    const no = async (req: { user: string }) => { sent = req.user; return says({ answered: false })() }
+    expect(await answerFrom('What is the rent at site 100?', both, no)).toMatchObject({ answered: false, why: 'not_in_the_part_read' })
+    expect(JSON.parse(sent).passages.map((p: any) => p.passage)).toEqual([2])
+  })
+  it('says so in the reply of the route, beside the passage', async () => {
+    const kept = TEXTS.a
+    TEXTS.a = `Northwind lease\n${Array.from({ length: 400 }, (_, i) => `- Site ${i}: the Northwind lease is worth $${i} million`).join('\n')}`
+    try {
+      const refused = async () => ({ ok: false as const, error: 'refused', status: 503 })
+      const { body } = await call({ on: () => true, embed: refused as any, chat: never }, ask(LEASE))
+      expect(body).toMatchObject({ answered: false, why: 'passages_too_long_to_read' })
+      expect(body.passages.length).toBeGreaterThan(0)
+      expect(body.passages.every((p: any) => p.not_read === 'too_long' && p.text.includes('$'))).toBe(true)
+    } finally { TEXTS.a = kept }
   })
 })
 
@@ -195,6 +220,7 @@ describe('cutting a document into sentences', () => {
   const pieces = (t: string) => splitSentences(t).map(s => s.text)
   it('cuts where a sentence plainly ends', () => {
     expect(pieces('Sales fell by 4% in 2031. The lease is worth $9.2. Was it sold? It was!\n\nNobody spoke.')).toEqual(['Sales fell by 4% in 2031.', 'The lease is worth $9.2.', 'Was it sold?', 'It was!', 'Nobody spoke.'])
+    expect(pieces('It sold 40 items in 12. It closed plant 3. Nobody spoke.')).toHaveLength(3)
   })
   it.each([
     ['a figure', 'It cost about $1.5 million, or 1. 5 million, in No. 5 Main Street.'],
@@ -204,6 +230,8 @@ describe('cutting a document into sentences', () => {
     ['initials', 'The U.S. Treasury and J. K. Reyes agreed.'],
     ['a time', 'It closed at 5 p.m. Tuesday.'],
     ['an abbreviation not on any list', 'The Mfg. Division and the Ont. Office closed.'],
+    ['longer abbreviations', 'It is reported by the Assoc. Press that Contoso acquired Amer. Express, and the Asst. Secretary, the Exec. Director and the Comm. Bank of its Okla. Plant and its Tenn. Office agreed.'],
+    ['the number of a part', 'Item 1. Business, Item 1A. Risk Factors, Part VIII. Other and Version 2.1. Changes follow Note 3. Contoso disagrees.'],
     ['an ellipsis', 'Contoso lost ... Nothing of the kind.'],
     ['a name with a mark', 'Contoso did not buy Yahoo! Japan in 2031.'],
     ['a stop before a small letter', 'It is untrue etc. that sales fell. see above.'],
@@ -330,12 +358,15 @@ describe('ranking passages', () => {
   it('throws when the store cannot be read', async () => {
     await expect(searchPassages(supabasePassageStore(db([], { fail: 'research_passage_docs' })), LEASE, { on: { venture: null, shelf: null } })).rejects.toThrow('research_passage_docs')
   })
-  it('sends whole passages while they fit, and always the first', () => {
+  it('sends whole passages while they fit, and always the first, and marks the ones left out', async () => {
     const text = 'Words that fill one sentence of the page. '.repeat(1_000)
     const big = (sha: string, n: number) => ({ ...found(sha, text), char_end: n })
     const texts = new Map(['p', 'q', 'r'].map(k => [k, text]))
-    expect(passagesToRead([big('p', ANSWER_MAX_CHARS + 1), big('q', 9_000)], texts)).toHaveLength(1)
-    expect(passagesToRead([big('p', 20_000), big('q', 9_000), big('r', 20_000)], texts)).toHaveLength(2)
+    const first = passagesToRead([big('p', ANSWER_MAX_CHARS + 1), big('q', 9_000)], texts)
+    expect(first.map(p => p.not_read)).toEqual([null, 'no_room'])
+    expect(first[1]).toMatchObject({ passage: { char_end: 9_000 }, sentences: [] })
+    expect(await answerFrom('What fills it?', first, says({ answered: false }))).toMatchObject({ answered: false, why: 'not_in_the_part_read' })
+    expect(passagesToRead([big('p', 20_000), big('q', 9_000), big('r', 20_000), big('q', 100)], texts).map(p => p.not_read)).toEqual([null, null, 'no_room', 'no_room'])
   })
 })
 

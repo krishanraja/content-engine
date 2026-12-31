@@ -3,8 +3,8 @@
 // The answer over many documents (api/_researchAnswer.ts) shows sentences exactly as filed, so a cut in the wrong place is
 // the one way it could change what a source says: "about $1." for "about $1.5 million", or half of a quotation. So a cut is
 // made only where the end of a sentence is plain, and in any doubt the larger piece is kept:
-//   - after . ! or ? with white space and then a capital letter, and never after a short or known abbreviation, an initial, an
-//     ellipsis, or straight after a closing quotation mark (who said it may follow);
+//   - after . ! or ? with white space and then a capital letter, and never after a short or known abbreviation, an initial, the
+//     number of a part ("Item 1.", "Note 3."), an ellipsis, or straight after a closing quotation mark (who said it may follow);
 //   - never inside quotation marks or brackets, across paragraphs too when the quotation runs on. A mark with no partner
 //     holds the rest of its paragraph (or, for a closing one, the start) together;
 //   - never inside a list, a block quotation or a table, nor between one and the line that leads into it;
@@ -17,7 +17,10 @@ export interface Sentence { start: number; end: number; text: string }
 const SHORT = new Set(('mr mrs ms mx dr prof sr jr st rev hon gen col capt lt sgt gov sen rep pres supt maj adm cmdr messrs esq inc ltd llc plc corp co cos bros ' +
   'assn dept div univ intl natl govt est approx appx ca vs etc al no nos vol vols pp para paras sec secs fig figs ch art arts ed eds min max avg ' +
   'jan feb mar apr jun jul aug sep sept oct nov dec mon tue tues wed thu thur thurs fri sat sun ave blvd rd hwy ft lb lbs oz in mil bil tr bn mn tn ' +
-  'incl excl ext tel ref refs ser suppl ver viz cf op cit ibid pt pts mt phd calif mass penn conn ariz colo tex wash minn wis ill ind mich').split(' '))
+  'assoc asst exec comm commr commn admin amer educ tech elec corpn coop consol conf cong dist dir econ eng engr exch fed indus insp inst invest lieut ' +
+  'legis mem metro org prelim proc prod prop publ reg sci secy serv soc supp surg temp transp treas util vet ' +
+  'incl excl ext tel ref refs ser suppl ver viz cf op cit ibid pt pts mt phd calif mass penn conn ariz colo tex wash minn wis ill ind mich ' +
+  'okla tenn ala ark dak del fla ida kans kan mont neb nebr nev ore oreg wyo miss').split(' '))
 
 /** Whether the word a full stop follows may be shortened, so that the stop may not end a sentence. */
 function mayBeShort(token: string): boolean {
@@ -26,6 +29,9 @@ function mayBeShort(token: string): boolean {
   if (!/^[\p{L}.'’&]+$/u.test(word)) return false
   return word.includes('.') || word.length === 1 || SHORT.has(word.toLowerCase()) || !/[aeiouy\u0080-\uffff]/i.test(word) || (word.length <= 3 && /^\p{Lu}/u.test(word))
 }
+
+/** Text that ends in the number of a named part, which its title often follows: "Item 1A. Risk Factors". */
+const PART_NUMBER = /(?<!\p{L})(?:item|note|section|version|part|chapter|article|exhibit|appendix|schedule|table|figure|rule|step)s?\s+(?:\d[\d.]*[a-z]?|[ivxlc]+)$/iu
 
 type Range = [from: number, to: number]
 
@@ -132,8 +138,9 @@ export function splitSentences(text: string): Sentence[] {
     while (next < text.length && space(text[next])) next++
     if (next < text.length && !/^[*_"“„‘'«([]*\p{Lu}/u.test(text.slice(next, next + 12))) continue
     if (quoted && !/\n[ \t\r]*\n/.test(text.slice(end, next))) continue
-    const word = text.slice(Math.max(0, at - 40), at).match(/\S*$/)![0]
-    if (m[0][0] === '.' ? m[0].length > 1 || mayBeShort(word) : /^\p{Lu}/u.test(word)) continue
+    const lead = text.slice(Math.max(0, at - 40), at)
+    const word = lead.match(/\S*$/)![0]
+    if (m[0][0] === '.' ? m[0].length > 1 || mayBeShort(word) || PART_NUMBER.test(lead) : /^\p{Lu}/u.test(word)) continue
     ends.push(end)
   }
   const out: Sentence[] = []

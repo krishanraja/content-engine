@@ -2138,6 +2138,13 @@ The writer's self-check (walk log F42).
 - `interface SelfChecked`
 - `async function selfCheck(opts: { /** The writer's first answer, cleaned (sanitizeVoice and the rest). */ first: string …`
 
+### `apps/control-plane/api/_sentences.ts`
+
+A document cut into whole sentences, each an exact slice of it (2026-12-31).
+
+- `interface Sentence`
+- `function splitSentences(text: string): Sentence[]`
+
 ### `apps/control-plane/api/_ships.ts`
 
 - `interface ShipInput`

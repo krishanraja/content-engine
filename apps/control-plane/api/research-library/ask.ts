@@ -14,7 +14,8 @@ import { parseFindQuery } from './find.js'
 //        searches the stored vectors, which pays for one embedding of the question.
 //   POST /api/research-library/ask { question, venture?, shelf? }
 //        One answer made only of whole sentences from those passages, each exactly as its document has it, with the one
-//        before and the one after, the title, the day it was filed and its links; or answered: false with the reason. A model
+//        before and the one after, the title, the day it was filed and its links; or answered: false with the reason. A
+//        passage that was not read, being too long or past what one read holds, says so in its not_read. A model
 //        chooses the sentences by id and writes none of the answer (api/_researchAnswer.ts). It takes nothing else: any other
 //        field is a 400. One embedding and one read on Control Center's fleet route.
 //
@@ -64,7 +65,7 @@ export function createAskHandler(deps: Deps) {
       return res.status(503).json({ ok: false, error: 'passage_index_unavailable' })
     }
     const read = asking ? passagesToRead(found.passages, found.texts) : []
-    const passages = asking ? read.map(r => r.passage) : found.passages
+    const passages = asking ? read.map(r => ({ ...r.passage, not_read: r.not_read })) : found.passages
     const searched = {
       ok: true, ...asked, shelf_size: Number(size.data), searched_by: found.searched_by, meaning_error: found.meaning_error,
       passages: passages.map((p, i) => ({ number: i + 1, ...p })),
