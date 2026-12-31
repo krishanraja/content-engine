@@ -2,7 +2,7 @@
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
 as_of: 2026-12-31
-head: 2b1c714
+head: d7a5f2c
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
 state_doc: docs/STATE.md
@@ -51,7 +51,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
-- 2026-12-31 `apps/control-plane/api/board/_wordEdits.ts`, `scripts/quick-edit/word_editor.py` (`file`, `fetch`), `scripts/post-pack/recording_match.py`, `.github/workflows/place-takes.yml`.
+- 2026-12-31 Edit by words reaches the board: Krish asked to "add the Edit by words button to Control Centre". Only an edit saved from the board under his sign-in counts, since a session can write any name (PR #1308).
 - 2026-12-30 `scripts/post-pack/edit_cut.py` now cuts words removed from the very start or end of a take cleanly; before, a trace of them could stay in. `ws` moved to 8.23.4, which fixes two security advisories published on 30 December that were stopping every merge.
 Older lines: `docs/history/2026-12-31-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
