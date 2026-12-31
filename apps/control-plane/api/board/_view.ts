@@ -40,6 +40,7 @@ import type { ScheduleConfig } from './_growthPlacement.js'
 import { modelProblems, offdayHead, offdayKind, recentOutOf, weekModel, weekPrompt, type ModelInputs, type WeekModel } from './_weekModel.js'
 import { makeRoute } from './_makeRoute.js'
 import { PLAN_ROLE, parsePlan, type PlanGot, type ProductionPlan } from './_productionPlan.js'
+import { wordEditsOf } from './_wordEdits.js'
 import { scheduledOf } from './_posted.js'
 
 // The live board ("The Desk", /board/<Monday> since 10 Nov 2026; /board/next/<Monday> still serves it): one view of the week as it stands now, built on every read from the
@@ -1153,7 +1154,7 @@ export function buildView(i: ViewInputs): WeekView {
     // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
     drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,
     editionSent: i.edition_sent ?? null, lastSent: i.last_sent ?? null, scheduleConfig: i.schedule_config,
-    scripts: i.scripts ?? {}, productionPlans: i.productionPlans ?? {}, lockReads: Object.fromEntries(Object.keys(decisions).map(id => {
+    scripts: i.scripts ?? {}, productionPlans: i.productionPlans ?? {}, wordEdits: wordEditsOf(i.overlay), lockReads: Object.fromEntries(Object.keys(decisions).map(id => {
       const lk = Object.values(i.locks).find(t => t && lockPieceId(t) === id)
       // Signed by its own last line or by his words on the board (signedLocks counts both; 17 Nov: Tue 17 was signed in his
       // words, and the card kept the idea row's summary).

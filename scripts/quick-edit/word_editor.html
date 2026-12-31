@@ -31,8 +31,15 @@ main { max-width: 900px; margin: 0 auto; padding: 20px 16px 96px; font-size: 20p
 .w.cut.risk { background: var(--riskbg); color: var(--risk) }
 .w.now { background: var(--now) }
 .w.from { outline: 2px dashed var(--ink) }
+[hidden] { display: none !important }
 .gap { font-size: 13px; color: var(--quiet); padding: 0 4px }
-@media (max-width: 640px) { header { position: static } main { font-size: 18px } #play { position: fixed; right: 12px; bottom: 12px; z-index: 3; background: var(--press); color: var(--pressink) } }
+/* A small screen, upright or on its side: the controls scroll away so the words have the room; Play and Save stay in reach. */
+@media (max-width: 640px), (max-height: 520px) {
+  header { position: static } main { font-size: 18px }
+  .row button, .file { min-height: 40px; padding: 6px 12px; font-size: 15px }
+  #play, #save { position: fixed; bottom: 12px; z-index: 3; min-height: 44px; background: var(--press); color: var(--pressink) }
+  #play { left: 12px } #save { right: 12px } #play:disabled, #save:disabled { display: none }
+}
 </style>
 </head>
 <body>
@@ -146,7 +153,12 @@ function draw(say) {
   $('save').disabled = $('copy').disabled = !(state.cut.size || state.pauses) || state.cut.size === W.length
   if (say !== undefined) $('note').firstChild.textContent = say || (bad.length ? bad.length + (bad.length === 1 ? ' run in yellow is' : ' runs in yellow are') + ' said too close to the next word to cut cleanly. Take out a little more or a little less, or it may stay in. ' : 'Every cut so far falls in a clean gap. ')
   try { localStorage.setItem(KEY, JSON.stringify(pack(state))) } catch { /* a file opened from disk may have no storage */ }
+  if (say !== undefined) tell('draft', { state: pack(state) })
 }
+// Inside Control Centre (Edit by words on a piece's card) the page is a sandboxed frame: Save hands the edit to the board,
+// and what he has struck so far is kept there, since a sandboxed frame has no storage of its own.
+const board = window.parent !== window
+const tell = (type, more) => { if (board) window.parent.postMessage({ type: 'word-editor:' + type, clock: D.clock_sha256, ...more }, '*') }
 function step(from, to) { if (!from.length) return; to.push(pack(state)); state = unpack(from.pop()); draw('') }
 const edit = () => JSON.stringify({ schema: 'content-engine-word-edit/1', name: D.name, clock_sha256: D.clock_sha256, shorten_pauses: state.pauses,
   struck: runs(state.cut).map(([a, b]) => ({ from: a, to: b, words: W.slice(a, b + 1).map((w) => w.w).join(' ') })) }, null, 1)
@@ -171,12 +183,21 @@ $('pauses').onclick = () => commit((s) => { s.pauses = !s.pauses }, '')
 $('undo').onclick = () => step(past, next)
 $('redo').onclick = () => step(next, past)
 $('run').onclick = () => { picking = !picking; anchor = null; $('run').setAttribute('aria-pressed', picking); draw(picking ? 'Tap the first word of the run.' : '') }
-$('save').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([edit()], { type: 'application/json' })); a.download = D.name + '.word-edit.json'; a.click(); draw('Saved to your downloads. Give that file to the Claude session. ') }
+$('save').onclick = () => { if (board) { draw('Saving...'); tell('save', { edit: JSON.parse(edit()) }); return } const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([edit()], { type: 'application/json' })); a.download = D.name + '.word-edit.json'; a.click(); draw('Saved to your downloads. Give that file to the Claude session. ') }
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(edit()); draw('Copied. Paste it to the Claude session. ') } catch { draw('This browser would not copy. Use Save the edit. ') } }
 addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(next, past) : step(past, next) } })
 build()
 try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) state = unpack(saved) } catch { /* nothing saved */ }
 draw()
+if (board) {
+  $('copy').hidden = document.querySelector('h1').hidden = true  // the board's sheet has its own title
+  addEventListener('message', (e) => {
+    if (e.source !== window.parent || !e.data) return
+    if (e.data.type === 'word-editor:open' && e.data.state && !past.length) { state = unpack(e.data.state); draw() }
+    if (e.data.type === 'word-editor:said') $('note').firstChild.textContent = String(e.data.line) + ' '
+  })
+  tell('ready')
+}
 </script>
 </body>
 </html>

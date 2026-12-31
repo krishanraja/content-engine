@@ -18,6 +18,7 @@ import { canonicalUrl, titleNorm } from '../_text.js'
 import { offdayPieceId, videoOffday } from './_offdayPiece.js'
 import { filesVerdict } from './_offdayFinal.js'
 import { presenterPairing, productionBrief, takesInOf, takesLine, takesPress, type TakesIn } from './_takesIn.js'
+import { wordEditsBrief, type WordEditTake } from './_wordEdits.js'
 import { planBrief, planRunOf, planView, swapsOf, type ProductionPlan } from './_productionPlan.js'
 import { NOTE_ITEM_KIND, NOTE_ITEM_LABEL, NOTE_PATH, noteView, type NoteRead } from './_note.js'
 import { EDITION_ITEM_KIND, EDITION_ITEM_LABEL, EDITION_PATH, editionApprovedLabel, type ViewEdition } from './_edition.js'
@@ -174,6 +175,8 @@ export interface ModelItem {
   links: Array<{ label: string; href: string }>
   /** The production plan once his takes are in (1.25.0, _productionPlan.ts): being made, or ready with its scenes and
    *  every beat's picture and the swaps he can make. Absent before his takes are in. */
+  /** 1.43.0: his recordings that can be edited by their words (_wordEdits.ts), while no cut is made yet. */
+  word_edits?: WordEditTake[]
   plan?: Record<string, unknown> | null
   /** Good news: the stories in full, and how many it should hold. Null for any other kind. */
   stories: ModelStory[] | null
@@ -284,6 +287,8 @@ export interface ModelInputs {
   scripts?: Record<string, FiledScript[]>
   /** Each piece's production plan (_productionPlan.ts), by piece id. */
   productionPlans?: Record<string, ProductionPlan>
+  /** Each piece's recordings that can be edited by their words (_wordEdits.ts wordEditsOf). */
+  wordEdits?: Record<string, WordEditTake[]>
   /** What each piece's signed lock says (lockRead), for the card's read sheet (F47). */
   lockReads?: Record<string, { so_what: string | null; story: string | null }>
   /** Each piece's lock on file and unsigned, by piece id (_view.ts locksToSign). */
@@ -730,7 +735,7 @@ function pieceItem(m: ModelInputs, d: DayView): ModelItem | null {
   const produce = scriptsMade && !out && !missed && !isDone('cut') ? productionStage(m, { pieceId: d.piece_id, title: d.title, item: null, style: d.path?.style, offday: false,
     read, decided: m.decisions?.[d.piece_id] ?? null, reportAs: null, base }) : null
   const link = d.actions.find(a => a.kind === 'open' && doable(a))
-  if (produce) return { ...base, line: produce.line, next: produce.next, decision: produce.decision, others: [...produce.others, ...(link ? [link as unknown as PressAction] : []), ...picks], ...(produce.plan ? { plan: produce.plan } : {}) }
+  if (produce) return { ...base, line: produce.line, next: produce.next, decision: produce.decision, others: [...produce.others, ...(link ? [link as unknown as PressAction] : []), ...picks], ...(produce.plan ? { plan: produce.plan } : {}), ...(produce.word_edits ? { word_edits: produce.word_edits } : {}) }
   const lead = d.actions[0]
   if (doable(lead) && !(lead.kind === 'press' && lead.op === 'live')) {
     const tweak = recorded || missed ? [] : [itemPrompt(m.week, { ...base, line }, d.path?.current || 'next', null, isDone('story') ? story(true) : unsigned, m.decisions?.[d.piece_id] ?? null) as unknown as PressAction]
@@ -832,7 +837,7 @@ function placedPieceItem(m: ModelInputs, d: DayView, p: DayView['pieces'][number
   }
   const stage = !out && !missed && scriptsOk ? productionStage(m, { pieceId: p.id, title: p.title, item: null, style: m.placedStyles?.[p.id], offday: false,
     read: base.read, decided, reportAs: null, base }) : null
-  if (stage) return { ...base, line: stage.line, next: stage.next, decision: stage.decision, others: [...stage.others, ...picks], ...(stage.plan ? { plan: stage.plan } : {}) }
+  if (stage) return { ...base, line: stage.line, next: stage.next, decision: stage.decision, others: [...stage.others, ...picks], ...(stage.plan ? { plan: stage.plan } : {}), ...(stage.word_edits ? { word_edits: stage.word_edits } : {}) }
   return { ...base, line, next: out ? null : itemPrompt(m.week, { ...base, line }, step, null, branded && !out && !missed ? { approved: true } : !out && !missed ? { approved: false, corpus: pieceCorpus(m, [p.id]) } : null, decided), decision: false, others: picks }
 }
 
@@ -1171,7 +1176,7 @@ function postItemBase(m: ModelInputs, d: DayView, o: ViewOption): ModelItem {
       read, decided, reportAs: own, base, recordHead: recordHead(scripts) })
     if (stage) {
       const line = `${where}. ${stage.line}`.replace(/\.\./g, '.')
-      return { ...base, line, next: stage.next, decision: stage.decision, others: stage.others, ...(stage.plan ? { plan: stage.plan } : {}) }
+      return { ...base, line, next: stage.next, decision: stage.decision, others: stage.others, ...(stage.plan ? { plan: stage.plan } : {}), ...(stage.word_edits ? { word_edits: stage.word_edits } : {}) }
     }
   }
   // Scripts filed on its own record and not approved yet: his edit and Approve scripts lead, the same press a piece's card
@@ -1230,7 +1235,7 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   read: ModelRead; decided: PieceDecisions | null; reportAs: string | null; base: { day: PostedDay; date: string; title: string; kind_label: string; piece_id: string | null; key: string };
   /** How the take is made, for the record step's prompt (an off-day post's recordHead). */
   recordHead?: string | null }):
-  { line: string; next: Action; decision: boolean; others: PressAction[]; plan?: Record<string, unknown> | null } | null {
+  { line: string; next: Action; decision: boolean; others: PressAction[]; plan?: Record<string, unknown> | null; word_edits?: WordEditTake[] } | null {
   const row = m.pieces.find(x => String(x.id).toLowerCase() === p.pieceId.toLowerCase())
   const meta = isObj(row?.meta) ? row!.meta as Body : {}
   const making = isObj(meta.making) ? meta.making as Body : {}
@@ -1256,13 +1261,16 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
       [checksHead, p.recordHead ?? null].filter(Boolean).join('\n\n') || null) as unknown as PressAction
     return { line, next: takesPress(p.pieceId, p.item) as unknown as Action, decision: true, others: [record] }
   }
+  // Edit by words, from the moment a recording's words are read until a cut is made.
+  const edits = m.wordEdits?.[p.pieceId.toLowerCase()]
+  const wordEdits = edits?.length ? { word_edits: edits } : {}
   // Every production pick decided before the one-shot cut: a missing one is his press first, unless a take is already
   // recorded on the making record (a recorded take is never sent back to the look); then the prompt names it.
   const layers = (['treatment', 'motion', 'captions'] as const).filter(l => p.style && !p.style[l].picked)
   const missing = lookPresses(p.pieceId, p.style).filter(a => /^Pick /.test(a.label)).map(a => (p.item ? { ...a, body: { ...(a.body as Body), item: p.item } } as PressAction : a))
   if (layers.length && missing.length && !placed.length) {
     const line = `${takesLine(takes)} First, ${missing[0].label.toLowerCase()}, so that everything is decided before the video is edited.`
-    return { line, next: missing[0] as unknown as Action, decision: true, others: missing.slice(1) }
+    return { line, next: missing[0] as unknown as Action, decision: true, others: missing.slice(1), ...wordEdits }
   }
   const picked = (l: 'treatment' | 'motion' | 'captions', word: string) => {
     const L = p.style?.[l]
@@ -1286,6 +1294,7 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
   const plan = planView(made, { picks: m.picks || [], run: planRunOf(meta.takes_in), now: m.now ?? new Date() })
   const line = plan ? `${takesLine(takes).replace(/ Next: .*$/, '')} ${String(plan.line)}` : takesLine(takes)
   const head = productionBrief({ pieceId: p.pieceId, title: p.title, takes, decisions, research: p.read.research, scripts: approval?.texts ?? {}, offday: p.offday, pairing,
+    wordEdits: wordEditsBrief(p.pieceId, edits),
     plan: made ? planBrief(made, swapsOf(m.picks || [], made)) : null })
   const next = promptOf(line, head) as unknown as PromptAction
   // A ready plan asks the one question only he can answer before he copies the prompt (VISUAL_POINTS_ASK): its own
@@ -1296,7 +1305,7 @@ export function productionStage(m: ModelInputs, p: { pieceId: string; title: str
     plan.ask = { question: VISUAL_POINTS_ASK, heading: VISUAL_POINTS_HEADING,
       save: { ...save, label: 'Points to make visually', body: { ...save.body, frame: 'visual_points' } } }
   }
-  return { line, next: next as unknown as Action, decision: false, others: missing, plan }
+  return { line, next: next as unknown as Action, decision: false, others: missing, plan, ...wordEdits }
 }
 
 /** "Scripts approved Tue 17 Nov, sent to your Teleprompter at 16:20 UTC." once his press sent them, so the card shows

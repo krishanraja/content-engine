@@ -207,6 +207,8 @@ export interface BriefInputs {
   /** Whether this is an off-day post (one short) or a series piece (the long cut and the short cut). */
   offday: boolean
   pairing?: Pairing | null
+  /** His saved edits by words (_wordEdits.ts wordEditsBrief), when he saved any. */
+  wordEdits?: string | null
   /** The production plan he reviewed, with his swaps applied (_productionPlan.ts planBrief), when it is on file. */
   plan?: string | null
 }
@@ -228,6 +230,7 @@ export function productionBrief(b: BriefInputs): string {
     + 'If a take is not in the engine yet, recording.py get NAME --wait 15 waits for the Inbox copy; the take-placing job puts each on its cut by its words.\n\n'
     + (b.research.length ? `The research and materials on file (read each with read_piece_material before you plan):\n${b.research.slice(0, 30).map(r => `- ${r}`).join('\n')}\n\n` : '')
     + (words ? `${words}\n\n` : '')
+    + (b.wordEdits ?? '')
     + (b.plan ? `${b.plan}\n` : 'No production plan is on file yet: make it first, as docs/production/PRODUCTION_PLAN.md says, then make the cut from it.\n\n')
     + 'Make it in one shot:\n'
     + '1. Fetch every take, check each says the approved words, and measure picture against sound (scripts/av_sync.py) before anything is built on it.\n'
