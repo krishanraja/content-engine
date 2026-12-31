@@ -1,5 +1,6 @@
 import { recordObservations, type ObservationInput, type DropReason } from '../../api/_observations.js'
 import type { Candidate } from './feeds.js'
+import type { FactRefusal } from './factRefusal.js'
 
 // The edition's permanent record (AI observatory plan, 2026-12-03). The edition prints a dozen stories a day and,
 // until now, the hundred or so ranked candidates it turned down existed only in a log line. Every candidate the hub
@@ -20,6 +21,9 @@ export type HubOutcome = {
   read?: Candidate
   score?: number | null
   meta?: Record<string, unknown>
+  /** Why the fact gate refused a written story, kept on the row of the page it was written from and no other, so one
+   *  refused story counts once (factRefusal.ts). */
+  refusal?: FactRefusal
 }
 
 type Entry = { group: Candidate[]; lane: string; outcome: HubOutcome }
@@ -74,7 +78,8 @@ export class HubLedger {
           sourceCount: group.length,
           surfaced,
           dropReason: surfaced ? null : (outcome.surfaced ? 'duplicate' : outcome.reason ?? 'gathered_not_selected'),
-          raw: { outlet: c.outlet, group_lead: group[0].url, ...(outcome.meta || {}) },
+          raw: { outlet: c.outlet, group_lead: group[0].url, ...(outcome.meta || {}),
+            ...(outcome.refusal && c === outcome.read ? { fact_refusal: outcome.refusal } : {}) },
         })
       }
     }

@@ -4,7 +4,7 @@ import { callClaude, robustJson } from '../../api/_content.js'
 import { JUDGE_MODEL, UTILITY_MODEL } from '../../api/_models.js'
 import { meterScope, runSpend, weekStartKey, OWN_ALLOWANCES } from '../../api/_meter.js'
 import { checkSourcedBody } from '../../api/content-ideas/[id]/fact-check.js'
-import { gateStatus, bodyHash, FACT_GATE_VERSION, figuresOnFile, norm, supportedClaim, type FactCheck } from '../../api/_factGate.js'
+import { gateStatus, bodyHash, FACT_GATE_VERSION, figuresOnFile, norm, type FactCheck } from '../../api/_factGate.js'
 import { runPanel } from '../../api/_judges/panel.js'
 import { curationPasses } from '../../api/_judges/roster.js'
 import killList from '../../../../vendor/makeyourmindup/kill-list/kill-list.v1.json' with { type: 'json' }
@@ -14,6 +14,7 @@ import { onBeat, candidatePlace, type Candidate } from './feeds.js'
 import { admitted, byShares, storyPlace } from './regions.js'
 import { READER } from '../../api/_beat.js'
 import { HubLedger } from './observe.js'
+import { REFUSAL_CAUSES, claimStanding, factRefusal, type RefusalCause } from './factRefusal.js'
 import { sectors, stocks, validSector, validTrend, trendLanes, optional, mapLimit, isoDay, type Entity, type Draft, type Trend, type TrendStory, type QuotedFact } from './types.js'
 
 type Group = { sector: string; members: Candidate[]; trend?: string }
@@ -160,7 +161,10 @@ function entities(raw: unknown, text: string): Entity[] {
 export type Funnel = { candidates: number; written: number; fact_passed: number; scored: number; accepted: number; vetoed: number; below_bar: number; trend_written: number; trend_accepted: number;
   /** The edition's record in trend_observations (observe.ts): ranked candidates kept, and rows it failed to keep. */
   ranked?: number; observations_written?: number; observations_failed?: number }
-export const emptyFunnel = (): Funnel => ({ candidates: 0, written: 0, fact_passed: 0, scored: 0, accepted: 0, vetoed: 0, below_bar: 0, trend_written: 0, trend_accepted: 0 })
+  /** Stories the fact gate refused, sector and trend together, by cause (factRefusal.ts). */
+  & Record<`fact_refused_${RefusalCause}`, number>
+export const emptyFunnel = (): Funnel => ({ candidates: 0, written: 0, fact_passed: 0, scored: 0, accepted: 0, vetoed: 0, below_bar: 0, trend_written: 0, trend_accepted: 0,
+  ...Object.fromEntries(REFUSAL_CAUSES.map(c => ['fact_refused_' + c, 0])) as Record<`fact_refused_${RefusalCause}`, number> })
 
 async function writeGroup(group: Group, funnel: Funnel = emptyFunnel(), ledger?: HubLedger): Promise<Draft | null> {
   const lane = group.trend ? { trend: group.trend } : { subsector: group.sector }
@@ -191,8 +195,16 @@ async function writeGroup(group: Group, funnel: Funnel = emptyFunnel(), ledger?:
   // criteria that all add up to an overall acceptance score"). The judges score; the fact gate stays a floor, because
   // truth is never weighed against interest. The question is not a claim, so it never goes to the fact gate; it passes
   // the kill list instead (hubQuestion). A trend story keeps its own bar: the judges read sector stories.
+  // A refused story keeps what was refused and why (factRefusal.ts); nothing here changes whether it is refused.
+  const refused = (fact: FactCheck | null, score: number | null, meta: Record<string, unknown>, error?: unknown) => {
+    const refusal = factRefusal(fact, { headline, dek, why }, body, error)
+    funnel[`fact_refused_${refusal.cause}`]++
+    ledger?.note(group.members, { stage: 'fact', surfaced: false, reason: 'fact_failed', read: row, score, meta, refusal })
+  }
   const [fact, panel] = await Promise.all([
-    checkSourcedBody(body, article.url, article.text),
+    // A check that threw (the model provider failed) holds the story as before. The record says the check did not
+    // finish, never that the writer failed.
+    checkSourcedBody(body, article.url, article.text).catch(err => { refused(null, null, { ...lane, item_id: id }, err ?? null); throw err }),
     group.trend ? Promise.resolve(null) : optional('curation panel', null, () => runPanel({ gate: 'curation', subjectTable: 'hub_snapshots', subjectId: id,
       artifact: question ? body + '\n\nA question to sit with: ' + question : body,
       context: 'Channel: the daily makeyourmindup Edition, a short British English briefing on AI. Its reader: ' + READER.audience_short + '. Each story is a headline, a dek, one sourced consequence and an open question. Source text:\n' + article.text, timeoutMs: 35_000 })),
@@ -208,14 +220,14 @@ async function writeGroup(group: Group, funnel: Funnel = emptyFunnel(), ledger?:
       acceptance: curation?.score ?? null, parts: curation?.parts ?? null, veto: curation?.veto ?? (panel ? null : 'panel_unavailable'),
       accepted: factOk && !!curation?.passes }))
     const meta = { ...lane, item_id: id, veto: curation?.veto ?? null }
-    if (!factOk) { ledger?.note(group.members, { stage: 'fact', surfaced: false, reason: 'fact_failed', read: row, score: curation?.score ?? null, meta }); return null }
+    if (!factOk) { refused(fact, curation?.score ?? null, meta); return null }
     if (!curation?.passes) {
       const reason = !curation ? 'panel_unavailable' : curation.veto ? 'curation_vetoed' : 'below_bar'
       ledger?.note(group.members, { stage: 'curation', surfaced: false, reason, read: row, score: curation?.score ?? null, meta })
       return null
     }
     ledger?.note(group.members, { stage: 'curation', surfaced: true, reason: null, read: row, score: curation.score ?? null, meta })
-  } else if (!factOk) { ledger?.note(group.members, { stage: 'fact', surfaced: false, reason: 'fact_failed', read: row, meta: { ...lane, item_id: id } }); return null }
+  } else if (!factOk) { refused(fact, null, { ...lane, item_id: id }); return null }
   else ledger?.note(group.members, { stage: 'trend', surfaced: true, reason: null, read: row, meta: { ...lane, item_id: id } })
   // A lane story carries the article's own claims with their exact quotes (2026-12-03): one cheap read on the fleet
   // route, only for a story that passed the fact gate, so at most TREND_ITEMS a lane a day. A failed read carries none.
@@ -288,20 +300,10 @@ export function hubFactOk(fact: FactCheck, body: string, why: string): boolean {
   const news = norm(body.slice(0, -why.length))
   let facts = 0, unresolved = 0
   for (const c of fact.claims) {
-    if (typeof c?.sentence !== 'string' || !c.sentence.trim() || typeof c.claim !== 'string' || !c.claim.trim()) return false
-    const line = c.sentence.trim()
-    if (!why.includes(line) || news.includes(norm(line))) {
-      if (!supportedClaim(c) || c.on_file.verdict !== 'supported') return false
-      facts++
-      continue
-    }
-    if (c.verdict === 'unverified') {
-      if (!['supported', 'not_found'].includes(c.on_file?.verdict) ||
-          !['unclear', 'unavailable'].includes(c.independent?.verdict)) return false
-      unresolved++
-    } else if (!supportedClaim(c)) return false
-    if (/\d/.test(c.claim) && (c.on_file.verdict !== 'supported' ||
-        typeof c.on_file.quote !== 'string' || !c.on_file.quote.trim())) return false
+    const standing = claimStanding(c, why, news)
+    if (standing === 'failed') return false
+    if (standing === 'fact') facts++
+    if (standing === 'unresolved') unresolved++
   }
   return facts > 0 && fact.blocking === unresolved && fact.passed === (unresolved === 0)
 }
