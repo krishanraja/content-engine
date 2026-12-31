@@ -1,7 +1,7 @@
 ---
 repo: krishanraja/content-engine
 product: Make Your Mind Up content engine
-as_of: 2026-12-30
+as_of: 2026-12-31
 head: 2b1c714
 lifecycle: building
 production_url: https://content-engine-flame-nu.vercel.app
@@ -32,10 +32,11 @@ Stories a writer can carry without asking Krish:
 
 Objection it answers: "AI content is slop." Here is an engine that grades its judges against the editor, refuses to ship beneath his recorded rejections, and never counts its own actions as taste.
 
-## Where it is right now (as of 2026-12-30)
+## Where it is right now (as of 2026-12-31)
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- Every recording the engine places on its piece from now on also gets its words and an Edit by words page (`recording_match.py --editor`), and the board view carries it as `word_edits` (contract 1.43.0). Control Centre draws the button. What Krish saves there rides in the piece's production prompt as final. Not yet tried on a real recording. (2026-12-31)
 - Two tools are added after recording. The transcript editor is a page Krish opens in his browser to strike words from a recording; the existing cutter then makes the cut, only in clean gaps. The Shorts finder shortlists the stretches of a long cut that could stand alone, and the picked one feeds the video engine or the snackable cutter. Tested on a made recording and on real word timings from November; no real recording has been cut and no Short published with either yet. (2026-12-30)
 - The planner and drafting brief preserve the original Future date on a delayed transfer. The idea date still controls admission to the weekly pool. Existing records without a separate timestamp keep their original behaviour. (2026-12-30)
 - the view of Krish's instructions in force showed what each instruction was about with nothing to say where that subject came from. The taste engine's judge can now name a subject from context recovered later, and files it as a guess, so a maker could have read the engine's guess as his. The view gains one column, `about_origin` (migration `20270102090200_in_force_subject_origin.sql`, the last column, so older readers read what they read before). `GET /api/repeat-gate` serves it with `about_is_guess`, which is true for every subject that did not come from the reporting session, the source or the conversation he said it in, and `python3 scripts/floor.py --format <maker>` prints such a subject as "probably about ... (the engine's guess, not his words)". A view from before the migration is still read, without the column, and every subject is then shown as a guess. Checked on invented data: the route's tests and the floor's tests pass. His exact words are unchanged by this. (2026-12-30)
@@ -50,17 +51,18 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 ## What changed recently
 
+- 2026-12-31 `apps/control-plane/api/board/_wordEdits.ts`, `scripts/quick-edit/word_editor.py` (`file`, `fetch`), `scripts/post-pack/recording_match.py`, `.github/workflows/place-takes.yml`.
 - 2026-12-30 `scripts/post-pack/edit_cut.py` now cuts words removed from the very start or end of a take cleanly; before, a trace of them could stay in. `ws` moved to 8.23.4, which fixes two security advisories published on 30 December that were stopping every merge.
 Older lines: `docs/history/2026-12-31-NOW-moved-1.md` (it names every earlier move) and `LOG.md`.
 
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-30): On the next approved long cut, run the Shorts finder and take one pick through the video engine to his Approve cut press.
+- Next (2026-12-31): When Krish's next recording is placed on its piece, open Edit by words on its card, save one edit, and check the cut takes out exactly those words.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
-- North Star check (2026-12-30): holds.
+- North Star check (2026-12-31): holds.
 
 ## Read next
 
