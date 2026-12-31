@@ -2,4 +2,4 @@ Status: A story the daily edition's fact check refuses now keeps, on its own rec
 Next: After the next daily edition, read the fact_refused counts in its run record and the largest cause's claims, then decide whether the writer, the check or the provider is what to fix.
 Changed: apps/control-plane/lib/hub/factRefusal.ts, apps/control-plane/api/learning/_calibration.ts
 
-North Star check (2026-12-30): holds.
+North Star check (2026-12-31): holds.
