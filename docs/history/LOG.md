@@ -5,6 +5,12 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2027-01-01
+
+- reconciled at `bed8e41`: NOW.md re-stamped from `d7a5f2c` (34 non-steward commits, #1305 to #1316: the fact check reading a true figure in other whole forms, #1305; a refused story saying why, #1306; the canon sync to v2026.12.30.2, #1309; questions put to the whole research library, #1311, and answers that read long lists, #1314; the standards check-in grouping of 2026-12-31, #1313; the word editor listed in NEWS-BILL.md, #1315; the research tests on Windows, #1316; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. The three "What changed recently" bullets of 2026-12-31 that were lists of files now say what was built and why. One "Where it is right now" bullet said the research answers were not live, which the later closeout note of the same day contradicts (both switches on with Krish's yes of 31 December); that sentence now points to it and is kept here. No other document was rechecked against its code, so no stamp was bumped.
+- rolled from NOW.md, verbatim (contradicted by the later record):
+  It is not live: its database migration is not applied, and the answers and the search by meaning are switched off because they call a model. No real question has been answered yet. (2026-12-31)
+
 ## 2026-12-30
 
 - stamped at `2b1c714`: NOW.md re-stamped from `ba502d5` (71 non-steward commits, #1264 to #1292: the failure loop's week to 2026-12-27, #1264; the canon syncs to v2026.12.27.5 and v2026.12.28.2, #1265 and #1277; the internal auditor's fix, #1267; the rejection floor from what Krish rejected, #1268 and #1280; the lock check and slide drawing on a home computer and eight graphics cleared for videos, #1270 to #1273; the News Bill as the look of every new piece, #1228; Substack covers matching the live ones, #1275; the ideas from his ticked inspiration cards for the week of 2027-01-04, #1276 and #1278; production aligned with the News Bill, the four-story board and the Growth handoff, #1281; the Sunday pool, clip readiness, still export checks, idle monitoring, LORIMER as the overnight runner, Instagram pointers, entity paging and research by reference, #1282 to #1292; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. No other document was rechecked against its code, so no stamp was bumped.
