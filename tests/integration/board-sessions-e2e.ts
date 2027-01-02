@@ -46,6 +46,9 @@ await pool.query(`
 // The board's own tables, then the sessions' store, then the ideas gate: a piece goes on a day only by his Approve.
 for (const m of ['20261019120743_publish_board_web', '20261125093000_board_sessions_and_piece_store', '20261126090000_ideas_gate'])
   await pool.query(readFileSync(new URL(`../../supabase/migrations/${m}.sql`, import.meta.url), 'utf8'))
+// The three columns a read by id asks for that came later. The migrations that bring them need pgvector, which this database
+// may not have, so they are added by name here; tests/research-groups-db.mjs holds them on the real migrations.
+await pool.query(`alter table public.piece_materials add column venture text, add column shelf text, add column sharing text not null default 'group'`)
 
 // ── a Supabase-shaped client over the real database (only what these routes and the view use) ───────────────────────
 const qi = (c: string) => `"${c.replace(/"/g, '')}"`
@@ -58,8 +61,8 @@ const qc = (c: string) => {
   return sql
 }
 function from(table: string) {
-  const st: { op: string; cols: string; where: string[]; params: unknown[]; order: string[]; limit: number | null; values: Record<string, unknown> | null; single: '' | 'maybe' | 'one'; returning: string | null } =
-    { op: 'select', cols: '*', where: [], params: [], order: [], limit: null, values: null, single: '', returning: null }
+  const st: { op: string; cols: string; where: string[]; params: unknown[]; order: string[]; limit: number | null; offset: number; values: Record<string, unknown> | null; single: '' | 'maybe' | 'one'; returning: string | null } =
+    { op: 'select', cols: '*', where: [], params: [], order: [], limit: null, offset: 0, values: null, single: '', returning: null }
   const add = (sql: (n: string) => string, v: unknown) => { st.params.push(v); st.where.push(sql(`$${st.params.length}`)) }
   const b: any = {
     select(cols = '*') { if (st.op === 'select') st.cols = cols; else st.returning = cols; return b },
@@ -77,6 +80,7 @@ function from(table: string) {
     or() { return b },
     order(c: string, o: { ascending?: boolean } = {}) { st.order.push(`${qi(c)} ${o.ascending === false ? 'desc' : 'asc'}`); return b },
     limit(n: number) { st.limit = n; return b },
+    range(first: number, last: number) { st.offset = first; st.limit = last - first + 1; return b },
     maybeSingle() { st.single = 'maybe'; return b },
     single() { st.single = 'one'; return b },
     then(ok: (r: unknown) => unknown, bad: (e: unknown) => unknown) { return run().then(ok, bad) },
@@ -91,7 +95,7 @@ function from(table: string) {
         sql = `update public.${qi(table)} set ${keys.map((k, i) => `${qi(k)} = $${base + i + 1}`).join(', ')}${st.where.length ? ` where ${st.where.join(' and ')}` : ''} returning ${cols(st.returning || '*')}`
         st.params.push(...keys.map(k => st.values![k]))
       } else {
-        sql = `select ${cols(st.cols)} from public.${qi(table)}${st.where.length ? ` where ${st.where.join(' and ')}` : ''}${st.order.length ? ` order by ${st.order.join(', ')}` : ''}${st.limit ? ` limit ${st.limit}` : ''}`
+        sql = `select ${cols(st.cols)} from public.${qi(table)}${st.where.length ? ` where ${st.where.join(' and ')}` : ''}${st.order.length ? ` order by ${st.order.join(', ')}` : ''}${st.limit ? ` limit ${st.limit} offset ${st.offset}` : ''}`
       }
       const r = await pool.query(sql, st.params)
       if (st.single) {

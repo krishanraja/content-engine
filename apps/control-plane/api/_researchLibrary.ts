@@ -91,6 +91,8 @@ export interface StoredMaterial {
   added_by: string
   added_at: string
   archived_at: string | null
+  /** Who may read it: shared, group or private (docs/DRIVE.md, "Who may read what"). */
+  sharing?: string | null
 }
 
 /** A piece as the library names it. */
@@ -203,9 +205,22 @@ const plusDays = (monday: string, day: string) => { const d = new Date(`${monday
 const dayLabel = (date: string) => { const d = new Date(`${date}T00:00:00Z`); return `${DAY_NAMES[dayOf(date)]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}` }
 const isDate = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}/.test(s) && !isNaN(+new Date(`${s.slice(0, 10)}T00:00:00Z`))
 
-/** Is this material research the library keeps a copy of? */
-export function inLibrary(m: Pick<StoredMaterial, 'kind' | 'role' | 'storage' | 'archived_at' | 'bytes'> & { scope?: string | null }): boolean {
-  if (m.archived_at) return false
+/** The sha256 of everything labelled private, whatever its place, kind or version. Those bytes are copied nowhere and
+ *  embedded nowhere, also where the same bytes are filed with another label. Throws when it cannot be read, so nothing is
+ *  ever copied or embedded on a guess. */
+export async function privateShas(db: { from(table: string): any }): Promise<Set<string>> {
+  const out = new Set<string>()
+  for (let from = 0; ; from += 1000) {
+    const r = await db.from('piece_materials').select('sha256').eq('sharing', 'private').order('id', { ascending: true }).range(from, from + 999)
+    if (r.error || !Array.isArray(r.data)) throw new Error('store_unreadable')
+    for (const x of r.data as Array<{ sha256: string }>) out.add(x.sha256)
+    if (r.data.length < 1000) return out
+  }
+}
+
+/** Is this material research the library keeps a copy of? Never a private one. */
+export function inLibrary(m: Pick<StoredMaterial, 'kind' | 'role' | 'storage' | 'archived_at' | 'bytes' | 'sharing'> & { scope?: string | null }): boolean {
+  if (m.archived_at || m.sharing === 'private') return false
   // Another venture's shelf (I-30) and a research shelf (the book's, 3 Dec 2026) never reach Make Your Mind Up's Drive library.
   if (typeof m.scope === 'string' && (m.scope.startsWith('venture:') || m.scope.startsWith('shelf:'))) return false
   if (m.storage !== 'text' && m.storage !== 'bucket') return false

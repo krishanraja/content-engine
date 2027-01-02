@@ -38,7 +38,7 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => {
     }
     const chain: Record<string, any> = {
       select() { return chain },
-      limit() { return chain },
+      limit() { return chain }, order() { return chain }, range() { return chain },
       update(patch: Row) { op = 'update'; payload = patch; return chain },
       eq(k: string, v: unknown) { filters.push(r => r[k] === v); return chain },
       async maybeSingle() { const r = run(); return { data: r.data[0] ?? null, error: null } },

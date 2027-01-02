@@ -16,6 +16,7 @@
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { callClaude, pathId, robustJson, type ClaudeOpts } from '../../_content.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { webResearch } from '../../_enrich.js'
@@ -376,7 +377,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const id = pathId(req)
   if (!id) return res.status(400).json({ ok: false, error: 'id required' })
 
-  const { data: row, error } = await supabase.from('content_ideas').select('id,body,meta,updated_at').eq('id', id).single()
+  const { data: row, error } = await readWorkingSets(supabase, supabase.from('content_ideas').select('id,body,meta,updated_at').eq('id', id).single())
   if (error || !row) return res.status(404).json({ ok: false, error: 'idea not found' })
   const meta = (row.meta || {}) as Record<string, any>
   const body = String(row.body || '')
@@ -489,7 +490,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Merge unrelated edits, but never certify a different source, overwrite
   // a newer decision or lose an edit between the refresh and the write.
-  const fresh = await supabase.from('content_ideas').select('body,meta,updated_at').eq('id', id).single()
+  const fresh = await readWorkingSets(supabase, supabase.from('content_ideas').select('body,meta,updated_at').eq('id', id).single())
   if (fresh.error || !fresh.data) return res.status(503).json({ ok: false, error: 'Could not refresh the piece. No check was saved.' })
   const nowMeta = (fresh.data.meta || {}) as Record<string, any>
   if (bodyHash(fresh.data.body) !== bodyHash(body) || sourcesHash(nowMeta) !== sourceHash

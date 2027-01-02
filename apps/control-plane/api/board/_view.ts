@@ -22,7 +22,7 @@ import { ARC, FREEDOM, mockPrompt, researchPrompt, storyPrompt, storyboardPrompt
 import { dayComments, dayPieces, dayPosted, dayYes, ideaLines, materialPress, offdayApproval, offdayList, offdayOptions, seriesOptions, storiesFresh, thoughtPress, yesPress,
   type PressAction, type ViewComment, type ViewOption, type ViewPiece, type ViewPosted, type ViewYes } from './_viewExtras.js'
 import { HELD_CHANGED, HELD_TITLE, approvedLabel, approvedWhen, asSentence, cutSoWhat, dayShort, dayWords, gatePieces, goes, optionSha, readApprovals, type Approval, type Held } from './_gate.js'
-import { attachOverlay, readOverlay, withWriteBack, workByScope, type Overlay, type ViewMaterial, type ViewSession } from './_writeBack.js'
+import { attachOverlay, readOverlay, withWriteBack, withoutPrivate, workByScope, type Overlay, type ViewMaterial, type ViewSession } from './_writeBack.js'
 import { fromOtherWeeks, ideaPieces, namesIdea, researchDocs, type FiledDoc } from './_ideaResearch.js'
 import { lockRead, newestScripts, pieceDecisions, scriptSection, scriptsChanged, type FiledScript, type LockState, type PieceDecisions, type ScriptsState } from './_decisions.js'
 import { dayStyle, motionBank, retiredStyle, type DayStyle, type MotionModule } from './_style.js'
@@ -42,6 +42,7 @@ import { makeRoute } from './_makeRoute.js'
 import { PLAN_ROLE, parsePlan, type PlanGot, type ProductionPlan } from './_productionPlan.js'
 import { wordEditsOf } from './_wordEdits.js'
 import { scheduledOf } from './_posted.js'
+import { readWorkingSets } from '../_workingSet.js'
 
 // The live board ("The Desk", /board/<Monday> since 10 Nov 2026; /board/next/<Monday> still serves it): one view of the week as it stands now, built on every read from the
 // pieces' making records, his presses on the board, the week's plan files on main and the runs on GitHub. Nothing is a
@@ -962,6 +963,8 @@ export function buildView(i: ViewInputs): WeekView {
   const gate = gatePieces(i.week, i.pieces, i.approvals, i.ideas)
   const byDay = new Map(piecesByDay(i.week, gate.approved).map(p => [p.day, p.piece]))
   const heldPieces: NonNullable<ModelInputs['heldPieces']> = []
+  // Everything below is built without his private documents, so none reaches a prompt. His days list them again at the end.
+  const notPrivate = withoutPrivate(i.overlay ?? null)
   const days = attachOverlay(i.week, VIEW_DAYS.map((d): Omit<DayView, 'sessions' | 'materials'> => {
     const piece = byDay.get(d), date = dayDate(i.week, d)
     const shown = piece ? String(piece.id).toLowerCase() : null
@@ -1026,7 +1029,7 @@ export function buildView(i: ViewInputs): WeekView {
       options, held,
       comments: dayComments(i.comments, d), posted: [...dayPosted(i.ticks, d, liveByDay(i.picks)[d] || []), ...growthPosted(i.items, i.week, d)], yes: dayYes(i.picks, d),
       posts: dayPosts(i.drive_posts, date, options, i.pieces) }
-  }), i.overlay ?? null)
+  }), notPrivate)
   // "It's live" on every piece on the board that is not out yet (contract 1.8.0; Krish, 2026-11-12: "How do I indicate
   // that Tuesday the 10th was posted correctly?"). Once the day is due and only Growth has it, it is the press the day
   // leads with; before that it waits under More presses.
@@ -1148,13 +1151,13 @@ export function buildView(i: ViewInputs): WeekView {
   // 2026-11-17: "at no point does a voiceover short give me the same controls as a mon/wed/fri piece"). A short only.
   const offdayStyle = (pieceId: string, meta: unknown) => dayStyle({ pieceId, date: i.week, meta: isObj(meta) ? meta : {}, formats: ['short_video'], points: null,
     motion: i.motion || [], looks: i.formats?.production || [], recommendedLook: null })
-  const built = weekModel(days, { week: i.week, notes: i.notes, now: i.now, work: workByScope(i.overlay ?? null),
+  const built = weekModel(days, { week: i.week, notes: i.notes, now: i.now, work: workByScope(notPrivate),
     pieceSpec: (day, id) => pieceSpec(i, day, id),
     research: i.overlay ? { docs: researchDocs(i.overlay), elsewhere: i.research_elsewhere ?? {} } : null, today, ideas: i.ideas, plans: i.plans, pieces: i.pieces, heldPieces, signedLocks, placedStyles, offdayStyle, locksToSign, recentOut, picks: i.picks, decisions,
     // The week's schedule (1.40.0, _weekSchedule.ts): the manifests his Approve for publish binds, the edition's question.
     drafts: i.drafts ?? {}, edition: i.edition ? { edition_date: i.edition.draft.edition_date, sha256: i.edition.draft.sha256, question: i.edition.draft.question ?? null } : null,
     editionSent: i.edition_sent ?? null, lastSent: i.last_sent ?? null, scheduleConfig: i.schedule_config,
-    scripts: i.scripts ?? {}, productionPlans: i.productionPlans ?? {}, wordEdits: wordEditsOf(i.overlay), lockReads: Object.fromEntries(Object.keys(decisions).map(id => {
+    scripts: i.scripts ?? {}, productionPlans: i.productionPlans ?? {}, wordEdits: wordEditsOf(notPrivate), lockReads: Object.fromEntries(Object.keys(decisions).map(id => {
       const lk = Object.values(i.locks).find(t => t && lockPieceId(t) === id)
       // Signed by its own last line or by his words on the board (signedLocks counts both; 17 Nov: Tue 17 was signed in his
       // words, and the card kept the idea row's summary).
@@ -1181,7 +1184,7 @@ export function buildView(i: ViewInputs): WeekView {
   const moved = i.history.filter(h => { const k = `${h.collection}/${h.doc_id}`; if (seen.has(k)) return false; seen.add(k); return true }).slice(0, 8).map(h => ({ at: h.updated_at, text: `${h.updated_by === 'Krish' ? 'You' : h.updated_by} ${name(h.collection, h.doc_id)}` }))
   for (const r of Object.values(i.runs)) if (r) moved.push({ at: r.updated_at, text: `${r.workflow}: ${r.state}` })
   moved.sort((a, b) => b.at.localeCompare(a.at))
-  return { contract_version: VIEW_CONTRACT_VERSION, week: i.week, as_of: i.now.toISOString(), days, yours, moved: moved.slice(0, 10), north_star: i.north_star, runs: i.runs,
+  return { contract_version: VIEW_CONTRACT_VERSION, week: i.week, as_of: i.now.toISOString(), days: attachOverlay(i.week, days, i.overlay ?? null), yours, moved: moved.slice(0, 10), north_star: i.north_star, runs: i.runs,
     sources: { ideas: Boolean(i.ideas), runs: Object.keys(i.runs).length > 0, store: Boolean(i.overlay), approvals: Array.isArray(i.approvals), drive: Array.isArray(i.drive_posts),
       items: Array.isArray(i.items), sign_offs: Boolean(i.sign_offs),
       ...Object.fromEntries((['pieces', 'presses', 'posted'] as const).map(k => [k, !i.unread?.includes(k)])) },
@@ -1301,7 +1304,7 @@ export async function readPieceDecisions(db: SupabaseClient, pieceId: string, en
   const locksRead = !texts.includes(undefined)
   const locks = Object.fromEntries(LOCK_DAYS.map((d, k) => [d, texts[k] ?? null])) as ViewInputs['locks']
   // The scripts filed on the piece now, so his approval counts only for the words he approved; unread leaves them unknown.
-  const overlay = await readOverlay(db as never, week, [id]).catch(() => null)
+  const overlay = withoutPrivate(await readOverlay(db as never, week, [id]).catch(() => null))
   const filed = overlay ? (await readFiledScripts(db, overlay, [id]).catch(() => null))?.[id] ?? [] : undefined
   return { ...pieceDecisions({ meta: row.data.meta, lock: locksRead && picks ? lockStateOf(locks, picks, day, id) : undefined,
     scripts: picks ? scriptsStateOf(picks, day, id) : undefined, filed }), week, day }
@@ -1393,7 +1396,9 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   /** The week's posts in Drive (_drivePosts.ts); a test passes its own, or one that answers null. */
   drive?: (week: string) => Promise<DrivePost[] | null>,
   /** The day from which an off-day post he does not record offers its final yes, or null; a test passes its own. */
-  finalYes: string | null = finalYesFrom()): Promise<WeekView> {
+  finalYes: string | null = finalYesFrom(),
+  /** True on his own sign-in, whose days also list what is labelled private. */
+  his = false): Promise<WeekView> {
   // main and the week's branch, each at the commit it points at now when the token can ask (branchSha); otherwise by name.
   const [mainSha, weekSha] = await Promise.all([branchSha(fetcher, env, 'main'), branchSha(fetcher, env, `offday-revise/${week}`)])
   const RAW = `https://raw.githubusercontent.com/${ENGINE_REPO}/${mainSha || 'main'}`
@@ -1417,10 +1422,10 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   const [pieces, picks, queue, history, ideasText, nowText, runs, ...locks] = await Promise.all([
     // The week's pieces, and the records of its off-day video posts, linked to it and never scheduled (_offdayPiece.ts).
     Promise.all([
-      db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun')).then(r => rows('pieces', r)),
-      db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .eq('meta->offday_link->>week', week).limit(60).then(r => rows('pieces', r)),
+      readWorkingSets(db, db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
+        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun'))).then(r => rows('pieces', r)),
+      readWorkingSets(db, db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
+        .eq('meta->offday_link->>week', week).limit(60)).then(r => rows('pieces', r)),
     ]).then(([on, linked]) => [...on, ...linked.filter(x => !on.some(y => y.id === x.id))]),
     db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'picks').then(r => rows('presses', r)),
     db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'queue').then(r => rows('presses', r)),
@@ -1464,12 +1469,13 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   // day, and its research is filed on its piece (Krish, 2026-12-22: "Ensure that each piece and its ideas show all of the research").
   let ideas: Body | null = null
   try { ideas = ideasText ? JSON.parse(ideasText) : null } catch { ideas = null }
-  const overlay = await readOverlay(db as never, week, [...new Set([...(pieces as Body[]).map(p => String(p.id).toLowerCase()), ...ideaPieces(ideas)])])
+  const filed = await readOverlay(db as never, week, [...new Set([...(pieces as Body[]).map(p => String(p.id).toLowerCase()), ...ideaPieces(ideas)])])
+  const notPrivate = withoutPrivate(filed)
   // The scripts sessions filed on each piece for his Approve, with their words, so the card can offer his Approve
   // scripts the moment they are filed (F47). A script that cannot be read is left off, never guessed.
-  const scripts = await readFiledScripts(db, overlay, (pieces as Body[]).map(p => String(p.id).toLowerCase()))
+  const scripts = await readFiledScripts(db, notPrivate, (pieces as Body[]).map(p => String(p.id).toLowerCase()))
   // Each piece's production plan, made after his takes are in (_productionPlan.ts, contract 1.25.0).
-  const productionPlans = await readProductionPlans(db, overlay, (pieces as Body[]).map(p => String(p.id).toLowerCase()), pieces as Body[])
+  const productionPlans = await readProductionPlans(db, notPrivate, (pieces as Body[]).map(p => String(p.id).toLowerCase()), pieces as Body[])
   // Each piece's draft manifest (1.8.0), whose sha256 his Approve for publish binds.
   // Every day's piece, an off-day piece he records included (Krish, 2026-11-18: once the final assets are made and filed,
   // that is the final state, where he presses Publish). With the off-day final yes switched on, also every off-day post's
@@ -1525,7 +1531,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   const came = fromOtherWeeks(week, ideas, items)
   const research_elsewhere: Record<string, FiledDoc[] | null> = {}
   await Promise.all([...new Set(came.map(x => x.week))].slice(0, 8).map(async w => {
-    const there = overlay ? await readOverlay(db as never, w, []) : null
+    const there = filed ? await readOverlay(db as never, w, []) : null
     for (const x of came) if (x.week === w) research_elsewhere[x.doc_id] = there ? researchDocs(there).filter(d => namesIdea(d.ideas, { doc_id: x.doc_id, pieces: [] })) : null
   }))
   let north: { current: number; target: number; measured?: number } | null = null
@@ -1540,7 +1546,7 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
     history: history as ViewInputs['history'], ideas, runs, north_star: north,
     locks: Object.fromEntries(LOCK_DAYS.map((d, k) => [d, locks[k] as string | null])),
     research_files: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, Boolean(research[k])])), formats, motion,
-    specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay, research_elsewhere, scripts, productionPlans, approvals,
+    specs: Object.fromEntries(SERIES_DAYS.map((d, k) => [d, specs[k]])), inspiration, overlay: his ? filed : notPrivate, research_elsewhere, scripts, productionPlans, approvals,
     comments: [...(commentRows as ViewInputs['comments']), ...noteRows] as ViewInputs['comments'], ticks: tickRows as ViewInputs['ticks'], revision: signal as number | null,
     drive_posts: await drivePosts, drafts: Object.fromEntries(drafts), final_yes: undos ? finalYes : null, undos: (undos ?? []) as ViewInputs['picks'], edition, notes, items, all_items: allItems, recent_pieces: recentPieces as Body[],
     plans: { [shiftYmd(week, -7)]: beside[0] ?? null, [shiftYmd(week, 7)]: beside[1] ?? null }, sign_offs: await signOffs, mix: await mix, unread: [...unread] })

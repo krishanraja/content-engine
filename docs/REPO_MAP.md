@@ -1685,17 +1685,20 @@ The YouTube title and description for a piece's video, and the title and
 - `function shelfRefusal(...texts: Array<string | null | undefined>): 'holds_a_secret' | 'holds_an_email_address' | 'holds…`
 - `function ventureOf(body: Body): string | null`
 - `function shelfOf(body: Body): string | null`
+- `const PRIVATE_TITLE`
 - `async function addToWorkingSet(db: StoreDb, pieceId: string, material: Material, tries = 6): Promise<{ ok: true; materi…`
 - `async function removeFromWorkingSet(db: StoreDb, pieceId: string, materialId: string, tries = 6): Promise<{ ok: true; m…`
 - `async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body) => Body, tries = 6): Promise<{ ok: true; met…`
+- `async function recordOnPiece(db: StoreDb, pieceId: string, what: string, patch: (meta: Body) => Body): Promise<void>`
 - `async function addText(db: StoreDb, body: Body, bearer: boolean, by: string): Promise<Body>`
 - `async function fileType(name: unknown): Promise<{ ext: string; contentType: string }>`
 - `async function uploadUrl(db: StoreDb, body: Body): Promise<Body>`
 - `async function confirmFile(db: StoreDb, body: Body, bearer: boolean, by: string, fetcher: Fetcher = fetch as unknown as…`
 - `async function carryResearch(db: StoreDb, pieceId: string, from: { item: string; weeks: Array<string | null | undefined…`
-- `async function archive(db: StoreDb, id: string, by: string, reason: string | null): Promise<Body>`
-- `async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; archived?: boolean } = {}): Promise<Body>`
-- `async function readMaterial(db: StoreDb, id: string): Promise<{ kind: 'text'; body: Body } | { kind: 'redirect'; url: s…`
+- `async function archive(db: StoreDb, id: string, bearer: boolean, by: string, reason: string | null): Promise<Body>`
+- `async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; archived?: boolean; his?: boolean } = {}): Pro…`
+- `type Reader = 'his' | 'engine' | Asker`
+- `async function readMaterial(db: StoreDb, id: string, reader: Reader = 'his'): Promise<{ kind: 'text'; body: Body } | { …`
 
 ### `apps/control-plane/api/_pool.ts`
 
@@ -1966,7 +1969,8 @@ What a writer is given of a research document too long to give whole (docs/PUBLI
 - `interface LibrarySource`
 - `interface MirrorOptions`
 - `interface MirrorReport`
-- `function inLibrary(m: Pick<StoredMaterial, 'kind' | 'role' | 'storage' | 'archived_at' | 'bytes'> & { scope?: string | …`
+- `async function privateShas(db: { from(table: string): any }): Promise<Set<string>>`
+- `function inLibrary(m: Pick<StoredMaterial, 'kind' | 'role' | 'storage' | 'archived_at' | 'bytes' | 'sharing'> & { scope…`
 - `const isSource = (m: Pick<StoredMaterial, 'kind' | 'role'>) =>`
 - `interface Place`
 - `function pieceSlotName(pieceId: string, piece: PieceInfo | null): string`
@@ -2549,6 +2553,11 @@ ISO-week helpers for the Content Engine v2 lifecycle (docs/CONTENT-ENGINE-V2-SPE
 - `const QUEUE_WEEK_SPAN`
 - `function queueWindowStart(span = QUEUE_WEEK_SPAN, now = new Date()): string`
 - `function weekLabelBack(weeksBack: number, d = new Date()): string`
+
+### `apps/control-plane/api/_workingSet.ts`
+
+- `async function notPrivate<E extends Entry>(db: Db, entries: E[]): Promise<E[]>`
+- `async function readWorkingSets<R extends { data: unknown; error: unknown }>(db: Db, read: PromiseLike<R>): Promise<R>`
 
 ### `apps/control-plane/api/aeo/context.ts`
 
@@ -3827,6 +3836,7 @@ What every prompt the board copies out says about reporting back, and what the b
 - `interface ViewSession`
 - `interface ViewMaterial`
 - `interface Overlay`
+- `const withoutPrivate = (o: Overlay | null): Overlay | null =>`
 - `function attachOverlay<T extends { day: string; piece_id: string | null }>(week: string, days: T[], overlay: Overlay | …`
 - `function workByScope(overlay: Overlay | null): Record<string, { sessions: ViewSession[]; materials: ViewMaterial[] }>`
 - `async function readOverlay(db: Rpc, week: string, pieceIds: string[]): Promise<Overlay | null>`
@@ -4730,7 +4740,6 @@ A copy of every row the Monday purge is about to hard-delete.
 - `type Verify`
 - `const cursorOf = (r: { added_at: string; id: string }) =>`
 - `function parseCursor(c: unknown): { at: string; id: string } | null`
-- `const ventureOfScope = (scope: string) =>`
 - `function createExportHandler(getDb: () => Promise<Db>, verify: Verify = a => verifyGithubIdentity(a, VAULT_RULE))`
 - `export default createExportHandler(async () => (await import('../_supabase.`
 
@@ -4738,10 +4747,15 @@ A copy of every row the Monday purge is about to hard-delete.
 
 - `const FIND_KINDS`
 - `const FRESH_DAYS`
+- `interface Asker`
 - `interface FindQuery`
 - `const FIND_LIMIT_DEFAULT`
 - `const FIND_LIMIT_MAX`
 - `interface FindHit`
+- `interface AskedHit`
+- `function askerOf(raw: Record<string, unknown>): Asker | null | 'invalid'`
+- `async function groupOfAsker(db: Db, asker: Asker): Promise<{ group: string } | { status: number; error: string }>`
+- `const askedAs = (a: Asker, group: string) =>`
 - `function parseFindQuery(query: unknown): FindQuery | null`
 - `function createFindHandler(getDb: () => Promise<Db>)`
 - `export default createFindHandler(async () => (await import('../_supabase.js`

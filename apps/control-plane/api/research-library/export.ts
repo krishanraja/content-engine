@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { LIBRARY_KINDS, LIBRARY_ROLES } from '../_researchLibrary.js'
+import { LIBRARY_KINDS, LIBRARY_ROLES, privateShas } from '../_researchLibrary.js'
 import { VAULT_RULE, verifyGithubIdentity, type IdentityResult } from '../_githubIdentity.js'
 
 // GET /api/research-library/export[?after=<cursor>][&limit=1..200]: the vault's weekly research deposit (I-31; Ruling,
@@ -11,26 +11,27 @@ import { VAULT_RULE, verifyGithubIdentity, type IdentityResult } from '../_githu
 // token from any other repository gets 401. Read only: it writes nothing, moves no bytes and spends nothing.
 //
 // It pages every research text the store holds, oldest first, from the cursor: every version, every shelf (Make Your
-// Mind Up's pieces and days, other ventures' own shelves and the research shelves, such as the book's, whose scope says
-// shelf:<slug>), never an archived one, by the library's own research rule
-// (kind research, corpus, note or paste, or role research, sources, source, corpus or notes). Each item carries its
-// manifest and its exact text; the vault checks each sha256 and zips them. A file kept in the bucket is not in the
-// deposit yet. A page stops before the function's response limit; next_cursor is null when nothing is left.
+// Mind Up's pieces and days, other ventures' own shelves and the research shelves, such as the book's), never an archived
+// one, by the library's own research rule (kind research, corpus, note or paste, or role research, sources, source, corpus
+// or notes). Private texts are in it too, because the vault is private and is the second place every text is kept. Each
+// item carries its manifest and its exact text, and says its label (`sharing`; private also where the same words are labelled
+// private in another place), its shelf and the venture it belongs to, so whoever reads the vault can keep to them. The vault
+// checks each sha256 and zips them. A file kept in the bucket is not in the deposit yet. A page stops before the function's response limit; next_cursor is null when nothing is left.
 
 export const EXPORT_LIMIT_DEFAULT = 100
 export const EXPORT_LIMIT_MAX = 200
 /** The most text one page carries, under the function's response limit. */
 export const EXPORT_PAGE_BYTES = 3_000_000
 
-const COLUMNS = 'id,scope,piece_id,week,day,material_key,version,kind,role,title,note,sha256,bytes,text_sha256,source,added_by,added_at'
+const COLUMNS = 'id,scope,piece_id,week,day,material_key,version,kind,role,title,note,sha256,bytes,text_sha256,source,added_by,added_at,sharing,shelf,venture'
 
 export interface ExportItem {
-  id: string; scope: string; venture: string; piece_id: string | null; week: string | null; day: string | null
+  id: string; scope: string; sharing: string; shelf: string | null; venture: string; piece_id: string | null; week: string | null; day: string | null
   material_key: string; version: number; kind: string; role: string | null; title: string; note: string | null
   sha256: string; bytes: number; source: string; added_by: string; added_at: string; content: string
 }
 
-type Row = Omit<ExportItem, 'venture' | 'content'> & { text_sha256: string }
+type Row = Omit<ExportItem, 'venture' | 'content'> & { venture: string | null; text_sha256: string }
 type Db = { from(table: string): any }
 export type Verify = (authorization: string | undefined) => Promise<IdentityResult>
 
@@ -42,9 +43,6 @@ export function parseCursor(c: unknown): { at: string; id: string } | null {
   if (!at || isNaN(Date.parse(at)) || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id || '')) return null
   return { at, id }
 }
-
-/** Which venture a scope belongs to: its own shelf's, or Make Your Mind Up's ('publication'). */
-export const ventureOfScope = (scope: string) => (scope.startsWith('venture:') ? scope.slice('venture:'.length) : 'publication')
 
 export function createExportHandler(getDb: () => Promise<Db>, verify: Verify = a => verifyGithubIdentity(a, VAULT_RULE)) {
   return async function handler(req: VercelRequest, res: VercelResponse) {
@@ -86,13 +84,21 @@ export function createExportHandler(getDb: () => Promise<Db>, verify: Verify = a
         if (t.error || !Array.isArray(t.data)) return res.status(503).json({ ok: false, error: 'store_unreadable' })
         for (const x of t.data as Array<{ sha256: string; content: string }>) texts.set(x.sha256, x.content)
       }
+      // A text on a research shelf belongs to the venture that shelf serves; one on a piece or a day is Make Your Mind Up's.
+      const shelves = new Map<string, string>()
+      if (take.some(r => r.shelf)) {
+        const s = await db.from('research_shelves').select('slug,venture')
+        if (s.error || !Array.isArray(s.data)) return res.status(503).json({ ok: false, error: 'store_unreadable' })
+        for (const x of s.data as Array<{ slug: string; venture: string }>) shelves.set(x.slug, x.venture)
+      }
+      const hidden = await privateShas(db)
       const items: ExportItem[] = []
       for (const r of take) {
         const content = texts.get(r.text_sha256)
         // A text the store cannot hand back stops the page there, so the cursor never skips it.
         if (typeof content !== 'string') break
         const { text_sha256: _t, ...rest } = r
-        items.push({ ...rest, bytes: Number(r.bytes), venture: ventureOfScope(r.scope), content })
+        items.push({ ...rest, sharing: hidden.has(r.sha256) ? 'private' : r.sharing, bytes: Number(r.bytes), venture: r.venture ?? (r.shelf ? shelves.get(r.shelf) : null) ?? 'publication', content })
       }
       const last = items[items.length - 1]
       // next_cursor is where the next page starts (the vault keeps it); done says nothing is left after it.

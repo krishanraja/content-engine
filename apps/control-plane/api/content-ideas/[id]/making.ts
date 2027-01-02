@@ -3,6 +3,7 @@ import { currentParent } from '../../board/_manifest.js'
 import { checkedArticle } from '../../_checkedArticle.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { type Making, makingSteps, mergeMaking, parseMakingPatch, postFolderProblems, boundPostFolder } from '../../_making.js'
 import { thumbnailOptionsProblems } from '../../_thumbOptions.js'
@@ -84,7 +85,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const ideaId = Array.isArray(raw) ? raw[0] : raw
   if (!ideaId) return res.status(400).json({ ok: false, error: 'id required' })
 
-  const readRow = () => supabase.from('content_ideas').select('id, idea, body, state, lane_slot, scheduled_for, meta, buried_at, updated_at').eq('id', ideaId).maybeSingle()
+  const readRow = () => readWorkingSets(supabase, supabase.from('content_ideas').select('id, idea, body, state, lane_slot, scheduled_for, meta, buried_at, updated_at').eq('id', ideaId).maybeSingle())
   let { data: row, error } = await readRow()
   if (error) return res.status(500).json({ ok: false, error: error.message })
   if (!row) return res.status(404).json({ ok: false, error: 'idea not found' })

@@ -21,8 +21,8 @@ import { parseFindQuery } from './find.js'
 //
 // Every model call here waits on RESEARCH_ASK, which ships off: until it is set to `on` nothing is spent, meaning=1 is
 // refused, and POST answers `answers_switched_off` with the passages the free search found. Once on, each call is held to
-// this engine's daily cap and the fleet's monthly ceiling on that route (api/_fleet.ts). One shelf at a time, as
-// research_find: another venture's research never reaches Make Your Mind Up's answer. It writes nothing.
+// this engine's daily cap and the fleet's monthly ceiling on that route (api/_fleet.ts). It answers from one shelf at a
+// time, never from a private document; find.ts with an asker is what searches a whole knowledge group. It writes nothing.
 
 export const config = { maxDuration: 120 }
 

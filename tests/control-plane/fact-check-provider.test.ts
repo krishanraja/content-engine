@@ -32,7 +32,7 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => ({
     rpc: async () => ({ error: null }),
     from(table: string) {
       const chain: Record<string, any> = {}
-      for (const m of ['select', 'eq', 'in', 'order', 'limit']) chain[m] = () => chain
+      for (const m of ['select', 'eq', 'in', 'order', 'limit', 'range']) chain[m] = () => chain
       chain.single = async () => ({ data: table === 'content_ideas' ? db.row : null, error: null })
       chain.maybeSingle = async () => db.conflict ? { data: null, error: null } : chain.single()
       chain.update = (values: unknown) => { db.updates.push({ table, values }); return chain }

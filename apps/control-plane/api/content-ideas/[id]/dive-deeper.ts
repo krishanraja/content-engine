@@ -1,6 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { patchMeta, type StoreDb } from '../../_pieceStore.js'
 import { callClaude, readMaterials, robustJson, withMaterial, type Material } from '../../_content.js'
 import { guardEngine } from '../../_auth.js'
@@ -29,8 +30,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   const body = (req.body || {}) as { query?: string; suggest?: boolean; force?: boolean }
 
-  const { data: idea, error: iErr } = await supabase
-    .from('content_ideas').select('id, idea, thesis, body, meta').eq('id', ideaId).single()
+  const { data: idea, error: iErr } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('id, idea, thesis, body, meta').eq('id', ideaId).single())
   if (iErr || !idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const meta = (idea.meta || {}) as any

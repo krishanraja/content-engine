@@ -9,6 +9,7 @@ import { finalYesFrom, filesYes, readUndos, switchedOnFrom, type Switch } from '
 import { offdaySides } from './_offdaySides.js'
 import { dayDate, readPieces, type PostedDay } from './_posted.js'
 import type { YesRow } from './_yes.js'
+import { readWorkingSets } from '../_workingSet.js'
 
 // The weekly package krishanraja/growth-makeyourmindup lays a week out from (growth-week-package/1; its docs/MIX.md,
 // "Built by a job"; docs/GROWTH-HANDOFF.md, "The weekly package"), worked out from the board's own records each time
@@ -236,7 +237,7 @@ export async function weekPackage(db: SupabaseClient, week: string, loadIdeas: (
 
   // Their records, drafts and the receipts filed beside each draft (scripts/post-pack/piece_manifest.py offday).
   const ids = stood.map(p => p.id)
-  const pieces = ids.length ? await db.from('content_ideas').select('id, body, meta, scheduled_for, state, buried_at').in('id', ids) : { data: [], error: null }
+  const pieces = ids.length ? await readWorkingSets(db, db.from('content_ideas').select('id, body, meta, scheduled_for, state, buried_at').in('id', ids)) : { data: [], error: null }
   if (pieces.error || !Array.isArray(pieces.data)) return unread('board_store_unavailable')
   const records = new Map((pieces.data as Body[]).map(p => [String(p.id).toLowerCase(), p]))
   const drafts = await readDrafts(db, [...records.values()], true)

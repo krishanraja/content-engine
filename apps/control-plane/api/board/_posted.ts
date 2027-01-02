@@ -2,6 +2,7 @@ import { yesByDay, type YesRow } from './_yes.js'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { validBody } from './_contracts.js'
 import { atOrAfter, validCheck } from '../_checkedTime.js'
+import { readWorkingSets } from '../_workingSet.js'
 import type { Making, MakingChannel, MakingChannelPost } from '../_making.js'
 
 // Growth's write-back (Krish, 2026-10-29: "Now that the growth repo takes care of more or less ALL posting, we need
@@ -211,8 +212,8 @@ export function piecesByDay(week: string, raw: Body[]): Array<{ day: PostedDay; 
 export async function readPieces(db: SupabaseClient, week: string,
   loadIdeas: (week: string) => Promise<Body | null> = async w => (await import('./_view.js')).readWeekIdeas(w)): Promise<{ status: number; body: Body }> {
   const end = dayDate(week, 'sun')
-  const read = await db.from('content_ideas').select('id, body, scheduled_for, lane_slot, state, buried_at, meta, updated_at')
-    .gte('scheduled_for', week).lte('scheduled_for', end)
+  const read = await readWorkingSets(db, db.from('content_ideas').select('id, body, scheduled_for, lane_slot, state, buried_at, meta, updated_at')
+    .gte('scheduled_for', week).lte('scheduled_for', end))
   if (read.error) return { status: 503, body: { ok: false, error: 'board_store_unavailable' } }
   const { readApprovals, gatePieces } = await import('./_gate.js')
   const approvals = await readApprovals(db, week)

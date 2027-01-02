@@ -162,7 +162,7 @@ sliders, and the judges never read the mix. In full:
 - **The book.** Ruling 6: the book is the one ruled exception to Make Your Mind Up's no-name rule. It carries his byline
   in its own section of makeyourmindup.ai; every other piece of Make Your Mind Up editorial still never names him, and
   the kill list's `personal_name` veto holds everywhere else. ghostwriter writes it; its research goes on its own shelf,
-  `shelf:book`, apart from the pieces (`docs/DRIVE.md`, "The book's shelf"); its rejection floor is
+  `shelf:book`, apart from the pieces, in a knowledge group of its own (`docs/DRIVE.md`, "The book's shelf"); its rejection floor is
   `python3 scripts/floor.py --format book` (`config/floor-makers.json`), the standards he set for articles and scripts
   that hold for any long-form prose in his voice, until the Rejections engine writes a book maker of its own.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { generateKeyPairSync, sign } from 'node:crypto'
 import { GITHUB_OIDC_ISSUER, RESEARCH_EXPORT_AUDIENCE, VAULT_RULE, verifyGithubIdentity, type Jwks } from '../../apps/control-plane/api/_githubIdentity'
-import { createExportHandler, cursorOf, parseCursor, ventureOfScope } from '../../apps/control-plane/api/research-library/export'
+import { createExportHandler, cursorOf, parseCursor } from '../../apps/control-plane/api/research-library/export'
 
 // The vault's research deposit (I-31; Ruling, Krish, 2026-11-14): only claude-archive's own workflow, on main, while the
 // repository is private, proved by its GitHub identity token. A token from any other repository gets 401.
@@ -59,16 +59,18 @@ type Row = Record<string, any>
 const row = (n: number, over: Row = {}): Row => ({
   id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`, scope: 'day:2026-11-16/mon', piece_id: null, week: '2026-11-16', day: 'mon',
   material_key: `k${n}`, version: 1, kind: 'research', role: null, title: `R${n}`, note: null, sha256: `${n}`.padStart(64, 'a'), bytes: 5,
-  text_sha256: `${n}`.padStart(64, 'a'), source: 'session', added_by: 'Claude Code', added_at: `2026-11-1${n}T10:00:00.000Z`, ...over,
+  text_sha256: `${n}`.padStart(64, 'a'), source: 'session', added_by: 'Claude Code', added_at: `2026-11-1${n}T10:00:00.000Z`, sharing: 'group', shelf: null, venture: null, ...over,
 })
-function fakeDb(rows: Row[], seen: string[] = []) {
+function fakeDb(rows: Row[], seen: string[] = [], shelves: Row[] | null = [{ slug: 'ctrl', venture: 'mm_ctrl' }, { slug: 'book', venture: 'publication' }]) {
   const chain = (table: string) => {
     const q: any = { filters: [] as string[] }
     for (const m of ['select', 'eq', 'is', 'order', 'in']) q[m] = (...a: unknown[]) => { q.filters.push(`${m}:${JSON.stringify(a)}`); if (m === 'in') q.ins = a[1]; return q }
     q.or = (f: string) => { seen.push(f); return q }
+    q.range = () => Promise.resolve({ data: rows.filter(r => r.sharing === 'private').map(r => ({ sha256: r.sha256 })), error: null })
     q.limit = (n: number) => Promise.resolve({ data: rows.slice(0, n), error: null })
     q.then = (ok: (v: unknown) => void) => ok({ data: (q.ins as string[]).map(s => ({ sha256: s, content: `text ${s.slice(-2)}` })), error: null })
-    return table === 'material_texts' ? q : q
+    if (table === 'research_shelves') q.then = (ok: (v: unknown) => void) => ok(shelves ? { data: shelves, error: null } : { data: null, error: { message: 'down' } })
+    return q
   }
   return { from: chain }
 }
@@ -94,7 +96,7 @@ describe('the research export', () => {
 
   it('pages research oldest first with each item\'s manifest, venture and text, and a cursor to carry on', async () => {
     const seen: string[] = []
-    const rows = [row(1), row(2, { scope: 'venture:mindmake', week: null, day: null }), row(3)]
+    const rows = [row(1), row(2, { scope: 'venture:mindmake', venture: 'mindmake', week: null, day: null }), row(3)]
     const h = createExportHandler(async () => fakeDb(rows, seen), verify)
     const first = await call(h, { limit: '2' }, token())
     expect(first.statusCode).toBe(200)
@@ -109,11 +111,18 @@ describe('the research export', () => {
     expect(all.body).toMatchObject({ count: 3, done: true })
   })
 
+  it('says each text\'s label, its shelf and the venture that shelf serves, and keeps the private ones, marked private wherever their words are', async () => {
+    const rows = [row(1, { sharing: 'shared' }), row(2, { scope: 'shelf:ctrl', shelf: 'ctrl', week: null, day: null, sharing: 'private' }), row(3, { scope: 'shelf:book', shelf: 'book', week: null, day: null }), row(4, { sha256: '2'.padStart(64, 'a'), text_sha256: '2'.padStart(64, 'a') })]
+    const r = await call(createExportHandler(async () => fakeDb(rows), verify), {}, token())
+    expect(r.body.items.map((i: Row) => [i.sharing, i.shelf, i.venture, i.content])).toEqual([['shared', null, 'publication', 'text a1'], ['private', 'ctrl', 'mm_ctrl', 'text a2'], ['group', 'book', 'publication', 'text a3'], ['private', null, 'publication', 'text a2']])
+    // Never a guess: a shelf whose venture cannot be read stops the page, and the cursor does not move.
+    expect(await call(createExportHandler(async () => fakeDb(rows, [], null), verify), {}, token())).toMatchObject({ statusCode: 503, body: { error: 'store_unreadable' } })
+  })
+
   it('refuses a bad cursor or limit', async () => {
     const h = createExportHandler(async () => fakeDb([]), verify)
     expect((await call(h, { after: 'not a cursor!' }, token())).body.error).toBe('invalid_cursor')
     expect((await call(h, { limit: '201' }, token())).body.error).toBe('invalid_limit')
     expect(cursorOf({ added_at: '2026-11-14T10:00:00Z', id: '00000000-0000-4000-8000-000000000001' })).toMatch(/^[A-Za-z0-9_-]+$/)
-    expect(ventureOfScope('8287846b-6618-4a19-9fb8-23ad4eca2718')).toBe('publication')
   })
 })

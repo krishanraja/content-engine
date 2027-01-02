@@ -3,6 +3,7 @@ import { yesByDay } from './_yes.js'
 import assetSpec from '../../../../config/asset-spec.json' with { type: 'json' }
 import { dayDate, type PostedDay } from './_posted.js'
 import { checkedParent } from '../_checkedArticle.js'
+import { readWorkingSets } from '../_workingSet.js'
 import { createHash } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { driveFileUrl } from './_drivePosts.js'
@@ -238,7 +239,7 @@ export async function checkPublishBind(db: SupabaseClient, body: Body, week?: st
   if (body.kind !== 'approve_publish' || body.approved !== true) return
   const pieceId = String(body.piece_id || '').toLowerCase()
   if (pieceId !== body.piece_id) throw new ManifestBindError(409, 'manifest_changed')
-  const row = await db.from('content_ideas').select('id, body, meta, scheduled_for, buried_at, state').eq('id', pieceId).maybeSingle()
+  const row = await readWorkingSets(db, db.from('content_ideas').select('id, body, meta, scheduled_for, buried_at, state').eq('id', pieceId).maybeSingle())
   if (row.error) throw new ManifestBindError(503, 'board_store_unavailable')
   if (!row.data) throw new ManifestBindError(404, 'piece_not_found')
   const piece = row.data as Body

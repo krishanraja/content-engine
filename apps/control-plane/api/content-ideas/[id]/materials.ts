@@ -2,9 +2,10 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { supabase } from '../../_supabase.js'
 import { MaterialsFull, pathId, readMaterials, withMaterial, type Material } from '../../_content.js'
-import { guardEngine } from '../../_auth.js'
+import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { operatorAttribution } from '../../_editEvents.js'
-import { StoreError, addToWorkingSet, listing, removeFromWorkingSet, type StoreDb } from '../../_pieceStore.js'
+import { StoreError, WORKING_SET_MAX, addToWorkingSet, listing, removeFromWorkingSet, type StoreDb } from '../../_pieceStore.js'
+import { notPrivate } from '../../_workingSet.js'
 
 // /api/content-ideas/:id/materials
 //   GET    — list the background materials attached to a piece.
@@ -24,8 +25,11 @@ import { StoreError, addToWorkingSet, listing, removeFromWorkingSet, type StoreD
 // landing in between (a making record, another session) is read again, never
 // overwritten. GET also carries `store`: everything on record for the piece, its
 // day and its week (GET /api/content-ideas/store?piece=<id> has the whole listing).
-
-const MAX_CONTENT = 400_000 // ~400KB of corpus per material is plenty
+//
+// Private words are not on a working set, whoever asks (api/_workingSet.ts): every list
+// here leaves them out, and a POST of them is refused. `store` still says one is there.
+// A text too long for a working set is refused, never cut: a cut copy is not the same words
+// as its document, so the document's private label would not reach it.
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardEngine(req, res, ['GET', 'POST', 'DELETE'])) return
@@ -37,18 +41,18 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     .from('content_ideas').select('id,meta').eq('id', id).single()
   if (error || !idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
-  const meta = (idea.meta || {}) as any
-  const materials = readMaterials(meta)
+  const materials = await notPrivate(supabase, readMaterials(idea.meta)).catch(() => null)
+  if (!materials) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
 
   if (req.method === 'GET') {
-    const store = await listing(supabase as unknown as StoreDb, { piece_id: String(id).toLowerCase() }).catch(() => null)
+    const store = await listing(supabase as unknown as StoreDb, { piece_id: String(id).toLowerCase() }, { his: !operatorBearerAllowed(req) }).catch(() => null)
     return res.status(200).json({ ok: true, materials, store: store ? store.materials : null })
   }
 
   if (req.method === 'POST') {
     const b = (req.body || {}) as Partial<Material>
     const kind = b.kind === 'link' || b.kind === 'file' ? b.kind : 'paste'
-    const content = typeof b.content === 'string' ? b.content.slice(0, MAX_CONTENT) : ''
+    const content = typeof b.content === 'string' ? b.content : ''
     const url = typeof b.url === 'string' ? b.url.trim().slice(0, 2000) : ''
     // A verbatim excerpt is pasted text that is the source's own words, with
     // the page it came from. The fact gate trusts it further than a summary.
@@ -56,6 +60,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (b.verbatim === true && !verbatim) return res.status(400).json({ ok: false, error: 'a verbatim excerpt is pasted text with the url it was copied from' })
     if (kind === 'link' && !url) return res.status(400).json({ ok: false, error: 'url required for a link' })
     if (kind !== 'link' && !content.trim()) return res.status(400).json({ ok: false, error: 'content required' })
+    if (kind !== 'link' && content.length > WORKING_SET_MAX) return res.status(413).json({ ok: false, error: 'material_too_large', hint: 'A piece takes a text of up to 400,000 characters here. POST /api/content-ideas/store?op=text keeps a longer one whole.' })
 
     const title = (typeof b.title === 'string' && b.title.trim())
       ? b.title.trim().slice(0, 200)
@@ -89,6 +94,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       if (e instanceof StoreError) return res.status(e.status).json({ ok: false, error: e.message })
       throw e
     }
+    if (added.ok === false && added.reason === 'private') return res.status(409).json({ ok: false, error: 'private_words: these words are a private document, so they do not join the piece' })
     if (added.ok === false) return res.status(added.reason === 'busy' ? 409 : 503).json({ ok: false, error: added.reason === 'busy' ? 'piece_busy: send it again' : 'materials could not be saved' })
     return res.status(200).json({ ok: true, material, materials: added.materials })
   }

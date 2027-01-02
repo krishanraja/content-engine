@@ -260,7 +260,7 @@ function store(rows: Body[] = [], ideas: Body[] = []) {
       let single = false, patch: Body | null = null, insert: Body | null = null
       const at = (r: Body, c: string) => c.split(/->>?/).reduce<any>((o, k) => o?.[k], r)
       const q: any = {
-        select: () => q, limit: () => q, order: () => q,
+        select: () => q, limit: () => q, order: () => q, range: () => q,
         eq: (c: string, v: unknown) => { where.push(r => String(at(r, c) ?? '') === String(v)); return q },
         in: (c: string, vs: unknown[]) => { where.push(r => vs.map(String).includes(String(at(r, c)))); return q },
         update: (p: Body) => { patch = p; return q }, insert: (p: Body) => { insert = p; return q },

@@ -220,6 +220,15 @@ describe('a file he drops is bound to the piece and filed in its Drive folder', 
     expect(db.library[0].sent_by).toBe('Claude_Code')
   })
 
+  it('a private file goes no further than the store: no folder is bound and no copy reaches his Drive', async () => {
+    const { db, fetcher } = fakeDb()
+    db.objects.set(`files/${sha}.jpg`, bill)
+    const r = await confirmGot(db, { piece_id: TUE, name: 'bill.jpg', sha256: sha, bytes: bill.length, role: GOT_ROLE, beats: ['s8'], sharing: 'private' }, false, 'Krish', fetcher as never)
+    expect(r).toMatchObject({ material: { sharing: 'private', role: GOT_ROLE }, drive: { state: 'private' } })
+    expect(db.rows.get(TUE).meta.making.post_folder).toBeUndefined()
+    expect(db.library).toHaveLength(0)
+  })
+
   it('a file whose bytes do not check out binds no folder', async () => {
     const { db, fetcher } = fakeDb()
     db.objects.set(`files/${sha}.jpg`, bill)

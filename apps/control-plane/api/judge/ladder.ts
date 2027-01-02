@@ -16,6 +16,7 @@ import {
 } from '../_judges/panel.js'
 import { ROSTER_VERSION, type RouterVerdict } from '../_judges/roster.js'
 import { expand, expansionArtifact, type Expansion } from '../_judges/expand.js'
+import { readWorkingSets } from '../_workingSet.js'
 import {
   BLIND_RETRY_MS, classifyAnthropicFailure, describeFailure, isModelUnavailable, ModelUnavailableError,
   refusesEveryCall, type ProviderFailure,
@@ -235,7 +236,7 @@ export function candidateQuery(limit: number, ids: string[]) {
   q = ids.length
     ? q.in('id', ids)
     : q.is('buried_at', null).in('state', ['seeded', 'researching', 'drafting'])
-  return q.order('created_at', { ascending: false }).limit(ids.length ? ids.length : limit * 3)
+  return readWorkingSets(supabase, q.order('created_at', { ascending: false }).limit(ids.length ? ids.length : limit * 3))
 }
 
 // ── BACKING OFF AN IDEA THE PANEL COULD NOT JUDGE ──────────────────────────

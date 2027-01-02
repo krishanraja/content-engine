@@ -26,7 +26,8 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => ({
       chain.update = (values: unknown) => { db.updates.push({ table, values }); return chain }
       chain.insert = async (values: unknown) => { db.inserts.push({ table, values }); return { error: null } }
       chain.upsert = async () => ({ error: null })
-      chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve({ data: [], error: null }).then(resolve)
+      // An update guarded on the row's updated_at answers with the row it wrote.
+      chain.then = (resolve: (v: unknown) => unknown) => Promise.resolve({ data: row ? [{ id: ID }] : [], error: null }).then(resolve)
       return chain
     },
   },

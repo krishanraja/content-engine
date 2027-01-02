@@ -16,6 +16,7 @@ import { contentRevisionHash, createProductionApproval, jsonRecord, readProducti
 import { operatorAttribution, sha256 } from './_editEvents.js'
 import { guardEngine } from './_auth.js'
 import { askVoiceCheck } from './_controlCenter.js'
+import { readWorkingSets } from './_workingSet.js'
 
 // Content ideas inbox endpoint.
 //
@@ -468,11 +469,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       updated_at: string
     } | null = null
     if (changesApprovedContent || updates.lane_slot !== undefined || updates.state === 'review' || updates.state === 'approved' || updates.state === 'published') {
-      const read = await supabase
+      const read = await readWorkingSets(supabase, supabase
         .from('content_ideas')
         .select('idea,thesis,body,lane,lane_slot,state,meta,transformed_outputs,updated_at')
         .eq('id', id)
-        .single()
+        .single())
       if (read.error || !read.data) return res.status(404).json({ ok: false, error: 'idea_not_found' })
       current = read.data as typeof current
     }
@@ -721,7 +722,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         dedup_key: `idea:${id}`,
       })
     }
-    return res.json({ ok: true, idea: data })
+    // The write has landed. Its answer carries the piece's working set as it may be read, or no meta when that is unknown.
+    const shown = await readWorkingSets(supabase, Promise.resolve({ data, error: null }))
+    return res.json({ ok: true, idea: shown.error ? { ...data, meta: null } : shown.data })
   }
 
   return res.status(405).json({ error: 'Method not allowed' })

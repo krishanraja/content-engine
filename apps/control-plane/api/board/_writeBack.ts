@@ -186,6 +186,8 @@ export interface ViewMaterial {
   sha256: string | null
 }
 export interface Overlay { sessions: Body[]; materials: Body[] }
+/** The overlay without its private materials: what every prompt, every idea and every session on the engine key is given. */
+export const withoutPrivate = (o: Overlay | null): Overlay | null => (o ? { ...o, materials: o.materials.filter(m => m.sharing !== 'private') } : null)
 
 const sessionOf = (s: Body): ViewSession => ({
   session_id: String(s.session_id), label: typeof s.label === 'string' ? s.label : null, surface: typeof s.surface === 'string' ? s.surface : null,
