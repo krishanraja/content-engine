@@ -36,6 +36,7 @@ Objection it answers: "AI content is slop." Here is an engine that grades its ju
 
 <!-- north-star-state {"week_of":"2027-01-04","week_target":4,"current":0,"current_as_of":"2026-12-28","current_source":"Control Center content_ideas in the publication's series and content-engine's asset_judgements (0 published, and 0 derived carousels and Shorts content-engine made and Growth posted that passed the 10/10 judges and went live, in the last 7 days)","urgency":5,"urgency_reason":"no movement in 14 days (0% of this week's target)"} --> **North Star number: U5, needs a new plan.** Finished assets published through the engine per week (essays, Shorts, carousels), each passing the 10/10 judges: 0, against 4 this week, 4 to go, on the way to 30 by 1 March 2027. This number needs a new plan. The next step that moves it goes first, every time, and other building carries on.
 
+- The standards check-in of 2027-01-02 grouped the new floor standards; config/floor-groups.json holds 67 groups. A new group is filed as a proposal for Krish only when no proposal for the same group still waits on his answer; otherwise its standards are recorded on that group's draft. (2027-01-02)
 - The research search and its answers are live, and both switches (RESEARCH_ASK, RESEARCH_CHUNKS_BACKFILL) are on with Krish's yes of 31 December. The first real question read one of its eight passages, because a document made of headings and lists was cut as one piece and stored JSON records took the other places. A long list is now cut between its items, each shown with the line it stands under, and the answer looks past stored data. On 239 documents drawn from the live library, 83% of the characters were in pieces too long to read before; of the text that is not stored data, 16% still is. How often the chosen sentence is the right one is not measured. (2026-12-31)
 - One question can now be put to every research text on a shelf at once (`/api/research-library/ask`): it brings back the passages that match, and gives an answer made only of whole sentences from the documents, exactly as filed, or says that no sentence was chosen and why, which does not prove that the research lacks it. A passage that was found but not read, because it was too long or there was no room for it, is marked so. A model chooses the sentences and writes none of the answer. The search by words is free, reads each text to its end and covers 1,218 of the library's 1,331 research records (92%); the other 113 are files and links, which it cannot read. It brought back the right passage in its first 8 for 28 of 32 test questions on public pages. It went live later the same day, with Krish's yes (the bullet above). (2026-12-31)
 - A story the daily edition's fact check refuses now keeps, on its own record, the words that were refused, each failed claim with what both checkers said, and one cause; the run's counts carry a number for each cause. The judges' report card now reads his answers on the ideas board as well as the edit ledger. Neither changes what is refused or approved, and no migration is needed. (2026-12-31)
@@ -55,11 +56,11 @@ Older lines: `docs/history/2026-12-31-NOW-moved-4.md` (it names every earlier mo
 
 ## What is next and what is waiting on Krish
 
-- Next (2026-12-31): See Full verify pass on main on both systems. If it fails, read the first failing test and repair it.
+- Next (2027-01-02): Krish answers the new items on the standards check-in page.
 - House close (2026-11-26): every whole cut dated from 26 Nov closes on the Library's outro (`docs/production/BRAND_PALETTE.md`, "The series close"); `docs/production/CLOSING.md` describes the 10 Nov statement card that cuts dated before 26 Nov keep. He hears the first cut with the outro at full size.
 - Krish declined required status checks on `main` (2026-10-25: "No merge checks."): `auto-merge.yml` merges every PR on green CI; no hand merges (2026-11-03).
 - Failure loop (2026-12-27): 0 incident(s), 0 on modes already guarded (repeat rate n/a); 0 proposal(s) on his list; docs/learning/2026-12-27.md.
-- North Star check (2026-12-31): holds.
+- North Star check (2027-01-02): holds.
 
 ## Read next
 
