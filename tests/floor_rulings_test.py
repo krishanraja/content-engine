@@ -68,7 +68,13 @@ class FloorRulings(unittest.TestCase):
         read = floor.load()['standards']
         rulings = floor_rulings.load_rulings()['standards']
         self.assertEqual(set(rulings), {'s198ca9a21b', 's1fef930774', 'sa73d07da47'})
-        for ref, ruling in rulings.items():
+        # A rebuild may fold a standard away; its ruling then idles and is reported, and the ones still held keep his words.
+        held = {ref: ruling for ref, ruling in rulings.items() if ref in raw}
+        self.assertTrue({'s198ca9a21b', 's1fef930774'} <= set(held))
+        idle = ' '.join(floor_rulings.idle(json.loads((ROOT / 'config/rejection-floor.json').read_text(encoding='utf-8'))))
+        for ref in rulings:
+            self.assertEqual(f'ruling {ref}: the standard is not in the floor' in idle, ref not in raw, ref)
+        for ref, ruling in held.items():
             self.assertIn('put everything live', ruling['ruling'])
             for field in ('never_beneath', 'check_before_delivery'):
                 self.assertTrue(read[ref][field].startswith(raw[ref][field]), ref)
