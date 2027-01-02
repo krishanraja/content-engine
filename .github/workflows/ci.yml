@@ -97,6 +97,10 @@ jobs:
         run: node tests/december-aliases-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
       - name: The passage search on the real migration (one shelf at a time, read only)
         run: node tests/research-passages-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
+      - name: Who may be given each research document, on the real migrations (private comes back from nowhere)
+        # Ruling (Krish, 2027-01-02): CTRL, mind/make and Make Your Mind Up "are all part of one venture and knowledge
+        # should be treated as such". The rule lives in the database, so it is proved there on every pull request.
+        run: node tests/research-groups-db.mjs "$PWD/node_modules/@electric-sql/pglite/dist/index.js"
 
   control-plane-sql:
     # The Video Studio control plane's projection CAS, ancestry and race
