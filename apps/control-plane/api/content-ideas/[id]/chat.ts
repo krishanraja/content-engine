@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { recordOnPiece, type StoreDb } from '../../_pieceStore.js'
 import { readWorkingSets } from '../../_workingSet.js'
 import {
   callClaudeMessages, corpusForChannel, laneToCorpusChannel, loadCorpus, loadVoiceBlock,
@@ -24,15 +25,16 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const messages = Array.isArray(b.messages) ? b.messages : []
   if (!messages.length) return res.status(400).json({ ok: false, error: 'messages required' })
 
-  const { data: idea } = await readWorkingSets(supabase, supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot,body').eq('id', id).single())
+  const { data: idea, error } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot,body').eq('id', id).maybeSingle())
+  if (error) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
+  if (!idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const [voice, corpus] = await Promise.all([loadVoiceBlock(), loadCorpus()])
-  const channel = laneToCorpusChannel(idea?.lane, idea?.lane_slot)
+  const channel = laneToCorpusChannel(idea.lane, idea.lane_slot)
   const channelCorpus = corpusForChannel(corpus, channel)
-  const materials = readMaterials(idea?.meta)
-  const draft = (b.draft || idea?.body || '').trim()
-  const meta = (idea?.meta || {}) as any
+  const materials = readMaterials(idea.meta)
+  const draft = (b.draft || idea.body || '').trim()
 
   const system = [
     "You are Cleo, content partner on makeyourmindup, in a working chat with Krish, who makes it. You write and think in the publication's voice: founder-practitioner, two gears (exec-to-exec authority / builder-in-the-room), compression, hard-verdict endings. Prose you write for the piece speaks as the publication, \"we\" (a video script he speaks keeps \"I\"), and never names or describes him (house rule NO_NAME).",
@@ -47,7 +49,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     materials.length ? materialsContext(materials) : '',
     '',
     draft ? `CURRENT DRAFT ON SCREEN:\n${draft}` : 'There is no draft yet — help him start one.',
-    idea ? `\nPIECE: ${idea.idea}${idea.thesis ? `\nTHESIS: ${idea.thesis}` : ''}${idea.lane ? `\nLANE: ${idea.lane}${idea.lane_slot ? ` / ${idea.lane_slot}` : ''}` : ''}` : '',
+    `\nPIECE: ${idea.idea}${idea.thesis ? `\nTHESIS: ${idea.thesis}` : ''}${idea.lane ? `\nLANE: ${idea.lane}${idea.lane_slot ? ` / ${idea.lane_slot}` : ''}` : ''}`,
   ].filter(Boolean).join('\n')
 
   let reply: string
@@ -59,16 +61,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   reply = sanitizeVoice(reply)
 
   // Keep a short transcript on the row so a piece remembers its conversation.
-  const history = Array.isArray(meta.cleo_chat) ? meta.cleo_chat : []
   const lastUser = [...messages].reverse().find(m => m.role === 'user')
-  const appended = [
-    ...history,
+  const turns = [
     ...(lastUser ? [{ role: 'user', content: lastUser.content.slice(0, 4000), at: new Date().toISOString() }] : []),
     { role: 'assistant', content: reply.slice(0, 8000), at: new Date().toISOString() },
-  ].slice(-40)
-  await supabase.from('content_ideas')
-    .update({ meta: { ...meta, cleo_chat: appended }, updated_at: new Date().toISOString() })
-    .eq('id', id)
+  ]
+  await recordOnPiece(supabase as unknown as StoreDb, id, 'chat', now => ({ ...now, cleo_chat: [...(Array.isArray(now.cleo_chat) ? now.cleo_chat : []), ...turns].slice(-40) }))
 
   return res.status(200).json({ ok: true, reply })
 }

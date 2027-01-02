@@ -4,7 +4,7 @@ import { supabase } from '../../_supabase.js'
 import { MaterialsFull, pathId, readMaterials, withMaterial, type Material } from '../../_content.js'
 import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { operatorAttribution } from '../../_editEvents.js'
-import { StoreError, addToWorkingSet, listing, removeFromWorkingSet, type StoreDb } from '../../_pieceStore.js'
+import { StoreError, WORKING_SET_MAX, addToWorkingSet, listing, removeFromWorkingSet, type StoreDb } from '../../_pieceStore.js'
 import { notPrivate } from '../../_workingSet.js'
 
 // /api/content-ideas/:id/materials
@@ -28,8 +28,8 @@ import { notPrivate } from '../../_workingSet.js'
 //
 // Private words are not on a working set, whoever asks (api/_workingSet.ts): every list
 // here leaves them out, and a POST of them is refused. `store` still says one is there.
-
-const MAX_CONTENT = 400_000 // ~400KB of corpus per material is plenty
+// A text too long for a working set is refused, never cut: a cut copy is not the same words
+// as its document, so the document's private label would not reach it.
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (guardEngine(req, res, ['GET', 'POST', 'DELETE'])) return
@@ -52,7 +52,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method === 'POST') {
     const b = (req.body || {}) as Partial<Material>
     const kind = b.kind === 'link' || b.kind === 'file' ? b.kind : 'paste'
-    const content = typeof b.content === 'string' ? b.content.slice(0, MAX_CONTENT) : ''
+    const content = typeof b.content === 'string' ? b.content : ''
     const url = typeof b.url === 'string' ? b.url.trim().slice(0, 2000) : ''
     // A verbatim excerpt is pasted text that is the source's own words, with
     // the page it came from. The fact gate trusts it further than a summary.
@@ -60,6 +60,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     if (b.verbatim === true && !verbatim) return res.status(400).json({ ok: false, error: 'a verbatim excerpt is pasted text with the url it was copied from' })
     if (kind === 'link' && !url) return res.status(400).json({ ok: false, error: 'url required for a link' })
     if (kind !== 'link' && !content.trim()) return res.status(400).json({ ok: false, error: 'content required' })
+    if (kind !== 'link' && content.length > WORKING_SET_MAX) return res.status(413).json({ ok: false, error: 'material_too_large', hint: 'A piece takes a text of up to 400,000 characters here. POST /api/content-ideas/store?op=text keeps a longer one whole.' })
 
     const title = (typeof b.title === 'string' && b.title.trim())
       ? b.title.trim().slice(0, 200)

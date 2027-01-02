@@ -21,7 +21,8 @@ export async function notPrivate<E extends Entry>(db: Db, entries: E[]): Promise
 }
 
 /** A read of content_ideas, one row or many, with each row's working set as it may be read. When the labels cannot be read,
- *  the read failed. A route that saves this meta back takes the private entry off the piece; the store still keeps it. */
+ *  the read failed: `data` is null and `error` says so, and a caller stops there, because a piece taken as empty and saved
+ *  back loses everything on it. A route that saves this meta back takes the private entry off the piece; the store still keeps it. */
 export async function readWorkingSets<R extends { data: unknown; error: unknown }>(db: Db, read: PromiseLike<R>): Promise<R> {
   const r = await read
   const rows = (Array.isArray(r.data) ? r.data : [r.data]) as Array<{ meta?: Record<string, unknown> | null } | null>

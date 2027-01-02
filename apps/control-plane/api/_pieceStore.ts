@@ -344,6 +344,13 @@ export async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body
   return { ok: false, reason: 'busy' }
 }
 
+/** patchMeta for what a route keeps on the piece beside an answer a model has already given (a chat, a review, a rewrite).
+ *  The answer is what was asked for, so a record that could not be kept is said in the log and never fails it. */
+export async function recordOnPiece(db: StoreDb, pieceId: string, what: string, patch: (meta: Body) => Body): Promise<void> {
+  const saved = await patchMeta(db, pieceId, patch).catch((e: Error) => ({ ok: false as const, reason: e.message }))
+  if (saved.ok === false) console.warn(`[piece store] the ${what} was not kept on ${pieceId}: ${saved.reason}`)
+}
+
 /** A text or a link on a piece or a day. A piece's text up to WORKING_SET_MAX (and any link) also joins the working set
  *  every writer grounds on; the capture trigger files it in the store in the same write. Everything else is the store's alone. */
 export async function addText(db: StoreDb, body: Body, bearer: boolean, by: string): Promise<Body> {
@@ -649,14 +656,13 @@ export async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; 
 export type Reader = 'his' | 'engine' | Asker
 
 /** Whether this reader may have this material. His own sign-in reads everything. Nobody else reads private bytes, whichever
- *  place they are filed in, and a named project (in `group`) reads only what is shared or lives in its own knowledge group. */
+ *  place they are filed in, and a named project (in `group`) reads only what is shared or lives in its own knowledge group,
+ *  which is the group a search finds it in (migration 20270104090000, research_group_of_home). */
 async function mayRead(db: StoreDb, m: Body, reader: Reader, group: string): Promise<boolean> {
   if (reader === 'his') return true
   if (await isPrivate(db, m.sha256)) return false
   if (reader === 'engine' || m.sharing === 'shared') return true
-  const home = await groupOfAsker(db, m.shelf ? { venture: null, shelf: String(m.shelf) } : { venture: String(m.venture || 'publication'), shelf: null })
-  if ('error' in home && home.status === 503) throw new StoreError(503, home.error)
-  return 'group' in home && home.group === group
+  return await call<string | null>(db, 'research_group_of_home', { p_venture: m.shelf ? null : m.venture || 'publication', p_shelf: m.shelf ?? null }) === group
 }
 
 /** One material's bytes: a text as JSON, a link as its address, a file as a short signed link. What a reader may not have

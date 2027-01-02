@@ -23,12 +23,13 @@ vi.mock('../../apps/control-plane/api/_supabase.js', () => ({ supabase: { rpc: (
 const { createFindHandler, parseFindQuery } = await import('../../apps/control-plane/api/research-library/find.js')
 const { createStoreHandler } = await import('../../apps/control-plane/api/content-ideas/store.js')
 const { createSessionsHandler } = await import('../../apps/control-plane/api/content-ideas/sessions.js')
-const { PRIVATE_TITLE, addText, carryResearch } = await import('../../apps/control-plane/api/_pieceStore.js')
+const { PRIVATE_TITLE, WORKING_SET_MAX, addText, carryResearch } = await import('../../apps/control-plane/api/_pieceStore.js')
 const { inLibrary } = await import('../../apps/control-plane/api/_researchLibrary.js')
 const { storeSource } = await import('../../apps/control-plane/api/_researchLibraryGoogle.js')
 const { supabaseChunkStore } = await import('../../apps/control-plane/api/_researchChunks.js')
 const { default: pieceMaterials } = await import('../../apps/control-plane/api/content-ideas/[id]/materials.js')
 const { default: pieces } = await import('../../apps/control-plane/api/content-ideas.js')
+const { default: researchTopic } = await import('../../apps/control-plane/api/content-ideas/research-topic.js')
 const { createBoardHandler } = await import('../../apps/control-plane/api/board/_handler.js')
 const { buildView } = await import('../../apps/control-plane/api/board/_view.js')
 const WRITERS = Object.fromEntries(await Promise.all(['chat', 'final-pass', 'channel-cut', 'video-script', 'package', 'revise'].map(async w => [w, (await import(`../../apps/control-plane/api/content-ideas/[id]/${w}.ts`)).default]))) as Record<string, never>
@@ -41,6 +42,8 @@ const idOf = (n: number) => `${String(n).padStart(8, '0')}-1111-4111-8111-111111
 
 /** The groups as the migration registers them: the three ventures and their shelves in one, the book and Heartside each alone. */
 const GROUPS: Record<string, string> = { publication: 'mindmake_group', mindmake: 'mindmake_group', mm_ctrl: 'mindmake_group', heartside: 'heartside', 'shelf:mindmake': 'mindmake_group', 'shelf:ctrl': 'mindmake_group', 'shelf:book': 'book' }
+/** A shelf of the three's that is switched off: it may not ask, and its documents keep their group. */
+const HOMES: Record<string, string> = { ...GROUPS, 'shelf:switched_off': 'mindmake_group' }
 
 /** A row of the store. `place` is a piece, a day, venture:<slug> or shelf:<slug>. */
 const row = (n: number, place: string, sharing: string, text = `Words ${n}.`, over: Body = {}): Body => ({
@@ -72,6 +75,7 @@ function store(rows: Body[], ideas: Body[] = []) {
     puts, ideas, archived,
     rpc: async (fn: string, a: Body) => {
       if (fn === 'research_group_of_asker') return { data: a.p_venture === 'none' ? '' : GROUPS[a.p_shelf ? `shelf:${a.p_shelf}` : a.p_venture] ?? null, error: null }
+      if (fn === 'research_group_of_home') return { data: HOMES[a.p_shelf ? `shelf:${a.p_shelf}` : a.p_venture] ?? null, error: null }
       if (fn === 'board_overlay') return { data: { sessions: [], fields: [], events: [], materials: rows.filter(r => a.p_pieces.includes(r.scope) || r.scope.startsWith(`day:${a.p_week}/`)).map(held) }, error: null }
       if (fn === 'board_material_put') return { data: put(a.p), error: null }
       if (fn === 'board_material_archive') { archived.push(a.p_id); return { data: { ok: true, material: rows.find(r => r.id === a.p_id) }, error: null } }
@@ -83,7 +87,8 @@ function store(rows: Body[], ideas: Body[] = []) {
       let patch: Body | null = null, window: [number, number] = [0, Infinity]
       const all = (): Body[] => table === 'piece_materials' ? rows : table === 'content_ideas' ? ideas : table === 'material_texts' ? rows.map(r => ({ sha256: r.text_sha256, content: r.content })) : []
       const done = () => { const got = all().filter(r => where.every(w => w(r))); if (patch) for (const r of got) Object.assign(r, patch); return got.slice(window[0], window[1]) }
-      const one = async () => ({ data: done()[0] ?? null, error: null })
+      // A row read is a copy, as it is from the database: what lands on the piece afterwards is not in it.
+      const one = async () => ({ data: structuredClone(done()[0] ?? null), error: null })
       const q: any = {
         select: () => q, order: () => q, or: () => q, single: one, maybeSingle: one,
         eq: (c: string, v: unknown) => { where.push(r => r[c] === v); return q },
@@ -102,7 +107,7 @@ function store(rows: Body[], ideas: Body[] = []) {
 
 const KEY = { authorization: `Bearer ${ENGINE}` }, HIS = { cookie: `cc_access=${sha(CODE)}` }
 async function call(handler: (req: never, res: never) => unknown, query: Body, headers: Body = KEY, body?: Body, method = body ? 'POST' : 'GET') {
-  const res: any = { statusCode: 200, body: undefined as any, setHeader: () => res, end: () => res, redirect: (code: number, to: string) => { res.statusCode = code; res.body = { to }; return res } }
+  const res: any = { statusCode: 200, body: undefined as any, setHeader: () => res, writeHead: () => res, write: () => true, end: () => res, redirect: (code: number, to: string) => { res.statusCode = code; res.body = { to }; return res } }
   res.status = (c: number) => { res.statusCode = c; return res }
   res.json = (b: unknown) => { res.body = b; return res }
   await handler({ method, query, headers, body } as never, res as never)
@@ -191,7 +196,7 @@ describe('reading one document by its id', () => {
     row(1, PIECE, 'group'), row(2, 'shelf:ctrl', 'group'), row(3, 'shelf:book', 'group'), row(4, 'venture:heartside', 'shared'), row(5, 'venture:heartside', 'group'),
     row(6, 'shelf:ctrl', 'private', 'Kept to himself.'),
     // The same words as the private document, filed on a piece with another label.
-    row(7, PIECE, 'group', 'Kept to himself.'),
+    row(7, PIECE, 'group', 'Kept to himself.'), row(8, 'shelf:switched_off', 'group'),
   ]
   const handler = createStoreHandler(async () => store(rows)) as never
   const read = async (n: number, who: Body = {}, headers: Body = KEY) => { const r = await call(handler, { op: 'read', id: idOf(n), ...who }, headers); return r.statusCode === 200 ? r.body.material.sharing : `${r.statusCode} ${r.body.error}` }
@@ -204,6 +209,10 @@ describe('reading one document by its id', () => {
     // The book is a group of its own: it reads itself and what is shared.
     expect([await read(3, { asker_shelf: 'book' }), await read(4, { asker_shelf: 'book' }), await read(1, { asker_shelf: 'book' })]).toEqual(['group', 'shared', '404 material_not_found'])
     expect(await read(1, { asker: 'heartside' })).toBe('404 material_not_found')
+  })
+
+  it('reads what a search finds on a shelf that is switched off, which asks for nothing itself', async () => {
+    expect([await read(8, { asker: 'mm_ctrl' }), await read(8, { asker: 'heartside' }), await read(8, { asker_shelf: 'switched_off' })]).toEqual(['group', '404 material_not_found', '404 unknown_asker'])
   })
 
   it('never gives private words to a project or on the engine key, in whichever place they are filed', async () => {
@@ -385,25 +394,88 @@ describe('a private document is on no working set, whatever the entry there says
 
   const realFetch = globalThis.fetch
   afterEach(() => { globalThis.fetch = realFetch; vi.unstubAllEnvs() })
-  /** What a writer sent to the model. Nothing is really sent: every request is kept here and refused. */
-  const sentBy = async (writer: string) => {
+  const refuses = () => new Response(JSON.stringify({ error: { message: 'refused in a test' } }), { status: 400 })
+  /** What a writer sent to the model, and what it answered. Nothing is really sent: every request is kept here and refused,
+   *  or answered by `model`. */
+  const write = async (writer: string, model = refuses) => {
     const sent: string[] = []
     vi.stubEnv('ANTHROPIC_API_KEY', 'not-a-key')
-    globalThis.fetch = (async (_url: string, init?: { body?: unknown }) => { sent.push(String(init?.body ?? '')); return new Response(JSON.stringify({ error: { message: 'refused in a test' } }), { status: 400 }) }) as never
-    await call(WRITERS[writer], { id: PIECE }, KEY, { messages: [{ role: 'user', content: 'Go on.' }], source_text: SPINE, channel: 'linkedin', duration: '90s', mode: 'feedback', instruction: 'Tighten it.' })
-    return sent.join('\n')
+    globalThis.fetch = (async (_url: string, init?: { body?: unknown }) => { sent.push(String(init?.body ?? '')); return model() }) as never
+    const answer = await call(WRITERS[writer], { id: PIECE }, KEY, { messages: [{ role: 'user', content: 'Go on.' }], source_text: SPINE, channel: 'linkedin', duration: '90s', mode: 'feedback', instruction: 'Tighten it.' })
+    return { sent, answer }
   }
   for (const writer of Object.keys(WRITERS)) {
     it(`and the ${writer} writer is given the open words and never the private ones`, async () => {
       open(PRIVATE['filed as private on a shelf'])
-      const sent = await sentBy(writer)
+      const sent = (await write(writer)).sent.join('\n')
       expect(sent).toContain('Open words.')
       expect(sent).not.toMatch(/the secret/i)
-      // With the labels unread it is given neither.
-      open([], [idea()], false)
-      expect(await sentBy(writer)).not.toMatch(/the secret|open words/i)
+    })
+
+    it(`and with the labels unread the ${writer} writer stops before the model and leaves the piece as it was`, async () => {
+      const piece = idea(), before = structuredClone(piece)
+      open([], [piece], false)
+      const { sent, answer } = await write(writer)
+      expect(answer.statusCode).toBeGreaterThanOrEqual(400)
+      expect(sent).toEqual([])
+      expect(piece).toEqual(before)
     })
   }
+
+  /** The three that keep a record on the piece beside their answer, and the key each keeps it under. */
+  const KEEPS = { chat: 'cleo_chat', 'final-pass': 'final_pass', revise: 'revisions' }
+  for (const [writer, key] of Object.entries(KEEPS)) {
+    it(`and the ${writer} writer says the store did not answer, or that there is no such piece`, async () => {
+      open([], [idea()], false)
+      expect((await write(writer)).answer).toMatchObject({ statusCode: 503, body: { ok: false, error: 'board_store_unavailable' } })
+      open([], [])
+      expect(await write(writer)).toMatchObject({ sent: [], answer: { statusCode: 404, body: { ok: false } } })
+    })
+
+    it(`and the ${writer} writer keeps its record beside whatever landed on the piece while the model ran`, async () => {
+      const piece = idea(), text = writer === 'final-pass' ? '{"verdict":"ready","autofixes":[],"suggestions":[],"verify":[]}' : 'A plain answer.'
+      piece.meta.whys = ['kept']
+      open([filed], [piece])
+      await write(writer, () => {
+        Object.assign(piece, { updated_at: 't1', meta: { ...piece.meta, making: { recorded_at: '2026-12-22' } } })
+        return writer === 'revise'
+          ? new Response(`event: content_block_delta\ndata: ${JSON.stringify({ type: 'content_block_delta', delta: { type: 'text_delta', text } })}\n\n`)
+          : new Response(JSON.stringify({ content: [{ type: 'text', text }] }))
+      })
+      expect(Object.keys(piece.meta).sort()).toEqual([key, 'making', 'materials', 'whys'].sort())
+    })
+  }
+
+  // A cut copy is not the same words as its document, so the document's private label would not reach it.
+  const LONG = 'The secret words. '.repeat(WORKING_SET_MAX / 18 + 1).slice(0, WORKING_SET_MAX + 1)
+  it('and a text one character too long for a piece is refused, never cut, whether it is private yet or not', async () => {
+    const kept = row(3, 'shelf:book', 'private', LONG)
+    for (const rows of [[kept], []]) {
+      const piece = { ...idea(), meta: {} }
+      open(rows, [piece])
+      expect(await call(pieceMaterials as never, { id: PIECE }, KEY, { content: LONG })).toMatchObject({ statusCode: 413, body: { error: 'material_too_large' } })
+      expect(piece.meta).toEqual({})
+      // Labelled private afterwards, it is still nowhere on the piece.
+      open([kept], [piece])
+      expect((await call(pieceMaterials as never, { id: PIECE })).body.materials).toEqual([])
+    }
+    // The longest text a piece takes joins it whole.
+    const piece: Body = { ...idea(), meta: {} }
+    open([], [piece])
+    expect((await call(pieceMaterials as never, { id: PIECE }, KEY, { content: LONG.slice(1) })).statusCode).toBe(200)
+    expect(piece.meta.materials[0].content).toHaveLength(WORKING_SET_MAX)
+  })
+
+  it('and a topic is not researched from one that long, whether it is private yet or not', async () => {
+    const sent: string[] = []
+    vi.stubEnv('ANTHROPIC_API_KEY', 'not-a-key')
+    globalThis.fetch = (async (url: string) => { sent.push(url); return refuses() }) as never
+    for (const rows of [[row(3, 'shelf:book', 'private', LONG)], []]) {
+      open(rows, [])
+      expect(await call(researchTopic as never, {}, KEY, { topic: 'What buyers said', web: false, materials: [{ title: 'A dossier', content: LONG }] })).toMatchObject({ statusCode: 413, body: { error: 'material_too_large' } })
+    }
+    expect(sent).toEqual([])
+  })
 
   it('and not in what the piece answers after a change to it', async () => {
     const changed = async () => (await call(pieces as never, {}, KEY, { id: PIECE, rescue: true }, 'PATCH')).body
@@ -430,6 +502,13 @@ describe('a private document is on no working set, whatever the entry there says
     // Two of these only add to the working set, through patchMeta, which takes it from the one reader. The board's asks only
     // whether research was filed in the last ten minutes, and gives no words on.
     expect(own.sort()).toEqual(['_investigation.ts', 'board/_research.ts', 'content-ideas/[id]/deepen.ts'])
+  })
+
+  it('and none of them takes the pieces from it without the error that says they could not be read', () => {
+    const API = new URL('../../apps/control-plane/api/', import.meta.url)
+    const deaf = (readdirSync(API, { recursive: true }) as string[]).filter(f => f.endsWith('.ts'))
+      .filter(f => [...readFileSync(new URL(f.split('/').map(encodeURIComponent).join('/'), API), 'utf8').matchAll(/\{([^{}]*)\} = await readWorkingSets\(/g)].some(m => !/\berror\b/.test(m[1])))
+    expect(deaf).toEqual([])
   })
 })
 

@@ -156,7 +156,8 @@ CTRL, mind/make and Make Your Mind Up are one group, `mindmake_group`. Every oth
 the book. Which venture or shelf is in which group is kept in the database alone: the table `knowledge_group_members` names
 a venture's group, and a venture it does not name is a group of its own. A shelf is in its venture's group unless its row
 names another (`research_shelves.knowledge_group`, as the book's does; migration
-`20270104090000_research_knowledge_groups.sql`, applied only by Krish's say-so).
+`20270104090000_research_knowledge_groups.sql`, applied only by Krish's say-so). A shelf or a venture that is switched off
+asks for nothing, and its documents stay with the same readers, in a search and in a read by id alike.
 
 A reader says who it is with `asker=<venture>` or `asker_shelf=<slug>`, on `find` and on a read by id, and the answer repeats
 it. `asker=none` is a reader that speaks for no venture, and it gets what is shared and nothing else. A caller that asks as
@@ -169,7 +170,9 @@ Private is decided by the words, not by the copy. A text, a link or a file marke
 place it is filed, so it joins no piece's working set, and an entry already on one is left out of whatever reads it: the
 piece's materials, the board, the fact gate and every writer (`apps/control-plane/api/_workingSet.ts`, the one reader). On
 the engine key no answer carries its title or note, not even the answer to a write that files it again, and it cannot be
-archived. The words read from a Drive link take the label the link has in the store.
+archived. The words read from a Drive link take the label the link has in the store. A cut copy is other words, so a text
+over the 400,000 characters a working set takes is refused there (413 `material_too_large`) and never cut. When the labels
+cannot be read, a writer stops before it calls a model, and the piece stays as it was.
 
 Labels narrow by themselves and never widen by themselves. A newer version filed as `group` or `private` puts that label on
 the older versions too, and only a named person's relabelling widens a document. The same words filed again are one document:

@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { recordOnPiece, type StoreDb } from '../../_pieceStore.js'
 import { readWorkingSets } from '../../_workingSet.js'
 import {
   callClaude, corpusForChannel, loadCorpus, loadVoiceBlock,
@@ -36,10 +37,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const sourceRaw = (b.source_text || '').trim()
   if (!sourceRaw) return res.status(400).json({ ok: false, error: 'source_text required — write a draft first' })
 
-  const { data: idea } = await readWorkingSets(supabase, supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single())
+  const { data: idea, error } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).maybeSingle())
+  if (error) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
+  if (!idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
-  const materials = readMaterials(idea?.meta)
+  const materials = readMaterials(idea.meta)
 
   // The lane picks the rubric, with one override: a piece carrying a verified
   // evidence manifest from the investigation pipeline is a teardown whatever
@@ -52,10 +55,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // venture_formats now (see subchannelRubric). A null lane no longer drops a
   // routed piece onto the 'dynamic' (Unassigned) rubric: the ladder sets
   // lane_slot and never lane, so every walk piece arrived that way.
-  const sub = hasInvestigationManifest(idea?.meta) ? null : await loadSubchannel(idea?.lane_slot)
-  const venture: VentureKey = hasInvestigationManifest(idea?.meta)
+  const sub = hasInvestigationManifest(idea.meta) ? null : await loadSubchannel(idea.lane_slot)
+  const venture: VentureKey = hasInvestigationManifest(idea.meta)
     ? 'investigation'
-    : sub ? sub.slug as VentureKey : laneToVenture(idea?.lane, idea?.lane_slot)
+    : sub ? sub.slug as VentureKey : laneToVenture(idea.lane, idea.lane_slot)
   const rubric = sub ? subchannelRubric(sub) : rubricFor(venture)
 
   const [voice, corpus] = await Promise.all([loadVoiceBlock(), loadCorpus()])
@@ -73,9 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const lenses = Array.isArray(b.lenses) ? b.lenses.filter(x => typeof x === 'string') : undefined
   const system = buildFinalPassSystem({ rubric, voice, channelCorpus, materialsBlock, cfg: { lenses } })
 
-  const ctx = idea
-    ? `PIECE: ${idea.idea}${idea.thesis ? `\nTHESIS: ${idea.thesis}` : ''}\n\n`
-    : ''
+  const ctx = `PIECE: ${idea.idea}${idea.thesis ? `\nTHESIS: ${idea.thesis}` : ''}\n\n`
   const user = `${ctx}Run the final pass on this draft. Return only the JSON object.\n\nDRAFT:\n${source}`
 
   let result
@@ -113,28 +114,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // gateway 504s AFTER the function finished, the composer recovers this via the
   // content_ideas realtime channel instead of losing Cleo's work. `source_hash`
   // lets the client confirm the result still matches the draft on screen.
-  const meta = (idea?.meta || {}) as any
-  await supabase.from('content_ideas')
-    .update({
-      meta: {
-        ...meta,
-        final_pass: {
-          venture,
-          at: new Date().toISOString(),
-          instant_fail: result.instant_fail.failed,
-          verdict: result.verdict,
-          counts: {
-            autofixes: result.autofixes.length,
-            suggestions: result.suggestions.length,
-            verify: result.verify.length,
-          },
-          source_hash: hashText(sourceRaw),
-          result: payload,
-        },
-      },
-      updated_at: new Date().toISOString(),
-    })
-    .eq('id', id)
+  const final_pass = {
+    venture,
+    at: new Date().toISOString(),
+    instant_fail: result.instant_fail.failed,
+    verdict: result.verdict,
+    counts: {
+      autofixes: result.autofixes.length,
+      suggestions: result.suggestions.length,
+      verify: result.verify.length,
+    },
+    source_hash: hashText(sourceRaw),
+    result: payload,
+  }
+  await recordOnPiece(supabase as unknown as StoreDb, id, 'final pass', now => ({ ...now, final_pass }))
 
   return res.status(200).json({ ok: true, ...payload })
 }

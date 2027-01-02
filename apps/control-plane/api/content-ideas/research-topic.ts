@@ -7,6 +7,7 @@ import { webResearch } from '../_enrich.js'
 import { canonicalUrl, titleNorm, contentHash } from '../_text.js'
 import { UTILITY_MODEL } from '../_models.js'
 import { guardEngine, operatorBearerAllowed } from '../_auth.js'
+import { WORKING_SET_MAX } from '../_pieceStore.js'
 import { notPrivate } from '../_workingSet.js'
 
 // POST /api/content-ideas/research-topic
@@ -30,8 +31,6 @@ import { notPrivate } from '../_workingSet.js'
 // and "here is my own research on this" land in exactly the same place and go
 // through exactly the same steps afterwards: transform to a format, cut for a
 // channel, push to Cleo.
-
-const MAX_MATERIAL = 400_000
 
 interface Synth {
   title?: string
@@ -113,15 +112,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // Krish's own material, when he brought some. Stored in the SAME shape
   // /materials writes, so the composer surfaces it and revise grounds on it
   // without any special casing for "research that came from Krish". Private words
-  // ground nothing and join no piece (_workingSet.ts).
-  const open = await notPrivate(supabase, (b.materials || []).filter(m => (m?.content || m?.url)).slice(0, 8)).catch(() => null)
+  // ground nothing and join no piece (_workingSet.ts), and a text too long for a
+  // piece is refused as /materials refuses it, because a cut copy of a private
+  // document is no longer its words.
+  const given = (b.materials || []).filter(m => (m?.content || m?.url)).slice(0, 8)
+  if (given.some(m => String(m.content || '').length > WORKING_SET_MAX)) {
+    return res.status(413).json({ ok: false, error: 'material_too_large', hint: 'Each material may hold up to 400,000 characters.' })
+  }
+  const open = await notPrivate(supabase, given).catch(() => null)
   if (!open) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
   const ownMaterials = open
     .map(m => ({
       id: `mat_${slug(String(m.title || m.url || 'material')).slice(0, 24)}_${Math.abs(hash(String(m.content || m.url || ''))).toString(36)}`,
       kind: m.content ? 'paste' : 'link',
       title: String(m.title || m.url || 'Pasted research').slice(0, 200),
-      content: String(m.content || '').slice(0, MAX_MATERIAL),
+      content: String(m.content || ''),
       url: m.url ? String(m.url).slice(0, 2000) : null,
       added_at: new Date().toISOString(),
     }))

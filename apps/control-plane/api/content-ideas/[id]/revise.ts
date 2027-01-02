@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { operatorAttribution, sha256 } from '../../_editEvents.js'
 import { supabase } from '../../_supabase.js'
+import { recordOnPiece, type StoreDb } from '../../_pieceStore.js'
 import { readWorkingSets } from '../../_workingSet.js'
 import { emptyOutput, failWith, modelFailure, openStream, send, streamClaude } from '../../_stream.js'
 import { corpusForChannel, laneToCorpusChannel, loadCorpus, loadVoiceBlock, materialsContext, pathId, readMaterials, sanitizeVoice } from '../../_content.js'
@@ -65,21 +66,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   // run hotter and on a stronger model — the generic rewriter does not produce it.
   const humour = mode === 'humor' || isHumourRegister(b.value)
 
-  // Grab the idea for context (thesis/angle) — best effort.
-  const { data: idea } = await readWorkingSets(supabase, supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single())
+  const { data: idea, error } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).maybeSingle())
+  if (error) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
+  if (!idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const [voice, corpus, taste] = await Promise.all([loadVoiceBlock(), loadCorpus(), loadTasteBlock(['voice', 'strategy'])])
   // Adapt-to-lane (value 'adapt-<channel>') rewrites the draft FOR a different
   // channel, so the corpus must follow the target, not the piece's current lane.
   const adaptMatch = /^adapt-(.+)$/.exec(b.value || '')
-  const corpusChannel = adaptMatch ? adaptMatch[1] : laneToCorpusChannel((idea as any)?.lane, (idea as any)?.lane_slot)
+  const corpusChannel = adaptMatch ? adaptMatch[1] : laneToCorpusChannel(idea.lane, idea.lane_slot)
   const channelCorpus = corpusForChannel(corpus, corpusChannel)
-  const materials = readMaterials((idea as any)?.meta)
+  const materials = readMaterials(idea.meta)
   const materialsBlock = materials.length ? `\n\n${materialsContext(materials)}` : ''
   // The mandate follows the same target as the corpus: the subchannel being
   // adapted to, else the one the piece is routed to. Null for anything else.
-  const sub = await loadSubchannel(adaptMatch ? adaptMatch[1] : (idea as any)?.lane_slot)
+  const sub = await loadSubchannel(adaptMatch ? adaptMatch[1] : idea.lane_slot)
 
   const inPlace = !!(b.selection && sourceText.includes(b.selection))
 
@@ -88,7 +90,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       voice,
       channelCorpus,
       materialsBlock,
-      idea: idea ? { idea: idea.idea, thesis: idea.thesis, contrarian: (idea as any)?.meta?.contrarian ?? null } : null,
+      idea: { idea: idea.idea, thesis: idea.thesis, contrarian: idea.meta?.contrarian ?? null },
       mandate: sub ? { label: sub.label, text: sub.mandate, slug: sub.slug } : null,
       taste,
     },
@@ -188,12 +190,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const self_check = checked.self_check
 
   // Append history (non-destructive; body is only changed when the user accepts).
-  const meta = (idea?.meta || {}) as any
-  const revisions = Array.isArray(meta.revisions) ? meta.revisions : []
-  revisions.unshift({ mode, value: b.value || null, instruction: b.instruction || null, at: new Date().toISOString(), chars: revised.length })
-  await supabase.from('content_ideas')
-    .update({ meta: { ...meta, revisions: revisions.slice(0, 20) }, updated_at: new Date().toISOString() })
-    .eq('id', id)
+  const revision = { mode, value: b.value || null, instruction: b.instruction || null, at: new Date().toISOString(), chars: revised.length }
+  await recordOnPiece(supabase as unknown as StoreDb, id, 'rewrite', now => ({ ...now, revisions: [revision, ...(Array.isArray(now.revisions) ? now.revisions : [])].slice(0, 20) }))
 
   // The ledger half. meta.revisions[] records that the button was pressed;
   // this records what it was pressed ON, so the composer can later resolve the

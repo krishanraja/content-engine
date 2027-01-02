@@ -326,7 +326,10 @@ as malformed), and `Retry-After` when there is a time to give. After the
 stream opens, it is the stream's last event, `event: error` with the same
 body, and no `done` follows. An answer with no text is `empty_output`, except
 in place, where it deletes the passage (below). A
-failed rewrite writes nothing to `meta.revisions` or the ledger. Read a
+failed rewrite writes nothing to `meta.revisions` or the ledger. A piece that
+cannot be read is refused before any of this: 503 `board_store_unavailable`
+when the database does not answer, 404 when there is no such piece; `chat` and
+`final-pass` refuse the same way. Read a
 revise response as a success only when it ends with `done` and `ok: true`.
 
 The brief's rewrite, `POST /api/briefs/:week/revise`, answers the same way
