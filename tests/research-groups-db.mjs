@@ -46,6 +46,12 @@ assert.equal(before.length, 1)
 await owner()
 const migration = await sql('20270104090000_research_knowledge_groups')
 await db.exec(migration); await db.exec(migration) // it can be run twice
+// The search's two speed fixes stand on top of it, so every rule below is proved on the functions as they end up.
+const faster = await sql('20270104093000_research_search_words')
+const slow = await q(oneShelf)
+await db.exec(faster); await db.exec(faster)
+assert.deepEqual(await q(oneShelf), slow, 'the same results, ranks and order from the stored word lists')
+assert.deepEqual(await q('select (select count(*)::int from material_texts) texts, (select count(*)::int from material_text_words) lists'), [{ texts: 4, lists: 4 }], 'every text already on file has its word list')
 await service()
 
 // ── what was there stays as it was, now labelled group, with its Drive file named ────────────────────────────────────
@@ -304,8 +310,26 @@ const open = await q(`select p.proname, r.rolname from pg_proc p cross join pg_r
   where p.pronamespace = 'public'::regnamespace and (p.proname like 'research_%' or p.proname in ('board_material_put', 'board_overlay', 'board_capture_materials'))
     and r.rolname in ('anon', 'authenticated') and has_function_privilege(r.oid, p.oid, 'execute')`)
 assert.deepEqual(open, [], 'only the server runs any of them')
-assert.deepEqual(await q(`select relname from pg_class where relname in ('knowledge_group_members', 'research_shelves', 'piece_materials') and not relrowsecurity`), [])
+assert.deepEqual(await q(`select relname from pg_class where relname in ('knowledge_group_members', 'research_shelves', 'piece_materials', 'material_text_words') and not relrowsecurity`), [])
 // Without this the planner reads every text, which is past the 8 second limit on the live library.
 for (const f of ['research_find_for', 'research_find_on']) assert.ok((await q('select proconfig from pg_proc where proname = $1', [f]))[0].proconfig.includes('enable_seqscan=off'), f)
+// A search ranks from the stored word lists, and a list that is missing costs time and never a result.
+const lists = async () => (await q(`select count(*)::int n from material_texts t where not exists (select 1 from material_text_words w
+  where w.sha256 = t.sha256 and w.words = to_tsvector('english', left(t.content, 200000)))`))[0].n
+assert.equal(await lists(), 0, 'every text filed since has its word list, and the right one')
+await service()
+for (let i = 1; i < 5; i++) await filed({ shelf: 'ctrl', content: `Rankterm ${'rankterm and other words. '.repeat(i * i)}`, title: `Ranked ${i}` })
+await owner()
+const ask = `select title, rank, snippet from research_find_for('rankterm', 50, null, null, null, 'mm_ctrl', null)`
+const ranked = await q(ask)
+assert.equal(ranked.length, 4)
+await db.exec(`create temp table kept as select * from material_text_words; update material_text_words set words = to_tsvector('english', 'nothing of the kind')`)
+assert.ok((await q(ask)).every(r => r.rank === 0), 'the rank comes from the stored list')
+await db.exec('delete from material_text_words')
+assert.deepEqual(await q(ask), ranked, 'with no list at all the answer is the same')
+await db.exec('insert into material_text_words select * from kept')
+await service(); await assert.rejects(q('select * from material_text_words'), /permission denied/); await owner()
+// Who is asking is worked out once a search, not once a document: that was half a second on 1,222 of them.
+assert.match((await q(`select prosrc from pg_proc where proname = 'research_docs_for'`))[0].prosrc, /asker as materialized/)
 await db.close()
 console.log('research groups: who finds what, private from nowhere, words filed twice, labels that hold, and the walls, all passed')
