@@ -2034,6 +2034,7 @@ The research-record/1 block: the Observatory reader's own rules, and the checks 
 
 - `const RECORD_SCHEMA`
 - `const THEMES`
+- `const SECTORS`
 - `const SOURCE_TYPES`
 - `const CLAIM_KINDS`
 - `const CLAIM_STATUS`
@@ -2059,8 +2060,6 @@ The research-record/1 block: the Observatory reader's own rules, and the checks 
 - `function readRecord(markdown: string): RecordRead`
 - `const blockOf = (record: unknown): string =>`
 - `type Dropped`
-- `const documentOf = (text: string): Ground =>`
-- `const isQuote = (doc: Ground, q: string): boolean =>`
 - `type Accepted`
 - `function fromAnswers(text: string, answers: unknown[], about: { id: string; title: string; researched_at: string }): Ac…`
 
@@ -2090,23 +2089,40 @@ The research library's machine records: one short research-record/1 block for ea
 - `async function writeRecords(store: RecordStore, chat: RecordChat, opts: { deadline: number; now?: () => number }): Prom…`
 - `function supabaseRecordStore(db: Db): RecordStore`
 
+### `apps/control-plane/api/_researchRelations.ts`
+
+Whether a quote says that one company owns, supplies, sues or pays another, and which of the two does it. Pure.
+
+- `function relates(on: Ground, from: string, to: string, kind: Kind): boolean`
+- `function hasRole(on: Ground, name: string, role: string): boolean`
+
 ### `apps/control-plane/api/_researchWords.ts`
 
 What a sentence says and what the words it rests on say, side by side: figures, money, dates, names and addresses.
 
 - `const plainly = (s: string) =>`
 - `function isDay(v: unknown): v is string`
-- `function measured(on: Ground, value: number, unit: string, currency: string | null): string | null`
-- `function givesPeriod(on: Ground, day: string): boolean`
-- `const RISE`
-- `const FALL`
-- `const DENIAL`
 - `const UNSURE`
-- `const HEDGE`
+- `const isOver = (s: string) =>`
+- `const isAhead = (on: Ground, f: Figure) =>`
+- `const isDoubted = (s: string) =>`
+- `const isPlain = (s: string) =>`
+- `function measures(on: Ground, said: { entity: string; metric: string; value: number; unit: string; currency: string | n…`
+- `interface Span`
+- `function dateOf(on: Ground, f: Figure): Span | null | undefined`
+- `function dateNear(on: Ground, at: { from: number; to: number }): Span | null`
+- `const small = (s: string) =>`
 - `interface Ground`
-- `function groundOf(text: string, raw = text): Ground`
-- `type Fault = 'figures' | 'dates' | 'names' | 'sense'`
-- `function fault(said: string, on: Ground, as: 'quote' | 'document' | 'question' | 'measure'): Fault | null`
+- `function groundOf(text: string): Ground`
+- `function namesIn(on: Ground, asked: string[]): (Stretch & { is: string | null })[]`
+- `const SENTENCE`
+- `const sentencesOf = (text: string): Ground[] =>`
+- `function restsOn(said: string, sentences: Ground[], event = false): { on: Ground; at: Stretch } | null`
+- `function faultIn(said: string, on: Ground): Fault`
+- `function asks(question: string, on: Ground): boolean`
+- `const RUN_ON`
+- `interface Document`
+- `function documentOf(raw: string): Document`
 
 ### `apps/control-plane/api/_retry.ts`
 

@@ -19,7 +19,9 @@
 --
 -- Trying again. Until serve has been true once, a row written by another version of the prompt counts as unread, and a
 -- trial counts only the reads of the version in use. So a prompt can be put right and tried again. What was paid for the
--- row stays on it, and both amounts count it. From the first day of serving, every row stays as it is.
+-- row stays on it, and both amounts count it. Its record stays too, on a row that says failed, until a new reading is
+-- written or refused, and a reading that never began puts the row back as it was. From the first day of serving, every row
+-- stays as it is.
 --
 -- Needs 20270104090000_research_knowledge_groups.sql first (the sharing label, original_date and
 -- research_private_texts). Applied by Krish's say-so (supabase/migrations/ORIGIN.md), never by the session that wrote
@@ -51,7 +53,8 @@ create table if not exists public.research_records (
   lane text not null check (lane in ('new', 'backlog')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  check ((status = 'written') = (record is not null))
+  check (status <> 'written' or record is not null),
+  check (status <> 'refused' or record is null)
 );
 create index if not exists research_records_lately on public.research_records (updated_at desc);
 alter table public.research_records enable row level security;
@@ -117,10 +120,11 @@ end $$;
 
 -- The next document to read: the newest in its lane with no record, and none unless the switch is at trial or on. 'new'
 -- is a text first filed in the last seven days, 'backlog' an older one. A failed read is tried again on a later day, three
--- times in all. recorded_at is the latest moment any version of the document has been recorded at.
+-- times in all. recorded_at is the latest moment any version of the document has been recorded at, and earlier is the row
+-- the text already has.
 create or replace function public.research_records_next(p_lane text, p_chars integer, p_prompt text)
 returns table (text_sha256 text, record_id uuid, title text, added_at timestamptz, original_date date, content text,
-  attempts integer, cost_usd numeric, backlog_usd numeric, recorded_at timestamptz)
+  attempts integer, cost_usd numeric, backlog_usd numeric, recorded_at timestamptz, earlier jsonb)
 language sql stable security definer set search_path = public, pg_temp as $$
   with latest as (
     -- The first version's id is the document's own id, so a later version is a new reading of the same document.
@@ -157,7 +161,8 @@ language sql stable security definer set search_path = public, pg_temp as $$
   )
   select t.text_sha256, t.first_id, t.title, t.added_at, t.original_date, left(x.content, p_chars),
     case when r.again then 0 else coalesce(r.attempts, 0) end, coalesce(r.cost_usd, 0), coalesce(r.backlog_usd, 0),
-    (select max((o.record ->> 'researched_at')::timestamptz) from public.research_records o where o.record ->> 'id' = t.first_id::text)
+    (select max((o.record ->> 'researched_at')::timestamptz) from public.research_records o where o.record ->> 'id' = t.first_id::text),
+    case when r.text_sha256 is not null then to_jsonb(r) - 'again' end
   from texts t
   join public.material_texts x on x.sha256 = t.text_sha256
   left join tried r on r.text_sha256 = t.text_sha256

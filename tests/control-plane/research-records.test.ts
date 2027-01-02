@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { blockOf, checkRecord, documentOf, fromAnswers, isQuote, isStamp, readRecord, THEMES, type RecordRead } from '../../apps/control-plane/api/_researchRecord.js'
+import { blockOf, checkRecord, fromAnswers, isStamp, readRecord, SECTORS, THEMES, type RecordRead } from '../../apps/control-plane/api/_researchRecord.js'
+import { documentOf } from '../../apps/control-plane/api/_researchWords.js'
 import {
   askOf, BACKLOG_USD, heldBack, MAX_PARTS, NEW_USD_A_MONTH, objectIn, PART_CHARS, PROMPT_VERSION, researchedAt, SYSTEM, TRIAL_READS, writeRecords,
   type Lane, type NextDocument, type RecordChat, type RecordRow, type RecordsState,
@@ -110,30 +111,40 @@ describe('the port of the Observatory\'s reader', () => {
 
 const TEXT = `# Lampworks rents its machines from Copperfield
 
-Lampworks reported its results on 20 October 2026. Lampworks paid Copperfield 40 million dollars, and it said so.
+Lampworks reported its results on 20 October 2026. Lampworks paid Copperfield 40 million dollars. The lamps stayed lit.
 Lampworks had revenue of $210 million for the quarter, up 11% ([results](https://www.lampworks.example/news/results?q=3)).
-The Example Paper wrote on October 21, 2026 that Copperfield has borrowed heavily to buy machines, with about $4.1 billion of debt
+The Example Paper wrote on October 21, 2026 about the halls. Copperfield has borrowed heavily to buy machines, with about $4.1 billion of debt
 (https://paper.example/lampworks). Copperfield opens its third hall on 2027-03-01. Nobody has said who lends to it.
 ${'The lamps are lit at dusk and put out at dawn, as they always were. '.repeat(20)}`
 const ABOUT = { id: '11111111-1111-4111-8111-111111111111', title: 'Lampworks rents its machines from Copperfield', researched_at: '2026-10-28T10:00:00.000Z' }
-const PAID = 'Lampworks paid Copperfield 40 million dollars', DEBT = 'Copperfield has borrowed heavily to buy machines, with about $4.1 billion of debt'
+const PAID = 'Lampworks paid Copperfield 40 million dollars.', DEBT = 'Copperfield has borrowed heavily to buy machines, with about $4.1 billion of debt', OPENS = 'Copperfield opens its third hall on 2027-03-01.'
+/** The same words as the whole sentence that stands in the document, which is what is kept. */
+const DEBT_WHOLE = `${DEBT} (https://paper.example/lampworks).`
 const answer = (over: Draft = {}): Draft => ({
-  question: 'Who pays for the machines behind Lampworks?', answer: 'Lampworks pays Copperfield 40 million dollars. Copperfield borrows to buy them.', sectors: ['lighting'], themes: ['who-funds-the-build'],
+  question: 'Why does Lampworks rent its machines from Copperfield?', answer: `${PAID} ${DEBT}.`, sectors: ['manufacturing'], themes: ['who-funds-the-build'],
   sources: [
     { id: 's1', url: 'https://www.lampworks.example/news/results?q=3', title: null, publisher: 'Lampworks', published: '2026-10-20', type: 'filing', quote: PAID },
     { id: 's2', url: 'https://paper.example/lampworks', title: null, publisher: 'The Example Paper', published: '2026-10-21', type: 'reporting', quote: 'Copperfield has borrowed heavily' },
   ],
-  claims: [{ text: 'Lampworks paid Copperfield 40 million dollars.', kind: 'fact', status: 'verified', sources: ['s1', 's2'], as_of: '2026-10-20', quote: PAID, counter: null }],
+  claims: [{ text: PAID, kind: 'fact', status: 'verified', sources: ['s1', 's2'], as_of: '2026-10-20', quote: PAID, counter: null }],
   numbers: [{ entity: 'Copperfield', metric: 'debt', value: 4.1, unit: 'usd billion', currency: 'USD', period_start: null, period_end: '2026-10-21', basis: 'estimate', source: 's2', quote: DEBT }],
-  entities: [{ name: 'Lampworks', kind: 'company', role: 'rents the machines' }, { name: 'Copperfield', kind: 'company', role: 'owns them' }],
-  events: [{ date: '2027-03-01', what: 'Copperfield opens its third hall.', entities: ['Copperfield'], source: 's2', quote: 'Copperfield opens its third hall on 2027-03-01' }],
+  entities: [{ name: 'Lampworks', kind: 'company', role: 'rents its machines from Copperfield' }, { name: 'Copperfield', kind: 'company', role: null }],
+  events: [{ date: '2027-03-01', what: 'Copperfield opens its third hall.', entities: ['Copperfield'], source: 's2', quote: OPENS }],
   relationships: [{ from: 'Lampworks', to: 'Copperfield', kind: 'buys_from', since: null, source: 's1', quote: PAID }],
-  whys: [{ why: 'Why is Copperfield in debt?', answer: 'It borrowed heavily to buy machines.', status: 'inferred', evidence: [{ source: 's2', quote: DEBT }], counter: null }],
-  counter_evidence: [], open_questions: ['Who lends to Copperfield?'], watch: [{ signal: 'The third hall opens', why: null, check_by: '2027-03-01', source_url: null }],
+  whys: [{ why: 'Why has Copperfield borrowed heavily?', answer: `${DEBT}.`, status: 'inferred', evidence: [{ source: 's2', quote: DEBT }], counter: null }],
+  counter_evidence: [], open_questions: ['Nobody has said who lends to it.'], watch: [{ signal: OPENS, why: null, check_by: '2027-03-01', source_url: null }],
   ...over,
 })
 const check = (over: Draft = {}) => fromAnswers(TEXT, [answer(over)], ABOUT)
 const kept = (over: Draft = {}) => { const got = check(over); if (got.ok === false) throw new Error(got.why); return got }
+/** An answer about the document with one more paragraph. */
+const more = (words: string, over: Draft) => { const got = fromAnswers(`${TEXT}\n\n${words}`, [answer(over)], ABOUT); if (got.ok === false) throw new Error(got.why); return got }
+/** What is left of one line that rests on a sentence, which stands in the document, and what was counted. */
+const claim = (on: string, text: string, over: Draft = {}) => { const got = more(`${on}.`, { claims: [...answer().claims, { text, quote: on, kind: 'fact', status: 'single_source', sources: ['s1'], ...over }] }); return { claim: got.record.claims[1], quote: got.quotes.c2, dropped: got.dropped } }
+const number = (on: string, n: Draft) => { const got = more(`${on}.`, { numbers: [{ entity: 'Lampworks', currency: /usd/.test(n.unit) ? 'USD' : null, basis: 'observed', source: 's1', quote: on, ...n }] }); return { number: got.record.numbers[0], dropped: got.dropped } }
+const relation = (on: string, from: string, kind: string, to: string, over: Draft = {}) => { const got = more(`${on}.`, { relationships: [{ from, to, kind, since: null, source: 's1', quote: on, ...over }] }); return { relation: got.record.relationships[0], dropped: got.dropped } }
+const usd = (metric: string, value: number, over: Draft = {}): Draft => ({ metric, value, unit: 'usd billion', ...over })
+const percent = (metric: string, value: number): Draft => ({ metric, value, unit: 'percent' })
 
 describe('the checks against the document', () => {
   it('keeps an answer that is true to the document, and it reads as the document\'s own block', () => {
@@ -141,6 +152,7 @@ describe('the checks against the document', () => {
     expect(dropped).toEqual({})
     expect(r).toMatchObject({ schema: 'research-record/1', id: ABOUT.id, title: ABOUT.title, researched_at: '2026-10-28T10:00:00Z', week: null, themes: ['who-funds-the-build'] })
     expect([r.sources, r.claims, r.numbers, r.entities, r.events, r.relationships, r.whys, r.watch].map(x => x.length)).toEqual([2, 1, 1, 2, 1, 1, 1, 1])
+    expect([r.question, r.answer]).toEqual([answer().question, answer().answer])
     const served = readRecord(TEXT + blockOf(r))
     expect(served).toMatchObject({ status: 'ok', aside: [] })
   })
@@ -149,187 +161,280 @@ describe('the checks against the document', () => {
     const made = 'We have never paid Copperfield a penny'
     const got = kept({
       claims: [...answer().claims, { text: 'Lampworks pays nothing.', kind: 'fact', status: 'verified', sources: ['s1'], quote: made }],
-      relationships: [{ ...answer().relationships[0], quote: made }],
+      relationships: [{ ...answer().relationships[0], quote: made }], numbers: [{ ...answer().numbers[0], quote: made }],
       sources: [{ ...answer().sources[0], quote: made }, answer().sources[1]],
     })
-    expect(got.record.claims.map(c => c.text)).toEqual(['Lampworks paid Copperfield 40 million dollars.'])
-    expect(got.record.relationships).toEqual([])
+    expect(got.record.claims.map(c => c.text)).toEqual([PAID])
+    expect([got.record.relationships, got.record.numbers]).toEqual([[], []])
     expect(got.record.sources[0]).toMatchObject({ id: 's1', quote: null })
-    expect(got.dropped).toEqual({ quotes: 3 })
+    expect(got.dropped).toEqual({ quotes: 4 })
     expect(JSON.stringify(got.record)).not.toContain('penny')
     expect(check({ claims: [{ ...answer().claims[0], quote: made }] })).toEqual({ ok: false, why: 'no_claim_left', dropped: { quotes: 1 } })
   })
 
-  it('a quote is words of the document, whole: spaces and line ends may differ, nothing else', () => {
-    const doc = documentOf(TEXT)
-    for (const q of ['Lampworks had revenue of $210 million for the quarter', 'it said so. Lampworks had revenue of $210 million', PAID]) expect(isQuote(doc, q), q).toBe(true)
-    for (const q of ['lampworks paid copperfield 40 million dollars', 'Lampworks paid Copperfield ... million dollars', 'ampworks paid Copperfield 40 million dollars', 'Lampworks paid Copperfield 40 million', 'Lampworks paid Copperfield 40', 'with about $4', 'with about $4.1', '1 billion of debt', '4.1 billion of debt', 'for the quarter, up 11', 'Copperfield has']) expect(isQuote(doc, q), q).toBe(false)
+  it('a quote is words of the document, and what is kept is the whole sentence or two that it stands in', () => {
+    const long = `Lampworks had revenue of $9 billion${', and it sold lamps in one more town'.repeat(5)}, while Copperfield rented out its halls`
+    const doc = documentOf(`${TEXT}\n\n${long}.`), whole = (q: string) => doc.quote(q)?.text ?? null
+    for (const q of [PAID, 'Lampworks paid Copperfield', 'paid Copperfield 40 million']) expect(whole(q), q).toBe(PAID)
+    expect(whole('borrowed heavily to buy')).toBe(DEBT_WHOLE)
+    expect(whole('40 million dollars. The lamps')).toBe(`${PAID} The lamps stayed lit.`)
+    for (const q of [
+      'lampworks paid copperfield 40 million dollars', 'Lampworks paid Copperfield ... million dollars', 'ampworks paid Copperfield 40 million', 'Copperfield has', '', 'We have never paid',
+      // More than two sentences, more than one paragraph, more than forty words.
+      '20 October 2026. Lampworks paid Copperfield 40 million dollars. The lamps', 'from Copperfield Lampworks reported', long,
+      // Half of a long sentence can say what the whole does not.
+      'Lampworks had revenue of $9 billion, and it sold', 'sold lamps in one more town',
+    ]) expect(whole(q), q).toBeNull()
+    expect(whole('while Copperfield rented out its halls')).toBeNull()
+    expect(whole('Copperfield rented out its halls')).toBe('Copperfield rented out its halls')
+  })
+
+  it('a model that pastes a paragraph as its quote is believed in nothing', () => {
+    const page = `Lampworks had revenue of $9 billion. ${'The lamps are lit at dusk and put out at dawn. '.repeat(35)}Jane Doe rents halls from Copperfield, which had a loss in 2024`
+    expect(page.split(' ').length).toBeGreaterThan(350)
+    for (const text of ['Copperfield had revenue of $9 billion.', 'Lampworks had a loss of $9 billion in 2024.', 'Lampworks had revenue of $9 billion.']) expect([text, claim(page, text)]).toEqual([text, { claim: undefined, quote: undefined, dropped: { quotes: 1 } }])
+    expect(number(page, usd('loss', 9))).toEqual({ number: undefined, dropped: { quotes: 1 } })
   })
 
   it('compares words and not their dress: bold, code marks, curly quotation marks and other dashes are set aside', () => {
     const text = TEXT.replace('about $4.1 billion', 'about **$4.1 billion**').replace('Lampworks paid Copperfield', 'Lampworks paid `Copperfield`') + ' The \u201cnight\u2011shift\u201d halls don\u2019t close.'
-    const quote = 'The \u201cnight-shift\u201d halls\u202fdon\u2019t close', claim = { ...answer().claims[0], text: 'The halls don\u2019t close.', quote }
-    const got = fromAnswers(text, [answer({ claims: [...answer().claims, claim], sources: [{ ...answer().sources[0], quote }, answer().sources[1]] })], ABOUT)
+    const quote = 'The \u201cnight-shift\u201d halls\u202fdon\u2019t close', own = { ...answer().claims[0], text: `${quote}.`, quote }
+    const got = fromAnswers(text, [answer({ claims: [...answer().claims, own], sources: [{ ...answer().sources[0], quote }, answer().sources[1]] })], ABOUT)
     if (got.ok === false) throw new Error(got.why)
     expect(got.dropped).toEqual({})
-    expect(got.record.claims.map(c => c.text)).toEqual(['Lampworks paid Copperfield 40 million dollars.', "The halls don't close."])
-    expect(got.record.sources[0].quote).toBe('The "night-shift" halls don\'t close')
-    expect(got.record.numbers[0].quote).toBe(DEBT)
+    expect(got.record.claims.map(c => c.text)).toEqual([PAID, 'The "night-shift" halls don\'t close.'])
+    expect(got.record.sources[0].quote).toBe('The "night-shift" halls don\'t close.')
+    expect(got.record.numbers[0].quote).toBe(DEBT_WHOLE)
   })
 
-  it('a wrong number is left out: another figure, another scale, a figure of its own in a sentence', () => {
-    const debt = answer().numbers[0], UP = 'Lampworks had revenue of $210 million for the quarter, up 11%'
-    const wrong = [{ unit: 'eur billion', currency: 'EUR' }, { currency: 'SEK' }, { unit: 'billion percent', currency: null }, { value: 4.2 }, { unit: 'usd million' }, { unit: 'usd' }, { value: 41 }, { value: -4.1 }, { entity: 'Lampworks Holdings' }, { source: 's9' }]
-    const got = kept({ numbers: [debt, ...wrong.map(w => ({ ...debt, ...w }))] })
-    expect(got.record.numbers).toEqual([{ ...debt, id: 'n1' }])
-    expect(got.dropped).toEqual({ figures: 8, names: 1, links: 1 })
-    expect(kept({ numbers: [{ ...debt, value: 4100000000, unit: 'usd' }, { ...debt, entity: 'Lampworks', metric: 'revenue growth', value: 11, unit: 'percent', currency: null, quote: UP, source: 's1' }] }).record.numbers).toHaveLength(2)
-    expect(kept({ numbers: [{ ...debt, entity: 'Lampworks', metric: 'revenue growth', value: 11, unit: 'halls', currency: null, quote: UP, source: 's1' }] }).record.numbers).toEqual([])
-    const said = kept({ answer: 'Lampworks pays 75 million dollars. Copperfield borrows to buy the machines.', claims: [...answer().claims, { ...answer().claims[0], text: 'Lampworks paid 75 million dollars.' }] })
-    expect(said.record.answer).toBe('Copperfield borrows to buy the machines.')
-    expect(said.record.claims).toHaveLength(1)
-    expect(check({ answer: 'It pays 75 million dollars.' })).toMatchObject({ ok: false, why: 'no_answer_left' })
-  })
-
-  // One invented page of facts, and what a careless answer makes of it.
-  const MORE = `${TEXT}
-Lampworks had an operating margin of -5% in the year. Copperfield made a net loss of ($12 million) in the year. Lampworks now employs 300 people in 42 towns.
-Copperfield bid A$9 million, or 9 million Australian dollars, for the hall. Brightwell had revenue of $4.4 billion and Copperfield had revenue of 3 billion euros.
-Lampworks may buy Brightwell. Brightwell is owned by Copperfield. Revenue at Lampworks fell 7% in Spain. Copperfield plans to open 5-10 halls. In Q3 Copperfield plans to open halls in Spain. Lampworks expects revenue of $250 million.
-Lampworks reported its strategy on 21 October 2026. Lampworks is valued at 6 billion pounds. Lampworks did not buy the hall and did not rent it. Top 10 Markets 2026 is a list of halls. See https://paper.example/other.
-(https://paper.example/caf\u00e9-prices) [a](https://paper.example/a$b_(c)) https://paper.example/cut... **https://paper.example/bold** https://paper.example/end/`
-  const MARGIN = 'Lampworks had an operating margin of -5% in the year', PEOPLE = 'Lampworks now employs 300 people in 42 towns', REPORTED = 'Lampworks reported its results on 20 October 2026', FELL = 'Revenue at Lampworks fell 7% in Spain'
-  const more = (over: Draft) => { const got = fromAnswers(MORE, [answer(over)], ABOUT); if (got.ok === false) throw new Error(got.why); return got }
-
-  it('a claim says what its own quote says: no other name, figure or date, and not the other way round', () => {
-    const claim = (text: string, quote: string) => more({ claims: [answer().claims[0], { text, quote, kind: 'fact', status: 'single_source', sources: ['s1'] }] })
-    const wrong: [text: string, quote: string, why: string][] = [
-      ['Globex Corporation has bought Lampworks from Initech.', 'The lamps are lit at dusk', 'names'],
-      ['Lampworks paid Globex 40 million dollars.', PAID, 'names'],
-      ['Brightwell paid Copperfield 40 million dollars.', PAID, 'names'],
-      ['Lampworks paid Copperfield ninety-nine billion dollars.', PAID, 'figures'],
-      ['Lampworks now employs two thirds of its people in 42 towns.', PEOPLE, 'figures'],
-      ['Lampworks now employs 42% of its people.', PEOPLE, 'figures'],
-      ['Copperfield has debt of \u20ac4.1 billion.', DEBT, 'figures'],
-      ['Copperfield has debt of 4.1 billion euros.', DEBT, 'figures'],
-      ['Copperfield has debt of $4.1 million.', DEBT, 'figures'],
-      ['Lampworks had an operating margin of 5% in the year.', MARGIN, 'figures'],
-      ['Copperfield plans to open 10 halls.', 'Copperfield plans to open 5-10 halls', 'figures'],
-      ['Copperfield plans to open 3 halls in Spain.', 'In Q3 Copperfield plans to open halls in Spain', 'figures'],
-      ['Lampworks reported its results on 20 March 2026.', REPORTED, 'dates'],
-      ['Lampworks reported its results in March 2026.', REPORTED, 'dates'],
-      ['Copperfield paid Lampworks 40 million dollars.', PAID, 'sense'],
-      ['Lampworks never paid Copperfield 40 million dollars.', PAID, 'sense'],
-      ['Lampworks did not buy the hall and did rent it.', 'Lampworks did not buy the hall and did not rent it', 'sense'],
-      ['Lampworks stole the machines and lamps of Copperfield.', PAID, 'sense'],
-      ['Lampworks buys Brightwell.', 'Lampworks may buy Brightwell', 'sense'],
-      ['Lampworks will buy Brightwell.', 'Lampworks may buy Brightwell', 'sense'],
-      ['Copperfield opens 5-10 halls.', 'Copperfield plans to open 5-10 halls', 'sense'],
-      ['Revenue at Lampworks rose 7% in Spain.', FELL, 'sense'],
-      ['Revenue at Lampworks was 7% in Spain.', FELL, 'sense'],
+  it('a claim is its quote\'s own sentence or a whole clause of it, and nothing it leaves out turns it', () => {
+    const right: [on: string, text: string][] = [
+      ['Lampworks had an operating margin of -5% in the year', 'Lampworks had an operating margin of -5% in the year.'],
+      ['Lampworks, which makes lamps, employs 300 people in 42 towns', 'Lampworks employs 300 people in 42 towns.'],
+      ['Lampworks (a maker of lamps) employs 300 people, and it rents its halls', 'Lampworks employs 300 people.'],
+      ['Copperfield plans to open 5-10 halls in Spain', 'Copperfield plans to open 5-10 halls in Spain.'],
+      ['The cause is simple: Lampworks moved its orders to Copperfield', 'Lampworks moved its orders to Copperfield.'],
+      ['Lampworks employs 300 people but Copperfield employs few', 'Lampworks employs 300 people.'],
     ]
-    for (const [text, quote, why] of wrong) {
-      const got = claim(text, quote)
-      expect([text, got.record.claims.length, got.dropped]).toEqual([text, 1, { [why]: 1 }])
-    }
-    const right: [text: string, quote: string][] = [
-      ['Copperfield has about $4.1 billion of debt.', DEBT], ['Lampworks had an operating margin of -5%.', MARGIN], ['Lampworks employs 300 people.', PEOPLE], ['Lampworks reported results on 20 October 2026.', REPORTED],
-      ['Revenue at Lampworks fell 7% in Spain.', FELL], ['Copperfield plans to open 5-10 halls.', 'Copperfield plans to open 5-10 halls'], ['In Q3 Copperfield plans to open halls.', 'In Q3 Copperfield plans to open halls in Spain'],
-      ['Copperfield made a loss of ($12 million).', 'Copperfield made a net loss of ($12 million) in the year'],
+    for (const [on, text] of right) expect([text, claim(on, text)]).toMatchObject([text, { claim: { text, status: 'single_source' }, quote: `${on}.`, dropped: {} }])
+    const wrong: [on: string, text: string, why: string][] = [
+      // Another name, figure or date.
+      ['Lampworks opened a hall in Ohio', 'Globex Corporation opened a hall in Ohio.', 'names'], ['Lampworks opened a hall in Ohio', 'Lampworks opened 3 halls in Ohio.', 'figures'],
+      ['Lampworks closed a hall on 20 October 2026', 'Lampworks closed a hall on 20 March 2026.', 'dates'], ['Copperfield plans to open 5-10 halls', 'Copperfield plans to open 10 halls.', 'figures'],
+      // Who did it to whom.
+      ['Copperfield bought Lampworks for its halls', 'Copperfield was bought by Lampworks.', 'sense'], ['Copperfield sued Lampworks over the halls', 'Copperfield was sued by Lampworks.', 'sense'],
+      ['Lampworks was sued by Copperfield', 'Copperfield was sued.', 'sense'],
+      // What is planned, wanted, offered, blocked or rejected.
+      ['Lampworks plans a $5 billion plant in Ohio', 'Lampworks has a $5 billion plant in Ohio.', 'sense'], ['Lampworks wants to buy Copperfield', 'Lampworks buys Copperfield.', 'sense'],
+      ['Lampworks offered to buy Copperfield', 'Lampworks bought Copperfield.', 'sense'], ['Lampworks agreed to buy Copperfield for $5 billion', 'Lampworks buys Copperfield for $5 billion.', 'sense'],
+      ['Regulators blocked the sale of Copperfield to Lampworks', 'The sale of Copperfield to Lampworks.', 'sense'], ["Copperfield's bid to buy Lampworks was rejected", 'Copperfield buys Lampworks.', 'sense'],
+      ['Lampworks is due to open its plant in Ohio in March 2027', 'Lampworks opens its plant in Ohio in March 2027.', 'sense'], ['Lampworks hopes for revenue of $5 billion in 2027', 'Lampworks has revenue of $5 billion in 2027.', 'sense'],
+      ['Lampworks estimated revenue of $5 billion for 2027', 'Lampworks had revenue of $5 billion in 2027.', 'sense'], ['Lampworks approved the sale of its halls in Ohio', 'Lampworks blocked the sale of its halls in Ohio.', 'sense'],
+      // An order and a limit.
+      ['Lampworks is the third largest lamp maker in Ohio', 'Lampworks is the second largest lamp maker in Ohio.', 'sense'], ['Lampworks is the third largest lamp maker in Ohio', 'Lampworks is the largest lamp maker in Ohio.', 'sense'],
+      ['Lampworks had less than 300 halls in Ohio', 'Lampworks had more than 300 halls in Ohio.', 'sense'], ['Lampworks employs at most 300 people in Ohio', 'Lampworks employs at least 300 people in Ohio.', 'sense'],
+      // One name's figure, or one measure's, given to another.
+      ['Lampworks had profit of $2 billion on revenue of $9 billion', 'Lampworks had profit of $9 billion.', 'sense'], ['Lampworks had revenue of $9 billion while Copperfield had $2 billion', 'Copperfield had revenue of $9 billion.', 'sense'],
+      // What is cut away denies it, doubts it, ends it or is only somebody's word, or holds it to a place or a time.
+      ['Lampworks owns Copperfield, which Copperfield denies', 'Lampworks owns Copperfield.', 'sense'], ['Lampworks owns Copperfield, according to Jane Doe', 'Lampworks owns Copperfield.', 'sense'],
+      ['Jane Doe wrote: Lampworks owns Copperfield', 'Lampworks owns Copperfield.', 'sense'], ['Jane Doe: Lampworks owns Copperfield', 'Lampworks owns Copperfield.', 'sense'], ['Lampworks owns Copperfield, but who knows?', 'Lampworks owns Copperfield.', 'sense'], ['Lampworks, or so Jane Doe hopes, owns Copperfield', 'Lampworks owns Copperfield.', 'sense'], ['Is it known whether Lampworks owns Copperfield? Nobody asked', 'Lampworks owns Copperfield.', 'sense'],
+      ['Nobody believes Lampworks owns Copperfield', 'Lampworks owns Copperfield.', 'sense'], ['Lampworks had 300 halls until 2024', 'Lampworks had 300 halls.', 'sense'],
+      ['Lampworks pays Copperfield if it sells', 'Lampworks pays Copperfield.', 'sense'], ['In Norway, Lampworks leads the market', 'Lampworks leads the market.', 'sense'], ['Lampworks leads the market in Norway', 'Lampworks leads the market.', 'sense'],
+      ['Brightwell is owned by Lampworks and Copperfield', 'Brightwell is owned by Lampworks.', 'sense'], ['Lampworks is not bankrupt', 'Lampworks is bankrupt.', 'sense'],
+      // It does not say whom it speaks of.
+      ['It opened three halls in Ohio', 'It opened three halls in Ohio.', 'sense'], ['The company opened three halls in Ohio', 'The company opened three halls in Ohio.', 'sense'],
     ]
-    for (const [text, quote] of right) expect([text, claim(text, quote).record.claims[1]?.status, claim(text, quote).quotes.c2]).toEqual([text, 'single_source', quote])
+    for (const [on, text, why] of wrong) expect([on, text, claim(on, text)]).toEqual([on, text, { claim: undefined, quote: undefined, dropped: { [why]: 1 } }])
     // What may be so is settled by no number of pages.
-    expect(claim('Lampworks may buy Brightwell.', 'Lampworks may buy Brightwell').record.claims[1].status).toBe('unverified')
+    expect(claim('Lampworks may buy Brightwell', 'Lampworks may buy Brightwell.', { status: 'verified', sources: ['s1', 's2'] }).claim.status).toBe('unverified')
   })
 
-  it('every other sentence has only names, figures and dates of the document, and says it mostly in its words', () => {
-    const invented = ['Globex owns the halls.', 'Lampworks runs seventy halls.', 'Lampworks opened on 20 March 2026.', 'Its director stole pictures, jewels and a boat.']
+  it('the answer, a role, a counter and an open question say nothing of a person or a company that the document does not', () => {
+    const page = 'Jane Doe runs Lampworks. Lampworks had revenue of $9 billion in 2025. Copperfield had revenue of $4 billion in 2024. Lampworks rents its halls from Copperfield. The lamps were stolen in Ohio.'
+    const invented = [
+      'Jane Doe was arrested.', 'Jane Doe resigned.', 'Lampworks is bankrupt.', 'Lampworks is a fraud.', 'Lampworks is insolvent.', 'Copperfield sued Lampworks.', 'Lampworks owns Copperfield.', 'Copperfield rents its halls from Lampworks.',
+      'Lampworks never rented from Copperfield.', 'Lampworks never had revenue.', 'Lampworks had a loss of $9 billion.', 'Copperfield had revenue of $9 billion.', 'Lampworks had revenue of $4 billion in 2025.', 'Lampworks stole the lamps of Copperfield.',
+      'Globex owns the halls.', 'Lampworks runs seventy halls.', 'Lampworks opened on 20 March 2026.',
+    ]
     for (const text of invented) {
-      const got = more({
-        answer: `${answer().answer} ${text}`, open_questions: ['Who lends to Copperfield?', text], entities: [{ name: 'Lampworks', kind: 'company', role: text }],
-        claims: [{ ...answer().claims[0], counter: text }], watch: [{ ...answer().watch[0], why: text }, { ...answer().watch[0], signal: text }],
+      const got = more(page, {
+        answer: `${PAID} ${text}`, open_questions: [text], claims: [{ ...answer().claims[0], counter: text }], watch: [{ ...answer().watch[0], why: text }, { ...answer().watch[0], signal: text }],
+        counter_evidence: [{ text, quote: 'Jane Doe runs Lampworks', sources: ['s1'], strength: 'some' }], whys: [{ ...answer().whys[0], answer: text }],
       })
-      expect(got.record.answer, text).toBe(answer().answer)
-      expect([got.record.entities[0].role, got.record.claims[0].counter, got.record.watch.map(w => w.why)], text).toEqual([null, null, [null]])
-      // A question is its own words, so only its names, figures and dates are held to the document.
-      expect(got.record.open_questions.length, text).toBe(text === invented[3] ? 2 : 1)
+      expect([text, got.record.answer, got.record.open_questions, got.record.claims[0].counter, got.record.watch.map(w => w.why), got.record.counter_evidence, got.record.whys]).toEqual([text, PAID, [], null, [null], [], []])
     }
-    expect(check({ question: 'Who owns Globex?' })).toMatchObject({ ok: false, why: 'no_answer_left', dropped: { names: 1 } })
+    const roles = (role: string, name = 'Lampworks') => more(`${page} Brightwell, the largest maker of lamps, sued Copperfield. Copperfield sued the former partner of Jane Doe. The chief executive Ada Example left.`, { entities: [{ name, kind: 'company', role }] }).record.entities[0].role
+    for (const role of ['fraudster', 'bankrupt', 'owns Lampworks', 'owns Copperfield', 'stolen in Ohio', 'largest maker of lamps', 'rents its halls']) expect([role, roles(role)]).toEqual([role, null])
+    for (const [name, role] of [['Jane Doe', 'fraudster'], ['Jane Doe', 'partner'], ['Ada Example', 'executive chief'], ['Brightwell', 'largest maker']]) expect([role, roles(role, name)]).toEqual([role, null])
+    for (const [name, role] of [['Lampworks', 'rents its halls from Copperfield'], ['Jane Doe', 'runs Lampworks'], ['Brightwell', 'the largest maker of lamps'], ['Ada Example', 'chief executive']]) expect([role, roles(role, name)]).toEqual([role, role])
   })
 
-  it('a figure has its sign, its currency and its own company, as its quote has them', () => {
-    const LOSS = 'Copperfield made a net loss of ($12 million) in the year', BID = 'Copperfield bid A$9 million, or 9 million Australian dollars, for the hall', BOTH = 'Brightwell had revenue of $4.4 billion and Copperfield had revenue of 3 billion euros'
-    const number = (n: Draft) => more({ numbers: [{ entity: 'Lampworks', currency: null, basis: 'company_statement', source: 's1', ...n }] })
-    const margin = { metric: 'operating margin', value: -5, unit: 'percent', quote: MARGIN }, loss = { entity: 'Copperfield', metric: 'net loss', value: -12, unit: 'usd million', currency: 'USD', quote: LOSS }
-    const debt = { entity: 'Copperfield', metric: 'debt', value: 4.1, unit: 'usd billion', currency: 'USD', quote: DEBT }, people = { metric: 'people employed', value: 300, unit: 'people', quote: PEOPLE }
-    const euros = { entity: 'Copperfield', metric: 'revenue', value: 3, unit: 'eur billion', currency: 'EUR', quote: BOTH.slice(BOTH.indexOf('Copperfield')) }, fell = { metric: 'fall in revenue', value: 7, unit: 'percent', quote: FELL }
-    const ahead = { metric: 'revenue', value: 250, unit: 'usd million', currency: 'USD', basis: 'forecast', quote: 'Lampworks expects revenue of $250 million' }
-    for (const n of [margin, loss, debt, people, euros, fell, ahead, { ...debt, unit: '$ billion', currency: null }, { ...euros, unit: 'billion euros', currency: null }, { ...people, value: 42, unit: 'towns', metric: 'towns' }]) expect([n, number(n).dropped]).toEqual([n, {}])
-    expect(number({ ...euros, unit: 'billion euros', currency: null }).record.numbers[0].currency).toBe('EUR')
-    const wrong: [Draft, string][] = [
-      [{ ...margin, value: 5 }, 'figures'], [{ ...margin, quote: '5% in the year' }, 'quotes'], [{ ...margin, unit: 'points' }, 'figures'],
-      [{ ...loss, value: 12 }, 'figures'], [{ ...loss, metric: 'net profit', value: -12 }, 'sense'],
-      [{ ...debt, unit: 'billion euros', currency: null }, 'figures'], [{ ...debt, unit: 'billion pounds', currency: null }, 'figures'], [{ ...debt, unit: '\u20ac billion', currency: null }, 'figures'], [{ ...debt, unit: 'billion euros' }, 'figures'],
-      [{ ...debt, unit: 'billion', currency: null }, 'figures'], [{ ...euros, unit: 'usd billion', currency: 'USD' }, 'figures'],
-      [{ ...people, unit: 'usd', currency: 'USD' }, 'figures'], [{ ...people, unit: 'towns' }, 'figures'], [{ ...people, unit: 'percent' }, 'figures'],
-      [{ entity: 'Copperfield', metric: 'bid for the hall', value: 9, unit: 'usd million', currency: 'USD', quote: BID }, 'figures'], [{ entity: 'Copperfield', metric: 'bid for the hall', value: 9, unit: 'million', quote: BID }, 'figures'],
-      [{ metric: 'list of halls', value: 10, unit: 'markets', quote: 'Top 10 Markets 2026 is a list of halls' }, 'names'],
-      [{ entity: 'Copperfield', metric: 'revenue', value: 4.4, unit: 'usd billion', currency: 'USD', quote: BOTH }, 'names'], [{ ...debt, entity: 'Lampworks' }, 'names'],
-      [{ ...fell, metric: 'revenue' }, 'sense'], [{ ...fell, metric: 'revenue growth' }, 'sense'], [{ ...debt, metric: 'profit' }, 'sense'], [{ ...ahead, basis: 'observed' }, 'sense'],
+  it('a question takes nothing for granted that one sentence does not say', () => {
+    const page = 'Lampworks did not pay Brightwell. Copperfield may buy Brightwell. Lampworks bought a hall from Jane Doe. Sales rose and costs fell at Brightwell.'
+    const open = (q: string) => more(page, { open_questions: [q] }).record.open_questions.length
+    for (const q of ['Why did Lampworks buy a hall from Jane Doe?', 'Why did Lampworks not pay Brightwell?', 'Who may buy Brightwell?']) expect([q, open(q)]).toEqual([q, 1])
+    for (const q of ['Why did Jane Doe steal from Lampworks?', 'Why did Lampworks pay Brightwell?', 'When did Copperfield buy Brightwell?', 'Why did Jane Doe buy a hall from Lampworks?', 'Why was a hall bought by Jane Doe?', 'Why did sales fall at Brightwell?', 'Who owns Globex?']) expect([q, open(q)]).toEqual([q, 0])
+  })
+
+  it('a good record is not refused for its question or its answer: the title and the first claim stand in', () => {
+    const titled = (title: string, over: Draft) => { const got = fromAnswers(TEXT, [answer(over)], { ...ABOUT, title }); return got.ok && [got.record.question, got.record.answer] }
+    expect(titled('How AI pays Copperfield', { question: 'How does AI pay Copperfield?' })).toEqual(['How does AI pay Copperfield?', answer().answer])
+    expect(titled('The halls', { question: 'What did Brightwell open in Q3?', answer: 'Mostly a shop.' })).toEqual(['The halls', PAID])
+    expect(titled('The halls', { question: null, answer: null })).toEqual(['The halls', PAID])
+    // A heading that opens with a name is a name, and an ordinary word that opens a sentence is not.
+    expect(kept({ answer: 'Mostly a shop.' }).dropped).toEqual({ sense: 1 })
+    expect(check({ claims: [] })).toMatchObject({ ok: false, why: 'no_claim_left' })
+  })
+
+  it('a figure has its value, sign, scale, currency and unit, as its quote has them', () => {
+    const MARGIN = 'Lampworks had an operating margin of -5% in the year', LOSS = 'Copperfield made a net loss of ($12 million) in the year', PEOPLE = 'Lampworks now employs 300 people in 42 towns', BID = 'Copperfield bid A$9 million, or 9 million Australian dollars, for the hall'
+    const debt = { entity: 'Copperfield', ...usd('debt', 4.1) }, loss = { entity: 'Copperfield', metric: 'net loss', value: -12, unit: 'usd million' }, people = { metric: 'people employed', value: 300, unit: 'people' }, margin = percent('operating margin', -5)
+    const EUROS = 'Copperfield had revenue of 3 billion euros', euros = { entity: 'Copperfield', metric: 'revenue', value: 3, unit: 'eur billion', currency: 'EUR' }
+    const right: [on: string, n: Draft][] = [
+      [MARGIN, margin], [LOSS, loss], [PEOPLE, people], [EUROS, euros], [EUROS, { ...euros, unit: 'billion euros', currency: null }],
+      ['Copperfield has about $4.1 billion of debt', debt], ['Copperfield has about $4.1 billion of debt', { ...debt, value: 4_100_000_000, unit: 'usd' }], ['Copperfield has about $4.1 billion of debt', { ...debt, unit: '$ billion', currency: null }],
+      // The metric and the unit are the quote's own words in another form.
+      ['Lampworks invested $300 million', { metric: 'investment', value: 300, unit: 'usd million' }], ['Lampworks employs 300 people', { metric: 'employees', value: 300, unit: 'people' }], ['Lampworks has a staff of 300', { metric: 'staff', value: 300, unit: 'staff' }],
+      ['Lampworks charges $10 a month', { metric: 'charges a month', value: 10, unit: 'usd' }],
     ]
-    // Brightwell is a company the answer names, so its figure is not given to another.
-    for (const [n, why] of wrong) {
-      const got = more({ numbers: [{ entity: 'Lampworks', currency: null, basis: 'company_statement', source: 's1', ...n }], entities: [{ name: 'Brightwell', kind: 'company', role: null }] })
-      expect([n, got.record.numbers, got.dropped]).toEqual([n, [], { [why]: 1 }])
+    for (const [on, n] of right) expect([on, n, number(on, n)]).toMatchObject([on, n, { number: { value: n.value }, dropped: {} }])
+    expect(number(EUROS, { ...euros, unit: 'billion euros', currency: null }).number.currency).toBe('EUR')
+    const wrong: [on: string, n: Draft, why: string][] = [
+      ...[{ unit: 'eur billion', currency: 'EUR' }, { currency: 'SEK' }, { unit: 'billion percent', currency: null }, { value: 4.2 }, { unit: 'usd million' }, { unit: 'usd' }, { value: 41 }, { value: -4.1 }, { unit: 'billion euros', currency: null }, { unit: 'billion', currency: null }]
+        .map((w): [string, Draft, string] => ['Copperfield has about $4.1 billion of debt', { ...debt, ...w }, 'figures']),
+      [MARGIN, { ...margin, value: 5 }, 'figures'], [MARGIN, { ...margin, unit: 'points' }, 'figures'], [LOSS, { ...loss, value: 12 }, 'figures'], [LOSS, { ...loss, metric: 'net profit' }, 'sense'], [EUROS, { ...euros, unit: 'usd billion', currency: 'USD' }, 'figures'],
+      [PEOPLE, { ...people, unit: 'usd' }, 'figures'], [PEOPLE, { ...people, unit: 'towns' }, 'figures'], [PEOPLE, { ...people, unit: 'percent' }, 'figures'],
+      [BID, { entity: 'Copperfield', metric: 'bid for the hall', value: 9, unit: 'usd million' }, 'figures'], ['Lampworks had a list of the Top 10 Markets 2026', { metric: 'list', value: 2026, unit: 'markets' }, 'figures'],
+      // A limit, a pace and one end of a range are not the figure.
+      ['Lampworks had revenue of less than $5 billion', usd('revenue', 5), 'figures'], ['Lampworks had up to 300 halls', { metric: 'halls', value: 300, unit: 'halls' }, 'figures'], ['Lampworks paid between $5 million and $10 million', { metric: 'paid', value: 10, unit: 'usd million' }, 'figures'],
+      ['Lampworks had revenue of $5 billion a year', { ...usd('revenue', 5), unit: 'usd billion per month' }, 'figures'], ['Lampworks is the 3rd maker of lamps', { metric: 'maker of lamps', value: 3, unit: 'lamps' }, 'figures'],
+      [MARGIN, { ...margin, source: 's9' }, 'links'], [MARGIN, { ...margin, entity: 'Lampworks Holdings' }, 'names'],
+    ]
+    for (const [on, n, why] of wrong) expect([on, n, number(on, n)]).toEqual([on, n, { number: undefined, dropped: { [why]: 1 } }])
+  })
+
+  it('a figure belongs to the name and to the measure it stands beside', () => {
+    const two = 'Lampworks had profit of $2 billion on revenue of $9 billion', both = 'Lampworks had revenue of $9 billion while Copperfield had $2 billion'
+    for (const [on, n] of [[two, usd('profit', 2)], [both, usd('revenue', 9)], ['Lampworks took 40% of revenue from lamps', percent('share of revenue from lamps', 40)]] as [string, Draft][]) expect([on, n, number(on, n).dropped]).toEqual([on, n, {}])
+    const wrong: [on: string, n: Draft, why: string][] = [
+      [two, usd('profit', 9), 'sense'], [two, usd('revenue', 2), 'sense'], [both, { entity: 'Copperfield', ...usd('revenue', 9) }, 'names'], ['Revenue and profit at Lampworks were $9 billion and $2 billion', usd('profit', 9), 'sense'],
+      ['Lampworks plans a $5 billion plant in Ohio', usd('plant', 5), 'sense'], ['Lampworks took 40% of revenue from lamps', percent('revenue', 40), 'sense'], ['Lampworks had a revenue shortfall of $9 billion', usd('revenue', 9), 'sense'],
+      ['Copperfield bought Lampworks for the halls. It had revenue of $9 billion', usd('revenue', 9), 'names'], ['Lampworks had revenue of $9 billion in Norway', usd('revenue', 9), 'sense'],
+    ]
+    for (const [on, n, why] of wrong) expect([on, n, number(on, n)]).toEqual([on, n, { number: undefined, dropped: { [why]: 1 } }])
+  })
+
+  it('a figure that is only expected is a forecast, a commitment or an estimate', () => {
+    for (const on of ['Lampworks expects revenue of $5 billion in 2027', 'Lampworks hopes for revenue of $5 billion in 2027', 'Lampworks estimated revenue of $5 billion for 2027', 'Lampworks agreed to revenue of $5 billion']) {
+      for (const basis of ['observed', 'company_statement']) expect([on, basis, number(on, { ...usd('revenue', 5), basis })]).toEqual([on, basis, { number: undefined, dropped: { sense: 1 } }])
+      for (const basis of ['forecast', 'commitment', 'estimate']) expect([on, basis, number(on, { ...usd('revenue', 5), basis }).dropped]).toEqual([on, basis, {}])
     }
+    expect(number('Lampworks no longer has revenue of $5 billion', usd('revenue', 5)).dropped).toEqual({ sense: 1 })
   })
 
-  it('an event, a cause and what speaks against the answer rest on their own quotes too', () => {
-    const event = (e: Draft) => more({ events: [{ date: '2026-10-20', what: 'Lampworks reported its results.', entities: ['Lampworks'], source: 's1', quote: REPORTED, ...e }] })
-    expect(event({}).record.events).toEqual([{ date: '2026-10-20', what: 'Lampworks reported its results.', entities: ['Lampworks'], source: 's1' }])
-    const wrong: [Draft, string][] = [
-      [{ what: 'Globex Corporation filed for bankruptcy.' }, 'names'], [{ date: '2026-10-21' }, 'dates'], [{ quote: PAID }, 'dates'], [{ quote: null }, 'quotes'], [{ what: 'Lampworks sold its halls and lamps.' }, 'sense'],
-      [{ date: '2026-03-10', what: 'Markets is a list of halls.', entities: [], quote: 'Top 10 Markets 2026 is a list of halls' }, 'dates'],
+  it('a level that was reached is not the size of a change, and the other way round', () => {
+    const ROSE = 'Lampworks capital spending rose from $3 billion in 2024 to $4 billion in 2025', FELL = 'Lampworks revenue fell 5% to $4 billion in 2025'
+    const pairs: [on: string, right: Draft, wrong: Draft][] = [
+      ["Lampworks' market share rose to 26% last year", percent('market share', 26), percent('market share growth', 26)], ['Lampworks gross margin declined to 66% in the quarter', percent('gross margin', 66), percent('decline in gross margin', 66)],
+      [FELL, usd('revenue', 4), usd('fall in revenue', 4)], [FELL, percent('fall in revenue', 5), percent('revenue', 5)], [FELL, percent('fall in revenue', 5), percent('revenue growth', 5)],
+      ['Lampworks revenue was up 11% on the year', percent('revenue growth', 11), percent('revenue', 11)], ['Lampworks revenue grew by 11%', percent('revenue growth', 11), percent('fall in revenue', 11)],
+      [ROSE, usd('capital spending', 4), usd('rise in capital spending', 4)], [ROSE, usd('capital spending', 3), usd('rise in capital spending', 3)],
+      // A year beside a figure is its date and not the first end of a range.
+      ['Lampworks had revenue of $9 billion in 2025 and $4 billion in 2024', usd('revenue', 4), usd('revenue', 2024)], ['Lampworks had revenue of $9 billion in 2025 and $4 billion in 2024', usd('revenue', 9), usd('revenue', 5)],
+      ['Lampworks grew its staff from 200 people in 2024 to 300 people in 2025', { metric: 'staff', value: 300, unit: 'people' }, { metric: 'staff growth', value: 300, unit: 'people' }],
+      ['Lampworks grew its staff from 12% in 2024 to 20% in 2025', percent('staff', 20), percent('staff growth', 20)],
     ]
-    for (const [e, why] of wrong) expect([e, event(e).record.events, event(e).dropped]).toEqual([e, [], { [why]: 1 }])
-    expect(event({ entities: ['Lampworks', 'Copperfield'] })).toMatchObject({ record: { events: [{ entities: ['Lampworks'] }] }, dropped: { names: 1 } })
+    for (const [on, right, wrong] of pairs) expect([on, right, number(on, right), number(on, wrong).number]).toMatchObject([on, right, { number: { value: right.value }, dropped: {} }, undefined])
+    // It does not say when the share was 20%.
+    expect(number('Lampworks market share rose to 26% from 20% in 2025', percent('market share', 20))).toEqual({ number: undefined, dropped: { sense: 1 } })
+    for (const [on, text] of [[ROSE, 'Lampworks capital spending rose to $4 billion in 2025.'], [ROSE, `${ROSE}.`], ['Lampworks had revenue of $9 billion in 2025 and $4 billion in 2024', 'Lampworks had revenue of $9 billion in 2025.']]) expect([text, claim(on, text).claim?.text]).toEqual([text, text])
+  })
 
-    const why = { why: 'Why is Copperfield in debt?', status: 'documented', evidence: [{ source: 's2', quote: DEBT }] }
-    for (const [w, off] of [[{ answer: 'Its chief executive stole the money.' }, 'sense'], [{ answer: 'It borrowed heavily from Globex to buy machines.' }, 'names'], [{ answer: 'Lampworks had revenue of $210 million for the quarter.' }, 'figures'], [{ answer: 'It borrowed heavily.', evidence: [] }, 'quotes']] as [Draft, string][]) {
-      expect([w, more({ whys: [{ ...why, ...w }] }).record.whys, more({ whys: [{ ...why, ...w }] }).dropped]).toEqual([w, [], { [off]: 1 }])
+  it('a figure and a claim are of the day, month, quarter or year that their own quote gives', () => {
+    const NINE = 'Lampworks had revenue of $9 billion in 2025', ROSE = 'Lampworks revenue rose from $3 billion in 2024 to $4 billion in 2025', QUARTER = 'Lampworks had revenue of $9 billion in the third quarter of 2026'
+    const period = (on: string, value: number, period_start: string | null, period_end: string | null) => { const got = number(on, { ...usd('revenue', value), period_start, period_end }); return [got.number.period_start, got.number.period_end, got.dropped.dates ?? 0] }
+    expect(period(NINE, 9, '2025-01-01', '2025-12-31')).toEqual(['2025-01-01', '2025-12-31', 0])
+    for (const [from, to] of [['2024-01-01', '2024-12-31'], ['2024-10-01', '2024-12-31'], ['2025-04-01', '2025-06-30'], ['2026-10-20', '2026-10-20']]) expect([from, to, period(NINE, 9, from, to)]).toEqual([from, to, [null, null, 2]])
+    expect([period(ROSE, 4, null, '2025-12-31'), period(ROSE, 3, null, '2024-12-31')]).toEqual([[null, '2025-12-31', 0], [null, '2024-12-31', 0]])
+    expect([period(ROSE, 4, null, '2024-12-31'), period(ROSE, 3, null, '2025-12-31')]).toEqual([[null, null, 1], [null, null, 1]])
+    expect([period(QUARTER, 9, '2026-07-01', '2026-09-30'), period(QUARTER, 9, '2026-01-01', '2026-12-31'), period(QUARTER, 9, '2026-08-01', '2026-08-31')]).toEqual([['2026-07-01', '2026-09-30', 0], [null, null, 2], [null, null, 2]])
+    // Only a quote with no date at all leaves it to the document, and then to a date the document writes out.
+    expect([period('Lampworks had revenue of $9 billion', 9, null, '2026-10-20'), period('Lampworks had revenue of $9 billion', 9, null, '2019-12-31')]).toEqual([[null, '2026-10-20', 0], [null, null, 1]])
+    const asOf = (as_of: string) => claim(NINE, `${NINE}.`, { as_of }).claim.as_of
+    expect([asOf('2025-12-31'), asOf('2024-12-31'), asOf('2026-10-20')]).toEqual(['2025-12-31', null, null])
+    // A claim of two years is as of neither.
+    expect(claim(ROSE, `${ROSE}.`, { as_of: '2024-12-31' }).claim.as_of).toBeNull()
+  })
+
+  it('the dates a text writes out, each once, and none that it does not', () => {
+    const days = documentOf('Top 10 Markets 2026. 5 Marches 2025, 3 Junes 2025. On 4 Sept. 2025, 1st of May 2025 and March 7th, 2025. In February 2024 and the third quarter of 2026. It paid $2023. By 30 February 2025. In early 2022.')
+    expect(days.spans().filter(s => !/^\d{4}-01-01$/.test(s.start)).map(s => [s.start, s.end])).toEqual([['2025-09-04', '2025-09-04'], ['2025-05-01', '2025-05-01'], ['2025-03-07', '2025-03-07'], ['2024-02-01', '2024-02-29'], ['2026-07-01', '2026-09-30']])
+    expect(days.spans().some(s => /^202[23]/.test(s.start))).toBe(false)
+  })
+
+  it('an event is on the day that stands with it, and its words are its quote\'s', () => {
+    const TWO = 'Lampworks bought a hall on 1 March 2026, a year after Brightwell closed on 3 March 2025', event = (on: string, e: Draft) => { const got = more(`${on}.`, { events: [{ entities: [], source: 's1', quote: on, ...e }] }); return [got.record.events[0]?.date, got.record.events[0]?.entities, got.dropped] }
+    expect(event(TWO, { date: '2026-03-01', what: 'Lampworks bought a hall.', entities: ['Lampworks'] })).toEqual(['2026-03-01', ['Lampworks'], {}])
+    expect(event('Lampworks cut its staff, on 1 March 2026, by half', { date: '2026-03-01', what: 'Lampworks cut its staff by half.', entities: ['Lampworks', 'Copperfield'] })).toEqual(['2026-03-01', ['Lampworks'], { names: 1 }])
+    const wrong: [string, Draft, string][] = [
+      [TWO, { date: '2026-03-01', what: 'Brightwell closed.' }, 'sense'], [TWO, { date: '2025-03-03', what: 'Lampworks bought a hall.' }, 'dates'], [TWO, { date: '2026-03-01', what: 'Globex bought a hall.' }, 'names'],
+      ['Lampworks may buy a hall on 1 March 2026', { date: '2026-03-01', what: 'Lampworks buys a hall.' }, 'sense'], ['Lampworks bought a hall in March 2026', { date: '2026-03-01', what: 'Lampworks bought a hall in March 2026.' }, 'dates'],
+    ]
+    for (const [on, e, why] of wrong) expect([on, e, event(on, e)]).toEqual([on, e, [undefined, undefined, { [why]: 1 }]])
+    expect(kept({ events: [{ ...answer().events[0], quote: null }] })).toMatchObject({ record: { events: [] }, dropped: { quotes: 1 } })
+  })
+
+  it('a cause and what speaks against the answer rest on their own quotes too', () => {
+    const why = (w: Draft) => { const got = kept({ whys: [{ ...answer().whys[0], ...w }] }); return [got.record.whys[0]?.status, got.dropped] }
+    expect(why({})).toEqual(['inferred', {}])
+    expect(why({ answer: 'Nobody has said who lends to it.', status: 'open', evidence: [] })).toEqual(['open', {}])
+    for (const [w, off] of [[{ answer: 'Copperfield has borrowed heavily from Globex.' }, 'names'], [{ answer: PAID }, 'figures'], [{ evidence: [] }, 'quotes'], [{ why: 'Why has Copperfield stolen the machines?' }, 'sense']] as [Draft, string][]) expect([w, why(w)]).toEqual([w, [undefined, { [off]: 1 }]])
+    const against = (c: Draft) => { const got = more('Revenue at Lampworks fell 7% in Spain.', { counter_evidence: [{ text: 'Revenue at Lampworks fell 7% in Spain.', sources: ['s1'], strength: 'some', quote: 'Revenue at Lampworks fell 7%', ...c }] }); return [got.record.counter_evidence, got.dropped] }
+    expect(against({})).toEqual([[{ text: 'Revenue at Lampworks fell 7% in Spain.', sources: ['s1'], strength: 'some' }], {}])
+    for (const [c, off] of [[{ text: 'Revenue at Globex fell 7% in Spain.' }, 'names'], [{ text: 'Revenue at Lampworks rose 7% in Spain.' }, 'sense'], [{ quote: null }, 'quotes']] as [Draft, string][]) expect([c, against(c)]).toEqual([c, [[], { [off]: 1 }]])
+  })
+
+  it('a relationship stands the way round that its quote says, and the other way round it is refused', () => {
+    const right: [on: string, from: string, kind: string, to: string][] = [
+      ['Tessel is a subsidiary of Hanwei Motors, which owns 74% of the shares', 'Hanwei Motors', 'owns', 'Tessel'], ['Lampworks, a subsidiary of Copperfield, makes lamps', 'Copperfield', 'owns', 'Lampworks'],
+      ["Lampworks' parent company, Copperfield, said so", 'Copperfield', 'owns', 'Lampworks'], ["Lampworks' owner Copperfield said so", 'Copperfield', 'owns', 'Lampworks'], ['Lampworks grew by acquiring Copperfield', 'Lampworks', 'owns', 'Copperfield'],
+      ['Brightwell is owned by Copperfield', 'Copperfield', 'owns', 'Brightwell'], ['Lampworks acquired Copperfield in 2025', 'Lampworks', 'owns', 'Copperfield'],
+      ["Lampworks' largest investor, Copperfield, said so", 'Copperfield', 'invests_in', 'Lampworks'], ['Lampworks raised $5 million from Copperfield', 'Copperfield', 'invests_in', 'Lampworks'], ['Copperfield faces a lawsuit from Lampworks', 'Lampworks', 'sues', 'Copperfield'],
+      ['Lampworks sued Copperfield', 'Lampworks', 'sues', 'Copperfield'], ['Copperfield won an order from Lampworks', 'Lampworks', 'buys_from', 'Copperfield'], ['Lampworks paid Copperfield 40 million dollars', 'Lampworks', 'buys_from', 'Copperfield'],
+      ["Lampworks' main supplier, Copperfield, said so", 'Copperfield', 'supplies', 'Lampworks'], ["Lampworks' biggest customer, Copperfield, said so", 'Copperfield', 'buys_from', 'Lampworks'], ['Lampworks licensed its lamps to Copperfield', 'Lampworks', 'licenses_to', 'Copperfield'],
+      ['Copperfield hired Jane Doe from Lampworks', 'Copperfield', 'hires_from', 'Lampworks'], ['Jane Doe left Lampworks to join Copperfield', 'Copperfield', 'hires_from', 'Lampworks'], ['Copperfield lent $5 million to Lampworks', 'Copperfield', 'finances', 'Lampworks'],
+    ]
+    for (const [on, from, kind, to] of right) {
+      expect([on, from, kind, to, relation(on, from, kind, to)]).toMatchObject([on, from, kind, to, { relation: { from, kind, to }, dropped: {} }])
+      expect([on, to, kind, from, relation(on, to, kind, from)]).toEqual([on, to, kind, from, { relation: undefined, dropped: { sense: 1 } }])
     }
-    expect(more({ whys: [{ ...why, answer: 'It borrowed heavily to buy machines.' }, { why: 'Who lends to Copperfield?', answer: 'Nobody has said who lends to it.', status: 'open', evidence: [] }] }).record.whys.map(w => w.status)).toEqual(['documented', 'open'])
-
-    const against = (c: Draft) => more({ counter_evidence: [{ text: 'Revenue at Lampworks fell 7% in Spain.', sources: ['s1'], strength: 'some', quote: FELL, ...c }] })
-    expect(against({}).record.counter_evidence).toEqual([{ text: 'Revenue at Lampworks fell 7% in Spain.', sources: ['s1'], strength: 'some' }])
-    for (const [c, off] of [[{ text: 'Revenue at Globex fell 7% in Spain.' }, 'names'], [{ quote: null }, 'quotes']] as [Draft, string][]) expect([c, against(c).record.counter_evidence, against(c).dropped]).toEqual([c, [], { [off]: 1 }])
+    for (const [from, to] of [['Lampworks', 'Copperfield'], ['Copperfield', 'Lampworks']]) expect(relation('Lampworks competes with Copperfield', from, 'competes_with', to).dropped).toEqual({})
   })
 
-  it('a relationship is in a quote that names both sides and says it, the right way round and as done', () => {
-    const relation = (e: Draft) => more({ relationships: [{ from: 'Lampworks', to: 'Copperfield', kind: 'buys_from', since: null, source: 's1', quote: PAID, ...e }] })
-    const OWNED = { from: 'Copperfield', to: 'Brightwell', kind: 'owns', quote: 'Brightwell is owned by Copperfield' }
-    for (const e of [{}, OWNED]) expect([e, relation(e).record.relationships.length, relation(e).dropped]).toEqual([e, 1, {}])
-    const wrong: [Draft, Draft][] = [
-      [{ from: 'Copperfield', to: 'Lampworks', kind: 'owns', quote: 'The lamps are lit at dusk' }, { names: 1 }], [{ quote: REPORTED }, { names: 1 }], [{ quote: null }, { quotes: 1 }],
-      [{ kind: 'owns' }, { sense: 1 }], [{ from: 'Copperfield', to: 'Lampworks' }, { sense: 1 }], [{ ...OWNED, from: 'Brightwell', to: 'Copperfield' }, { sense: 1 }],
-      [{ to: 'Brightwell', quote: 'Lampworks may buy Brightwell' }, { sense: 1 }], [{ kind: 'loves' }, { format: 1 }],
+  it('a relationship that is over, blocked, doubted or only one of its kind in part is none', () => {
+    const wrong: [on: string, from: string, kind: string, to: string][] = [
+      ['Copperfield sold its stake in Lampworks', 'Copperfield', 'invests_in', 'Lampworks'], ["Copperfield's takeover of Lampworks collapsed", 'Copperfield', 'owns', 'Lampworks'], ['Lampworks made Copperfield its rival', 'Lampworks', 'supplies', 'Copperfield'],
+      ['Lampworks may buy Copperfield', 'Lampworks', 'owns', 'Copperfield'], ['Lampworks owns Copperfield no longer', 'Lampworks', 'owns', 'Copperfield'], ['Lampworks, the former owner of Copperfield, said so', 'Lampworks', 'owns', 'Copperfield'],
+      ["Regulators blocked Copperfield's bid for Lampworks", 'Copperfield', 'owns', 'Lampworks'], ['Lampworks bought Copperfield shares', 'Lampworks', 'owns', 'Copperfield'], ['Lampworks owns 5% of Copperfield', 'Lampworks', 'owns', 'Copperfield'],
+      ['A unit of Lampworks bought Copperfield', 'Lampworks', 'owns', 'Copperfield'], ['Copperfield is suing the owner of Lampworks', 'Copperfield', 'sues', 'Lampworks'], ['Lampworks paid Copperfield $5 million in damages', 'Lampworks', 'buys_from', 'Copperfield'],
+      ['Lampworks paid Copperfield', 'Lampworks', 'owns', 'Copperfield'], ["Lampworks' previous owner, Copperfield, said so", 'Copperfield', 'owns', 'Lampworks'], ["Lampworks' minority owner, Copperfield, said so", 'Copperfield', 'owns', 'Lampworks'],
+      ['Lampworks was the owner of Copperfield', 'Lampworks', 'owns', 'Copperfield'], ['Lampworks was owned by Copperfield', 'Copperfield', 'owns', 'Lampworks'], ["The rival of Lampworks' owner, Copperfield, said so", 'Copperfield', 'owns', 'Lampworks'],
     ]
-    for (const [e, dropped] of wrong) expect([e, relation(e).record.relationships, relation(e).dropped]).toEqual([e, [], dropped])
-    expect(relation({ since: '2026-10-20' })).toMatchObject({ record: { relationships: [{ since: null }] }, dropped: { dates: 1 } })
+    for (const [on, from, kind, to] of wrong) for (const [a, b] of [[from, to], [to, from]]) expect([on, a, kind, b, relation(on, a, kind, b)]).toEqual([on, a, kind, b, { relation: undefined, dropped: { sense: 1 } }])
+    expect(relation('The lamps are red', 'Lampworks', 'owns', 'Copperfield').dropped).toEqual({ names: 1 })
+    expect(relation('Lampworks owns Copperfield', 'Lampworks', 'loves', 'Copperfield').dropped).toEqual({ format: 1 })
+    expect(relation('Lampworks owns Copperfield', 'Lampworks', 'owns', 'Copperfield', { quote: null }).dropped).toEqual({ quotes: 1 })
+    expect(relation('Lampworks owns Copperfield', 'Lampworks', 'owns', 'Copperfield', { since: '2026-10-20' })).toMatchObject({ relation: { since: null }, dropped: { dates: 1 } })
   })
 
-  it('a day is one the document writes out, or the edge of a month, a quarter or a year that it names', () => {
-    const days = documentOf('Top 10 Markets 2026. 5 Marches 2025, 3 Junes 2025. On 4 Sept. 2025, 1st of May 2025 and March 7th, 2025. In February 2024 and the third quarter of 2026. It paid $2023.')
-    expect([...days.dates].sort()).toEqual(['2024-02', '2025-03', '2025-03-07', '2025-05', '2025-05-01', '2025-09', '2025-09-04'])
-    const period = (period_start: string, period_end: string) => { const n = fromAnswers(`${MORE} It began in February 2024.`, [answer({ numbers: [{ ...answer().numbers[0], period_start, period_end }] })], ABOUT); return n.ok && [n.record.numbers[0].period_start, n.record.numbers[0].period_end, n.dropped.dates ?? 0] }
-    expect(period('2026-07-01', '2026-09-30')).toEqual(['2026-07-01', '2026-09-30', 0])
-    expect(period('2024-02-01', '2024-02-29')).toEqual(['2024-02-01', '2024-02-29', 0])
-    for (const [from, to] of [['2026-02-03', '2026-03-17'], ['2026-02-01', '2026-08-31'], ['2024-02-02', '2024-02-28'], ['2023-01-01', '2023-12-31']]) expect(period(from, to)).toEqual([null, null, 2])
-    expect(more({ claims: [{ ...answer().claims[0], as_of: '2026-03-20' }] })).toMatchObject({ record: { claims: [{ as_of: null }] }, dropped: { dates: 1 } })
+  it('a sector is on the short list: no company and no accusation becomes a label', () => {
+    expect(kept({ sectors: ['Globex Corporation', 'money laundering', 'sanctioned firms', 'Energy', 'energy', 'Lampworks'] })).toMatchObject({ record: { sectors: ['energy'] }, dropped: { format: 4 } })
+    for (const s of SECTORS) expect(SYSTEM).toContain(s)
   })
 
   it('a web address is exactly one the document gives, in the document\'s own spelling', () => {
-    const doc = documentOf(MORE), whole = ['https://paper.example/other', 'https://paper.example/lampworks', 'https://paper.example/caf\u00e9-prices', 'https://paper.example/a$b_(c)', 'https://paper.example/bold', 'https://paper.example/end/']
+    const doc = documentOf(`${TEXT}
+See https://paper.example/other. (https://paper.example/caf\u00e9-prices) [a](https://paper.example/a$b_(c)) https://paper.example/cut... **https://paper.example/bold** https://paper.example/end/`), whole = ['https://paper.example/other', 'https://paper.example/lampworks', 'https://paper.example/caf\u00e9-prices', 'https://paper.example/a$b_(c)', 'https://paper.example/bold', 'https://paper.example/end/']
     for (const url of whole) expect(doc.link(url), url).toBe(url)
     expect(doc.link('https://paper.example/end')).toBe('https://paper.example/end/')
     for (const url of ['https://paper.example/other.', 'https://paper.example/lampworks)', 'https://paper.example/caf', 'https://paper.example/a', 'https://paper.example/a$b_(c', 'https://paper.example/cut', 'https://paper.example/cut...', 'https://paper.example/bold**', 'https://Paper.example/other']) expect(doc.link(url), url).toBeNull()
@@ -364,7 +469,7 @@ Lampworks reported its strategy on 21 October 2026. Lampworks is valued at 6 bil
   })
 
   it('an unknown theme is left out, and a claim is verified only by two sites', () => {
-    const got = kept({ themes: ['lamps-of-the-world', 'who-funds-the-build', 'Who pays for the AI build-out'], claims: [{ ...answer().claims[0], sources: ['s1'] }, { ...answer().claims[0], text: 'Lampworks paid Copperfield.', sources: [] }] })
+    const got = kept({ themes: ['lamps-of-the-world', 'who-funds-the-build', 'Who pays for the AI build-out'], claims: [{ ...answer().claims[0], sources: ['s1'] }, { ...answer().claims[0], text: OPENS, quote: OPENS, as_of: null, sources: [] }] })
     expect(got.record.themes).toEqual(['who-funds-the-build'])
     expect(got.dropped).toEqual({ themes: 2 })
     expect(got.record.claims.map(c => c.status)).toEqual(['single_source', 'unverified'])
@@ -373,6 +478,9 @@ Lampworks reported its strategy on 21 October 2026. Lampworks is valued at 6 bil
   it('survives an answer of the wrong shapes', () => {
     for (const a of [{}, { sources: 'many', claims: null }, { sources: [null, 7, { id: 's1' }], claims: [[], 'x'] }]) expect(fromAnswers(TEXT, [a], ABOUT)).toMatchObject({ ok: false, why: 'no_source_left' })
     expect(kept({ numbers: [null, { value: 'many' }], whys: {}, entities: ['Lampworks'], open_questions: [3] }).record.numbers).toEqual([])
+    // A model that repeats itself without end.
+    const on = 'rents its machines from Copperfield, '.repeat(2_000)
+    expect(kept({ question: on, answer: on, entities: [{ name: 'Lampworks', kind: 'company', role: on }, { name: on }], claims: [...answer().claims, { ...answer().claims[0], text: on, quote: on, counter: on }] })).toMatchObject({ record: { question: ABOUT.title, answer: PAID, entities: [{ role: null }], claims: [{ id: 'c1' }] }, dropped: { format: 5 } })
   })
 })
 
@@ -381,7 +489,7 @@ Lampworks reported its strategy on 21 October 2026. Lampworks is valued at 6 bil
 const ON: RecordsState = { mode: 'on', new_a_day: 15, backlog_a_day: 25, tries: 0, new_today: 0, backlog_today: 0, new_usd_month: 0, backlog_usd: 0, shared_usd_month: 0 }
 const NOW = Date.parse('2027-01-20T12:00:00Z')
 const doc = (n: number, over: Partial<NextDocument> = {}): NextDocument =>
-  ({ text_sha256: `sha-${n}`, record_id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`, title: 'Lampworks rents its machines', added_at: '2026-12-05T09:30:00.5+00:00', original_date: null, content: TEXT, attempts: 0, cost_usd: 0, backlog_usd: 0, recorded_at: null, ...over })
+  ({ text_sha256: `sha-${n}`, record_id: `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`, title: 'Lampworks rents its machines', added_at: '2026-12-05T09:30:00.5+00:00', original_date: null, content: TEXT, attempts: 0, cost_usd: 0, backlog_usd: 0, recorded_at: null, earlier: null, ...over })
 const says = (reply: unknown, costUsd = 0.005): FleetChatResult => ({ ok: true, model: 'small-model', text: typeof reply === 'string' ? reply : JSON.stringify(reply), costUsd, inputTokens: 1, outputTokens: 1 })
 const no = (error: string, status: number | null): FleetChatResult => ({ ok: false, error, status })
 
@@ -457,9 +565,9 @@ describe('the writer', () => {
     const far = 'Copperfield sold a hall to Brightwell for $12 million (https://far.example/hall).'
     const content = `${TEXT}\n${filler.repeat(1_000)}\n${far}\n${filler.repeat(20)}`
     const last = {
-      question: 'What did Copperfield sell?', answer: 'It sold a hall.', themes: ['deals-and-people', 'who-funds-the-build'],
+      question: 'What did Copperfield sell?', answer: 'Copperfield sold a hall to Brightwell for $12 million.', themes: ['deals-and-people', 'who-funds-the-build'],
       sources: [{ id: 's1', url: 'https://far.example/hall', type: 'reporting' }, { id: 's2', url: 'https://paper.example/lampworks', type: 'reporting' }],
-      claims: [{ text: 'Copperfield sold a hall to Brightwell.', kind: 'fact', status: 'single_source', sources: ['s1', 's2'], quote: 'Copperfield sold a hall to Brightwell' }, { ...answer().claims[0], sources: ['s2'] }],
+      claims: [{ text: 'Copperfield sold a hall to Brightwell for $12 million.', kind: 'fact', status: 'single_source', sources: ['s1', 's2'], quote: 'Copperfield sold a hall to Brightwell' }, { ...answer().claims[0], sources: ['s2'] }],
       entities: [{ name: 'Brightwell', kind: 'company' }, { name: 'copperfield', kind: 'company' }],
     }
     const lib = library({ new: [doc(1, { content })] })
@@ -507,7 +615,7 @@ describe('the writer', () => {
     const lib = library({ new: [doc(1)], backlog: [doc(2, { attempts: 1, cost_usd: 0.02, backlog_usd: 0.01 })] })
     await run(lib, model(() => says(answer())))
     const row = lib.last('sha-1')!
-    expect(row.quotes).toEqual({ c1: PAID, n1: DEBT, e1: 'Copperfield opens its third hall on 2027-03-01', r1: PAID })
+    expect(row.quotes).toEqual({ c1: PAID, n1: DEBT_WHOLE, e1: OPENS, r1: PAID })
     expect(row.record).not.toHaveProperty('quotes')
     expect(row.record!.claims[0]).not.toHaveProperty('quote')
     expect(row.record!.events[0]).not.toHaveProperty('quote')
@@ -540,6 +648,23 @@ describe('the writer', () => {
       expect(asked).toHaveLength(1)
       expect(lib.last('sha-1')).toMatchObject({ status: 'failed', attempts: 0, cost_usd: 0, error })
     }
+  })
+
+  it('a record that was paid for stays until a new reading has an outcome, and a reading that never began puts its row back', async () => {
+    const earlier: RecordRow = {
+      text_sha256: 'sha-1', status: 'written', record: { id: 'paid-for' } as RecordRow['record'], quotes: { c1: PAID }, model: 'small-model', prompt_version: 'an-older-prompt', cost_usd: 0.005, backlog_usd: 0,
+      chars_read: 10, parts: 1, dropped: {}, error: null, attempts: 1, lane: 'new', updated_at: '2027-01-01T05:05:00.000Z',
+    }
+    const again = async (reply: FleetChatResult) => { const lib = library({ new: [doc(1, { cost_usd: 0.005, earlier })] }); const report = await run(lib, model(() => reply)); return { report, began: lib.puts[0], row: lib.last('sha-1')! } }
+    for (const error of ['daily_cap_reached', 'monthly_ceiling_reached']) {
+      const got = await again(no(error, 429))
+      expect(got.report).toMatchObject({ ok: true, read: 0, written: 0, failed: 0, stopped: error })
+      expect(got.began).toMatchObject({ status: 'failed', error: 'not_finished', attempts: 1, prompt_version: PROMPT_VERSION, record: earlier.record, quotes: earlier.quotes })
+      expect(got.row).toEqual(earlier)
+    }
+    expect((await again(says('Sorry, I could not.'))).row).toMatchObject({ status: 'failed', record: earlier.record, quotes: earlier.quotes, cost_usd: 0.01, error: 'answer_is_not_json' })
+    expect((await again(says(answer({ sources: [] })))).row).toMatchObject({ status: 'refused', record: null, quotes: {}, cost_usd: 0.01, error: 'no_source_left' })
+    expect((await again(says(answer()))).row).toMatchObject({ status: 'written', record: { id: doc(1).record_id }, cost_usd: 0.01, prompt_version: PROMPT_VERSION })
   })
 
   it('a record the store will not take is kept as a failure with its cost, and a store that takes nothing is paid for nothing', async () => {
@@ -626,7 +751,7 @@ describe('the route', () => {
   })
 
   it('a changed prompt has a version of its own, or what the old one wrote would be taken for its work', () => {
-    expect([PROMPT_VERSION, createHash('sha256').update(SYSTEM).digest('hex').slice(0, 12)]).toEqual(['research-records/1', '8f6b88ea7a89'])
+    expect([PROMPT_VERSION, createHash('sha256').update(SYSTEM).digest('hex').slice(0, 12)]).toEqual(['research-records/1', '9a1a6751d80e'])
   })
 
   it('says what a document is sent as', () => {

@@ -272,17 +272,31 @@ document at a time and keeps what survives the checks in the `research_records` 
   anywhere, or when any version of it ever was. Never the pitch decks that plain code describes (`bi-deck:`). Not a text
   under 1,500 characters, one with no web address or one that has a block already. The database chooses, one document at a
   time (`research_records_next`), so a label changed a moment ago holds.
-- **What is kept.** Plain code holds the answer to the document (`api/_researchRecord.ts`, and `api/_researchWords.ts`
-  for the words). A quote must be in the document word for word. Each claim, figure, event, relationship, cause and piece of
-  counter-evidence rests on a quote of its own, and that quote must hold its names, its figures with their sign, scale,
-  currency and percent sign, its dates and more than half of its other words. It may not turn the quote round: a loss told
-  as a gain, a plan or a rumour told as done, a "not" left out, one company's figure given to another. A relationship's
-  quote names both sides and says what one is to the other. A web address is one the document gives, whole, and a theme is
-  on the Observatory's list. What fails, or can be read two ways, is left out and counted in `dropped`, by reason and never
-  by its words. With no source or no claim left the document is `refused` and not read again.
-- **What the checks cannot prove.** No plain code can show that a sentence means what its quote means. So the quote of each
-  kept claim (`c1`), figure (`n1`), event (`e1`) and relationship (`r1`) stands in the `quotes` column, for the person who
-  reads the trial. That column is never served.
+- **What is kept.** Only what the document says in its own words. Plain code checks it (`api/_researchRecord.ts`, with
+  `api/_researchWords.ts` for the words and `api/_researchRelations.ts` for who stands in what relationship to whom).
+  - *Quotes.* A quote is in the document word for word, three to 40 words, in one sentence or two. What is stored is the
+    whole sentence that it stands in, because half a sentence can say what the whole does not.
+  - *Sentences.* A claim, an event, the answer to a cause and a piece of counter-evidence is a sentence of its own quote, or
+    a whole clause of one, word for word. The answer, a counter and a thing to watch is held to the document the same way.
+    Brackets and an aside between commas may be left out. Words that deny, doubt, plan or end a thing, or say whose word it
+    is, may not. A sentence that opens with "it" or "the company" does not say whom it is about and is left out.
+  - *Figures.* A figure has the value, sign, scale, currency and percent sign of its quote. It belongs to the name that
+    stands nearest before it and to the measure that stands beside it, and every word beside it is in its metric or its
+    unit. A level that was reached is never told as a change, nor a change as a level. A limit ("less than $5 billion") is
+    no figure, and one that is only expected is never `observed`.
+  - *Dates.* A claim or a figure is of the date that its own quote gives for it. The document is asked only when the quote
+    names no date.
+  - *Relationships and roles.* They are kept in the forms whose direction is known, such as "A, a subsidiary of B" or "A was
+    bought by B", and never when the quote says that it is over, blocked, wanted or doubted.
+  - *Labels.* A web address is one the document gives, whole. A theme is on the Observatory's list, and a sector is on the
+    short list in `api/_researchRecord.ts`.
+
+  What fails, or can be read two ways, is left out and counted in `dropped`, by reason and never by its words. The
+  document's title stands in for a question that is left out, and the first claim for an answer. With no source or no claim
+  left the document is `refused` and not read again.
+- **What the checks cannot prove.** A document can be wrong, and a sentence can lean on the one before it. So the quote of
+  each kept claim (`c1`), figure (`n1`), event (`e1`) and relationship (`r1`) stands in the `quotes` column, for the person
+  who reads the trial. That column is never served.
 - **Long documents** are read in parts of at most 60,000 characters, eight at most; `chars_read` says how much was read. A
   document of which a part got no answer stays `failed` and is read again on a later day. Only its third try settles for the
   parts that came.
@@ -294,7 +308,8 @@ document at a time and keeps what survives the checks in the `research_records` 
   ends the run. A document is tried at most three times, each on its own day, and three bad answers running end a run.
 - **Trying again.** A change to the prompt gets a new `PROMPT_VERSION`. Until `serve` has been true once, what another
   version wrote counts as unread and a trial counts ten reads of the version in use, so a poor trial can be put right and
-  run again. The amounts count everything ever paid, whatever its version. `first_served_at` is set by itself the first time
+  run again. The amounts count everything ever paid, whatever its version. The record already paid for stays on its row
+  until the new reading has an outcome, and a reading that a limit refuses puts the row back as it was. `first_served_at` is set by itself the first time
   `serve` is true, and from then on every row stays as it is.
 - **Dates.** `researched_at` is the document's own date, or the day it was filed. A later version never says an earlier
   moment than is already recorded for the document, or the Observatory would leave it unread.

@@ -2,20 +2,26 @@
 // document it read. Pure: nothing here calls a model or reads a store.
 //
 // A record goes into an evidence store that never forgets, so a model's answer is never trusted. fromAnswers keeps only
-// what the document itself shows. A quote is in the document word for word. A claim, a figure, an event, a relationship,
-// a cause and a piece of counter-evidence each rest on a quote of their own, and that quote holds their names, figures
-// and dates and most of their other words. Everything else (the question, the answer, a role, an open question) is held
-// to the whole document, a web address is one the document gives, and a theme is on the list. What is not there is left
-// out and counted. A record with no source or no claim left is refused. api/_researchWords.ts compares the words.
+// what the document itself says, in the document's own words:
+//   - A quote is the whole sentence or two that the model's quote stands in, 40 words at most.
+//   - A claim, an event, a cause's answer and a piece of counter-evidence is a sentence of its own quote or a whole clause
+//     of one. The answer, a counter and a thing to watch is a sentence of the document or a whole clause of one.
+//   - A figure belongs to the name and the measure that it stands beside in its quote, and is of the date beside it.
+//   - A relationship or a role is said in a form that shows which side is which (api/_researchRelations.ts).
+//   - A question takes for granted only what one sentence says. A web address is one the document gives, and a theme and a
+//     sector are on their lists.
+// What fails is left out and counted. A record with no source or no claim left is refused. api/_researchWords.ts compares
+// the words.
 //
-// This is not proof that a sentence is right: no plain code can show that words mean what the sentence says. The quote of
-// each kept line is stored beside the record (research_records.quotes) for the person who reads the trial.
+// This is not proof that a line is right: the document can be wrong, and a sentence can lean on the one before it. The
+// quote of each kept line is stored beside the record (research_records.quotes) for the person who reads the trial.
 //
 // checkRecord and readRecord are a port of ai-observatory src/research/record.ts, which reads the block. The two must
 // agree, or a record passes here and is set aside there: tests/control-plane/research-records.test.ts runs the same
 // examples as that repository's own test.
 
-import { DENIAL, FALL, fault, givesPeriod, groundOf, HEDGE, isDay, measured, plainly, RISE, UNSURE, type Ground } from './_researchWords.js'
+import { hasRole, relates } from './_researchRelations.js'
+import { asks, dateNear, dateOf, documentOf, faultIn, groundOf, isAhead, isDay, isOver, measures, namesIn, plainly, restsOn, RUN_ON, SENTENCE, sentencesOf, UNSURE, type Document, type Ground, type Span } from './_researchWords.js'
 
 export const RECORD_SCHEMA = 'research-record/1'
 /** The theme ids of ai-observatory config/research-themes.json, version research-themes/1. */
@@ -26,6 +32,11 @@ export const THEMES = [
   'music', 'film-tv-games', 'design-tools', 'voice-and-video', 'robots', 'open-models', 'small-business', 'big-company-adoption',
   'how-people-use-ai', 'learning', 'health', 'science-and-discovery', 'public-mood', 'ai-building-ai', 'truth-and-knowledge',
   'deals-and-people', 'nations', 'good-news',
+] as const
+/** The trades and fields a record may be filed under. A short list, so that no name and no accusation becomes a label. */
+export const SECTORS = [
+  'music', 'film and tv', 'media', 'gaming', 'sports', 'creators', 'advertising', 'retail', 'finance', 'health', 'education', 'professional services', 'manufacturing',
+  'software', 'chips', 'energy', 'telecoms', 'transport', 'farming', 'food', 'property', 'travel', 'law', 'science', 'government', 'defence',
 ] as const
 export const SOURCE_TYPES = ['primary', 'reporting', 'analysis', 'data', 'filing', 'paper', 'forum'] as const
 export const CLAIM_KINDS = ['fact', 'inference', 'forecast', 'opinion'] as const
@@ -213,51 +224,35 @@ export type Dropped = Partial<Record<'quotes' | 'figures' | 'links' | 'dates' | 
 type Part = Omit<ResearchRecord, 'id' | 'title' | 'week' | 'day' | 'series' | 'idea_id' | 'researched_at' | 'bucket' | 'links_to' | 'question' | 'answer' | 'claims' | 'events'>
   & { question: string | null; answer: string | null; claims: (RClaim & { quote: string })[]; events: (REvent & { quote: string })[] }
 
-/** One document, ready to be asked what it holds. */
-export const documentOf = (text: string): Ground => groundOf(plainly(text), text)
-/** Whether these are words of the document, three at least, and neither end cuts a word or a figure in two. */
-export const isQuote = (doc: Ground, q: string): boolean => q.split(' ').length >= 3 && doc.holds(q)
-
-/** The words that say each kind of relationship, and for those with two sides that differ, the words after which the
- *  first side is named last: "Lampworks, owned by Copperfield". */
-const SAYS: Record<One<typeof RELATION_KINDS>, [says: RegExp, turned?: RegExp]> = {
-  invests_in: [/\b(?:invest|stake|shares? in|back(?:s|ed|ing|er)|fund|rais|put .* into)/i, /\b(?:by|from)\b/i],
-  supplies: [/\b(?:suppl|sell|sold|provid|deliver|ship|mak(?:es|ing)|made|build|built)/i, /\b(?:by|from)\b/i],
-  buys_from: [/\b(?:buy|bought|purchas|order|paid|pay|rent|leas|customer|spen[dt])/i, /\bby\b/i],
-  competes_with: [/\b(?:compet|rival|against|versus)/i],
-  owns: [/\b(?:own(?:s|ed|er|ing)?\b|acqui|subsidiar|parent|majority|takeover|took over)/i, /\bby\b/i],
-  regulates: [/\b(?:regulat|fin(?:es|ed|ing)\b|rule[sd]?\b|ban|approv|licen[sc]|investigat|order)/i, /\bby\b/i],
-  sues: [/\b(?:su(?:e[sd]?|ing)\b|lawsuit|court|complaint|litigation)/i, /\bby\b/i],
-  partners_with: [/\b(?:partner|together|alliance|jointly|joint venture|team|agreement|deal|work(?:s|ed|ing)? with)/i],
-  finances: [/\b(?:financ|lend|lent|loan|borrow|fund|credit|debt|back(?:s|ed|ing|er))/i, /\b(?:by|from)\b/i],
-  hires_from: [/\b(?:hir|poach|recruit|join|left)/i, /\bby\b/i],
-  licenses_to: [/\blicen[sc]/i, /\b(?:by|from)\b/i],
-}
-/** Whether a quote says that one side stands in this relationship to the other, and not the other way round. */
-function relates(quote: string, from: string, to: string, kind: One<typeof RELATION_KINDS>): boolean {
-  const [says, turned] = SAYS[kind], low = quote.toLowerCase(), a = low.indexOf(from.toLowerCase()), b = low.indexOf(to.toLowerCase())
-  if (a === b || !says.test(quote) || DENIAL.test(quote) || HEDGE.test(quote)) return false
-  return !turned || (a < b) !== turned.test(quote.slice(Math.min(a, b), Math.max(a, b)))
-}
-
 /** What one answer says that the document shows. Everything else is left out and counted in `dropped`. */
-function checkedPart(doc: Ground, raw: Obj, dropped: Dropped): Part {
+function checkedPart(doc: Document, title: Ground, raw: Obj, dropped: Dropped): Part {
   const off = (why: keyof Dropped): null => { dropped[why] = (dropped[why] ?? 0) + 1; return null }
-  const own = (v: unknown): string | null => (typeof v === 'string' ? plainly(v) || null : null)
-  /** The model's own words, held to the quote they rest on, or to the whole document. */
-  const said = (v: unknown, on: Ground = doc, as: Parameters<typeof fault>[2] = on === doc ? 'document' : 'quote'): string | null => {
-    const s = own(v), why = s && fault(s, on, as)
-    return why ? off(why) : s
+  const own = (v: unknown): string | null => (typeof v !== 'string' ? null : v.length > RUN_ON ? off('format') : plainly(v) || null)
+  const every = doc.sentences, titled = [title, ...every]
+  /** A sentence, when it is one of these sentences or a whole clause of one. */
+  const said = (v: unknown, of: Ground[] = every, event = false): string | null => {
+    const s = own(v)
+    return !s || restsOn(s, of, event) ? s : off(faultIn(s, of === every ? doc : groundOf(of.map(x => x.text).join(' '))))
   }
-  const quote = (v: unknown): string | null => { const s = own(v); return !s ? null : isQuote(doc, s) ? s : off('quotes') }
-  /** A quote something rests on, so one that is missing is counted too. */
-  const basis = (v: unknown): Ground | null => { const s = own(v); return s && isQuote(doc, s) ? groundOf(s) : off('quotes') }
-  const name = (v: unknown, on: Ground = doc): string | null => { const s = own(v); return !s ? null : on.holds(s, true) ? s : off('names') }
+  /** A question, when one of these sentences bears it out. A model also gives one as a statement. */
+  const asked = (v: unknown, of: Ground[] = every): string | null => {
+    const s = own(v)
+    return !s?.endsWith('?') ? said(s, of) : of.some(x => asks(s, x)) ? s : off(faultIn(s, doc))
+  }
+  /** What a line rests on, so a quote that is missing is counted too. */
+  const basis = (v: unknown): Ground | null => doc.quote(own(v) ?? '') ?? off('quotes')
+  const name = (v: unknown): string | null => { const s = own(v); return !s ? null : doc.holds(s) ? s : off('names') }
   const link = (v: unknown): string | null => { const s = words(v); return !s ? null : doc.link(s) ?? off('links') }
-  /** A whole date counts only when it is written out. */
-  const date = (v: unknown, on: Ground = doc): string | null => { const s = words(v); return !s ? null : isDay(s) && on.dates.has(s) ? s : off('dates') }
-  /** A period or an as-of day may be the edge of a month, a quarter or a year that the document names. */
-  const period = (v: unknown): string | null => { const s = words(v); return !s ? null : isDay(s) && givesPeriod(doc, s) ? s : off('dates') }
+  /** A day that is written out, whole. */
+  const date = (v: unknown, of: Span[] = doc.spans()): string | null => { const s = words(v); return !s ? null : isDay(s) && of.some(x => x.start === s && x.end === s) ? s : off('dates') }
+  /** The first and the last day given for a line, when they are those of one of these dates: a day, a month, a year. */
+  const period = (start: unknown, end: unknown, of: Span[]): [string | null, string | null] => {
+    const [from, to] = [words(start), words(end)]
+    if (of.some(s => (!from || from === s.start) && (!to || to === s.end))) return [from, to]
+    if (from) off('dates')
+    if (to) off('dates')
+    return [null, null]
+  }
   const each = <T>(v: unknown, read: (o: Obj) => T | null): T[] => list(v).flatMap(x => read(obj(x)) ?? [])
   const site = new Map<string, string>()
 
@@ -265,69 +260,73 @@ function checkedPart(doc: Ground, raw: Obj, dropped: Dropped): Part {
     const id = words(s.id), url = link(s.url)
     if (!id || !url || site.has(id)) return null
     site.set(id, url.toLowerCase().replace(/^https?:\/\/(?:www\.)?/, '').split(/[/?#:]/)[0])
-    return { id, url, title: name(s.title), publisher: name(s.publisher), published: date(s.published), type: among(SOURCE_TYPES, s.type), accessed: null, quote: quote(s.quote) }
+    return { id, url, title: name(s.title), publisher: name(s.publisher), published: date(s.published), type: among(SOURCE_TYPES, s.type), accessed: null, quote: own(s.quote) ? basis(s.quote)?.text ?? null : null }
   })
   const cited = (v: unknown) => [...new Set(list(v).flatMap(s => words(s) ?? []))].filter(s => site.has(s))
   const source = (v: unknown): string | null => { const s = words(v); return s && site.has(s) ? s : off('links') }
-  /** Every company the answer names, so that one's figure is never given to another. */
-  const companies = [...list(raw.entities).flatMap(e => (obj(e).kind === 'company' ? own(obj(e).name) ?? [] : [])), ...list(raw.numbers).flatMap(n => own(obj(n).entity) ?? []), ...list(raw.relationships).flatMap(e => [own(obj(e).from) ?? [], own(obj(e).to) ?? []].flat())]
-  const alike = (a: string, b: string) => { const [x, y] = [a.toLowerCase(), b.toLowerCase()]; return x.includes(y) || y.includes(x) }
   return {
-    question: said(raw.question, doc, 'question'),
+    question: asked(raw.question, titled),
     // A sentence of the answer that the document does not bear out is left out of it.
-    answer: (own(raw.answer) ?? '').split(/(?<=[^.\s]{2}[.!?]) (?=\p{Lu})/u).flatMap(s => said(s) ?? []).join(' ') || null,
-    sectors: list(raw.sectors).flatMap(s => own(s) ?? []).filter(s => s.length <= 40),
+    answer: (own(raw.answer) ?? '').split(SENTENCE).flatMap(s => said(s, titled) ?? []).join(' ') || null,
+    sectors: [...new Set(list(raw.sectors).flatMap(s => among(SECTORS, own(s)?.toLowerCase()) ?? off('format') ?? []))],
     themes: [...new Set(list(raw.themes).flatMap(t => among(THEMES, t) ?? off('themes') ?? []))],
     sources,
     claims: each(raw.claims, c => {
-      const on = basis(c.quote), text = on && said(c.text, on), kind = among(CLAIM_KINDS, c.kind), from = cited(c.sources)
+      const on = basis(c.quote), text = on && said(c.text, sentencesOf(on.text)), kind = among(CLAIM_KINDS, c.kind), from = cited(c.sources)
       if (!on || !text) return null
       if (!kind) return off('format')
       // "Verified" is two sites that say it. One site is one source, and none is none, whatever the answer calls it. What
       // may be so, or is said to be so, is settled by no number of them.
       const sites = new Set(from.map(s => site.get(s))).size
       const status = c.status === 'disputed' ? 'disputed' : !sites || (kind === 'fact' && UNSURE.test(text)) ? 'unverified' : sites > 1 && c.status === 'verified' ? 'verified' : 'single_source'
-      return { id: '', text, kind, status, sources: from, as_of: period(c.as_of), counter: said(c.counter), quote: on.text }
+      // It is as of the one date it names, else the one its quote names. The document is asked only when neither has any.
+      const dated = [groundOf(text), on].find(x => x.dated()), dates = dated ? dated.spans() : doc.spans(), day = words(c.as_of)
+      const as_of = !day ? null : (!dated || dates.length === 1) && dates.some(s => day === s.start || day === s.end) ? day : off('dates')
+      return { id: '', text, kind, status, sources: from, as_of, counter: said(c.counter), quote: on.text }
     }),
     numbers: each(raw.numbers, (n): RNumber | null => {
-      const on = basis(n.quote), entity = on && name(n.entity, on), from = entity && source(n.source), unit = own(n.unit), metric = own(n.metric), how = among(BASES, n.basis)
-      if (!on || !entity || !from) return null
-      if (!unit || !metric || !how || typeof n.value !== 'number') return off('format')
-      const money = measured(on, n.value, unit, own(n.currency))
-      if (money === null) return off('figures')
-      if (companies.some(c => !alike(c, entity) && on.holds(c, true) && !metric.toLowerCase().includes(c.toLowerCase()))) return off('names')
-      // "Revenue fell 5%" is not revenue of 5%, nor growth of 5%, and a figure that is only expected was not observed.
-      const turns = FALL.test(on.text) !== FALL.test(metric) || (/%|per ?cent/i.test(unit) && RISE.test(on.text) !== RISE.test(metric))
-      if (turns || DENIAL.test(on.text) || (how === 'observed' && HEDGE.test(on.text))) return off('sense')
-      if (!said(metric, on, 'measure')) return null
-      return { id: '', entity, metric, value: n.value, unit, currency: money || null, period_start: period(n.period_start), period_end: period(n.period_end), basis: how, source: from, quote: on.text }
+      const on = basis(n.quote), from = on && source(n.source), entity = own(n.entity), unit = own(n.unit), metric = own(n.metric), how = among(BASES, n.basis)
+      if (!on || !from) return null
+      if (!entity || !unit || !metric || !how || typeof n.value !== 'number') return off('format')
+      const found = measures(on, { entity, metric, value: n.value, unit, currency: own(n.currency) })
+      if (typeof found === 'string') return off(found)
+      // A figure that is only expected was neither observed nor reached.
+      if (isOver(on.seen) || (isAhead(on, found.figure) && !['forecast', 'commitment', 'estimate'].includes(how))) return off('sense')
+      const day = dateOf(on, found.figure), [start, end] = period(n.period_start, n.period_end, day ? [day] : day === null ? [] : doc.spans())
+      return { id: '', entity, metric, value: n.value, unit, currency: found.currency || null, period_start: start, period_end: end, basis: how, source: from, quote: on.text }
     }),
-    entities: each(raw.entities, (e): REntity | null => { const n = name(e.name); return n ? { name: n, kind: among(ENTITY_KINDS, e.kind), role: said(e.role) } : null }),
+    entities: each(raw.entities, (e): REntity | null => {
+      const n = name(e.name), role = own(e.role)
+      return n ? { name: n, kind: among(ENTITY_KINDS, e.kind), role: role && (every.some(s => hasRole(s, n, role)) ? role : off('sense')) } : null
+    }),
     events: each(raw.events, e => {
-      const on = basis(e.quote), day = on && date(e.date, on), what = on && day && said(e.what, on), from = what && source(e.source)
-      return on && day && what && from ? { date: day, what, entities: list(e.entities).flatMap(x => name(x, on) ?? []), source: from, quote: on.text } : null
+      const on = basis(e.quote), what = on && said(e.what, sentencesOf(on.text), true)
+      if (!on || !what) return null
+      const { on: sentence, at } = restsOn(what, sentencesOf(on.text), true)!, near = dateNear(sentence, at), day = date(e.date, near ? [near] : []), from = day && source(e.source)
+      return day && from ? { date: day, what, entities: list(e.entities).flatMap(x => { const s = own(x); return s && namesIn(on, [s]).some(n => n.is) ? s : off('names') ?? [] }), source: from, quote: on.text } : null
     }),
     relationships: each(raw.relationships, (e): RRelation | null => {
-      const on = basis(e.quote), from = on && name(e.from, on), to = on && from && name(e.to, on), by = to && source(e.source), kind = among(RELATION_KINDS, e.kind)
-      if (!on || !from || !to || !by) return null
-      if (!kind) return off('format')
-      return relates(on.text, from, to, kind) ? { from, to, kind, since: date(e.since, on), source: by, quote: on.text } : off('sense')
+      const on = basis(e.quote), from = own(e.from), to = own(e.to), kind = among(RELATION_KINDS, e.kind), by = on && source(e.source)
+      if (!on || !by) return null
+      if (!from || !to || !kind) return off('format')
+      if ([from, to].some(s => !namesIn(on, [s]).some(n => n.is))) return off('names')
+      return relates(on, from, to, kind) ? { from, to, kind, since: date(e.since, on.spans().length === 1 ? on.spans() : []), source: by, quote: on.text } : off('sense')
     }),
     whys: each(raw.whys, (w): RWhy | null => {
-      const why = said(w.why, doc, 'question'), status = among(WHY_STATUS, w.status)
+      const why = asked(w.why), status = among(WHY_STATUS, w.status)
       const evidence = each(w.evidence, e => { const on = basis(e.quote), by = source(e.source); return on && by ? { source: by, quote: on.text } : null })
       if (!why || !status) return null
       if (!evidence.length && status !== 'open') return off('quotes')
-      const answer = said(w.answer, evidence.length ? groundOf(evidence.map(e => e.quote).join(' | ')) : doc)
+      const answer = said(w.answer, evidence.length ? evidence.flatMap(e => sentencesOf(e.quote)) : every)
       return answer ? { n: 0, why, answer, status, evidence, counter: said(w.counter) } : null
     }),
     counter_evidence: each(raw.counter_evidence, (c): RCounter | null => {
-      const on = basis(c.quote), text = on && said(c.text, on)
+      const on = basis(c.quote), text = on && said(c.text, sentencesOf(on.text))
       return text ? { text, sources: cited(c.sources), strength: among(STRENGTHS, c.strength) } : null
     }),
-    open_questions: list(raw.open_questions).flatMap(q => said(q, doc, 'question') ?? []),
+    open_questions: list(raw.open_questions).flatMap(q => asked(q) ?? []),
     watch: each(raw.watch, (w): RWatch | null => {
-      const signal = said(w.signal), by = date(w.check_by)
+      const signal = said(w.signal), by = signal && date(w.check_by, restsOn(signal, every)!.on.spans())
       return signal && by ? { signal, why: said(w.why), check_by: by, source_url: link(w.source_url) } : null
     }),
   }
@@ -362,7 +361,7 @@ function joined(parts: Part[]): Part {
     return [...named].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([label]) => label)
   }
   // The first part that answers speaks for the document: a research document opens with its answer.
-  const first = renamed.find(p => p.question && p.answer)
+  const first = renamed.find(p => p.answer) ?? renamed.find(p => p.question)
   return {
     question: first?.question ?? null, answer: first?.answer ?? null, sources,
     sectors: most(p => p.sectors), themes: most(p => p.themes),
@@ -382,12 +381,14 @@ export type Accepted = { ok: true; record: ResearchRecord & { schema: typeof REC
 /** One record from a model's answers about the parts of a text, or why there is none. What is known about the document
  *  (its id, its title, its date) is given here and never taken from an answer. */
 export function fromAnswers(text: string, answers: unknown[], about: { id: string; title: string; researched_at: string }): Accepted {
-  const dropped: Dropped = {}, doc = documentOf(text)
-  const said = joined(answers.map(a => checkedPart(doc, obj(a), dropped)))
+  const dropped: Dropped = {}, doc = documentOf(text), title = groundOf(plainly(about.title))
+  const said = joined(answers.map(a => checkedPart(doc, title, obj(a), dropped)))
   const no = (why: string): Accepted => ({ ok: false, why, dropped })
   if (!said.sources.length) return no('no_source_left')
   if (!said.claims.length) return no('no_claim_left')
-  if (!said.question || !said.answer) return no('no_answer_left')
+  // The document's own title and its first claim stand in for a question and an answer that it does not bear out.
+  said.question ??= about.title
+  said.answer ??= said.claims[0].text
   const read = checkRecord({ schema: RECORD_SCHEMA, ...about, week: null, day: null, series: null, idea_id: null, bucket: null, links_to: [], ...said })
   if (read.status !== 'ok') return no('the_reader_refuses_it')
   if (read.aside.length) dropped.format = (dropped.format ?? 0) + read.aside.length
