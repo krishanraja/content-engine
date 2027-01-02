@@ -177,6 +177,7 @@ Each is a Vercel handler under `apps/control-plane/api`; `_*.ts` files beside th
 - `/api/research-library/ask`
 - `/api/research-library/export`
 - `/api/research-library/find`
+- `/api/research-library/records`
 - `/api/research-library/sweep`
 - `/api/shifts/[id]`
 - `/api/shifts/[id]/write`
@@ -2030,6 +2031,102 @@ The research library searched passage by passage (2026-12-31): one question over
 - `async function searchPassages(store: PassageStore, question: string, opts: { on: Shelf; limit?: number; embed?: Embed }…`
 - `type RpcDb`
 - `function supabasePassageStore(db: RpcDb): PassageStore`
+
+### `apps/control-plane/api/_researchRecord.ts`
+
+The research-record/1 block: the Observatory reader's own rules, and the checks that hold a model's answer to the
+
+- `const RECORD_SCHEMA`
+- `const THEMES`
+- `const SECTORS`
+- `const SOURCE_TYPES`
+- `const CLAIM_KINDS`
+- `const CLAIM_STATUS`
+- `const BASES`
+- `const ENTITY_KINDS`
+- `const RELATION_KINDS`
+- `const WHY_STATUS`
+- `const STRENGTHS`
+- `interface RSource`
+- `interface RClaim`
+- `interface RNumber`
+- `interface REntity`
+- `interface REvent`
+- `interface RRelation`
+- `interface RWhy`
+- `interface RCounter`
+- `interface RWatch`
+- `interface ResearchRecord`
+- `interface Aside`
+- `type RecordRead`
+- `function isStamp(v: unknown): v is string`
+- `function checkRecord(raw: unknown): RecordRead`
+- `function readRecord(markdown: string): RecordRead`
+- `const blockOf = (record: unknown): string =>`
+- `type Dropped`
+- `type Accepted`
+- `function fromAnswers(text: string, answers: unknown[], about: { id: string; title: string; researched_at: string }): Ac…`
+
+### `apps/control-plane/api/_researchRecordWriter.ts`
+
+The research library's machine records: one short research-record/1 block for each research document that has none, so
+
+- `const PROMPT_VERSION`
+- `const PART_CHARS`
+- `const MAX_PARTS`
+- `const TRIAL_READS`
+- `const NEW_USD_A_MONTH`
+- `const BACKLOG_USD`
+- `const SHARED_USD_A_MONTH`
+- `type Lane = 'new' | 'backlog'`
+- `interface RecordsState`
+- `interface NextDocument`
+- `interface RecordRow`
+- `interface RecordStore`
+- `type RecordChat = (req: FleetChatRequest) => Promise<FleetChatResult>`
+- `function heldBack(lane: Lane, s: RecordsState, now: Date): string | null`
+- `const SYSTEM`
+- `const askOf = (title: string, text: string, part: number, parts: number): string =>`
+- `function objectIn(text: string): Record<string, unknown> | null`
+- `const researchedAt = (d: Pick<NextDocument, 'added_at' | 'original_date' | 'recorded_at'>): string =>`
+- `interface RecordsReport`
+- `async function writeRecords(store: RecordStore, chat: RecordChat, opts: { deadline: number; now?: () => number }): Prom…`
+- `function supabaseRecordStore(db: Db): RecordStore`
+
+### `apps/control-plane/api/_researchRelations.ts`
+
+Whether a quote says that one company owns, supplies, sues or pays another, and which of the two does it. Pure.
+
+- `function relates(on: Ground, from: string, to: string, kind: Kind): boolean`
+- `function hasRole(on: Ground, name: string, role: string): boolean`
+
+### `apps/control-plane/api/_researchWords.ts`
+
+What a sentence says and what the words it rests on say, side by side: figures, money, dates, names and addresses.
+
+- `const plainly = (s: string) =>`
+- `function isDay(v: unknown): v is string`
+- `const UNSURE`
+- `const isOver = (s: string) =>`
+- `const isAhead = (on: Ground, f: Figure) =>`
+- `const isDoubted = (s: string) =>`
+- `const isPlain = (s: string) =>`
+- `function measures(on: Ground, said: { entity: string; metric: string; value: number; unit: string; currency: string | n…`
+- `interface Span`
+- `function dateOf(on: Ground, f: Figure): Span | null | undefined`
+- `function dateNear(on: Ground, at: { from: number; to: number }): Span | null`
+- `const small = (s: string) =>`
+- `interface Ground`
+- `function groundOf(text: string): Ground`
+- `function namesIn(on: Ground, asked: string[]): (Stretch & { is: string | null })[]`
+- `const SENTENCE`
+- `const sentencesOf = (text: string): Ground[] =>`
+- `function restsOn(said: string, sentences: Ground[], event = false): { on: Ground; at: Stretch } | null`
+- `function faultIn(said: string, on: Ground): Fault`
+- `function asks(question: string, on: Ground): boolean`
+- `const RUN_ON`
+- `interface Document`
+- `function documentOf(raw: string): Document`
 
 ### `apps/control-plane/api/_retry.ts`
 
@@ -4662,6 +4759,11 @@ A copy of every row the Monday purge is about to hard-delete.
 - `function parseFindQuery(query: unknown): FindQuery | null`
 - `function createFindHandler(getDb: () => Promise<Db>)`
 - `export default createFindHandler(async () => (await import('../_supabase.js`
+
+### `apps/control-plane/api/research-library/records.ts`
+
+- `const config`
+- `export default withContentRun('research_records', handler)`
 
 ### `apps/control-plane/api/research-library/sweep.ts`
 

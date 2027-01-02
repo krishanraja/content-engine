@@ -72,6 +72,9 @@ export const CONTENT_ENGINE_JOBS: ContentEngineJob[] = [
   // Hourly: every piece's research copied from the piece store into his Drive's Research library, with a row in its
   // index (docs/DRIVE.md, "The research library"). A failed copy loses nothing: the store is the record.
   { job: 'research_library_mirror', path: '/api/research-library/sweep', label: 'Research library', everyHours: 1, graceHours: 2 },
+  // Hourly: a checked machine record for each research document that has none, for the Observatory (docs/DRIVE.md, "A
+  // record for the Observatory"). Switched off, or at its count for the day, is a good run.
+  { job: 'research_records', path: '/api/research-library/records', label: 'Research records', everyHours: 1, graceHours: 2 },
   // Daily: every idea of the last 30 days whose curation tag is missing or of an older rev is tagged with one bucket and
   // its sectors (api/curation/sweep.ts; Ruling, Krish, 2026-12-04: sliders replace the bans).
   { job: 'curation_tag',     path: '/api/curation/sweep',                label: 'Curation tags',         everyHours: DAY,  graceHours: 12 },
