@@ -169,6 +169,10 @@
       "schedule": "40 * * * *"
     },
     {
+      "path": "/api/research-library/records",
+      "schedule": "5 * * * *"
+    },
+    {
       "path": "/api/curation/sweep",
       "schedule": "20 13 * * *"
     }

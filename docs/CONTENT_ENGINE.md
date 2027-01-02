@@ -802,11 +802,12 @@ last reading.
 | hourly at :17 | `publish_watch` | `/api/publish/watch` |
 | every 10 min | `recordings_drive_inbox` | `/api/library/recordings/drive-inbox` |
 | hourly at :40 | `research_library_mirror` | `/api/research-library/sweep` |
+| hourly at :05 | `research_records` | `/api/research-library/records`, which reads nothing until it is switched on |
 | daily 13:20 | `curation_tag` | `/api/curation/sweep` |
 | daily 06:00 and 08:30 | `hub_edition` | `/api/hub/edition` |
 | daily 15:00 | `hub_prices` | `/api/hub/prices` |
 
-The replay registry (`api/content-engine/_jobs.ts`) has 28 entries (2026-12-24): the 26
+The replay registry (`api/content-engine/_jobs.ts`) has 29 entries (2027-01-02): the 27
 cron jobs, `judge_ladder` and `aeo_ingest`. Those two and `purge` are manual only. The dashboard's copy of the schedule is `apps/control-plane/lib/contentEngineSchedule.ts`,
 checked against `vercel.json` by `check-content-engine-schedule`.
 
