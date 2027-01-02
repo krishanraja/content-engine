@@ -127,6 +127,27 @@ await filed({ shelf: 'ctrl', content: 'Twiceterm words.', title: 'Ctrl copy' })
 await filed({ shelf: 'mindmake', content: 'Twiceterm words.', title: 'Mind copy' })
 assert.deepEqual([await found('twiceterm', 'ctrl'), await found('twiceterm', 'mindmake')], [['Ctrl copy own'], ['Mind copy own']])
 
+// ── a shelf or a venture that is switched off ────────────────────────────────────────────────────────────────────────
+// It asks for nothing. What it holds stays with the same readers, and the group a search gives a document is the one a read
+// by id works out from its home (research_group_of_home).
+const switched = async active => {
+  await owner()
+  await q(`update research_shelves set active = $1 where slug = 'mindmake'`, [active]); await q(`update venture_registry set active = $1 where slug = 'full_time'`, [active])
+  await service()
+}
+const readers = () => Promise.all(['ctrl', 'publication', 'legibility', 'book'].map(a => found('pricing', a)))
+const homes = async () => (await Promise.all(Object.values(askers).map(a => q(`select distinct m.shelf, m.venture, d.knowledge_group as searched, research_group_of_home(coalesce(m.venture, 'publication'), m.shelf) as read
+  from research_docs_for($1, $2) d join piece_materials m on m.id = d.material_id`, a)))).flat()
+const whenOn = await readers()
+assert.ok(whenOn[0].includes('Mind doc group') && whenOn[2].includes('Full Time shared shared'))
+for (const active of [true, false]) {
+  await switched(active)
+  assert.deepEqual(await readers(), whenOn, `switched ${active ? 'on' : 'off'}`)
+  for (const h of await homes()) assert.equal(h.searched, h.read, JSON.stringify(h))
+}
+for (const asker of [[null, 'mindmake'], askers.full_time]) assert.deepEqual([await find('pricing', asker), await q('select * from research_reach_of($1, $2)', asker)], [[], []])
+await switched(true)
+
 // ── a private text comes back from nowhere ───────────────────────────────────────────────────────────────────────────
 const unit = `[${[1, ...Array(1023).fill(0)].join(',')}]`
 const sizes = async () => Number((await q(`select research_size_of_shelf('ctrl') + research_shelf_size(null) n`))[0].n)

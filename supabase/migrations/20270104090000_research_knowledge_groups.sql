@@ -19,11 +19,11 @@
 --   20261230090000_research_book_shelf.sql              board_material_put, research_find_on, research_shelf_size,
 --                                                       research_size_of_shelf
 --   20270103090000_research_passages.sql                research_docs_on
--- then drop research_find_for, research_reach_of, research_docs_for, research_group_of_asker, research_relabel,
--- research_fill_once and research_private_texts. Keep the new columns, the trigger, knowledge_group_members and the two
--- new shelves: older code does not read them, and dropping the sharing column would forget what is private. Before the
--- functions go back, know that the older searches return private documents, so archive those first
--- (board_material_archive).
+-- then drop research_find_for, research_reach_of, research_docs_for, research_group_of_asker, research_group_of_home,
+-- research_relabel, research_fill_once and research_private_texts. Keep the new columns, the trigger,
+-- knowledge_group_members and the two new shelves: older code does not read them, and dropping the sharing column would
+-- forget what is private. Before the functions go back, know that the older searches return private documents, so archive
+-- those first (board_material_archive).
 
 begin;
 
@@ -236,17 +236,26 @@ begin
 end $$;
 
 -- 3. The one rule: what an asker may be given, and where each thing lives.
--- The asker is a venture, a research shelf asking for itself (the book), or 'none' for a caller that speaks for no
--- venture, whose group is empty: no document is in it, so it is given what is shared and nothing else. Null when there is
--- no such active asker.
-create or replace function public.research_group_of_asker(p_venture text, p_shelf text) returns text
+-- The group a venture's or a research shelf's documents belong to. Switching either off changes nothing here: its documents
+-- stay with the same readers, in a search and in a read by id alike.
+create or replace function public.research_group_of_home(p_venture text, p_shelf text) returns text
 language sql stable security definer set search_path = public, pg_temp as $$
   select case
     when p_shelf is not null then (select coalesce(s.knowledge_group, g.knowledge_group, s.venture) from public.research_shelves s
-      left join public.knowledge_group_members g on g.venture = s.venture where s.slug = p_shelf and s.active)
-    when p_venture = 'none' then ''
+      left join public.knowledge_group_members g on g.venture = s.venture where s.slug = p_shelf)
     else (select coalesce(g.knowledge_group, v.slug) from public.venture_registry v
-      left join public.knowledge_group_members g on g.venture = v.slug where v.slug = p_venture and v.active) end;
+      left join public.knowledge_group_members g on g.venture = v.slug where v.slug = p_venture) end;
+$$;
+
+-- The asker is a venture, a research shelf asking for itself (the book), or 'none' for a caller that speaks for no
+-- venture, whose group is empty: no document is in it, so it is given what is shared and nothing else. Null when there is
+-- no such active asker: one that is switched off asks for nothing.
+create or replace function public.research_group_of_asker(p_venture text, p_shelf text) returns text
+language sql stable security definer set search_path = public, pg_temp as $$
+  select case
+    when p_shelf is not null then (select public.research_group_of_home(null, s.slug) from public.research_shelves s where s.slug = p_shelf and s.active)
+    when p_venture = 'none' then ''
+    else (select public.research_group_of_home(v.slug, null) from public.venture_registry v where v.slug = p_venture and v.active) end;
 $$;
 
 -- Every live research document the asker may be given: all of its own group's, and what is labelled shared elsewhere.
@@ -522,6 +531,7 @@ $$;
 revoke all on function public.research_private_texts() from public, anon, authenticated;
 revoke all on function public.research_relabel(uuid, text, text, text) from public, anon, authenticated;
 revoke all on function public.research_fill_once(uuid, text, date, text) from public, anon, authenticated;
+revoke all on function public.research_group_of_home(text, text) from public, anon, authenticated;
 revoke all on function public.research_group_of_asker(text, text) from public, anon, authenticated;
 revoke all on function public.research_docs_for(text, text) from public, anon, authenticated;
 revoke all on function public.research_find_for(text, integer, date, text[], boolean, text, text, text) from public, anon, authenticated;
@@ -529,6 +539,7 @@ revoke all on function public.research_reach_of(text, text) from public, anon, a
 grant execute on function public.research_private_texts() to service_role;
 grant execute on function public.research_relabel(uuid, text, text, text) to service_role;
 grant execute on function public.research_fill_once(uuid, text, date, text) to service_role;
+grant execute on function public.research_group_of_home(text, text) to service_role;
 grant execute on function public.research_group_of_asker(text, text) to service_role;
 grant execute on function public.research_docs_for(text, text) to service_role;
 grant execute on function public.research_find_for(text, integer, date, text[], boolean, text, text, text) to service_role;
