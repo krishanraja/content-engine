@@ -267,22 +267,37 @@ sources, claims, figures, names and dates, each with a quote. Most of the librar
 document at a time and keeps what survives the checks in the `research_records` table. No filed document is changed.
 
 - **Which documents.** The newest version of a text filed as research, corpus or a paste, on a piece, a day or a week, or
-  labelled `shared` wherever it is. Never a `private` text, never Krish's own writing (his notes, scripts, plans and talks,
-  by the kind and role they are filed under, in any place the same words are filed), never the pitch decks that plain code describes (`bi-deck:`), and not a text
+  labelled `shared` wherever it is. Never a `private` text. Never Krish's own writing (his notes, scripts, plans and
+  talks), which is known by the kind and role it is filed under: a document is left out when its words are filed that way
+  anywhere, or when any version of it ever was. Never the pitch decks that plain code describes (`bi-deck:`). Not a text
   under 1,500 characters, one with no web address or one that has a block already. The database chooses, one document at a
   time (`research_records_next`), so a label changed a moment ago holds.
-- **What is kept.** Plain code holds the answer to the document (`api/_researchRecord.ts`): a quote must be in it word for
-  word, a figure in its quote with its scale, currency and percent sign, a web address, a name and a whole date in the
-  document, a theme on the Observatory's list. What fails is left out and counted in `dropped`, by reason and never by its
-  words. With no source or no claim left the document is `refused` and not read again. The checks prove that the words and
-  figures are the document's own. They do not prove that a sentence the model wrote follows from its quote.
-- **Long documents** are read in parts of at most 60,000 characters, eight at most; `chars_read` says how much was read.
+- **What is kept.** Plain code holds the answer to the document (`api/_researchRecord.ts`, and `api/_researchWords.ts`
+  for the words). A quote must be in the document word for word. Each claim, figure, event, relationship, cause and piece of
+  counter-evidence rests on a quote of its own, and that quote must hold its names, its figures with their sign, scale,
+  currency and percent sign, its dates and more than half of its other words. It may not turn the quote round: a loss told
+  as a gain, a plan or a rumour told as done, a "not" left out, one company's figure given to another. A relationship's
+  quote names both sides and says what one is to the other. A web address is one the document gives, whole, and a theme is
+  on the Observatory's list. What fails, or can be read two ways, is left out and counted in `dropped`, by reason and never
+  by its words. With no source or no claim left the document is `refused` and not read again.
+- **What the checks cannot prove.** No plain code can show that a sentence means what its quote means. So the quote of each
+  kept claim (`c1`), figure (`n1`), event (`e1`) and relationship (`r1`) stands in the `quotes` column, for the person who
+  reads the trial. That column is never served.
+- **Long documents** are read in parts of at most 60,000 characters, eight at most; `chars_read` says how much was read. A
+  document of which a part got no answer stays `failed` and is read again on a later day. Only its third try settles for the
+  parts that came.
 - **What holds the spending.** The switch is the one row of `research_record_settings`: `off` as shipped, `trial` for ten
-  reads in all, or `on`. Then at most 15 new and 25 older documents a day, $1.50 a month for new ones and $7 in all for the
+  reads in all, or `on`. It is read again before each document, so turning it off holds from the next one. Then at most 15 new and 25 older documents a day, $1.50 a month for new ones and $7 in all for the
   older ones. The older ones also wait whenever every project together has reached an even pace to the shared $18 a month.
   A full share is left for today and for each day after it, and one more in hand for a heavy day. The trial does not wait
   for that pace. A refusal by this engine's daily allowance or by the shared limit
   ends the run. A document is tried at most three times, each on its own day, and three bad answers running end a run.
+- **Trying again.** A change to the prompt gets a new `PROMPT_VERSION`. Until `serve` has been true once, what another
+  version wrote counts as unread and a trial counts ten reads of the version in use, so a poor trial can be put right and
+  run again. The amounts count everything ever paid, whatever its version. `first_served_at` is set by itself the first time
+  `serve` is true, and from then on every row stays as it is.
+- **Dates.** `researched_at` is the document's own date, or the day it was filed. A later version never says an earlier
+  moment than is already recorded for the document, or the Observatory would leave it unread.
 - **Who serves it.** Control Center's evidence reader appends the record to the document it sends. It reads
   `research_records_for(hashes)`, which answers the block ready to append, and nothing until `serve` is true. The document's
   id, version and dates stay as they are, and the hash and length it sends are those of the text with its block. So the

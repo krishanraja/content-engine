@@ -2054,13 +2054,13 @@ The research-record/1 block: the Observatory reader's own rules, and the checks 
 - `interface ResearchRecord`
 - `interface Aside`
 - `type RecordRead`
-- `function isDay(v: unknown): v is string`
 - `function isStamp(v: unknown): v is string`
 - `function checkRecord(raw: unknown): RecordRead`
 - `function readRecord(markdown: string): RecordRead`
 - `const blockOf = (record: unknown): string =>`
 - `type Dropped`
-- `function documentOf(text: string)`
+- `const documentOf = (text: string): Ground =>`
+- `const isQuote = (doc: Ground, q: string): boolean =>`
 - `type Accepted`
 - `function fromAnswers(text: string, answers: unknown[], about: { id: string; title: string; researched_at: string }): Ac…`
 
@@ -2085,10 +2085,28 @@ The research library's machine records: one short research-record/1 block for ea
 - `const SYSTEM`
 - `const askOf = (title: string, text: string, part: number, parts: number): string =>`
 - `function objectIn(text: string): Record<string, unknown> | null`
-- `const researchedAt = (d: Pick<NextDocument, 'added_at' | 'original_date'>): string =>`
+- `const researchedAt = (d: Pick<NextDocument, 'added_at' | 'original_date' | 'recorded_at'>): string =>`
 - `interface RecordsReport`
 - `async function writeRecords(store: RecordStore, chat: RecordChat, opts: { deadline: number; now?: () => number }): Prom…`
 - `function supabaseRecordStore(db: Db): RecordStore`
+
+### `apps/control-plane/api/_researchWords.ts`
+
+What a sentence says and what the words it rests on say, side by side: figures, money, dates, names and addresses.
+
+- `const plainly = (s: string) =>`
+- `function isDay(v: unknown): v is string`
+- `function measured(on: Ground, value: number, unit: string, currency: string | null): string | null`
+- `function givesPeriod(on: Ground, day: string): boolean`
+- `const RISE`
+- `const FALL`
+- `const DENIAL`
+- `const UNSURE`
+- `const HEDGE`
+- `interface Ground`
+- `function groundOf(text: string, raw = text): Ground`
+- `type Fault = 'figures' | 'dates' | 'names' | 'sense'`
+- `function fault(said: string, on: Ground, as: 'quote' | 'document' | 'question' | 'measure'): Fault | null`
 
 ### `apps/control-plane/api/_retry.ts`
 

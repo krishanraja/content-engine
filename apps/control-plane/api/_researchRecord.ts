@@ -2,13 +2,20 @@
 // document it read. Pure: nothing here calls a model or reads a store.
 //
 // A record goes into an evidence store that never forgets, so a model's answer is never trusted. fromAnswers keeps only
-// what the document itself shows: a quote is in it word for word, a figure is in its quote, a web address, a name and a
-// whole date are in the document, a theme is on the list. What is not there is left out and counted. A record with no
-// source or no claim left is refused.
+// what the document itself shows. A quote is in the document word for word. A claim, a figure, an event, a relationship,
+// a cause and a piece of counter-evidence each rest on a quote of their own, and that quote holds their names, figures
+// and dates and most of their other words. Everything else (the question, the answer, a role, an open question) is held
+// to the whole document, a web address is one the document gives, and a theme is on the list. What is not there is left
+// out and counted. A record with no source or no claim left is refused. api/_researchWords.ts compares the words.
+//
+// This is not proof that a sentence is right: no plain code can show that words mean what the sentence says. The quote of
+// each kept line is stored beside the record (research_records.quotes) for the person who reads the trial.
 //
 // checkRecord and readRecord are a port of ai-observatory src/research/record.ts, which reads the block. The two must
 // agree, or a record passes here and is set aside there: tests/control-plane/research-records.test.ts runs the same
 // examples as that repository's own test.
+
+import { DENIAL, FALL, fault, givesPeriod, groundOf, HEDGE, isDay, measured, plainly, RISE, UNSURE, type Ground } from './_researchWords.js'
 
 export const RECORD_SCHEMA = 'research-record/1'
 /** The theme ids of ai-observatory config/research-themes.json, version research-themes/1. */
@@ -57,9 +64,6 @@ const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
 const obj = (v: unknown): Obj => (v && typeof v === 'object' ? v as Obj : {})
 const among = <T extends readonly string[]>(options: T, v: unknown): One<T> | null => ((options as readonly unknown[]).includes(v) ? v as One<T> : null)
 
-export function isDay(v: unknown): v is string {
-  return typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) && Number.isFinite(Date.parse(v)) && new Date(v).toISOString().slice(0, 10) === v
-}
 export function isStamp(v: unknown): v is string {
   return typeof v === 'string' && isDay(v.slice(0, 10)) && /^.{10}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?(?:Z|[+-](?:0\d|1[0-4]):[0-5]\d)$/.test(v) && Number.isFinite(Date.parse(v))
 }
@@ -203,96 +207,57 @@ export const blockOf = (record: unknown): string => `\n\n\`\`\`json research-rec
 
 // ── A model's answer held to the document ───────────────────────────────────────────────────────────────────────────
 
-const flat = (s: string) => s.replace(/\s+/g, ' ').trim()
-/** Words alone: no bold, no code marks, straight quotation marks, plain dashes and single spaces. A quote is compared on
- *  its words, because a model copies "**$4.1 billion**" as "$4.1 billion" and writes its own kind of dash. */
-const plainly = (s: string) => flat(s.replace(/[*`\u0000-\u0008\u200b-\u200d\ufeff]/g, '').replace(/[\u2018\u2019\u201a\u2032]/g, "'").replace(/[\u201c\u201d\u201e\u2033]/g, '"').replace(/[\u2010-\u2015\u2212]/g, '-'))
-const LETTER = /[\p{L}\p{N}]/u
-const SCALE: Record<string, number> = { thousand: 1e3, k: 1e3, million: 1e6, mn: 1e6, m: 1e6, billion: 1e9, bn: 1e9, b: 1e9, trillion: 1e12, tn: 1e12 }
-const FIGURE = /(\d[\d,]*(?:\.\d+)?)(?:[\s-]*(thousand|million|billion|trillion|bn|mn|tn|m|b|k)(?![\p{L}\p{N}]))?/giu
-/** What may not follow a quote that ends in a figure: more of the figure, or its scale. */
-const FIGURE_GOES_ON = /^(?:[.,]?\d|[\s-]*(?:thousand|million|billion|trillion|bn|mn|tn|m|b|k)(?![\p{L}\p{N}])|\s*(?:%|per ?cent))/iu
-const ADDRESS_GOES_ON = /^(?:\/?[\w%&=#?~+@-]|\/\/|[.,:;!*'()]+[\w%/])/
-const MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']
-const MONTH = '(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?'
-
-const times = (a: number, b: number) => Number((a * b).toPrecision(15))
-const inFull = (m: RegExpMatchArray) => times(Number(m[1].replace(/,/g, '')), SCALE[(m[2] ?? '').toLowerCase()] ?? 1)
-/** Every figure in full: "$4.1 billion" is 4,100,000,000 and never 4.1. */
-const figuresIn = (text: string): number[] => [...text.matchAll(FIGURE)].map(inFull)
-/** What a unit multiplies its figure by: "usd billion" by a billion. A scale after "per" belongs to the unit. */
-const scaleOf = (unit: string): number => unit.toLowerCase().split(/\bper\b|\//)[0].split(/[^a-z]+/).reduce((n, w) => (w.length > 1 ? n * (SCALE[w.replace(/s$/, '')] ?? 1) : n), 1)
-
-const PERCENT = /^\s*(?:%|per ?cent)/i
-/** How a quote shows each currency. Any other code must be in the quote itself. */
-const MONEY: Record<string, RegExp> = { USD: /\busd\b|(?<![a-z])(?:us)?\$|dollar/i, EUR: /€|\beur|\beuros?\b/i, GBP: /£|\bgbp\b|\bpounds?\b|sterling/i, JPY: /¥|\bjpy\b|\byen\b/i, CNY: /¥|\bcny\b|\brmb\b|yuan|renminbi/i, INR: /₹|\binr\b|rupee/i }
-/** Whether a quote holds this figure: the value in the unit's scale, a percentage as one, and money in its currency. */
-function quoted(quote: string, value: number, unit: string, currency: string | null): boolean {
-  const full = times(value, scaleOf(unit)), percent = /%|per ?cent/i.test(unit)
-  const money = [currency ?? '', ...unit.split(/[^A-Za-z]+/)].map(w => w.toUpperCase()).filter((w, i) => w && (i === 0 || MONEY[w]))
-  return [...quote.matchAll(FIGURE)].some(m => inFull(m) === full && PERCENT.test(quote.slice(m.index + m[0].length)) === percent)
-    && money.every(code => (MONEY[code] ?? new RegExp(`\\b${code.replace(/[^A-Z]/g, '')}\\b`, 'i')).test(quote))
-}
-
-/** Every whole date a text writes out: 2026-10-20, 20 October 2026 or October 20, 2026. */
-function daysIn(text: string): Set<string> {
-  const out = new Set<string>()
-  const add = (y: string, m: number, d: string) => { const day = `${y}-${String(m).padStart(2, '0')}-${d.padStart(2, '0')}`; if (isDay(day)) out.add(day) }
-  const month = (m: string) => MONTHS.indexOf(m.toLowerCase()) + 1
-  for (const m of text.matchAll(/(?<!\d)((?:19|20)\d\d)[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)/g)) add(m[1], Number(m[2]), m[3])
-  for (const m of text.matchAll(new RegExp(`(?<!\\d)(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${MONTH},? ((?:19|20)\\d\\d)(?!\\d)`, 'gi'))) add(m[3], month(m[2]), m[1])
-  for (const m of text.matchAll(new RegExp(`\\b${MONTH} (\\d{1,2})(?:st|nd|rd|th)?,? ((?:19|20)\\d\\d)(?!\\d)`, 'gi'))) add(m[3], month(m[1]), m[2])
-  return out
-}
-
-/** Whether the text has these words whole, never the middle of a longer word or figure. */
-function holds(text: string, phrase: string): boolean {
-  if (!phrase) return false
-  const first = LETTER.test(phrase[0]), last = LETTER.test(phrase[phrase.length - 1])
-  for (let at = text.indexOf(phrase); at >= 0; at = text.indexOf(phrase, at + 1)) {
-    const before = text.slice(Math.max(0, at - 2), at), after = text.slice(at + phrase.length, at + phrase.length + 12)
-    const cutBefore = first && (LETTER.test(before.slice(-1)) || (/^\d/.test(phrase) && /\d[.,]$/.test(before)))
-    const cutAfter = last && (LETTER.test(after[0] ?? '') || (/\d$/.test(phrase) && FIGURE_GOES_ON.test(after)))
-    if (!cutBefore && !cutAfter) return true
-  }
-  return false
-}
-
-/** Why something was left out, and how many times. Counts only: never a word of the document. */
-export type Dropped = Partial<Record<'quotes' | 'figures' | 'links' | 'dates' | 'themes' | 'names' | 'format' | 'parts', number>>
-type Part = Omit<ResearchRecord, 'id' | 'title' | 'week' | 'day' | 'series' | 'idea_id' | 'researched_at' | 'bucket' | 'links_to' | 'question' | 'answer'> & { question: string | null; answer: string | null }
+/** Why something was left out, and how many times. Counts only: never a word of the document. `sense` is a sentence that
+ *  says something else than the words it rests on. */
+export type Dropped = Partial<Record<'quotes' | 'figures' | 'links' | 'dates' | 'themes' | 'names' | 'sense' | 'format' | 'parts', number>>
+type Part = Omit<ResearchRecord, 'id' | 'title' | 'week' | 'day' | 'series' | 'idea_id' | 'researched_at' | 'bucket' | 'links_to' | 'question' | 'answer' | 'claims' | 'events'>
+  & { question: string | null; answer: string | null; claims: (RClaim & { quote: string })[]; events: (REvent & { quote: string })[] }
 
 /** One document, ready to be asked what it holds. */
-export function documentOf(text: string) {
-  const plain = plainly(text), whole = flat(text), lower = plain.toLowerCase(), figures = new Set(figuresIn(plain)), days = daysIn(plain)
-  return {
-    quote: (q: string) => q.split(' ').length >= 3 && holds(plain, q),
-    name: (n: string) => holds(lower, n.toLowerCase()),
-    figures: (said: string) => figuresIn(said).every(f => figures.has(f)),
-    day: (d: string) => days.has(d),
-    year: (d: string) => figures.has(Number(d.slice(0, 4))),
-    link: (url: string) => {
-      if (!/^https?:\/\/\S+$/i.test(url) || url.length > 2048) return false
-      const bare = url.replace(/\/+$/, '')
-      for (let at = whole.indexOf(bare); at >= 0; at = whole.indexOf(bare, at + 1)) if (!ADDRESS_GOES_ON.test(whole.slice(at + bare.length, at + bare.length + 8))) return true
-      return false
-    },
-  }
+export const documentOf = (text: string): Ground => groundOf(plainly(text), text)
+/** Whether these are words of the document, three at least, and neither end cuts a word or a figure in two. */
+export const isQuote = (doc: Ground, q: string): boolean => q.split(' ').length >= 3 && doc.holds(q)
+
+/** The words that say each kind of relationship, and for those with two sides that differ, the words after which the
+ *  first side is named last: "Lampworks, owned by Copperfield". */
+const SAYS: Record<One<typeof RELATION_KINDS>, [says: RegExp, turned?: RegExp]> = {
+  invests_in: [/\b(?:invest|stake|shares? in|back(?:s|ed|ing|er)|fund|rais|put .* into)/i, /\b(?:by|from)\b/i],
+  supplies: [/\b(?:suppl|sell|sold|provid|deliver|ship|mak(?:es|ing)|made|build|built)/i, /\b(?:by|from)\b/i],
+  buys_from: [/\b(?:buy|bought|purchas|order|paid|pay|rent|leas|customer|spen[dt])/i, /\bby\b/i],
+  competes_with: [/\b(?:compet|rival|against|versus)/i],
+  owns: [/\b(?:own(?:s|ed|er|ing)?\b|acqui|subsidiar|parent|majority|takeover|took over)/i, /\bby\b/i],
+  regulates: [/\b(?:regulat|fin(?:es|ed|ing)\b|rule[sd]?\b|ban|approv|licen[sc]|investigat|order)/i, /\bby\b/i],
+  sues: [/\b(?:su(?:e[sd]?|ing)\b|lawsuit|court|complaint|litigation)/i, /\bby\b/i],
+  partners_with: [/\b(?:partner|together|alliance|jointly|joint venture|team|agreement|deal|work(?:s|ed|ing)? with)/i],
+  finances: [/\b(?:financ|lend|lent|loan|borrow|fund|credit|debt|back(?:s|ed|ing|er))/i, /\b(?:by|from)\b/i],
+  hires_from: [/\b(?:hir|poach|recruit|join|left)/i, /\bby\b/i],
+  licenses_to: [/\blicen[sc]/i, /\b(?:by|from)\b/i],
 }
-type Document = ReturnType<typeof documentOf>
+/** Whether a quote says that one side stands in this relationship to the other, and not the other way round. */
+function relates(quote: string, from: string, to: string, kind: One<typeof RELATION_KINDS>): boolean {
+  const [says, turned] = SAYS[kind], low = quote.toLowerCase(), a = low.indexOf(from.toLowerCase()), b = low.indexOf(to.toLowerCase())
+  if (a === b || !says.test(quote) || DENIAL.test(quote) || HEDGE.test(quote)) return false
+  return !turned || (a < b) !== turned.test(quote.slice(Math.min(a, b), Math.max(a, b)))
+}
 
 /** What one answer says that the document shows. Everything else is left out and counted in `dropped`. */
-function checkedPart(doc: Document, raw: Obj, dropped: Dropped): Part {
+function checkedPart(doc: Ground, raw: Obj, dropped: Dropped): Part {
   const off = (why: keyof Dropped): null => { dropped[why] = (dropped[why] ?? 0) + 1; return null }
   const own = (v: unknown): string | null => (typeof v === 'string' ? plainly(v) || null : null)
-  /** The model's own words: kept when every figure in them is in the document. */
-  const said = (v: unknown): string | null => { const s = own(v); return !s ? null : doc.figures(s) ? s : off('figures') }
-  const quote = (v: unknown): string | null => { const s = own(v); return !s ? null : doc.quote(s) ? s : off('quotes') }
-  const name = (v: unknown): string | null => { const s = own(v); return !s ? null : doc.name(s) ? s : off('names') }
-  const link = (v: unknown): string | null => { const s = words(v); return !s ? null : doc.link(s) ? s : off('links') }
-  /** A whole date counts only when the document writes it out. A period or an as-of day may be worked out from "the third
-   *  quarter of 2026", so there the year must be in the document. */
-  const date = (v: unknown, written = true): string | null => { const s = words(v); return !s ? null : isDay(s) && (written ? doc.day(s) : doc.year(s)) ? s : off('dates') }
+  /** The model's own words, held to the quote they rest on, or to the whole document. */
+  const said = (v: unknown, on: Ground = doc, as: Parameters<typeof fault>[2] = on === doc ? 'document' : 'quote'): string | null => {
+    const s = own(v), why = s && fault(s, on, as)
+    return why ? off(why) : s
+  }
+  const quote = (v: unknown): string | null => { const s = own(v); return !s ? null : isQuote(doc, s) ? s : off('quotes') }
+  /** A quote something rests on, so one that is missing is counted too. */
+  const basis = (v: unknown): Ground | null => { const s = own(v); return s && isQuote(doc, s) ? groundOf(s) : off('quotes') }
+  const name = (v: unknown, on: Ground = doc): string | null => { const s = own(v); return !s ? null : on.holds(s, true) ? s : off('names') }
+  const link = (v: unknown): string | null => { const s = words(v); return !s ? null : doc.link(s) ?? off('links') }
+  /** A whole date counts only when it is written out. */
+  const date = (v: unknown, on: Ground = doc): string | null => { const s = words(v); return !s ? null : isDay(s) && on.dates.has(s) ? s : off('dates') }
+  /** A period or an as-of day may be the edge of a month, a quarter or a year that the document names. */
+  const period = (v: unknown): string | null => { const s = words(v); return !s ? null : isDay(s) && givesPeriod(doc, s) ? s : off('dates') }
   const each = <T>(v: unknown, read: (o: Obj) => T | null): T[] => list(v).flatMap(x => read(obj(x)) ?? [])
   const site = new Map<string, string>()
 
@@ -304,45 +269,63 @@ function checkedPart(doc: Document, raw: Obj, dropped: Dropped): Part {
   })
   const cited = (v: unknown) => [...new Set(list(v).flatMap(s => words(s) ?? []))].filter(s => site.has(s))
   const source = (v: unknown): string | null => { const s = words(v); return s && site.has(s) ? s : off('links') }
+  /** Every company the answer names, so that one's figure is never given to another. */
+  const companies = [...list(raw.entities).flatMap(e => (obj(e).kind === 'company' ? own(obj(e).name) ?? [] : [])), ...list(raw.numbers).flatMap(n => own(obj(n).entity) ?? []), ...list(raw.relationships).flatMap(e => [own(obj(e).from) ?? [], own(obj(e).to) ?? []].flat())]
+  const alike = (a: string, b: string) => { const [x, y] = [a.toLowerCase(), b.toLowerCase()]; return x.includes(y) || y.includes(x) }
   return {
-    question: said(raw.question),
-    // A sentence of the answer with a figure the document does not have is left out of it.
+    question: said(raw.question, doc, 'question'),
+    // A sentence of the answer that the document does not bear out is left out of it.
     answer: (own(raw.answer) ?? '').split(/(?<=[^.\s]{2}[.!?]) (?=\p{Lu})/u).flatMap(s => said(s) ?? []).join(' ') || null,
     sectors: list(raw.sectors).flatMap(s => own(s) ?? []).filter(s => s.length <= 40),
     themes: [...new Set(list(raw.themes).flatMap(t => among(THEMES, t) ?? off('themes') ?? []))],
     sources,
-    claims: each(raw.claims, (c): RClaim | null => {
-      const text = said(c.text), kind = among(CLAIM_KINDS, c.kind), from = cited(c.sources)
-      if (!text || !quote(c.quote)) return null
+    claims: each(raw.claims, c => {
+      const on = basis(c.quote), text = on && said(c.text, on), kind = among(CLAIM_KINDS, c.kind), from = cited(c.sources)
+      if (!on || !text) return null
       if (!kind) return off('format')
-      // "Verified" is two sites that say it. One site is one source, and none is none, whatever the answer calls it.
+      // "Verified" is two sites that say it. One site is one source, and none is none, whatever the answer calls it. What
+      // may be so, or is said to be so, is settled by no number of them.
       const sites = new Set(from.map(s => site.get(s))).size
-      const status = c.status === 'disputed' ? 'disputed' : sites > 1 && c.status === 'verified' ? 'verified' : sites ? 'single_source' : 'unverified'
-      return { id: '', text, kind, status, sources: from, as_of: date(c.as_of, false), counter: said(c.counter) }
+      const status = c.status === 'disputed' ? 'disputed' : !sites || (kind === 'fact' && UNSURE.test(text)) ? 'unverified' : sites > 1 && c.status === 'verified' ? 'verified' : 'single_source'
+      return { id: '', text, kind, status, sources: from, as_of: period(c.as_of), counter: said(c.counter), quote: on.text }
     }),
     numbers: each(raw.numbers, (n): RNumber | null => {
-      const q = quote(n.quote), entity = name(n.entity), from = source(n.source), unit = own(n.unit), metric = said(n.metric), currency = own(n.currency), basis = among(BASES, n.basis)
-      if (!q || !entity || !from) return null
-      if (!unit || !metric || !basis || typeof n.value !== 'number') return off('format')
-      if (!quoted(q, n.value, unit, currency)) return off('figures')
-      return { id: '', entity, metric, value: n.value, unit, currency, period_start: date(n.period_start, false), period_end: date(n.period_end, false), basis, source: from, quote: q }
+      const on = basis(n.quote), entity = on && name(n.entity, on), from = entity && source(n.source), unit = own(n.unit), metric = own(n.metric), how = among(BASES, n.basis)
+      if (!on || !entity || !from) return null
+      if (!unit || !metric || !how || typeof n.value !== 'number') return off('format')
+      const money = measured(on, n.value, unit, own(n.currency))
+      if (money === null) return off('figures')
+      if (companies.some(c => !alike(c, entity) && on.holds(c, true) && !metric.toLowerCase().includes(c.toLowerCase()))) return off('names')
+      // "Revenue fell 5%" is not revenue of 5%, nor growth of 5%, and a figure that is only expected was not observed.
+      const turns = FALL.test(on.text) !== FALL.test(metric) || (/%|per ?cent/i.test(unit) && RISE.test(on.text) !== RISE.test(metric))
+      if (turns || DENIAL.test(on.text) || (how === 'observed' && HEDGE.test(on.text))) return off('sense')
+      if (!said(metric, on, 'measure')) return null
+      return { id: '', entity, metric, value: n.value, unit, currency: money || null, period_start: period(n.period_start), period_end: period(n.period_end), basis: how, source: from, quote: on.text }
     }),
     entities: each(raw.entities, (e): REntity | null => { const n = name(e.name); return n ? { name: n, kind: among(ENTITY_KINDS, e.kind), role: said(e.role) } : null }),
-    events: each(raw.events, (e): REvent | null => {
-      const day = date(e.date), what = said(e.what), from = source(e.source)
-      return day && what && from ? { date: day, what, entities: list(e.entities).flatMap(x => name(x) ?? []), source: from } : null
+    events: each(raw.events, e => {
+      const on = basis(e.quote), day = on && date(e.date, on), what = on && day && said(e.what, on), from = what && source(e.source)
+      return on && day && what && from ? { date: day, what, entities: list(e.entities).flatMap(x => name(x, on) ?? []), source: from, quote: on.text } : null
     }),
     relationships: each(raw.relationships, (e): RRelation | null => {
-      const from = name(e.from), to = name(e.to), kind = among(RELATION_KINDS, e.kind), by = source(e.source), q = quote(e.quote)
-      return from && to && by && q ? (kind ? { from, to, kind, since: date(e.since), source: by, quote: q } : off('format')) : null
+      const on = basis(e.quote), from = on && name(e.from, on), to = on && from && name(e.to, on), by = to && source(e.source), kind = among(RELATION_KINDS, e.kind)
+      if (!on || !from || !to || !by) return null
+      if (!kind) return off('format')
+      return relates(on.text, from, to, kind) ? { from, to, kind, since: date(e.since, on), source: by, quote: on.text } : off('sense')
     }),
     whys: each(raw.whys, (w): RWhy | null => {
-      const why = said(w.why), answer = said(w.answer), status = among(WHY_STATUS, w.status)
-      const evidence = each(w.evidence, e => { const q = quote(e.quote), by = source(e.source); return q && by ? { source: by, quote: q } : null })
-      return why && answer && status && (evidence.length || status === 'open') ? { n: 0, why, answer, status, evidence, counter: said(w.counter) } : null
+      const why = said(w.why, doc, 'question'), status = among(WHY_STATUS, w.status)
+      const evidence = each(w.evidence, e => { const on = basis(e.quote), by = source(e.source); return on && by ? { source: by, quote: on.text } : null })
+      if (!why || !status) return null
+      if (!evidence.length && status !== 'open') return off('quotes')
+      const answer = said(w.answer, evidence.length ? groundOf(evidence.map(e => e.quote).join(' | ')) : doc)
+      return answer ? { n: 0, why, answer, status, evidence, counter: said(w.counter) } : null
     }),
-    counter_evidence: each(raw.counter_evidence, (c): RCounter | null => { const text = said(c.text); return text ? { text, sources: cited(c.sources), strength: among(STRENGTHS, c.strength) } : null }),
-    open_questions: list(raw.open_questions).flatMap(q => said(q) ?? []),
+    counter_evidence: each(raw.counter_evidence, (c): RCounter | null => {
+      const on = basis(c.quote), text = on && said(c.text, on)
+      return text ? { text, sources: cited(c.sources), strength: among(STRENGTHS, c.strength) } : null
+    }),
+    open_questions: list(raw.open_questions).flatMap(q => said(q, doc, 'question') ?? []),
     watch: each(raw.watch, (w): RWatch | null => {
       const signal = said(w.signal), by = date(w.check_by)
       return signal && by ? { signal, why: said(w.why), check_by: by, source_url: link(w.source_url) } : null
@@ -392,7 +375,9 @@ function joined(parts: Part[]): Part {
   }
 }
 
-export type Accepted = { ok: true; record: ResearchRecord & { schema: typeof RECORD_SCHEMA }; dropped: Dropped } | { ok: false; why: string; dropped: Dropped }
+/** `quotes` is the quote each kept claim (c1), figure (n1), event (e1) and relationship (r1) rests on. The record itself
+ *  has no place for a claim's or an event's. */
+export type Accepted = { ok: true; record: ResearchRecord & { schema: typeof RECORD_SCHEMA }; quotes: Record<string, string>; dropped: Dropped } | { ok: false; why: string; dropped: Dropped }
 
 /** One record from a model's answers about the parts of a text, or why there is none. What is known about the document
  *  (its id, its title, its date) is given here and never taken from an answer. */
@@ -407,6 +392,8 @@ export function fromAnswers(text: string, answers: unknown[], about: { id: strin
   if (read.status !== 'ok') return no('the_reader_refuses_it')
   if (read.aside.length) dropped.format = (dropped.format ?? 0) + read.aside.length
   const record = { schema: RECORD_SCHEMA, ...read.record } as const
+  const numbered = (letter: string, of: { quote: string | null }[]) => of.map((x, i) => [`${letter}${i + 1}`, x.quote ?? ''])
+  const quotes = Object.fromEntries([...numbered('c', said.claims), ...numbered('n', said.numbers), ...numbered('e', said.events), ...numbered('r', said.relationships)])
   // The last look is the reader's own, at the document as it will be served.
-  return readRecord(text + blockOf(record)).status === 'ok' ? { ok: true, record, dropped } : no('the_reader_refuses_it')
+  return readRecord(text + blockOf(record)).status === 'ok' ? { ok: true, record, quotes, dropped } : no('the_reader_refuses_it')
 }
