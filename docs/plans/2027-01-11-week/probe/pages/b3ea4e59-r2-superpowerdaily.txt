@@ -1,0 +1,295 @@
+SDSuperpower DailyLatestBriefingVideosPodcastGamesEvents
+Swipe
+
+Superpower Daily
+
+Your reading space
+Sign inNotifications
+Explore
+LatestBriefingVideosPodcastGamesEventsSwipe storiesExploreAI Time AuditSuperpower LabTop this weekSignal trackersOriginal research
+More from us
+SubscribeAdvertiseSuperpower ChatGPTSnipmanWFH.teamSuperpower Daily New TabContact
+
+SwipeSwipe
+
+Home
+
+/Latest
+
+/Tools
+
+/MIT researchers use AI to design defects for better superconducting magnets
+
+MIT researchers use AI to design defects for better superconducting magnets
+
+The system searches for useful imperfections in superconducting films. Its gains remain computational, with experiments on the proposed materials still pending.
+
+Published Dec 31, 2026, 8:33 AM PST2 min readSources include news.mit.edu
+MIT researchers use AI to design defects for better superconducting magnetsMingda LiNewtonBowen YuMouyang ChengQiwei Wan
+Follow Saeed on LinkedIn
+
+Ask about this story
+Powered by OpenAI
+
+Listen to this story
+
+The audio brief
+
+About 1:34
+
+0:001:34
+
+1x
+
+ Read transcript
+MIT researchers used AI to arrange defects in simulated superconducting films, raising current density nearly 50% versus a defect-free material. That could help magnets carry more current, including in fusion systems.
+
+The study, published December 31, 2026, in the journal Newton, focused on critical current density: the maximum current a material can carry per unit area while remaining superconducting. Defects can pin magnetic vortices in place, preventing their movement from dissipating energy. But defects can also undermine superconductivity, so their number and placement matter.
+
+The AI tested changes to a simulated thin film, adding, removing or repositioning defects. It learned from the results over a few hundred rounds, while a separate machine-learning model predicted outcomes to speed up that feedback.
+
+There’s another important comparison: the best arrangement produced 15 times the maximum current density of randomly placed defects. That is not the same baseline as the nearly 50% gain, which was measured against a film with no defects.
+
+For fusion, carrying more current could mean stronger magnetic fields to confine plasma. The researchers also point to possible uses in particle accelerators and medical imaging equipment. But those are potential applications, not demonstrated results. The proposed defect patterns have not yet been experimentally tested, and incorporating them during magnet production remains an idea. The next key question is whether fabricated materials can reproduce the gains seen in simulation.
+
+Story brief
+3 key points
+
+In a study published December 31, 2026, MIT researchers used reinforcement learning to find defect patterns that raised simulated superconducting-film current density nearly 50% over a defect-free baseline. The approach could help materials teams develop stronger magnets, with potential benefits for fusion systems and other equipment. But the candidates have not been experimentally tested, so whether the gains hold in fabricated materials—and can be used in magnets—remains unknown.
+
+01
+Against randomly arranged defects, the best simulated arrangement delivered 15 times the maximum current density; that comparison uses a different baseline than the nearly 50% gain.
+
+02
+The AI could add, remove or reposition defects, and it found promising patterns over a few hundred rounds of simulation.
+
+03
+A separate machine-learning model predicted simulation outcomes to speed up the reinforcement-learning search.
+
+MIT researchers used AI to arrange tiny defects in simulated superconducting films, raising the maximum current density by nearly 50% over a defect-free material. The finding points toward a way to improve materials for powerful magnets, including those used in fusion research. But the result is computational: the newly designed materials still await experimental testing.
+
+The work appeared December 31, 2026, in the journal Newton. Co-lead authors Mouyang Cheng, Qiwei Wan and Bowen Yu worked with a team including MIT associate professor Mingda Li. Their target was critical current density—the maximum current per unit area a material can carry while remaining superconducting.
+
+A different baseline, a larger gain
+
+Against random defect configurations, the researchers reported simulated maximum current density 15 times higher. That comparison measures the benefit of arranging defects carefully; the nearly 50% gain uses a defect-free material as its baseline.
+
+For fusion, the attraction is the link between current density and magnetic strength. Higher current density can generate a stronger magnetic field to confine the reactor’s plasma fuel. Increasing the current superconducting magnets can carry could help reduce the size and cost of fusion reactors, particle accelerators and advanced medical imaging machines.
+
+How the AI searched for useful imperfections
+
+Certain defects hold magnetic vortices in place. Without that restraint, the vortices can move, dissipating energy and limiting how much current the material carries. Defects can also harm superconductivity, so their type, concentration and arrangement matter.
+
+The researchers paired an established superconductivity model, called time-dependent Ginzburg-Landau simulations, with reinforcement learning. In this form of AI training, an agent tries actions, receives feedback and adjusts its strategy to improve a chosen result. Here, the reward was higher critical current density.
+
+Its available moves were concrete: add a defect, remove one or change its position in a superconducting thin film. Over a few hundred rounds of proposing and evaluating arrangements, the trained system identified defect concentrations and spatial relationships that improved the simulated current density.
+
+The team also trained a separate machine-learning model to predict simulation outcomes, accelerating the training process. That gave AI two roles in the work: searching for promising arrangements and speeding up the feedback used to learn which changes helped.
+
+The researchers also see a possible manufacturing use: incorporating helpful defects as superconducting magnets are produced. That remains a proposed application. Their stated aim is to make the computational search complement other researchers’ experimental work, giving materials scientists better candidates to investigate.
+
+Explainer
+
+How can imperfections help a superconducting magnet carry more current?
+
+Carefully arranged imperfections can help a superconducting magnet carry more current by holding magnetic vortices in place, preventing motion that dissipates energy and limits current. MIT researchers used AI to find defect arrangements that raised the maximum current density in simulated superconducting films by nearly 50% compared with a defect-free material. The proposed materials have not yet been tested experimentally.
+
+The useful distinction is not simply perfect versus imperfect material. Defects can also harm superconductivity, so the challenge is to find a type, concentration and arrangement that restrains vortices without undermining the property the magnet needs.
+
+Why placement matters
+
+Critical current density is the maximum current per unit area a material can carry while remaining superconducting. Certain defects act as anchors for magnetic vortices. By keeping those vortices from moving, a useful arrangement can increase that limit.
+
+This explains why adding more defects is not automatically better. Removing a harmful defect or repositioning an existing one can be part of the search, rather than simply adding imperfections everywhere. The researchers’ AI could perform all three actions: add, remove or move a defect.
+
+What the two reported gains mean
+
+The researchers reported two comparisons: nearly 50% higher maximum current density than a defect-free material, and 15 times higher than random defect configurations. These are different baselines, not interchangeable descriptions of the improvement.
+
+For illustration only, if a defect-free film carried 100 units of current per unit area, a nearly 50% improvement would put the optimized film near 150 units—not 1,500. The 15-times result instead shows how much careful arrangement improved on the random configurations used in the simulations. It does not mean the optimized material carried 15 times more than the defect-free material.
+
+From simulated films to stronger magnets
+
+The team paired superconductivity simulations with reinforcement learning, rewarding the AI for higher critical current density. Over a few hundred rounds, it identified useful defect concentrations and spatial relationships. A separate machine-learning model accelerated training by predicting simulation outcomes.
+
+Higher current density can generate stronger magnetic fields, which could help confine fusion plasma and reduce the size and cost of machines using superconducting magnets. But the immediate result is a set of computationally promising arrangements for experimental researchers to investigate—not a demonstrated improvement in a manufactured magnet.
+
+AI-powered approach could unlock more powerful magnets for fusion energy
+
+Sources
+
+news.mit.eduAI-powered approach could unlock more powerful magnets for fusion energy
+
+By Superpower Daily Editorial DeskCoverage methodology
+
+Take a puzzle break
+
+Circuit
+
+Turn the tiles. Light it all up.
+
+2–4 min
+Play Circuit
+Explore all 18 games
+
+Loading discussion...
+
+Loading top stories...
+
+Take a puzzle break
+
+Circuit
+
+Turn the tiles. Light it all up.
+
+2–4 min
+Play Circuit
+Explore all 18 games
+
+Reading progress
+
+In this story
+
+0%
+
+Share
+
+Share
+
+Ask about this story
+Chat here on Superpower Daily · Powered by OpenAI
+
+Read with your agent
+
+Read with your agent
+Answered in this articleHow can imperfections help a superconducting magnet carry more current?Pick a question, then choose an app.Why do the two comparisons show such different gains?How does the AI choose which defects to change?
+ChatGPTOpen chatClaudeOpen chatGeminiCopy & open
+
+Copy promptUse any AI app
+
+Share
+
+SDSuperpower Daily
+The daily AI market read for people tracking models, products, startups, policy, tools, business, and culture.
+
+Join 350k readers
+
+Newsletter frequency
+DailyThe essential AI briefing every weekday morning.WeeklyThe Monday briefing, once a week.
+
+Subscribe
+
+Read
+
+HomeBriefingLive coverageEvent guidesInteractive guidesExploreLatest storiesPodcastVideosTop this weekTop this month
+
+Explore coverage
+
+ModelsProductsToolsStartupsBusinessInfrastructurePolicyCulture
+
+Directories & data
+
+CompaniesModel directoryProduct directoryAI tool directoryCompareAI Time AuditSignal trackersAI SurveysAI Pulse
+
+Superpower
+
+Superpower ChatGPTSnipmanWFH.teamSuperpower Daily New TabBayBold · Web designGamesCouchZoo · Party gamesSuperpower Lab
+
+Connect
+
+XLinkedInDiscordYouTubeRSSPrefer us
+on Google
+
+AboutAuthorsEditorial standardsPress credentialsFAQContactAccountProSponsorshipIntroduce your AI startup
+
+2026 Superpower Daily. All rights reserved.
+TermsPrivacy
+
+Built for the AI economy.
+
+YOUR READING SPACE
+Notifications
+
+PewDiePie releases a downloadable AI assistant with web search...Pentagon records reveal no-bid SpaceX agreement with a $2.84 bi...Agnes’s AI weights take less storage than Neo-Lite’s despite a...Amodei backs chip-export controls as a way to buy time for AI s...Meta releases song-separation AI with a smaller model it says r...Researchers find serious grading flaws across 15 AI agent bench...PewDiePie releases a downloadable AI assistant with web search...Pentagon records reveal no-bid SpaceX agreement with a $2.84 bi...Agnes’s AI weights take less storage than Neo-Lite’s despite a...Amodei backs chip-export controls as a way to buy time for AI s...Meta releases song-separation AI with a smaller model it says r...Researchers find serious grading flaws across 15 AI agent bench...
+
+Mingda LiNewtonBowen YuMouyang ChengQiwei Wan
+
+Read nextResearchers find serious grading flaws across 15 AI agent benchmarks
+
+Reader ranked
+
+Top stories
+
+Live
+
+TodayThis weekThis month
+
+01Nova robot dog undergoes care-home trials with fall prevention as its goalProducts / 2 min
+
+02Bitcoin mining difficulty falls year over year for the first time as miners shift to AIInfrastructure / 2 min
+
+03Arcee releases two downloadable AI models for developers to fine-tuneModels / 3 min
+
+Related coverage
+
+Continue reading
+
+View all stories
+
+Tools
+
+Researchers find serious grading flaws across 15 AI agent benchmarks
+
+8 hours ago2 min
+
+Infrastructure
+
+AI-assisted chip matches 458,752 reference values, researchers report
+
+Yesterday3 min
+
+Culture
+
+Eight AI tools cited one data-center article in Five Blocks study
+
+15 hours ago3 min
+
+MIT researchers use AI to design defects for better superconducting magnets | Superpower Daily
+
+Reader controls
+
+Mute Hide this reader’s comments and stop reply notifications across stories.Block Also prevent direct replies and Helpful votes between you. Public comments remain readable when signed out.
+You can undo either choice under Hidden readers in any story discussion.
+
+ Discussion
+0 comments
+
+Join the conversation
+
+Should AI simulations determine which materials get tested in the lab?
+
+Explain how much influence you would give simulated results.
+
+Add your perspective
+
+Public name or nicknameYour comment0 / 3,000
+Images (optional)
+Add up to two screenshots or examples (JPG, PNG, WebP; 5 MB each). Explain what they show and how they relate to the story in at least 10 words. Remove private information. Images and visible text are checked before publication.
+
+Demo or example link (optional)
+Link directly to a video or code example on YouTube, Vimeo, Loom, GitHub, Gist, CodePen, CodeSandbox, or Hugging Face Spaces. Explain its connection to this story. No product pages, advertising, referral links, or website addresses in comments.
+
+Comments publish automatically after checks for abuse, repetition, and promotion. Repeated violations lead to temporary restrictions.
+
+Your name, comment, images, and demo link will be public when the comment passes automatic checks. Your email and individual poll choices stay private. Share work you have permission to share and disclose any affiliation.
+
+Loading discussion...Discussion guidelines
+
+Reader comments
+
+Newest comments first. Replies stay oldest first.
+
+Comment orderSort by
+New
+
+Be the first to share a perspective or an experience.

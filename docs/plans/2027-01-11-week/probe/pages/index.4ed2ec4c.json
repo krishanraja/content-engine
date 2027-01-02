@@ -1,0 +1,7 @@
+{
+  "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/": {"file": "4ed2ec4c-aws-blog.txt"},
+  "https://aws.amazon.com/bedrock/managed-agents-openai/": {"file": "4ed2ec4c-aws-product.txt"},
+  "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html": {"file": "4ed2ec4c-aws-docs.txt"},
+  "https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents.md": {"file": "4ed2ec4c-openai-bma.txt"},
+  "https://developers.openai.com/api/docs/guides/amazon-bedrock.md": {"file": "4ed2ec4c-openai-bedrock.txt"}
+}

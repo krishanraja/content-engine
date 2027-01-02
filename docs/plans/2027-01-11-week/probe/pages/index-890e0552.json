@@ -1,0 +1,35 @@
+{
+  "https://www.fool.com/earnings/call-transcripts/2026/12/17/accenture-acn-q1-2027-earnings-call-transcript/": {
+    "file": "890e0552-fool-acn-q1-2027.txt"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/12475099/filing-history": {
+    "file": "890e0552-ch-kpmg-filing-history.txt"
+  },
+  "https://find-and-update.company-information.service.gov.uk/company/12475099/filing-history/MzQ5NjU1NTkxOGFkaXF6a2N4/document?format=pdf&download=0": {
+    "unreadable": "scanned PDF accounts, no text layer"
+  },
+  "https://www.irishtimes.com/business/2026/02/06/kpmg-pressed-its-auditor-to-pass-on-ai-cost-savings": {
+    "file": "890e0552-irishtimes-kpmg-audit.txt"
+  },
+  "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU541110541110": {
+    "file": "890e0552-fred-ppi-lawyers.txt"
+  },
+  "https://www.thomsonreuters.com/en/institute/reports/law-firm-rates-report-2027": {
+    "file": "890e0552-tr-law-firm-rates-2027.txt"
+  },
+  "https://www.nber.org/papers/w33777": {
+    "file": "890e0552-nber-w33777.txt"
+  },
+  "https://www.siliconrepublic.com/enterprise/dont-just-rearrange-the-deck-chairs-dentons-david-kirton-on-legal-ai-economics": {
+    "file": "890e0552-siliconrepublic-kirton.txt"
+  },
+  "https://finance.yahoo.com/news/big-four-accounting-firms-bold-015348056.html": {
+    "file": "890e0552-yahoo-bigfour-kpmg.txt"
+  },
+  "https://www.onlycfo.io/p/ai-is-coming-for-audit-fees-kpmg": {
+    "file": "890e0552-onlycfo-kpmg-audit-fees.txt"
+  },
+  "https://www.verdantix.com/insights/blog/what-goes-around-comes-around--kpmg-s-ai-driven-fee-argument-raises-uncomfortable-questions-about-audit-pricing-models": {
+    "file": "890e0552-verdantix-kpmg-fee.txt"
+  }
+}

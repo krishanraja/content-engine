@@ -1,0 +1,7 @@
+{
+  "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html": {"unreadable": "nytimes.com returned 403 bot wall; fetch tool refused"},
+  "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/": {"file": "e8c48ef0-virginiabusiness.txt"},
+  "https://ibtimes.co.uk/spacex-used-claude-train-grok-report-1842020": {"file": "e8c48ef0-ibtimes.txt"},
+  "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm": {"file": "e8c48ef0-techtimes.txt"},
+  "https://www.anthropic.com/legal/commercial-terms": {"file": "e8c48ef0-anthropic-commercial-terms.txt"}
+}

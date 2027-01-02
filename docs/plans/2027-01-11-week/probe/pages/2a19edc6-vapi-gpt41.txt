@@ -1,0 +1,548 @@
+Migrating from GPT-4.1 | Vapi
+For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+Search
+/Ask AIWebsiteStatusSupportDashboard
+DocumentationAPI ReferenceMCPSDKsCLIWhat's New?Skip to navigation
+On this page
+GPT-4.1 deprecation
+What to do
+How to migrate to Sapien
+Prompt tips for Sapien
+Other models
+FAQs
+Scroll to top
+ResourcesMigrating from GPT-4.1
+Migrating from GPT-4.1
+Copy page
+OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch
+The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available.
+GPT-4.1 deprecation
+OpenAI is retiring several models on January 14, 2027. The affected models are:
+gpt-4.1, including gpt-4.1-2025-04-14
+gpt-4.1-mini, including gpt-4.1-mini-2025-04-14
+gpt-4o, including gpt-4o-2024-08-06 and gpt-4o-2024-11-20
+gpt-4o-mini, including gpt-4o-mini-2024-07-18
+What to do
+Sapien is in beta, so its behavior and recommended settings may change.
+If latency and intelligence matter for your assistant, consider Sapien, a model that Vapi builds and hosts.
+Sapien’s median time to first token is ~250 ms, around 50% faster than GPT-4.1 (~535 ms). On our voice-agent test suite it also scored higher than GPT-4.1 on intelligence, and it costs less.
+Sapien is available only in the US, where it is the default model for new assistants that would otherwise start on a GPT-4 model. If your organization uses its own OpenAI key, the default doesn’t change. Saved assistants keep their current model.
+To use Sapien, set these fields in your assistant’s model object:
+{
+ "model": {
+ "provider": "vapi",
+ "model": "sapien"
+ }
+}
+How to migrate to Sapien
+Use the migration guide to move your assistant to Sapien. Paste the migration starter prompt into your coding agent, such as Claude Code or Codex. The agent then uses Vapi’s migration skills to:
+Build a test suite from your real calls.
+Make a copy of your assistant on Sapien, with the prompt tips applied.
+Compare the copy with your live assistant.
+Your live assistant doesn’t change until you switch it yourself.
+Migration guide
+Move your assistant to Sapien with your coding agent and test it on a copy before you switch.
+Prompt tips for Sapien
+Prompt tips for Sapien
+Recommended settings and the prompt changes that help when moving assistants from GPT-4.1 to Sapien.
+Other models
+If Sapien doesn’t fit your assistant, use the prompt tips for 5.6 Terra and 6.1 Terra or 5.6 Luna and 6 Luna. The migration guide works the same way for each model.
+FAQs
+Will the migration change my live assistant?
+No. You test the new model on copies of your assistant, and you make the live model change yourself when you’re ready. For more information, see the migration guide.Which model should I start with?
+Start with Sapien, our recommended model. It responds with low latency and keeps the reasoning most assistants need, at a lower cost than GPT-4.1.What do the migration simulations not test?
+The simulations test only the model’s behavior, not interruptions, endpointing, latency, or voice. Check 5 to 20 core scenarios in voice before you roll out.Does the migration guide only work for GPT-4.1?
+The process works for any model change. Prompt tips currently exist only for moving from GPT-4.1 to Sapien, Terra, and Luna.Can I migrate a transient assistant or one with zero data retention?
+Yes. For these assistants, the migration-flow-map skill reads only the prompt and configuration instead of production calls.Are the model card's prompt changes enough on their own?
+Not always. The model cards cover the main changes found in testing, and your assistant may still need a few rounds of testing and prompt changes.
+Was this page helpful?
+YesNoEdit this page
+Previous
+Vapi model migration guide
+How to test and switch your assistant's model safely with your coding agent, for any model change
+NextBuilt with
+DocumentationAPI ReferenceMCPSDKsCLIWhat's New?
+Get started
+Build with your AI agent
+Introduction
+Phone calls
+Web calls
+Vapi Guides
+ComposerPre-release
+CLI quickstart
+Agent skills
+MCP server
+Config as code (GitOps)
+Path to production
+Assistants
+Quickstart
+SkillsBeta
+Configuration methods
+Conversation behavior
+Model configurations
+Versioning
+Model Intelligence
+GPT-LiveBeta
+Custom keywords
+Custom voices
+Custom transcriber
+Custom TTS
+Custom LLMs
+Examples
+Tools
+Built-in tools
+When to use API Request or Function tools
+API Request tool
+Function tools
+Transfer Call tool
+Hang Up tool
+Handoff tool
+Voicemail tool
+DTMF tool
+Send Text tool
+SIP Request tool
+Client-side tools (Web SDK)
+Knowledge bases
+MCP tools
+Integrations
+Static variables and aliases
+Tool messages
+Dynamic tool messages
+Tool rejection plan
+Argument encryption
+Troubleshoot tools
+Squads
+Quickstart
+Overview
+Handoff tool
+Passing data between assistants
+Examples
+Phone numbers
+Free Vapi number
+Inbound SMS
+Telephony integrations
+SIP integration
+Phone Number Hooks
+Vapi for CX
+Connect a phone line
+Calls
+Place calls
+In-call control
+Call end reasons
+Troubleshoot call errors
+Call insights
+Outbound Campaigns
+Overview
+Quickstart
+Advanced
+Chat
+Quickstart
+Streaming
+Non-streaming
+OpenAI compatibility
+Session management
+Variable substitution
+SMS chat
+Web widget
+Workflows
+Migrate to Squads
+Webhooks
+Setting server URLs
+Server events
+End-of-call report
+Spam call rejection
+Developing locally
+Server authentication
+Observability
+Evals
+Simulations
+Boards
+Structured outputs
+Scorecard
+Monitoring
+Logs
+Best practices
+Prompting guide
+Debugging voice agents
+Testing
+Resources
+FAQ
+Migrating from GPT-4.1
+Overview
+Migration guide
+GPT-4.1 to SapienBeta
+GPT-4.1 to Terra
+GPT-4.1 to Luna
+Billing
+How Vapi works
+Integrations
+Community
+Support
+Security and privacy
+Legal
+Build with your AI agent
+Introduction
+Phone calls
+Web calls
+Vapi Guides
+Composer
+CLI quickstart
+Agent skills
+Config as code (GitOps)
+Path to production
+Quickstart
+Skills
+Transient vs permanent configurations
+Assistant overrides
+Variables
+Multilingual support
+Personalization with user information
+Voice formatting plan
+Flush syntax
+Background messages
+Idle messages
+Assistant hooks
+Call timeout settings
+Keypad input settings
+End call phrases
+Background speech denoising
+Pronunciation dictionaries
+Email address reading
+Speech configuration
+Voice pipeline configuration
+Voice fallback configuration
+Transcriber fallback configuration
+Model fallback configuration
+OpenAI realtime speech-to-speech
+Provider keys
+Versioning
+Versioning assistants
+Versioning tools
+Versioning with assistants and tools
+Versioning with squads
+Traffic splitting
+Compare versions
+Traffic history
+Overview
+Model Presets
+Performance metrics
+Understanding cost
+Understanding latency
+Overview
+Quickstart
+Design conversations
+Build with tools
+Reasoner skills
+Migrate to GPT-Live
+Test and improve
+Settings and compatibility
+Custom keywords
+Custom voices
+Elevenlabs
+Cartesia
+Gandr
+Custom transcriber
+Gradium
+Custom TTS
+Gradium
+Fine-tuned OpenAI models
+Bring your own server
+Tool calling integration
+Appointment scheduling
+Lead qualification
+Inbound support
+Voice widget
+Documentation agent
+Support escalation
+Multilingual agent
+Tools
+Built-in tools
+When to use API Request or Function tools
+API Request tool
+Coffee-order quickstart
+Customize requests
+Get order status
+Handle latency and retries
+Handle responses and errors
+Use response data
+Function tools
+Transfer Call tool
+Set up the Transfer Call tool
+Blind transfer
+Warm transfer
+Assistant-based warm transfer
+Hang Up tool
+Hang Up tool quickstart
+Configure the Hang Up tool
+Handoff tool
+Configure handoff destinations
+Pass context and variables
+Configure messages and rejection rules
+Troubleshoot handoffs
+Voicemail tool
+Configure the Voicemail tool
+DTMF tool
+Configure the DTMF tool
+Send Text tool
+Configure the Send Text tool
+SIP Request tool
+Configure the SIP Request tool
+Client-side tools (Web SDK)
+Knowledge bases
+Query tool
+Custom knowledge base
+Implement the custom endpoint
+MCP tools
+Configure MCP tools
+MCP tool messages and results
+Troubleshoot MCP tools
+MCP providers
+Integrations
+Make
+n8n
+Google Calendar
+Google Sheets
+Slack
+GoHighLevel
+Static variables and aliases
+How tool variables work
+Set static parameters
+Extract and chain values
+Troubleshoot tool variables
+Tool messages
+Dynamic tool messages
+Tool rejection plan
+Argument encryption
+Troubleshoot tools
+Quickstart
+Overview
+Handoff tool
+Configure handoff destinations
+Pass context and variables
+Configure messages and rejection rules
+Troubleshoot handoffs
+Passing data between assistants
+Clinic triage & scheduling (handoff tool)
+Clinic triage & scheduling
+E-commerce order management
+Property management routing
+Multilingual support
+Silent handoffs
+Free Vapi number
+Inbound SMS
+Twilio
+Telnyx
+DIDWW
+SIP telephony
+SIP trunking
+Networking and firewall
+Twilio
+Telnyx
+DIDWW
+didlogic
+Bitcall
+Zadarma
+Plivo
+Amazon Chime SDK
+Troubleshoot SIP trunk credential errors
+Troubleshoot SIP response codes
+Phone Number Hooks
+Connect a phone line
+Twilio
+Telnyx
+Vonage
+Bandwidth
+Plivo
+SignalWire
+Jambonz
+Call forwarding
+Own SIP or phone system
+Microsoft Teams
+Google Voice
+Zoom
+Dialpad
+RingCentral
+8x8
+Aircall
+Genesys Cloud
+Five9
+Amazon Connect
+Cisco Webex
+Talkdesk
+NICE CXone
+Calls
+Outbound calls
+WebSocket transport
+Live call control
+Listen to live calls
+Customer join timeout
+Voicemail detection
+Keypad tones (DTMF)
+Navigate phone menus
+Call forwarding
+Assistant-based warm transfer
+Dynamic call transfers
+Lookup-based transfers
+On-hold specialist transfer
+Troubleshoot call transfers
+Call queue management
+Call concurrency
+Call end reasons
+Troubleshoot call errors
+Troubleshoot call connection errors
+Call analysis
+Call recording
+Retrieve call artifacts
+Overview
+Quickstart
+Build a personalized appointment campaign
+Contact data
+Scheduling and lifecycle
+Voicemail and call screening
+Warm outbound numbers
+Webhooks
+Quickstart
+Streaming
+Non-streaming
+OpenAI compatibility
+Session management
+Variable substitution
+SMS chat
+Web widget
+Migrate to Squads
+Webhooks
+Setting server URLs
+Server events
+End-of-call report
+Spam call rejection
+Developing locally
+Server authentication
+Quickstart
+Advanced
+Pricing
+Overview
+Quickstart
+Advanced
+Generate with the API
+Configure an AI tester
+Recording replay
+Manage
+Pricing
+Boards
+Structured outputs
+Quickstart
+Examples
+Quickstart
+Quickstart
+Overview
+Call logs
+Chat logs
+Session logs
+Webhook logs
+API request logs
+Prompting guide
+Debugging voice agents
+Testing voice agents
+Plan test coverage
+Test outcomes with Simulations
+Test decisions with Evals
+Run and maintain tests
+FAQ
+Overview
+Migration guide
+GPT-4.1 to Sapien
+GPT-4.1 to Terra
+GPT-4.1 to Luna
+Pricing and Success Packages
+Success Packages and add-ons
+Billing and credits
+Organizations and capacity
+Pay-as-you-go billing and credits
+Purchase call concurrency
+Core models
+Integrations
+Transcribers (Speech-to-text)
+AssemblyAI
+Azure
+Cartesia
+Deepgram
+ElevenLabs
+Gladia
+Google
+OpenAI
+Reson8
+Soniox
+Speechmatics
+xAI
+Large language models
+Anthropic
+Anthropic Bedrock
+Anyscale
+Azure OpenAI
+Cerebras
+DeepInfra
+DeepSeek
+Google
+Groq
+Inflection AI
+MiniMax
+Mistral
+OpenAI
+OpenRouter
+Perplexity
+Phonic
+Rime AI
+The Grid
+TogetherAI
+xAI
+Voices (Text-to-speech)
+Vapi Voices
+Legacy migration
+AssemblyAI
+Azure
+Cartesia
+Deepgram
+ElevenLabs
+Hume
+Inworld
+LMNT
+MiniMax
+Neuphonic
+OpenAI
+RimeAI
+Smallest AI
+WellSaid
+xAI
+Request a model
+AWS S3
+GCP Cloud Storage
+Cloudflare R2
+Azure Blob Storage
+Supabase
+Langfuse
+Voiceflow
+ChatDash
+Vapify
+Voicerr AI
+VoiceAIWrapper
+Sympana Connector
+Support
+How to Report Issues
+Glossary
+RSS feed
+Data flow
+EU region and data residency
+API keys
+Single Sign-On (SSO)
+Members and roles
+Audit logs
+JWT authentication
+Recording consent plan
+GDPR compliance
+HIPAA compliance
+Zero Data Retention (ZDR)
+PCI compliance
+SOC 2 Type II compliance
+Proxy server guide
+Static IP addresses
+TCPA consent guidelines

@@ -1,0 +1,224 @@
+OpenAI disables Codex feature after app sent local code changes despite analytics opt-out - Arageek
+
+Skip to content
+Menu
+
+Search
+Sections
+
+Deal Tracker
+
+Startups
+
+VC
+
+MasterMinds©
+
+Features
+
+Founders' Voice
+
+News Tips
+
+Biographies
+
+Discover more
+
+Deal Tracker
+
+GITEX Dubai
+
+Ai Everything
+
+LEAP26
+
+Tech And AI
+
+Saudi Arabia
+
+UAE
+
+Egypt
+
+MasterMinds
+
+Arageek
+
+Parter With Us
+
+News Tips
+
+Founders' Voice
+
+History and Awards
+
+عربي
+
+Deal Tracker
+
+Startups
+
+VC
+
+MasterMinds©
+
+Features
+
+Founders' Voice
+
+News Tips
+
+Search
+SearchSearch
+ععربي
+
+Tech And AI
+OpenAI disables Codex feature after app sent local code changes despite analytics opt-out
+
+A bug introduced in June let the Codex desktop app upload uncommitted code and untracked files to OpenAI's servers even with analytics switched off.
+
+By Mohammed KamalLast updated 31 December 2026 · 3 min read
+
+Summary
+
+A bug from June made the Codex desktop app send local Git changes to OpenAI It happened even when users had turned analytics off Uploads could include uncommitted code and untracked files with no secret redaction OpenAI disabled the feature and says the received data went unused The company plans an audit and a list of the analytics it collects.
+
+اقرأ بالعربية
+
+OpenAI disabled an analytics feature in its Codex desktop app on 31 December 2026 after researchers showed that the app was sending local Git changes to the company's servers even when users had turned analytics off. The uploads could contain uncommitted code and untracked files, including material created outside ChatGPT, and OpenAI has also deployed a server-side change to discard them.
+
+Tibo, who says he works on Codex and ChatGPT at OpenAI, said a bug introduced in June caused the behaviour. The code handling Git diffs took a different path from the rest of OpenAI's analytics and missed the relevant checks, creating a separate collection route that could send local changes after a turn while the native analytics client reported itself disabled.
+
+Security company Mooth published a technical analysis by Clark Holton, who tested ChatGPT Desktop 26.1218.102019 on macOS in an isolated virtual machine with synthetic files. With account training toggles disabled and local analytics set to false, sending only hi triggered an event containing three synthetic repository files, although Codex called no tools and modified no files. The request was accepted by the server, and Mooth measured a per-turn ceiling of 1 MiB of workspace-diff data. The capture shows transmission and acceptance, not server-side retention or later training use.
+
+According to the analysis, the bundled Rust runtime honoured the opt-out, while the Electron desktop shell ran an independent diff pipeline that checked neither the analytics setting nor account training permissions. Collection covered uncommitted changes to tracked files and untracked files outside .gitignore, with no sensitive-filename filtering or secret redaction, and local snapshots kept for seven days allowed later turns to capture edits made in a terminal, VS Code or Vim.
+
+For the tested release, Mooth placed Free, Plus, Pro and non-ZDR Team accounts in scope. Enterprise Zero Data Retention accounts, the standalone Codex CLI and API-key modes did not trigger the event in its testing. A separate report in the openai/codex GitHub repository described similar live requests from the same version on Linux.
+
+Tibo said OpenAI enforces training opt-outs on the server regardless of what the client sends, that this control was respected, and that the received diff data went unused. He added that the company is refactoring its settings handling so individual features cannot bypass them, plans an audit for other missed collection, and will publish a list of the analytics it intends to collect when the setting is enabled.
+
+🚀 Got exciting news to share?
+
+If you're a startup founder, VC, or PR agency with big updates—funding rounds, product launches 📢, or company milestones 🎉 — AraGeek English wants to hear from you!
+
+✉️ Send Us Your Story 👇
+
+https://www.arageek.com/en/send-us-your-story-or-a-news-tip
+
+Deal Tracker 2026
+
+MENA startups raised $5.27B across 456 rounds in 2026, led by Fintech.
+
+See the latest rounds, or ask for the full report →
+
+Follow Arageek on Google
+
+Add Arageek to your favorites, so our news shows first in your search results.
+
+Add to favorites
+
+Newsletter
+
+Get the Arageek newsletter
+
+Join more than 60,000 subscribers and get the AI and tech news that matters, straight to your inbox.
+Your emailSubscribe
+
+Free. Unsubscribe at any time. Read our privacy policy.
+
+Latest
+
+1
+Dario Amodei welcomes US chip curbs on China, saying they buy time for safer AI
+
+2
+Windows 26H2 cuts idle RAM use, giving 8 GB laptops more breathing room
+
+3
+Hackers used AI agents to steal over 23,900 WhatsApp Business keys, CloudSEK says
+
+4
+Free tool unlocks hidden CUDA cores on Nvidia GTX 1080 Ti and GTX 1070 cards
+
+Discover more
+
+Deal Tracker
+
+GITEX Dubai
+
+Ai Everything
+
+LEAP26
+
+Tech And AI
+
+Saudi Arabia
+
+UAE
+
+Egypt
+
+MasterMinds
+
+Related
+
+iPhone Air 2 dummy units leak with dual rear cameras
+
+QIA Backed at Least 21 Global Rounds in 2026, From Anthropic to Axiom Space
+
+Samsung Notes update hints Galaxy Z Fold 9 could bring back S Pen support
+
+Resquad AI Launches Idea to Market, an Arabic-First Vibe Coding Platform
+
+etisalat UAE Signs Qualtrics MoU to Pilot Agentic AI That Acts on Customer Feedback
+
+OpenAI to end official ChatGPT and Codex support for Intel Macs on 15 January
+
+Egypt Readies EGP 500M First Close for New Early-Stage Startup Fund
+
+Egypt’s First IP Fund: Progressio and Falak Invest $10M in Research Innovation
+
+In brief
+
+Add Arageek to your favorites on Google
+
+AraGeek: building an Arab generation that leads technology. Since 2012, more than 25 million Arab readers have trusted AraGeek.
+
+AI and tech news, straight to your inbox
+Your emailSubscribe
+
+Arageek
+
+Parter With Us
+
+News Tips
+
+Founders' Voice
+
+History and Awards
+
+Sections
+
+Deal Tracker
+
+Startups
+
+VC
+
+MasterMinds©
+
+Features
+
+Biographies
+
+Privacy Policy
+
+Sitemap
+
+AI at Arageek
+
+عربي
+
+© 2027 Arageek. All rights reserved.
+
+عربي

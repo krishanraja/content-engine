@@ -1,0 +1,278 @@
+Google says hacker stole code of two Gemini AI models in data breach - ABC News
+Skip to main content
+Skip to news navigation, settings and search
+Explore the ABC
+More from ABC
+Close menuABC
+ABC News
+ABC iview
+ABC listen
+Kids & Students
+Indigenous
+Information & Services
+Editorial Policies
+Read our editorial guiding principles
+Follow the ABC
+news
+iview
+listen
+Loading
+ABC News
+Just In
+State
+For You
+Politics
+World
+Business
+Analysis
+Sport
+Lifestyle
+Entertainment
+Quizzes
+More
+Search
+News Home
+Just In
+State
+For You
+Analysis
+Rural
+Watch Live
+Health
+Indigenous
+Politics
+Science
+Deep Time
+Elections
+World
+Environment
+Investigations
+Business
+Local news
+Quizzes
+Sport
+AFL
+NRL
+Football
+Tennis
+Cricket
+Netball
+Lifestyle
+Wellbeing
+Relationships & Family
+Food & Recipes
+Personal Finance
+Home & Garden
+Entertainment
+TV & Movies
+Books
+Music
+Pop Culture
+Arts
+Facebook
+YouTube
+Instagram
+Twitter
+Emergency
+Backstory
+Newsletters
+中文新闻
+BERITA BAHASA INDONESIA
+TOK PISIN
+ Appearance (BETA)
+ Follow system settings
+ Select an option
+Always light
+Always dark
+Follow system settings
+ABC iView
+ABC Listen
+ABC News
+News Home
+Google says hacker stole code of two Gemini AI models in data breach
+ShareShare article
+Google says hacker stole code of two Gemini AI models in data breach
+Topic:Cyber Security
+Posted Wed 30 Dec 2026 at 7:47amWed 30 Dec 2026 at 7:47amWed 30 Dec 2026 at 7:47am, updated Wed 30 Dec 2026 at 10:54amWed 30 Dec 2026 at 10:54amWed 30 Dec 2026 at 10:54am
+Google says hackers broke into a testing environment after exploiting a vulnerability. (Reuters: Dado Ruvic, illustration)
+In short:
+Google says two of its Gemini AI models have been stolen in a data breach.
+The company claims a hacker broke into the cloud testing environment on Thursday and Friday.
+What's next?
+Google says it is working with law enforcement to investigate the incident and identify the attacker.
+abc.net.au/news/google-gemini-hack-stolen-code/107544416
+Link copied
+ShareShare article
+Google has said a hacker stole software code from two of its recently released AI models, in what experts say was the first disclosed theft of AI technology from a major Silicon Valley firm.
+In a blog post, Google said the rogue actor exploited a vulnerability "involving an employee credential" to break into a cloud testing environment hosting its Gemini models and obtained the code to Gemini 4 Hydrogen and Gemini 4 Carbon on Thursday and Friday.
+The company did not detail the scope of the theft, and it did not respond to requests for comment about the breach.
+Google says hackers made multiple attempts to access code used in its AI models. (AP: Peter Morgan)
+In its post, Google said the breach came amid multiple attempts to access, copy or work out the code used by AI models belonging to Google and other AI companies, which it did not name.
+The advanced technologies that AI firms in the United States and elsewhere are developing have long been a focus of espionage, including from hackers.
+Almost any aspect of the firms' business — their source code, model weights and data, or information about their high-tech hardware — would be valuable.
+Model weights are particularly prized because they are the end product of expensive training that goes into building the models.
+Severity of threat unknown
+Alphabet, the owner of Google, filed a disclosure with the US Securities and Exchange Commission on the breach, which it classified under rules for material cybersecurity incidents.
+The company said there were "no signs of model tampering, insider involvement, or unauthorised access to customer, user, or training data".
+Cybersecurity experts said the breach's severity depended on what exactly was stolen.
+The code was stolen on Thursday and Friday. (Getty Images: Andrew Brookes)
+"Assuming 'model code' refers to their inferencing stack or surrounding systems, this isn't all that worrying," said Juan Andres Guerrero-Saade, distinguished fellow for security and AI research at cybersecurity firm SentinelOne, referring to the software set-up that runs a trained AI model to produce answers.
+"If it's opaque shorthand for 'model weights,' then that's a different level of concern altogether," Mr Guerrero-Saade said.
+"Model weights are considered the crown jewels of the AI trade. They represent the condensed results of a very expensive pipeline of data and computation that an attacker could probably make use of in replicating part of Google's offering."
+Any theft that could help a competitor match or leapfrog Google's development would be concerning, particularly because the two named models were only recently released.
+Hydrogen, released last month, is meant to carry out cutting-edge development work.
+Carbon, released in late October, has advanced cybersecurity capabilities and — like similar cyber-focused models released by other AI firms — it has been withheld from the general public for safety reasons.
+The FBI has declined to comment on the revelations of a hack of Google's AI tech. (Reuters: Ken Cedeno)
+Google said it was working with law enforcement to investigate the incident and identify the attacker.
+The FBI declined to comment, but the Financial Times has reported that the bureau is investigating the incident.
+The US Cybersecurity and Infrastructure Security Agency did not immediately respond to a request for comment.
+More on cyber attacks
+Data stolen as cyber breaches impact mycar, Peter Alexander and Smiggle
+Topic:Cyber Security
+Data stolen as cyber breaches impact mycar, Peter Alexander and Smiggle
+Topic:Cyber Security
+Woolworths reveals $1 billion cost of cyber attack
+Topic:Cyber Crime
+Consumers urged to check credit scores after Equifax breach
+Topic:Cyber Security
+Sophisticated hacking tool found on Grazia website
+Topic:Cyber Security
+High-value targets
+The Google hack marks the first publicly known occurrence of code theft from a leading AI company, according to Isaac Evans, the founder and chief executive of software security firm Semgrep.
+He said that might simply be because "Google's excellence at security means they might be more likely to detect a leak like this than other players".
+Even before the Google disclosure, AI companies had grown increasingly worried about espionage.
+Nvidia chief executive Jensen Huang briefly resigned, was reinstated and remains under pressure over his affair with Alice Huang, a woman whom some US officials have accused of having ties to Chinese intelligence.
+Jensen Huang's testimony
+From the suspected smuggling of AI chips, to whether he noticed any red flags about a suspected Chinese spy, here is what Jensen Huang was questioned about.
+In October, the FBI arrested an OpenAI employee from Saudi Arabia after he allegedly installed a hidden audio recording ‌device in an executive conference room.
+Amid those concerns, AI companies have boosted spending on security and counterintelligence, Reuters reported last month, bringing on ex-spies and insider threat specialists.
+Reuters
+Share options
+See more ABC coverage in your search results
+Make ABC a preferred source in Google
+Top Stories
+Iran's supreme leader dead
+Topic:World Politics
+'The last Wild West': What lost cargo tells us about our oceans
+Topic:Environment
+Leave your same old passwords in 2026. Here's what to do instead
+Topic:Cyber Security
+Why Cuba matters to China and what Beijing stands to lose
+Topic:Unrest, Conflict and War
+As she turns 45, Princess Catherine is ready to reset the monarchy
+J
+Analysis by Juliet Rieden
+Popular now
+Trump delivered a lethal message to Iran in defiance of new Congress
+L
+Analysis by Laura Tingle
+Community in shock, arrest video released after woman killed in random attack
+Topic:Crime
+Trump says US-Israeli strikes will continue as Iran retaliates — as it happened
+Topic:Unrest, Conflict and War
+Related topics
+AI
+Computer Science
+Cyber Crime
+Cyber Security
+Information Technology Industry
+United States
+Top Stories
+Iran's supreme leader dead
+Topic:World Politics
+'The last Wild West': What lost cargo tells us about our oceans
+Topic:Environment
+Leave your same old passwords in 2026. Here's what to do instead
+Topic:Cyber Security
+Why Cuba matters to China and what Beijing stands to lose
+Topic:Unrest, Conflict and War
+As she turns 45, Princess Catherine is ready to reset the monarchy
+J
+Analysis by Juliet Rieden
+Just In
+Can Democrats stop the Iran war?
+Topic:World Politics
+Sun 3 Jan 2027 at 7:38amSun 3 Jan 2027 at 7:38amSun 3 Jan 2027 at 7:38am
+Dane Holger Rune sizzles at United Cup, US also starts hot
+Topic:Tennis
+Sun 3 Jan 2027 at 7:31amSun 3 Jan 2027 at 7:31amSun 3 Jan 2027 at 7:31am
+Crime scene photos paint picture of doctor's alleged murder
+Topic:Courts
+Sun 3 Jan 2027 at 7:26amSun 3 Jan 2027 at 7:26amSun 3 Jan 2027 at 7:26am
+Cancer care nurses giving patients 'peace of mind' during treatment
+Topic:Cancer
+Sun 3 Jan 2027 at 7:06amSun 3 Jan 2027 at 7:06amSun 3 Jan 2027 at 7:06am
+More Just In
+Back to top
+ABC NewsContact ABC News
+Your home of Australian stories, conversations and events that shape our nation.
+This service may include material from Agence France-Presse (AFP), APTN, Reuters, AAP, CNN and the BBC World Service which is copyright and cannot be reproduced.
+Follow ABC News
+Sections
+ABC News Home
+Just In
+For You
+Watch Live News
+Live ABC NewsRadio
+Politics
+Elections
+Australia
+World
+Sport
+Rural
+Business
+Analysis
+Science
+Health
+Lifestyle
+Entertainment
+Quizzes
+More Topics
+News in Language
+Chinese 中文
+Tok Pisin
+Berita Bahasa Indonesia
+Related
+ABC News app
+Local News
+ABC Emergency
+ABC Indigenous
+ABC Religion & Ethics
+ABC Asia
+ABC Pacific
+Music & Audio
+ABC Listen Home
+triple j
+Live Radio
+Movies & TV
+ABC iview Home
+List of ABC Shows
+Live TV
+TV Guide
+Kids & Students
+BTN
+Education
+Heywire
+ABC Kids
+Get the ABC News AM newsletter
+Get the latest ABC News delivered to your email inbox
+Email address
+Subscribe
+Your information is being handled in accordance with the ABC Privacy Collection Statement. 
+All ABC newsletters
+Stay informed and connected with the ABC. Covering a wide range of topics and brands including News, iview, listen, and more.
+Browse all ABC newsletters
+ABC home
+Information & Services
+Editorial Policies
+Accessibility
+Help
+Contact Us
+Commercial
+Careers
+About the ABC
+Privacy Policy
+Terms of Use
+© 2026 ABC
+Follow the ABC
+We acknowledge Aboriginal and Torres Strait Islander peoples as the First Australians and Traditional Custodians of the lands where we live, learn and work.

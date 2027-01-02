@@ -1,0 +1,208 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why is Oracle borrowing up to $15.7 billion from Broadcom to buy OpenAI's own chips and lease them back to OpenAI?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why do reports say the lender is Broadcom when neither company's filing names it?",
+   "answer": "Oracle's quarterly filing and Broadcom's annual report describe the same loan: up to $15.7 billion, drawn in tranches until 29 March 2029, five-year terms, secured on the equipment. Neither names the other side. The Information, citing two unnamed people, says the lender is Broadcom and the chips are OpenAI's Jalapeño.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-15",
+     "quote": "During the second quarter of fiscal 2027, we entered into a secured delayed draw term loan credit agreement with a supplier that provides for aggregate commitments of up to $15.7 billion (the Supplier Credit Agreement).",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "In October 2026, we entered into a secured delayed draw term loan credit agreement with a customer that provides for aggregate commitments of up to $15.7 billion to facilitate the customer’s AI rack purchases for its data center deployments.",
+     "producer": "Broadcom"
+    },
+    {
+     "url": "https://cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-30",
+     "quote": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, The Information reported, citing two people familiar with the deal.",
+     "producer": "The Information"
+    },
+    {
+     "url": "https://cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-30",
+     "quote": "Oracle and Broadcom disclosed matching terms in separate regulatory filings. The filings did not name the other company or identify the chips.",
+     "producer": "CNBC"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "On 15 December Semafor named Nvidia as the lender of the same $15.7 billion, also citing unnamed people, and neither Oracle nor Broadcom has confirmed The Information's report. The matching terms come from the filings; the names Broadcom, OpenAI and Jalapeño rest on anonymous sourcing (unite.ai; cryptobriefing.com)."
+   },
+   "mechanism_type": "contract",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "Why would Oracle borrow from a chip supplier rather than pay for the chips itself?",
+   "answer": "Because Oracle is spending faster than it earns. Free cash flow was negative $24.4 billion last quarter, and Oracle plans to put off about $110 billion of upfront cash through customer prepayments, customer-supplied hardware and $25 billion of vendor financing. A supplier loan repaid over five years lines the cash going out up with the cash coming in.",
+   "evidence": [
+    {
+     "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+     "domain": "oracle.com",
+     "date": "2026-12-14",
+     "quote": "Free cash flow for the quarter was negative $24.4 billion reflecting the accelerated capital expenditures.",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/",
+     "domain": "oracle.com",
+     "date": "2026-12-14",
+     "quote": "Oracle expects to defer approximately $110 billion in upfront cash outlays through $40 billion in contracted customer prepayments, $45 billion in contracted customer provided hardware, and $25 billion in contracted vendor financing.",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-15",
+     "quote": "Cash used for capital expenditures increased from $20.5 billion in the first half of fiscal 2026 to $59.3 billion in the first half of fiscal 2027 primarily due to the expansion of our data centers.",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://cryptobriefing.com/broadcom-reportedly-oracle-loan-source/",
+     "domain": "cryptobriefing.com",
+     "date": "2026-12-29",
+     "quote": "Oracle gets long-dated, fixed-rate money while lenders are reportedly favoring shorter terms.",
+     "producer": "Crypto Briefing"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Oracle says it is not short of money: it raised $20 billion in shares and bonds in the quarter and states it is fully funded for fiscal 2027 to 2030, excluding refinancing. On that reading vendor financing is a cheaper way to time cash, not a lifeline (oracle.com release, 14 December 2026)."
+   },
+   "mechanism_type": "money",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why would Broadcom lend billions so that someone can buy chips it helped design?",
+   "answer": "Because its customers want more custom chips than they can pay for up front. Broadcom's annual report says deploying AI needs capital its customers lack, so it has arranged financing to bridge the gap between their cash flows and the upfront cost. Lending keeps the chip orders coming, but ties Broadcom's results to deployments happening.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "However, deploying AI infrastructure to meet this demand requires our customers to access significant capital. We have entered into arrangements to help bridge the gap between the current cash flows of our customers and significant upfront investments required for their businesses.",
+     "producer": "Broadcom"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "In connection with our design wins, some of our customers, including our AI customers who need our custom XPUs for additional compute capacity but have constrained resources or capital, have sought and may continue to seek alternative financing arrangements from us, including residual value guarantees or novel or deferred payment models, which could increase our counterparty credit risk and adversely affect our business, financial condition or results of operations.",
+     "producer": "Broadcom"
+    },
+    {
+     "url": "https://cryptobriefing.com/broadcom-reportedly-oracle-loan-source/",
+     "domain": "cryptobriefing.com",
+     "date": "2026-12-29",
+     "quote": "Broadcom gets to sell more chips, but its results now depend more on how fast Jalapeño deployments actually happen.",
+     "producer": "Crypto Briefing"
+    },
+    {
+     "url": "https://unite.ai/oracle-reportedly-secures-up-to-15-7b-broadcom-loan-for-openai-chips",
+     "domain": "unite.ai",
+     "date": "2026-12-30",
+     "quote": "If confirmed, the arrangement would make Broadcom both a technology partner behind the chips and a secured lender for their deployment.",
+     "producer": "Unite.AI"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Broadcom frames this partly as something customers demand of it rather than a choice: it warns such terms may mean it will not earn the revenue or free cash flow investors expect (sec.gov, Broadcom 10-K, risk factors)."
+   },
+   "mechanism_type": "vendor financing",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "Why would the chips be owned by Oracle and leased to OpenAI, rather than bought by OpenAI?",
+   "answer": "The reported structure lets OpenAI use its own chip design without paying the full purchase price up front, while Oracle owns the hardware and carries the loan. Broadcom says some customers now ask to lease rather than buy its custom chips. No source read says OpenAI could not afford to buy them.",
+   "evidence": [
+    {
+     "url": "https://cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+     "domain": "cnbc.com",
+     "date": "2026-12-30",
+     "quote": "Under the arrangement, Oracle could buy the chips and lease them to OpenAI.",
+     "producer": "The Information"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "In addition, certain of our customers may make and have made greater demands on us regarding pricing and contractual terms, such as seeking to lease rather than purchase our custom AI accelerators or XPUs or full AI racks or systems based on our XPUs, as well as seeking alternative financing arrangements for such leases or other deferred payment models.",
+     "producer": "Broadcom"
+    },
+    {
+     "url": "https://unite.ai/oracle-reportedly-secures-up-to-15-7b-broadcom-loan-for-openai-chips",
+     "domain": "unite.ai",
+     "date": "2026-12-30",
+     "quote": "Under the reported lease structure, OpenAI could access custom AI compute without buying all the equipment itself, while Oracle would own the hardware and carry the repayment obligation.",
+     "producer": "Unite.AI"
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "OpenAI has other routes for the same chips: The Information reported talks with SoftBank-backed SB Energy to deploy about 300 megawatts of Jalapeño at a data centre OpenAI would lease, and separate talks on financing more Nvidia chips for OpenAI (cnbc.com). Oracle may be one channel among several, not the chosen one."
+   },
+   "mechanism_type": "lease",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why does it matter who owns the chips if something goes wrong?",
+   "answer": "Because the loan is secured only on the chips. Oracle must repay each draw in 20 quarterly instalments whether or not OpenAI keeps paying its lease; if Oracle defaults, Broadcom's recovery is the hardware. Broadcom itself warns these arrangements raise its exposure to customers not paying and to the chips losing value.",
+   "evidence": [
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-15",
+     "quote": "Obligations under the Supplier Credit Agreement are secured by first-priority liens on the financed equipment, any improvements thereto and all proceeds of the foregoing, subject to limited permitted liens.",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-15",
+     "quote": "Each tranche matures five years after its funding date and is repayable in 20 equal quarterly installments of principal and interest, beginning on the first business day of the fiscal quarter following the funding date.",
+     "producer": "Oracle"
+    },
+    {
+     "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+     "domain": "sec.gov",
+     "date": "2026-12-16",
+     "quote": "These arrangements have imposed and may continue to impose financial obligations, including residual value guarantees, which may increase our exposure to counterparty credit risk and/or decrease in the value of the underlying assets.",
+     "producer": "Broadcom"
+    },
+    {
+     "url": "https://unite.ai/oracle-reportedly-secures-up-to-15-7b-broadcom-loan-for-openai-chips",
+     "domain": "unite.ai",
+     "date": "2026-12-30",
+     "quote": "In that structure, customer payments and the equipment’s residual value become as central to deployment economics as the chips’ performance.",
+     "producer": "Unite.AI"
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Broadcom calls the related guarantees it has given a low-probability risk, backed by customer revenue and the lasting value of the racks, though that statement is about its residual value guarantees, not this loan (sec.gov, Broadcom 10-K, Recent Developments). No money has been drawn yet: both filings report nothing outstanding."
+   },
+   "mechanism_type": "collateral",
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "Everyone in the chain is lending to keep the chain moving: Oracle spends ahead of its cash, the chip's co-designer lends it the money, and the chips are both the product and the security. Two futures follow from different assumptions. If Jalapeño deploys on schedule, Oracle draws on the loan and lease payments service it. If deployment slips or Nvidia stays the default, the facility sits undrawn. The signal that separates them is whether Oracle's next quarterly filing reports borrowings outstanding under its Supplier Credit Agreement; it reported none at 30 November 2026. The lender's and buyer's names are reported, not confirmed.",
+  "open_question": "When the company that designs the chip also lends the money to buy it, who is left to say no if the demand turns out smaller than the order?"
+ }
+}

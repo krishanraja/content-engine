@@ -1,0 +1,169 @@
+Kling AI raises $2.8B at $15B valuation, backed by Alibaba, Tencent, and Baidu | Dealroom News
+
+ Product
+ Reports
+ Resources
+ Pricing
+
+ Login
+ Book a demoDemo
+
+News › Kling AI raises $2.8B at $15B valuation, backed by Alibaba, …
+
+FundraiseJul 3, 2026, 07:03 UTC
+
+Kling AI raises $2.8B at $15B valuation, backed by Alibaba, Tencent, and Baidu
+
+What's the deal? Kuaishou's video generation unit, Kling AI, has raised 19,048,000,000 yuan (≈$2.8 billion) in confirmed financing, with Alibaba, Tencent, and Baidu among the investors. The round values the business at $15 billion pre-money and could reach up to 20,447,000,000 yuan as more investors sign on.
+
+Who's backing it? Alibaba holds 0.87%, Tencent subsidiary Shanghai Qishan holds 0.44%, and Baidu holds 0.22% of the enlarged capital. Several state-backed funds also joined, including the Beijing Artificial Intelligence Industry Investment Fund and the Yangtze River Delta Digital and Intelligent Culture Industry Private Equity Investment Fund.
+
+By the numbers: The round ranks in the top percentile of all growth equity deals recorded for the sector in China, making it the largest single financing for an AI video model company. Kuaishou's stake will fall from 100% to about 68.33% once the capital increase completes.
+
+What's the endgame? Kuaishou is spinning off and capitalising its generative video business through Beijing Keling, which will hold the Kling AI assets after a restructuring expected to complete within nine months. Since launching Kling AI 1.0 in June 2024, the product has shipped more than 30 updates and sells subscriptions to consumers and API access to enterprises.
+
+The financials: Beijing Keling reported roughly 1.1 billion yuan in revenue for the year ended December 31, 2025, with an annualised run rate of about $500 million (3.395 billion yuan) by March. Losses widened sharply, from 500 million yuan in 2024 to 1.9 billion yuan in 2025.
+
+What could go wrong? The valuation rests heavily on a fast-growing revenue run rate against deepening losses. The financing is not yet fully closed — the balance beyond the confirmed 19,048,000,000 yuan depends on additional investors signing accession agreements within 60 days.
+
+The signal: China's three largest internet platforms are co-investing in core AI video infrastructure rather than competing in isolation. Alongside Alibaba Cloud's separate 2 billion yuan round for Vidu maker ShengShu, the deal cements Kling as a national champion and sets a high valuation benchmark for a homegrown rival to tools like OpenAI's Sora.
+
+Read more: 36kr · Bloomberg
+
+Knowledge graph
+
+Companies and investors this story names, and Dealroom research on the same subject.
+
+Key deal info
+
+ TypeFunding roundAmount$2.8BValuation$15B
+
+Kling AICompany→AlibabaInvestor→TencentInvestor→BaiduInvestor→
+
+Others in this story
+
+Kuaishou$5.4B raised·Signal 75→
+
+Go deeper
+
+World models funding hits a record $3.2B in 2026
+
+Annual VC funding into world model startups, with 2026 already a record $3.2B (split by round) and past all o…
+
+Moonshot AI raised 44% of Beijing’s VC. Shenzhen’s largest raiser took 12%
+
+The five companies that raised the most VC from January to September 2026 in Shenzhen, Beijing and Shanghai.…
+
+ Deal multiples →
+ EV/revenue on comparable rounds, by sector, region and year.
+
+Intelligence for tech ecosystems
+
+Want direct live access?
+
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+
+Explore Platform
+
+ Dealroom Agent
+ Source deals, spot trends, measure an ecosystem.
+
+ API
+ The same graph, inside your own systems.
+
+ MCP server
+ Dealroom in Claude, Cursor and VS Code.
+
+Live
+
+defence tech · Europe
+
+HQ EuropeSeries A+
+
+ H
+ Helsing
+ Munich
+ 95
+
+ Q
+ Quantum Systems
+ Munich
+ 91
+
+ T
+ Tekever
+ Lisbon
+ 88
+
+2,431 companiesExport CSV ↓
+
+just founded · AI agents
+
+Founded <30dHas team
+
+ S
+ Stealth
+ ex-DeepMind
+ Day 6
+
+ S
+ Stealth
+ ex-Stripe
+ Day 11
+
+ S
+ Stealth
+ ex-Revolut
+ Day 19
+
+184 this weekSet alert ⚡
+
+climate tech · Series B+
+
+Stage B+Europe
+
+ 1
+ 1KOMMA5°
+ Hamburg
+ 93
+
+ E
+ Enpal
+ Berlin
+ 90
+
+ A
+ Aira
+ Stockholm
+ 87
+
+1,908 companiesExport CSV ↓
+
+More top stories
+
+5h ago
+
+Anthropic admits Claude sent chat titles to Sift since June 2024
+
+16h ago
+
+Chart of the day: 95 fintech companies that could go public
+
+Yesterday
+
+ChatGPT's Mac app leaked private code despite privacy opt-outs
+
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our cookie policy.
+
+ Strictly necessary
+Security and remembering your choice. Always on.
+ Analytics
+Google Analytics, to see how the site is used.
+ Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+
+Save choices
+
+ Reject all
+ Choose
+ Accept all

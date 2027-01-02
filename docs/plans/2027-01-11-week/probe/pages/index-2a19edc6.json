@@ -1,0 +1,32 @@
+{
+  "https://developers.openai.com/api/docs/deprecations": {
+    "file": "2a19edc6-openai-deprecations.txt"
+  },
+  "https://docs.vapi.ai/migrating-from-gpt-4-1": {
+    "file": "2a19edc6-vapi-gpt41.txt"
+  },
+  "https://elevenlabs.io/docs/changelog/2026/11/17": {
+    "file": "2a19edc6-elevenlabs-2026-11-17.txt"
+  },
+  "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule": {
+    "file": "2a19edc6-azure-retirement.txt"
+  },
+  "https://developer.salesforce.com/docs/ai/agentforce/guide/supported-models.html": {
+    "unreadable": "HTTP 403 forbidden to automated fetch"
+  },
+  "https://thenewstack.io/openai-gpt4o-api-shutdown": {
+    "unreadable": "HTTP 403 bot challenge page"
+  },
+  "https://www.langchain.com/state-of-agent-engineering": {
+    "file": "2a19edc6-langchain-state.txt"
+  },
+  "https://codersera.com/blog/gpt-4o-gpt-4-1-api-shutdown-migration-2026/amp/": {
+    "file": "2a19edc6-codersera.txt"
+  },
+  "https://rohitai.com/blog/openai-gpt4-api-retirement-january-2027": {
+    "file": "2a19edc6-rohitai.txt"
+  },
+  "https://mixed-news.com/en/openai-gpt-4o-gpt-4-1-shutdown-january-14-2027-92-days-notice": {
+    "unreadable": "HTTP 403 Cloudflare challenge page"
+  }
+}

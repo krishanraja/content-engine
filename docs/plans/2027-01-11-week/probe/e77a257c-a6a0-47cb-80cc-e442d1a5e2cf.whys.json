@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Suno give every song a Liner Note of up to 3,000 characters in three parts?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does a Liner Note need a 3,000-character statement written by the creator, beside the labels Suno fills in itself?",
+      "answer": "Because the automatic labels only record what Suno can see in a song's history on its own platform: uploaded audio, Studio edits and remixes. Lyrics, melodies and work done in other tools leave no trace there, so the creator has to write them down.",
+      "evidence": [
+        {
+          "url": "https://help.suno.com/en/articles/15414529",
+          "domain": "help.suno.com",
+          "date": "2026-12-29",
+          "quote": "there are parts of the creative process that happen off of our platform or are difficult to capture, which is why we also include an open text field."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-tools-news/suno-liner-notes-how-to-add-live-december-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-30",
+          "quote": "None of the 3 says that you wrote the lyrics, so that has to go into your statement."
+        },
+        {
+          "url": "https://www.stork.ai/blog/suno-adds-liner-notes-and-a-human-authored-badge",
+          "domain": "stork.ai",
+          "date": "2026-12-08",
+          "quote": "A record generated entirely inside Suno completely misses labor executed outside the platform."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found on why the cap is 3,000 characters or why there are exactly three parts; no source read explains either number. Searched the six listed sources and the Suno blog post the help page cites."
+      },
+      "mechanism_type": "the product rule: automatic labels from platform history, plus a free-text field for what the history cannot show",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Suno want songs to carry a record of the human work at all?",
+      "answer": "Because YouTube and other streaming platforms said they would stop paying for tracks that are fully AI-generated. Suno agrees with the aim but argues that payment should follow human effort and intent, so it needs a way for its users to show that effort.",
+      "evidence": [
+        {
+          "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem",
+          "domain": "suno.com",
+          "date": "2026-12-07",
+          "quote": "Recently YouTube and other streaming platforms outlined plans to exclude tracks that are fully AI-generated from monetization."
+        },
+        {
+          "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem",
+          "domain": "suno.com",
+          "date": "2026-12-07",
+          "quote": "We also believe monetizability of music should be determined by human effort and intent, not purely the tools they use."
+        },
+        {
+          "url": "https://digitaltrends.com/home-theater/ai-music-platform-suno-will-let-creators-show-badges-to-flaunt-the-human-input",
+          "domain": "digitaltrends.com",
+          "date": "2026-12-07",
+          "quote": "a decision that comes hot on the heels of YouTube announcing plans to exclude fully AI-generated tracks from monetization"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Digital Trends frames the move as answering wider criticism as much as the payout rule: \"these platforms have also attracted the ire of music artists for minimizing the importance of human creativity and sheer effort.\" The motive may be reputation as well as money."
+      },
+      "mechanism_type": "the money: streaming platforms' monetisation rules for fully AI-generated tracks",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would a note on Suno matter to a platform that decides the payouts?",
+      "answer": "Because the note is built to travel. It is an unlisted link the creator can send to streaming services, distributors or collaborators, so the people deciding whether a track is fully AI-generated can read how it was made.",
+      "evidence": [
+        {
+          "url": "https://help.suno.com/en/articles/15389441",
+          "domain": "help.suno.com",
+          "date": "2026-12-29",
+          "quote": "You can then share the link provided with DSPs, friends or collaborators."
+        },
+        {
+          "url": "https://digitaltrends.com/home-theater/ai-music-platform-suno-will-let-creators-show-badges-to-flaunt-the-human-input",
+          "domain": "digitaltrends.com",
+          "date": "2026-12-07",
+          "quote": "creators on Suno can choose to share these links with distributors, their collaborators, or any other platform where their music is hosted."
+        },
+        {
+          "url": "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem",
+          "domain": "suno.com",
+          "date": "2026-12-07",
+          "quote": "Creators can opt-in and decide to share these notes with other platforms, distributors, or collaborators."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The Stork piece reports a warning that an optional note could become compulsory in practice: \"optional disclosure could quickly feel compulsory.\" The AI Musicpreneur adds that the file sent to a distributor is often not the file Suno saw."
+      },
+      "mechanism_type": "the rule: an opt-in, shareable record handed to the platforms that apply the monetisation rule",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why would a distributor or streaming service trust a note that the creator writes and Suno labels?",
+      "answer": "Nothing read answers this. Neither help page names a service that accepts a Liner Note as proof, and the human-authored badge announced with it is not on the help pages. Whether anyone on the paying side reads the note is still unknown.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-tools-news/suno-liner-notes-how-to-add-live-december-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-30",
+          "quote": "neither help page names a streaming service or distributor that accepts a Liner Note as proof."
+        },
+        {
+          "url": "https://www.stork.ai/blog/suno-adds-liner-notes-and-a-human-authored-badge",
+          "domain": "stork.ai",
+          "date": "2026-12-08",
+          "quote": "Research shows no major Digital Service Provider or streaming platform has agreed to accept Suno attributes as verification that overrides monetization filters."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "Suno says it will keep working with streaming services: \"we will continue to expand our work with DSPs and other platforms in these areas\". No named partner or acceptance was found in the sources read."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The note is Suno's answer to payout rules it does not control: its labels can only vouch for what happened on Suno, so the creator's own 3,000 characters carry the rest. Two futures follow from one assumption. If distributors start reading notes, a distributor or streaming service will name Liner Notes in its AI disclosure rules. If they do not, platforms keep their own detection and the note stays a private diary. That named acceptance, or its absence, is the signal that separates them. Facts: the three parts, the cap and the sharing route. Assumption: that any payer will read it.",
+    "open_question": "If the only part of the note Suno can vouch for is the part about Suno, whose word will a streaming service take for the rest?"
+  }
+}

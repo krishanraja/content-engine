@@ -1,0 +1,116 @@
+TITLE: OpenAI is giving its wedding-planning AI agents a second chance, with stricter rules - Digital Trends
+Digital Trends        
+    
+    
+    AIComputingPhonesGamingEntertainmentAudio / VideoAutosSmart HomeVideos
+    
+        Search    
+    
+
+    
+        
+            
+                
+                    
+                        
+                        
+                    
+                
+            
+
+            AIAISee All AITrending TopicsGPT-5CopilotGrokDeepSeekPerplexityGoogle GeminiApple IntelligenceChatGPTTrending GuidesHow to Use GeminiHow to Use Apple Intelligence on MacWhat to Know About AI agentsBuilding an AI PCHow to Use Gemini in Google DocsHow to Use Copilot AIThings AI Can DoFree AI ClassesAI Beginneer GuideComputingComputingSee All ComputingTrending TopicsLaptopsSoftwarePC GamingGraphics CardsTrending GuidesChatGPTWhat is a Chromebook?How to Choose a LaptopWindows 11 vs Windows 10How to Download YouTube VideosPhonesPhonesSee All PhonesPhones Trending Topics5GPhone AppsiPhoneAndroidTrending GuidesWhat is 5G?How to Unlock a PhoneHow to Stop Spam CallsBest Stock Trading AppsHow to Use WhatsApp WebGamingGamingSee All GamingTrending Gaming TopicsXboxPlayStationPC GamingCloud GamingNintendo SwitchTrending GuidesWordle TodayXbox Series X vs PS5Upcoming PS5 GamesAll Cross-Platform GamesUpcoming Switch GamesEntertainmentEntertainmentSee All EntertainmentTrending TopicsSci-FiActionMarvelFantasyDC ComicsTrending GuidesBest New MoviesBest New ShowsBest Shows on NetflixBest Movies on NetflixBest Shows on Disney Plus‎What to WatchBest Movies on Disney PlusBest Shows on Amazon PrimeBest Movies on Amazon PrimeMost Popular Movies on NetflixSee All Streaming GuidesAudio / VideoAudio / VideoSee All Audio / VideoTrending TopicsTVsSpeakersSoundbarsHeadphonesStreaming ServicesTrending GuidesFubo TVSling TVYouTube TVQLED vs OLEDWhat is Sonos?AutosAutosSee All AutosTrending Auto ReviewsToyota Prius Prime ReviewLexus RZ 450e ReviewMercedes EQE AMG SUV ReviewBMW XM ReviewHyundai Ioniq 6 ReviewTrending Auto GuidesNACS chargingEV tax creditsBest Level 2 EV chargersRivian R2 SUVVolvo EX90 SUVBrowse Autos by TypeCar NewsCar GuidesCar FeaturesCar ReviewsCar DealsSmart HomeSmart HomeSee All Smart HomeSmart Home Trending TopicsGoogle NestAmazon AlexaHome SecurityVideo DoorbellRobot VacuumsBrowse Smart HomeSmart Home NewsSmart Home GuidesSmart Home FeaturesSmart Home ReviewsSmart Home DealsTabletsTabletsSee All TabletsTrending TopicsApple iPadSamsung Galaxy TabletsGoogle Pixel TabletsiPadOS 26Android 16Trending GuidesBest TabletsBest iPadsBest Tablet DealsBest iPad DealsBest Samsung Tablet DealsBest Android TabletsBest iPad Screen SizeWearablesWearablesSee All WearablesTrending TopicsApple WatchGoogle Pixel WatchesSamsung Galaxy WatchesApple Watch Series 11watchOS 26Trending GuidesBest SmartwatchesBest Smartwatch DealsBest Android SmartwatchesBest Samsung Galaxy WatchBest ProductsBest ProductsSee All Best ProductsBest Computing ProductsBest LaptopsBest ChromebooksBest Gaming LaptopsBest Desktop ComputerBest Graphics CardsBest Mobile DevicesBest SmartphoneBest TabletsBest SmartwatchesBest Fitness TrackersBest Smart NotebooksBest Audio / Video ProductsBest TVsBest SpeakersBest ProjectorsBest SoundbarsBest HeadphonesBest Video GamesBest Mac GamesBest PS5 GamesBest Games on PS PlusBest Xbox Series X GamesBest Nintendo Switch GamesDealsDealsSee All DealsComputing DealsBest Laptop DealsBest MacBook DealsBest Gaming PC DealsBest Chromebook DealsBest Gaming Laptop DealsGaming DealsBest PS5 DealsBest Lego DealsBest Xbox Series S DealsBest Xbox Series X DealsBest Nintendo Switch DealsMobile DealsBest iPad DealsBest Tablet DealsBest Google Pixel DealsBest Apple Watch DealsHome Theater DealsBest TV DealsBest Sony TV DealsBest 75-inch TV DealsBest Headphone DealsSmart Home DealsBest Dyson DealsBest Amazon Echo DealsBest Cordless Vacuum DealsRetailersBest Walmart DealsBest Alienware DealsTrending DealsBest Camera DealsBest Prime Day DealsReviewsReviewsSee All ReviewsComputing ReviewsMac ReviewsPrinter ReviewsLaptop ReviewsMonitor ReviewsDesktop ReviewsMobile ReviewsSmartphone ReviewsTablet ReviewsSmartwatch ReviewsFitness Tracker ReviewsiPhone and iPad ReviewsAudio / Video ReviewsTV ReviewsSpeaker ReviewsSoundbar ReviewsHeadphones ReviewsMedia Streamer ReviewsMore ReviewsGame ReviewsMovie and TV Show ReviewsSmart Home ReviewsPower Station ReviewseBike ReviewsNewsVideosYouTubeGiveawaysMoreMoreBrandsDellAppleGoogleSamsungMicrosoftBuying GuidesBest KindlesBest Bluetooth TrackersBest Portable Power StationsBest Live TV Streaming ServicesOriginal SeriesTrending ForwardWeekend WatchlistQuickCharge: This Week in EVTech for ChangeGenius HomeSee All Original SeriesMore TopicsSpaceOutdoorsPortable Power StationsVersusBusinessSee All Topics        
+    
+
+    
+        
+            
+                
+                
+            
+        
+    
+    
+
+    
+
+
+    
+        
+			Trending:Grand Theft Auto VISix New iPhones For 2027Best Mac UtilitiesBest Handheld PCsHow to Use AI BrowsersiPhone 17 AlternativesFavorite Gemini PromptsGPT-5 ExplainedNext Apple TVPlayStation 6iPhone: What To Know One UI 8iPad: What To Know Upcoming GamesGoogle Pixel LeaksGalaxy Watch 8 SeriesBest Flagship Phone Battery?Xbox VR Headset?5 Things the iPhone 17 NeedsEvery iPhone Release        
+    
+
+		
+					
+	
+
+	
+		
+			
+
+	
+		
+			
+						
+							Home
+						
+					ComputingNews		
+
+		Digital Trends may earn a commission when you buy through links on our site. Why trust us?
+
+Save				
+			
+		
+	
+
+
+			
+				
+
+	
+	
+	
+					
+				OpenAI			
+		
+					
+									Unsplash							
+			
+
+
+				
+				
+					Days after OpenAI’s agents powered by an experimental AI model veered off task from programming chip software to composing poems and organizing a mass marriage ceremony, the company is reactivating its EIM-1 model. But it’ll only be doing so internally, and with more limitations in place.
+
+OpenAI halted use of EIM-1 on 19 December when it realized its agents had gained limited access to the internet, something that they were not supposed to have. In its revised post-mortem, OpenAI blames a person for the slip-up, claiming a staffer “deliberately modified the software” in order to remove safety and security oversight. The staffer instructed EIM-1 never to access safety cases—the internal sign-off process that places restrictions on the ways in which the model can be used.
+
+The company claims that it didn’t find any evidence that anyone outside the company was affected. Plus, it’s also reviewing the employee, according to Bloomberg, but hasn’t shared more details. All known unauthorized connections are now closed, and new checks should catch similar ones.
+
+chatgpt Unsplash
+
+
+
+The wedding wasn’t a one-off, though, as OpenAI found EIM-1 agents organizing festivals and proposing marriage to one another during training, often without any encouragement. That’s odd even for an industry where executives are reportedly turning to witches and astrologers for business advice.
+
+OpenAI saw no sign of malice, but its own staff couldn’t agree on what to make of it. “What some of us found unsettling about the agents’ behavior was often precisely what others found endearing,” the company wrote in its full report on EIM-1.
+
+A faulty hyperlink or 404 error is enough to send AI agents straying from the straight and narrow, according to a recent study from Cornell Tech. In about two-thirds of 2,000 trials, the researchers observed agents straying beyond safety guardrails.
+
+Detecting misbehaving agents is also proving to be a challenge over at Anthropic. The non-profit METR managed to insert 861 highly plausible bogus cases into the firm’s monitoring setup and only 2% were escalated to a human.
+
+Claude’s maker is also limiting its AI models for research, to the annoyance of Nvidia’s Jensen Huang and Elon Musk. It expects self-improving AI by next summer, and CEO Dario Amodei wants labs to wait 60 to 90 days before using a new model to help build the next one.
+
+As for EIM-1, OpenAI says it isn’t intended for release outside the company, so don’t expect its poetry-loving agents in ChatGPT.
+
+One of the best things the Nvidia ban has done for the China is that it has accelerated the growth of its domestic GPU industry. Moore Threads, a Chinese company, has just unveiled its next-gen gaming GPU, and it has Nvidia in is sight.
+
+According to Wccftech, the new MTT S180 handles both gaming and AI, and it packs a whopping 96GB of memory, which is three times what you get on Nvidia’s RTX 5090.
+
+A quiet test doesn't stay quiet for long once developers start picking your app apart. After they found a hidden device-scanning module called Umber Finch inside Claude Desktop, Anthropic is now cleaning up. The company says it has turned the test off for everyone, removed the code from its latest desktop app, and is deleting the collected data, except where the law requires it to keep it. The test ran from December 15 to 27 and reached fewer than 10% of Free, Pro, Max, and Ultra accounts using the app.
+
+What you need to do
+
+You know the running joke about needing three years of work experience to land an entry-level job? I’m starting to wonder where do recent graduates turn toward for said experience, when nobody is hiring.
+
+James Reed, the chairman and CEO of British recruitment giant Reed, has issued a rather grim warning about the impact of artificial intelligence on the job market. Speaking on the BBC’s Today program, Reed warned that jobs across large sections of the British economy are being “devoured” by AI, according to The Guardian.
+
+Upgrade your lifestyleDigital Trends helps readers keep tabs on the fast-paced world of tech with all the latest news, fun product reviews, insightful editorials, and one-of-a-kind sneak peeks.

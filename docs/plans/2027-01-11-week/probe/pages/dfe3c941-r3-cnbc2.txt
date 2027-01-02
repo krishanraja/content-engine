@@ -1,0 +1,190 @@
+Google says the Gemini hack was material. It hasn’t said why
+Skip Navigation
+Markets
+Pre-Markets
+U.S. Markets
+Currencies
+Prediction Markets
+Cryptocurrency
+Futures & Commodities
+Bonds
+Funds & ETFs
+Business
+Economy
+Finance
+Health & Science
+Media
+Real Estate
+Energy
+Climate
+Transportation
+Investigations
+Industrials
+Retail
+Wealth
+Sports
+Life
+Small Business
+Investing
+Personal Finance
+Fintech
+Financial Advisors
+Options Action
+ETF Street
+Buffett Archive
+Earnings
+Trader Talk
+Tech
+Cybersecurity
+AI
+Enterprise
+Internet
+Media
+Mobile
+Social Media
+CNBC Disruptor 50
+Tech Guide
+Politics & Policy
+White House
+Policy
+Defense
+Congress
+Expanding Opportunity
+Video
+Latest Video
+Full Episodes
+Livestream
+Live Audio
+Live TV Schedule
+CNBC Podcasts
+CEO Interviews
+CNBC Documentaries
+Digital Originals
+Watchlist
+Investing Club
+Trust Portfolio
+Analysis
+Trade Alerts
+Meeting Videos
+Homestretch
+Jim's Columns
+Education
+Subscribe
+PRO
+Pro News
+Josh Brown
+Mike Santoli
+Calls of the Day
+My Portfolio
+Livestream
+Full Episodes
+Stock Screener
+Market Forecast
+Options Investing
+Chart Investing
+Subscribe
+Livestream
+Menu
+Make It
+select
+USA
+INTL
+Livestream
+Search quotes, news & videos
+Livestream
+Watchlist
+SIGN IN
+Create free account
+Markets
+Business
+Investing
+Tech
+Politics & Policy
+Video
+Watchlist
+Investing Club
+PRO
+Livestream
+Menu
+Tech
+Google says the Gemini hack was material. It hasn’t said why
+Published Wed, Dec 30 202612:20 PM EST
+Updated Wed, Dec 30 20261:24 PM EST
+MacKenzie Sigalos@KENZIESIGALOSWATCH LIVE
+Key Points
+Alphabet disclosed the theft of code from two Gemini AI models under an SEC provision for material cybersecurity incidents.
+The company reported no disruption to its operations and didn't outline the financial or competitive implications of the breach.
+Cybersecurity disclosure experts told CNBC that the value of Google's intellectual property and the potential for reputational damage may have factored into its decision.
+In this article
+GOOGL
+Follow your favorite stocksCREATE FREE ACCOUNT
+Gemini AI signage during the Google I/O Developers Conference in Mountain View, California, US, on Tuesday, May 19, 2026. 
+David Paul Morris | Bloomberg | Getty Images
+With the breakneck pace of artificial intelligence advancements, cybersecurity incidents have become a daily occurrence. Those involving the leading AI models typically warrant blog posts, sometimes followed by more technical incident reports. 
+Alphabet went a more formal route on Tuesday in reporting a hack that took place over the Christmas holiday, informing investors via a filing with the Securities and Exchange Commission. Specifically, the Google parent disclosed the breach under Item 1.05 of a Form 8-K, a provision intended for cybersecurity incidents that companies have determined to be material to investors.
+But in telling shareholders that a hacker stole code from two of Google's Gemini AI models by exploiting a vulnerability involving an employee credential, Google didn't indicate how the incident could hurt its business. The company said its products are functioning normally, customer data appears untouched and there is no evidence of tampering with its models.
+watch now
+VIDEO2:0602:06
+Google says attacker stole code of two Gemini AI models
+Squawk on the Street
+"They don't list it as operational impact, and they don't list it as financial impact, and so we are left unknowing what the materiality is," said Erez Liebermann, a partner at law firm Debevoise & Plimpton, which tracks corporate cybersecurity disclosures.
+Under cybersecurity disclosure rules adopted by the SEC in 2023, publicly traded companies generally have four business days to report an incident once they determine it's material. For investors, Alphabet's decision to go the SEC route may be a sign of what's to come in 2027 following a year of relentless AI-powered hacks, as Anthropic, OpenAI and Google roll out more sophisticated models and as vulnerabilities in corporate IT systems continue to be exposed. 
+Two cybersecurity disclosure experts told CNBC that Alphabet's decision may have less to do with the immediate financial costs of the attack than with the value of the intellectual property that was stolen, the potential damage to Google's reputation and the longer-term risks to its competitive position in AI.
+One of the experts, who spoke to CNBC on condition of anonymity because of existing client relationships, said Alphabet's decision to report the breach was notable given the frequency of recent hacks and the fact that the consequences may not be apparent for some time. 
+(L-R) Co-founder and CEO of Anthropic Dario Amodei and Google CEO Sundar Pichai speak to the press after a meeting with US President Donald Trump and technology executives about artificial intelligence at the White House in Washington, DC, on Sept. 29, 2026.
+Kent Nishimura | AFP | Getty Images
+The attack on Alphabet involved a hacker gaining access to an isolated cloud testing environment containing versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google introduced Carbon in October, billing it as its most powerful AI model and highlighting its advanced cybersecurity and coding capabilities.
+The filing doesn't specify precisely what code was taken, including whether the attacker obtained the models' weights — the numerical parameters that encode what an AI system has learned during training.
+That distinction could have significant implications for the commercial value of the stolen technology, which can be less quantifiable than data theft. 
+"The theft of source code for the models here could create real reputational damage," Liebermann said.
+Google said in a blog post Tuesday that it had observed multiple attempts to obtain AI model technology from both its own systems and those of other AI companies.
+The company declined to elaborate on its decision to disclose the breach under Item 1.05 or clarify whether the stolen material included model weights.
+Precedent for filing
+In previous disclosures involving intellectual property theft, technology companies have provided investors with more information about their assessments of the potential financial consequences.
+In March 2024, Microsoft disclosed that nation-state hackers who had breached employee email accounts subsequently used information they obtained to access or attempt to access source code repositories and internal systems. Microsoft said it had not yet determined whether the incident was reasonably likely to have a material financial impact.
+Cybersecurity company F5 made a similar disclosure in October 2025 after hackers obtained files containing portions of its source code, saying it was still evaluating the potential financial repercussions.
+Both companies said their operations had not been materially affected.
+While the 8-K filing marked a rare step for Google following a cyberattack, it wasn't without precedent.
+In January 2010, Google alerted investors that a cyberattack originating in China had resulted in the theft of intellectual property and prompted the company to reconsider the viability of its operations in the country. In an accompanying blog post, Google said that at least 20 other major companies had been targeted and that a primary objective of the attackers appeared to be accessing the Gmail accounts of Chinese human rights activists.
+Google told investors it was no longer willing to censor search results in China, even if that meant shutting down its Chinese search engine and potentially closing its offices in the country. Google search was never restored in mainland China. 
+This time, investors know Alphabet considers the theft significant. What they don't yet know is what the company stands to lose.
+WATCH: Direct TPU sales help Alphabet bypass power bottleneck
+watch now
+VIDEO1:4601:46
+Direct TPU sales help Alphabet bypass power bottleneck
+TechCheck
+Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.
+Subscribe to CNBC PRO
+Subscribe to Investing Club
+Licensing & Reprints
+CNBC Councils
+Select Personal Finance
+Join the CNBC Panel
+Closed Captioning
+Digital Products
+News Releases
+Internships
+Corrections
+About CNBC
+Site Map
+Podcasts
+Careers
+Help
+Contact
+News Tips
+Got a confidential news tip? We want to hear from you.Get In Touch
+CNBC Newsletters
+Sign up for free newsletters and get more CNBC delivered to your inboxSign Up Now
+Get this delivered to your inbox, and more info about our products and services.
+Advertise With UsPlease Contact Us
+Ad Choices
+Privacy Policy
+Your Privacy Choices
+CA Notice
+Terms of Service
+© 2026 Versant Media, LLC. All Rights Reserved. A Versant Media Company.
+ Data is a real-time snapshot *Data is delayed at least 15 minutes.
+ Global Business and Financial News, Stock Quotes, and Market Data
+ and Analysis.
+ Market Data Terms of Use and Disclaimers
+Data also provided by

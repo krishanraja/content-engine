@@ -1,0 +1,11 @@
+{
+  "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/": {"unreadable": "host timed out from this network, curl and WebFetch"},
+  "https://letsdatascience.com/news/pangram-ai-detector-flips-verdict-after-one-word-edit-056035f8": {"unreadable": "403 bot challenge page, no article text"},
+  "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026": {"file": "52eeeda3-r2-explainx.txt"},
+  "https://en.coinotag.com/pangram-ceo-apologizes-100-ai-flag-anthropic-statement": {"file": "52eeeda3-r2-coinotag.txt"},
+  "https://pangram.com/blog/can-you-avoid-ai-detection-through-editing": {"file": "52eeeda3-r2-pangram-editing.txt"},
+  "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/": {"file": "52eeeda3-r2-techcrunch.txt"},
+  "https://the-decoder.com/pangrams-biggest-flaw-is-users-turning-its-scores-into-public-shaming/": {"unreadable": "host timed out from this network"},
+  "https://www.khaleejtimes.com/tech/pangram-ai-detector-scandals-internet": {"file": "52eeeda3-r2-khaleejtimes.txt"},
+  "https://pangram.com/blog/all-about-false-positives-in-ai-detectors": {"file": "52eeeda3-r2-pangram-false-positives.txt"}
+}

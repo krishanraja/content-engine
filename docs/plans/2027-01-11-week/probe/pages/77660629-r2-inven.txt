@@ -1,0 +1,170 @@
+Steam releases jump 69.1% in 2026 as AI disclosures triple - Inven Global
+
+ Inven Global
+
+ News
+
+ Interview
+
+ Reviews
+
+ Esports
+
+ Entertainment
+
+ Tech
+
+Home
+
+Esports Data Lab
+
+ search
+
+ quick menu
+
+ Login
+
+Darkmode
+
+Login
+
+ Submit
+
+Releases rise 69.1% year over year, and 44.4% of new games disclose AI use
+
+Steam releases jump 69.1% in 2026 as AI disclosures triple
+
+ Seungjin "Looa" Kang
+
+ looa@inven.co.kr
+
+ Dec 28, 2026
+
+ Korean (한국어)
+ KO
+
+ Add us on
+
+About 15,000 more games launched on Steam in 2026 than in 2025. The number of new games that disclosed using generative AI content on their store pages rose by 11,000, accounting for 76.5% of the overall increase.
+©Valve
+Steam's tally puts new releases at about 35,730 through December 29th. Nearly 100 games launched per day, pushing the annual total past 30,000 for the first time. Releases rose 14.9% from about 18,390 in 2024 to about 21,130 in 2025, then jumped 69.1% in 2026.
+
+According to SteamDB, the number of new games that disclosed using AI content more than tripled, from about 4,680 in 2025 to about 15,860 in 2026. Their share of new releases climbed from 22.2% to 44.4%. Over the same period, the number of new games without an AI content disclosure on their store pages rose by about 3,420.
+
+Lower-priced games were more likely to disclose AI use. Boston Consulting Group's December 9th analysis of Steam store pages found that 46% of games priced under $5 disclosed AI use, compared with 26% of games priced at $20 or more. Creating art assets was the most common use, cited by 60% of games that disclosed using AI.
+
+Games are tagged based on the disclosures on their Steam store pages. The tally does not include games whose developers used AI tools only to write code or did not disclose their use, so the actual number of games made with AI could be higher.
+
+As AI tools become more widely available, small teams can playtest ideas before hiring and handle some of the work needed to ship a game, such as art or translation, with the people they already have. Games such as Slotbound and Defilade, made by first-time or solo developers, have ranked among Steam's top sellers despite disclosing AI use. Those examples suggest a game can still be well received when AI adds something fun to play or helps with existing development work.
+
+Others say the flood of new releases with similar titles and promotional images makes it harder to find games worth playing on Steam. In the same study, the most common complaint from players was that poorly made AI images or voices gave the impression that the developer hadn't put much effort into the game.
+Steam Next Fest: June 2027 Edition ©Valve
+As more games line up for release, developers also have a harder time getting players to notice their games in the new releases list. In November, Valve canceled the Steam Next Fest scheduled for February 2027 amid the surge in releases. Valve said demo submissions for the event piled up on top of a backlog of games and add-on content awaiting review, while an increase in developers coming through Steam Direct meant it was taking longer to get games onto the store.
+
+Valve is expanding its review staff and updating the process so developers can spot problems before submitting. For the festival, it plans to revamp its recommendations to feature a wider range of new games and make it easier for players to find demos by genre or theme. The next Steam Next Fest runs from June 14th to June 21st, 2027, local time.
+
+ Originally written in Korean, this article was translated with AI assistance and edited by a native English-speaking editor. Every translation is reviewed by our editorial team before publication.
+ [Read Original]
+
+ NEWS
+
+ EDITORS-PICK
+
+ PC ONLINE
+
+ STEAM
+
+ Seungjin "Looa" Kang
+
+ looa@inven.co.kr
+
+Ranking News
+
+ 1
+
+ "Think you can make a better game than Concord?": Asmongold launches $100,000 AI game jam
+
+ 2
+
+ "Nintendo shows physical games under the tree": Sony's disc phase-out draws Christmas backlash
+
+ 3
+
+ NIKKE debuts Dorothy: Goddess as Zenless Zone Zero adds Kafka
+
+ 4
+
+ Take-Two chief Zelnick and Geoff Keighley to discuss gaming's future at CES 2027
+
+ 5
+
+ Crimson Desert Enhanced and Aion 2 go Platinum on Steam
+
+ 6
+
+ NIKKE reveals Dorothy: Goddess and at least 115 free pulls
+
+ 7
+
+ "Ready to drop into Unity, Unreal or Blender": SperidLabs' Mundus builds 3D worlds on one consumer GPU
+
+ 8
+
+ "Got me verified in 5 minutes": Steam developers say new Sumsub checks end long waits
+
+ 9
+
+ Resident Evil Requiem tops 2026 Steam Awards, Crimson Desert shut out in both categories
+
+ 10
+
+ TrendForce sees slower DRAM price gains and cheaper NAND flash in Q1
+
+Review of the Weekmore +
+
+ APEX 6 Pro ZZZ Edition: A cute controller that plays well
+ Review by Kyuman "Frann" Kim
+
+Articles you might be interested inmore +
+
+Resident Evil Requiem tops 2026 Steam Awards, Crimson Desert shut out in both categories
+
+Resident Evil Requiem won Game of the Year at the 2026 Steam Awards, Valve announced on January 2, 2027, following a community vote on Steam during the Winter Sale. Capcom’s survival horror game also 
+
+ Vito Oh
+ 1 hour ago
+
+"Love NVIDIA SHIELD TV?" NVIDIA sets January 5 reveal at CES 2027
+
+NVIDIA will give a first look at what comes next for SHIELD TV, its streaming and gaming device, during the GeForce On Community Update at CES 2027 on January 5, 2027. The official NVIDIA SHIELD accou
+
+ Vito Oh
+ 2 hours ago
+
+From Vice City to Times Square: Carly Rae Jepsen sings her GTA VI hit
+
+Carly Rae Jepsen performed her 2015 song "Run Away With Me" in Times Square on Dec. 31, 2026, weeks after the track won a new audience through Grand Theft Auto VI on PlayStation 5 and Xbox Series X|S.
+
+ Vito Oh
+ 4 hours ago
+
+About Us
+
+Contact Us
+
+Terms of Service
+
+Privacy Policy
+
+Advertising Inquiry
+
+Cookie Preferences
+
+Do Not Sell or Share My Personal Information
+
+ Inven Global
+ In
+ Partnership With535Media
+ Octane Launch Pad
+ Copyright © 2027 Inven Global English, LLC. All rights
+ reserved.

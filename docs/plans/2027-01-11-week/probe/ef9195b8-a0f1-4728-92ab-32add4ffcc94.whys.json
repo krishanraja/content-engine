@@ -1,0 +1,146 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the biggest AI artists on Spotify lose two thirds of their monthly listeners between June and December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why read this as a fall specific to AI acts rather than a seasonal dip for everyone?",
+      "answer": "Spotify itself grew over the period, and in the tracker's own catalogue the typical human artist fell 19% while the typical AI act of similar size fell 47%. The headline 66% covers 18 acts; with the nineteenth, an AI cover act, the fall is about 42%.",
+      "evidence": [
+        {
+          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "domain": "soullessmusic.com",
+          "date": "2026-12-30",
+          "quote": "AI acts crashed. The 72 AI acts of the same size fell 47% for the typical one. 32 lost half or more."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-artists-on-spotify-lost-66-percent-listeners-soulless-music-december-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-30",
+          "quote": "The typical human artist in the site’s catalogue lost 19% in the same 6 months, and the typical AI act of that size lost 47%."
+        },
+        {
+          "url": "https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/",
+          "domain": "newsroom.spotify.com",
+          "date": "2026-10-22",
+          "quote": "Monthly Active Users (MAUs) rose by 11% Y/Y to 788 million"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Both articles rest on one count by one tracker using its own AI detector; The AI Musicpreneur reports Soulless Music's figures rather than measuring anything itself. The human comparison group is 24 artists listed only because someone suspected them of being AI, and listeners who play several acts are counted by each."
+      },
+      "mechanism_type": "metric",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would AI acts lose listeners faster than human artists?",
+      "answer": "Monthly listeners only count people who played an act in the last 28 days. The sources point to AI acts having been heard mainly through playlists and recommendations, so once those stop serving a track, the listener drops out of the count within a month. Neither source measures where the listening came from.",
+      "evidence": [
+        {
+          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "domain": "soullessmusic.com",
+          "date": "2026-12-30",
+          "quote": "because Spotify's monthly listeners count everyone who played an artist in the last 28 days, the numbers show who is still being heard."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-artists-on-spotify-lost-66-percent-listeners-soulless-music-december-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-30",
+          "quote": "Spotify’s monthly listeners only cover the last 28 days, so someone who heard you once in a playlist is gone from the number a month later."
+        },
+        {
+          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "domain": "soullessmusic.com",
+          "date": "2026-12-30",
+          "quote": "the anonymous AI artists that filled playlists in the first half of the year are being heard far less."
+        },
+        {
+          "url": "https://digitaltrends.com/home-theater/novelty-fades-as-spotifys-biggest-ai-artists-lose-two-thirds-of-their-listeners-over-six-months",
+          "domain": "digitaltrends.com",
+          "date": "2026-12-31",
+          "quote": "For many artists, a viral spike brought curious ears in early, yet repeat listening proved much harder to hold."
+        },
+        {
+          "url": "https://analyticsindiamag.com/ai-news/ai-artists-lose-66-of-their-spotify-listeners-in-six-months",
+          "domain": "analyticsindiamag.com",
+          "date": "2026-12-30",
+          "quote": "AI-created music is winning primarily on volume and not on consumer listening"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "No source shows a split of streams by playlist, search or library for any of these acts. The one act that grew, Enlly Blue, is rated almost certainly AI, and an AI cover of a known song fell only 20%, which fits familiarity mattering as well as distribution. The listeners did not move to newer AI acts: 9.1 million of 13.4 million lost are at no AI act the tracker can find."
+      },
+      "mechanism_type": "metric",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would playlists and recommendations stop serving AI acts?",
+      "answer": "Spotify changed its rules. From mid-September 2026 it badged AI-generated artist personas and, by default, left them out of editorial and algorithmic recommendations, and it says it keeps spam and low-effort tracks out too. The timing matches the fall, but neither source shows which of the 18 acts were badged or that the rule caused their losses.",
+      "evidence": [
+        {
+          "url": "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/",
+          "domain": "newsroom.spotify.com",
+          "date": "2026-08-11",
+          "quote": "By default, Spotify will not include AI Personas in any editorial or algorithmic recommendations."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-artists-on-spotify-lost-66-percent-listeners-soulless-music-december-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-30",
+          "quote": "Since August, it also keeps profiles with an AI Persona badge out of recommendations by default, according to its newsroom."
+        },
+        {
+          "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026",
+          "domain": "soullessmusic.com",
+          "date": "2026-12-30",
+          "quote": "The numbers alone don't show why each artist fell, although the timing matches the platforms' changes in the autumn"
+        },
+        {
+          "url": "https://analyticsindiamag.com/ai-news/ai-artists-lose-66-of-their-spotify-listeners-in-six-months",
+          "domain": "analyticsindiamag.com",
+          "date": "2026-12-30",
+          "quote": "The decline comes as streaming services step up efforts to identify and remove AI-generated spam."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Soulless Music says outright that the numbers do not show why each act fell. Spotify says the badge covers photorealistic AI identities starting with artists above audience thresholds, so acts without a human-looking face may be unbadged; no list of badged profiles was found in the pages read. The 50 million spam tracks figure is not linked to a Spotify page in either source. Digital Trends offers a rival reading that no source measures either: \"Platform shifts and changing listener habits likely played a role alongside simple novelty fatigue.\""
+      },
+      "mechanism_type": "platform rule",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why did Spotify take AI personas out of recommendations?",
+      "answer": "Spotify's stated reason is that listeners told it they dislike finding that a human-seeming artist is AI, and that its programming favours authentic artists building careers. That is the company's stated motive, on its own site only; nothing read shows the commercial reasoning behind it.",
+      "evidence": [
+        {
+          "url": "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/",
+          "domain": "newsroom.spotify.com",
+          "date": "2026-08-11",
+          "quote": "Listeners have been clear in telling us that they don’t like seeing an artist profile that seems human, only to find out that the persona is AI-generated."
+        },
+        {
+          "url": "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/",
+          "domain": "newsroom.spotify.com",
+          "date": "2026-08-11",
+          "quote": "Spotify’s programming is focused on elevating music from authentic artists building careers in music."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Soulless Music cites Deezer finding up to 85% of streams on fully AI tracks in 2025 were fraudulent, which would be a different reason (fraud, not listener preference), but both Deezer newsroom pages were blocked and could not be read, so this stays unchecked."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "One tracker's count shows Spotify's biggest invented AI artists lost listeners far faster than human acts while Spotify grew, and the timing lines up with Spotify pulling AI personas out of its recommendations; the cause is suspected, not shown. Two futures separate on one signal: if the rule drove it, badged acts keep falling while unbadged AI acts and AI covers of known songs hold; if listeners simply tired of invented artists, badged and unbadged acts fall alike. Soulless Music's next monthly update, with plays per song, would show which.",
+    "open_question": "If an AI artist's audience exists only while a platform chooses to recommend it, was it ever an audience at all?"
+  }
+}

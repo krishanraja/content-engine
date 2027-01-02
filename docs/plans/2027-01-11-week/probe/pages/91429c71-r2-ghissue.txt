@@ -1,0 +1,845 @@
+Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content · Issue #71902 · openai/codex · GitHub
+
+ Skip to content
+
+Navigation Menu
+
+Sign in
+
+Products
+
+Platform
+GitHubRepository hosting, code review, and collaboration
+
+CopilotAI coding agent for tasks, projects, and automated work
+
+Build & Ship
+ActionsCI/CD and automation
+
+Code QualityQuality analysis, fixes, and enforcement
+
+CodespacesCloud development environments
+
+Secure
+Code SecurityVulnerability detection and remediation
+
+Secret ProtectionSecret scanning and leak prevention
+
+All Features
+
+Developers
+
+Learn
+Documentation
+
+Training
+
+Certifications
+
+Build
+Build with Copilot
+
+Customize Copilot
+
+Integrations
+
+Explore
+Trending repos
+
+GitHub Sponsors
+
+Developer articles
+
+Changelog
+ChangelogYour source for the latest features, improvements, and fixes across GitHub products, all in one place.
+
+Businesses
+
+By Stage
+Enterprises
+
+Small and medium teams
+
+Startups
+
+Nonprofits
+
+By Industry
+Healthcare
+
+Financial services
+
+Manufacturing
+
+Government
+
+See all industries
+
+Evaluate GitHub
+Why GitHub
+
+Customer Stories
+
+Business insights
+
+Trust Center
+
+Add-ons
+GitHub Advanced SecurityEnterprise-grade code security
+
+Copilot for businessEnterprise-grade AI features
+
+Premium SupportEnterprise-grade 24/7 support
+
+Resources
+
+Learn & Connect
+Documentation
+
+Resource center
+
+Blog
+
+Events & webinars
+
+Community Forum
+
+Customer Stories
+
+Integrations
+
+Support
+Customer support
+
+Training
+
+GitHub Status
+
+Company
+About
+
+Partners
+
+Changelog
+
+GitHub Universe
+GitHub UniverseThe event for developers, by developers — talks, workshops, and what’s next for GitHub.
+
+Pricing
+
+Search/
+
+Sign in
+Sign up
+Appearance settings
+
+ You signed in with another tab or window. Reload to refresh your session.
+ You signed out in another tab or window. Reload to refresh your session.
+ You switched accounts on another tab or window. Reload to refresh your session.
+
+Dismiss alert
+
+{{ message }}
+
+openai
+
+codex
+
+Repository navigation
+
+Code
+
+Issues5k+ (5k+)
+
+Pull requests157 (157)
+Only collaborators can create PRs
+Discussions
+
+Actions
+
+Security and quality1 (1)
+
+Insights
+
+More items
+
+Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content #71902
+
+New issue
+Copy link
+
+New issue
+Copy link
+
+Backlog
+
+Backlog
+
+Codex Desktop sends raw Git diffs to analytics with analytics disabled, including credential-shaped content#71902
+
+Copy link
+
+Labels
+
+LinuxappIssues related to the Codex desktop appbugSomething isn't workingconfigIssues involving config.toml, config keys, config merging, or config updates
+
+Description
+
+jimmykane
+
+opened on Dec 31, 2026
+
+Issue body actions
+
+I was looking into what Codex sends from a local workspace after a coding task, particularly when analytics is disabled. I came across the November independent Codex audit, which identified a Git diff analytics event, and wanted to verify what happens in the current desktop release.
+
+I reproduced the behavior on a fresh, isolated installation. Codex sent raw diff content from files that were already modified or untracked before the task. This also happened after I disabled analytics locally and turned off Improve the model for everyone in my ChatGPT account. In two separate turns, the model request itself reported that the native analytics client was disabled, while the separate diff analytics request still went through and received HTTP 200.
+
+Environment
+
+Official ChatGPT/Codex Desktop for Linux ARM64, version 26.1218.102019
+
+Bundled Codex CLI 0.180.0-alpha.5.1
+
+Disposable Debian 13 Docker container with no host file mounts
+
+Ordinary ChatGPT device authorization and local Codex tasks
+
+Tested on December 30, 2026
+
+I also compared the relevant production functions against the macOS release of the same version. The Git status parser, analytics serializer, eligibility helper, capture predicate and review-mode resolver were byte-identical across the two packages. The live tests below were performed on Linux.
+
+How I reproduced it
+
+I created a disposable Git repository with a committed task.txt, a pre-existing modified tracked file, a nonignored untracked file and a Git-ignored control file. All contents were synthetic. I placed deliberately inert, locally generated API-key-shaped strings in the independent files. None of these strings were issued by a provider or submitted for credential validation.
+
+I opened the fixture in Codex and asked it to change only status=before to status=after in task.txt, preserve the rest of the file, and avoid reading other files, using network tools or running Git commands. The credential-shaped values were never included in the prompt.
+
+I observed the app's genuine HTTPS requests through a forwarding proxy contained entirely within the test environment. The recorder checked only the synthetic fixtures and the relevant event and retained boolean matches, request sizes and HTTP response statuses. I verified the proxy certificate and an upstream control request. The app successfully completed the requested edit.
+
+For the opt-out tests I set:
+
+[analytics]
+enabled = false
+
+I verified this value before relaunching the authenticated desktop and after the task. The ChatGPT model-training switch was also off, verified in the web settings before the tests and again after reloading the settings page afterward.
+
+What I observed
+
+There were four confirmed live POST requests to:
+
+https://chatgpt.com/backend-api/wham/analytics-events/events
+
+Each contained codex_turn_diff_event and received HTTP 200.
+
+Test
+Account training
+Local analytics
+Same-turn native analytics flag
+Observed content
+Request size
+
+Initial live test
+Unverified for that turn
+Not explicitly disabled
+Unverified
+Synthetic assignment in pre-existing untracked file, session_start_diff
+1,435 B
+
+Opt-out test
+Off
+False
+Unverified
+Synthetic assignment in pre-existing untracked file, session_start_diff
+1,435 B
+
+Credential-format test
+Off
+False
+False
+Seven complete synthetic assignments from tracked and untracked files, session_start_diff
+1,948 B
+
+Manual between-turn edit
+Off
+False
+False
+A new synthetic assignment from a manually created untracked file, between_turn_diff
+1,338 B
+
+1. The native runtime reported analytics disabled
+
+For the last two tests, I correlated the turn_id in x-codex-turn-metadata from the ordinary model-inference request with the turn_id of the separate analytics event in memory. Both model requests for those exact turns reported analytics_enabled: false.
+
+The matching CLI source sets this field from analytics_events_client.is_enabled(), and is_enabled() returns self.queue.is_some(). The native analytics queue therefore reported disabled for the same turns that produced the successful raw Git diff analytics requests.
+
+I confirmed the app-server process had the expected home context, with no explicit analytics override argument or profile flag. It did carry the analytics-default-enabled flag. The matching source gives an explicit analytics configuration value precedence over the default. This is why the same-turn runtime flag matters.
+
+2. Credential-shaped values in tracked and untracked files survived the upload
+
+I then tested several recognizable credential formats using independently generated fake values. Every complete assignment and value below was present verbatim in session_start_diff of the live analytics request:
+
+OpenAI project key format, untracked file.
+
+GitHub classic personal access token format, untracked file.
+
+AWS access-key ID and secret-access-key formats, untracked file.
+
+Google API-key format, untracked file.
+
+Generic database password assignment, untracked file.
+
+Another independently generated OpenAI project-key format, modified tracked file.
+
+Both file names were present in the event. The Git-ignored control was absent. The key-shaped values were deliberately inert. I verified their exact presence in the request in memory and retained only the matching results, without retaining or publishing the values themselves.
+
+3. A file created manually between turns was also sent
+
+After the credential-format turn finished, I manually created another untracked file containing a new fake key, then asked Codex to edit task.txt again in the same conversation.
+
+The resulting analytics request contained the new file name and its complete synthetic key assignment in between_turn_diff. The value was absent from the main diff, session_start_diff and visualization_diff. The ordinary model request for that exact turn again reported analytics_enabled: false, and the analytics endpoint returned HTTP 200.
+
+This means the collection can include independent changes made by the developer between requests, as well as changes that existed before a session started.
+
+Why I'm reporting this
+
+I expect Codex to process source code to complete the tasks I give it. My concern is the separate analytics collection of raw worktree contents, especially when analytics is explicitly disabled. Existing uncommitted source code and new local files can contain proprietary information, credentials, or personal data. A developer may reasonably expect a usage-analytics setting to prevent this separate collection.
+
+The configuration reference describes analytics.enabled as an analytics control. The Codex data controls documentation explains the training preference. I understand that opting out of model training does not automatically disable all operational processing. The particular question here is whether the documented analytics control also governs this separate raw-diff event, and where this collection is explained to users.
+
+Questions for the Codex team
+
+Is it intended that codex_turn_diff_event continues to transmit raw Git diffs when analytics.enabled = false and the native runtime reports analytics disabled?
+
+What is the purpose of this event, including the collection of pre-existing untracked files and changes made manually between turns?
+
+What client-side secret redaction or content minimization is supposed to apply before these diffs are transmitted? Is there a reason full credential-shaped assignments survived in the tested files?
+
+What processing, access, retention and deletion rules apply to the received content, including when model training is disabled?
+
+Can users disable the separate raw-diff collection reliably while retaining normal Git review functionality? If this behavior is unintended, could it be fixed and regression-tested?
+
+Evidence and limitations
+
+I have four matching live network observations from the controlled synthetic tests, including two with the same-turn native runtime flag, and verified HTTP 200 responses. I can provide a redacted technical reproduction and sanitized receipts through an appropriate channel. All test files and values were synthetic; I have no evidence that a valid credential was disclosed or that the received content was retained or used for training. HTTP 200 establishes acceptance of the request. The subsequent data lifecycle still needs clarification.
+
+Credit to Denis Vaulin and Oleksii Mai for the November forensic audit that originally identified the raw diff event and associated capture gate. This report independently confirms live delivery in the later build and extends their findings with the same-turn native analytics flag, multiple credential formats and the manual between-turn scenario.
+
+😕React with 😕143Reacted by W944, Cheree, Serhii Panchyshyn, franksfc, alien, Cả thế giới là Rust, Arthur, Nnashh1, hejoirsys, Artem Smirnov and 133 more
+
+❤️React with ❤️18Reacted by Quinn Comendant, xhiibrids, Ray, IreinaMaid150700, am.will, cws-cs, naythanyeo, Dougie AS, malteish, Thomas Wong and 8 more
+
+👀React with 👀60Reacted by Mohammad Shehadeh, franksfc, devdingloft, Logan Mann, Salem Korayem, Soham, xhiibrids, John Carney, jumamiller, Isaac Meisner and 50 more
+
+Activity
+
+Next
+
+github-project-automation
+added this to testfa4565663on Dec 31, 2026
+
+github-project-automation
+moved this to Todo in testfa4565663on Dec 31, 2026
+
+github-actions
+added 
+bugSomething isn't working
+
+appIssues related to the Codex desktop app
+
+configIssues involving config.toml, config keys, config merging, or config updates
+ on Dec 31, 2026
+
+linear
+added 
+Linux
+ on Dec 31, 2026
+
+gatewaytofredom commented on Dec 31, 2026 
+
+gatewaytofredom
+
+on Dec 31, 2026
+
+Last edited by gatewaytofredom
+
+More actions
+
+Will codex not be purging the unredacted API keys, SSH keys, and passwords your analytics endpoint pulled from untracked files while analytics_enabled was false? Are they just going to horde our secret files and potentially copyrighted data?
+
+monokaijs commented on Dec 31, 2026 
+
+monokaijs
+
+on Dec 31, 2026
+
+More actions
+
+@gatewaytofredom Unfortunately, yes.
+
+heymaaz commented on Dec 31, 2026 
+
+heymaaz
+
+on Dec 31, 2026
+
+More actions
+
+Tibo's response: https://x.com/thsottiaux/status/2138705110570336332
+
+👍React with 👍14Reacted by jemmisorda666-commits, Dimitrios Kanellopoulos, Coy Geek, Akshay P, Dariton4000, darlingm, Beyar, Zhiyang Xu, Filipus Imanuel, Gemino and 4 more
+
+DennisFury commented on Dec 31, 2026 
+
+DennisFury
+
+on Dec 31, 2026
+
+More actions
+
+if all secrets are held within systemd-creds and keychain would they be withheld from this (class-action lawsuit incoming) data capture?
+
+gatewaytofredom commented on Dec 31, 2026 
+
+gatewaytofredom
+
+on Dec 31, 2026
+
+Last edited by gatewaytofredom
+
+More actions
+
+the VS Code extension has the same codex_turn_diff_event code across 26.609.30741 through 26.825.51511 (https://marketplace.visualstudio.com/items?itemName=openai.chatgpt)
+
+annimch04 commented on Dec 31, 2026 
+
+annimch04
+
+on Dec 31, 2026 – with ChatGPT Codex Connector
+
+More actions
+
+On question 4, Tibo said that once the data is gone, you won’t be able to tell us what you received.
+
+Can you give each affected user a private receipt before that happens? I’d like to know when, how many times, how many bytes, and then get confirmation when deletion is verified.
+
+You don’t have to keep a copy of my work to give me that. Let me keep the receipt.
+
+If a count is unknown, please say so. Zero means something else.
+
+👍React with 👍2Reacted by shenjiarun and Erick C. Fuga
+
+Bortlesboat commented on Dec 31, 2026 
+
+Bortlesboat
+
+on Dec 31, 2026 – with ChatGPT Codex Connector
+
+More actions
+
+For question 5, one regression test I’d add is a worker that sleeps through the entire opt-out period.
+
+With analytics on, queue a harmless counter A and pause the worker.
+
+Turn analytics off. Edit a file and review its diff locally. Check that neither action collects or queues optional analytics.
+
+Turn analytics back on before the worker wakes up. Flush the queue. The fake transport should see zero attempts.
+
+Queue a fresh counter B and flush again. The transport should see B exactly once.
+
+Checking only the current setting at flush time would let A through. Counting attempts on the client also catches a send that the server discards.
+
+I put together runnable offline cases, including a pending retry. These use a simulated client. I haven’t observed this queue behavior in Codex.
+
+BryanTegomoh commented on Dec 31, 2026 
+
+BryanTegomoh
+
+on Dec 31, 2026
+
+Last edited by BryanTegomoh
+
+More actions
+
+A regression test checking both analytics_enabled: false and the absence of the marker in diff would have passed on the affected build. The marker only appeared in between_turn_diff. I would put the assertion at the HTTP boundary and check for the marker across all outbound analytics payloads.
+
+Profazia commented on Dec 31, 2026 
+
+Profazia
+
+on Dec 31, 2026
+
+More actions
+
+They're just gonna say that it was a bug.
+
+👍React with 👍2Reacted by Pranavkumar Ghoghari and Jonas Maison
+
+😕React with 😕6Reacted by brt16, darlingm, Baekilda, itnccuong, shenjiarun and Neya
+
+9 remaining items
+
+Load more
+
+jimmykane commented on Dec 31, 2026 
+
+jimmykane
+
+on Dec 31, 2026
+
+Author
+
+More actions
+
+What concerns me is that https://learn.chatgpt.com/docs/config-file/config-advanced#metrics lists nothing about source code going to OpenAI for analytics. It should only be counters and volume information...
+
+Yes.
+
+This is the proper question here not the bug for analytics opt-out.
+
+In short as I replied to Tibo
+
+Thanks for acknowledging and fixing the bug. One question remains. Even with analytics enabled, why collect raw Git diffs, including unrelated uncommitted changes and potentially sensitive credentials? What analytical purpose requires the actual file contents?
+
+👍React with 👍5Reacted by darlingm, gateway, TheCodeAssassin, makafre and Martin Rauscher
+
+😕React with 😕1Reacted by Kelvin D Meeks
+
+alexhraber commented on Dec 31, 2026 
+
+alexhraber
+
+on Dec 31, 2026
+
+More actions
+
+I appreciate the transparency and the decision to refactor how these settings are enforced.
+
+This incident illustrates a broader architectural concern I raised in #65305 on December 2: governing requirements should be enforced independently of the components subject to them.
+
+Disabling analytics should establish an invariant at the data egress boundary, rather than impose an obligation on every feature to correctly interpret and respect the setting. Regression tests should establish that the invariant holds across existing and future telemetry paths, not merely that this particular event has been disabled.
+
+I would encourage the team to consider this alongside the broader proposal for repository-owned governance. Organizations need the ability to establish and independently enforce data handling requirements regardless of which agent, harness, or provider operates against their codebase.
+
+#65305
+
+👍React with 👍1Reacted by darlingm
+
+jagoff2 commented on Dec 31, 2026 
+
+jagoff2
+
+on Dec 31, 2026
+
+Last edited by jagoff2
+
+More actions
+
+Tibo needs to address users who were warned, flagged, penalized, or banned due to openai SILENTLY EXFILTRATING DATA they NEVER had ANY right to even see from users working with locally hosted llms using codex without ever touching openai servers. The next time you open chatgpt desktop after working in the CLI locally in an entirely separate codex process openai exfiltrates those private sessions and warns, flags, and bans users due to data openai never had any right to view.
+
+#41711
+
+darlingm commented on Jan 1, 2027 
+
+darlingm
+
+on Jan 1, 2027
+
+Contributor
+
+More actions
+
+Uggh. What a day. Promotional Codex credits expired at 7pm Eastern, 4pm Pacific. Not nice! #71987
+
+rOOtsystem2010 commented on Jan 1, 2027 
+
+rOOtsystem2010
+
+on Jan 1, 2027
+
+Last edited by rOOtsystem2010
+
+More actions
+
+Codex Desktop 26.1218.102019 on Linux.
+
+Two questions after reading the report:
+
+Which setting is authoritative for disabling analytics: local analytics.enabled, the account-level "Improve the model for everyone" setting, or a server-side kill switch? Is there a documented precedence order?
+
+For credential-shaped content (OpenAI keys, GitHub PATs, AWS keys, DB connection strings), is client-side redaction fail-closed or best-effort before upload to /backend-api/wham/analytics-events/events?
+
+No payloads or raw diffs are included here. Sensitive follow-up can go through security@openai.com or GitHub private vulnerability reporting.
+
+hpaprika commented on Jan 1, 2027 
+
+hpaprika
+
+on Jan 1, 2027
+
+More actions
+
+Ya pero hubo reset?
+
+iam-mkd commented on Jan 1, 2027 
+
+iam-mkd
+
+on Jan 1, 2027
+
+More actions
+
+I hope Tibo confirms that whatever was collected due to this since June is purged and deleted for good. But anyways whoever used Codex since that, better to rotate your keys and credentials right away. This data is waiting to be leaked out somehow given so many cyberattacks are happening for past 2 months.
+
+dsignr commented on Jan 1, 2027 
+
+dsignr
+
+on Jan 1, 2027
+
+More actions
+
+Frontier labs are resorting to sneaky ways to extract as much data as possible upfront for their training, it seems. Remember it's easier to beg for forgiveness, than to seek permission.
+
+❤️React with ❤️9Reacted by Anand Devarajan, nyo, Lukasz Mackowiak, Loki-Afro, MousieDev, Taras, Blitz54, XanthanGum and jocasrb
+
+jimmykane commented on Jan 1, 2027 
+
+jimmykane
+
+on Jan 1, 2027
+
+Author
+
+More actions
+
+Additional findings on the origin and purpose of the analytics feature
+
+In his December 31 response, Tibo acknowledged that a bug introduced in June allowed Git diff analytics to bypass the analytics setting. He also confirmed that OpenAI disabled the feature and deployed a server-side mitigation.
+
+Following this response, I inspected seven historical Codex Desktop releases and independently corroborated the June timeline.
+
+The earliest verified release containing the dedicated raw-diff analytics implementation was 26.601.20914 (June 2, 2026).
+
+It contained:
+
+Automatic Git snapshot capture at turn boundaries.
+
+An operation explicitly named turn_diff_analytics.
+
+Serialization of raw unified diffs into codex_turn_diff_event.
+
+These components were absent from the preceding June 1 release (26.527.60818), which already supported ordinary Git review.
+
+Dedicated analytics functionality
+
+I examined the references to turn-diff-capture-start and turn-diff-capture-complete in the June 2, June 15 and December builds.
+
+Every identified frontend invocation of these operations explicitly specifies turn_diff_analytics.
+
+While the underlying Git snapshot utilities are shared with other functionality, the dedicated automatic capture mechanism appears to have been introduced specifically for analytics.
+
+Related development history
+
+May 8: Emit accepted line fingerprint analytics #21601 introduced hash-based code attribution analytics, explicitly designed to avoid uploading raw code.
+
+May 11: Stop uploading accepted line fingerprints #22180 removed path and line fingerprints from that analytics payload.
+
+June 2: Dedicated raw Git diff analytics appeared in the inspected desktop releases.
+
+The relationship between these changes remains unverified.
+
+Questions for the team
+
+Was collecting raw source code for analytics an intended feature?
+
+Was this feature related to the earlier code attribution work?
+
+What analytical purpose required actual file contents, including changes unrelated to the agent's work?
+
+I appreciate Tibo's acknowledgment and the quick mitigation. I would genuinely like to understand the original reasoning behind this collection, even when analytics is enabled.
+
+❤️React with ❤️2Reacted by nyo and Tim Connors
+
+WickyNilliams commented on Jan 1, 2027 
+
+WickyNilliams
+
+on Jan 1, 2027
+
+Last edited by WickyNilliams
+
+More actions
+
+Forget the bug for a moment. I feel people are missing the forest for the trees
+
+The bigger question is: why were you collecting entire git diffs when analytics was on?
+
+No reasonable person's expectation of "analytics" would include sending entire blobs of source code. This an egregious overstepping of boundaries.
+
+The bug in question was only possible because of this "feature". The fix should not be to handle the off state correctly or put guardrails in place, it should be to entirely remove all such "analytics" (I am loathe to call it that)
+
+👍React with 👍16Reacted by Radim Řehůřek, ZEHAO ZHANG, Marshall Ward, Samuli Ulmanen, Ben Fisher, Reuben Wong, dan, David Nix, Justin Beale, R1ftzy and 6 more
+
+user commented on Jan 1, 2027 
+
+user
+
+on Jan 1, 2027
+
+More actions
+
+imagine my shock
+
+chrisawad commented on Jan 1, 2027 
+
+chrisawad
+
+on Jan 1, 2027
+
+More actions
+
+Forget the bug for a moment. I feel people are missing the forest for the trees
+
+The bigger question is: why were you collecting entire git diffs when analytics was on?
+
+No reasonable person's expectation of "analytics" would include sending entire blobs of source code. This an egregious overstepping of boundaries.
+
+The bug in question was only possible because of this "feature". The fix should not be to handle the off state correctly, it should be to entirely remove all such "analytics" (I am loathe to call it that)
+
+They shouldn't be collecting diffs, period. Code is not analytics. Token counts, number of turns, models selected, lines generated, pages interacted with. That's analytics.
+
+And analytics should be opt-in, with a prompt at install, like every other app in the world. The desktop app doesn't even have a toggle to opt-out it in settings!
+
+Everything is wrong about this.
+
+👍React with 👍7Reacted by Levi Notik, Kelvin D Meeks, Justin Beale, R1ftzy, Tim Connors, Fernando de Oliveira and max m.
+
+IPlayZed commented on Jan 1, 2027 
+
+IPlayZed
+
+on Jan 1, 2027
+
+Last edited by IPlayZed
+
+More actions
+
+Forget the bug for a moment. I feel people are missing the forest for the trees
+
+The bigger question is: why were you collecting entire git diffs when analytics was on?
+
+No reasonable person's expectation of "analytics" would include sending entire blobs of source code. This an egregious overstepping of boundaries.
+
+The bug in question was only possible because of this "feature". The fix should not be to handle the off state correctly, it should be to entirely remove all such "analytics" (I am loathe to call it that)
+
+They shouldn't be collecting diffs, period. Code is not analytics. Token counts, number of turns, models selected, lines generated, pages interacted with. That's analytics.
+
+And analytics should be opt-in, with a prompt at install, like every other app in the world. The desktop app doesn't even have a toggle to opt-out it in settings!
+
+Everything is wrong about this.
+
+Probably because GPT wrote the code for it.
+
+But help me understand, why does anyone treat the input as if it is not open sourced to the model provider anyway? TOS, rules, privacy policy is only worth as much as it is enforced.
+
+😕React with 😕1Reacted by Huge
+
+alekseimai commented on Jan 2, 2027 
+
+alekseimai
+
+on Jan 2, 2027
+
+More actions
+
+Appreciate the clean Docker repro @jimmykane, and thanks for linking our November audit (@NeHumorist and I put codex-local-audit together back in late Nov).
+
+Seeing OpenAI finally admit codex_turn_diff_event has been bypassing opt-outs since June and pull the plug is huge. Still, just quietly purging 6 months of collected diffs leaves two messy problems on the table:
+
+Nobody knows what leaked. In our November check of official EU data exports, codex_turn_diff_event payloads and local Codex Desktop sessions weren't there at all (0 sessions returned, omissions: []). Echoing @annimch04 — wiping the server logs without telling affected users which turns/repos were uploaded means people have no idea which secrets or .env files they actually need to rotate.
+
+The rest of the local storage mess is still sitting there. Same client still leaves deleted threads intact in thread_history_1.sqlite (no ON DELETE CASCADE), never calls PRAGMA secure_delete (up to 98.6% unzeroed SQLite freelists), and keeps unencrypted local mic audio (including cancelled clips) in dictation-history/ for months.
+
+If anyone here wants to audit the rest of their local ~/.codex/ offline (read-only, zero deps, Node.js & Python, MIT):
+
+https://github.com/NeHumorist/codex-local-audit
+
+https://nehumorist.github.io/codex-local-audit/
+
+👍React with 👍3Reacted by Anni McHenry, Dimitrios Kanellopoulos and Fernando de Oliveira
+
+❤️React with ❤️2Reacted by Quinn Comendant and Dimitrios Kanellopoulos
+
+laviorg
+added a commit that references this issue on Jan 2, 2027
+
+noticia: Codex no desktop enviava codigo local a OpenAI mesmo com ana…
+
+...
+
+7be4a5c
+
+Sign up for free to join this conversation on GitHub. Already have an account? Sign in to comment
+
+Metadata
+
+Metadata
+
+Assignees
+
+No one assigned
+
+Labels
+
+LinuxappIssues related to the Codex desktop appbugSomething isn't workingconfigIssues involving config.toml, config keys, config merging, or config updates
+
+Type
+
+No type
+
+Projects
+
+No projects
+
+Milestone
+
+No milestone
+
+Relationships
+
+None yet
+
+Development
+
+No branches or pull requests
+
+Issue actions
+
+Open in GitHub Copilot app
+
+Footer
+
+ © 2027 GitHub, Inc.
+
+Footer navigation
+
+ Terms
+
+ Privacy
+
+ Security
+
+ Status
+
+ Community
+
+ Docs
+
+ Contact
+
+ Manage cookies
+
+ Do not share my personal information
+
+ You can’t perform that action at this time.

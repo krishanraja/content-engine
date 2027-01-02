@@ -1,0 +1,299 @@
+
+Big Four accounting firm's bold demand is a warning about AI adoption
+Oops, something went wrong
+Skip to navigation Skip to main content Skip to right column
+Home
+News
+Finance
+Sports
+More
+News US
+Politics
+World
+Tech
+Science
+Originals
+Videos
+Weather
+Newsletters
+Finance My portfolio
+News
+Markets
+Research
+Community
+Personal finance
+Videos
+Sports Fantasy Football 2026
+NFL
+College football
+NBA
+MLB
+NHL
+College basketball
+Soccer
+Fantasy
+Sports Betting
+NFL Odds
+Yahoo Sports AM
+Shopping Style
+Beauty
+Health
+Home and garden
+Tech
+Gift ideas
+Stores
+Shopping guides
+Deals
+Toys and games
+General
+Pets
+Games Mini crossword
+Solitaire roadtrip
+Ribbit
+Word games
+Card games
+Puzzle games
+Entertainment Celebrity
+TV
+Movies
+Music
+How to Watch
+Games
+Nonfiction Hotlist
+Selected edition US English
+Sign in
+My Portfolio
+Watchlists
+Portfolios
+Markets
+Stocks
+Most Active
+Day Gainers
+Day Losers
+Trending
+Highest Dividend
+Large Cap
+Small Cap
+Most Expensive
+Highest Beta
+Pink Sheet
+Unusual Volume
+Crypto
+Most Active
+Day Gainers
+Day Losers
+Private Companies
+52 Week Gainers
+Recently Funded
+Most Funded
+Options
+Day Gainers
+Day Losers
+Highest Open Interest
+Highest Implied Volatility
+Sectors
+Technology
+Financial Services
+Consumer Cyclical
+Consumer Defensive
+Communication Services
+Healthcare
+Industrials
+Treasury Bonds
+Currencies
+World Indices
+Commodities
+ETFs
+Mutual Funds
+News
+Markets
+Stock Market News
+Real Estate
+Magnificent 7
+Private Markets
+Futures & Derivatives
+Originals
+Premium News
+Newsletters
+Economy & Policy
+Earnings
+Oil & Gas
+Strait of Hormuz
+Tariffs
+Clean Energy
+Tech
+Aerospace & Defense
+Enterprise Cloud
+IPO Watch: Anthropic
+Cyberattacks & Outages
+Exchange-Traded Funds
+Research & Tools
+Calendars
+Earnings Calendar
+IPO Calendar
+Stock Splits
+Economic Events
+Screeners
+Equities
+Most Shorted
+Most Active Penny Stocks
+Analyst Strong Buy
+Stock Comparison
+Currency Converter
+Advanced Charts
+Community
+Premium Research
+AlphaSpace
+Stock Picks
+Investment Ideas
+Research Reports
+Personal Finance
+My Money BETA
+Credit Cards
+Compare Credit Cards
+Best 0% APR Cards
+Best Balance Transfer
+Best Cash Back Cards
+Best Travel Cards
+Banking
+CD Rates
+Best High-Yield Savings
+Best Money Market
+Best Free Checking
+Best Online Banks
+Mortgage
+Best Mortgage Lenders
+Best Mortgage Rates
+Mortgage Refinance
+Mortgage Calculator
+Mortgage Affordability Calculator
+Student Loans
+Federal vs. Private
+FAFSA Guide
+Student Loan Assistance
+Student Loan Forgiveness
+Paying Off Student Loans
+Personal Loans
+Best Personal Loans
+Get Approved
+Best Lenders
+Insurance
+Find Car Insurance
+Types of Car Insurance
+Car Insurance Discounts
+Find Life Insurance
+Taxes
+How to File
+Refund Status
+Tax Extension
+Child Tax Credit
+Investing
+Investing Basics
+Real Estate Investing
+Retirement Basics
+Calculators
+Watch
+Daily Shows
+The 8:30
+Sozzi Unleashed
+The Daily Wolf
+Market Hang
+In the Loop
+Deirdre Bosa Live
+Weekly Shows
+Built Different
+How They Run
+Power Players
+The Big Idea
+ETF Report
+FA Corner
+More to Watch
+Must-watch Interviews
+Mag 7
+Fed Watch
+Crypto
+AI
+Network
+AlphaSpace
+Get Finance Plus
+U.S. markets closed
+US Markets US Markets
+Europe Markets
+Asia Markets
+Cryptocurrencies
+Rates
+Commodities
+Currencies
+Sign in to see futures data
+U.S. markets closed
+S&P 500
+7,265.61 -65.83 -0.90%
+Dow 30
+49,520.78 -441.73 -0.88%
+Nasdaq
+24,493.17 -236.65 -0.96%
+Russell 2000
+2,621.44 -23.73 -0.90%
+10-Yr Bond
+5.20 +0.14 +2.85%
+VIX
+17.69 0.00 0.00%
+Bitcoin USD
+47,036.94 -1,764.39 -3.62%
+Gold ETF
+326.88 +4.81 +1.49%
+US Oil ETF
+136.25 +5.99 +4.60%
+US Private Equity
+10,657.05 -27.97 -0.26%
+ADVERTISEMENT
+Trending Iran: Market impact
+SpaceX's no-bid deal
+Breakfast chain bankrupt
+Huang's $126M donation
+Big Four accounting firm's bold demand is a warning about AI adoption
+Noah Weidner
+February 9, 2026 4 min read
+Will AI eventually make work faster and cheaper? Jury's still out, but the international division of Big Four accounting firm KPMG is already operating under those assumptions. Last week, the Financial Times reported that the firm "threatened" to drop its auditor, Grant Thornton, if it didn't pass along savings from the use of AI tools.
+In addition to its AI case, KPMG made the case that its tax situation was fairly simple and that Grant Thornton had more familiarity with its tax situation. Surprisingly, it worked. Per the report, the cost of Grant Thornton's audit services for the firm fell 14% from 2024 ($416,000) to 2025 ($357,000), saving the firm $59,000.
+However, while the bold ask might have worked for KPMG, it might have also opened a Pandora's Box for the company. This could be the lesser-discussed risk of AI adoption.
+Fair ask or slippery slope?
+KPMG might feel validated in its ask, but it has probably created a slippery slope for itself and other companies that use artificial intelligence (AI) tools in their business. Not only was the company successful in demanding a lower fee, but it prominently and directly connected the fee reduction with the use of AI tools (similar to ones that it openly experiments with).
+The message is clear: If your auditor's services are replaceable, then why wouldn't yours be too? After all, it's called the Big Four, meaning there are at least three other similar firms to choose from if they simply say "no, we won't pass along savings."
+That could mean that KPMG's modest $59,000 in savings might end up costing the firm significantly more money in the long run. By seeing KPMG's success in scoring savings on its own audit, clients might be able to leverage this knowledge to make similar demands and reduce their own audit costs.
+AI as a commodity
+The accounting profession is unlikely to be going anywhere any time soon, but as AI tools challenge norms, Big Four firms might find that the moats they built in public accounting are more easily bridged.
+The AI tools they tout might be part of that problem, as AI models become a commodity product for financial and accounting functions. For example, Goldman Sachs has already laid some groundwork on how an AI tie-up might work in financial services, recently partnering with Anthropic on a six-month-long project to automate mundane accounting tasks.
+This trend is likely to accelerate further, as tech firms aim to sell models and purpose-built products to businesses. Salesforce has been all-in on selling its new Agentforce AI platform to enterprises, while OpenAI is hiring salespeople to pitch agents to businesses .
+Story Continues
+There are big questions about how these new tools or technologies might affect the professional services business in the long run, including the accounting profession, which is facing an exodus of talent and a dearth of young people to fill in the empty seats.
+An AI ouroboros
+AI optimists swear by the tech's potential to improve productivity and deliver cost savings, things which could both be deflationary. That could be potentially catastrophic for the professional services business.
+Worse? They now have a case study for how it could look in this drama between two large accounting firms. It should serve as a warning about the risk of implementing the new technology and being loud about the benefits.
+Most of the warning is for industry people, who are becoming too reliant on expectations about what the technology has to offer. After all, businesses now know to ask for cost savings from vendors, or to replace them altogether as more resourced firms can experiment with, implement, or build solutions of their own.
+But perhaps worst of all, they have come to expect that AI will be a cost and time-saver, while also boosting efficiency. And at this stage, that outcome seems increasingly likely to be challenged by the prohibitively high cost of investment by tech giants. After all, AI services are relatively cheap today; they're like loss leaders.
+That could put firms in an awkward situation where they are urged to pass on savings based on today's beliefs about the technology, only for the real costs of Big AI's capital expenditures to sneak up on them.
+In a way, it sort of anecdotally feels like an Uber situation, just with a few more players. Where rideshare apps like Uber started out as cheap alternatives to their regulated taxicab competition, we know what eventually happened once everybody was hooked on the convenience factor ...
+This story was originally published by TheStreet on Feb 9, 2026, where it first appeared in the Latest Business & Market News section. Add TheStreet as a Preferred Source by clicking here.
+View Comments
+Terms and Privacy Policy
+Your Privacy Choices
+More Info
+Recommended Stories
+Copyright © 2027 Yahoo. All rights reserved.
+Trending Topics
+Dow Jones S&P 500 DAX Index Nvidia Tesla DJT Tariffs
+Explore Further
+Mortgages Credit Cards Sectors Crypto Heatmap Financial News
+About
+Data Disclaimer Help Feedback Sitemap Licensing What's New About Our Ads Premium Plans Terms and Privacy Policy
+Your Privacy Choices
+More Info
+Dock Ask AI
+Edit your Dock
+Hang tight, restoring your last session
+ADVERTISEMENT
+More News
+Terms and Privacy Policy
+Your Privacy Choices
+Ad Terms Feedback More Info

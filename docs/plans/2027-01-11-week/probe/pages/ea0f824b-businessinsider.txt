@@ -1,0 +1,191 @@
+ 
+ Meta Is Paying $100M a Year to License News for AI, Court Filing Says - Business Insider 
+ Business Insider 
+ Subscribe
+ Newsletters
+ Account icon 
+ Account icon 
+ Search 
+ Business 
+ Strategy 
+ Economy 
+ Finance 
+ Retail 
+ Advertising 
+ Careers 
+ Law 
+ Media 
+ Real Estate 
+ Small Business 
+ The Better Work Project 
+ Personal Finance 
+ Tech 
+ Science 
+ AI 
+ Enterprise 
+ Transportation 
+ Startups 
+ Innovation 
+ Markets 
+ News 
+ Stocks 
+ Indices 
+ Commodities 
+ Crypto 
+ Currencies 
+ ETFs 
+ Lifestyle 
+ Entertainment 
+ Culture 
+ Travel 
+ Food 
+ Health 
+ Education 
+ Parenting 
+ Military & Defense 
+ Politics 
+ Reviews 
+ Home 
+ Kitchen 
+ Style 
+ Streaming 
+ Pets 
+ Tech 
+ Deals 
+ Gifts 
+ Tickets 
+ Video 
+ Big Business 
+ So Expensive 
+ View From Above 
+ Small Business 
+ Authorized Account 
+ Risky Business 
+ Boot Camp 
+ Still Standing 
+ How Crime Works 
+ Life Lessons 
+ Live Events 
+ Tech Insider: Growth Mode 
+ The Long Play 
+ Stream Business Insider 
+ Level Up 
+ Community 
+ Job Scout 
+ Subscribe
+ My account 
+ Log in 
+ Newsletters
+ Saved Articles
+ US edition 
+ Deutschland & Österreich 
+ España 
+ Japan 
+ Polska 
+ TW 全球中文版 
+ Get the app 
+ Media
+ Meta is spending ‘somewhere north of $100 million’ a year to license news content for AI, court filing says 
+ By Lara O'Reilly 
+ You're currently following this author!
+ Click to unsubscribe from email alerts.
+ Follow 
+ Author of the CMO Insider newsletter 
+ Bloomberg/Getty Images 
+ Meta is paying 'north of $100 million' to license news content for its AI products, new court filing reveals. 
+ Listen 
+ 3m 
+ 2026-12-25T11:23:20.119Z
+ Save 
+ Saved 
+ Copy link 
+ Email 
+ Facebook 
+ LinkedIn 
+ Read in app
+ This story is available exclusively to Business Insider
+ subscribers. Become an Insider 
+ and start reading now. 
+ Have an account? Log in . 
+ What's a publisher's journalism worth to an AI company? A new court filing just offered a rare peek behind the curtain. The filing, part of an ongoing legal dispute between Meta and the publisher of Entrepreneur Magazine, cites testimony from Meta's licensing lead, who said the tech giant was spending "somewhere north of $100 million in an annual run rate on news deals ." The filing says Meta signed an agreement with one news publisher, whose name is redacted, in October 2024 that fetched $11.2 million a year for "real-time AI use," plus an option to license its archive for "building, training, and tuning" Meta's AI models for a further $4.39 million a year. Meta exercised that option, according to the filing. 
+ It also cites two redacted magazine publishers with which it was negotiating AI deals worth "roughly $10 million annually." Meta has previously announced AI content partnerships with publishers including News Corp, Reuters, and People Inc . 
+ The fresh details were outlined in a December 23 filing in Entrepreneur Media's copyright case against the tech giant, which was first filed in federal court in California in November 2025. Entrepreneur alleges in the lawsuit that Meta used content from its books, magazines, and websites to train its AI models without permission or payment. Meta has denied copyright infringement, arguing that its use of this material was protected by the "fair use" provisions of US copyright law. The new filing quotes internal Meta discussions showing staffers had flagged the risk that its AI tools could divert traffic away from publishers' websites. 
+ One discussion noted, "We're benefitting from their content without sharing the benefits($$)." Another internal document acknowledged, "We are disintermediating websites." It also cites an internal test in which only 0.24% of Meta AI's responses included a citation to an outside source. The suit hits at the central tension between the growth of AI chatbots and search and the sustainability of publisher business models. AI platforms need a steady supply of fresh content to ensure the answers they provide are up to date and accurate. Many publishers argue they're not getting a fair share of the bargain, with some suffering substantial losses in web traffic as AI use grows. 
+ Want more Business Insider in your news feed? 
+ Add BI in Google so our reporting is easier to find when you’re searching for what matters.
+ Add to Preferred Sources 
+ Some staffers inside tech companies appear aware, at least privately, of the trade-offs. Earlier this month, Google published, then quickly removed, a blog post that said the contract between web crawlers and publishers is "breaking" as fewer people click through to websites with the rise of AI search. Google apologized for the "editorial lapse" in publishing the post, and said in a statement that search drives "significant traffic to millions of websites." Entrepreneur is one of several publishers — including The New York Times , News Corp, and Business Insider — that have sued AI companies for unauthorized use of their content. Some publishers have sought to block AI crawlers from hoovering up their content. 
+ AI companies and publishers have largely kept the financial terms of their content-licensing deals under wraps, though some details have emerged in media reports. (Business Insider parent company Axel Springer also has a content-licensing deal with OpenAI.) The more than $100 million a year for news licensing cited in the Entrepreneur lawsuit would represent a small fraction of the amount Meta spends on AI compute and infrastructure. Meta said in an October financial filing that it expects to spend between $135 billion and $145 billion on capital expenditures in 2026 "to support our AI efforts and core business." 
+ Recommended video 
+ Read comments 
+ Start the conversation 
+ Read next 
+ Business Insider tells the innovative stories you want to know 
+ Business Insider tells the innovative stories you want to know 
+ Business Insider tells the innovative stories you want to know 
+ Business Insider tells the innovative stories you want to know 
+ Lara O'Reilly 
+ You're currently following this author!
+ Click to unsubscribe from email alerts.
+ Follow 
+ Lara O'Reilly is the anchor of the CMO Insider newsletter . She is a chief correspondent who has covered the digital advertising, marketing, and media industries since 2010. Her current beat includes big tech companies like Alphabet and Meta, adtech firms, agencies, publishers, the creator economy, and CMOs. Lara has previously worked as a reporter and executive producer at titles including The Wall Street Journal, Digiday, Yahoo Finance, and Marketing Week. She was previously Business Insider's senior global advertising editor from 2014 to 2017. Lara is a regular guest on TV and radio and has appeared on outlets such as the BBC, NPR, SiriusXM's Wharton Business Daily, and CTV Television Network. She also frequently speaks on stage at major events such as Web Summit, IFA, VivaTech, Advertising Week, and Cannes Lions. To get in touch with Lara O'Reilly, email loreilly@businessinsider.com or contact her on Signal at @loreilly.71 
+ Meta 
+ HOME 
+ Subscribe
+ Read in app 
+ This story is available exclusively to Business Insider
+ subscribers. Become an Insider 
+ and start reading now. 
+ Have an account? Log in . 
+ Legal & Privacy 
+ Terms of Service 
+ Terms of Sale 
+ Privacy Policy 
+ Accessibility 
+ Code of Ethics Policy 
+ Reprints & Permissions 
+ Disclaimer 
+ Advertising Policies 
+ Conflict of Interest Policy 
+ Commerce Policy 
+ Coupons Privacy Policy 
+ Coupons Terms 
+ Your Privacy Choices 
+ Company 
+ About Us 
+ Careers 
+ Advertise With Us 
+ Contact Us 
+ News Tips 
+ Company News 
+ Awards 
+ Masthead 
+ Other 
+ Sitemap 
+ Stock quotes by finanzen.net 
+ Corrections 
+ Community Guidelines 
+ AI Use 
+ BI Live 
+ Business Insider App 
+ International Editions 
+ AT 
+ DE 
+ ES 
+ JP 
+ PL 
+ TW 
+ Copyright © 2027 
+ Insider Inc. All rights reserved.
+ Registration on or use of this site constitutes acceptance of our
+ Terms of Service 
+ and 
+ Privacy Policy . 
+ Jump to 
+ Main content 
+ Search 
+ Account 
+ Jump to top of page 
+ Something went wrong, please try again. 
+ Community Hub 
+ 

@@ -1,0 +1,65 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Mongaaa make 364 of its game's 439 3D models with AI?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did Mongaaa make 364 of its game's 439 3D models with AI?",
+     "answer": "Mongaaa was one of four studios in the AI integration track of Gyeonggi Province's 2026 game production support programme. Through that track it used output from VARCO, the generative AI tool of the programme's partner NC AI, in 364 of the 439 3D models for its casual action game Nyomnyom, about 83%.",
+     "evidence": [
+       {"url": "https://www.invenglobal.com/articles/30513/gyeonggi-content-agency-publishes-four-guides-to-ai-in-game-development", "domain": "invenglobal.com", "date": "2026-12-27", "quote": "It used output from VARCO, the generative AI technology from private-sector partner NC AI, in 364 of the game's 439 3D models, or about 83%."},
+       {"url": "https://zdnet.co.kr/view?no=20261228101541", "domain": "zdnet.co.kr", "date": "2026-12-28", "quote": "올해는 몽가, 잼스트리, 이지팍스, 익스릭스 등 AI 융합 분야 참여 기업 4곳의 개발 과정을 담았다. 협력사인 엔씨에이아이의 생성형 AI 기술 ‘바르코(VARCO)’를 게임 제작에 적용한 사례도 실었다."},
+       {"url": "https://www.mt.co.kr/policy/2026/12/28/2026122812480334474", "domain": "mt.co.kr", "date": "2026-12-28", "quote": "몽가는 캐주얼 액션 게임 '뇸뇸'의 3D 모델 439종 가운데 364종(약 83%)에 VARCO 생성 결과물을 적용했다."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "All three articles reproduce one press release from the Gyeonggi Content Agency, so they are one producer on three sites. None says whether Mongaaa planned to use AI before it joined the track, so the track may have shaped the choice or only recorded it."},
+     "mechanism_type": "public support programme",
+     "stop": null},
+    {"n": 2,
+     "question": "Why would a small studio hand most of its models to AI?",
+     "answer": "Time. Mongaaa estimates that using the AI output cut model production time by about 64% compared with making every model by hand. Other studios in the same track report similar savings: EXLIX cut one object from eight hours to one to three.",
+     "evidence": [
+       {"url": "https://www.invenglobal.com/articles/30513/gyeonggi-content-agency-publishes-four-guides-to-ai-in-game-development", "domain": "invenglobal.com", "date": "2026-12-27", "quote": "Mongaaa estimates that this cut production time by about 64% compared with making every model by hand."},
+       {"url": "https://www.mt.co.kr/policy/2026/12/28/2026122812480334474", "domain": "mt.co.kr", "date": "2026-12-28", "quote": "수작업 제작과 비교해 모델 제작 시간을 약 64% 줄인 것으로 추산했다."},
+       {"url": "https://zdnet.co.kr/view?no=20261228101541", "domain": "zdnet.co.kr", "date": "2026-12-28", "quote": "익스릭스는 방치형 낚시 게임 ‘Tiny Tides: Cozy Fishing Idle’에서 오브젝트 1종의 제작 시간을 기존 8시간에서 1~3시간으로 줄였다."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The 64% is the studio's own estimate against a hypothetical where every model is made by hand, not a measured comparison, and it comes from a studio in a programme that published it. Easy Fox, in the same track, reports only about a 30% cut in 3D modelling time."},
+     "mechanism_type": "production cost and time",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does the Gyeonggi Content Agency pay for this and publish the results?",
+     "answer": "The agency says small and midsize developers are struggling to adopt AI, and the guides, with real prompts, checks and failures, are meant to help them. It has published a yearly manual of studios' AI use since 2023, and the guides are free on its website.",
+     "evidence": [
+       {"url": "https://www.invenglobal.com/articles/30513/gyeonggi-content-agency-publishes-four-guides-to-ai-in-game-development", "domain": "invenglobal.com", "date": "2026-12-27", "quote": "\"I hope these guides offer practical help to small and midsize game developers that are struggling to adopt AI,\" said Gyeonggi Content Agency President Tak Yong-seok."},
+       {"url": "https://zdnet.co.kr/view?no=20261228101541", "domain": "zdnet.co.kr", "date": "2026-12-28", "quote": "경콘진은 2023년부터 실제 게임 개발에 AI를 적용한 사례를 매뉴얼로 제작해 공개해 왔다."},
+       {"url": "https://www.mt.co.kr/policy/2026/12/28/2026122812480334474", "domain": "mt.co.kr", "date": "2026-12-28", "quote": "경기도와 경기콘텐츠진흥원(이하 경콘진)은 중소 게임 개발사의 AI 활용 역량 강화를 위해 '게임 개발 AI 활용 가이드북' 4종을 공개했다고 28일 밝혔다."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "This is the agency's stated purpose in its own release. No source gives the programme's budget, how many studios applied or whether earlier manuals changed anything, so the claim that the guides help is untested in what I read."},
+     "mechanism_type": "regional industrial policy",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is one company's tool, NC AI's VARCO, at the centre of a public programme?",
+     "answer": "The release frames the cases as showing that Korean-made AI can be used in industry, so the programme appears to double as a showcase for a domestic AI vendor. The sources call NC AI a partner but do not say how it was chosen.",
+     "evidence": [
+       {"url": "https://www.mt.co.kr/policy/2026/12/28/2026122812480334474", "domain": "mt.co.kr", "date": "2026-12-28", "quote": "NC AI의 생성형 AI 기술 'VARCO'(바르코)를 게임 제작에 적용한 사례를 통해 국내 AI 기술의 산업 활용 가능성을 제시했다."},
+       {"url": "https://zdnet.co.kr/view?no=20261228101541", "domain": "zdnet.co.kr", "date": "2026-12-28", "quote": "협력사인 엔씨에이아이의 생성형 AI 기술 ‘바르코(VARCO)’를 게임 제작에 적용한 사례도 실었다."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found within the three articles read. The guides themselves are not linked from any of them and were not read; they may explain the choice of partner."},
+     "mechanism_type": "public-private vendor partnership",
+     "stop": null},
+    {"n": 5,
+     "question": "Why did NC AI take part, and who paid whom for the tool?",
+     "answer": "Nothing I read answers this. No source gives the terms of the partnership, whether NC AI supplied VARCO free, was paid from the programme, or paid to take part.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; scope: the Inven Global, Money Today and ZDNet Korea articles, none of which link the guides or the programme's terms."},
+     "mechanism_type": "contract",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "A provincial agency is paying small studios to try AI and publishing their own estimates of time saved, with one domestic vendor's tool at the centre. If the savings are real, later Gyeonggi manuals and other studios will report similar cuts on shipped games; if they are a showcase, the figures will stay self-reported and tied to VARCO. The signal that separates them is an independently measured saving from a studio outside the programme.",
+    "open_question": "If a public body hands a studio one company's AI tool and then publishes the studio's own estimate of the time it saved, whose advert is the guide?"
+  }
+}

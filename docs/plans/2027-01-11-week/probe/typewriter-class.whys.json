@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did a Boston English teacher bring 20 typewriters into school?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did a Boston English teacher bring 20 typewriters into school?",
+      "answer": "He wanted friction. A typewriter has no AI prompt, no alerts and no internet, so he hoped his students would do their own thinking instead of leaning on a machine or on what the internet tells them.",
+      "evidence": [
+        {
+          "url": "https://www.bostonglobe.com/2026/12/09/metro/boston-teens-use-typewriters-to-write-school-reports/",
+          "domain": "bostonglobe.com",
+          "date": "2026-12-09",
+          "quote": "“The whole purpose is to create friction."
+        },
+        {
+          "url": "https://www.bostonglobe.com/2026/12/09/metro/boston-teens-use-typewriters-to-write-school-reports/",
+          "domain": "bostonglobe.com",
+          "date": "2026-12-09",
+          "quote": "“I just want them to take ownership of their thinking,” Friedman said."
+        },
+        {
+          "url": "https://www.instagram.com/uncover.ai/p/Dg913t-GAAq/",
+          "domain": "instagram.com",
+          "date": "2026-12-15",
+          "quote": "Daniel Friedman, a 32-year-old English teacher in Boston, is taking a different approach to education in the AI era."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The Instagram post names the Globe as its source, so the second site repeats the first rather than confirming it. The story summary says a rented van; the Globe says he rented a U-Haul truck. The Globe also gives a second aim, falling literacy, in a photo caption, so AI is one motive among several."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a slower machine help anyone write?",
+      "answer": "Because mistakes cost more. A typo can mean starting the page again, so students slow down and plan each line before typing it. Some students said the pace made them think about what to write next.",
+      "evidence": [
+        {
+          "url": "https://www.bostonglobe.com/2026/12/09/metro/boston-teens-use-typewriters-to-write-school-reports/",
+          "domain": "bostonglobe.com",
+          "date": "2026-12-09",
+          "quote": "Working on a Smith-Corona, Garcia Sierra discovered she avoided mistakes if she typed more slowly on the 30something-year-old keyboard. The pace made her writing more thoughtful and her letter grew."
+        },
+        {
+          "url": "https://www.instagram.com/uncover.ai/p/Dg913t-GAAq/",
+          "domain": "instagram.com",
+          "date": "2026-12-15",
+          "quote": "Some students found that typing more slowly helped them organize their thoughts and choose their words more carefully."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "These are students' own impressions on one class day, not a measure of better writing. One student found it frustrating and would rather write by hand; another liked it but will write his college essays on a computer set to do not disturb."
+      },
+      "mechanism_type": "cost of error: a tool that makes correction expensive forces planning before typing",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is one teacher building his own answer rather than following a school rule?",
+      "answer": "Because there is no settled rule. Schools are being urged to use AI, Boston is training teachers in it and Google is pressing its tools, while New York and Los Angeles have restricted it for many students. A teacher in the gap improvises.",
+      "evidence": [
+        {
+          "url": "https://www.bostonglobe.com/2026/12/09/metro/boston-teens-use-typewriters-to-write-school-reports/",
+          "domain": "bostonglobe.com",
+          "date": "2026-12-09",
+          "quote": "The nation’s largest school systems in New York and Los Angeles have at least temporarily prohibited classroom AI use for many students, while Boston has launched a program to train teachers to use the technology in classrooms."
+        },
+        {
+          "url": "https://edtechmagazine.com/k12/article/2026/12/ai-saving-teachers-time-heres-how-k-12-districts-can-tell",
+          "domain": "edtechmagazine.com",
+          "date": "2026-12-28",
+          "quote": "Many K–12 schools are encouraging their teachers to use artificial intelligence for grading, lesson planning and instruction."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Both sites document the split in policy, but neither says it is why Friedman acted. The Globe says he was inspired by a college professor who requires typewriters, which points to personal influence rather than a policy gap."
+      },
+      "mechanism_type": "policy: district rules split between adoption and prohibition",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has the case for AI in classrooms not settled the rule?",
+      "answer": "Because what gets measured is teachers' time, and mostly by teachers' own estimates. Gallup's six-weeks-a-year figure comes from teachers estimating hours saved, and districts lean on self-reports and small pilots. Neither measures what students learn.",
+      "evidence": [
+        {
+          "url": "https://edtechmagazine.com/k12/article/2026/12/ai-saving-teachers-time-heres-how-k-12-districts-can-tell",
+          "domain": "edtechmagazine.com",
+          "date": "2026-12-28",
+          "quote": "Early-adopter districts usually base their efficiency gains on teacher-reported estimates or small pilots. “The evaluation systems are just not that robust,” Berardino says."
+        },
+        {
+          "url": "https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx",
+          "domain": "news.gallup.com",
+          "date": "2025-06-24",
+          "quote": "The sum total of hours teachers save per week using AI tools was generated by asking each teacher who uses AI at least weekly to estimate how many hours AI saves or adds to their workload each week."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Gallup's survey is a nationally representative probability sample of 2,232 US public school teachers, and majorities also report better quality work, so self-report is not the same as no evidence. The typewriter class has no outcome measure either, beyond what students told a reporter."
+      },
+      "mechanism_type": "measurement: the benefit is counted in self-reported teacher hours, not student outcomes",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is nobody measuring what students can write, with or without AI?",
+      "answer": "Nothing I read answers this. The Globe says educators and researchers question AI's long-term effect on learning but cites no study of student writing, and EdTech's guidance only covers teacher time.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the Globe article, the Instagram post, the EdTech Magazine article and the Gallup poll page it cites."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The typewriter class and the AI push in schools both run on belief, not measurement: Friedman has students' impressions, and the case for AI rests on teachers' own estimates of hours saved. Two futures follow from different assumptions. If districts keep judging AI by teacher time, adoption spreads and typewriter classes stay a novelty. If districts start testing student writing with and without AI, restrictions like New York's and Los Angeles's could spread. The signal that separates them is whether a district publishes a student writing outcome, not teacher hours, in its AI review.",
+    "open_question": "If neither the typewriter nor the AI tool is judged on what students can write, who decides which one a classroom gets?"
+  }
+}

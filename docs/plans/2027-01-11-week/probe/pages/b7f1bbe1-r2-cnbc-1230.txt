@@ -1,0 +1,398 @@
+Claude Desktop backlash tests Anthropic’s safety reputation
+
+Skip Navigation
+
+Markets
+
+Pre-Markets
+
+U.S. Markets
+
+Currencies
+
+Prediction Markets
+
+Cryptocurrency
+
+Futures & Commodities
+
+Bonds
+
+Funds & ETFs
+
+Business
+
+Economy
+
+Finance
+
+Health & Science
+
+Media
+
+Real Estate
+
+Energy
+
+Climate
+
+Transportation
+
+Investigations
+
+Industrials
+
+Retail
+
+Wealth
+
+Sports
+
+Life
+
+Small Business
+
+Investing
+
+Personal Finance
+
+Fintech
+
+Financial Advisors
+
+Options Action
+
+ETF Street
+
+Buffett Archive
+
+Earnings
+
+Trader Talk
+
+Tech
+
+Cybersecurity
+
+AI
+
+Enterprise
+
+Internet
+
+Media
+
+Mobile
+
+Social Media
+
+CNBC Disruptor 50
+
+Tech Guide
+
+Politics & Policy
+
+White House
+
+Policy
+
+Defense
+
+Congress
+
+Expanding Opportunity
+
+Video
+
+Latest Video
+
+Full Episodes
+
+Livestream
+
+Live Audio
+
+Live TV Schedule
+
+CNBC Podcasts
+
+CEO Interviews
+
+CNBC Documentaries
+
+Digital Originals
+
+Watchlist
+
+Investing Club
+
+Trust Portfolio
+
+Analysis
+
+Trade Alerts
+
+Meeting Videos
+
+Homestretch
+
+Jim's Columns
+
+Education
+
+Subscribe
+
+PRO
+
+Pro News
+
+Josh Brown
+
+Mike Santoli
+
+Calls of the Day
+
+My Portfolio
+
+Livestream
+
+Full Episodes
+
+Stock Screener
+
+Market Forecast
+
+Options Investing
+
+Chart Investing
+
+Subscribe
+
+Livestream
+
+Menu
+
+Make It
+
+select
+
+USA
+
+INTL
+
+Livestream
+
+Search quotes, news & videos
+
+Livestream
+
+Watchlist
+
+SIGN IN
+
+Create free account
+
+Markets
+
+Business
+
+Investing
+
+Tech
+
+Politics & Policy
+
+Video
+
+Watchlist
+
+Investing Club
+
+PRO
+
+Livestream
+
+Menu
+
+Tech
+
+Claude Desktop privacy backlash tests Anthropic’s safety pitch
+
+Published Tue, Dec 29 202610:26 PM EST
+Updated Wed, Dec 30 20265:31 AM EST
+
+Shikhar Gupta@in/shikhargpt
+
+WATCH LIVE
+
+Key Points
+
+Anthropic ended a fraud-prevention test that collected device data from some Claude Desktop users. Its notice gave no details on advance notice or opt-outs.
+
+It was the second time in six months that Anthropic removed data-collection code after outside researcher uncovered it.
+
+Some users canceled Claude subscriptions or said they might switch, putting pressure on a company that markets its safety record to businesses and governments.
+
+Dado Ruvic | Reuters
+
+Kyle Mack was halfway through writing a LinkedIn post defending Anthropic's right to restrict how customers use Claude when he read that the desktop app had been collecting data from some users' computers.
+
+Mack, the founder and chief scientist of CultureAgent, said he had used Claude daily for more than a year. Now, he wrote, he was "seriously thinking about switching out my main provider."
+
+Anthropic said it had ended the previously undisclosed fraud-prevention test. The test ran from Dec. 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop.
+
+The company said it was trying to identify people who created fake accounts in bulk and resold access to Claude. The test gathered details such as whether a device's disk was encrypted or whether it used a VPN.
+
+Anthropic said it did not read chats, documents or anything users typed, though it acknowledged the code could have accessed more data than the company collected.
+
+The backlash puts pressure on a company that has made safety part of its pitch to businesses and governments. Some users said they canceled their subscriptions, Axios reported.
+
+"Trust. Earned in drips. Lost in buckets," CrowdStrike CEO George Kurtz wrote on X.
+
+Marcel Salathé, co-director of Swiss university EPFL's AI Center, wrote on LinkedIn that he had stopped using Anthropic's products in his personal life and was reconsidering their professional use.
+
+Meanwhile, Thibault Sottiaux, a product lead at rival OpenAI, took a jab at Anthropic on X, joking that his company had "thought about shipping some spyware."
+
+watch now
+
+VIDEO4:5504:55
+
+Transparency in AI tools is critically important, says CrowdStrike's Michael Sentonas
+
+Closing Bell: Overtime
+
+A second tracking test
+
+In July, Anthropic removed code from Claude Code after a security researcher found it was quietly monitoring users in China, Ars Technica reported. An Anthropic engineer said the test was meant to identify unauthorized resellers and prevent users from using Claude to train competing models.
+
+Five months later, outside developers uncovered the Claude Desktop test. Anthropic said it was deleting the data collected in the test except where legally required to keep it. The company also disclosed that it had ended a similar test on its iOS and Android apps and would remove the code in a future update.
+
+Anthropic's notice did not say whether it had notified users in advance, whether they could opt out while continuing to use the app, or whether it had changed its review process after July.
+
+James Benton, CEO of enterprise AI governance platform ExecLayer, said his company's account was unaffected. Benton, who described himself as a member of Anthropic's Startup and Partner Network, questioned why the code could access more information than the test required.
+
+"Telling me afterward what you didn't collect doesn't address why you had the capability to collect it in the first place," he wrote on LinkedIn.
+
+Cybersecurity consultant Aleksandar Shopski told CNBC that Anthropic had a legitimate reason to go after account resellers. He questioned why it ran a broad device check when it could have focused on accounts it already suspected of abuse.
+
+Read more CNBC tech news
+
+AI is accelerating cyberattacks — experts warn of even more damage in 2027
+
+Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says
+
+Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker
+
+Claude Desktop privacy backlash tests Anthropic’s safety pitch
+
+From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026
+
+He also wrote that the episode could make users question what other desktop AI apps collect in the background.
+
+"The party making the claim should be able to demonstrate it, not ask users to take it on faith," said Shopski, who suggested an independent audit to verify what the test collected.
+
+Safety first?
+
+Anthropic's Cowork feature can already work directly with files in folders users choose to share. The desktop test raised a question about that relationship: Can users verify what Claude accesses and what the company collects?
+
+"While incidents involving user consent and transparency may not fundamentally change public perception overnight, they contribute to an erosion of trust that becomes increasingly difficult to reverse," Otto Jacobsson, CEO of public relations consultancy YAP Global, told CNBC.
+
+That trust matters to Anthropic's business, Jacobsson said. Its reputation for safety can help it win customers in industry and government, giving the company a stake in how it responds.
+
+Robert Salesas, co-founder and chief technology officer of Vela Intelligence, wrote on LinkedIn that the episode had damaged "the position of trust you hold when people let you into their machines and hand you their data."
+
+Anthropic said it would be more transparent about future tests. Jacobsson said that promise would matter the next time the company asked users to grant Claude more access.
+
+"Trust cannot simply be established through safety commitments or public statements," he said. "It needs to be demonstrated through consistent behavior, transparency and accountability, particularly when things go wrong."
+
+watch now
+
+VIDEO12:1012:10
+
+Axios CEO Jim VandeHei: Next year will be the wildest year of our lifetimes
+
+Squawk Box
+
+In October, Microsoft CEO Satya Nadella called for safeguards independent of the AI model, including an "emergency brake" that would let an authorized person pause or shut down a model mid-task.
+
+Tianyi Jiang, CEO of AI trust company AvePoint, said the Claude Desktop test exposed a "credibility gap" for a company that has made safety a selling point. As businesses give AI tools access to more files and apps, he said, they need to be able to limit that access and independently verify what the tools did with it.
+
+"You shouldn't have to hope an AI lab won't over-collect data or ship overbroad code," Jiang said.
+
+AI remarks draw scrutiny
+
+While the Claude Desktop test was underway, Anthropic co-founder Jack Clark told Sky News that AI progress in 2027 would feel like "10 times this year." His advice was to "get some sleep over Christmas."
+
+Anthropic faced separate criticism after engineer Michael Graczyk wrote in a now-deleted Dec. 23 post on X that he believed "Claude should be allowed to kill in some circumstances." Graczyk made the remark during a discussion about the company's guidelines for Claude. His profile said he spoke for himself.
+
+"I don't think it's ok and I'm glad Michael deleted that tweet," Edwin Arbus, Anthropic's interim communications head, wrote on X.
+
+At Meta, remarks by AI chief Alexandr Wang drew scrutiny after The New York Times obtained a recording of a private event for startup founders. Wang told the group that AI would be better than people at making money and building businesses. "We're such retards. Humans are so stupid," he said.
+
+Wang later apologized for his language on X and said the excerpts had been taken out of context. He said he had been asked to explore provocative scenarios about AI's future.
+
+Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.
+
+Subscribe to CNBC PRO
+
+Subscribe to Investing Club
+
+Licensing & Reprints
+
+CNBC Councils
+
+Select Personal Finance
+
+Join the CNBC Panel
+
+Closed Captioning
+
+Digital Products
+
+News Releases
+
+Internships
+
+Corrections
+
+About CNBC
+
+Site Map
+
+Podcasts
+
+Careers
+
+Help
+
+Contact
+
+News Tips
+Got a confidential news tip? We want to hear from you.
+Get In Touch
+
+CNBC Newsletters
+Sign up for free newsletters and get more CNBC delivered to your inbox
+Sign Up Now
+Get this delivered to your inbox, and more info about our products and services.
+
+Advertise With UsPlease Contact Us
+
+Ad Choices
+
+Privacy Policy
+
+Your Privacy Choices
+
+CA Notice
+
+Terms of Service
+
+© 2026 Versant Media, LLC. All Rights Reserved. A Versant Media Company.
+
+ Data is a real-time snapshot *Data is delayed at least 15 minutes.
+ Global Business and Financial News, Stock Quotes, and Market Data
+ and Analysis.
+
+Market Data Terms of Use and Disclaimers
+Data also provided by

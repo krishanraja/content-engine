@@ -1,0 +1,51 @@
+What are Liner Notes, and how do I add them to my song?
+Knowledge Base
+Make Music Now!
+How can we help?
+Results
+No results found
+More results
+We use cookies to analyze website traffic and help improve our visitor experience. Privacy Policy
+Reject
+Accept
+In this article
+What’s included in a Liner Note? Who can see Liner Notes? How do I add a Liner Note to my song? How can I edit or delete an existing Liner Note? Why did we create Liner Notes?
+Home
+Liner Notes
+What are Liner Notes, and how do I add them to my song?
+Edited
+On December 29th , we’re rolling out the first version of Liner Notes on Suno. Liner Notes give you a space separate from your song page to document your creative process, including how you used Suno to bring your song to life. Creating a note is optional, and you can choose to share it with select partners, platforms or collaborators.
+Please note: You're seeing the first version of Liner Notes, and we'll keep building on it throughout 2027.
+To add a Liner Note to your song, open its action menu (...) , select Add Liner Notes , and follow the provided steps.
+Below we’ll take a closer look at what’s included in a Liner Note, how to create and manage it, and who can access it.
+What’s included in a Liner Note?
+On Suno, Liner Notes help you create a short record of how you made your song, including where AI played a role.
+Each Liner Note includes three sections:
+Song Metadata: Basic information about your song, including its title and date and time it was created.
+Liner Note Labels: These are automatically generated based on what Suno knows about your song. We are continuing to add new labels as this feature develops and for an up-to-date list of our Labels please refer to What do labels on my Liner Note mean?
+Your Authorship Statement : In this open text field you can add up to 3000 characters to explain your creative process, inspiration, and work that brought the song to life.
+Who can see Liner Notes?
+Liner Notes are Unlisted, do not show up on a song’s page by default and you can choose who you share it with, however anyone who has the link to your Note will be able to access it. In the future, you’ll also have the option to add Labels to your song’s public page.
+How do I add a Liner Note to my song?
+Find your song in your Library.
+Open its action menu (...)
+Select Add Liner Notes
+Use the Your Authorship Statement section to add any details about your creative process.
+Review the automatically populated Labels .
+Select Add .
+You can then share the link provided with DSPs, friends or collaborators.
+Good to know: Anyone with the link can view your Liner Notes.
+How can I edit or delete an existing Liner Note?
+You can edit or delete your note at any time.
+Find your song in your Library.
+Open its action menu (...) .
+Select Edit Liner Notes .
+Edit: Update the information in your Liner Note and select Save
+Delete: Select Delete and follow the steps provided to disable the link.
+Why did we create Liner Notes?
+We built this to help artists, creators and users on Suno document their creative process within Suno. You can read more in our blog post from December 2026 about principles for AI, human creativity, and monetization .
+Want to know more about the Labels that are added to your Liner Note? Please check out What do labels on my Liner Note mean?
+Cookie preferences
+Terms of Service Privacy Policy Blog
+Community Guidelines Safety Center Release Notes
+Suno on iOS Suno on Android Leave us feedback

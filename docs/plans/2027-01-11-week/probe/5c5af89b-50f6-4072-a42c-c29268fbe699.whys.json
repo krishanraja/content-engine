@@ -1,0 +1,140 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did investors put over $7 billion into the creator economy in 2026, 37% more than a year earlier, while funding about half as many companies?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did creator-economy funding rise 37% in 2026 when investors backed only about half as many companies?",
+      "answer": "Because a few very large AI rounds carried the total. Nearly $3 billion, about 40% of the $7 billion, went to one company, Kling AI, and AI production tools took more than half of all the money. Fewer companies got more each.",
+      "evidence": [
+        {
+          "url": "https://www.businessinsider.com/4-key-bets-creator-economy-investors-piled-7-billion-into-2026-12",
+          "domain": "www.businessinsider.com",
+          "date": "2026-12-30",
+          "quote": "They didn't throw out their money willy-nilly, funding about half as many companies this year as they did in 2025, according to data compiled by Crunchbase. Nearly $3 billion, or around 40%, went to one generative AI company, Kling AI, a tool for generating videos and images."
+        },
+        {
+          "url": "https://www.contentgrip.com/creator-economy-funding-ai/",
+          "domain": "www.contentgrip.com",
+          "date": "2026-12-31",
+          "quote": "AI production tools took more than half of the funding tracked in the analysis. Nearly US$3 billion went to video and image generator Kling AI alone."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "ContentGrip's figures come from the Business Insider analysis, so the two are not independent counts, and it warns: \"Those figures are estimates from the published analysis, not a complete accounting of all creator-business financing or the income creators earned.\" The Kling amount also differs by source: Dealroom reports 19,048,000,000 yuan (about $2.8 billion) confirmed, and The Next Web an initial two billion dollars that could reach about three billion."
+      },
+      "mechanism_type": "the money: concentration of capital in a few large rounds",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Kling AI raise so much in a single round?",
+      "answer": "Because Kuaishou, the Chinese short-video company that built Kling, is spinning it off as a separate company ahead of a planned listing and sold outside investors a stake for the first time. Alibaba, Tencent, Baidu and state-backed funds bought in, and Kuaishou's share falls to about 68%.",
+      "evidence": [
+        {
+          "url": "https://dealroom.co/news/136888-kling-ai-raises-2-8b-at-15b-valuation-backed-by-alibaba-tencent-and-baid/",
+          "domain": "dealroom.co",
+          "date": "2026-07-03",
+          "quote": "Kuaishou is spinning off and capitalising its generative video business through Beijing Keling, which will hold the Kling AI assets after a restructuring expected to complete within nine months."
+        },
+        {
+          "url": "https://thenextweb.com/news/kling-ai-2-billion-kuaishou-spinoff-video",
+          "domain": "thenextweb.com",
+          "date": "2026-07-02",
+          "quote": "The round marks Kling’s first outside funding since Kuaishou began exploring a spinoff earlier this year"
+        },
+        {
+          "url": "https://dealroom.co/news/136888-kling-ai-raises-2-8b-at-15b-valuation-backed-by-alibaba-tencent-and-baid/",
+          "domain": "dealroom.co",
+          "date": "2026-07-03",
+          "quote": "Kuaishou's stake will fall from 100% to about 68.33% once the capital increase completes."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The round is a corporate carve-out of a listed company's unit backed by China's largest platforms and state funds, not a typical venture bet on a creator startup; The Next Web ties it to Beijing pushing \"to keep its champions funded domestically\". Counting it as creator-economy funding is Business Insider's classification. Dealroom also notes the balance beyond the confirmed amount depends on more investors signing within 60 days."
+      },
+      "mechanism_type": "the contract: a spin-off capital increase that dilutes the parent",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would investors value Kling at about $15 billion before the money went in?",
+      "answer": "Because its revenue was climbing very fast. Kling made about 1.04 billion yuan ($150 million) in 2025, its first-quarter 2026 revenue more than tripled to 650 million yuan, and its annualised run rate reached about $500 million by March 2026.",
+      "evidence": [
+        {
+          "url": "https://www.caixinglobal.com/2026-03-25/kuaishou-ramps-up-ai-commercialization-as-kling-revenue-hits-150-million-102427380.html",
+          "domain": "www.caixinglobal.com",
+          "date": "2026-03-25",
+          "quote": "Kuaishou Technology said its AI video-generation model Kling generated 1.04 billion yuan ($150 million) in revenue in 2025, topping internal forecasts"
+        },
+        {
+          "url": "https://scmp.com/tech/article/3355027/kuaishou-beats-estimates-kling-ai-video-generators-revenue-jumps-300",
+          "domain": "scmp.com",
+          "date": "2026-05-27",
+          "quote": "Kling’s revenue surged more than 300 per cent to 650 million yuan in the period"
+        },
+        {
+          "url": "https://dealroom.co/news/136888-kling-ai-raises-2-8b-at-15b-valuation-backed-by-alibaba-tencent-and-baid/",
+          "domain": "dealroom.co",
+          "date": "2026-07-03",
+          "quote": "Beijing Keling reported roughly 1.1 billion yuan in revenue for the year ended December 31, 2025, with an annualised run rate of about $500 million (3.395 billion yuan) by March."
+        },
+        {
+          "url": "https://thenextweb.com/news/kling-ai-2-billion-kuaishou-spinoff-video",
+          "domain": "thenextweb.com",
+          "date": "2026-07-02",
+          "quote": "Kling’s annual recurring revenue reached roughly 500 million dollars in March, up from 300 million dollars in January"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The sources give the revenue and the valuation side by side but none says investors priced it on revenue. Losses are growing faster than that story suggests: \"Losses widened sharply, from 500 million yuan in 2024 to 1.9 billion yuan in 2025\" (Dealroom), and The Next Web says the round \"lands at a lower valuation than the 18 to 20 billion dollars that had been discussed in earlier negotiations.\""
+      },
+      "mechanism_type": "the money: valuation set against a revenue run rate",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is Kling's revenue growing so fast?",
+      "answer": "The sources point to a new model and an empty field. Bloomberg, cited by The Next Web, ties the early-2026 jump to the third-generation Kling model, and OpenAI shut down its rival Sora in March 2026. Kling sells subscriptions to consumers and API access to businesses, and topped App Store charts in 42 markets.",
+      "evidence": [
+        {
+          "url": "https://thenextweb.com/news/kling-ai-2-billion-kuaishou-spinoff-video",
+          "domain": "thenextweb.com",
+          "date": "2026-07-02",
+          "quote": "a surge driven by the launch of the third-generation Kling model, according to Bloomberg"
+        },
+        {
+          "url": "https://thenextweb.com/news/kling-ai-2-billion-kuaishou-spinoff-video",
+          "domain": "thenextweb.com",
+          "date": "2026-07-02",
+          "quote": "a category that OpenAI effectively abandoned when it shut down Sora in March after the tool failed to retain users and burned through roughly one million dollars per day in compute costs"
+        },
+        {
+          "url": "https://dealroom.co/news/136888-kling-ai-raises-2-8b-at-15b-valuation-backed-by-alibaba-tencent-and-baid/",
+          "domain": "dealroom.co",
+          "date": "2026-07-03",
+          "quote": "the product has shipped more than 30 updates and sells subscriptions to consumers and API access to enterprises"
+        },
+        {
+          "url": "https://scmp.com/tech/article/3355027/kuaishou-beats-estimates-kling-ai-video-generators-revenue-jumps-300",
+          "domain": "scmp.com",
+          "date": "2026-05-27",
+          "quote": "Kling had claimed the top position in the App Store across 42 markets, including Brazil and Germany"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Only one site (The Next Web, citing Bloomberg) names the model launch as the cause, and none measures how much each factor contributed. Competition is rising: Caixin says Kling's growth comes \"as competition intensifies in the global AI video market\", and The Next Web names ByteDance's Seedance and Shengshu as rivals. Sora's failure to retain users is itself a warning for the category."
+      },
+      "mechanism_type": "the model: subscriptions plus paid API access",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The record is mostly one deal. About 40% of the total is a Chinese tech company selling a stake in its AI video unit to Alibaba, Tencent, Baidu and state funds before a planned listing, priced on revenue that tripled in a year while losses nearly quadrupled. Strip it out and the rest of the creator economy raised roughly $4 billion across fewer companies. Two futures follow from different assumptions. If AI video keeps its paying users, Kling's revenue keeps compounding and next year's creator money stays concentrated in generation tools. If it follows Sora's pattern of users drifting away, the growth stalls and the valuation looks early. The signal that separates them is Kling's quarterly revenue in Kuaishou's next results and any listing filing, set against its losses.",
+    "open_question": "Will Kling's revenue grow fast enough to cover losses that rose from 500 million yuan to 1.9 billion yuan in a year, or did investors pay for a lead that AI video cannot keep?"
+  }
+}

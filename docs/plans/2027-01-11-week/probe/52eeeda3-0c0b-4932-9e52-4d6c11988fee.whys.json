@@ -1,0 +1,147 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did swapping \"Claude\" for \"Chrome\" move Pangram from 100 percent AI to fully human?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why was Pangram's 100 percent AI verdict on this text put to the test?",
+      "answer": "Pangram rated a public apology by Anthropic engineer Addy Osmani as 100 percent AI. He said he wrote it himself, had it reviewed and checked the score before publishing. Others then edited the text and re-ran it, and the verdict fell apart.",
+      "evidence": [
+        {
+          "url": "https://en.coinotag.com/pangram-ceo-apologizes-100-ai-flag-anthropic-statement",
+          "domain": "en.coinotag.com",
+          "date": "2026-12-31",
+          "quote": "Pangram CEO Max Spero apologized after the company’s detector rated an Anthropic engineer’s public statement as 100% AI-generated, a verdict that unravelled quickly under testing."
+        },
+        {
+          "url": "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026",
+          "domain": "explainx.ai",
+          "date": "2026-12-31",
+          "quote": "The report says Osmani replied that he had checked the score before publishing and that the text was human-authored and reviewed, and that he still faced criticism."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "explainx could not confirm the backstory itself: \"We also could not find the Osmani apology or the device-data dispute in a search beyond the Decoder article\". Both readable reports rest on The Decoder, which would not load here, and they differ on Pangram's reply: COINOTAG says the CEO apologised, explainx says he promised improvements."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does a one-word swap clash with how Pangram says it works?",
+      "answer": "Pangram says it weighs thousands of small signals, including a text's argument and structure, so light edits should not move it. A swing from one extreme to the other after one word means the text sat near the decision line while showing full confidence, or the model leans on surface words such as names.",
+      "evidence": [
+        {
+          "url": "https://pangram.com/blog/can-you-avoid-ai-detection-through-editing",
+          "domain": "pangram.com",
+          "date": "2025-08-29",
+          "quote": "Pangram is not just scanning the particular words you submit to the detector, but also the arguments, the structure, and organization of the piece."
+        },
+        {
+          "url": "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026",
+          "domain": "explainx.ai",
+          "date": "2026-12-31",
+          "quote": "Either the original text sat very close to a decision boundary and the model displayed more confidence than it had, or the model keys on surface features, such as particular names, that have little to do with who wrote the text."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Pangram's own editing tests ran the other way: AI text stayed flagged after heavy word swaps. explainx adds that \"a single anecdote cannot tell them apart\", and no source read here reproduced the flip."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why might a product name such as \"Claude\" push a score towards AI?",
+      "answer": "Pangram checks itself against human writing gathered before ChatGPT, and its own team once found a model judging by a formatting quirk instead of authorship. Its CEO reportedly offered to add human examples using terms that spread after AI writing took off. Together these point to post-2022 words reading as machine-made.",
+      "evidence": [
+        {
+          "url": "https://pangram.com/blog/all-about-false-positives-in-ai-detectors",
+          "domain": "pangram.com",
+          "date": "2025-09-15",
+          "quote": "These are large-scale, open-access Internet databases from pre-ChatGPT (2022), from which we have selected a holdout set that is not trained on, and set aside purely for evaluation purposes only."
+        },
+        {
+          "url": "https://pangram.com/blog/all-about-false-positives-in-ai-detectors",
+          "domain": "pangram.com",
+          "date": "2025-09-15",
+          "quote": "it would just look at the formatting of the name, and then conclude based on the formatting whether the document was AI or human."
+        },
+        {
+          "url": "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026",
+          "domain": "explainx.ai",
+          "date": "2026-12-31",
+          "quote": "The Decoder says Max Spero told critics the company is working on improvements and suggested it \"could add some augments to our human dataset\" so the system handles terms that became common after AI writing took off."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The same test reportedly flipped on deleting a comma and on \"developer\" to \"user\", which a new-vocabulary cause does not explain; explainx notes \"it is unclear how that would explain a comma change\". The pre-2022 quote is about Pangram's test sets, not its training data, and the formatting example was an early model, not the current one."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does a fragile score matter beyond one post?",
+      "answer": "Because Pangram's number is used as a verdict. Substack integrated it, LessWrong filters posts through it, publishers screen with it, and readers post its percentages to accuse named writers. A prize winner flagged by detectors was later cleared by his committee.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-06",
+          "quote": "Debates about Pangram’s accuracy have become more common, and taken on higher stakes, as the startup is increasingly used as the default test for AI writing — for example, Substack announced an integration with Pangram this summer."
+        },
+        {
+          "url": "https://www.khaleejtimes.com/tech/pangram-ai-detector-scandals-internet",
+          "domain": "khaleejtimes.com",
+          "date": "2026-12-13",
+          "quote": "Such allegations have forced publishers and editors, already overwhelmed by the influx of AI-generated submissions, to use programmes such as Pangram as screening tools."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Khaleej Times reports a growing body of research finding that Pangram's rate of false positives, flagging human writing as AI, is very low, and Pangram claims about 1 in 10,000. On that view this case is a rare miss, not a pattern."
+      },
+      "mechanism_type": "the rule",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why is the score treated as proof when its own maker calls it fallible?",
+      "answer": "The sources point to a reputation built on tiny published error rates, and to editors who need a fast filter. Pangram publishes a false positive rate of about 1 in 10,000 and is called the gold standard, while its CEO asks people not to treat it as infallible. Why users ignore that warning is motive, not mechanism.",
+      "evidence": [
+        {
+          "url": "https://pangram.com/blog/all-about-false-positives-in-ai-detectors",
+          "domain": "pangram.com",
+          "date": "2025-09-15",
+          "quote": "Overall, we measure our false positive rate to be approximately 1 in 10,000: sometimes a bit higher, or a bit lower, depending on the kind of writing and other variables."
+        },
+        {
+          "url": "https://www.khaleejtimes.com/tech/pangram-ai-detector-scandals-internet",
+          "domain": "khaleejtimes.com",
+          "date": "2026-12-13",
+          "quote": "But Pangram — widely considered the gold standard in detection — bills itself as an AI text detective on a mission to rebuild trust, despite widespread concern that the tool is far from perfect."
+        },
+        {
+          "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+          "domain": "techcrunch.com",
+          "date": "2026-12-06",
+          "quote": "“What I ask of Twitter is to not pretend that Pangram is infallible: errors can happen,” Spero said."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Pangram's own page warns against screening short or formulaic text, and researchers quoted by Khaleej Times say detectors \"should only be used as an initial flag for further investigation\", so the misuse is not the vendor's stated advice. No source measures why individual users post scores as proof."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a confident number resting on a single unreproduced test. Pangram's own account of its method and its test data makes a name-driven flip plausible, but nothing read here proves the cause. Two futures follow. If the flip is a near-boundary fluke, a large re-test of the same swaps will barely move scores. If the model keys on post-2022 vocabulary, writing about AI tools will flip often, and Pangram's promised human-data update will be the tell. The signal that separates them is a published re-test on many texts or a Pangram model note.",
+    "open_question": "If one word can move a verdict from certain to cleared, what should anyone do with a 100 percent score about a named person?"
+  }
+}

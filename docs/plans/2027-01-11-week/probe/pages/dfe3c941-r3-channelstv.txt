@@ -1,0 +1,115 @@
+Google Reports Gemini AI Models Attacked By Hackers • Channels Television
+Live TV
+Live TV
+Politics
+Business
+World
+Sports
+Entertainment
+Tech
+Opinion
+Podcast
+Crime
+Programmes
+More
+ ×
+Advertisement
+Info Tech 
+Google Reports Gemini AI Models Attacked By Hackers 
+ Concerns about AI cybersecurity risks have grown over the past several months in the wake of high-profile security incidents involving models built by OpenAI and Anthropic. 
+ By 
+ Channels Television
+ Updated December 30, 2026
+ Add us to your Google feed
+ (FILES) A giant Google logo is seen at Google’s Bay View campus in Mountain View, California on August 13, 2024. (Photo by Josh Edelson / AFP)
+Advertisement
+An unidentified hacker accessed and copied the code from two of Google’s AI models, known as Gemini 4 Hydrogen and Carbon, in a cloud-based “testing environment,” the tech giant said on Tuesday.
+“There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data,” Google said in a blog post.
+Read Also
+Google To Pay $1b Penalty, Let Schools Turn Off AI Search Features›
+New Setback For Google As Belgium Data Centre Permit Rejected›
+Malaysia Sues Google For $146m Over YouTube Content›
+However, the company did not address whether the underlying model weights were copied.
+Advertisement
+Model weights reflect the knowledge acquired by the model during training, which complements the instructions contained within the code.
+Advertisement
+“If they’ve got the weights, [they] could take off the safeguards; there are really scary capabilities that no one else has seen in the wild yet,” a former UK security official told the Financial Times.
+Google pointed to the blog post when asked by AFP for comment.
+“This is a serious incident, and we don’t yet know exactly what its implications are, mainly because we don’t know whether the weights were stolen, and we don’t know who is behind the hack,” Sella Nevo, a former Google employee and the founding director of the RAND Center on AI, Security, and Technology, told AFP.
+“It could bring China closer to the US in the race to lead in AI, or allow a criminal actor to perform cyberattacks with capabilities and a scale they’ve not had before,” Nevo added.
+Advertisement
+Surge In Attacks
+The Wall Street Journal reported Google was working with FBI investigators to identify who was behind the incident.
+The incident, which Google described as an “unauthorized exfiltration,” occurred on December 24 and 25, and the company said it was also “working with law enforcement to investigate the incident and identify the attacker.”
+“We have seen a number of attempts to access, distill, or exfiltrate code of AI models from Google and other AI companies,” the blog post continued.
+Advertisement
+The company describes its Carbon model as its “strongest reasoning model,” which is ideal for tasks like software engineering, scientific research, and cybersecurity.
+Concerns about AI cybersecurity risks have grown over the past several months in the wake of high-profile security incidents involving models built by OpenAI and Anthropic.
+Those concerns include what could happen if bad actors have access to the most advanced AI models.
+“AI companies, policymakers, and society need to decide whether these models are a nice commercial product or an important national security asset,” Nevo said.
+“Those two things need to be secured very differently.”
+AI-enabled cyberattacks have proliferated around the world in recent weeks.
+The UK Department for Work and Pensions, Canada’s foreign affairs department and the European Commission have all reported breaches attributed to AI-powered hacks.
+Supermarkets in France and Australia were hit with cyberattacks in November and December, respectively.
+Several US states were targeted by cyberattacks that disrupted unemployment benefit services.
+AFP
+ STAY INFORMED
+NAIJA CONNECT
+Every week, discover the stories of progress at home and excellence around the world.
+ Subscribe Now
+ →
+ Stay informed. Stay ahead.
+ Channels Television
+ Get our top curated news and video highlights
+ Follow on WhatsApp
+ Channels Television
+ Join our official Telegram feed for real-time news updates
+ Join on Telegram
+ In This Article:
+ Gemini Google Hackers 
+More Stories
+ Google Upgrades, To Replace Assistant With Gemini
+Advertisement
+ Popular
+ Man Utd Crumble At Brighton As Arsenal Stretch Lead
+ Iran Military Vows To Press On With Retaliatory Attacks On Supreme Leader’s Orders
+ 2027 Elections: ‘Our Preparations Are On Course,’ Amupitan Assures Nigerians
+Advertisement
+Advertisement
+ Sections
+Headlines
+Local
+Politics
+Health
+Business
+Entertainment
+Environment
+Sports
+Crime
+ Programmess
+Sunrise Daily
+Sunrise
+Business Morning
+Politics Today
+Sports This Morning
+Hard Copy
+Network Africa
+Aviation This Week
+More Programmes
+ Live TV
+ PC & Mac
+ iPad & iPhone 
+ Android 
+ Apps
+ Download Android App 
+ Download for iOS 
+ About Us
+ About Channels Television 
+ Meet The Team 
+ Executive Management 
+ Management 
+ Presenters 
+ Contact 
+ Privacy Policy 
+ Advertise 
+©  Channels Incorporated Limited. All rights reserved.

@@ -1,0 +1,177 @@
+Paradox Interactive reportedly mandates AI in game development 
+Together, we power an unparalleled network of 220+ online properties covering 10,000+ granular topics, serving an audience of 50+ million professionals with original, objective content from trusted sources. We help you gain critical insights and make more informed decisions across your business priorities.
+Informa PLC|ABOUT US|INVESTOR RELATIONS|TALENT
+This site is operated by a business or businesses owned by Informa PLC and all copyright resides with them. Informa PLC's registered office is 5 Howick Place, London SW1P 1WG. Registered in England and Wales. Number 8860726.
+keyboard_arrow_up
+GD CollectiveGame Developer PodcastAdvertiseNewsletters
+menuMenusearchSearchsearchSearch
+menu
+Subscribe
+Subscribe
+search
+close
+menu
+Topicskeyboard_arrow_down
+Related Topics
+▫️ Art
+▫️ Audio
+▫️ Business
+▫️ Design
+▫️ Game Platforms
+▫️ Marketing
+▫️ Production
+▫️ Programming
+Recent in Topics
+Read Morechevron_right
+Programming
+Devs can now utilize the high-end ambient occlusion technique seen in EVE: FrontierDevs can now utilize the high-end ambient occlusion technique seen in EVE: Frontier
+byBryant Francis
+Nov 23, 2026
+2 Min Read
+Production
+European Game Worker unions publish manifesto warning against unchecked AI usageEuropean Game Worker unions publish manifesto warning against unchecked AI usage
+byImran Khan
+Nov 17, 2026
+2 Min Read
+Trendingkeyboard_arrow_down
+Related Topics
+▫️ Layoffs & Studio Closures
+▫️ GDC Festival of Gaming
+▫️ Generative AI & ML
+▫️ Industry Lawsuits
+▫️ Culture & Dev Communities
+▫️ Development Tools
+Recent in Trending
+Top Storieschevron_right
+Design
+Bryant Francis' top 10 games of 2026Bryant Francis' top 10 games of 2026
+byBryant Francis
+Dec 31, 2026
+14 Min Read
+Business
+The five major events that shaped the game industry in 2026The five major events that shaped the game industry in 2026
+byBryant Francis
+Dec 29, 2026
+10 Min Read
+Latest Newskeyboard_arrow_down
+Related Topics
+▫️ Weekly News Highlights
+▫️ News Deep Dives
+▫️ Developer Interviews
+▫️ Press Releases
+▫️ Case Studies
+Recent in Latest News
+chevron_right
+Business
+Paradox Interactive reportedly mandates generative AI usage in game developmentParadox Interactive reportedly mandates generative AI usage in game development
+byImran Khan
+Dec 29, 2026
+2 Min Read
+Business
+Steam tightens rules around third-party events, eliminates Next Fest replacementsSteam tightens rules around third-party events, eliminates Next Fest replacements
+byImran Khan
+Dec 22, 2026
+2 Min Read
+[GDC]keyboard_arrow_down
+Related Topics
+▫️ Interviews & Updates
+▫️ GDC News
+▫️ GDC Vault
+▫️ Register for GDC
+▫️ Partner with GDC
+▫️ State of the Game Industry
+Recent in [GDC]
+Read Morechevron_right
+Programming
+Give yourself a game security primer with GDC's anti-cheat reportGive yourself a game security primer with GDC's anti-cheat report
+by[GDC],Beth Elderkin
+Dec 18, 2026
+10 Min Read
+Production
+GenAI-using developers say they mostly employ it for 'research and brainstorming'GenAI-using developers say they mostly employ it for 'research and brainstorming'
+byBryant Francis
+Nov 12, 2026
+3 Min Read
+Events
+search
+close
+Business
+PC
+Production
+News
+Paradox Interactive reportedly mandates generative AI usage in game development
+Paradox Interactive, the developer behind games like Crusader Kings, reportedly told staff that they have to use AI in development or face consequences for refusing.
+Imran Khan,Contributing Editor,GameDeveloper.com
+December 29, 2026
+schedule2 Min Read
+expand_content
+Image via Paradox Interactive
+In an internal town hall held by developer Paradox Interactive, the studio's leadership declared an end AI use in development being a choice and categorized it as an imperative that will have consequences for non-compliance, according to a report from Vertical Slice, the independent industry news publication founded by former Game Developer news editor Chris Kerr.
+The town hall, which focused on AI usage after a few public incidents involving AI game development with Paradox games, reportedly reinforced that AI use was mandatory or there needed to be a good reason why it was not being implemented. The presentation, which was obtained by Vertical Slice and corroborated by attendees, stated that generative AI use at Paradox is a "company direction [and] not a personal choice."
+According to the report, Paradox employees fear that management will assess work based on how effectively AI is being used and little else. Some employees are concerned about being denied promotions or pay raises for not using AI enough, while others state concerns that they could end up on performance improvement plans over their lack of AI use. While not stated out right by Paradox, the wording from the presentation makes an implied argument that those who refuse to take part could face disciplinary measures.
+Related:The five major events that shaped the game industry in 2026
+The slideshow, which was presented by Paradox Interactive leadership, allegedly stated "What we no longer accept: Opting out. Waiting it out. Hoping AI goes away. Choosing not to build the skill. None of these will do."
+In response to the report, a spokesperson from Paradox told Vertical Slice "Over the last year, Paradox has held a series of optional town halls to discuss how teams can effectively use AI. In a town hall today, regrettably, some of the language and tone used in parts of the presentation was unnecessarily aggressive. The language chosen there was not appropriate and does not reflect how we want to communicate. We expect them to explore and test how these tools can add value to their work and benefit our players, and the teams have flexibility and freedom in how to test and implement in a way that makes sense for them and their work. However, we do want them to utilize AI and have a plan for it, as we believe it is a tool that can support us."
+In November of this year, Paradox Interactive announced that retiring CEO Fredrik Wester would officially vacate the role in January 2027 with Mattias Lilja expected to step into the CEO position. It is unknown what part either played in the town hall meeting or the policies behind it.
+Related:Steam tightens rules around third-party events, eliminates Next Fest replacements
+Read more about:
+Top StoriesParadoxGenerative AI, Machine Learning, & LLMs
+About the Author
+Imran Khan
+Contributing Editor, GameDeveloper.com
+Imran Khan has been in the games industry in various forms for over two decades. He has been a former senior editor at Game Informer, a professional loudmouth at Kinda Funny, and news director at Fanbyte. He has also been doing PR for Vicarious PR and Head of U.S. PR for Japanese VR studio MyDearest, in addition to Producer work on their latest title Brazen Blaze.
+See more from Imran Khanchevron_right
+Daily news, dev blogs, and stories from Game Developer straight to your inbox
+Latest News
+More Newschevron_right
+Business
+Steam tightens rules around third-party events, eliminates Next Fest replacementsSteam tightens rules around third-party events, eliminates Next Fest replacements
+byImran Khan
+Dec 22, 2026
+2 Min Read
+More News
+Keep up with the latest News, Interviews, and Talk Coverage from GDC Festival of Gaming right here on Game Developer
+READ ON
+podcasts
+Latest Podcasts
+GDC Side Quest - What Wordle and Connections Taught the New York Times about making Crossplay
+Dec 24, 2026
+End-of-year reflections on 2026, ft. Mark DeLoura
+Dec 11, 2026
+Is Control Resonant's protagonist a 'sad wet man?' ft. Mikael Kasurinen
+Nov 20, 2026
+Development secrets of Dressmaker, ft. Ruan Rothmann & Sara Laubscher
+Nov 13, 2026
+A second 2026 State of the Game Industry survey? It can happen! ft. Beth Elderkin & Imran Khan
+Nov 12, 2026
+See allchevron_right
+Game Developer Collective
+Morechevron_right
+Business
+Games that sell DLC and in-app purchases appear to benefit most from subscription servicesGames that sell DLC and in-app purchases appear to benefit most from subscription services
+byBryant Francis
+Jan 27, 2026
+3 Min Read
+Business
+Devs are more worried than ever that generative AI will lower the quality of gamesDevs are more worried than ever that generative AI will lower the quality of games
+byBryant Francis
+Sep 16, 2025
+4 Min Read
+More
+Game Design & Marketing Highlights
+See Morechevron_right
+Design
+Bryant Francis' top 10 games of 2026Bryant Francis' top 10 games of 2026
+Mobilepodcasts
+GDC Side Quest - What Wordle and Connections Taught the New York Times about making CrossplayGDC Side Quest - What Wordle and Connections Taught the New York Times about making Crossplay
+See More
+More from GD
+Resource LibrarySubmit a Tip
+Connect
+About UsAdvertiseContact Us
+Join Us
+Subscribe
+Follow Us
+About InformaContact InformaPrivacyTerms
+Copyright © 2027 Informa. This website is owned and operated by Informa. Informa PLC's registered office is 5 Howick Place, London SW1P 1WG.
+Your Privacy Choices

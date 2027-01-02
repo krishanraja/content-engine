@@ -1,0 +1,941 @@
+Valve tweak Steam AI disclosure form for developers to clarify it's for content consumed by players | GamingOnLinux
+
+This website makes use of cookies to enhance your browsing experience and provide additional functionality -> More info Deny Cookies - Allow Cookies
+
+Login
+
+Register
+
+Theme:
+
+Main Content
+
+Latest Articles
+
+Reviews
+
+Anti-Cheat
+
+Tips & Guides
+
+What to Play Next
+
+App Database
+
+Linux Gaming Radar
+
+Misc
+
+Forum
+
+Support Us
+
+Linux Gaming Timeline
+
+Steam Tracker
+
+User Stats
+
+Contact
+
+Mailing List
+
+Follow GOL
+
+ Bluesky
+
+ Mastodon
+
+ Discord
+
+ Reddit
+
+ Fluxer
+
+GamingOnLinux
+
+ More 
+
+Anti-Cheat
+
+Latest Articles
+
+Mailing List
+
+Site Rules
+
+Steam Tracker
+
+Support Us
+
+Tips & Guides
+
+User Statistics
+
+What to Play Next
+
+Linux Gaming Timeline
+
+Search Articles
+
+Crowdfunded Games
+
+App Database
+
+Linux Gaming Radar
+
+ Contact 
+
+Email Us
+
+Meet The Team
+
+Reviews 
+
+View All
+
+Highest Rated
+
+2026 Linux distro recommendations
+
+Forum
+
+ Go
+
+Login
+
+Register
+
+ Theme: 
+
+Popular Tags
+
+ UpcomingNative LinuxRPGSteam
+
+Suggested Articles
+
+Merry Christmas, Happy Holidays and Happy New Year from GamingOnLinux
+
+OpenTTD (Open Transport Tycoon Deluxe) version 16.0 out now with more goodies
+
+Devolver Digital to publish medieval zombie survival sim God Save Birmingham
+
+Proton Experimental gets fixes for Steam Frame, Metro Redux and more
+
+Articles
+
+Categories
+
+Apps
+
+ No results found
+
+ Unable to load results
+
+ Full Advanced Search
+
+ ⨯
+ Check out what systems our users are running on our special statistics page.
+
+Valve tweak Steam AI disclosure form for developers to clarify it's for content consumed by players
+
+17 Jan 2026 at 2:40 pm UTC | Last updated: 18 Jan 2026 at 8:00 pm UTC 
+
+ By Liam Squires-Hand
+
+40 comments
+
+Back in early 2024, Valve put up new rules for game developers on Steam to pull in some information about generative AI, and they now seem to have tweaked it.
+
+As spotted by GameDiscoverCo and posted on Bluesky, the form developers have to fill out has seen a few tweaks in the wording mainly to clarify that it's for content that is actually seen and consumed by players. From marketing materials on the Steam page, to content in the game - but not including AI tool helpers in their game development environment. As Valve say now on the form:
+
+"Efficiency gains through the use of these tools is not the focus of this section. Instead, it is concerned with the use of AI in creating content that ships with your game, and is consumed by players. This includes content such as artwork, sound, narrative, localization, etc."
+
+So it's all about what we actually see, and split between pre-generated and live-generated which have separate sections for developers to tick, along with still being required to write a statement on what's used to display on the Steam store page.
+
+To me, it seems like a pretty sane clarification to make. And, also you can still use the AI browser extension to better highlight games with generative AI on Steam.
+
+ Article taken from GamingOnLinux.com.
+
+ Tags: AI, Misc, Steam, Valve
+
+ 21 Reactions
+
+ Share
+
+About the author - Liam Squires-Hand
+
+I am the owner of GamingOnLinux. After discovering Linux back in the days of Mandrake in 2003, I constantly checked on the progress of Linux until Ubuntu appeared on the scene and it helped me to really love it. You can reach me easily by emailing GamingOnLinux directly. 
+
+You can follow me personally on my Bluesky [External Link]. 
+See more from me
+
+Some you may have missed, popular articles from the last month:
+
+Godot 4.8 is out with built-in 3D trails and texture streaming to save VRAM
+
+SteamOS 3.9.9 Beta and SteamOS 3.10.2 Preview bring lots of fixes
+
+W4 Games donated console porting tech to the Godot Engine foundation (so it's now free)
+
+s&box from Facepunch Studios goes free to play on December 15
+
+ You can also find comments for this article on social media: 
+
+ Mastodon Bluesky
+
+All posts need to follow our rules. Please hit the Report Flag icon on any post that breaks the rules or contains illegal / harmful content. Readers can also email us for any issues or concerns.
+
+40 comments
+
+ Search comments on this article
+
+ Search
+
+Page: 1/2»Go to page:Go
+
+ Kimyrielle 17 Jan 2026 
+
+Flag
+
+Link
+
+ "This includes content such as artwork, sound, narrative, localization, etc."It's so funny how "code" is conveniently absent in that list (or is it "etc."?) I wonder if that is because you can't enforce what you can't prove is in the product, anyway? Or because they realized that the vast majority of programmers is using at least some AI-generated content these days? Or simply because consumers don't "consume" code, because they can't see what it does? Or because vibe-coding is a legitimate efficiency tool in their view, while efficiency gains by generating AI art assets are not?
+
+In any way, as a person whose code has very likely been used for AI training, I call hypocrisy on it. Apparently, the "poor artists" are entitled to protective measures, while coders aren't. Which reflects the vibe I am getting from the anti-AI crowd, really. One should think that people hating AI should hate all of it equally, at least.
+
+7 Reactions 
+
+👍 (7)
+
+ See more...
+
+ poiuz 17 Jan 2026 
+
+Flag
+
+Link
+
+ Let's translate Valve's message:
+
+Efficiency gains through the use of these tools is not the focus of this section. "Basically everyone is using AI."
+
+Instead, it is concerned with the use of AI in creating content that ships with your game, and is consume by player. This includes content such as artwork, sound, narrative, localization, etc. "Let's stop being transparent & declare only stuff we obviously can't deny."
+
+But reading the article it seems to work - ignorance is bliss.
+
+0 Reactions 
+
+ KROM S 17 Jan 2026 
+
+Flag
+
+Link
+
+Supporter
+
+ Quoting: poiuzLet's translate Valve's message:
+
+Efficiency gains through the use of these tools is not the focus of this section. "Basically everyone is using AI."
+
+Of course. It's a tool. Nobody stops you from taking the horse, but I'll be probably faster than you using my car.
+
+Quoting: poiuzInstead, it is concerned with the use of AI in creating content that ships with your game, and is consume by player. This includes content such as artwork, sound, narrative, localization, etc. "Let's stop being transparent & declare only stuff we obviously can't deny."
+
+But reading the article it seems to work - ignorance is bliss.I really don't get the negative resentment from a lot of people with AI. It's a tool. It can't replace people, although many seem to think so. Right now, it simply can't. I mean, you probably could for some smaller things, but quality wise it's not the best idea.
+
+What it does is to aid you, to let you iterate faster. Do the annoying things... *shrugs*
+
+Related to the code, I couldn't care less if someone uses AI to aid in coding, as long as the result is proper, clean code. And as a gamer, a stable game that doesn't crash or has weird bugs. How that is achieved, I really don't care, so why tick boxes for that?
+
+5 Reactions 
+
+👍 (5)
+
+ See more...
+
+ scaine CE 17 Jan 2026 
+
+Flag
+
+Link
+
+Contributing Editor
+
+Mega Supporter
+
+View PC info
+
+ Man, I can't believe we're still defending genAI. As I've pointed out in many other comments, the top reasons I hear for the "negative resentment" are, in no particular order:
+
+1. Negative impact on environment, slap bang in the middle of a climate crisis.
+
+2. Driving job losses based on exaggerated claims of "efficiency".
+
+3. Lowers IQ (I can't be bothered digging out the link yet again)
+
+4. Slows down development (even in cases where developers claimed it sped them up, evidence showed otherwise)
+
+5. Driving a nuclear age (Meta, Google and Microsoft have now all commissioned their own reactors)
+
+6a. Societal impact - talking people into hurting others and/or themselves, sometimes leading to deaths)
+
+6b. Societal impact - driving non-consensual nudity on Grok, including child pornography. When Musk learned of this, he paywalled the "feature". He paywalled it... not removed... paywalled it. FFS. Also see deepfakes of politians, or fraud using social engineering techniques.
+
+6c. Societal impact - genAI "slop" now devalues everything on the internet. When you see something cool, you think "meh, it's probably just AI shite". Or it actually IS shite, in which case, genAI is on a race to the bottom, since the next generation of genAI will be taught on today's internet - mistakes will be compounded, biases reinforced.
+
+7. Loss leading pricing - hoping to hook consumers/enterprisesthen putting prices up (see OpenAI adding adverts to ChatGPT)
+
+8. Hallucination (multiple cases of invented bullshit, including court filings, leading to lawyers being debarred).
+
+9. Obnoxious marketing (see MS especially).
+
+10. Diverting investment away from targeted solution, and into a financial bubble (because #7).
+
+11. All genAI engines are built on plagiarised work, for which the original authors/artists got no recognition, nor commission. Same with code - all code was scraped, regardless of license, and that code can be regurgitated in new, OR snippet form, by genAI, without recognition of that license.
+
+12. Impact on website scraping from multiple companies building genAI models. Wikipedia in particular has had to actively block enormous ranges to prevent the scraping from leading them into financial run. Again, can't be bothered to find the link, but there's a Wikimedia blog talking about it.
+
+Anyone offering the "it's just a tool" argument, is being deliberately obtuse. They're basically arguing that the ends absolutely justify the means, no matter the cost.
+
+And the cost is high. Big tech has absolutely no morals, and this is a race to the bottom, fueled by literally hundreds of billions of investment that could have have so much difference elsewhere.
+
+But hey, it's just a tool, right?
+
+27 Reactions 
+
+👍 (27)
+
+ See more...
+
+ Lofty 18 Jan 2026 
+
+Flag
+
+Link
+
+ Quoting: scaineMan, I can't believe we're still defending genAI. As I've pointed out in many other comments, the top reasons I hear for the "negative resentment" are, in no particular order:
+
+1. Negative impact on environment, slap bang in the middle of a climate crisis.
+
+2. Driving job losses based on exaggerated claims of "efficiency".
+
+3. Lowers IQ (I can't be bothered digging out the link yet again)
+
+4. Slows down development (even in cases where developers claimed it sped them up, evidence showed otherwise)
+
+5. Driving a nuclear age (Meta, Google and Microsoft have now all commissioned their own reactors)
+
+6a. Societal impact - talking people into hurting others and/or themselves, sometimes leading to deaths)
+
+6b. Societal impact - driving non-consensual nudity on Grok, including child pornography. When Musk learned of this, he paywalled the "feature". He paywalled it... not removed... paywalled it. FFS. Also see deepfakes of politians, or fraud using social engineering techniques.
+
+6c. Societal impact - genAI "slop" now devalues everything on the internet. When you see something cool, you think "meh, it's probably just AI shite". Or it actually IS shite, in which case, genAI is on a race to the bottom, since the next generation of genAI will be taught on today's internet - mistakes will be compounded, biases reinforced.
+
+7. Loss leading pricing - hoping to hook consumers/enterprisesthen putting prices up (see OpenAI adding adverts to ChatGPT)
+
+8. Hallucination (multiple cases of invented bullshit, including court filings, leading to lawyers being debarred).
+
+9. Obnoxious marketing (see MS especially).
+
+10. Diverting investment away from targeted solution, and into a financial bubble (because #7).
+
+11. All genAI engines are built on plagiarised work, for which the original authors/artists got no recognition, nor commission. Same with code - all code was scraped, regardless of license, and that code can be regurgitated in new, OR snippet form, by genAI, without recognition of that license.
+
+12. Impact on website scraping from multiple companies building genAI models. Wikipedia in particular has had to actively block enormous ranges to prevent the scraping from leading them into financial run. Again, can't be bothered to find the link, but there's a Wikimedia blog talking about it.
+
+Anyone offering the "it's just a tool" argument, is being deliberately obtuse. They're basically arguing that the ends absolutely justify the means, no matter the cost.
+
+And the cost is high. Big tech has absolutely no morals, and this is a race to the bottom, fueled by literally hundreds of billions of investment that could have have so much difference elsewhere.
+
+But hey, it's just a tool, right?You forgot point 13.
+
+The complete and total destruction of the consumer home PC market from inflated parts costs & the move towards subscription based 'ai' cloud gaming (and Ai windows cloudOS)
+
+14. might end x86 Linux because of point 13.
+
+ohh and probably if not regulated ..
+
+15. Surveillance capitalism , Ai tracking stalking, minority report style dystopian society.
+
+but it can put a funny cape on your dog !
+
+that said Ai is here to stay, how it is regulated is what comes next 
+
+Last edited by Lofty on 18 Jan 2026 at 12:57 pm UTC
+
+7 Reactions 
+
+👍 (7)
+
+ See more...
+
+ MrBelles 18 Jan 2026 
+
+Flag
+
+Link
+
+ Quoting: scaine12. Impact on website scraping from multiple companies building genAI models. Wikipedia in particular has had to actively block enormous ranges to prevent the scraping from leading them into financial run. Again, can't be bothered to find the link, but there's a Wikimedia blog talking about it.
+
+Wikipedia recently signed API access deals for AI training, so I guess getting paid for the training data is preferable to it just getting scraped.
+
+Last edited by MrBelles on 18 Jan 2026 at 6:15 am UTC
+
+3 Reactions 
+
+👍 (3)
+
+ See more...
+
+ TheSHEEEP S+ 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter Plus
+
+View PC info
+
+ These rules make sense.
+
+The hate against all AI usage without distinction between usage as a tool and usage to replace people is something I just mostly ignore nowadays. As do most people, thankfully.
+
+It is mostly Reddit-level & social media brainrot and can be discarded. Eventually people on those platforms move on to the next thing to hate on, as they always do.
+
+Quoting: KimyrielleIt's so funny how "code" is conveniently absent in that list (or is it "etc."?) I wonder if that is because you can't enforce what you can't prove is in the product, anyway?Well, yes.
+
+You'd have to enforce open sourcing everything and even THEN you could almost never be certain.
+
+Unenforceable rules are pointless.
+
+Quoting: KimyrielleIn any way, as a person whose code has very likely been used for AI training, I call hypocrisy on it. Apparently, the "poor artists" are entitled to protective measures, while coders aren't.You are mixing different things here.
+
+Almost nobody got any money for having their "thing" being used for AI training. At least coding-wise there were/are "AI trainers" - it is unclear to me how much of a share those have nowadays, but to my knowledge such a thing does not exist for artists or musicians.
+
+So if anything, coders have it (a little bit) better here.
+
+Quoting: scaineMan, I can't believe we're still defending genAI. As I've pointed out in many other comments, the top reasons I hear for the "negative resentment" are, in no particular order:Practically all of these are examples of misuse and the current Wild West lawlessness state of the area.
+
+Not arguments against AI use itself.
+
+You are right about the bubble, of course, but that is just the normal hype cycle we've seen with all bigger technologies (just think of the internet & dotcom bubble).
+
+What matters now really doesn't matter as much as what will happen after the bubble pops, which I assume will be a much more regulated and purpose-driven state (again, just like with the dotcom bubble).
+
+Quoting: scaineAnyone offering the "it's just a tool" argument, is being deliberately obtuse.I'd call it being level-headed and informed - as opposed to panic mongering apocalyptic nonsense and giving in to such.
+
+4 Reactions 
+
+👍 (4)
+
+ See more...
+
+ Sakuretsu 18 Jan 2026 
+
+Flag
+
+Link
+
+View PC info
+
+ Quoting: MrBellesQuoting: scaine12. Impact on website scraping from multiple companies building genAI models. Wikipedia in particular has had to actively block enormous ranges to prevent the scraping from leading them into financial run. Again, can't be bothered to find the link, but there's a Wikimedia blog talking about it.
+
+Wikipedia recently signed API access deals for AI training, so I guess getting paid for the training data is preferable to it just getting scraped.Of course.
+
+If what you have is going to be taken anyway the best you can do is demand some compensation.
+
+4 Reactions 
+
+👍 (4)
+
+ See more...
+
+ Tevur 18 Jan 2026 
+
+Flag
+
+Link
+
+ I think both sides are rights, because both have valid arguments.
+
+AI can be great, but THIS AI as it is used today is a smoking pile of bullshit.
+
+I hope this will get corrected soon, so we all can benefit from this new technology without destroying the planet and human culture.
+
+3 Reactions 
+
+👍 (3)
+
+ See more...
+
+ Eike S+ 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter Plus
+
+ Just read that ChatGPT will start to show ads. They realized that they're not making money. :D
+
+2 Reactions 
+
+👍 (2)
+
+ See more...
+
+ pb 18 Jan 2026 
+
+Flag
+
+Link
+
+ Fave Game
+DROD 1+2+3
+
+ Quoting: poiuz"Basically everyone is using AI."Quoting: KROMOf course. It's a toolSo what's stopping them from disclosure? Are thy ashamed of using "a tool"? I don't see developers hiding the fact that they use unity, and some consumers will avoid unity for example because of some specific problems unity games tend to have on their computers. So what? It's our right. It's also our right to know if the code was produced using genAI, because for example some people have a stance against supporting such products because of the social or environmental costs etc. Devs are free to choose their tools, consumers are free to choose their purchases.
+
+We have obligatory lists of ingredients on food products, cosmetics, detergents - not only because of allergens, but simply because we (the consumers) have the right to know what kinds of shit went in there, before we buy. I'm not necessarily saying it should be obligatory to disclose the full toolbox used to make a game, but it would certainly be well received and I hope it will become a good practice.
+
+Last edited by pb on 18 Jan 2026 at 9:19 am UTC
+
+2 Reactions 
+
+👍 (2)
+
+ See more...
+
+ TheSHEEEP S+ 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter Plus
+
+View PC info
+
+ Quoting: pbSo what's stopping them from disclosure?Nothing. And plenty do.
+
+Quoting: pbAre thy ashamed of using "a tool"?Shame has nothing to do with that.
+
+But you can see from the absolutely braindead "outrage" over Swen Vincke's very reasonable stance on AI usage why a developer wouldn't even want to talk about it at all.
+
+Anyway, this is about Steam enforcing disclosure when it comes to generating content that is "consumed" with the product.
+
+And as said already, that only makes sense with parts where that can even be reasonably checked.
+
+You can't check if someone uses Mistral in their IDE to help debugging, as a more efficient "Google" with more context, not at all, or writing half their code with it - the dev can tell you what exactly they do, or not.
+
+Quoting: pbIt's also our right to know if the code was produced using genAI,There is no such right.
+
+You are hallucinating harder than ChatGPT on its worst day.
+
+Quoting: pbWe have obligatory lists of ingredients on food products, cosmetics, detergents - not only because of allergens, but simply because we (the consumers) have the right to know what kinds of shit went in there, before we buy.Apples and oranges.
+
+You have a right to know what is in the product.
+
+You have no right to know what brand of tool was used to harvest it, nor could that be reasonably checked.
+
+Quoting: pbI'm not necessarily saying it should be obligatory to disclose the full toolbox used to make a game, but it would certainly be well received and I hope it will become a good practice.I agree, disclosure would be nice and IMO beneficial to devs.
+
+But there is no right to that, and some will do it while others won't.
+
+Last edited by TheSHEEEP on 18 Jan 2026 at 9:51 am UTC
+
+5 Reactions 
+
+👍 (5)
+
+ See more...
+
+ Eike S+ 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter Plus
+
+ Quoting: pbWe have obligatory lists of ingredients on food products, cosmetics, detergents - not only because of allergens, but simply because we (the consumers) have the right to know what kinds of shit went in there, before we buy. I'm not necessarily saying it should be obligatory to disclose the full toolbox used to make a game, but it would certainly be well received and I hope it will become a good practice.That example seems to be quite accurate to me: 
+
+The tools used to write the code are not an ingredient of the game. Unlike e.g. the assets. Which seems quite close to what Valve is asking for to be declared.
+
+0 Reactions 
+
+ lilovent 18 Jan 2026 
+
+Flag
+
+Link
+
+ TLDR: The train has already left the station.It's now the same as a car or a smart phone, it has been integrated into our daily life.
+
+Quoting: scaineMan, I can't believe we're still defending genAI. As I've pointed out in many other comments, the top reasons I hear for the "negative resentment" are, in no particular order:
+
+1. Negative impact on environment, slap bang in the middle of a climate crisis.
+
+5. Driving a nuclear age .....(Meta, Google and Microsoft have now all commissioned their own reactors)
+
+True.
+
+Quoting: scaine6a, 6b, 2, 3, 7. (social impact and allegations)
+
+These things are not relevant or have overlaps with (game) development. Sure, they are valid in other contexts, bu not this. This is also the issue with these AI Witch Hunters who toss everything into one bowl and don't differentate.
+
+Quoting: scaine4. Slows down development (even in cases where developers claimed it sped them up, evidence showed otherwise)
+
+6c. Societal impact - genAI "slop" now devalues everything on the internet. When you see something cool, you think "meh, it's probably just AI shite". Or it actually IS shite, in which case, genAI is on a race to the bottom, since the next generation of genAI will be taught on today's internet - mistakes will be compounded, biases reinforced.
+
+Not really, unless you do use LLMs only locally (unless you have enough hardware), using only free versions of public LLMs and LLMs which are known to have issues, once a project gains a certain size threshold.
+
+If you are properly defining the project, the feature list and all its stuff surrounding it, you can do amazing things properly coded if you keep oversight, test, debug, review code, make appropriate changes and hold the assitant on a very short leash. 
+
+You still have to read the code, understand its workings, architecture and program flows, to make a well rounded project. 
+
+And yes, you pay for assistance enough, to achieve it, but you can really accelerate development tool-assisted. You also have to do your research and do decisions.
+
+On the other side, if you just throw a LLM some rough paragraphs, that are not well defined, you will end wit slop (and projects that are at some point borked).
+
+Quoting: scaine8. Hallucination (multiple cases of invented bullshit, including court filings, leading to lawyers being debarred).
+
+regarding coding, this does not happen, and any bullshit code is quickly remedied once you have tested and reviewed it.
+
+Aside that, for (game) development that is not relevant.
+
+Quoting: scaine9. Obnoxious marketing (see MS especially).
+
+10. Diverting investment away from targeted solution, and into a financial bubble (because #7).
+
+Quoting: scaine11. All genAI engines are built on plagiarised work, for which the original authors/artists got no recognition, nor commission. Same with code - all code was scraped, regardless of license, and that code can be regurgitated in new, OR snippet form, by genAI, without recognition of that license.
+
+Not really true, if that LLM has general programming and knowledge about standard algorithms. For example, if there is some undocumented RESTA API not documented anywhere on the web and you reverse that and give it a summary how the program flow is and works, at least the paid LLMs are able to integrate that in your application.
+
+Free LLMs and locally run LLMs are way more prone to that and mostly try to throw dirt at the wall and try to be sneaky hard coding stuff or trying to implement shortcuts to just satisfy the requirement that "it works".
+
+Quoting: scaine12. Impact on website scraping from multiple companies building genAI models. Wikipedia in particular has had to actively block enormous ranges to prevent the scraping from leading them into financial run. Again, can't be bothered to find the link, but there's a Wikimedia blog talking about it.
+
+Most web sites already have taken active measures against that scraping and that is sadly a fact of life now.
+
+Quoting: scaineAnyone offering the "it's just a tool" argument, is being deliberately obtuse. They're basically arguing that the ends absolutely justify the means, no matter the cost.
+
+IT IS A TOOL, especially one that has to be used properly and given enough input data that is not wishy-washy.
+
+Quoting: scaineAnd the cost is high. Big tech has absolutely no morals, and this is a race to the bottom, fueled by literally hundreds of billions of investment that could have have so much difference elsewhere.
+
+Corporations always have been that, not just yet, but that is not a justification. Just be happy, that we aren't already in full Cyberpunk 2077 / Shadowrun / Neuromancer territory.
+
+As above stated, the main problem with AI witch hunters is, that these want to turn back time unconditionally to a non-AI world, what would be about the 1970s if you call Weizenbaum's ELIZA an AI. Or what would be the point in time for you? Perhaps you should differentate between the various forms of AI and not toss everything into a barrel and blaze it aflame?
+
+LLMs and AI are nowadays a fact of life, deal with it. It is the same with smart phones: if you are against smart phones (and maybe "dumb mobile phones"), you will have major disadvantages and inconveniences NOT using them. This is the same with LLMs, there are useful applications with them, but I myself only use them for project development and not for other things.
+
+Last edited by lilovent on 18 Jan 2026 at 10:27 am UTC
+
+4 Reactions 
+
+👍 (4)
+
+ See more...
+
+ natis1 18 Jan 2026 
+
+Flag
+
+Link
+
+ I think this decision is being done as a matter of pragmatism. Nobody likes generative AI and game creators currently do lie about using it regularly. And it's not really possible to prove someone used it when coming up with ideas for their game because generic and uninspired games have existed long before chat bots.
+
+The magic trick that neural networks were actually built to do is finding biases and patterns in large sets of data. They can link snakes to water, dwarves to fire, and help you build the next completely unoriginal fantasy rpg by including these links other people have made in your game. And though people might claim to not want this, people still pay good money for bethesda games.
+
+1 Reaction 
+
+👍 (1)
+
+ See more...
+
+ poiuz 18 Jan 2026 
+
+Flag
+
+Link
+
+ Let's go back to the topic: The disclosure is not about using AI tools. The disclosure is about generating content using AI tools.
+
+Quoting: KROMOf course. It's a tool. Nobody stops you from taking the horse, but I'll be probably faster than you using my car. There's absolutely no difference between generating code & generating assets. Both is created by a tool which serves to be more efficient. Both can & should be disclosed but Valve made this exempt because they know their customers will go crazy if basically every game becomes an AI game.
+
+Quoting: EikeThat example seems to be quite accurate to me: 
+
+The tools used to write the code are not an ingredient of the game. Unlike e.g. the assets. Which seems quite close to what Valve is asking for to be declared. Obviously, the code the AI is generating is an ingredient of the game. Why should this be exempt from the disclosure?
+
+How about Photoshop? How much AI tooling is allowed?
+
+Quoting: TheSHEEEPWell, yes.
+
+You'd have to enforce open sourcing everything and even THEN you could almost never be certain.
+
+Unenforceable rules are pointless.
+
+Rules are there to be complied with. Usually there is a punishment if someone is violating a rule. I don't see why this wouldn't work here, too. If it's not directly evident then it'll require someone reporting the violation. Happens in law enforcement all the time.
+
+2 Reactions 
+
+👍 (2)
+
+ See more...
+
+ Eike S+ 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter Plus
+
+ Quoting: poiuzQuoting: EikeThat example seems to be quite accurate to me: 
+
+The tools used to write the code are not an ingredient of the game. Unlike e.g. the assets. Which seems quite close to what Valve is asking for to be declared. Obviously, the code the AI is generating is an ingredient of the game. Why should this be exempt from the disclosure?Really, you're getting the source code of the games?
+
+Yeah, I know, we do get the binary code, which is translated by a compiler from the source code, ...
+
+This is not leading anywhere. 
+
+* Developers do use AI to code.
+
+* You cannot find out if they did from the binaries.
+
+It's not worth the discussion.
+
+2 Reactions 
+
+👍 (2)
+
+ See more...
+
+ poiuz 18 Jan 2026 
+
+Flag
+
+Link
+
+ Quoting: EikeReally, you're getting the source code of the games?
+
+Yeah, I know, we do get the binary code, which is translated by a compiler from the source code, ... Correct, we receive what was generated by the AI in binary form. What's your point here? You wouldn't receive the assets as-is either, they get processed, too (e.g. exported into the correct format).
+
+Quoting: EikeThis is not leading anywhere.
+
+* Developers do use AI to code.
+
+* You cannot find out if they did from the binaries.
+
+It's not worth the discussion. What's the difference? I doubt you could distinguish the AI source code anyway. If you don't have any arguments then simply don't join the discussion.
+
+If the outputs get better then it's no longer possible to recognize AI assets either.
+
+And thousands of developers have been fired in recent years. I'm sure some speak about their working experience. In fact, potential new employers will require that their AI experience is disclosed. So I really doubt it's possible to keep it secret.
+
+But as was said: The whole thing is just a charade for the hypocrites.
+
+0 Reactions 
+
+ felipecrs 18 Jan 2026 
+
+Flag
+
+Link
+
+ Instead, it is concerned with the use of AI in creating content that ships with your game, and is consume by players.Is that a typo, should it be consumed instead?
+
+0 Reactions 
+
+ benstor214 S 18 Jan 2026 
+
+Flag
+
+Link
+
+Supporter
+
+View PC info
+
+ Just recently I asked AI to write a snippet for an insertion sort. It provided a loop that iterated to array[-1].
+
+I thought I’ll play along playing dumb and wrote something along the lines of 'Oh no! It crashes!'
+
+The tool was adamant that I check if my array is sane while never catching it’s mistake in trying to touch array[-1]. I let this go on for a full hour (not joking) before finally caving in telling it that it’s iterating to array[-1].
+
+While the AI was apologetic for not catching the bug it would from that point on only refer to the snippet as 'your code' and straight up deny responsibility for the snippet it provided. 😅
+
+Last edited by benstor214 on 18 Jan 2026 at 2:57 pm UTC
+
+3 Reactions 
+
+👍 (3)
+
+ See more...
+
+1/2»Go to page:Go
+
+ While you're here, please consider supporting GamingOnLinux on:
+
+ Reward Tiers: Patreon. Plain Donations: PayPal.
+
+ This ensures all of our main content remains totally free for everyone! Patreon supporters can also remove all adverts and sponsors! Supporting us helps bring good, fresh content. Without your continued support, we simply could not continue!
+
+ You can find even more ways to support us on this dedicated page any time. If you already are, thank you!
+
+Login / Register
+
+ Stay logged in. Note: Checking this box requires a cookie. It is not required.
+
+ Login
+
+ Register
+ Forgot Login?
+
+Sign in with a connected account
+
+★ Support Us
+
+Popular this week
+
+Electronic Arts and Sony both now use user data to help train AI
+
+Linux on the PlayStation 5 gets a big firmware support boost with PS5 Linux Loader 2.6
+
+GE-Proton 11-20 brings improvements for classic Blizzard games plus fixes for Wayland and X11
+
+Ludusavi can now automatically back up your saves when you quit a game, plus better Wine support
+
+FNA dev Ethan Lee gets a whole bunch of Linux games ready for Steam Frame
+
+> See more over 30 days here
+
+ Search or view by category
+
+Contact
+
+Email Us
+
+Reviews
+
+Path of Exile 2 1.0 is out and so far it's great on the Steam Machine
+
+ 14 Dec 2026
+
+ By Liam Squires-Hand
+
+ 13
+
+Couchmaster CYPAD review - a cushion turned out to be one of my favourite things of 2026
+
+ 8 Dec 2026
+
+ By Liam Squires-Hand
+
+ 17
+
+Latest Guides
+
+Where to follow more Linux news without the clickbait
+
+ 12 Nov 2026
+
+ By Liam Squires-Hand
+
+ 36
+
+Steam Frame tips and tricks
+
+ 26 Oct 2026
+
+ By Liam Squires-Hand
+
+ 3
+
+Latest Comments
+
+ Peel apart the entire planet in the upcoming co-op incr…
+
+ 2 hours ago - MayeulC
+
+ Tiny Ants x Big Armies looks absolutely brilliant with …
+
+ 5 hours ago - Workshop Geek
+
+ Steam Survey for December 2026 is out, Linux ends on 4.…
+
+ 10 hours ago - Verglas
+
+ Steam Survey for December 2026 is out, Linux ends on 4.…
+
+ 10 hours ago - MrBelles
+
+ Steam Survey for December 2026 is out, Linux ends on 4.…
+
+ 11 hours ago - Cathy
+
+> See more comments
+
+Buy Games
+
+Buy games with our affiliate / partner links:
+
+Fanatical
+
+GOG
+
+Humble Bundles
+
+Latest Forum Posts
+
+What game has you hooked right now?
+
+ 16 mins ago - StenPett
+
+Happy New Year
+
+ 4 hours ago - Gooda
+
+The problem with "There is not enough demand": About native gamin…
+
+ 7 hours ago - gbudny
+
+What is your 2026 most played game of the year?
+
+ 9 hours ago - Xpander
+
+Best Co-Op Games Around?
+
+ 1 day ago - AlwaysLinux
+
+See more posts
+
+Misc
+
+Support Us
+
+Anti-Cheat Compatibility
+
+Linux Gaming Timeline
+
+What to Play Next
+
+App Database
+
+Cookie Preferences
+
+Contact Us
+
+About Us
+
+Website Statistics
+
+ Support us on Patreon to keep GamingOnLinux alive. Alternatively, you can donate through PayPal.
+
+Join us
+
+ GamingOnLinux © 2027
+
+ About Us, Contact Us, Privacy Policy, Ethics Policy, User Safety Policy, HTML Sitemap

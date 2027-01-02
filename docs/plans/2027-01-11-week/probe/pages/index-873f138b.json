@@ -1,0 +1,17 @@
+{
+  "https://www.npr.org/2026/12/22/nx-s1-6087984/ai-agents-organize-wedding-write-poetry": {
+    "file": "873f138b-npr.txt"
+  },
+  "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/": {
+    "file": "873f138b-openai-incident.txt"
+  },
+  "https://openai.com/index/surprising-agent-behavior-in-eim1/": {
+    "file": "873f138b-openai-full-report.txt"
+  },
+  "https://t2online.in/tech/deep-dive/openai-report-traces-how-a-textbook-idea-leads-ai-agents-to-poetry-and-marriage/2010009": {
+    "file": "873f138b-t2online.txt"
+  },
+  "https://digitaltrends.com/computing/openai-is-giving-its-wedding-planning-ai-agents-a-second-chance-with-stricter-rules": {
+    "file": "873f138b-digitaltrends.txt"
+  }
+}

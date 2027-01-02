@@ -1,0 +1,118 @@
+Google’s Gemini 4 Breach Was Big Enough for Alphabet’s First Investor Cyber WarningSkip to content
+MagazineLatestAI in 2026ListiclesVisual StoriesInfographicsAI Compass
+🇺🇸USMLDS
+Subscribe
+Google’s Gemini 4 Breach Was Big Enough for Alphabet’s First Investor Cyber Warning
+Listen4 minShare
+AI News
+Google’s Gemini 4 Breach Was Big Enough for Alphabet’s First Investor Cyber Warning
+An intruder “exploited a vulnerability involving an employee credential” during a two-day breach to enter a standalone cloud testing environment hosting Gemini models, before Google security teams blocked the access.
+Supreeth Koundinya
+Published 
+30 Dec 2026Follow
+Listen4 minShareSaveText sizeMediumFollow AIM 
+Follow AIM
+Add to favoritesGoogle NewsWhatsAppTelegram
+Follow AIM
+Add to favorites
+Google News
+WhatsApp
+Telegram
+Key takeaways5 points · AI draft
+Google reported a cybersecurity breach involving the theft of code from its Gemini models, attributed to a vulnerability linked to employee credentials.
+The incident occurred over two days in December, but Google security teams quickly blocked the intruder's access to the testing environment.
+Alphabet confirmed there was no evidence of model tampering or unauthorised access to user data following the breach.
+The filing marks Google's first disclosure under a new SEC rule requiring reporting of material cybersecurity incidents for large companies.
+Google continues to operate normally and is collaborating with law enforcement to investigate the breach.
+Takeaways drafted with AI from the article text.
+Alphabet, Google's parent company, has filed a Form 8-K with the US Securities and Exchange Commission (SEC), reporting that an external attacker copied code from two publicly available models, Gemini 4 Hydrogen and Gemini 4 Carbon.
+The theft of the Carbon family of models is more concerning as it is built for sustained, multi-step problem solving. It scored 88.2% on SEC-bench Pro to find real-world software vulnerabilities.
+The filing states the intruder “exploited a vulnerability involving an employee credential” during a two-day breach on December 24 and 25 to enter a standalone cloud testing environment hosting Gemini models, before Google security teams blocked the access.
+According to the filing, Google found “no signs of model tampering, insider involvement, or unauthorised access to customer, user, or training data,” and no indication the attacker reached other systems, including unreleased next-generation models.
+This is from this morning's SEC filing by Google. The fact that they specifically call it a 'Material' incident implies it is something investors would consider significant. There have been sustained unverified rumors ever since this post was made that the weights for both Carbon and Hydrogen were successfully exfiltrated four days ago on Christmas Eve.
+There are also multiple screenshots being posted all over X and other social media sites claiming to show torrents of Gemini 4 Carbon (one of them over 4 TB). All of them appear to be fake. The models believe they are all fake for multiple reasons, and I can't find any actual evidence at all that any of this is true.
+However. The biggest indicator to me that the weights may have been successfully stolen is that Google could have easily stated in the blog post that the weights were safe. They knew it would be the first thing on everyone's mind and the first question people would ask, but they did not do this. To me, unfortunately, this suggests there may be something to all of this. *IF* this does turn out to be true, and it's still a very big if at this time, the implications would be very large. Carbon is extremely capable, and it would have multiple second-order effects.— Andrew Curran (@AndrewCurran_) December 29, 2026
+Products and operations continue normally, Alphabet said, adding that Google is working with law enforcement to identify the perpetrator.
+Google did not specify any financial impact and did not say whether the attacker took model weights alongside source or serving code.
+Alphabet submitted the disclosure under Item 1.05, reserved for “Material Cybersecurity Incidents”, to classify AI model-code theft from an isolated test system as material to investors even without service disruption or user-data loss. It is the first time Google has made the filing under that section.
+In an accompanying blog post, Google said the company has observed “a number of attempts to access, distil, or exfiltrate code of AI models from Google and other AI companies.”
+Google said it counters these campaigns through automated detection, anti-distillation sampling, rapid account enforcement, and controls under its Secure AI Framework (SAIF), while continuing to share threat intelligence and coordinate with partners as frontier AI labs face growing targeting of testing infrastructure.
+By the numbers
+88.2%scored on SEC-bench Pro
+25two-day breachCompanyGoogle: every AIM story →
+Get the next big AI story the minute we publish it.Notify me
+Published 
+30 Dec 2026
+Spotted an error? Tell our editors. Read our editorial standards and corrections.GoogleGeminiCybersecurityAI ModelsCloud ComputingData SecurityFrom AIM · Cypher 2027India's flagship AI conferenceThree days with the people building AI in India. 15–17 September 2027.See Cypher 2027 →ADaSci · For your teamsAI training your teams can ship withCustom GenAI and agentic AI programmes, a different depth for every role. On site or live online.500+ companies30+ countriesPlan your team's training →
+Selling to AI teams? Put your brand in front of the 5M+ people who read AIM every month. Plan a campaign →
+Follow AIM
+Add to favoritesGoogle NewsWhatsAppTelegram
+ADaSci · For your teamsAI training your teams can ship withCustom GenAI and agentic AI programmes, a different depth for every role. On site or live online.500+ companies30+ countriesPlan your team's training →
+More in this storyGemini · 5 stories
+Follow
+17 Jul 2024Google Expands Gemini 1.5 Pro & Gemma 2 Access for Indian Developers
+20 Feb 2026Google Launches Gemini 3.1 Pro, Achieves 77.1% on ARC-AGI-2 Benchmark
+27 Mar 2026Google Launches Gemini 3.1 Flash Live Voice Model With Lower Latency & Improved Reasoning
+15 Dec 2026Gemini Can Now Call Businesses, Book Services and Buy Things for You
+30 Dec 2026You are here: Google’s Gemini 4 Breach Was Big Enough for Alphabet’s First Investor Cyber Warning← Previous1X Ships First NEO Humanoid Robots to Homes—Without Remote Human ControlNext →Oracle Lines Up $15.7 Bn Broadcom Loan for OpenAI's Jalapeño Chips: Report
+About the author
+Supreeth Koundinya
+Principal Correspondent
+Follow SupreethAll stories
+The Belamy · Weekly, on Mondays
+The week in AI, read closely.Subscribe
+Related
+Microsoft Adds Support for Fully Disconnected Operations & Large AI Models to Sovereign Cloud
+24 Feb 2026
+Google DeepMind Sees Early Signs of Recursive Self-Improvement Ahead of Gemini 4
+17 Sep 2026
+India’s newsroom for artificial intelligence, data science and the people building them.
+App StoreGoogle Play
+Sections
+News
+Features
+GCC
+Startups
+Enterprise AI
+Deep Tech
+Global Tech
+IT Services
+People
+All sections
+Read
+Latest
+Newsletters
+Magazine
+Research
+Lists
+Live
+AI Compass
+Videos
+Archive
+RSS
+AIM
+About AIM
+Newsroom
+Authors
+Editorial standards
+Corrections
+Write for AIM
+Contact
+Advertise
+Subscribe
+Reprints and permissions
+Sign in
+AIM network
+Cypher
+MLDS
+DES
+AIM GCC Summit
+The CIO Room
+AIM Chess League
+GCC Explorer
+ADaSci
+Best Firm
+AIM Research
+Deployed
+aim.media
+© 2027 AIM Media HousePrivacyTermsRefundsCancellationsinfo@aimmediahouse.comBengaluru · Sunnyvale

@@ -1,0 +1,56 @@
+OpenAI sets January 14, 2027 shutdown for selected GPT-4 API…
+Skip to contentRohitAI
+AboutPortfolioConsultingMeetBlogMembershipTools Agent Harness Library
+Sign inSign inWork with me
+Home
+Blog
+OpenAI sets January 14, 2027 shutdown for selected GPT-4 API models
+Article
+OpenAI sets January 14, 2027 shutdown for selected GPT-4 API models
+Five GPT-4 API versions and their fine-tunes will shut down on January 14, 2027. Businesses need to check customization and tool compatibility before moving.
+Rohit RamachandranOctober 15, 20262 min read
+AIModelsOpenAIOn this pageWhich versions are affected?
+Why a simple swap may not work
+What to check before switching
+OpenAI has set a January 14, 2027 shutdown for five GPT-4 API versions. Its October 14, 2026 notice also covers fine-tuned versions built on them. Businesses whose software uses these models will need to move to a supported replacement.
+The first check is which model an application actually uses. For a purchased chatbot or workflow, ask the supplier for its model dependencies and migration plan; a “GPT-4” label alone is not specific enough.
+Which versions are affected?
+The retirement notice names these dated releases, also called snapshots:
+GPT-4o: gpt-4o-2024-08-06 and gpt-4o-2024-11-20.
+GPT-4o mini: gpt-4o-mini-2024-07-18.
+GPT-4.1: gpt-4.1-2025-04-14.
+GPT-4.1 mini: gpt-4.1-mini-2025-04-14.
+OpenAI recommends GPT-6 Luna for all five. This is not a blanket January deadline for every GPT-4 model: other versions have their own dates. The notice specifies neither a shutdown hour nor an automatic switch to the replacement.
+Why a simple swap may not work
+Custom-trained models need a different plan. Fine-tuning means training a model on examples for a particular task. Luna’s model documentation says it does not support fine-tuning. A business cannot therefore assume it can recreate its existing customized model by training Luna on the same examples.
+The practical implication is to evaluate whether instructions and examples supplied with each request can reproduce the behaviour the business needs. If they cannot, the team needs another approach before the deadline. A recommended replacement is not evidence that learned customization carries over.
+Applications that take actions need a compatibility check. Function calling lets a model ask software to perform an action. OpenAI’s migration guide says Luna supports this through Chat Completions only when reasoning_effort is set to "none". To combine reasoning with tools, the documented route is the Responses API. Luna’s default reasoning setting is medium, so the reasoning setting needs an explicit check.
+Teams considering Luna can evaluate the existing Chat Completions integration with reasoning disabled, or assess a move to Responses for reasoning with tools. Fixing request compatibility and checking the quality of the resulting actions are separate jobs.
+What to check before switching
+Inventory the model versions behind both everyday features and infrequently run scheduled jobs, including any fine-tunes. Confirm the hosting provider’s own retirement notice rather than applying this OpenAI API date to every service selling similarly named models.
+Then compare the proposed replacement on representative tasks, including the difficult examples that motivated custom training. Following OpenAI’s task-specific evaluation guidance, set acceptance criteria for correct answers, required output formats and tool actions. Also check response time and billed usage, and choose a supported fallback before switching production traffic.
+Reporting note: Prepared with AI assistance from official OpenAI documentation checked on October 15, 2026. The migration implications are analysis; no hands-on model testing was performed.
+Similar articles
+All posts
+AI Model Releases December 2026: New Models and Retirements
+AI model releases checked December 11, 2026: Gemini Transcribe 1, Gemini 4 Live, GPT-6.2, Claude Fable 5.2 and Gemini 4 Carbon, plus December retirement dates.
+OpenAI launches lower-priced GPT-6.1 Terra for everyday work
+GPT-6.1 Terra brings a lower-priced option to ChatGPT Work, Codex and the API. Here is who can use it and what its lower token rates mean.
+GPT-6 Brings Intelligent UI to ChatGPT: Rollout and API Guidance
+GPT-6 adds interactive answers to ChatGPT. See the rollout dates, Pro reasoning exception and why API model selection remains a separate decision.
+GPT-6 Sol and Luna Cut the Cost of Trying. Build for Acceptance.
+GPT-6 Sol and Luna lower API prices and reach Work and Codex. Here is how caching, verification and routing change the economics for builders.
+GPT-Realtime-2.1 Makes Voice Agents a Production API Bet
+OpenAI's GPT-Realtime-2.1 release gives API voice agents a sharper cost, routing, and eval model across WebRTC, WebSocket, and SIP.
+GPT-5.6 GA Turns OpenAI's Agent Stack Into a Product
+GPT-5.6 GA, ChatGPT Work, Codex desktop, and API agents show OpenAI turning frontier models into a governed work layer for teams.
+Rohit RamachandranIndependent AI engineer and consultant who helps teams turn ambitious ideas into useful, reliable software. About Rohit · Work with Rohit
+Share / Copy link
+RohitAIPractical AI, built and explained clearly.
+support@rohitai.com
+Work
+ConsultingBook a meetingClient accountExplore
+AboutPortfolioBlogMembershipMember articlesNewsletterLegal
+PrivacyTermsRefundsCancellationsSubscriptionsService deliveryContactAccount
+© 2027 RohitAI
+Cookie & privacy choices

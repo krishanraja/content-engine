@@ -1,0 +1,156 @@
+Pangram AI Detector: One Word Flips 100% AI to Human | explainx.ai Blog 
+ explainx.ai 350K+ learn from us 
+ Workshops 
+ AI News Today Learn 
+ For Business 
+ Explore 
+ Pricing 
+ explainx.ai Learn how to use AI at work. 16 free AI courses, live AI workshops, corporate AI training for teams, and daily AI news in plain English, taught by practitioners. Plus the agent skills, tools and MCP servers to practice on.
+ follow us
+ follow on google
+ Add explainx.ai as a preferred source 
+ corporate training
+ support@explainx.ai 
+ get started
+ Find your path Take free evaluation 
+ community
+ Join the community 
+ learn AI
+ AI Mind: share how you think Free AI courses Live AI workshops AI courses online Compare AI learning platforms AI certifications AI certification mock tests explainx university Corporate AI training Agent skills & MCP course 
+ AI directory
+ AI agent skills MCP servers directory explainx MCP server eStack agent skills AI tools directory Online MDX reader AI agents directory LLM directory DESIGN.md library AI dictionary People in AI AGI tracker AI agent incident tracker AI leaderboards 
+ company
+ About explainx.ai Our vision Our mission Our team AI instructors Teach AI workshops Partnerships AI community AI hackathons Careers 
+ AI news & guides
+ Daily AI news AI learning app State of AI survey results AI blog Product releases AI prompt library Free AI generators Free AI learning resources explainx.ai for LLMs AI for kids 
+ AI for teams
+ AI training for teams AI training for developers AI training for marketing teams AI training for product managers AI training for executives AI training for HR teams AI training for sales teams AI training for finance teams AI literacy training 
+ newsletter · weekly
+ Get AI news, tools, and insights in your inbox.
+ Email for skill picks newsletter Subscribe 
+ Support Contact Privacy Terms Data rights How we create content Submission guidelines © 2026 AISOLO Technologies Pvt Ltd
+ share bookmark 
+ AI Detection Pangram Flips From 100% AI to 100% Human After One Word Change: What Is Claimed and What Is Verified
+ By Yash Thakker · Dec 31, 2026 · 8 min read 
+ ← Back to blog home 
+ On this page
+ Quick answers 
+ What is claimed 
+ What Pangram's CEO has said 
+ Why a one-word flip would matter 
+ What is verified, and what is not 
+ How to read a detector score 
+ If a detector flags your own writing 
+ What to watch next 
+ Continue reading ↓ 
+ ← Back to blog Part of AI Security 
+ A test reported on Dec 31, 2026 says swapping "Claude" for "Chrome" flipped Pangram from 100% AI to 100% human. What is claimed, what we could check, and how to read a detector score.
+ Add explainx.ai Copy text 
+ Saved
+ Create your Mind
+ Save items to your Mind and share them with any LLM, to get it up to speed on what you read and want.
+ Open my Mind Keep reading 
+ Save to your account Explain with Melo Start AI Evals → 
+ A public test reported on December 31, 2026 says that changing a single word moved the AI detector Pangram from "100% AI" to "100% human". The test replaced two mentions of "Claude" with "Chrome" in one post. The Decoder, which reported it, also says Pangram's CEO told critics that improvements are coming. We could not open the original X post, so we have not reproduced the result ourselves. This post sets out what is claimed, what Pangram has said on the record, what we could check, and how to read any detector score with care.
+ Quick answers
+ table · 2 cols Copy 
+ Question Answer (source) 
+ What was tested? One post, with "Claude" swapped for "Chrome" (The Decoder, citing an X post by "alice") 
+ What changed? Verdict moved from 100% AI to 100% human (The Decoder) 
+ Did "ChatGPT" do the same? No, that version was flagged as AI again (The Decoder) 
+ Other edits that moved the score? "fingerprinting" to "tracking", "developer" to "user", deleting a comma (The Decoder) 
+ Did Pangram respond? CEO Max Spero said improvements are in the works (The Decoder) 
+ Verified by us? No. We could not open the original post 
+ Catch up on AI
+ One AI story explained in plain English, plus one thing to try. Every day, free. Unsubscribe anytime.
+ Leave blank 
+ Email for explainx.ai newsletter Subscribe → 
+ 350K+ Students Already Joined
+ What is claimed
+ The Decoder report credits the test to the X account "alice" and links the original post . According to The Decoder, the background is an apology from an Anthropic employee, Addy Osmani, about the company's undisclosed collection of user device data. Someone posted a screenshot showing Pangram rated that apology 100% AI. The report says Osmani replied that he had checked the score before publishing and that the text was human-authored and reviewed, and that he still faced criticism.
+ The test that followed is the claim at the centre of this post. Per the report:
+ The original text scored 100% AI.
+ Replacing both mentions of "Claude" with "Chrome" scored 100% human.
+ Replacing them with "ChatGPT" scored as AI again.
+ Changing "fingerprinting" to "tracking", changing "developer" to "user", or deleting a comma also changed the verdict.
+ We have not seen these screenshots first-hand. We also could not find the Osmani apology or the device-data dispute in a search beyond the Decoder article, so we state those details only as the report's account. For the device-data story itself, our own coverage of the Claude Desktop "Umber Finch" device check and the later fingerprinting report covers what is known and what Anthropic has not said.
+ What Pangram's CEO has said
+ The Decoder says Max Spero told critics the company is working on improvements and suggested it "could add some augments to our human dataset" so the system handles terms that became common after AI writing took off. The article points out it is unclear how that would explain a comma change, and notes that Spero has said Pangram is a black box even to its own team. We could not find that black-box line in the TechCrunch piece, so we attribute it to The Decoder only.
+ On the record elsewhere, TechCrunch reported on December 6, 2026 that Spero wrote that people should "not pretend that Pangram is infallible: errors can happen". The same article says he is highly confident text written with no AI scores as 100% human, and that mixed text, such as an AI draft edited by a person, is where the tool has "a lot of room to improve" and is the company's biggest current focus. TechCrunch gives no false-positive rate. We covered that exchange in more detail in our post on what the Pangram CEO admitted about mixed text .
+ Why a one-word flip would matter
+ A detector like Pangram is a classifier. It reads text and outputs a score. If a tiny edit flips the score from one extreme to the other, one of two things is true. Either the original text sat very close to a decision boundary and the model displayed more confidence than it had, or the model keys on surface features, such as particular names, that have little to do with who wrote the text. The reported results fit both explanations, and a single anecdote cannot tell them apart.
+ The claim matters because scores are used in real decisions. We have covered several cases where a Pangram result became a public dispute or a formal outcome:
+ The Caine Prize case , where the committee cleared an author after a detector flag.
+ A literary journal that withdrew stories after AI allegations.
+ An audit of 827 pieces at Rumpus that split the literary world.
+ XDA's three-month false-positive investigation , where a year change cut one score from 74.66% to 13.61%.
+ Together with the new report, the pattern is that a score gets treated as a verdict while the evidence behind it is thin. The Decoder's own view is that public shaming with Pangram scores is a known problem and that the verdicts are too fragile for academic or legal decisions; at most, it says, the tool should supplement other methods. That is the outlet's opinion, and we mark it as such.
+ What is verified, and what is not
+ Verified by us: 
+ The Decoder published the report on December 31, 2026 and links the original X post.
+ Spero's "not infallible" statement and his focus on mixed text are in the TechCrunch article of December 6, 2026.
+ Pangram has been involved in earlier public disputes, as the posts linked above show.
+ Reported but not reproduced by us: 
+ The exact scores, the "Claude" to "Chrome" swap, and the other edits that moved the verdict.
+ The Osmani apology and what he said about checking the score.
+ The line that Pangram is a black box even to its own team.
+ Not known: 
+ How often such flips happen across many texts. One test, even a vivid one, is not a rate.
+ Which Pangram model version the test used.
+ Whether the same swap would flip the score today, since the company says changes are coming.
+ How to read a detector score
+ Treat the score as a hint. It is a model's guess, not a measurement of authorship.
+ Test for fragility. Change a name, a comma or a synonym and re-run. A big swing means do not rely on the number.
+ Control for the topic. Texts about AI tools contain words and patterns that the model may link to AI output. Compare with a text on a different topic by the same author.
+ Ask for process, not a score. Drafts, edit history, notes and a conversation with the author are better evidence.
+ Keep a human in the loop. Never reject a submission or accuse a person on a score alone. Our guide to signs of AI-generated text explains why surface cues are weak, and the piece on how text watermarking works shows a different approach that does not guess from style.
+ If a detector flags your own writing
+ The reported test is a useful template for anyone who gets flagged. The steps below do not depend on whether the one-word claim holds up.
+ Save your process. Keep drafts, version history, notes and sources. A document history that shows text growing over hours is stronger evidence than any score.
+ Re-run with small edits. If a detector moves from "AI" to "human" after you change one name or one comma, you have shown that the score is unstable for your text. Screenshot both runs with the date.
+ Ask what the tool claims. Vendors publish accuracy figures on their own test sets. Those are claims from the vendor, and they may not match your genre, length or topic. Ask for the false-positive rate on text like yours.
+ Name the context. Writing about AI tools uses terms such as model names, "agent", "prompt" and "fingerprinting". A detector trained on a mix of human and model text may treat such terms differently from everyday vocabulary. That is a hypothesis, not a finding, and the one-word report is consistent with it without proving it.
+ Escalate to a person. Editors, teachers and moderators should be able to read the text and talk to the author. A tool can start that conversation. It should not end it.
+ Pangram's CEO has himself said that the score is not infallible and that mixed human and AI text is the hardest case, so a request for human review is in line with the company's own stated position.
+ What to watch next
+ Pangram says changes are in the works, so the next thing to look for is a statement or model note from the company, and independent re-tests of the same edits. If someone runs the swap on a large set of texts and publishes the numbers, that would turn an anecdote into a rate. Until then, the right reading is modest: the report is credible enough to cover, specific enough to test, and not yet confirmed by us.
+ AI Evals explainx 
+ Picked for you
+ AI Evals
+ 31 chapters 29 hrs 
+ Start learning now for free 
+ Related reading
+ Pangram CEO on mixed text and the Eric Raymond dispute 
+ XDA's Pangram false-positive investigation 
+ Rumpus audit and the literary world split 
+ Caine Prize case and detector flags 
+ Top signs of AI-generated text 
+ request update Spotted something out of date? Let us know. 
+ Daily brief From Yash · 350K+ students taught 
+ Catch up on AI
+ One AI story explained in plain English, plus one thing to try. Every day, free. Unsubscribe anytime.
+ Leave blank 
+ Email for explainx.ai newsletter Subscribe free 
+ ✓ Free
+ ✓ One email a day, no spam
+ ✓ Unsubscribe anytime
+ Written by
+ Yash Thakker 
+ Yash is an AI expert with over 300K learners. Join his workshops → 
+ View Yash Thakker in People in AI → 
+ Share
+ AI Evals explainx 
+ Picked for you
+ AI Evals
+ 31 chapters 29 hrs 
+ Start learning free 
+ Related posts
+ Dec 6, 2026
+ Pangram CEO Says Its AI Detector Is Not Infallible: What He Admitted About Mixed Text
+ On December 6, 2026, Pangram CEO Max Spero asked people not to pretend the detector is infallible, after Eric S. Raymond called it a scam. Here is what Spero claimed, where Pangram is weakest, and how teachers, editors and writers should treat a score.
+ Dec 31, 2026
+ Princeton Study Flags About 2% of US Court Opinions for AI Writing: What Is Claimed and What Is Verified
+ Princeton researchers ran a commercial AI-text detector over thousands of US court opinions and say roughly 2 percent show AI-assisted writing, with one judge flagged in all 95 opinions since July. Here is what the numbers mean, who paid for the study, and what a flag cannot prove.
+ Dec 28, 2026
+ Pangram Audit of The Rumpus: 827 Pieces Checked, 8 Flagged as Fully AI, and a Literary World Split Over AI Detectors
+ The Verge reports that a Stony Brook professor ran Pangram on 827 pieces from The Rumpus and flagged 8 as fully AI-written. We separate what the audit measured from what a detector score can prove, and what editors and writers should do next.

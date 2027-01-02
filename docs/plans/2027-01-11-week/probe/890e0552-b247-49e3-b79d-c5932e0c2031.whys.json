@@ -1,0 +1,134 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Accenture say every renewal hands clients more savings, while the price of professional work keeps rising?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Accenture expect to hand clients more savings every time a contract renews?",
+      "answer": "Because buyers of outsourced work expect the supplier's productivity gains, now from AI, to come back to them as a lower price when the contract is renewed. Accenture says its guidance already assumes AI productivity it gives clients and does not get back. KPMG made the same demand of its own auditor and threatened to leave.",
+      "evidence": [
+        {
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/17/accenture-acn-q1-2027-earnings-call-transcript/",
+          "domain": "fool.com",
+          "date": "2026-12-17",
+          "quote": "our guidance this year in FY '27 assumes, like, what we believe is the AI productivity that we'll be providing our clients where we don't get it back"
+        },
+        {
+          "url": "https://www.irishtimes.com/business/2026/02/06/kpmg-pressed-its-auditor-to-pass-on-ai-cost-savings",
+          "domain": "irishtimes.com",
+          "date": "2026-02-06",
+          "quote": "it should pass on cost savings from the roll-out of AI and threatened to find a new accountant if it did not agree to a significant fee reduction"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Verdantix reports a camp that says fees should stay largely unchanged because human auditors must still verify and sign off AI output: \"One camp believes fees should remain largely unchanged.\" (verdantix.com, 2026-02-10)"
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why can a buyer make that demand stick at renewal?",
+      "answer": "Because renewal is the moment a buyer can credibly switch, and there are rival suppliers to switch to. KPMG International used that threat and its auditor, Grant Thornton, cut the 2025 audit fee by 14 per cent, from $416,000 to $357,000, according to accounts filed at Companies House.",
+      "evidence": [
+        {
+          "url": "https://www.irishtimes.com/business/2026/02/06/kpmg-pressed-its-auditor-to-pass-on-ai-cost-savings",
+          "domain": "irishtimes.com",
+          "date": "2026-02-06",
+          "quote": "KPMG International paid $357,000 in total for the 2025 audit, according to the filing, down from $416,000 in 2024, a 14 per cent reduction in dollar terms"
+        },
+        {
+          "url": "https://finance.yahoo.com/news/big-four-accounting-firms-bold-015348056.html",
+          "domain": "finance.yahoo.com",
+          "date": "2026-02-09",
+          "quote": "the cost of Grant Thornton's audit services for the firm fell 14% from 2024 ($416,000) to 2025 ($357,000), saving the firm $59,000"
+        },
+        {
+          "url": "https://www.onlycfo.io/p/ai-is-coming-for-audit-fees-kpmg",
+          "domain": "onlycfo.io",
+          "date": "2026-02-13",
+          "quote": "KPMG reportedly threatened to change auditors if they didn’t reduce their fees."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "KPMG also argued its books were simple and its auditor knew the business well, so AI was not the only lever: \"KPMG International argued that its books were not especially complicated\" (irishtimes.com, 2026-02-06). The Companies House accounts PDF itself could not be read, so the fee figures rest on press reports of it."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "But why are professional fees overall still rising if buyers can force savings out?",
+      "answer": "Because the savings are being outweighed. AI costs money to build and run, and in law it is creating new work rather than cheaper work. The largest US law firms raised worked rates by a record 9.7 per cent in 2026, and the US price index for legal services rose about 7.4 per cent in the year to November 2026.",
+      "evidence": [
+        {
+          "url": "https://www.thomsonreuters.com/en/institute/reports/law-firm-rates-report-2027",
+          "domain": "thomsonreuters.com",
+          "date": "2026-10-28",
+          "quote": "Am Law 100 firms increased worked rates by a record 9.7% thus far in 2026, while overall legal demand grew 2.8% year-to-date and client resistance remained limited."
+        },
+        {
+          "url": "https://www.thomsonreuters.com/en/institute/reports/law-firm-rates-report-2027",
+          "domain": "thomsonreuters.com",
+          "date": "2026-10-28",
+          "quote": "Indeed, AI is reaching law firms as demand, not yet as efficiency"
+        },
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU541110541110",
+          "domain": "fred.stlouisfed.org",
+          "date": "2026-11-01",
+          "quote": "2026-11-01,341.519"
+        },
+        {
+          "url": "https://www.irishtimes.com/business/2026/02/06/kpmg-pressed-its-auditor-to-pass-on-ai-cost-savings",
+          "domain": "irishtimes.com",
+          "date": "2026-02-06",
+          "quote": "Figures from Ideagen Audit Analytics, which tracks public company disclosures, have shown audit fees continuing to climb as accounting firms ploughed money into AI investments in recent years."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The rising figures are for US law and European audit, not for Accenture's managed services, where Accenture says pricing was \"relatively stable\" in the quarter (fool.com, 2026-12-17). The 7.4 per cent is computed from the FRED series (318.005 in November 2025 to 341.519 in November 2026)."
+      },
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has the efficiency not reached the price in work billed by the hour?",
+      "answer": "Because the firms measure and reward their people by billable hours, so nobody inside gains from cutting the bill, and no one passes savings on until a client forces it. Where work is fixed price, as most of Accenture's bookings are, the supplier keeps the productivity gain until the contract renews.",
+      "evidence": [
+        {
+          "url": "https://www.siliconrepublic.com/enterprise/dont-just-rearrange-the-deck-chairs-dentons-david-kirton-on-legal-ai-economics",
+          "domain": "siliconrepublic.com",
+          "date": "2026-12-22",
+          "quote": "Behind the scenes, the way law firms measure performance, measure engagement, utilisation, bonuses, promotions are entirely based on a billable hours culture."
+        },
+        {
+          "url": "https://www.onlycfo.io/p/ai-is-coming-for-audit-fees-kpmg",
+          "domain": "onlycfo.io",
+          "date": "2026-02-13",
+          "quote": "no one wants to cannibalize their revenue by passing on cost savings from AI. Until they have to."
+        },
+        {
+          "url": "https://www.fool.com/earnings/call-transcripts/2026/12/17/accenture-acn-q1-2027-earnings-call-transcript/",
+          "domain": "fool.com",
+          "date": "2026-12-17",
+          "quote": "Fixed price, which includes outcome-based work, continues to be over 65% of bookings."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "There may be little saving to pass on yet. A Danish study found precise null effects of AI chatbots on earnings and hours: \"ruling out effects larger than 2% two years after the launch of ChatGPT\" (nber.org, 2025-05). KPMG told the FT that \"developing and operating AI systems can generate additional costs\" (irishtimes.com, 2026-02-06)."
+      },
+      "mechanism_type": "the model",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Savings from AI reach a client only when the client has the power to take them, and that power arrives at renewal, as KPMG's 14 per cent audit cut shows. Until then, hourly billing and new AI-driven demand keep prices climbing. If buyers copy KPMG, audit fee disclosures and the FRED legal price index should flatten; if outside demand holds, both keep rising.",
+    "open_question": "When your own suppliers' contracts next come up, will you ask for the AI savings they have been keeping?"
+  }
+}

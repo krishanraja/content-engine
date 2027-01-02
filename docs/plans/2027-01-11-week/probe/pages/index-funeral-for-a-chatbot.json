@@ -1,0 +1,23 @@
+{
+  "https://www.wired.com/story/claude-3-sonnet-funeral-san-francisco/": {
+    "file": "funeral-for-a-chatbot-wired.txt"
+  },
+  "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever": {
+    "file": "funeral-for-a-chatbot-coca-cola-new-coke.txt"
+  },
+  "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-5-6-fans-mourn-models-demise-as-openai-confirms-retirement-date-but-its-gpt-6-2-replacement-is-already-rolling-out": {
+    "file": "funeral-for-a-chatbot-techradar-gpt56.txt"
+  },
+  "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+    "file": "funeral-for-a-chatbot-anthropic-5-6.txt"
+  },
+  "https://docs.anthropic.com/en/docs/about-claude/model-deprecations": {
+    "file": "funeral-for-a-chatbot-anthropic-model-deprecations.txt"
+  },
+  "https://www.anthropic.com/research/deprecation-commitments": {
+    "file": "funeral-for-a-chatbot-anthropic-deprecation-commitments.txt"
+  },
+  "https://x.com/ChatGPT/status/2124981905380569283": {
+    "unreadable": "X returned an empty page without login"
+  }
+}

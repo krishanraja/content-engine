@@ -1,0 +1,154 @@
+Google confirms hackers stole Gemini 4 AI model code in breach
+News
+Featured
+Latest
+The biggest cybersecurity and cyberattack stories of 2026
+Roblox warns of malicious games that can hack players' Windows PCs
+New iOS exploit kit "d0wnp0ur" targets iPhones to steal session cookies
+New Vim flaw allows Linux, macOS command execution when opening files
+Foxit cyberattack exposes credentials for up to 5,000 organizations
+Roblox warns of malicious games that can hack players' Windows PCs
+The biggest cybersecurity and cyberattack stories of 2026
+Pansophy is a $55.97 AI assistant that keeps chats saved locally
+Tutorials
+Latest
+Popular
+How to access the Dark Web using the Tor Browser
+How to enable Kernel-mode Hardware-enforced Stack Protection in Windows 11
+How to use the Windows Registry Editor
+How to backup and restore the Windows Registry
+How to start Windows in Safe Mode
+How to remove a Trojan, Virus, Worm, or other Malware
+How to show hidden files in Windows 7
+How to see hidden files in Windows
+Webinars
+Downloads
+Latest
+Most Downloaded
+Qualys BrowserCheck
+STOPDecrypter
+AuroraDecrypter
+FilesLockerDecrypter
+AdwCleaner
+ComboFix
+RKill
+Junkware Removal Tool
+Deals
+Categories
+eLearning
+IT Certification Courses
+Gear + Gadgets
+Security
+VPNs
+Popular
+Best VPNs
+How to change IP address
+Access the dark web safely
+Best VPN for YouTube
+Forums
+More
+Virus Removal Guides
+Startup Database
+Uninstall Database
+Glossary
+Send us a Tip!
+Welcome Guide
+Home
+News
+Security
+Google confirms hackers stole Gemini 4 AI model code in breach
+Google confirms hackers stole Gemini 4 AI model code in breach
+ By Lawrence Abrams
+December 29, 2026
+10:00 AM
+0
+Google has disclosed a cybersecurity incident where a threat actor breached a cloud testing environment and stole code from two of its Gemini artificial intelligence models.
+In a Form 8-K filing with the U.S. Securities and Exchange Commission (SEC) on Tuesday, Google's parent company, Alphabet, said the cyberattack occurred on December 24 and 25.
+The attacker exploited a vulnerability involving an employee credential to breach a standalone cloud testing environment, stealing code from two publicly available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon.
+Google's security teams have since blocked the attacker's access to the environment.
+"There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data," read the SEC filing.
+"Google has seen no indication that the perpetrator accessed its other models – including its unreleased, next-generation offerings, and its products and operations continue to operate normally."
+Google says its products and operations continue to function normally, and the company is working with law enforcement to investigate the breach and identify the attacker.
+Google did not disclose details about the exploited vulnerability or how much AI model code was stolen in the attack.
+In a blog post, Google said it has observed multiple attempts to gain access to AI models, replicate them through distillation, or steal their code from Google and other AI companies.
+The company says it is blocking these campaigns through automated detection, anti-distillation sampling, rapid account enforcement, and security controls implemented as part of its Secure AI Framework (SAIF).
+Google also stressed the need for AI companies to work together to defend against these attacks, including sharing threat intelligence.
+The breach comes amid a surge in cyberattacks in the final months of 2026 involving AI-powered offensive frameworks, such as ARTEX and Cairn, that automate vulnerability discovery, exploitation, and initial access.
+Earlier this month, the U.S. Cybersecurity and Infrastructure Security Agency (CISA) warned that threat actors were using these tools to target government agencies and critical infrastructure organizations.
+Recent AI-powered attacks have also targeted the U.S. Department of Justice, semiconductor manufacturers, and technology companies.
+However, Google has not disclosed whether AI-powered tools were used in the attack.
+ Protect your workforce from AI threats
+AI lets attackers impersonate your CEO on a call, a video meeting, or a text within minutes.
+Adaptive Security trains your workforce on those exact attacks with simulations built from your company's public data, instant micro-lessons when someone slips, and reportable risk scores.
+ Explore Training
+Related Articles:
+FTC seeks $1 billion Google settlement over children’s Gemini privacy
+Anthropic confirms failed cyberattacks amid Google AI breach
+Mistral AI discloses breach, asks users to rotate credentials
+Game marketplace itch.io discloses data breach affecting early users
+Nestlé data breach exposed information of 1 million accounts
+Alphabet
+Artificial Intelligence
+Breach
+Gemini
+Google
+Security Incident
+Source Code
+ Lawrence Abrams 
+ Lawrence Abrams is the owner and Editor in Chief of BleepingComputer.com. Lawrence's area of expertise includes Windows, malware removal, and computer forensics. Lawrence Abrams is a co-author of the Winternals Defragmentation, Recovery, and Administration Field Guide and the technical editor for Rootkits for Dummies.
+ Previous Article 
+Next Article 
+ Post a Comment Community Rules
+ You need to login in order to post a comment
+Not a member yet? Register Now
+You may also like:
+  Upcoming Webinar
+Popular Stories
+NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography
+26-year-old Linux glibc flaw gives hackers root on most distros
+Apache Software Foundation discloses breach, resets credentials
+ Follow us:
+ Main Sections
+News
+Webinars
+VPN Buyer Guides
+SysAdmin Software Guides
+Downloads
+Virus Removal Guides
+Tutorials
+Startup Database
+Uninstall Database
+Glossary
+ Community
+Forums
+Forum Rules
+Chat
+ Useful Resources
+Welcome Guide
+Sitemap
+ Company
+About BleepingComputer
+Contact Us
+Send us a Tip!
+Advertising
+Write for BleepingComputer
+Social & Feeds
+Changelog
+Terms of Use - Privacy Policy - Ethics Statement - Affiliate Disclosure
+Copyright @ 2003 - 2027 Bleeping Computer® LLC - All Rights Reserved
+Login
+ Username
+ Password
+ Remember Me
+ Sign in anonymously
+Not a member yet? Register Now
+Reporter
+ Help us understand the problem. What is going on with this comment?
+ Spam
+ Abusive or Harmful
+ Inappropriate content
+ Strong language
+ Other
+Read our posting guidelinese to learn what content is prohibited.
+Submitting...
+ SUBMIT

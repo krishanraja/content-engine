@@ -1,0 +1,23 @@
+Reports find ChatGPT Desktop sent uncommitted code with local analytics off
+
+Reports find ChatGPT Desktop sent uncommitted code with local analytics off
+
+In controlled macOS and Linux tests, OpenAI accepted analytics requests containing synthetic Git changes while account-level model training was also turned off.
+
+ By Ryan Merket
+ · Published Dec 31st, 2026, 1:20pm CT
+ · Updated Dec 31st, 2026, 1:38pm CT
+
+Primary source: mooth.ai
+
+ChatGPT Desktop sent uncommitted changes from local Git repositories to an OpenAI analytics service in two independent tests, even with both local analytics and account-level model training turned off.
+
+In a Mooth report published December 31st, 2026, Clark Holton showed that a one-word greeting was enough. Codex called no tools and edited no files, yet OpenAI's server accepted an event containing content from three synthetic files. A separate Linux report published the same day documented similar transfers on the same desktop version, '26.1218.102019'.
+
+Both investigations captured readable file contents in requests sent over encrypted HTTPS. The server responses show that OpenAI accepted the test requests; how long OpenAI retained the contents and whether it used them for training are unknown.…
+
+Choose how you keep reading.
+
+Create an account for a 7-day welcome period of unlimited reading of non-Pro stories. After that, a rolling 7-day limit applies. Already registered? Sign in to use your remaining allowance. Pro unlocks unlimited reading, including Pro-only reporting.
+
+ Sign in or create an account

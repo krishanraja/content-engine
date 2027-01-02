@@ -1,0 +1,355 @@
+Following outcry, Anthropic removes encrypted ‘fingerprinting’ feature for user devices | CyberScoop
+
+ Skip to main content
+
+ Advertisement
+
+CyberScoop
+
+FedScoop
+
+DefenseScoop
+
+AIScoop
+
+StateScoop
+
+EdScoop
+
+ Advertise 
+
+ Search
+
+ Close
+
+ Search for: 
+
+ Search
+
+ Open navigation
+
+ Topics
+
+ Back
+
+ AI
+
+ Cybercrime
+
+ Commentary
+
+ Financial
+
+ Government
+
+ Policy
+
+ Privacy
+
+ Technology
+
+ Threats
+
+ Research
+
+ Workforce
+
+ Special Reports
+
+ Events
+
+ Podcasts
+
+ Videos
+
+ Insights
+
+ FedScoop 50
+
+ Switch Site 
+
+CyberScoop
+
+FedScoop
+
+DefenseScoop
+
+AIScoop
+
+StateScoop
+
+EdScoop
+
+ Subscribe 
+
+ Advertisement
+
+Get our latest cybersecurity news first on Google.
+
+ Click here!
+
+ Close
+
+ AI
+
+ Following outcry, Anthropic removes encrypted ‘fingerprinting’ feature for user devices 
+
+ As cyber and privacy experts questioned the breadth of information being collected on users, Anthropic apologized and said it’s deleting the data. 
+
+ By
+ Derek B. Johnson
+
+December 29, 2026
+
+Listen to this article
+
+0:00
+
+ Learn more.
+
+ This feature uses an automated voice, which may result in occasional errors in pronunciation, tone, or sentiment.
+
+ (Getty Images) 
+
+Anthropic has removed a “system fingerprinting” check that was quietly embedded in Anthropic apps and collecting data on users.
+
+The feature, which Anthropic described as an “anti-fraud prevention test” meant to inspect devices and identify users selling or trading access to their accounts, was initially discovered by users, some of whom accused Anthropic of embedding “spyware” in their apps.
+
+The inspection module, which was encrypted, collected a range of data on an user’s device. One post on X, which received a direct response from an Anthropic employee, showed the feature collected over 130 different data points, including location and language settings, device identifiers, computer hardware specifications, operating system information, runtime environment and others.
+
+Initially, Addy Osmani, a member of Anthropic’s technical staff, told the user “This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy.”
+
+ Advertisement
+
+“It didn’t read your chats and we’ve turned off the test,” Osmani said. “We’ll share more about how it works if we decide to make this part of our abuse prevention.”
+
+But as questions continued around the breadth of information being collected, and Anthropic’s decision opted to encrypt the module, Osmani issued a more direct apology while acknowledging the episode had impacted the “trust” that consumers have around Anthropic’s privacy commitments.
+
+“I want to say that we’re sorry,” Osmani wrote on X Tuesday. “This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn’t okay at all, whatever our reasons were.”
+
+While emphasizing that humans made the decision to ship the code, Osmani said Anthropic is reviewing its processes and will still need “to test ways to prevent fraud” but needs to be more transparent.
+
+“I know some of you trust us less now,” wrote Osmani. “I get it and an apology won’t fix that alone.”
+
+ Advertisement
+
+CyberScoop has reached out to Anthropic for further information and comment.
+
+According to a Monday blog post from Anthropic, the module was used in tests across “fewer than 10%” of its Free, Pro, Max and Ultra accounts and was done in response to a surge in bulk-sale of Claude user accounts to foreign countries or individuals, something that goes against the company’s terms of service.
+
+The blog states that Anthropic has “ended the test for everyone” and is deleting the collected data.
+
+“Preventing fraud is important, but with this test we added code to our app that led to confusion about what data we were collecting, and why,” the blog stated. “While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect.”
+
+ Written by Derek B. Johnson
+ Derek B. Johnson is a reporter at CyberScoop, where his beat includes cybersecurity, elections and the federal government. Prior to that, he has provided award-winning coverage of cybersecurity news across the public and private sectors for various publications since 2017. Derek has a bachelor’s degree in print journalism from Hofstra University in New York and a master’s degree in public policy from George Mason University in Virginia. 
+
+ In This Story
+
+ Claude 
+
+ Anthropic 
+
+ data privacy 
+
+ Artificial Intelligence (AI) 
+
+ spyware 
+
+Share
+
+ Facebook
+
+ LinkedIn
+
+ Twitter
+
+ Copy Link
+
+ Add to Preferred Sources
+
+ Advertisement
+
+ Advertisement
+
+More Like This
+
+ Hackers made off with Google’s AI code, company says in SEC disclosure 
+
+ By 
+
+ Tim Starks 
+
+ Google is putting crypto-cracking guardrails on Gemini 
+
+ By 
+
+ Greg Otto 
+
+ First-known exploit chain against Apple’s iOS 27 has some unusual features 
+
+ By 
+
+ Tim Starks 
+
+ Advertisement
+
+Top Stories
+
+ Some encryption algorithms need to be mitigated ‘immediately,’ federal agencies warn 
+
+ By 
+
+ Tim Starks 
+
+ How to decide what to patch in a same-day exploitation era 
+
+ By 
+
+ Greg Otto 
+
+ Advertisement
+
+ More Scoops 
+
+ In this photo illustration, the logo of WeChat is displayed on a smartphone screen on Nov. 13, 2026 in Jinan, Shandong Province of China. WeChat is a multi-purpose messaging, social media and mobile payment app developed by Tencent. (Photo by VCG/VCG via Getty Images) 
+
+ Vibecoding comes to the mercenary spyware business 
+
+ Candiru’s use of AI might have helped researchers uncover an exploit, but it could be a sign of things to come, with firms becoming more agile. 
+
+ By 
+
+ Tim Starks 
+
+ (Getty Images) 
+
+ The FCC must secure the nervous system of the AI age 
+
+ By 
+
+ Philip Niedermair 
+
+ Glenn Faillace 
+
+ In a joint statement released Saturday, OpenAI and Anthropic said they both independently discovered the flaws and reported them to the federal government, adding that the findings do not aren’t on the cusp of breaking encryption standards today and will not affect post-quantum cryptographic standards. (Image Source: Getty) 
+
+ OpenAI, Anthropic say their nonpublic cryptography research presents no ‘immediate threat to the public’ 
+
+ By 
+
+ Derek B. Johnson 
+
+ House Dems foreshadow an aggressive tone on AI, regulation  
+
+ By 
+
+ Derek B. Johnson 
+
+ Anthropic’s quantum research is a reason to pay attention, not a reason to worry 
+
+ By 
+
+ Greg Otto 
+
+ Anthropic announces six-week delay for latest frontier model to address security  
+
+ By 
+
+ Derek B. Johnson 
+
+ I’ve never hunted for a software vulnerability before. AI helped me find one in six hours. 
+
+ By 
+
+ Greg Otto 
+
+ Latest Podcasts 
+
+ Nick Andersen’s roadmap for a more resilient CISA 
+
+ Pumps, People, and Packets: Defending water systems from cyber threats 
+
+ Why you should (and shouldn’t) freak out about ARTEX 
+
+ The long, long week for cryptographers 
+
+Government
+
+Exposed servers reveal how AI agents are going after the US government
+
+Pentagon unveils new cyber strategy that highlights AI threats and opportunities
+
+Trump’s AI task force tells agencies to address risks with existing laws
+
+AI agents are accelerating cyberattacks against states. Can they keep up?
+
+Technology
+
+Ivanti takes ITSM cloud offline after automated attack using AI tools
+
+Finland sounds alarm over Russian spies targeting Signal users
+
+Cyber experts, Democrats accuse feds of being asleep at the wheel on AI hacks
+
+Advocates press Congress to include Stop CSAM Act in defense bill
+
+Threats
+
+Unsealed indictment names 2 more members of ShinyHunters hacking group
+
+Iranian espionage campaign targeting academics, former officials tracks alongside war
+
+ESET identifies new wiper malware targeting Israeli critical infrastructure
+
+Com-linked extortion group shows signs of using ARTEX
+
+Policy
+
+House leaders press financial industry on quantum-era encryption
+
+Section 702 spying powers re-upped temporarily, with some changes and an uncertain future
+
+Senate GOP signals Davies’ nomination for national cyber director is dead
+
+Four states sued AI companies, citing 'reckless' agentic hacking spree
+
+ Advertisement
+
+ About Us
+
+CyberScoop
+
+FedScoop
+
+DefenseScoop
+
+AIScoop
+
+StateScoop
+
+EdScoop
+
+Newsletters
+
+Advertise with us
+
+Ad specs
+
+(202) 887-8001
+
+hello@cyberscoop.com
+
+FB
+
+TW
+
+LinkedIn
+
+IG
+
+YT
+
+ Close Ad
+
+ Continue to CyberScoop

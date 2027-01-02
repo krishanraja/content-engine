@@ -1,0 +1,420 @@
+AI-powered approach could unlock more powerful magnets for fusion energy | MIT News | Massachusetts Institute of Technology
+
+ Skip to content ↓
+
+Massachusetts Institute of Technology
+
+ MIT Top Menu↓
+
+Education
+
+Research
+
+Innovation
+
+Admissions + Aid
+
+Campus Life
+
+News
+
+Alumni
+
+About MIT
+
+ More ↓
+
+ Search MIT
+
+ Search websites, locations, and people
+
+ See More Results
+
+Suggestions or feedback?
+
+ MIT News | Massachusetts Institute of Technology - On Campus and Around the world
+
+ Subscribe to MIT News newsletter
+
+ Browse
+
+ Enter keywords to search for news articles:
+
+ Submit 
+
+Browse By
+
+Topics
+
+ View All →
+
+Explore:
+
+Machine learning
+
+Sustainability
+
+Startups
+
+Black holes
+
+Classes and programs
+
+Departments
+
+ View All →
+
+Explore:
+
+Aeronautics and Astronautics
+
+Brain and Cognitive Sciences
+
+Architecture
+
+Political Science
+
+Mechanical Engineering
+
+Centers, Labs, & Programs
+
+ View All →
+
+Explore:
+
+Abdul Latif Jameel Poverty Action Lab (J-PAL)
+
+Picower Institute for Learning and Memory
+
+Media Lab
+
+Lincoln Laboratory
+
+Schools
+
+School of Architecture + Planning
+
+School of Engineering
+
+School of Humanities, Arts, and Social Sciences
+
+Sloan School of Management
+
+School of Science
+
+MIT Schwarzman College of Computing
+
+ View all news coverage of MIT in the media →
+
+ Listen to audio content from MIT News →
+
+ Subscribe to MIT newsletter →
+
+ Close
+
+Breadcrumb
+
+ MIT News
+
+ AI-powered approach could unlock more powerful magnets for fusion energy
+
+AI-powered approach could unlock more powerful magnets for fusion energy 
+
+ MIT researchers developed a way to simulate the effect of microstructural defects in the superconducting magnets that enable smaller fusion reactors. 
+
+ Zach Winn
+ |
+ MIT News
+
+ Publication Date:
+
+December 31, 2026
+
+Press Inquiries
+
+ Press Contact:
+
+Abby
+
+Abazorius
+
+ Email:
+
+abbya@mit.edu
+
+ Phone:
+
+617-253-2709
+
+MIT News Office
+
+ Close
+
+ Caption:
+
+Researchers have used reinforcement learning to train an AI program to assist with better material design for fusion magnets and other technologies.
+
+ Credits:
+
+Credit: Getty Images
+
+Previous image
+ Next image
+
+For decades, building fusion power plants required building stadium-sized structures. But the creation of better superconducting magnets, which confine the reactor’s plasma fuel, dramatically shrink the cost and size of fusion reactor designs. Although no one has built a complete fusion power plant yet, tests have shown the superconducting magnets meet the strength requirements for smaller reactors, raising hopes of delivering clean, abundant energy from fusion power plants in the 2030s.
+
+Increasing the amount of electric current that such magnets can carry could further reduce the size and cost of not only of fusion reactors, but also particle accelerators, advanced medical imaging machines, and more.
+
+Now MIT researchers have developed an artificial intelligence-powered approach that quickly simulates the results of thousands of experiments to improve the current density of superconducting magnets. The approach, which involves an AI technique called reinforcement learning, simulates the effects of different arrangements of tiny microstructural defects in the magnets, which influence current.
+
+Using an established technique for modeling superconductors, the researchers showed their approach increases the maximum current density of superconducting thin films by 15-fold compared to random defect configurations.
+
+The researchers say the approach could be used to accelerate the design of materials for a range of energy, medical, and quantum devices.
+
+“Designing for defects gives our materials better properties, but that requires exploring an enormous chemical space,” explains Mingda Li, an MIT associate professor of nuclear science and engineering. “In this paper, we propose a new approach that complements experiments. As long as you have a well-defined target like current density, you can use reinforcement learning to explore high-dimensional design spaces. It’s basically a very efficient way of doing inverse design for real-world materials.”
+
+The paper appears today in the journal Newton. Co-lead authors are Mouyang Cheng SM ’26, an MIT PhD candidate in materials science and engineering, and Qiwei Wan, a graduate student in materials science and engineering, along with Bowen Yu, an undergraduate researcher. Other authors on the paper are Li; Eunbi Rha SM ’26, a doctoral student in materials science and engineering; and Michael Landry, a research scientist in the Department of Nuclear Science and Engineering.
+
+AI for materials science
+
+Nearly every material around us contains tiny defects that are a normal result of manufacturing and use. In many materials, defects don’t change performance enough to notice. But in some products, like electronics, defects are used to give materials better performance.
+
+In the superconducting magnets that have been proposed to make smaller fusion reactors, certain defects can pin magnetic vortices in place, preventing their motion from dissipating energy and limiting the amount of current the materials can carry.
+
+“Defects have a really complex role in superconductivity,” Cheng says. “They can help by doing things like increasing critical current and critical temperature, or they can be detrimental. The key question is what kind of defect is being created? What is the density? And what do we need to do to get those improvements?”
+
+To determine what arrangements of defects improve current while maintaining superconductivity, researchers have run many experiments over several decades. Aside from being expensive and time-consuming, that approach does little to reveal the optimal design of defects.
+
+“Researchers are building high-throughput materials synthesis platforms, but the landscape of possible defects is astronomically large,” Li says. “Even if they increased their testing 100-fold, it would only cover a tiny fraction of the possible design space. Each experiment is like a drop in the ocean. It helps, but it may not ultimately solve the problem without guidance.”
+
+For their new study, the researchers wanted to develop an approach to engineering material defects that complements experiments. To do that, they focused on improving superconducting magnets’ critical current density, or the maximum current density the magnet can carry while remaining superconducting.
+
+“Current density is the most important thing for making better fusion reactors,” Cheng says. “With higher current density, you can generate a stronger magnetic field, which is how you confine the fusion plasma. If current density gets too high, it loses the superconducting property, but we don’t know when exactly that happens as it’s being irradiated.”
+
+For their new approach, the researchers started with a model for critical current density known as time-dependent Ginzburg-Landau simulations (named after the physicists who developed it). They combined those simulations with an AI model that uses reinforcement learning, in which an agent interacts with an environment and changes its strategy in response to feedback.
+
+“An example of reinforcement learning are the self-learning models that can play chess,” Cheng explains. “The models make moves and iteratively update their decisions to optimize the reward or goal. In this case, the reward is the current density. We defined the environment and its moves — in this case, placing defects in different positions and in different concentrations on superconducting thin film. The algorithm moves defects around and adds or removes defects until it converges at a very large critical current density.”
+
+Over a few hundred rounds of proposing and evaluating defect arrangements, the trained reinforcement learning model identified defect densities and spatial correlations that improved on the current density of a defect-free material by nearly 50 percent.
+
+The researchers also trained a machine learning model to predict the outcomes of those simulations, dramatically accelerating the training process.
+
+“What I like about AI is not only how accurate it can be but also how it goes beyond intuition or expectations,” Li says. “There is a theoretical maximum of critical current density [after which the magnet loses superconductivity] called the depairing limit. In practice, vortex motion often limits the critical current density to around 10 percent of that theoretical maximum. Somehow, the AI figured out you can maintain superconductivity at 60 percent of the theoretical maximum.”
+
+Better magnets
+
+The search for better, more durable superconducting materials has gained urgency as a spate of startups race toward building the world’s first energy-positive fusion power plants. Li’s lab has collaborated on research with one fusion startup, the MIT spinout Commonwealth Fusion Systems, in the past.
+
+Li believes the new approach can inform material designs and help reduce technical risks as fusion power plants are developed. 
+
+“The materials in a nuclear fusion reactor are exposed to tenfold more radiation than in nuclear fission reactors,” Li says. “In some cases, there is no known existing material to meet those conditions over a long timeframe. Historically, there have been some hard lessons where people thought they solved materials problems in fusion for decades before experiments showed it was vulnerable. People need to take fusion materials research seriously. Computation can never replace experiments, but it can really help.”
+
+The researchers would like to run experiments on their newly designed materials to show how the approach can complement other researchers’ work. They also believe the approach could one day be used to incorporate defects into superconducting magnets as they’re produced to improve their performance.
+
+The work was supported, in part, by the U.S. Department of Energy, the National Science Foundation, and the MIT Energy Initiative’s Energy Systems Center.
+
+Share this news article on:
+
+ X
+
+ Facebook
+
+ LinkedIn
+
+ Reddit
+
+ Print
+
+Paper
+
+Paper: “Reinforcement learning-guided optimization of critical current in high-temperature superconductors”
+
+Check for open access version(s) of the research mentioned in this article.
+
+Related Links
+
+Mingda Li
+
+Department of Nuclear Science and Engineering
+
+School of Engineering
+
+Related Topics
+
+Research
+
+Fusion
+
+Superconductivity
+
+Magnets
+
+Artificial intelligence
+
+Machine learning
+
+Computer modeling
+
+Materials science and engineering
+
+Energy
+
+Nuclear power and reactors
+
+Nuclear science and engineering
+
+School of Engineering
+
+Department of Energy (DoE)
+
+National Science Foundation (NSF)
+
+Related Articles
+
+ A tiny superconducting sandwich could help computers use less energy 
+
+ MIT projects selected for funding under US Department of Energy’s Genesis Mission 
+
+ MIT researchers use AI to uncover atomic defects in materials 
+
+ New prediction model could improve the reliability of fusion power plants 
+
+Previous item
+ Next item
+
+More MIT News
+
+ MIT at COP31: Progress beyond the negotiating table
+
+ From climate finance and carbon markets to clean energy innovation, the MIT community brought perspectives to global climate discussions that led to real-world progress.
+
+ Read full story →
+
+ Surfacing the hidden architecture of synapses 
+
+ MIT neuroscientists shed new light on the features and function of the brain’s signaling stations. 
+
+ Read full story →
+
+ MIT engineers turn plastic waste into food ingredients
+
+ The researchers engineered bacteria that can convert compounds derived from plastic waste into riboflavin, beta-carotene, and bovine protein. 
+
+ Read full story →
+
+ Wage inequality among members hinders unions
+
+ New research on teachers, screenwriters, and organizers finds uneven earnings limit the scope of effective collective bargaining.
+
+ Read full story →
+
+ A magical night: MIT music ensembles perform for the New England Patriots and their fans
+
+ MIT musicians entertain over 60,000 at Gillette Stadium, with one participant stating: “It was a truly magical, unforgettable life experience. My heart is so full of love for Music at MIT!”
+
+ Read full story →
+
+ Physicists use light to “see” an atom, without actually illuminating it
+
+ Offering a nondestructive way to measure an atom’s quantum state, the technique could speed up the read-out step in future quantum computers.
+
+ Read full story →
+
+More news on MIT News homepage →
+
+ More about MIT News at Massachusetts Institute of Technology
+
+This website is managed by the MIT News Office, part of the Institute Office of Communications.
+
+News by Schools/College:
+
+School of Architecture and Planning
+
+School of Engineering
+
+School of Humanities, Arts, and Social Sciences
+
+MIT Sloan School of Management
+
+School of Science
+
+MIT Schwarzman College of Computing
+
+Resources:
+
+About the MIT News Office
+
+MIT News Press Center
+
+Terms of Use
+
+Press Inquiries
+
+Filming Guidelines
+
+RSS Feeds
+
+Tools:
+
+Subscribe to MIT Daily/Weekly
+
+Subscribe to press releases
+
+Submit campus news
+
+Guidelines for campus news contributors
+
+Guidelines on generative AI
+
+ Massachusetts Institute of Technology
+
+ MIT Top Level Links:
+
+Education
+
+Research
+
+Innovation
+
+Admissions + Aid
+
+Campus Life
+
+News
+
+Alumni
+
+About MIT
+
+ Join us in building a better world.
+
+Massachusetts Institute of Technology
+77 Massachusetts Avenue, Cambridge, MA, USA
+
+ Recommended Links:
+
+Visit
+
+Map (opens in new window)
+
+Events (opens in new window)
+
+People (opens in new window)
+
+Careers (opens in new window)
+
+Contact
+
+Privacy
+
+Accessibility
+
+Social Media Hub
+
+MIT on X
+
+MIT on Facebook
+
+MIT on YouTube
+
+MIT on Instagram

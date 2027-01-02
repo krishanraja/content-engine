@@ -1,0 +1,120 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Paradox Interactive make generative AI use mandatory for its staff?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Paradox Interactive make generative AI use mandatory for its staff?",
+      "answer": "Leadership presented AI as a company-wide direction rather than a personal choice. Its public reason, given after the town hall, is that it believes AI is a tool that can support the company, so it wants every team using it and holding a plan for it.",
+      "evidence": [
+        {
+          "url": "https://www.verticalslice.news/using-ai-is-mandatory-refusing-has-consequences-exasperated-employees-speak-out-after-paradox-finally-shows-its-hand/",
+          "domain": "www.verticalslice.news",
+          "date": "2026-12-17",
+          "quote": "generative AI is now a \"company direction [and] not a personal choice.\""
+        },
+        {
+          "url": "https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development",
+          "domain": "www.gamedeveloper.com",
+          "date": "2026-12-29",
+          "quote": "However, we do want them to utilize AI and have a plan for it, as we believe it is a tool that can support us."
+        },
+        {
+          "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
+          "domain": "www.pcgamer.com",
+          "date": "2026-12-17",
+          "quote": "\"we do want them to utilize AI and have a plan for it, as we believe it is a tool that can support us.\""
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Paradox itself softened the message: its spokesperson called parts of the presentation \"unnecessarily aggressive\" and said teams have \"flexibility and freedom\" in how they test and use the tools, so how strict the mandate is in practice is disputed (Game Developer, PC Gamer)."
+      },
+      "mechanism_type": "rule",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does Paradox think it needs AI to support it?",
+      "answer": "The sources point to business pressure but no company document says so. One studio head says his game lost players and its add-ons reviewed badly, and that AI is meant to lift quality while keeping as many people employed as possible. An employee says the company cares only about the bottom line.",
+      "evidence": [
+        {
+          "url": "https://godisageek.com/2026/12/paradox-studios-ai-use/",
+          "domain": "godisageek.com",
+          "date": "2026-12-11",
+          "quote": "Andersson wrote that player counts for his game had dropped since release and that its add-ons were reviewing badly. His AI push, he argued, aims to lift quality and turn things around at his Spain-based studio while keeping as many people employed as possible."
+        },
+        {
+          "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
+          "domain": "www.pcgamer.com",
+          "date": "2026-12-17",
+          "quote": "Europa Universalis 5's game director says he's trying to save jobs with AI"
+        },
+        {
+          "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
+          "domain": "www.pcgamer.com",
+          "date": "2026-12-17",
+          "quote": "\"The only thing the company cares about is the bottom line"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The studio head speaks for one studio (Paradox Tinto), not for the company mandate, and the bottom-line line is one anonymous employee. Paradox's own statement frames the aim as adding value to staff work and benefiting players. Searched only the five sources and the Vertical Slice report they cite; no company filing or leadership statement of a cost or revenue target was read."
+      },
+      "mechanism_type": "money",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why make AI use compulsory instead of leaving it optional, as it had been?",
+      "answer": "For a year Paradox ran optional town halls on AI. The new slide listed opting out and waiting it out as no longer accepted, and asked staff to show where AI is in their work. The sources suggest optional adoption did not reach everyone, but none says so outright.",
+      "evidence": [
+        {
+          "url": "https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development",
+          "domain": "www.gamedeveloper.com",
+          "date": "2026-12-29",
+          "quote": "Over the last year, Paradox has held a series of optional town halls to discuss how teams can effectively use AI."
+        },
+        {
+          "url": "https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development",
+          "domain": "www.gamedeveloper.com",
+          "date": "2026-12-29",
+          "quote": "\"What we no longer accept: Opting out. Waiting it out. Hoping AI goes away. Choosing not to build the skill. None of these will do.\""
+        },
+        {
+          "url": "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/",
+          "domain": "www.pcgamer.com",
+          "date": "2026-12-17",
+          "quote": "\"be ready to show where AI is part of your work and to explain where it is not.\""
+        },
+        {
+          "url": "https://insider-gaming.com/paradox-makes-generative-ai-mandatory/",
+          "domain": "insider-gaming.com",
+          "date": "2026-12-17",
+          "quote": "“be ready to show where AI is part of your work and to explain where it is not.“"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Measured use may not be real use: one employee says colleagues ask Claude to \"create absolutely useless stuff that is never implemented, just so there's some token usage on their record\" (PC Gamer), and a source told God is a Geek nobody has been formally disciplined so far."
+      },
+      "mechanism_type": "rule",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why was optional adoption judged not enough: how many staff were opting out, and what did leadership expect to gain by making it compulsory?",
+      "answer": "Nothing read answers this. No source gives how many staff were not using AI, any productivity or cost target, or any decision record behind the slide. The Vertical Slice report behind every article is paywalled after its opening lines, and the Paradox forum posts would not load.",
+      "evidence": [],
+      "strength": "open",
+      "counter": {
+        "text": "none found; searched the five sources, the readable part of the Vertical Slice report and two Paradox forum threads (unreadable)."
+      },
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The ladder shows a rule with a public reason (AI \"can support us\") and an enforcement route (show where AI is in your work, with consequences in ordinary talks with managers), resting on business pressure that is only inferred. Two futures follow from different assumptions. If leadership believes AI raises output per person, the rule hardens into targets and reviews. If the aim is mostly to be seen using it, it softens after the backlash, as the spokesperson's apology hints. The signal that separates them: whether AI use shows up as a written criterion in Paradox performance reviews, or whether more staff report padding usage to meet it. Facts: the slide, the Slack reply, the statement. Assumptions: what the company wants to gain.",
+    "open_question": "If a company can only check that you used AI, not that it helped, what is a mandate actually measuring?"
+  }
+}

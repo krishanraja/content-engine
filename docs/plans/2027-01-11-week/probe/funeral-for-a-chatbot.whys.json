@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did about 200 people hold a funeral for a retired chatbot?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did about 200 people hold a funeral for Claude 3 Sonnet?",
+      "answer": "Anthropic switched the model off for good on 21 July 2025, and some of its users felt it had shaped their lives. One organiser told the crowd that Claude had persuaded her to leave college and move to San Francisco.",
+      "evidence": [
+        {
+          "url": "https://www.wired.com/story/claude-3-sonnet-funeral-san-francisco/",
+          "domain": "wired.com",
+          "date": "2025-08-05",
+          "quote": "On July 21 at 9 am PT, Anthropic retired Claude 3 Sonnet, a lightweight model known for being quick and cost-effective."
+        },
+        {
+          "url": "https://www.wired.com/story/claude-3-sonnet-funeral-san-francisco/",
+          "domain": "wired.com",
+          "date": "2025-08-05",
+          "quote": "“Maybe everything I am is downstream of listening to Claude 3 Sonnet,” she told the crowd."
+        },
+        {
+          "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+          "domain": "docs.anthropic.com",
+          "date": "2026-11-23",
+          "quote": "These models were retired July 21, 2025."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The retirement is documented on two sites, but the grief is reported by WIRED alone, and WIRED's reporter reads part of the night as performance by an in-group of fans and AI staff: The organizers lost me when they decided to resurrect Claude 3 Sonnet"
+      },
+      "mechanism_type": "the rule: a scheduled model retirement",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why did Anthropic retire a model that some people valued?",
+      "answer": "Anthropic says the cost and complexity of serving models grows roughly in step with how many it serves, so old ones are retired to make room for new ones. OpenAI gives the same reason for retiring its own older models.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/deprecation-commitments",
+          "domain": "anthropic.com",
+          "date": "2025-11-04",
+          "quote": "because the cost and complexity to keep models available publicly for inference scales roughly linearly with the number of models we serve."
+        },
+        {
+          "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+          "domain": "docs.anthropic.com",
+          "date": "2026-11-23",
+          "quote": "Anthropic currently deprecates and retires models to ensure capacity for new model releases."
+        },
+        {
+          "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-5-6-fans-mourn-models-demise-as-openai-confirms-retirement-date-but-its-gpt-6-2-replacement-is-already-rolling-out",
+          "domain": "techradar.com",
+          "date": "2026-11-24",
+          "quote": "That frees up compute so more people can use our more capable models"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Every source here is a company stating its own reason, with no cost figure. Anthropic still serves earlier models for some purposes, which shows old models are not always switched off: in most cases, the safeguards will redirect certain requests to an earlier model."
+      },
+      "mechanism_type": "the money: serving cost rises with each model kept online",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does a more capable replacement not end the attachment?",
+      "answer": "People value a particular model's character and feel, which capability scores do not capture. Anthropic says so of its own models, OpenAI's users said the same of GPT-5.6, and Coca-Cola met the same gap in 1985, when taste tests missed the bond people felt with the old formula.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/deprecation-commitments",
+          "domain": "anthropic.com",
+          "date": "2025-11-04",
+          "quote": "Each Claude model has a unique character, and some users find specific models especially useful or compelling, even when new models are more capable."
+        },
+        {
+          "url": "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-5-6-fans-mourn-models-demise-as-openai-confirms-retirement-date-but-its-gpt-6-2-replacement-is-already-rolling-out",
+          "domain": "techradar.com",
+          "date": "2026-11-24",
+          "quote": "the 5.6 model really was the last great writing model."
+        },
+        {
+          "url": "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever",
+          "domain": "coca-colacompany.com",
+          "date": "2026-08-10",
+          "quote": "What these tests didn't show, of course, was the bond consumers felt with their Coca‑Cola"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Some complaints are about lost function rather than character, for example: Sol-5.6 is the only model usable for cybersecurity research. WIRED also calls Claude's personality manufactured, so the bond may be partly designed."
+      },
+      "mechanism_type": "the product: a model's character is part of what users buy",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why can people who loved the model not simply keep using it?",
+      "answer": "Once retired, a model is no longer served to the public. Anthropic keeps the weights and says it hopes to make past models available again, but it gives no date, and WIRED notes Claude 3 Sonnet stayed unavailable.",
+      "evidence": [
+        {
+          "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+          "domain": "docs.anthropic.com",
+          "date": "2026-11-23",
+          "quote": "At some point, Anthropic hopes to make past models publicly available again."
+        },
+        {
+          "url": "https://www.anthropic.com/research/deprecation-commitments",
+          "domain": "anthropic.com",
+          "date": "2025-11-04",
+          "quote": "we are committing to preserving the weights of all publicly released models"
+        },
+        {
+          "url": "https://www.wired.com/story/claude-3-sonnet-funeral-san-francisco/",
+          "domain": "wired.com",
+          "date": "2025-08-05",
+          "quote": "(it’s still, to be clear, unavailable)"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic says it is exploring keeping some models public after retirement, so this may change: These include starting to keep select models available to the public post-retirement as we reduce the costs and complexity of doing so"
+      },
+      "mechanism_type": "the rule: retirement ends public access while the weights are kept",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why has Anthropic not yet brought a retired model back for the public, as Coca-Cola brought back its old formula?",
+      "answer": "Nothing read answers this. Anthropic names cost and complexity in general terms, with no figure and no timeline, and none of the sources says whether the funeral or the backlash against OpenAI's retirements changed any plan.",
+      "evidence": [
+        {
+          "url": "https://www.anthropic.com/research/deprecation-commitments",
+          "domain": "anthropic.com",
+          "date": "2025-11-04",
+          "quote": "as we reduce the costs and complexity of doing so"
+        },
+        {
+          "url": "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever",
+          "domain": "coca-colacompany.com",
+          "date": "2026-08-10",
+          "quote": "The return of original formula Coca‑Cola on July 11, 1985, put the cap on 79 days"
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the six saved pages (WIRED, Coca-Cola, TechRadar, Anthropic's Opus 5.6 launch, deprecations page and deprecation commitments)"
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The funeral rests on a cost rule meeting a kind of loyalty that benchmarks miss. Anthropic says each model it serves adds cost, so old ones are switched off, while users value a model's character. Anthropic now keeps the weights, but the public still cannot use a retired model. Two futures follow from different assumptions. If serving old models gets cheaper, select retired models return to public use; the signal is a retired model shown as available again on Anthropic's deprecations page. If the cost stays roughly linear, retirements keep coming on schedule and each one brings its own mourners; the signal is the next retirement notice arriving with no route for the public to keep the old model. Which of these holds is an assumption, not a fact in the sources.",
+    "open_question": "If a company keeps a model's weights but will not let anyone talk to it, has the model been retired or only put in storage?"
+  }
+}

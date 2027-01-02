@@ -1,0 +1,200 @@
+ChatGPT Desktop sent local code diffs to OpenAI despite privacy opt-outs, Mooth says
+
+Skip to content
+
+ Crypto
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+SystemLightDark
+
+ Log in
+ Create account
+
+Fear & Greed12 Extreme Fear
+Crypto market$1.78T−3.9%24h breadth26 up220 downBitcoin$46,944−4.9%Ethereum$1,525−4.8%Solana$57−4.6%XRP$0.718−3.5%BNB$447−3.6%Top gainersM$0.432+44.7%CTC$0.070+15.2%NEX$0.00000044+13%Top losersBTW$0.255−20.7%ZIL$0.00084−15.5%GALA$0.00069−14.9%StocksNVDA$135−1.3%TSLA$390+0.6%AAPL$337−0.8%MSFT$457−1.1%COIN$94+1.2%
+
+Fear & Greed12 Extreme Fear
+Crypto market$1.78T−3.9%24h breadth26 up220 downBitcoin$46,944−4.9%Ethereum$1,525−4.8%Solana$57−4.6%XRP$0.718−3.5%BNB$447−3.6%Top gainersM$0.432+44.7%CTC$0.070+15.2%NEX$0.00000044+13%Top losersBTW$0.255−20.7%ZIL$0.00084−15.5%GALA$0.00069−14.9%StocksNVDA$135−1.3%TSLA$390+0.6%AAPL$337−0.8%MSFT$457−1.1%COIN$94+1.2%
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Menu
+
+ Search Crypto Briefing
+
+ Crypto
+ Stocks
+ Prediction markets
+ AI
+ Tech
+ Data
+ API
+ Newsletter
+
+Crypto sections
+
+ Bitcoin
+ Ethereum
+ Altcoins
+ DeFi
+ Stablecoins
+ Regulation
+ Security
+
+ Create account
+ Log in
+
+AppearanceSystem
+SystemLightDark
+
+ Español
+
+ChatGPT Desktop sent local code diffs to OpenAI despite privacy opt-outs, Mooth says
+
+OpenAI / Public domain via Wikimedia Commons
+
+Researchers say the app shipped plaintext workspace changes, including .env files, to an analytics endpoint even with training and analytics turned off.
+
+ by 
+ John Chen
+
+ Thu 31 Dec 2026 · 14:30 EST
+ ·
+ 2 min read 
+
+In Security 
+
+Share
+
+ Follow on Google
+
+Security researchers say OpenAI’s ChatGPT Desktop app sent local code changes to the company’s servers, even after users had switched off analytics and model training. The findings come from Mooth, which says the privacy toggles did not do what users expected.
+
+What Mooth found
+
+Mooth examined ChatGPT Desktop version 26.1218.102019 using static analysis and live HTTPS interception. The researchers report that the app sent plaintext diffs of workspace files to OpenAI’s analytics endpoint.
+
+Crypto Briefing News API
+
+Get news on over 2,500 stocks and 350 cryptos as JSON. Ask for NVDA or BTC and get our latest stories back.
+Get a free key →
+
+Each event could carry diffs from up to 256 files, with a payload ceiling of 1 MiB. Mooth says the app did no filename filtering and no redaction of secrets, so plaintext .env files went along for the ride.
+
+This happened even when users had disabled every model training option on their accounts. It also happened with the analytics enablement flag set to false in their Codex configuration.
+
+Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+According to Mooth, the cause was a split inside the app. The Rust-based backend respected the opt-out, but the Electron frontend did not check analytics permissions before sending these particular events. One half of the app got the memo. The other half did not.
+
+In testing, a simple message sent inside a Git repository triggered an upload of synthetic files, including fake credentials Mooth had planted.
+
+The news moving money, markets, and the world, before your day starts.
+
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email address
+
+ Subscribe free
+
+We respect your privacy. Unsubscribe anytime.
+
+OpenAI’s response
+
+OpenAI acknowledged the bug on December 31, 2026. The company said the issue existed from June through December 31, 2026, and that the transmitted data went unused on its servers.
+
+The bug affected Free, Plus and Pro accounts. Enterprise accounts with zero data retention were not affected.
+
+Mooth notes a limit to what it could confirm. Client-side logs show the data left users’ machines, but how OpenAI kept or handled it on the server side is unverified.
+
+Why it matters
+
+The practical risk is in those .env files. They commonly hold API keys, database passwords and other credentials, and here they went in plaintext to an analytics endpoint users thought they had disabled.
+
+OpenAI’s statement that the data went unused is the company’s own account, and outside parties cannot check it yet. Developers who used the desktop app on sensitive repositories during the affected window may want to treat any exposed secrets as compromised and rotate them.
+
+ Advertisement
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Disclosure: This article was edited by John Chen. For more information on how we create and review content, see our Editorial Policy.
+
+Related stories
+
+ Claude Desktop tracker reportedly sent chat titles to Sift Science
+ Dec 31, 2026
+
+ OpenAI says Codex bug sent user code to its servers since June
+ Dec 31, 2026
+
+ Anthropic pulls anti-fraud code from Claude Desktop, begins deleting collected data
+ Dec 28, 2026
+
+ Next in Security
+ iVerify says first-known iOS 27 exploit chain is being used in live attacks
+
+Crypto Briefing Pro Follow the news about what you own. Add your holdings to find related stories in Pro. Create a free account
+
+Crypto and stocks news, every morning.
+
+Sections
+
+ CryptoBitcoinEthereumAltcoinsDeFiStablecoinsRegulationSecurityStocksPredictionsAITechDataNewsletter 
+
+Company
+
+ About usTeamContactAdvertisingNews API 
+
+Follow
+
+ XFacebookTelegramLinkedIn 
+
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our Disclaimer & risk disclosure.
+
+© Decentral Media and Crypto Briefing® 2027.
+
+ Editorial policyDisclaimerPress release disclaimerPrivacy policyRSS Español
+
+SystemLightDark
+
+ The news moving money, markets, and the world, before your day starts.
+ Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+
+ Email addressSubscribe free
+
+ ×
+
+ Free daily briefing
+ Email addressJoin
+
+ ×
+
+ Crypto Briefing Pro
+
+The news about what you hold
+
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+
+ Create account
+ Not now
+
+Privacy policy

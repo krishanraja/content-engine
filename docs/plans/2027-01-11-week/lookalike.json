@@ -1,0 +1,60 @@
+{
+  "week_start": "2027-01-11",
+  "_about": "Patterns read from the newest 130 posts of the Instagram inspo sheet (lookalike-input.json, read 2 January 2027; newest published 2 January 2027, 83 published in the last 7 days). Card flows come only from real carousels with their slides. The sheet carried no warnings this week.",
+  "patterns": [
+    {
+      "id": "roundup-one-per-card",
+      "pattern": "A cover that promises several surprising things people did with one new tool, then one thing per card, each with its own proof.",
+      "why_it_travels": "Each card is a small surprise of its own, so people swipe to the end and send the one card that fits a friend.",
+      "aim": "interest",
+      "examples": ["https://www.instagram.com/evolving.ai/p/DhCu9LJACm6/", "https://www.instagram.com/evolving.ai/p/DfPW8fmgCnt/"],
+      "card_flow": ["a cover that promises several surprising things", "the first thing, with the picture that proves it", "the second thing, with its proof", "the third thing, with its proof", "the fourth thing, with its proof", "a close that says what joins them"],
+      "search_briefs": ["people and small firms who made or fixed something with AI in the last seven days, with their own numbers", "AI finding something people had missed, published in the last seven days"]
+    },
+    {
+      "id": "buy-once-list",
+      "pattern": "A money promise on the cover, then one item per card with the price it replaces and a plain line on why.",
+      "why_it_travels": "Every card names a bill the reader already pays, so the saving is concrete and easy to pass on.",
+      "aim": "utility",
+      "examples": ["https://www.instagram.com/getintoai/p/DfR9kIEk0d_/", "https://www.instagram.com/evolving.ai/p/De4B3hIiLKj/"],
+      "card_flow": ["a cover with the money promise", "the first item and the price it replaces", "the second item and its price", "the third item and its price", "the catch to check before you buy", "a close with the one thing to do"],
+      "search_briefs": ["prices that changed for business tools or hardware this month because of AI", "tools whose price or plan changed in the last fortnight"]
+    },
+    {
+      "id": "prompt-pack",
+      "pattern": "A cover that promises an outcome, then the exact words to type, one step per card, and what to check at the end.",
+      "why_it_travels": "People save it to use later: each card is something they can copy straight into the tool.",
+      "aim": "utility",
+      "examples": ["https://www.instagram.com/getintoai/p/DfSPKgwEwxF/", "https://www.instagram.com/getintoai/p/DfR2CJ8E-Ux/"],
+      "card_flow": ["a cover with the outcome", "step one, with the exact words or the exact setting", "step two", "step three", "what to check before you trust it"],
+      "search_briefs": ["settings or features in the big AI tools that change in the next two weeks, with the vendor's own help page", "a new feature a business can switch on this week, with its menu path"]
+    },
+    {
+      "id": "number-that-does-not-add-up",
+      "pattern": "A cover with a number that sounds impossible, then the document that proves it, then why it is not what it first seems.",
+      "why_it_travels": "The number stops the scroll, and the twist makes the reader feel they know something others do not.",
+      "aim": "interest",
+      "examples": ["https://www.instagram.com/getintoai/p/DfSaA34gSY6/", "https://www.instagram.com/evolving.ai/p/DfIaM_ygLxI/"],
+      "card_flow": ["a cover with the number that sounds impossible", "the filing or headline that proves it", "why it is not what it first seems", "the twist", "what it means for the reader"],
+      "search_briefs": ["a company filing or count in the last fortnight with a number that sounds wrong", "a price or share that moved the opposite way to what people expect"]
+    },
+    {
+      "id": "one-person-built-it",
+      "pattern": "One named person built something that used to need a team, in a short time, shown with their own screenshot.",
+      "why_it_travels": "It is a story about a person, and the short time makes the reader wonder what they could build.",
+      "aim": "interest",
+      "examples": ["https://www.instagram.com/therundownai/p/DfQCWHZEreu/", "https://www.instagram.com/uncover.ai/p/DhioFW1GLsV/"],
+      "card_flow": ["who built what, and how fast", "their own screenshot as proof", "how it works, in plain steps", "what the reader can copy"],
+      "search_briefs": ["a solo maker or tiny team that shipped something with AI in the last seven days", "a professional who used AI to find or finish something in hours"]
+    },
+    {
+      "id": "screenshot-humour",
+      "pattern": "A cover with an absurd headline, then the screenshot, then the one detail that makes it funnier, then the point.",
+      "why_it_travels": "It is a joke people recognise from their own work, and the screenshot makes it feel real.",
+      "aim": "humour",
+      "examples": ["https://www.instagram.com/evolving.ai/p/DfMk3EpgHil/", "https://www.instagram.com/evolving.ai/p/DfPUuX1AIub/"],
+      "card_flow": ["a cover with the absurd headline", "the screenshot", "the detail that makes it funnier", "the point for the reader"],
+      "search_briefs": ["an AI tool doing something absurd at work in the last seven days, reported by a named outlet", "a test that showed an AI tool's verdict flipping on a tiny change"]
+    }
+  ]
+}

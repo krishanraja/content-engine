@@ -1,0 +1,68 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why has the late rapper Coolio's official YouTube channel filled with AI-assisted videos?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why is the channel posting AI-assisted videos four years after his death: was it hacked?",
+     "answer": "No source found a hack. The channel is run by Coolio's estate and his longtime management team, led by his manager and saxophonist Jarez Posey, and the channel's own description promotes Posey's jazz channel.",
+     "evidence": [
+       {"url": "https://www.digitalmusicnews.com/2026/12/27/coolio-youtube-account-ai-slop/", "domain": "digitalmusicnews.com", "date": "2026-12-27", "quote": "his socials are currently managed by his estate and longtime management team, led by his manager and saxophonist Jarez Posey."},
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/", "domain": "aimusicpreneur.com", "date": "2026-12-28", "quote": "There's no evidence of a hack."},
+       {"url": "https://www.youtube.com/channel/UCL05rT1FGIX8SE3EeADcQtA", "domain": "youtube.com", "date": "2027-01-02", "quote": "Coolio’s longtime saxophonist & manager @Jarez is a smooth jazz superstar"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Digital Music News reports that a few fans suspected hacking, and it got no comment from the estate, Posey or YouTube; aimusicpreneur.com builds on Digital Music News rather than on its own reporting of who holds the account. Searched the three sources and the channel page."},
+     "mechanism_type": "control of the account",
+     "stop": null},
+    {"n": 2,
+     "question": "Why would the people running it fill it with AI-assisted remixes and Shorts?",
+     "answer": "Digital Music News reads it as a cheap way to keep the channel active for the platform's recommendation algorithm and to earn from the catalogue: AI makes new posts easy when the artist cannot record, and the descriptions steer viewers to merchandise, paid memberships and Posey's channel. No one running the channel has said so.",
+     "evidence": [
+       {"url": "https://www.digitalmusicnews.com/2026/12/27/coolio-youtube-account-ai-slop/", "domain": "digitalmusicnews.com", "date": "2026-12-27", "quote": "AI makes it much easier for the estate to generate new content, given that the rapper can no longer record new music himself. The content also effectively milks catalog royalties."},
+       {"url": "https://artistrack.com/coolio-youtube-channel-hacked-ai-slop-music/", "domain": "artistrack.com", "date": "2026-12-30", "quote": "pushing out frequent, algorithm-friendly clips that routed viewers toward merch stores and related channels."},
+       {"url": "https://www.youtube.com/channel/UCL05rT1FGIX8SE3EeADcQtA", "domain": "youtube.com", "date": "2027-01-02", "quote": "The official Coolio store is LIVE"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "aimusicpreneur.com calls the motive \"DMN's reading\" and notes no comment from the estate. It also found the three reimagined versions of Gangsta's Paradise had between 5,122 and 9,880 views against 322 million for the original video, so there is no evidence the strategy earns much. One single, Power In My Soul, is described by the channel as real vocals with no AI."},
+     "mechanism_type": "the money: algorithm activity, catalogue royalties, merchandise and memberships",
+     "stop": null},
+    {"n": 3,
+     "question": "Why would the estate need the channel to bring in money?",
+     "answer": "The estate is in debt. Court documents reported by TMZ in July 2026 list about $24,000 in the bank against about $140,000 owed in taxes and a $173,000 creditor claim. Digital Music News ties the AI shift to that debt; the estate has not said it does.",
+     "evidence": [
+       {"url": "https://www.digitalmusicnews.com/2026/12/27/coolio-youtube-account-ai-slop/", "domain": "digitalmusicnews.com", "date": "2026-12-27", "quote": "his estate has scrambled to pay off massive debt, resulting in a shift toward low-effort AI-assisted remixes and other content in a posthumous algorithmic monetization strategy."},
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/", "domain": "aimusicpreneur.com", "date": "2026-12-28", "quote": "It listed $24,385.60 in the bank, about $140,000 owed in taxes and a $173,000 creditor claim, in the version on Yahoo."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The debt figures come second hand, from TMZ's reading of court documents as republished on Yahoo; the court documents themselves were not linked and not read. The link from debt to the AI posts is Digital Music News's reading, which aimusicpreneur.com reports as such."},
+     "mechanism_type": "the money: estate debt",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is it his manager, not his family or a label, who decides what goes out under Coolio's name?",
+     "answer": "Coolio died in September 2022 without a will, so his estate went through probate and a court had to choose who looks after it. A Las Vegas judge made Jarel \"Jarez\" Posey special administrator of the estate.",
+     "evidence": [
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/", "domain": "aimusicpreneur.com", "date": "2026-12-28", "quote": "Coolio died without a will, HotNewHipHop reported in 2023, so a court had to decide who looks after his estate."},
+       {"url": "https://artistrack.com/coolio-youtube-channel-hacked-ai-slop-music/", "domain": "artistrack.com", "date": "2026-12-30", "quote": "Coolio passed away in September 2022 without leaving a will, which pushed his estate through probate while longtime management and representatives stepped in to steer his digital footprint."},
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/", "domain": "aimusicpreneur.com", "date": "2026-12-28", "quote": "A Las Vegas judge made Jarel “Jarez” Posey special administrator of the estate, HotNewHipHop wrote in April 2023, citing RadarOnline."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Both sites rely on earlier press (HotNewHipHop, RadarOnline) rather than the court order, which was not read. No source says what limits, if any, the court set on how the administrator uses Coolio's voice, image or channels."},
+     "mechanism_type": "the rule: probate without a will, court-appointed administrator",
+     "stop": null},
+    {"n": 5,
+     "question": "Why do most of the AI-assisted uploads carry no AI label?",
+     "answer": "On YouTube the uploader is meant to declare AI use, and the label YouTube adds by itself since May covers photorealistic video. Six of the fourteen newest Shorts carried the label; none of the eight newest full uploads, the reimagined songs included, did.",
+     "evidence": [
+       {"url": "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/", "domain": "aimusicpreneur.com", "date": "2026-12-28", "quote": "Uploaders are supposed to declare AI themselves, and the label YouTube has added on its own since May is for photorealistic videos."},
+       {"url": "https://artistrack.com/coolio-youtube-channel-hacked-ai-slop-music/", "domain": "artistrack.com", "date": "2026-12-30", "quote": "A handful of the newer YouTube Shorts carried YouTube’s automated “Made with AI” tag, but the full-length “reimagined” tracks gave no clear explanation of how AI tools were used on the audio or artwork."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "aimusicpreneur.com says the missing label does not settle how the songs were made. Only aimusicpreneur.com states the self-declaration rule; YouTube's own policy page is not cited by any source and was not read. Artistrack's claim that YouTube is pulling money from mass-produced AI content cites nothing."},
+     "mechanism_type": "the rule: platform AI labelling by self-declaration",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "This is not a hack. After Coolio died without a will, a court put his manager in charge of an estate that holds little cash and owes tax and creditors, and the channel he runs now posts cheap AI-assisted variants of the old hits, mostly unlabelled, with links to merchandise and memberships. Whether it earns anything is unknown: the reimagined songs drew thousands of views, not millions. Two futures follow from different assumptions. If YouTube treats these uploads as ordinary catalogue content, the channel keeps posting variants at low cost. If YouTube counts them as mass-produced or undeclared AI, it can label them or cut their earnings. The signal that separates them is whether YouTube's \"Made with AI\" label or a demonetisation notice appears on the full-length reimagined songs. The motive is Digital Music News's reading; no one running the channel has commented.",
+    "open_question": "When an artist dies without a will, who should decide what is made and posted in their name, and in their voice, after they are gone?"
+  }
+}

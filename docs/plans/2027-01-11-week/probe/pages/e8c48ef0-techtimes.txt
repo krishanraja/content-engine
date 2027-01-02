@@ -1,0 +1,22 @@
+Source: https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm
+Fetched 2027-01-02 with WebFetch. The fetch tool would not return the full article text (copyright limit); what follows is exactly what it returned: its summary, then the passages it quoted word for word on request.
+
+--- Summary returned ---
+The dispute: Elon Musk said the Anthropic data in Grok's training is "microscopic" compared with the roughly 130 trillion tokens Grok consumed. He made this response after The New York Times reported that SpaceX engineers spent more than a year using Claude to improve Grok.
+The reported activity: The Times, citing more than a dozen current and former employees, said one project aimed to collect 1 million examples of Claude completing coding tasks, about half a trillion tokens. One person said it stopped at 100,000 examples. The report also says some engineers used Claude through personal accounts after Anthropic cut off SpaceX's access in January.
+TechTimes' arithmetic: Assuming the examples were similar in size, 100,000 examples would be about 0.04% of 130 trillion tokens, and the full 1 million target about 0.38%. These are estimates from reported figures, not numbers from the Times or SpaceX.
+Why a small share may still matter: The article notes that post-training data shapes behavior, and cites research showing small, curated datasets can significantly change model output.
+Contract terms: Anthropic's commercial terms bar using its services to train competing models and set no minimum volume. SpaceX's enterprise terms bar customers from using Grok output to train AI systems unless an order form permits it.
+Other context: Musk says he cut off Anthropic usage himself and that Tesla signed a long-term usage agreement with Anthropic. Neither company has announced that agreement. SpaceX and Tesla did not respond to the Times' requests for comment, and Anthropic declined to comment. Anthropic leases SpaceX's Colossus 1 data center. SpaceX's S-1 says either party can end the agreements on 90 days' notice. SpaceX shares (SPCX) fell about 2% on the day of the report.
+
+--- Verbatim passages returned ---
+Publication date: December 31, 2026 (2:30 AM EST)
+(a) "the Anthropic data in Grok's training is "microscopic""
+(b) "one project aimed to collect 1 million step-by-step examples of Claude completing coding tasks"
+(c) "One person told the Times the effort stopped at 100,000 examples."
+(d) "Anthropic's terms set no volume threshold and SpaceX's own terms set none either."
+(e) "bars customers from using Grok output to train foundation models or other AI systems, not only competing ones"
+(f) "research suggests small, carefully chosen sets can shift behavior a lot."
+(g) "some engineers used Claude through personal accounts after Anthropic cut off SpaceX's access in January"
+(h) "either party may end the agreements on 90 days' notice"
+(i) "Anthropic gained the right to audit how SpaceX uses its models" and "The Anthropic terms page TechTimes read contains no audit clause."

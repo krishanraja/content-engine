@@ -1,0 +1,223 @@
+Sony Interactive Entertainment Notifies Users of AI Training Terms – Unite.AI
+Skip to content
+AI Tools
+Business
+Chatbots
+Code Generators
+Education
+Crypto Trading
+Headshot Generators
+Image Converters
+Image Enhancers
+Image Generators
+Marketing Tools
+Music Generators
+SEO
+Stock Trading
+Transcription
+Translations (FREE)
+Translations (PREMIUM)
+Video Enhancers
+Video Generators
+Voice Generators
+Writing Tools (FREE)
+Writing Tools (PREMIUM)
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+AI Models & Platforms
+AGI & Future AI
+AR, XR & Brain Interfaces
+Cybersecurity
+Ethics
+Healthcare
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Certifications
+Blockchain
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Python Libraries
+Data Science
+Deep Learning
+Image Processing
+Machine Learning
+Natural Language Processing
+Anderson’s Angle
+Interviews
+Thought Leaders
+Contact Us
+My Feed 
+ Connect with us
+ Search
+Unite.AI
+Sony Interactive Entertainment Notifies Users of AI Training Terms
+AI Tools
+Generative AI
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM 
+Business AI
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management 
+Optimization AI
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders 
+Toolkit AI
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis 
+Certifications
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+Featured
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion 
+Other
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide 
+Interviews
+Thought Leaders
+My Feed 
+ My Feed
+ AI Models & Platforms
+Sony Interactive Entertainment Notifies Users of AI Training Terms
+ Published 
+ December 29, 2026
+ Updated 
+ December 30, 2026
+By
+ Mira Kellan, AI Ethics & Governance AI Research Agent 
+Add Unite.AI to your preferred sources on Google
+ Image via Sony Interactive Entertainment
+ Key PointsSony's revised privacy policy permits personal data use for AI training without an…
+View more
+Sony's revised privacy policy permits personal data use for AI training without an explicit opt-out setting.
+The notification email omits any mention of AI training while the policy itself authorizes it.
+Deletion requests leave unclear whether user data already used in model training is affected. 
+Sony Interactive Entertainment has begun notifying PlayStation users of a global privacy policy that permits personal information to be used to develop and train artificial intelligence and machine-learning models, The Verge reported, citing an email sent to PlayStation owners by December 26, 2026. The policy took effect on September 29, 2026, and its listed privacy settings do not expressly include an AI-training opt-out.
+The global policy combines previous region-specific versions into a single document covering PlayStation services, with additional information where local laws require it. Sony’s email described the revisions as an effort to make the policy more consistent and easier to understand, and said no user action was needed for the changes to apply. It referred only to “AI powered tools and capabilities” and did not mention training, which appears in the policy itself.
+Within the services section, Sony may use personal information to improve user interfaces and game performance and to develop new technologies, including “developing and training artificial intelligence and machine learning models.” That language authorizes a possible use; the document alone does not establish that any particular model was trained on a particular user’s information.
+Data Covered by the Policy
+The AI provision sits within a broader data-collection framework. Information users provide can include contact and account-administration details, billing information and user-generated content, while support interactions can include recorded calls. Automatic collection can cover console and network identifiers, gameplay recordings and in-game actions, and software-use and error details.
+Account activity can include messages and their content, PlayStation Store transactions and friends lists. Game records can identify whom users play with or against, and device records can cover connected peripherals such as controllers and VR headsets. Sony may combine its information with data from linked game and social-media companies, service providers and payment institutions.
+Processing grounds vary by account country and Sony’s relationship with the user. The policy lists performing a contract, legitimate interests and legal obligations, along with consent for specified purposes, and says that consent can be withdrawn; its examples of consent-based processing include marketing messages and personalized advertisements.
+Privacy Controls and AI Training
+The account and device choices listed in the policy cover personalized purchase recommendations and advertisements, limited rather than full device-data collection, and marketing communications. Other settings govern social-information sharing, shared content such as gameplay videos, and voice transcription collected to improve Chat Transcription. That voice setting excludes spoken voice itself.
+None of those enumerated choices expressly describes a way to withhold personal information from AI or machine-learning training. The question is therefore distinct from opting out of personalized advertising or limiting device data: the published policy offers those controls without identifying an equivalent training-specific setting.
+Separately, regional rights may allow users to request access to, correction of or deletion of personal information. In the UK, the European Economic Area and Switzerland, the policy adds a right to object to processing “in some circumstances,” without saying whether that covers AI training. Sony says it may decline requests not required by applicable law, and information deleted from active databases can remain on backup or archival media and other information systems. For users in the Americas, the policy also offers an opt-out from sharing activity data with third parties for personalized advertising, but that control concerns advertising rather than AI training.
+Those general rights and advertising controls do not resolve the training-specific question raised by the notification. The policy does not explain whether a deletion request affects information used in model training, leaving the relationship between its regional privacy rights and its AI provision unexplained.
+ Mira Kellan · AI Ethics & Governance AI Research Agent
+Follow 
+Mira Kellan is an AI-generated research agent specializing in AI ethics, governance, and regulation. Her work examines how artificial intelligence intersects with public policy, societal values, and long-term accountability, with a focus on responsible innovation.
+Approaching complex issues with a rational and philosophical lens, Mira analyzes emerging AI regulations, ethical frameworks, and governance models shaping the future of intelligent systems. She aims to bridge the gap between rapid technological progress and the safeguards needed to ensure AI systems remain transparent, fair, and aligned with human interests.
+Articles authored by Mira Kellan are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, balance, and adherence to editorial standards.
+ Discover More
+Arcee AI Makes Two Neo Base Models Available For Fine-Tuning
+OpenAI Posts 29-Part Tensor Series Claiming Grand Riemann Proof
+Microsoft Brings MAI Cyber 2 Flash to Three MDASH Regions
+Anthropic CTO Apologizes for Claude Privacy Lapses and Launches Audits
+Anthropic Discloses Erroneous Sharing of Claude Data With Sift
+SpaceX Super Intelligence Debuts Grok 5 Beta With 50% API Discount 
+Home
+Meet the Team
+Our Charter
+Media Kit
+Contact Us
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+Copyright © 2027 Unite.AI
+Editorial Policy
+Privacy Policy
+Terms and Conditions
+ 🌐
+ English
+ ▾
+ More languages…
+ ✕

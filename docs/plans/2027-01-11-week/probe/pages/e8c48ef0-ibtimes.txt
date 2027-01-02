@@ -1,0 +1,24 @@
+Source: https://ibtimes.co.uk/spacex-used-claude-train-grok-report-1842020
+Fetched 2027-01-02 with WebFetch. The fetch tool would not return the full article text (copyright limit); what follows is exactly what it returned: its summary, then the sentences it quoted word for word on request.
+
+--- Summary returned ---
+"Elon Musk's SpaceX Engineers Reportedly Used Anthropic's AI to Secretly Train Grok for Over a Year" is an IBTimes UK article by River Geoff Jalalon, published 30 December 2026.
+- The allegation: Citing a New York Times report based on interviews with more than a dozen current and former SpaceX employees, the article says SpaceX engineers used Anthropic's Claude to help train Grok for over a year. The employees were not named.
+- The practice: The article describes distillation, where one AI model's outputs are used to train another. Anthropic's commercial terms bar customers from using its services to build competing models without permission.
+- Restrictions and fallout: Anthropic reportedly restricted SpaceX's access in January and later complained, after which SpaceX closed projects involving hundreds of workers. Anthropic reportedly secured the right to audit SpaceX's use of its models. Some Tesla engineers temporarily lost Claude access, but the report did not accuse them of wrongdoing.
+- Responses: SpaceX and Tesla did not respond to requests for comment, and Anthropic declined to comment. IBTimes says it has not independently verified the allegations.
+- Context: Musk testified in April 2026 that xAI had partly used distillation involving OpenAI's models, which doesn't establish anything about Anthropic. SpaceX acquired xAI in February 2026. Anthropic has agreed to use computing capacity at SpaceX's Colossus data centres.
+- Separate lawsuit: The New York Times has sued SpaceX's AI business over alleged copyright infringement in training Grok. Those remain allegations.
+- Market reaction: SpaceX shares fell more than 3% after the report, though the article notes broader market movements may have played a part.
+- Status: No court or regulator has found that SpaceX breached Anthropic's terms.
+
+--- Verbatim sentences returned ---
+Dateline: "Published 30 December 2026, 6:25 PM GMT"
+(a) "The reported practice is known as distillation, a technique in which the outputs of one AI model are used to train another."
+(b) "Anthropic's commercial terms prohibit customers from using its services to build competing products..." (truncated by the tool)
+(c) "The report also said Anthropic secured the right to audit SpaceX's use of its models."
+(d) "Anthropic had previously restricted SpaceX's access to its models in January, according to the New York Times."
+(e) "After a later complaint from Anthropic, SpaceX reportedly closed projects involving hundreds of workers..." (truncated by the tool)
+(f) "Neither a court nor a regulator has established that SpaceX breached Anthropic's terms of service."
+(g) "During testimony in his legal case against OpenAI in April 2026, he was asked whether xAI had used..." (truncated by the tool)
+(h) "SpaceX acquired xAI, the company behind Grok, on 2 February 2026, making the AI developer a wholly owned subsidiary."

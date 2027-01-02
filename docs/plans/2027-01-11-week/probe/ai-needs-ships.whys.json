@@ -1,0 +1,65 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does a $22 billion, AI-driven wave of new subsea cables raise the question of whether there are enough ships?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why is so much new subsea cable being planned for 2026 to 2029?",
+     "answer": "The big tech companies that run AI and cloud services use most international bandwidth and pay for most new cables. Their AI data centres need fast, direct links between continents, so planned building has jumped from about $2 billion a year to over $5 billion a year.",
+     "evidence": [
+       {"url": "https://www.lightreading.com/cable-technology/2026-in-review-ai-is-redrawing-subsea-cable-map", "domain": "lightreading.com", "date": "2026-12-21", "quote": "With these hyperscalers financing the majority of new subsea cable projects, they dictate the global subsea landscape with their AI computing requirements."},
+       {"url": "https://en.fnnews.com/news/202610260949061442", "domain": "en.fnnews.com", "date": "2026-10-26", "quote": "As global tech giants expand their investments in submarine communications networks, demand for ships to lay new cables is increasing."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "AI is not the only driver. Light Reading also credits resilience after cable cuts: \"Following cable disruptions in the Red Sea, Baltic Sea and near Taiwan, new builds are charting longer, more resilient paths.\""},
+     "mechanism_type": "money: hyperscaler capital spending on private cable capacity",
+     "stop": null},
+    {"n": 2,
+     "question": "Why does more cable mean more demand for ships?",
+     "answer": "The same small fleet of specialist ships both lays new cable and repairs broken cable. More cable in the sea means more breaks to fix, so new building and repairs compete for the same ships. There are only 64 such vessels worldwide.",
+     "evidence": [
+       {"url": "https://en.fnnews.com/news/202610260949061442", "domain": "en.fnnews.com", "date": "2026-10-26", "quote": "But ships are also needed to repair faults in existing networks, intensifying competition for a limited fleet."},
+       {"url": "https://resources.telegeography.com/submarine-cable-maintenance-data", "domain": "resources.telegeography.com", "date": "2025-06-30", "quote": "As the number of submarine cables in service increases, cable breaks, or “faults,” will likely increase, raising concerns about whether there are enough maintenance ships to maintain service quality for the global internet."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Faults per kilometre are falling, so more cable need not mean proportionally more repairs. TeleGeography's ICPC podcast page: \"The fault rate has improved from roughly one per 5,000 km of cable in 2015 to one per 10,500 km.\""},
+     "mechanism_type": "capacity: one shared fleet serving two kinds of work",
+     "stop": null},
+    {"n": 3,
+     "question": "Why can the fleet not simply grow to match?",
+     "answer": "Many cable ships are 20 to 30 years old and will retire soon. A new one now costs at least four times what a comparable ship cost ten years ago, because it needs cable tanks, laying gear and precise positioning, and shipyards are busy.",
+     "evidence": [
+       {"url": "https://en.fnnews.com/news/202610260949061442", "domain": "en.fnnews.com", "date": "2026-10-26", "quote": "Takahiro Kashima, director of NEC’s Marine Business Development Division, said, “Many of the cable ships currently in operation are 20–30 years old,” adding, “In about 10 years, a considerable number of ships may be retired.”"},
+       {"url": "https://resources.telegeography.com/submarine-cable-maintenance-data", "domain": "resources.telegeography.com", "date": "2025-06-30", "quote": "But by the same year, approximately two-thirds of cable maintenance ships will have reached the end of their service life, with about half of the global fleet of cable ships also approaching this milestone."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The ICPC's Darren Griffiths, on TeleGeography's own page, disputes that ships are the constraint: \"Darren believes there are enough ships and that the real bottleneck is permits, customs, and importation delays, which is why he stresses educating governments.\""},
+     "mechanism_type": "supply: ageing assets, rising build cost, shipyard capacity",
+     "stop": null},
+    {"n": 4,
+     "question": "Why does a shortage of ships matter to anyone who uses the cables?",
+     "answer": "When ships are scarce, broken cables wait longer in a repair queue, and a repair already takes roughly five to nine days once a ship arrives. TeleGeography puts the cost of keeping today's service levels and avoiding repair delays at about $3 billion for 20 ships.",
+     "evidence": [
+       {"url": "https://resources.telegeography.com/submarine-cable-maintenance-data", "domain": "resources.telegeography.com", "date": "2025-06-30", "quote": "Meeting the challenges of the rapidly expanding submarine cable ecosystem and an aging cable ship fleet will require an investment of roughly $3 billion to sustain current service levels and avoid repair delays."},
+       {"url": "https://en.fnnews.com/news/202610260949061442", "domain": "en.fnnews.com", "date": "2026-10-26", "quote": "Even if demand for subsea cable construction grows, a shortage of ships to install the cables could hamper business expansion; delays in restoring damaged cables could also threaten the stability of international communications networks."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Delay may come from paperwork more than ships: \"The real delays are permits, customs, and temporary importation, which hold up the first repair and push back everything behind it.\" (TeleGeography, ICPC podcast page). Light Reading also describes hyperscalers building multi-path redundancy, which would soften the effect of any single slow repair; none of the sources measures that effect."},
+     "mechanism_type": "service level: repair queue length against outage time",
+     "stop": null},
+    {"n": 5,
+     "question": "Why has the money flowing into cables not already paid for the ships?",
+     "answer": "The sources suggest ships sit outside the deal. Tech giants pay for cables, while ships belong to builders and maintenance operators who must fund them alone. NEC says marine work caused most of its losses. Nothing read says why the cable buyers do not pay for ships directly.",
+     "evidence": [
+       {"url": "https://resources.telegeography.com/submarine-cable-maintenance-data", "domain": "resources.telegeography.com", "date": "2025-06-30", "quote": "the development of new business models to attract asset investment"},
+       {"url": "https://en.fnnews.com/news/202610260949061442", "domain": "en.fnnews.com", "date": "2026-10-26", "quote": "At Japan’s Diet in May, NEC said its subsea cable business had recorded losses for two consecutive years, with marine construction accounting for about 70% of the causes of those losses."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "none found; searched the five given pages only. The Japanese government is considering support for ship acquisition (Financial News), which suggests public money may fill the gap rather than the cable buyers."},
+     "mechanism_type": "contract: who owns and pays for the ships versus who pays for the cable",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The AI cable boom is paid for by a handful of tech companies buying cable capacity, but the ships that lay and repair that cable are an ageing, costly fleet owned by others, and at least one builder is losing money on marine work. Whether ships or permits are the real bottleneck is disputed inside the industry's own sources. Two futures follow from that split. If ships are the constraint (NTT, NEC and TeleGeography's report), repair waits should lengthen as cable kilometres grow and new ship orders or government subsidies should appear. If permits are the constraint (the ICPC's view), repair delays should cluster in the time before a ship sails, and new ships would change little. The signal that separates them is where time is lost in published repair timelines: waiting for a vessel, or waiting for a permit.",
+    "open_question": "If the companies paying $22 billion for new cables do not pay for the ships that fix them, who will cover the roughly $3 billion it takes to keep repairs fast?"
+  }
+}

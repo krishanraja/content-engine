@@ -1,0 +1,172 @@
+‘No ships for the AI subsea cable construction boom’: Japan scrambles to replace aging vessels (Part 2) [Global Report] - First-Class Business Newspaper Financial News
+Sunday, January 3, 2027
+한국어
+Family Site
+The financial news
+navigation all
+search
+Finance·Stock
+Realestate
+Tech·IT
+Economy
+Politics
+Society
+World
+K-wave
+Opinion
+Close layer
+The financial news
+Finance·Stock
+Finance
+Stock
+Realestate
+Policy
+Construction
+Railway·Air·Ship
+Real estate-General
+Tech·IT
+Industry
+Communications·Broadcasting
+Game
+Internet
+Blockchain
+Medicine·Science
+Economy
+Economy-General
+Living Economy
+Politics
+President's Office
+Presidential Office·Party
+North Korea
+National-defense
+Society
+Incident·Accident
+Prosecution·Court
+Administration
+Education
+Nationwide
+World
+World-economy
+World-politics
+World-Society
+K-wave
+Taste of Korea
+K-Style
+K-Game·eSports
+K-culture
+K-Health
+K-sports
+Crypto Briefing
+Hallyu&World trend
+Opinion
+Editorial
+Column
+Contribution
+About Us
+Terms of Service
+Copyright Policy
+Privacy Policy
+Follow us
+facebook
+x
+Close layer
+search
+‘No ships for the AI subsea cable construction boom’: Japan scrambles to replace aging vessels (Part 2) [Global Report]
+Input
+2026-10-26 10:16:12
+Updated
+2026-10-26 10:16:12
+zoom in
+zoom out
+print
+-->
+share
+facebook
+x
+URL
+On the 14th, a representative of NTT World Engineering Marine explains the role of subsea cable-laying and repair ships and how they operate in Yokohama, Kanagawa Prefecture, Japan. Photo: Correspondent Seo Hyejin
+Models of subsea cable-laying and repair ships on display at NTT World Engineering Marine in Yokohama, Kanagawa Prefecture, Japan, on the 14th. On the left is the 8,598-ton Kizuna (KIZUNA), completed in 2017; on the right is the 5,061-ton Vega II (CS VEGA II), which began operating in 2025. Photo: Correspondent Seo Hyejin
+【Financial News, Tokyo—Correspondent Seo Hyejin】 Demand for subsea cable construction worldwide is growing as artificial intelligence (AI) spreads, but there is a shortage of specialized ships to install cables on the seabed and repair them when they fail. There are just 64 vessels worldwide related to subsea cables, while existing ships are aging and the cost of building new ones is soaring. In Japan, the shortage is eroding the profitability of subsea cable businesses, prompting the government to consider support on economic security grounds.
+According to NTT World Engineering Marine on the 26th, there were 64 vessels worldwide related to subsea cables as of September last year. Of these, 56 were large ships with gross tonnage (GT) of 5,000 tons or more, while eight were small ships under 5,000 tons.
+As global tech giants expand their investments in submarine communications networks, demand for ships to lay new cables is increasing. But ships are also needed to repair faults in existing networks, intensifying competition for a limited fleet.
+Recovering a cable from a depth of 7,500 m... 60 people deployed on a single repair ship
+NTT World Engineering Marine’s office in Yokohama, Kanagawa Prefecture, Japan, on the 14th. Among the recovery cases NTT presented that day was an operation to locate and retrieve a broken subsea cable from a depth of 7,500 m—about twice the height of Mount Fuji.
+At such depths, it is difficult to use conventional remotely operated vehicles (ROVs) for underwater work. Repair ships use specialized equipment to locate and haul up cables lying on the seabed. The damaged section is then cut out, a new cable is connected, and the cable is lowered back into the sea.
+During the operation, the ship’s position must be maintained precisely despite waves and currents. In addition to equipment for locating and retrieving cables, skilled personnel are needed to operate it.
+An NTT representative explained, “About 60 people take part in a single offshore operation,” adding, “We are training land-based fiber-optic cable technicians so they can also be deployed for offshore work.”
+In one case, it took eight days just for a repair ship to reach the site of an incident. Ships travel slowly, and the distance can be considerable depending on where the incident occurs. Even after reaching the site, additional time is needed to locate and retrieve the cable and splice it.
+Most subsea cable damage occurs in relatively shallow waters. According to data from the International Cable Protection Committee (ICPC) cited by NTT, fishing activity caused 40.8% of subsea cable faults. Ship anchors (15.8%) and third-party actions (9.5%) bring the share attributable to human factors to 66.1% of all faults.
+By depth, 40% of all faults occurred at depths of 50 m or less, while 34% occurred between 50 and 200 m. In other words, 74% of all faults occurred in waters no deeper than 200 m. This is why reducing the effects of vessel traffic and fishing activity is important for subsea cable maintenance and repair.
+Cable-laying ship construction costs at least quadruple... NEC also grapples with securing vessels
+The shortage of ships is adding to the operational burden on Japanese subsea cable companies. Takahiro Kashima, director of NEC’s Marine Business Development Division, said, “Many of the cable ships currently in operation are 20–30 years old,” adding, “In about 10 years, a considerable number of ships may be retired.”
+The cost of replacing aging ships is another problem. NTT World Engineering Marine President Shinsuke Mitsui explained, “To build a new ship now comparable to one built for less than ¥10 billion about 10 years ago would cost at least ¥40 billion (about 338.8 billion won).” That means construction costs for comparable ships have risen more than fourfold.
+Subsea cable ships need large tanks to store thousands of kilometers of cable, equipment to lower cables into the sea or haul them up, and systems to maintain the ship’s position precisely. Unlike ordinary cargo ships, they require specialized equipment, making them costly and time-consuming to build.
+The shortage of ships is also affecting the profitability of subsea cable construction companies.
+At Japan’s Diet in May, NEC said its subsea cable business had recorded losses for two consecutive years, with marine construction accounting for about 70% of the causes of those losses. The company said that without its own cable-laying ships, it has to rely on outside vessels, making it difficult to manage construction schedules and costs reliably.
+NEC is considering a plan to secure up to five ships by combining ownership with long-term charters. Director Kashima said, “To expand the business, we need to secure cable ships that we can use,” but added, “The shipbuilding industry is extremely busy, so it will take time.”
+The Japanese government also regards subsea cables as critical infrastructure directly tied to economic security and is considering ways to support the acquisition of cable-laying ships and strengthen maintenance and repair capabilities. Even if demand for subsea cable construction grows, a shortage of ships to install the cables could hamper business expansion; delays in restoring damaged cables could also threaten the stability of international communications networks.
+As the global subsea cable market grows with the spread of AI, securing ships and skilled workers is emerging as a key challenge that will determine not only companies’ competitiveness in winning contracts but also the stability of national communications networks.
+[email protected]
+Seo Hyejin Reporter
+· This article has been translated by GripLabs Mingo AI.
+원문보기 (View Original Korean Article)
+NEWS Top 10
+Load More
+The financial news
+Finance·Stock
+Finance
+Stock
+Realestate
+Policy
+Construction
+Railway·Air·Ship
+Real estate-General
+Tech·IT
+Industry
+Communications·Broadcasting
+Game
+Internet
+Blockchain
+Medicine·Science
+Economy
+Economy-General
+Living Economy
+Politics
+President's Office
+Presidential Office·Party
+North Korea
+National-defense
+Society
+Incident·Accident
+Prosecution·Court
+Administration
+Education
+Nationwide
+World
+World-economy
+World-politics
+World-Society
+K-wave
+Taste of Korea
+K-Style
+K-Game·eSports
+K-culture
+K-Health
+K-sports
+Crypto Briefing
+Hallyu&World trend
+Opinion
+Editorial
+Column
+Contribution
+About Us
+Terms of Service
+Copyright Policy
+Privacy Policy
+Language
+한국어
+Address : 315, Gangnam-daero, Seocho-gu, Seoul, Republic of Korea
+Contact : +82-2-2003-7114
+Online newspaper registration No: 서울 아04510
+Date of registration: May 18 2017
+Copyright ⓒfinancialnews. All rights reserved.

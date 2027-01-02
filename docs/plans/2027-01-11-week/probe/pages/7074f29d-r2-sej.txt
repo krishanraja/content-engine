@@ -1,0 +1,487 @@
+AI Can't Recommend What It Can't Verify – AI Visibility Is A Vanity Metric
+
+ Skip to content
+
+ Subscribe
+
+ AI Search 
+
+ SEO 
+
+ All SEO
+
+ SEO News
+
+ Technical SEO
+
+ Local SEO
+
+ Links & PR
+
+ Enterprise SEO
+
+ Google Updates
+
+ SEO Conferences
+
+ Columns
+
+ Search Visibility & Value With Bill HuntNEW
+
+ Enterprise SEO With Dan Taylor
+
+ Ask An SEO
+
+ SEO Pulse
+
+ Duane Forrester Decodes
+
+ No Hacks with Slobodan Manic
+
+ Guide 
+
+ How To Find AI Referrals In GA4: 12-Step Checklist
+
+Learn how to attribute AI visits in GA4. See which pages those visitors land on most often and whether they call or fill out a form.
+
+ Download 
+
+ Paid Media 
+
+ All Paid Media
+
+ PPC News
+
+ Social MediaAdvertising
+
+ Video Advertising
+
+ Columns
+
+ Ask A PPC ExpertNEW
+
+ PPC Pulse
+
+ Rundown 
+
+ The Practical Guide To Google Ads Automation
+
+Learn strategies to get more, high-quality leads from Google Ads in the age of AI automated promos. 4 articles. Better Google Ads.
+
+ Get The Rundown 
+
+ Digital Marketing 
+
+ All Digital Marketing
+
+ Analytics & Data
+
+ Ecommerce
+
+ Lead Generation
+
+ Content Marketing
+
+ Social
+
+ Platforms
+
+ Google
+
+ YouTube
+
+ Reddit
+
+ LinkedIn
+
+ TikTokNEW
+
+ WordPress
+
+ Other CMS Platforms
+
+ Guide 
+
+ Paid Media In 2027: The Agency Playbook + 5 Checklists
+
+Verify Google, Meta, Microsoft Ads, TikTok and ChatGPT campaigns for traffic quality before you move client budgets.
+
+ Get The Playbook 
+
+ Resources 
+
+ SEJ Live
+
+ Webinars
+
+ Rundowns
+
+ PodcastNEW
+
+ State of Search Report
+
+ All Resources
+
+ Guide 
+
+ Paid Media In 2027: The Agency Playbook + 5 Checklists
+
+Verify Google, Meta, Microsoft Ads, TikTok and ChatGPT campaigns for traffic quality before you move client budgets.
+
+ Get The Playbook 
+
+ Webinars 
+
+ About Us 
+
+ SEJ Pro Login
+
+ Subscribe
+
+ About
+
+ Press Materials
+
+ Write for SEJ
+
+ Contact
+
+ Careers
+
+ Privacy Policy
+
+ Do Not Sell My Info
+
+ Promo 
+
+ You know SEJ for News. Now, meet us for Business Growth.
+
+Grow your 2027 pipeline with leads from SEJ's active audience of 550K search and marketing professionals.
+
+ Meet Our Audience 
+
+ Advertise 
+
+ Advertising On SEJ
+
+ Case Study: B2B SaaS
+
+ Banner Ads
+
+ Subscribe 
+
+12 Steps To Find Out If AI Search Is Sending You Customers
+
+ Get The Checklist
+
+ SEJ
+
+ ⋅ 
+
+ AI Search
+
+ AI Can’t Recommend What It Can’t Verify – AI Visibility Is A Vanity Metric 
+
+Steve Wiideman and Allison Townsend explain how business listings and customer reviews shape AI recommendations and what to measure beyond brand mentions.
+
+ SEJ STAFF 
+ Shelley Walsh 
+
+ December 22, 2026 
+
+⋅
+
+11 min read
+
+ SEJ STAFF Shelley Walsh
+ ShelleyWalsh.com
+
+ Bio
+
+ Follow
+
+704
+
+READS
+
+The industry has spent a year arguing about how to get cited by AI. Far less time has gone on the more basic question of whether, when an AI agent checks your business before recommending it, what it finds is even correct.
+
+The unglamorous answer is that the work most likely to decide who gets chosen in 2027 is the work marketers talk about least.
+
+That was the thread through the second session of SEJ Live on Dec. 9, “Marketing Predictions for 2027 – What Brands Expect and How to Prepare,” sponsored by Uberall. Katie Morton hosted Steve Wiideman, CEO of Wiideman Consulting Group, and Allison Townsend, VP of customer success at Uberall.
+
+The conversation was built around a preview of Uberall’s 2027 Local Marketing Trends Report, based on more than 230 survey responses from marketers.
+
+What stood out in the session was how much of the advice was no different from what we have always done. Steve works with multi-location brands including Applebee’s, IHOP, and Qdoba, and his case was that the fundamentals of local SEO still hold. What has changed is who is reading them.
+
+AI Is The Hardest Customer You Will Have To Win
+
+Allison opened with the first of the report’s predictions, which was AI will be harder to win over than any other customer. Through 2026, agents moved from researching and comparing to booking on people’s behalf, and 45% of survey responses raised the shift in how consumers decide. She described search as becoming “decision first.”
+
+“You used to search ‘pizza near me,’ you’d scroll the list, and you would pick a place yourself. But now you ask something far more detailed to AI. You might say, ‘Where can I get pizza for six people? And I need it to be somewhere that’s open late.’ And now you just get back two or three answers, sometimes maybe even one. And in some of these cases, it’s already booked for you.”
+
+She backed this with McKinsey research finding that AI users are around three times more likely to rank AI search tools as more influential than traditional search engines.
+
+So what does an agent look at before it makes that shortlist of two or three?
+
+“It’s looking for what it can verify: accurate hours, services, prices, reviews, and whether or not your data is accurate everywhere. Which is the part we’re finding most interesting. Location data was the least raised theme. So the one thing that matters the most is the thing that the marketers are talking least about.”
+
+Steve agreed, and didn’t let the low survey number shift his view.
+
+“I feel like the data is really, at the end of the day, the most important factor, the nucleus of the cell. And you’d be amazed, if you search for your name in quotes and maybe your phone number, how often wrong information actually appears in search results.”
+
+Steve’s reassurance was that none of this requires starting again. He framed local SEO as four pillars: consistent business data, location pages that are more helpful than competitors’, visibility across directories and navigation and social platforms, and reputation.
+
+“Next year doesn’t have to be us completely relearning how we do SEO. If we stick to those four fundamental pillars and apply AI tools and AI reporting against all four of them, we can absolutely see the same success that we’ve seen in previous years.”
+
+One Review, Two Days, One AI Recommendation
+
+Where Steve sees the real shift is off the page. Citations used to mean business listings on Yelp and Google Maps. Now, he said, they mean being mentioned alongside the things you want to be known for.
+
+His example was Good Buns, a new burger restaurant near his office in Buena Park. His team went at 12:30 on a weekday and found the place empty, the staff friendly, and the burger one of the best he’d had in a long time. So he left a review with photos and a video, and wrote it deliberately as a semantic triple: subject, predicate, object.
+
+“I put, ‘Good Buns is a hidden gem. Good Buns has the best burgers in Buena Park.’ And not two days later, if you went to ask Google, the new AI feature within Google Maps, and you said, basically, help me find the best burgers in Buena Park, Good Buns showed up. A brand new restaurant, hardly any reviews, place was dead, and within a couple days AI cited it.”
+
+This is one review for one restaurant, not a controlled test, and Steve presented it as the moment that changed his thinking, not as proof. But it is a useful illustration of how little evidence a system needs when nobody else has supplied any. And of how exposed these systems are to anyone who works that out.
+
+Let Your Customers Be The Evidence
+
+Allison asked the obvious follow-up of how do brands get that kind of language from customers at scale? Steve was careful about where the line sits.
+
+“Obviously we’re not going to try to incentivize our [customers] to say things about us or leave reviews about us, because that violates all of the review platforms’ terms and conditions and policies. But what we want to do is remind customers of how important it is for them to leave feedback, and how we want to make it easy for them to know what to write about.”
+
+Most people asked for a review don’t know what to say. His suggestion was to give them a prompt, such as “Applebee’s is great for ___” on the restaurant wall next to the logos of the platforms you’d like them to post on.
+
+He also warned against treating this as a campaign. Brands like to blast activity across the web in January and coast for the rest of the year, and that is exactly the pattern that looks manipulated.
+
+“Freshness is king, and keeping things moving and keeping things alive shows that the business is still active and that people are still interested. We’ve also learned that when we do things in short bursts, it raises an eyebrow with search engines.”
+
+The more interesting idea was what to do with the reviews you already have. Steve described a restaurant chain that aggregated its reviews from Yelp, Facebook, and Google Business Profiles, had AI theme the strengths and weaknesses against competitors, then routed each theme to the department that owned it. Operations. Customer service. Product. Fix what people complain about, and the sentiment AI reads will follow.
+
+“We’ve only got a few resources, but we’ve got a whole army of really happy customers. Let’s get them involved and see how we can get them to be the evidence, so that we can put it on autopilot and focus on just creating a great brand.”
+
+AI Is A Lightsaber, It Still Needs A Jedi
+
+The report’s second prediction is that marketing craftsmanship will begin to outshine the productivity of AI. Allison noted that “AI running marketing on its own” was the idea respondents most often called overhyped, while 42% said the marketing role itself is changing.
+
+“A lot of the job used to be doing the work: updating listings, updating content, replying to reviews, pulling reports. AI can do a lot of that now. So the job has shifted. It’s deciding what is good, what’s right, what’s worth sending out.”
+
+The audience poll agreed. Asked which skill will matter most on their team in 2027, 40% chose directing AI, ahead of judgment, creative craft, and commercial and data skills.
+
+Steve’s worry is the newcomer who treats AI as the foundation instead of the tool.
+
+“I feel like the focus should really be on us looking at AI like an instrument. An example might be a lightsaber, right? A lightsaber is a powerful tool, a hoverboard, or a flying car. These are all amazing technologies that are coming, but they all require a driver. It requires the Jedi Knights to wield the lightsaber in a way that’s going to produce the results that you want.”
+
+He is no skeptic about the tools. He said his team can now build a site taxonomy from a competitor content gap in about 11 minutes, against three to four months in a spreadsheet. But faster research has never been the bottleneck.
+
+“The real challenges come with how you get those recommendations through the appropriate teams to get them implemented, to get them tested.”
+
+What To Report When The Clicks And The Data Are Gone
+
+The final poll asked attendees what they report to leadership as the main measure of AI search success. The top answer was visibility or mentions.
+
+Steve was direct about what that number is.
+
+“We can use AI visibility as a vanity score and tell our clients some interesting insights about what our visibility is. But we should be clear that this is a vanity metric and it doesn’t directly translate into revenue or sales.”
+
+The problem is that the old metrics are failing at the same time. Steve said some of his accounts lost as much as 60% of their GA4 traffic data after changes to cookie consent.
+
+“It’s bad enough that zero click is taking away our clicks and that click-through rates went from 9% to 2.7. But now we don’t have GA4 data because of the way that cookie consent requires opt-in now.”
+
+So traffic lies, rankings lie, and the analytics underneath them have holes in them. His answer was a mix of modeling and old-fashioned asking.
+
+Model the impression. Use historical data to estimate what an impression is worth for each type of URL, such as location pages or catering pages, and what an in-person customer is worth. Then check the model against actual offline results and refine it each year.
+
+Lean on Maps. Calls, website clicks, and direction requests from Google Maps are, in his words, “real metrics,” and Maps isn’t going anywhere.
+
+Segment your AI reporting. He recommended filtering AI visibility reports in Search Console and Bing Webmaster Tools down to the URLs tied to a business objective.
+
+Ask at the door. A tablet at the entrance with one question.
+
+On that last point, his suggestion was almost identical to the advice in the session that followed.
+
+“Other things you can experiment with doing are things like putting a little kiosk at the front door when they walk in. Just have a couple of buttons. How did you find us?”
+
+Not everyone will tap it. But trend data matched against footfall, and average order value gets you closer to the truth than a share-of-mentions chart.
+
+‘You Mean People Stop Searching For Things?’
+
+In the Q&A, Katie asked whether traditional rankings will fade and what skills SEOs should build. Steve had little patience for the premise.
+
+“It’s funny how many people say SEO is dead, and I’m like, it is? You mean people stop searching for things? As long as people are searching, we have an opportunity to appear.”
+
+His argument was that the purpose of the work changes, not the work. Location pages still matter because they are a clean citation source.
+
+“We’re not gonna stop creating content simply because they’re not showing listings anymore. We’re gonna create content to be a data source.”
+
+He gave IHOP as an example, where sub-pages under each location for intents such as breakfast delivery, takeout, and waffles often appear as the first cited source when ChatGPT recommends the restaurant. Reviews matter in the same way, on every platform an AI tool draws from and not only on Google.
+
+And he was clear that the Good Buns trick doesn’t replace any of it.
+
+“If you skip traditional SEO and you try to go just to blasting semantic triples across the web, but lack the content on your website to reciprocate, then you’re still missing that foundation.”
+
+His advice for staying relevant was to test something every month and understand what it did.
+
+“Refining your craft and doing tests and experiments, and really understanding what those experiments did, is what’s going to set you apart as a practitioner and eventually, hopefully, as an expert.”
+
+The Boring Work Wins
+
+What I takeaway from this session is that the AI metric to focus on is what an AI agent finds when it checks your business. Not how often you are mentioned, but whether what is said is right, whether your customers are saying the things you want to be known for, and whether more people walked through the door.
+
+None of that shows up on a visibility dashboard, but all of it is within your control.
+
+Catch All 3 Sessions On Demand Now
+
+Sign up for free to watch all the events on demand:
+
+Session 1: What’s Hot, What’s Not: AI Search in 2026 and What to Change for 2027, with Loren Baker, Matt Southern, and Jason Saltzman.
+
+Session 2: Marketing Predictions for 2027 – What Brands Expect and How to Prepare, with Steve Wiideman, Allison Townsend, and Katie Morton.
+
+Session 3: Turning Search Visibility Into Customers, with Kara Kelly, Greg Jarboe, and Katie Morton.
+
+Thank you to Steve Wiideman and Allison Townsend for sharing their insights, and to Uberall for being an event sponsor for session two.
+
+Featured Image: Search Engine Journal
+
+ Category
+ AI Search
+ Local Search
+
+ Add SEJ as a preferred source on Google
+
+ Read Full Bio
+
+ SEJ STAFF 
+ Shelley Walsh 
+ ShelleyWalsh.com
+
+ Shelley Walsh is the Managing Editor at SEJ & produces IMHO, a show where experts offer their opinions on current topics and the Pioneers, a series about the history of SEO on YouTube, she also writes at ShelleyEdits.com 
+
+ The AI Search & SEO News That Matters 
+
+Breaking news and insights to help you lead search strategies.
+
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+
+ Suggested Articles
+
+ How AI Is Changing The Way We Measure Success In Digital Advertising 
+
+ The Triple-P Framework: AI & Search Brand Presence, Perception & Performance 
+
+ The Role Of E-E-A-T In AI Narratives: Building Brand Authority For Search Success 
+
+ The AI Search & SEO News That Matters 
+
+Breaking news and insights to help you lead search strategies.
+
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+
+ Add SEJ as a preferred source on Google
+
+Advertisement
+
+ Alchemer Launches Iris, an AI-Native Customer Feedback Platform 
+
+ The AI Search & SEO News That Matters 
+
+Breaking news and insights to help you lead search strategies.
+
+ By clicking the "Subscribe" button, I agree and accept the privacy policy of Search Engine Journal. 
+
+In a world ruled by algorithms, SEJ brings timely, relevant information for SEOs, marketers, and entrepreneurs to optimize and grow their businesses -- and careers.
+
+ Google News
+
+ LinkedIn
+
+ YouTube
+
+ Facebook
+
+ Twitter
+
+ Bluesky
+
+ Instagram
+
+ Reddit
+
+ Rss
+
+ Add SEJ as a preferred source on Google
+
+ Sections
+
+ News
+
+ SEO
+
+ Paid Media
+
+ Content
+
+ Social Media
+
+ Digital Experience
+
+ WordPress
+
+ Topics
+
+ Link Building
+
+ Local Search
+
+ Mobile Search
+
+ International Search
+
+ Enterprise SEO
+
+ PPC
+
+ Analytics Data
+
+ Reddit
+
+ Resources
+
+ Webinars
+
+ Rundowns
+
+ Library
+
+ E-Books
+
+ SEJ Show
+
+ Google Algorithm Updates
+
+ SEO Conferences
+
+ Advertise
+
+ Advertising on SEJ
+
+ Case Study: B2B SaaS
+
+ Banner Ads
+
+ Company
+
+ Subscribe
+
+ About
+
+ Contact
+
+ Careers
+
+ Privacy Policy
+
+ Do Not Sell My Personal Info
+
+ Copyright © 2027 Search Engine Journal. All rights reserved. Published by Alpha Brand Media.

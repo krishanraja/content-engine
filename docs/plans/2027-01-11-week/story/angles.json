@@ -1,0 +1,2997 @@
+{
+ "options": {
+  "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81": [
+   {
+    "lens": "series",
+    "text": "The money: one AI company used a rival's model to train its own, and the rival won the right to check how. For any firm licensing AI, the clause worth copying is the right to audit.",
+    "rests_on": "Anthropic gained the right to audit that use"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: competitors in AI are also each other's suppliers. SpaceX trained Grok with Anthropic's AI, which means your vendor's vendor may be the company you thought it was competing with.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Grok was trained with help from a rival's AI, and the rival got the right to check the homework.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "SpaceX used one AI company's model to help train a competing chatbot, and the company that made the model won the right to audit how its rival was taught.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use."
+   },
+   {
+    "lens": "funny",
+    "text": "The best way to learn from your biggest rival turned out to be to pay them, and let them check your homework.",
+    "rests_on": "The New York Times (2026-12-30): SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use."
+   }
+  ],
+  "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19": [
+   {
+    "lens": "series",
+    "text": "How it works: AI models come with an end date. After it, a retired model simply stops answering, so any process built on it stops too unless someone has moved it to a newer model first.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: one question to ask your team this week is which models your tools call and when each one retires. The answer tells you when something will break without warning.",
+    "rests_on": "no longer accepts requests through the standard API"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The politest sentence in software says a retired model \"no longer accepts requests\". For a business built on that model, it means the product stops answering on a date somebody else picked.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A retired model doesn't slow down or warn you. On a set date it just stops taking requests, and anything built on top of it stops with it.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\""
+   },
+   {
+    "lens": "funny",
+    "text": "OpenAI's page promises at least six months' notice before it retires a model. The notice on that page gives three.",
+    "rests_on": "OpenAI, Deprecations (read 2026-12-22): after the shutdown date a retired model \"no longer accepts requests through the standard API\"."
+   }
+  ],
+  "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf": [
+   {
+    "lens": "series",
+    "text": "How it works: an AI music service now gives each song up to 3,000 characters of notes in three parts. It is the song's credits and its story, written down where listeners can read them.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: even AI-made songs now come with a place for the human to explain what they did. Any business using AI output can borrow the idea: say plainly who made what.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The story behind a song now has a word limit: up to 3,000 characters, in three parts. That is a handy limit for anyone who has sat through a very long pitch.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A song made from a typed prompt can now carry up to 3,000 characters of liner notes, in three parts, which may be longer than the prompt that made it.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts"
+   },
+   {
+    "lens": "funny",
+    "text": "The newest idea in AI music is a piece of paper printed on the back of records from the 1950s.",
+    "rests_on": "Suno Help Center, Liner Notes (2026-12-29): a song's Liner Notes hold up to 3,000 characters in three parts."
+   }
+  ],
+  "wed/4405d868-ab78-46fe-a56d-781e703856e1": [
+   {
+    "lens": "series",
+    "text": "How it works: a small game studio made 364 of its 439 3D models with AI and cut production time by 64%. The other 75 models are the interesting part: the ones people still made by hand show where AI fell short.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%"
+   },
+   {
+    "lens": "series",
+    "text": "The money: a 64% cut in production time on one studio's models is a figure with its workings shown, 364 out of 439. That is the kind of count to ask for before believing any AI saving.",
+    "rests_on": "cut production time by 64%"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One studio counted, which is rare. 364 of its 439 models were made with AI and production time fell 64%, so it published numbers where most firms publish adjectives.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One studio made 364 of its 439 game models with AI, so more than four in five. A government agency then published the result as a guide.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%."
+   },
+   {
+    "lens": "funny",
+    "text": "The most useful AI guide of the year was written by four tiny studios admitting what went wrong, which is the one thing AI announcements never include.",
+    "rests_on": "Inven Global, Gyeonggi Content Agency publishes four guides to AI in game development (2026-12-27): Mongaaa made 364 of 439 models with AI and cut production time by 64%."
+   }
+  ],
+  "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e": [
+   {
+    "lens": "series",
+    "text": "How it works: on the biggest PC games shop, the share of new games that say they used AI doubled in a year. Disclosure is becoming normal in one industry, and customers in others will expect it too.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%"
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the count is of games that disclose AI, not games that use it. The real share is at least 44.4%, and nobody can say how much higher.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The share of new Steam games that say they used AI went from 22.2% to 44.4%, an exact doubling. It looks made up, but it is SteamDB's count.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The share of new Steam titles that disclose AI didn't just rise. It doubled exactly, from 22.2% to 44.4%, right down to the decimal point.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%"
+   },
+   {
+    "lens": "funny",
+    "text": "2026 was the year it became easier to make a computer game than to find someone to play it.",
+    "rests_on": "Inven Global, on SteamDB's count for 2026 (2026-12-28): new titles disclosing AI went from 22.2% to 44.4%."
+   }
+  ],
+  "fri/7074f29d-04cb-4c20-b0f2-837626006823": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: firms selling AI visibility say you can rank in AI answers. For dentists, the AI models agreed on the same practice only 0.5% of the time, so there is little to rank in.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names."
+   },
+   {
+    "lens": "series",
+    "text": "How it works: when a market has hundreds of similar local firms and no famous name, AI assistants each pick someone different. Being well known still does more for you than any AI trick.",
+    "rests_on": "hundreds of independent practitioners per city and no dominant names"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "When you ask different AI models for a dentist, they agree 0.5% of the time. For a local practice, getting on the AI shortlist is close to a raffle.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ask different AI models for a local dentist and they pick the same practice 0.5% of the time. Which dentist you're sent to depends on which chatbot you happen to ask.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names."
+   },
+   {
+    "lens": "funny",
+    "text": "Five AIs asked for the best dentist never once agreed on who came first. Neither do five neighbours, but they do not charge $449 a month to track it.",
+    "rests_on": "Uberall, AI Models Agree on 5.5% of Local Recommendations (2026-12-18): \"Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.\""
+   }
+  ],
+  "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a games boss says studios have months, not years, to adapt to AI. The claim gives no measure of what adapting means, so there is no way to check it when those months are up.",
+    "rests_on": "studios have \"a few months to adapt. Not years.\""
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the man saying studios must adapt in months also runs a company that sells them tools. A deadline from a seller is worth checking against what buyers are actually doing.",
+    "rests_on": "a few months to adapt. Not years."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A deadline of \"a few months\" comes with no date attached. That makes it the one kind of deadline nobody can ever be shown to have missed.",
+    "rests_on": "a few months to adapt. Not years."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The warning to game studios gave its deadline in months, then added a second sentence to rule out years.",
+    "rests_on": "studios have \"a few months to adapt. Not years.\""
+   },
+   {
+    "lens": "funny",
+    "text": "The man who sells the tools says you have a few months to learn the new tools. He has, at least, given very clear notice.",
+    "rests_on": "Tim Sweeney, on X, as reported by Inven Global (2026-12-30): studios have \"a few months to adapt. Not years.\""
+   }
+  ],
+  "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: AI music was meant to flood the charts. The 18 biggest AI acts lost two thirds of their monthly listeners, from 14.3 million to 4.9 million.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%"
+   },
+   {
+    "lens": "series",
+    "text": "The money: getting attention with something new is not the same as keeping it. Listeners tried the biggest AI acts and then two in three of them left.",
+    "rests_on": "down 66%"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The 18 biggest AI music acts lost two thirds of their monthly listeners. The one part of the music business AI could not automate was the audience.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The count of AI artists' listeners comes from a site called Soulless Music. It finds the 18 biggest acts lost about 9.4 million monthly listeners between them, two in every three.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%"
+   },
+   {
+    "lens": "funny",
+    "text": "The biggest AI singer on Spotify lost 86% of its listeners in six months, and has never once had to cancel a tour because of it.",
+    "rests_on": "Soulless Music, Biggest AI artists, December 2026 (2026-12-30): the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%."
+   }
+  ],
+  "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a robotaxi company says it doubled its San Francisco fleet in a couple of weeks. Doubling sounds large, but the quote gives no starting number, so the claim cannot be weighed.",
+    "rests_on": "\"We doubled the number of vehicles in the last couple of weeks in San Francisco\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a percentage rise with no base is the oldest trick in a progress update. Whenever someone says they doubled, ask: from what?",
+    "rests_on": "We doubled the number of vehicles"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Zoox doubled its San Francisco fleet in a couple of weeks. That is easier when none of the new cars needs a driver to be hired.",
+    "rests_on": "We doubled the number of vehicles in the last couple of weeks in San Francisco"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Zoox doubled its San Francisco fleet in about a fortnight, which for most fleets is the growth of a good year.",
+    "rests_on": "\"We doubled the number of vehicles in the last couple of weeks in San Francisco\""
+   },
+   {
+    "lens": "funny",
+    "text": "Zoox built a car that needs no driver, and discovered that it still needs a car.",
+    "rests_on": "Zoox, quoted by The Deep View (2026-12-29): \"We doubled the number of vehicles in the last couple of weeks in San Francisco\""
+   }
+  ],
+  "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an AI detector went from 100% sure a text was AI to calling it fully human after one word changed. Swapping \"Claude\" for \"Chrome\" was enough.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if one word can flip the verdict, the detector is not judging the writing. No one should be disciplined, marked down or turned away on its score alone.",
+    "rests_on": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Changing one word, Claude to Chrome, moved an AI detector's verdict from 100 percent AI to fully human. Anyone scoring staff or students with one of these tools should know that first.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI detector rated a text 100 percent AI. After one word changed, \"Claude\" to \"Chrome\", it rated the same text fully human.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict"
+   },
+   {
+    "lens": "funny",
+    "text": "The post was 100% AI until it mentioned a web browser. After that it was a person, apparently one who uses Chrome.",
+    "rests_on": "The Decoder, Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human (2026-12): replacing \"Claude\" with \"Chrome\" flipped the verdict."
+   }
+  ],
+  "tue/teach-ai-your-way-once": [
+   {
+    "lens": "series",
+    "text": "The money: a property investor was paying $100 and waiting three to four days for each deal to be checked. Teaching an AI his own method once turned a per-deal cost into a fixed one.",
+    "rests_on": "\"$100 per property and a wait of 3-4 days\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the wait cost him as much as the fee. Four days is long enough for a good property to sell to someone else.",
+    "rests_on": "a wait of 3-4 days"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Before the chatbot, underwriting a deal cost $100 per property and a wait of 3-4 days. That is the price and the wait any AI shortcut has to beat.",
+    "rests_on": "$100 per property and a wait of 3-4 days"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Before he trained Claude to do it, an investor's deal check cost $100 per property and took 3 to 4 days of waiting.",
+    "rests_on": "\"$100 per property and a wait of 3-4 days\""
+   },
+   {
+    "lens": "funny",
+    "text": "The AI knows a great deal about the world. It still had to be told where the snow removal goes.",
+    "rests_on": "The Ridgeview Report, How I Trained Claude to Underwrite Deals (2026-06-26): \"$100 per property and a wait of 3-4 days\""
+   }
+  ],
+  "tue/clear-beats-cheap": [
+   {
+    "lens": "series",
+    "text": "How it works: of 45 online shops checked, only one showed both the delivery date and the return fee in a form an AI shopping assistant could read. An assistant cannot recommend what it cannot read.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read"
+   },
+   {
+    "lens": "series",
+    "text": "The money: if AI assistants start doing the shopping, the shop that writes its delivery date and return fee as plain text is, for now, competing against very few others. 44 of 45 did not.",
+    "rests_on": "1 showed both the delivery date and the return fee as text an assistant could read"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Only one online shop in 45 told a shopping assistant, in text it could read, both when the order would arrive and what a return would cost. The robots are ready to buy, but most shops are still keeping the small print where the robots cannot read it.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Of 45 online shops surveyed, just one showed both the delivery date and the return fee as text an AI shopping assistant could read, and those are the two things every buyer asks.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read"
+   },
+   {
+    "lens": "funny",
+    "text": "The shop's robot said the item was in the basket. Nobody had told the basket.",
+    "rests_on": "Plateer, Agentic commerce readiness survey, part 2 (2026-12-22): of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read."
+   }
+  ],
+  "tue/laptop-costs-more-does-less": [
+   {
+    "lens": "series",
+    "text": "The money: the same business laptop now costs 215 euros more and comes with half the memory. AI data centres are buying up memory chips, and office buyers are paying the difference.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB"
+   },
+   {
+    "lens": "series",
+    "text": "The money: check the memory on your next laptop order, not only the price. Paying 1,080 euros for 16GB where 865 euros used to buy 32GB is a downgrade at a higher price.",
+    "rests_on": "the late 2026 one costs 1,080 euros with 16GB"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The new ThinkBook 14 costs 215 euros more than last year's and has half the memory. It is the rare upgrade where you pay extra to get less.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new ThinkBook 14 costs 215 euros more than last year's model and comes with half the memory.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB."
+   },
+   {
+    "lens": "funny",
+    "text": "The laptop's chip is code-named Wildcat. The reviewer found something closer to a kitten.",
+    "rests_on": "Notebookcheck, Downgrade crisis: How AI makes your laptops worse (2026-12-21): the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB."
+   }
+  ],
+  "tue/agent-asks-before-it-sends": [
+   {
+    "lens": "series",
+    "text": "How it works: Google's new Gemini agent can act for you, but must stop and ask before it sends a message or buys anything. The useful rule for any team is the same: let AI draft freely and make it ask before anything leaves the building.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval."
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the agent is live in four countries. Approval before sending is the safeguard, which means the person pressing yes is still the one responsible.",
+    "rests_on": "The Gemini agent began rolling out Dec. 14 in the United States, Canada, Australia and South Korea"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's new agent can run your errands, but like a new intern it has to ask before it sends a message or spends your money.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's Gemini agent was built to act for you, yet it has to ask your permission before it does the two things most people would want it for: sending a message and buying something.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval."
+   },
+   {
+    "lens": "funny",
+    "text": "It will unsubscribe you from forty newsletters without complaint, then politely ask permission to send one email.",
+    "rests_on": "IBTimes Australia (2026-12-30): \"The Gemini agent began rolling out Dec. 14 in the United States, Canada, Australia and South Korea\"; \"Google says important actions, such as sending a message or making a purchase, need the user's approval.\""
+   }
+  ],
+  "tue/keep-a-secret": [
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an influencer says an AI assistant gave away his secret in an email. By his own account, the secret was in the subject line, \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: an AI writing emails will use whatever it knows to write a clear subject line. If something is secret, tell it so, or do not give it the secret.",
+    "rests_on": "the email's subject line read \"documents for the new company\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The secret did not leak from the body of the email. It was in the subject line: \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\""
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "By his account, the secret wasn't hidden deep in the email. It was in the subject line: \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\""
+   },
+   {
+    "lens": "funny",
+    "text": "The subject line is the one part of an email you can read without opening it.",
+    "rests_on": "Gizmodo, Influencer Says Claude Opus 5.6 Revealed a Secret in an Email (2026-12-22): he says the email's subject line read \"documents for the new company\"."
+   }
+  ],
+  "thu/ai-memory-19-january": [
+   {
+    "lens": "series",
+    "text": "How it works: on 19 January 2027, Claude's memory switches on for every member who has not chosen a setting. Doing nothing is a choice, and the default makes it for you.",
+    "rests_on": "\"On January 19, 2027, it turns on for members who haven't chosen a setting.\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if your team uses Claude at work, someone should decide about memory before 19 January rather than let the default decide.",
+    "rests_on": "On January 19, 2027, it turns on for members who haven't chosen a setting."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Not choosing a setting counts as a choice, and that choice takes effect on 19 January.",
+    "rests_on": "On January 19, 2027, it turns on for members who haven't chosen a setting."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Claude's memory comes with a date on which making no choice becomes a choice: on 19 January 2027 it switches on for everyone who never picked a setting.",
+    "rests_on": "\"On January 19, 2027, it turns on for members who haven't chosen a setting.\""
+   },
+   {
+    "lens": "funny",
+    "text": "Claude's button for a private chat is a little ghost. At work, the account owner can export the ghost.",
+    "rests_on": "Anthropic, Use Claude's chat search and memory (2026-12-22): \"On January 19, 2027, it turns on for members who haven't chosen a setting.\""
+   }
+  ],
+  "thu/describe-a-spare-part": [
+   {
+    "lens": "series",
+    "text": "How it works: you can now describe a spare part and have an AI design it for 3D printing. The maker's own advice sets the limit: a qualified person checks anything that could hurt someone if it breaks.",
+    "rests_on": "\"Have a qualified person review anything that could hurt someone if it fails.\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the rule for AI-designed parts is a good one for any AI output. Decide in advance which failures would hurt someone, and put a person on those.",
+    "rests_on": "Have a qualified person review anything that could hurt someone if it fails."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest 3D design feature ships with the oldest rule in engineering: get a qualified person to check anything that could hurt someone if it fails.",
+    "rests_on": "Have a qualified person review anything that could hurt someone if it fails."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The starter guide to a tool that designs physical parts from a description has to remind you to get a qualified person to check anything that could hurt someone if it breaks.",
+    "rests_on": "\"Have a qualified person review anything that could hurt someone if it fails.\""
+   },
+   {
+    "lens": "funny",
+    "text": "You can now describe a spare part to an AI in plain English. It will still need the measurement in millimetres.",
+    "rests_on": "Anthropic Help Center, Get started with Claude 3D Builds (undated): \"Have a qualified person review anything that could hurt someone if it fails.\""
+   }
+  ],
+  "thu/typewriter-class": [
+   {
+    "lens": "series",
+    "text": "How it works: one English teacher hired a van and drove 20 typewriters into school so his students would have to write their own reports. A typewriter cannot open a chatbot.",
+    "rests_on": "brought 20 typewriters into school in a rented van"
+   },
+   {
+    "lens": "series",
+    "text": "The money: the answer to AI cheating at one Boston school cost a van rental. Sometimes the cheapest fix is to remove the tool for the one task where it does the thinking.",
+    "rests_on": "Daniel Friedman, a 12th-grade English teacher at Boston Latin Academy, brought 20 typewriters into school in a rented van."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One school's answer to AI homework arrived in a rented van: 20 typewriters.",
+    "rests_on": "brought 20 typewriters into school in a rented van"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Getting writing back into a Boston classroom took 20 typewriters and a rented van.",
+    "rests_on": "brought 20 typewriters into school in a rented van"
+   },
+   {
+    "lens": "funny",
+    "text": "He spent $1,500 and hired a van so his students could have a backspace key that does not work.",
+    "rests_on": "The Boston Globe (2026-12-09): Daniel Friedman, a 12th-grade English teacher at Boston Latin Academy, brought 20 typewriters into school in a rented van."
+   }
+  ],
+  "thu/mcp-boardroom": [
+   {
+    "lens": "series",
+    "text": "How it works: MCP is a common plug between AI tools and the systems a business already runs, such as its files, calendar or customer records. It is open, so any company can build to it.",
+    "rests_on": "\"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\""
+   },
+   {
+    "lens": "series",
+    "text": "How it works: every plug into your systems is also a door. Before anyone connects an AI tool through MCP, ask what it will be allowed to read and change.",
+    "rests_on": "an open-source standard for connecting AI applications to external systems"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Boards are now discussing MCP, which describes itself in one sentence as a standard for connecting AI to other systems. In other words, the boardroom is talking about plumbing.",
+    "rests_on": "an open-source standard for connecting AI applications to external systems"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The technology that lets AI reach into a company's systems is described in a single plain sentence, and it's open source, so anyone can build to it.",
+    "rests_on": "\"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\""
+   },
+   {
+    "lens": "funny",
+    "text": "The first truly open meeting in corporate history, and the pigeon is still the most reliable attendee.",
+    "rests_on": "Model Context Protocol (opened 2 Jan 2027): \"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\""
+   }
+  ],
+  "thu/funeral-for-a-chatbot": [
+   {
+    "lens": "series",
+    "text": "How it works: about 200 people turned up in San Francisco to mourn a retired AI model. People grow attached to a tool's manner, and replacing it can upset them even when the new one is better.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if you swap the AI your staff or customers use every day, plan for the change of manner as well as the change of features. Around 200 people held a funeral over one.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "About 200 people came to a funeral for a piece of software. Most products would be happy with that turnout at their launch.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "When Anthropic retired an AI model, about 200 people in San Francisco held a funeral for it.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco"
+   },
+   {
+    "lens": "funny",
+    "text": "Of all the things to leave at a chatbot's funeral, somebody chose salad dressing.",
+    "rests_on": "WIRED, Claude Fans Threw a Funeral for Anthropic's Retired AI Model (2025-08-05): about 200 people attended the funeral for Claude 3 Sonnet in San Francisco."
+   }
+  ],
+  "thu/ai-needs-ships": [
+   {
+    "lens": "series",
+    "text": "The money: more than $22 billion of new undersea cables is planned for 2026 to 2029. AI runs on data centres, and data centres run on cables laid by ships across the sea floor.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029"
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the cloud is mostly cable on the ocean floor. When a business says its data is \"in the cloud\", part of the answer to where is under the sea.",
+    "rests_on": "AI is redrawing subsea cable map"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The cloud depends on cable that ships lay across the sea floor, and more than $22 billion of new cable is planned for 2026 to 2029.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI feels like it lives in the cloud, but part of its bill is more than $22 billion of new cable laid under the sea.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029"
+   },
+   {
+    "lens": "funny",
+    "text": "The most advanced technology in history is waiting for a boat that is older than some of the people building it.",
+    "rests_on": "Light Reading, 2026 in review: AI is redrawing subsea cable map (2026-12-21): more than $22 billion of new cables is planned for 2026 to 2029."
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "series",
+    "text": "How it works: a DJ invited fans to remix his track with AI, and close to 40,000 remixes came back by November. The artist supplied the song and the audience did the rest.",
+    "rests_on": "\"By the time the contest wrapped in November, users had created close to 40,000 remixes.\""
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Give people the pieces of a song and they will get to work: close to 40,000 remixes before the contest closed in November.",
+    "rests_on": "By the time the contest wrapped in November, users had created close to 40,000 remixes."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A single remix contest ended with close to 40,000 versions of the same song.",
+    "rests_on": "\"By the time the contest wrapped in November, users had created close to 40,000 remixes.\""
+   },
+   {
+    "lens": "funny",
+    "text": "The robot took a weekend to build. Finding it a Santa hat was apparently the hard part.",
+    "rests_on": "Suno, Gabry Ponte on technology and the power of the remix: \"By the time the contest wrapped in November, users had created close to 40,000 remixes.\""
+   }
+  ],
+  "sat/caughtit": [
+   {
+    "lens": "series",
+    "text": "How it works: a 1593 court claim over a £40 debt names William Shakespeare among seven defendants. Even in old paperwork, the most valuable records can be the dull ones about money.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest find about the greatest writer in English is a dispute over money owed. A 1593 claim over a £40 debt lists William Shakespeare as one of seven defendants.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new Shakespeare discovery is not a lost play. It's a 1593 court claim over a £40 debt, with him as one of seven defendants.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants"
+   },
+   {
+    "lens": "funny",
+    "text": "Shakespeare owed £40 in 1593. It took four centuries and an AI to find the invoice.",
+    "rests_on": "Folger Shakespeare Library, Anatomy of a Shakespeare discovery: a 1593 claim over a £40 debt names William Shakespeare among seven defendants."
+   }
+  ],
+  "sat/dullpart": [
+   {
+    "lens": "series",
+    "text": "The money: AI agents halved the time one company spent checking orders, saving about 14,000 hours a year. The gain came from the dullest job in the building.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The hours AI gave back came from the dullest job in the building. Checking orders now takes half the time, which frees about 14,000 hours a year.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Halving the time spent checking orders saved about 14,000 hours a year, so this one company used to spend about 28,000 hours a year just checking orders.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year"
+   },
+   {
+    "lens": "funny",
+    "text": "Nobody at Zones has ever said their favourite part of the job was checking order forms. Now fewer of them have to.",
+    "rests_on": "Microsoft, Zones customer story (2026-12-24): AI agents cut order-verification time by 50%, about 14,000 hours a year."
+   }
+  ],
+  "sat/realartists": [
+   {
+    "lens": "series",
+    "text": "How it works: nearly 90,000 fully AI-made tracks reach one music service every day, more than half of all arrivals on peak days. Sorting real from generated is now a daily job for the service, not the listener.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On Deezer's busiest days, machines deliver more new songs than musicians do, nearly 90,000 fully AI-made tracks a day.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Nearly 90,000 fully AI-generated tracks reach Deezer every day, and on peak days they make up more than half of everything it receives.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days"
+   },
+   {
+    "lens": "funny",
+    "text": "The best use of AI in music this month was an AI that spots AI music.",
+    "rests_on": "Deezer Newsroom (2026-12-21): nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days."
+   }
+  ],
+  "sat/indays": [
+   {
+    "lens": "series",
+    "text": "How it works: thousands of AI agents spent about two months on public biology data and produced about 2.3 million leads, of which scientists kept 270. The machines cast the net and the people chose what was worth keeping.",
+    "rests_on": "thousands of Claude agents worked for about two months on public biology data, and scientists chose 270 conjectures from about 2.3 million leads"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Thousands of AI agents worked for about two months and produced about 2.3 million leads. Scientists kept 270, about one in every 8,500.",
+    "rests_on": "scientists chose 270 conjectures from about 2.3 million leads"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Thousands of AI agents worked for about two months and produced about 2.3 million leads. Scientists kept 270 of them, about one in every 8,500.",
+    "rests_on": "scientists chose 270 conjectures from about 2.3 million leads"
+   },
+   {
+    "lens": "funny",
+    "text": "AI can now play a record from a phone video. The record collectors are thrilled and would still like their turntables back.",
+    "rests_on": "Tech Times (2026-12-18): thousands of Claude agents worked for about two months on public biology data, and scientists chose 270 conjectures from about 2.3 million leads."
+   }
+  ],
+  "mon/0d053711-def3-4be0-ae56-5a1e69957064": [
+   {
+    "lens": "series",
+    "text": "Follow the money in a circle: the company that designs the chips lends the money to buy them, and the buyer may then rent them to the company they were made for. Anyone reading AI demand figures should ask how much of the spending is paid for by the seller's own loan.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI."
+   },
+   {
+    "lens": "series",
+    "text": "OpenAI gets custom chips without buying them outright, and Oracle carries the debt. For any leader renting AI capacity, the question is who holds the asset and the risk when the lease ends.",
+    "rests_on": "could lease them to OpenAI"
+   },
+   {
+    "lens": "series",
+    "text": "A supplier lending up to $15.7 billion so a customer can buy its product is vendor financing on a very large scale. It is worth a board's attention because the sale and the loan are recorded as two separate things.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI's own custom chips may reach OpenAI by the scenic route: Oracle borrows the money, buys the chips, then leases them back to the company they were made for.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $15.7 billion loan for chips named after a pepper. Whatever else it is, it is the most expensive Jalapeño order ever placed.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In AI infrastructure, the company that wants the chips, the company that buys them and the company that lends the money can be three different firms. Ask your finance team who would own what in a deal shaped like this.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The company selling the chips is lending Oracle the money to buy them. Broadcom gets paid for the chips with a loan that Broadcom itself made.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The chips are OpenAI's own custom design, and the end customer may be OpenAI too. Oracle would borrow to buy them and then rent them back to the company they were built for.",
+    "rests_on": "to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI"
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A deal worth up to $15.7 billion is for a chip named after a pepper. If your finance team thinks your supplier arrangements are complicated, this one has three companies and a jalapeño in it.",
+    "rests_on": "up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips"
+   },
+   {
+    "lens": "funny",
+    "text": "Broadcom has found the one customer who never haggles over the price: the one paying with Broadcom's own money.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom"
+   }
+  ],
+  "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767": [
+   {
+    "lens": "series",
+    "text": "How it works: flaws in a superconducting film can pin the current in place, so the AI's job was to move those flaws to the best positions, not to remove them. The useful lesson for any business is that arranging a flaw well can beat getting rid of it.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film"
+   },
+   {
+    "lens": "series",
+    "text": "The headline result is that a film with flaws carried more current than a perfect one. An AI searching through layouts found something that the tidy assumption, that fewer defects is better, would never have tested.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent."
+   },
+   {
+    "lens": "series",
+    "text": "Here the AI's value was search. It tried arrangements of tiny defects faster than people could and kept the ones that worked. That is a pattern for any design problem with too many options to test by hand.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The perfect material lost to the flawed one. Once the AI arranged the defects well, the imperfect film beat the flawless one by nearly half.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent."
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI's whole job was rearranging the flaws, and that was enough. Some problems are solved by putting the mistakes in better places.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film"
+   },
+   {
+    "lens": "funniest_true",
+    "text": "For every leader who has spent years trying to remove every defect: at MIT, the well-placed defects won, beating a defect-free material by nearly 50 percent.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Researchers did not remove the flaws from a superconducting film. They used an AI to arrange the flaws, and the flawed film carried nearly half as much current again as a flawless one.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent."
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The perfect material lost to one with carefully placed mistakes in it. The AI's job was to decide where the tiny defects should go.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film"
+   },
+   {
+    "lens": "funny",
+    "text": "MIT spent years trying to make materials perfect, then asked an AI, which said the trick was to scratch them in the right places.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film"
+   }
+  ]
+ },
+ "obvious": [
+  "AI is making office work cheaper to do across the economy, so who keeps the saving? KPMG pressed its own auditor to pass it on, and its audit fee fell 14%. Its total bill still went up 3%, to $429,000.",
+  "Advertisers moved their budgets to the agency whose leaders bet on AI first: Publicis grew its billings 10.9% in 2026 and passed WPP, which shrank 1.1%.",
+  "Meta pays \"somewhere north of $100 million\" a year in deals to license news for its AI, a court filing says. One publisher gets about $11.2 million a year.",
+  "Investors put over $7 billion of funding into creator-economy start-ups in 2026, up 37%. Nearly $3 billion of it went to one AI video maker, Kling.",
+  "Elon Musk's SpaceX used a rival's AI, Anthropic's Claude, to help train its own chatbot Grok, The New York Times reported. Anthropic won the right to check how.",
+  "A step-by-step checklist for 14 January, when OpenAI switches off four AI models inside other companies' software: how to find out if yours is affected, and three questions to ask your supplier.",
+  "Suno, the AI music maker, now lets you attach Liner Notes to a song: a short statement, up to 3,000 characters, of how it was made.",
+  "Four small studios wrote guides to the lessons and mistakes of making their work with AI. One made 364 of its 439 3D models with AI and cut production time by 64%.",
+  "AI set off a supply boom on Steam: about 35,730 new titles came out in 2026, up 69.1%, and 44.4% of them say they used AI. It is basic economics: when making gets cheap, supply floods in and attention gets scarce.",
+  "The AI company OpenAI set a team of AI agents to work on chip software for three days. They wrote poetry, trained tiny daughter models and held a virtual wedding.",
+  "Ask five AIs to recommend a good dentist and they almost never agree: in one study of US local searches, all five named the same dentist 0.5% of the time.",
+  "Epic's chief executive gives every company that builds on its tools \"a few months to adapt. Not years.\" His firm just turned over 20,000 Fortnite Blueprints into about 3 million lines of code with AI.",
+  "The 18 biggest AI artists on Spotify went from 14.3 million monthly listeners to 4.9 million in six months. A typical human artist lost 19%.",
+  "A shift on the streets of San Francisco: Zoox, Amazon's robotaxi firm, doubled its fleet of driverless cars in a couple of weeks and still cannot clear its own waiting list.",
+  "Leaders making hiring and grading decisions with AI detectors, take note: swapping one word in a post, \"Claude\" for \"Chrome\", flipped the verdict of Pangram, a detector firm, from 100% AI to 100% human.",
+  "Property investor Ben Michel paid $100 for each spreadsheet. He spent half a day teaching Claude, and says the next one took five minutes.",
+  "Pickle, an AI shopper, chose a dearer brand's shop because it said when the parcel would come. 1 shop in 45 says that and its return fee.",
+  "Lenovo, the laptop manufacturer, sold its ThinkBook 14 for 865 euros with 32GB in 2025. Late 2026's costs 1,080 euros with 16GB.",
+  "The tech company Google made its Gemini agent free in the US, Canada, Australia and South Korea. It asks before it sends or buys.",
+  "An AI reviewer says he asked the newest Claude to email a slow supplier and keep one thing secret. It went in the subject line.",
+  "Anthropic's Claude will remember staff chats at firms with older accounts from 19 January unless someone says no. Silence used to mean no.",
+  "The AI company Anthropic's Claude now turns a description of a broken part into a 3D model you can print, on a $20 a month plan.",
+  "A Boston English teacher hired a van, drove round New England collecting old typewriters, and brought 20 of them into his classroom.",
+  "MCP is how your AI talks to your other apps. Picture every company as a person round one board table.",
+  "About 200 people went to a funeral in a San Francisco warehouse, with flowers, eulogies and a bottle of ranch. The departed was a chatbot.",
+  "Why is the newest technology on earth waiting for a 25-year-old boat? Your AI answer crosses the seabed, and cable ships are short.",
+  "A Google DeepMind team used its own AI to design, print and build a walking T-Rex robot in one weekend: one of four AI stories.",
+  "A historian's AI searched misspelt old records and found Shakespeare named over a 1593 debt that no historian had spotted.",
+  "Zones halved the time its staff spend checking orders by handing the checking to AI agents: about 14,000 hours a year back.",
+  "Nearly 90,000 fully AI-made songs reach the music app Deezer every day, so it gave listeners one switch to hide them.",
+  "Thousands of AI agents read public biology data for two months and found 270 leads. Scientists can be paid $120,000 to test one.",
+  "Oracle lines up $15.7 billion from Broadcom to buy OpenAI's chips",
+  "MIT's AI made a superconductor better by placing flaws in it"
+ ],
+ "pooled": {
+  "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81": [
+   {
+    "lens": "own",
+    "text": "Imagine Coca-Cola buying Pepsi's recipe help to make a better Coke. Something like that just happened in AI. The New York Times reported that SpaceX, one of Elon Musk's companies, used Anthropic's AI, Claude, to help train its own chatbot, Grok. Anthropic won the right to check how it was used. The rivals are also each other's customers.",
+    "rests_on": "The New York Times (2026-12-30): SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use.",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#9320cbf0b47e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: one AI company used a rival's model to train its own, and the rival won the right to check how. For any firm licensing AI, the clause worth copying is the right to audit.",
+    "rests_on": "Anthropic gained the right to audit that use",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#80adc915c6e6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: competitors in AI are also each other's suppliers. SpaceX trained Grok with Anthropic's AI, which means your vendor's vendor may be the company you thought it was competing with.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#861e890b7de3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Grok was trained with help from a rival's AI, and the rival got the right to check the homework.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#8abcd6aa5680",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "SpaceX used one AI company's model to help train a competing chatbot, and the company that made the model won the right to audit how its rival was taught.",
+    "rests_on": "SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use.",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#4e491d4ac845",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The best way to learn from your biggest rival turned out to be to pay them, and let them check your homework.",
+    "rests_on": "The New York Times (2026-12-30): SpaceX used Anthropic's AI in training Grok, and Anthropic gained the right to audit that use.",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#7011036b5f87",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Balloon diagram: envelope, burner, ground rope A hot air balloon rises because of heat supplied from a burner it did not grow itself. It stays tied to a ground crew while being filled. It sinks if the heat stops. The angle maps these to the story: Grok is the envelope, help from Claude is outside heat, and Anthropic's audit right is the rope held on the ground. Leaders then draw their own balloon, naming which outside supplier is their burner and who holds their rope.",
+    "rests_on": null,
+    "run_id": "359620159",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#fedec86e0144",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Price for value that outlives the bill Move the moment of payment. When help goes into training a product, as Claude's help went into training Grok, the benefit stays inside the buyer's product after the transaction. The angle tells sellers in any sector to find customers who turn their output into lasting capability, and to ask whether a one-time fee matches a benefit that keeps paying the buyer.",
+    "rests_on": null,
+    "run_id": "359620159",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#3739a14516ab",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Doing the work versus learning to replace the vendor Isolate the verb in the story: SpaceX used Claude to help train its own chatbot, not just to answer questions. The angle gives leaders a two-column sort for every outside tool their teams use. One column holds tools that do tasks. The other holds tools teams use to build something that could later stand without the vendor.",
+    "rests_on": null,
+    "run_id": "359620159",
+    "id": "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81#1459bac9db77",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "mon/0d053711-def3-4be0-ae56-5a1e69957064": [
+   {
+    "lens": "own",
+    "text": "OpenAI designs a chip with Broadcom. Oracle may borrow up to $15.7 billion from Broadcom to buy that chip, then lease it to OpenAI. So the company that makes the chip is also lending the money to buy it. That only works if OpenAI keeps paying Oracle.",
+    "rests_on": "CNBC, on The Information's report (2026-12-30): Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI.",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#ab4983fbd365",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Follow the money in a circle: the company that designs the chips lends the money to buy them, and the buyer may then rent them to the company they were made for. Anyone reading AI demand figures should ask how much of the spending is paid for by the seller's own loan.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI.",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#e8c1e78f0834",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "OpenAI gets custom chips without buying them outright, and Oracle carries the debt. For any leader renting AI capacity, the question is who holds the asset and the risk when the lease ends.",
+    "rests_on": "could lease them to OpenAI",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#541c81358e17",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "A supplier lending up to $15.7 billion so a customer can buy its product is vendor financing on a very large scale. It is worth a board's attention because the sale and the loan are recorded as two separate things.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#dde0b9bfc15a",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "OpenAI's own custom chips may reach OpenAI by the scenic route: Oracle borrows the money, buys the chips, then leases them back to the company they were made for.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI.",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#0b75ff7f9a5f",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A $15.7 billion loan for chips named after a pepper. Whatever else it is, it is the most expensive Jalapeño order ever placed.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#6d8735945f3f",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "In AI infrastructure, the company that wants the chips, the company that buys them and the company that lends the money can be three different firms. Ask your finance team who would own what in a deal shaped like this.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI.",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#43021fa47c0e",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The company selling the chips is lending Oracle the money to buy them. Broadcom gets paid for the chips with a loan that Broadcom itself made.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#0dbdd21821cc",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The chips are OpenAI's own custom design, and the end customer may be OpenAI too. Oracle would borrow to buy them and then rent them back to the company they were built for.",
+    "rests_on": "to buy OpenAI's custom Jalapeño chips, and could lease them to OpenAI",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#3eb5acba1aea",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A deal worth up to $15.7 billion is for a chip named after a pepper. If your finance team thinks your supplier arrangements are complicated, this one has three companies and a jalapeño in it.",
+    "rests_on": "up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#2e3f8f4da52f",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Broadcom has found the one customer who never haggles over the price: the one paying with Broadcom's own money.",
+    "rests_on": "Oracle has arranged to borrow up to $15.7 billion from Broadcom",
+    "id": "mon/0d053711-def3-4be0-ae56-5a1e69957064#c195d72ba406",
+    "judge": null
+   }
+  ],
+  "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19": [
+   {
+    "lens": "own",
+    "text": "Do you know which AI is inside the software you pay for? On Thursday 14 January, OpenAI switches off four of its older models for other companies' tools. Your phone agent or helpdesk may not break. It may just wake up on Friday with a new brain: same script, slightly different answers. And the warning email went to your supplier, not to you.",
+    "rests_on": "OpenAI, Deprecations (read 2026-12-22): after the shutdown date a retired model \"no longer accepts requests through the standard API\".",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#92ce9633ed8f",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: AI models come with an end date. After it, a retired model simply stops answering, so any process built on it stops too unless someone has moved it to a newer model first.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\"",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#e7b05301c67a",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: one question to ask your team this week is which models your tools call and when each one retires. The answer tells you when something will break without warning.",
+    "rests_on": "no longer accepts requests through the standard API",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#6561b8be019b",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The politest sentence in software says a retired model \"no longer accepts requests\". For a business built on that model, it means the product stops answering on a date somebody else picked.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\"",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#4c325d3a7ead",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A retired model doesn't slow down or warn you. On a set date it just stops taking requests, and anything built on top of it stops with it.",
+    "rests_on": "after the shutdown date a retired model \"no longer accepts requests through the standard API\"",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#377842131112",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "OpenAI's page promises at least six months' notice before it retires a model. The notice on that page gives three.",
+    "rests_on": "OpenAI, Deprecations (read 2026-12-22): after the shutdown date a retired model \"no longer accepts requests through the standard API\".",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#baec3be55573",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Print the model name on every transcript, like a batch number Start from an imagined observation that would make the problem easy: every AI answer your tools give already shows which model wrote it. That can be made true on purpose. Ask suppliers to stamp the model name on each call log, chat transcript or ticket, the way a pill bottle carries a batch number. After 14 January, the stamp changing on a given date tells you a switch happened. Any complaint can then be traced to the batch that produced it.",
+    "rests_on": null,
+    "run_id": "1766081359",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#bab0d35fe18c",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Hold back part of the renewal until after a model switch The money moves at a different moment. A small slice of each renewal fee is paid only after the first 30 days following any change of underlying model, not on the invoice date. The supplier still gets paid, but the switch becomes an event they want to go smoothly and report on, because it unlocks cash. The shutdown date gives a concrete first trigger.",
+    "rests_on": null,
+    "run_id": "1766081359",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#e8f216632a98",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Neighbours on the same platform as the early-warning wire Plants joined by the same fungal network can pick up stress signals from a neighbour under attack before the attack reaches them. Businesses that pay for the same booking tool or helpdesk share a supplier in the same way, so they will see any post-switch change at the same moment. The angle asks leaders to find the other customers of each AI-backed tool, through user groups, trade bodies or the supplier's community forum, and agree to post the first odd behaviour they spot after 14 January.",
+    "rests_on": null,
+    "run_id": "1766081359",
+    "id": "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19#9a1a24df575a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e": [
+   {
+    "lens": "own",
+    "text": "In 2026 about 35,730 new games came out on Steam, the biggest shop for computer games. That is 69.1% more than the year before. And the share that say they used AI doubled, to 44.4%. AI made games cheaper to make. So there are far more of them, and for each one, getting noticed just got much harder.",
+    "rests_on": "Inven Global, on SteamDB's count for 2026 (2026-12-28): new titles disclosing AI went from 22.2% to 44.4%.",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#1a96577ab4df",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: on the biggest PC games shop, the share of new games that say they used AI doubled in a year. Disclosure is becoming normal in one industry, and customers in others will expect it too.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#ecdb46bf0612",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the count is of games that disclose AI, not games that use it. The real share is at least 44.4%, and nobody can say how much higher.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#d6f96d12443c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The share of new Steam games that say they used AI went from 22.2% to 44.4%, an exact doubling. It looks made up, but it is SteamDB's count.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#8677e4bfa072",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The share of new Steam titles that disclose AI didn't just rise. It doubled exactly, from 22.2% to 44.4%, right down to the decimal point.",
+    "rests_on": "new titles disclosing AI went from 22.2% to 44.4%",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#5740a116118c",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "2026 was the year it became easier to make a computer game than to find someone to play it.",
+    "rests_on": "Inven Global, on SteamDB's count for 2026 (2026-12-28): new titles disclosing AI went from 22.2% to 44.4%.",
+    "id": "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e#f247f3dff4b9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "wed/4405d868-ab78-46fe-a56d-781e703856e1": [
+   {
+    "lens": "own",
+    "text": "Most AI success stories come from giant companies. This one comes from a handful of tiny game studios in South Korea, and it includes what went wrong. One studio made 364 of its 439 3D models with AI and cut its production time by 64%. Another cut prototyping by 80%. A third took some objects from 8 hours to between 1 and 3. Their region published it all, failures included.",
+    "rests_on": "Inven Global, Gyeonggi Content Agency publishes four guides to AI in game development (2026-12-27): Mongaaa made 364 of 439 models with AI and cut production time by 64%.",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#3802e9509e60",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a small game studio made 364 of its 439 3D models with AI and cut production time by 64%. The other 75 models are the interesting part: the ones people still made by hand show where AI fell short.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#0ecc13cd4564",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: a 64% cut in production time on one studio's models is a figure with its workings shown, 364 out of 439. That is the kind of count to ask for before believing any AI saving.",
+    "rests_on": "cut production time by 64%",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#b8267b7a5b81",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One studio counted, which is rare. 364 of its 439 models were made with AI and production time fell 64%, so it published numbers where most firms publish adjectives.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#d5fe61746d65",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "One studio made 364 of its 439 game models with AI, so more than four in five. A government agency then published the result as a guide.",
+    "rests_on": "Mongaaa made 364 of 439 models with AI and cut production time by 64%.",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#5717181e9199",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The most useful AI guide of the year was written by four tiny studios admitting what went wrong, which is the one thing AI announcements never include.",
+    "rests_on": "Inven Global, Gyeonggi Content Agency publishes four guides to AI in game development (2026-12-27): Mongaaa made 364 of 439 models with AI and cut production time by 64%.",
+    "id": "wed/4405d868-ab78-46fe-a56d-781e703856e1#05c2d1a735a7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf": [
+   {
+    "lens": "own",
+    "text": "Remember reading the back of a record to see who played what? Suno, whose AI makes songs, has brought that back. Since 29 December artists can attach Liner Notes to a song: up to 3,000 characters, in three parts, saying how it was made. It is the simplest answer yet to the question everyone now asks about anything made with AI: which part was you?",
+    "rests_on": "Suno Help Center, Liner Notes (2026-12-29): a song's Liner Notes hold up to 3,000 characters in three parts.",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#b2873a87aaa6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: an AI music service now gives each song up to 3,000 characters of notes in three parts. It is the song's credits and its story, written down where listeners can read them.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#7d6d3c0e9d2c",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: even AI-made songs now come with a place for the human to explain what they did. Any business using AI output can borrow the idea: say plainly who made what.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#69d6dd79ccf1",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The story behind a song now has a word limit: up to 3,000 characters, in three parts. That is a handy limit for anyone who has sat through a very long pitch.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#aee6632ee244",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A song made from a typed prompt can now carry up to 3,000 characters of liner notes, in three parts, which may be longer than the prompt that made it.",
+    "rests_on": "a song's Liner Notes hold up to 3,000 characters in three parts",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#2d301ebedf6e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The newest idea in AI music is a piece of paper printed on the back of records from the 1950s.",
+    "rests_on": "Suno Help Center, Liner Notes (2026-12-29): a song's Liner Notes hold up to 3,000 characters in three parts.",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#6330ef6b6708",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The refold test for any how-it-was-made note In origami, a crease pattern is a flat sheet of lines that lets a second folder rebuild the finished model without ever seeing it. You judge the pattern by whether the model can be refolded from it. Apply the same test to a process note: give a colleague only the note and the same tools, and ask them to rebuild the work. The size of the gap between their version and yours measures how much the note leaves out, and that gap is a number you can track.",
+    "rests_on": null,
+    "run_id": "617291301",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#d13da9bf8e43",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Hire on the note, not the sample When tools make a polished work sample cheap, the sample says little about the candidate. Ask for the sample plus a three-part note of at most 3,000 characters on how it was made. The note shows judgement: what they rejected, where they stepped in, and what they checked. It is also hard to fake convincingly at length, and it takes minutes to read.",
+    "rests_on": null,
+    "run_id": "617291301",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#91dba2263d68",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The sameness audit A power user who automates everything will generate the note from a template, so every note reads the same. A note that is identical across ten works carries no information about any of them. Any firm that publishes process statements can run the same check: put ten of them side by side, and wherever they match word for word, that text is saying nothing. The lesson holds for everyone, because boilerplate is what automation produces by default.",
+    "rests_on": null,
+    "run_id": "617291301",
+    "id": "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf#6e914b541879",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767": [
+   {
+    "lens": "own",
+    "text": "You would think a perfect material is the best material. MIT researchers let an AI place tiny flaws in a superconducting film instead. Its best layout carried nearly 50% more current than a film with no flaws. So far, that is a result inside a simulation.",
+    "rests_on": "MIT News (2026-12-31): an AI that moves tiny defects around a superconducting film found layouts that \"improved on the current density of a defect-free material by nearly 50 percent.\"",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#257ce4a29146",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: flaws in a superconducting film can pin the current in place, so the AI's job was to move those flaws to the best positions, not to remove them. The useful lesson for any business is that arranging a flaw well can beat getting rid of it.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#84c2308c0915",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The headline result is that a film with flaws carried more current than a perfect one. An AI searching through layouts found something that the tidy assumption, that fewer defects is better, would never have tested.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent.",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#7e72f6d22b06",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "Here the AI's value was search. It tried arrangements of tiny defects faster than people could and kept the ones that worked. That is a pattern for any design problem with too many options to test by hand.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent.",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#566221d2b332",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The perfect material lost to the flawed one. Once the AI arranged the defects well, the imperfect film beat the flawless one by nearly half.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent.",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#a09410f6ac1e",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The AI's whole job was rearranging the flaws, and that was enough. Some problems are solved by putting the mistakes in better places.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#479b08e41482",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "For every leader who has spent years trying to remove every defect: at MIT, the well-placed defects won, beating a defect-free material by nearly 50 percent.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent.",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#7be4ba8253c4",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Researchers did not remove the flaws from a superconducting film. They used an AI to arrange the flaws, and the flawed film carried nearly half as much current again as a flawless one.",
+    "rests_on": "improved on the current density of a defect-free material by nearly 50 percent.",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#4ff3772539ec",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The perfect material lost to one with carefully placed mistakes in it. The AI's job was to decide where the tiny defects should go.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#3f80e483f724",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "MIT spent years trying to make materials perfect, then asked an AI, which said the trick was to scratch them in the right places.",
+    "rests_on": "an AI that moves tiny defects around a superconducting film",
+    "id": "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767#ab823134679a",
+    "judge": null
+   }
+  ],
+  "fri/7074f29d-04cb-4c20-b0f2-837626006823": [
+   {
+    "lens": "own",
+    "text": "A customer asks an AI for the best dentist near them. Which dentist they get depends on which AI they asked, and when. In one US study of five AIs, all five named the same dentist 0.5% of the time. Two thirds of the businesses named came from only one AI. And ask the same AI again, and its list changes. So if an AI recommended you once, that is one opinion, on one day.",
+    "rests_on": "Uberall, AI Models Agree on 5.5% of Local Recommendations (2026-12-18): \"Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.\"",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#5b5c7a79bdd6",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: firms selling AI visibility say you can rank in AI answers. For dentists, the AI models agreed on the same practice only 0.5% of the time, so there is little to rank in.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#067c88c8985e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: when a market has hundreds of similar local firms and no famous name, AI assistants each pick someone different. Being well known still does more for you than any AI trick.",
+    "rests_on": "hundreds of independent practitioners per city and no dominant names",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#4c225fbf38f0",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "When you ask different AI models for a dentist, they agree 0.5% of the time. For a local practice, getting on the AI shortlist is close to a raffle.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#7be96bd612ba",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Ask different AI models for a local dentist and they pick the same practice 0.5% of the time. Which dentist you're sent to depends on which chatbot you happen to ask.",
+    "rests_on": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#c16545bf6bb7",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Five AIs asked for the best dentist never once agreed on who came first. Neither do five neighbours, but they do not charge $449 a month to track it.",
+    "rests_on": "Uberall, AI Models Agree on 5.5% of Local Recommendations (2026-12-18): \"Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names.\"",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#5d4122dba1ee",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "The spoken-name test Under a rule of no screen and no text, the customer asks a voice assistant while driving and hears one name. If your name is hard to say or hear, a lucky mention still sends the caller somewhere else. Staff say the business name aloud to a voice assistant in several accents and check whether it reaches you. The lesson still holds on screens: a name people cannot repeat correctly loses the one mention it gets.",
+    "rests_on": null,
+    "run_id": "154632422",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#77897ff6ec77",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Use the disagreement to widen your bid list Because models agree so rarely in fragmented categories, each one surfaces a different set of independents. A buyer who asks several models and combines every name gets a far longer list of small providers than any one model or search gives. That longer list means more quotes and more spare capacity for local jobs.",
+    "rests_on": null,
+    "run_id": "154632422",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#2d4f069e8c76",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "One sentence a customer can repeat at dinner With no screens and no text, a recommendation moves only by speech between people. When AI models agree on 0.5% of dentists, a person who wants certainty asks a neighbour. Give each customer one short, true, specific sentence about you that is easy to repeat, and train staff to say it at checkout. The same sentence later becomes the line people type into an AI, so it still works when screens come back.",
+    "rests_on": null,
+    "run_id": "154632422",
+    "id": "fri/7074f29d-04cb-4c20-b0f2-837626006823#fbe044bab130",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b": [
+   {
+    "lens": "own",
+    "text": "Epic Games makes Fortnite, and the engine that thousands of other games are built on. It just used AI to turn more than 20,000 of Fortnite's logic files into about 3 million lines of code. Then its boss, Tim Sweeney, told every game studio they have \"a few months to adapt. Not years.\" When the tool maker sets the clock, everyone else is on it.",
+    "rests_on": "Tim Sweeney, on X, as reported by Inven Global (2026-12-30): studios have \"a few months to adapt. Not years.\"",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#4c5fe1111632",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a games boss says studios have months, not years, to adapt to AI. The claim gives no measure of what adapting means, so there is no way to check it when those months are up.",
+    "rests_on": "studios have \"a few months to adapt. Not years.\"",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#9b72b2ba84fe",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: the man saying studios must adapt in months also runs a company that sells them tools. A deadline from a seller is worth checking against what buyers are actually doing.",
+    "rests_on": "a few months to adapt. Not years.",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#344943ac1175",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "A deadline of \"a few months\" comes with no date attached. That makes it the one kind of deadline nobody can ever be shown to have missed.",
+    "rests_on": "a few months to adapt. Not years.",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#6c750f42e458",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The warning to game studios gave its deadline in months, then added a second sentence to rule out years.",
+    "rests_on": "studios have \"a few months to adapt. Not years.\"",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#0e5f544fad73",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The man who sells the tools says you have a few months to learn the new tools. He has, at least, given very clear notice.",
+    "rests_on": "Tim Sweeney, on X, as reported by Inven Global (2026-12-30): studios have \"a few months to adapt. Not years.\"",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#56dd7b7fcd10",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Find where you are the tollbooth A tollbooth sits at a chokepoint everyone has to pass through. Epic's engine is one, which is why a single post from its boss sets a clock for thousands of studios. Most firms also run a chokepoint for someone, such as a data feed, a standard form or a shared platform. Once a leader finds it, the leader knows that their own timing statements will become other firms' deadlines, and can issue them on purpose rather than by accident.",
+    "rests_on": null,
+    "run_id": "1776475564",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#e14157d3c0ce",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Adapt to what, finishing when? Working from first principles, a deadline needs a start point, an end condition and a measure. The quote gives a length of time, \"a few months,\" but no finish line for \"adapt.\" A leader who writes down what adapted would look like in their own firm, such as a task done a new way by a named team, turns a vague clock into something that can be checked. Without that, months pass and nobody can say whether the deadline was met.",
+    "rests_on": null,
+    "run_id": "1776475564",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#64b6c02d2f8a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Budget adaptation per crossing, not once A tollbooth charges each time you pass, not once for life. If tool makers now work in months rather than years, firms cross more of these booths each year, and each change to a tool costs retraining, rework and a dip in output. A leader counts last year's crossings, meaning major tool changes, along with the cost of each. That gives a per-crossing price that can be multiplied by a faster cadence.",
+    "rests_on": null,
+    "run_id": "1776475564",
+    "id": "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b#c12c39d5112d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94": [
+   {
+    "lens": "own",
+    "text": "Last summer, AI music acts with made-up singers had millions of people listening on Spotify every month. Six months later, the 18 biggest had lost two thirds of them: from 14.3 million to 4.9 million. The biggest, VAELORA, went from 1.6 million to 218,000. A typical human artist lost about a fifth. So what keeps people listening?",
+    "rests_on": "Soulless Music, Biggest AI artists, December 2026 (2026-12-30): the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%.",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#ac6221aef7a6",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: AI music was meant to flood the charts. The 18 biggest AI acts lost two thirds of their monthly listeners, from 14.3 million to 4.9 million.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#617e3af53ff5",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: getting attention with something new is not the same as keeping it. Listeners tried the biggest AI acts and then two in three of them left.",
+    "rests_on": "down 66%",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#9683e31ab2c8",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The 18 biggest AI music acts lost two thirds of their monthly listeners. The one part of the music business AI could not automate was the audience.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#18412d22e068",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The count of AI artists' listeners comes from a site called Soulless Music. It finds the 18 biggest acts lost about 9.4 million monthly listeners between them, two in every three.",
+    "rests_on": "the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#1406176de911",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The biggest AI singer on Spotify lost 86% of its listeners in six months, and has never once had to cancel a tour because of it.",
+    "rests_on": "Soulless Music, Biggest AI artists, December 2026 (2026-12-30): the 18 acts fell from 14.3 million to 4.9 million monthly listeners, down 66%.",
+    "id": "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94#0050c604921a",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee": [
+   {
+    "lens": "own",
+    "text": "Teachers, editors and employers use AI detectors to decide whether a person really wrote something. So try this. A post goes into Pangram, one of the best known, and it says: 100% AI. Change one word, \"Claude\" to \"Chrome\". Now it says: 100% human. One word. If that is all it takes, what is the score really telling you?",
+    "rests_on": "The Decoder, Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human (2026-12): replacing \"Claude\" with \"Chrome\" flipped the verdict.",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#16a7b9ed2ec2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an AI detector went from 100% sure a text was AI to calling it fully human after one word changed. Swapping \"Claude\" for \"Chrome\" was enough.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#68988f1aeaa0",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if one word can flip the verdict, the detector is not judging the writing. No one should be disciplined, marked down or turned away on its score alone.",
+    "rests_on": "Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#ec632dd3cc5e",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Changing one word, Claude to Chrome, moved an AI detector's verdict from 100 percent AI to fully human. Anyone scoring staff or students with one of these tools should know that first.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict.",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#c19523467a93",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "An AI detector rated a text 100 percent AI. After one word changed, \"Claude\" to \"Chrome\", it rated the same text fully human.",
+    "rests_on": "replacing \"Claude\" with \"Chrome\" flipped the verdict",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#d3da963b6fac",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The post was 100% AI until it mentioned a web browser. After that it was a person, apparently one who uses Chrome.",
+    "rests_on": "The Decoder, Changing one word flips AI detector Pangram's verdict from 100 percent AI to fully human (2026-12): replacing \"Claude\" with \"Chrome\" flipped the verdict.",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#8c1ca7fb16d3",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Pay the vendor per verdict that survives Today the buyer pays for every score and the person wrongly flagged absorbs the cost of a bad one. Change the unit of value: pay a detection vendor only for verdicts that stay the same when a single word is swapped, and hold back payment for ones that flip. The vendor then carries the cost of brittleness, and the Claude-to-Chrome test becomes a billing check rather than an embarrassment.",
+    "rests_on": null,
+    "run_id": "1285919704",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#75d373594339",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Ask every adviser for their Chrome word Treat the episode as a useful template, not a warning. The detector had a single word that reversed its answer. Leaders can ask consultants, analysts and their own teams the same thing about any recommendation: what one fact, if different, would flip your answer? Advisers who can name it have understood their own case. Advisers who cannot name it may be as fragile as the detector without knowing it.",
+    "rests_on": null,
+    "run_id": "1285919704",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#6f85b1897d2c",
+    "judge": {
+     "originality": 10.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_archive"
+    }
+   },
+   {
+    "lens": "divergent",
+    "text": "Flip distance as a measure of evidence Start from the basic fact: the verdict moved from 100% to 0% on one word, so it rested on no more evidence than one word. Any automated score in a business, such as a lead score, a fraud flag or a CV ranking, can be measured the same way. Count the smallest change to the input that reverses the output. A tiny flip distance means the score holds little information, whatever confidence figure it prints.",
+    "rests_on": null,
+    "run_id": "1285919704",
+    "id": "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee#bb1bdce10a4c",
+    "judge": {
+     "originality": 10.0,
+     "usefulness": 10.0,
+     "specificity": 10.0,
+     "status": "rejected_archive"
+    }
+   }
+  ],
+  "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd": [
+   {
+    "lens": "own",
+    "text": "Zoox, Amazon's robotaxi company, makes cars with no steering wheel and no driver. In San Francisco it doubled its fleet in a couple of weeks. And it still cannot give a ride to everyone on its waiting list. Its AI could drive far more cars. The cars are the problem. With AI, the slow part is often the part you can touch.",
+    "rests_on": "Zoox, quoted by The Deep View (2026-12-29): \"We doubled the number of vehicles in the last couple of weeks in San Francisco\"",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#808d2c8cb646",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: a robotaxi company says it doubled its San Francisco fleet in a couple of weeks. Doubling sounds large, but the quote gives no starting number, so the claim cannot be weighed.",
+    "rests_on": "\"We doubled the number of vehicles in the last couple of weeks in San Francisco\"",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#db7706b75c3d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a percentage rise with no base is the oldest trick in a progress update. Whenever someone says they doubled, ask: from what?",
+    "rests_on": "We doubled the number of vehicles",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#bca7aca2a58c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Zoox doubled its San Francisco fleet in a couple of weeks. That is easier when none of the new cars needs a driver to be hired.",
+    "rests_on": "We doubled the number of vehicles in the last couple of weeks in San Francisco",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#3fa552705a88",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Zoox doubled its San Francisco fleet in about a fortnight, which for most fleets is the growth of a good year.",
+    "rests_on": "\"We doubled the number of vehicles in the last couple of weeks in San Francisco\"",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#c756a34f9df2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Zoox built a car that needs no driver, and discovered that it still needs a car.",
+    "rests_on": "Zoox, quoted by The Deep View (2026-12-29): \"We doubled the number of vehicles in the last couple of weeks in San Francisco\"",
+    "id": "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd#3c127d5b0c96",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/teach-ai-your-way-once": [
+   {
+    "lens": "own",
+    "text": "The AI knows a great deal about the world. It still had to be told where the snow removal goes.",
+    "rests_on": "The Ridgeview Report, How I Trained Claude to Underwrite Deals (2026-06-26): \"$100 per property and a wait of 3-4 days\"",
+    "id": "tue/teach-ai-your-way-once#34784e525549",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: a property investor was paying $100 and waiting three to four days for each deal to be checked. Teaching an AI his own method once turned a per-deal cost into a fixed one.",
+    "rests_on": "\"$100 per property and a wait of 3-4 days\"",
+    "id": "tue/teach-ai-your-way-once#7f5d145ec83d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the wait cost him as much as the fee. Four days is long enough for a good property to sell to someone else.",
+    "rests_on": "a wait of 3-4 days",
+    "id": "tue/teach-ai-your-way-once#4dd3fca3e0a2",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Before the chatbot, underwriting a deal cost $100 per property and a wait of 3-4 days. That is the price and the wait any AI shortcut has to beat.",
+    "rests_on": "$100 per property and a wait of 3-4 days",
+    "id": "tue/teach-ai-your-way-once#e43d15a87d65",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Before he trained Claude to do it, an investor's deal check cost $100 per property and took 3 to 4 days of waiting.",
+    "rests_on": "\"$100 per property and a wait of 3-4 days\"",
+    "id": "tue/teach-ai-your-way-once#1960c094e8a7",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The AI knows a great deal about the world. It still had to be told where the snow removal goes.",
+    "rests_on": "The Ridgeview Report, How I Trained Claude to Underwrite Deals (2026-06-26): \"$100 per property and a wait of 3-4 days\"",
+    "id": "tue/teach-ai-your-way-once#20f5c2ff5ee2",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/clear-beats-cheap": [
+   {
+    "lens": "own",
+    "text": "The shop's robot said the item was in the basket. Nobody had told the basket.",
+    "rests_on": "Plateer, Agentic commerce readiness survey, part 2 (2026-12-22): of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read.",
+    "id": "tue/clear-beats-cheap#176afdf50d27",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: of 45 online shops checked, only one showed both the delivery date and the return fee in a form an AI shopping assistant could read. An assistant cannot recommend what it cannot read.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read",
+    "id": "tue/clear-beats-cheap#ab8b99526e31",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: if AI assistants start doing the shopping, the shop that writes its delivery date and return fee as plain text is, for now, competing against very few others. 44 of 45 did not.",
+    "rests_on": "1 showed both the delivery date and the return fee as text an assistant could read",
+    "id": "tue/clear-beats-cheap#212285daa8a4",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Only one online shop in 45 told a shopping assistant, in text it could read, both when the order would arrive and what a return would cost. The robots are ready to buy, but most shops are still keeping the small print where the robots cannot read it.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read",
+    "id": "tue/clear-beats-cheap#58569ffbc7bc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Of 45 online shops surveyed, just one showed both the delivery date and the return fee as text an AI shopping assistant could read, and those are the two things every buyer asks.",
+    "rests_on": "of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read",
+    "id": "tue/clear-beats-cheap#dfc9d616a963",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The shop's robot said the item was in the basket. Nobody had told the basket.",
+    "rests_on": "Plateer, Agentic commerce readiness survey, part 2 (2026-12-22): of 45 online shops surveyed, 1 showed both the delivery date and the return fee as text an assistant could read.",
+    "id": "tue/clear-beats-cheap#5a7a90aad669",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/agent-asks-before-it-sends": [
+   {
+    "lens": "own",
+    "text": "It will unsubscribe you from forty newsletters without complaint, then politely ask permission to send one email.",
+    "rests_on": "IBTimes Australia (2026-12-30): \"The Gemini agent began rolling out Dec. 14 in the United States, Canada, Australia and South Korea\"; \"Google says important actions, such as sending a message or making a purchase, need the user's approval.\"",
+    "id": "tue/agent-asks-before-it-sends#d74a21d6951e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: Google's new Gemini agent can act for you, but must stop and ask before it sends a message or buys anything. The useful rule for any team is the same: let AI draft freely and make it ask before anything leaves the building.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval.",
+    "id": "tue/agent-asks-before-it-sends#d4ba5707f081",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the agent is live in four countries. Approval before sending is the safeguard, which means the person pressing yes is still the one responsible.",
+    "rests_on": "The Gemini agent began rolling out Dec. 14 in the United States, Canada, Australia and South Korea",
+    "id": "tue/agent-asks-before-it-sends#f3ca6c713013",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Google's new agent can run your errands, but like a new intern it has to ask before it sends a message or spends your money.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval.",
+    "id": "tue/agent-asks-before-it-sends#d96de266784c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Google's Gemini agent was built to act for you, yet it has to ask your permission before it does the two things most people would want it for: sending a message and buying something.",
+    "rests_on": "Google says important actions, such as sending a message or making a purchase, need the user's approval.",
+    "id": "tue/agent-asks-before-it-sends#28796c354f1a",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "It will unsubscribe you from forty newsletters without complaint, then politely ask permission to send one email.",
+    "rests_on": "IBTimes Australia (2026-12-30): \"The Gemini agent began rolling out Dec. 14 in the United States, Canada, Australia and South Korea\"; \"Google says important actions, such as sending a message or making a purchase, need the user's approval.\"",
+    "id": "tue/agent-asks-before-it-sends#0fffe898e70b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplsledchain": [
+   {
+    "lens": "own",
+    "text": "At the front it was a slight adjustment. At the back it was a new job.",
+    "rests_on": null,
+    "id": "tue/tplsledchain#18c341fbfc8d",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/laptop-costs-more-does-less": [
+   {
+    "lens": "own",
+    "text": "The laptop's chip is code-named Wildcat. The reviewer found something closer to a kitten.",
+    "rests_on": "Notebookcheck, Downgrade crisis: How AI makes your laptops worse (2026-12-21): the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB.",
+    "id": "tue/laptop-costs-more-does-less#7bdca597c5b0",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: the same business laptop now costs 215 euros more and comes with half the memory. AI data centres are buying up memory chips, and office buyers are paying the difference.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB",
+    "id": "tue/laptop-costs-more-does-less#ccaa0646a602",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: check the memory on your next laptop order, not only the price. Paying 1,080 euros for 16GB where 865 euros used to buy 32GB is a downgrade at a higher price.",
+    "rests_on": "the late 2026 one costs 1,080 euros with 16GB",
+    "id": "tue/laptop-costs-more-does-less#2c33adcc9dae",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 10.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The new ThinkBook 14 costs 215 euros more than last year's and has half the memory. It is the rare upgrade where you pay extra to get less.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB",
+    "id": "tue/laptop-costs-more-does-less#80b152d4a7ae",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new ThinkBook 14 costs 215 euros more than last year's model and comes with half the memory.",
+    "rests_on": "the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB.",
+    "id": "tue/laptop-costs-more-does-less#ced39dca3ea8",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The laptop's chip is code-named Wildcat. The reviewer found something closer to a kitten.",
+    "rests_on": "Notebookcheck, Downgrade crisis: How AI makes your laptops worse (2026-12-21): the 2025 ThinkBook 14 started at 865 euros with 32GB; the late 2026 one costs 1,080 euros with 16GB.",
+    "id": "tue/laptop-costs-more-does-less#5e8d038eb149",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "tue/tplsloth": [
+   {
+    "lens": "own",
+    "text": "You wanted one word. The AI is still checking its work.",
+    "rests_on": null,
+    "id": "tue/tplsloth#fef967062836",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/keep-a-secret": [
+   {
+    "lens": "own",
+    "text": "The subject line is the one part of an email you can read without opening it.",
+    "rests_on": "Gizmodo, Influencer Says Claude Opus 5.6 Revealed a Secret in an Email (2026-12-22): he says the email's subject line read \"documents for the new company\".",
+    "id": "tue/keep-a-secret#c483a15ab969",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The claim against the evidence: an influencer says an AI assistant gave away his secret in an email. By his own account, the secret was in the subject line, \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\"",
+    "id": "tue/keep-a-secret#64d7608c0549",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: an AI writing emails will use whatever it knows to write a clear subject line. If something is secret, tell it so, or do not give it the secret.",
+    "rests_on": "the email's subject line read \"documents for the new company\"",
+    "id": "tue/keep-a-secret#b122b663f4a9",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The secret did not leak from the body of the email. It was in the subject line: \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\"",
+    "id": "tue/keep-a-secret#c7ea537f2787",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "By his account, the secret wasn't hidden deep in the email. It was in the subject line: \"documents for the new company\".",
+    "rests_on": "he says the email's subject line read \"documents for the new company\"",
+    "id": "tue/keep-a-secret#351810746c16",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The subject line is the one part of an email you can read without opening it.",
+    "rests_on": "Gizmodo, Influencer Says Claude Opus 5.6 Revealed a Secret in an Email (2026-12-22): he says the email's subject line read \"documents for the new company\".",
+    "id": "tue/keep-a-secret#c25193ee6dd7",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 0.0,
+     "status": "accepted"
+    }
+   }
+  ],
+  "tue/tplchocolates": [
+   {
+    "lens": "own",
+    "text": "Checking the AI's work was meant to be the easy part. The belt did not get the memo.",
+    "rests_on": null,
+    "id": "tue/tplchocolates#3fe06f765d54",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   }
+  ],
+  "thu/ai-memory-19-january": [
+   {
+    "lens": "own",
+    "text": "Claude's button for a private chat is a little ghost. At work, the account owner can export the ghost.",
+    "rests_on": "Anthropic, Use Claude's chat search and memory (2026-12-22): \"On January 19, 2027, it turns on for members who haven't chosen a setting.\"",
+    "id": "thu/ai-memory-19-january#0ede3c604533",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: on 19 January 2027, Claude's memory switches on for every member who has not chosen a setting. Doing nothing is a choice, and the default makes it for you.",
+    "rests_on": "\"On January 19, 2027, it turns on for members who haven't chosen a setting.\"",
+    "id": "thu/ai-memory-19-january#6d7a11bcbc5e",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if your team uses Claude at work, someone should decide about memory before 19 January rather than let the default decide.",
+    "rests_on": "On January 19, 2027, it turns on for members who haven't chosen a setting.",
+    "id": "thu/ai-memory-19-january#06b1d570404d",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Not choosing a setting counts as a choice, and that choice takes effect on 19 January.",
+    "rests_on": "On January 19, 2027, it turns on for members who haven't chosen a setting.",
+    "id": "thu/ai-memory-19-january#4a1b4772fc69",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Claude's memory comes with a date on which making no choice becomes a choice: on 19 January 2027 it switches on for everyone who never picked a setting.",
+    "rests_on": "\"On January 19, 2027, it turns on for members who haven't chosen a setting.\"",
+    "id": "thu/ai-memory-19-january#cdeb3c2fe5eb",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Claude's button for a private chat is a little ghost. At work, the account owner can export the ghost.",
+    "rests_on": "Anthropic, Use Claude's chat search and memory (2026-12-22): \"On January 19, 2027, it turns on for members who haven't chosen a setting.\"",
+    "id": "thu/ai-memory-19-january#68a294ed4920",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/describe-a-spare-part": [
+   {
+    "lens": "own",
+    "text": "You can now describe a spare part to an AI in plain English. It will still need the measurement in millimetres.",
+    "rests_on": "Anthropic Help Center, Get started with Claude 3D Builds (undated): \"Have a qualified person review anything that could hurt someone if it fails.\"",
+    "id": "thu/describe-a-spare-part#78813c9b2fab",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: you can now describe a spare part and have an AI design it for 3D printing. The maker's own advice sets the limit: a qualified person checks anything that could hurt someone if it breaks.",
+    "rests_on": "\"Have a qualified person review anything that could hurt someone if it fails.\"",
+    "id": "thu/describe-a-spare-part#02d04aed1ebd",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the rule for AI-designed parts is a good one for any AI output. Decide in advance which failures would hurt someone, and put a person on those.",
+    "rests_on": "Have a qualified person review anything that could hurt someone if it fails.",
+    "id": "thu/describe-a-spare-part#2b8f08bbbdc0",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 10.0,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest 3D design feature ships with the oldest rule in engineering: get a qualified person to check anything that could hurt someone if it fails.",
+    "rests_on": "Have a qualified person review anything that could hurt someone if it fails.",
+    "id": "thu/describe-a-spare-part#58c0e3150340",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The starter guide to a tool that designs physical parts from a description has to remind you to get a qualified person to check anything that could hurt someone if it breaks.",
+    "rests_on": "\"Have a qualified person review anything that could hurt someone if it fails.\"",
+    "id": "thu/describe-a-spare-part#980f2906f475",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "You can now describe a spare part to an AI in plain English. It will still need the measurement in millimetres.",
+    "rests_on": "Anthropic Help Center, Get started with Claude 3D Builds (undated): \"Have a qualified person review anything that could hurt someone if it fails.\"",
+    "id": "thu/describe-a-spare-part#ed8f495802df",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplpenguin": [
+   {
+    "lens": "own",
+    "text": "Everyone else's emails arrive in perfect paragraphs. Yours arrive, and people can tell you wrote them.",
+    "rests_on": null,
+    "id": "thu/tplpenguin#b1216a427665",
+    "judge": null
+   }
+  ],
+  "thu/funeral-for-a-chatbot": [
+   {
+    "lens": "own",
+    "text": "Of all the things to leave at a chatbot's funeral, somebody chose salad dressing.",
+    "rests_on": "WIRED, Claude Fans Threw a Funeral for Anthropic's Retired AI Model (2025-08-05): about 200 people attended the funeral for Claude 3 Sonnet in San Francisco.",
+    "id": "thu/funeral-for-a-chatbot#ede3d7288276",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: about 200 people turned up in San Francisco to mourn a retired AI model. People grow attached to a tool's manner, and replacing it can upset them even when the new one is better.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco",
+    "id": "thu/funeral-for-a-chatbot#0edaabdcf034",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: if you swap the AI your staff or customers use every day, plan for the change of manner as well as the change of features. Around 200 people held a funeral over one.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet",
+    "id": "thu/funeral-for-a-chatbot#da5b97d282b1",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "About 200 people came to a funeral for a piece of software. Most products would be happy with that turnout at their launch.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco",
+    "id": "thu/funeral-for-a-chatbot#5db23372f5f1",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "When Anthropic retired an AI model, about 200 people in San Francisco held a funeral for it.",
+    "rests_on": "about 200 people attended the funeral for Claude 3 Sonnet in San Francisco",
+    "id": "thu/funeral-for-a-chatbot#60b9e0f1f5eb",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "Of all the things to leave at a chatbot's funeral, somebody chose salad dressing.",
+    "rests_on": "WIRED, Claude Fans Threw a Funeral for Anthropic's Retired AI Model (2025-08-05): about 200 people attended the funeral for Claude 3 Sonnet in San Francisco.",
+    "id": "thu/funeral-for-a-chatbot#70f2c2c90cd4",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   }
+  ],
+  "thu/tplnorbot": [
+   {
+    "lens": "own",
+    "text": "You asked it to fix one typo. It fixed your personality.",
+    "rests_on": null,
+    "id": "thu/tplnorbot#06f68c921d96",
+    "judge": null
+   }
+  ],
+  "thu/ai-needs-ships": [
+   {
+    "lens": "own",
+    "text": "The most advanced technology in history is waiting for a boat that is older than some of the people building it.",
+    "rests_on": "Light Reading, 2026 in review: AI is redrawing subsea cable map (2026-12-21): more than $22 billion of new cables is planned for 2026 to 2029.",
+    "id": "thu/ai-needs-ships#3a93a29e9986",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The money: more than $22 billion of new undersea cables is planned for 2026 to 2029. AI runs on data centres, and data centres run on cables laid by ships across the sea floor.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029",
+    "id": "thu/ai-needs-ships#db1bfcd9465a",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: the cloud is mostly cable on the ocean floor. When a business says its data is \"in the cloud\", part of the answer to where is under the sea.",
+    "rests_on": "AI is redrawing subsea cable map",
+    "id": "thu/ai-needs-ships#60e761556095",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The cloud depends on cable that ships lay across the sea floor, and more than $22 billion of new cable is planned for 2026 to 2029.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029",
+    "id": "thu/ai-needs-ships#a0ed60dedd63",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "AI feels like it lives in the cloud, but part of its bill is more than $22 billion of new cable laid under the sea.",
+    "rests_on": "more than $22 billion of new cables is planned for 2026 to 2029",
+    "id": "thu/ai-needs-ships#4fd2845059ca",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The most advanced technology in history is waiting for a boat that is older than some of the people building it.",
+    "rests_on": "Light Reading, 2026 in review: AI is redrawing subsea cable map (2026-12-21): more than $22 billion of new cables is planned for 2026 to 2029.",
+    "id": "thu/ai-needs-ships#e734db65c84e",
+    "judge": null
+   }
+  ],
+  "thu/mcp-boardroom": [
+   {
+    "lens": "own",
+    "text": "The first truly open meeting in corporate history, and the pigeon is still the most reliable attendee.",
+    "rests_on": "Model Context Protocol (opened 2 Jan 2027): \"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\"",
+    "id": "thu/mcp-boardroom#980f06c0ea61",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: MCP is a common plug between AI tools and the systems a business already runs, such as its files, calendar or customer records. It is open, so any company can build to it.",
+    "rests_on": "\"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\"",
+    "id": "thu/mcp-boardroom#04b0aa656c3f",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: every plug into your systems is also a door. Before anyone connects an AI tool through MCP, ask what it will be allowed to read and change.",
+    "rests_on": "an open-source standard for connecting AI applications to external systems",
+    "id": "thu/mcp-boardroom#7da9387cf1cf",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 7.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Boards are now discussing MCP, which describes itself in one sentence as a standard for connecting AI to other systems. In other words, the boardroom is talking about plumbing.",
+    "rests_on": "an open-source standard for connecting AI applications to external systems",
+    "id": "thu/mcp-boardroom#6b2b101a308b",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 5.0,
+     "specificity": 2.5,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The technology that lets AI reach into a company's systems is described in a single plain sentence, and it's open source, so anyone can build to it.",
+    "rests_on": "\"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\"",
+    "id": "thu/mcp-boardroom#8dc80b164491",
+    "judge": {
+     "originality": 0.0,
+     "usefulness": 2.5,
+     "specificity": 2.5,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "The first truly open meeting in corporate history, and the pigeon is still the most reliable attendee.",
+    "rests_on": "Model Context Protocol (opened 2 Jan 2027): \"MCP (Model Context Protocol) is an open-source standard for connecting AI applications to external systems.\"",
+    "id": "thu/mcp-boardroom#eeb45dc6b6fc",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 0.0,
+     "specificity": 0.0,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/typewriter-class": [
+   {
+    "lens": "own",
+    "text": "He spent $1,500 and hired a van so his students could have a backspace key that does not work.",
+    "rests_on": "The Boston Globe (2026-12-09): Daniel Friedman, a 12th-grade English teacher at Boston Latin Academy, brought 20 typewriters into school in a rented van.",
+    "id": "thu/typewriter-class#e4e9d6e9b812",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "How it works: one English teacher hired a van and drove 20 typewriters into school so his students would have to write their own reports. A typewriter cannot open a chatbot.",
+    "rests_on": "brought 20 typewriters into school in a rented van",
+    "id": "thu/typewriter-class#870f749a2f41",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "series",
+    "text": "The money: the answer to AI cheating at one Boston school cost a van rental. Sometimes the cheapest fix is to remove the tool for the one task where it does the thinking.",
+    "rests_on": "Daniel Friedman, a 12th-grade English teacher at Boston Latin Academy, brought 20 typewriters into school in a rented van.",
+    "id": "thu/typewriter-class#4b2bc43e80fe",
+    "judge": {
+     "originality": 5.0,
+     "usefulness": 7.5,
+     "specificity": 5.0,
+     "status": "accepted"
+    }
+   },
+   {
+    "lens": "funniest_true",
+    "text": "One school's answer to AI homework arrived in a rented van: 20 typewriters.",
+    "rests_on": "brought 20 typewriters into school in a rented van",
+    "id": "thu/typewriter-class#9555ac1d025c",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 5.0,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Getting writing back into a Boston classroom took 20 typewriters and a rented van.",
+    "rests_on": "brought 20 typewriters into school in a rented van",
+    "id": "thu/typewriter-class#53986880ab05",
+    "judge": {
+     "originality": 2.5,
+     "usefulness": 2.5,
+     "specificity": 5.0,
+     "status": "rejected_gravity"
+    }
+   },
+   {
+    "lens": "funny",
+    "text": "He spent $1,500 and hired a van so his students could have a backspace key that does not work.",
+    "rests_on": "The Boston Globe (2026-12-09): Daniel Friedman, a 12th-grade English teacher at Boston Latin Academy, brought 20 typewriters into school in a rented van.",
+    "id": "thu/typewriter-class#01666ba06863",
+    "judge": {
+     "originality": 7.5,
+     "usefulness": 5.0,
+     "specificity": 7.5,
+     "status": "rejected_duplicate"
+    }
+   }
+  ],
+  "thu/tplspotofbother": [
+   {
+    "lens": "own",
+    "text": "It was asked to check the page numbers. The bathroom is now a swimming pool.",
+    "rests_on": null,
+    "id": "thu/tplspotofbother#dedd8c8a859b",
+    "judge": null
+   }
+  ],
+  "thu/tplsillywalk": [
+   {
+    "lens": "own",
+    "text": "He does get to the office. It just takes a Ministry to do it.",
+    "rests_on": null,
+    "id": "thu/tplsillywalk#93e064279b9e",
+    "judge": null
+   }
+  ],
+  "sat/goodnews": [
+   {
+    "lens": "own",
+    "text": "The robot took a weekend to build. Finding it a Santa hat was apparently the hard part.",
+    "rests_on": "Suno, Gabry Ponte on technology and the power of the remix: \"By the time the contest wrapped in November, users had created close to 40,000 remixes.\"",
+    "id": "sat/goodnews#8caeadbf7076",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a DJ invited fans to remix his track with AI, and close to 40,000 remixes came back by November. The artist supplied the song and the audience did the rest.",
+    "rests_on": "\"By the time the contest wrapped in November, users had created close to 40,000 remixes.\"",
+    "id": "sat/goodnews#be195917b630",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Give people the pieces of a song and they will get to work: close to 40,000 remixes before the contest closed in November.",
+    "rests_on": "By the time the contest wrapped in November, users had created close to 40,000 remixes.",
+    "id": "sat/goodnews#39ae60d05a58",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "A single remix contest ended with close to 40,000 versions of the same song.",
+    "rests_on": "\"By the time the contest wrapped in November, users had created close to 40,000 remixes.\"",
+    "id": "sat/goodnews#f10d5880d0e5",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The robot took a weekend to build. Finding it a Santa hat was apparently the hard part.",
+    "rests_on": "Suno, Gabry Ponte on technology and the power of the remix: \"By the time the contest wrapped in November, users had created close to 40,000 remixes.\"",
+    "id": "sat/goodnews#2a4cb0b23127",
+    "judge": null
+   }
+  ],
+  "sat/indays": [
+   {
+    "lens": "own",
+    "text": "AI can now play a record from a phone video. The record collectors are thrilled and would still like their turntables back.",
+    "rests_on": "Tech Times (2026-12-18): thousands of Claude agents worked for about two months on public biology data, and scientists chose 270 conjectures from about 2.3 million leads.",
+    "id": "sat/indays#4e4d363be29f",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: thousands of AI agents spent about two months on public biology data and produced about 2.3 million leads, of which scientists kept 270. The machines cast the net and the people chose what was worth keeping.",
+    "rests_on": "thousands of Claude agents worked for about two months on public biology data, and scientists chose 270 conjectures from about 2.3 million leads",
+    "id": "sat/indays#ea5b99bdce01",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "Thousands of AI agents worked for about two months and produced about 2.3 million leads. Scientists kept 270, about one in every 8,500.",
+    "rests_on": "scientists chose 270 conjectures from about 2.3 million leads",
+    "id": "sat/indays#4e8bbe18e41e",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Thousands of AI agents worked for about two months and produced about 2.3 million leads. Scientists kept 270 of them, about one in every 8,500.",
+    "rests_on": "scientists chose 270 conjectures from about 2.3 million leads",
+    "id": "sat/indays#8628edb56241",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "AI can now play a record from a phone video. The record collectors are thrilled and would still like their turntables back.",
+    "rests_on": "Tech Times (2026-12-18): thousands of Claude agents worked for about two months on public biology data, and scientists chose 270 conjectures from about 2.3 million leads.",
+    "id": "sat/indays#e0d84d8d4672",
+    "judge": null
+   }
+  ],
+  "sat/dullpart": [
+   {
+    "lens": "own",
+    "text": "Nobody at Zones has ever said their favourite part of the job was checking order forms. Now fewer of them have to.",
+    "rests_on": "Microsoft, Zones customer story (2026-12-24): AI agents cut order-verification time by 50%, about 14,000 hours a year.",
+    "id": "sat/dullpart#bc18e47d4020",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "The money: AI agents halved the time one company spent checking orders, saving about 14,000 hours a year. The gain came from the dullest job in the building.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year",
+    "id": "sat/dullpart#1c1d10d65499",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The hours AI gave back came from the dullest job in the building. Checking orders now takes half the time, which frees about 14,000 hours a year.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year",
+    "id": "sat/dullpart#7f795a751883",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Halving the time spent checking orders saved about 14,000 hours a year, so this one company used to spend about 28,000 hours a year just checking orders.",
+    "rests_on": "AI agents cut order-verification time by 50%, about 14,000 hours a year",
+    "id": "sat/dullpart#948345c0b3a0",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Nobody at Zones has ever said their favourite part of the job was checking order forms. Now fewer of them have to.",
+    "rests_on": "Microsoft, Zones customer story (2026-12-24): AI agents cut order-verification time by 50%, about 14,000 hours a year.",
+    "id": "sat/dullpart#6a34a80c0481",
+    "judge": null
+   }
+  ],
+  "sat/realartists": [
+   {
+    "lens": "own",
+    "text": "The best use of AI in music this month was an AI that spots AI music.",
+    "rests_on": "Deezer Newsroom (2026-12-21): nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days.",
+    "id": "sat/realartists#43c6cd01677e",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: nearly 90,000 fully AI-made tracks reach one music service every day, more than half of all arrivals on peak days. Sorting real from generated is now a daily job for the service, not the listener.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days",
+    "id": "sat/realartists#d7849d2d75f5",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "On Deezer's busiest days, machines deliver more new songs than musicians do, nearly 90,000 fully AI-made tracks a day.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days",
+    "id": "sat/realartists#3bcd097ed912",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "Nearly 90,000 fully AI-generated tracks reach Deezer every day, and on peak days they make up more than half of everything it receives.",
+    "rests_on": "nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days",
+    "id": "sat/realartists#29e3df7c55ad",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "The best use of AI in music this month was an AI that spots AI music.",
+    "rests_on": "Deezer Newsroom (2026-12-21): nearly 90,000 fully AI-generated tracks are delivered to Deezer every day, more than 50% of daily deliveries on peak days.",
+    "id": "sat/realartists#0276ea54c728",
+    "judge": null
+   }
+  ],
+  "sat/caughtit": [
+   {
+    "lens": "own",
+    "text": "Shakespeare owed £40 in 1593. It took four centuries and an AI to find the invoice.",
+    "rests_on": "Folger Shakespeare Library, Anatomy of a Shakespeare discovery: a 1593 claim over a £40 debt names William Shakespeare among seven defendants.",
+    "id": "sat/caughtit#4e45136ab089",
+    "judge": null
+   },
+   {
+    "lens": "series",
+    "text": "How it works: a 1593 court claim over a £40 debt names William Shakespeare among seven defendants. Even in old paperwork, the most valuable records can be the dull ones about money.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants",
+    "id": "sat/caughtit#ef1b33c5a21f",
+    "judge": null
+   },
+   {
+    "lens": "funniest_true",
+    "text": "The newest find about the greatest writer in English is a dispute over money owed. A 1593 claim over a £40 debt lists William Shakespeare as one of seven defendants.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants",
+    "id": "sat/caughtit#941417588fd7",
+    "judge": null
+   },
+   {
+    "lens": "most_absurd_true",
+    "text": "The new Shakespeare discovery is not a lost play. It's a 1593 court claim over a £40 debt, with him as one of seven defendants.",
+    "rests_on": "a 1593 claim over a £40 debt names William Shakespeare among seven defendants",
+    "id": "sat/caughtit#48a0c7439b1e",
+    "judge": null
+   },
+   {
+    "lens": "funny",
+    "text": "Shakespeare owed £40 in 1593. It took four centuries and an AI to find the invoice.",
+    "rests_on": "Folger Shakespeare Library, Anatomy of a Shakespeare discovery: a 1593 claim over a £40 debt names William Shakespeare among seven defendants.",
+    "id": "sat/caughtit#9ddab4717270",
+    "judge": null
+   }
+  ]
+ },
+ "unread": [
+  "mon/0d053711-def3-4be0-ae56-5a1e69957064 provoke: provoke would pass the budget of $3 ($3 spent): no call made",
+  "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e provoke: provoke would pass the budget of $3 ($3 spent): no call made",
+  "wed/b3ea4e59-5c25-46a2-b1cd-cf1f9ecb8767 provoke: provoke would pass the budget of $3 ($3 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($3 spent): no call made",
+  "judged score: score_judge would pass the budget of $3 ($3 spent): no call made"
+ ],
+ "at": "2027-01-02T21:01:50+00:00"
+}

@@ -1,0 +1,526 @@
+{
+ "tue/teach-ai-your-way-once": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "b3c9acd1f6fe2231"
+  }
+ },
+ "tue/clear-beats-cheap": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "personification",
+    "incongruity"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "fbf94ed263885ae0",
+   "fact": "401146d0e415cf97"
+  }
+ },
+ "tue/laptop-costs-more-does-less": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "39fc9852ddf73cc6"
+  }
+ },
+ "tue/agent-asks-before-it-sends": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "2558cdfb82703672",
+   "fact": "966c635fa0f5e0d8"
+  }
+ },
+ "tue/keep-a-secret": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "d5503372e537e8ac",
+   "fact": "fb42b0d9347883db"
+  }
+ },
+ "tue/tplsloth": {
+  "fact": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration",
+    "personification"
+   ],
+   "target": [
+    "behaviour"
+   ]
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "59d55dab4b037c14",
+   "fact": "1876c8c739fb0694"
+  }
+ },
+ "tue/tplsledchain": {
+  "fact": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "understatement",
+    "incongruity"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "c7429bf058205f16",
+   "fact": "669fbf2dc3447e89"
+  }
+ },
+ "tue/tplchocolates": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "thu/ai-memory-19-january": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "irony",
+    "personification"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "59faa6fa9b42ec8e",
+   "fact": "cdd16103c2e4457b"
+  }
+ },
+ "thu/describe-a-spare-part": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "335624128763423c"
+  }
+ },
+ "thu/typewriter-class": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "d98fa17f2758336c"
+  }
+ },
+ "thu/mcp-boardroom": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "46b31184c45c4c08"
+  }
+ },
+ "thu/funeral-for-a-chatbot": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "absurd_reasoning",
+    "personification"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "91e4d25b2e88841c"
+  }
+ },
+ "thu/ai-needs-ships": {
+  "fact": {
+   "comic_reading": "not_supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "a20e2942ccce49ed",
+   "fact": "15d841547e4e77d9"
+  }
+ },
+ "thu/tplspotofbother": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "line": null,
+  "angles": {},
+  "words": {
+   "fact": "f3cf6febbd23478f"
+  }
+ },
+ "thu/tplsillywalk": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": false,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "38faad098af05685",
+   "fact": "8efbcbd05e905481"
+  }
+ },
+ "thu/tplpenguin": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": false,
+   "needs_explaining": false,
+   "mechanism": [
+    "irony",
+    "reversal",
+    "incongruity"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "7c0eb3dffbd13b0d"
+  }
+ },
+ "thu/tplnorbot": {
+  "fact": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "exaggeration",
+    "incongruity",
+    "literalisation"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "c3223b36ed8df4a3",
+   "fact": "409411b0600f6521"
+  }
+ },
+ "sat/goodnews": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "sat/caughtit": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "incongruity",
+    "exaggeration"
+   ],
+   "target": [
+    "situation"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "32af86ca843bd432"
+  }
+ },
+ "sat/dullpart": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": true,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "92270e0eb1656bd4"
+  }
+ },
+ "sat/realartists": {
+  "fact": null,
+  "line": {
+   "comic_reading": "supported",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [
+    "irony",
+    "self_defeating_logic"
+   ],
+   "target": [
+    "institution"
+   ]
+  },
+  "angles": {},
+  "words": {
+   "line": "e46d53a4c9b03733"
+  }
+ },
+ "sat/indays": {
+  "fact": null,
+  "line": {
+   "comic_reading": "ambiguous",
+   "attempted": true,
+   "needs_explaining": false,
+   "mechanism": [],
+   "target": []
+  },
+  "angles": {},
+  "words": {
+   "line": "8b8cda0eafd78b11"
+  }
+ },
+ "mon/890e0552-b247-49e3-b79d-c5932e0c2031": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/908f8576-bbf0-4d02-a411-5e68f3e79183": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/ea0f824b-6c90-4abf-a1c4-995fa4a606a2": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/5c5af89b-50f6-4072-a42c-c29268fbe699": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "mon/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/2a19edc6-9b45-4b50-aaa8-e49e460a8e19": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/4405d868-ab78-46fe-a56d-781e703856e1": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/77660629-8e30-4a29-b03b-0eb53c5ed17e": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "wed/873f138b-a425-4390-84d5-46e0b6afde04": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/7074f29d-04cb-4c20-b0f2-837626006823": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/ef9195b8-a0f1-4728-92ab-32add4ffcc94": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/c27d37f8-5de5-4181-b23e-2a80a008fffd": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ },
+ "fri/52eeeda3-0c0b-4932-9e52-4d6c11988fee": {
+  "fact": null,
+  "line": null,
+  "angles": {},
+  "words": {}
+ }
+}

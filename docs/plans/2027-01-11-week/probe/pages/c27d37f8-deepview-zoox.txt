@@ -1,0 +1,172 @@
+Zoox has to catch up to its own demand | The Deep View
+
+Subscribe
+
+Subscribe
+
+Big TechGovernanceHardwarePolicyProductsResearchStartups
+
+Jason Hiner
+Editor-in-Chief
+
+Dec 29, 2026•12:00pm UTC
+Zoox has to catch up to its own demand
+
+Zoox's bet on autonomous vehicles started with a business model as much as an engineering problem: Why sell people a car that sits unused for most of the day when you could build one for ride-hailing and save a ton of resources?
+According to co-founder and CTO Jesse Levinson, Zoox has retired its prototype robotaxis from public roads. The company has hundreds of production robotaxis on the road and plans to have thousands in 2027.
+Levinson spoke with The Deep View about the lessons of launching a robotaxi service, how Zoox is engineering its next vehicles and what it will take to make its business sustainable. This interview has been edited for brevity and clarity.
+Jason Hiner: Why did you decide to build a robotaxi from the ground up rather than retrofit an existing car?
+Jesse Levinson: In 2014, I met my co-founder Tim [Kentley-Klay], and he's the one who had the idea for building a robotaxi from the ground up instead of retrofitting cars.
+What if you weren't constrained by the legacy of a car that had to be driven by a human, and you could instead build something totally new? ... It could be safer. It could have more redundancy. You could put the sensors in all the right places.
+But the second half that blew my mind a little bit was that you could completely change the business model. Instead of selling cars to people who, on average, use them about an hour a day, which is about 4% of the time ... you could build these robotaxis and charge for rides. And that meant that the utilization of these assets would be an order of magnitude higher than you see in cars.
+Jason Hiner: When did Zoox become available to the public in Las Vegas?
+Jesse Levinson: We started off just giving some loop rides out of a little kiosk at Resorts World. Then in August of last year, we launched our app. [Public ride-hailing launched Sept. 10, 2025.] ... We only started off in about five locations in and around the Strip.
+A big milestone was back this August [2026], so a year after our app launch, we were able to start charging for rides.
+Jason Hiner: You've expanded coverage in San Francisco. Why did you pause letting more people off the waitlist?
+Jesse Levinson: We've expanded our geofence in San Francisco to be pretty much the entire city. ... If you are what's called a Zoox Explorer [somebody who's been let off the waitlist], then you can now book a Zoox from almost anywhere to almost anywhere within San Francisco.
+When we did the expansion [this spring] to the eastern third of the city, that really became a useful service. ... We didn't have enough vehicles for the number of people we'd let off the waitlist. ... We doubled the number of vehicles in the last couple of weeks in San Francisco, and we're going to keep doing that until we can satisfy the demand we have with our Zoox Explorers. Then we're going to get back into adding more people off the waitlist as much as we can accommodate.
+We're still going to have the waitlist until we're able to charge for rides because it's a great service. If you make it free and open to everybody, there will be too much demand.
+Jason Hiner: How many vehicles do you have on the road, and where are you expanding?
+Jesse Levinson: Every Zoox [robotaxi] on the road now is a production Zoox, and these are being built out of our factory in Hayward, and we're scaling quickly. We're going to have thousands next year, but right now we're well into the hundreds.
+A little more than half of them are in Las Vegas, but then we have a bunch in San Francisco. We're scaling up in Austin and Miami as well, and then we have much smaller fleets in Los Angeles and Atlanta. ... Those are sort of internal only. We're really excited to be getting ready to open up Austin and Miami to external customers soon.
+Internally we've actually selected a couple dozen cities. We just haven't announced most of them yet. ... [We're] even starting to think about international expansion. [In November, Zoox's CEO announced plans for exploratory testing in Europe and Asia.]
+Jason Hiner: What's different about the production vehicles compared with the prototypes?
+Jesse Levinson: Most of the differences are on the inside. ... The seats are significantly more comfortable. ... We've upgraded the screens and the computers that power the screens, so they're much more responsive. ... Now, if you want to see where you are on a real-time map, you can zoom and pan around.
+There are also just a bunch of hardware upgrades that you will never notice as a customer, but they make the vehicle even safer and more reliable. ... If a component fails, we'd like to be able to finish the mission, still take you to your destination, and then drive the vehicle back to base autonomously, kind of like a commercial jet.
+Jason Hiner: What part of the vehicle's evolution are you most looking forward to?
+Jesse Levinson: Internally, we're working really hard on getting ready for freeway driving. The vehicles on the road right now ... are capable of driving up to 75 miles an hour, and we do that on test tracks, but we haven't yet approved them to drive on actual freeways on public roads.
+We are actually working on the next version of the vehicle, which will look the same pretty much on the outside, but it will have even more redundancy built in. ... Right now, we drive up to 45 miles an hour on public roads. ... If you want to do longer trips ... you really have to add freeways to your mix.
+Jason Hiner: What can you tell us about Zoox's safety record relative to other robotaxi companies?
+Jesse Levinson: Every time we develop a new piece of hardware, a new version of the software, a new deployment, we actually take the time to try to quantify and estimate how many miles the vehicles can drive per collision, per injury, even per fatality. ... Then what we do internally is we set these multipliers, like how many times safer do we need to be than humans?
+I can't compare exactly our internal metrics to other companies. ... Most companies haven't shared all of their internal metrics and forecasts. ... We believe that even by early next year, we'll have driven enough miles that we can start making some really compelling statistical claims about how safe we are compared to humans, and we're going to start sharing that data next year.
+Jason Hiner: How is the challenge of scaling different from the challenge of proving the technology?
+Jesse Levinson: It's no joke to build a company and scale it that quickly in terms of operations ... charging infrastructure, building and maintaining very, very large maps at scale and dealing with world changes.
+For this to be a successful, viable business, we need vastly more robotaxis than people to support them. ... On day one, you have a bunch of people watching [the robotaxi] and supporting it and everything, and then you have to work your way to having dozens and dozens of robotaxis per person that's behind the scenes.
+Jason Hiner: Amazon acquired Zoox in 2020. How does the company fit into Amazon's larger vision?
+Jesse Levinson: When Amazon started talking to us, our first assumption, which was wrong, was that they're probably interested in us because we're building self-driving technology. Maybe they want to use that to move their packages around because they sure deliver a lot of packages.
+What they were really excited about was this idea of getting into this new market, which is moving people around cities. ... They acquired us with that shared long-term vision of let's pull this off and then actually be able to scale it.
+Jason Hiner: What's the path to profitability? Have you set targets?
+Jesse Levinson: I can't share specifics with you in terms of dates, but internally we have goals on ... when we become marginally profitable, meaning within a city that robotaxi operation is paying for itself and making money. Then we still have to pay for all of the R&D, right? All of the headquarters, the training, the models, the simulation. ... We do need tens of thousands of robotaxis to be a profitable company, but again, we have the capacity to build tens of thousands of them, so we have a good roadmap for that.
+Our long-term hope is that ... as we can continue to bring the cost down, that we can actually change people's behaviors. ... If Zoox robotaxis are ubiquitous and really wonderful to use, really, really safe and affordable, then we don't think families are going to need two cars in the long term.
+
+Related
+
+Sabrina Ortiz
+
+Google's AI glasses refine Meta's winning formula
+
+Sabrina Ortiz
+
+AI pins may be more useful to robots than humans
+
+Sabrina Ortiz
+
+Snap Specs put the laptop era on notice
+
+Share article:Copy link
+
+Share on X
+
+Share on LinkedIn
+
+Share on Instagram
+
+Share via Facebook
+
+Zoox has to catch up to its own demand
+ByJason Hiner
+
+•Dec 29, 2026
+•12:00pm UTC
+
+Share article:Copy link
+
+Share on X
+
+Share on LinkedIn
+
+Share on Instagram
+
+Share via Facebook
+
+Zoox's bet on autonomous vehicles started with a business model as much as an engineering problem: Why sell people a car that sits unused for most of the day when you could build one for ride-hailing and save a ton of resources?
+According to co-founder and CTO Jesse Levinson, Zoox has retired its prototype robotaxis from public roads. The company has hundreds of production robotaxis on the road and plans to have thousands in 2027.
+Levinson spoke with The Deep View about the lessons of launching a robotaxi service, how Zoox is engineering its next vehicles and what it will take to make its business sustainable. This interview has been edited for brevity and clarity.
+Jason Hiner: Why did you decide to build a robotaxi from the ground up rather than retrofit an existing car?
+Jesse Levinson: In 2014, I met my co-founder Tim [Kentley-Klay], and he's the one who had the idea for building a robotaxi from the ground up instead of retrofitting cars.
+What if you weren't constrained by the legacy of a car that had to be driven by a human, and you could instead build something totally new? ... It could be safer. It could have more redundancy. You could put the sensors in all the right places.
+But the second half that blew my mind a little bit was that you could completely change the business model. Instead of selling cars to people who, on average, use them about an hour a day, which is about 4% of the time ... you could build these robotaxis and charge for rides. And that meant that the utilization of these assets would be an order of magnitude higher than you see in cars.
+Jason Hiner: When did Zoox become available to the public in Las Vegas?
+Jesse Levinson: We started off just giving some loop rides out of a little kiosk at Resorts World. Then in August of last year, we launched our app. [Public ride-hailing launched Sept. 10, 2025.] ... We only started off in about five locations in and around the Strip.
+A big milestone was back this August [2026], so a year after our app launch, we were able to start charging for rides.
+Jason Hiner: You've expanded coverage in San Francisco. Why did you pause letting more people off the waitlist?
+Jesse Levinson: We've expanded our geofence in San Francisco to be pretty much the entire city. ... If you are what's called a Zoox Explorer [somebody who's been let off the waitlist], then you can now book a Zoox from almost anywhere to almost anywhere within San Francisco.
+When we did the expansion [this spring] to the eastern third of the city, that really became a useful service. ... We didn't have enough vehicles for the number of people we'd let off the waitlist. ... We doubled the number of vehicles in the last couple of weeks in San Francisco, and we're going to keep doing that until we can satisfy the demand we have with our Zoox Explorers. Then we're going to get back into adding more people off the waitlist as much as we can accommodate.
+We're still going to have the waitlist until we're able to charge for rides because it's a great service. If you make it free and open to everybody, there will be too much demand.
+Jason Hiner: How many vehicles do you have on the road, and where are you expanding?
+Jesse Levinson: Every Zoox [robotaxi] on the road now is a production Zoox, and these are being built out of our factory in Hayward, and we're scaling quickly. We're going to have thousands next year, but right now we're well into the hundreds.
+A little more than half of them are in Las Vegas, but then we have a bunch in San Francisco. We're scaling up in Austin and Miami as well, and then we have much smaller fleets in Los Angeles and Atlanta. ... Those are sort of internal only. We're really excited to be getting ready to open up Austin and Miami to external customers soon.
+Internally we've actually selected a couple dozen cities. We just haven't announced most of them yet. ... [We're] even starting to think about international expansion. [In November, Zoox's CEO announced plans for exploratory testing in Europe and Asia.]
+Jason Hiner: What's different about the production vehicles compared with the prototypes?
+Jesse Levinson: Most of the differences are on the inside. ... The seats are significantly more comfortable. ... We've upgraded the screens and the computers that power the screens, so they're much more responsive. ... Now, if you want to see where you are on a real-time map, you can zoom and pan around.
+There are also just a bunch of hardware upgrades that you will never notice as a customer, but they make the vehicle even safer and more reliable. ... If a component fails, we'd like to be able to finish the mission, still take you to your destination, and then drive the vehicle back to base autonomously, kind of like a commercial jet.
+Jason Hiner: What part of the vehicle's evolution are you most looking forward to?
+Jesse Levinson: Internally, we're working really hard on getting ready for freeway driving. The vehicles on the road right now ... are capable of driving up to 75 miles an hour, and we do that on test tracks, but we haven't yet approved them to drive on actual freeways on public roads.
+We are actually working on the next version of the vehicle, which will look the same pretty much on the outside, but it will have even more redundancy built in. ... Right now, we drive up to 45 miles an hour on public roads. ... If you want to do longer trips ... you really have to add freeways to your mix.
+Jason Hiner: What can you tell us about Zoox's safety record relative to other robotaxi companies?
+Jesse Levinson: Every time we develop a new piece of hardware, a new version of the software, a new deployment, we actually take the time to try to quantify and estimate how many miles the vehicles can drive per collision, per injury, even per fatality. ... Then what we do internally is we set these multipliers, like how many times safer do we need to be than humans?
+I can't compare exactly our internal metrics to other companies. ... Most companies haven't shared all of their internal metrics and forecasts. ... We believe that even by early next year, we'll have driven enough miles that we can start making some really compelling statistical claims about how safe we are compared to humans, and we're going to start sharing that data next year.
+Jason Hiner: How is the challenge of scaling different from the challenge of proving the technology?
+Jesse Levinson: It's no joke to build a company and scale it that quickly in terms of operations ... charging infrastructure, building and maintaining very, very large maps at scale and dealing with world changes.
+For this to be a successful, viable business, we need vastly more robotaxis than people to support them. ... On day one, you have a bunch of people watching [the robotaxi] and supporting it and everything, and then you have to work your way to having dozens and dozens of robotaxis per person that's behind the scenes.
+Jason Hiner: Amazon acquired Zoox in 2020. How does the company fit into Amazon's larger vision?
+Jesse Levinson: When Amazon started talking to us, our first assumption, which was wrong, was that they're probably interested in us because we're building self-driving technology. Maybe they want to use that to move their packages around because they sure deliver a lot of packages.
+What they were really excited about was this idea of getting into this new market, which is moving people around cities. ... They acquired us with that shared long-term vision of let's pull this off and then actually be able to scale it.
+Jason Hiner: What's the path to profitability? Have you set targets?
+Jesse Levinson: I can't share specifics with you in terms of dates, but internally we have goals on ... when we become marginally profitable, meaning within a city that robotaxi operation is paying for itself and making money. Then we still have to pay for all of the R&D, right? All of the headquarters, the training, the models, the simulation. ... We do need tens of thousands of robotaxis to be a profitable company, but again, we have the capacity to build tens of thousands of them, so we have a good roadmap for that.
+Our long-term hope is that ... as we can continue to bring the cost down, that we can actually change people's behaviors. ... If Zoox robotaxis are ubiquitous and really wonderful to use, really, really safe and affordable, then we don't think families are going to need two cars in the long term.
+
+Related
+
+Sabrina Ortiz
+
+Google's AI glasses refine Meta's winning formula
+
+Sabrina Ortiz
+
+AI pins may be more useful to robots than humans
+
+Sabrina Ortiz
+
+Snap Specs put the laptop era on notice
+
+Intelligence for the Age of Intelligence
+Get our free, daily newsletter that makes you smarter about AI. Read by 750,000+ from Google, Meta, Microsoft, a16z and more.
+
+Subscribe
+
+About
+Partnerships
+Podcast
+News
+Newsletter
+Subscribe
+
+Privacy Policy
+Terms of Service
+Careers
+Contact Us
+
+Contact Us
+Partnerships
+Careers
+About
+Newsletter
+Podcast
+
+Privacy PolicyTerms of Service
+© 2027 The Deep View.
+
+© 2027 The Deep View.
+
+Big TechGovernanceHardwarePolicyProductsResearchStartups

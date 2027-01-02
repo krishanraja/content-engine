@@ -1,0 +1,139 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did the share of new Steam games disclosing AI double in 2026, from 22.2% to 44.4%?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did the AI-disclosing share of new Steam games double in one year?",
+      "answer": "Because most of the extra games were AI-disclosing ones. On SteamDB's count, games with a disclosure rose from about 4,680 to about 15,860, while games without one rose by only about 3,420. A separate count of Steam's public data, by a Reddit user, shows the same climb, from 24% in 2025 to 40.1% by October 2026.",
+      "evidence": [
+        {
+          "url": "https://www.invenglobal.com/articles/30605/steam-releases-jump-691-in-2026-as-ai-disclosures-triple",
+          "domain": "invenglobal.com",
+          "date": "2026-12-29",
+          "quote": "According to SteamDB, the number of new games that disclosed using AI content more than tripled, from about 4,680 in 2025 to about 15,860 in 2026. Their share of new releases climbed from 22.2% to 44.4%. Over the same period, the number of new games without an AI content disclosure on their store pages rose by about 3,420.",
+          "producer": "SteamDB"
+        },
+        {
+          "url": "https://dexerto.com/gaming/almost-half-of-all-new-steam-games-use-ai-now-3423933",
+          "domain": "dexerto.com",
+          "date": "2026-11-02",
+          "quote": "Across 2024, 13.2% of games disclosed AI-generated content, rising to 24% in 2025. So far in 2026, that figure has reached 40.1%, with October recording the highest monthly percentage in the dataset at 49.9%.",
+          "producer": "Reddit user u/ploz"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The measure is a label developers fill in themselves, so it is not a count of AI use. Dexerto: \"Steam’s disclosures rely on developers reporting it themselves, so undisclosed AI content is not included.\" Valve also reworded the form in January 2026, mid-series. That rewording narrowed what must be declared (PC Gamer: the requirement \"is not concerned with generative AI tools used behind the scenes for efficiency gains\"), which would push the share down, not up, so it does not explain the rise. The two counters also differ (24% against 22.2% for 2025)."
+      },
+      "mechanism_type": "measurement",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why were the extra games so heavily AI-disclosing?",
+      "answer": "Because AI tools cut the cost and time of making a game, and the new volume comes from the cheap, small, high-volume end. Small teams cover art or translation without hiring, and solo developers ship whole games. Games under $5 and developers with ten or more releases disclose AI far more often than pricier games and one-off developers.",
+      "evidence": [
+        {
+          "url": "https://www.invenglobal.com/articles/30605/steam-releases-jump-691-in-2026-as-ai-disclosures-triple",
+          "domain": "invenglobal.com",
+          "date": "2026-12-29",
+          "quote": "Boston Consulting Group's December 9th analysis of Steam store pages found that 46% of games priced under $5 disclosed AI use, compared with 26% of games priced at $20 or more.",
+          "producer": "Boston Consulting Group"
+        },
+        {
+          "url": "https://dexerto.com/gaming/almost-half-of-all-new-steam-games-use-ai-now-3423933",
+          "domain": "dexerto.com",
+          "date": "2026-11-02",
+          "quote": "Those responsible for 10 or more releases in 2026 reported AI use in 68% of their games, compared to 37% among developers with just one release.",
+          "producer": "Reddit user u/ploz"
+        },
+        {
+          "url": "https://newsletter.gamediscover.co/p/ai-usage-and-steam-games-this-is",
+          "domain": "newsletter.gamediscover.co",
+          "date": "2026-12-08",
+          "quote": "a) ‘code helper’ products aren’t going away, and are helping game teams of all sizes iterate and ship faster.",
+          "producer": "GameDiscoverCo"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Big studio games disclose too, so this is not only a novice effect: GamesRadar+ names \"heavy hitters like Crimson Desert, Arc Raiders, and NBA 2K27\". And 80 Level warns that \"the release totals alone don’t tell us how many games used it or how much of the growth it explains.\" The cost saving is shown by examples (one solo game built in \"almost exactly one month\"), not by a measured cost figure."
+      },
+      "mechanism_type": "cost of production",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did cheaper games turn into more Steam releases, rather than staying unreleased?",
+      "answer": "Because Steam's door stayed open while the cost of making fell. Valve reviews AI content by the same rules as any other content, asks only for a disclosure, and applies no curation beyond its recommendation algorithms. Sign-ups through Steam Direct, its self-publishing route, surged so much that Valve's review queue backed up.",
+      "evidence": [
+        {
+          "url": "https://partner.steamgames.com/doc/gettingstarted/contentsurvey",
+          "domain": "partner.steamgames.com",
+          "date": "2027-01-02",
+          "quote": "In our prerelease review, we will evaluate the output of AI generated content in your game the same way we evaluate all non-AI content - including a check that your game meets those promises.",
+          "producer": "Valve"
+        },
+        {
+          "url": "https://store.steampowered.com/news/group/38509069/view/668383205706960120",
+          "domain": "store.steampowered.com",
+          "date": "2026-12-01",
+          "quote": "But hey, Valve decided years ago that its solution to Steam's curation platform would, simply, be no curation at all beyond automated recommendation algorithms, so it at least remains dedicated to the principal.",
+          "producer": "GamesRadar+"
+        },
+        {
+          "url": "https://store.steampowered.com/news/group/4145017/view/696530069632320391",
+          "domain": "store.steampowered.com",
+          "date": "2026-11-30",
+          "quote": "A significant influx in new partner signups via Steam Direct are waiting longer than normal to complete the onboarding process.",
+          "producer": "Valve"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The open door is not new, so on its own it cannot explain a 2026 jump: GamesRadar+ says the release list was \"already difficult to navigate\" when it \"was merely filled with asset flips stitched together by hand\". What changed in 2026 is the cost of making, which points back to Why 2. The $100 cost to publish is named only by GameDiscoverCo, as a possible lever, so the size of the entry fee rests on one source."
+      },
+      "mechanism_type": "platform rule",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has Valve answered with more reviewers and algorithms rather than a higher door?",
+      "answer": "The sources point to a choice, not a stated reason. Valve says it does not want to dictate developers' tools, and it is hiring reviewers and tuning recommendations instead. One outlet argues a ban would only push developers to lie on the form. Why Valve prefers this over a higher fee or stricter rules is not said anywhere.",
+      "evidence": [
+        {
+          "url": "https://www.neoteo.com/en/steams-ai-rules-focus-on-disclosure-not-a-blanket-ban",
+          "domain": "neoteo.com",
+          "date": "2026-10-31",
+          "quote": "At Steam Indie Connect in South Korea on October 27, 2026, Valve representatives said they did not want to dictate which tools developers use, according to Inven Global’s account of the discussion.",
+          "producer": "Valve"
+        },
+        {
+          "url": "https://store.steampowered.com/news/group/4145017/view/696530069632320391",
+          "domain": "store.steampowered.com",
+          "date": "2026-11-30",
+          "quote": "We’re also actively hiring additional staff, working on new tools to make their jobs easier, and exploring other changes to the submission process to increase the likelihood of builds passing review on the first submission.",
+          "producer": "Valve"
+        },
+        {
+          "url": "https://store.steampowered.com/news/group/38509069/view/668383205706960120",
+          "domain": "store.steampowered.com",
+          "date": "2026-12-01",
+          "quote": "An outright ban on AI-generated content would certainly be unrealistic, especially since that would drive many developers to simply lie about their AI use.",
+          "producer": "GamesRadar+"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Valve may yet raise the door: its own post says it is \"exploring other changes to the submission process\", and GameDiscoverCo puts a \"60% chance they add more stringent playtest & functionality rules around submissions\" and a \"30% chance they increase the $100 ‘cost to publish’ on Steam\". Those are guesses, not decisions, so the motive stays unstated."
+      },
+      "mechanism_type": "platform policy",
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The doubling is a production story measured through a narrow label: AI cut the cost of making a game, Steam's open door let the cheap end flood in, and the label counts only the AI content players see, so code help is left out and the true share is likely higher. Two futures split on one assumption. If the cheap end is driven by cost, the monthly share keeps climbing after Valve's stricter review lands; if it is driven by the open door, the share stalls once submissions get harder. SteamDB's monthly AI share after Valve's new submission rules is the signal that separates them.",
+    "open_question": "When almost anyone can make the thing for a fraction of the old cost, is the scarce part now the making or the being found?"
+  }
+}

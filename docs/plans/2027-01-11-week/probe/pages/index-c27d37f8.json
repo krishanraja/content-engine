@@ -1,0 +1,23 @@
+{
+  "https://www.thedeepview.com/articles/zoox-has-to-catch-up-to-its-own-demand": {
+    "file": "c27d37f8-deepview-zoox.txt"
+  },
+  "https://zoox.com/journal/zoox-service-updates-and-expansions": {
+    "file": "c27d37f8-zoox-service-updates.txt"
+  },
+  "https://zoox.com/journal/las-vegas": {
+    "file": "c27d37f8-zoox-las-vegas.txt"
+  },
+  "https://zoox.com/common/files/global-202603-zoox-press-kit-backgrounder.pdf": {
+    "unreadable": "13 MB PDF; no text extractor on this machine"
+  },
+  "https://sfist.com/2026/12/07/amazon-owned-zoox-expands-robotaxi-service-across-san-francisco/": {
+    "file": "c27d37f8-sfist-zoox-sf.txt"
+  },
+  "https://eletric-vehicles.com/zoox/zoox-passes-one-million-riders-doubling-its-count-in-five-months/": {
+    "unreadable": "403 to direct fetch; fetch tool gave only a summary"
+  },
+  "https://techcrunch.com/2026/07/30/zoox-clears-final-federal-hurdle-to-launch-paid-robotaxi-service/": {
+    "unreadable": "403 to direct fetch; fetch tool gave only a summary"
+  }
+}

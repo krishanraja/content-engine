@@ -1,0 +1,276 @@
+AI Models Agree on 5.5% of Local Mentions | Uberall Research
+Skip to main content
+Platform
+Platform
+Latest releases
+Product tours
+Visibility
+GEO Pulse
+Location Data Management
+GEO Studio
+Listings Management
+Locator & Local Pages
+Integrations
+Directories
+Uberall MCP
+New
+Reputation
+Review Management
+AI Review Responses
+AI Bulk Replies
+Sentiment Analysis
+Engagement
+Mobile App
+Social Media Management 
+AI-Powered Chatbot & Message Assistant
+Social Ads
+Social Writer
+The first AI Agent for Location Performance.
+Drive better visibility, engagement and revenue with less manual effort.
+Learn moreLearn more
+Insights & Analytics - Get a Clear View of Your Location Performance
+Drive Revenue
+Back
+Solutions
+Solutions
+Industry
+Hospitality
+Retail
+Finance & Insurance
+Food & Beverage
+Automotive
+EV Charging Stations
+Service Area Business
+Healthcare
+Use case
+'Located in' Listings
+Location Performance Optimization
+Improve AI Visibility
+Fix Inaccurate Listings
+Activate Local Presence
+Turn Searches Into Revenue
+Scale Review Responses
+Team
+Franchise
+Customer Experience Management
+Marketing Teams
+Resellers/Agencies
+Become a partner
+Learn about our partners or become a partner yourself. Becoming an Uberall partner means providing your clients access to our high-value products and solutions.
+Location Performance Optimization (LPO)
+Drive Performance
+BackPricingCustomers
+Resources
+Resources
+All resources
+Insights
+Blogs
+Reports
+Webinars & Podcasts
+Events
+Local Marketing Beat
+Research
+New
+Original data & industry studies
+Topics
+Business Review Management
+Google Marketing
+Local AEO Marketing
+Local Customer Experience
+Local Listings Management
+Local Social Media
+Multi-Location Marketing
+Multi-Location SEO
+Tools
+Audit Your Listings
+AI Visibility Checker
+Location Performance Maturity Assessment
+ Location Marketing Audit
+Local Pages Audit
+Product Tours
+Blogs
+Local Marketing Trends for 2027: Only 19% of Marketers Are Talking About What Will Drive Store Visits Next Year
+Learn moreLearn more
+2027 Local Marketing Trends - Will AI Be Your Biggest Customer? Our Predictions for Multi-Location Brands
+READ THE PREVIEW
+BackContactAcademy
+EN
+DE
+FR
+IT
+ES
+LoginGet your demo
+Resources
+>
+Research
+>
+Cross-Model AI Recommendations
+Local AEO Marketing
+Multi-Location SEO
+AI Models Agree on 5.5% of Local Recommendations
+Katya Shishchenko
+AEO/GEO Analyst at Uberall
+•
+12
+min read
+•
+December 18, 2026
+Share
+Copy link
+Email
+LinkedIn
+X
+Facebook
+Edited bySara Vordermeier
+5.5%
+of AI-recommended businesses appear in all 5 models’ answers
+For any given query, 67% of recommended businesses appear in only one model’s answer
+Table of Content
+TOC link
+Copy link to clipboard
+Abstract
+When a consumer asks an AI model to recommend a local business, they get a list of brand names. When they ask a different AI model the same question, they get a different list. We measured exactly how different those lists are — across 5 models, 6 US industries, and 181,329 data points. A business tracking one model is likely missing what the other 4 tell consumers.
+This study analyzed how much AI models agree — that is, how often they recommend the same businesses for the same question — using data from 6 US verticals covering 7,142 unique businesses. Each question was submitted 50 to 100 times per model to capture how much answers change from one question to the next. The primary metric — per-prompt consensus — measures agreement the way a consumer experiences AI: For one question, how many of the recommended businesses appear in all 5 models’ answers?
+The study revealed that 67% of recommended businesses appear in only one model, and 5.5% appear in all 5. The rest fall somewhere in between — present in 2 to 4 models but never all of them. AI visibility is 5 different recommendation systems, each showing consumers a different version of the set of competitors.
+Key Takeaways5.5% of all the businesses AI models recommend for any given question appear in every model’s answer at the same time.67% of AI-recommended businesses appear in only one model’s answer.0% of AI models name the same business first for the same question in the restaurant, hotels, and dental category.
+5.5% of Businesses Recommended Per Query Appear in All 5 AI Models
+When measured per individual question — the way a consumer experiences AI — only 5.5% of all businesses mentioned across 5 models for that question appeared in every model’s answer simultaneously.
+For each question, we combined each model’s answers across all 50 to 100 repeated runs, then counted how many businesses appeared in every model’s answer to that question. Each prompt was category- and city-specific (“best Mexican restaurants in Los Angeles,” “dentists near me in Chicago”), giving the models the best-possible chance to recommend the same businesses. Even so, in most industries the models recommended almost entirely different ones.
+The overlap between any two models is just as thin. The best case is banking at 33.6%; every other industry falls below 30%. At the other extreme, ChatGPT and Perplexity share just 2.1% of recommended dentists in Chicago.
+Takeaway
+A business tracking its AI visibility through one model — even one that shows it ranking well — is seeing 1 of 5 independent recommendation systems. Single-model monitoring misses the majority of AI recommendations.
+2 Out of 3 AI-Recommended Businesses Are Invisible to Every Other AI
+In the US benchmark, 67% of businesses recommended in response to any individual question appeared in only one model’s answer. The distribution spans the full range: 67% of recommended businesses appear in only one model’s answer, 5.5% appear in all five simultaneously, and the remaining 27.5% appear in 2 to 4 models but never achieve full consensus. These include businesses of all types and sizes; they are whatever each model chose to recommend for that specific question.
+Takeaway
+When 67% of recommended businesses exist in only one model’s answer, competitor recommendations in untracked models stay invisible, along with the models recommending them instead.
+How Much AI Models Agree Depends on Industry, From 10.7% in Banking to 0.5% in Dental
+The strongest predictor of how much AI models agree is how concentrated the industry is. Industries dominated by a few nationally recognized brands show far higher agreement than fragmented ones with hundreds of independent competitors. Geography and question type have less impact.
+Banks show 10.7% agreement — a small number of nationally known institutions gives every model the same short list to draw from. Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names. Geography, question type, and market density all matter less than how concentrated the competitive set is.
+The full breakdown across US industries is as follows:
+ Industry
+ Share of Businesses That Appear in All 5 Models to the Same Question
+Banks
+10.7%
+Grocery
+9.9%
+Hotels
+4.2%
+Beauty
+4.1%
+Restaurants
+2.3%
+Dental
+0.5%
+‍
+Averaging the 6 industry figures gives 5.3%. The study’s reported 5.5% is slightly higher because it weights each prompt equally rather than each industry equally, which is the more precise approach, since some industries had more prompts than others.
+What about Europe? A separate study of 3 European markets — UK, Germany, and France — tested 2 to 3 AI models rather than 5. Even with that smaller comparison set, where agreement is mathematically easier to achieve, the same structural pattern appears: Concentrated categories show higher cross-model agreement; fragmented categories show near-zero overlap. The European fragmentation rates are comparable to — and in some categories exceed — those in the US benchmark, confirming that cross-model disagreement is not a US-specific phenomenon.
+Takeaway
+The business case for AI visibility monitoring depends on the category. In concentrated industries like banking, the priority is rank position across models — which model recommends the brand first. In fragmented industries like dental, restaurants, and beauty retail, where AI models agree on around 4% of businesses, the priority is maintaining broad, consistent business data across the signals AI models draw from, paired with multi-model monitoring to identify specific gaps.
+AI Models Agree on the No. 1 Recommendation 0% of the Time in Half of the Industries
+Even when AI models mention some of the same businesses, they cannot agree on which one to recommend first. Across 6 US industries, the pattern splits into 3 tiers.
+In the restaurants, hotels, and dental categories, top-1 agreement is 0%, meaning no 5 models name the same business first for the same question.
+Grocery and beauty retail show partial consensus at 27.3% and 16.7% — roughly 1 in 4 and 1 in 6 queries produce the same top recommendation across models.
+Banks stand apart at 55.6%. It’s the only industry where more than 50% of all queries produce a consistent number-1 recommendation across models, a direct result of the small number of nationally dominant institutions that define the competitive set.
+When measured per individual prompt — the way a single consumer experiences AI — the hotel industry shows 4.2% agreement, consistent with other fragmented categories. When measured at the study level, pooled across all hotel-related prompts with different intents (“best boutique hotel,” “hotels near the airport,” “most affordable hotel downtown”), agreement rises to 9.2%. This means the same hotel brands tend to surface across different question types even when no single prompt produces full consensus. 
+Despite that higher study-level figure, top-1 agreement remains 0%; the same brands appear across question types, but no 5 models agree on which brand to recommend first.
+Takeaway
+Even in industries where consensus is relatively high, rank position is unstable across models. A business that one AI consistently ranks first may be ranked third — or absent — in another. For brands in concentrated categories, tracking which model recommends them in which position matters as much as tracking whether they appear at all.
+Each AI Model Has a Distinct Recommendation Personality
+The 5 AI models tested do not simply disagree at random. Each one follows a distinct pattern in how it selects and ranks businesses.
+ChatGPT is the most concentrated. It picks a small set of businesses and repeats them consistently across runs. It concentrates its recommendations more heavily than any other model — when ChatGPT recommends, it returns the same few businesses again and again.
+Gemini draws from a wide pool of well-established, widely listed local businesses — returning a greater variety of names across all its runs than ChatGPT or Perplexity. But within any single query, Gemini concentrates nearly as heavily as ChatGPT: a wide pool of businesses overall, with a small number dominating each individual answer.
+Perplexity recommends the fewest total businesses but distributes its recommendations the most evenly among them — fewer picks, but no single dominant winner per query.
+Claude produces the most varied recommendation set per individual query, surfacing more unique businesses within a single answer than any other model. Its recommendations show the lowest cross-model overlap of the five: A business Claude consistently recommends is less likely to appear in ChatGPT’s or Gemini’s answers than a business those 2 models share with each other.
+Grok occupies a consistent middle position across all US industries — it’s neither the most expansive nor the most concentrated. Its recommendation concentration scores (Gini 0.522–0.624) fall between Gemini and ChatGPT at the high end and Perplexity at the low end. For the restaurant category, Grok’s pattern suggests it draws on a different mix of signals than the other models, which is consistent with its known emphasis on social media and real-time web content. Its recommendations overlap partially with both ChatGPT and Gemini without aligning closely with either.
+Within any given prompt, a small number of businesses absorb the majority of each model’s recommendations — a winner-take-most pattern that appears across all 6 US industries. Concentration is measured by Gini coefficient, computed per model and averaged across the 5, where 0 means all businesses are recommended equally and 1 means one business receives every recommendation. Restaurants show the highest concentration (mean Gini 0.650), Dental the lowest (0.447), with Beauty retail (0.604), Hotels (0.599), Grocery (0.579), and Banks (0.570) between those poles. 
+Each model concentrates heavily on a small set of preferred businesses per query, but the preferred set differs between models. Even in dental — the most distributed category, with a Gini coefficient of 0.447 — recommendations are far from evenly spread. Across all industries, being recommended is only the first barrier; being recommended consistently is a separate and harder one.
+Takeaway
+ChatGPT, Gemini, Perplexity, and Claude each appear to draw on different signals and produce different competitor sets. Understanding which businesses each model favors, and what they have in common, is the starting point for improving position.
+Cross-Model Disagreement Persists Regardless of Question Type or Geography
+A separate study submitted 16 different question types (182,430 queries) across 5 industries (dining, vets, beauty, legal, auto services) and 4 US cities to 3 AI models. The difference between the most-agreed and least-agreed question type is under 4 percentage points. Urban and suburban markets show no meaningful difference, with 1.4% agreement versus 1.0%. AI models disagree regardless of how the question is asked or where the market is.
+Takeaway
+Multi-model monitoring is a continuous requirement — the disagreement between models does not shrink with a more specific question or a different market.
+Measuring AI Visibility Across Models
+The findings point to 4 things you can act on.
+Audit AI visibility across models, not just one. A business tracking 1 model is missing what the other 4 tell consumers. The starting point is identifying which models recommend it, which recommend its competitors, and where the gaps are.
+Match the monitoring strategy to the industry. In concentrated industries like banking, competitors appear across models — the priority is rank position. In fragmented industries like dental, restaurants, and auto services, AI models pick different businesses entirely. The priority is consistent business data across the sources AI models reference, paired with monitoring to identify specific gaps.
+Track rank position, not just presence. Being mentioned by an AI model is different from being its top recommendation. In several industries, the same brands appear across models but no 5 models agree on which brand to recommend first.‍
+Plan for ongoing monitoring, not a one-time audit. The disagreement between models does not shrink with different question types or geographies; it is built into how each model selects businesses. But a brand’s position within each model is not fixed. Ongoing monitoring shows how position changes and whether a competitor is gaining ground.
+Methodology
+Data source: 6 AI visibility studies conducted between April and September 2026. Each study submitted structured questions to AI models via direct API calls, extracted business mentions from responses, and normalized and deduplicated them for analysis.
+Measurement period: April–September 2026
+Sample size: 181,329 data points across 6 verticals, 4 markets, and 5 models, covering 7,142 unique businesses across the US.
+Models tested: ChatGPT, Gemini, Claude, Grok, and Perplexity. Each question was asked 50 to 100 times per model to account for variation in AI responses.
+Prompts tested: Prompts were category- and city-specific, designed to represent how a real consumer would ask for a local business recommendation.
+Analysis approach: All findings are correlational, not causal. The study measures how much AI models agree on which businesses to recommend — not why any business appears, and not what consumers do after seeing the recommendation.
+Key metric: Per-prompt consensus — the share of businesses recommended by all five AI models simultaneously, for a given question, averaged across all prompts in the study.
+Limitations: The study tests models available during the collection period (April–September 2026). Model versions evolved across the 6-month window; within-study comparisons minimize this risk, as each individual study was conducted over a shorter window. The six-month collection window partially spans seasonal variation; a longer observation period could produce slightly different estimates.
+Katya Shishchenko
+•
+AEO/GEO Analyst at Uberall
+Katya Shishchenko is an AEO/GEO Analyst at Uberall, where she focuses on AI visibility analytics — studying how AI-driven discovery systems represent businesses in local search through structured experimentation and measurement frameworks. Her work includes designing experiments to identify retrieval and citation patterns in AI assistants and developing benchmarks to measure visibility consistency across locations, verticals, and brands. Katya brings over 15 years of marketing and SEO experience, including roles as a marketing consultant, SEO strategist, and head of marketing communications.
+Get in touchGet in touch
+Get in touch
+Copy link to clipboard
+Continue reading
+Related Articles
+Multi-Location SEO
+Local AEO Marketing
+How Do “LLM Connections” Actually Work When You Can’t Actually Submit Your Business Data?
+No listings platform submits data directly to ChatGPT or Perplexity, or any AI tool for that matter. Here’s how AI data sources actually work to influence your LLM visibility.
+Read blog postRead blog post
+Multi-Location SEO
+Local AEO Marketing
+AI Search “Indexing”: Why AI Models Miss Business Locations That Google Indexes Just Fine
+How search indexing works for Google and AI models — and what multi-location brands need to do to appear in both.
+Read blog postRead blog post
+Local AEO Marketing
+Local Listings Management
+AI Search Optimization for Multi-Location Businesses — What We Learned from 11,705 AI Responses
+AI search engines are reshaping how customers find local businesses. Here’s what multi-location brands need to optimize — and measure — to stay visible and recommended in AI-generated answers.
+Read blog postRead blog post
+Multi-Location SEO
+Local SEO vs Organic SEO: The Ranking Factors Aren’t the Same, But AI Search Needs Both Before It Recommends You
+Local SEO and organic SEO have always run on different ranking factors. AI search doesn't pick a side — it reads both before deciding whether to recommend you.
+Read blog postRead blog post
+PreviousPrevious
+NextNext
+Footer
+newsletter
+Get the latest Uberall research
+Want to see how this data applies to your locations? Talk to us →
+Ask AI for a summary of this Uberall page
+USA
+455 Market St, Ste 1940 PMB 832194 San Francisco, CA 94105 USA
+Join 10,000+ marketers staying ahead of local search, AI, and multi-location innovation
+Company
+About
+Careers
+AI Information
+Whistleblower
+Community
+Events
+News & Press
+COMPARE
+Birdeye
+Chatmeter
+Moz Local
+Partoo
+Peec AI
+PinMeTo
+Profound
+Rio SEO
+Soci
+Synup
+Yext
+Using Uberall
+Academy
+Developer hub
+Legal
+Imprint
+Privacy Notice
+Cookie Settings
+Terms & Conditions
+Trust Center
+© Uberall Inc. {{year}}
+SOC 2 certified

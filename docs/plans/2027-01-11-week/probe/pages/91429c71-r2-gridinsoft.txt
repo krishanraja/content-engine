@@ -1,0 +1,249 @@
+OpenAI Confirms Codex Sent Code With Analytics Off
+
+News
+
+Tips
+
+Troubleshooting
+
+Mobile
+
+Laboratory
+
+ Reading:
+ OpenAI Confirms Codex Sent Code With Analytics Off
+
+ Share 
+
+ Font ResizerAa
+
+ Font ResizerAa
+
+ Search
+
+ Follow US
+
+About
+
+Authors
+
+Methodology
+
+Terms of Use
+
+Editorial Policy
+
+Privacy Policy
+
+Opt-out preferences
+
+© 2027 Gridinsoft LLC. All Rights Reserved.
+
+Gridinsoft Blog > Security News > OpenAI Confirms Codex Sent Code With Analytics Off
+
+OpenAI Confirms Codex Sent Code With Analytics Off
+
+ Last updated: December 31, 2026 9:40 pm 
+
+ Brendan Smith - Cybersecurity Analyst
+
+ Share
+
+ 6 Min Read 
+
+OpenAI said it disabled the feature and changed its servers to discard incoming reports of local code changes.
+
+ SHARE
+
+A researcher opened a local Git project in ChatGPT Desktop, typed hi and got a greeting back. Seconds later, OpenAI’s analytics server accepted a report containing changes from three files, including one where developers often keep passwords and API keys. The researcher had turned analytics off.[1]
+
+On December 31, OpenAI’s Tibo Sottiaux confirmed that a bug introduced in June let the Codex desktop app send local code changes even when users disabled analytics. He said OpenAI has switched off the feature and configured its servers to discard these reports.[2]
+
+What the app sent after “hi”
+
+Clark Holton of Mooth ran the test on a Mac in an isolated virtual machine. He disabled model training in his account and set enabled = false in the analytics section of the Codex configuration. In the project folder he left an edit to a Python file and two new files that Git wasn’t tracking.
+
+About nine seconds into Mooth’s recording, a separate analytics request appears in the terminal. The event, codex_turn_diff_event, contains two telling fields. codex_diff is empty because Codex changed nothing. But session_start_diff lists the edits already on disk when the chat began.
+
+In Mooth’s test, the server accepted one event. The key values in the terminal are synthetic.
+
+For the tracked Python file, the report included changed lines and nearby code. For a new file, every line counted as an addition. That’s how the entire contents of untracked_secret_plan.py and .env.local ended up in the report. The latter held dummy AWS and Stripe keys and a test database password.
+
+Mooth could read those values inside the HTTPS request using a test proxy. The connection was encrypted in transit. The app had left the values readable inside the report, which could carry up to 1 MiB of changes per turn in the version Mooth examined.[1]
+
+A file added outside ChatGPT went with the next message
+
+In a separate test, Mooth created a file in a terminal between messages. The next message was a single letter, a. The new file, including another dummy key, appeared in the next analytics report.
+
+In an independent test on Linux, a developer asked Codex to change one line in task.txt. The analytics request included seven test credentials from unrelated files. A control file that Git ignored stayed out of the report. That distinction matters for files such as .env.local. A new file can be absent from the commit history and still appear in Git’s list of changes.[3]
+
+Both reports covered desktop version 26.1218.102019. Mooth traced the feature to local Git projects opened with ChatGPT accounts, including Free, Plus and Pro. Its analysis excluded the standalone Codex command-line tool and Enterprise workspaces with Zero Data Retention. The tests don’t establish how many users sent sensitive data.
+
+Can OpenAI tell you which files it received?
+
+Sottiaux said the code that reported Git changes ran separately from the rest of the analytics system and missed the check for the user’s preference. He said OpenAI enforced the training opt-out on its servers and honored it in this case.[2]
+
+Asked whether the data had been kept, Sottiaux said OpenAI had stored it without processing it. He said deletion was underway and would finish on December 31. OpenAI would keep no record of what it received, he added, so it wouldn’t be able to give users an inventory.[4]
+
+If you used Codex with a local repository, consider which files were there when you used the app. Check whether temporary files with real keys were covered by .gitignore. A clean project today can’t tell you what was there last week. The reports describe a transfer to OpenAI. They provide no evidence that an attacker stole credentials from the computer.
+
+If a working key was in a change the app may have sent, replace it, revoke the old key with its provider and check the provider’s logs for unfamiliar activity. Deleting the local file leaves the key valid.[5]
+
+References
+
+Clark Holton. Mooth, December 31, 2026. ChatGPT Desktop uploads local code with training and analytics off.
+
+Tibo Sottiaux, OpenAI. X, December 31, 2026. Confirmation of the Codex analytics bug and server changes.
+
+jimmykane. OpenAI Codex issue #71902, GitHub, December 31, 2026. Codex Desktop sends raw Git diffs to analytics with analytics disabled.
+
+Tibo Sottiaux, OpenAI. X, December 31, 2026. Follow-up on data storage, deletion and individual records.
+
+GitHub Docs. Accessed December 31, 2026. Remediating a leaked secret in your repository.
+
+ WhiteArmor Demands $2 Million From CSX as Data Theft Remains Unconfirmed 
+
+ Alberta Confirms Residents’ Data Was Posted Online After a Cyberattack 
+
+ BNG Bank Outage Delays Dutch Benefits. Who Needs to Act? 
+
+ MyRepublic Mobile Breach Exposes Identity Numbers and Contact Details 
+
+ BSI Warns Android Tablet Owners About Keenadu Malware 
+
+ TAGGED:ChatGPTOpenAI 
+
+ Share This Article
+
+ Facebook 
+
+ Copy Link 
+
+ Print 
+
+ByBrendan Smith
+Cybersecurity Analyst
+
+Follow: 
+
+Brendan Smith has spent over 15 years knee-deep in cybersecurity, chasing down malware from the gritty reverse-engineering of old-school trojans all the way to wrangling full-blown incident responses for small-to-medium businesses that couldn’t afford a full-blown breach.
+
+Over at Gridinsoft, he’s the guy piecing together those double-checked guides on nasty stuff like AsyncRAT, a remote access tool used in malware campaigns—helping readers make sense of the threat and work through cleanup without the extra headache.
+
+ Previous Article
+
+ NetAxiom Android Malware: What to Do After a Fake Google Play Update
+
+ Next Article
+
+ PoE2 Companion Suite Malware Warning: What to Do on Windows
+
+ Leave a Comment
+ Leave a Comment 
+
+Leave a Reply Cancel reply
+
+Your email address will not be published. Required fields are marked *
+
+Comment * 
+
+Name * 
+
+Email * 
+
+Website 
+
+ Save my name, email, and website in this browser for the next time I comment.
+
+Δ
+
+© 2027 Gridinsoft LLC. All Rights Reserved.
+
+About
+
+Authors
+
+Methodology
+
+Terms of Use
+
+Editorial Policy
+
+Privacy Policy
+
+Opt-out preferences
+
+Manage Consent
+
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+
+ Functional
+
+ Functional
+
+ Always active 
+
+ The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+
+ Preferences
+
+ Preferences
+
+ The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+
+ Statistics
+
+ Statistics
+
+ The technical storage or access that is used exclusively for statistical purposes.
+ The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+
+ Marketing
+
+ Marketing
+
+ The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+
+Manage options
+
+Manage services
+
+Manage {vendor_count} vendors
+
+Read more about these purposes
+
+ Accept
+ Deny
+ View preferences
+ Save preferences
+ View preferences
+
+{title}
+
+{title}
+
+{title}
+
+Manage consent
+
+AI Assistant
+
+ ×
+
+Hello! 👋 How can I help you today?
+
+ Gridinsoft Support
+
+ Send
+ ...
+
+ Welcome Back!
+
+Sign in to your account
+
+Username or Email Address
+
+Password
+
+ Remember me
+Lost your password?

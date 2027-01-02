@@ -1,0 +1,330 @@
+Anthropic targeted in holiday AI hack that stole Google code | Mashable
+ The Mashable 101
+ Creator Hub
+ Tech
+ Science
+ Life
+ Social Good
+ Entertainment
+ Deals
+ Shopping
+ Games
+ Search
+ Cancel
+ Search Result
+ The Mashable 101
+ Creator Hub
+ Tech
+ Apps & Software
+ Artificial Intelligence
+ Cybersecurity
+ Cryptocurrency
+ Mobile
+ Smart Home
+ Social Media
+ Tech Industry
+ Transportation
+ All Tech
+ Science
+ Space
+ Climate Change
+ Environment
+ All Science
+ Life
+ Family & Parenting
+ Health & Wellness
+ Sex, Dating & Relationships
+ Sleep
+ Careers
+ Mental Health
+ All Life
+ Social Good
+ Activism
+ Gender
+ LGBTQ
+ Racial Justice
+ Sustainability
+ Politics
+ All Social Good
+ Entertainment
+ Games
+ Movies
+ Podcasts
+ TV Shows
+ Watch Guides
+ All Entertainment
+ SHOP THE BEST
+ Laptops
+ Budget Laptops
+ Dating Apps
+ Sexting Apps
+ Hookup Apps
+ VPNs
+ Robot Vaccuums
+ Robot Vaccum & Mop
+ Headphones
+ Speakers
+ Kindles
+ Gift Guides
+ Mashable Choice
+ Mashable Selects
+ All Sex, Dating & Relationships
+ All Laptops
+ All Headphones
+ All Robot Vacuums
+ All VPN
+ All Shopping
+ Games
+ Product Reviews
+ Adult Friend Finder
+ Bumble Premium
+ Tinder Platinum
+ Kindle Paperwhite
+ PS5 vs PS5 Slim
+ All Reviews
+ All Shopping
+ Deals
+ Newsletters
+ Series
+ Look Up
+ Good Connection: Uplifting stories for a digital age
+ Say More
+ In My Bag
+ Mashable's Best: E-readers, robovacs, laptops, earbuds, smart home and more
+ Trending Now
+ Ranked
+ Gift Ideas For Everyone On Your List
+ Hype Test
+ Breakup Week
+ Mashable Selects
+ Top creators, ranked
+ All Series
+ VIDEOS
+ Mashable Shows
+ All Videos
+ Home
+ >
+ Tech
+Hackers targeted Anthropic in Christmas AI breach that exposed Google code
+Dario Amodei wrote on X that Anthropic avoided being breached and confirmed the company would step up security.
+  By 
+ Alex Perry
+Alex Perry
+Tech Reporter
+ Alex Perry is a tech reporter at Mashable who primarily covers video games and consumer tech. Alex has spent most of the last decade reviewing games, smartphones, headphones, and laptops, and he doesn’t plan on stopping anytime soon. He is also a Pisces, a cat lover, and a Kansas City sports fan. Alex can be found on Bluesky at yelix.bsky.social.
+ Read Full Bio
+  on 
+December 31, 2026
+ Share on Facebook
+ Share on Twitter
+ Share on Flipboard
+ It's a matter of luck, Amodei said.
+ Credit: VCG/VCG via Getty Images
+While the world was celebrating Christmas, an unknown entity compromised and stole "copies of code" from two of Google's frontier AI models. In a blog post, Google stated that the successful breach was part of a wider campaign to hack leading AI companies.
+Now, Reuters has confirmed that Claude maker Anthropic was also in the crosshairs of the attack, which took place on Dec. 24 and 25. The unknown attackers exploited a Google employee's credentials and pilfered code from Gemini 4 Hydrogen and Gemini 4 Carbon, per Google. 
+In a statement on X, Anthropic CEO Dario Amodei said that Anthropic "avoided being compromised in this week's attacks," adding that "who resists an attack and who falls prey to one can involve a lot of luck, and we know that our security needs to get much, much stronger in the near future."
+ You May Also Like
+ SEE ALSO:
+ Anthropic launches Claude Opus 5.6 with new, stricter safeguards
+ This Tweet is currently unavailable. It might be loading or has been removed.
+Reuters could not confirm if other leading frontier labs like OpenAI and Meta were impacted as well.
+Amodei has repeatedly called for stronger safeguards around artificial intelligence, even if it slows the pace of AI development.
+"I continue to believe that democracies must stay ahead of autocracies in AI development, but I agree with critics who say that having a lead is pointless if IP and models can simply be stolen," Amodei said. "I believe the right response is to greatly ramp up our investment in security, even if it slows down model development."
+ Mashable Light Speed
+Want more out-of-this world tech, space and science stories?
+Sign up for Mashable's weekly Light Speed newsletter.
+ Loading...
+ Sign Me Up
+ Use this instead
+ By clicking Sign Me Up, you confirm you are 16+ and agree to our Terms of Use and Privacy Policy.
+Thanks for signing up!
+Who was behind the hack?
+It must be emphasized that nobody knows yet who perpetrated this hack, and there doesn't seem to be any public evidence pointing in any particular direction. In the recent past, AI companies have accused China of theft and of sophisticated model distillation campaigns, and it's possible that's what Amodei was hinting at when he referenced "autocracies" in his statement. But, to be clear, there is no reason at this time to believe China had anything to do with what happened over Christmas.
+In October, OpenAI revealed that it had caught a Saudi national placing a listening device inside its offices, referring the incident to the FBI for investigation.
+ This Tweet is currently unavailable. It might be loading or has been removed.
+Why does this matter?
+President Donald Trump has been reluctant to introduce new government regulations around AI for fear of falling behind China and other countries in the AI arms race. As Amodei said in his statement on X, having a head start on AI development may not matter if other countries can simply steal or distill the latest AI models developed by AI companies in the United States.
+Related Stories
+Google, Meta, and TikTok lose bid to block social media law
+Google doubles Gemini API rates as AI-assisted coding costs surge
+Claude can now save your passwords and sign in automatically. Be very careful about allowing that.
+ This Tweet is currently unavailable. It might be loading or has been removed.
+Earlier in December, President Trump said the U.S. would use existing laws to deal with AI-related issues, and during the week of Christmas, Trump declined to sign a bill regulating the sale of American AI chips abroad.
+Powerful AI models can also pose serious cybersecurity risks, be used to develop dangerous viruses or bacteria, or power autonomous weapons systems.
+ SEE ALSO:
+ Avian flu, drone swarms, and mass surveillance included in Anthropic's safety report
+Finally, the state of the AI industry also has wider effects on the economy overall.
+Want more tech and digital culture news delivered to your inbox daily or sent straight to your device? Sign up for Mashable's Top Stories newsletter or get Mashable push alerts today.
+ Topics
+ Artificial Intelligence
+ Cybersecurity
+ Google
+ Politics
+ Anthropic
+Alex Perry
+Tech Reporter
+Alex Perry is a tech reporter at Mashable who primarily covers video games and consumer tech. Alex has spent most of the last decade reviewing games, smartphones, headphones, and laptops, and he doesn’t plan on stopping anytime soon. He is also a Pisces, a cat lover, and a Kansas City sports fan. Alex can be found on Bluesky at yelix.bsky.social.
+Recommended For You
+ DoorDash cyberattack: How to check if your data was exposed
+A breach-tracking site says the leak includes about 274 million unique email addresses.
+ 12/08/2026
+ By Chance Townsend 
+ Anthropic just took steps to protect Claude's feelings. Here's what that means.
+Anthropic just updated its Usage Policy to protect its AI models from humans.
+ 10/11/2026
+ By Phil Clark 
+ Anthropic expands text watermarking to older Claude versions beginning November 3
+This isn't the first time Anthropic has issued a watermark, but the latest iteration will apply to Mythos 5, Opus 4.7, Opus 4.6, and Sonnet 4.6.
+ 11/01/2026
+ By Phil Clark 
+ Anthropic forges ahead with IPO roadshow, eyes $1.4 trillion valuation
+Will Anthropic's IPO suffer from investor concerns about the AI boom?
+ 11/10/2026
+ By Matt Binder 
+ Anthropic Claude down: Why it said it was unable to authenticate code
+Some users are having trouble logging in.
+ 11/13/2026
+ By Stan Schroeder 
+Trending on Mashable
+ Microsoft AI CEO's predictions for 2027 are straight out of science fiction (and that should frighten you)
+Mustafa Suleyman has made some bold predictions for 2027. To science fiction fans, some of them will sound a little familiar.
+ 12/30/2026
+ By Timothy Beck Werth 
+ NYT Connections hints today: Clues, answers for January 1, 2027
+Everything you need to solve 'Connections' #1300.
+ 01/01/2027
+ By Mashable Team 
+ Wordle today: Answer, hints for January 2, 2027
+Here are some tips and tricks to help you find the answer to "Wordle" #2023.
+ 17 hours ago
+ By Mashable Team 
+ NYT Strands hints, answers for January 2, 2027
+Every hint, nudge and outright answer you need to complete today's NYT Strands puzzle.
+ 17 hours ago
+ By Mashable Team 
+ Watch Tesla's new humanoid robots play a soccer match
+Wtf, did that robot just nutmeg me?
+ 01/01/2027
+ By Chase DiBenedetto 
+ TECH
+ Android
+ Antivirus
+ Apple
+ Artificial Intelligence
+ Cameras
+ Creative Software
+ Cryptocurrency
+ Desktops
+ Gaming Consoles
+ Headphones
+ Laptops
+ Microsoft
+ Mobile
+ Productivity
+ Smart Home
+ Social Media
+ Speakers
+ Tablets
+ Tech Industry
+ TikTok
+ Transportation
+ TVs
+ VPN
+ Wifi/Routers
+ SCIENCE
+ Animals
+ Climate Change
+ Environment
+ NASA
+ Rocket Launches
+ Space
+ GAMES
+ Arcade
+ Card
+ Casino
+ Connections
+ Daily
+ Puzzles
+ Strands
+ Word
+ Wordle
+ SOCIAL GOOD
+ DEALS
+ How we Select Deals
+ ENTERTAINMENT
+ DC Comics
+ Disney
+ HBO
+ Hulu
+ Marvel
+ Movies
+ Music
+ Peacock
+ Pixar
+ Podcasts
+ Streaming
+ TV Shows
+ True Crime
+ LIFE
+ Careers
+ Digital Culture
+ Education
+ Family & Parenting
+ Health & Wellness
+ House & Home
+ Mental Health
+ Sex, Dating & Relationships
+ Sleep
+ SHOP THE BEST
+ All Beauty
+ All Earbuds
+ All Kitchen
+ All Robot Vacuums
+ Bluetooth Speakers
+ Budget Laptops
+ Dating Apps
+ E-Readers
+ Gift Guides
+ Headphones
+ Hookup Apps
+ iPads
+ Kindles
+ Laptops
+ Mashable Choice
+ Mashable Selects
+ Speakers
+ Sexting Apps
+ Macbooks
+ Robot Vaccuums
+ Robot Vaccum & Mop
+ VPNs
+ Windows Laptops
+ REVIEWS
+ Adult Friend Finder
+ Bumble Premium
+ Kindle Paperwhite
+ PS5 vs PS5 Slim
+ Tinder Platinum
+ EVENTS
+ Black Friday
+ CES
+ Cyber Monday
+ Prime Day
+ Samsung Galaxy Unpacked
+ WWDC
+ VIDEOS
+About Mashable
+Editorial Standards
+Contact Us
+We're Hiring
+Newsletters
+Sitemap
+©2005–2027 Mashable, Inc., a Ziff Davis company. All Rights Reserved.
+Mashable is a registered trademark of Ziff Davis and may not be used by third parties without express written permission.
+About Ziff Davis
+Privacy Policy
+Terms of Use
+Licensing
+Accessibility
+Do Not Sell My Personal Information
+ AdChoices

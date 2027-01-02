@@ -1,0 +1,453 @@
+Steam AI policy: what the disclosure rules cover | NeoTeo
+
+Home
+
+Devices
+
+Games
+
+Topics
+
+Technology
+
+Hardware
+
+Software
+
+AI
+
+Security
+
+Internet
+
+Networks
+
+Gadgets
+
+Operating systems
+
+Mobile devices
+
+Development and programming
+
+Infrastructure
+
+Games
+
+PC
+
+Consoles
+
+Retro
+
+Emulation
+
+Industry
+
+Mods
+
+Digital platforms
+
+Video games
+
+Mobile games
+
+Business
+
+Companies
+
+Startups
+
+Market
+
+Acquisitions
+
+Regulation
+
+Work
+
+Productivity
+
+Digital economy
+
+Science
+
+Space
+
+Energy
+
+Ecology
+
+Robotics
+
+Biotech
+
+Physics
+
+Future
+
+Medicine and health
+
+Climate and environment
+
+Culture
+
+Film
+
+Series
+
+Geek
+
+History
+
+Curiosities
+
+Design
+
+Art
+
+Mobility
+
+Cars
+
+Electric
+
+Transport
+
+Concepts
+
+Drones
+
+Resources
+
+Tutorials
+
+Tools
+
+Downloads
+
+Recommendations
+
+Guides
+
+Search
+
+About NeoTeo
+
+Contact
+
+EN
+
+ES
+
+FR
+
+DE
+
+IT
+
+PT
+
+NL
+
+PL
+
+Login
+
+NeoTeo
+
+Home
+
+Devices
+
+Games
+
+Search
+
+About NeoTeo
+
+Contact
+
+Topics
+
+Login
+
+NeoTeo
+/
+Digital platforms
+Steam’s AI rules focus on disclosure, not a blanket ban
+
+Steam’s AI rules focus on disclosure, not a blanket ban
+
+Steam’s survey covers specified AI-made content in games; Valve’s separate Next Fest remarks addressed discovery and visibility.
+
+By
+NeoTeo Editorial Team
+
+Published October 31, 2026
+
+Key points
+
+01
+
+Steam asks developers to disclose specified AI-generated content shipped with a game and consumed by players.
+
+02
+
+For AI content generated during gameplay, developers must describe safeguards against illegal content.
+
+03
+
+Valve representatives said they did not want to dictate developers’ tool choices, and described Next Fest’s opening exposure as virtually random.
+
+04
+
+Marc Wilkinson said wishlists track marketing performance, while purchases and play drive exposure.
+
+In this article
+
+01
+What Steam asks developers to disclose
+
+02
+How Valve described Steam Next Fest discovery
+
+Support independent journalism and get NeoTeo in your Google feeds.
+
+Add to favorites
+
+At Steam Indie Connect in South Korea on October 27, 2026, Valve representatives said they did not want to dictate which tools developers use, according to Inven Global’s account of the discussion. Steam’s current AI disclosure rules focus on specific AI-generated content shipped with a game and consumed by players, rather than setting out a blanket ban on games made with AI.
+
+What Steam asks developers to disclose
+
+Stylosa’s commentary includes an on-screen walkthrough of Steam’s AI disclosure form.
+
+Steam’s Content Survey distinguishes between AI-generated content created during development and content generated while a game is running. Developers must complete the survey’s three sections before submitting a game for review.
+
+The disclosure section focuses on AI-created content that ships with the game and is consumed by players, including artwork, sound, narrative, and localization. Valve says it reviews that content under the same standards as non-AI content, including checks for legality, infringement, and consistency with the game’s marketing materials. Steam says efficiency gains from AI-powered development tools are not the focus of this section.
+
+For content generated live during play, developers must describe safeguards intended to prevent illegal content. Steam also says it does not currently want to ship adult-only sexual content generated live by AI.
+
+Steam’s Content Survey sets out these disclosure categories and requirements.
+
+How Valve described Steam Next Fest discovery
+
+Marc Wilkinson said Steam Next Fest gives games virtually random exposure during its first two days, followed by personalized recommendations. He said the initial randomness is meant to discourage developers from gaming the system while giving games a chance to be seen. Wilkinson also acknowledged that this approach exposes some low-quality games, and said Valve staff were discussing how to address the problem without announcing a specific fix or date.
+
+Wilkinson said wishlists indicate marketing performance, while purchases and play drive exposure. That was his explanation at the event, not a full technical description of Steam’s recommendation systems.
+
+Tom Giardino said Next Fest participation had grown from roughly 50 or 100 titles about three years earlier to thousands by the October 2026 event. NeoTeo previously covered a separate measure of that festival’s scale, 8,011 matches on Steam’s press-preview page.
+
+The discussion also included a developer’s account of threats demanding payment to avoid an AI-made clone. Giardino said he had not heard of such cases before, described extortion as an issue closer to law enforcement, and asked developers to report threats to Valve so the company could look into them and help.
+
+#generative AI
+
+#Steam
+
+Other Languages
+
+Read this article in another available language.
+
+Português
+
+Nederlands
+
+Polski
+
+Italiano
+
+Deutsch
+
+Français
+
+Español
+
+Latest phones
+
+Oppo A7 Ultra 5G
+
+Oppo Reno17 F
+
+Xiaomi Redmi Note 18 Pro Max 5G
+
+vivo S70 Pro 5G
+
+vivo S70
+
+OnePlus Turbo 7 5G
+
+Latest comparisons
+
+Sharp Aquos R9 pro vs Sharp Aquos sense11 5G
+
+Honor Robot Phone vs Honor 700 5G
+
+Apple iPhone 18 Pro Max vs Honor 700 Pro 5G
+
+Huawei Mate X7 vs Huawei Mate X8
+
+Motorola Edge 60 Neo vs Motorola Edge 70 Neo 5G
+
+Realme 16 Pro Plus vs Oppo Reno17 5G (China)
+
+Phone brands
+
+vivo
+
+Xiaomi
+
+Oppo
+
+Huawei
+
+Honor
+
+Motorola
+
+OnePlus
+
+Samsung
+
+NeoTeo
+
+Read next
+
+View all →
+
+Industry
+
+Alinea estimates $81 million in Path of Exile 2 Steam revenue
+
+Alinea estimates $81 million in Path of Exile 2 Steam revenue over 18 free-to-play days; the $32.3 million holiday estim…
+
+Dec 31, 2026
+
+Digital platforms
+
+Steam Next Fest June 2027: dates and developer deadlines
+
+Valve schedules Steam Next Fest for June 14–21, 2027. Get the registration cutoff, demo review dates and its plans for b…
+
+Dec 28, 2026
+
+Retro
+
+Aurora’s Linux beta reportedly brings Steam gaming to select Macs
+
+Aurora’s Linux beta reportedly offers a Steam route on some Macs. An Aurora developer tried three games on the MacBook N…
+
+Dec 24, 2026
+
+NeoTeo
+
+Related Posts
+
+View more related articles
+
+Video games
+
+Wuthering Waves Linux fix: dwproton 11.0-20 adds kernel32 stubs
+
+Dec 23, 2026
+
+Video games
+
+The Witcher 4 lists Spanish audio on Steam and GOG
+
+Dec 20, 2026
+
+Industry
+
+Valve rejects demo-focused Steam Next Fest replacement events
+
+Dec 19, 2026
+
+Software
+
+Turn Off Generative AI in Photoshop and Lightroom
+
+Dec 17, 2026
+
+Digital platforms
+
+Steam Replay 2026 puts 10% of global playtime on new releases
+
+Dec 16, 2026
+
+Video games
+
+WHO YOU says Pukey Goddess Shot Trick passed two million Steam sales
+
+Dec 16, 2026
+
+View more related articles
+
+Site footer
+
+Phone brands
+
+vivo
+
+Xiaomi
+
+Oppo
+
+Huawei
+
+Honor
+
+Motorola
+
+OnePlus
+
+Samsung
+
+Realme
+
+ZTE
+
+Google
+
+Apple
+
+Infinix
+
+Tecno
+
+Ulefone
+
+Nothing
+
+Phones
+
+Compare phones
+
+About NeoTeo
+
+Privacy policy
+
+Cookie settings
+
+Ecommerce news
+
+Online courses
+
+Finance & crypto
+
+Software & cybersecurity news
+
+Cinema lenses
+
+AI image & video generator
+
+SEO tools
+
+Social media management
+
+Copyright © 2005-2027 NeoTeo. All rights reserved.
+
+Google
+
+Follow NeoTeo on Google to see more of our stories
+
+Add as a preferred source on Google

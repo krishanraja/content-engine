@@ -1,0 +1,201 @@
+{
+ "week": "2027-01-11",
+ "candidates": [
+  {
+   "ref": "mon-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "mon-6",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "wed-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-4",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "fri-5",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-teach-ai-your-way-once",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-clear-beats-cheap",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-agent-asks-before-it-sends",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplsledchain",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-laptop-costs-more-does-less",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplsloth",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-keep-a-secret",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-tue-tplchocolates",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-ai-memory-19-january",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-describe-a-spare-part",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplpenguin",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-funeral-for-a-chatbot",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplnorbot",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-ai-needs-ships",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-mcp-boardroom",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-typewriter-class",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplspotofbother",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-thu-tplsillywalk",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-goodnews",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-indays",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-dullpart",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-realartists",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "off-sat-caughtit",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

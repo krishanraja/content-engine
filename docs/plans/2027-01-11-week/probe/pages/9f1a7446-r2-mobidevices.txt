@@ -1,0 +1,57 @@
+Sony gives itself permission to train AI on PlayStation owners’ data
+Menu
+LightSystemDark
+CategoriesNewsReviewsRumorsArticlesSoftArchive
+TopicsAppleiPhoneSamsungXiaomiSonyGTA 6
+LanguageEnglish
+EuropeEnglishFrançaisDeutschEspañolPortuguêsItalianoNederlandsSvenskaRomânăČeštinaPolskiУкраїнськаРусский
+Asia日本語한국어简体中文हिन्दीTürkçeIndonesia
+MobiDevices.com
+News
+Sony gives itself permission to train AI on PlayStation owners’ data28.12.2026 at 23:27
+Sony gives itself permission to train AI on PlayStation owners’ data
+Alexander Lazarchuk3 minAudio416
+Follow MobiDevicesAdd to favorites
+Ahead of the New Year holidays, PlayStation console owners received emails about an update to the privacy policy. It turns out that since September 29, 2026, Sony has allowed itself to use players’ personal data to train AI models, but still hasn’t added an option in the settings to opt out.
+Contents
+What Sony collects
+What Sony needs AI for
+What Sony collects
+In the updated privacy policy, the company doesn’t specify exactly what information it may use to train AI. The document refers broadly to “personal data.”
+Sony includes messages and voice messages, support requests, screenshots and video clips, purchase history, in-game activity, and even statistics from offline sessions, which the console can send to servers the next time it connects to the internet. The section on AI training makes no specific exceptions for children’s accounts.
+Players were primarily angered by the lack of a separate toggle to prevent their data from being used to train AI models. Users can turn off personalized ads and store recommendations, speech transcription, or limit the sharing of diagnostic data. However, Sony doesn’t explain whether these restrictions also apply to AI training.
+Users can request the deletion of their personal data through a dedicated portal. In some countries, they also have the right to object to its processing.
+Notably, players began receiving notices about the changes only in late December—almost three months after the new rules took effect. In the email itself, Sony said users didn’t need to take any additional action.
+What Sony needs AI for
+Sony’s gaming division has been using machine learning in game development for several years and openly discusses it with investors. Developers use algorithms to automate testing and create animations and 3D objects.
+The company has also filed patent applications for technologies that let game bosses adapt to an individual player’s tactics and controllers anticipate button presses.
+Sony has yet to clarify whether it has started using PlayStation owners’ personal data to train AI models, or why it notified players of the changes so late.
+PlayStationSony
+RelatedSony chief explains why the company isn’t rushing to release PlayStation 6Sony starts selling refurbished PlayStation 5 consolesSony has sold 100 million PlayStation 5 consolesAnthropic secretly collects data on Claude usersDeepSeek and Kimi neural networks used Claude's answers to train their models
+Software
+Steam names Resident Evil Requiem Game of the Year and Elden Ring Game of the Decade
+News
+Google Pixel 11 smartphones get price hikes of up to $350
+News
+The most durable and repairable smartphones of 2026
+News
+Tesla bans resale of its $30,000 Cybercab
+Software
+SpaceX unveils Grok 5, a rival to GPT-6.3 Astra
+Articles
+Study: Neural networks think like monkeys and make similar mistakes
+News
+ASUS launches Arc Pro B65 Super and B70 graphics cards with 32 GB of memory
+News
+Xiaomi unveils wireless microphone with a range of up to 400 meters
+Software
+GTA 6 update makes Jason and Lucia’s relationship harder to maintain
+Articles
+Steam’s top-grossing and most popular games of 2026
+News
+Insta360 is developing a mirrorless camera with interchangeable lenses and AI
+News
+Samsung unveils 6 Odyssey gaming monitors with refresh rates of up to 720 HzShow more
+AboutLicenseContact us
+© 2012 – 2027 MobiDevices.com
+Using materials without a link is prohibited. Email: md@mobidevices.com

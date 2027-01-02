@@ -1,0 +1,35 @@
+{
+ "https://cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html": {
+  "file": "0d053711-r2-cnbc.txt"
+ },
+ "https://techstartups.com/2026/12/30/oracle-secures-up-to-15-7-billion-in-financing-from-broadcom-to-buy-openais-custom-ai-chips-report": {
+  "file": "0d053711-r2-techstartups.txt"
+ },
+ "https://unite.ai/oracle-reportedly-secures-up-to-15-7b-broadcom-loan-for-openai-chips": {
+  "file": "0d053711-r2-uniteai.txt"
+ },
+ "https://cryptobriefing.com/broadcom-reportedly-oracle-loan-source/": {
+  "file": "0d053711-r2-cryptobriefing.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm": {
+  "file": "0d053711-r2-orcl-10q.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm": {
+  "file": "0d053711-r2-avgo-10k.txt"
+ },
+ "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/": {
+  "file": "0d053711-r2-oracle-release.txt"
+ },
+ "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/": {
+  "file": "0d053711-r2-openai-jalapeno.txt"
+ },
+ "https://www.businesstoday.com.my/2026/12/30/oracle-secures-us15-7-billion-loan-to-buy-openais-custom-ai-chips/": {
+  "unreadable": "bot challenge page, no article text"
+ },
+ "https://finimize.com/content/broadcom-reportedly-lends-oracle-billions-for-openai-chips": {
+  "unreadable": "empty response (HTTP 202, no body)"
+ },
+ "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips": {
+  "unreadable": "bot challenge page, subscriber paywall"
+ }
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Tim Sweeney say game studios have months, not years, to adapt to AI?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Tim Sweeney say studios have months, not years, to adapt to AI?",
+      "answer": "Because he thinks AI became a workable substitute for traditional game development about three months ago. He compares studios to companies that failed to use AI fully and lost ground to AI services within two years, and says game makers now face the same shift, only faster.",
+      "evidence": [
+        {
+          "url": "https://www.invenglobal.com/articles/30679/tim-sweeney-gives-game-studios-months-not-years-to-adapt-to-ai",
+          "domain": "invenglobal.com",
+          "date": "2026-12-31",
+          "quote": "3 months ago, AI became a viable substitute for traditional game development. Now developers have a few months to adapt. Not years."
+        },
+        {
+          "url": "https://wccftech.com/epic-games-tim-sweeney-ai-devs-10x-productivity-ai-slop/",
+          "domain": "wccftech.com",
+          "date": "2026-12-31",
+          "quote": "It started with Sweeney pointing out that companies like Adobe, Chegg, and Duolingo saw their market caps significantly reduced, largely due to their failure to adapt to the AI revolution."
+        },
+        {
+          "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/",
+          "domain": "80.lv",
+          "date": "2026-12-30",
+          "quote": "In a post on X, Sweeney argued that AI had only recently become a viable substitute for traditional game development."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "80.lv argues there is no single deadline for the whole industry, because Epic's own Fortnite experiment shows that generating code is one milestone and proving it can carry a production game is the work that follows."
+      },
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would a few months decide a studio's fate?",
+      "answer": "Because, in Sweeney's account, it is a race between studios. Teams that use AI to make good games faster, with what he calls 10x+ productivity, should beat both studios that keep old methods and the flood of cheap AI-made games once their novelty wears off.",
+      "evidence": [
+        {
+          "url": "https://www.invenglobal.com/articles/30679/tim-sweeney-gives-game-studios-months-not-years-to-adapt-to-ai",
+          "domain": "invenglobal.com",
+          "date": "2026-12-31",
+          "quote": "Sweeney's timeline comes down to competition between studios. In a follow-up post, he said he expected teams that use AI to make polished games faster to gain an edge."
+        },
+        {
+          "url": "https://wccftech.com/epic-games-tim-sweeney-ai-devs-10x-productivity-ai-slop/",
+          "domain": "wccftech.com",
+          "date": "2026-12-31",
+          "quote": "Developers who do this and get the 10x+ productivity boosts while delivering great games should be expected to outcompete those who stick to old ways, and to outcompete the tidal wave of lower quality games as their novelty wears off."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "80.lv calls the 10x figure a prediction about what successful teams might achieve, not a demonstrated benchmark for shipping a game, and notes Steam already averages nearly 100 new releases a day, so shipping faster is not much of an advantage by itself. Take-Two's Strauss Zelnick says generative AI has zero part in what Rockstar is building."
+      },
+      "mechanism_type": "competition between studios on speed and quality",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does Sweeney believe AI already works as a substitute?",
+      "answer": "Because Epic has run it on its own code. It says AI ported more than 20,000 Fortnite Battle Royale Blueprints into a working prototype of about three million lines of Verse, a job expected to take years, and that much of Unreal Engine 5.9 was built with AI agents.",
+      "evidence": [
+        {
+          "url": "https://www.pocketgamer.biz/epic-games-to-drop-blueprints-from-unreal-engine-6-as-ai-reshapes-migration-plans/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-11-24",
+          "quote": "This project was expected to take years, but we now have a working prototype of Fortnite that is about 3 million lines of Verse code after porting more than 20,000 Blueprints,” said Wassmer."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/epic-games-to-drop-blueprints-from-unreal-engine-6-as-ai-reshapes-migration-plans/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-11-24",
+          "quote": "\"We built much of UE 5.9 with AI agents, including most of the web platform work,” said Wassmer."
+        },
+        {
+          "url": "https://www.invenglobal.com/articles/30679/tim-sweeney-gives-game-studios-months-not-years-to-adapt-to-ai",
+          "domain": "invenglobal.com",
+          "date": "2026-12-31",
+          "quote": "Epic pointed to an experiment in which it used AI to convert more than 20,000 Fortnite Battle Royale Blueprints into about 3 million lines of code in Verse, its new programming language."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "It is a prototype. Epic itself said it was still validating the result's performance, memory use and architecture, and 80.lv notes that getting a conversion ready for a live game and maintainable afterwards is a different job."
+      },
+      "mechanism_type": "the model: AI code conversion inside Epic's own engine",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has that experiment changed what Epic asks of studios, not only of itself?",
+      "answer": "Because Epic rebuilt its engine plan around it. Unreal Engine 6 will drop Blueprints and the Actor Gameplay Framework, reversing a June promise that they would coexist, on the bet that AI makes converting UE5 projects practical and cheap. Epic says this also lets it ship UE6 sooner.",
+      "evidence": [
+        {
+          "url": "https://www.pocketgamer.biz/epic-games-to-drop-blueprints-from-unreal-engine-6-as-ai-reshapes-migration-plans/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-11-24",
+          "quote": "The decision reverses plans announced in June, when Epic said Blueprints and Actors could coexist in UE6 early access and version 6.0."
+        },
+        {
+          "url": "https://www.pocketgamer.biz/epic-games-to-drop-blueprints-from-unreal-engine-6-as-ai-reshapes-migration-plans/",
+          "domain": "pocketgamer.biz",
+          "date": "2026-11-24",
+          "quote": "Epic Games’ Marcus Wassmer said the decision would also allow the company to deliver UE6 sooner."
+        },
+        {
+          "url": "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/",
+          "domain": "80.lv",
+          "date": "2026-12-30",
+          "quote": "It now plans for gameplay to be built with Verse and Scene Graph, and expects AI to make converting UE5 projects practical and cost-efficient."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Studios are not forced onto UE6: Epic says developers can keep their projects on UE5 and it will keep developing targeted features and fixes for it. 80.lv also gives the UE6 Early Access target as the end of 2027, which is longer than a few months."
+      },
+      "mechanism_type": "the product roadmap: an engine change that moves the cost of migration onto AI",
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why does Epic gain when other studios adapt quickly?",
+      "answer": "The sources point to Epic's position as the engine maker: it reassigned its own developers to speed up AI so outside Unreal teams get the benefits, and it objects to Steam's AI labels as a drag on developers using AI. They do not state Epic's commercial interest outright.",
+      "evidence": [
+        {
+          "url": "https://www.invenglobal.com/articles/30679/tim-sweeney-gives-game-studios-months-not-years-to-adapt-to-ai",
+          "domain": "invenglobal.com",
+          "date": "2026-12-31",
+          "quote": "The idea was for its development teams to produce more content and code and pass the benefits on to outside teams that use Unreal Engine."
+        },
+        {
+          "url": "https://wccftech.com/valve-irresponsible-ai-disclosures-steam-epic-ceo-unreal-engine-6/",
+          "domain": "wccftech.com",
+          "date": "2026-06-25",
+          "quote": "To be fair, it's not surprising to see Tim Sweeney staunchly defending the use of AI in game development, as Epic Games' upcoming Unreal Engine 6 is going all-in with AI integration."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "None of the five sources gives any figure on Unreal licensing revenue or says Sweeney's deadline is meant to sell the engine; his stated reason throughout is competition between studios."
+      },
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The months-long clock rests on Epic's own evidence: an AI port of Fortnite that is still a prototype under validation, and an engine plan rebuilt around that bet. Two futures split on one assumption. If the converted code holds up in the live game, the clock is real for everyone on Unreal; if validation stalls, the deadline is Epic's own. The signal that separates them is whether Epic ships Fortnite running on Verse code that AI converted.",
+    "open_question": "If the proof behind the deadline is a prototype Epic is still checking, whose clock are studios really racing?"
+  }
+}

@@ -1,0 +1,127 @@
+AI usage & Steam games: this is what’ll happen next
+
+The GameDiscoverCo newsletter
+
+SubscribeSign in
+
+AI usage & Steam games: this is what’ll happen next
+
+Maybe - I’m not a mind-reader. Also: the latest news & the freshest GameDiscoverCo Show.
+
+Simon Carless
+
+Dec 08, 2026
+
+26
+
+1
+
+Share
+
+[The GameDiscoverCo game discovery newsletter is written by ‘how people find your game’ expert & company founder Simon Carless, and is a regular look at how people discover and buy video games in the 2020s.]
+
+What is up, Internet? Are you fed up with 2026 yet? We kind of are, and that’s cos AI came along to an already complicated and rapidly diversifying PC and console game market, and made it complicated-ier. (Yes, that’s a word. Now.) So let’s examine, huh?
+
+Before we start: we were poking around pinball distributor Planetary Pinball’s website when we found their Pin-Flush™ Flipper Toilet Flusher Lever, with the immaculate tagline: “The ULTIMATE Drain Shot!” Huh? “This kit has all you need to replace your toilet lever with a Flipping lever.” Perfect product/market fit, no notes…
+
+[NEED THE BEST DATA? You can get a free demo of our GameDiscoverCo Pro company-wide ‘Steam deep dive’ & console data, inc. MCP server, by reaching out today - >110 orgs have it. Or, signing up to GDCo Basic gets extra newsletter and Discord access, plus more.]
+
+Game discovery news: Echoranch, Skarven say hi..
+
+Let’s start the week by checking all kinds of game platform & discovery news, which goes a bit like this:
+
+GDCo Pro looked at 'trending' unreleased Steam games by new wishlists, week ending Dec. 7th, 2026, and vibecoded RTS Defilade (#1) & Russian Roulette gambling title Drunken Goddess Reflux (#2) - out today - still grab interest. But new? Open-world post-apocalypse survival farming game Echoranch (#3).
+
+That’s not all that’s fresh, tho: chaotic-looking physically simulated FPS Standard Procedures (#6) also added wishlists & D1AL+ogue: Hardwire (#8) is a cyberpunk 'repair puzzle adventure' where you fix alluring cyborgs. And 'classical narrative RPG' Skarven (#9) is Half-Life influenced & has a really fetching lo-fi FPS look.
+
+Streaming showcase updates? Indie Live Expo had 100+ games showcased last week; the Wholesome Snack showcase had a bunch of lovely cozy titles (here’s a rundown); a reminder that an associated Day Of The Devs Showcase before The Game Awards will be happening on Wed and Thurs (and we’ll have a newsletter next week about top TGA announces.)
+
+The incredibly long-running U.S. antitrust suit against Valve (started as Wolfire vs., currently ‘In re Valve Antitrust Litigation’) now has a scheduled jury trial starting in Washington state on May 17th, 2027, due to last for 3 weeks. (Nobody’s settling, especially not Valve, so it’s going allll the way.)
+
+Here’s some interesting analysis of the leaked per-country PlayStation WAU data, noting that the player % for F2P games like Genshin Impact and Zenless Zone Zero were bigger in Japan (F2P games as 56% of total) than in the US (41%) or UK (40%), and first-party PlayStation titles do better as a % in Hong Kong than U.S.
+
+As we wonder how Steam events will be dealt with in a more ‘personalized’ featuring world, Valve changed the wording in their docs: “Some events are only being hosted on Steam, while others are eligible for featuring in various locations across the store based on customer interest in the participating titles and the theme of the event.”
+
+‘Games as platforms’ news: this Fortnite Infinite reboot (if you win, you’re dropped into a new one with your weapons intact!) is a big deal, with 19 million CCUs turning up to Drake’s concert in-game on Saturday, inc. “custom vocals… with his own movement and facial expressions.” (And player count is up nicely last few weeks.)
+
+Nintendo Switch 2 physical cartridge news? Looks like even first-party games are heading away from storage on carts (see: Kirby and the World Beyond) & publisher Lost In Cult mentioned Nintendo’s “pushing us more and more towards Game-Key Card options, they're getting quite forceful about.” Also: Stephen Totilo has reporting on relative costs: $22 profit for 64GB cart, $42 for digital, $30 for Game-Key Card. 
+
+Dig this Roblox data via Richard O’Connell and Offpath’s Tim Elliott which shows that Roblox game launches hitting at least 25 CCUs spiked to 7,885 in one week in mid-November 2026, up from 2,000 or so in August. (Again, the vibecoding revolution is hitting all game platforms super hard right now.)
+
+Microlinks: the Godot Foundation got donated PlayStation and Xbox console porting tools from W4 Games, a key missing piece; Ball x Pit and Arknights: Endfield are Apple’s games of the year; how Roblox is gunning for adults with cozy games like Build A Bakery (which has a respectable 29,000 CCU right now.)
+
+OUR SPONSOR: FirstLook.gg - The Player CRM for Games
+
+How many browser tabs are open right now trying to run your launch? Too many, probably. FirstLook.gg pulls your playtests, creators, player data and campaigns into one place.
+
+player.gg sends real players into your pipeline (300K+ of them). creators.gg brings streamers to your campaigns, including inside the Twitch Dashboard. 2,000+ studios already in, including SEGA, Team17 and KRAFTON.
+
+Eden (our CEO) will demo it himself. GDCo subscribers: 30-day free Pro trial, worth $1,599.
+
+AI usage & Steam: this is what happens next…
+
+Again, we’re trying to avoid going too hard into AI as a subject, but its effect on the number of games available on Steam is becoming unavoidable. (November 2026 ended with 5,565 new games on Steam, up 2.6x on 2,150 in Nov. 2025. That’s more than the total number of games released all year on Steam in 2016.)
+
+Rather than handwave all of the new vibecoded titles created as trash, we wanted to talk to somebody who made a semi-popular AI-led title. Exhibit A: Ed Orellana, who sent us an AI-summarized postmortem of “cozy warehouse logistics tycoon” Shelf-Made Tycoon.
+
+This game launched on Nov 12th, and sold ~2,700 copies and grossed around $50,000 USD in its first 14 days on sale. You can see it got a full hour of play by popular YouTuber Orbital Potato (above) without any ‘boo, AI’ complaints. And here’s the facts about the game:
+
+The game was solo created with Claude text prompts & other AI tech: the game was 100% made in Claude Code, Godot 4 and Blender. And Ed, who just quit his job in insurance IT to keep making this game and his related “Godot editor with an AI agent and an MCP server built in”, Flockbay, ‘made’ 100% of it.
+
+There’s a human behind the game who had specific ideas to make it: On the inspo, Ed says: “Rollercoaster Tycoon was my favourite game growing up and I worked part-time at a warehouse when I was in college. So the mechanics and the concept were always there, but I never had the game dev skills to bring it to life until AI and Flockbay.”
+
+The actual execution of the idea? Surprisingly fast by any standard: Ed tells us: “I started building [the game] on October 11th. The demo was out on Steam on October 30th and it launched on November 12th. So almost exactly one month in total and part of that was waiting for Steam.”
+
+Since launch, Ed’s also made around 90 bug fixes (& improvements/new features) across 17 updates, all by asking Claude to “load a save where it goes wrong, watch it to reproduce the issue, and describe exactly how the issue occurs then have it fix that one behavior and test it.” (One characteristic of ‘code helper’ titles is speed of fixes - it comes up as a suspicious thing for No Asteroids, another title we’ll talk about shortly.)
+
+So that’s the good. The ‘bad’, besides any feelings you have around how AI pieced together the game’s art style, UI, etc? The game does fall apart a bit in the end-game, because the forklift & truck logic leads to roadblocks. (Ed told us: “I mostly tested small and mid-sized layouts before launch and players went way bigger than I did in the first week.”)
+
+That’s led to the game dropping to Mixed reviews (from Mostly Positive after 2 weeks), and I think the $19.99 price tag is also partly to blame: this feels more like an incremental / management game hybrid that ‘presents’ as bigger than it is, due to the impressive object count & many moving parts. (It mebbe should have been cheaper?)
+
+But there’s positive Steam player reviews with >20 hours played, and, alongside some upvoted complaints: “Seriously feels like someone generated a game from a prompt, prettied up the graphics, and never bothered to playtest it”, this review stands out: “I do suspect this is made almost entirely by AI. I don't care though. If you like this style of game but you’re put off by the use of AI, then go make your own and put it up for sale.”
+
+So… it’s a complicated situation. (Shelf-Made Tycoon does have an AI disclosure for the non-’code helper’ assets, by the way.) But some notes to try to summarize this:
+
+We’re at the start of a bigger wave of vibecoded games with player interest: we’re watching RTS Defilade (550k+ WLs) quite closely. It’s solo dev w/AI use, looks great, has a demo, but even the dev explains that it’s a ‘mad scientist’ re-imagining of a wargame with individual per-NPC AI, and… we sorta see ‘big mess’?
+
+Some devs are exacting finer control & reaping all the benefits: we’ve mentioned No Asteroids multiple times. It only has an AI disclosure around localization, but the devs seem clear that they use ‘code helpers’ and/or other AI. And, well, it’s just aiding them to ship and patch a popular game (400k copies) even quicker?
+
+We still we see other AI-y games coming down the pike that look impressive: one example could be turn-based tactics game The Backwave, whose creator has been discussing his approach on Reddit: “Everything you see on the trailer here that’s not a car, a weapon, or a human, is built by Claude.”
+
+For players, maybe Steam is feeling a more like Red Bull Flugtag recently: the homemade planes all look lovely as they launch themselves off the platform. Some will immediately disintegrate, but some will fly really well. But you can’t tell which, upfront, due to upfront AI slickness. Unfortunately, this will lead to player distrust.
+
+I think it’s reasonable to be skeptical about AI technology. You can think, as I do, that it’s causing a stock market bubble, it’s going to raise inequality, it’s creatively numbing at times, and it’s exhausting to just contemplate its effect on the world. (And you’re welcome to ethically decide how to use AI in your own products.)
+
+But I’m the guy who tells you what’s really happening. And I’d say: a) ‘code helper’ products aren’t going away, and are helping game teams of all sizes iterate and ship faster. And b) they’re also helping novices ship entire games (of varying quality!) on PC, and that is a permanent change we all have to factor in. (There’s no rollback here.)
+
+As for what’ll happen next for Steam as a platform, we’d give it: <10% chance they add AI code disclosure; 20% chance they add mandatory demo rules; 30% chance they increase the $100 ‘cost to publish’ on Steam; 60% chance they add more stringent playtest & functionality rules around submissions. (No, you can’t wager against this.)
+
+GameDiscoverCo Show: Black Friday portents..
+
+Continuing a podcast that has been described as ‘actually kinda entertaining’, the GameDiscover Show ft. myself (Simon) and Post Games’ Chris Plante is blasting it toward the holidays. Reminder: sub to the podcast via Apple Podcasts, Spotify & elsewhere (audio), with a video version on YouTube (above).
+
+In today’s show, we talk about Steam's Black Friday sale and whether the new algos are good for the average dev, the rise of vibecoded games in the Steam charts that people actually like (!), our estimates on Grand Theft Auto VI's huge PS/Xbox reach, and what Valve’s advising devs to do about the Taiwanese flag in their games.
+
+[We’re GameDiscoverCo, an analysis firm based around one simple issue: how do players find, buy and enjoy your PC or console game? We run the newsletter you’re reading, and provide real-time data services for publishers, devs, and other smart game industry folks.]
+
+26
+
+1
+
+Share
+
+Discussion about this post
+
+CommentsRestacks
+
+TopLatestDiscussions
+
+Ready for more?
+
+Subscribe
+
+© 2027 Game Discovery Now LLC · Privacy ∙ Terms ∙ Collection notice
+
+ Start your SubstackGet the app
+
+Substack is the home for writing, podcasting, and media founders.

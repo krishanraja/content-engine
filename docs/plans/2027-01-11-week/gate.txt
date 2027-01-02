@@ -1,0 +1,33 @@
+gate: REFUSED:
+  repeat: mon-6 (908f8576) has no same-story verdict from a fresh reader (ideas.json repeat_review, references/lookalike.md, "The same story under new words")
+  story_floor: mon-2 (0d053711) fails its floor (a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story_floor: mon-3 (ea0f824b) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: mon-3 (ea0f824b) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: mon-4 (890e0552) fails its floor (a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read); a Monday follows the money: it needs a sourced money figure); replace it or fix what the floor names
+  story_floor: mon-5 (5c5af89b) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: mon-5 (5c5af89b) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: mon-6 (908f8576) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred; a hero has at least one sound angle (not read)); replace it or fix what the floor names
+  story: mon-6 (908f8576) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-1 (2a19edc6) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: wed-1 (2a19edc6) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: wed-2 (77660629) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: wed-3 (4405d868) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: wed-4 (e77a257c) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: wed-5 (b3ea4e59) has a story score with no total (too few axes read); read the missing axes or replace it
+  story_floor: wed-5 (b3ea4e59) fails its floor (truth: a wildcard's angle rests on its sourced fact; strange never adds a detail the source does not give (not read)); replace it or fix what the floor names
+  story_floor: fri-2 (7074f29d) fails its floor (a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story_floor: fri-3 (ef9195b8) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-3 (ef9195b8) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-4 (52eeeda3) fails its floor (whys: a wildcard holds at least three documented whys before he picks); replace it or fix what the floor names
+  story: fri-4 (52eeeda3) holds 2 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: fri-5 (c27d37f8) fails its floor (a hero holds at least three documented whys before he picks; a hero reaches five whys, documented plus labelled inferred); replace it or fix what the floor names
+  story: fri-5 (c27d37f8) holds 1 whys documented in their cached pages before the pick, under 3; probe it (whys-probe-check) or replace it
+  story_floor: off-tue-keep-a-secret fails its floor (a short leads on humour the engine can read; a short's joke never needs explaining; a short rests on at least one documented why); replace it or fix what the floor names
+  story_floor: off-tue-tplchocolates fails its floor (a meme's humour reads as supported (not read); a meme never needs explaining (not read); a meme is in the mix: its story is in a bucket with a share above 0); replace it or fix what the floor names
+  story_floor: off-thu-typewriter-class fails its floor (a short leads on humour the engine can read); replace it or fix what the floor names
+  story_floor: off-thu-tplspotofbother fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+  story_floor: off-thu-tplsillywalk fails its floor (a meme's humour reads as supported; a meme never needs explaining); replace it or fix what the floor names
+  story: mon carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: wed carries 0 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  story: fri carries 1 option(s) that pass every floor; a hero day carries 3, or after one re-gather a thin week of 2 with the card saying so (ideas.json thin_week, then order); the floors are never relaxed
+  lens: wed-5 (b3ea4e59) says it is about a business, but what it leads on (its question, headline, hook and first sentence) names no company, label, studio, platform, club, league or market, so it is creator-led (Rulings, Krish, 2026-11-27 and 2026-11-28: a mix of businesses and creators, layered where it can be, and what AI changes under the hood; config/lens.json)

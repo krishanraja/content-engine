@@ -1,0 +1,176 @@
+Google says attacker stole code of Gemini AI models in cyber breach
+Skip Navigation
+Markets
+Pre-Markets
+U.S. Markets
+Currencies
+Prediction Markets
+Cryptocurrency
+Futures & Commodities
+Bonds
+Funds & ETFs
+Business
+Economy
+Finance
+Health & Science
+Media
+Real Estate
+Energy
+Climate
+Transportation
+Investigations
+Industrials
+Retail
+Wealth
+Sports
+Life
+Small Business
+Investing
+Personal Finance
+Fintech
+Financial Advisors
+Options Action
+ETF Street
+Buffett Archive
+Earnings
+Trader Talk
+Tech
+Cybersecurity
+AI
+Enterprise
+Internet
+Media
+Mobile
+Social Media
+CNBC Disruptor 50
+Tech Guide
+Politics & Policy
+White House
+Policy
+Defense
+Congress
+Expanding Opportunity
+Video
+Latest Video
+Full Episodes
+Livestream
+Live Audio
+Live TV Schedule
+CNBC Podcasts
+CEO Interviews
+CNBC Documentaries
+Digital Originals
+Watchlist
+Investing Club
+Trust Portfolio
+Analysis
+Trade Alerts
+Meeting Videos
+Homestretch
+Jim's Columns
+Education
+Subscribe
+PRO
+Pro News
+Josh Brown
+Mike Santoli
+Calls of the Day
+My Portfolio
+Livestream
+Full Episodes
+Stock Screener
+Market Forecast
+Options Investing
+Chart Investing
+Subscribe
+Livestream
+Menu
+Make It
+select
+USA
+INTL
+Livestream
+Search quotes, news & videos
+Livestream
+Watchlist
+SIGN IN
+Create free account
+Markets
+Business
+Investing
+Tech
+Politics & Policy
+Video
+Watchlist
+Investing Club
+PRO
+Livestream
+Menu
+Tech
+Google says attacker stole code of Gemini AI models in cyber breach
+Published Tue, Dec 29 202611:11 AM EST
+Updated Tue, Dec 29 20264:08 PM EST
+Caleigh KeatingWATCH LIVE
+Key Points
+Google said in a filing that an attacker stole code from two of its popular AI models in a cyber intrusion last week.
+The attacker broke into a testing environment for Gemini AI models.
+Google said it found no signs of tampering, insider involvement or access of unauthorized data.
+In this article
+GOOGL
+Follow your favorite stocksCREATE FREE ACCOUNT
+watch now
+VIDEO3:1703:17
+Hackers steal code for two Gemini AI models in cyberattack on Google
+Squawk on the Street
+Alphabet said Tuesday that an attacker last week stole code from versions of two of Google's Gemini models by breaking into a cloud testing environment. 
+The hacker "exploited a vulnerability involving an employee credential" on Dec. 24 and 25, procuring copies of code from versions of its Gemini 4 Hydrogen and Gemini 4 Carbon models, Alphabet said in a filing with the Securities and Exchange Commission. 
+"Google's security teams blocked the attacker's access to the testing environment," the company said in the filing. "There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data."
+It's the latest in a growing stream of cyberattacks as rapid advancements in artificial intelligence overwhelm security teams to such a degree that some of the largest companies need to formally inform shareholders via regulatory filings. Google is trying to keep pace with Anthropic and OpenAI in the race to develop the most powerful frontier models, and all three companies are dealing with a simultaneous rise in AI-related cybersecurity incidents. 
+Read more CNBC tech news
+AI is accelerating cyberattacks — experts warn of even more damage in 2027
+Oracle lines up to $15.7 billion from Broadcom for OpenAI chips, report says
+Nvidia’s $70 billion investment spree in 2026 deepens AI companies’ reliance on chipmaker
+Claude Desktop privacy backlash tests Anthropic’s safety pitch
+From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026
+Anthropic on Tuesday said it's deleting data from a fraud prevention test that drew privacy criticism for collecting information from some Claude Desktop accounts. The company said the tool ran on less than 10% of Free, Pro, Max and Ultra accounts between Dec. 15 and Dec. 27, and "did not read your chats, documents, or anything you typed."
+Google said of its latest cyberattack that there's no indication that other models, "including its unreleased, next-generation offerings," were accessed, and that "its products and operations continue to operate normally." 
+"Google is working with law enforcement to investigate the incident and to identify the attacker," the company said.
+Alphabet's stock declined 1.6% Tuesday, while shares of cybersecurity vendors CrowdStrike and Palo Alto Networks rose around 1.5%. 
+WATCH: CNBC's full interview with Bessemer's Byron Deeter
+VIDEO8:2908:29
+Watch CNBC's full interview with Bessemer Venture Partners' Byron Deeter
+Choose CNBC as your preferred source on Google and never miss a moment from the most trusted name in business news.
+Subscribe to CNBC PRO
+Subscribe to Investing Club
+Licensing & Reprints
+CNBC Councils
+Select Personal Finance
+Join the CNBC Panel
+Closed Captioning
+Digital Products
+News Releases
+Internships
+Corrections
+About CNBC
+Site Map
+Podcasts
+Careers
+Help
+Contact
+News Tips
+Got a confidential news tip? We want to hear from you.Get In Touch
+CNBC Newsletters
+Sign up for free newsletters and get more CNBC delivered to your inboxSign Up Now
+Get this delivered to your inbox, and more info about our products and services.
+Advertise With UsPlease Contact Us
+Ad Choices
+Privacy Policy
+Your Privacy Choices
+CA Notice
+Terms of Service
+© 2026 Versant Media, LLC. All Rights Reserved. A Versant Media Company.
+ Data is a real-time snapshot *Data is delayed at least 15 minutes.
+ Global Business and Financial News, Stock Quotes, and Market Data
+ and Analysis.
+ Market Data Terms of Use and Disclaimers
+Data also provided by

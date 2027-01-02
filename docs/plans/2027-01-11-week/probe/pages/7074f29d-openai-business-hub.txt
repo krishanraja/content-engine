@@ -1,0 +1,327 @@
+Setting up your business on ChatGPT | OpenAI Help Center
+OpenAI Support
+LanguageEnglishLogin
+All Collections
+ChatGPT
+Setting up your business on ChatGPT
+Setting up your business on ChatGPT
+Claim your business, keep its information up to date, and set up an agent that can answer customer questions.
+Updated: yesterday
+Overview
+Business Hub lets you claim your business in ChatGPT, provide business details and product information, and understand how people engage with it. If you’re authorized to represent the business, you can claim it and complete the required verification to manage its information and view insights such as mentions and website clicks.
+Eligible businesses can also create a business agent that answers customer questions using information you provide. Once your agent is published, customers can choose to chat with it about your products and policies. Review your agent before its scheduled launch, or cancel the launch if you’re not ready.
+Who is eligible
+You can claim a business if you own it or are authorized to represent it. You’ll need to verify your connection to the business and be approved. You don’t need an Ads account or a ChatGPT Enterprise agreement to claim an eligible business.
+Before starting, check that ChatGPT is available in the country or territory where your business is based. Business Profile claiming also depends on the verification methods available for your business and location.
+Profile eligibility depends on the type of business, its location and the verification methods available. The Businesses in ChatGPT policy applies when you create, claim or edit a profile.
+Local stores and restaurants. Search for an existing listing. Outside the U.S., some listings can be claimed using the business phone number or website domain. Select your location to see which options are available. If Business Hub offers the option to create your business, select it and follow the prompts. Creating a business does not make it public before the required verification is approved.
+Ecommerce and online services. Eligible businesses can claim an existing profile or add one where ChatGPT and the required verification are available. Eligible businesses with a website, including those outside the U.S., can also set up an agent. The Business Agents Policy applies to agents.
+Claim your business
+Claim your business to access it in Business Hub. Use one of the verification methods offered for your business, such as phone, business email, website domain, or Shopify.
+Once your claim is approved, open the profile to see the features available to you and any remaining verification steps.
+The verification methods on your listing confirm your connection to the business. If you’re asked to verify your identity with Persona, that’s a separate step. OpenAI Support can’t complete either step for you.
+Choose the option that applies to you.
+Already started, or seeing “A business profile has already been submitted for this website”? Sign in with the ChatGPT account you used to start. Open Business Hub > Business and look for the matching profile or draft. Select Continue setup, Continue verification, or Continue with existing business if offered. If you see Review in progress, check your email for the decision.
+If you can’t find your business
+Start by searching for your business using the name your customers know it by. If you have a physical location, you’ll be able to enter your street address separately when setting up your business.
+If you find your business, check that the business name, location, and website match before continuing.
+If you can’t find your local business, look for the option to create it. If available, select it and follow the setup instructions.
+If you run an eligible online business, select the option to add your business if available and enter your website.
+If you’re using a mobile device, try dismissing your keyboard to see all available options.
+Avoid claiming a different business or location, or registering your physical storefront as an online business just to continue.
+Tip: If you’re looking for the option to enter your address manually, this may become available later in the setup process when you reach the Street address field.
+Claim an existing listing. Follow the steps below to find and verify the right listing for your business.
+Sign in to ChatGPT on the web. Select Business Hub in the sidebar or open Business Hub directly. Search for your business by name.
+Compare the website and, for a local business, the street address and city. Several locations may share a website. Select the matching profile and confirm the ChatGPT account you’ll use to manage it. You can choose to claim using your business’s ChatGPT workspace or link a verified profile to your workspace later.
+Choose one of the verification methods shown and follow the prompts.
+If you’re waiting for a phone or email code and see Check status, select it to check the current attempt. If the code still hasn’t arrived and Retry sending is available, select it to request another code.
+If you’ve already verified the same claim using another method, you don’t need the missing code. Open that profile in Business Hub to check for any remaining steps.
+If you can’t receive a code at the phone number or email address shown, check which other methods appear on that listing. For example, if you see Website domain, choose one of the methods offered for your website. You don’t need to change your public phone number. If you see Business phone and both a text and an automated call are offered, choose the one you can receive. Available methods vary by listing.
+Independently owned franchises. If you own a franchise location, choose a verification method you can use for that location. If the parent brand controls the website and its domain blocks your claim, you’ll need another way to verify ownership. If none is available, you can’t complete the claim right now. The parent brand can’t grant you access to your location through its main profile.
+If an available verification method gives you an error, follow the troubleshooting steps for that method.
+Company-operated locations. Claiming your company’s main profile doesn’t automatically claim its locations. If your company manages claims centrally, check with your corporate team before starting a claim. If OpenAI Support confirms that your company’s protected website domain blocks the claim, you can’t claim that location separately right now.
+If phone is the only option and you can’t access the listed number, check the guidance for franchises and company-operated locations first. If neither restriction applies or you’re unsure, contact OpenAI Support before requesting a code. Include the profile link and the verification options you see. Never share a verification code.
+If you can access the number but the code doesn’t arrive, see Verify with your business phone.
+If you received a personal claim invitation, open its link while signed in with the exact email address it was sent to. If the profile is missing or opens a different business or location, contact OpenAI Support with the website, location, and profile link if available. Avoid creating a duplicate.
+If your listing requires a tenant admin, the designated administrator of your organization’s ChatGPT Enterprise workspace should start the claim from their own account. An Ads account admin or website administrator may be a different person. Submitting a claim request asks for review. It does not grant access to the profile.
+If the listing shows Contact support. Check the guidance for franchises and company-operated locations first. If neither restriction applies, you’re unsure why your claim is blocked, or you need help with a technical issue, select Contact support or Contact customer support. If an email draft opens, check the business details, keep the subject and Business Profile ID if included, then send the email. Under Email app didn’t open?, select Show email details if available. Copy the address, subject and message into your email app and send the email.
+If the ID is missing, include the listing link if available, the business name, website, and location. Opening a draft alone doesn’t send a request. If you already sent it, reply in the same email thread with any missing details.
+If you can’t find your street address while adding a business
+When setting up a local business, enter your street address in the Street address field. If you're having trouble finding the correct address, try the following steps:
+Include your city or postal code to help narrow down the results.
+Enter your apartment, floor, unit, or suite number in the separate optional field.
+Check that the suggested address matches your business location before selecting it.
+If no address suggestions appear
+Look for Enter address manually in the dropdown. If available, select it, enter your full business address, and move the map pin to your business location. Select Continue and follow the verification instructions.
+If suggestions appear but none are correct
+The manual entry option may not appear when address suggestions are available, even if they’re incorrect. Avoid selecting an incorrect address to continue.
+If you’re still unable to continue
+If you can’t find your business, don't see an option to create it, or can’t enter the correct address, contact OpenAI Support.
+To help us investigate, please include:
+Your business name and full business address, including the city and country.
+The search terms you’ve already tried.
+A screenshot showing the results or the step where you’re unable to continue, with any sensitive information hidden.
+You don’t need to repeat the same searches or create another business profile while we review your request.
+Have separate websites for different regions? Start with the website you want to manage first. Look for a profile or draft that matches its web address. If you find one, continue there. If there’s no match and Business Hub offers to add your online business, enter the regional website. For domain verification, choose a method offered for that website. If you choose a DNS record, follow the steps under Verify with your website domain below. You may need help from the person who manages that website’s DNS settings. If the matching listing directs you to contact support, follow that prompt.
+When you add a business, use the name customers know it by. This is the name they’ll see on your approved profile. Before saving, check the spelling, spacing, and capitalization. If Business Hub filled in your website address instead of your business name, correct it if the field is editable.
+After you claim your business, check which name changes are available in Business Hub. If you’re waiting to change the name again, you can still change its capitalization. See Update business information below for details. If Business Hub filled in the wrong name and you can’t edit it, contact OpenAI Support before continuing.
+If you verify through Persona, we fill in the trading name from your profile. Enter your registered name separately under Legal business name.
+Adding an online business from a website? If your editable draft says phone and email are optional, confirm any contact details you add. If you can’t receive a code and are happy to leave that optional detail off the profile, go back, clear that field, and continue with the remaining verification steps. For an existing listing, use the verification methods shown on that listing.
+Verifying a phone number or email on a new profile? If you enter an incorrect code, check the message below the code boxes for the number of attempts left. The Resend code countdown shows when you can request another code. It doesn’t reset your attempts.
+If you’ve reached the request limit but still have attempts left, you can use the latest unexpired code sent to that phone number or email address. If you’re out of attempts and can’t continue, keep your draft and contact OpenAI Support. Never share your code.
+Verify your claim
+Verify with your business phone
+If you can’t access the listed number, see Claim your business for other verification options and restrictions for franchises and company-operated locations. If you can access the number but the code doesn’t arrive, follow the troubleshooting steps in this section.
+Select Business phone, then choose one of the available methods: text message (SMS), WhatsApp, or an automated call. Available methods vary by country or region. Select Get code and enter the code sent to the number shown.
+If you’ve already verified the same claim another way, you don’t need to retry a number or method that Business Hub marked as unsupported.
+If the call doesn’t arrive, select Check status if shown. If the call fails, try another method offered on the same listing, such as Business email, SMS, or Website domain.
+If Get code is disabled and you see a countdown or a time to try again, wait until then. If no time is shown or Get code is still disabled after the wait, try another method offered on the same listing. If you can’t use any of the methods shown, contact OpenAI Support.
+If you see “This phone verification attempt has ended without completing your claim” and Get code is disabled, use another method if the listing offers one. If none works, contact OpenAI Support with the profile link, the error, and the time of the attempt, including your time zone. Reply in your existing case if you have one. Never share a verification code with Support.
+Verify with your business email
+Select Business email, then Get code. Enter the code sent to the email address associated with your business.
+Verify with your website domain
+Select Website domain and choose one of the verification methods offered for your website. Available methods vary.
+Does someone else manage your website? If Someone else updates it appears, select it to get instructions you can share with them.
+DNS record. Only edit your DNS settings manually if Business Hub asks for a TXT record. Leave DNS unchanged if you see “Verification cannot be started,” if the TXT name (host) or value in Business Hub is missing or keeps changing, or if your record matches but verification still fails after the changes take effect.
+In those cases, contact OpenAI Support with your website address, profile link if available, what you see on screen, and the time and time zone of your last attempt. Don’t start over or share your TXT value.
+If you’re verifying with a DNS record and none of these issues apply, compare the TXT record shown in ChatGPT with your domain’s DNS settings. Add the record if it’s missing, or correct the host or value if they differ. Copy the type, name or host, and value exactly. If someone else manages your domain, ask them to add the record for you. DNS changes may take time to appear. Return to ChatGPT and select Verify domain, then follow any remaining prompts to finish your claim.
+HTML meta tag. Copy the tag shown in Business Hub and add it to your website’s homepage as instructed. Publish the change, then return to Business Hub and follow the prompts to verify your website.
+HTML file upload. Upload the verification file to the location on your website shown in Business Hub. Return to Business Hub and follow the prompts to verify your website.
+Cloudflare. If this option is offered, sign in to the Cloudflare account that manages your domain. Review the permissions and authorize the connection so ChatGPT can add the required DNS record. Follow any remaining prompts in Business Hub.
+Verify with your Shopify store
+If your business uses Shopify, you can begin claiming your business directly from the ChatGPT app in your Shopify admin or through Business Hub in ChatGPT. See the full demo for details.
+From Shopify: Open the ChatGPT app in your Shopify admin and follow the prompts to connect your store and claim your business.
+From ChatGPT: If you’re setting up a new profile and see Use Shopify in the website verification options, select it. If you see Shopify store instead, select it, then select Connect Shopify. Review the permissions, sign in to the Shopify store for the business you’re claiming, and follow the prompts to connect your store and continue setup.
+Eligible Shopify merchants can create their business in Business Hub. Follow any verification requirements and deadlines shown in Business Hub.
+Does Shopify return you to Get started or Connect Shopify? Check that you selected the intended store, that its primary website matches the Business Profile, and that you’re signed in to the ChatGPT account that manages it. Use a Shopify login authorized to connect that store. Ask the store owner to check your permissions if needed.
+If the same screen returns, keep the current profile and catalog. Contact OpenAI Support with the store domain, the profile link if available, and the screen you return to. If your store is connected but a product is missing or incorrect, check that item in your existing Shopify catalog. See For Shopify merchants under Connect a product feed below.
+Wait for claim approval
+OpenAI reviews your claim and emails you its decision or a request for more information. While it’s under review, you can select Cancel claim to cancel the request.
+Check which step your approval email covers. Even if your claim is approved, some features still require a separate identity check. If the email and screen disagree about the same step, see the verification FAQ below.
+Dispute ownership
+If an authorized colleague or agency already manages the profile and you need access, ask a profile admin to add your ChatGPT account. See the teammate and agency access FAQ below.
+If you believe the wrong person or organization controls the profile, open the listing’s ••• menu and select Dispute ownership if available. If asked, first verify your connection to the business using a method shown on the listing. Then follow the prompts to verify your authority with Persona. If the admin is unavailable or you can’t start the dispute, contact OpenAI Support with the profile link and explain what access you need. Claiming a profile or disputing ownership doesn’t change its visibility in ChatGPT.
+Complete identity verification with Persona
+Verifying your claim confirms your connection to the business. After you verify your website or connect Shopify, a feature may still ask you to complete verification with Persona. See Complete Persona verification later below for the steps. If a feature asks the business owner to verify, the owner should sign in to their own ChatGPT account and follow the prompt.
+On a business listing, the blue check means OpenAI verified that an owner or authorized representative manages the profile. To check whether a particular edit, feed, or agent is ready, open that feature in Business Hub.
+Persona may ask for business registration details, proof of your authority, or a government-issued ID. Submit documents only through the secure verification flow.
+If Business Verification in Business Hub asks for a government-issued ID, use your own ID. Select the country that issued it and a document type offered by Persona.
+If the identity check shows another person’s details, stop. Don’t submit your ID in their session. Check that you’re signed in to the account you used to start this profile. If a different person needs to verify or you still see someone else’s details, keep the draft and contact OpenAI Support. Include your profile link if available and describe where you’re blocked. Don’t send anyone’s ID or personal details. See the verification FAQ for details to include in your request.
+Keep the business country accurate. If Persona doesn’t offer your issuing country or document type, or the business country is wrong and you can’t edit it, keep the existing profile and contact OpenAI Support. Include the business country, the country that issued your ID and the message shown. Leave ID numbers, photos and verification codes out of your message.
+Use the legal business name on your official registration documents. If your store is called River Street Coffee but is registered as River Street Foods LLC, enter River Street Foods LLC in the legal-name field. Use River Street Coffee if there’s a separate trade-name or “doing business as” field. Check that the registered address and any registration or tax number you enter also match your records.
+If the legal business name is wrong and you can’t edit it or go back, pause before uploading documents. Contact OpenAI Support even if there’s no error. Tell us which step you reached, what options you see and any error shown. Reply in your existing case if you have one. Don’t send IDs, tax numbers or documents.
+For UK businesses
+You don’t need to be VAT-registered to complete business verification. If your business isn’t registered for VAT, you can leave the VAT number field blank.
+If your business is registered with Companies House, enter your company registration number in the business registration number field when prompted. Your company registration number and VAT number are separate identifiers.
+You’ll still need to complete any other verification steps required for your business.
+If a required registration or tax field asks for a number your business doesn’t have, check the business country and type, if shown. Correct editable details to match your records. If the field still prevents you from continuing, contact OpenAI Support with the country, business type, field label, and error. Leave ID documents and tax numbers out of your support message.
+Select Verify with Persona, then Continue to Persona.
+Follow the Persona instructions to submit the requested information.
+Complete Persona verification later
+If you initially used another verification method, you can complete Persona verification later.
+Open the Business tab and select your profile.
+In your business overview, find Complete verification with Persona.
+Select Verify and follow the Persona instructions.
+Wait for verification approval
+OpenAI reviews your Persona verification submission and emails you its decision or a request for more information. While it’s under review, you can select Cancel submission to cancel the request.
+If you received confirmation of your review request, check the latest email about that request for next steps. You don’t need to submit another request while the review is in progress.
+Publishing a business agent is a separate, optional step. Check your agent’s launch settings and verification deadline in Business Hub. See Set up and publish your agent below.
+Update business information
+Open the claimed profile in Business and select the detail you want to change. Available fields can include your website, description, category, and delivery or return policy. Some changes require the profile owner to complete verification with Persona. Follow the prompt for the field you’re updating. Businesses are unable to update their logo at this time. Information you submit must follow the Businesses in ChatGPT policy.
+To remove a policy you added, open Edit business details and select Delivery or Returns. If you see Replace policy with options, select it first. If Not Provided is available, select it, then choose Save. A policy from another source may still appear.
+Change your business name
+If you’re the owner of a claimed Business Profile, you can update your public business name in Business Hub.
+Open your business in Business Hub.
+Go to About > Business name.
+Enter the updated name and select Save.
+Complete any verification steps shown.
+You can use this option to correct a spelling mistake, update capitalization, or change your name to another name that represents the same business.
+A few things to keep in mind
+You can change your business name once every 60 days. The waiting period begins when your new name is published and applies to everyone who can edit the profile. You’ll all see the same next available date below Business name.
+You can update capitalization at any time without restarting the waiting period. If you can only change capitalization, keep the spelling, spacing, and punctuation the same.
+If your name change is rejected, your existing name will remain in place. You can try another eligible name without waiting 60 days.
+Your public business name is separate from the legal business name used for verification.
+When can OpenAI Support help with a business name correction?
+Most business name changes can be completed directly in Business Hub.
+If you’re the business owner and you’re unable to correct your name using the available editing options, OpenAI Support may be able to help in situations such as:
+Business Hub automatically filled in an incorrect business name, such as your website address, and you’re unable to edit it.
+Your business name is incomplete or incorrect, and your attempt to correct it is rejected even though the updated name represents the same business.
+The option to edit your business name is unexpectedly missing or unavailable.
+Your updated business name has been approved but still appears incorrectly on your public listing.
+We’ll review your request, confirm your ownership of the profile, and determine whether a correction is possible. Some corrections may require additional review, and we can’t guarantee that every requested change can be made.
+OpenAI Support can’t help you bypass the standard name change requirements. This includes making routine edits on your behalf when self-service is available, shortening the 60-day waiting period, or changing an existing profile to represent a different business.
+If you still see only a capitalization option or can’t save a correction, contact OpenAI Support with your profile link and the message you see.
+OpenAI reviews and publishes changes. Updates can take time to appear in a listing or a ChatGPT answer. ChatGPT may also use other sources when answering questions about your business.
+Correct your local business address
+On the web, open your existing business profile in Business Hub. Check the address under Location and select Get directions. If the address and directions are both correct, you don’t need to make any changes.
+Go to Edit business details > Location.
+Search for your street address with your city or postal code. Choose a result only if it matches your address.
+If there are no results, select Enter address manually in the dropdown and fill in the address fields.
+Check that the map pin marks your business entrance. Move the map if needed, then select Save.
+Don’t choose a nearby address or create a new profile. If you can’t enter or save the correct address, or if the address is correct but directions still take you elsewhere, contact OpenAI Support or reply to your existing case.
+Update your phone number
+If your claimed profile says a new number isn’t supported, switching from text to a call won’t help. Some internet-based (VoIP) numbers aren’t supported. Don’t remove your current number. If you have another eligible business number, use it on the same profile.
+If the new number isn’t supported and you can’t use another one, contact OpenAI Support with your profile link, the message you see, and the time and time zone of your attempt. Explain that you’re updating the phone number for a business you’ve already claimed. Never share a verification code.
+Connect a product feed
+If you sell products, you can connect a product feed to share prices and availability. You can upload a CSV product feed that follows the product feed specification, including its required fields. For a hosted feed, enter a URL that opens the feed file itself. If Business Hub can’t import the hosted file, you can use File upload to upload a CSV that follows the product feed specification. A successful upload confirms we received the file. If upload history is available, check whether processing has finished. Even then, some items may be missing or out of date. Check the Issues tab if available. Compare one affected item with the variant you submitted for that market. The hosted feed will still need to work for future changes to import automatically. Products in the feed must follow the Commerce policies. Connecting a feed doesn’t publish an agent or guarantee that ChatGPT recommends your products.
+Choosing countries and currencies
+When setting up your product feed, select the countries and currencies that apply to your business, where prompted.
+If you add another feed to the same Business Profile, Business Hub may reuse your previously selected countries and currencies. You may not be asked to select them again.
+If you need to change these settings, open Products in Business Hub and check your existing feed details for available editing options. If you make a change, save it and reopen your settings to confirm it was applied.
+If you can’t find an option to make the change, keep your existing feed connected and contact OpenAI Support. Creating a new feed or changing the country or currency in your uploaded file won’t reset your saved settings.
+If the preview loads but you see “Validation could not complete” or “Validation is unavailable or was interrupted,” look for a row error in Issues if that tab is available. Correct any error shown. If you see a processed file in upload history, check its name and time. It may be from an earlier attempt. If validation still fails, keep any existing feed connected.
+Open the Business Hub profile you’re uploading the feed to. Compare its website with the domain in a product URL that failed. If you selected the wrong profile, switch to the correct one. If a product URL in your feed is wrong, correct it and retry the upload. Don’t change your public website to match a product link. If the domains match, check your Persona verification status. If it’s pending, wait for the decision email. Once it’s approved, try uploading the file again.
+If a product link is still rejected after Persona approval, compare the full hostname in the link with the website on this profile. Include prefixes such as www or shop. Correct any typo and follow any domain verification steps Business Hub shows. If the address is correct and the error persists, keep your website as is.
+If Business Hub asks you to verify your website, choose a method offered under Website domain. If you use a method other than a DNS record, follow the prompts and retry the upload after verification. Only edit your DNS settings manually if Business Hub asks for a TXT record.
+Leave DNS unchanged if you see “Verification cannot be started,” if the TXT name (host) or value in Business Hub is missing or keeps changing, or if your record matches but verification still fails after the changes take effect.
+In those cases, contact OpenAI Support with your website address, profile link if available, what you see on screen, and the time and time zone of your last attempt. Don’t start over or share your TXT value.
+If you’re verifying with a DNS record and none of these issues apply, compare the TXT record shown in your claim with the record in your domain’s DNS settings. Add the record if it’s missing, or correct the host or value if they differ. Allow time for changes to take effect. Return to the claim, select Verify domain, and try the upload again.
+For Shopify merchants: When you connect your Shopify store from Business Hub, you can use your existing Shopify catalog with your Business Profile. You don’t need to set up a new catalog or upload a separate product feed.
+For help with your Shopify catalog or storefront settings, see: Shopping from Shopify merchants in ChatGPT.
+If your Shopify feed shows Connected but Updated is blank or shows a dash, you can’t tell when the last import finished. In Business Hub, open Products and select the Shopify feed. If View products is available, look for one expected variant, such as a specific size or color, and compare it with Shopify for the same market.
+If the variant is missing or the menu shows only Open Shopify admin and Disconnect, keep the store connected.
+After checking your feed, contact OpenAI Support if any of these issues persist.
+Validation fails without showing an error you can fix.
+Business Hub rejects a product link even though the website is correct and you’ve completed the required verification.
+A product is missing or incorrect in Business Hub even though the details are correct in your feed.
+You can’t view the products in your connected Shopify feed.
+Include your profile link, how you connected the feed, and any error message. For upload issues, include the time and time zone of the attempt and the feed or request ID if shown. For a product issue, include one affected product ID or link and the market you checked.
+Delete a draft profile
+Only unpublished draft profiles can be deleted. OpenAI Support is unable to delete, unpublish, or hide a published profile as part of a business setup or ownership request.
+Open Business and select the unpublished draft you want to remove. Check its name and website so you have the right profile. On Overview, open the more options menu (•••) and select Delete draft. This option is for unpublished drafts. Deleting a draft doesn’t guarantee another Persona verification attempt.
+Understand your profile insights
+Open the claimed profile in Business Hub and select Insights if available. Complete any verification shown for that profile. Brand insights show aggregate activity, including mentions and website clicks, for the date range shown. Where available, use the date range selector to switch between 7 and 28 days.
+If you manage separate profiles for regional websites, open the claimed profile for the website you want to review and select Insights if available.
+When available, recommendations in Brand insights can help you add business photos, connect a product feed to your agent, or refresh product information. Select a recommendation to open the relevant settings.
+Mentions. For an online business, a mention counts when ChatGPT links to or cites your website or shows an offer from your store in shopping results. Your brand name alone doesn’t count.
+For a local business, a mention counts when ChatGPT shows a listing for your location or includes a link or citation that identifies that location.
+Website clicks. See how often people click through to your website.
+Discovery topics. See common themes in ChatGPT answers that mentioned or cited your business. These themes don’t reveal individual prompts or directly measure customer intent.
+Businesses don’t receive individual prompts or consumer conversations, including chats with their business agents.
+Counts may be incomplete. A blank metric can mean activity hasn’t reached the reporting threshold, data is still being collected, or reporting is unavailable. It doesn’t necessarily mean zero activity. For next steps, see “Does a blank insight mean there was no activity?” below.
+Set up and publish your agent
+When you claim an eligible business, Business Hub creates an agent using your website and any connected product feed. Open the business in Business Hub and select Agent builder to review it. Your business and agent must meet the Business Agents Policy, and content review still applies.
+If Publish automatically is on, an eligible agent is scheduled to go live 3 days after it’s ready. Business Hub shows the scheduled date. Turn off Publish automatically during setup if you don’t want your agent to publish automatically. If a launch is already scheduled, select Cancel launch to stop it.
+Select Review your agent to check what customers will see, including the agent’s name, tagline, and conversation starters. Review its instructions and the business information it will use for accuracy.
+Select Test in ChatGPT to try a question customers often ask, such as “Can I return an item I bought on sale?” If the answer is wrong, update the information or instructions and test it again.
+If you’re ready before the scheduled launch, select Publish now. Customers can only chat with a published agent.
+If your agent publishes automatically before Persona verification, complete verification within 30 days. If you edit your agent’s instructions, you’ll need to complete Persona verification before publishing. Follow any verification prompts and deadlines in Business Hub. After the deadline, new chats with your agent from your business listing may be unavailable until verification is approved.
+Share a link to your agent
+You can share your agent’s direct link on your website, in emails, or in social posts. Customers can use the link to open a chat with your published agent. To find your link, go to the Overview section in Business Hub and select Share your business.
+If you can’t create or publish your agent
+In Business Hub, open the profile for the business you want to manage. Check that your business is eligible for an agent and that your claim has been approved.
+Follow any verification prompts. If verification is under review, wait for the decision email.
+If Business Hub flags your agent’s content, update the information or instructions it identifies. Preview the agent again before you select Publish.
+If your business is eligible and you still can’t create or publish the agent after verification is approved, contact OpenAI Support. Include your profile link, the step you couldn’t complete, and the exact message you saw, if any. If you share a screenshot, remove sensitive information first.
+FAQ
+Can I submit a product feed on behalf of multiple retailers?
+If you manage product information for other retailers, each retailer can authorize you to submit product information on its behalf. The retailer remains responsible for the information submitted.
+The right setup depends on how your business operates and where customers complete their purchases.
+Multiple catalogs on the same business website: You can manage separate product feeds for the same eligible Business Profile.
+Products sold through independent retailer websites: Claiming your own Business Profile doesn't automatically give you access to those retailers’ profiles or confirm that their products can be combined into a single feed.
+Before preparing a combined feed, check which retailers you're authorized to represent and which websites, countries, and currencies your feed setup supports.
+For more information, review our Merchant Feed Terms of Service and Product feed specification.
+Can I use USD for products sold in multiple countries?
+This depends on the countries and currencies supported by your product feed setup.
+Use the currency configured for your feed and follow the product feed specification when submitting prices. For example, a product priced at 49.99 US dollars should be submitted as 49.99 USD.
+A successfully uploaded file doesn’t necessarily mean that your products can appear in every country you’ve selected.
+If you’re unsure which currencies your feed supports, contact OpenAI Support with your business website, feed name, upload method and the countries and currencies you’d like to use.
+Will my products appear in every country I select?
+Selecting a country when setting up your product feed helps describe where you sell your products. It doesn’t guarantee that your products will appear in ChatGPT Shopping in that country.
+Shopping availability varies by market and may change over time. You can check our merchant information page for the latest availability.
+If you’ve successfully uploaded your feed, you don’t need to recreate it simply because Shopping isn’t yet available in a particular market.
+Does claiming my Business Profile mean my Business Agent is approved?
+No. Claiming your Business Profile and publishing a Business Agent are separate steps.
+Your agent must meet our Business Agents Policy and clearly represent your business, accurately describe your products or services, and make it clear where any links will take customers.
+You can review your agent’s information, test its responses, and check its publishing settings in Business Hub > Agent builder.
+If you already have a ChatGPT app or plugin, your Business Agent operates separately and doesn't automatically use that integration.
+Can I give someone access to Brand Insights without letting them manage my Business Profile?
+Business Hub currently doesn't offer a separate Insights-only role.
+Adding someone as an admin allows them to view available Insights and manage your Business Profile, even if you choose not to give them access to your Ads account.
+Only invite people you're comfortable authorizing to manage your business information.
+Can I access Brand Insights through an API or export my reports?
+Brand Insights are currently available through Business Hub. A customer-facing Brand Insights API and report export aren't currently supported.
+You can review available metrics directly in Business Hub by selecting your business and opening Insights.
+Do I need to advertise or publish an agent to claim my business?
+No. You can claim an eligible business, manage its information, and use available insights without buying ads or publishing an agent. Complete any verification requested for the feature you want to use.
+Can I give teammates or an agency access to my business?
+Yes. An authorized profile admin can open the claimed business, go to Admins > Add member, and enter the email the person uses for their own ChatGPT account. You can add someone outside your ChatGPT workspace. Choose Invite without ad account access if it’s shown and the person only needs to manage the profile.
+After adding someone, reopen the admin list for that business. If you see Invitation pending beside their name, ask them to open the invitation and accept it with the ChatGPT account you invited. If they’re already an admin, ask them to sign in with that account, open Business Hub, and select the business.
+If Business Hub asks for a valid ChatGPT account or an active workspace member, confirm the person already has a ChatGPT account with that exact email. Reopen the existing profile and try the invitation again. If the invitation is still blocked, contact OpenAI Support with the profile link and the error.
+Adding an admin gives them management access to the profile. Ownership and any steps reserved for the profile owner stay with that owner. Keep personal claim invitations private.
+Why can I start setting up my business profile but can't complete verification?
+You may be able to start setting up a business profile before all eligibility checks are complete.
+First, check whether ChatGPT is available in the country or territory where your business is based.
+If your business is based in a location that isn't currently supported, you won't be able to complete self-service claiming at this time. Verifying your website, using a different phone number, or choosing another contact method won't change this requirement.
+If your business is based in a supported location, the verification methods available to you may still vary. Use the options shown in Business Hub.
+If your business location is displayed incorrectly and you can't update it, or none of the available verification methods work, please keep your existing draft and contact Support with the error message you see. Never share a verification code with Support.
+Can I verify my UK business if I don’t have a VAT number?
+Yes. VAT registration is optional for UK business verification in Business Hub. If your business isn’t VAT-registered, simply leave the VAT number field blank and continue with the remaining steps.
+What if I’m being asked to provide a VAT number?
+If you started verification previously, you may still see an older version of the verification form that required a VAT number.
+If your previous verification attempt has expired:
+Sign in to the ChatGPT account you used to start verification.
+Open Business Hub and select your existing business profile or draft.
+Select Try again or Verify again, if available.
+Follow the verification instructions and leave the VAT number field blank if your business isn’t VAT-registered.
+If your verification is still under review, you don’t need to resubmit it.
+If the VAT number field is still marked as required and prevents you from continuing, or you’re unable to retry verification, please contact OpenAI Support. Include your business profile link, if available, and the error message you’re seeing.
+Please don’t create another business profile or enter a placeholder VAT number to get past this step.
+What should I do if my verification is pending or fails?
+Open the existing profile or draft with the account you used to start. Check the status in Business Hub and the most recent email for that submission.
+Pending or under review. You don’t need to resubmit or contact Support just to check the status. We’ll email you with a decision or a request for more information. Review times vary.
+Final decision. Follow the instructions in the decision email. If it says no more attempts are available, keep the existing profile and use only the follow-up options in that email.
+A missing retry button alone doesn’t mean the decision is final. Check the decision email for any remaining options.
+After a final denial, OpenAI Support won’t review your submission again unless there’s new evidence or conflicting information.
+If you’re only asking to try again, we can explain the decision and close your request when no retry or appeal is available and no review is pending.
+Verification failed or expired. Follow the instructions in your decision email. If you see Try again, select it, correct any editable details, and resubmit. If you started a new profile, including through Shopify, sign in with the same ChatGPT account and reopen the original draft. If you see Verify again, select it to retry identity verification with Persona.
+New profile submission rejected. If another attempt is available, open the existing draft, select Review and try again, and check the details against your official records before resubmitting.
+Claim rejected. If Business Hub confirms the claim was rejected and the same listing is still eligible and unclaimed, go to Claim this business > Verify on that listing if offered. Check the claim decision separately if you only see Verification failed.
+If your email offers another attempt but the retry button is missing, keep your existing profile or draft. Do the same if the website is wrong and you can’t edit it. Don’t delete your draft or start another claim to get past this step.
+Contact OpenAI Support if you have new evidence, your decision email and Business Hub show different results for the same submission, or you can’t use a retry or appeal you were offered. You can also contact Support if a technical issue blocks verification and you have no other way to continue. Include the profile link if available, whether you started from a listing, by adding a website, or through Shopify, and the exact status and buttons shown. Remove sensitive details from screenshots. Features that require approval become available only after the relevant review succeeds.
+Will claiming my business make ChatGPT recommend it more often?
+Claiming lets you manage the information you provide about your business. It doesn’t guarantee increased visibility or give you direct control over ChatGPT’s independent recommendations. Advertising doesn’t influence ChatGPT’s independent answers.
+Do I need Shopify to set up a business agent?
+No. Eligible businesses can set up a business agent whether or not they use Shopify. If you use Shopify, you can connect its product feed to share product details, prices, and availability. Review your agent and check its launch settings in Business Hub. If Publish automatically is on, an eligible agent is scheduled to publish three days after it’s ready.
+Can I manage several brands or locations together?
+An authorized admin can manage several business profiles. Each distinct brand has its own profile, even when several brands belong to the same company. There’s no single parent profile that manages every brand or automatically claims its locations. For brands using a managed claim process, individual location profiles remain locked by default. If you have an OpenAI account contact, ask how your brand handles location claims. If you’ve already contacted OpenAI Support about several locations, reply in the same conversation with each location’s name, website, and public address.
+Can my agent complete purchases, make bookings, or check a customer’s order?
+No. The current experience lets your agent explain products and policies and link to your website, where customers complete those actions. If your business also has a plugin in ChatGPT, the business agent’s separate chat doesn’t use data from that plugin or connect to its capabilities.
+Can my business be named in an answer without a recorded mention?
+For an online business, a mention counts when ChatGPT references its website. Naming the brand alone doesn’t count. For a local business, a mention counts when ChatGPT shows a result for that location, even if the customer doesn’t open the listing or visit its website.
+Do discovery topics show individual customer questions?
+No. Discovery topics group themes in ChatGPT answers that mentioned or cited your business. They’re aggregate categories, not individual prompts or a direct report of customer intent. They don’t give your business access to individual prompts or chats with your business agent.
+Does a blank insight mean there was no activity?
+No. Check the message next to the metric. If website confirmation is required, check the website on this profile and complete the verification offered. If updates are delayed, check the dates shown and try again later. If your verification was approved and a message about your website or identity still blocks access to Insights, contact OpenAI Support. Include your profile link and the exact message you see.
+Why was my business name change rejected?
+Business Hub checks that your updated name represents the same business as your existing profile. You may see a message indicating that your new business name must be related to your original business name.
+If this happens:
+Check that you’re using the name customers recognize your business by.
+Make sure the name accurately represents your existing business and is consistent with your official website.
+Check for spelling mistakes or unnecessary information in the submitted name.
+If you’re correcting an existing name and the correct name continues to be rejected, contact OpenAI Support.
+To help us review your request, please include:
+Your Business Profile link, if available.
+The business name currently displayed.
+The exact business name you’d like displayed.
+Your official business website.
+A screenshot of the error message, with any sensitive information removed.
+You don’t need to delete your existing profile, create a new one, or restart verification to request a name correction.
+Why haven’t my updated business details appeared yet?
+Open the profile and check the status of the specific change.
+Awaiting verification means there’s a verification step to complete. Follow the prompt for that field. If it asks for the business owner, have the owner open the profile.
+Reviewing your change… means the update is being checked. Wait for the review before resubmitting it.
+Saving… means your website change may still be waiting to save. If DNS verification succeeded for this change, leave your DNS record unchanged. If you submitted the edit, wait at least 1 minute after the last update, then check the verification screen or reopen Contact on the same profile. If you’re prompted to save again and the website address matches the one you submitted, select Save once. If the change is under review, wait for the result. If the address is wrong, the retry fails, or the change stays on Saving… with no retry option, contact OpenAI Support with the details below.
+Compare the name saved in Business Hub with the name on the same public listing. If the name and capitalization are correct in both places, you don’t need to submit another edit.
+Contact OpenAI Support if Business Hub appears to have filled in incorrect information, if a supported edit is missing or fails, or if an approved change still appears incorrectly. Share your profile link, the field, what you expected, and what you saw. Leave out sensitive information. If we confirm that Business Hub caused the error, we’ll investigate whether we can correct it.
+If another edit is blocked, include its field name and status. Check the listing and the ChatGPT answer separately when reporting where an update is missing.
+Why can’t I choose a country or currency when I add a product feed?
+Business Hub saves the countries and any currencies you select for your Business Profile. When you add another product feed to the same profile, Business Hub uses those settings and skips the selection step.
+Check that you’ve selected the correct Business Profile. If the saved settings are correct, continue setting up your feed.
+Deleting and recreating a feed or editing your product file won’t change the settings saved on your profile.
+If you need to correct these settings, keep your existing feeds connected and contact OpenAI Support for a review. Include your profile link, the feed ID if available, and the countries and currencies you want to keep, add, or change.
+Do I need to install the ChatGPT app in Shopify for my products to appear in ChatGPT?
+No. Eligible products from Shopify Catalog can already appear in ChatGPT without installing the app. Business Hub provides additional ways to manage your business’s presence, access available insights, and set up a Business Agent if your business is eligible.
+Was this article helpful?
+Submit
+ChatGPTAPIService StatusCookie Preferences

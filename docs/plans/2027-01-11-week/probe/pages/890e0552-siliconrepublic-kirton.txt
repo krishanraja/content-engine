@@ -1,0 +1,204 @@
+Don’t just rearrange the deck chairs: Dentons’ David Kirton on legal AI economics
+Home
+Technology
+Business
+Enterprise
+Comms
+Start-ups
+All
+Science
+Innovation
+Machines
+Climate
+All
+Careers
+Advice
+People
+Employers
+Jobs News
+All
+AI
+More
+AI Policy
+Advertise
+Follow Us
+Contact us
+About
+Cookie & Privacy Policy
+Login
+TECHNOLOGY
+BUSINESS
+ENTERPRISE
+COMMS
+START-UPS
+ALL
+SCIENCE
+INNOVATION
+MACHINES
+CLIMATE
+ALL
+CAREERS
+ADVICE
+PEOPLE
+EMPLOYERS
+JOBS NEWS
+ALL
+AI
+MORE
+AI POLICY
+ADVERTISE
+FOLLOW US
+CONTACT
+ABOUT
+COOKIE & PRIVACY POLICY
+Login
+Subscribe
+BUSINESS
+ENTERPRISE
+COMMS
+START-UPS
+ALL
+ENTERPRISE
+Don’t just rearrange the deck chairs: Dentons’ David Kirton on legal AI economics
+by Ann O’Dea
+22 Dec 2026
+Save article
+Image: © K illustrator Photo/Stock.adobe.com
+Dentons Ireland’s David Kirton says high AI adoption can hide slower processes and shifting costs, and that the way to judge its value is to measure the entire workflow.
+Getting everyone in a legal team to use AI is no guarantee that it’s working, according to David Kirton of Dentons Ireland. Adoption can look like a win while slowing down the very process it was meant to speed up.
+Kirton pointed to the example from Uniphar’s Sergey Kinchin in the October Dentons report
+‘From AI Adoption to AI Advantage’
+, where five people had brought six AI-generated opinions to one call, and the result was confusion. Judge it by adoption, said Kirton, and that can look like success.
+“We’ve got adoption across the business,” he said. “Five different people have adopted AI, but in fact it slows the process down because then those five different opinions now have to be reconciled.
+“We see so many examples along those lines, where things are becoming more complex than they need be, because AI is being shoehorned in, but it’s marked down as a win because AI is being put into the process,” he said. “AI badly used is a problem, whereas well used, it can be a great solution.”
+Kirton, who is partner for technology and digital regulation at Dentons Ireland, spoke to SiliconRepublic.com about how the discussion has moved on even since the report – produced by Silicon Republic for Dentons Ireland – was written. The conversation, he said, “seems to have pulled together a few different strands that we touched on in the report – usage-linked pricing, the volume problem and the shift to more complex human work”.
+Don’t just rearrange the deck chairs
+One of those strands is who pays. Kirton said he is agnostic about whether AI cost sits with legal, finance or IT. “What’s more important is that you aren’t just rearranging the deck chairs,” he said.
+He said he has seen this in the report interviews and in conversations since – organisations reduce legal spend but put that spend into technology, and overall spend hasn’t fallen. “In some cases, it’s often gone up because they’re still having to use legal to verify and correct and train,” he said.
+Measuring the whole process
+Are organisations still expecting a return on investment? “They are still expecting an ROI, 100pc,” Kirton said. “Looking at AI spend in isolation means you’re almost zoomed in a bit too far.”
+His answer is to zoom out. “I’m going to measure the whole process from query to resolution, not just the AI bit,” he said. “That means counting how much in-house lawyer time a task took, the residual risk, how often legal had to go back to the business for clarification, any external counsel spend, and how quickly it was done and what that was worth. It’s cost versus value. And they are different things.”
+Cheaper tokens, rising demand
+The cost of AI itself is not what is driving bills up, according to Kirton. “We talk as if the cost of AI is going up and actually that’s no longer true. It’s the opposite. It’s coming down exponentially,” he said. “The cost per token has reduced over the past few years by a factor of hundreds. What has changed is what is being asked of it.
+“This is a good news story at the end of the day,” he continued. “It’s just what we’re demanding of AI and what we’re asking AI to do has become more complex, almost at the same rate that the compute cost has gone down.”
+He did caution that the cost factor could change as compute resources become a lot more scarce, as many fear.
+Inside law firms like Dentons, he said, the early message was to experiment. “Originally, the instruction from on high was very much, ‘let’s experiment, just give it a go, use it for anything and everything’. Now the team is asked to consider whether a task needs the high-thinking model rather than the instant one.
+“We’re thinking about consumption in a way that we just didn’t at all 12 months ago,” he said. “I have seen less experienced colleagues default to the most powerful models just because they think, ‘well, actually what I’m doing is very complicated’. It is just another example of why training is so important.”
+A large amount of Dentons’ engagement with clients when it comes to AI is around contracts for AI systems. Whether cost is passed through is a commercial question, he says, but if it is, the issue becomes transparency, and whether the customer can see where heavy usage comes from.
+“Is your supplier, in the pricing, incentivised for efficiency?” he asked. “The best way to do that is to give the supplier some skin in the game.” He also pointed to model marketplaces such as OpenRouter (acquired by Stripe) becoming more relevant. “Effectively, the economic driver is that you want the cheapest model that will do the task properly. And anything else is a waste.”
+The cost of volume
+As reflected strongly in the October report, AI has also changed the cost of what legal teams receive. “Someone else’s adoption can be relevant to your total legal spend as well,” he said. “Even when something is obviously AI generated, much longer than it needs to be or inaccurate, a lawyer still has to engage with it.
+“You can’t say ‘this is AI slop, we’re not going to engage’. Regulators will very much take that line, and the courts will very much take that line. It definitely increases cost because you are having to engage with just a lot more volume and wade through a lot more to get to the salient points.”
+The billable hour debate
+On the billing debate, Kirton said the conversation hasn’t moved on hugely since the report. “We’re still very much in the foothills of the conversation,” he said, adding that he was sceptical of law firm announcements about moving a percentage of work to fixed fees.
+“How do you measure that? I don’t know. And what’s the base case?” he asked, since fixed fees and fixed fee estimates are already widespread. Better tools do let firms scope and commit to fixed fees with more confidence, he said. “But I don’t think the impact of AI usage on law firm fees is just going to be more fixed fees.”
+The change that would make a difference, he said, is internal. “Behind the scenes, the way law firms measure performance, measure engagement, utilisation, bonuses, promotions are entirely based on a billable hours culture. Even where most work is fixed fee, targets and salaries are set by reference to hours and rates. And until that changes, I’m not sure whether we’re offering more fixed fees or not really makes a difference.”
+2027: the year of cyber – again
+Asked for the biggest trend for the year ahead, Kirton said it was hard to look past AI-enhanced cyberattacks. “It is just going to be a huge thing over the next year, both in terms of the attacks that happen, but also the cost complexity caused by trying to stop them from happening,” he said.
+Banks, for example, will have to allocate large sums much more quickly than they planned, and some recent incidents appear to have been caused by rushing to patch vulnerabilities that AI identified, said Kirton. Law firms, he said, are adding two-step verification and virtually monthly cybersecurity training. “All of those chilling effects at a time when we don’t need them – I guess that is the bleaker side of AI and this new technology.”
+To read more on how in-house legal teams are moving from AI adoption to AI advantage, download the full Dentons Ireland and Silicon Republic report, ‘From AI Adoption to AI Advantage’
+here
+.
+Don’t miss out on the knowledge you need to succeed. Sign up for the
+Daily Brief
+, Silicon Republic’s digest of need-to-know sci-tech news.
+In-Depth:
+More on Dentons
+Related:
+Brand Insights
+,
+enterprise software
+,
+AI
+,
+Dentons
+,
+business
+,
+legal
+Ann O’Dea is the CEO, co-founder and editor-in-chief of Silicon Republic
+editorial@siliconrepublic.com
+You May Also Like
+You May Also Like
+Enterprise
+Ireland’s Cyber Bill: Now is the time for organisations to prepare
+17 Dec 2026
+Enterprise
+What in-house legal leaders really think about AI, in their own words
+27 Oct 2026
+Machines
+EU AI Act – the high-risk classification guidelines explained
+8 Jun 2026
+Start-ups
+Irish-founded legal-tech EstateMin raises €1m to scale in the US
+21 Oct 2026
+Business
+Opinion: In 2027, the most effective AI leadership will be collective
+30 Dec 2026
+Careers
+Women Invent revisited: Catching up with five STEM experts
+23 Dec 2026
+Latest News
+Opinion: In 2027, the most effective AI leadership will be collective
+30 Dec 2026
+Ireland should brace for more extreme heat, rain and drought
+29 Dec 2026
+Ireland can produce Y Combinator founders, can we keep them?
+24 Dec 2026
+Is upskilling existing tech staff key to closing Ireland’s skills gap?
+23 Dec 2026
+Follow Us
+US Federal Trade Commission sues Roblox for failure to protect children
+23 Dec 2026
+Cold supermoon rising in Christmas Eve skies
+23 Dec 2026
+France’s Mistral hiring AI researchers to join scientific wing
+23 Dec 2026
+Women Invent revisited: Catching up with five STEM experts
+23 Dec 2026
+Don’t just rearrange the deck chairs: Dentons’ David Kirton on legal AI economics
+22 Dec 2026
+Cork’s NeuroBell gets US FDA nod for AI neonatal seizure detector
+22 Dec 2026
+Beyond keywords: How multimodal AI is changing adtech
+22 Dec 2026
+US Congress passes AI export control measures
+22 Dec 2026
+Reuters: Intel to rival Nvidia with major Chinese AI chip deals
+22 Dec 2026
+Anthropic unveils new Claude models after blocking LLM research
+22 Dec 2026
+UCC’s Jens Walter on why fibre is key to preventing chronic diseases
+22 Dec 2026
+Opinion: Four AI trends we might see in 2027
+21 Dec 2026
+AI, contracts and pay: What’s driving Irish tech hiring?
+21 Dec 2026
+‘Resilient supply chains start with resilient people’
+21 Dec 2026
+Registrations for Irish apprenticeships exceed 10,000 in record year
+21 Dec 2026
+UK photonic quantum company Orca raises £32m Series B
+21 Dec 2026
+The Interview: Research Ireland CEO on earning trust and moving beyond funding
+21 Dec 2026
+OpenAI halts experiment after AI ignores tasks to create a ‘daughter’
+21 Dec 2026
+Cork’s LegitFit raises €2.6m for UK growth and US expansion
+21 Dec 2026
+2026 in cyber: Record heists and AI-powered hacks
+18 Dec 2026
+More from Technology
+Latest News
+More
+More
+Home
+About
+Contact
+Advertise
+Subscribe
+Privacy Policy
+Privacy Settings
+All content copyright 2002-2027 Silicon Republic Knowledge & Events Management Ltd. Reproduction without explicit permission is prohibited. All rights reserved.
+Website by
+Square1.io

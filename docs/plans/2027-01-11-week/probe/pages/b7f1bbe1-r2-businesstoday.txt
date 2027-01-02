@@ -1,0 +1,307 @@
+'We're Sorry': Anthropic apologises after Claude privacy backlash, disables device tracking test for all users - BusinessToday
+
+Business Today
+
+BT Bazaar
+
+India Today
+
+Northeast
+
+India Today Gaming
+
+Cosmopolitan
+
+Harper's Bazaar
+
+Brides Today
+
+Ishq FM
+
+Aaj Tak
+
+GNTTV
+
+Kisan Tak
+
+Lallantop
+
+Malyalam
+
+Bangla
+
+Sports Tak
+
+Crime Tak
+
+Aajtak Campus
+
+Astro tak
+
+Subscribe
+
+Home
+
+Markets
+
+Stocks NewsIPO CornerIndicesGlobal IndicesStocks List
+
+Magazine
+
+Cover StoryEditor's NoteDeep DiveInterview
+
+BT TV
+
+Market TodayEasynomicsDrive TodayBT Explainer
+
+NewBT Billionaires
+
+Best B-Schools
+
+Gold & Silver Rates
+
+India
+
+Tech
+
+Artificial IntelligenceTech NewsStartupsUnbox - Review
+
+Industry
+
+Make In IndiaBankingITCommoditiesPharmaReal EstateTelecom
+
+Money Today
+
+Mutual FundsTaxInvestmentInsuranceTools & Calculator
+
+events
+
+Special
+
+NRICareer & JobsUS NewsInvestors CornerIn PicsWeatherFuel PricesPMS TodayBT Reels
+
+Search
+
+Advertisement
+
+Home
+
+Market
+
+BT TV
+
+Reels
+
+Magazine
+
+Business News
+
+technology
+
+news
+'We're Sorry': Anthropic apologises after Claude privacy backlash, disables device-tracking test for all users
+
+'We're Sorry': Anthropic apologises after Claude privacy backlash, disables device-tracking test for all users
+
+Anthropic apologises over Claude app device checks, disables the fraud-prevention test and says it will improve transparency.
+
+Join Our WhatsApp Channel
+
+Vidhya Das
+Noida,
+
+Updated Dec 29, 2026 12:45 PM IST
+
+Anthropic disables Claude's hidden device-check test following privacy concerns
+
+Anthropic have issued an apology following concern over user privacy after a hidden device checking mechanism within its Claude apps caused a stir. They've acknowledged that the code in question was actually broader than was strictly necessary and that they should have been far more transparent about the testing in the first place.
+
+Advertisement
+
+Addy Osmani, an Anthropic employee, has posted on X to say users had every right to be annoyed about both the code and the lack of communication. He says the tests have now been turned off for all users and that they will be beefing up their internal review process prior to any such changes being rolled out.
+
+ Read More
+
+He wrote, 'This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were.'
+
+MUST READ: OpenAI and Anthropic face fresh AI safety allegations: Did product launches take priority over safeguards?
+
+What did Claude's device check collect?
+
+Advertisement
+
+The controversy arose when developers looked at Claude Desktop and spotted an encrypted component (internally referred to as Umber Finch) that could gather information about a user's computer. Anthropic initially characterised the mechanism as a fraud prevention experiment to detect the creation of large numbers of fake accounts and people reselling access to Claude.
+
+Osmani said the company shouldn't have rolled the change out in the way it did. Agreed that an apology alone wouldn't restore user trust. Transparency and rebuilding that trust were going to be key priorities for the company in the new year.
+
+DON'T MISS:  Cyber warfare: How cheap AI agents are putting global banks on edge
+
+An investigation by the developers of LiteLoaderCC found that the component could make 153 system queries and produce a report with 136 fields when tested offline on a Windows machine. The fields included device identifiers, hardware details, AV status, disk encryption, network settings and counts of keyboard and mouse activity. The findings describe what the code was capable of checking, not what it actually collected from users. In one of the live sessions, they observed the server making 26 queries.
+
+Advertisement
+
+Anthropic’s subsequent Help Centre update said the test ran between December 15 and 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop. Team and Enterprise accounts, API users and Claude Code terminal users were excluded.
+
+I want to say that we're sorry. This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn't okay at all, whatever our reasons were. People have every right to be upset based on the code they found, and the lack of communication from us. You shouldn't have to rely on extra tools or scripts to understand how Claude is using your data. I don't think that's right and you deserve a better developer experience. Many of you have asked how this happened. Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship. We'll still need to test ways to prevent fraud and we'll find ways to be more transparent when we do. The tests are off for everyone. I know some of you trust us less now. I get it and an apology won't fix that alone. We'll work really hard to earn that back and it's going to be my top priority going into the new year.
+
+Advertisement
+
+— Addy Osmani (@addyosmani) December 29, 2026
+
+They've made it absolutely clear they don't read any of the users' chats, their documents or anything they type. All the data collected during the experiment has been deleted and the inactive code has been removed from the apps. Anthropic have confirmed that the relevant code in the iOS and Android apps has been switched off and is no longer collecting any data.
+
+A question of transparency
+
+Anthropic say the experiment was designed to prevent account abuse, but the lack of any prior communication about the checks being in place was a source of concern as to what users should be expecting from software on their device. They do say they will be looking at more transparent ways of doing things of that nature in the future. Their latest apology does acknowledge that stopping fraud isn't the same as having a transparent process where you tell the user what the app is doing and why.
+
+For Unparalleled coverage of India's Businesses and Economy – Subscribe to Business Today Magazine
+
+ Follow us on
+
+ +Follow us on
+
+ABOUT THE AUTHOR
+
+Vidhya Das
+
+Vidhya Das is a journalist who writes about technology, AI, startups and the digital world. With a background in Journalism and Mass Communication, she enjoys breaking down complex topics into simple, engaging stories. She is curious about how technology is changing everyday life and loves finding stories that matter.
+
+ Published on: Dec 29, 2026 12:45 PM IST 
+
+Follow Us onChannel
+
+TOP STORIES
+
+Sigma Advanced, MTAR Technologies, Centum Electronics: Defence stocks rise up to 400% in 2026; triggers behind the rally
+
+100 crore UPI QR codes vs 1 crore card machines: How UPI is rewriting India's credit card business
+
+Vedanta Group: CFOs of two demerged companies step down; what we know
+
+Tata Trusts to meet on Jan 4; Charity Commissioner's ultimatum on agenda: Report
+
+OpenAI and Anthropic face fresh AI safety allegations: Did product launches take priority over safeguards?
+
+TOP VIDEOS
+
+2:29FM Reveals ₹7 Lakh Crore GST Evasion Detected In Five Years, ₹1.29 Lakh Crore Paid Voluntarily
+
+4:11India's Auto Industry Hits Record Sales! What Changes In 2027? | CAFE-3, EVs & New Cars
+
+5:07'Centre Did Not Keep Bengal Waiting': FM Slams Concerns Over Centre's Negligence Towards Bengal
+
+3:35Bank Cyberattacks: Can You Get Your Money Back If Hackers Empty Your Account?
+
+8:09India's Banking Cybersecurity Risks, Online Fraud And Growing Threat Of Cyberattacks Explained
+
+Cupid stock: Up 492% from 52-week low in 2026, where's the multibagger headed?
+
+Markets may rise 10-12% in 2027; banks, pharma & capital goods top picks: Sharekhan's Saurabh Prasad
+
+Cyient DLM shares tumble 36% in three sessions after company cuts Q3 FY27 outlook
+
+Microsoft, DHL, Elevation Capital-backed FarEye Tech files DRHP with SEBI to launch IPO
+
+Gold, silver prices today: Is the recovery sustainable? Expert flags key support levels
+
+LATEST
+
+Would you pay ₹1,100 for a Samosa? India's humble snack gets a French makeover in San Francisco
+
+Can Bengal build its own Noida or Gurugram? Inside Suvendu Adhikari's ₹10,000-crore industrial push
+
+Cupid stock: Up 492% from 52-week low in 2026, where's the multibagger headed?
+
+2:29
+FM Reveals ₹7 Lakh Crore GST Evasion Detected In Five Years, ₹1.29 Lakh Crore Paid Voluntarily
+
+4:11
+India's Auto Industry Hits Record Sales! What Changes In 2027? | CAFE-3, EVs & New Cars
+
+Read more
+
+ Follow us:
+
+POPULAR CATEGORIES
+
+Market Today
+
+Economy
+
+Tech Today
+
+Money Today
+
+Corporate
+
+Visual Stories
+
+Trending
+
+Magazine
+
+Start-Ups
+
+BT TV
+
+Industry
+
+Auto
+
+Jobs
+
+Financial Astrology
+
+TOP TRENDING STOCKS
+
+Tata Motors Share Price
+
+Adani Power Share Price
+
+HDFC Bank Share Price
+
+Tata Steel Share Price
+
+TOP INDICES
+
+Sensex
+
+Nifty 50
+
+Nifty Bank
+
+Nifty Small Cap 100
+
+MOST SEARCHED COMPANIES
+
+Tata Motors Share Price
+
+Adani Power Share Price
+
+HDFC Bank Share Price
+
+Tata Steel Share Price
+
+Infosys Share Price
+
+SBI Share Price
+
+Icici bank share price
+
+Wipro Share Price
+
+Tata Power Share Price
+
+About us
+
+Contact us
+
+Advertise with us
+
+Privacy Policy
+
+Terms and Conditions
+
+Partners
+
+Copyright © 2026 Living Media India Limited. For reprint rights: Syndications Today. India Today Group.

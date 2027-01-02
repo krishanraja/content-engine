@@ -1,0 +1,2022 @@
+OpenAI promised developers six months’ notice. GPT-4o users got three. - The New Stack
+
+ TNS
+
+ OK
+
+ SUBSCRIBE
+
+ Join our community of software engineering leaders and aspirational developers. Always 
+ stay in-the-know by getting the most important news and exclusive content delivered 
+ fresh to your inbox to learn more about at-scale software development.
+
+ EMAIL ADDRESS
+
+ REQUIRED
+
+ SUBSCRIBE
+
+ RESUBSCRIPTION REQUIRED
+
+ It seems that you've previously unsubscribed from our newsletter
+ in the past. Click the button below to open the re-subscribe form 
+ in a new tab. When you're done, simply close that tab and continue 
+ with this form to complete your subscription.
+
+ RE-SUBSCRIBE
+
+ The New Stack does not sell your information or share it with 
+ unaffiliated third parties. By continuing, you agree to our 
+ Terms of Use and
+ Privacy Policy.
+
+ Welcome and thank you for joining The New Stack community!
+
+ Please answer a few simple questions to help us deliver the news and resources you are interested in.
+
+ FIRST NAME
+
+ REQUIRED
+
+ LAST NAME
+
+ REQUIRED
+
+ COMPANY NAME
+
+ REQUIRED
+
+ COUNTRY
+
+ REQUIRED
+
+ Select ...
+ United States
+ Canada
+ India
+ United Kingdom
+ Germany
+ France
+ ---
+ Afghanistan
+ Albania
+ Algeria
+ American Samoa
+ Andorra
+ Angola
+ Anguilla
+ Antarctica
+ Antigua and Barbuda
+ Argentina
+ Armenia
+ Aruba
+ Asia/Pacific Region
+ Australia
+ Austria
+ Azerbaijan
+ Bahamas
+ Bahrain
+ Bangladesh
+ Barbados
+ Belarus
+ Belgium
+ Belize
+ Benin
+ Bermuda
+ Bhutan
+ Bolivia
+ Bonaire, Sint Eustatius and Saba
+ Bosnia and Herzegovina
+ Botswana
+ Bouvet Island
+ Brazil
+ British Indian Ocean Territory
+ Brunei Darussalam
+ Bulgaria
+ Burkina Faso
+ Burundi
+ Cambodia
+ Cameroon
+ Canada
+ Cape Verde
+ Cayman Islands
+ Central African Republic
+ Chad
+ Chile
+ China
+ Christmas Island
+ Cocos (Keeling) Islands
+ Colombia
+ Comoros
+ Congo
+ Congo, The Democratic Republic of the
+ Cook Islands
+ Costa Rica
+ Croatia
+ Cuba
+ Curaçao
+ Cyprus
+ Czech Republic
+ Côte d'Ivoire
+ Denmark
+ Djibouti
+ Dominica
+ Dominican Republic
+ Ecuador
+ Egypt
+ El Salvador
+ Equatorial Guinea
+ Eritrea
+ Estonia
+ Ethiopia
+ Falkland Islands (Malvinas)
+ Faroe Islands
+ Fiji
+ Finland
+ France
+ French Guiana
+ French Polynesia
+ French Southern Territories
+ Gabon
+ Gambia
+ Georgia
+ Germany
+ Ghana
+ Gibraltar
+ Greece
+ Greenland
+ Grenada
+ Guadeloupe
+ Guam
+ Guatemala
+ Guernsey
+ Guinea
+ Guinea-Bissau
+ Guyana
+ Haiti
+ Heard Island and Mcdonald Islands
+ Holy See (Vatican City State)
+ Honduras
+ Hong Kong
+ Hungary
+ Iceland
+ India
+ Indonesia
+ Iran, Islamic Republic Of
+ Iraq
+ Ireland
+ Isle of Man
+ Israel
+ Italy
+ Jamaica
+ Japan
+ Jersey
+ Jordan
+ Kazakhstan
+ Kenya
+ Kiribati
+ Korea, Republic of
+ Kuwait
+ Kyrgyzstan
+ Laos
+ Latvia
+ Lebanon
+ Lesotho
+ Liberia
+ Libyan Arab Jamahiriya
+ Liechtenstein
+ Lithuania
+ Luxembourg
+ Macao
+ Madagascar
+ Malawi
+ Malaysia
+ Maldives
+ Mali
+ Malta
+ Marshall Islands
+ Martinique
+ Mauritania
+ Mauritius
+ Mayotte
+ Mexico
+ Micronesia, Federated States of
+ Moldova, Republic of
+ Monaco
+ Mongolia
+ Montenegro
+ Montserrat
+ Morocco
+ Mozambique
+ Myanmar
+ Namibia
+ Nauru
+ Nepal
+ Netherlands
+ Netherlands Antilles
+ New Caledonia
+ New Zealand
+ Nicaragua
+ Niger
+ Nigeria
+ Niue
+ Norfolk Island
+ North Korea
+ North Macedonia
+ Northern Mariana Islands
+ Norway
+ Oman
+ Pakistan
+ Palau
+ Palestinian Territory, Occupied
+ Panama
+ Papua New Guinea
+ Paraguay
+ Peru
+ Philippines
+ Pitcairn Islands
+ Poland
+ Portugal
+ Puerto Rico
+ Qatar
+ Reunion
+ Romania
+ Russian Federation
+ Rwanda
+ Saint Barthélemy
+ Saint Helena
+ Saint Kitts and Nevis
+ Saint Lucia
+ Saint Martin
+ Saint Martin
+ Saint Pierre and Miquelon
+ Saint Vincent and the Grenadines
+ Samoa
+ San Marino
+ Sao Tome and Principe
+ Saudi Arabia
+ Senegal
+ Serbia
+ Serbia and Montenegro
+ Seychelles
+ Sierra Leone
+ Singapore
+ Sint Maarten
+ Slovakia
+ Slovenia
+ Solomon Islands
+ Somalia
+ South Africa
+ South Georgia and the South Sandwich Islands
+ South Sudan
+ Spain
+ Sri Lanka
+ Sudan
+ Suriname
+ Svalbard and Jan Mayen
+ Swaziland
+ Sweden
+ Switzerland
+ Syrian Arab Republic
+ Taiwan
+ Tajikistan
+ Tanzania, United Republic of
+ Thailand
+ Timor-Leste
+ Togo
+ Tokelau
+ Tonga
+ Trinidad and Tobago
+ Tunisia
+ Turkey
+ Turkmenistan
+ Turks and Caicos Islands
+ Tuvalu
+ Uganda
+ Ukraine
+ United Arab Emirates
+ United Kingdom
+ United States
+ United States Minor Outlying Islands
+ Uruguay
+ Uzbekistan
+ Vanuatu
+ Venezuela
+ Vietnam
+ Virgin Islands, British
+ Virgin Islands, U.S.
+ Wallis and Futuna
+ Western Sahara
+ Yemen
+ Zambia
+ Zimbabwe
+ Åland Islands
+
+ ZIPCODE
+
+ REQUIRED
+
+ Great to meet you!
+
+ Tell us a bit about your job so we can cover the topics you find most relevant.
+
+ What is your job level?
+
+ REQUIRED
+
+ Select ...
+ C-Level
+ VP/Director
+ Manager/Supervisor
+ Mid Level or Senior Non-Managerial Staff
+ Entry Level/Junior Staff
+ Freelancer/Contractor
+ Student/Intern
+ Other ...
+
+ Which of these most closely describes your job role?
+
+ REQUIRED
+
+ Select ...
+ Developer/Software Engineer
+ SysAdmin/Operations/SRE
+ Architect
+ Security Professional
+ DevOps Engineer/Team
+ Community Manager/Developer Advocate
+ IT management, including CIO/CISO/CTO
+ Business Development/Marketing/Sales
+ Enthusiast/Hobbyist
+ Other ...
+
+ How many employees are in the organization you work with?
+
+ REQUIRED
+
+ Select ...
+ Self-employed
+ 2-10
+ 11-50
+ 51-250
+ 251-1,000
+ 1,001-10,000
+ > 10,000
+ I am not working
+
+ What option best describes the type of organization you work for?
+
+ REQUIRED
+
+ Select ...
+ “End user” organization that primarily uses IT products and services to support their business deliverables
+ Hardware / software vendor or supplier
+ Cloud service provider or managed service provider
+ System integrator or IT consulting firm
+ Other ...
+
+ Which of the following best describes your organization's primary industry?
+
+ REQUIRED
+
+ Select ...
+ Advertising/Marketing
+ Aerospace/Aviation
+ Agriculture
+ Automotive
+ Biotech/Pharmaceutical
+ Business Services (accounting, consulting, etc.)
+ Computers/Information Technology
+ Construction
+ Education
+ Facilities/Service Industry
+ Finance/Financial Services (banking, insurance, etc.)
+ Government
+ Healthcare
+ Human Resources
+ Legal
+ Life sciences (biotech, pharmaceuticals, etc.)
+ Manufacturing
+ Media
+ Non-profit
+ Real Estate
+ Retail/Consumer Goods
+ Telecommunications
+ Transportation/Logistics
+ Travel/Hospitality/Entertainment
+ Utility/Energy
+ Other ...
+
+ LINKEDIN PROFILE URL
+
+ Welcome!
+
+ We’re so glad you’re here. You can expect all the best TNS content to arrive 
+ Monday through Friday to keep you on top of the news and at the top of your game.
+
+ What’s next?
+
+ Check your inbox for a confirmation email where you can adjust your preferences 
+ and even join additional groups.
+
+ Follow TNS on your favorite social media networks.
+
+ Become a TNS follower on LinkedIn.
+
+ Check out the latest featured and trending stories while you wait for your 
+ first TNS newsletter.
+
+PREV
+
+ 1 of 2
+
+NEXT
+
+ VOXPOP
+
+ As a JavaScript developer, what non-React tools do you use most often? 
+
+✓
+
+ Angular 
+
+0%
+
+✓
+
+ Astro 
+
+0%
+
+✓
+
+ Svelte 
+
+0%
+
+✓
+
+ Vue.js 
+
+0%
+
+✓
+
+ Other 
+
+0%
+
+✓
+
+ I only use React 
+
+0%
+
+✓
+
+ I don't use JavaScript 
+
+0%
+
+ Thanks for your opinion! Subscribe below to get the final results, published 
+ exclusively in our TNS Update newsletter:
+
+ SUBMIT
+
+ NEW! Try Stackie AI
+
+ ARCHITECTURE
+
+ Cloud Native Ecosystem 
+
+ Containers 
+
+ Databases 
+
+ Edge Computing 
+
+ Infrastructure as Code 
+
+ Linux 
+
+ Microservices 
+
+ Open Source 
+
+ Networking 
+
+ Storage 
+
+ ENGINEERING
+
+ AI 
+
+ AI Engineering 
+
+ API Management 
+
+ Backend development 
+
+ Data 
+
+ Frontend Development 
+
+ Large Language Models 
+
+ Security 
+
+ Software Development 
+
+ WebAssembly 
+
+ OPERATIONS
+
+ AI Operations 
+
+ CI/CD 
+
+ Cloud Services 
+
+ DevOps 
+
+ Kubernetes 
+
+ Observability 
+
+ Operations 
+
+ Platform Engineering 
+
+ PROGRAMMING
+
+ C++ 
+
+ Developer tools 
+
+ Go 
+
+ Java 
+
+ JavaScript 
+
+ Programming Languages 
+
+ Python 
+
+ Rust 
+
+ TypeScript 
+
+ CHANNELS
+
+ Podcasts 
+
+ Ebooks 
+
+ Events 
+
+ Webinars 
+
+ Newsletter 
+
+ TNS RSS Feeds 
+
+ THE NEW STACK
+
+ About / Contact 
+
+ Sponsors 
+
+ Advertise With Us 
+
+ Contributions 
+
+ PODCASTS
+ EBOOKS
+ EVENTS
+ WEBINARS
+ NEWSLETTER
+ CONTRIBUTE
+
+ ARCHITECTURE
+
+ ENGINEERING
+
+ OPERATIONS
+
+ PROGRAMMING
+
+ Cloud Native Ecosystem 
+
+ Containers 
+
+ Databases 
+
+ Edge Computing 
+
+ Infrastructure as Code 
+
+ Linux 
+
+ Microservices 
+
+ Open Source 
+
+ Networking 
+
+ Storage 
+
+ FedRAMP compliance: The boundaries that most often get missed
+
+ Dec 16th 2026 10:00am, by 
+
+ Zeen Rachidi 
+
+ AI coding agents keep hammering live APIs; LocalStack has a local fix
+
+ Dec 15th 2026 8:30am, by 
+
+ Adrian Bridgwater 
+
+ “Supply will always trail demand”: 11 leaders on AI's pressure on cloud infrastructure
+
+ Dec 12th 2026 12:00pm, by 
+
+ TNS Staff 
+
+ The migration pattern that turns rollback into a config change, not a fire drill
+
+ Dec 6th 2026 11:30am, by 
+
+ Shubham Thakur 
+
+ The CNCF's Tech Radar report explores why a boring tool can be a developer’s first recommendation
+
+ Dec 2nd 2026 1:57pm, by 
+
+ Chris J. Preimesberger 
+
+ Deploying durable Kubernetes in the AI era
+
+ Dec 21st 2026 3:22pm, by 
+
+ Alex Wilhelm 
+
+ What does a container host actually need? The Bottlerocket approach
+
+ Dec 16th 2026 9:30am, by 
+
+ Viral Vrajlal Hirani and Purvi Goyal 
+
+ Why curated and hardened container images must be part of the software supply chain
+
+ Dec 11th 2026 9:30am, by 
+
+ George Manuelian 
+
+ Amazon ECR Public: One registry for free and premium container content
+
+ Dec 10th 2026 12:50pm, by 
+
+ Sabari Sawant, Meg Sarros and Liz Duke 
+
+ CISA adds a flaw to its exploited vulnerabilities list. How fast can you tell if you’re exposed?
+
+ Nov 28th 2026 12:00pm, by 
+
+ Berk Bucukoglu 
+
+ Store and query sensor data in Python without running a database
+
+ Dec 21st 2026 9:30am, by 
+
+ Charles Mahler 
+
+ Why AWS and Hex are betting on DuckDB as AI agents drive up query costs
+
+ Dec 15th 2026 7:00pm, by 
+
+ Chris J. Preimesberger 
+
+ The stitched-together AI search pilot is dead. Here’s what comes next.
+
+ Dec 15th 2026 11:55am, by 
+
+ Dustin Coates 
+
+ 200X lower write delays: Why tiket.com replaced Postgres with ScyllaDB
+
+ Dec 15th 2026 9:30am, by 
+
+ Cynthia Dunlop 
+
+ Build a zero-shot time series forecast with Chronos-2 and InfluxDB 3
+
+ Dec 13th 2026 9:30am, by 
+
+ Peter Barnett 
+
+ Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill.
+
+ Nov 26th 2026 1:46pm, by 
+
+ Paul Sawers 
+
+ Anthropic’s red team ran AI on 15 cheap TV boxes. Then the math got unsettling.
+
+ Oct 13th 2026 12:40pm, by 
+
+ Amanda Caswell 
+
+ Kubernetes on cgroup v1 is dead. Here’s what comes next.
+
+ Oct 9th 2026 4:15pm, by 
+
+ Bill Doerrfeld 
+
+ Your phone's vector index might be bigger than the AI model running it
+
+ Oct 6th 2026 2:53pm, by 
+
+ Amanda Caswell 
+
+ K3s vs. K8s: When lightweight Kubernetes distros win (and when they don't)
+
+ Oct 2nd 2026 9:00am, by 
+
+ Peter Smails 
+
+ The API tax: Why AI agents stall without infrastructure context
+
+ Oct 8th 2026 9:30am, by 
+
+ Oleg Danilyuk 
+
+ Shai-Hulud: Whoever controls your package registry controls your pipeline
+
+ Aug 31st 2026 12:00pm, by 
+
+ Zeen Rachidi 
+
+ DNS is infrastructure. It’s time to manage it that way.
+
+ Jul 30th 2026 11:00am, by 
+
+ Venus Kohli 
+
+ Why Terraform is green when your cloud is broken
+
+ Apr 28th 2026 9:00am, by 
+
+ Joe Karlsson 
+
+ The one Slack message that proved our elite engineering team was flying blind
+
+ Apr 26th 2026 11:00am, by 
+
+ Joe Karlsson 
+
+ What does a container host actually need? The Bottlerocket approach
+
+ Dec 16th 2026 9:30am, by 
+
+ Viral Vrajlal Hirani and Purvi Goyal 
+
+ A few engineers asked IT for Linux. Then it spread to 200 machines.
+
+ Oct 23rd 2026 10:00am, by 
+
+ David Eastman 
+
+ His scanner wouldn’t work on Linux — so he let Claude study the Windows driver
+
+ Oct 17th 2026 10:30am, by 
+
+ Amanda Caswell 
+
+ Linus Torvalds let Claude Code fix the Linux page cache. Then reviewers found a race.
+
+ Oct 14th 2026 6:59pm, by 
+
+ Amanda Caswell 
+
+ OpenAI's ChatGPT/Codex desktop app is now on Linux
+
+ Aug 11th 2026 1:53pm, by 
+
+ Frederic Lardinois 
+
+ Your traces look fine. Your context propagation is broken.
+
+ Dec 21st 2026 11:30am, by 
+
+ Arjun Iyer 
+
+ Anthropic packaged the software factory. Verification is the piece you need to build.
+
+ Dec 5th 2026 10:30am, by 
+
+ Arjun Iyer 
+
+ Building scalable, agent-friendly APIs for AI applications
+
+ Oct 8th 2026 7:00am, by 
+
+ Nacho Martínez 
+
+ Your merge gate was a compromise. Coding agents are making it a liability. 
+
+ Jul 11th 2026 1:00pm, by 
+
+ Arjun Iyer 
+
+ Tetrate launches open source marketplace to simplify Envoy adoption
+
+ Mar 11th 2026 10:52am, by 
+
+ Adrian Bridgwater 
+
+ OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI
+
+ Dec 28th 2026 1:44pm, by 
+
+ Amanda Caswell 
+
+ Your traces look fine. Your context propagation is broken.
+
+ Dec 21st 2026 11:30am, by 
+
+ Arjun Iyer 
+
+ Scanning more won't save security teams from the AI vulnerability surge
+
+ Dec 21st 2026 10:30am, by 
+
+ Russ Andersson 
+
+ How Aiven's heaviest AI users cut their spending by 80%
+
+ Dec 18th 2026 11:11am, by 
+
+ Matthew Panzarino 
+
+ Why open AI matters
+
+ Dec 15th 2026 12:57pm, by 
+
+ Alex Wilhelm 
+
+ The 4 a.m. lesson from TensorWave’s climb past 10,000 GPUs
+
+ Dec 10th 2026 1:49pm, by 
+
+ Doug Sillars 
+
+ Houston, we have a networking problem: Why NTT thinks space computing is the final frontier
+
+ Nov 27th 2026 12:00pm, by 
+
+ Adrian Bridgwater 
+
+ Why your KubeVirt VMs can’t move between clusters — and how EVPN fixes it
+
+ Aug 8th 2026 10:00am, by 
+
+ Miguel Duarte Barroso 
+
+ DNS is infrastructure. It’s time to manage it that way.
+
+ Jul 30th 2026 11:00am, by 
+
+ Venus Kohli 
+
+ From intent to enforcement: Lessons from operating Kubernetes controllers at scale
+
+ Jul 17th 2026 8:00am, by 
+
+ Sri Saran Balaji Vellore Rajakumar and Jayanth Varavani 
+
+ S3 vs. ScyllaDB for tiny telemetry: What Red Canary learned the hard way
+
+ Nov 18th 2026 10:00am, by 
+
+ Cynthia Dunlop 
+
+ Dropbox ditched AWS S3 for its own in-house system. Now it’s buying Tigris to sell S3-compatible storage to AI developers.
+
+ Nov 5th 2026 9:00am, by 
+
+ Paul Sawers 
+
+ What five P99 CONF talks reveal about database trade-offs
+
+ Oct 30th 2026 9:00am, by 
+
+ Doug Sillars 
+
+ AI data lakes are driving new storage demands
+
+ Oct 8th 2026 10:00am, by 
+
+ Mrinal Kochar 
+
+ Kubernetes 1.36 restores a lost guarantee for database backups
+
+ Sep 15th 2026 9:00am, by 
+
+ Shubham Pampattiwar 
+
+ AI 
+
+ AI Engineering 
+
+ API Management 
+
+ Backend development 
+
+ Data 
+
+ Frontend Development 
+
+ Large Language Models 
+
+ Security 
+
+ Software Development 
+
+ WebAssembly 
+
+ Should you still roll your own AI SRE? 
+
+ Dec 29th 2026 12:28pm, by 
+
+ Frederic Lardinois 
+
+ Claude Opus 5.6 vs. Fable 5.2: Anthropic says Opus is the better coder now, so we tested it 
+
+ Dec 29th 2026 11:30am, by 
+
+ Jessica Wachtel 
+
+ What comes after the IDE? 
+
+ Dec 29th 2026 10:30am, by 
+
+ Frederic Lardinois 
+
+ Claude Code’s creator asked AI to prevent 90% of past bugs. It got to 40% overnight. 
+
+ Dec 28th 2026 5:18pm, by 
+
+ Amanda Caswell 
+
+ OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI 
+
+ Dec 28th 2026 1:44pm, by 
+
+ Amanda Caswell 
+
+ Perplexity’s AI agents audit its code every morning — session switching is now 37% faster 
+
+ Dec 26th 2026 10:00am, by 
+
+ Amanda Caswell 
+
+ Claude boosted an open-weight AI agent’s success rate from 6.7% to 77.8% — without retraining it 
+
+ Dec 24th 2026 3:17pm, by 
+
+ Amanda Caswell 
+
+ Hyrum's law: When AI coding choices become dependencies 
+
+ Dec 23rd 2026 9:30am, by 
+
+ Steve Fenton 
+
+ Replit's AI agents cut billing writes by 77% — but a 5-cent error could have slipped through 
+
+ Dec 22nd 2026 12:48pm, by 
+
+ Amanda Caswell 
+
+ The kill switch that AI forgot: refactoring an agent that kept retrying after it should have stopped 
+
+ Dec 22nd 2026 10:30am, by 
+
+ Oladimeji Sowole 
+
+ OpenCode 2.7 changes what AI agents can do even when shell access is blocked 
+
+ Dec 29th 2026 12:26pm, by 
+
+ Amanda Caswell 
+
+ Google triples Gemini Decisions API rate limits 
+
+ Dec 8th 2026 10:38am, by 
+
+ Ritoban Mukherjee 
+
+ Cloudflare now lets websites add search for AI agents with a single toggle. Site owners foot the query bill. 
+
+ Nov 26th 2026 1:46pm, by 
+
+ Paul Sawers 
+
+ Vercel sets a deadline for vendors to move beyond long-lived keys 
+
+ Oct 23rd 2026 4:04pm, by 
+
+ Amanda Caswell 
+
+ AWS, Upstage and Ollama agree on a decision-model API. OpenAI hasn’t signed on. 
+
+ Oct 9th 2026 8:00am, by 
+
+ Janakiram MSV 
+
+ 200X lower write delays: Why tiket.com replaced Postgres with ScyllaDB 
+
+ Dec 15th 2026 9:30am, by 
+
+ Cynthia Dunlop 
+
+ Camille Fournier on the context that engineers overlook 
+
+ Dec 6th 2026 10:30am, by 
+
+ Cynthia Dunlop 
+
+ DuckDB has an answer to “bloated” database messages 
+
+ Nov 15th 2026 10:05am, by 
+
+ Jennifer Riggins 
+
+ Real-time state has a cost your memory bill won’t show 
+
+ Nov 9th 2026 9:29am, by 
+
+ Granville Barnett 
+
+ AI agents need to be replaceable – without losing your work 
+
+ Oct 28th 2026 9:00am, by 
+
+ Manveer Chawla 
+
+ Your AI agents don't know about the hidden data debt of an acquisition 
+
+ Dec 22nd 2026 9:30am, by 
+
+ Dave Shuman 
+
+ Store and query sensor data in Python without running a database 
+
+ Dec 21st 2026 9:30am, by 
+
+ Charles Mahler 
+
+ AI agents can write the query. They still don't know what "revenue" means. 
+
+ Dec 21st 2026 9:00am, by 
+
+ Carl Perry 
+
+ How enterprises can close the data compliance gap in the age of AI 
+
+ Dec 17th 2026 2:50pm, by 
+
+ Brian Muskoff 
+
+ Hydrolix wants to give AI security agents a longer, searchable memory 
+
+ Dec 17th 2026 2:25pm, by 
+
+ Chris J. Preimesberger 
+
+ Perplexity’s AI agents audit its code every morning — session switching is now 37% faster 
+
+ Dec 26th 2026 10:00am, by 
+
+ Amanda Caswell 
+
+ ChatGPT outgrew Markdown, and HTML was too slow. So OpenAI built a compiler for a more intelligent UI 
+
+ Dec 18th 2026 12:00pm, by 
+
+ Paul Sawers 
+
+ How Shopify fit a multiplayer 3D game into a 20 MB browser download 
+
+ Dec 9th 2026 12:48pm, by 
+
+ Daniel Beauchamp 
+
+ Runway wants to generate software as you use it. Solaris is its first step. 
+
+ Sep 1st 2026 3:44pm, by 
+
+ Meredith Shubel 
+
+ Astro's GitHub issue backlog is heading to zero for the first time in 5 years. Now Cloudflare is open-sourcing the tool that did it. 
+
+ Aug 4th 2026 9:00am, by 
+
+ Paul Sawers 
+
+ Claude Opus 5.6 vs. Opus 5.5: Anthropic said it's substantially better, so we tested it 
+
+ Dec 23rd 2026 12:00pm, by 
+
+ Jessica Wachtel 
+
+ Anthropic's new Claude Opus 5.6 beats Fable 5.2, with Sonnet 5.6 close behind 
+
+ Dec 21st 2026 2:30pm, by 
+
+ Frederic Lardinois 
+
+ How to choose the best coding LLM for your team 
+
+ Dec 18th 2026 1:00pm, by 
+
+ Prasenjit A. Sarkar 
+
+ ChatGPT outgrew Markdown, and HTML was too slow. So OpenAI built a compiler for a more intelligent UI 
+
+ Dec 18th 2026 12:00pm, by 
+
+ Paul Sawers 
+
+ Google’s Gemini Helium arrives 5 weeks after Hydrogen: same price, better benchmarks, fewer tokens 
+
+ Dec 18th 2026 11:53am, by 
+
+ Frederic Lardinois 
+
+ OpenSSH packed more than a year’s worth of changes into 10 weeks — with help from AI 
+
+ Dec 28th 2026 1:44pm, by 
+
+ Amanda Caswell 
+
+ The biggest barrier to agentic AI will be security data, not intelligence 
+
+ Dec 28th 2026 9:32am, by 
+
+ Adrian Bridgwater 
+
+ Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test 
+
+ Dec 23rd 2026 1:11pm, by 
+
+ Amanda Caswell 
+
+ Google monitored 30 million AI coding agent actions — here's what it caught 
+
+ Dec 22nd 2026 1:33pm, by 
+
+ Amanda Caswell 
+
+ Inference providers were caught exposing user prompts. So OpenRouter is now planting canary credentials to catch leaks. 
+
+ Dec 22nd 2026 3:00am, by 
+
+ Paul Sawers 
+
+ What comes after the IDE? 
+
+ Dec 29th 2026 10:30am, by 
+
+ Frederic Lardinois 
+
+ One engineer just rebuilt code review around his AI outages. Here's why it matters for reviewers. 
+
+ Dec 19th 2026 11:30am, by 
+
+ Zziwa Raymond Ian 
+
+ Why JetBrains is betting on a future beyond the IDE 
+
+ Dec 18th 2026 2:13pm, by 
+
+ Chris J. Preimesberger 
+
+ 11 tech leaders share their best advice for developers in the age of AI agents 
+
+ Dec 16th 2026 12:00pm, by 
+
+ TNS Staff 
+
+ GitHub cooks up Noodles, a shared workspace for developers and their coding agents 
+
+ Dec 15th 2026 2:30pm, by 
+
+ Paul Sawers 
+
+ Edge-forward: Akamai eyes sweet spot between centralized & decentralized AI inference 
+
+ Apr 1st 2026 7:00am, by 
+
+ Adrian Bridgwater 
+
+ WebAssembly is now outperforming containers at the edge 
+
+ Mar 29th 2026 9:00am, by 
+
+ B. Cameron Gain 
+
+ WebAssembly could solve AI agents' most dangerous security gap 
+
+ Mar 24th 2026 9:01am, by 
+
+ B. Cameron Gain 
+
+ How WebAssembly plugins simplify Kubernetes extensibility 
+
+ Mar 3rd 2026 2:00pm, by 
+
+ B. Cameron Gain 
+
+ WebAssembly is everywhere. Here's how it works 
+
+ Feb 25th 2026 11:00am, by 
+
+ Jessica Wachtel 
+
+ AI Operations 
+
+ CI/CD 
+
+ Cloud Services 
+
+ DevOps 
+
+ Kubernetes 
+
+ Observability 
+
+ Operations 
+
+ Platform Engineering 
+
+ Anthropic’s AI safeguards blocked just 15% of 861 simulated attacks in an independent security test 
+
+ Dec 23rd 2026 1:11pm, by 
+
+ Amanda Caswell 
+
+ Agentic AI resilience requires more than automating SRE firefighting 
+
+ Dec 23rd 2026 10:00am, by 
+
+ Jason Bloomberg 
+
+ What I expect from enterprise AI in 2027 
+
+ Dec 22nd 2026 11:30am, by 
+
+ Walid Abu-Hadba 
+
+ Your agent's answer was wrong. Every dashboard showed green. 
+
+ Dec 19th 2026 10:30am, by 
+
+ Sonam Jain 
+
+ Ops agents have arrived. The operating model hasn't. 
+
+ Dec 15th 2026 11:20am, by 
+
+ Raj Nagarajan 
+
+ Harvard studied 445 million work events. AI sped up coding, but not shipping. 
+
+ Dec 4th 2026 9:48am, by 
+
+ Alex Wilhelm 
+
+ Move fast, don’t break 100 apps: Dan Garfield on keeping AI-powered coding on the rails 
+
+ Nov 24th 2026 2:48pm, by 
+
+ Chris J. Preimesberger 
+
+ Anthropic's Claude Ship tackles the pull request bottleneck created by AI coding agents 
+
+ Nov 24th 2026 1:15pm, by 
+
+ Amanda Caswell 
+
+ How Amazon ECS handles blue/green, canary, and linear deployments 
+
+ Nov 19th 2026 11:00am, by 
+
+ Simon Gao 
+
+ Vercel sets a deadline for vendors to move beyond long-lived keys 
+
+ Oct 23rd 2026 4:04pm, by 
+
+ Amanda Caswell 
+
+ When you can see everything, why is an outage so hard to explain? 
+
+ Dec 17th 2026 10:30am, by 
+
+ Alex Wilhelm 
+
+ Nebius says model selection should be treated as a measurement problem 
+
+ Dec 15th 2026 4:26pm, by 
+
+ Mark Chillingworth 
+
+ Cloudflare now creates 500,000 Git repositories a day — and AI agents are driving the surge 
+
+ Dec 10th 2026 3:50pm, by 
+
+ Amanda Caswell 
+
+ Amazon ECR Public: One registry for free and premium container content 
+
+ Dec 10th 2026 12:50pm, by 
+
+ Sabari Sawant, Meg Sarros and Liz Duke 
+
+ Your acquisition closed. Its cloud accounts are now your problem. 
+
+ Dec 9th 2026 9:30am, by 
+
+ Zeen Rachidi 
+
+ How Aiven's heaviest AI users cut their spending by 80% 
+
+ Dec 18th 2026 11:11am, by 
+
+ Matthew Panzarino 
+
+ Why curated and hardened container images must be part of the software supply chain 
+
+ Dec 11th 2026 9:30am, by 
+
+ George Manuelian 
+
+ Harvard studied 445 million work events. AI sped up coding, but not shipping. 
+
+ Dec 4th 2026 9:48am, by 
+
+ Alex Wilhelm 
+
+ What it takes to make a platform agent-ready, according to Webflow's CTO 
+
+ Dec 3rd 2026 11:00am, by 
+
+ Venus Kohli 
+
+ Move fast, don’t break 100 apps: Dan Garfield on keeping AI-powered coding on the rails 
+
+ Nov 24th 2026 2:48pm, by 
+
+ Chris J. Preimesberger 
+
+ Deploying durable Kubernetes in the AI era 
+
+ Dec 21st 2026 3:22pm, by 
+
+ Alex Wilhelm 
+
+ Kubernetes 1.38 conditional authorization, explained with Cedar 
+
+ Dec 16th 2026 12:00pm, by 
+
+ Chris J. Preimesberger 
+
+ “Supply will always trail demand”: 11 leaders on AI's pressure on cloud infrastructure 
+
+ Dec 12th 2026 12:00pm, by 
+
+ TNS Staff 
+
+ What keeps CTOs up at night? An AI agent’s next move. 
+
+ Dec 4th 2026 4:36pm, by 
+
+ Chris J. Preimesberger 
+
+ “I love boring software.” An Amazon EKS veteran makes the case for Kubernetes 
+
+ Dec 3rd 2026 12:54pm, by 
+
+ Chris J. Preimesberger 
+
+ Your traces look fine. Your context propagation is broken. 
+
+ Dec 21st 2026 11:30am, by 
+
+ Arjun Iyer 
+
+ Your agent's answer was wrong. Every dashboard showed green. 
+
+ Dec 19th 2026 10:30am, by 
+
+ Sonam Jain 
+
+ Cost observability is the missing link between your AI pipeline and your CFO 
+
+ Dec 18th 2026 11:00am, by 
+
+ Shubham Thakur 
+
+ Why Elastic gives its AI a self-learning map before it investigates an alert 
+
+ Dec 17th 2026 11:30am, by 
+
+ Alex Wilhelm 
+
+ When you can see everything, why is an outage so hard to explain? 
+
+ Dec 17th 2026 10:30am, by 
+
+ Alex Wilhelm 
+
+ Agentic AI resilience requires more than automating SRE firefighting 
+
+ Dec 23rd 2026 10:00am, by 
+
+ Jason Bloomberg 
+
+ Why Elastic gives its AI a self-learning map before it investigates an alert 
+
+ Dec 17th 2026 11:30am, by 
+
+ Alex Wilhelm 
+
+ When you can see everything, why is an outage so hard to explain? 
+
+ Dec 17th 2026 10:30am, by 
+
+ Alex Wilhelm 
+
+ Groundcover wants to make debugging production issues a multiplayer experience 
+
+ Dec 15th 2026 1:45pm, by 
+
+ Chris J. Preimesberger 
+
+ The 4 a.m. lesson from TensorWave’s climb past 10,000 GPUs 
+
+ Dec 10th 2026 1:49pm, by 
+
+ Doug Sillars 
+
+ Deploying durable Kubernetes in the AI era 
+
+ Dec 21st 2026 3:22pm, by 
+
+ Alex Wilhelm 
+
+ How Aiven's heaviest AI users cut their spending by 80% 
+
+ Dec 18th 2026 11:11am, by 
+
+ Matthew Panzarino 
+
+ Ops agents have arrived. The operating model hasn't. 
+
+ Dec 15th 2026 11:20am, by 
+
+ Raj Nagarajan 
+
+ Fewer bugs per change, more incidents: the math of agentic development 
+
+ Dec 15th 2026 10:30am, by 
+
+ Arjun Iyer 
+
+ The migration pattern that turns rollback into a config change, not a fire drill 
+
+ Dec 6th 2026 11:30am, by 
+
+ Shubham Thakur 
+
+ C++ 
+
+ Developer tools 
+
+ Go 
+
+ Java 
+
+ JavaScript 
+
+ Programming Languages 
+
+ Python 
+
+ Rust 
+
+ TypeScript 
+
+ Open source USearch library jumpstarts ScyllaDB vector search 
+
+ Feb 5th 2026 12:00pm, by 
+
+ Jelani Harper 
+
+ AWS WAF vs. Google Cloud Armor: A Multicloud Security Showdown 
+
+ Nov 25th 2025 10:00am, by 
+
+ Advait Patel 
+
+ Goodbye Dashboards: Agents Deliver Answers, Not Just Reports 
+
+ Nov 23rd 2025 9:00am, by 
+
+ Ketan Karkhanis 
+
+ Rust vs. C++: a Modern Take on Performance and Safety 
+
+ Oct 22nd 2025 2:00pm, by 
+
+ Zziwa Raymond Ian 
+
+ Building a Real-Time System Monitor in Rust Terminal 
+
+ Oct 15th 2025 7:05am, by 
+
+ Tinega Onchari 
+
+ A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called 
+
+ Dec 29th 2026 5:55pm, by 
+
+ Amanda Caswell 
+
+ OpenCode 2.7 changes what AI agents can do even when shell access is blocked 
+
+ Dec 29th 2026 12:26pm, by 
+
+ Amanda Caswell 
+
+ Meet Blood, the new programming language from the company behind OpenCode 
+
+ Dec 29th 2026 11:00am, by 
+
+ Ritoban Mukherjee 
+
+ What comes after the IDE? 
+
+ Dec 29th 2026 10:30am, by 
+
+ Frederic Lardinois 
+
+ An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead 
+
+ Dec 25th 2026 3:09pm, by 
+
+ Amanda Caswell 
+
+ A few lines of Go made a payment outage worse. The clue was in the timing. 
+
+ Dec 10th 2026 12:30pm, by 
+
+ Boris Chabeda 
+
+ Code that passes every test can still break the next AI agent that touches it 
+
+ Aug 12th 2026 1:00pm, by 
+
+ Amanda Caswell 
+
+ Microsoft joins Google in backing Go for AI agents — OpenAI and Anthropic lag 
+
+ Jul 11th 2026 10:00am, by 
+
+ Paul Sawers 
+
+ Go Experts: 'I Don't Want to Maintain AI-Generated Code' 
+
+ Sep 28th 2025 6:00am, by 
+
+ David Cassel 
+
+ How To Run Kubernetes Commands in Go: Steps and Best Practices  
+
+ Jun 27th 2025 8:00am, by 
+
+ Sunny Yadav 
+
+ Your Java 8 app can keep getting patches. Do you need to upgrade yet? 
+
+ Dec 9th 2026 10:30am, by 
+
+ Matthew Weier O’Phinney 
+
+ AI can find open-source vulnerabilities. Fixing them is another matter. 
+
+ Dec 1st 2026 10:00am, by 
+
+ Carly Page 
+
+ How a forgotten node can put Oracle Java back in production 
+
+ Sep 24th 2026 1:50pm, by 
+
+ Adrian Bridgwater 
+
+ Azul wants to find your unpatched JVMs before AI does 
+
+ Jun 24th 2026 4:53pm, by 
+
+ Darryl K. Taft 
+
+ Chainguard targets Java's unpatched vulnerability backlog with drop-in remediated libraries 
+
+ Jun 24th 2026 4:48pm, by 
+
+ Darryl K. Taft 
+
+ A single chat request stalled a Node.js health check for 8 seconds — before the AI model was even called 
+
+ Dec 29th 2026 5:55pm, by 
+
+ Amanda Caswell 
+
+ Bun 1.5: the compiler behind Claude Code's 40% memory cut opens to everyone 
+
+ Dec 20th 2026 9:58am, by 
+
+ Paul Sawers 
+
+ OpenCode wants to stop AI coding agents from rewriting the same code over and over 
+
+ Dec 14th 2026 5:01pm, by 
+
+ Amanda Caswell 
+
+ How Shopify fit a multiplayer 3D game into a 20 MB browser download 
+
+ Dec 9th 2026 12:48pm, by 
+
+ Daniel Beauchamp 
+
+ Employees are vibe-coding their own apps. Cloudflare open-sources Void to give IT a handle on them 
+
+ Oct 16th 2026 8:16am, by 
+
+ Paul Sawers 
+
+ Meet Blood, the new programming language from the company behind OpenCode 
+
+ Dec 29th 2026 11:00am, by 
+
+ Ritoban Mukherjee 
+
+ An AI coding agent was asked to debug a failing Ruby test — it debugged the wrong program instead 
+
+ Dec 25th 2026 3:09pm, by 
+
+ Amanda Caswell 
+
+ Anthropic built a programming language to verify AI-generated code — but there's a catch 
+
+ Dec 19th 2026 10:30am, by 
+
+ Amanda Caswell 
+
+ GitHub and Anthropic used their own agents for major Rust rewrites -- but with very different playbooks 
+
+ Sep 17th 2026 2:06pm, by 
+
+ Paul Sawers 
+
+ JetBrains kills Kotlin Notebook months after Microsoft's Polyglot exit. But Jupyter is doing just fine. 
+
+ Jun 29th 2026 1:59pm, by 
+
+ Paul Sawers 
+
+ The kill switch that AI forgot: refactoring an agent that kept retrying after it should have stopped 
+
+ Dec 22nd 2026 10:30am, by 
+
+ Oladimeji Sowole 
+
+ Store and query sensor data in Python without running a database 
+
+ Dec 21st 2026 9:30am, by 
+
+ Charles Mahler 
+
+ Google paid $90,000 for this bug, then waited two months to fix it 
+
+ Oct 12th 2026 4:47pm, by 
+
+ Amanda Caswell 
+
+ Stop AI code sprawl before it destroys your software design 
+
+ Sep 10th 2026 8:30am, by 
+
+ Emmanuel Akita 
+
+ Why basic RAG fails at multi-hop reasoning (and how GraphRAG fixes it) 
+
+ Aug 27th 2026 10:00am, by 
+
+ Emmanuel Akita 
+
+ Ordinary Rust beat hand-tuned CUDA by up to 18% on Nvidia GPUs — but there’s a catch 
+
+ Dec 23rd 2026 5:25pm, by 
+
+ Amanda Caswell 
+
+ OpenCode ditches Electron for Rust and claims its desktop app is up to 100x faster 
+
+ Dec 17th 2026 4:07pm, by 
+
+ Amanda Caswell 
+
+ AI rewrote legacy code and passed 4,339 tests — but the job wasn't done 
+
+ Dec 15th 2026 5:21pm, by 
+
+ Amanda Caswell 
+
+ “A generation behind”: Cloudflare open-sources its in-house inference engine, but won't use it for new models 
+
+ Dec 11th 2026 11:16am, by 
+
+ Paul Sawers 
+
+ Confluent spent 3 months rewriting Kafka’s Java client in Rust with AI — and had to start over 
+
+ Nov 24th 2026 2:26pm, by 
+
+ Amanda Caswell 
+
+ Bun 1.5: the compiler behind Claude Code's 40% memory cut opens to everyone 
+
+ Dec 20th 2026 9:58am, by 
+
+ Paul Sawers 
+
+ “We are not forking TypeScript”: Cloudflare spearheads Rust port written by agents, for agents 
+
+ Oct 20th 2026 5:36pm, by 
+
+ Paul Sawers 
+
+ From clobbered drafts to real-time sync 
+
+ Apr 14th 2026 10:00am, by 
+
+ David Moore 
+
+ TypeScript 6.0 RC arrives as a bridge to a faster future 
+
+ Mar 14th 2026 9:00am, by 
+
+ Darryl K. Taft 
+
+ Mastra empowers web devs to build AI agents in TypeScript 
+
+ Jan 28th 2026 11:00am, by 
+
+ Loraine Lawson 
+
+ 2026-10-15 13:52:00 
+
+OpenAI promised developers six months’ notice. GPT-4o users got three.
+
+ AI Engineering 
+ / 
+
+ AI Models 
+ / 
+
+ Large Language Models 
+
+ OpenAI promised developers six months’ notice. GPT-4o users got three. 
+
+ OpenAI will shut off GPT-4o and GPT-4.1 API access in January. Moving to GPT-6 Luna changes tool calls, pricing for long prompts and fine-tuned models. 
+
+ Oct 15th, 2026 1:52pm by 
+
+ Amanda Caswell 
+
+OpenAI is retiring four GPT-4 models from its API on January 14, 2027. The deprecation notice the company sent developers Wednesday covers GPT-4o, GPT-4o mini, GPT-4.1, and GPT-4.1 mini, along with their dated snapshots and every fine-tuned model built on top of them.
+
+With just three months to migrate production traffic, OpenAI’s recommended replacement, GPT-6 Luna, handles reasoning and tool calls differently enough that swapping the model ID may be the easiest part of the migration.
+
+With just three months to migrate production traffic, OpenAI’s recommended replacement, GPT-6 Luna, handles reasoning and tool calls differently enough that swapping the model ID may be the easiest part of the migration.
+
+GPT-4o’s long goodbye
+
+GPT-4o arrived on May 13, 2024, as OpenAI’s flagship and built a following loyal enough to change the company’s plans. When GPT-5 replaced it in August 2025, Reddit filled with complaints, and OpenAI brought it back for paying ChatGPT subscribers the very next day. That reprieve lasted until February 13, 2026, when GPT-4o and GPT-4.1 disappeared from ChatGPT. Both remained available through the API, but that access now is sunsetting.
+
+By then, OpenAI said just 0.1% of daily ChatGPT users were still choosing GPT-4o, although the model continued serving API requests for applications built around it.
+
+GPT-4.1 was a different kind of release, arriving on April 14, 2025, as an API-only family that skipped ChatGPT entirely and went straight after developers with stronger coding, better instruction following, room for up to a million tokens of context, and more reliable diff formats for anyone letting a model loose on large files. 
+
+Kevin Weil, OpenAI’s chief product officer, called them models “trained just for developers” during the launch livestream, and Sam Altman went on X to say developers “seem very happy” with them.
+
+Luna pricing has fine print
+
+Luna is the fastest and cheapest tier of GPT-6, and on paper it covers the basics GPT-4.1 offered, with a 1.05 million-token context window, structured outputs and function calling. At $0.10 per million input tokens and $0.50 per million output tokens, it’s cheaper than GPT-5.6 Luna, which charged twice as much for input and $1.20 per million output tokens. 
+
+Once a prompt passes 272,000 input tokens, the input rate doubles the output rate raises by 50% for the entire request. That could eat into the savings for RAG pipelines and coding agents working with large codebases.
+
+OpenAI’s migration guide says GPT-6 Luna defaults to medium reasoning effort but supports function calling through Chat Completions only with reasoning_effort=none. Combining reasoning and tool calls requires the Responses API. Enabling reasoning also rules out temperature, top_p, top_logprobs, and logprobs, all supported by GPT-4.1.
+
+The company recommends using its Docs skill in Codex to update API calls across a project, but those changes won’t account for differences in model behavior. Anthropic ran into a similar problem last month when Opus 5.5 introduced four breaking changes, causing 400 errors in existing agent integrations. Other changes altered how agents behaved without triggering errors, making those regressions harder to catch.
+
+No fine-tuning on Luna
+
+New self-serve fine-tuning jobs end on January 6, 2027, eight days before the GPT-4 models retire. Existing fine-tuned models will continue serving inference requests until January 14, leaving a short window to run replacements alongside them.
+
+New self-serve fine-tuning jobs end on January 6, 2027, eight days before the GPT-4 models retire. 
+
+Six months’ notice, three delivered
+
+Other deadlines are on OpenAI’s deprecation schedule, which includes GPT-4.1 nano, the first GPT-4o snapshot, and older GPT-3.5, GPT-4, and o-series models retiring October 23. GPT-5 and o3 snapshots follow December 11, with selected legacy audio, real-time, and transcription models scheduled for January 20, 2027. GPT-5.1, GPT-5.3-Codex and GPT-5.4-Nano are set to retire April 1.
+
+The List models API now includes a shutdown_date field, making it possible to check upcoming retirements automatically. Customers who need more time may be able to keep older models running through dedicated capacity, although they’ll have to arrange that with OpenAI’s sales team.
+
+The three-month warning also falls short of OpenAI’s own deprecation policy, which promises at least six months’ notice for generally available models. The policy allows exceptions for safety or compliance reasons, but there’s no explanation for why GPT-4o and GPT-4.1 are getting only half that time.
+
+The three-month warning also falls short of OpenAI’s own deprecation policy, which promises at least six months’ notice for generally available models. 
+
+ Learning Path
+
+ roadmap.sh
+
+ AI Engineer
+
+ Step by step guide to becoming an AI Engineer in 2026
+
+ Introduction
+ Working With LLMs
+ Context Engineering
+ AI Models
+ Embeddings & Vector Databases
+ Embedding Models
+ RAGs
+ AI Agents
+ AI Safety and Ethics
+ Evaluation & Observabiity
+
+ 193 topics
+ Explore full roadmap →
+
+ YOUTUBE.COM/THENEWSTACK
+
+ Tech moves fast, don't miss an episode. Subscribe to our YouTube 
+ channel to stream all our podcasts, interviews, demos, and more.
+
+ SUBSCRIBE
+
+ Group
+ Created with Sketch.
+
+ Amanda Caswell is an AI journalist, certified prompt engineer, and technology commentator whose work and expertise have been featured on Fox News and CBS News. She covers artificial intelligence, developer tools, foundation models, and emerging technologies, with a particular focus... 
+
+ Read more from Amanda Caswell 
+
+ Learn more with
+
+ AI Engineer Roadmap
+
+ AI Agents Roadmap
+
+ SHARE THIS STORY 
+
+ TRENDING STORIES 
+
+TNS owner Insight Partners is an investor in: OpenAI, Anthropic.
+
+ SHARE THIS STORY 
+
+ TRENDING STORIES 
+
+ TNS DAILY NEWSLETTER
+ Receive a free roundup of the most recent TNS articles in your inbox each day. 
+
+ SUBSCRIBE
+
+ The New Stack does not sell your information or share it with 
+ unaffiliated third parties. By continuing, you agree to our 
+ Terms of Use and
+ Privacy Policy.
+
+ ARCHITECTURE
+
+ Cloud Native Ecosystem 
+
+ Containers 
+
+ Databases 
+
+ Edge Computing 
+
+ Infrastructure as Code 
+
+ Linux 
+
+ Microservices 
+
+ Open Source 
+
+ Networking 
+
+ Storage 
+
+ ENGINEERING
+
+ AI 
+
+ AI Engineering 
+
+ API Management 
+
+ Backend development 
+
+ Data 
+
+ Frontend Development 
+
+ Large Language Models 
+
+ Security 
+
+ Software Development 
+
+ WebAssembly 
+
+ OPERATIONS
+
+ AI Operations 
+
+ CI/CD 
+
+ Cloud Services 
+
+ DevOps 
+
+ Kubernetes 
+
+ Observability 
+
+ Operations 
+
+ Platform Engineering 
+
+ CHANNELS
+
+ Podcasts 
+
+ Ebooks 
+
+ Events 
+
+ Webinars 
+
+ Newsletter 
+
+ TNS RSS Feeds 
+
+ THE NEW STACK
+
+ About / Contact 
+
+ Sponsors 
+
+ Advertise With Us 
+
+ Contributions 
+
+roadmap.sh 
+
+ Community created roadmaps, articles, resources and journeys for 
+ developers to help you choose your path and grow in your career.
+
+ Frontend Developer Roadmap
+
+ Backend Developer Roadmap
+
+ Devops Roadmap
+
+ © The New Stack 2026 
+
+ Disclosures
+ Terms of Use
+ Advertising Terms & Conditions
+ Privacy Policy
+ Cookie Policy
+
+ FOLLOW TNS

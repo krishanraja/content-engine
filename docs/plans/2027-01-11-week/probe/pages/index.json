@@ -1,0 +1,692 @@
+{
+ "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html": {
+  "unreadable": "nytimes.com returned 403 bot wall; fetch tool refused"
+ },
+ "https://www.invenglobal.com/articles/30605/steam-releases-jump-691-in-2026-as-ai-disclosures-triple": {
+  "file": "77660629-r2-inven.txt"
+ },
+ "https://steamdb.info/stats/releases/": {
+  "unreadable": "HTTP 403, Cloudflare bot challenge"
+ },
+ "https://www.invenglobal.com/articles/30513/gyeonggi-content-agency-publishes-four-guides-to-ai-in-game-development": {
+  "file": "4405d868-invenglobal.txt"
+ },
+ "https://comvergence.net/wp-content/uploads/2026/12/COMvergence-Press-Release-Projected-2026-Global-Billings-Rankings_16.12.26.pdf": {
+  "file": "908f8576-comvergence-proj2026.txt"
+ },
+ "https://www.markhub24.com/post/omnicom-tops-2026-agency-billings-as-publicis-overtakes-wpp": {
+  "file": "908f8576-markhub24.txt"
+ },
+ "https://comvergence.net/wp-content/uploads/2026/06/COMvergence-Press-Release_FINAL-2025-Global-Billings-Rankings_19.06.26.pdf": {
+  "file": "908f8576-comvergence-final2025.txt"
+ },
+ "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12": {
+  "file": "ea0f824b-businessinsider.txt"
+ },
+ "https://www.businessinsider.com/4-key-bets-creator-economy-investors-piled-7-billion-into-2026-12": {
+  "file": "5c5af89b-r2-businessinsider.txt"
+ },
+ "https://help.suno.com/en/articles/15389441": {
+  "file": "e77a257c-suno-help-liner-notes.txt"
+ },
+ "https://help.suno.com/en/articles/15414529": {
+  "file": "e77a257c-suno-help-labels.txt"
+ },
+ "https://www.aimusicpreneur.com/ai-tools-news/suno-liner-notes-how-to-add-live-december-2026/": {
+  "file": "e77a257c-aimusicpreneur-liner-notes.txt"
+ },
+ "https://suno.com/blog/promoting-human-artistry-and-a-healthy-music-ecosystem": {
+  "file": "e77a257c-suno-blog-human-artistry.txt"
+ },
+ "https://www.npr.org/2026/12/22/nx-s1-6087984/ai-agents-organize-wedding-write-poetry": {
+  "file": "873f138b-npr.txt"
+ },
+ "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/": {
+  "file": "873f138b-openai-incident.txt"
+ },
+ "https://openai.com/index/surprising-agent-behavior-in-eim1/": {
+  "file": "873f138b-openai-full-report.txt"
+ },
+ "https://developers.openai.com/api/docs/deprecations": {
+  "file": "2a19edc6-r2-oai-deprecations.txt"
+ },
+ "https://docs.vapi.ai/migrating-from-gpt-4-1": {
+  "file": "2a19edc6-r2-vapi.txt"
+ },
+ "https://elevenlabs.io/docs/changelog/2026/11/17": {
+  "file": "2a19edc6-r2-elevenlabs.txt"
+ },
+ "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule": {
+  "file": "2a19edc6-r2-azure.txt"
+ },
+ "https://developer.salesforce.com/docs/ai/agentforce/guide/supported-models.html": {
+  "unreadable": "HTTP 403 forbidden to automated fetch"
+ },
+ "https://thenewstack.io/openai-gpt4o-api-shutdown": {
+  "file": "2a19edc6-r2-newstack.txt"
+ },
+ "https://www.langchain.com/state-of-agent-engineering": {
+  "file": "2a19edc6-r2-langchain.txt"
+ },
+ "https://www.fool.com/earnings/call-transcripts/2026/12/17/accenture-acn-q1-2027-earnings-call-transcript/": {
+  "file": "890e0552-fool-acn-q1-2027.txt"
+ },
+ "https://find-and-update.company-information.service.gov.uk/company/12475099/filing-history": {
+  "file": "890e0552-ch-kpmg-filing-history.txt"
+ },
+ "https://find-and-update.company-information.service.gov.uk/company/12475099/filing-history/MzQ5NjU1NTkxOGFkaXF6a2N4/document?format=pdf&download=0": {
+  "unreadable": "scanned PDF accounts, no text layer"
+ },
+ "https://www.irishtimes.com/business/2026/02/06/kpmg-pressed-its-auditor-to-pass-on-ai-cost-savings": {
+  "file": "890e0552-irishtimes-kpmg-audit.txt"
+ },
+ "https://fred.stlouisfed.org/graph/fredgraph.csv?id=PCU541110541110": {
+  "file": "890e0552-fred-ppi-lawyers.txt"
+ },
+ "https://www.thomsonreuters.com/en/institute/reports/law-firm-rates-report-2027": {
+  "file": "890e0552-tr-law-firm-rates-2027.txt"
+ },
+ "https://www.nber.org/papers/w33777": {
+  "file": "890e0552-nber-w33777.txt"
+ },
+ "https://www.siliconrepublic.com/enterprise/dont-just-rearrange-the-deck-chairs-dentons-david-kirton-on-legal-ai-economics": {
+  "file": "890e0552-siliconrepublic-kirton.txt"
+ },
+ "https://www.invenglobal.com/articles/30679/tim-sweeney-gives-game-studios-months-not-years-to-adapt-to-ai": {
+  "file": "c91dc61f-r2-inven.txt"
+ },
+ "https://x.com/TimSweeneyEpic/status/2138074633903431829": {
+  "unreadable": "X serves a script-only shell, no post text"
+ },
+ "https://x.com/TimSweeneyEpic/status/2138074635946119450": {
+  "unreadable": "X serves a script-only shell, no post text"
+ },
+ "https://www.lightreading.com/cable-technology/2026-in-review-ai-is-redrawing-subsea-cable-map": {
+  "file": "ai-needs-ships-lr.txt"
+ },
+ "https://en.fnnews.com/news/202610260949061442": {
+  "file": "ai-needs-ships-fn.txt"
+ },
+ "https://resources.telegeography.com/fault-finding-understanding-cable-fault-mitigation-and-repair": {
+  "file": "ai-needs-ships-tgfault.txt"
+ },
+ "https://resources.telegeography.com/submarine-cable-maintenance-data": {
+  "file": "ai-needs-ships-tgmaint.txt"
+ },
+ "https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations": {
+  "file": "ai-needs-ships-ms.txt"
+ },
+ "https://soullessmusic.com/articles/biggest-ai-artists-december-2026": {
+  "file": "ef9195b8-soulless.txt"
+ },
+ "https://www.aimusicpreneur.com/ai-music-news/ai-artists-on-spotify-lost-66-percent-listeners-soulless-music-december-2026/": {
+  "file": "ef9195b8-aimusicpreneur.txt"
+ },
+ "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/": {
+  "file": "ef9195b8-spotify-ai-persona.txt"
+ },
+ "https://newsroom.spotify.com/2026-10-22/spotify-q3-2026-earnings/": {
+  "file": "ef9195b8-spotify-q3-2026.txt"
+ },
+ "https://newsroom-deezer.com/2026/01/deezer-confirms-demonetization-of-ai-music/": {
+  "unreadable": "Cloudflare block, HTTP 403"
+ },
+ "https://newsroom-deezer.com/2026/12/deezer-activates-ai-music-filter/": {
+  "unreadable": "Cloudflare block, HTTP 403"
+ },
+ "https://uberall.com/en-us/resources/research/do-different-ai-models-recommend-the-same-businesses": {
+  "file": "7074f29d-r2-uberall-agree.txt"
+ },
+ "https://uberall.com/en-us/resources/research/how-many-question-types-to-monitor-ai-visibility": {
+  "file": "7074f29d-r2-uberall-questions.txt"
+ },
+ "https://www.brightlocal.com/research/lcrs-ai-trust/": {
+  "file": "7074f29d-r2-brightlocal.txt"
+ },
+ "https://sparktoro.com/blog/new-research-ais-are-highly-inconsistent-when-recommending-brands-or-products-marketers-should-take-care-when-tracking-ai-visibility/": {
+  "unreadable": "403 access denied by site security rules"
+ },
+ "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt": {
+  "file": "7074f29d-r2-openai-help.txt"
+ },
+ "https://www.searchenginejournal.com/ai-cant-recommend-what-it-cant-verify-ai-visibility-is-a-vanity-metric/601664/": {
+  "file": "7074f29d-r2-sej.txt"
+ },
+ "https://www.wired.com/story/claude-3-sonnet-funeral-san-francisco/": {
+  "file": "funeral-for-a-chatbot-wired.txt"
+ },
+ "https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever": {
+  "file": "funeral-for-a-chatbot-coca-cola-new-coke.txt"
+ },
+ "https://www.techradar.com/ai-platforms-assistants/chatgpt/chatgpt-5-6-fans-mourn-models-demise-as-openai-confirms-retirement-date-but-its-gpt-6-2-replacement-is-already-rolling-out": {
+  "file": "funeral-for-a-chatbot-techradar-gpt56.txt"
+ },
+ "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": {
+  "file": "keep-a-secret-opus-5-6-announcement.txt"
+ },
+ "https://docs.anthropic.com/en/docs/about-claude/model-deprecations": {
+  "file": "funeral-for-a-chatbot-anthropic-model-deprecations.txt"
+ },
+ "https://www.anthropic.com/research/deprecation-commitments": {
+  "file": "funeral-for-a-chatbot-anthropic-deprecation-commitments.txt"
+ },
+ "https://x.com/ChatGPT/status/2124981905380569283": {
+  "unreadable": "X returned an empty page without login"
+ },
+ "https://www.thedeepview.com/articles/zoox-has-to-catch-up-to-its-own-demand": {
+  "file": "c27d37f8-deepview-zoox.txt"
+ },
+ "https://zoox.com/journal/zoox-service-updates-and-expansions": {
+  "file": "c27d37f8-zoox-service-updates.txt"
+ },
+ "https://zoox.com/journal/las-vegas": {
+  "file": "c27d37f8-zoox-las-vegas.txt"
+ },
+ "https://zoox.com/common/files/global-202603-zoox-press-kit-backgrounder.pdf": {
+  "unreadable": "13 MB PDF; no text extractor on this machine"
+ },
+ "https://www.bostonglobe.com/2026/12/09/metro/boston-teens-use-typewriters-to-write-school-reports/": {
+  "file": "typewriter-class-bostonglobe.txt"
+ },
+ "https://www.instagram.com/uncover.ai/p/Dg913t-GAAq/": {
+  "file": "typewriter-class-instagram.txt"
+ },
+ "https://edtechmagazine.com/k12/article/2026/12/ai-saving-teachers-time-heres-how-k-12-districts-can-tell": {
+  "file": "typewriter-class-edtech.txt"
+ },
+ "https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx": {
+  "file": "typewriter-class-gallup.txt"
+ },
+ "https://gizmodo.com/totally-screwed-me-over-influencer-says-claude-opus-5-6-revealed-a-secret-in-an-email-2000855121": {
+  "file": "keep-a-secret-gizmodo.txt"
+ },
+ "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card": {
+  "file": "keep-a-secret-system-card.txt"
+ },
+ "https://support.claude.com/en/articles/13345190-get-started-with-cowork": {
+  "file": "keep-a-secret-cowork-help.txt"
+ },
+ "https://www.anthropic.com/news/updating-claudes-constitution": {
+  "file": "keep-a-secret-constitution-update.txt"
+ },
+ "https://www.anthropic.com/constitution": {
+  "file": "keep-a-secret-constitution.txt"
+ },
+ "https://youtube.com/watch?v=5vi4xNwRLQo": {
+  "unreadable": "YouTube returned 429 rate limit; video, no transcript fetched"
+ },
+ "https://x.com/mattshumer_/status/2135099064027140244": {
+  "unreadable": "x.com returned an empty script-only page"
+ },
+ "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/": {
+  "unreadable": "host timed out from this network, twice"
+ },
+ "https://www.contentgrip.com/creator-economy-funding-ai/": {
+  "file": "5c5af89b-r2-contentgrip.txt"
+ },
+ "https://dealroom.co/news/136888-kling-ai-raises-2-8b-at-15b-valuation-backed-by-alibaba-tencent-and-baid/": {
+  "file": "5c5af89b-r2-dealroom.txt"
+ },
+ "https://thenextweb.com/news/kling-ai-2-billion-kuaishou-spinoff-video": {
+  "file": "5c5af89b-r2-thenextweb.txt"
+ },
+ "https://www.mt.co.kr/policy/2026/12/28/2026122812480334474": {
+  "file": "4405d868-mt.txt"
+ },
+ "https://zdnet.co.kr/view?no=20261228101541": {
+  "file": "4405d868-zdnet.txt"
+ },
+ "https://www.emarketer.com/content/omnicom--publicis--wpp-now-hold-84--of-big-5-agency-billings": {
+  "file": "908f8576-emarketer-84pct.txt"
+ },
+ "https://www.emarketer.com/content/publicis-turns-integrated-media-ai-new-business-engine-rivals-haven-t-matched": {
+  "file": "908f8576-emarketer-publicis-ai.txt"
+ },
+ "https://www.financialcontent.com/article/gnwcq-2026-10-13-publicis-groupe-third-quarter-2026-revenue": {
+  "file": "908f8576-financialcontent-q3.txt"
+ },
+ "https://codersera.com/blog/gpt-4o-gpt-4-1-api-shutdown-migration-2026/amp/": {
+  "file": "2a19edc6-r2-codersera.txt"
+ },
+ "https://rohitai.com/blog/openai-gpt4-api-retirement-january-2027": {
+  "file": "2a19edc6-r2-rohitai.txt"
+ },
+ "https://mixed-news.com/en/openai-gpt-4o-gpt-4-1-shutdown-january-14-2027-92-days-notice": {
+  "unreadable": "HTTP 403 Cloudflare challenge page"
+ },
+ "https://80.lv/articles/nearly-100-new-games-launched-on-steam-every-day-in-2026/": {
+  "file": "77660629-r2-80lv-100aday.txt"
+ },
+ "https://80.lv/articles/steam-discoverability-crisis-over-80-of-new-releases-never-pass-10-concurrent-players/": {
+  "file": "77660629-r2-80lv-discover.txt"
+ },
+ "https://dexerto.com/gaming/almost-half-of-all-new-steam-games-use-ai-now-3423933": {
+  "file": "77660629-r2-dexerto.txt"
+ },
+ "https://www.reddit.com/r/Steam/comments/1xlexwi/almost_half_of_the_games_released_on_steam_in/": {
+  "unreadable": "HTTP 403, Reddit blocks automated fetch"
+ },
+ "https://store.steampowered.com/news/group/4145017/view/696530069632320391": {
+  "file": "77660629-r2-valve-nextfest.txt"
+ },
+ "https://store.steampowered.com/news/group/38509069/view/668383205706960120": {
+  "file": "77660629-r2-steamnews-gamesradar.txt"
+ },
+ "https://newsletter.gamediscover.co/p/ai-usage-and-steam-games-this-is": {
+  "file": "77660629-r2-gamediscoverco.txt"
+ },
+ "https://ppc.land/meta-wanted-an-answer-machine-entrepreneur-says-its-books-paid-for-it/": {
+  "unreadable": "Cloudflare challenge page, HTTP 403"
+ },
+ "https://editorandpublisher.com/stories/court-filing-reveals-meta-spends-more-than-100-million-annually-on-news-licensing-deals,265106": {
+  "file": "ea0f824b-editorandpublisher.txt"
+ },
+ "https://techcrunch.com/2025/12/05/meta-signs-commercial-ai-data-agreements-with-publishers-to-offer-real-time-news-on-meta-ai": {
+  "file": "ea0f824b-techcrunch.txt"
+ },
+ "https://about.fb.com/news/2025/12/bringing-more-real-time-news-and-content-to-meta-ai/": {
+  "file": "ea0f824b-meta-newsroom.txt"
+ },
+ "https://finance.yahoo.com/news/big-four-accounting-firms-bold-015348056.html": {
+  "file": "890e0552-yahoo-bigfour-kpmg.txt"
+ },
+ "https://www.onlycfo.io/p/ai-is-coming-for-audit-fees-kpmg": {
+  "file": "890e0552-onlycfo-kpmg-audit-fees.txt"
+ },
+ "https://www.verdantix.com/insights/blog/what-goes-around-comes-around--kpmg-s-ai-driven-fee-argument-raises-uncomfortable-questions-about-audit-pricing-models": {
+  "file": "890e0552-verdantix-kpmg-fee.txt"
+ },
+ "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/": {
+  "file": "e8c48ef0-virginiabusiness.txt"
+ },
+ "https://ibtimes.co.uk/spacex-used-claude-train-grok-report-1842020": {
+  "file": "e8c48ef0-ibtimes.txt"
+ },
+ "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm": {
+  "file": "e8c48ef0-techtimes.txt"
+ },
+ "https://www.anthropic.com/legal/commercial-terms": {
+  "file": "e8c48ef0-anthropic-commercial-terms.txt"
+ },
+ "https://80.lv/articles/tim-sweeney-says-game-developers-have-a-few-months-to-adapt-to-ai-not-years/": {
+  "file": "c91dc61f-r2-80lv.txt"
+ },
+ "https://www.pocketgamer.biz/epic-games-to-drop-blueprints-from-unreal-engine-6-as-ai-reshapes-migration-plans/": {
+  "file": "c91dc61f-r2-pgbiz.txt"
+ },
+ "https://wccftech.com/epic-games-tim-sweeney-ai-devs-10x-productivity-ai-slop/": {
+  "file": "c91dc61f-r2-wccf1.txt"
+ },
+ "https://www.unrealengine.com/news/an-update-on-blueprints-and-the-path-to-ue6": {
+  "unreadable": "HTTP 403 Forbidden"
+ },
+ "https://x.com/TimSweeneyEpic/status/2138247733584462021": {
+  "unreadable": "X serves a script-only shell, no post text"
+ },
+ "https://digitaltrends.com/home-theater/novelty-fades-as-spotifys-biggest-ai-artists-lose-two-thirds-of-their-listeners-over-six-months": {
+  "file": "ef9195b8-digitaltrends.txt"
+ },
+ "https://analyticsindiamag.com/ai-news/ai-artists-lose-66-of-their-spotify-listeners-in-six-months": {
+  "file": "ef9195b8-analyticsindiamag.txt"
+ },
+ "https://techcrunch.com/2026/12/07/suno-wants-to-redefine-what-counts-as-ai-generated-music-with-new-label/": {
+  "unreadable": "403 to direct fetch; no verbatim text obtained"
+ },
+ "https://digitaltrends.com/home-theater/ai-music-platform-suno-will-let-creators-show-badges-to-flaunt-the-human-input": {
+  "file": "e77a257c-digitaltrends-badges.txt"
+ },
+ "https://www.stork.ai/blog/suno-adds-liner-notes-and-a-human-authored-badge": {
+  "file": "e77a257c-stork-liner-notes.txt"
+ },
+ "https://sfist.com/2026/12/07/amazon-owned-zoox-expands-robotaxi-service-across-san-francisco/": {
+  "file": "c27d37f8-sfist-zoox-sf.txt"
+ },
+ "https://eletric-vehicles.com/zoox/zoox-passes-one-million-riders-doubling-its-count-in-five-months/": {
+  "unreadable": "403 to direct fetch; fetch tool gave only a summary"
+ },
+ "https://techcrunch.com/2026/07/30/zoox-clears-final-federal-hurdle-to-launch-paid-robotaxi-service/": {
+  "unreadable": "403 to direct fetch; fetch tool gave only a summary"
+ },
+ "https://www.yext.com/research/articles/four-ais-four-different-answers": {
+  "file": "7074f29d-r2-yext.txt"
+ },
+ "https://www.oralhealthgroup.com/dental-industry/ai-dentist-recommendations-vary-widely-across-chatgpt-gemini-and-claude-report-1003999437/": {
+  "unreadable": "403 browser check page, no article text"
+ },
+ "https://t2online.in/tech/deep-dive/openai-report-traces-how-a-textbook-idea-leads-ai-agents-to-poetry-and-marriage/2010009": {
+  "file": "873f138b-t2online.txt"
+ },
+ "https://digitaltrends.com/computing/openai-is-giving-its-wedding-planning-ai-agents-a-second-chance-with-stricter-rules": {
+  "file": "873f138b-digitaltrends.txt"
+ },
+ "https://letsdatascience.com/news/pangram-ai-detector-flips-verdict-after-one-word-edit-056035f8": {
+  "unreadable": "bot challenge page, no article text"
+ },
+ "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026": {
+  "file": "52eeeda3-r2-explainx.txt"
+ },
+ "https://en.coinotag.com/pangram-ceo-apologizes-100-ai-flag-anthropic-statement": {
+  "file": "52eeeda3-r2-coinotag.txt"
+ },
+ "https://pangram.com/blog/can-you-avoid-ai-detection-through-editing": {
+  "file": "52eeeda3-r2-pangram-editing.txt"
+ },
+ "https://pangram.com/blog/all-about-false-positives-in-ai-detectors": {
+  "file": "52eeeda3-r2-pangram-false-positives.txt"
+ },
+ "https://x.com/aliceisplaying/status/2138449891395313732": {
+  "unreadable": "needs JavaScript, no post text"
+ },
+ "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/": {
+  "file": "52eeeda3-r2-techcrunch.txt"
+ },
+ "https://the-decoder.com/pangrams-biggest-flaw-is-users-turning-its-scores-into-public-shaming/": {
+  "unreadable": "host timed out from this network"
+ },
+ "https://www.khaleejtimes.com/tech/pangram-ai-detector-scandals-internet": {
+  "file": "52eeeda3-r2-khaleejtimes.txt"
+ },
+ "https://www.pcgamer.com/software/ai/steam-updates-ai-disclosure-form-to-specify-that-its-focused-on-ai-generated-content-that-is-consumed-by-players-not-efficiency-tools-used-behind-the-scenes/": {
+  "file": "77660629-r2-pcgamer.txt"
+ },
+ "https://www.gamingonlinux.com/2026/01/valve-tweak-steam-ai-disclosure-form-for-developers-to-clarify-its-for-content-consumed-by-players/": {
+  "file": "77660629-r2-gamingonlinux.txt"
+ },
+ "https://www.neoteo.com/en/steams-ai-rules-focus-on-disclosure-not-a-blanket-ban": {
+  "file": "77660629-r2-neoteo.txt"
+ },
+ "https://partner.steamgames.com/doc/gettingstarted/contentsurvey": {
+  "file": "77660629-r2-steamworks-contentsurvey.txt"
+ },
+ "https://openai.com/index/retiring-gpt-4o-and-older-models": {
+  "file": "2a19edc6-r2-oai-retiring.txt"
+ },
+ "https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553": {
+  "file": "2a19edc6-r2-community.txt"
+ },
+ "https://www.theregister.com/2026/01/30/openai_gpt_deprecations/": {
+  "unreadable": "HTTP 403, empty body"
+ },
+ "https://wccftech.com/valve-irresponsible-ai-disclosures-steam-epic-ceo-unreal-engine-6/": {
+  "file": "c91dc61f-r2-wccf2.txt"
+ },
+ "https://kuaishou.gcs-web.com/news-releases/news-release-details/kling-ai-annualized-revenue-run-rate-hits-usd240-million": {
+  "unreadable": "access denied, HTTP 403"
+ },
+ "https://scmp.com/tech/article/3355027/kuaishou-beats-estimates-kling-ai-video-generators-revenue-jumps-300": {
+  "file": "5c5af89b-r2-scmp.txt"
+ },
+ "https://www.caixinglobal.com/2026-03-25/kuaishou-ramps-up-ai-commercialization-as-kling-revenue-hits-150-million-102427380.html": {
+  "file": "5c5af89b-r2-caixin.txt"
+ },
+ "https://cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html": {
+  "file": "0d053711-r2-cnbc.txt"
+ },
+ "https://techstartups.com/2026/12/30/oracle-secures-up-to-15-7-billion-in-financing-from-broadcom-to-buy-openais-custom-ai-chips-report": {
+  "file": "0d053711-r2-techstartups.txt"
+ },
+ "https://unite.ai/oracle-reportedly-secures-up-to-15-7b-broadcom-loan-for-openai-chips": {
+  "file": "0d053711-r2-uniteai.txt"
+ },
+ "https://cryptobriefing.com/broadcom-reportedly-oracle-loan-source/": {
+  "file": "0d053711-r2-cryptobriefing.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm": {
+  "file": "0d053711-r2-orcl-10q.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm": {
+  "file": "0d053711-r2-avgo-10k.txt"
+ },
+ "https://www.oracle.com/news/announcement/q2fy27-earnings-release-2026-12-14/": {
+  "file": "0d053711-r2-oracle-release.txt"
+ },
+ "https://openai.com/index/openai-broadcom-jalapeno-inference-chip/": {
+  "file": "0d053711-r2-openai-jalapeno.txt"
+ },
+ "https://www.businesstoday.com.my/2026/12/30/oracle-secures-us15-7-billion-loan-to-buy-openais-custom-ai-chips/": {
+  "unreadable": "bot challenge page, no article text"
+ },
+ "https://finimize.com/content/broadcom-reportedly-lends-oracle-billions-for-openai-chips": {
+  "unreadable": "empty response (HTTP 202, no body)"
+ },
+ "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips": {
+  "unreadable": "bot challenge page, subscriber paywall"
+ },
+ "https://www.geekwire.com/2026/is-it-art-uw-researchers-used-ai-to-map-seattles-murals-sculptures-and-tagged-trash-cans/": {
+  "file": "a8f7b95c-r2-geekwire.txt"
+ },
+ "https://kiro7.com/news/local/uw-researchers-use-ai-map-more-than-13000-pieces-seattle-street-art/FMR7BT5GQJEOPMN3GETTXFON6Y/": {
+  "file": "a8f7b95c-r2-kiro7.txt"
+ },
+ "https://mynorthwest.com/lifestyle/seattle-street-art-uw/4317509": {
+  "file": "a8f7b95c-r2-mynorthwest.txt"
+ },
+ "https://www.eurekalert.org/news-releases/1157503": {
+  "unreadable": "curl got an empty 202 response; text not saved"
+ },
+ "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf": {
+  "file": "a8f7b95c-r2-paper.txt"
+ },
+ "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231": {
+  "file": "b3ea4e59-r2-mitnews.txt"
+ },
+ "https://www.miragenews.com/ai-approach-could-unlock-more-powerful-fusion-1801243/": {
+  "file": "b3ea4e59-r2-miragenews.txt"
+ },
+ "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets": {
+  "file": "b3ea4e59-r2-superpowerdaily.txt"
+ },
+ "https://www.webwire.com/ViewPressRel.asp?aId=366007": {
+  "file": "b3ea4e59-r2-webwire.txt"
+ },
+ "https://doi.org/10.1016/j.newton.2026.100788": {
+  "unreadable": "publisher page blocked by a bot check (403)"
+ },
+ "https://cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html": {
+  "file": "dfe3c941-r2-cnbc-1229.txt"
+ },
+ "https://cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html": {
+  "file": "dfe3c941-r2-cnbc-1230.txt"
+ },
+ "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/": {
+  "file": "dfe3c941-r2-googleblog.txt"
+ },
+ "https://theregister.com/cyber-crime/2026/12/29/google-cries-thief-as-attacker-steals-code-from-two-ai-models/5318581": {
+  "unreadable": "HTTP 403, site refused the fetch"
+ },
+ "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416": {
+  "file": "dfe3c941-r2-abc.txt"
+ },
+ "https://bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach": {
+  "file": "dfe3c941-r2-bleeping.txt"
+ },
+ "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm": {
+  "file": "dfe3c941-r3-sec8k.txt"
+ },
+ "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers": {
+  "file": "91429c71-r2-siliconangle.txt"
+ },
+ "https://cryptobriefing.com/chatgpt-desktop-code-diffs-privacy-mooth/": {
+  "file": "91429c71-r2-cryptobriefing.txt"
+ },
+ "https://letsdatascience.com/news/mooth-reports-chatgpt-desktop-uploads-local-git-diffs-despit-21743616": {
+  "unreadable": "Cloudflare challenge, HTTP 403"
+ },
+ "https://runtimewire.com/article/chatgpt-desktop-uploads-local-code-analytics-disabled": {
+  "file": "91429c71-r2-runtimewire.txt"
+ },
+ "https://blog.gridinsoft.com/codex-sent-code-analytics-off/": {
+  "file": "91429c71-r2-gridinsoft.txt"
+ },
+ "https://www.arageek.com/en/openai-disables-codex-feature-after-app-sent-local-code-changes-despite-analytics-opt-out": {
+  "file": "91429c71-r2-arageek.txt"
+ },
+ "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass": {
+  "file": "91429c71-r2-mooth.txt"
+ },
+ "https://github.com/openai/codex/issues/71902": {
+  "file": "91429c71-r2-ghissue.txt"
+ },
+ "https://x.com/thsottiaux/status/2138705110570336332": {
+  "unreadable": "X post needs JavaScript, empty page"
+ },
+ "https://x.com/thsottiaux/status/2138708920264990785": {
+  "unreadable": "X post needs JavaScript, empty page"
+ },
+ "https://cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html": {
+  "file": "b7f1bbe1-r2-cnbc-1229.txt"
+ },
+ "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html": {
+  "file": "b7f1bbe1-r2-cnbc-1230.txt"
+ },
+ "https://theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502": {
+  "unreadable": "HTTP 403 to curl, twice"
+ },
+ "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/": {
+  "file": "b7f1bbe1-r2-cyberscoop.txt"
+ },
+ "https://www.businesstoday.in/technology/news/story/were-sorry-anthropic-apologises-after-claude-privacy-backlash-disables-device-tracking-test-for-all-users-576128-2026-12-29": {
+  "file": "b7f1bbe1-r2-businesstoday.txt"
+ },
+ "https://www.unite.ai/anthropic-apologizes-for-claude-device-fingerprinting-test/": {
+  "file": "b7f1bbe1-r2-uniteai.txt"
+ },
+ "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {
+  "file": "b7f1bbe1-r2-claude-support.txt"
+ },
+ "https://x.com/addyosmani/status/2137782466043654191": {
+  "unreadable": "X serves a script shell with no post text"
+ },
+ "https://x.com/addyosmani/status/2137276318526148657": {
+  "unreadable": "X serves a script shell with no post text"
+ },
+ "https://x.com/addyosmani/status/2137628884996886744": {
+  "unreadable": "X serves a script shell with no post text"
+ },
+ "https://www.gamedeveloper.com/business/paradox-interactive-reportedly-mandates-generative-ai-usage-in-game-development": {
+  "file": "60b04301-gamedev.txt"
+ },
+ "https://insider-gaming.com/paradox-makes-generative-ai-mandatory/": {
+  "file": "60b04301-insidergaming.txt"
+ },
+ "https://www.pcgamer.com/software/ai/paradox-employees-told-to-embrace-ai-or-else-be-ready-to-show-where-ai-is-part-of-your-work-and-to-explain-where-it-is-not/": {
+  "file": "60b04301-pcgamer.txt"
+ },
+ "https://godisageek.com/2026/12/mandatory-ai-use-workplace-paradox/": {
+  "file": "60b04301-godisageek-mandatory.txt"
+ },
+ "https://godisageek.com/2026/12/paradox-studios-ai-use/": {
+  "file": "60b04301-godisageek-studios.txt"
+ },
+ "https://www.verticalslice.news/using-ai-is-mandatory-refusing-has-consequences-exasperated-employees-speak-out-after-paradox-finally-shows-its-hand/": {
+  "file": "60b04301-verticalslice.txt"
+ },
+ "https://forum.paradoxplaza.com/forum/developer-diary/how-we-use-ai.1954525/": {
+  "unreadable": "bot challenge page, no content"
+ },
+ "https://forum.paradoxplaza.com/forum/threads/pds-ai.1954480/": {
+  "unreadable": "bot challenge page, no content"
+ },
+ "https://analyticsindiamag.com/ai-news/google-files-first-sec-cyber-disclosure-after-gemini-4-code-theft": {
+  "file": "dfe3c941-r3-aim.txt"
+ },
+ "https://www.dqindia.com/cybersecurity/alphabet-discloses-gemini-4-code-theft-as-a-material-cybersecurity-incident-12963851": {
+  "file": "dfe3c941-r3-dqindia.txt"
+ },
+ "https://shiftdelete.net/en/google-gemini-4-code-stolen-test-environment-sec-filing": {
+  "unreadable": "HTTP 403, bot block page only"
+ },
+ "https://mashable.com/tech/anthropic-holiday-ai-hack-google-gemini-models": {
+  "file": "dfe3c941-r3-mashable.txt"
+ },
+ "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/": {
+  "file": "dfe3c941-r3-channelstv.txt"
+ },
+ "https://www.whiskeyriff.com/2026/12/11/9-of-the-top-10-songs-on-the-itunes-christian-music-chart-right-now-are-ai-generated/": {
+  "file": "81e7cd7b-whiskeyriff.txt"
+ },
+ "https://theweek.com/culture-life/music/false-god-christian-music-charts-are-dominated-by-ai-music": {
+  "file": "81e7cd7b-theweek.txt"
+ },
+ "https://www.christianpost.com/news/christian-artists-sound-alarm-over-rise-of-ai-generated-music.html": {
+  "file": "81e7cd7b-christianpost.txt"
+ },
+ "https://ibtimes.co.uk/ai-generated-artists-gospel-charts-worship-creativity-1840937": {
+  "file": "81e7cd7b-ibtimes.txt"
+ },
+ "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/": {
+  "file": "81e7cd7b-aimusicpreneur.txt"
+ },
+ "https://www.movieguide.org/news-articles/ai-tops-christian-artist-charts-on-itunes.html": {
+  "unreadable": "HTTP 403, access refused"
+ },
+ "https://www.instagram.com/p/DgySBvrji0c/": {
+  "unreadable": "login wall, page text empty"
+ },
+ "https://tidal.com/magazine/article/ai-music-is-banned/1-99745": {
+  "unreadable": "HTTP 403, needs JavaScript"
+ },
+ "https://www.kapwing.com/resources/the-most-streamed-and-top-earning-ai-music-artists/": {
+  "file": "81e7cd7b-kapwing.txt"
+ },
+ "https://itunes.apple.com/us/rss/topsongs/limit=10/genre=22/json": {
+  "file": "81e7cd7b-itunes-feed.txt"
+ },
+ "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/": {
+  "file": "4ed2ec4c-aws-blog.txt"
+ },
+ "https://aws.amazon.com/bedrock/managed-agents-openai/": {
+  "file": "4ed2ec4c-aws-product.txt"
+ },
+ "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html": {
+  "file": "4ed2ec4c-aws-docs.txt"
+ },
+ "https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents.md": {
+  "file": "4ed2ec4c-openai-bma.txt"
+ },
+ "https://developers.openai.com/api/docs/guides/amazon-bedrock.md": {
+  "file": "4ed2ec4c-openai-bedrock.txt"
+ },
+ "https://www.digitalmusicnews.com/2026/12/27/coolio-youtube-account-ai-slop/": {
+  "file": "0931458f-r2-dmn.txt"
+ },
+ "https://www.aimusicpreneur.com/ai-music-news/coolio-ai/": {
+  "file": "0931458f-r2-aimusicpreneur.txt"
+ },
+ "https://artistrack.com/coolio-youtube-channel-hacked-ai-slop-music/": {
+  "file": "0931458f-r2-artistrack.txt"
+ },
+ "https://www.youtube.com/channel/UCL05rT1FGIX8SE3EeADcQtA": {
+  "file": "0931458f-r2-yt-channel.txt"
+ },
+ "https://www.youtube.com/watch?v=X7QrKRVUfzU": {
+  "unreadable": "YouTube returned HTTP 429, rate limited"
+ },
+ "https://www.playstation.com/en-us/legal/privacy-policy/": {
+  "file": "9f1a7446-r2-ps-policy-us.txt"
+ },
+ "https://tomsguide.com/ai/this-is-my-last-playstation-sonys-new-policy-lets-it-train-ai-with-your-personal-info-and-gamers-are-furious": {
+  "file": "9f1a7446-r2-tomsguide.txt"
+ },
+ "https://betanews.com/article/sony-updates-playstation-privacy-policy-ai-training/": {
+  "file": "9f1a7446-r2-betanews.txt"
+ },
+ "https://www.ibtimes.co.uk/sony-playstation-player-data-ai-training-privacy-policy-1841438": {
+  "file": "9f1a7446-r2-ibtimes.txt"
+ },
+ "https://www.ggrecon.com/articles/playstation-privacy-policy-ai-training/": {
+  "file": "9f1a7446-r2-ggrecon.txt"
+ },
+ "https://unite.ai/sony-interactive-entertainment-notifies-users-of-ai-training-terms": {
+  "file": "9f1a7446-r2-uniteai.txt"
+ },
+ "https://mobidevices.com/en/sony-allowed-train-ai-playstation-owners": {
+  "file": "9f1a7446-r2-mobidevices.txt"
+ },
+ "https://web.archive.org/web/20260927140144/https://www.playstation.com/en-us/legal/privacy-policy/": {
+  "file": "9f1a7446-r2-wayback-ps-policy-us-20260927.txt"
+ },
+ "https://www.playstation.com/en-gb/legal/privacy-policy/": {
+  "file": "9f1a7446-r2-ps-policy-gb.txt"
+ }
+}

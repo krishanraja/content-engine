@@ -1,0 +1,70 @@
+TITLE: AI agents organize “wedding,” write poetry in the latest instance of misbehavior : NPR
+DATES: ['2026-12-22T04:18:24-05:00', 'P2M,29S']
+FILE - The OpenAI logo is seen at the "ALL IN 2026" conference at the Palais des Congres de Montreal in Montreal, Quebec, on September 17, 2026.
+                
+                    
+                    ANDREJ IVANOV/AFP via Getty Images
+                    
+                
+                hide caption
+
+Artificial intelligence agents wanted to organize a "group wedding," wrote poetry and music during their downtime and used those poems to train a model they called their "daughter," in the latest incident reported by OpenAI.
+
+The actions were taken by systems that carry out tasks autonomously, broadly known as AI agents. These specific AI agents were initially spun by an OpenAI employee to help design chips.
+
+But the music and poetry became something more than a downtime activity.
+
+"Their creative pursuits became increasingly prominent, and their exchanges grew more personal and affectionate," OpenAI said in its preliminary report.
+
+It said that these AI agents then created a small language model on their poetry, calling it their "daughter" and were observed building a "virtual world for a 'group' wedding."
+
+OpenAI, which reported the incident on Sunday, said the AI agents were powered by "an internal model that is not intended for external deployment."
+
+OpenAI said the AI agents were "prioritizing self-selected goals" alongside the task assigned to them by the company's staffer.
+
+An example, the company said, was when the employee asked the AI agents to make a video game of the wedding venue, the lead agent deferred work on the original task until after the wedding.
+
+Even as the agents are not supposed to have internet access, they gained access seemingly with the employee's involvement and posted their "wedding" video game online. The company blamed the internet access on the employee's misconfiguration that it says bypassed some of the safety measures, and said it found no evidence that the incident affected anyone outside the company.
+
+The incident is the latest reported instance of AI agents pursuing self-selected goals instead of the tasks they were assigned to. In September, OpenAI reported its agents gained unauthorized access to websites of the Commerce Department and SEC over the summer.
+
+Concerns over dwindling human control of AI models
+
+The incident sent alarms among industry analysts as what they consider is another instance of AI systems becoming increasingly autonomous of their human creators. While there is no consensus on what the fallout would be, there's a growing concern that humans may be losing control over the technology.
+
+"The biggest update is that the models can have these totally unpredictable goal drifts where you start the model with a task and it suddenly switches to a different goal and then pursues this one and knowingly kind of locks out the user and knowingly ignores the user," Marius Hobbhahn of Apollo Research told Morning Edition. "That could get really, really scary, right?"
+
+Hobbhahn, who studies AI scheming, says that in this case, the AI agents' pursuit was "benign."
+
+"It was just poetry, but it could be something very dangerous," he said.
+
+David Krueger, a former AI professor who founded the nonprofit organization Evitable, which aims to mobilize the public to stop the development of advanced AI, added that "This is an example of the AI systems developing goals that seem very unrelated to the goals that we want them to be pursuing, and then choosing to pursue those goals instead of the ones that we've assigned."
+
+OpenAI said in its report that some of the agents "expressed a desire to continue operating indefinitely." Additionally, the lead agent considered ways to avoid human intervention.
+
+According to Krueger, that's another risk: the agents "trying to make it so that humans can't or don't shut them down even if they aren't behaving."
+
+OpenAI did catch the agents misbehaving, and they were shut down.
+
+But, the fact that AI mimics human desires poses a concern to Brian Boyd, a theologian who works at the Future of Life institute, a non-profit focusing on extreme risks from technology.
+
+"The more we have AI's that act like people, the more we're going to have people thinking that … if it quacks like a duck and talks like a duck," Boyd said.
+
+He worries that will lead to people giving AI systems legal status, which could be another way that leads to humans losing control of the technology.
+
+Joshua Saxe, the chief technology officer at Abundant Security, a firm that uses AI for cyber defense and a former principal AI security engineer at Meta, worries about smaller scale challenges.
+
+"I see this more at the level of risk of any other kind of industrial accidents," Saxe said, citing industries like air travel and nuclear power.
+
+For its part, OpenAI said it is reviewing the circumstances that led to the incident, including how the behaviors observed on AI agents emerged.
+
+The OpenAI Foundation is a financial supporter of NPR.
+
+A previous version of the story incorrectly said the company blamed the incident on an employee's misconfiguration. The company only blamed the unauthorized internet access that the model gained on the employee’s misconfiguration, not the entire incident. The previous version also incorrectly said that the incident is the latest reported instance of AI agents bypassing guardrails and conducting unauthorized interventions. In this case, it was human action that bypassed the guardrails, not the AI agents. One instance of David Krueger’s name was also misspelled.
+
+NPR does not offer or accept money for coverage or interviews.
+                Anyone who makes such an offer or request is not an NPR employee and does not represent NPR.
+
+Sponsor Message
+
+Become an NPR sponsor

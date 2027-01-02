@@ -1,0 +1,12 @@
+{
+  "https://cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html": {"file": "b7f1bbe1-r2-cnbc-1229.txt"},
+  "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html": {"file": "b7f1bbe1-r2-cnbc-1230.txt"},
+  "https://theregister.com/security/2026/12/28/anthropic-under-fire-for-hoovering-up-metadata-on-claude-users/5318502": {"unreadable": "HTTP 403 to curl, twice"},
+  "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/": {"file": "b7f1bbe1-r2-cyberscoop.txt"},
+  "https://www.businesstoday.in/technology/news/story/were-sorry-anthropic-apologises-after-claude-privacy-backlash-disables-device-tracking-test-for-all-users-576128-2026-12-29": {"file": "b7f1bbe1-r2-businesstoday.txt"},
+  "https://www.unite.ai/anthropic-apologizes-for-claude-device-fingerprinting-test/": {"file": "b7f1bbe1-r2-uniteai.txt"},
+  "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude": {"file": "b7f1bbe1-r2-claude-support.txt"},
+  "https://x.com/addyosmani/status/2137782466043654191": {"unreadable": "X serves a script shell with no post text"},
+  "https://x.com/addyosmani/status/2137276318526148657": {"unreadable": "X serves a script shell with no post text"},
+  "https://x.com/addyosmani/status/2137628884996886744": {"unreadable": "X serves a script shell with no post text"}
+}

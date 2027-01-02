@@ -1,0 +1,90 @@
+Gyeonggi Content Agency publishes four guides to AI in game development - Inven Global
+Inven Global
+News
+Interview
+Reviews
+Esports
+Entertainment
+Tech
+Home
+Esports Data Lab
+search
+quick menu
+Login
+Darkmode
+Login
+Submit
+Gyeonggi Content Agency publishes four guides to AI in game development
+Doohyun "Biit" Lee
+biit@inven.co.kr
+Dec 27, 2026
+Korean (한국어)
+KO
+Add us on
+Gyeonggi Province and the Gyeonggi Content Agency (GCA) released four guidebooks on December 28th to help small and midsize game developers use artificial intelligence (AI) in production.
+ⓒ Gyeonggi Content Agency
+According to the release, the guides draw on the experience of four studios that took part in the AI integration track of the 2026 Gyeonggi game production support program: Mongaaa, JAMSTREE, Easy Fox, and EXLIX. They cover how to set up a development environment, where to use AI at each stage, which prompts the studios used, and how they evaluated the results. The guides also document what went wrong, what technical limits the teams ran into, and how they addressed them so other developers can see what might work in their own setups.
+Mongaaa's case study walks through how the studio created 3D assets for the casual action game Nyomnyom and imported them into the game engine. It used output from VARCO, the generative AI technology from private-sector partner NC AI, in 364 of the game's 439 3D models, or about 83%. Mongaaa estimates that this cut production time by about 64% compared with making every model by hand.
+Easy Fox said its internal comparison found that using AI cut 3D modeling time by about 30% and time spent prototyping and writing game code by about 80%. Its guide explains how the studio built real-time voice interaction for the casual simulation game Teach My Little Sister How To Drive. The system recognizes the player's speech and generates the character's dialogue and actions in response in real time.
+The case study on EXLIX's cozy idle game Tiny Tides: Cozy Fishing Idle shows how a small development team produces content. According to the release, using AI cut the time needed to make a single in-game object from eight hours to one to three hours. The team created about 230 decorative objects in five months.
+While developing JAMS BADUK (GO), a generative AI coaching game for Go, JAMSTREE set up a workflow that allowed it to create a pet character in a day or less, according to the release. The studio used the workflow to create 30 or more pet characters and 211 tutorial voice clips. The case study explains how the team generated characters, voices, and sound, handled localization across multiple languages, and built a Go coaching feature using a large language model (LLM).
+Since its 2023 program supporting trials of emerging game technology, the GCA has published annual manuals documenting how studios have used AI in game development. The new guides are available on the agency's website.
+"I hope these guides offer practical help to small and midsize game developers that are struggling to adopt AI," said Gyeonggi Content Agency President Tak Yong-seok. "We'll continue to support Korean game companies as they adapt to rapidly changing technology and create new game experiences."
+Originally written in Korean, this article was translated with AI assistance and edited by a native English-speaking editor. Every translation is reviewed by our editorial team before publication.
+[Read Original]
+PRESS RELEASE
+Doohyun "Biit" Lee
+biit@inven.co.kr
+Ranking News
+1
+"Think you can make a better game than Concord?": Asmongold launches $100,000 AI game jam
+2
+"Nintendo shows physical games under the tree": Sony's disc phase-out draws Christmas backlash
+3
+NIKKE debuts Dorothy: Goddess as Zenless Zone Zero adds Kafka
+4
+Crimson Desert Enhanced and Aion 2 go Platinum on Steam
+5
+Take-Two chief Zelnick and Geoff Keighley to discuss gaming's future at CES 2027
+6
+NIKKE reveals Dorothy: Goddess and at least 115 free pulls
+7
+"Ready to drop into Unity, Unreal or Blender": SperidLabs' Mundus builds 3D worlds on one consumer GPU
+8
+"Got me verified in 5 minutes": Steam developers say new Sumsub checks end long waits
+9
+TrendForce sees slower DRAM price gains and cheaper NAND flash in Q1
+10
+ANANTA and Stranger Than Heaven share a January 15th launch
+Review of the Week
+more +
+APEX 6 Pro ZZZ Edition: A cute controller that plays well
+Review by Kyuman "Frann" Kim
+Articles you might be interested in
+more +
+Resident Evil Requiem tops 2026 Steam Awards, Crimson Desert shut out in both categories
+Resident Evil Requiem won Game of the Year at the 2026 Steam Awards, Valve announced on January 2, 2027, following a community vote on Steam during the Winter Sale. Capcom’s survival horror game also
+Vito Oh
+1 hour ago
+"Love NVIDIA SHIELD TV?" NVIDIA sets January 5 reveal at CES 2027
+NVIDIA will give a first look at what comes next for SHIELD TV, its streaming and gaming device, during the GeForce On Community Update at CES 2027 on January 5, 2027. The official NVIDIA SHIELD accou
+Vito Oh
+1 hour ago
+From Vice City to Times Square: Carly Rae Jepsen sings her GTA VI hit
+Carly Rae Jepsen performed her 2015 song "Run Away With Me" in Times Square on Dec. 31, 2026, weeks after the track won a new audience through Grand Theft Auto VI on PlayStation 5 and Xbox Series X|S.
+Vito Oh
+3 hours ago
+About Us
+Contact Us
+Terms of Service
+Privacy Policy
+Advertising Inquiry
+Cookie Preferences
+Do Not Sell or Share My Personal Information
+Inven Global
+In
+Partnership With
+535Media
+Octane Launch Pad
+Copyright © 2027 Inven Global English, LLC. All rights
+reserved.

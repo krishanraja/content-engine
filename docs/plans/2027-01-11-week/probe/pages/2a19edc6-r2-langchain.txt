@@ -1,0 +1,275 @@
+2027 State of Agent Engineering | LangChain
+
+Products
+
+LangSmith Platform
+
+Agent Improvement
+
+Engine
+
+Improve agents autonomously
+
+Observability
+
+See exactly what your agents are doing
+
+Evaluation
+
+Score and improve agent performance
+
+Agent Runtime
+
+Managed Agents
+
+Build and deploy persistent agents
+
+Agent Server
+
+Ship and scale agents in production
+
+Sandboxes
+
+Run agent-generated code safely
+
+Fleet
+
+Agents for the whole company
+
+Agent Governance
+
+LLM Gateway
+
+Control agent model calls
+
+Open Source
+
+Agent Frameworks
+
+deepagents
+
+Build long-running agents for complex tasks
+
+langgraph
+
+Build agents with low-level control
+
+langchain
+
+Quick start agents with any model provider
+
+Resources
+
+Learn
+
+Academy
+
+Free courses on building agents
+
+Certification
+
+Become a certified agent engineer
+
+Blog
+
+Product news and deep dives
+
+Documentation
+
+Guides and API references
+
+Library
+
+Guides, reports, and ebooks
+
+Max Agency
+
+Podcast on building agents
+
+Webinars
+
+Live and recorded expert sessions
+
+YouTube
+
+Video tutorials and walkthroughs
+
+Interrupt On-Demand
+
+Recorded sessions from Interrupt events
+
+Connect
+
+Community
+
+Connect with other agent builders
+
+Meetups
+
+Local, community-led gatherings
+
+Events
+
+Find events online and near you
+
+Continuous Agent Governance
+
+Jan 20
+
+ · 
+
+Roundtable: Scaling Agents in Healthcare & Life Sciences
+
+Jan 20
+
+ · 
+
+Virtual
+
+Work with us
+
+Professional Services
+
+Expert guidance for building and scaling agents
+
+Partner Overview
+
+Explore our partner ecosystem
+
+DocsCustomersPricing
+
+Try LangSmith
+
+Get a demo
+
+Try LangSmith
+
+Get a demo
+
+2027 State of Agent Engineering
+
+We surveyed over 1,100 professionals about how their companies are prioritizing AI investments and engineering time. These are the results.
+
+Get the preview
+
+Download the full report
+
+Introduction
+
+A year ago, most teams building agents were still working out how to make them reliable enough for production. This year's State of Agent Engineering report shows where their attention has moved since then, alongside the rise of persistent, goal-oriented agents.
+
+The report provides organizations with a benchmark for their agent initiatives based on what their peers are actually doing, and data to help them plan for the next year.
+
+Here are the top highlights. You can download the full report here.
+
+Key takeaways
+
+Security is the #1 blocker to deploying agents into production
+
+33% of companies rate security and compliance as their top blocker, up from 16% a year ago.
+
+Customer-facing agents are now as common as internal agents built in code. Both agent types raise the stakes on data governance and security.
+
+87% use evals, but most lack confidence in catching regressions in production
+
+70% of companies are using LLM judges in their agent evaluations, surpassing human review.
+
+Most don’t use production monitoring data to catch regressions. Only 12% are very confident that they can detect quality regressions in production.
+
+Knowledge work is now core to agent engineering
+
+Business logic is the biggest time sink in pre-production. 41% name it as an area that takes the most engineering time.
+
+Evals and observability takes the most time post-production, and 56% leverage SMEs in eval workflows.
+
+Security is the #1 blocker to production agents.
+
+Agents have changed a lot over the last year. Technical advancements and broader adoption mean agents are more likely to be autonomous, democratized across teams, and capable (so single layer controls, like prompt instructions, are insufficient for preventing unwanted agent action).
+
+Alongside these changes, new certifications like ISO/IEC 42001 are pushing more standardization around governance and compliance.
+
+What is the biggest blocker to getting more agents in production?
+
+Our survey reflects these changes. Security and compliance is the most commonly named blocker to deploying agents into production, double from last year.
+
+Agents now work closer to sensitive data, raising the stakes on security
+
+Companies have to care more about governance and security as agents work more directly with their most sensitive data.
+
+What types of agents are you building?
+
+Select all that apply.
+
+Customer-facing agents are now as common as internal agents built in code, and each type is exposed in its own way. Internal agents built in code are often connected to business systems (e.g. CRMs, finance tools) that hold a company’s records and PII. Customer-facing agents handle customer information that create compliance and privacy risks.
+
+Automated evals overtake human review
+
+Once an agent is live, a team needs to know whether it keeps doing the job well. Our survey showed that 87% of teams now run evals (up from 71% last year), and that most evals are now LLM-as-judge.
+
+What methods do you use to evaluate agents?
+
+Select all that apply.
+
+Note: “Traditional ML/DS metrics (ROUGE, BLEU, etc.)” appeared in the 2025 survey and was replaced in 2026 by the broader “Code-based evaluators” category. “End user feedback collection” was added as a new option in 2026.
+
+Year-over-year comparisons apply only to options offered in both years.
+
+We think this shift comes from the rise in persistent, always-on agents that take on complex goals rather than just discrete tasks. These long-running agents produce longer traces than a human can practically review by hand, sometimes working towards goals for hours or even days. LLM judges can score that work as it happens, and humans are only looped in for calls that need specific expertise or judgment.
+
+Reactive vs proactive agent improvement
+
+Most of what teams do today is still reactive. The top uses of production data are improving prompts, instructions or tools and debugging agent runs. Only 31% use production data to catch regressions, and 23% use it to create online evals.
+
+How confident are you that your team would quickly detect a meaningful agent quality regression in production?
+
+The cost of working reactively shows up when we asked teams how confident they are that they'd quickly detect a meaningful drop in agent quality in production. Only 12% are very confident while 36% are not confident.
+
+Knowledge work is now a core pillar of agent engineering
+
+An agent can run on the best model, with strong governance and evals, and still fail if it doesn't know how the company works. Much of that knowledge (such as nuance on a company’s standards, operating principles, workflows) is stuck in employees’ heads or scattered across resources; companies need to build knowledge factories that collect, curate, and maintain a representation of that knowledge to pass to agents.
+
+Business logic is the most time-consuming part of building agents
+
+We asked where engineering time goes at two points in an agent's life, while it's being prototyped and once it's in production.
+
+Which areas take up the most engineering time?
+
+An agent's behavior is defined in its business logic, the company knowledge it runs on, and most of that work happens before launch. After launch, business logic encoded in trace annotations becomes the standard the evals measure against, and engineering time shifts to checking that the agent's behavior holds as models and inputs change.
+
+Conclusion
+
+A year ago, teams were still figuring out how to build agents that worked reliably enough to actually push into production.
+
+We expect more changes with the rise of persistent, goal-oriented agents. There are already early signs in this year's data, with knowledge connections and memory among teams' top harness priorities. As agents take on longer work with less supervision, what they know about a company becomes just as important as how they’re controlled. The teams that start building knowledge factories now will be the ones ready to give their agents more responsibility in 2027.
+
+Methodology
+
+We ran this survey from November 3 to December 7, 2026 and received 1,106 responses. Many questions allowed more than one answer, and their totals add up to more than 100%. Percentages are rounded to the nearest whole number, so totals for single-answer questions may not add to exactly 100%.
+
+Year-over-year comparisons use our previous State of Agent Engineering survey, which ran from November 18 to December 2, 2025 and received 1,340 responses.
+
+2027 State of Agent Engineering
+
+We surveyed over 1,100 professionals this year about how their companies are prioritizing AI investments and engineering time.
+
+Download the full report
+
+Products
+LangSmith PlatformLangSmith ObservabilityLangSmith EvaluationLangSmith Managed AgentsLangSmith Agent ServerLangSmith FleetLangSmith SandboxesDeep AgentsLangChainLangGraph
+
+Resources
+BlogCustomer StoriesGuidesCommunityChangelogDocsSupportLangChain Academyllms.txt
+
+Company
+AboutCareersPartnersTrust CenterBrand Assets
+Events
+
+Sign up for our newsletter to stay up to date
+
+Thank you! Your submission has been received!
+
+Oops! Something went wrong while submitting the form.
+
+All systems operational
+
+Privacy policyEnterprise TermsEnterprise DPAStandard TermsStandard DPA

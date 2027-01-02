@@ -1,0 +1,367 @@
+AI Approach Could Unlock More Powerful Fusion Magnets | Mirage News
+
+National
+
+World
+Canada
+
+New Zealand
+
+UK
+
+Local
+Australia
+
+Government
+
+Local Council
+
+Police News
+
+Business
+
+Technology
+
+Science
+Education
+
+Life
+Health
+
+Social
+
+Travel
+
+Sport
+
+University News
+
+Timeline
+
+ Menu ☰
+
+Latest 
+
+Police Charge Two After Armed Robbery, Bundamba
+
+Driver Charged After $3m Cash Seized Near Taree
+
+Man Charged Over Deliberately Lit Hunter Valley Bushfire
+
+Australians Save Billions With Cheaper Medicines
+
+Trump Launches Massive Strikes on Iran, Vows to Crush Jihadists
+
+Leaders Issue Joint Statement on Middle East
+
+Police Are Responding To Fatal Crash In Mildura
+
+Police Seek Missing Teen From Tumbi Umbi
+
+Trump Authorizes Military Action in Response to Iran Threats
+
+Türk Warns Iran War Will Bring More Civilian Suffering
+
+ Mirage News
+
+ Mirage News
+
+ Mirage News
+
+Science
+
+ 01 Jan 2027 3:02 am AEDT
+
+ Date Time
+
+ Share 
+
+AI Approach Could Unlock More Powerful Fusion Magnets
+
+Massachusetts Institute of Technology
+
+For decades, building fusion power plants required building stadium-sized structures. But the creation of better superconducting magnets, which confine the reactor's plasma fuel, dramatically shrink the cost and size of fusion reactor designs. Although no one has built a complete fusion power plant yet, tests have shown the superconducting magnets meet the strength requirements for smaller reactors, raising hopes of delivering clean, abundant energy from fusion power plants in the 2030s.
+
+Increasing the amount of electric current that such magnets can carry could further reduce the size and cost of not only of fusion reactors, but also particle accelerators, advanced medical imaging machines, and more.
+
+Now MIT researchers have developed an artificial intelligence-powered approach that quickly simulates the results of thousands of experiments to improve the current density of superconducting magnets. The approach, which involves an AI technique called reinforcement learning, simulates the effects of different arrangements of tiny microstructural defects in the magnets, which influence current.
+
+Using an established technique for modeling superconductors, the researchers showed their approach increases the maximum current density of superconducting thin films by 15-fold compared to random defect configurations.
+
+The researchers say the approach could be used to accelerate the design of materials for a range of energy, medical, and quantum devices.
+
+"Designing for defects gives our materials better properties, but that requires exploring an enormous chemical space," explains Mingda Li, an MIT associate professor of nuclear science and engineering. "In this paper, we propose a new approach that complements experiments. As long as you have a well-defined target like current density, you can use reinforcement learning to explore high-dimensional design spaces. It's basically a very efficient way of doing inverse design for real-world materials."
+
+The paper appears today in the journal Newton . Co-lead authors are Mouyang Cheng SM '26, an MIT PhD candidate in materials science and engineering, and Qiwei Wan, a graduate student in materials science and engineering, along with Bowen Yu, an undergraduate researcher. Other authors on the paper are Li; Eunbi Rha SM '26, a doctoral student in materials science and engineering; and Michael Landry, a research scientist in the Department of Nuclear Science and Engineering.
+
+AI for materials science
+
+Nearly every material around us contains tiny defects that are a normal result of manufacturing and use. In many materials, defects don't change performance enough to notice. But in some products, like electronics, defects are used to give materials better performance.
+
+In the superconducting magnets that have been proposed to make smaller fusion reactors, certain defects can pin magnetic vortices in place, preventing their motion from dissipating energy and limiting the amount of current the materials can carry.
+
+"Defects have a really complex role in superconductivity," Cheng says. "They can help by doing things like increasing critical current and critical temperature, or they can be detrimental. The key question is what kind of defect is being created? What is the density? And what do we need to do to get those improvements?"
+
+To determine what arrangements of defects improve current while maintaining superconductivity, researchers have run many experiments over several decades. Aside from being expensive and time-consuming, that approach does little to reveal the optimal design of defects.
+
+"Researchers are building high-throughput materials synthesis platforms, but the landscape of possible defects is astronomically large," Li says. "Even if they increased their testing 100-fold, it would only cover a tiny fraction of the possible design space. Each experiment is like a drop in the ocean. It helps, but it may not ultimately solve the problem without guidance."
+
+For their new study, the researchers wanted to develop an approach to engineering material defects that complements experiments. To do that, they focused on improving superconducting magnets' critical current density, or the maximum current density the magnet can carry while remaining superconducting.
+
+"Current density is the most important thing for making better fusion reactors," Cheng says. "With higher current density, you can generate a stronger magnetic field, which is how you confine the fusion plasma. If current density gets too high, it loses the superconducting property, but we don't know when exactly that happens as it's being irradiated."
+
+For their new approach, the researchers started with a model for critical current density known as time-dependent Ginzburg-Landau simulations (named after the physicists who developed it). They combined those simulations with an AI model that uses reinforcement learning, in which an agent interacts with an environment and changes its strategy in response to feedback.
+
+"An example of reinforcement learning are the self-learning models that can play chess," Cheng explains. "The models make moves and iteratively update their decisions to optimize the reward or goal. In this case, the reward is the current density. We defined the environment and its moves - in this case, placing defects in different positions and in different concentrations on superconducting thin film. The algorithm moves defects around and adds or removes defects until it converges at a very large critical current density."
+
+Over a few hundred rounds of proposing and evaluating defect arrangements, the trained reinforcement learning model identified defect densities and spatial correlations that improved on the current density of a defect-free material by nearly 50 percent.
+
+The researchers also trained a machine learning model to predict the outcomes of those simulations, dramatically accelerating the training process.
+
+"What I like about AI is not only how accurate it can be but also how it goes beyond intuition or expectations," Li says. "There is a theoretical maximum of critical current density [after which the magnet loses superconductivity] called the depairing limit. In practice, vortex motion often limits the critical current density to around 10 percent of that theoretical maximum. Somehow, the AI figured out you can maintain superconductivity at 60 percent of the theoretical maximum."
+
+Better magnets
+
+The search for better, more durable superconducting materials has gained urgency as a spate of startups race toward building the world's first energy-positive fusion power plants. Li's lab has collaborated on research with one fusion startup, the MIT spinout Commonwealth Fusion Systems, in the past.
+
+Li believes the new approach can inform material designs and help reduce technical risks as fusion power plants are developed.
+
+"The materials in a nuclear fusion reactor are exposed to tenfold more radiation than in nuclear fission reactors," Li says. "In some cases, there is no known existing material to meet those conditions over a long timeframe. Historically, there have been some hard lessons where people thought they solved materials problems in fusion for decades before experiments showed it was vulnerable. People need to take fusion materials research seriously. Computation can never replace experiments, but it can really help."
+
+The researchers would like to run experiments on their newly designed materials to show how the approach can complement other researchers' work. They also believe the approach could one day be used to incorporate defects into superconducting magnets as they're produced to improve their performance.
+
+The work was supported, in part, by the U.S. Department of Energy, the National Science Foundation, and the MIT Energy Initiative's Energy Systems Center.
+
+ /University Release. This material from the originating organization/author(s) might be of the point-in-time nature, and edited for clarity, style and length. Mirage.News does not take institutional positions or sides, and all views, positions, and conclusions expressed herein are solely those of the author(s).View in full here.
+
+Why?
+
+Well, unlike many news organisations, we have no sponsors, no corporate or ideological interests. We don't put up a paywall – we believe in free access to information of public interest. 
+
+Media ownership in Australia is one of the most concentrated in the world (Learn more). Since the trend of consolidation is and has historically been upward, fewer and fewer individuals or organizations control increasing shares of the mass media in our country. According to independent assessment, about 98% of the media sector is held by three conglomerates. This tendency is not only totally unacceptable, but also to a degree frightening). Learn more here
+
+We endeavour to provide the community with real-time access to true unfiltered news firsthand from primary sources. 
+It is a bumpy road with all sorties of difficulties. 
+
+We can only achieve this goal together. Our website is open to any citizen journalists and organizations who want to contribute, publish high-quality insights or send media releases to improve public access to impartial information. You and we have the right to know, learn, read, hear what and how we deem appropriate.
+
+Your support is greatly appreciated. 
+
+All donations are kept completely private and confidential.
+
+Thank you in advance!
+
+Tags:
+
+ university 
+
+ , environment 
+
+ , commonwealth 
+
+ , AI 
+
+ , influence 
+
+ , algorithm 
+
+ , Professor 
+
+ , MIT 
+
+ , technique 
+
+ , Bowen 
+
+ , artificial intelligence 
+
+ , power plant 
+
+ , Engineering 
+
+ , National Science Foundation 
+
+ , machine learning 
+
+ , superconductivity 
+
+ , undergraduate 
+
+You might also like
+
+ Why Do We Get Déjà Vu? Neuroscience Behind Phenomenon 
+
+ Loneliness Epidemic: Modern Life Rewiring Human Connection 
+
+ Gluten-Free Trend: Hype or Health Necessity? 
+
+ Symbiotic Relationships in Nature: Survival By Cooperation 
+
+ Wonders of Whale Song and What it Can Teach Us 
+
+ Slow Cooking: Nutrient Retention & Flavor Enhancement 
+
+Poll
+
+Federal election today: Who would you vote for?
+
+ Labor
+
+ Coalition (Liberal/Nationals)
+
+ One Nation
+
+ Greens
+
+ Independent
+
+ Other
+
+ Undecided
+
+ « Back
+ VoteResults »
+
+Timeline
+
+ Police Charge Two After Armed Robbery, Bundamba
+
+ 03 Jan 2027 7:18 am AEDT 
+
+ Driver Charged After $3m Cash Seized Near Taree
+
+ 03 Jan 2027 6:58 am AEDT 
+
+ Man Charged Over Deliberately Lit Hunter Valley Bushfire
+
+ 03 Jan 2027 6:48 am AEDT 
+
+ Australians Save Billions With Cheaper Medicines
+
+ 03 Jan 2027 6:21 am AEDT 
+
+ Trump Launches Massive Strikes on Iran, Vows to Crush Jihadists
+
+ 03 Jan 2027 6:20 am AEDT 
+
+ Leaders Issue Joint Statement on Middle East
+
+ 03 Jan 2027 6:02 am AEDT 
+
+ Police Are Responding To Fatal Crash In Mildura
+
+ 03 Jan 2027 5:33 am AEDT 
+
+ Police Seek Missing Teen From Tumbi Umbi
+
+ 03 Jan 2027 4:22 am AEDT 
+
+ Trump Authorizes Military Action in Response to Iran Threats
+
+ 03 Jan 2027 3:20 am AEDT 
+
+ Türk Warns Iran War Will Bring More Civilian Suffering
+
+ 03 Jan 2027 1:08 am AEDT 
+
+ Ghana's Discarded Textiles Reborn as Acoustic Panels, Speakers
+
+ 03 Jan 2027 1:06 am AEDT 
+
+ UK PM Speaks With Cyprus President Christodoulides
+
+ 03 Jan 2027 12:50 am AEDT 
+
+ PM Issues Statement on Middle East
+
+ 03 Jan 2027 12:50 am AEDT 
+
+ Woman Critically Injured in Forster Unit Fire
+
+ 03 Jan 2027 12:38 am AEDT 
+
+ Middle East Travel: Don't Go, Transit or Cancel Without Advice
+
+ 03 Jan 2027 12:05 am AEDT 
+
+ UN Rights Chief Comments on Renewed US-Israeli Strikes on Iran
+
+ 03 Jan 2027 12:04 am AEDT 
+
+ Police Appeal To Locate Children Missing From Gateshead
+
+ 02 Jan 2027 11:36 pm AEDT 
+
+ Saturday Lotto Draw 4743 Winning Numbers for Jan. 2
+
+ 02 Jan 2027 9:46 pm AEDT 
+
+ Middle East Crisis Updates
+
+ 02 Jan 2027 9:22 pm AEDT 
+
+ Von der Leyen, Costa Warn of Middle East Escalation
+
+ 02 Jan 2027 9:04 pm AEDT 
+
+ Lotto Draw Results: Lotto NZ 2 January
+
+ 02 Jan 2027 7:42 pm AEDT 
+
+ Ho Chi Minh City Welcomes World In 2027
+
+ 02 Jan 2027 7:41 pm AEDT 
+
+ Police Appeal To Locate Girl Missing From Singleton
+
+ 02 Jan 2027 6:50 pm AEDT 
+
+ Police Update 2: Serious Traffic Crash At Sarina
+
+ 02 Jan 2027 5:08 pm AEDT 
+
+ Police Seek Missing Teen Girl in Mount Austin
+
+ 02 Jan 2027 4:56 pm AEDT 
+
+ Man Rescued After Fall at Piroa Falls, Waipu
+
+ 02 Jan 2027 4:54 pm AEDT 
+
+ More Workers' Comp Fraud Convictions in Crackdown
+
+ 02 Jan 2027 4:50 pm AEDT 
+
+ How Radiation Damages Transparent Materials at Atomic Level
+
+ 02 Jan 2027 4:12 pm AEDT 
+
+ More News 
+
+Popular Topics
+
+AustraliaGovernmentuniversitycommunitypoliceAustralianresearchNSWVictoriaProfessorhealthenvironmentMinisterQueenslandbusinesscouncilUKcovid-19local councilNew South WalesinfrastructureInvestmenteducationtechnologyindustryinvestigationAusPolUnited StatesprojectcrimeEmergencysustainableNew ZealandUK GovernmentQLDScientistsfutureSydneyPresidentclimate changeamericaImpactcourtInternetincident
+
+Latest News Updates
+
+Privacy Policy
+
+Disclaimer
+
+Code of Ethics
+
+Contact Us
+
+About Us
+
+Complaints
+
+Mirage.News real-time media portal. We acknowledge the traditional owners of country throughout Australia.
+ All timestamps on this site are AEST/AEDT and all times in the articles are local times unless indicated otherwise.
+All trademarks and rights are owned by their respective owners.
+ All content is used for news reporting purposes.
+For news reporting purposes, we rely on fair use (fair dealing) [1] [2]for textual and media content to keep the public informed on the developments. If you are a person mentioned in the story or you are a copyright holder and believe that any content should be removed, revised or taken down, please contact us. See our disclaimer page.
+
+ ×
+
+ Search Now

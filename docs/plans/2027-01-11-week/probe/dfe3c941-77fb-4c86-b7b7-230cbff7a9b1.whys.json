@@ -1,0 +1,128 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Alphabet tell investors that the theft of code from two Gemini models was a material incident?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Alphabet report the theft in a Form 8-K at all?",
+      "answer": "Alphabet filed under Item 1.05, the section of Form 8-K that SEC rules from 2023 reserve for cybersecurity incidents a company has judged material. Once a company makes that judgement it generally has four business days to report. Filing under that item is itself the statement that the incident is material.",
+      "evidence": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "domain": "sec.gov",
+          "date": "2026-12-29",
+          "quote": "Item 1.05. Material Cybersecurity Incidents."
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-30",
+          "quote": "Under cybersecurity disclosure rules adopted by the SEC in 2023, publicly traded companies generally have four business days to report an incident once they determine it's material."
+        },
+        {
+          "url": "https://www.dqindia.com/cybersecurity/alphabet-discloses-gemini-4-code-theft-as-a-material-cybersecurity-incident-12963851",
+          "domain": "dqindia.com",
+          "date": "2026-12-30",
+          "quote": "Alphabet reported the breach under Item 1.05 of Form 8-K, a provision specifically introduced for the disclosure of material cybersecurity incidents."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "none found; searched all ten readable pages and the filing itself. No source suggests the filing was voluntary or made under another item."
+      },
+      "mechanism_type": "the rule (SEC Item 1.05 disclosure of material cybersecurity incidents)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why would an incident with no disruption and no user data lost count as material?",
+      "answer": "Alphabet has not said. The filing names no financial or operational impact and Google declined to explain. Disclosure experts told CNBC the likelier reasons are the value of the stolen intellectual property, damage to Google's reputation and longer-term risk to its competitive position in AI.",
+      "evidence": [
+        {
+          "url": "https://cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-30",
+          "quote": "Two cybersecurity disclosure experts told CNBC that Alphabet's decision may have less to do with the immediate financial costs of the attack than with the value of the intellectual property that was stolen, the potential damage to Google's reputation and the longer-term risks to its competitive position in AI."
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-30",
+          "quote": "The company declined to elaborate on its decision to disclose the breach under Item 1.05 or clarify whether the stolen material included model weights."
+        },
+        {
+          "url": "https://www.dqindia.com/cybersecurity/alphabet-discloses-gemini-4-code-theft-as-a-material-cybersecurity-incident-12963851",
+          "domain": "dqindia.com",
+          "date": "2026-12-30",
+          "quote": "However, the disclosure highlights how the theft of proprietary AI technology can represent a significant business risk beyond conventional data breaches."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The filing itself points the other way on impact: it says there are no signs of model tampering or access to customer, user or training data, and that products and operations continue to operate normally (sec.gov 8-K). Debevoise & Plimpton's Erez Liebermann told CNBC \"we are left unknowing what the materiality is\". Earlier comparable filings by Microsoft (March 2024) and F5 (October 2025) said financial impact was still being assessed, which Alphabet did not say."
+      },
+      "mechanism_type": "the rule (materiality weighs qualitative harm such as intellectual property and reputation, not only losses)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would copies of model code be valuable enough to matter to investors?",
+      "answer": "It depends on what the code is. If it is only the serving software that runs a model, experts call it a modest worry. If it includes the model weights, the costly end product of training, a thief could replicate part of Google's offering. Carbon's strong cybersecurity and coding skills raise the stakes further.",
+      "evidence": [
+        {
+          "url": "https://www.abc.net.au/news/2026-12-30/google-gemini-hack-stolen-code/107544416",
+          "domain": "abc.net.au",
+          "date": "2026-12-29",
+          "quote": "Model weights are considered the crown jewels of the AI trade. They represent the condensed results of a very expensive pipeline of data and computation that an attacker could probably make use of in replicating part of Google's offering."
+        },
+        {
+          "url": "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/",
+          "domain": "channelstv.com",
+          "date": "2026-12-30",
+          "quote": "This is a serious incident, and we don’t yet know exactly what its implications are, mainly because we don’t know whether the weights were stolen, and we don’t know who is behind the hack"
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-30",
+          "quote": "That distinction could have significant implications for the commercial value of the stolen technology, which can be less quantifiable than data theft."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "SentinelOne's Juan Andres Guerrero-Saade told ABC that if \"model code\" means the inferencing stack, \"this isn't all that worrying\". The sources also disagree on Carbon's exposure: the 8-K calls both models \"widely available\", while ABC says Carbon \"has been withheld from the general public for safety reasons\"."
+      },
+      "mechanism_type": "the model (weights encode the training spend; serving code does not)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why has Google not said whether the weights were taken?",
+      "answer": "Nothing read answers this. Google declined to say whether weights were included, and every source records the gap without explaining it. Social media claims of leaked Carbon torrents were judged fake by the one observer quoted on them.",
+      "evidence": [
+        {
+          "url": "https://analyticsindiamag.com/ai-news/google-files-first-sec-cyber-disclosure-after-gemini-4-code-theft",
+          "domain": "analyticsindiamag.com",
+          "date": "2026-12-30",
+          "quote": "Google did not specify any financial impact and did not say whether the attacker took model weights alongside source or serving code."
+        },
+        {
+          "url": "https://www.channelstv.com/2026/12/30/google-reports-gemini-ai-models-attacked-by-hackers/",
+          "domain": "channelstv.com",
+          "date": "2026-12-30",
+          "quote": "However, the company did not address whether the underlying model weights were copied."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "An observer quoted by Analytics India Magazine reads the silence as a sign the weights were taken, while calling the torrent screenshots fake and the claim \"a very big if\". That is speculation, not evidence, and no source offers a documented reason for the silence."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "Filing under Item 1.05 is itself Alphabet's statement that the theft is material, yet the filing names no financial or operational harm. The reasons on record are experts' readings, and they turn on one fact Google has not given: whether the weights were taken. Facts: the filing, the dates, the two models, no user data lost. Assumption: that materiality rests on the weights. Two futures follow. If only serving code was taken, materiality was a cautious reading of reputational and competitive risk and the matter fades into ordinary risk language. If weights were taken, Carbon-level capability can surface outside Google and Alphabet will have to put a size on the impact. The signal that separates them: whether Alphabet later files further disclosure saying what was exfiltrated and what impact it expects.",
+    "open_question": "If Alphabet judged the theft material without naming any harm, what did it find in the testing environment that it has not yet told investors?"
+  }
+}

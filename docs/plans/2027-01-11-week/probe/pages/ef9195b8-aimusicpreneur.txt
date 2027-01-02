@@ -1,0 +1,304 @@
+AI Artists on Spotify: 18 Acts Lost 66% of Their Listeners
+ Skip to content 
+
+ New: Read this week's AI Music Briefing → 20k+ readers trust this site monthly AI Music News: OpenAI Skydive Hits the Studio 
+
+YouTube sets its own cookies, so the player loads only after you accept cookies. Accept cookies 
+
+My Sunday AI music news roundup on my YouTube channel. 
+
+Keep watching on YouTube
+
+Subscribe to the channel
+
+ AI Music News 
+ All AI Music News → 
+
+Rights & rules 
+Lawsuits
+Licensing Deals
+Platform Rules
+Laws & Bans 
+
+Artists & business 
+AI Artists & Songs
+Artists on AI
+Fans & Backlash
+Data & Reports
+Funding & Hires 
+
+Trackers & events 
+AI Music Lawsuit Tracker
+AI Music Artist Index
+Music Industry Conferences AI Tools 
+
+Directory 
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins 
+
+Editorial 
+All Articles
+Tool Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates Analysis 
+
+All Analysis
+The AI Music Briefing
+My Interviews
+Interviews 
+AI Music Promotion
+ Knowledge Base 
+
+Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary About 
+
+About 
+About Me
+Work With Me 
+ Newsletter 
+
+AI Music News
+
+ All AI Music News → 
+Rights & rules 
+Lawsuits
+Licensing Deals
+Platform Rules
+Laws & Bans 
+Artists & business 
+AI Artists & Songs
+Artists on AI
+Fans & Backlash
+Data & Reports
+Funding & Hires 
+Trackers & events 
+AI Music Lawsuit Tracker
+AI Music Artist Index
+Music Industry Conferences 
+AI Tools
+
+Directory 
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins 
+Editorial 
+All Articles
+Tool Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates 
+Analysis
+
+All Analysis
+The AI Music Briefing
+My Interviews
+Interviews 
+AI Music Promotion
+
+Knowledge Base
+
+Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary 
+About
+
+About Me
+Work With Me 
+
+ Home / 
+ AI Music News / 
+ Data & reports 
+Published December 30, 2026 
+
+ News · Data & reports 
+18 AI artists on Spotify lost 66% of their monthly listeners in 6 months 
+
+By Christopher Wieduwilt New video AI Music News: OpenAI Skydive Hits the Studio & Suno's WILD Week 
+
+YouTube sets its own cookies, so the player loads only after you accept cookies. Accept cookies 
+
+My Sunday AI music news roundup on my YouTube channel. 
+
+Keep watching on YouTube
+
+Subscribe to the channel
+
+ Image: Soulless Music 
+
+Key highlights 
+ • Soulless Music counted 14.3 million Spotify monthly listeners for 18 AI acts on June 29, 2026 and 4.9 million on December 30, a drop of 66%. 
+ • Breaking Rust fell 37% to 615,000 and Xania Monet fell 34% to 348,000, while Enlly Blue grew 30% to 256,000. 
+ • The site says its numbers don't show why each act fell, although Spotify, Deezer and Tidal all tightened their AI rules in that period. 
+ • With the AI cover act mikeeysmind included, the drop is about 42% instead of 66%. 
+
+18 of the biggest AI artists on Spotify had 14.3 million monthly listeners between them on June 29. On December 30 it was 4.9 million, a drop of 66%, according to a count by Soulless Music, a site that tracks AI acts.
+
+If you release music under an AI artist name, look at where your listeners come from. Spotify’s monthly listeners only cover the last 28 days, so someone who heard you once in a playlist is gone from the number a month later.
+
+The steepest fall belongs to V A E L O R A, down 87% from 1.6 million to 218,000. Red Village lost 81% and The Naughty Jukebox lost 80%.
+
+The names you may know from the charts held up better. Breaking Rust, the AI country act, is down 37% to 615,000. Xania Monet is down 34% to 348,000. One act grew: Enlly Blue, up 30% to 256,000.
+ Design: The AI Musicpreneur, from Soulless Music, December 30, 2026 
+
+Why did AI artists on Spotify lose so many listeners?
+
+Nobody has proven it yet. “The numbers alone don’t show why each artist fell,” Soulless Music writes, although the timing matches what the platforms did in autumn.
+
+Spotify said in October that it had taken more than 50 million slop and spam tracks out of its recommendations. Since August, it also keeps profiles with an AI Persona badge out of recommendations by default, according to its newsroom. The Deezer filter and the Tidal ban came too, but they don’t touch Spotify’s own numbers.
+
+The site doesn’t think it’s just the season. The typical human artist in the site’s catalogue lost 19% in the same 6 months, and the typical AI act of that size lost 47%. That human group is small, though. It’s 24 artists, and they’re only listed because somebody suspected them of being AI.
+
+The listeners didn’t move on to newer AI names either. Soulless Music found 66 more acts with 4.3 million listeners between them, but only 3 AI acts it knows of started after June.
+
+ Livin' On Borrowed Time by Breaking Rust, the biggest of the 18 acts in December. Video: Breaking Rust 
+
+How solid is the 66% figure?
+
+Solid enough for a trend, too rough for an exact count. The table has 19 acts, and the 66% leaves one out: mikeeysmind, whose 12.7 million listeners mostly come for one AI cover of Stromae’s “Papaoutai”. With that act included, the drop is about 42%, from 30.3 million to 17.6 million.
+
+The arithmetic holds up: explainx.ai added the rows again and got 65.7%. But a person who plays 2 of these acts is counted twice, as Soulless Music points out itself. And it’s one tracker’s list, built with its own AI detector. I’ve written before about how Soulless Music and SlopTracker flag artists, disclosed projects included.
+
+The charts don’t show this drop. Xania Monet and Solomon Ray both made Billboard’s year-end gospel chart. Solomon Ray has about 158,000 monthly listeners on Spotify today.
+
+For me, a direct line to your listeners is the strongest thing you can have, with or without AI. An email list doesn’t shrink because a platform changed its recommendations.
+
+To check your own songs, open Spotify for Artists and compare the streams from Spotify’s own playlists and radio with the ones from listeners’ libraries and searches. Soulless Music says it will update its numbers every month. 
+Frequently asked questions 
+
+Which AI artist has the most monthly listeners on Spotify in December 2026? 
+In Soulless Music's list it's mikeeysmind, with 12.7 million monthly listeners on December 30, 2026. Most of them come for one AI cover, an Afro soul version of Stromae's Papaoutai made with Chill77. The site's detector rates that account as uncertain, so it's left out of the 66% figure. 
+
+How many monthly listeners does Breaking Rust have on Spotify? 
+Breaking Rust had 615,000 monthly listeners on December 30, 2026, according to Soulless Music. On June 29 it was 974,000, so the AI country act lost 37% in 6 months. 
+
+I track AI music tools & industry shifts so you don't have to.
+
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros.
+
+Trusted by industry leaders 
+About the author 
+
+ Christopher Wieduwilt 
+AI Music Educator & Journalist 
+Covering AI music tools, industry shifts, and news for music creators and professionals. Twice-weekly newsletter at aimusicpreneur.com. 
+ Linkedin 
+ Tiktok 
+ Instagram 
+ Youtube 
+Share this article 
+ X 
+ LinkedIn 
+ Facebook 
+ Email 
+Keep reading
+AI Music News
+Gen Z and AI music: 53% refuse AI content, and 46% of US listeners won't play AI songs
+Dec 24, 2026
+AI Music News
+20% of 16 to 19 year olds would stop listening to a favourite artist who used AI, MIDiA finds
+Dec 17, 2026 
+
+Latest video
+AI Music News: OpenAI Skydive Hits the Studio & Suno's WILD Week
+Watch now
+
+Freshly Updated in Nov. 2026
+Best AI music video generator in 2026: I ranked 9 tools for musicians (free and paid)
+Read now
+ Newsletter
+
+I track AI music tools & industry shifts so you don't have to.
+
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros.
+
+Trusted by industry leaders 
+Work with me
+
+Put your AI music tool in front of 50,000+ music creators
+
+I've helped some of the biggest names in music tech roll out their tools, including:
+
+ElevenLabs
+Google
+LANDR
++ more
+See offers and prices
+
+ Follow 
+
+Follow along
+
+ Linkedin 
+ Tiktok 
+ Instagram 
+ Youtube 
+ FREE AI music newsletter 
+
+The AI music tools & news worth your time —
+2× a week, read by 2,000+ pros. 
+
+Trusted by industry leaders FREE AI music newsletter 
+
+ AI music news, tools, reviews and tutorials for music creators and professionals. 
+
+Content 
+AI Music News
+AI Music Promotion
+The AI Music Briefing 
+
+Tools 
+All AI Tools
+Tool Roundups
+Tutorials
+Explainers
+Comparisons
+Knowledge Base 
+
+Connect 
+About Christopher
+Newsletter
+Work With Me
+Book as Speaker
+Contact 
+
+© 2026 The AI Musicpreneur · Christopher Wieduwilt · Made with care in the EU
+
+ Impressum · Privacy Policy · Cookie Policy · Cookie Settings 
+
+Browse 
+AI Music News
+AI Tools directory
+Tutorials
+Knowledge Base 
+Latest articles 
+18 AI artists on Spotify lost 66% of their monthly listeners in 6 months
+bbno$ AI petition asks Spotify, Apple Music and YouTube Music for an off switch
+Did Lil Baby use Suno on "Dead Fresh"? A claim on X, not a confirmed credit
+Korean performers' AI survey: half expect to earn less, 85% want a say over their voice
+Is the leaked 'All About Ethel' AI? What we know
+Sony took down the Demon Slayer AI movie. The Suno score was not the reason given 
+ ↑↓ navigate ↵ open esc close 
+
+We use analytics cookies to see how visitors use the site. Videos, posts
+ and players from YouTube, X, TikTok, Instagram and Spotify set their own
+ cookies. Both run only if you accept.
+ See our Privacy Policy.
+
+ Decline Accept

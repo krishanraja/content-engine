@@ -1,0 +1,37 @@
+What do labels on my Liner Note mean?
+Knowledge Base
+Make Music Now!
+How can we help?
+Results
+No results found
+More results
+We use cookies to analyze website traffic and help improve our visitor experience. Privacy Policy
+Reject
+Accept
+In this article
+What do the different labels mean? Why is a label missing from my song? Can I show labels on my song page?
+Home
+Liner Notes
+What do labels on my Liner Note mean?
+Edited
+Liner Note Labels help document how you created your song on Suno, from starting with your own audio to working in Suno Studio. When you create a Liner Note, Suno automatically checks your song’s history and adds any labels that apply.
+There are many creative choices that these Labels don’t currently capture and even as we expand our list of labels, they will never fully capture the human decision-making that went into a song. The purpose of these Labels is to provide an opportunity to showcase some of the creative process that went into a song, but for many creators on Suno, there are parts of the creative process that happen off of our platform or are difficult to capture, which is why we also include an open text field.
+To view your labels, open your song’s action menu (...) and select Edit Liner Notes . You’ll find them under Labels or you can select View Note to see them as part of the fuller Liner Note.
+Below, we’ll explore what each Label means and answer common questions about how they work
+What do the different labels mean?
+These are the first labels we’re introducing, and we plan to add more over time.
+Started from uploaded audio: Your song, or a song it was made from, began as audio uploaded or recorded into Suno.
+Edited in Studio: Your song, or a song it was made from, was exported from Suno Studio .
+Remix: This song was made from at least one other song, yours or someone else’s.
+Why is a label missing from my song?
+Liner Notes is brand new, and we're still fine-tuning how Labels work. For example, some remix actions don't carry Labels over from the original song yet.
+If a Label isn't showing up on your song the way you'd expect, let us know at suno.com/feedback .
+We'll keep improving Labels and adding more options in future versions of Liner Notes.
+Heads up: our support team can't add Labels to songs manually.
+Can I show labels on my song page?
+Not yet. For now, labels only appear on your Liner Note. We plan to give you the option to show them on your song page in the future.
+To learn more on how to create, edit, or share a Liner Note, please check out What are Liner Notes, and how do I add them to my song?
+Cookie preferences
+Terms of Service Privacy Policy Blog
+Community Guidelines Safety Center Release Notes
+Suno on iOS Suno on Android Leave us feedback

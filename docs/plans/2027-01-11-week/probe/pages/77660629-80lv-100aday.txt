@@ -1,0 +1,71 @@
+Nearly 100 New Games Launched on Steam Every Day in 2026
+Articles
+Talents
+Events
+Workshops
+About
+Promote your gameAdvertise
+Log in
+0
+Save
+Copy Link
+Share
+David Jagneaux
+Head of 80 Level
+29 December 2026
+Nearly 100 New Games Launched on Steam Every Day in 2026
+#News#Video Games#Game Development#IndieDev#Business
+More than 35,700 games launched on Steam in 2026, up 69% from 2025. Here’s what the record release count and Steam Replay data say about discoverability.
+In case you missed it
+More Steam Insights
+Inside the Metrics That Actually Matter for Success on Steam as an Indie Dev
+More than 35,800 games launched on Steam in 2026 as of the time of this writing, an average of nearly 100 per day. SteamDB’s release tracker listed 35,874 games as of December 29, up about 69% from the 21,134 it counted in 2025. 
+To put into further perspective, Steam added nearly 14,600 more games than it did last year, an increase that on its own exceeds the platform’s entire 2023 release count. 
+The daily average also smooths over just how crowded some months were. Using its own count, GameDiscoverCo tracked 5,565 new games in November alone, compared with 2,150 in November 2025. That’s about 186 launches per day for the month, and more games than SteamDB counted in all of 2016. GameDiscoverCo pointed to generative AI as a factor in the acceleration, but the release totals alone don’t tell us how many games used it or how much of the growth it explains.
+Source
+Despite the record number of releases, games launched in 2026 accounted for just 10% of playtime across Steam users, according to Valve’s Steam Replay breakdown, and over 80% of all game releases on Steam reportedly never surpass 10 concurrent players. 
+Replay’s reporting window ended December 14, so it isn’t a final tally for the calendar year. And playtime isn’t revenue: a short single-player game can sell well without keeping people occupied for hundreds of hours, and on the flip side, a free-to-play game with little monetization could rack up playtime but not revenue. Still, the split is a useful reminder that new games are competing for time not only with that week’s releases, but also with everything players already own and keep coming back to.
+However, that doesn’t necessarily mean every game is competing with 35,000 others for the same players. As we reported in our look at Steam’s Discounts & Events grid, the storefront appears to have made some of those placements more personalized. In one example shared by Hooded Horse CEO Tim Bender, an unnamed indie game went from 14 visits through the grid over five months to more than 7,300 in a single month. That’s one title, not a typical result, but it shows why visibility after launch can matter as much as finding an opening on release day.
+It’s also why a studio’s own numbers are more useful than the size of the catalog. In our interview with GEM Capital, Roman and Kirill Gurskiy discussed how genre positioning, demo performance, and wishlist quality tell developers more than a wishlist total on its own. 
+Valve’s Steamworks documentation also notes that wishlists generally don’t drive algorithmic visibility, with exceptions such as Popular Upcoming, though they do give Steam a way to notify interested players at launch. Steam’s release count tells you how crowded the storefront has become. Your demo and store-page data can tell you something more useful: whether the people you made the game for are finding it and want to play it.
+Check out our recommended reading below for more tips and strategies to combat the increasing competition, and don't forget to subscribe to our Newsletter, join our 80 Level Talent platform, Discord, and follow us on Twitter, LinkedIn, Telegram, and Instagram, where we share breakdowns, the latest news, awesome artworks, and more.
+Are you a fan of what we do here at 80 Level? Then make sure to set us as a Preferred Source on Google to see more of our content in your feed.
+Subscribe to 80 Level Newsletters
+Latest news, hand-picked articles, and updates
+Subscribe
+I consent to receive emails from 80 Level
+Privacy PolicyTerms of use
+Keep reading
+More Indie Dev Articles
+5 Tips & Strategies for Marketing Indie Games
+How To Get Attention For Your Indie Game In A Crowded Market
+Yogscast Games on Its Publishing Approach, Roguelikes, & Indie Hits
+Inside the Metrics That Actually Matter for Success on Steam as an Indie Dev
+Steam Wishlists By the Numbers: What Actually Gets Wishlisted
+Built for the Game & Digital Art Industry
+Get Our Media Kit
+Comments 
+0
+Type your comment here
+Leave Comment
+Built for the Game & Digital Art Industry
+Get Our Media Kit
+Subscribe
+Start receiving our weekly newsletter
+SubscribeFacebook
+@LevelEighty
+Twitter
+@80Level
+YouTube
+@80lv
+Instagram
+@eighty_level
+Podcasts
+Round Table
+© 2027. 80 level. All rights reserved
+About & Contact us
+Privacy Policy
+Republishing policy
+Terms of use
+Disclaimer
+Cookie settings

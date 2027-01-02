@@ -1,0 +1,140 @@
+What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models | Verdantix
+Skip to content We use essential cookies to keep you signed in across Verdantix sites. With your OK, we also use a few to see how the sites are used. Cookie policy
+Accept all Essential only
+Platform
+Intelligence
+Networks
+Who we serve
+Expertise
+About
+Login / Sign up Login / Sign up Speak to the team
+Login / Sign up
+Speak to the team
+Ask Voyager anything
+It reads Verdantix research across every market we cover, then writes one answer to your question, with every line cited.
+One written answer from the research, not a list of links
+Every claim cites the report it came from
+Ask a follow-up and it keeps the thread
+Sign up free Log in
+What does this mean for our next budget cycle?
+Voyager
+Green Quadrant: Fleet Decarbonisation Software 2026
+Analyst blog
+What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models
+Mahum Khawar Analyst
+10 February 2026 · 2 min read
+Listen Save Share LinkedIn opens in a new tab X opens in a new tab Email Copy link
+Ask Voyager
+KPMG’s recent request for lower audit fees opens in a new tab has ignited debate across the risk, audit and compliance landscape. In discussions with its external auditor, Grant Thornton UK, KPMG reportedly argued that the rollout of AI would make elements of accounting and audit work cheaper to deliver – and that the auditor’s pricing should reflect this shift.
+On the surface, the logic is straightforward: automation reduces effort, effort drives cost, and fees should fall. But the implications could trigger a fundamental change in the way audit processes have been conducted for decades. This is not just a conversation about efficiency – it is an early signal of a pricing inflection point for audit.
+Traditionally, audit has been priced as a periodic regulatory requirement, anchored to hours, seniority and review depth. AI challenges this model. If aspects of audit execution become faster or more automated, firms face a choice: defend existing fees by arguing that human oversight still dominates cost, or rethink audit pricing altogether.
+This divergence is seen in responses to the KPMG case. One camp believes fees should remain largely unchanged. Human auditors are still required to verify, validate and ultimately stand behind AI-generated outputs. AI may reduce the friction of starting from a blank canvas, but judgment, challenge and final sign-off remain manual. Governance gaps reinforce this caution: our 2025 global corporate survey highlights that only 56% of organizations opens in a new tab have implemented a comprehensive AI governance policy, limiting how far automation can safely replace human assurance.
+The opposing view is more disruptive. Some risk practitioners argue that AI does not weaken audit’s value proposition – rather, it enhances it. By embedding AI directly into compliance cycles, firms could move toward a subscription-based Audit as a Service (AAAS) model. Continuous monitoring would replace point-in-time reviews, delivering ongoing insights into control effectiveness, early risk signals and non-compliance exposure. In this model, AI supports continuous assurance, not cheaper assurance – making the case for repriced, potentially higher-value audit offerings.
+KPMG’s position could be highly consequential. If it uses AI to justify lower fees with its own external auditor now, the same logic will inevitably be applied by KPMG’s own clients. Whether this represents cost discipline or a strategic misstep remains to be seen. What is clear, regardless, is that AI is forcing a rethink of pricing models in risk management services. Firms should consider the implications of trade-offs in audit integrity that may increasingly be normalized in the pursuit of efficiency – a key trend to watch, outlined in our 10 predictions for 2026 report opens in a new tab .
+Who wrote this
+Mahum Khawar Analyst
+Mahum is an Analyst at Verdantix, specializing in AI integrations within risk management software and operational resilience. She advises technology buyers and software vendors on market dynamics, product and service innovation and go-to-market strategies, covering more than 30 vendors in the risk management space. Her insights help organizations identify growth opportunities, while enabling buyers to optimize technology spend, reduce business risks and better align solutions with evolving risk needs. Prior to joining Verdantix, Mahum worked at technology consulting firm Wavestone, producing IT risk advisory projects for corporate clients. She holds an MSc in Risk, Disaster and Resilience from University College London (UCL).
+Schedule a call
+Thirty minutes with the analyst who covers this market. Bring the decision, not the reading list.
+Talk to an analyst Ask about this post
+Answered from this post first, beside it, so every answer can be checked against what it says.
+Ask Voyager
+Cite this
+Copy citation
+Quoting this? Copy the line below so your readers can find the source.
+Mahum Khawar (Verdantix), “What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models”, February 2026, https://www.verdantix.com/expertise/blog/what-goes-around-comes-around--kpmg-s-ai-driven-fee-argument-raises-uncomfortable-questions-about-audit-pricing-models
+Read our citation policy
+Related research
+Market Size And Forecast: Physical Climate Risk Solutions 2025-2031 (Global)
+Report New
+This report helps risk management professionals understand the current state and future development of the market for physical climate risk solutions.
+Market Size & Forecast · Corporate Risk Leaders
+Market Size & Forecast 23 December 2026
+Market Size And Forecast: Third-Party Risk Management Software 2025-2031 (Global)
+Report New
+This report helps vendors of third-party risk management (TPRM) software, as well as investors, understand the current state and growth projections of the market, highlighting key drivers of impact to 2031.
+Market Size & Forecast · Third-Party Risk Management
+Market Size & Forecast 21 December 2026
+Blue Quadrant: Product Carbon Footprinting (2027)
+Report
+This report provides a detailed, fact-based benchmark of 11 small and medium-sized providers of software with product carbon footprint (PCF) capabilities.
+Blue Quadrant · Carbon Management Software
+Blue Quadrant 16 December 2026
+Listen to it in Voyager
+Voyager reads research aloud, so a report fits a commute. Listening is part of the free account.
+The research in full: reports, data and evaluations
+An AI analyst that answers from the research and cites every line
+Save, listen, download and share from one library
+Sign up free Log in
+Listening
+What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models
+04:12 / 11:30
+Save it to your library
+Your library lives in Voyager, the Verdantix client portal. A free account keeps this and everything you save after it, on every device.
+The research in full: reports, data and evaluations
+An AI analyst that answers from the research and cites every line
+Save, listen, download and share from one library
+Sign up free Log in
+Saved Voyager · Library
+What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models Just now
+Market forecast · 2030
+Green Quadrant · 2026
+Ask Voyager about it
+Voyager answers from the research itself and cites every line, so you can check it and put your name to it.
+The research in full: reports, data and evaluations
+An AI analyst that answers from the research and cites every line
+Save, listen, download and share from one library
+Sign up free Log in
+What does this mean for our next budget cycle?
+Voyager
+What Goes Around Comes Around: KPMG’s AI-Driven Fee Argument Raises Uncomfortable Questions About Audit Pricing Models
+Platform
+Voyager overview
+Mission control
+Generative search
+Atlas solutions marketplace
+Analyst research
+Data Navigator
+Purpose-designed agents
+AI connector
+Subscriptions
+Intelligence
+All our intelligence
+Research capabilities
+Advisory services
+Analyst inquiry
+Networks
+All our networks
+Vantage community
+Executive Councils
+Industry events
+Who we serve
+Everyone we serve
+Corporate decision-makers
+Technology executives
+Service firm leaders
+Investors
+Expertise
+Search expertise
+Areas of expertise
+Analyst reports
+Analyst webinars
+Analyst blog
+Podcast
+Press and media
+About
+Our firm
+Our analysts
+Careers
+Analyst inquiry
+Briefing request
+Speak to the team
+Curiosity, applied.
+Verdantix Alerts
+Our newsletter: the latest research, events and analyst views.
+Work email Subscribe
+Log in to Voyager New to Voyager? Sign up free
+Verdantix on LinkedIn opens in a new tab
+Verdantix on X opens in a new tab
+Privacy policy Terms of use Cookies Citation policy Info for AI assistants Sitemap Contact Cookie preferences © 2027 Verdantix. All rights reserved.
+Verdantix Ltd is registered in England and Wales. Company Registration No. 6493909. Registered offices: Verdantix, Woolyard, 52-56 Bermondsey Street, London, SE1 3UD, United Kingdom.

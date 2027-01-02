@@ -1,0 +1,23 @@
+{
+  "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/": {
+    "unreadable": "host timed out from this network, twice"
+  },
+  "https://letsdatascience.com/news/pangram-ai-detector-flips-verdict-after-one-word-edit-056035f8": {
+    "unreadable": "bot challenge page, no article text"
+  },
+  "https://explainx.ai/blog/pangram-one-word-claude-chrome-flips-ai-detector-verdict-claimed-vs-verified-december-2026": {
+    "file": "52eeeda3-explainx.txt"
+  },
+  "https://en.coinotag.com/pangram-ceo-apologizes-100-ai-flag-anthropic-statement": {
+    "file": "52eeeda3-coinotag.txt"
+  },
+  "https://pangram.com/blog/can-you-avoid-ai-detection-through-editing": {
+    "file": "52eeeda3-pangram-editing.txt"
+  },
+  "https://pangram.com/blog/all-about-false-positives-in-ai-detectors": {
+    "file": "52eeeda3-pangram-false-positives.txt"
+  },
+  "https://x.com/aliceisplaying/status/2138449891395313732": {
+    "unreadable": "needs JavaScript, no post text"
+  }
+}

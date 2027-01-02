@@ -1,0 +1,194 @@
+Is it art? UW researchers used AI to map Seattle's murals, sculptures and tagged trash cans – GeekWire
+Toggle search box
+Menu
+Home
+News
+Amazon
+Artificial Intelligence sponsored by Thoughtworks
+Civic
+Geek Life
+Health/Life Sciences
+Microsoft sponsored by MediaTek
+GeekWire Podcast presented by WGU
+Space
+Startups
+Positive Charge Podcast sponsored by Amazon Sustainability
+Sustainability sponsored by Amazon Sustainability
+Tech Moves presented by GeekWork Recruiting
+Agents of Transformation presented by Accenture
+GeekWork
+GeekWork Recruiting
+Job Board
+Events
+Community Calendar
+GeekWire Events
+Lists
+GeekWire 200
+GeekWire Startup List presented by ALLtech
+GeekWire Startup Resources
+GeekWire Startup Spaces
+Layoff Tracker
+M&As and IPOs
+Northwest Women VC & Angel Investor List
+Recent Fundings
+Seattle Engineering Outposts
+Venture Capital Directory
+Members
+Health Benefits
+Memberships
+Studios
+GeekWire Studios: Let Us Tell Your Story
+Guide to re:Invent 2026
+Thoughtworks on Putting AI Into Practice
+Workday Rising EMEA 2026: Partner Spotlight Series
+Nomadian US Beta Launch
+Geeks Give Back 2026 presented by Microsoft
+AWS China Marketplace Seller & Buyer Conference 2026
+UiPath AI Breakthrough Awards
+UiPath FUSION 2026 Partner Spotlight
+Workday Rising 2026
+AWS Marketplace Seller Conference 2026
+Unify Consulting AI Divide Series 2026
+UW Foster Great Careers Playbook Podcast 2026
+Hiring AI Agents & the Rise of Revenue Orchestration Series presented by Outreach
+Does Compute presented by Carnegie Mellon University
+F5 30th Anniversary
+Nebius at NVIDIA GTC 2026
+Remitly Reimagine
+About
+About GeekWire
+Advertise on GeekWire
+Contact Us
+Email Newsletters
+Reprints & Permissions
+Podcast
+LinkedIn
+Newsletter
+News Tips
+Toggle search box
+Search for:
+Search
+What happens here matters everywhere.
+Podcast
+LinkedIn
+Newsletter
+News Tips
+Amazon
+Microsoft
+Startups
+AI
+Science
+Tech Moves
+Sustainability
+Civic
+Geek Life
+Is it art? UW researchers used AI to map Seattle’s murals, sculptures and tagged trash cans
+Geek Life: Fun stories, memes, humor and other random items at the intersection of tech, science, business and culture.  SEE MORE
+by Kurt Schlosser on
+Dec 30, 2026 at 10:16 am
+December 30, 2026 at 10:16 am
+Share
+Facebook
+X (Twitter)
+LinkedIn
+Email
+Slow down for art: ArtScape’s AI cataloged this traffic safety figure strapped to a tree in Seattle’s Capitol Hill neighborhood as a sculpture called “Green Tree Climber Plush.” (ArtScape screenshot)
+On a residential street on Seattle’s Capitol Hill, a bright green plastic figure with an orange flag clings to the trunk of a tree. It’s one of those safety signs that people put out to get drivers to slow down for kids.
+Artificial intelligence saw a sculpture. It titled the piece “Green Tree Climber Plush,” said it appears to be “a humanoid or alien character with long limbs” and declared itself 95% confident. For interestingness, it gave the work a 2 out of 5.
+Everyone’s a critic.
+The tree climber is one of the quirkier finds on ArtScape, an interactive map from University of Washington researchers who used AI to scour Google Street View for the city’s murals, mosaics, sculptures and graffiti.
+Users can filter the map by neighborhood, type of art, size and that “interestingness” score, or click on a piece to see a photo and description. They can also generate a walking tour by picking a starting point and setting a distance or time limit. And if the AI gets one wrong, there’s a thumbs-down button for that.
+ArtScape was created by UW PhD students Lucy Jiang, who studies human centered design and engineering, and Jared Hwang, who studies computer science, with Jon Froehlich, a computer science professor who directs the university’s Makeability Lab. They ran nearly 50,000 Street View images of Seattle through an AI model to build the map. Hwang also helped create BikeButler, a bike-routing tool that uses similar technology.
+Street art rarely gets cataloged the way a museum collection does, which makes it hard to explore, especially for people who are blind or have low vision. So the AI also writes a description of each piece that can be read aloud by a screen reader.
+A sculpture on Amazon’s South Lake Union campus is cataloged by ArtScape as “Silver Spheres Cluster Sculpture.” The AI thought it resembled “a bubbling cloud or a molecular structure” and gave it a 4 out of 5 for interestingness. (ArtScape screenshot)
+The team tested the tool with 12 people, including artists, urban planners and blind and low-vision users, and the resulting paper earned an honorable mention at a user interface technology conference in November. The tree climber came up in the study, too. The researchers acknowledge that it’s a safety sign, but one artist was willing to hear the AI out.
+“It’s almost an artwork because the AI found it and saw it as an artwork,” the artist said.
+The map has plenty of familiar sights. Searching for “henry” turns up about a dozen pieces that appear to be by Ryan Henry Ward, the prolific Seattle muralist who signs his work with his middle name. They include cartoon fish, a sasquatch, and a moose and a bear sharing a canoe. The Pioneer Square totem pole is there, too, and earned a 5 for interestingness.
+A search of sculptures in Fremont is a good reminder that the neighborhood has never taken itself too seriously. The giant dinosaur topiary scores a 4. So does the statue of beloved Seattle TV clown J.P. Patches and his sidekick Gertrude, which the AI calls “Dancing Figures Bronze Sculpture.” Pink flamingos in a front yard made the cut as well, along with more of those little green safety figures.
+But most of what the AI found won’t be on any postcards. Of the roughly 13,000 pieces on the map, about 70% are graffiti, including hundreds of tags on dumpsters and garbage bins.
+One is titled simply “White Graffiti on Trash Can.” The AI was 95% confident about that one, too. It just wasn’t very interested, giving it a 1.
+Writer and editor Kurt Schlosser covers the Geek Life beat for GeekWire. A longtime journalist, photographer and designer, he has worked previously for NBC News, msnbc.com and the Seattle P-I. Follow Kurt on Bluesky or reach him at [email protected].
+Share
+Facebook
+X (Twitter)
+LinkedIn
+Email
+Previous StoryWashington state to receive $9.6M in $337M Snapchat settlement over youth safety claims
+Filed Under: Geek Life  Tagged With: AI • Art • ArtScape • Makeability Lab • public art • Street art • University of Washington
+Latest Stories
+Read All Stories
+GeekWire Newsletters
+Subscribe to GeekWire's free newsletters to catch every headline
+Email address
+Subscribe
+GeekWire Daily - Top headlines daily
+GeekWire Weekly - Most-read stories of the week, delivered Sunday
+Breaking News Alerts - Important news as it happens
+GeekWire Startups - News, analysis, insights from the Pacific Northwest startup ecosystem, delivered Friday
+GeekWire Mid-week Update — Most-read stories so far this week, delivered Wednesday
+GeekWire Partner Content — Special offers and sponsored content from GeekWire partners
+Send Us a Tip
+Have a scoop that you'd like GeekWire to cover? Let us know.
+Send Us a Tip
+Related Stories
+Whole Foods grocery store in Seattle’s Capitol Hill neighborhood closes after 7 years
+Seattle, we’ve got an image problem
+Jimothy raids the corporate pantry: Amazon adds extra $200K to food bank gift after raccoon art auction
+‘Sonic the Hedgehog’ exhibit makes a weekend run in Seattle, with fan art and 35 years of history
+Previous StoryWashington state to receive $9.6M in $337M Snapchat settlement over youth safety claims
+Most Popular on GeekWire
+Job Listings on GeekWork
+Find more jobs on GeekWork. Employers, post a job here.
+A Word From Our Sponsors
+About
+About GeekWire
+Contact Us
+Partner With Us
+Become a GeekWire Member
+Send Us a Tip
+Join Our Startup List
+Reprints and Permissions
+Follow
+Facebook
+X
+LinkedIn
+Instagram
+RSS Feed
+Podcast
+YouTube
+Bluesky
+GeekWire Newsletters
+Catch every headline in your inbox
+Email address
+Subscribe
+GeekWire Daily - Top headlines daily
+GeekWire Weekly - Most-read stories of the week, delivered Sunday
+Breaking News Alerts - Important news as it happens
+GeekWire Startups - News, analysis, insights from the Pacific Northwest startup ecosystem, delivered Friday
+GeekWire Mid-week Update — Most-read stories so far this week, delivered Wednesday
+GeekWire Partner Content — Special offers and sponsored content from GeekWire partners
+Read GeekWire
+Apple News
+Google News
+Legal
+Privacy Policy
+Terms of Use
+Sponsored Content Policy
+Return to Top of Page
+© 2011-2026 GeekWire, LLC
+Do Not Sell or Share My Personal information
+Limit the Use Of My Sensitive Personal Information
+Consent Preferences
+No thanks
+Don't miss a headline!
+Sign up for GeekWire's newsletters today.
+Email address
+Subscribe
+GeekWire Daily
+GeekWire Weekly
+Breaking News
+GeekWire Startups
+Mid-week Update
+Partner Content
+Thanks for subscribing!
+Check your inbox to confirm your subscription.

@@ -1,0 +1,361 @@
+2026 in review: AI is redrawing subsea cable map
+Informa TechTarget
+|
+Telecoms
+Channel Dive
+TechTarget Infrastructure
+Explore our brands
+An Informa TechTarget Publication
+Leading Lights Awards
+Network X
+Webinars
+Partner with us
+Newsletter Sign-Up
+Newsletter Sign-Up
+Network Tech
+Related Topics
+Optical Networking
+Broadband
+Semiconductors
+Cable Technology
+Routing & Switching
+SDN
+Recent in
+Network Tech
+See all
+Sponsored Content
+When GPS Timing Fails, What Keeps 5G Synced?
+When GPS Timing Fails, What Keeps 5G Synced?
+Dec 30, 2026
+4 Min Read
+Regulatory & Politics
+FCC opens early payout path for $835M in Dish Wireless settlements
+FCC opens early payout path for $835M in Dish Wireless settlements
+by
+Jeff Baumgartner
+Dec 23, 2026
+3 Min Read
+Wireless
+Related Topics
+5G
+Mobile Core
+6G
+Open RAN
+Satellite
+Smartphones & Devices
+2G/3G/4G
+Private Networks
+IOT
+Recent in
+Wireless
+See all
+Regulatory & Politics
+FCC opens early payout path for $835M in Dish Wireless settlements
+FCC opens early payout path for $835M in Dish Wireless settlements
+by
+Jeff Baumgartner
+Dec 23, 2026
+3 Min Read
+Wi-Fi
+7GHz spectrum auction needs a 'use it or share it' rule
+7GHz spectrum auction needs a 'use it or share it' rule
+by
+Dean Bubley
+Dec 23, 2026
+7 Min Read
+Software
+Related Topics
+OSS/BSS/CX
+Network Platforms
+Recent in
+Software
+See All
+Broadband
+How Comcast prepared for its biggest broadband stress test yet
+How Comcast prepared for its biggest broadband stress test yet
+by
+Jeff Baumgartner
+Dec 22, 2026
+5 Min Read
+AI & Machine Learning
+Agentic AI is starting to throw broadband traffic into reverse
+Agentic AI is starting to throw broadband traffic into reverse
+by
+Jeff Baumgartner
+Dec 18, 2026
+IT Infrastructure
+Related Topics
+Data Centers
+The Edge Network
+Recent in
+IT Infrastructure
+See all
+Wi-Fi
+7GHz spectrum auction needs a 'use it or share it' rule
+7GHz spectrum auction needs a 'use it or share it' rule
+by
+Dean Bubley
+Dec 23, 2026
+7 Min Read
+Optical Networking
+China's optical firms ride turbulent AI market
+China's optical firms ride turbulent AI market
+by
+Robert Clark
+Dec 21, 2026
+3 Min Read
+Digital Transformation
+Related Topics
+AI & Machine Learning
+Network Automation
+Security
+Cloud
+Virtualization
+Customer Experience
+Recent in
+Digital Transformation
+See all
+AI & Machine Learning
+The year in layoffs and job cuts: AI is having no impact (yet)
+The year in layoffs and job cuts: AI is having no impact (yet)
+by
+Iain Morris
+Dec 23, 2026
+4 Min Read
+Sustainability
+Greenwatch: AI and extreme weather dominate in 2026
+Greenwatch: AI and extreme weather dominate in 2026
+by
+Tereza Krásová
+Dec 22, 2026
+3 Min Read
+Business
+Related Topics
+Operations
+Business Transformation
+Regulatory & Politics
+Sustainability
+Diversity & Inclusion
+Finance
+Asia
+Recent in
+Business
+See all
+Regulatory & Politics
+FCC opens early payout path for $835M in Dish Wireless settlements
+FCC opens early payout path for $835M in Dish Wireless settlements
+by
+Jeff Baumgartner
+Dec 23, 2026
+3 Min Read
+Wi-Fi
+7GHz spectrum auction needs a 'use it or share it' rule
+7GHz spectrum auction needs a 'use it or share it' rule
+by
+Dean Bubley
+Dec 23, 2026
+7 Min Read
+Services
+Related Topics
+Video Broadcast
+Video Streaming
+CDN
+SD-WAN
+Recent in
+Services
+See all
+Regulatory & Politics
+Eurobites: UK government greenlights BT's takeover of TalkTalk
+Eurobites: UK government greenlights BT's takeover of TalkTalk
+by
+Paul Rainford
+Dec 16, 2026
+4 Min Read
+Regulatory & Politics
+Carr cheers court win in FCC TV ownership rewrite
+Carr cheers court win in FCC TV ownership rewrite
+Dec 10, 2026
+1 Min Read
+More
+Related Topics
+Newsletters
+Webinars
+Leading Lights Awards
+White Papers
+Videos
+Podcasts
+Symposiums
+Omdia Telecoms Research
+About us
+Meet the Light Reading Team
+Light Reading Resource Library
+Cable Technology
+Regulatory & Politics
+AI & Machine Learning
+News
+2026 in review: AI is redrawing subsea cable map
+Google, Meta, Microsoft, and Amazon drive about 75% of international bandwidth and fund most new cable builds, giving their AI compute needs outsized control over global subsea geography.
+Gigi Onag
+,
+Senior Editor, APAC
+,
+Light Reading
+December 21, 2026
+7 Min Read
+(Source: Sybille Reuter/Alamy Stock Photo)
+In 2026, the submarine cable industry experienced significant growth, fueled by increasing AI workloads and cloud interconnectivity. However, there was also growing scrutiny surrounding physical security, routing diversity and landing infrastructure.
+According to TeleGeography, the number of global in-service cable systems has reached 607,
+spanning more than 709 tracked systems
+. Meanwhile, the value of planned new builds for the period 2026–2029 has surpassed $22 billion.
+"Since 2016, we've been in a prolonged boom in subsea cable construction," said Stacey Parker, a research analyst at TeleGeography, at the
+Capacity Europe
+event in October. "This will peak at $3.5 billion in 2025. We're on track to reach new heights, with the annual investment set to jump from an average of $2 billion to over $5 billion through to 2029. This equates to a total of $22 billion in announced construction between 2026 and 2029."
+Related:
+CableLabs cuts nearly 30% of workforce in strategic reset
+Hyperscalers like Google and Meta are continuing to drive the development of private, high-capacity infrastructure, including trans-Pacific routes, with planned investments exceeding $3 billion. They are also working on projects such as the Petabit-class
+Petal transatlantic system
+.
+Collectively, these tech giants, along with Microsoft and AWS, account for around 75% of international bandwidth usage – a dominance reflected in major capacity deals such as
+Keppel's July 2026 agreement
+. In that transaction, an undisclosed hyperscaler committed to final fiber-pair purchases on the Singapore-to-US West Coast Bifrost system, representing over 240 Tbit/s of capacity and a total contract value of $1.3 billion.
+With these hyperscalers financing the majority of new subsea cable projects, they dictate the global subsea landscape with their AI computing requirements.
+Following power and cooling over population
+Traditional subsea cables landed near dense coastal cities to serve local consumer Internet traffic. AI is shifting routing away toward power-rich regions, direct data center-to-data center corridors and diversified bypass routes.
+Today, AI training campuses require 300 megawatts to 1 gigawatt of continuous electricity and massive cooling capacity, forcing hyperscalers to build facilities where power grids and land are available.
+Developers are now planning cable landing stations in areas where hyperscale computing clusters can be physically scaled up. They are prioritizing grid capacity and fast permitting over legacy telecom hubs. Rather than exclusively funneling into congested hubs like Singapore or London, new routes are targeting emerging coastal markets and cross-border corridors with abundant energy, such as Johor in Malaysia, Batam in Indonesia or secondary European gateways like Crete, Athens and Barcelona.
+Related:
+Judge lifts temporary restraining order on Cable One-Mega Broadband deal
+In addition, next-generation cables are increasingly built around direct data center-to-data center connectivity. This shift reflects the unique demands of AI workloads, which involve transferring
+exabyte
+-scale training datasets and ensuring low-latency synchronization between distributed models located on different continents.
+Rather than passing through multiple carrier-neutral exchanges, new AI-driven cables are designed as direct routes with high-capacity pipes that connect specific regional data center clusters. For example, Meta's Petal cable connects computing hubs in the US and France. The selection of landing sites is also evolving. Subsea cable developers now prioritize locations where ultra-high-capacity terrestrial fiber can easily connect the beach manhole to inland AI campuses, ensuring smooth backhaul alignment.
+Route diversification
+In 2026, submarine cable route diversification has shifted from a nice-to-have resilience feature to a core strategic priority driven by the demand for AI bandwidth, chokepoint risks and geopolitical security. Hyperscalers and regional carriers are constructing new bypass routes, adding alternative landing stations and advocating for policy reforms to minimize single-point failures.
+Related:
+Optimum on verge of bankruptcy – report
+Following cable disruptions in the Red Sea, Baltic Sea and near Taiwan, new builds are charting longer, more resilient paths. Routes are increasingly bypassing the South China Sea via the Pacific and Indian Oceans to avoid congested legacy paths.
+Historically, intra-Asia and trans-Pacific cables have been routed through shallow, heavily trafficked corridors, making them vulnerable to anchor drags, delays in obtaining permits due to geopolitical issues, and natural disasters.
+Operators are expanding paths to avoid crowded corridors and add alternative hubs. In September 2026, Subco announced
+three new hypercables
+, including APX North (connecting Sydney and Japan via Guam, with branching units enabling direct Australia–Japan connections) and APX East-2 (connecting Guam and Los Angeles), to increase diversity in Pacific routes. New regional links such as
+INSIGHT
+(connecting Singapore, Batam, and Jakarta) are also being established to increase redundancy in Southeast Asia.
+Hyperscalers are building multi-path redundancy for AI and cloud traffic. Rather than relying on a few standard transoceanic corridors, AI-focused networks – such as Meta's 50,000km
+Project Waterworth
+– are connecting previously underserved coastal regions across the Global South, creating multi-path resilience in the process.
+Systems such as Meta's and Google's
+Bifrost
+and
+Echo
+avoid the South China Sea altogether by using the Makassar Strait and Banda Sea in Indonesia as a route. Similarly, Meta's upcoming 570 Tbit/s
+Candle cable
+, which is scheduled for completion in 2028, will bypass congested areas by passing closer to the Philippines' exclusive economic zone, linking Japan, Taiwan, the Philippines, Indonesia, Malaysia and Singapore.
+Australia is being positioned as an East-West AI transit hub. With its abundant land and renewable power, Western and Northern Australia are ideal locations for "AI factories," making the continent a primary routing bridge between the Pacific and Indian Oceans. Projects such as Google's
+Australia Connect
+initiative (which includes the Bosun cable) and Subco's APX West link energy-rich locations such as Perth and Darwin directly to data center clusters in Southeast Asia, including Batam, Jakarta and Singapore, as well as across the Indian Ocean via Christmas Island.
+Meanwhile, rather than running exclusively between East Asia and California, AI-driven trans-Pacific networks use island nodes as optical switching hubs to form self-healing mesh topologies.
+Guam now plays a key role as the central traffic switchboard between North America, East Asia and Oceania. Subco's APX North and APX East-2 systems use optical switched branching units in Guam. This allows dedicated Sydney-Japan AI traffic to pass the island without incurring latency at the landing station, while other fiber pairs are handed off directly to Los Angeles.
+Through its
+Pacific Connect
+initiative, Google is deploying cables like Honomoana, Tabua, Proa, and Bulikula to turn Fiji, French Polynesia, and Hawaii into key routing hubs – together forming the South Pacific Ring, which connects the US West Coast to Australia and Japan.
+For additional insights into the subsea cable industry, below is a curated selection of our coverage from the past twelve months:
+Viettel-led VTS subsea cable project enters construction phase
+Tata Communications goes all-in on AI-ready fiber
+Japan goes all-in to fortify subsea cable infrastructure
+SGI Cable System to strengthen Indonesia's domestic connectivity
+Subco unveils three hypercable projects as FLAG upgrades Echo cable
+$44M subsea cable secures Taiwan-Matsu digital lifeline
+USTDA funds Thailand-US subsea cable study
+EXA to lay new transatlantic cable as AI gobbles capacity
+ASC cable break disrupts key Australia-Singapore route
+'Fake diversity' leaves global subsea networks vulnerable, warns RETN CEO
+Keppel obtains Singapore license for Kruger Cable System project
+Philippine telcos pool resources for $500M domestic subsea cable system
+New subsea cables boost Intra-Asia connectivity
+Malaysia seeks proposals for $489M Salam subsea cable system
+China eyes overseas markets for subsea cable detection robots
+I-2SEA cable to boost capacity on key India-Singapore route
+Vocus invests $344M in Sydney-Melbourne ducted fiber cable
+FCC rules aim to accelerate buildout of subsea cables
+Subco activates SMAP subsea cable in Australia
+Australia connectivity surge: Google-Telstra deal and SMAP's Tasmanian extension
+Subsea cable threats real and illusory
+CMI pursues new Central Asia gateway to Hong Kong submarine cables
+Asia Link Cable completes landing in Hong Kong in major milestone
+Australia's new SMAP subsea cable ready for final testing
+Globe Telecom joins consortium to build Candle subsea cable
+Subco scales Australian operations via land and sea
+Bevan Slattery's Subco plans $471M trans-Pacific cable
+NTT Data's $1B Asian cable launches hectic year for subsea
+Philippine Navy steps up to protect critical subsea infrastructure
+Google to lead $120M Papua New Guinea subsea cable scheme
+Read more about:
+Asia
+About the Author
+Gigi Onag
+Senior Editor, APAC, Light Reading
+Gigi Onag is Senior Editor, APAC, Light Reading. She has been a technology journalist for more than 15 years, covering various aspects of enterprise IT across Asia-Pacific.
+She started with regional IT publications under CMP Asia (now Informa), including Asia Computer Weekly, Intelligent Enterprise Asia and Network Computing Asia and Teledotcom Asia. This was followed by stints with Computerworld Hong Kong and sister publications FutureIoT and FutureCIO. She had contributed articles to South China Morning Post, TechTarget and PC Market among others.
+She interspersed her career as a technology editor with a brief sojourn into public relations before returning to journalism, joining the editorial team of Mix Magazine, a MICE publication and its sister publication Business Traveller Asia Pacific.
+Gigi is based in Hong Kong and is keen to delve deeper into the region’s wide wild world of telecoms.
+See more from
+Gigi Onag
+Want more Light Reading stories in your Google search results?
+Add Us Now
+Subscribe and receive the latest news from the industry.
+Join 62,000+ members. Yes it's completely free.
+Sign me up
+Want more Light Reading stories in your Google search results?
+OFC Conference and Exhibition
+Experience OFC. Where the industry goes to learn, showcase technologies, forge partnerships and close deals.
+Registration is Open
+Popular whitepapers in 5G
+More whitepapers
+Sponsored Content
+Antenna Monitoring for Programmable Performance
+Antenna Monitoring for Programmable Performance
+Jan 12, 2026
+Sponsored Content
+Antenna Beam Efficiency in Urban 4G/5G Networks
+Antenna Beam Efficiency in Urban 4G/5G Networks
+Nov 17, 2025
+Our Latest Videos
+More videos
+Optical Networking
+Connecting the world's AI capacity – Cisco Scale-Across and DCI
+Connecting the world's AI capacity – Cisco Scale-Across and DCI
+Sponsored Content
+What to expect from Wi-Fi 8
+What to expect from Wi-Fi 8
+Sustainability
+Featured Story
+Greenwatch: AI and extreme weather dominate in 2026
+AI dominated telecom sustainability news this year because of its alarming appetite for electricity, but also for its potential to increase energy efficiency, while extreme weather events drove home the need for faster action.
+More
+Discover more
+Leading Lights Awards
+Network X
+Research & Consulting
+Omdia Telecoms Research
+Asia
+Europe
+Partner with us
+About Us
+Meet the Light Reading Team
+Media Kit
+Digital Symposiums
+Sponsorship Specifications
+Join Us
+Newsletter Sign-Up
+Follow Us
+Copyright © 2027 TechTarget, Inc. d/b/a Informa TechTarget. This website is owned and operated by Informa TechTarget, part of a global network that informs, influences and connects the world’s technology buyers and sellers. All copyright resides with them. Informa PLC’s registered office is 5 Howick Place, London SW1P 1WG. Registered in England and Wales. TechTarget, Inc.’s registered office is 275 Grove St. Newton, MA 02466.
+Home
+|
+CCPA: Do not sell my personal info
+|
+Cookies
+|
+Privacy
+|
+Terms
+Your Privacy Choices

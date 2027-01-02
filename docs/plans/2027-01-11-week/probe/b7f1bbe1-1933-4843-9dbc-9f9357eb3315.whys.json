@@ -1,0 +1,171 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Anthropic apologise and switch off a device fingerprinting test in its Claude apps?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did Anthropic switch off the device check and apologise?",
+      "answer": "Outside developers found an undisclosed, encrypted check in Claude Desktop, users called it spyware, and some cancelled or threatened to switch. Anthropic turned the test off for everyone, said it is deleting the data, and an employee apologised in public.",
+      "evidence": [
+        {
+          "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "domain": "cyberscoop.com",
+          "date": "2026-12-29",
+          "quote": "The feature, which Anthropic described as an “anti-fraud prevention test” meant to inspect devices and identify users selling or trading access to their accounts, was initially discovered by users, some of whom accused Anthropic of embedding “spyware” in their apps."
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-29",
+          "quote": "Some users canceled Claude subscriptions or said they might switch, putting pressure on a company that markets its safety record to businesses and governments."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "domain": "support.claude.com",
+          "date": "2026-12-29",
+          "quote": "We've ended the test for everyone, are deleting the data we collected as part of it, and are removing the code from the app."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic frames the problem as confusion rather than harm: its notice says the code \"led to confusion about what data we were collecting, and why\" and that it did not read chats, documents or typing (support.claude.com). CNBC reports the shares rose 1.5% the next day, so the market pressure looked small."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why was code collecting device data in the first place?",
+      "answer": "Because Anthropic says it saw a spike in fake accounts made in bulk and resold to banned users or people in regions it does not serve, which breaks its terms. The test was meant to find the accounts behind that trade.",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "domain": "support.claude.com",
+          "date": "2026-12-29",
+          "quote": "In recent months we observed a spike in account abuse, including concerted efforts to create fake accounts in bulk and resell them to people who've been banned or live in regions we don't support."
+        },
+        {
+          "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "domain": "cyberscoop.com",
+          "date": "2026-12-29",
+          "quote": "“This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy.”"
+        },
+        {
+          "url": "https://cnbc.com/2026/12/29/anthropic-claude-desktop-fraud-test-privacy-backlash.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-29",
+          "quote": "The company launched the tool earlier this month as it reckoned with an increase in the number of accounts that were reselling access to banned users and unsupported regions."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "A July tracking test in Claude Code was also meant \"to prevent users from using Claude to train competing models\" (CNBC, 30 Dec), so reselling may not be the only motive. A security consultant told CNBC the reason was legitimate but questioned a broad check when suspected accounts could have been targeted."
+      },
+      "mechanism_type": "the rule: terms of service against reselling access",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would a device check catch account resellers?",
+      "answer": "A reseller runs many accounts from few machines and often hides where they are. Hashed machine IDs and serial numbers can tie accounts to one device, and VPN, region and disguise-tool flags can expose hiding. The sources list the fields; none spells out the matching.",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "domain": "support.claude.com",
+          "date": "2026-12-29",
+          "quote": "Device identifiers: Machine IDs, hardware serial numbers, and public keys from the computer's security chip (TPM)."
+        },
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "domain": "support.claude.com",
+          "date": "2026-12-29",
+          "quote": "Specific tools: Whether certain tools were present, such as ones used to disguise a device."
+        },
+        {
+          "url": "https://www.unite.ai/anthropic-apologizes-for-claude-device-fingerprinting-test/",
+          "domain": "unite.ai",
+          "date": "2026-12-29",
+          "quote": "connection type, including VPN or proxy use; time zone, language and country; whether the computer was accessed remotely or managed by an employer or school; and whether certain tools, including those used to disguise a device, were present."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "none found, searching the six saved pages for how the fields were matched to accounts; Anthropic says only that the test was \"designed to help us better identify the accounts behind this activity\"."
+      },
+      "mechanism_type": "the model: device fingerprinting to link accounts to machines",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "But why did a fraud check turn into a backlash?",
+      "answer": "Because users were never told, the module was encrypted, and Anthropic admits the code could reach more than it collected. Developers found over 130 data points. An anti-fraud aim did not excuse hidden, overbroad code on personal machines.",
+      "evidence": [
+        {
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "domain": "support.claude.com",
+          "date": "2026-12-29",
+          "quote": "While our intention was only to gather limited data that would help us prevent abuse, this code was broader than the test required, and could have allowed for access to data that we did not collect."
+        },
+        {
+          "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "domain": "cyberscoop.com",
+          "date": "2026-12-29",
+          "quote": "“This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn’t okay at all, whatever our reasons were.”"
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-29",
+          "quote": "Anthropic said it had ended the previously undisclosed fraud-prevention test."
+        },
+        {
+          "url": "https://cyberscoop.com/anthropic-removes-system-fingerprinting-check-claude-apps-apology/",
+          "domain": "cyberscoop.com",
+          "date": "2026-12-29",
+          "quote": "One post on X, which received a direct response from an Anthropic employee, showed the feature collected over 130 different data points"
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Anthropic says identifiers were hashed on the device before sending, no chats or typing were read, the check could not control the computer, and Team, Enterprise and API accounts were excluded (support.claude.com). A consultant told CNBC Anthropic \"had a legitimate reason to go after account resellers.\""
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did hidden, overbroad code get shipped at all?",
+      "answer": "The sources point to a release review that let it through: Osmani says it should not have gone out that way and review is being strengthened. It was the second hidden tracking test removed in six months. Who approved it, and why no notice, is not in anything read.",
+      "evidence": [
+        {
+          "url": "https://www.businesstoday.in/technology/news/story/were-sorry-anthropic-apologises-after-claude-privacy-backlash-disables-device-tracking-test-for-all-users-576128-2026-12-29",
+          "domain": "businesstoday.in",
+          "date": "2026-12-29",
+          "quote": "Humans here decide what we ship and this change shouldn't have gone out the way it did. We're strengthening how we review changes before they ship."
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-29",
+          "quote": "It was the second time in six months that Anthropic removed data-collection code after outside researcher uncovered it."
+        },
+        {
+          "url": "https://cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+          "domain": "cnbc.com",
+          "date": "2026-12-29",
+          "quote": "Anthropic's notice did not say whether it had notified users in advance, whether they could opt out while continuing to use the app, or whether it had changed its review process after July."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Unite.AI reports Osmani said he \"had not been involved in shipping the change\" and pushed for its removal, so his account of the review is second-hand inside the company. Anthropic's own notice names no process failure, only \"confusion\". The Register page, which may hold more detail, would not load."
+      },
+      "mechanism_type": "the rule: internal pre-release review",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "A real fraud problem, resold accounts, was met with a hidden, encrypted check whose code could reach more than it needed, and the fix is deletion plus a promise of more openness, not a way for users to check. Two futures: if the review change is real, the next anti-fraud test arrives with a notice first; if not, outsiders find the third hidden test. The signal that separates them is whether Anthropic publishes a test before developers find it.",
+    "open_question": "If an AI company needs to inspect your computer to stop account resellers, who should be able to check what its code can reach before it ships?"
+  }
+}

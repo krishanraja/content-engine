@@ -1,0 +1,21 @@
+Source: https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/
+Fetched 2027-01-02 with WebFetch. The fetch tool would not return the full article text (Reuters copyright); what follows is exactly what it returned: its summary, then the fragments it quoted word for word on request.
+
+--- Summary returned ---
+SpaceX used Anthropic's AI to train Grok, per the New York Times (via Reuters, December 30, 2026)
+- SpaceX engineers allegedly used Anthropic's AI models to train SpaceX's Grok chatbot, relying on "distillation," which uses one model's outputs to train another. Anthropic's terms of service prohibit this.
+- After Anthropic complained, SpaceX and Tesla staff were told access was "disabled, effective immediately," and projects involving hundreds of workers were shut down.
+- After an earlier cutoff in January, some engineers reportedly kept access through personal accounts and third-party services such as Blackbox AI.
+- SpaceX shares fell more than 3% in morning trading, and Anthropic edged lower. Neither company immediately responded to Reuters' requests for comment.
+- Context: Anthropic agreed in May to use the full computing power of SpaceX's Colossus 1 facility in Memphis, Tennessee, adding 300 megawatts. Anthropic's IPO filings say it could pay SpaceX up to $120.5 billion through 2029 for that capacity.
+- Musk testified at an April trial against OpenAI that it was "standard practice to use other AIs to validate your AI," when asked why he had used OpenAI to train xAI.
+
+--- Verbatim fragments returned ---
+Publication date: December 30, 2026 (Reuters dateline, republished by Virginia Business)
+(a) "a widespread practice prohibited by terms of service at Anthropic and most other companies."
+(b) "disabled, effective immediately."
+(c) "some SpaceX engineers used personal accounts and third-party services such as Blackbox AI."
+(d) "use the full computing power of SpaceX's Colossus 1 facility in Memphis, Tennessee," / "add 300 megawatts of capacity."
+(e) "up to $120.5 billion through 2029."
+(f) "standard practice to use other AIs to validate your AI."
+(g) No sentence in the article mentions an audit.

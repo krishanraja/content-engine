@@ -1,0 +1,66 @@
+AI-powered approach could unlock more powerful magnets for fusion energy | WebWire
+ News and Press Release Distribution, Since 1995
+Deliver Your News to the World
+ Sign In
+ Create a Free Account
+Home
+News
+How We Work
+Compare Services
+FAQ
+All
+WebPost
+WebRelease
+Targeted Media
+Wire Service
+AI-powered approach could unlock more powerful magnets for fusion energy
+MIT researchers developed a way to simulate the effect of microstructural defects in the superconducting magnets that enable smaller fusion reactors.
+WEBWIRE – Thursday, December 31, 2026
+Researchers have used reinforcement learning to train an AI program to assist with better material design for fusion magnets and other technologies.
+Credits: Getty Images
+For decades, building fusion power plants required building stadium-sized structures. But the creation of better superconducting magnets, which confine the reactor’s plasma fuel, dramatically shrink the cost and size of fusion reactor designs. Although no one has built a complete fusion power plant yet, tests have shown the superconducting magnets meet the strength requirements for smaller reactors, raising hopes of delivering clean, abundant energy from fusion power plants in the 2030s.
+Increasing the amount of electric current that such magnets can carry could further reduce the size and cost of not only of fusion reactors, but also particle accelerators, advanced medical imaging machines, and more.
+Now MIT researchers have developed an artificial intelligence-powered approach that quickly simulates the results of thousands of experiments to improve the current density of superconducting magnets. The approach, which involves an AI technique called reinforcement learning, simulates the effects of different arrangements of tiny microstructural defects in the magnets, which influence current.
+Using an established technique for modeling superconductors, the researchers showed their approach increases the maximum current density of superconducting thin films by 15-fold compared to random defect configurations.
+The researchers say the approach could be used to accelerate the design of materials for a range of energy, medical, and quantum devices.
+“Designing for defects gives our materials better properties, but that requires exploring an enormous chemical space,” explains Mingda Li, an MIT associate professor of nuclear science and engineering. “In this paper, we propose a new approach that complements experiments. As long as you have a well-defined target like current density, you can use reinforcement learning to explore high-dimensional design spaces. It’s basically a very efficient way of doing inverse design for real-world materials.”
+The paper appears today in the journal Newton. Co-lead authors are Mouyang Cheng SM ’26, an MIT PhD candidate in materials science and engineering, and Qiwei Wan, a graduate student in materials science and engineering, along with Bowen Yu, an undergraduate researcher. Other authors on the paper are Li; Eunbi Rha SM ’26, a doctoral student in materials science and engineering; and Michael Landry, a research scientist in the Department of Nuclear Science and Engineering.
+AI for materials science
+Nearly every material around us contains tiny defects that are a normal result of manufacturing and use. In many materials, defects don’t change performance enough to notice. But in some products, like electronics, defects are used to give materials better performance.
+In the superconducting magnets that have been proposed to make smaller fusion reactors, certain defects can pin magnetic vortices in place, preventing their motion from dissipating energy and limiting the amount of current the materials can carry.
+“Defects have a really complex role in superconductivity,” Cheng says. “They can help by doing things like increasing critical current and critical temperature, or they can be detrimental. The key question is what kind of defect is being created? What is the density? And what do we need to do to get those improvements?”
+To determine what arrangements of defects improve current while maintaining superconductivity, researchers have run many experiments over several decades. Aside from being expensive and time-consuming, that approach does little to reveal the optimal design of defects.
+“Researchers are building high-throughput materials synthesis platforms, but the landscape of possible defects is astronomically large,” Li says. “Even if they increased their testing 100-fold, it would only cover a tiny fraction of the possible design space. Each experiment is like a drop in the ocean. It helps, but it may not ultimately solve the problem without guidance.”
+For their new study, the researchers wanted to develop an approach to engineering material defects that complements experiments. To do that, they focused on improving superconducting magnets’ critical current density, or the maximum current density the magnet can carry while remaining superconducting.
+“Current density is the most important thing for making better fusion reactors,” Cheng says. “With higher current density, you can generate a stronger magnetic field, which is how you confine the fusion plasma. If current density gets too high, it loses the superconducting property, but we don’t know when exactly that happens as it’s being irradiated.”
+For their new approach, the researchers started with a model for critical current density known as time-dependent Ginzburg-Landau simulations (named after the physicists who developed it). They combined those simulations with an AI model that uses reinforcement learning, in which an agent interacts with an environment and changes its strategy in response to feedback.
+“An example of reinforcement learning are the self-learning models that can play chess,” Cheng explains. “The models make moves and iteratively update their decisions to optimize the reward or goal. In this case, the reward is the current density. We defined the environment and its moves — in this case, placing defects in different positions and in different concentrations on superconducting thin film. The algorithm moves defects around and adds or removes defects until it converges at a very large critical current density.”
+Over a few hundred rounds of proposing and evaluating defect arrangements, the trained reinforcement learning model identified defect densities and spatial correlations that improved on the current density of a defect-free material by nearly 50 percent.
+The researchers also trained a machine learning model to predict the outcomes of those simulations, dramatically accelerating the training process.
+“What I like about AI is not only how accurate it can be but also how it goes beyond intuition or expectations,” Li says. “There is a theoretical maximum of critical current density [after which the magnet loses superconductivity] called the depairing limit. In practice, vortex motion often limits the critical current density to around 10 percent of that theoretical maximum. Somehow, the AI figured out you can maintain superconductivity at 60 percent of the theoretical maximum.”
+Better magnets
+The search for better, more durable superconducting materials has gained urgency as a spate of startups race toward building the world’s first energy-positive fusion power plants. Li’s lab has collaborated on research with one fusion startup, the MIT spinout Commonwealth Fusion Systems, in the past.
+Li believes the new approach can inform material designs and help reduce technical risks as fusion power plants are developed. 
+“The materials in a nuclear fusion reactor are exposed to tenfold more radiation than in nuclear fission reactors,” Li says. “In some cases, there is no known existing material to meet those conditions over a long timeframe. Historically, there have been some hard lessons where people thought they solved materials problems in fusion for decades before experiments showed it was vulnerable. People need to take fusion materials research seriously. Computation can never replace experiments, but it can really help.”
+The researchers would like to run experiments on their newly designed materials to show how the approach can complement other researchers’ work. They also believe the approach could one day be used to incorporate defects into superconducting magnets as they’re produced to improve their performance.
+The work was supported, in part, by the U.S. Department of Energy, the National Science Foundation, and the MIT Energy Initiative’s Energy Systems Center.
+( Press Release Image: https://photos.webwire.com/prmedia/6/366007/366007-1.jpg )
+ Related Links
+ Source
+WebWireID366007
+This news content was configured by WebWire editorial staff. Linking is permitted.
+News Release Distribution and Press Release Distribution Services Provided by WebWire.
+ Tools
+ Printer-friendly version
+WebWire Related Industries
+ Business Announcements
+ Education
+ Oil / Energy
+Distribute Your News
+Every day, hundreds of individuals and companies choose WebWire to distribute their news.
+WebWire places your news within numerous highly trafficked news search engines generating leads and publicity.
+Submit Your Release Now!
+WebWire® 1995 - 2027
+About Us
+Terms of Service
+Privacy Statement

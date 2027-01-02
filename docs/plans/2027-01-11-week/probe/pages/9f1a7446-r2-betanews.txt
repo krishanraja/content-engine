@@ -1,0 +1,126 @@
+Sony quietly updates PlayStation privacy policy to allow personal data use in AI training - BetaNews
+Skip to content
+Wednesday, December 30, 2026
+ >_
+ betanews
+ >_
+ betanews
+Home
+AI
+Technology
+Software
+Hardware
+Security
+About Us
+ >
+ Search BetaNews
+ Search
+Trending
+ Windows 11
+ Microsoft
+ Apple
+ Linux
+ Cloud
+ ChatGPT
+ AI
+ Security
+Wednesday, December 30, 2026
+ Contact us
+ >
+ Search BetaNews
+ Search
+ Trending
+Windows 11
+Microsoft
+Apple
+Linux
+Cloud
+ChatGPT
+AI
+Security
+ Home»Article»Sony quietly updates PlayStation privacy policy to allow personal data use in AI training
+ AI
+Sony quietly updates PlayStation privacy policy to allow personal data use in AI training
+By Sofia Elizabella Wyciślik-Wilson
+Published December 28, 2026
+ Preferred source
+ Share
+ Share
+Sony has updated its privacy policy so that anyone agreeing to its terms gives the company permission to use their personal information to train artificial intelligence models. The new policy came into force in late September, but customers are only just receiving notification emails about the change now. What is particularly significant about the change, besides the delayed notification, is that there is no dedicated way to opt out of personal data being used in this way.
+Fast facts:
+Sony’s PlayStation Privacy Policy permits use of personal data to train AI
+The updated policy came into force in September, but notifications are only being sent out now
+There is no way to opt out of personal data being used in AI training
+In addition to the fact that many people are only now receiving email notifications about the policy change weeks after it came into effect, there are concerns about the change. As well as not giving people a way to opt out of the use of their data in AI training, there is vagueness about just what might be used in this way.
+Although Sony does not specify precisely which personal data might be used in the training of AI models, the company lists a large amount of personal data that it collects from customers:
+Device identifiers such as your PlayStation console ID, mobile device IDs, cookie IDs, or serial number. 
+Network identifiers such as your IP address and MAC address.
+Account authentication tokens that avoid you having to log in to your PSN account repeatedly. 
+Content and ads downloaded to your device for the online services that you access. 
+Trophies, scores and rankings achieved online and offline. 
+Recordings of on-screen gameplay, in-game actions, menu navigation, and other actions taken within games.
+Information about the device you are using, any connected peripherals (such as controllers and VR headsets), and how you have configured them. 
+Information about how you use the software installed on your device such as date and time of use, what games or music you play, what content you browse, share or download, what services you access and for how long, including how often you use chat and other communication applications. 
+The actions you take within games, apps or websites. 
+Software errors and load time details. If you have the “Report System Software Errors Automatically” setting turned on, detailed information about the error, including screenshots and video captured before the error.
+Information about your device’s operating system and configuration, which may include system version, active security settings, time zone and language preferences, how long your device has been running, hardware performance information, whether your device is running applications that interfere with gameplay, and basic file information about games and associated software (such as file size and location).
+The section of the PlayStation privacy policy that refers to AI training with personal information (PI) reads:
+[PI may be used] to develop, understand, improve and enhance our Services and your experience, and to develop and enhance technologies: for example, we may use PI to develop and optimise user interfaces, game performance, or new technologies, including developing and training artificial intelligence and machine learning models.
+The full privacy policy can be seen here.
+Image credit: LISK OBE / Unsplash
+ Category
+ Article
+ Topics
+ AI
+ PlayStation
+ Privacy
+ Sony
+Written by
+ Sofia Elizabella Wyciślik-Wilson
+Sofia Wyciślik-Wilson is a queer, transgender journalist based in Poland. She has been writing about technology for more than two decades, and after years working for magazines, her writing moved online. She is fueled by literature, music, nature, and vegetables.
+She is currently training to be an LGBTQ+ affirmative psychotherapist.
+You can find her on Bluesky and Mastodon.
+If you like what you read, you can
+Buy her a Coffee! 
+ All articles by Sofia Elizabella →
+Discussion
+Recent Headlines
+ Google confirms Gemini 4 AI model code stolen in cyberattack
+ Admins can now block custom file extensions in Microsoft Teams
+ Google is adding dedicated cryptanalysis safeguards to Gemini
+ WhatsApp is testing a new media hub for Android users
+ Microsoft is updating Voice Typing in Windows 11 with voice isolation and a new UI
+Most Commented
+ New Mozilla CEO is allegedly anti-gay marriage -- Firefox developers boycott
+ 1297 comments
+ Sorry Microsoft, Apple's Windows 10 is the operating system we really want!
+ 1006 comments
+ Windows 10 interrupts a live TV broadcast with an unwanted upgrade
+ 898 comments
+Why Trust Us
+At BetaNews, we don’t just report the news — we live it. We install, test and compare products ourselves, so every review reflects independent, hands-on research rather than paid hype.
+ Our expertise & standards →
+Read next
+ AI 
+EFF calls on Google to let all users opt out of AI in search
+Sofia Elizabella Wyciślik-Wilson·Dec 20
+ AI 
+Signal will block AI agents from taking screenshots of chats
+Sofia Elizabella Wyciślik-Wilson·Nov 22
+ AI 
+Google confirms Gemini 4 AI model code stolen in cyberattack
+Sofia Elizabella Wyciślik-Wilson·Dec 29
+ >_
+ betanews
+Technology, decoded — since 1998
+Your source for breaking tech news, reviews and in-depth reporting since 1998.
+ Got news? Contact us
+Why you can trust BetaNews
+BetaNews has reported on technology independently since 1998. Every article is written by a named journalist, held to a clear editorial and corrections policy — never AI-generated filler or sponsored spin.
+ ✓
+ Independent since 1998. A privately run newsroom with no corporate owner steering coverage.
+ ✓
+ Hands-on testing. We test the hardware and software ourselves before we report on it.
+ ✓
+ Named, accountable journalism. Every article carries a byline and a clear corrections policy.
+© 1998-2026 BetaNews, Inc. All Rights Reserved. About Us · Privacy Policy · Cookie Policy · Sitemap

@@ -1,0 +1,132 @@
+Valve Is "Irresponsible" To Force AI Disclosures on Steam, Epic CEO Says, While Unreal Engine 6 Doubles Down on AI
+ Menu
+ Home
+ News
+ Hardware
+All Hardware
+Intel
+AMD
+NVIDIA
+TSMC
+ Gaming
+All Gaming
+Sony
+Microsoft
+Electronic Arts
+Epic Games
+PS
+Xbox
+Xbox Game Pass
+ AI
+ Roundups
+ Interviews
+ Reviews
+ How To
+ Discussions
+ Deals
+ News
+ Hardware
+ Gaming
+ AI
+ Roundups
+ Interviews
+ Reviews
+ How To
+ Discussions 7
+ Deals
+ Gaming 
+Valve Is “Irresponsible” To Force AI Disclosures on Steam, Epic CEO Says, While Unreal Engine 6 Doubles Down on AI
+ Francesco De Meo •
+Jun 25, 2026 at 06:12am EDT
+ Comments
+ Add to favorites
+Epic Games CEO Tim Sweeney believes Valve is irresponsible for forcing AI disclosures on Steam
+In the past few months, video game publishers and developers have been going all in on generative AI with the justification that it speeds up and improves development. In the attempt to help gamers make informed choices about their purchases, Valve has started enforcing AI disclosures on Steam, which Epic Games CEO Tim Sweeney believes is irresponsible of the company, as it has a negative impact.
+"It's unfortunate that so many developers now are put into this position. If you want to launch a game, and get it as widely publicized as possible, you've got to put it on Steam so people can wish list it, and if you want to play it on Steam, then you have to get this Scarlet Letter of AI attached to your product, and now there is a hater community trying to kill the game," Sweeney said to PC Gamer in a new interview. "I think it's really irresponsible of Valve. They shouldn't do it, because it makes it much, much, much harder for a game developer to have a chance of success. You have to choose from either not using tools that can make you way more productive, and probably failing due to competition that does."
+Related Story Final Fantasy VII Remastered Project Is the Definitive Edition of Square Enix’s Classic, With True Widescreen, High-Refresh Battles, Restored Cinematics, and Every Missing PC Feature
+While the Epic Games CEO isn't entirely wrong on the matter, as we have already seen backlash for games whose Steam store page features an AI disclosure even before their launch, Valve is definitely not irresponsible in doing so. Customers have the right to know how the product they may purchase is made and should have all the information needed to make a choice that aligns with their beliefs and their demand for consumer transparency.
+To be fair, it's not surprising to see Tim Sweeney staunchly defending the use of AI in game development, as Epic Games' upcoming Unreal Engine 6 is going all-in with AI integration. The CEO doubled down on his stance in the interview with PC Gamer, saying that AI use in general helps developers spend more time on what matters: narrative and gameplay.
+"You go to a library, like the Fab Content site or the Unity Asset Store, and buy a flower pot there. And then there's a whole economy around creating content. That's nice, but it gives you a fixed set of objects, and scanning only works for things that already exist in the world—you can't scan an alien. And the content libraries only work for things that have been created. If you have a game with a really unique look and feel, you need unique content, and AI is a path to getting that with a degree of economy that makes it competitive with Fab or scanning or other things, but works for a larger category of objects," Sweeney said. "The value is not in creating a perfect flower pot. It will be an absolute folly to spend a million dollars creating a flower pot, because the real value is in building the scene and building the game and building the narrative, and the gameplay, and making it awesome, and giving it a unique feel, and making something that appeals to gamers."
+Unfortunately, it's clear how AI is being used by publishers as an excuse to lay-off actual developers, so it's difficult not to see the technology as a disruptive force in the gaming industry. As of now, automated models are definitely not capable of developing a video game by themselves, as seen in a recent GTA 6 -inspired project which started last week, but what will happen in the future when it will be able to? Only time will tell.
+ About the author: Francesco De Meo has been covering video games and technology since 2012, starting his career at small outlets like Gamersyndrome and GeekSnack. 
+After joining the Wccftech gaming section in 2015, he quickly expanded his video gaming coverage with in-depth reporting, interviews with iconic industry figures such as Grasshopper Manufacture founder and No More Heroes creator Goichi "Suda51" Suda, Resident Evil series creator Shinji Mikami, Team NINJA's president and Nioh series director Fumihiko Yasuda, and Silent Hill creator Keiichiro Toyama, reviews and on-the-ground coverage of major industry events such as Gamescom and E3.
+When he's not reporting or reviewing, Francesco can be found playing the genres he loves most, spending time with his six cats, reading, writing music, playing guitar and drumming for his progressive rock band. 
+ See more of Wccftech on Google
+ Add to favorites
+Further Reading
+Epic Games CEO Says Grok 5 Rivals Claude Opus 5.6 & GPT-6.3 Astra At Roughly 3X Their Speed, Praises Reliability Over Gemini 4 Neon
+ Sebastian Castellanos
+PC Makers’ DRAM Inventory Stockpile Surges To 15 Weeks As Slowing Laptop Sales Introduce Order Cuts For 2027, Marking A Grim Start To The Year
+ Omar Sohail
+Epic Games Boss Expects AI-Equipped Game Developers With 10x+ Productivity Boosts to Outcompete Both Old-School Studios (Who Have Only Months to Adapt) and ‘AI Slop’
+ Alessio Palumbo
+Square Enix’s Final Fantasy VI Remastered Project Brings True Widescreen Support And GBA Exclusive Content, As A Lifelong Software Engineer Updates The Classic
+ Francesco De Meo
+ Read all comments on Valve Is “Irresponsible” To Force AI Disclosures on Steam, Epic CEO Says, While Unreal Engine 6 Doubles Down on AI
+Trending Stories
+ Epic Games CEO Says Grok 5 Rivals Claude Opus 5.6 & GPT-6.3 Astra At Roughly 3X Their Speed, Praises Reliability Over Gemini 4 Neon
+ 127
+ Active Readers
+ Skyblivion Project Manager Rebelzize Says Every Flower, Mud Crab, and Bandit Was Hand-Placed in the Oblivion Remake Launching March 20, 2027
+ 102
+ Active Readers
+ SpaceX Says Grok 5.0 Saturated Its Rocket Guidance Test Suite After Training On 220,000 NVIDIA GPUs In Just 11 Days
+ 100
+ Active Readers
+ Nintendo Switch 2 Overclocking Pushes CPU to 1702 MHz, GPU to 1389 MHz, Running Grand Theft Auto IV at 1440p and Demon’s Souls at 1080p@60 FPS
+ 75
+ Active Readers
+ Elden Ring: Heirs of the Nightfall Mod Turns Nightreign Into a Persistent Story Expansion, as Elden Ring and Shadow of the Erdtree Remain Playable
+ 51
+ Active Readers
+Popular Discussions
+ Intel Core Ultra 7 4850K Lands On CrossMark 2 With 24 Cores, After Beating The Core Ultra 9 285K And Ryzen 9 9950X In Geekbench
+ 638
+ Comments
+ Supposed CPU-Z Screenshot Reveals 16+32+4 Core Configuration For Flagship Ultra 9 4990X BFC Alongside A Whopping 474 W TDP And Up To 5.7 GHz
+ 607
+ Comments
+ Intel Nova Lake Core Ultra 9 4970K BFC “28 Core & 144 MB” CPU Listed For Around £550 While Core Ultra 7 4870K BFC “24 Core & 144 MB” CPU Listed Around £390
+ 556
+ Comments
+ Intel’s First Nova Lake-H Laptop CPU On Geekbench Is The 16-Core Core Ultra 9 4950H, Running Inside Dell’s Pro Precision 5 14S
+ 500
+ Comments
+ AMD Pledges To Continue Its Support For AM4 In 2027 As It Plans To Strengthen Entry-Level Products
+ 434
+ Comments
+Subscribe to get an everyday digest of the latest technology news in your inbox
+Follow us on
+Twitter
+Facebook
+Instagram
+Threads
+Youtube
+Topics
+Hardware
+Gaming
+Mobile
+Software
+Security
+Web
+Sections
+Deals
+Reviews
+Videos
+How To's
+Analysis
+Exclusives
+Interviews
+Company
+About
+Advertise with Us
+Contact
+Tip Us
+Careers
+Terms of Use
+Privacy & Cookies Policy
+Editorial Ethics and Guidelines
+How We Test Hardware
+How We Test Video Games
+Appeal Moderation
+© 2027 WCCF TECH INC. 700 - 401 West Georgia Street, Vancouver, BC, Canada

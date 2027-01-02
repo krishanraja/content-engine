@@ -1,0 +1,56 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did SpaceX use Anthropic's Claude to train Grok, and why did Anthropic answer with an audit right rather than a clean break?",
+  "rungs": [
+    {"n": 1, "question": "Why would SpaceX engineers feed Claude's answers into Grok?",
+     "answer": "They were using distillation: collecting examples of Claude doing coding tasks and using those outputs to train Grok. One project aimed at a million step-by-step coding examples; one person says it stopped at 100,000.",
+     "evidence": [
+       {"url": "https://ibtimes.co.uk/spacex-used-claude-train-grok-report-1842020", "domain": "ibtimes.co.uk", "date": "2026-12-30", "quote": "The reported practice is known as distillation, a technique in which the outputs of one AI model are used to train another."},
+       {"url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm", "domain": "techtimes.com", "date": "2026-12-31", "quote": "one project aimed to collect 1 million step-by-step examples of Claude completing coding tasks"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Musk says the Anthropic data is \"microscopic\" next to roughly 130 trillion tokens Grok consumed (techtimes.com). All three readable sources rest on the New York Times report and its unnamed employees; IBTimes says it has not verified the allegations. The Times itself was unreadable."},
+     "mechanism_type": "model", "stop": null},
+    {"n": 2, "question": "Why is that a breach and not just heavy use of a paid service?",
+     "answer": "Anthropic's commercial terms forbid using its services to train competing AI models, and set no minimum amount, so even a small share of Grok's training data counts. Distillation is banned in most AI companies' terms.",
+     "evidence": [
+       {"url": "https://www.anthropic.com/legal/commercial-terms", "domain": "anthropic.com", "date": "2025-06-17", "quote": "access the Services to build a competing product or service, including to train competing AI models"},
+       {"url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm", "domain": "techtimes.com", "date": "2026-12-31", "quote": "Anthropic's terms set no volume threshold and SpaceX's own terms set none either."},
+       {"url": "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/", "domain": "virginiabusiness.com", "date": "2026-12-30", "quote": "a widespread practice prohibited by terms of service at Anthropic and most other companies."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "No court or regulator has found a breach (ibtimes.co.uk: \"Neither a court nor a regulator has established that SpaceX breached Anthropic's terms of service.\"). Musk testified in April that using other AIs to validate your own is standard practice."},
+     "mechanism_type": "contract", "stop": null},
+    {"n": 3, "question": "Why did a January cutoff not stop it?",
+     "answer": "The cutoff closed SpaceX's company access, but some engineers carried on through personal accounts and third-party services such as Blackbox AI. It took a later complaint, company-wide disabling and closed projects involving hundreds of workers to end it.",
+     "evidence": [
+       {"url": "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/", "domain": "virginiabusiness.com", "date": "2026-12-30", "quote": "some SpaceX engineers used personal accounts and third-party services such as Blackbox AI."},
+       {"url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm", "domain": "techtimes.com", "date": "2026-12-31", "quote": "some engineers used Claude through personal accounts after Anthropic cut off SpaceX's access in January"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Musk says he cut off Anthropic usage himself (techtimes.com). Why engineers chose to keep going, on orders or on their own, is not answered in anything read."},
+     "mechanism_type": "rule", "stop": null},
+    {"n": 4, "question": "Why did Anthropic settle for a right to audit rather than walk away from SpaceX?",
+     "answer": "The sources point to money and compute: Anthropic runs on SpaceX's Colossus 1 data centre and its filings say it could pay SpaceX up to $120.5 billion through 2029. Either side can end that on 90 days' notice. No source says this is why Anthropic chose an audit.",
+     "evidence": [
+       {"url": "https://virginiabusiness.com/spacex-engineers-covertly-used-anthropic-ai-to-train-grok-nyt/", "domain": "virginiabusiness.com", "date": "2026-12-30", "quote": "up to $120.5 billion through 2029."},
+       {"url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm", "domain": "techtimes.com", "date": "2026-12-31", "quote": "either party may end the agreements on 90 days' notice"},
+       {"url": "https://ibtimes.co.uk/spacex-used-claude-train-grok-report-1842020", "domain": "ibtimes.co.uk", "date": "2026-12-30", "quote": "The report also said Anthropic secured the right to audit SpaceX's use of its models."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Anthropic declined to comment, and the Virginia Business (Reuters) piece does not mention an audit at all. The dependency could also run the other way: Anthropic is a large paying customer SpaceX would not want to lose. Musk says Tesla has signed a long-term usage agreement with Anthropic, which neither company has announced."},
+     "mechanism_type": "money", "stop": null},
+    {"n": 5, "question": "Why would an audit right stop it happening again, when the published terms have no audit clause?",
+     "answer": "Nothing read answers this. The audit right is reported only second hand from the Times, which was unreadable, and Anthropic's public terms contain no audit clause, so what the audit covers, who runs it and what follows a finding are unknown.",
+     "evidence": [
+       {"url": "https://www.techtimes.com/articles/333209/20261231/grok-trained-claude-nyt-says-musk-calls-data-microscopic-anthropic-terms-set-no-minimum.htm", "domain": "techtimes.com", "date": "2026-12-31", "quote": "The Anthropic terms page TechTimes read contains no audit clause."}
+     ],
+     "strength": "open",
+     "counter": {"text": "none found; searched the three readable news pages and Anthropic's commercial terms page."},
+     "mechanism_type": "contract", "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The how is well reported: distillation of Claude's coding answers, a contract clause with no minimum, and a January cutoff dodged through personal and third-party accounts. The why stops at money: Anthropic and SpaceX are tied by a compute deal worth up to $120.5 billion, which makes an audit a likelier answer than a break, but no source says so and the audit's terms are unknown. If the audit has teeth, expect a disclosed finding or a change to the Colossus agreements; if it is a face-saver, expect silence and the 90-day notice never used.",
+    "open_question": "When a rival is also your landlord, is a right to audit a real check or the price of keeping the lights on?"
+  }
+}

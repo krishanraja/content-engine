@@ -1,0 +1,159 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why will software built on GPT-4o and GPT-4.1 stop working through OpenAI's API on 14 January 2027, with about three months' warning?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why will requests to GPT-4o and GPT-4.1 on OpenAI's API stop working on 14 January 2027?",
+      "answer": "OpenAI has set 14 January 2027 as the shutdown date for gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini and their dated snapshots. Under OpenAI's own definition, a model that has reached its shutdown date no longer accepts requests through the standard API. The notice went out on 14 October 2026.",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "domain": "developers.openai.com",
+          "date": "2027-01-02",
+          "quote": "Shutdown. The model no longer accepts requests through the standard API."
+        },
+        {
+          "url": "https://thenewstack.io/openai-gpt4o-api-shutdown",
+          "domain": "thenewstack.io",
+          "date": "2026-10-15",
+          "quote": "OpenAI is retiring four GPT-4 models from its API on January 14, 2027."
+        },
+        {
+          "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+          "domain": "docs.vapi.ai",
+          "date": "2026-12-30",
+          "quote": "OpenAI is retiring several models on January 14, 2027."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The date is OpenAI's own API only. Microsoft's Azure schedule lists 14 April 2027 for the same gpt-4o 2024-08-06 and 2024-11-20, gpt-4o-mini and gpt-4.1 versions, and OpenAI says some customers may buy dedicated capacity to keep a model after shutdown: \"In some cases, developers may be able to provision dedicated capacity for continued access after a model’s shutdown date.\" (developers.openai.com)"
+      },
+      "mechanism_type": "the rule (the model lifecycle: deprecated, then shut down)",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the shutdown break software instead of moving it to the replacement by itself?",
+      "answer": "Nothing read says OpenAI's API switches an old model name to its replacement. Its guidance tells builders to stop retrying a retired model and pick the replacement themselves, and a consultant's reading of the notice says there is no automatic switch. Where a switch happens, the platform in between does it, as ElevenLabs and Azure do.",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "domain": "developers.openai.com",
+          "date": "2027-01-02",
+          "quote": "If the API confirms that the model has retired, stop retrying that ID."
+        },
+        {
+          "url": "https://rohitai.com/blog/openai-gpt4-api-retirement-january-2027",
+          "domain": "rohitai.com",
+          "date": "2026-10-15",
+          "quote": "The notice specifies neither a shutdown hour nor an automatic switch to the replacement."
+        },
+        {
+          "url": "https://elevenlabs.io/docs/changelog/2026/11/17",
+          "domain": "elevenlabs.io",
+          "date": "2026-11-17",
+          "quote": "Requests fall back to gpt-6-luna, for 10% of requests from December 15, 2026 and for all requests from January 9, 2027."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Software reached through some platforms will not break: ElevenLabs reroutes requests to gpt-6-luna, and Azure says \"Global Standard and Data Zone Standard deployments of gpt-4o version 2024-05-13 automatically upgrade to gpt-5.1 version 2025-11-13 at retirement.\" (learn.microsoft.com). So the break falls on teams calling OpenAI directly or on provisioned deployments."
+      },
+      "mechanism_type": "the contract (who switches the model: the provider, the platform in between, or the builder)",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why is moving to the replacement more than changing the model name?",
+      "answer": "The recommended replacement, GPT-6 Luna, reasons by default, supports tool calls on Chat Completions only with reasoning switched off, drops sampling settings such as temperature when reasoning is on, and cannot be fine-tuned. Custom-trained GPT-4o or GPT-4.1 models have no like-for-like successor, and their own outputs, the baseline for testing, vanish on the same day.",
+      "evidence": [
+        {
+          "url": "https://thenewstack.io/openai-gpt4o-api-shutdown",
+          "domain": "thenewstack.io",
+          "date": "2026-10-15",
+          "quote": "OpenAI’s migration guide says GPT-6 Luna defaults to medium reasoning effort but supports function calling through Chat Completions only with reasoning_effort=none."
+        },
+        {
+          "url": "https://codersera.com/blog/gpt-4o-gpt-4-1-api-shutdown-migration-2026/amp/",
+          "domain": "codersera.com",
+          "date": "2026-10-26",
+          "quote": "GPT-6 Luna doesn't support fine-tuning (per its model page), so a fine-tuned model has no like-for-like successor on OpenAI's API."
+        },
+        {
+          "url": "https://rohitai.com/blog/openai-gpt4-api-retirement-january-2027",
+          "domain": "rohitai.com",
+          "date": "2026-10-15",
+          "quote": "Luna’s model documentation says it does not support fine-tuning."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Part of the gap closes with one setting and the replacement costs less: Codersera's sample code marks reasoning_effort=\"none\" as \"closest to GPT-4o / GPT-4.1; required for tools on Chat Completions\", and Vapi reports its recommended model \"costs less\" than GPT-4.1. Neither source tested behaviour beyond its own workloads."
+      },
+      "mechanism_type": "the model (reasoning defaults, tool-call rules and no fine-tuning)",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why is OpenAI retiring these models from the API at all?",
+      "answer": "The October notice's own reason is not in anything read. OpenAI's earlier retirements give its stated motives: an April 2026 API batch was cut \"to improve reliability and simplify model selection\", and the ChatGPT retirement cited usage moving to newer models and focus. That the same motives drive this API shutdown is an inference.",
+      "evidence": [
+        {
+          "url": "https://community.openai.com/t/deprecation-notice-upcoming-model-shutdowns-in-2026/1379553",
+          "domain": "community.openai.com",
+          "date": "2026-04-22",
+          "quote": "Over the next three to six months, we will deprecate a set of older OpenAI models to improve reliability and simplify model selection, with recommended newer alternatives available for each model."
+        },
+        {
+          "url": "https://openai.com/index/retiring-gpt-4o-and-older-models",
+          "domain": "openai.com",
+          "date": "2026-01-29",
+          "quote": "Retiring models is never easy, but it allows us to focus on improving the models most people use today."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "OpenAI's ChatGPT reasoning was explicitly not applied to the API at the time: \"In the API, there are no changes at this time.\" (openai.com, 29 January 2026). The New Stack notes the model \"continued serving API requests for applications built around it\", so low ChatGPT use is not evidence of low API use."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why did API users get about three months' notice when OpenAI's policy promises at least six for generally available models?",
+      "answer": "Open. The policy allows a shorter timeline only for safety or compliance concerns, and the notice of 14 October 2026 for a 14 January 2027 shutdown is about 92 days. No source read gives OpenAI's reason, and The New Stack says none was given.",
+      "evidence": [
+        {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "domain": "developers.openai.com",
+          "date": "2027-01-02",
+          "quote": "Unless safety or compliance concerns require a faster timeline, we provide the following minimum notice periods before model retirement:"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/deprecations",
+          "domain": "developers.openai.com",
+          "date": "2027-01-02",
+          "quote": "Generally available models: At least 6 months."
+        },
+        {
+          "url": "https://thenewstack.io/openai-gpt4o-api-shutdown",
+          "domain": "thenewstack.io",
+          "date": "2026-10-15",
+          "quote": "The policy allows exceptions for safety or compliance reasons, but there’s no explanation for why GPT-4o and GPT-4.1 are getting only half that time."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "None found, in the ten readable pages listed in pages/index.2a19edc6.json. The Register and Mixed News pages, whose headline names the 92 days, could not be read."
+      },
+      "mechanism_type": "the rule (the notice policy and its safety or compliance exception)",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The break is a rule, not an accident: at the shutdown date OpenAI's API refuses the old model names, and nothing read says it reroutes them, so the switch falls on each builder or on the platform in between. The replacement behaves differently and cannot be fine-tuned, which makes three months tight. The evidence stops at why OpenAI gave half the notice its own policy promises. Two futures follow from different assumptions. If the short notice was a safety or compliance exception, later notices for generally available models return to six months; if it was a business choice, they keep arriving at about three. The signal is the gap between the notice date and the shutdown date on OpenAI's next generally available deprecation row.",
+    "open_question": "If a provider can give half the notice its own policy promises without saying why, should a business treat a model's shutdown date as something it controls through its own contract, its own fallback and its own tests, rather than something it learns from an email?"
+  }
+}

@@ -1,0 +1,5 @@
+Source: https://www.anthropic.com/legal/commercial-terms (the terms page TechTimes cites)
+Fetched 2027-01-02 with WebFetch; what the tool returned:
+Competing products/models (Section D.4): "access the Services to build a competing product or service, including to train competing AI models" (the section also bars reselling the Services without Anthropic's approval).
+Audit clause: None. The page contains no audit, inspection, or records-review provision.
+Date: The page lists an effective date of Jun 17, 2025.

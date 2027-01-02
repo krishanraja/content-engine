@@ -1,0 +1,67 @@
+Promoting Human Artistry and a Healthy Music Ecosystem | Suno
+Blog
+/ Announcements
+Promoting Human Artistry and a Healthy Music Ecosystem
+By Mikey Shulman , Co-Founder & CEO · Dec 7, 2026 · 3 min read
+Update 12/29: Today we added Liner Notes on Suno. For more information on how they work and how to add them to your song visit: https://help.suno.com/en/articles/15389441
+We founded Suno on the idea that every person is creative. We believe creativity flourishes most in a music ecosystem that is healthy, can grow, and puts human artistry first. In August, we laid out our principles for building an ecosystem that benefits all , and in November, we added additional safeguards to protect artists from unauthorized use of their names and likenesses in the age of AI.
+Recently YouTube and other streaming platforms outlined plans to exclude tracks that are fully AI-generated from monetization. We agree with the spirit of YouTube’s decision and believe it’s important to center monetization around rewarding human artistry and creativity. We also believe monetizability of music should be determined by human effort and intent, not purely the tools they use.
+That's why today, we want to share our principles for AI, human creativity, and monetization.
+These principles are a set of foundational guidelines that we've developed based on our partnerships and the many policies other members of the industry have adopted. They are shaped with the goal of maintaining a human-centric music ecosystem, and they provide the framework for how we develop products. We believe it’s critical to foster an ecosystem that:
+Centers Human Artistry Above All Else. Every part of the music ecosystem, from the tools people create with to the platforms where fans discover music, should put people first and encourage and reward their creativity. We believe that some AI labeling is good for human artistry, and that transparency measures should reflect the nuanced ways that people make songs with technology.
+Is Adaptable and Holistic. New tools have always changed how people make music. Drum machines and sampling once raised questions about what counted as human artistry – today both are widely used to create music. A song can take shape over many sessions and different tools. For example, an artist might write, arrange, and record a song in a digital audio workstation, then remaster it in Suno to refine how it sounds. Any system that assesses human input should account for that whole creative process and adapt as artists find new ways to make music.
+Strikes a Balance Between Transparency and Protecting Human Artistry. We believe there are often very good reasons for platforms and fans to know when a song was made with very little human input – such as when a single low effort prompt creates an entire song – and think a simple disclosure should be required in those cases. As we make that information more available, it’s also critical to protect artists’ privacy and choice. Artists should be able to decide if and how much they want to reveal about their creative processes.
+Is Shaped Collaboratively by the Entire Music Ecosystem. The music ecosystem is complex. It includes labels, publishers, artists, songwriters, producers, distribution and streaming platforms, AI platforms, and fans. We believe that when all of these parties work collaboratively to tackle these issues, we will make the ecosystem better for everyone.
+In the coming weeks, we will put these principles into action by:
+Introducing Suno Liner Notes: Creators on Suno will be able to create “Liner Notes”: private, read-only links that display the amount of human artistry and effort that went into making a song. Creators can opt-in and decide to share these notes with other platforms, distributors, or collaborators.
+Labeling songs powered by more human creativity: We will give creators on Suno the ability to showcase their artistry and craft. For songs that have a minimum verifiable amount of human creativity, we will give creators the option to apply a human-authored badge.
+Fostering a collaborative ecosystem: Building on the work we already do with our industry partners, we will continue to expand our work with DSPs and other platforms in these areas – especially as we see how effective these initial steps are, and what additional measures can continue to promote human artistry.
+We hope these steps give artists, rightsholders, and platforms a practical way to recognize the human work behind a song. We’ll keep working with everyone to build the best future of music possible and a healthy, vibrant, human-centric ecosystem.
+Read more
+Announcements
+Start Songs with MIDI
+By Team Suno · Nov 4, 2026
+Announcements
+An update to our downloads policy and Terms of Service
+By Team Suno · Aug 10, 2026
+Announcements
+Introducing Spark: Supporting the Next Generation of Independent Artists
+By Paul Sinclair & Rosie Nguyen · Jun 25, 2026
+Product
+V6.1 Models
+Studio
+Visuals
+MCP
+Spin
+Bridge (beta)
+Voices
+Stem Separation
+Remix
+Custom Models
+Pricing
+iOS app ↗
+Android app ↗
+Resources
+Blog
+Release Notes
+Music Library
+AI Music Tools
+Suno Credentials
+Help Center ↗
+Contact Us ↗
+Company
+About
+Careers
+Safety
+© 2027 Suno, Inc. Terms
+Privacy
+Cookie Policy
+Community Guidelines
+Your Privacy Choices
+English
+Products
+Resources
+Pricing
+Careers
+Log in Open App
+Log in Join Suno for free

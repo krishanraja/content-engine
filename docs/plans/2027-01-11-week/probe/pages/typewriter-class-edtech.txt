@@ -1,0 +1,338 @@
+Is AI Saving Teachers Time? Here’s How K–12 Districts Can Tell | EdTech Magazine
+
+ Skip to main content
+
+Become an Insider
+ Sign up today to receive premium content!
+ Sign Up
+
+ MENU
+
+ Log in
+
+ Mobile menu
+
+Topics
+
+States
+
+Features
+
+Tips & Tactics
+
+Video
+
+ConnectIT
+
+Events
+
+More
+
+Search
+
+ Search
+
+ Main menu
+
+Topics
+
+States
+
+Features
+
+Tips & Tactics
+
+Video
+
+ConnectIT
+
+Events
+
+More
+
+Search
+
+Energy & Utilities
+
+Enterprise
+
+Financial Services
+
+Legal
+
+Manufacturing
+
+Nonprofit
+
+Retail
+
+Small Business
+
+Sports & Entertainment
+
+Startups
+
+Trending Now
+
+Artificial Intelligence
+
+Classroom
+
+Cloud
+
+Data Analytics
+
+Data Center
+
+Digital Workspace
+
+Hardware
+
+Internet
+
+Management
+
+Networking
+
+Security
+
+Software
+
+Trending Now
+
+ Artificial Intelligence
+
+The College AI Problem Starts in High School
+
+ Security
+
+School Safety Planning: Moving From Compliance to Culture
+
+ Classroom
+
+Calculating Firsts: A Visual History of Calculators (Timeline)
+
+ About Insider
+
+ E-Rate
+
+ Esports
+
+ News
+
+ Reviews
+
+ Remote Learning
+
+ Report Card
+
+ School Safety
+
+ T.E.A.C.H. Webinars
+
+ Voices
+
+30 K–12 IT Influencers to Follow in 2025
+
+Apr 22 2025
+
+Expand your network with the ed tech leaders making waves today and join us in celebrating a decade of sharing and connecting the top voices in educational technology.
+
+EdTech Magazine
+ Current Issue | Archive
+
+ twitter
+
+ feed
+
+Home»Artificial Intelligence 
+
+ Dec
+ 28
+ 2026
+
+ Artificial Intelligence
+
+Is AI Saving Teachers Time? Here’s How K–12 Districts Can Tell
+
+Districts that have already rolled out AI programs can still look back to determine how the tools are helping teachers save time — and where that time is going.
+
+ by 
+Kellie Escoto
+
+Kellie Escoto is a writer and editor specializing in tech, healthcare, and finance.
+
+ Listen
+ Pause
+
+Many K–12 schools are encouraging their teachers to use artificial intelligence for grading, lesson planning and instruction. They often tout the timesaving value of these tools, which can cut out some of the more repetitive tasks such as filling in forms and reviewing instructional materials.
+
+“I haven’t talked to one district that says AI hasn’t saved time,” says Michael Berardino, senior research analyst for Arizona State University’s Center on Reinventing Public Education. Understanding the time savings is a good start, Berardino says, and being able to point to how that time saved is used for more valuable tasks that support deeper learning can show the real value of teachers’ AI use.
+
+Even schools that didn’t pull baseline data before rolling out an AI initiative can build a before-and-after picture from records and teacher input, then use that to decide whether to renew, adjust or grow their AI program.
+
+Click the banner below to see how a Texas school district built a scalable path for AI adoption.
+
+The Challenge of Reporting AI Efficiency
+
+Despite encouraging teachers to use AI to save time, districts often struggle to prove just how well it’s working. The trouble starts with the evidence itself. Early-adopter districts usually base their efficiency gains on teacher-reported estimates or small pilots. “The evaluation systems are just not that robust,” Berardino says.
+
+AI tool sprawl adds another challenge. Teachers might use Gemini, Claude, Copilot and ChatGPT for different purposes, and usage is typically tracked by tool, not by each teacher’s aggregate tool use. AI is also built into many tools teachers use, often without even realizing it, such as Grammarly. 
+
+“It’s getting harder to attribute time savings to one specific tool as AI gets more embedded across every tool teachers use,” Berardino says.
+
+Even industry research relies heavily on user recall. Gallup used self-reported data from teachers to find that those who use AI weekly believe they’re saving nearly six hours per week, which adds up to about six weeks per school year.
+
+Hours saved are just the first half of the question. Without a baseline, districts can’t say how much time was saved or where that time was spent.
+
+“Saving hours is great, but is that filling in for something else?” Berardino asks. “What matters to schools is how they’re using that time, how it’s being used to pursue a larger instructional goal.” 
+
+How Schools Can Build a Before-and-After Picture
+
+Districts that want to show the value of AI tools for teachers should start by defining their goals. Schools can reconstruct a baseline from records that predate the rollout. Try comparing data from pre-rollout and today from sources that demonstrate time savings, such as:
+
+Individualized education program completion cycle times: Compare days or hours from draft start to IEP finalization. A shorter cycle or fewer extensions are a signal of time saved with AI.
+
+Learning management system time stamps: Compare time stamps for assignment creation and grade entry. If teachers have fewer after-hours time stamps after the rollout, it’s a sign that they’re likely better able to finish their work within normal work hours with help from AI.
+
+AI usage data: Look for sustained use of time-saving features, such as using Microsoft Copilot to customize lessons for students with IEPs or using a Gemini Gem to create a parent-teacher conference schedule.
+
+After-hours stipend and overtime claims: For classified staff, such as paraprofessionals, fewer overtime claims could be a sign that AI is helping them support teachers more efficiently. 
+
+When checking time stamps or completion cycles, compare similar periods (like testing or report card weeks) so data isn’t skewed by comparing weeks that typically bring busier or lighter workloads.
+
+READ MORE: See three ways districts are using AI across disciplines.
+
+Bring in Teachers’ Voices With a Survey
+
+Most early-adopter districts are adding teacher insights to their usage data to get a clearer picture of how workloads change and where teachers are spending saved time. A teacher survey can ask directly which tools teachers are using and how much time they’re saving. Keep it brief and anonymous, and ask for an honest comparison:
+
+Time per task before using AI (for example, lesson prep, grading, parent communication, IEP work or reporting) and how long those tasks typically take now
+
+After-hours and weekend work in a typical week, before after AI
+
+How time saved is being used
+
+How work quality has changed (improved, declined or stayed the same) since using AI
+
+Surveys should be sent out regularly, not just at the end of the year. Focus groups can tap into heavy users’ insights and get more detailed information on how lighter users feel that AI programs could be improved to better support them and encourage adoption.
+
+How the Story Helps Districts Make Decisions
+
+The usage data and teacher survey results can tell the story of how a district’s current AI program is working and help it decide where to go next. If tools are clearly improving teacher efficiency and they’re reinvesting that time in classroom engagement or student enrichment, renewal makes sense. If results are uneven or unclear, it may be time to revisit the program, perhaps with training or clearer policies to improve adoption. Berardino also says that some districts he works decide to change or wind down their program based on data.
+
+“They use it for a year, and they see that instruction isn’t moving in the direction they wanted it to move,” he says. “They can use that information to make the decision to change tools or not push a certain tool anymore.”
+
+This is a good time for districts to take a hard look at how their AI programs are doing, Berardino says. “Three years ago, it was just this onslaught of AI, and people adopted tools because they felt like they had to,” he says. “Now, we can do it much more intentionally and use data to see how they’re reaching goals.”
+
+ Maskot/Getty Images
+
+More On
+
+ Classroom
+
+ Personalized Learning
+
+ Management
+
+ Return on Investment
+
+Related Articles
+
+ Management
+
+ A Practical Guide to Retaining K–12 IT Talent
+
+ Classroom
+
+ Why Classroom Hardware Should Be Part of the AI Conversation
+
+ Management
+
+ How Technology Can Support Creativity and Critical Thinking in the K–12 Classroom
+
+ Close
+
+New Research from CDW Explores AI and Cybersecurity
+
+Learn how AI is helping IT teams manage risk and improve resilience.
+
+ Get the Report
+
+Latest Articles
+
+5 Ways K–12 Districts Can Avoid Making Mistakes in Multicloud Environments
+
+Is AI Saving Teachers Time? Here’s How K–12 Districts Can Tell
+
+A Practical Guide to Retaining K–12 IT Talent
+
+FCC E-Rate Program Review: What Happened, and What Schools Should Do Next
+
+Cloud
+
+ 5 Ways K–12 Districts Can Avoid Making Mistakes in Multicloud Environments
+
+Management
+
+ A Practical Guide to Retaining K–12 IT Talent
+
+Trending Now
+
+The College AI Problem Starts in High School
+
+School Safety Planning: Moving From Compliance to Culture
+
+Calculating Firsts: A Visual History of Calculators (Timeline)
+
+When Teachers and Students Work With AI, More Friction Is Better
+
+EdTech
+ Technology Solutions That Drive Business
+
+About Us
+
+Contact Us
+
+Privacy
+
+Terms & Conditions
+
+Site Map
+
+ EdTech:
+
+ CDW:
+
+Visit Some Of Our Other Technology Websites:
+
+ BizTech
+
+ FedTech
+
+ StateTech
+
+ HealthTech
+
+Research Everything IT
+
+Tap into practical IT advice from CDW experts
+ Visit the Research Hub
+
+ Get EdTech 
+in your Inbox Browse Email 
+Archives
+
+ Subscribe to 
+EdTech Magazine
+ Browse Magazine 
+Archives
+
+ EdTech:
+
+ CDW:
+
+ Back To Top
+
+Copyright © 2026 CDW LLC 200 N. Milwaukee Avenue, Vernon Hills, IL 60061
+Do Not Sell My Personal Information

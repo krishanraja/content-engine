@@ -1,0 +1,205 @@
+Playstation Privacy Policy Lists Seven Choices for UK Players, but None Specifically Covers AI Training | IBTimes UK 
+INTERNATIONAL BUSINESS TIMES
+uk
+ Newsletter 
+My account
+Log Out
+Jan 02, 8:55 PM GMT
+World
+UK News
+Markets
+Business
+SME
+Personal Finance
+Tech
+Entertainment
+Lifestyle
+Reviews
+ Newsletter
+My account
+Log Out
+UK Edition
+World
+UK News
+Markets
+Business
+ - Retail
+ - Hospitality
+ - Healthcare
+ - Electrification of Auto
+ - Finance & Banking
+ - Cybersecurity
+ - Artificial Intelligence
+ - New Cities
+ - Education
+ - esport
+ - Healthcare
+SME
+Personal Finance
+Tech
+Entertainment
+Lifestyle
+Reviews
+Listings & More
+Newsletter
+Fintech
+Shopping and Sponsored
+Latest News
+Most Popular News
+Trending
+Sports
+Industry Reports
+Editions
+Australia Edition
+India Edition
+Singapore Edition
+United Kingdom
+United States
+Newsletter
+Follow Us
+Editions
+Australia Edition
+India Edition
+Singapore Edition
+United Kingdom
+United States
+ARTIFICIAL INTELLIGENCE
+Technology
+Artificial Intelligence
+Playstation Privacy Policy Lists Seven Choices for UK Players, but None Specifically Covers AI Training
+The company's UK privacy settings offer no dedicated AI-training opt-out, while the policy does not specify which player data could be used
+By
+ Benjamin Tulingin 
+Published 28 December 2026, 7:39 PM GMT
+Share on Facebook
+Share on Twitter
+Share on LinkedIn
+Share on Reddit
+Share on Flipboard Share on Pocket
+Sony’s PlayStation Privacy Policy lists seven privacy choices for players, although none specifically addresses AI training
+Branden Skeli/Unsplash
+Sony's PlayStation Privacy Policy, which took effect on 29 September, lists seven privacy choices for UK players, but none specifically covers AI training. Sony says it may use players' personal information to train artificial intelligence models.
+Sony Interactive Entertainment emailed players around Christmas to explain the policy and said they did not need to take any action, TechSpot reported. The policy had already been in force for almost three months by the time the emails were sent, according to TechSpot and PlayStation LifeStyle.
+In an extract published by PlayStation LifeStyle, Sony referred to using personal information to develop 'AI-powered tools and capabilities'.
+The policy goes further. In the section explaining how Sony operates its services, the company expressly mentions 'developing and training artificial intelligence and machine learning models'.
+Sony does not specify which information it would use for training or whether it has started using player data for that purpose.
+What the Seven PlayStation Privacy Settings Control
+On a PlayStation 5, players can choose how much information Sony collects from the console. They can allow full data collection or select Limited Data, which restricts collection to information Sony says it needs to provide its services.
+The policy does not say whether selecting Limited Data prevents Sony from using the information it continues to collect to train AI models.
+The 'Your Choices and Rights' section lists separate controls for personalised advertisements and personalised purchase recommendations.
+Even with personalised recommendations switched off, Sony says it still makes small adjustments to what players see. For example, the PlayStation Store may avoid suggesting games a player already owns.
+Players can choose whether to receive marketing emails and push notifications. They can also decide whether to share personal information, such as their name, friends list and activities, with other users. A separate control covers sharing content such as gameplay videos.
+The seventh choice concerns voice data collection. Players can decide whether Sony collects voice transcripts to improve its Chat Transcription feature. This setting covers written transcripts and excludes spoken audio.
+Read more
+'Can We Not Start a New War, Please': Rand Paul Warns Trump as Democrats Also Oppose Military Action in Cuba
+Vodafone Emails Thousands of Customers Five Days After Detecting Cyberattack: What You Need To Know
+'None of It Is Me': Doja Cat Releases Girljunk Mixtape Six Months After Disputing Purported Song Leaks
+King Charles Warns of Ai's Potential for 'Great Harm' in Christmas Speech Watched by 3.6 Million on BBC
+What Sony Can Collect When Players Go Offline
+A PlayStation console can store details of an offline game session. Sony says it may collect that information the next time the console connects to the internet.
+Sony lists trophies, scores and rankings among the information it may collect from online and offline play. It also says it may record what appears on screen, including how players navigate menus and what they do in a game.
+For players signed in to their accounts, Sony may collect PlayStation Store purchase details and the contents of messages they send and receive. However, the policy does not identify any of these specific records as material used for AI training.
+Can UK Playstation Players Object To AI Training?
+An addendum covering the UK, the European Economic Area and Switzerland sets out data-protection rights that players can exercise separately from their account settings.
+Sony says players have the right to object to the processing of their personal information in certain circumstances. It gives direct marketing as an example. The addendum also provides a conditional right to restrict processing, but does not explain whether either right would prevent Sony from using a player's data for AI training.
+Sony directs UK players who want to exercise their data-protection rights to its online data request form. To download a copy of key personal information Sony holds about them, players can sign in and open Account Settings. From there, they can select Privacy Settings and then Data Access Requests.
+Writer's pick
+Blasts Shake Kyiv: Russian Strikes Kill One and Injure 13 After Christmas Ceasefire Ends, Disrupt Power
+Greenland's PM Says He Feared US Troops Might Seize Him After Trump Ordered Raid on Nicolás Maduro
+Timothée Chalamet SNL AI Safety Plea Includes F-Bomb as He Warns 'We Don't All Want To F***Ing Die'
+Avengers: Doomsday CinemaScore Hits Franchise Low With B After Four Straight A or A+ Grades From Audiences
+© Copyright IBTimes 2026. All rights reserved.
+Request a Correction
+Editorial Guidelines
+Latest in Artificial Intelligence
+1
+New York's AI Safety Law Takes Effect, Requiring Frontier Firms To Report Incidents Within 72 Hours
+2
+'This Is a National Emergency': Bernie Sanders Demands AI Pause as US Agencies Accelerate Encryption Fix
+3
+Maye Musk Accuses Media of Being 'Hateful and Dishonest' About Elon Musk and His Companies for 20 Years
+4
+Meta AI Chief Alexandr Wang Apologises After Saying 'Humans Are So Stupid' During Private AI Discussion
+5
+Bill Ackman Says Going 'DEFCON 1' Now Is the Only Way to 'Defeat' the Escalating Global AI Security Threat
+Featured Artificial Intelligence
+1
+Why Connected Data Matters for AI in Healthcare and Life Sciences
+2
+The Rise of Virtual Influencers: How AI Is Reshaping Digital Marketing and Online Culture
+3
+How AI Image Generators Are Transforming Digital Creativity and Redefining Visual Production
+4
+At WOMBO, Cloud Efficiency Became Part of Talha Atta's Product Work
+5
+Kazakhstan Builds Hospitals and AI Data Centres in 2027 Infrastructure Push
+MOST POPULAR IN Artificial Intelligence
+1
+Reddit CEO Steve Huffman's Message to Students Worried About AI: 'I Personally Think There Will Be More Jobs'
+2
+AI Model's Viral 2027 Predictions Include Alien Confirmation, Government Shutdown and SpaceX-Tesla Deal
+3
+'Dumb and Wrong': Meta AI Chief Alexandr Wang Scrambles to Apologise After Leaked 'Retard' Remark Sparks Outrage
+4
+Meta AI Chief Alexandr Wang Apologises After Saying 'Humans Are So Stupid' During Private AI Discussion
+5
+Elon Musk's SpaceX Engineers Reportedly Used Anthropic's AI to Secretly Train Grok for Over a Year
+6
+Meta AI Chief Alexandr Wang Apologises for Language Used at Private Retreat: 'Totally Dumb and Wrong'
+7
+'This Is a National Emergency': Bernie Sanders Demands AI Pause as US Agencies Accelerate Encryption Fix
+IBT VIDEO
+NEWS
+World 
+UK News 
+Markets 
+Business 
+SME 
+Personal Finance 
+Technology 
+Entertainment 
+Lifestyle 
+Sports 
+Reviews 
+Featured
+E-retail 
+Hospitality 
+Healthcare 
+Electrification of Auto 
+Finance 
+Cybersecurity 
+Artificial intelligence 
+Women in business 
+esports 
+New Cities 
+Fintech 
+Industry Reports 
+ABOUT
+About us 
+Contact us 
+Terms & Conditions 
+Privacy Policy 
+Cookie Policy 
+Corrections 
+Editorial Guidelines 
+Fact-Check Policy 
+EDITIONS
+Australia 
+India 
+Singapore 
+United Kingdom 
+United States 
+FOLLOW US
+Facebook
+X
+LinkedIn
+Flipboard
+YouTube
+TikTok
+Instagram
+Threads
+WhatsApp
+Google News
+Reddit
+RSS
+© Copyright 2027 IBTimes LLC. All Rights Reserved.

@@ -1,0 +1,186 @@
+GamesRadar News - Steam AI disclosures are up nearly 500% in 2 years, and most games never crack 10 concurrent players - Steam News
+
+ Sign in 
+
+ Store 
+
+ Home 
+
+ Discovery Queue 
+
+ Wishlist 
+
+ Points Shop 
+
+ News 
+
+ Charts 
+
+ Community 
+
+ Home 
+
+ Discussions 
+
+ Workshop 
+
+ Market 
+
+ Broadcasts 
+
+ About 
+
+ Support 
+
+ Change language 
+
+ Get the Steam Mobile App
+
+ View desktop website 
+
+ © Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries. 
+ Privacy Policy
+  |  Legal
+  |  Accessibility
+  |  Steam Subscriber Agreement
+  |  Refunds
+  |  Cookies
+
+ STORE 
+
+ Home 
+
+ Discovery Queue 
+
+ Wishlist 
+
+ Points Shop 
+
+ News 
+
+ Charts 
+
+ COMMUNITY 
+
+ Home 
+
+ Discussions 
+
+ Workshop 
+
+ Market 
+
+ Broadcasts 
+
+ About 
+
+ SUPPORT 
+
+ Install Steam 
+
+ sign in
+  | 
+ language
+
+ 简体中文 (Simplified Chinese) 
+
+ 繁體中文 (Traditional Chinese) 
+
+ 日本語 (Japanese) 
+
+ 한국어 (Korean) 
+
+ ไทย (Thai) 
+
+ Bahasa Indonesia (Indonesian) 
+
+ Bahasa Melayu (Malay) BETA
+
+ Български (Bulgarian) 
+
+ Čeština (Czech) 
+
+ Dansk (Danish) 
+
+ Deutsch (German) 
+
+ Español - España (Spanish - Spain) 
+
+ Español - Latinoamérica (Spanish - Latin America) 
+
+ Ελληνικά (Greek) 
+
+ Français (French) 
+
+ Italiano (Italian) 
+
+ Magyar (Hungarian) 
+
+ Nederlands (Dutch) 
+
+ Norsk (Norwegian) 
+
+ Polski (Polish) 
+
+ Português (Portuguese - Portugal) 
+
+ Português - Brasil (Portuguese - Brazil) 
+
+ Română (Romanian) 
+
+ Русский (Russian) 
+
+ Suomi (Finnish) 
+
+ Svenska (Swedish) 
+
+ Türkçe (Turkish) 
+
+ Tiếng Việt (Vietnamese) 
+
+ Українська (Ukrainian) 
+ Report a translation problem
+TITLE: Steam AI disclosures are up nearly 500% in 2 years, and most games never crack 10 concurrent players
+DATE: 2026-12-01
+
+https://cdn.mos.cms.futurecdn.net/NPpMr4xqLXHhSvo7Me22zY-1920-80.jpg
+ It was already difficult to navigate Steam's new release list when the store was merely filled with asset flips stitched together by hand, but now that AI is here, the problem is getting much worse. Valve is taking steps to manage the historic flood of games, but it still hasn't acknowledged the AI slopification of Steam directly.
+
+ Steam introduced AI content disclosures in 2024, and as 
+SteamDB
+ shows, 2,215 of 18,409 games released that year made use of that disclosure. In 2025, 4,677 of 21,170 had AI warnings. In 2026, we've already got 12,311 AI disclosures on 29,554 games.
+
+ That means over 41% of Steam games in 2026 have AI disclosures, up from 12% in 2024. The jump from 2,215 to 12,311 AI-disclosed games marks a 455% increase in just two years. And that's just the games that actually disclosed their AI use. 
+
+ It would be a stretch to call every game with an AI disclosure "slop" when their number includes heavy hitters like Crimson Desert, Arc Raiders, and NBA 2K27. But the reality is that the vast majority of AI-driven games are being released to an audience of nobody.
+
+ "Of the 11,127 games, demos, and DLC that launched on Steam last month, only 1,925 (around 17%) managed to get over 10 players at the same time (concurrent players, or CCUs)," according to a 
+post from Alinea Analytics
+. "The other 83% couldn’t get over 10 CCUs."
+
+https://cdn.mos.cms.futurecdn.net/D7Q4p44SNTDgUMeASDHj68-1920-80.jpg
+
+(Image credit: Pearl Abyss)
+ That does, at least, mean that low-effort AI slop isn't stealing much attention (or revenue) from more notable Steam releases, but we've already seen how their mere existence is causing problems for Valve and devs alike. Steam's review process can't keep up with all these new releases, and the queue is so backed up that 
+devs are being forced to delay their games and derail their marketing plans
+.
+
+ Valve has acknowledged that the 
+flood of new releases is a problem
+, and one it's working to solve – though 
+Steam Next Fest is a major casualty in the meantime
+. But Valve's solutions are, in effect, merely proposals to throw more people and algorithms at the problem.
+
+ It's impossible to ignore AI's effect on the Steam release calendar, but Valve only seems interested in dealing with the symptoms, not the problem itself. An outright ban on AI-generated content would certainly be unrealistic, especially since that would drive many developers to simply lie about their AI use. And trying to find some middle ground would effectively guarantee that 
+everyone
+ would be equally mad about the solution.
+
+ But hey, Valve decided years ago that its solution to Steam's curation platform would, simply, be no curation at all beyond automated recommendation algorithms, so it at least remains dedicated to the principal. (Except when receiving pressure from 
+payment processors
+, of course.) But with 
+AI now showing up to simply clone the work of human devs
+, the problem might be bigger than Valve is willing to admit.
+
+Probably Stolen publisher CEO tells game devs not to stress about AI clones "because game feel is impossible to copy"
+
+

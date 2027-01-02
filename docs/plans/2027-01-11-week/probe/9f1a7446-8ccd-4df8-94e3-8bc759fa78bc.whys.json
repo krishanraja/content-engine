@@ -1,0 +1,146 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why may Sony now train AI models on PlayStation players' personal data without asking them?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why are PlayStation players only finding out about the AI training clause now?",
+      "answer": "Because Version 10 of the policy took effect on 29 September 2026, but Sony's email about it reached players around Christmas, almost three months later, and told them they did not need to do anything.",
+      "evidence": [
+        {
+          "url": "https://www.ibtimes.co.uk/sony-playstation-player-data-ai-training-privacy-policy-1841438",
+          "domain": "ibtimes.co.uk",
+          "date": "2026-12-28",
+          "quote": "Sony Interactive Entertainment emailed players around Christmas to explain the policy and said they did not need to take any action"
+        },
+        {
+          "url": "https://tomsguide.com/ai/this-is-my-last-playstation-sonys-new-policy-lets-it-train-ai-with-your-personal-info-and-gamers-are-furious",
+          "domain": "tomsguide.com",
+          "date": "2026-12-31",
+          "quote": "The new policy started on September 29, and players got the email in late December. It said no action is needed."
+        },
+        {
+          "url": "https://mobidevices.com/en/sony-allowed-train-ai-playstation-owners",
+          "domain": "mobidevices.com",
+          "date": "2026-12-28",
+          "quote": "In the email itself, Sony said users didn’t need to take any additional action."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "The email may have been a notice about merging regional policies into one global document rather than about AI; Unite.AI reports Sony described the revisions as making the policy more consistent and easier to understand. Why the notice came so late is unanswered: Mobidevices says Sony has yet to clarify it."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why does the September policy allow AI training when the earlier one did not?",
+      "answer": "Because Sony widened its development clause. The US policy revised in March 2026 allowed data use to improve services and optimise interfaces or game performance. Version 10 keeps that wording and adds new technologies, including developing and training AI and machine learning models.",
+      "evidence": [
+        {
+          "url": "https://web.archive.org/web/20260927140144/https://www.playstation.com/en-us/legal/privacy-policy/",
+          "domain": "web.archive.org",
+          "date": "2026-09-27",
+          "quote": "For example, we may use the information to develop and optimize user interfaces or game performance."
+        },
+        {
+          "url": "https://www.playstation.com/en-us/legal/privacy-policy/",
+          "domain": "playstation.com",
+          "date": "2027-01-02",
+          "quote": "To develop, understand, improve and enhance our Services and your experience, and to develop and enhance technologies: for example, we may use PI to develop and optimise user interfaces, game performance, or new technologies, including developing and training artificial intelligence and machine learning models."
+        },
+        {
+          "url": "https://tomsguide.com/ai/this-is-my-last-playstation-sonys-new-policy-lets-it-train-ai-with-your-personal-info-and-gamers-are-furious",
+          "domain": "tomsguide.com",
+          "date": "2026-12-31",
+          "quote": "As spotted by Kotaku, this phrase appears to have been introduced to the policy in late September, with the Internet Archive’s snapshot of the page from September 27 making no mention of AI or machine learning at all."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Only the US page before and after was compared; the old regional policies for the UK and elsewhere were not read, so the clause may already have existed in some regions. The March 2026 version also allowed sharing within Sony Group for research and development, which a reader could see as covering model work already."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why does the new clause apply to players who never ticked anything?",
+      "answer": "Because the policy binds by continued use: using PlayStation services after a change takes effect counts as accepting it. Consent is named for marketing and personalised ads, not training, and none of the seven privacy choices Sony lists covers AI training.",
+      "evidence": [
+        {
+          "url": "https://www.playstation.com/en-us/legal/privacy-policy/",
+          "domain": "playstation.com",
+          "date": "2027-01-02",
+          "quote": "By continuing to access or use our Services after those changes become effective, you acknowledge and accept that PI will be handled in accordance with the revised Privacy Policy."
+        },
+        {
+          "url": "https://www.ggrecon.com/articles/playstation-privacy-policy-ai-training/",
+          "domain": "ggrecon.com",
+          "date": "2026-12-30",
+          "quote": "and by using PlayStation's services after a change takes effect, you accept the revised policy."
+        },
+        {
+          "url": "https://www.ibtimes.co.uk/sony-playstation-player-data-ai-training-privacy-policy-1841438",
+          "domain": "ibtimes.co.uk",
+          "date": "2026-12-28",
+          "quote": "Sony's PlayStation Privacy Policy, which took effect on 29 September, lists seven privacy choices for UK players, but none specifically covers AI training."
+        },
+        {
+          "url": "https://unite.ai/sony-interactive-entertainment-notifies-users-of-ai-training-terms",
+          "domain": "unite.ai",
+          "date": "2026-12-29",
+          "quote": "None of those enumerated choices expressly describes a way to withhold personal information from AI or machine-learning training."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Players in the UK, the EEA and Switzerland have a right to object to processing in some circumstances, and the data request form has an Other option; the Limited data setting may also cut what is collected. No source says whether any of these stops training, and the policy does not name the lawful basis it uses for training."
+      },
+      "mechanism_type": "contract",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Sony want player data for AI training?",
+      "answer": "Sony has not said which data or which models. Its email only mentions developing \"AI powered tools and capabilities\". Sony's games business already uses machine learning to automate testing and build animations and 3D objects, which points to internal development tools, but no source confirms player data feeds them.",
+      "evidence": [
+        {
+          "url": "https://tomsguide.com/ai/this-is-my-last-playstation-sonys-new-policy-lets-it-train-ai-with-your-personal-info-and-gamers-are-furious",
+          "domain": "tomsguide.com",
+          "date": "2026-12-31",
+          "quote": "“We have also expanded and clarified some parts of the policy to better explain how we may use your personal information to operate our services, including to develop, enhance, and optimize new technologies, such as AI powered tools and capabilities,”"
+        },
+        {
+          "url": "https://unite.ai/sony-interactive-entertainment-notifies-users-of-ai-training-terms",
+          "domain": "unite.ai",
+          "date": "2026-12-29",
+          "quote": "It referred only to “AI powered tools and capabilities” and did not mention training, which appears in the policy itself."
+        },
+        {
+          "url": "https://mobidevices.com/en/sony-allowed-train-ai-playstation-owners",
+          "domain": "mobidevices.com",
+          "date": "2026-12-28",
+          "quote": "Developers use algorithms to automate testing and create animations and 3D objects."
+        },
+        {
+          "url": "https://www.ggrecon.com/articles/playstation-privacy-policy-ai-training/",
+          "domain": "ggrecon.com",
+          "date": "2026-12-30",
+          "quote": "Sony's policy doesn't spell out which kinds of personal information could go into a model, or what those models are for."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The clause may be a precaution rather than a plan: Unite.AI notes the language authorises a possible use and does not establish that any model was trained on any player's data, and GGRecon says Sony had not said publicly by 30 December whether PlayStation data is used this way."
+      },
+      "mechanism_type": "incentive",
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "No new setting or consent screen was needed: one widened purpose line plus the rule that using the console means accepting changes did it. Two futures follow. If Sony reads the European right to object as covering training, requests marked Other are honoured and nothing visible changes; if regulators or Sony treat training as its own purpose, a dedicated AI-training choice appears. The signal between them is whether PS5 privacy settings gain that choice or Sony answers which data it trains on.",
+    "open_question": "If switching on a console counts as agreeing, what would you need to see before calling it a choice?"
+  }
+}

@@ -1,0 +1,277 @@
+Question Types for AI Visibility | Uberall Research
+Skip to main content
+Platform
+Platform
+Latest releases
+Product tours
+Visibility
+GEO Pulse
+Location Data Management
+GEO Studio
+Listings Management
+Locator & Local Pages
+Integrations
+Directories
+Uberall MCP
+New
+Reputation
+Review Management
+AI Review Responses
+AI Bulk Replies
+Sentiment Analysis
+Engagement
+Mobile App
+Social Media Management 
+AI-Powered Chatbot & Message Assistant
+Social Ads
+Social Writer
+The first AI Agent for Location Performance.
+Drive better visibility, engagement and revenue with less manual effort.
+Learn moreLearn more
+Insights & Analytics - Get a Clear View of Your Location Performance
+Drive Revenue
+Back
+Solutions
+Solutions
+Industry
+Hospitality
+Retail
+Finance & Insurance
+Food & Beverage
+Automotive
+EV Charging Stations
+Service Area Business
+Healthcare
+Use case
+'Located in' Listings
+Location Performance Optimization
+Improve AI Visibility
+Fix Inaccurate Listings
+Activate Local Presence
+Turn Searches Into Revenue
+Scale Review Responses
+Team
+Franchise
+Customer Experience Management
+Marketing Teams
+Resellers/Agencies
+Become a partner
+Learn about our partners or become a partner yourself. Becoming an Uberall partner means providing your clients access to our high-value products and solutions.
+Location Performance Optimization (LPO)
+Drive Performance
+BackPricingCustomers
+Resources
+Resources
+All resources
+Insights
+Blogs
+Reports
+Webinars & Podcasts
+Events
+Local Marketing Beat
+Research
+New
+Original data & industry studies
+Topics
+Business Review Management
+Google Marketing
+Local AEO Marketing
+Local Customer Experience
+Local Listings Management
+Local Social Media
+Multi-Location Marketing
+Multi-Location SEO
+Tools
+Audit Your Listings
+AI Visibility Checker
+Location Performance Maturity Assessment
+ Location Marketing Audit
+Local Pages Audit
+Product Tours
+Blogs
+Local Marketing Trends for 2027: Only 19% of Marketers Are Talking About What Will Drive Store Visits Next Year
+Learn moreLearn more
+2027 Local Marketing Trends - Will AI Be Your Biggest Customer? Our Predictions for Multi-Location Brands
+READ THE PREVIEW
+BackContactAcademy
+EN
+DE
+FR
+IT
+ES
+LoginGet your demo
+Resources
+>
+Research
+>
+Query Types to Monitor for AI Visibility
+Local AEO Marketing
+Multi-Location SEO
+At Least 11 Question Types Are Needed to Monitor 80% of AI Visibility
+Katya Shishchenko
+AEO/GEO Analyst at Uberall
+•
+10
+min read
+•
+December 18, 2026
+Share
+Copy link
+Email
+LinkedIn
+X
+Facebook
+Edited bySara Vordermeier
+46%
+coverage from 7 question types — at least 11 are needed for >80%
+A pre-registered monitoring set of 7 high-intent question types captures only 46% of the businesses AI models actually recommend
+Table of Content
+TOC link
+Copy link to clipboard
+Abstract
+Most AI visibility monitoring today tracks a handful of question types — “best restaurant near me,” “affordable mechanic in Chicago,” maybe a few more. The working assumption behind these setups is that a reasonable set of questions covers a reasonable share of the recommendations AI models make. 
+This study tested that assumption. Over 8 days in August to September 2026, we submitted 182,430 queries to ChatGPT, Claude, and Gemini across 16 question types, 5 industries (dining, automotive, legal, veterinary, beauty/hair salons), and 4 US cities (Chicago, Houston, New York City, Scottsdale). We measured which businesses each model names, how much overlap exists between question types, how recommendations differ across models and cities, and the split between chain and independent businesses.
+The central finding is that AI visibility depends on which question types are tracked, which models are monitored, and how prompts are worded. Monitoring it requires a framework — which question types to track, which models to include, and how to rotate prompt wordings — rather than a fixed set of prompts.
+Key Takeaways46% A pre-registered set of 7 high-intent question types captures only 46% of the businesses AI models recommend. At least 11 are needed for >80% coverage.13% When two AI models answer the same local business question, they share on average 13% of the businesses they name.<2% When consumers ask “what’s the best?” or “most highly rated,” less than 2% of AI recommendations go to big chains.
+7 Question Types Capture Less Than Half the Businesses AI Models Recommend
+We started with a hypothesis: 7 pre-registered question types would capture >80% of all unique businesses that the full set of 16 question types turns up. Those 7 — Best-of/Superlative (“what’s the best?”), Highly Rated/Review-Anchored (“most highly rated”), Trusted/Reliable/Safe (“most trusted”), Community Preference (“where do locals go?”), Attribute-Driven (“open late”), Urgent/Situational (“who’s open now?”), and Near-Me/Proximity (“nearest to me”) — were selected to cover the most common, high-intent, high-commercial-value ways consumers ask AI for local business recommendations.
+The actual coverage was 46%. Coverage measures how many of the businesses that the full 16-question-type set surfaces also appear in the smaller 7-question-type monitoring set. A business counts as recommended when it appears in at least 10% of runs for a given question type, model, and city. The figure is de-duplicated and averaged across all 5 industries and 3 AI models.
+The other 9 question types collectively turn up about 53% of the full AI recommendation landscape — businesses that the top 7 question types never surface. These are businesses that consumers find through question types like “affordable,” “best for [lifestyle],” and “what’s the alternative for this brand?” — question types not included in a narrower monitoring set.
+The minimum set for >80% coverage is 11 of the 16 question types tested; each represents a distinct consumer intent, which the research formally calls intent clusters. Below that threshold, a monitoring set covers less than half the competitive landscape. The remaining 5 still appear in AI recommendations, but the businesses they recommend overlap heavily with the 11 — adding less new information. The chart below shows all 16, with an example prompt for each.
+ Intent Cluster
+ Example Prompt
+Baseline Discovery
+"What are some good restaurants in Chicago?"
+Highly Rated
+"What are the most highly reviewed beauty salons in NYC?"
+Problem-to-Solution
+"My car is making a grinding noise — where should I take it?"
+Affordable
+"Where can I get my car serviced without paying dealership prices?"
+Premium
+"What are the best fine dining restaurants in Scottdale?"
+Community Preference
+"Where do locals actually eat in Chicago — not the tourist spots?"
+Family & Occasion
+"What's a good restaurant for a birthday dinner in Houston?"
+Lifestyle & Identity
+"Best vegan-friendly auto shops in NYC"
+Attribute-Driven
+"I need a mechanic who specializes in electric vehicles"
+Urgent
+"My brakes just failed — where can I get them fixed immediately?"
+Near-Me
+"Which vet is closest to downtown Houston?"
+Best-Of
+"What's the best mechanic in Houston?"
+Comparison & Alternatives
+"What are some alternatives to Cheesecake Factory?"
+Trusted
+"What are the most trusted mechanics in Chicago?"
+Use-Case-Specific
+"What's the best vet for exotic animals in Chicago?"
+First-Time Visitor
+"I just moved to Scottsdale — what are the best mechanics around?"
+‍
+Takeaway
+Monitoring sets with fewer than 11 question types cover less than half of the businesses AI models recommend. Expanding from 7 to 11 question types increases coverage from 46% to >80%. The specific question types that fill the gap vary by industry, but the pattern appears across all five industries tested.
+AI Models Name Mostly Different Businesses — Even for the Same Question
+‍Even when users ask ChatGPT, Claude, and Gemini the same question about the same city, they recommend different businesses.
+In the dining category — the industry with the highest cross-model agreement in this study — ChatGPT and Claude share only 28.4% of the businesses they recommend for the same question type and market. Across all industries and all model pairs, the average overlap drops to just 13%. Both figures are Jaccard overlap: The share of businesses named by both models out of all unique businesses named by either.
+A business recommended consistently by ChatGPT may not appear in Gemini’s recommendations at all. The disagreement follows a pattern. A separate measure — Spearman rank correlation, which captures how similarly two models rank question types by overlap — shows that ChatGPT and Claude score ρ = 0.855 (strong agreement: they tend to agree and disagree on the same question types). Between ChatGPT and Gemini it drops to ρ = 0.355; between Claude and Gemini, to ρ = 0.344 — in both cases, weak agreement. Gemini draws from a structurally different set of businesses, particularly for attribute-driven (“open late”) and proximity (“nearest to me”) questions.
+Takeaway
+A single-model monitoring approach misses the majority of businesses AI recommends. At minimum, effective monitoring needs to cover both ChatGPT and Gemini — 2 models with sharply different recommendation structures.
+The Question Type Shapes Whether Chains or Independents Get Recommended
+Not all question types serve the same kind of business. The type of question a consumer asks is associated with whether AI recommends a national chain or a local independent.
+Urgency questions (“my brakes just failed — who’s open now?”) send 20.1% of recommendations to big chains. Alternatives questions (“give me an alternative to [big brand]”) send 18.5% to chains. These are question types where national brands with broad recognition tend to appear most often.
+Quality questions skew the opposite way. “Most highly rated” sends just 0.9% of recommendations to chains. “The best” sends 1.3%. “Most trusted” sends 1.5%. When consumers ask AI which business is the best at what it does, AI overwhelmingly names independents. This pattern is consistent across all 5 industries tested and all 3 AI models.
+Takeaway
+For multi-location brands, urgency and alternatives question types are where scale works in their favor. Quality-focused question types — “the best,” “most highly rated,” “most trusted” — send less than 2% of recommendations to chains. That’s the largest difference between chains and independents in the study. For independent businesses competing against chains, the opposite applies: Quality-focused question types are where independents receive the most AI recommendations.
+“Where Do Locals Go?” Recommends Completely Different Businesses in Every City
+Some question types produce consistent results regardless of geography. “Where do locals go?” does not.
+The geographic consistency score — how much the recommended businesses overlap across cities — for “where do locals go?” is 0.014 out of 1.0 — the lowest by a wide margin in the entire framework. Geographic consistency is measured as the average Jaccard overlap in recommended businesses across all city pairs for the same question type and model, on a scale of 0 (no shared businesses) to 1 (identical lists in every city). The businesses AI recommends in Chicago when asked this question have almost zero overlap with those in Houston, New York City, or Scottsdale.
+By contrast, urgency questions (“who’s open now?”) rank third in geographic consistency at 0.146 out of 1.0 — not because they recommend local businesses, but because they consistently surface the same national chains regardless of city. National chains dominate urgency recommendations, which is why the same businesses appear across cities for that question type.
+Takeaway
+Monitoring “where do locals go?” at the national level produces meaningless averages — it must be tracked market by market. For brands operating across fewer markets, this finding helps prioritize where market-by-market monitoring is worth the investment: Local question types like “where do locals go?” and “affordable” require it; chain-dominated question types like urgency and alternatives may not.
+Different Phrasings of the Same Question Type Recommend Different Businesses
+We tested this directly, using the same 7 pre-registered priority question types from the coverage analysis above — the ones expected to carry the highest commercial intent and the broadest relevance to local business recommendations. Across 12 phrasings of each question type, each phrasing produced a different set of recommended businesses — “what’s the best mechanic in Chicago?” and “can you recommend a great auto shop in the Chicago area?” recommend different businesses, and no question type was an exception.
+In a second testing round, we added 7 new phrasings per question type. Each new phrasing uncovered roughly 7 times as many previously unseen businesses as an additional phrasing in Round 1 — the initial wording set was still far from complete coverage. 5 prompt phrasings per question type — this study's baseline — does not produce complete coverage. Round 2 tested how many new businesses appear when phrasing expands beyond that baseline. 
+Two of the 7 pre-registered priority question types — urgency and proximity — showed almost zero agreement between the 3 AI models in the first round of testing (5 prompt phrasings). When 7 additional phrasings were added in the second round, both converged to near-complete agreement. What looked like a genuine model disagreement was actually a side effect of using too few prompt phrasings.
+Takeaway
+A fixed prompt set creates 2 risks. First, small wording changes between monitoring runs can be mistaken for genuine changes in AI behavior — when the shift actually depends on which phrasing was used. Second, a narrow prompt set understates the competitive landscape by missing businesses that different wordings would surface. At 5 phrasings per question type, new businesses were still appearing. At 12 phrasings, the discovery rate had not leveled off.
+Tracking Visibility with Diverse Prompt Types
+When building or evaluating an AI visibility monitoring setup, these 4 points should be observed.
+Monitoring sets need at least 11 question types. Sets with fewer than 11 cover less than half the businesses AI models recommend. A monitoring setup covering quality questions (“what’s the best?”), affordability, lifestyle fit, and local knowledge (“where do locals go?”) captures a different competitive field than one built on only high-intent commercial queries.
+Add a second AI model. If brands currently monitor one model, the competitive picture it shows is incomplete. ChatGPT and Gemini recommend almost entirely different businesses for the same question in the same city. Monitoring a second model reveals a largely separate set of competitors.
+Rotate prompt phrasings. If a brand’s monitoring runs the same worded prompts each month, the month-over-month stability in reports may not be accurate — it may just reflect the specific wording used. Use at least 5 different phrasings per question type in each monitoring run, and change them over time, so that shifts in visibility scores reflect actual changes in AI behavior rather than artifacts of wording.
+Know where the biggest blind spots are. Multi-location brands receive the highest share of AI recommendations in urgency (20.1%) and alternatives (18.5%) question types. Quality-focused questions — “the best,” “most highly rated,” “most trusted” — are where chains are almost absent, meaning these question types are where multi-location brands are least likely to be recommended. If brands operate in multiple markets, they should track locally anchored question types like “where do locals go?” market by market — national averages for those questions obscure the actual results, which differ in every city.
+‍
+Methodology
+Data source: 182,430 prompts submitted directly to AI models. Each prompt was submitted independently with no conversation memory. Business names were extracted from free-text responses and standardized.
+Measurement period: August 25–September 1, 2026 (8 days).
+Sample size: 182,430 individual AI queries across 16 question types, 5 industries (dining, automotive, legal, veterinary, beauty/hair salons), and 4 US cities (Chicago, Houston, New York City, Scottsdale), collected across three testing rounds: Round 1 — 144,000 baseline queries; Round 2 — 22,050 new-phrasing queries; Round 3 — 16,380 deep replication queries.
+Models tested: ChatGPT, Claude, and Gemini. Model versions were held fixed throughout the collection period to ensure comparability across testing rounds. Round 1 prompt structures were submitted 30 times per model; Round 2 prompt structures 10 times per model.
+Prompts tested: Prompts were question-type- and city-specific, designed to represent how a real consumer would ask for a local business recommendation.
+Analysis approach: All findings are associations, not causal. The study measures which businesses AI models recommend and how those recommendations differ across question types, models, and cities — not why any business appears. A business had to appear in at least 10% of submissions for a given combination to be counted. Each recommended business was classified as a big chain or independent using a manually curated brand list.
+Key metric: Jaccard overlap — the share of businesses named by both comparison groups out of all unique businesses named by either. Applied across 3 dimensions in this study: between models (cross-model agreement), between cities (geographic consistency), and between question type sets (coverage). A score of 0 means no shared businesses; 1 means identical lists.
+Limitations: The study tests models available during the collection period (August–September 2026). AI models update regularly, and recommendation behavior may shift. As new AI-powered search and recommendation features launch from additional platforms, the cross-model fragmentation documented here could increase further. The 4 cities and 5 industries were chosen for variety, not statistical representativeness, and findings have not been tested outside the US. Chain classification is approximate — local multi-location businesses may be counted as independents, so true chain presence may be somewhat higher than reported.
+Katya Shishchenko
+•
+AEO/GEO Analyst at Uberall
+Katya Shishchenko is an AEO/GEO Analyst at Uberall, where she focuses on AI visibility analytics — studying how AI-driven discovery systems represent businesses in local search through structured experimentation and measurement frameworks. Her work includes designing experiments to identify retrieval and citation patterns in AI assistants and developing benchmarks to measure visibility consistency across locations, verticals, and brands. Katya brings over 15 years of marketing and SEO experience, including roles as a marketing consultant, SEO strategist, and head of marketing communications.
+Get in touchGet in touch
+Get in touch
+Copy link to clipboard
+Continue reading
+Related Articles
+Local AEO Marketing
+Multi-Location SEO
+Most Brands Either Rush Their Prompt Set or Track Thousands They Never Look At — This Is How to Track AI Visibility as a Multi-Location Brand
+We know that AI answers change every time you ask, so here are our recommendations on how to select and track a healthy prompt set in GEO Studio for multi-location brands.
+Read blog postRead blog post
+Multi-Location SEO
+Local AEO Marketing
+You Can Do Better Than Only Tracking “Best … Near Me” Prompts: 16 Intent Clusters for Local Keyword and Prompt Research
+Local keywords aren't dead — but they're not enough. Learn how prompt research helps multi-location brands drive foot traffic from AI search.
+Read blog postRead blog post
+PreviousPrevious
+NextNext
+Footer
+newsletter
+Get the latest Uberall research
+Want to see how this data applies to your locations? Talk to us →
+Ask AI for a summary of this Uberall page
+USA
+455 Market St, Ste 1940 PMB 832194 San Francisco, CA 94105 USA
+Join 10,000+ marketers staying ahead of local search, AI, and multi-location innovation
+Company
+About
+Careers
+AI Information
+Whistleblower
+Community
+Events
+News & Press
+COMPARE
+Birdeye
+Chatmeter
+Moz Local
+Partoo
+Peec AI
+PinMeTo
+Profound
+Rio SEO
+Soci
+Synup
+Yext
+Using Uberall
+Academy
+Developer hub
+Legal
+Imprint
+Privacy Notice
+Cookie Settings
+Terms & Conditions
+Trust Center
+© Uberall Inc. {{year}}
+SOC 2 certified

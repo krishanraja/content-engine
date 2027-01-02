@@ -1,0 +1,71 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did University of Washington researchers run nearly 50,000 Street View images through AI to map Seattle's street art?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why map Seattle's street art at all?",
+     "answer": "Because nobody had a list of it. Museums catalogue their collections, but art on walls and streets is not kept in any searchable record, so it is hard to find, and hardest for people who are blind or have low vision. The map gives every piece a location, a photo and a description a screen reader can read aloud.",
+     "evidence": [
+       {"url": "https://www.geekwire.com/2026/is-it-art-uw-researchers-used-ai-to-map-seattles-murals-sculptures-and-tagged-trash-cans/", "domain": "geekwire.com", "date": "2026-12-30", "quote": "Street art rarely gets cataloged the way a museum collection does, which makes it hard to explore, especially for people who are blind or have low vision."},
+       {"url": "https://kiro7.com/news/local/uw-researchers-use-ai-map-more-than-13000-pieces-seattle-street-art/FMR7BT5GQJEOPMN3GETTXFON6Y/", "domain": "kiro7.com", "date": "2026-12-31", "quote": "Unlike artwork displayed in museums, public art isn’t typically organized into searchable collections."},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "thetic enrichment to cities. Currently, there are no systematic ways"}
+     ],
+     "strength": "documented",
+     "counter": {"text": "None found on the reason itself. The KIRO 7 and MyNorthwest texts are the same KIRO 7 staff story, so they count as one account, not two; GeekWire and the paper are the independent pair."},
+     "mechanism_type": null,
+     "stop": null},
+    {"n": 2,
+     "question": "Why had nobody made that list before?",
+     "answer": "Because the lists that exist are made by hand, which is slow, and they count only approved art such as murals and sculptures, leaving out graffiti. With no agreed definition of street art and no labelled set of examples, earlier software could not be trained to find it across a whole city.",
+     "evidence": [
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "is limited to manually-collected catalogs, which are labor-intensive"},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "to create, inaccessible, and biased towards “sanctioned” art forms,"},
+       {"url": "https://www.geekwire.com/2026/is-it-art-uw-researchers-used-ai-to-map-seattles-murals-sculptures-and-tagged-trash-cans/", "domain": "geekwire.com", "date": "2026-12-30", "quote": "Street art rarely gets cataloged the way a museum collection does, which makes it hard to explore, especially for people who are blind or have low vision."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Only the researchers' own paper says why earlier lists fell short; GeekWire says only that street art is rarely catalogued. The paper also notes earlier work that did detect graffiti, but to spot vandalism, not to catalogue art. Searched: the four saved pages."},
+     "mechanism_type": "the labour of cataloguing by hand",
+     "stop": null},
+    {"n": 3,
+     "question": "Why could AI do it now?",
+     "answer": "Because a general image model, Google's Gemini 3 Pro, can be told in plain rules what counts as art and find it without being trained on examples first. The team cut each panorama into six slices so small tags were not missed, then ran a second pass to throw out mistakes. On a test set it scored 0.83.",
+     "evidence": [
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "VLM calls, we use Gemini 3 Pro [4] for its state-of-the-art object"},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "ArtScape is the first to utilize a state-of-the-art VLM to detect mul-"},
+       {"url": "https://www.geekwire.com/2026/is-it-art-uw-researchers-used-ai-to-map-seattles-murals-sculptures-and-tagged-trash-cans/", "domain": "geekwire.com", "date": "2026-12-30", "quote": "They ran nearly 50,000 Street View images of Seattle through an AI model to build the map."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The model's name and the no-training claim come only from the paper; the news stories say only \"an AI model\". The paper cites a Gemini 3.1 Pro page for the model it calls Gemini 3 Pro. The 0.83 score is on the team's own labelled set of 1,305 pieces, not on the full city."},
+     "mechanism_type": "the model",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is about 70% of what it found graffiti, tagged bins included?",
+     "answer": "Because the team chose to count graffiti as art, and tuned the system to miss as little as possible, since a wrong find is easier to fix than a missed one. Tags are everywhere, so a system built to catch everything catches every tagged dumpster. Study users called the results overinclusive.",
+     "evidence": [
+       {"url": "https://www.geekwire.com/2026/is-it-art-uw-researchers-used-ai-to-map-seattles-murals-sculptures-and-tagged-trash-cans/", "domain": "geekwire.com", "date": "2026-12-30", "quote": "Of the roughly 13,000 pieces on the map, about 70% are graffiti, including hundreds of tags on dumpsters and garbage bins."},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "metric (and we optimized our performance for it), as it is easier to"},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "the detections were overinclusive, capturing small graffiti tags, false"}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The 70% share appears only in GeekWire; the paper gives no city-wide split by category. The paper also found the step that merges repeat sightings was wrong on 27 of 100 sampled matches, 24 of them graffiti, and says it may spuriously remove graffiti, so the true graffiti share could be higher, not lower."},
+     "mechanism_type": "the rule: a recall-first threshold that counts graffiti as art",
+     "stop": null},
+    {"n": 5,
+     "question": "Why trust the count of about 13,000?",
+     "answer": "Only partly. To save money the team sent each panorama's slices in one combined call, which ran the whole city for about 2,000 US dollars but found only 62% of the art in their test set, and 36% of sculptures. The paper says the study version used that cheaper run. Whether the public map does is not stated.",
+     "evidence": [
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "recall suffered (0.62). Given the savings, we use the batched VLM"},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "pipeline over 49,859 SVIs, which cost ∼US$2,000. See Section A.5"},
+       {"url": "https://makeabilitylab.cs.washington.edu/media/publications/Jiang_ArtscapeDetectingCharacterizingAndInteractivelyExploringUrbanArtAtScaleUsingVisionLanguageModels_UIST2026.pdf", "domain": "makeabilitylab.cs.washington.edu", "date": "2026-11-02", "quote": "Sculpture 9 16 1 0.90 0.36 0.51"},
+       {"url": "https://kiro7.com/news/local/uw-researchers-use-ai-map-more-than-13000-pieces-seattle-street-art/FMR7BT5GQJEOPMN3GETTXFON6Y/", "domain": "kiro7.com", "date": "2026-12-31", "quote": "Researchers have created an interactive map called ArtScape, which uses artificial intelligence to identify and catalog more than 13,000 pieces of public art across Seattle."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The paper's study figures fit the public count: 464 pieces were 3.56% of the dataset, about 13,000. But no news story mentions the cheaper run or the lower hit rate, and none says which run feeds the public map. Precision in the cheaper run was higher, 0.90, so fewer of its finds are wrong."},
+     "mechanism_type": "the money: a cheaper batched model call traded for a lower hit rate",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder shows a map of street art that is really a map of a model's settings. What counts as art was a rule the team wrote, graffiti in; how much it found was a choice between 2,000 US dollars and a fuller run. The headline 13,000 is a count from a system that, in its cheaper form, missed nearly four pieces in ten. Two futures follow from different assumptions. If the public map is the cheaper run, a full rerun would add thousands of pieces, most of them likely graffiti, and the count on the ArtScape map or its Hugging Face dataset would jump. If the map already uses the full run, the count stays near 13,000 and the next change is a second city. The signal that separates them is whether the public total moves well above 13,000 without any new city being added.",
+    "open_question": "If a machine set to miss nothing decides that seven in ten pieces of a city's art are tags on walls and bins, whose definition of art is the map showing?"
+  }
+}

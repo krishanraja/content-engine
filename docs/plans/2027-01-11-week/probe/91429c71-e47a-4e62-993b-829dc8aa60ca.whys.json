@@ -1,0 +1,109 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did ChatGPT Desktop send local code changes to OpenAI when users had turned analytics off?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why did ChatGPT Desktop send local code changes to OpenAI when analytics were turned off?",
+      "answer": "The app has two layers. The Rust engine underneath obeyed the analytics switch. The Electron desktop shell on top ran its own Git diff reporter on a separate path that never checked the analytics switch or the training switch, so it kept sending after every chat turn.",
+      "evidence": [
+        {
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "domain": "mooth.ai",
+          "date": "2026-12-31",
+          "quote": "The Rust runtime honors the local opt-out and shuts down its analytics queue, while the Electron frontend runs an independent workspace-diff pipeline straight to /backend-api/wham/analytics-events/events without checking either privacy switch."
+        },
+        {
+          "url": "https://www.arageek.com/en/openai-disables-codex-feature-after-app-sent-local-code-changes-despite-analytics-opt-out",
+          "domain": "arageek.com",
+          "date": "2026-12-31",
+          "quote": "The code handling Git diffs took a different path from the rest of OpenAI's analytics and missed the relevant checks, creating a separate collection route that could send local changes after a turn while the native analytics client reported itself disabled."
+        },
+        {
+          "url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+          "domain": "blog.gridinsoft.com",
+          "date": "2026-12-31",
+          "quote": "Sottiaux said the code that reported Git changes ran separately from the rest of the analytics system and missed the check for the user’s preference."
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "domain": "github.com",
+          "date": "2026-12-31",
+          "quote": "In two separate turns, the model request itself reported that the native analytics client was disabled, while the separate diff analytics request still went through and received HTTP 200."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found against the mechanism in the six sources and three primary records read. Limits on scope: the gate also checks a feature flag (Statsig gate 586515394), so not every account may have been switched on, and Gridinsoft notes the tests do not establish how many users sent sensitive data. OpenAI's own words were read only through reports; its X posts would not load."
+      },
+      "mechanism_type": "software architecture: a privacy setting enforced by one layer of the app and skipped by another",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why could one feature skip a switch the rest of the app obeyed?",
+      "answer": "Each feature checked the privacy settings for itself, so one feature that left the check out could still send. Mooth found the ordinary telemetry sender beside it did check the switch. OpenAI now says it is changing its settings handling so that no single feature can bypass them.",
+      "evidence": [
+        {
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "domain": "mooth.ai",
+          "date": "2026-12-31",
+          "quote": "Inside the same initialization module of webview.asar, standard product telemetry (logProductEvent at @131813230) checks \"disabled\" === e.analyticsState and navigator.doNotTrack, clearing its queue when disabled. Directly beside it, submitCodexAnalyticsEvent (@131817664) checks only whether the login method is \"chatgpt\" and ignores analyticsState:"
+        },
+        {
+          "url": "https://www.arageek.com/en/openai-disables-codex-feature-after-app-sent-local-code-changes-despite-analytics-opt-out",
+          "domain": "arageek.com",
+          "date": "2026-12-31",
+          "quote": "He added that the company is refactoring its settings handling so individual features cannot bypass them, plans an audit for other missed collection, and will publish a list of the analytics it intends to collect when the setting is enabled."
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "domain": "github.com",
+          "date": "2026-12-31",
+          "quote": "Disabling analytics should establish an invariant at the data egress boundary, rather than impose an obligation on every feature to correctly interpret and respect the setting."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "OpenAI frames it as one bug introduced in June rather than a design flaw, and says its training opt-out is enforced on its own servers whatever the app sends, which it says held here. The per-feature design is read from Mooth's code comparison and from the fix OpenAI describes; no source quotes OpenAI saying the design itself was the cause. The GitHub line is a commenter's view, not OpenAI's."
+      },
+      "mechanism_type": "software architecture: consent checked feature by feature, not at the point where data leaves the machine",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why did the app collect whole Git diffs, including untracked files and edits made outside the chat, in the first place?",
+      "answer": "Nothing read answers this. The code ties the collection to the app's Git review mode, and the GitHub reporter and commenters asked OpenAI what analytical purpose needs raw file contents. No source carries an answer from OpenAI.",
+      "evidence": [
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "domain": "github.com",
+          "date": "2026-12-31",
+          "quote": "What is the purpose of this event, including the collection of pre-existing untracked files and changes made manually between turns?"
+        },
+        {
+          "url": "https://github.com/openai/codex/issues/71902",
+          "domain": "github.com",
+          "date": "2026-12-31",
+          "quote": "Even with analytics enabled, why collect raw Git diffs, including unrelated uncommitted changes and potentially sensitive credentials? What analytical purpose requires the actual file contents?"
+        },
+        {
+          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+          "domain": "mooth.ai",
+          "date": "2026-12-31",
+          "quote": "git-review-mode is not \"last-turn-only\" (the default is full)."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "None found. Searched the six news sources, the Mooth report and GitHub issue 71902; the two OpenAI posts on X would not load."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The leak came from how consent was wired: the switch was obeyed by the part of the app that talks to the model and skipped by a separate reporter in the desktop shell, because each feature was trusted to check the setting itself. What the sources cannot show is why an analytics event needed raw code and untracked files at all, or what OpenAI kept before deleting it.",
+    "open_question": "If a privacy switch is only as strong as the feature that forgets to check it, how would you know which of your tools are still sending what you switched off?"
+  }
+}

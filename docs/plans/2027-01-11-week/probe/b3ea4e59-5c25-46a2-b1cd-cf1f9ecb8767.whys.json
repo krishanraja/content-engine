@@ -1,0 +1,141 @@
+{
+ "schema": "why-ladder/1",
+ "question": "Why did MIT researchers use AI to choose where to put tiny defects in superconducting films?",
+ "rungs": [
+  {
+   "n": 1,
+   "question": "Why would anyone want defects in a superconductor at all?",
+   "answer": "Because the right defects act as anchors for magnetic vortices inside the material. Held still, the vortices stop wasting energy, so the film can carry more current before it stops superconducting. The wrong defects do harm, so their type, number and placement decide the result.",
+   "evidence": [
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "In the superconducting magnets that have been proposed to make smaller fusion reactors, certain defects can pin magnetic vortices in place, preventing their motion from dissipating energy and limiting the amount of current the materials can carry."
+    },
+    {
+     "url": "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets",
+     "domain": "superpowerdaily.com",
+     "date": "2026-12-31",
+     "quote": "Defects can pin magnetic vortices in place, preventing their movement from dissipating energy. But defects can also undermine superconductivity, so their number and placement matter."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Defects are not reliably helpful: Cheng says they \"can be detrimental\", so more defects is not automatically better. Both sources carry this caveat, so it qualifies the answer rather than contradicting it."
+   },
+   "mechanism_type": "technical: vortex pinning",
+   "stop": null
+  },
+  {
+   "n": 2,
+   "question": "But why use AI to place them, instead of testing arrangements in the lab?",
+   "answer": "Because the number of possible defect arrangements is far too large to test. Decades of experiments were slow and costly and did little to reveal the best design. A reinforcement learning agent, scored on current density in a standard simulation, can try hundreds of rounds of arrangements quickly and hand experimenters better candidates.",
+   "evidence": [
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "Even if they increased their testing 100-fold, it would only cover a tiny fraction of the possible design space."
+    },
+    {
+     "url": "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets",
+     "domain": "superpowerdaily.com",
+     "date": "2026-12-31",
+     "quote": "Their stated aim is to make the computational search complement other researchers’ experimental work, giving materials scientists better candidates to investigate."
+    }
+   ],
+   "strength": "inferred",
+   "counter": {
+    "text": "Only the MIT team states the size of the design space as the reason; the second site reports the aim, not the reason. Li himself limits the claim: \"Computation can never replace experiments, but it can really help.\""
+   },
+   "mechanism_type": "constraint: search cost of experiments",
+   "stop": null
+  },
+  {
+   "n": 3,
+   "question": "Why does carrying more current matter enough to search this hard?",
+   "answer": "Because higher current density lets a magnet make a stronger field, and a stronger field is what confines the plasma in a fusion reactor. Magnets that carry more current could shrink the size and cost of fusion reactors, particle accelerators and medical imaging machines.",
+   "evidence": [
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "With higher current density, you can generate a stronger magnetic field, which is how you confine the fusion plasma."
+    },
+    {
+     "url": "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets",
+     "domain": "superpowerdaily.com",
+     "date": "2026-12-31",
+     "quote": "Higher current density can generate a stronger magnetic field to confine the reactor’s plasma fuel."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "The second site calls these \"potential applications, not demonstrated results\"; MIT notes no complete fusion power plant has been built yet."
+   },
+   "mechanism_type": "technical: field strength per magnet",
+   "stop": null
+  },
+  {
+   "n": 4,
+   "question": "But how big is the gain, when the headline says 15-fold?",
+   "answer": "Smaller than the headline suggests. The 15-fold figure compares the AI's arrangement with randomly placed defects. Against a film with no defects, the gain was nearly 50 percent. Both numbers come from simulations of thin films, not from a fabricated magnet.",
+   "evidence": [
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "the researchers showed their approach increases the maximum current density of superconducting thin films by 15-fold compared to random defect configurations."
+    },
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "improved on the current density of a defect-free material by nearly 50 percent."
+    },
+    {
+     "url": "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets",
+     "domain": "superpowerdaily.com",
+     "date": "2026-12-31",
+     "quote": "That is not the same baseline as the nearly 50% gain, which was measured against a film with no defects."
+    }
+   ],
+   "strength": "documented",
+   "counter": {
+    "text": "Li points to a larger result: vortex motion usually limits current to around 10 percent of the theoretical maximum, and \"Somehow, the AI figured out you can maintain superconductivity at 60 percent of the theoretical maximum.\" The study itself could not be read to check either number."
+   },
+   "mechanism_type": "measurement: choice of baseline",
+   "stop": null
+  },
+  {
+   "n": 5,
+   "question": "Why should the simulated gain survive in a real, irradiated magnet?",
+   "answer": "Nothing read answers this. The designed materials have not been made or tested; the team says it would like to run experiments. Cheng says they do not know exactly when superconductivity is lost under irradiation. The study itself was blocked, so its own limits could not be read.",
+   "evidence": [
+    {
+     "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+     "domain": "news.mit.edu",
+     "date": "2026-12-31",
+     "quote": "The researchers would like to run experiments on their newly designed materials to show how the approach can complement other researchers’ work."
+    },
+    {
+     "url": "https://superpowerdaily.com/posts/mit-researchers-use-ai-to-design-defects-for-better-superconducting-magnets",
+     "domain": "superpowerdaily.com",
+     "date": "2026-12-31",
+     "quote": "The next key question is whether fabricated materials can reproduce the gains seen in simulation."
+    }
+   ],
+   "strength": "open",
+   "counter": {
+    "none_found_scope": "the MIT release, its two reposts and one independent summary; the Newton paper was unreadable"
+   },
+   "mechanism_type": "technical: simulation to fabrication gap",
+   "stop": "evidence_exhausted"
+  }
+ ],
+ "landing": {
+  "shows": "The AI did not make a better magnet; it found, inside a standard simulation, defect layouts that beat random ones 15 times over and a clean film by about half. Whether that survives being built and irradiated is the one thing nobody has measured yet.",
+  "open_question": "When a result is scored only against the model that produced it, what would you need to see before you trusted it in the real thing?"
+ }
+}

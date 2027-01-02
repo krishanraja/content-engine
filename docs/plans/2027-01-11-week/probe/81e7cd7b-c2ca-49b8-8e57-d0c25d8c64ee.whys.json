@@ -1,0 +1,147 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did AI-generated acts hold nine of the top ten songs on the iTunes Christian chart in December 2026?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why do we believe nine of the ten were AI acts?",
+      "answer": "Because one person counted: the singer Alan Cox, in an Instagram post about the chart on 9 December. The outlets repeated his count. None named the nine acts or published a method of its own.",
+      "evidence": [
+        {
+          "url": "https://www.whiskeyriff.com/2026/12/11/9-of-the-top-10-songs-on-the-itunes-christian-music-chart-right-now-are-ai-generated/",
+          "domain": "whiskeyriff.com",
+          "date": "2026-12-11",
+          "quote": "This worrying fact was brought to light by a now-viral Instagram post by Christian singer/songwriter, Alan Cox."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "Neither outlet named the acts, and the only method VICE describes is that searching their names turned up flags marking them as AI personas."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Two outlets doubt the count itself. Christian Post: \"Despite little evidence behind viral claims that nine AI-generated artists dominated iTunes’ Christian and gospel charts in an early December snapshot\". IBTimes UK says the claims \"have little supporting evidence.\""
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "Why could unknown acts reach the top of that chart at all?",
+      "answer": "Because the iTunes chart ranks download purchases, so a song climbs on what people buy. Whiskey Riff says the sellers buy their own downloads to push songs up and real buyers then follow the chart, but it shows no record of that buying.",
+      "evidence": [
+        {
+          "url": "https://www.whiskeyriff.com/2026/12/11/9-of-the-top-10-songs-on-the-itunes-christian-music-chart-right-now-are-ai-generated/",
+          "domain": "whiskeyriff.com",
+          "date": "2026-12-11",
+          "quote": "And the thing about iTunes is that these particular charts are based on purchases"
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "If you write worship songs, that’s the chart your downloads compete on."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "None found for the purchase basis. The claim that sellers bought their own downloads is stated by Whiskey Riff alone, with no evidence; no other source read (the five readable given pages and Apple's chart feed) supports or tests it."
+      },
+      "mechanism_type": "the rule: the chart counts paid downloads",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why do buyers pick these songs over songs by people?",
+      "answer": "Probably because nothing in the shop tells them. On 13 December none of the top ten Apple Music pages carried an AI label, and Apple shows its label only when a label or distributor tags the track. Most of these acts are their own label.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "None of the 10 Apple Music song pages I checked on December 13 carries an AI label."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "Apple’s Made With AI labels only show up when a label or distributor tags the track."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "In 7 of the 10 entries, the act’s own name is also the label in the release credits."
+        },
+        {
+          "url": "https://itunes.apple.com/us/rss/topsongs/limit=10/genre=22/json",
+          "domain": "itunes.apple.com",
+          "date": "2027-01-02",
+          "quote": "℗ 2026 May the Lord Studio"
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "The Week, citing VICE: \"And people bought the songs despite the “artists” being “flagged as AI personas rather than real artists crafting the music,” said Vice.\" So some buyers may have known. No source asked buyers."
+      },
+      "mechanism_type": "the rule: AI labels are declared by the seller",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Christian music in particular let AI acts through?",
+      "answer": "One researcher's reading: the genre rewards the message and the community more than new sounds, so AI copies of its conventions pass. A second source only says gospel was already the fastest-growing genre in AI music; neither shows this caused the December chart.",
+      "evidence": [
+        {
+          "url": "https://theweek.com/culture-life/music/false-god-christian-music-charts-are-dominated-by-ai-music",
+          "domain": "theweek.com",
+          "date": "2026-12-17",
+          "quote": "Christian music has generally “placed significant emphasis on the message a song communicates and the community it creates” rather than breaking musical boundaries."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "Gospel was already the fastest-growing genre in AI music."
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Whiskey Riff gives a different cause, the buyers rather than the genre: scam artists \"preying on older Christians who are simply not able to tell the difference between a real song and an AI-generated one.\" It offers no evidence about who bought the songs."
+      },
+      "mechanism_type": null,
+      "stop": null
+    },
+    {
+      "n": 5,
+      "question": "Why do the people behind these acts make them, and who earns the money?",
+      "answer": "Nothing read answers it. No outlet reached the acts or Apple. Only one act, May the Lord Studio, has any public trail. The earnings study in the sources covers other AI acts on Spotify and YouTube, not these iTunes sales.",
+      "evidence": [
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "Neither article has a response from Apple or from any of the acts."
+        },
+        {
+          "url": "https://www.aimusicpreneur.com/ai-music-news/ai-acts-itunes-christian-chart-alan-cox-9-of-top-10-2026/",
+          "domain": "aimusicpreneur.com",
+          "date": "2026-12-13",
+          "quote": "May the Lord Studio is the one act with a paper trail."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found; scope: the five readable given pages, Apple's chart feed and the Kapwing study they cite."
+      },
+      "mechanism_type": null,
+      "stop": "evidence_exhausted"
+    }
+  ],
+  "landing": {
+    "shows": "The headline rests on one singer's count that no outlet checked act by act, on a chart that ranks paid downloads, where an AI label appears only if the seller declares it. Fact: Apple's feed on 2 January 2027 still has May the Lord Studio at No. 1 under its own label. Two futures follow from different assumptions. If distributors start tagging tracks, the top-ten pages will carry Made With AI labels and buyers can choose. If tagging stays voluntary and unused, self-released studio acts keep charting unlabelled. The signal that separates them is whether an AI label appears on the Apple Music pages of the top-ten songs.",
+    "open_question": "When a chart counts only what people pay for, who should have to say how the song was made, the seller or the shop?"
+  }
+}

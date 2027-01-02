@@ -1,0 +1,17 @@
+{
+  "https://www.lightreading.com/cable-technology/2026-in-review-ai-is-redrawing-subsea-cable-map": {
+    "file": "ai-needs-ships-lr.txt"
+  },
+  "https://en.fnnews.com/news/202610260949061442": {
+    "file": "ai-needs-ships-fn.txt"
+  },
+  "https://resources.telegeography.com/fault-finding-understanding-cable-fault-mitigation-and-repair": {
+    "file": "ai-needs-ships-tgfault.txt"
+  },
+  "https://resources.telegeography.com/submarine-cable-maintenance-data": {
+    "file": "ai-needs-ships-tgmaint.txt"
+  },
+  "https://learn.microsoft.com/en-us/microsoft-365/enterprise/o365-data-locations": {
+    "file": "ai-needs-ships-ms.txt"
+  }
+}

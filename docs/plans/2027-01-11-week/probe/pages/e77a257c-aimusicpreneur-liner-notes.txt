@@ -1,0 +1,248 @@
+Suno Liner Notes: How to Add One and What to Write
+Skip to content New: Read this week's AI Music Briefing → 20k+ readers trust this site monthly AI Music News: OpenAI Skydive Hits the Studio
+YouTube sets its own cookies, so the player loads only after you accept cookies.
+Accept cookies
+My Sunday AI music news roundup on my YouTube channel.
+Keep watching on YouTube
+Subscribe to the channel
+AI Music News All AI Music News → Rights & rules
+Lawsuits
+Licensing Deals
+Platform Rules
+Laws & Bans
+Artists & business
+AI Artists & Songs
+Artists on AI
+Fans & Backlash
+Data & Reports
+Funding & Hires
+Trackers & events
+AI Music Lawsuit Tracker
+AI Music Artist Index
+Music Industry Conferences
+AI Tools Directory
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins
+Editorial
+All Articles
+Tool Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates
+Analysis All Analysis
+The AI Music Briefing
+My Interviews
+Interviews
+AI Music Promotion
+Knowledge Base Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary
+About About
+About Me
+Work With Me
+Newsletter
+AI Music News
+All AI Music News → Rights & rules
+Lawsuits
+Licensing Deals
+Platform Rules
+Laws & Bans
+Artists & business
+AI Artists & Songs
+Artists on AI
+Fans & Backlash
+Data & Reports
+Funding & Hires
+Trackers & events
+AI Music Lawsuit Tracker
+AI Music Artist Index
+Music Industry Conferences
+AI Tools
+Directory
+Browse All Tools
+AI Music Generators
+AI Mixing
+AI Mastering
+AI Music Video Generators
+AI Stem Splitters
+AI Voice Cloning
+AI VST Plugins
+Editorial
+All Articles
+Tool Roundups
+Tutorials
+Comparisons
+Explainers
+News & Updates
+Analysis
+All Analysis
+The AI Music Briefing
+My Interviews
+Interviews
+AI Music Promotion
+Knowledge Base
+Knowledge Base Home
+AI Music Lawsuits
+FAQ
+Glossary
+About
+About Me
+Work With Me
+Home /
+AI Tools News
+Published December 30, 2026
+Suno Liner Notes are live: how to add one and what to write
+By Christopher Wieduwilt
+New video AI Music News: OpenAI Skydive Hits the Studio & Suno's WILD Week YouTube sets its own cookies, so the player loads only after you accept cookies.
+Accept cookies
+My Sunday AI music news roundup on my YouTube channel.
+Keep watching on YouTube
+Subscribe to the channel
+Screenshot: Suno Help Center, December 29, 2026
+Key highlights
+• Suno rolled out the first version of Liner Notes on December 29, 2026. They're optional and separate from your song page.
+• Each note holds the song's basic data, automatic labels and an authorship statement of up to 3,000 characters.
+• Suno has 3 labels so far: Started from uploaded audio, Edited in Studio, and Remix.
+• Suno's help pages don't name a streaming service or distributor that accepts a Liner Note as proof.
+Suno Liner Notes went live on December 29. You can now attach a private note to any song in your library that says how you made it, and send the link to whoever asks.
+What you get: a link to a note with your song’s data, automatic labels and your own statement.
+What you write: up to 3,000 characters about how the song came together.
+What’s still open: whether a distributor or streaming service will accept it.
+What a Suno Liner Note shows
+A Liner Note has 3 parts, and you only write one of them. Suno’s help page lists them:
+Song Metadata: the title, plus the date and time the song was created.
+Liner Note Labels: what Suno can tell from the song’s history.
+Your Authorship Statement: your own words.
+It’s optional. Suno calls it a first version and says it will “keep building on it throughout 2027”.
+How to add a Liner Note in Suno
+You add it from the song’s menu in your library:
+Find the song in your Library .
+Open its action menu (…) and select Add Liner Notes .
+Fill in Your Authorship Statement .
+Check the labels Suno filled in.
+Select Add , then copy the link.
+Screenshot: Suno Help Center, December 29, 2026
+What to write in your authorship statement
+Write down the decisions you made. Suno’s own prompt in the empty box is a good start: “What made this song yours? List the decisions you made, from the spark to the happy accidents.”
+I’d put these in, in this order:
+Your lyrics. Say if you wrote them by hand or which tools helped you. They’re the strongest part, because YouTube’s own sample file tags a song with lyrics by a human and AI and AI-generated music as only partly AI.
+How the melody came to be. If you hummed it or played it on guitar, that’s human input that shaped the song.
+What you changed in Suno. The versions you threw out, the chorus you rewrote, the parts you replaced.
+I’d treat the note as the record of what you did in Suno. The song you send to your distributor often isn’t the same file anymore. If you record your own vocals on top or finish the mix in your DAW, the note only shows a step in between, so write those parts down separately and send both.
+Keep it to things you can back up. Your lyric drafts, voice memos and project files are what show the work if a song ever gets flagged, so save them next to the note.
+Design: The AI Musicpreneur, from Suno Help Center, December 29, 2026
+The three automatic labels, and what they mean
+Suno checks the song’s history when you create a note and adds the labels that fit. There are 3 so far, explained on a second help page :
+Started from uploaded audio: your song, or a song it was made from, began as audio you uploaded or recorded into Suno.
+Edited in Studio: your song, or a song it was made from, was exported from Suno Studio.
+Remix: the song was made from at least one other song, yours or someone else’s.
+Design: The AI Musicpreneur, from Suno Help Center, December 29, 2026
+None of the 3 says that you wrote the lyrics, so that has to go into your statement. Suno admits the gap itself: labels “will never fully capture the human decision-making that went into a song”. Some remix actions don’t carry labels over yet either.
+Sharing, editing and deleting your note
+Your note is unlisted. It doesn’t appear on the song’s page, but anyone who has the link can open it, so leave out anything you wouldn’t want passed on.
+Design: The AI Musicpreneur, from Suno Help Center, December 29, 2026
+To change it, open the same menu and choose Edit Liner Notes . You can delete the note there too, and the link stops working.
+Will streaming services or distributors accept it as proof?
+Nobody has said so yet. Suno suggests sending the link to “DSPs, friends or collaborators”, but neither help page names a streaming service or distributor that accepts a Liner Note as proof. The human-authored badge that Suno announced together with Liner Notes on December 7 isn’t mentioned on them either.
+I’d love to see Suno work with the distributors directly, because they’re the ones sending the AI tag to Spotify, Apple Music and YouTube. A note only helps you if somebody on that side reads it and it changes the tag.
+Design: The AI Musicpreneur, from Suno Help Center, December 29, 2026
+If you do send the link along, say that it covers the Suno part of the song.
+Until then, answer the AI questions in your distributor’s upload form as carefully as before. And when you finish your next song, write the note the same day, while you still remember which lines were yours.
+Frequently asked questions
+Can anyone see my Suno Liner Notes?
+Only people who have the link. Suno Liner Notes are unlisted and don't show up on your song's page by default. If someone passes the link on, whoever gets it can read the note too.
+Can I add labels to a Suno Liner Note myself?
+No. Suno adds the labels automatically from the song's history, and its support team can't add them by hand. If a label is missing, describe that part of your process in the authorship statement.
+I track AI music tools & industry shifts so you don't have to.
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros .
+Trusted by industry leaders
+About the author
+Christopher Wieduwilt
+AI Music Educator & Journalist
+Covering AI music tools, industry shifts, and news for music creators and professionals. Twice-weekly newsletter at aimusicpreneur.com.
+Linkedin
+Tiktok
+Instagram
+Youtube
+Share this article
+X
+LinkedIn
+Facebook
+Email
+Keep reading
+AI Tools News Mureka rebrands as the first 'AI-native music platform,' adding listening to generation
+Jun 23, 2026
+AI Tools News How to Use ElevenMusic: Generate and Publish an AI Song (Step-By-Step)
+Apr 29, 2026
+Latest video AI Music News: OpenAI Skydive Hits the Studio & Suno's WILD Week
+Watch now
+Freshly Updated in Nov. 2026 Best AI music video generator in 2026: I ranked 9 tools for musicians (free and paid)
+Read now
+Newsletter
+I track AI music tools & industry shifts so you don't have to.
+2x FREE newsletters a week for those who can't afford to miss what's coming. Read by 2,000+ music pros .
+Trusted by industry leaders
+Work with me
+Put your AI music tool in front of 50,000+ music creators
+I've helped some of the biggest names in music tech roll out their tools, including:
+ElevenLabs
+Google
+LANDR
++ more
+See offers and prices
+Follow
+Follow along
+Linkedin
+Tiktok
+Instagram
+Youtube
+FREE AI music newsletter
+The AI music tools & news worth your time —
+2× a week, read by 2,000+ pros.
+Trusted by industry leaders
+FREE AI music newsletter AI music news, tools, reviews and tutorials for music creators and professionals.
+Content
+AI Music News
+AI Music Promotion
+The AI Music Briefing
+Tools
+All AI Tools
+Tool Roundups
+Tutorials
+Explainers
+Comparisons
+Knowledge Base
+Connect
+About Christopher
+Newsletter
+Work With Me
+Book as Speaker
+Contact
+© 2026 The AI Musicpreneur · Christopher Wieduwilt · Made with care in the EU
+Impressum · Privacy Policy · Cookie Policy · Cookie Settings
+Browse
+AI Music News
+AI Tools directory
+Tutorials
+Knowledge Base
+Latest articles
+18 AI artists on Spotify lost 66% of their monthly listeners in 6 months
+bbno$ AI petition asks Spotify, Apple Music and YouTube Music for an off switch
+Did Lil Baby use Suno on "Dead Fresh"? A claim on X, not a confirmed credit
+Korean performers' AI survey: half expect to earn less, 85% want a say over their voice
+Is the leaked 'All About Ethel' AI? What we know
+Sony took down the Demon Slayer AI movie. The Suno score was not the reason given
+↑ ↓ navigate ↵ open esc close
+We use analytics cookies to see how visitors use the site. Videos, posts
+and players from YouTube, X, TikTok, Instagram and Spotify set their own
+cookies. Both run only if you accept.
+See our Privacy Policy .
+Decline Accept

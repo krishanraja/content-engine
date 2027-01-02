@@ -1,0 +1,39 @@
+{
+  "status": "flagged",
+  "days": {
+    "mon": [
+      {
+        "ref": "mon-1",
+        "status": "rejected_gravity",
+        "divergent": false,
+        "text_hash": "8f7ea0876b4fe303",
+        "at": "2027-01-02T21:01:22Z"
+      }
+    ],
+    "wed": [
+      {
+        "ref": "wed-5",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "62587e134f4cc0b6",
+        "at": "2027-01-02T21:01:22Z"
+      }
+    ],
+    "fri": [
+      {
+        "ref": "fri-4",
+        "status": "accepted",
+        "divergent": true,
+        "text_hash": "8954274f170574e7",
+        "at": "2027-01-02T21:01:22Z"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "day": "mon",
+      "ref": "mon-1",
+      "why": "mon-1 is not far from the obvious takes (rejected_gravity: pulled to what went out: it sits close to a recent post or an earlier option); find a stranger story"
+    }
+  ]
+}

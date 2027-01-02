@@ -1,0 +1,63 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why do five AI models agree on only 0.5% of the dentists they recommend for the same question, against 10.7% of banks?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why do different AI models recommend different local businesses for the same question?",
+     "answer": "Each model starts from its own set of candidate businesses and draws on its own signals. In Uberall's test two in three recommended businesses appeared in only one model's answer. Yext found four engines picked the same top business in 4 percent of cases.",
+     "evidence": [
+       {"url": "https://uberall.com/en-us/resources/research/do-different-ai-models-recommend-the-same-businesses", "domain": "uberall.com", "date": "2026-12-18", "quote": "ChatGPT, Gemini, Perplexity, and Claude each appear to draw on different signals and produce different competitor sets."},
+       {"url": "https://www.yext.com/research/articles/four-ais-four-different-answers", "domain": "yext.com", "date": "2026-09-04", "quote": "Each engine starts with a different set of businesses. It also cites a different mix of brand sites, local pages, directories, review sites, and public pages."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Some measured disagreement is a testing artefact. Uberall's question-type study found urgency and proximity questions looked like near-zero agreement with 5 phrasings, then 'converged to near-complete agreement' with 7 more. Both studies are run by vendors that sell AI visibility monitoring, and Uberall states its findings are 'correlational, not causal'."},
+     "mechanism_type": "the model: each engine's candidate set and sources",
+     "stop": null},
+    {"n": 2,
+     "question": "Why is agreement so much lower for dentists than for banks?",
+     "answer": "Because the size and shape of the field decides it. Banking has a few national names every model knows; dentistry has hundreds of independent practices per city and no dominant brand, so each model has far more places to pick from and their picks rarely meet.",
+     "evidence": [
+       {"url": "https://uberall.com/en-us/resources/research/do-different-ai-models-recommend-the-same-businesses", "domain": "uberall.com", "date": "2026-12-18", "quote": "Dental practices show 0.5%, with hundreds of independent practitioners per city and no dominant names."},
+       {"url": "https://www.yext.com/research/articles/four-ais-four-different-answers", "domain": "yext.com", "date": "2026-09-04", "quote": "Agreement generally fell as the broader option pool grew, although category patterns did not move in perfect lockstep."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Yext's own caveat: categories 'did not move in perfect lockstep', and on its looser measure (at least three of four engines share a top pick) healthcare reached 17.0% across all markets, not near zero. Uberall's question-type study found urban and suburban markets barely differed (1.4% against 1.0%), so local density alone does not explain it."},
+     "mechanism_type": "market structure: concentrated against fragmented fields",
+     "stop": null},
+    {"n": 3,
+     "question": "Why does a bigger field split the models instead of all of them finding the same best few?",
+     "answer": "Probably because each engine reads different kinds of pages, and a small practice rarely shows up across all of them. Yext found each engine cites a different mix of sites, and that the rare unanimous picks had a broad web presence. Neither study says outright that this is why dentists split.",
+     "evidence": [
+       {"url": "https://www.yext.com/research/articles/four-ais-four-different-answers", "domain": "yext.com", "date": "2026-09-04", "quote": "Gemini puts the largest share on brand sites. OpenAI puts the largest share on directories. Anthropic cites review sites far more than the other three."},
+       {"url": "https://www.yext.com/research/articles/four-ais-four-different-answers", "domain": "yext.com", "date": "2026-09-04", "quote": "Unanimous top picks are tied to a broad web presence. Their own website appears among cited pages in 91 percent of cases."},
+       {"url": "https://uberall.com/en-us/resources/research/do-different-ai-models-recommend-the-same-businesses", "domain": "uberall.com", "date": "2026-12-18", "quote": "In fragmented industries like dental, restaurants, and beauty retail, where AI models agree on around 4% of businesses, the priority is maintaining broad, consistent business data across the signals AI models draw from, paired with multi-model monitoring to identify specific gaps."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "Yext warns its citation shares 'describe sources named in answers, not every source or signal the engines may use', and that it 'is not claiming that one field alone causes selection'. Uberall says its study measures agreement 'not why any business appears'. Uberall's line is advice, not a measured cause."},
+     "mechanism_type": "the model: retrieval from different page types",
+     "stop": null},
+    {"n": 4,
+     "question": "Why can a dentist not simply tell each AI who they are and fix it?",
+     "answer": "Because no business controls the answers. ChatGPT now lets a business claim a profile and keep its details current, but OpenAI says this does not guarantee visibility or control its independent recommendations, and advertising does not influence them. Uberall says no listings platform submits data directly to any AI tool.",
+     "evidence": [
+       {"url": "https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt", "domain": "help.openai.com", "date": "2027-01-02", "quote": "Claiming lets you manage the information you provide about your business. It doesn’t guarantee increased visibility or give you direct control over ChatGPT’s independent recommendations. Advertising doesn’t influence ChatGPT’s independent answers."},
+       {"url": "https://uberall.com/en-us/resources/research/do-different-ai-models-recommend-the-same-businesses", "domain": "uberall.com", "date": "2026-12-18", "quote": "No listings platform submits data directly to ChatGPT or Perplexity, or any AI tool for that matter."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "OpenAI's Business Hub is itself a direct route for a business's own details into ChatGPT, which sits awkwardly with Uberall's related-article line (undated on the page). The OpenAI page shows no publication date, only 'Updated: 2 minutes ago' when fetched on 2027-01-02. It covers ChatGPT only, not the other four models."},
+     "mechanism_type": "the rule: platform policy on claimed profiles and ads",
+     "stop": null},
+    {"n": 5,
+     "question": "Why does each engine favour a different mix of sources in the first place?",
+     "answer": "Open. None of the pages read says how or why each company chooses and weights its sources. Yext reports which page types each engine cites; Uberall describes each model's 'personality'. Neither explains the design choice behind it.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"text": "none found; searched the six readable pages (Uberall's two studies, Yext, BrightLocal, OpenAI's help page, Search Engine Journal). SparkToro and Oral Health Group returned 403 and were not read."},
+     "mechanism_type": null,
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "Fact: a dentist's AI visibility is five separate contests, not one, and the more crowded and brandless the field, the less the contests overlap. Two futures follow from different assumptions. If engines keep reading different page types, fragmentation persists; if they converge on first-party profiles such as ChatGPT's Business Hub, agreement rises. The signal that separates them is whether later cross-model studies show dental agreement climbing from 0.5%.",
+    "open_question": "If five assistants would each send a patient to a different dentist, which one are your own customers asking?"
+  }
+}

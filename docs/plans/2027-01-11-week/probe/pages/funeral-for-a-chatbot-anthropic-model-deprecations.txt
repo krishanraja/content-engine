@@ -1,0 +1,619 @@
+Model deprecations - Claude Platform Docs
+
+Skip to content
+
+
+Claude Platform Docs
+
+Build with ClaudeBuild
+AdministrationAdmin
+
+Resources
+API reference
+
+Start hereIntroductionConnect to the API
+
+ProductsClaude models Compare the models and choose oneMessages API Direct access to the modelsManaged Agents Agents that run on managed infrastructure
+
+Latest modelsClaude Fable 5.2 For demanding reasoning and long-horizon agentic workClaude Opus 5.6 For long-running agentic coding and knowledge workClaude Sonnet 5.6 The best combination of speed and intelligenceClaude Haiku 5.5 For high-volume, latency-sensitive tasks such as classification, extraction, and routing
+
+Start hereAdministering ClaudeConnect to the Admin API
+
+OrganizationAdmin APIWorkspacesUser managementPlugins APIClaude Academy enrollmentsClaude Tag APIOrganization webhooks (beta)Linked cloud accountsUser profilesClaude Platform OAuthLinked billingSign users in with Claude
+
+MonitoringUsage and Cost Analytics APIRate Limits APIAnalytics APIsSpend Limits APIClassify cost with project tagsOpenTelemetry
+
+Data handling arrangementsAPI and data retentionMicrosoft Foundry data handlingEnterprise Frontier Safeguards
+
+Data & complianceData residencyAccess TransparencyHuman ReviewSafety CasesEncryption keys (CMEK)Inference hooksCompliance APIIP allowlisting (beta)IP allowlist API
+OverviewAll featuresRelease notesPricing
+
+SDKsPythonTypeScriptC#GoJavaPHPRubyRust (beta)
+
+Additional toolingCLITerraform providerClaude API skill
+
+Using the APIOverviewBeta headersErrors
+
+BuildPOST Create a messagePOST Create an agentPOST Create a session
+
+AdministrationCompliance APIOrganization
+
+Search⌘ KCtrl KLog in
+
+Start hereIntroduction
+
+Connect to the API
+
+Products
+
+Claude models
+
+Claude Fable 5.2
+
+Claude Opus 5.6
+
+Claude Sonnet 5.6
+
+Claude Haiku 5.5Choosing a modelUpgrade between model versionsModel IDs and versioningModel deprecationsSystem prompts
+
+Messages API
+
+Managed Agents
+
+Data and connectivity
+
+Structured outputs
+
+Tool use
+
+MCP
+
+SkillsGitHub accessSearch resultsCitations
+
+MCP tunnelsOverview
+
+Claude Platform
+
+Claude Enterprise
+
+FilesFiles APIPDF support
+
+Safeguards
+
+Refusals and fallback
+
+Preserved thinkingText watermark
+
+Model capabilities
+
+Images and visionEmbeddingsMultilingual support
+
+Intelligence
+
+Thinking
+
+Effort
+
+Context managementContext editingMessage threads
+
+Compaction
+
+Mid-conversation changes
+
+Performance and costFast mode
+
+Prompt cachingBatch processingToken counting
+
+BudgetsTask budgetsSession budgets
+
+Operate and scale
+
+Multiagent orchestrationScheduled deployments
+
+Cloud providersAmazon Bedrock (mantle)Amazon Bedrock (runtime)Amazon BedrockClaude Platform on AWSMicrosoft Foundry
+
+Google Cloud
+App AttestWorkload Identity FederationManage with the Admin APIWIF referenceAWSUse WIF with Google CloudMicrosoft Entra IDGitHub ActionsKubernetesSPIFFEOktaDeveloper API keysGet an API keyClaude Fable 5.2What's new in Claude Fable 5.2Prompting Claude Fable 5.2Claude Fable 5.2 and Claude Mythos 5.2 migration guideClaude Opus 5.6What's new in Claude Opus 5.6Prompting Claude Opus 5.6Claude Opus 5.6 migration guideClaude Sonnet 5.6What's new in Claude Sonnet 5.6Prompting Claude Sonnet 5.6Claude Sonnet 5.6 migration guideClaude Haiku 5.5What's new in Claude Haiku 5.5Prompting Claude Haiku 5.5Claude Haiku 5.5 migration guideChoosing a modelUpgrade between model versionsModel IDs and versioningModel deprecationsSystem promptsUsing the Messages APIStreaming messagesStop reasonsResumable MessagesResumable Messages pricingRequests and limitsResponses and streamsOther featuresResuming after a refusalResumable Messages troubleshootingGet started with Claude Managed AgentsAgentsToolsWeb tool restrictionsMCP connectorSkillsPermission policiesEnvironmentsChoosing an agent environmentCloud sandbox referenceClaude API restrictionsMove API callsTroubleshoot Claude API calls from limited sandboxesCalls that failSelf-hosted sandboxesDeploy workersSandbox per sessionMemory stores in self-hosted sandboxesCustom tools and MCP serversMonitor and troubleshootWorker referenceSecurity modelSessionsSession operationsSession eventsStreaming deltasInspect sessionsWebhooksDefine outcomesAttach and download filesAsync tools in Claude Managed AgentsRun a sessionBuild a clientUse async tools safelyManage a sessionUse with other featuresScript and thread rulesErrors in sessions with async toolsVaultsWorkload authorization grantsAccept workload authorization grantsUsing agent memoryDreamsSelf-hosted Managed AgentsGet started with self-hosted Claude Managed AgentsCall the APIConsoleRisk detectionTurn on for your agentsInvestigate a flagged agentRisk detection pricingRisk detection troubleshootingSettings and limitsDeploy on KubernetesSandboxes on runcDifferences from hostedSandbox filesUpgradeSpecial casesRoll backRestore a backupPause an agentStop a sandboxKeep a pause in a restoreData and accessWorkload authorization grantsAccept grantsKeycloak for grantsMCP serversGit accessWeb toolsScheduled runsDynamic workflowsFiles API for self-hosted Claude Managed AgentsConfiguration referenceSingle sign-onEmailAgent identity and credentialsInference providerProvider feature supportSelf-hosted Claude Managed Agents troubleshootingSecure your Managed Agents deploymentReview and monitor sessionsRisks and boundariesBuild in ConsoleMigrationReferenceExtract dataClassify contentFormat API responsesRaw JSON schemaTroubleshooting structured outputsSchema rulesSDK helpersClaude 5.5 and earlierHow tool use worksTutorial: Build a tool-using agentTroubleshooting tool useDefine toolsHandle tool callsParallel tool useAsync toolsMake tool calls asyncBuild an async tool loopHandle async tool output safelyManage async tool callsAsync tools with other featuresAsync tool errorsStrict tool useTool runner (SDK)Server toolsWeb search toolWeb fetch toolCode execution toolAdvisor toolTool search toolMemory toolBash toolText editor toolComputer use toolBrowser use toolBrowser and computer use (SDK)Tool referenceManage tool contextTool combinationsTool use with prompt cachingProgrammatic tool callingFine-grained tool streamingRemote MCP serversGet started with Agent Skills in the APIBest practicesSkills for enterpriseSkills in the APIArchitecture and componentsMCP tunnels quickstart for Claude PlatformManage in the ConsoleDeploy with HelmDeploy with Docker ComposeMCP tunnels security on Claude PlatformTroubleshoot MCP tunnels on Claude PlatformMCP tunnels reference for Claude PlatformMigration from earlier releasesMCP tunnel troubleshooting in Claude EnterpriseWith HelmWith Docker ComposeForward proxyYour own certificatesCertificate requirementsAdd a serverOAuth sign-inCheck a tunnelApply a changeSeveral clusters or hostsRemove a tunnelExpiry and renewalConnect tokenCAYour server certificateLeaked credentialCompromised tunnelMCP tunnel stack configuration in Claude EnterpriseNetwork requirementsLimits and credentialsMCP tunnel security model in Claude EnterpriseSetup repairsWrong domain or IDReleasesStreaming refusalsServer-side fallbackClient-side fallbackFallback creditRefusals and fallback examplesRetry on another modelStream with fallbackRecover a rejected retryRetry batch requestsPrefix checksChange tools or instructionsFix the 400 errorCoordinates and bounding boxesAdaptive thinkingProgress updatesThinking titlesInterleaved thinkingExtended thinkingTurn off thinkingThinking examplesStream summariesThink across tool callsRemind a quiet agentCompare effort levelsRead a tool loopPer-message effort (beta)Compact on demandKeep recent turnsCompact in the backgroundKeep thinking blocks validThreshold compactionBuild an orchestration modeCache diagnosticsSession threadsWorkflow runsAnthropic-managedGoogle-managed
+
+Build
+Claude models
+
+Model deprecations
+
+See which Claude models are active, deprecated, or retired, and find retirement dates and recommended replacements for models and API parameters.
+
+As safer and more capable models launch, Anthropic regularly retires older ones. Applications relying on Claude models might need occasional updates to keep working.
+
+This page lists all API deprecations, along with recommended replacements.
+
+Overview
+
+Anthropic uses the following terms to describe the model lifecycle:
+
+Active: The model is fully supported and recommended for use.
+
+Legacy: The model will no longer receive updates and might be deprecated in the future.
+
+Deprecated: The model is still functional but no longer recommended. Anthropic provides a recommended replacement and assigns a retirement date.
+
+Retired: The model is no longer available for use. Requests to retired models fail.
+
+
+
+Deprecated models are likely to be less reliable than active models. Move workloads to active models to maintain the highest level of support and reliability.
+
+The dates on this page apply to Anthropic-operated platforms: the Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), and Microsoft Foundry. Partner-operated platforms, Claude Models on Google Cloud (Google managed) and Amazon Bedrock, set their own retirement schedules, so a model’s lifecycle status and dates can differ. See the Amazon Bedrock (bedrock-mantle), Amazon Bedrock (bedrock-runtime), and Claude Models on Google Cloud (Google managed) model tables.
+
+Migrating to replacements
+
+Once a model is deprecated, migrate all usage to its recommended replacement or another active model before the retirement date. Once the model is retired, requests to it fail. On the Claude API, the Messages API returns a 404 not_found_error.
+
+To help measure the performance of replacement models on your tasks, consider thorough testing of your applications with the new models well before the retirement date.
+
+For specific instructions on migrating to the latest Claude models, see Migration guides.
+
+Notifications
+
+Before a model retires, Anthropic announces the retirement on this page. Anthropic also emails customers with active deployments of that model on the Claude API. If you use a cloud platform, even one that Anthropic operates, check which retirement dates apply to you instead of relying on an email. For publicly released models, Anthropic gives at least 60 days’ notice before retirement.
+
+Auditing model usage
+
+To help identify usage of deprecated models, you can access an audit of your API usage. Follow these steps:
+
+Go to the Usage page in Claude Console.
+
+Click Export.
+
+Review the downloaded CSV to see usage broken down by API key and model.
+
+This audit helps you locate any instances where your application is still using deprecated models, allowing you to prioritize updates to newer models before the retirement date.
+
+Best practices
+
+Regularly check the documentation for updates on model deprecations.
+
+Test your applications with newer models well before the retirement date of your current model.
+
+Update your code to use the recommended replacement model as soon as possible.
+
+Contact the support team if you need help with migration or have any questions.
+
+Deprecation downsides and mitigations
+
+Anthropic currently deprecates and retires models to ensure capacity for new model releases. This comes with downsides:
+
+Users who value specific models must migrate to new versions.
+
+Researchers lose access to models for ongoing and comparative studies.
+
+Model retirement introduces safety- and model welfare-related risks.
+
+At some point, Anthropic hopes to make past models publicly available again. In the meantime, Anthropic has committed to long-term preservation of model weights and other measures to help mitigate these impacts. For more details, see Commitments on Model Deprecation and Preservation.
+
+Model status
+
+Current and recently retired models are listed in the following table with their status:
+
+API model nameCurrent stateDeprecatedTentative retirement date
+
+claude-fable-5-2
+Active
+N/A
+Not sooner than November 9, 2027
+
+claude-mythos-5-2
+Active
+N/A
+Not sooner than November 9, 2027
+
+claude-fable-5-1
+Active
+N/A
+Not sooner than September 1, 2027
+
+claude-mythos-5-1
+Active
+N/A
+Not sooner than September 1, 2027
+
+claude-fable-5
+Active
+N/A
+Not sooner than June 9, 2027
+
+claude-mythos-5
+Active
+N/A
+Not sooner than June 9, 2027
+
+claude-mythos-preview
+Deprecated
+June 9, 2026
+To be announced
+
+claude-opus-5-6
+Active
+N/A
+Not sooner than December 21, 2027
+
+claude-opus-5-5
+Active
+N/A
+Not sooner than September 22, 2027
+
+claude-opus-5
+Active
+N/A
+Not sooner than July 24, 2027
+
+claude-opus-4-8
+Active
+N/A
+Not sooner than May 28, 2027
+
+claude-opus-4-7
+Active
+N/A
+Not sooner than April 16, 2027
+
+claude-opus-4-6
+Active
+N/A
+Not sooner than February 5, 2027
+
+claude-opus-4-5-20251101
+Deprecated
+November 23, 2026
+January 22, 2027
+
+claude-opus-4-1-20250805
+Retired
+June 5, 2026
+August 5, 2026
+
+claude-opus-4-20250514
+Retired
+April 14, 2026
+June 15, 2026
+
+claude-sonnet-5-6
+Active
+N/A
+Not sooner than December 21, 2027
+
+claude-sonnet-5-5
+Active
+N/A
+Not sooner than September 28, 2027
+
+claude-sonnet-5
+Active
+N/A
+Not sooner than June 30, 2027
+
+claude-sonnet-4-6
+Active
+N/A
+Not sooner than February 17, 2027
+
+claude-sonnet-4-5-20250929
+Retired
+September 30, 2026
+November 30, 2026
+
+claude-sonnet-4-20250514
+Retired
+April 14, 2026
+June 15, 2026
+
+claude-3-7-sonnet-20250219
+Retired
+October 28, 2025
+February 19, 2026
+
+claude-haiku-5-5
+Active
+N/A
+Not sooner than October 7, 2027
+
+claude-haiku-4-5-20251001
+Active
+N/A
+Not sooner than October 15, 2026
+
+claude-3-5-haiku-20241022
+Retired
+December 19, 2025
+February 19, 2026
+
+claude-3-haiku-20240307
+Retired
+February 19, 2026
+April 20, 2026
+
+Deprecation history
+
+All deprecations are listed in the following sections, with the most recent announcements first.
+
+2026-11-23: Claude Opus 4.5 model
+
+On November 23, 2026, Anthropic notified developers using Claude Opus 4.5 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+January 22, 2027
+claude-opus-4-5-20251101
+claude-opus-5-6 or claude-opus-5-5
+
+This retirement includes claude-opus-4-5, the same model’s ID without a date.
+
+Move to Claude Opus 5.6. If your organization can’t meet that model’s data retention requirement, move to Claude Opus 5.5 instead. The Claude Opus 5.6 migration guide lists what to change. Most of those changes also apply to Claude Opus 5.5. For how the two differ, see What’s new in Claude Opus 5.6.
+
+If you use a platform other than the Claude API, see which retirement dates apply.
+
+2026-09-30: Claude Sonnet 4.5 model
+
+
+This model was retired on Anthropic-operated platforms on November 30, 2026. It is available as a deprecated model on Amazon Bedrock (bedrock-runtime).
+
+On September 30, 2026, Anthropic notified developers using Claude Sonnet 4.5 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+November 30, 2026
+claude-sonnet-4-5-20250929
+claude-sonnet-5-6
+
+This retirement includes claude-sonnet-4-5, the same model’s ID without a date.
+
+To migrate, see the Claude Sonnet 5.6 migration guide.
+
+If you use a platform other than the Claude API, see which retirement dates apply.
+
+2026-06-05: Claude Opus 4.1 model
+
+
+This model was retired August 5, 2026.
+
+On June 5, 2026, Anthropic notified developers using Claude Opus 4.1 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+August 5, 2026
+claude-opus-4-1-20250805
+claude-opus-4-8
+
+2026-04-14: Claude Sonnet 4 and Claude Opus 4 models
+
+
+These models were retired June 15, 2026.
+
+On April 14, 2026, Anthropic notified developers using Claude Sonnet 4 and Claude Opus 4 models of their upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+June 15, 2026
+claude-sonnet-4-20250514
+claude-sonnet-5-5
+
+June 15, 2026
+claude-opus-4-20250514
+claude-opus-4-8
+
+2026-02-19: Claude Haiku 3 model
+
+
+This model was retired April 20, 2026.
+
+On February 19, 2026, Anthropic notified developers using Claude Haiku 3 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+April 20, 2026
+claude-3-haiku-20240307
+claude-haiku-4-5-20251001
+
+2025-12-19: Claude Haiku 3.5 model
+
+
+This model was retired February 19, 2026.
+
+On December 19, 2025, Anthropic notified developers using Claude Haiku 3.5 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+February 19, 2026
+claude-3-5-haiku-20241022
+claude-haiku-4-5-20251001
+
+2025-10-28: Claude Sonnet 3.7 model
+
+
+This model was retired February 19, 2026.
+
+On October 28, 2025, Anthropic notified developers using Claude Sonnet 3.7 of its upcoming retirement on the Claude API.
+
+Retirement dateDeprecated modelRecommended replacement
+
+February 19, 2026
+claude-3-7-sonnet-20250219
+claude-sonnet-5-5
+
+2025-08-13: Claude Sonnet 3.5 models
+
+
+These models were retired October 28, 2025.
+
+On August 13, 2025, Anthropic notified developers using Claude Sonnet 3.5 models of their upcoming retirement.
+
+Retirement dateDeprecated modelRecommended replacement
+
+October 28, 2025
+claude-3-5-sonnet-20240620
+claude-sonnet-5-5
+
+October 28, 2025
+claude-3-5-sonnet-20241022
+claude-sonnet-5-5
+
+2025-06-30: Claude Opus 3 model
+
+
+This model was retired January 5, 2026.
+
+On June 30, 2025, Anthropic notified developers using Claude Opus 3 of its upcoming retirement.
+
+Retirement dateDeprecated modelRecommended replacement
+
+January 5, 2026
+claude-3-opus-20240229
+claude-opus-4-8
+
+2025-01-21: Claude 2, Claude 2.1, and Claude Sonnet 3 models
+
+
+These models were retired July 21, 2025.
+
+On January 21, 2025, Anthropic notified developers using Claude 2, Claude 2.1, and Claude Sonnet 3 models of their upcoming retirements.
+
+Retirement dateDeprecated modelRecommended replacement
+
+July 21, 2025
+claude-2.0
+claude-opus-4-8
+
+July 21, 2025
+claude-2.1
+claude-opus-4-8
+
+July 21, 2025
+claude-3-sonnet-20240229
+claude-sonnet-5-5
+
+2024-09-04: Claude 1 and Instant models
+
+
+These models were retired November 6, 2024.
+
+On September 4, 2024, Anthropic notified developers using Claude 1 and Instant models of their upcoming retirements.
+
+Retirement dateDeprecated modelRecommended replacement
+
+November 6, 2024
+claude-1.0
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-1.1
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-1.2
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-1.3
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-instant-1.0
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-instant-1.1
+claude-haiku-4-5-20251001
+
+November 6, 2024
+claude-instant-1.2
+claude-haiku-4-5-20251001
+
+API parameter deprecations
+
+Anthropic occasionally deprecates request parameters that no longer apply to current models. A new model can reject a deprecated parameter, and a new API version can remove it for every model.
+
+ParameterStatusBehaviorRecommended replacement
+
+temperature, top_p, top_k
+Removed in API version 2026-10-21
+Returns a 400 error. Earlier API versions return it when set to a non-default value on Claude 4.7 and later models and Claude Mythos Preview.
+Omit and use prompting to guide model behavior.
+
+For migration steps, see Migration guides.PreviousModel IDs and versioningNextSystem prompts
+
+Was this page helpful?
+
+Discuss with ClaudeOpen as MarkdownShare pageLink copied
+
+Overview
+Migrating to replacements
+Notifications
+Auditing model usage
+Best practices
+Deprecation downsides and mitigations
+Model status
+Deprecation history
+2026-11-23: Claude Opus 4.5 model
+2026-09-30: Claude Sonnet 4.5 model
+2026-06-05: Claude Opus 4.1 model
+2026-04-14: Claude Sonnet 4 and Claude Opus 4 models
+2026-02-19: Claude Haiku 3 model
+2025-12-19: Claude Haiku 3.5 model
+2025-10-28: Claude Sonnet 3.7 model
+2025-08-13: Claude Sonnet 3.5 models
+2025-06-30: Claude Opus 3 model
+2025-01-21: Claude 2, Claude 2.1, and Claude Sonnet 3 models
+2024-09-04: Claude 1 and Instant models
+API parameter deprecations
+
+Claude Platform Docs
+
+Solutions
+AI agents
+Code modernization
+Coding
+Customer support
+Financial services
+Government
+Higher education
+K-12 teachers
+Life sciences
+
+Partners
+Claude on AWS
+Claude on Google Cloud
+
+Company
+Anthropic
+Careers
+Economic Futures
+Research
+News
+Responsible Scaling Policy
+Security and compliance
+Transparency
+
+Learn
+Blog
+Courses
+Use cases
+Connectors
+Customer stories
+Engineering at Anthropic
+Events
+Powered by Claude
+Service partners
+Startups program
+
+Help and security
+Availability
+Status
+Support
+Discord
+
+Terms and policies
+Privacy policy
+Responsible disclosure policy
+Terms of service: Commercial
+Terms of service: Consumer
+Usage policy
+Log in

@@ -1,0 +1,126 @@
+Fault Finding: Understanding Cable Fault Mitigation and Repair
+About
+Research
+Products
+Solutions
+Resources
+Log In
+Contact
+Data and Analysis Tools
+Data Center & Interconnection Research Service
+GlobalComms Database
+International Voice Report
+IP Networks Research Service
+ISP Navigator
+Transport Networks Research Service
+Network Pricing Database
+WAN Cost Benchmark
+Product Passes
+Multi-Dataset Search Tools
+Consulting
+All Consulting Services
+Submarine Cable Consulting
+Maps
+All Map Services
+Sponsor a Map
+License Map Data
+Cite a Map
+Buy a Map
+Industry
+Education
+Enterprise
+Tech
+Telecom
+Case Studies
+AI + Retail Telecom Data
+EXA Infrastructure
+Orange Wholesale
+The European Commission
+Back to Resources
+Fault Finding: Understanding Cable Fault Mitigation and Repair
+By
+Greg Bryan,
+Nov 19, 2026
+Submarine Cables
+Podcast
+" data-embed-response-width="200" data-embed-response-height="113" data-embed-url="https://youtu.be/SNJf7TNTiJw" data-max-height="" data-max-width="">
+Subscribe to get more episodes:
+Amazon
+Apple
+PodBean
+Spotify
+TuneIn
+YouTube
+This podcast conversation covers:
+On this episode of the
+TeleGeography Explains the Internet
+podcast, Darren Griffiths of the International Cable Protection Committee (ICPC) explains what causes subsea cable faults, from fishing nets and anchors to underwater landslides, and why it's almost never sharks. He walks through how a repair actually works, from the first alert at the network operations center to the ROVs, grapnels, and splicing on the ship's deck, and why permits can slow things down as much as the ocean can.
+This conversation covers:
+Common causes of subsea cable faults:
+Darren names five causes (fishing, anchoring, geological events, abrasion, and plant failure), with fishing and anchoring responsible for about 84% of faults, most of them in territorial waters and the exclusive economic zone.
+Preventing faults:
+Surveys, careful route design, armoring, burial, and ICPC-backed research have cut the fault rate from about one per 5,000 km in 2015 to one per 10,500 km, though new routes add uncertainty.
+Types of faults and detection:
+Network operations centers spot problems through traffic or power alerts, and faults split roughly 50/50 between fiber cuts and harder-to-locate electrical shunt faults.
+Mobilizing a repair:
+After a "heads up" and a formal call-out, a vessel is placed in a repair queue under a zone, private, or ad hoc maintenance agreement.
+Vessel availability and bureaucracy:
+Darren believes there are enough ships and that the real bottleneck is permits, customs, and importation delays, which is why he stresses educating governments.
+Shallow water repair process:
+A ship uses a car-sized ROV to inspect, cut, and recover the cable, then crews splice in spare cable, relay it, and rebury it over roughly 5 to 9 days.
+Deep water repairs:
+Because ROVs only work to about 1,000 to 1,500 meters, crews rely on slow grapnel runs that can take 24 hours each and use more spare cable, as in the Tonga eruption.
+Matching cable and fiber types:
+Repairs require spare cable with compatible armor and fiber characteristics, which complicates borrowing cable in an emergency.
+ICPC's work:
+The committee's 260+ members study science, policy, and operations, including how climate change may shift fishing grounds and storm patterns, and work with governments on sharing the seabed with other industries.
+Key takeaways:
+Most of us never think about the cables under the ocean until one breaks. Darren Griffiths of the International Cable Protection Committee (ICPC) walks through what happens next, step by step, and why it's never sharks.
+The usual suspects
+Darren lists five main causes of faults: fishing, anchoring, geological events such as earthquake-triggered landslides, abrasion on rock or coral, and equipment failure. Fishing and anchoring account for about 84% of faults, which is why most happen in shallow territorial waters and the exclusive economic zone. The fault rate has improved from roughly one per 5,000 km of cable in 2015 to one per 10,500 km.
+The alert
+A cable owner's network operations center usually spots trouble through a traffic problem or a power problem. Faults split roughly 50/50 between fiber cuts and shunt faults, which are electrical. A cut is easy to pinpoint, while a shunt fault takes more calculation and leaves a wider area to search.
+Getting a ship moving
+The owner sends a "heads up" so the vessel and crew can warm up and start checking permits, and a formal call-out then puts the cable in a repair queue. Darren compares repair ships to ambulances: crewed, equipped, and able to leave port within 12 to 24 hours. He believes the industry has enough ships. The real delays are permits, customs, and temporary importation, which hold up the first repair and push back everything behind it.
+Arriving on site
+The ship holds its position using dynamic positioning and deploys an ROV about the size of a car. Operators on board watch camera and sonar feeds as it tracks the cable, checks burial depth, and looks for anchors or fishing gear. With a shunt fault there may be nothing to see, so crews sometimes check with the cable owner before cutting anything.
+The repair itself
+In shallow water, the ROV cuts the cable and a hook brings the offshore end on deck, where it is cleaned, tested, sealed, and buoyed or laid on the seabed. The crew then recovers the inshore end and makes an initial splice to spare cable. Jointing takes 24 to 36 hours and includes waterproof molding and an X-ray check. The ship lays the spare along the original route, a final splice closes the gap, and the ROV reburies the cable. The whole job takes roughly 5 to 9 days.
+When it's deep
+ROVs only work down to about 1,000 to 1,500 meters, so deep repairs rely on grapnels dragged across the seabed. At 6,000 to 7,000 meters a single run can take 24 hours, and missed runs or cable buried under sediment can add days. After the Tonga eruption, sediment buried cable and it took a long time just to find both ends.
+The bigger picture
+Spare cable has to match the original's manufacturer, armoring, and fiber characteristics, which makes borrowing cable in an emergency difficult. Meanwhile, the ICPC and its 260-plus members are studying how climate change may shift fishing grounds and storm patterns, and they work with governments on sharing the seabed with industries like mining and dredging.
+Explore Related Content
+Blog
+Jul 18, 2025
+The Regulatory and Geopolitical Environment of Cable Faults and Maintenance
+Undersea cables are crucial to the global economy and national security. It's no surprise, then, that...
+View More by Lane Burdette
+Read Full Article
+Blog
+Mar 15, 2024
+Beyond the Red Sea Blues: West Africa Faces Fresh Cable Faults
+As if three cable faults in the Red Sea weren’t enough of a headache, a series of West African cables...
+View More by Alan Mauldin
+Read Full Article
+Blog
+Mar 5, 2024
+What We Know (And Don't) About Multiple Cable Faults in the Red Sea
+We recently wrote about how Houthi attacks in the Red Sea are causing headaches for the undersea cable...
+View More by Tim Stronge
+Read Full Article
+Login
+Contact Us
+About
+Research
+Products
+Solutions
+Demo
+Press
+Events
+Careers
+Resources
+Podcast
+Newsletter
+All Rights Reserved 2026
+Privacy Policy

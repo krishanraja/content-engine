@@ -1,0 +1,104 @@
+
+Tim Sweeney gives game studios months, not years, to adapt to AI - Inven Global
+Inven Global
+News
+Interview
+Reviews
+Esports
+Entertainment
+Tech
+Home
+Esports Data Lab
+search
+quick menu
+Login
+Darkmode
+Login
+Submit
+Epic Games reassigns developers and tests an AI-assisted Fortnite code port
+Tim Sweeney gives game studios months, not years, to adapt to AI
+Seungjin "Looa" Kang
+looa@inven.co.kr
+Dec 30, 2026
+Korean (한국어)
+KO
+Add us on
+Epic Games CEO Tim Sweeney argued that game developers have only a few months left to adapt to artificial intelligence (AI). After integrating AI into Unreal Engine and reassigning developers within Epic this year, Sweeney has turned his attention to how quickly studios can change the way they make games.
+©Epic Games Sweeney wrote on X on December 30th that companies that failed to make full use of AI to improve their products had lost ground to AI services. He argued that a similar shift was underway in game development. "Three months ago, AI became a viable substitute for traditional game development," he wrote. "Now developers have a few months to adapt. Not years."
+Sweeney's timeline comes down to competition between studios. In a follow-up post, he said he expected teams that use AI to make polished games faster to gain an edge. In his view, studios that stick with traditional production methods could have to change how they work within months to keep pace.
+As early as November 2025, Sweeney was predicting that AI would play a role in making nearly every game, rendering AI-use labels on game storefronts ineffective. In a June interview with Inven at Unreal Fest, he described how developers could create assets by giving the engine instructions in plain language. At the time, he expected that to boost productivity for programmers and technical artists.
+In October, Sweeney said Epic was reassigning developers to speed up AI adoption. The idea was for its development teams to produce more content and code and pass the benefits on to outside teams that use Unreal Engine. When allegations surfaced in early December that generative AI had been used for some images in Fortnite's new season, Epic reaffirmed that it would use AI for tasks where it could deliver better results faster.
+Tim Sweeney @TimSweeneyEpic
+X
+What do they have in common?
+They're companies that either couldn't, or could and didn't, take the absolute maximum advantage of AI to accelerate their development and deliver useful things to their customers faster and better than AI models could deliver alone.
+Tim Sweeney
+@TimSweeneyEpic
+X
+Now let's look at timelines:
+24 months ago, AI first became viable as a substitute for those companies' products. Today they're roadkill.
+3 months ago, AI became a viable substitute for traditional game development. Now developers have a few months to adapt. Not years.
+December 30th, 2026 · View on X
+Epic's use of AI also changed its plans for the transition to its next engine. As recently as June, Epic planned to support its existing visual scripting tool, Blueprints, in early versions of Unreal Engine 6. In November, Epic decided to drop Blueprints starting with Early Access, saying AI could help convert existing projects.
+Epic pointed to an experiment in which it used AI to convert more than 20,000 Fortnite Battle Royale Blueprints into about 3 million lines of code in Verse, its new programming language. Epic had ported the game's existing logic and built a working prototype. At the time, it said it was still checking the code's performance, memory use, and structure to see how it would hold up in practice.
+Originally written in Korean, this article was translated with AI assistance and edited by a native English-speaking editor. Every translation is reviewed by our editorial team before publication.
+[Read Original]
+NEWS
+EDITORS-PICK
+MOBILE
+NINTENDO SWITCH
+PC ONLINE
+PS5
+XBOX SERIES X
+Seungjin "Looa" Kang
+looa@inven.co.kr
+Ranking News
+1
+"Think you can make a better game than Concord?": Asmongold launches $100,000 AI game jam
+2
+"Nintendo shows physical games under the tree": Sony's disc phase-out draws Christmas backlash
+3
+NIKKE debuts Dorothy: Goddess as Zenless Zone Zero adds Kafka
+4
+Crimson Desert Enhanced and Aion 2 go Platinum on Steam
+5
+Take-Two chief Zelnick and Geoff Keighley to discuss gaming's future at CES 2027
+6
+NIKKE reveals Dorothy: Goddess and at least 115 free pulls
+7
+"Ready to drop into Unity, Unreal or Blender": SperidLabs' Mundus builds 3D worlds on one consumer GPU
+8
+"Got me verified in 5 minutes": Steam developers say new Sumsub checks end long waits
+9
+TrendForce sees slower DRAM price gains and cheaper NAND flash in Q1
+10
+ANANTA and Stranger Than Heaven share a January 15th launch
+Review of the Week more +
+APEX 6 Pro ZZZ Edition: A cute controller that plays well
+Review by Kyuman "Frann" Kim
+Articles you might be interested in more +
+Resident Evil Requiem tops 2026 Steam Awards, Crimson Desert shut out in both categories
+Resident Evil Requiem won Game of the Year at the 2026 Steam Awards, Valve announced on January 2, 2027, following a community vote on Steam during the Winter Sale. Capcom’s survival horror game also
+Vito Oh
+1 hour ago
+"Love NVIDIA SHIELD TV?" NVIDIA sets January 5 reveal at CES 2027
+NVIDIA will give a first look at what comes next for SHIELD TV, its streaming and gaming device, during the GeForce On Community Update at CES 2027 on January 5, 2027. The official NVIDIA SHIELD accou
+Vito Oh
+1 hour ago
+From Vice City to Times Square: Carly Rae Jepsen sings her GTA VI hit
+Carly Rae Jepsen performed her 2015 song "Run Away With Me" in Times Square on Dec. 31, 2026, weeks after the track won a new audience through Grand Theft Auto VI on PlayStation 5 and Xbox Series X|S.
+Vito Oh
+3 hours ago
+About Us
+Contact Us
+Terms of Service
+Privacy Policy
+Advertising Inquiry
+Cookie Preferences
+Do Not Sell or Share My Personal Information
+Inven Global
+In
+Partnership With 535Media
+Octane Launch Pad
+Copyright © 2027 Inven Global English, LLC. All rights
+reserved.

@@ -1,0 +1,44 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why did Zoox double its San Francisco robotaxi fleet in a couple of weeks?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why did Zoox need so many more vehicles in San Francisco so quickly?",
+     "answer": "Because it widened its service area to most of the city while its fleet was still growing, and it had let more riders off the waitlist than its cars could carry. Its co-founder says the extra cars are there to catch up with riders it has already admitted.",
+     "evidence": [
+       {"url": "https://www.thedeepview.com/articles/zoox-has-to-catch-up-to-its-own-demand", "domain": "thedeepview.com", "date": "2026-12-29", "quote": "We didn't have enough vehicles for the number of people we'd let off the waitlist."},
+       {"url": "https://sfist.com/2026/12/07/amazon-owned-zoox-expands-robotaxi-service-across-san-francisco/", "domain": "sfist.com", "date": "2026-12-07", "quote": "Zoox is bringing its cartoonish robotaxis to more of San Francisco, expanding service into eight additional neighborhoods and extending operating hours as the company works to grow its driverless fleet."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "None found that gives another cause. Only the Zoox co-founder, in one interview, says the cars fell short of riders; SFist reports the expansion and the growing fleet but not a shortage. Scope: the Deep View interview, SFist of 7 December 2026, Zoox's journal posts of 23 March 2026 and on Las Vegas."},
+     "mechanism_type": "capacity: riders admitted against vehicles available",
+     "stop": null},
+    {"n": 2,
+     "question": "Why did rider demand run ahead of the cars?",
+     "answer": "Because San Francisco rides are free to Zoox Explorers, and far more people want in than Zoox admits. Zoox says free and open rides would draw too much demand, so it rations access with a waitlist that had passed 500,000 sign-ups by March 2026.",
+     "evidence": [
+       {"url": "https://sfist.com/2026/12/07/amazon-owned-zoox-expands-robotaxi-service-across-san-francisco/", "domain": "sfist.com", "date": "2026-12-07", "quote": "The Explorers program launched in fall 2025, offering free rides in exchange for feedback as the company develops its service."},
+       {"url": "https://www.thedeepview.com/articles/zoox-has-to-catch-up-to-its-own-demand", "domain": "thedeepview.com", "date": "2026-12-29", "quote": "If you make it free and open to everybody, there will be too much demand."},
+       {"url": "https://zoox.com/journal/zoox-service-updates-and-expansions", "domain": "zoox.com", "date": "2026-03-23", "quote": "To date, over 500,000 people have signed up to our waitlist."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Price may not be the whole story: Zoox says riders are starting to use it for real trips, and its co-founder says the service became useful once it reached the eastern third of the city. Zoox journal, 23 March 2026: \"we are beginning to see a transition to people using Zoox as a form of functional, point-to-point transportation.\""},
+     "mechanism_type": "the money: free rides rationed by a waitlist",
+     "stop": null},
+    {"n": 3,
+     "question": "Why are San Francisco rides still free when Zoox already charges in Las Vegas?",
+     "answer": "Zoox says the waitlist stays until it is able to charge, and SFist says it has given no date for opening to the public. Neither readable source says what stops it charging in San Francisco. The TechCrunch page that may cover the permits could not be read.",
+     "evidence": [
+       {"url": "https://www.thedeepview.com/articles/zoox-has-to-catch-up-to-its-own-demand", "domain": "thedeepview.com", "date": "2026-12-29", "quote": "We're still going to have the waitlist until we're able to charge for rides because it's a great service."},
+       {"url": "https://sfist.com/2026/12/07/amazon-owned-zoox-expands-robotaxi-service-across-san-francisco/", "domain": "sfist.com", "date": "2026-12-07", "quote": "Zoox has not provided a timeline for opening the service to the general public."}
+     ],
+     "strength": "open",
+     "counter": {"text": "None found. Scope: the four pages saved for this story; the TechCrunch and eletric-vehicles.com pages returned 403 and were not used."},
+     "mechanism_type": "the rule: what a company needs before it may charge for driverless rides in California (unanswered)",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The shortage is one Zoox made itself: free rides in a citywide area created more demand than its fleet, so it rations riders with a waitlist and fills the gap with cars from its own Hayward factory, which SFist reports can make up to 10,000 a year. Two futures follow from different assumptions. If riders come for the free novelty, demand falls back once fares start and the waitlist empties fast. If riders come because it is useful transport, demand holds after fares and Zoox stays short of cars. The signal that separates them is whether Zoox keeps a San Francisco waitlist after it starts charging there. These are assumptions, not findings.",
+    "open_question": "When Zoox starts charging in San Francisco, will the people on its waitlist still want the ride once it has a price?"
+  }
+}

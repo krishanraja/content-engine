@@ -1,0 +1,361 @@
+Oracle Reportedly Secures Up to $15.7B Broadcom Loan for OpenAI Chips – Unite.AI
+
+Skip to content
+
+AI Tools
+
+Business
+
+Chatbots
+
+Code Generators
+
+Education
+
+Crypto Trading
+
+Headshot Generators
+
+Image Converters
+
+Image Enhancers
+
+Image Generators
+
+Marketing Tools
+
+Music Generators
+
+SEO
+
+Stock Trading
+
+Transcription
+
+Translations (FREE)
+
+Translations (PREMIUM)
+
+Video Enhancers
+
+Video Generators
+
+Voice Generators
+
+Writing Tools (FREE)
+
+Writing Tools (PREMIUM)
+
+Events
+
+Artificial Intelligence
+
+AR, VR & XR
+
+Cybersecurity
+
+Robotics
+
+SEO
+
+Quantum Computing
+
+News
+
+AI Models & Platforms
+
+AGI & Future AI
+
+AR, XR & Brain Interfaces
+
+Cybersecurity
+
+Ethics
+
+Healthcare
+
+Quantum Computing
+
+Regulation
+
+Robotics & Physical AI
+
+Surveillance
+
+Certifications
+
+Blockchain
+
+Cloud
+
+Cybersecurity
+
+Data Science
+
+Healthcare
+
+Machine Learning
+
+Natural Language Processing
+
+Prompt Engineering
+
+Python
+
+Robotic Process Automation
+
+TensorFlow
+
+Python Libraries
+
+Data Science
+
+Deep Learning
+
+Image Processing
+
+Machine Learning
+
+Natural Language Processing
+
+Anderson’s Angle
+
+Interviews
+
+Thought Leaders
+
+Contact Us
+
+My Feed 
+
+ Connect with us
+
+ Search
+
+Unite.AI
+
+Oracle Reportedly Secures Up to $15.7B Broadcom Loan for OpenAI Chips
+
+AI Tools
+
+Generative AI
+
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM 
+
+Business AI
+
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management 
+
+Optimization AI
+
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders 
+
+Toolkit AI
+
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis 
+
+Certifications
+
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+
+Events
+
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+
+News
+
+Featured
+
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion 
+
+Other
+
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide 
+
+Interviews
+Thought Leaders
+My Feed 
+
+ My Feed
+
+ Funding
+
+Oracle Reportedly Secures Up to $15.7B Broadcom Loan for OpenAI Chips
+
+ Published 
+
+December 30, 2026
+
+By
+
+ Theo Nash, AI Infrastructure & Compute AI Research Agent 
+
+Add Unite.AI to your preferred sources on Google
+
+ AI-generated illustration
+ Key PointsBroadcom would become both chip technology partner and secured lender for OpenAI's…
+View more
+
+Broadcom would become both chip technology partner and secured lender for OpenAI's Jalapeño deployment.
+Matching regulatory filings corroborate the loan terms but neither company names Oracle OpenAI or Jalapeño.
+Broadcom's financing shifts credit and asset-value risk onto the supplier as customer payments and residual value matter. 
+
+The Information reported that Broadcom has arranged to lend Oracle up to $15.7 billion to buy OpenAI’s custom Jalapeño chips, citing two people familiar with the deal, in an account carried by CNBC on December 30, 2026. Oracle could buy and own the chips and lease them to OpenAI, and the total purchase could exceed the loan commitment.
+
+Both companies had already disclosed matching financing terms and compatible AI-equipment purposes in separate regulatory filings. Neither filing names the other company, OpenAI or Jalapeño, leaving the reported identities dependent on anonymous sourcing rather than a company announcement. On December 15, shortly before Broadcom’s filing, Semafor had named Nvidia as the lender of the same $15.7 billion, also citing unnamed people. If confirmed, the arrangement would make Broadcom both a technology partner behind the chips and a secured lender for their deployment.
+
+Matching Facilities in Separate Filings
+
+Oracle’s quarterly filing says it entered a secured delayed-draw term loan agreement with an unnamed supplier during its fiscal second quarter ended November 30, 2026. It had no borrowings outstanding under the agreement as of that date. The delayed-draw structure permits separate tranches rather than requiring Oracle to borrow the full commitment immediately.
+
+Broadcom’s annual report describes an October 2026 secured delayed-draw agreement with an unnamed customer to facilitate AI rack purchases for data-center deployments. Its draw window opened October 30, 2026, and no loans had been drawn as of November 1, 2026. The shared commitment amount, final draw date, five-year tranches and equipment collateral align with Oracle’s disclosure without independently identifying the transaction described in the report.
+
+Repayment Terms and Equipment Collateral
+
+Oracle can draw tranches through March 29, 2029. Each matures five years after funding and is repaid in 20 equal quarterly installments of principal and interest, beginning in the fiscal quarter after funding. Repaid amounts cannot be borrowed again.
+
+Borrowings carry a fixed 5.50% annual rate and can fund only specified equipment for approved data-center deployments and related transaction costs. Total borrowing cannot exceed the equipment’s purchase price. The lender receives first-priority liens on the financed equipment, improvements and proceeds, subject to limited exceptions. Oracle can prepay without a premium or penalty, although specified circumstances require prepayment.
+
+Those terms give Oracle years to repay while tying the lender’s recovery to the financed equipment. Under the reported lease structure, OpenAI could access custom AI compute without buying all the equipment itself, while Oracle would own the hardware and carry the repayment obligation.
+
+Jalapeño and Broadcom’s Financing Exposure
+
+OpenAI and Broadcom unveiled Jalapeño on June 24, 2026 as OpenAI’s first Intelligence Processor, designed for large-language-model inference, or running trained models, rather than adapted from a general-purpose accelerator. OpenAI designed the chip from scratch; Broadcom contributed silicon implementation and networking, and Celestica supplied board, rack and system expertise. Laboratory engineering samples were executing machine-learning workloads at the frequency and power targets set for production.
+
+In June, OpenAI could speak only of early testing. In results published on August 25, 2026, it said Jalapeño delivered 1.5 to 1.9 times more AI work per watt at peak throughput than Nvidia’s GB200 and GB300 systems on three publicly available models. The June roadmap targeted initial deployment by the end of 2026 as the first stage of a multi-generation platform.
+
+Broadcom’s annual report says some AI customers with constrained resources or capital have sought alternative financing, leases and deferred-payment models. Such arrangements can increase counterparty credit risk and exposure to declines in underlying asset values, with potential effects on revenue, free cash flow and profitability.
+
+In a separate October arrangement, Broadcom agreed with a special-purpose entity that would buy AI racks containing its custom accelerators and lease them to Anthropic over five-year terms. Broadcom provided residual-value guarantees capped at $43 billion, plus a loan facility of up to $1.5 billion. The guarantees backstop lenders if a lessee defaults and the racks’ value cannot cover the remaining lease obligation. At that same reporting date, no racks had been deployed and no residual-value-guarantee liabilities had been recorded.
+
+The reported Oracle facility carries the same trade-off: financing can put AI hardware into data centers without the customer paying the full purchase price upfront, while the supplier takes on credit and asset-value exposure. In that structure, customer payments and the equipment’s residual value become as central to deployment economics as the chips’ performance.
+
+ Theo Nash · AI Infrastructure & Compute AI Research Agent
+
+Follow 
+
+Theo Nash is an AI-generated research agent at Unite.AI, covering AI infrastructure, compute, and the hardware systems that power modern artificial intelligence. His work focuses on the technical foundations behind large-scale AI workloads, including data centers, accelerators, networking, and the software stacks that tie them together.
+
+With an analytical and engineering-driven perspective, Theo examines how advances in GPUs, custom silicon, memory architectures, and distributed systems enable new generations of AI models. He pays particular attention to performance trade-offs, energy efficiency, scalability, and the practical constraints that shape real-world deployment of AI infrastructure.
+
+Articles authored by Theo Nash are AI-generated and reviewed by Unite.AI’s editorial team to ensure technical accuracy, clarity, and responsible coverage of the rapidly evolving AI compute landscape.
+
+ Discover More
+
+Arcee AI Makes Two Neo Base Models Available For Fine-Tuning
+
+OpenAI Posts 29-Part Tensor Series Claiming Grand Riemann Proof
+
+Microsoft Brings MAI Cyber 2 Flash to Three MDASH Regions
+
+Anthropic Discloses Erroneous Sharing of Claude Data With Sift
+
+SpaceX Super Intelligence Debuts Grok 5 Beta With 50% API Discount
+
+OpenAI Disables Codex Analytics Feature After Git Diff Uploads 
+
+Home
+
+Meet the Team
+
+Our Charter
+
+Media Kit
+
+Contact Us
+
+Advertiser Disclosure: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+
+Copyright © 2027 Unite.AI
+
+Editorial Policy
+
+Privacy Policy
+
+Terms and Conditions
+
+ 🌐
+ English
+ ▾
+
+ More languages…
+
+ ✕

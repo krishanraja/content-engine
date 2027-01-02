@@ -1,0 +1,110 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does Meta pay somewhere north of $100 million a year to license news?",
+  "rungs": [
+    {
+      "n": 1,
+      "question": "Why does Meta pay somewhere north of $100 million a year to license news?",
+      "answer": "Meta wants its chatbot, Meta AI, to answer questions about what is happening now, and Meta itself says current AI systems struggle to keep up with real-time events. Licensed news from publishers gives the chatbot that fresh material, so Meta started paying publishers again to feed it.",
+      "evidence": [
+        {
+          "url": "https://about.fb.com/news/2025/12/bringing-more-real-time-news-and-content-to-meta-ai/",
+          "domain": "about.fb.com",
+          "date": "2025-12-05",
+          "quote": "Real-time events can be challenging for current AI systems to keep up with"
+        },
+        {
+          "url": "https://techcrunch.com/2025/12/05/meta-signs-commercial-ai-data-agreements-with-publishers-to-offer-real-time-news-on-meta-ai",
+          "domain": "techcrunch.com",
+          "date": "2025-12-05",
+          "quote": "Meta stopped compensating news publishers in 2022, but is now doing so to help supercharge its AI chatbot with real-time access to news."
+        },
+        {
+          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+          "domain": "businessinsider.com",
+          "date": "2026-12-25",
+          "quote": "AI platforms need a steady supply of fresh content to ensure the answers they provide are up to date and accurate."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "Freshness is not the whole picture. Entrepreneur alleges Meta also used its books, magazines and websites to train its models without paying, so some of what Meta uses is not licensed at all (Business Insider)."
+      },
+      "mechanism_type": "the model",
+      "stop": null
+    },
+    {
+      "n": 2,
+      "question": "But why does the money also buy old articles, not just today's news?",
+      "answer": "The one deal the filing describes is split in two. A redacted publisher gets $11.2 million a year for real-time use, plus an option worth $4.39 million a year to use its archive for building, training and tuning Meta's models. Meta took up that option, so it pays separately for training.",
+      "evidence": [
+        {
+          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+          "domain": "businessinsider.com",
+          "date": "2026-12-25",
+          "quote": "fetched $11.2 million a year for \"real-time AI use,\" plus an option to license its archive for \"building, training, and tuning\" Meta's AI models for a further $4.39 million a year"
+        },
+        {
+          "url": "https://editorandpublisher.com/stories/court-filing-reveals-meta-spends-more-than-100-million-annually-on-news-licensing-deals,265106",
+          "domain": "editorandpublisher.com",
+          "date": "2026-12-28",
+          "quote": "The filing describes an agreement with an unnamed publisher worth $11.2 million annually for real-time access, with additional payments for the right to use its archive in model development."
+        }
+      ],
+      "strength": "documented",
+      "counter": {
+        "text": "This is one redacted deal, and the figures come from Entrepreneur's filing, not a court's finding: \"The numbers come from one party’s court filing, rather than a judicial finding, and Meta denies infringement\" (Editor and Publisher)."
+      },
+      "mechanism_type": "the contract",
+      "stop": null
+    },
+    {
+      "n": 3,
+      "question": "Why would Meta start paying publishers again after it stopped in 2022?",
+      "answer": "Meta's stated reason is better, more timely answers for a chatbot it needs more people to use against strong rivals. The filing adds a second reason the sources point to but do not state as Meta's motive: Meta staff wrote that its answers were taking the place of visits to publishers' websites.",
+      "evidence": [
+        {
+          "url": "https://techcrunch.com/2025/12/05/meta-signs-commercial-ai-data-agreements-with-publishers-to-offer-real-time-news-on-meta-ai",
+          "domain": "techcrunch.com",
+          "date": "2025-12-05",
+          "quote": "The company is looking to attract more users to its AI chatbot as it faces increasing competition from rivals."
+        },
+        {
+          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+          "domain": "businessinsider.com",
+          "date": "2026-12-25",
+          "quote": "Another internal document acknowledged, \"We are disintermediating websites.\""
+        }
+      ],
+      "strength": "inferred",
+      "counter": {
+        "text": "Meta says the deals send readers to publishers, \"linking out to articles, allowing you to visit these partners’ websites for more details while providing value to partners\" (Meta newsroom). Against that, the filing cites an internal test in which only 0.24% of Meta AI's answers cited an outside source (Business Insider only)."
+      },
+      "mechanism_type": "the money",
+      "stop": null
+    },
+    {
+      "n": 4,
+      "question": "Why does Meta pay some publishers to train on their archives while arguing it needs no permission from others?",
+      "answer": "Nothing read answers this. The sources show both facts side by side: Meta took a paid archive licence from one publisher and argues fair use against Entrepreneur. Whether the paid deals are a legal hedge, a price for better material or something else is Meta's motive, and no source states it.",
+      "evidence": [
+        {
+          "url": "https://www.businessinsider.com/meta-paying-100-million-year-license-news-ai-court-filing-2026-12",
+          "domain": "businessinsider.com",
+          "date": "2026-12-25",
+          "quote": "Meta has denied copyright infringement, arguing that its use of this material was protected by the \"fair use\" provisions of US copyright law."
+        }
+      ],
+      "strength": "open",
+      "counter": {
+        "text": "none found, searched the four saved pages (Business Insider, Editor and Publisher, TechCrunch, Meta newsroom); the ppc.land page would not load."
+      },
+      "mechanism_type": null,
+      "stop": "motive_not_mechanism"
+    }
+  ],
+  "landing": {
+    "shows": "The $100 million buys fresh news for a chatbot Meta needs people to use, and in the one deal described it also bought the right to train models on a publisher's archive. The same filing shows Meta staff knew its answers replace visits to publishers. Two futures follow from different assumptions. If courts accept fair use for training, payments may stay tied to real-time feeds and archives stay free to take. If courts reject it, archive licences like the $4.39 million option become the price of training. The signal that separates them is the ruling on Meta's fair-use defence in Entrepreneur Media v. Meta. All deal figures are one side's court filing, not findings.",
+    "open_question": "If Meta will pay one publisher $4.39 million a year to train on its archive, what does that say about the archives it used without paying?"
+  }
+}

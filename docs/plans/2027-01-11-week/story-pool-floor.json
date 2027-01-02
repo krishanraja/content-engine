@@ -1,0 +1,524 @@
+{
+ "week": "2027-01-11",
+ "candidates": [
+  {
+   "ref": "pool/67f24fed-53d5-4eca-a96a-8e115926954f",
+   "floored": true,
+   "reasons": [
+    "repeat guard: rejected_gravity, pulled to what went out: it sits close to a recent post or an earlier option"
+   ]
+  },
+  {
+   "ref": "pool/81651471-817f-4f35-b4ae-a4bd27874239",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/20c53c66-180d-4e7f-bf72-903a98e556d6",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/c2c743ab-1d4a-4fba-9583-f5a64d21ab75",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7068f908-1d53-48ab-9c73-9f5b43eb2c7e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7d70b77e-c7d7-42db-b8a8-d6de81021cbe",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/0e40dd3d-45e7-4a5e-8a79-67cd75c3f8a0",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/e77a257c-a6a0-47cb-80cc-e442d1a5e2cf",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/4405d868-ab78-46fe-a56d-781e703856e1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/f38136b4-1b2f-4d59-85e6-d69947a65d68",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/7601bc84-3897-4043-90c7-1cef8f8bbeb9",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/5712de7a-b1e3-4ebc-a7bd-5bf01f5aae69",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/ef9195b8-a0f1-4728-92ab-32add4ffcc94",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/f9604efc-9e40-419c-99ca-6bbf359ae0da",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/faf83ecd-084c-40c1-b1a2-efc22772c517",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/d8b28db7-2473-4382-83a5-e4c4ee531d2e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/830ba7ec-2da2-4e17-8f72-3076f09b4b0c",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/0fcef7b4-0c65-4574-8ec7-6efb61afd74a",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7099a56f-a94b-4c9e-b6a5-e63b8754b9b1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/5a7cada3-5376-498f-be5f-13e9adf5bea3",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/d1ead794-c245-41df-a927-6449e80e452b",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/4b46479e-d38c-4ee6-8326-494d0d8925bb",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/0b6b649d-2168-43d5-8538-aae9d634fe8c",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/498ba92e-8473-47c5-8f2a-dc3088379edf",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/fdc7160d-60b5-4e70-86ad-52382754f33d",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/f749cb8d-76f3-4bdd-bdda-2994f3c9a0c3",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/692d63ff-1a6c-420b-835c-e5c70afca829",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/ae7f9432-4ff0-492c-ae3e-674f53e84b44",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/03eeb17b-f6cb-4982-aaf7-96136589289f",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/a09068b2-a3c0-449e-aa00-e354419eef25",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7cf120c6-c682-4d6b-b55f-0caeafbef574",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/c91dc61f-e4cb-4c3f-9dfd-b638e55f709b",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/908f8576-bbf0-4d02-a411-5e68f3e79183",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/326e1303-2cdf-41b5-8137-e48fada74b31",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/5c5af89b-50f6-4072-a42c-c29268fbe699",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/37006d65-6dff-4c9e-9a7a-9e2b675c42aa",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/0f05e561-2636-4a2a-b62c-ff187ba42c3a",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/6e6df8b5-f870-44ee-8dea-eacf06dcb4b3",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/793e65eb-4ff1-4664-8da4-4f1cd744b2bf",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/52eeeda3-0c0b-4932-9e52-4d6c11988fee",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/0ec01a62-b556-49f5-98c7-91f339a16780",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/9e303bca-131a-4aff-9cd6-6be2d8f5beb8",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/b381575c-7e97-4a61-99c1-40de9a004f66",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/e8c48ef0-0f5b-47f7-954f-c8c0e3190d81",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/bb0cc4b4-94d9-45e7-bfbf-47d552ce4d93",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/94662081-58a9-43ad-8716-3844becbb81e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/ae002c00-f416-4bee-b4a0-48b65c461f12",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/43a8dc90-2942-4980-8fba-48a3d5fd2c3a",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/65e45fbf-a39d-46e8-b1ad-914f789ce1e1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/16455255-feb5-4a30-94f9-3ee24b974d53",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/e5cb69b6-fdc0-46ff-b032-212e0851e507",
+   "floored": true,
+   "reasons": [
+    "repeat guard: rejected_gravity, pulled to what went out: it sits close to a recent post or an earlier option"
+   ]
+  },
+  {
+   "ref": "pool/4577564c-f7bd-46b1-9ab2-869d2e2a4b53",
+   "floored": true,
+   "reasons": [
+    "repeat guard: rejected_gravity, pulled to what went out: it sits close to a recent post or an earlier option"
+   ]
+  },
+  {
+   "ref": "pool/c27d37f8-5de5-4181-b23e-2a80a008fffd",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/cd2a4d9a-72eb-4383-a184-ff002e271c91",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/137be699-fc1e-4635-afac-8263d7d195c6",
+   "floored": true,
+   "reasons": [
+    "repeat guard: rejected_gravity, pulled to what went out: it sits close to a recent post or an earlier option"
+   ]
+  },
+  {
+   "ref": "pool/735f4e8e-a186-40ce-bf2a-52366afe873b",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/98a596b1-22eb-41eb-bfb2-abe116e34717",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/8b6344f5-87fd-45f0-abef-4a73b3dc27a9",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/13d6854b-3ed5-44b7-89f8-b912e91c0368",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/e9d1eccc-149e-4729-985f-bcd01874c48c",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/77660629-8e30-4a29-b03b-0eb53c5ed17e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/50943ed1-68bb-430d-a513-9691e049399e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/2e9f2c25-d37b-4f24-bc59-6db749d36ae1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/4ef72531-5083-4d0d-b30a-81bfb0683f7b",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/ea0f824b-6c90-4abf-a1c4-995fa4a606a2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/3f388741-5358-43e4-8556-981a1509036c",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/2d672e2d-6677-4088-a5da-06e2e81ba4d1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/cc54cb36-6679-4858-b2be-aa02ef9d14c1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7b16fc15-0ee9-48b7-95a8-96a8c476aebc",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/13fbd51f-8704-4718-8f88-320745b42dc1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/85374940-b67c-4bf3-b137-4c363673de72",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/7ef734df-51f8-4c5d-a722-dd1f57e8eb41",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/a9a7a426-53c8-4463-9e50-e6b680169ae6",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/df8c83d4-3f73-4dc6-9449-04e4d026f27b",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/b56bcb59-5455-4fa6-b915-948bf1945fce",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/b83392f0-6182-4b97-8550-669aae0e16ec",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/a40873b3-8d2c-4077-a72c-1e1545585c58",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/454d4d47-d0f5-4828-8720-eb4ad4b0d988",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/c02d6dba-c16a-4076-b35b-3b11544716fd",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/a917a39a-6d21-4fe1-992b-2f7e67c61b40",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/acfdd9c8-d005-4ddc-ac2e-b367ea757770",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/c1cbff59-a3fb-4d06-b958-2a4766443269",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/2e4cfd52-fd81-4a8b-9ede-f8de562fb172",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/54179f8e-d324-4244-8116-9eeba96c0b28",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/c00975bf-5462-4c3c-b5c5-4c3c21c04ba3",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/c52f841e-eb9b-4869-a4f4-1b69094e9b5d",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/210bb1de-fcc3-42b3-82bf-ba09787de647",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/59fce14f-ec2d-4cb7-a4ee-4b3b946aaac0",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/0ec50089-401b-48c3-963b-0bf6b8413a0e",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/32d3c7f4-c8c5-4476-bf34-ee10513867e4",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/d39b796d-6c28-4675-9e67-1d5ba77a5167",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/02848e66-d0c4-4134-92b0-ccfa1bbdbd34",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/372c526a-bc94-4454-9024-a0df5d07a6c1",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/11a06804-9feb-453a-9db9-c796ce73a0b2",
+   "floored": false,
+   "reasons": []
+  },
+  {
+   "ref": "pool/f89454f8-f3f5-4f56-8313-7e28398fa858",
+   "floored": true,
+   "reasons": [
+    "off_mix: in Policy, regulation & safety, a bucket at 0 in the curation mix version 0 (the defaults) (Ruling, Krish, 2026-12-04: sliders replace the bans; config/curation-mix.json)"
+   ]
+  },
+  {
+   "ref": "pool/2f26ab44-aa6a-47bb-8198-e6b32cd97d21",
+   "floored": false,
+   "reasons": []
+  }
+ ],
+ "unread": []
+}

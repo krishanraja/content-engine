@@ -1,0 +1,125 @@
+News News
+ Price-moving crypto and TradFi news, breaking notes and topic pages.
+ All news 
+ Feed
+ Latest News The newest stories and explainers Flash News Short breaking notes TradFi News Stocks, commodities and macro Press Releases Company and project announcements News Trading New Real-time news stream over WebSocket, for traders 
+ Topics
+ Bitcoin Ethereum Altcoin XRP Solana TradFi Regulation ETF Stablecoin 
+ All Topics 
+ Follow
+ RSS Feed Every story in your reader Telegram The COINOTAG Telegram channel X COINOTAG on X 
+ Markets Markets
+ Crypto and TradFi prices, futures and options data.
+ Cryptocurrencies 
+ Crypto
+ Liquidations New Long and short positions closed by force Hyperliquid Top Traders New The most profitable traders and their open positions pump.fun Top Wallets New The most profitable memecoin wallets Crypto ETF Flows New Net inflows and outflows of the spot Bitcoin ETFs Stablecoin Supply New Circulating supply of USDT, USDC and other stablecoins Economic Calendar New Release dates and times of the macro data that moves Bitcoin Cryptocurrencies Price list by market cap Bitcoin Futures Futures price and funding rate Data API & MCP New News and support/resistance data for apps and AI agents (API + MCP) Spot price
+ BTC ETH SOL XRP BNB 
+ TradFi
+ TradFi Stocks, commodities and indices, 24/7 Featured
+ NVDA TSLA Gold SPY COIN 
+ Options New 
+ Options Hub Max pain, put/call ratio, open interest, expiry calendar Bitcoin Options Data Expiries, max pain and options walls Coin options
+ BTC ETH SOL XRP DOGE BNB 
+ Analysis Analysis
+ Support and resistance levels, indicators and summary signals: crypto, TradFi and options.
+ Technical Analysis 
+ Technical analysis
+ Crypto Technical Analysis Summary signals for the coin list TradFi Technical Analysis Stock, commodity and index levels 
+ Coin analysis
+ Bitcoin Technical Analysis Levels, indicators and scenarios Ethereum Technical Analysis Support, resistance and indicator summary More coins
+ SOL XRP BNB DOGE 
+ Options levels New 
+ Bitcoin Options Levels Put and call walls, max pain Ethereum Options Levels Put and call walls, max pain All options data 
+ Learn Learn
+ Guides and a glossary for choosing an exchange, trading fees and crypto terms.
+ All Guides 
+ Guides
+ Best Crypto Exchanges Fees, security and products compared Exchange Comparison Exchanges side by side Exchange Fee Calculator Work out your trading fees 
+ Glossary
+ Glossary Crypto and market terms, A to Z What Are Crypto Options? Options basics, with examples 
+ Options terms New 
+ Max Pain Put/Call Ratio Open Interest Option Expiry Implied Volatility 
+ Current options data 
+ Company About Us Editorial Team Editorial Policy Academic Citations Contact 
+ News Trading New Data API & MCP New 
+ Advertise Fee Deal Desk EN EN English TR Türkçe JP 日本語 CN 中文 AR العربية KR 한국어 
+ Crypto prices 24h BTC 
+ ETH 
+ BNB 
+ SOL 
+ XRP 
+ TradFi prices 24h NVD NVDA 
+ TSL TSLA 
+ XAU 
+ SPY SPY 
+ COI COIN 
+ Home 
+ Pangram CEO Apologizes After Detector Flags Anthropic Statement as 100% AI 
+ Pangram CEO Apologizes After Detector Flags Anthropic Statement as 100% AI
+ 2026-12-31 COINOTAG 
+ Pangram CEO Max Spero apologized after the company’s detector rated an Anthropic engineer’s public statement as 100% AI-generated, a verdict that unravelled quickly under testing. Addy Osmani, an engineer at the AI company, published the apology on December 29 over device fingerprinting in its…
+ This content was first published on COINOTAG: https://en.coinotag.com/pangram-ceo-apologizes-100-ai-flag-anthropic-statement 
+ Read the full article 
+ Full text and all data are available to software through the API: COINOTAG Data API 
+ Home News Market Analysis Learn Profile COINOTAG is an independent media network that publishes price-impacting crypto news.
+ COINOTAG LLC · Shams Business Center, Sharjah, 839, UAE
+ Registered media organization; our content adheres to impartial editorial standards.
+ News
+ News 
+ Flash News 
+ Bitcoin News 
+ Ethereum News 
+ Altcoin News 
+ TradFi News 
+ Press Releases 
+ All Topics 
+ News Trading New 
+ Markets & Tools
+ Liquidations New 
+ Hyperliquid Top Traders New 
+ pump.fun Top Wallets New 
+ Crypto ETF Flows New 
+ Stablecoin Supply New 
+ Economic Calendar New 
+ Cryptocurrencies 
+ TradFi 
+ Options Data New 
+ Bitcoin Options 
+ Ethereum Options 
+ Technical Analysis 
+ Crypto Technical Analysis 
+ TradFi Technical Analysis 
+ Data API & MCP New 
+ Learn
+ Guide 
+ Best Crypto Exchanges 
+ Exchange Comparison 
+ Exchange Fee Calculator 
+ Glossary 
+ What Are Crypto Options? 
+ Company
+ About Us 
+ Academic Citations 
+ Contact 
+ Authors 
+ Terms of Use 
+ Privacy Policy 
+ Editorial Policy 
+ Code of Ethics 
+ Corrections Policy 
+ Masthead 
+ Advertise 
+ Sitemap 
+ Follow Us
+ X 
+ Telegram 
+ YouTube 
+ Instagram 
+ Facebook 
+ LinkedIn 
+ RSS Feed 
+ Language: EN EN English TR Türkçe JP 日本語 CN 中文 AR العربية KR 한국어 
+ © 2026 COINOTAG. All rights reserved.
+ COINOTAG does not provide financial advisory services. All content on the site is for informational purposes only and should not be considered investment advice. Cryptocurrency investments involve high risk.
+ Contact: contact@coinotag.com 
+ Pangram CEO Apologizes Over 100% AI Flag on Anthropic Text - COINOTAG

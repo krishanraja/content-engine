@@ -1,0 +1,53 @@
+{
+  "schema": "why-ladder/1",
+  "question": "Why does OpenAI's Codex agent harness now run as a managed service on Amazon Bedrock, when OpenAI already runs the same agent on its own API?",
+  "rungs": [
+    {"n": 1,
+     "question": "Why would a company run OpenAI's agent on Bedrock instead of OpenAI's own Agents API?",
+     "answer": "Because on Bedrock the agent loop, the model calls and the session history all run inside AWS, signed with the company's own AWS identity and permissions, with no OpenAI API key. On OpenAI's API the loop and the model stay with OpenAI, even if the commands run on the company's own machines.",
+     "evidence": [
+       {"url": "https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents.md", "domain": "developers.openai.com", "date": "2027-01-02", "producer": "OpenAI", "quote": "Choosing a self-hosted sandbox for the OpenAI Agents API changes where commands and tools run. Its managed harness and model inference still use the OpenAI service."},
+       {"url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/", "domain": "aws.amazon.com", "date": "2026-12-28", "producer": "AWS", "quote": "Inference and session state stay on Amazon Bedrock, and commands run in an environment you control, next to your files. Requests are authorized with IAM and signed with AWS Signature Version 4 (SigV4) instead of an API key, and you can record them in AWS CloudTrail."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "The product is also sold on convenience, not only control: AWS says it removes the work of building the loop yourself. But OpenAI's own Agents API already manages the loop too, so convenience alone does not explain choosing Bedrock over OpenAI."},
+     "mechanism_type": "technical",
+     "stop": null},
+    {"n": 2,
+     "question": "Why does keeping the agent inside AWS matter to those companies?",
+     "answer": "Because their data, tools and permission rules already live in AWS. Running the agent there means existing controls and audit logs apply, and AWS does not pass request or response content to OpenAI under its default or no-retention settings.",
+     "evidence": [
+       {"url": "https://developers.openai.com/api/docs/guides/amazon-bedrock.md", "domain": "developers.openai.com", "date": "2027-01-02", "producer": "OpenAI", "quote": "For OpenAI models in Amazon Bedrock, AWS does not share request or response content with OpenAI when the effective retention mode is `default` or `none`."},
+       {"url": "https://aws.amazon.com/bedrock/managed-agents-openai/", "domain": "aws.amazon.com", "date": "2026-12-16", "producer": "AWS", "quote": "BMA connects with the AWS compute, data, and application services your teams already use."},
+       {"url": "https://aws.amazon.com/bedrock/managed-agents-openai/", "domain": "aws.amazon.com", "date": "2026-12-16", "producer": "Salesforce (quoted by AWS)", "quote": "As enterprises scale from pilots to production, security and governance are built in from day one, data never leaves AWS, and security stops being the bottleneck between our customers and what comes next."}
+     ],
+     "strength": "documented",
+     "counter": {"text": "Staying in AWS is not a location guarantee. OpenAI's own page warns: \"An AWS Region is not an OpenAI data residency jurisdiction.\" Requests can be routed to other Regions by the inference profile, so the control gained is over identity and sharing, not always over geography."},
+     "mechanism_type": "data control and identity",
+     "stop": null},
+    {"n": 3,
+     "question": "Why would OpenAI let AWS run its harness and bill its customers, instead of keeping them on OpenAI's API?",
+     "answer": "The pages show a joint product, billed by AWS at prices that match OpenAI's direct prices. So OpenAI reaches companies that buy through AWS without undercutting its own list price, while AWS keeps the customer and the surrounding compute. That OpenAI chose it for this reason is not stated anywhere I read.",
+     "evidence": [
+       {"url": "https://developers.openai.com/api/docs/guides/amazon-bedrock.md", "domain": "developers.openai.com", "date": "2027-01-02", "producer": "OpenAI", "quote": "Amazon Bedrock usage is billed through AWS. Bedrock pricing in commercial regions matches OpenAI direct pricing for equivalent services."},
+       {"url": "https://aws.amazon.com/bedrock/managed-agents-openai/", "domain": "aws.amazon.com", "date": "2026-12-16", "producer": "AWS", "quote": "Developed jointly by AWS and OpenAI, Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent harness as a managed capability on Amazon Bedrock, tailored to how OpenAI models reason, manage context, and use tools."},
+       {"url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai.html", "domain": "docs.aws.amazon.com", "date": "2027-01-02", "producer": "AWS", "quote": "You also pay for the AWS resources your application uses, at those services' pricing. These include AgentCore Runtime, Amazon ECR, Amazon S3, Amazon CloudWatch Logs, and networking."}
+     ],
+     "strength": "inferred",
+     "counter": {"text": "The matched price is stated for Bedrock model usage in general, not for the agent service itself, which is free in preview and whose price AWS says may change: \"Pricing is subject to change at general availability.\" The final economics are not yet fixed."},
+     "mechanism_type": "money and contract",
+     "stop": null},
+    {"n": 4,
+     "question": "Why is the arrangement worth it to each side: how is the AWS bill shared between AWS and OpenAI?",
+     "answer": "Nothing I read says. The pages give the customer's price and who bills it, but not the revenue split, the contract term or any exclusivity between the two companies.",
+     "evidence": [],
+     "strength": "open",
+     "counter": {"none_found_scope": "The four cited pages and OpenAI's linked OpenAI on Amazon Bedrock guide; no other source was searched, by instruction."},
+     "mechanism_type": "contract",
+     "stop": "evidence_exhausted"}
+  ],
+  "landing": {
+    "shows": "The ladder shows the move is about control, not a new capability: the same OpenAI harness and models, at OpenAI's list price, but run under the customer's own AWS identity, audit and data rules, with content not passed to OpenAI. Two futures follow from different assumptions. If AWS keeps the agent service free of its own charge after preview and features keep pace, buying through AWS becomes the default for big companies. If OpenAI ships new harness features on its own API first, Bedrock stays the slower, regulated choice. The separating signal is the general availability price sheet and the feature gap OpenAI itself warns of: \"Shared concepts don't imply identical API contracts or feature availability.\"",
+    "open_question": "If the same OpenAI agent costs the same either way, what is your company really choosing when it picks whose cloud runs it?"
+  }
+}

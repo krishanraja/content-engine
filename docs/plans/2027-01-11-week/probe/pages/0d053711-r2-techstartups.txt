@@ -1,0 +1,152 @@
+Oracle secures up to $15.7 billion in financing from Broadcom to buy OpenAI’s custom AI chips: Report - Tech Startups
+
+Home
+
+Interviews
+
+Unicorns
+
+Advertise
+
+About
+
+Trust & Safety
+
+Editorial Policy
+
+January 2, 2027
+
+Home
+
+Interviews
+
+Unicorns
+
+Advertise
+
+About
+
+Trust & Safety
+
+Editorial Policy
+
+Search Startups
+
+Top Startups
+
+Startup List
+
+Submit Your Startup
+
+Home » Artificial Intelligence Cloud Featured Infrastructure Startup Funding Startup Spotlight Startups Tech Startup News Tech Startups Technology News 
+
+Oracle secures up to $15.7 billion in financing from Broadcom to buy OpenAI’s custom AI chips: Report
+
+ Nickie Louise
+
+ Posted On December 30, 2026 
+
+ 0
+
+ 2.9K Views 
+
+0
+
+Shares
+
+Share On Facebook
+
+Tweet It
+
+Oracle is turning to Broadcom for billions of dollars in financing to help meet OpenAI’s growing computing needs. The cloud computing giant has reportedly arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI’s custom AI chips, marking another major financial commitment in the race to build AI infrastructure.
+
+Under the arrangement, Oracle could purchase OpenAI’s custom chips, code-named Jalapeño, and lease them back to the ChatGPT maker, The Information reported on Tuesday, citing two people familiar with the deal. The total chip purchase could exceed the financing commitment.
+
+“Oracle has arranged to borrow nearly $16 billion for the purchase of OpenAI’s custom-designed data center chips in the first such financing arrangement for the AI developer, according to two people familiar with the deal. The loan is coming from Broadcom, OpenAI’s partner in developing the AI chip,” The Information reported.
+
+Separate regulatory filings from Oracle and Broadcom disclosed matching financing terms, supporting the report. Neither company identified its counterparty or disclosed which chips were involved.
+
+According to Oracle’s SEC filing, the company can draw funds through March 29, 2029, at a fixed annual interest rate of 5.5%. Each draw would be repaid in quarterly installments over five years. Oracle reported no outstanding borrowings under the agreement as of November 30.
+
+The arrangement illustrates an increasingly interconnected financial relationship between AI developers, cloud infrastructure providers, and semiconductor manufacturers. Broadcom would effectively help finance the purchase of chips it developed with OpenAI, with Oracle providing the infrastructure needed to run them.
+
+The reported deal comes as Oracle faces mounting financial commitments tied to its AI data center construction. The company disclosed $263 billion in additional lease commitments as of November 30, almost entirely related to data centers.
+
+Earlier this month, Oracle Chief Financial Officer Hilary Maxson said the company had secured the financing needed for its infrastructure buildout through fiscal 2030, excluding the refinancing of existing debt. Its strategy includes customer prepayments, supplier financing, and arrangements that allow customers to provide their own computing hardware.
+
+OpenAI is among the biggest customers driving that investment. The AI startup previously agreed to purchase approximately $300 billion in computing capacity from Oracle over roughly five years, according to The Wall Street Journal.
+
+OpenAI’s custom AI chips pose a growing threat to Nvidia’s dominance
+
+Beyond the multibillion-dollar financing arrangement, the reported deal points to a potentially significant shift in the AI semiconductor market.
+
+In June, OpenAI and Broadcom introduced Jalapeño, marking OpenAI’s entry into custom AI silicon. The chip was built for inference, the process of running trained AI models to generate responses, analyze information, and perform other tasks.
+
+OpenAI and Broadcom showcase Jalapeño, their jointly developed custom AI chip built for inference, as OpenAI seeks to reduce its reliance on Nvidia. (Image credit: OpenAI)
+
+Inference costs have become a major economic concern for AI companies serving millions of users. Custom chips could help OpenAI reduce operating expenses, gain greater control over its computing infrastructure, and lessen its dependence on Nvidia.
+
+After OpenAI published its benchmark results in August, Yole Group analyst Adrien Sanchez told CNBC that a “hyperscaler-designed chip can now match or beat Nvidia’s Blackwell-class GPUs on inference efficiency.”
+
+OpenAI is far from alone. Google, Meta, and Amazon Web Services are developing their own AI processors, creating potential alternatives to Nvidia’s hardware and increasing competitive pressure on the semiconductor giant.
+
+The shift does not mean Nvidia is losing its place in Oracle’s infrastructure plans. Nvidia GPUs still account for most of the chips deployed across Oracle’s data centers, according to The Information, which reported separate discussions about financing further Nvidia chip purchases for OpenAI.
+
+OpenAI is reportedly exploring other deployment options for Jalapeño, including discussions with SoftBank-backed SB Energy to install approximately 300 megawatts of computing capacity using the custom chips.
+
+For Oracle, the reported $15.7 billion arrangement offers another way to finance its enormous infrastructure commitments. For Broadcom, it represents a potential commercial opportunity in custom AI silicon. For OpenAI, it could provide greater control over one of its largest operating expenses.
+
+The bigger question is whether AI companies can generate enough revenue from their services to justify committing hundreds of billions of dollars to the infrastructure behind them. As AI infrastructure deals increasingly involve supplier-backed loans and long-term computing contracts, that question extends well beyond the companies building the models.
+
+0
+
+Shares
+
+Share On Facebook
+
+Tweet It
+
+ Trending Now
+
+ Startup Funding News Today, December 3, 2026: BostonGene, Discovery Loop, CatalYm, Outset, Rangeview & More
+
+ Nickie Louise
+
+ December 3, 2026 
+
+ Startup Funding News Today, December 4, 2026: Cognition, Baseten, Gestala, Pangram, Panthalassa & More
+
+ Nickie Louise
+
+ December 4, 2026 
+
+- Advertisement -
+
+Read Next
+
+AI Predictions for 2027: What the World's Top Tech Leaders Expect to Happen Next
+
+Apps
+Gaming
+Startups
+Startup Funding
+Tech News
+Cryptocurrency
+Cybersecurity
+Emerging Technologies
+Latest Tech News
+
+More...
+
+- Advertisement --
+
+You are reading
+
+Oracle secures up to $15.7 billion in financing from Broadcom to buy OpenAI’s custom AI chips: Report
+
+ Share
+ No Comment
+
+© Copyright TechStartups.com 2024 
+
+Press enter/return to begin your search
