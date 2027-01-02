@@ -3,7 +3,8 @@
 //   node tests/research-groups-db.mjs /abs/path/@electric-sql/pglite/dist/index.js
 // CTRL, mind/make and Make Your Mind Up find each other's research, every other venture finds only its own and what is
 // shared, and the book is a group of its own. A private text comes back from no search, count or embedding list, however
-// many times its words are filed, and only a named person's relabelling lifts it. Every document here is made up.
+// many times its words are filed, and only a named person's relabelling lifts it. Words filed again fill what the first
+// filing left out and never widen who may read them. Every document here is made up.
 import { readFile } from 'node:fs/promises'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
@@ -99,6 +100,24 @@ const deck = (await q(`select shelf, sharing, knowledge_group, home, home_slug, 
 assert.deepEqual(deck, { shelf: 'pitch_decks', sharing: 'shared', knowledge_group: 'mindmake_group', home: 'shelf', home_slug: 'pitch_decks', home_label: 'Pitch decks and org charts',
   url: 'https://drive.google.com/file/d/example/view', source_ref: `drive:${DRIVE[0]}a`, drive_file_id: `${DRIVE[0]}a`, original_date: '2024-03-01' })
 assert.equal((await q(`select home_label from research_find_for('pricing piece', 1, null, null, null, 'mm_ctrl', null)`))[0].home_label, 'Make Your Mind Up')
+// One shelf of what the asker may be given, cut before the limit is counted: the best match lives somewhere else, and a
+// limit of one still finds the shelf's own. It opens nothing: an outsider gets that shelf's shared items alone.
+await filed({ shelf: 'ctrl', content: 'Shelfterm shelfterm shelfterm.', title: 'Shelfterm shelfterm' })
+await filed({ shelf: 'mindmake', content: 'Shelfterm once among many other words that match nothing.', title: 'Mind shelf' })
+await filed({ shelf: 'mindmake', content: 'Shelfterm for everyone.', title: 'Mind shelf, shared', sharing: 'shared' })
+await filed({ shelf: 'mindmake', content: 'Shelfterm for a client.', title: 'Mind shelf, private', sharing: 'private' })
+const onlyOn = async (limit, [venture, shelf], only) => (await q('select title from research_find_for($1, $2, null, null, null, $3, $4, $5)', ['shelfterm', limit, venture, shelf, only])).map(r => r.title).sort()
+assert.deepEqual(await onlyOn(1, askers.publication, null), ['Shelfterm shelfterm'])
+assert.equal((await onlyOn(1, askers.publication, 'mindmake')).length, 1)
+assert.deepEqual(await onlyOn(50, askers.publication, 'mindmake'), ['Mind shelf', 'Mind shelf, shared'])
+assert.deepEqual(await onlyOn(50, askers.legibility, 'mindmake'), ['Mind shelf, shared'])
+assert.deepEqual([await onlyOn(50, askers.publication, 'general'), await onlyOn(50, askers.publication, 'nope')], [[], []])
+// A caller that speaks for no venture is given what is shared, on any shelf, and has no group.
+const nobody = ['none', null]
+assert.deepEqual((await find('pricing', nobody)).map(r => `${r.title} ${r.relation}`).sort(), ['Book shared shared', 'Deck shared', 'Full Time shared shared'])
+assert.deepEqual(await onlyOn(50, nobody, 'mindmake'), ['Mind shelf, shared'])
+assert.deepEqual((await q(`select * from research_reach_of('none', null)`)).map(r => [r.knowledge_group, r.own, r.in_group, r.shared].join(' ')), [' 0 0 4'])
+assert.deepEqual((await q(`select sharing, count(*)::int n from research_docs_for('none', null) group by sharing`)), [{ sharing: 'shared', n: 4 }])
 // A short text record saying where a file is can be found, which a stored link cannot.
 await filed({ shelf: 'ctrl', kind: 'note', title: 'A list of names', content: 'Whereterm. This list is in Drive. Its contents were not read.' })
 await filed({ shelf: 'ctrl', storage: 'link', url: 'https://drive.google.com/file/d/other/view', title: 'Whereterm as a link' })
@@ -184,6 +203,47 @@ await version('plain', 1, { sharing: 'shared', drive_file_id: DRIVE[0], original
 const plain = await version('plain', 2)
 assert.deepEqual([plain.sharing, plain.drive_file_id, plain.original_date], ['shared', DRIVE[0], '2025-05-01'])
 assert.equal((await version('plain', 3, { sharing: 'group' })).sharing, 'group')
+// The older versions take the narrower label with it, so no version stays open to a venture the newest is closed to, and
+// only a person widens the document again.
+assert.deepEqual(await labels('plain'), [1, 2, 3].map(n => `${n} group unknown a new version was filed as group`))
+const wider = await put({ shelf: 'mindmake', content: 'plain version 4.', title: 'plain', material_key: 'plain', sharing: 'shared' })
+assert.deepEqual([wider.duplicate, wider.material.sharing, wider.not_taken], [false, 'group', ['sharing']])
+// A wider new version leaves the older ones as they were.
+await version('widened', 1); await version('widened', 2, { sharing: 'shared' })
+assert.deepEqual(await labels('widened'), ['1 group - -', '2 shared - -'])
+// What a person said holds against a writer's narrower label, and never against private.
+await relabel((await version('said', 1)).id, 'shared')
+assert.equal((await version('said', 2, { sharing: 'group' })).sharing, 'shared')
+assert.equal((await version('said', 3, { sharing: 'private' })).sharing, 'private')
+assert.ok((await labels('said')).every(l => / private /.test(l)))
+
+// ── the same words filed again ───────────────────────────────────────────────────────────────────────────────────────
+const refile = (content, more) => put({ shelf: 'mindmake', content, title: 'Filed twice', ...more })
+const columns = r => [r.duplicate, r.material.sharing, r.material.drive_file_id, r.material.original_date, r.material.url, r.not_taken]
+const from = { drive_file_id: DRIVE[0], original_date: '2024-02-02', url: 'https://example.com/a' }
+assert.deepEqual(columns(await refile('Refiled words.', {})), [false, 'group', null, null, null, []])
+// What the first filing left out is filled, and a wider label is not taken. The answer says so.
+assert.deepEqual(columns(await refile('Refiled words.', { ...from, sharing: 'shared' })), [true, 'group', from.drive_file_id, from.original_date, from.url, ['sharing']])
+assert.deepEqual(columns(await refile('Refiled words.', from)), [true, 'group', from.drive_file_id, from.original_date, from.url, []])
+// What is already there stays, each named in the answer.
+assert.deepEqual(columns(await refile('Refiled words.', { drive_file_id: DRIVE[1], original_date: '2025-05-05', url: 'https://example.com/b' })),
+  [true, 'group', from.drive_file_id, from.original_date, from.url, ['drive_file_id', 'original_date', 'url']])
+assert.deepEqual(columns(await refile('Refiled words.', { sharing: 'private' })), [true, 'private', from.drive_file_id, from.original_date, from.url, []])
+// A narrower label is taken on words already filed, on every version, unless a person set the wider one.
+await version('narrowed', 1, { sharing: 'shared' }); await version('narrowed', 2)
+const narrowed = await put({ shelf: 'mindmake', content: 'narrowed version 1.', title: 'narrowed', material_key: 'narrowed', sharing: 'group', added_by: 'sorter' })
+assert.deepEqual([narrowed.duplicate, narrowed.material.sharing, narrowed.not_taken], [true, 'group', []])
+assert.deepEqual(await labels('narrowed'), [1, 2].map(n => `${n} group sorter filed again as group`))
+await relabel((await version('open', 1)).id, 'shared')
+const stays = await put({ shelf: 'mindmake', content: 'open version 1.', title: 'open', material_key: 'open', sharing: 'group' })
+assert.deepEqual([stays.material.sharing, stays.not_taken], ['shared', ['sharing']])
+// The label in an answer is the one that holds: words private in one place are private in the answer to every other filing,
+// and in the row a stale version is refused with.
+await filed({ shelf: 'ctrl', content: 'Kept words.', title: 'Kept', sharing: 'private' })
+const twin = await put({ shelf: 'mindmake', content: 'Kept words.', title: 'Twin', material_key: 'twin', sharing: 'group' })
+assert.deepEqual([twin.duplicate, twin.material.sharing, twin.not_taken], [false, 'private', ['sharing']])
+const stale = await put({ shelf: 'mindmake', content: 'Other words.', title: 'Twin', material_key: 'twin', base_version: 0 })
+assert.deepEqual([stale.error, stale.current.sharing], ['version_conflict', 'private'])
 // Private always lands, on every version, whether the words are new or were filed before.
 assert.equal((await version('kept', 3, { sharing: 'private', added_by: 'sorter' })).sharing, 'private')
 assert.deepEqual((await labels('kept')).map(l => l.split(' ').slice(0, 3).join(' ')), ['1 private sorter', '2 private sorter', '3 private sorter'])
@@ -199,15 +259,24 @@ await filed({ piece_id: piece, content: 'Kept to himself.', title: 'Private on t
 const overlay = (await q('select board_overlay(array[$1]::uuid[], null) r', [piece]))[0].r.materials
 const sharingOf = title => overlay.find(m => m.title === title)?.sharing
 assert.deepEqual([sharingOf('Piece doc'), sharingOf('Private on the piece'), sharingOf('Carried')], ['group', 'private', 'private'])
+// A link and a file kept private in one place are private on the board too, by address and by bytes.
+const bytes = 'a'.repeat(64)
+for (const twin of [{ storage: 'link', url: 'https://example.com/kept', title: 'Link twin' }, { storage: 'bucket', kind: 'pdf', sha256: bytes, bytes: 9, object_key: `files/${bytes}.pdf`, title: 'File twin' }]) {
+  await filed({ piece_id: piece, ...twin })
+  const label = async () => (await q('select board_overlay(array[$1]::uuid[], null) r', [piece]))[0].r.materials.find(m => m.title === twin.title).sharing
+  assert.equal(await label(), 'group')
+  await filed({ shelf: 'ctrl', ...twin, sharing: 'private' })
+  assert.equal(await label(), 'private', twin.title)
+}
 
 // ── the walls ────────────────────────────────────────────────────────────────────────────────────────────────────────
 // The server relabels through research_relabel alone, and names no Drive file on a row already filed.
 for (const set of [`title = 'x'`, `sharing = 'shared'`, `drive_file_id = '${DRIVE[1]}'`]) await assert.rejects(q(`update piece_materials set ${set}`), /permission denied/, set)
 await assert.rejects(q(`update knowledge_group_members set knowledge_group = 'other'`), /permission denied/)
 await owner()
-// For the owner too a Drive file id is filled once and never changed, and nothing else opens.
-await q(`update piece_materials set drive_file_id = '${DRIVE[1]}' where title = 'Not from Drive'`)
-for (const set of [`drive_file_id = '${DRIVE[0]}'`, 'drive_file_id = null', `original_date = '2020-01-01'`, `title = 'x'`]) {
+// For the owner too a Drive file id, a date and an address are filled once and never changed, and nothing else opens.
+await q(`update piece_materials set drive_file_id = '${DRIVE[1]}', original_date = '2020-01-01', url = 'https://example.com/a' where title = 'Not from Drive'`)
+for (const set of [`drive_file_id = '${DRIVE[0]}'`, 'drive_file_id = null', `original_date = '2021-01-01'`, 'original_date = null', `url = 'https://example.com/b'`, 'url = null', `title = 'x'`]) {
   await assert.rejects(q(`update piece_materials set ${set} where title = 'Not from Drive'`), /keeps every version/, set)
 }
 const open = await q(`select p.proname, r.rolname from pg_proc p cross join pg_roles r
@@ -218,4 +287,4 @@ assert.deepEqual(await q(`select relname from pg_class where relname in ('knowle
 // Without this the planner reads every text, which is past the 8 second limit on the live library.
 for (const f of ['research_find_for', 'research_find_on']) assert.ok((await q('select proconfig from pg_proc where proname = $1', [f]))[0].proconfig.includes('enable_seqscan=off'), f)
 await db.close()
-console.log('research groups: who finds what, private from nowhere, labels that hold, and the walls, all passed')
+console.log('research groups: who finds what, private from nowhere, words filed twice, labels that hold, and the walls, all passed')

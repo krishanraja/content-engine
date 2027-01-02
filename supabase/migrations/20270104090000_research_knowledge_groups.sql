@@ -19,10 +19,11 @@
 --   20261230090000_research_book_shelf.sql              board_material_put, research_find_on, research_shelf_size,
 --                                                       research_size_of_shelf
 --   20270103090000_research_passages.sql                research_docs_on
--- then drop research_find_for, research_reach_of, research_docs_for, research_group_of_asker, research_relabel and
--- research_private_texts. Keep the new columns, the trigger, knowledge_group_members and the two new shelves: older code
--- does not read them, and dropping the sharing column would forget what is private. Before the functions go back, know
--- that the older searches return private documents, so archive those first (board_material_archive).
+-- then drop research_find_for, research_reach_of, research_docs_for, research_group_of_asker, research_relabel,
+-- research_fill_once and research_private_texts. Keep the new columns, the trigger, knowledge_group_members and the two
+-- new shelves: older code does not read them, and dropping the sharing column would forget what is private. Before the
+-- functions go back, know that the older searches return private documents, so archive those first
+-- (board_material_archive).
 
 begin;
 
@@ -57,17 +58,19 @@ alter table public.piece_materials add column if not exists drive_file_id text c
 alter table public.piece_materials add column if not exists original_date date;
 create index if not exists piece_materials_drive_file on public.piece_materials (drive_file_id, added_at desc) where drive_file_id is not null;
 create index if not exists piece_materials_shared on public.piece_materials (added_at desc) where sharing = 'shared';
-create index if not exists piece_materials_private on public.piece_materials (text_sha256) where sharing = 'private';
+create index if not exists piece_materials_private on public.piece_materials (sha256) where sharing = 'private';
 
--- Every version is still kept as filed: only the archive fields and, now, the sharing fields change. A Drive file id may
--- be filled in once, on a row that has none.
+-- Every version is still kept as filed: only the archive fields and, now, the sharing fields change. A Drive file id, the
+-- date a document was written and its address may each be filled in once, on a row that has none.
 create or replace function public.piece_materials_archive_only() returns trigger
 language plpgsql set search_path = public, pg_temp as $$
 declare open text[] := array['archived_at', 'archived_by', 'archive_reason', 'sharing', 'sharing_by', 'sharing_at', 'sharing_why'];
 begin
   if old.drive_file_id is null then open := open || 'drive_file_id'::text; end if;
+  if old.original_date is null then open := open || 'original_date'::text; end if;
+  if old.url is null then open := open || 'url'::text; end if;
   if (to_jsonb(new) - open) is distinct from (to_jsonb(old) - open) then
-    raise exception 'piece_materials keeps every version: only the archive fields and the sharing fields change, and an empty drive_file_id is filled once' using errcode = 'P0001';
+    raise exception 'piece_materials keeps every version: only the archive fields and the sharing fields change, and an empty drive_file_id, original_date or url is filled once' using errcode = 'P0001';
   end if;
   return new;
 end $$;
@@ -78,10 +81,11 @@ update public.piece_materials set drive_file_id = substring(source_ref from '^dr
   where drive_file_id is null and source_ref ~ '^drive:[A-Za-z0-9_-]{10,200}(:text)?$';
 
 -- Every text that any row labels private: of any kind, any version, any place, archived or not. Each read below leaves
--- these words out wherever else they are filed, so a second copy never gives a private text away.
+-- these words out wherever else they are filed, so a second copy never gives a private text away. A private link (by its
+-- address) and a private file (by its bytes) are in it too, for the board's own read.
 create or replace function public.research_private_texts() returns setof text
 language sql stable security definer set search_path = public, pg_temp as $$
-  select distinct m.text_sha256 from public.piece_materials m where m.sharing = 'private' and m.text_sha256 is not null;
+  select distinct m.sha256 from public.piece_materials m where m.sharing = 'private';
 $$;
 
 -- A document's label, changed on every version of it at once, with who changed it, when and why. Confirming the label a
@@ -103,16 +107,32 @@ begin
   return jsonb_build_object('ok', true, 'versions_changed', n, 'material', to_jsonb(v));
 end $$;
 
+-- What a later filing of the same words adds to a row that has no Drive file, no date of writing or no address. The server
+-- has no grant on these columns, so an empty one is filled here, and the trigger above keeps it as it was filled.
+create or replace function public.research_fill_once(p_id uuid, p_drive_file_id text, p_original_date date, p_url text) returns void
+language sql security definer set search_path = public, pg_temp as $$
+  update public.piece_materials m set drive_file_id = coalesce(m.drive_file_id, p_drive_file_id),
+      original_date = coalesce(m.original_date, p_original_date), url = coalesce(m.url, p_url)
+    where m.id = p_id and ((m.drive_file_id is null and p_drive_file_id is not null)
+      or (m.original_date is null and p_original_date is not null) or (m.url is null and p_url is not null));
+$$;
+
 -- One material added, as 20261230090000 left it, now also with p->>'sharing', p->>'drive_file_id' and p->>'original_date'.
 -- No label is 'group'. A new version keeps the last version's label unless the caller names one. A label set through
--- research_relabel holds against a caller's. Private always lands, on every version of the document, and once any version
--- is private a new one is private whatever the caller names.
+-- research_relabel holds against a caller's. Private always lands, and once any version is private a new one is private
+-- whatever the caller names. A label narrower than an older version's (group under shared, private under both) lands on
+-- every version of the document, recorded with who filed it, so only research_relabel widens that document again.
+-- Words already on file make no second row: they fill the Drive file id, the date and the address where the row has none,
+-- and never take a wider label. 'not_taken' in the answer lists which of sharing, drive_file_id, original_date and url the
+-- caller named and did not get. The title, the note and the kind stay as they were first filed. The label in the answer is
+-- the one that holds: private when the same words are private anywhere, whatever this row's own label says.
 create or replace function public.board_material_put(p jsonb) returns jsonb
 language plpgsql security invoker set search_path = public, pg_temp as $$
 declare
   s record; v_storage text := coalesce(p->>'storage', 'text'); v_content text := p->>'content'; v_url text := nullif(p->>'url', '');
   v_sha text; v_bytes bigint; v_key text; v_cur integer; v_row public.piece_materials; v_base integer; v_last public.piece_materials;
-  v_sharing text := nullif(p->>'sharing', ''); v_drive text := nullif(p->>'drive_file_id', ''); v_written date; v_private boolean;
+  v_sharing text := nullif(p->>'sharing', ''); v_drive text := nullif(p->>'drive_file_id', ''); v_written date; v_label text; v_again boolean;
+  v_by text := left(coalesce(nullif(p->>'added_by', ''), 'unknown'), 80); v_wide text[] := array['private', 'group', 'shared'];
 begin
   if v_sharing is not null and v_sharing not in ('shared', 'group', 'private') then return jsonb_build_object('ok', false, 'error', 'invalid_sharing'); end if;
   if v_drive is not null and v_drive !~ '^[A-Za-z0-9_-]{10,200}$' then return jsonb_build_object('ok', false, 'error', 'invalid_drive_file'); end if;
@@ -140,39 +160,45 @@ begin
   if p ? 'sha256' and v_storage <> 'bucket' and p->>'sha256' is distinct from v_sha then return jsonb_build_object('ok', false, 'error', 'sha256_mismatch'); end if;
   v_key := coalesce(nullif(p->>'material_key', ''), 'sha:' || v_sha);
   perform pg_advisory_xact_lock(hashtextextended('piece_materials/' || s.scope || '/' || v_key, 0));
-  select * into v_row from public.piece_materials m where m.scope = s.scope and m.material_key = v_key and m.sha256 = v_sha;
-  if found then
-    if v_sharing = 'private' and v_row.sharing <> 'private' then
-      return jsonb_build_object('ok', true, 'duplicate', true,
-        'material', public.research_relabel(v_row.id, 'private', coalesce(nullif(btrim(p->>'added_by'), ''), 'unknown'), 'filed again as private')->'material');
-    end if;
-    return jsonb_build_object('ok', true, 'duplicate', true, 'material', to_jsonb(v_row));
-  end if;
   select * into v_last from public.piece_materials m where m.scope = s.scope and m.material_key = v_key order by m.version desc limit 1;
-  v_cur := v_last.version;
-  v_base := coalesce(nullif(p->>'base_version', '')::integer, 0);
-  if p ? 'base_version' and v_base is distinct from coalesce(v_cur, 0) then
-    return jsonb_build_object('ok', false, 'error', 'version_conflict', 'current', case when v_cur is not null then to_jsonb(v_last) end);
+  -- The label this filing gives the document: private first, then what research_relabel recorded, then what the caller names.
+  v_label := case
+    when v_sharing = 'private' or exists (select 1 from public.piece_materials m where m.scope = s.scope and m.material_key = v_key and m.sharing = 'private') then 'private'
+    when v_last.sharing_by is not null then v_last.sharing
+    else coalesce(v_sharing, v_last.sharing, 'group') end;
+  select * into v_row from public.piece_materials m where m.scope = s.scope and m.material_key = v_key and m.sha256 = v_sha;
+  v_again := found;
+  if v_again then
+    perform public.research_fill_once(v_row.id, v_drive, v_written, v_url);
+  else
+    v_cur := v_last.version;
+    v_base := coalesce(nullif(p->>'base_version', '')::integer, 0);
+    if p ? 'base_version' and v_base is distinct from coalesce(v_cur, 0) then
+      if v_last.sha256 in (select public.research_private_texts()) then v_last.sharing := 'private'; end if;
+      return jsonb_build_object('ok', false, 'error', 'version_conflict', 'current', case when v_cur is not null then to_jsonb(v_last) end);
+    end if;
+    insert into public.piece_materials (scope, piece_id, week, day, venture, shelf, material_key, version, kind, role, title, note, sha256, bytes,
+      content_type, storage, text_sha256, object_key, url, source, source_ref, added_by, session_id, added_at,
+      sharing, sharing_by, sharing_at, sharing_why, drive_file_id, original_date)
+    values (s.scope, s.piece_id, s.week, s.day, s.venture, s.shelf, v_key, coalesce(v_cur, 0) + 1, coalesce(nullif(p->>'kind', ''), 'other'),
+      nullif(p->>'role', ''), left(coalesce(nullif(btrim(p->>'title'), ''), 'Untitled'), 300), nullif(left(p->>'note', 2000), ''),
+      v_sha, v_bytes, nullif(p->>'content_type', ''), v_storage, case when v_storage = 'text' then v_sha end,
+      case when v_storage = 'bucket' then p->>'object_key' end, v_url, coalesce(nullif(p->>'source', ''), 'session'),
+      nullif(left(p->>'source_ref', 500), ''), v_by, nullif(p->>'session_id', ''),
+      coalesce(nullif(p->>'added_at', '')::timestamptz, now()),
+      v_label, v_last.sharing_by, v_last.sharing_at, v_last.sharing_why, coalesce(v_drive, v_last.drive_file_id), coalesce(v_written, v_last.original_date))
+    returning * into v_row;
   end if;
-  v_private := coalesce(v_sharing = 'private', false)
-    or exists (select 1 from public.piece_materials m where m.scope = s.scope and m.material_key = v_key and m.sharing = 'private');
-  insert into public.piece_materials (scope, piece_id, week, day, venture, shelf, material_key, version, kind, role, title, note, sha256, bytes,
-    content_type, storage, text_sha256, object_key, url, source, source_ref, added_by, session_id, added_at,
-    sharing, sharing_by, sharing_at, sharing_why, drive_file_id, original_date)
-  values (s.scope, s.piece_id, s.week, s.day, s.venture, s.shelf, v_key, coalesce(v_cur, 0) + 1, coalesce(nullif(p->>'kind', ''), 'other'),
-    nullif(p->>'role', ''), left(coalesce(nullif(btrim(p->>'title'), ''), 'Untitled'), 300), nullif(left(p->>'note', 2000), ''),
-    v_sha, v_bytes, nullif(p->>'content_type', ''), v_storage, case when v_storage = 'text' then v_sha end,
-    case when v_storage = 'bucket' then p->>'object_key' end, v_url, coalesce(nullif(p->>'source', ''), 'session'),
-    nullif(left(p->>'source_ref', 500), ''), left(coalesce(nullif(p->>'added_by', ''), 'unknown'), 80), nullif(p->>'session_id', ''),
-    coalesce(nullif(p->>'added_at', '')::timestamptz, now()),
-    case when v_private then 'private' when v_last.sharing_by is not null then v_last.sharing else coalesce(v_sharing, v_last.sharing, 'group') end,
-    v_last.sharing_by, v_last.sharing_at, v_last.sharing_why, coalesce(v_drive, v_last.drive_file_id), coalesce(v_written, v_last.original_date))
-  returning * into v_row;
-  if v_private and exists (select 1 from public.piece_materials m where m.scope = s.scope and m.material_key = v_key and m.sharing <> 'private') then
-    return jsonb_build_object('ok', true, 'duplicate', false,
-      'material', public.research_relabel(v_row.id, 'private', coalesce(nullif(btrim(p->>'added_by'), ''), 'unknown'), 'a new version was filed as private')->'material');
+  if exists (select 1 from public.piece_materials m where m.scope = s.scope and m.material_key = v_key
+      and array_position(v_wide, m.sharing) > array_position(v_wide, v_label)) then
+    perform public.research_relabel(v_row.id, v_label, coalesce(nullif(btrim(v_by), ''), 'unknown'),
+      case when v_again then 'filed again as ' else 'a new version was filed as ' end || v_label);
   end if;
-  return jsonb_build_object('ok', true, 'duplicate', false, 'material', to_jsonb(v_row));
+  select * into v_row from public.piece_materials m where m.id = v_row.id;
+  if v_row.sha256 in (select public.research_private_texts()) then v_row.sharing := 'private'; end if;
+  return jsonb_build_object('ok', true, 'duplicate', v_again, 'material', to_jsonb(v_row), 'not_taken', to_jsonb(array_remove(array[
+    case when v_sharing <> v_row.sharing then 'sharing' end, case when v_drive <> v_row.drive_file_id then 'drive_file_id' end,
+    case when v_written <> v_row.original_date then 'original_date' end, case when v_url <> v_row.url then 'url' end], null)));
 end $$;
 
 -- A piece's working set into the store, as it is live, now with the label its entry names. An entry that names none, or
@@ -210,12 +236,15 @@ begin
 end $$;
 
 -- 3. The one rule: what an asker may be given, and where each thing lives.
--- The asker is a venture, or a research shelf asking for itself (the book). Null when there is no such active asker.
+-- The asker is a venture, a research shelf asking for itself (the book), or 'none' for a caller that speaks for no
+-- venture, whose group is empty: no document is in it, so it is given what is shared and nothing else. Null when there is
+-- no such active asker.
 create or replace function public.research_group_of_asker(p_venture text, p_shelf text) returns text
 language sql stable security definer set search_path = public, pg_temp as $$
   select case
     when p_shelf is not null then (select coalesce(s.knowledge_group, g.knowledge_group, s.venture) from public.research_shelves s
       left join public.knowledge_group_members g on g.venture = s.venture where s.slug = p_shelf and s.active)
+    when p_venture = 'none' then ''
     else (select coalesce(g.knowledge_group, v.slug) from public.venture_registry v
       left join public.knowledge_group_members g on g.venture = v.slug where v.slug = p_venture and v.active) end;
 $$;
@@ -261,9 +290,10 @@ language sql stable security definer set search_path = public, pg_temp as $$
 $$;
 
 -- The search across the asker's group and what is shared, each text once (the asker's own copy first), best match first.
+-- p_only_shelf keeps what is on that one shelf, before the limit is counted. It opens nothing the asker could not see.
 -- Sequential scans are off inside it: the planner otherwise cuts up every text (8.2 s on 2 January 2027, past the 8 s limit).
 create or replace function public.research_find_for(p_query text, p_limit integer, p_since date, p_kinds text[], p_fresh boolean,
-  p_asker_venture text, p_asker_shelf text)
+  p_asker_venture text, p_asker_shelf text, p_only_shelf text default null)
 returns table (material_id uuid, scope text, piece_id uuid, piece_title text, week date, day text, kind text, role text, title text,
   version integer, sha256 text, bytes bigint, added_at timestamptz, rank real, snippet text, venture text, fresh boolean,
   shelf text, sharing text, knowledge_group text, relation text, home text, home_slug text, home_label text,
@@ -276,6 +306,7 @@ language sql stable security definer set search_path = public, pg_temp set enabl
     join public.piece_materials m on m.id = d.material_id
     where (p_since is null or m.added_at >= p_since)
       and (p_kinds is null or m.kind = any (p_kinds))
+      and (p_only_shelf is null or m.shelf = p_only_shelf)
       and (p_fresh is null or (m.added_at >= now() - interval '90 days') = p_fresh)
   ),
   matched as materialized (
@@ -306,11 +337,12 @@ language sql stable security definer set search_path = public, pg_temp set enabl
   order by r.score desc, m.added_at desc;
 $$;
 
--- What that search looked through: no row when there is no such asker, so an unknown asker never reads as "nothing on file".
+-- All that the asker may be given, counted: no row when there is no such asker, so an unknown asker never reads as
+-- "nothing on file". An asker that speaks for no venture has no group.
 create or replace function public.research_reach_of(p_asker_venture text, p_asker_shelf text)
 returns table (knowledge_group text, own bigint, in_group bigint, shared bigint)
 language sql stable security definer set search_path = public, pg_temp as $$
-  select a.grp, count(distinct d.text_sha256) filter (where d.relation = 'own'), count(distinct d.text_sha256) filter (where d.relation = 'group'),
+  select nullif(a.grp, ''), count(distinct d.text_sha256) filter (where d.relation = 'own'), count(distinct d.text_sha256) filter (where d.relation = 'group'),
     count(distinct d.text_sha256) filter (where d.relation = 'shared')
   from (select public.research_group_of_asker(p_asker_venture, p_asker_shelf) as grp) a
   left join public.research_docs_for(p_asker_venture, p_asker_shelf) d on true
@@ -445,9 +477,9 @@ language sql stable security definer set search_path = public, pg_temp as $$
   ) end;
 $$;
 
--- The board's own read, as it is live, with each material's label. Words that are private anywhere are shown as private
--- here too. The function cannot tell who is asking, so it still returns the title and the note: the TypeScript hides them
--- from the engine key (apps/control-plane/api/_pieceStore.ts).
+-- The board's own read, as it is live, with each material's label. What is private anywhere, by its words, its address or
+-- its bytes, is shown as private here too. The function cannot tell who is asking, so it still returns the title and the
+-- note: the TypeScript hides them from the engine key (apps/control-plane/api/_pieceStore.ts).
 create or replace function public.board_overlay(p_pieces uuid[], p_week date, p_all_versions boolean default false, p_archived boolean default false)
 returns jsonb language sql stable security invoker set search_path = public, pg_temp as $$
   with scopes as (
@@ -472,7 +504,7 @@ returns jsonb language sql stable security invoker set search_path = public, pg_
         'key', m.material_key, 'version', m.version, 'versions', m.versions, 'latest', m.latest, 'kind', m.kind, 'role', m.role, 'title', m.title, 'note', m.note,
         'sha256', m.sha256, 'bytes', m.bytes, 'content_type', m.content_type, 'storage', m.storage, 'url', m.url, 'source', m.source,
         'added_by', m.added_by, 'session_id', m.session_id, 'at', m.added_at, 'archived_at', m.archived_at,
-        'sharing', case when m.text_sha256 in (select public.research_private_texts()) then 'private' else m.sharing end) order by m.added_at desc, m.version desc)
+        'sharing', case when m.sha256 in (select public.research_private_texts()) then 'private' else m.sharing end) order by m.added_at desc, m.version desc)
       from mats m where (p_all_versions or m.latest) and (p_archived or m.archived_at is null)), '[]'::jsonb),
     'sessions', coalesce((select jsonb_agg(jsonb_build_object('session_id', e.session_id, 'scope', e.scope, 'piece_id', e.piece_id, 'day', e.day,
         'surface', e.surface, 'label', e.label, 'by', e.actor, 'step', e.step, 'doing', e.summary, 'last_kind', e.kind,
@@ -489,15 +521,17 @@ $$;
 
 revoke all on function public.research_private_texts() from public, anon, authenticated;
 revoke all on function public.research_relabel(uuid, text, text, text) from public, anon, authenticated;
+revoke all on function public.research_fill_once(uuid, text, date, text) from public, anon, authenticated;
 revoke all on function public.research_group_of_asker(text, text) from public, anon, authenticated;
 revoke all on function public.research_docs_for(text, text) from public, anon, authenticated;
-revoke all on function public.research_find_for(text, integer, date, text[], boolean, text, text) from public, anon, authenticated;
+revoke all on function public.research_find_for(text, integer, date, text[], boolean, text, text, text) from public, anon, authenticated;
 revoke all on function public.research_reach_of(text, text) from public, anon, authenticated;
 grant execute on function public.research_private_texts() to service_role;
 grant execute on function public.research_relabel(uuid, text, text, text) to service_role;
+grant execute on function public.research_fill_once(uuid, text, date, text) to service_role;
 grant execute on function public.research_group_of_asker(text, text) to service_role;
 grant execute on function public.research_docs_for(text, text) to service_role;
-grant execute on function public.research_find_for(text, integer, date, text[], boolean, text, text) to service_role;
+grant execute on function public.research_find_for(text, integer, date, text[], boolean, text, text, text) to service_role;
 grant execute on function public.research_reach_of(text, text) to service_role;
 
 -- 5. Two more shelves. Both belong to the group of three, through the venture they name.
