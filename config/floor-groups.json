@@ -816,7 +816,6 @@
         "sfe7ebdeede",
         "sfe8e5e672a",
         "s032407d7a0",
-        "s29c44df9ca",
         "s3c689482f9",
         "s58e60ff7f0",
         "s5c070c1bc7",
@@ -913,7 +912,6 @@
           "sfe7ebdeede",
           "sfe8e5e672a",
           "s032407d7a0",
-          "s29c44df9ca",
           "s3c689482f9",
           "s58e60ff7f0",
           "s5c070c1bc7",
@@ -976,7 +974,9 @@
         "sdc782c6660",
         "sdca956d1c9",
         "sdd7c0b0877",
-        "sf0fd684d5d"
+        "sf0fd684d5d",
+        "s754f62123f",
+        "s81e6555163"
       ],
       "evolves": "house_brand_e261123",
       "draft": {
@@ -1006,7 +1006,9 @@
           "sdc782c6660",
           "sdca956d1c9",
           "sdd7c0b0877",
-          "sf0fd684d5d"
+          "sf0fd684d5d",
+          "s754f62123f",
+          "s81e6555163"
         ],
         "as_of": "2027-01-02"
       }
@@ -1052,7 +1054,10 @@
         "sb5d077b578",
         "sbf6a668622",
         "sc36e136561",
-        "scad60b62d5"
+        "scad60b62d5",
+        "s29c44df9ca",
+        "s6cd377b351",
+        "sfdfccc85c1"
       ],
       "evolves": "clean_picture",
       "draft": {
@@ -1067,7 +1072,10 @@
           "sb5d077b578",
           "sbf6a668622",
           "sc36e136561",
-          "scad60b62d5"
+          "scad60b62d5",
+          "s29c44df9ca",
+          "s6cd377b351",
+          "sfdfccc85c1"
         ],
         "as_of": "2027-01-02"
       }
@@ -1114,7 +1122,9 @@
         "sd7c5e93a1e",
         "sd95e65b3ce",
         "sef6561e037",
-        "sf85300f39c"
+        "sf85300f39c",
+        "s0af0b69144",
+        "sc7b832549a"
       ],
       "evolves": "clear_on_one_hearing",
       "draft": {
@@ -1159,7 +1169,9 @@
           "sd7c5e93a1e",
           "sd95e65b3ce",
           "sef6561e037",
-          "sf85300f39c"
+          "sf85300f39c",
+          "s0af0b69144",
+          "sc7b832549a"
         ],
         "as_of": "2027-01-02"
       }
@@ -1202,7 +1214,9 @@
         "sbcb0ce44e0",
         "sc7a6335099",
         "sc832bb614b",
-        "sd8d4217ea2"
+        "sd8d4217ea2",
+        "s83d8db6582",
+        "sa504d4e9b2"
       ],
       "evolves": "his_voice",
       "draft": {
@@ -1244,7 +1258,9 @@
           "sbcb0ce44e0",
           "sc7a6335099",
           "sc832bb614b",
-          "sd8d4217ea2"
+          "sd8d4217ea2",
+          "s83d8db6582",
+          "sa504d4e9b2"
         ],
         "as_of": "2027-01-02"
       }
@@ -1268,7 +1284,8 @@
         "s9885ae94e9",
         "sdb1bfeb912",
         "se202210cfd",
-        "se4e55cff0f"
+        "se4e55cff0f",
+        "s8b8ebe2605"
       ],
       "evolves": "motion_fast_full",
       "draft": {
@@ -1287,7 +1304,8 @@
           "s9885ae94e9",
           "sdb1bfeb912",
           "se202210cfd",
-          "se4e55cff0f"
+          "se4e55cff0f",
+          "s8b8ebe2605"
         ],
         "as_of": "2027-01-02"
       }
@@ -1469,7 +1487,12 @@
         "sda90a7f246",
         "sdb75795dec",
         "sf1ee04b87a",
-        "sf73c2e9b87"
+        "sf73c2e9b87",
+        "s0c40d13a91",
+        "s12ce6a861b",
+        "s42f47b5fb6",
+        "s661d66ffe9",
+        "sfbe511def7"
       ],
       "near": "new_layout_261202",
       "draft": {
@@ -1591,7 +1614,12 @@
           "sda90a7f246",
           "sdb75795dec",
           "sf1ee04b87a",
-          "sf73c2e9b87"
+          "sf73c2e9b87",
+          "s0c40d13a91",
+          "s12ce6a861b",
+          "s42f47b5fb6",
+          "s661d66ffe9",
+          "sfbe511def7"
         ],
         "as_of": "2027-01-02"
       }
@@ -1638,7 +1666,9 @@
         "sb98b15a853",
         "scfa6064f17",
         "sdb1e83b9b1",
-        "sea274c2503"
+        "sea274c2503",
+        "s4f40ecc1f4",
+        "s721d56d8b1"
       ],
       "near": "covers_personality_e261224",
       "draft": {
@@ -1681,7 +1711,9 @@
           "sb98b15a853",
           "scfa6064f17",
           "sdb1e83b9b1",
-          "sea274c2503"
+          "sea274c2503",
+          "s4f40ecc1f4",
+          "s721d56d8b1"
         ],
         "as_of": "2027-01-02"
       }
@@ -2281,7 +2313,12 @@
         "sba0bfce081",
         "sbdf5eb4a29",
         "se6993e5719",
-        "sfbb35b9d9c"
+        "sfbb35b9d9c",
+        "s0c40eaea73",
+        "s2ed32a4885",
+        "s363d7d83ae",
+        "s559d62b670",
+        "s5d3309ab6b"
       ],
       "evolves": "real_evidence",
       "draft": {
@@ -2318,7 +2355,12 @@
           "sba0bfce081",
           "sbdf5eb4a29",
           "se6993e5719",
-          "sfbb35b9d9c"
+          "sfbb35b9d9c",
+          "s0c40eaea73",
+          "s2ed32a4885",
+          "s363d7d83ae",
+          "s559d62b670",
+          "s5d3309ab6b"
         ],
         "as_of": "2027-01-02"
       }
@@ -2351,7 +2393,9 @@
         "sb1c5a85f0e",
         "scbdb45afc2",
         "sd3493350b7",
-        "se7c0ebbe79"
+        "se7c0ebbe79",
+        "s2c46069d51",
+        "s71abd6bf80"
       ],
       "evolves": "shape",
       "draft": {
@@ -2377,7 +2421,9 @@
           "sb1c5a85f0e",
           "scbdb45afc2",
           "sd3493350b7",
-          "se7c0ebbe79"
+          "se7c0ebbe79",
+          "s2c46069d51",
+          "s71abd6bf80"
         ],
         "as_of": "2027-01-02"
       }
@@ -2427,7 +2473,10 @@
         "saf308c9f36",
         "se87d57ac7a",
         "sfaf45043c3",
-        "sff4e68b248"
+        "sff4e68b248",
+        "s7355ac1b4e",
+        "sbd0a5584ea",
+        "sde4deeaa8f"
       ],
       "evolves": "words_add",
       "draft": {
@@ -2474,7 +2523,10 @@
           "saf308c9f36",
           "se87d57ac7a",
           "sfaf45043c3",
-          "sff4e68b248"
+          "sff4e68b248",
+          "s7355ac1b4e",
+          "sbd0a5584ea",
+          "sde4deeaa8f"
         ],
         "as_of": "2027-01-02"
       }
@@ -2488,7 +2540,8 @@
         "s2379846e13",
         "s3c937b0712",
         "s81bd74bba6",
-        "s8c220af743"
+        "s8c220af743",
+        "s5a3478569d"
       ],
       "evolves": "bold_predictions",
       "draft": {
@@ -2496,7 +2549,8 @@
           "s2379846e13",
           "s3c937b0712",
           "s81bd74bba6",
-          "s8c220af743"
+          "s8c220af743",
+          "s5a3478569d"
         ],
         "as_of": "2027-01-02"
       }
