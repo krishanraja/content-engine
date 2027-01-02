@@ -1667,9 +1667,17 @@ Two doors, both on the same routes and rules, and neither puts a key in the prom
   session's presence and last line, the latest value of each field, and the newest reports. Reading a piece first files
   anything on its working set the store does not hold yet.
 - `GET /api/content-ideas/store?op=read&id=<material>` a text as JSON; a file as a short signed link (`&link=1` for JSON).
+  With `&asker=<venture>` or `&asker_shelf=<slug>` it reads as that project: what it may not read is 404
+  `material_not_found`, and an asker nobody knows is 404 `unknown_asker`.
 - `POST /api/content-ideas/store?op=text|link|upload-url|confirm|archive`. A file is two calls: `upload-url` (its name,
   sha256 and size; up to 64 MB, any type the content library takes) gives a signed address for the bytes, and `confirm`
-  reads every byte back and checks the sha256 before it counts.
+  reads every byte back and checks the sha256 before it counts. `text`, `link` and `confirm` also take `sharing`
+  (`shared`, `group` or `private`; `group` when it is left out), `drive_file_id` and `original_date` (`YYYY-MM-DD`), a text on
+  a shelf also takes the `url` it came from, and the answer gives `material.id`, `material.sharing` and `duplicate`.
+- **Private documents** (`docs/DRIVE.md`, "Who may read what"). On the engine key, a private document reads as 404, and a
+  listing says only that one is there: its id, place, kind, size and time, with a fixed line for its title. The board's
+  view leaves it out. On his own sign-in he reads it, and his day lists it among its files. On either, it never joins a
+  working set, never goes with an idea onto its piece, and is never in an idea sheet or a prompt he copies.
 
 **The rules that make several sessions safe** live in the database (migration
 `20261125093000_board_sessions_and_piece_store.sql`), so they hold whichever door a write comes through:
@@ -1695,7 +1703,8 @@ Two doors, both on the same routes and rules, and neither puts a key in the prom
   research library"): a material of kind `research`, `corpus`, `note` or `paste` (or role `research`, `sources`, `corpus`
   or `notes`) gets a copy with the store's exact bytes under its week and piece, and a row in the library's `00 Index`.
   `POST ?op=text` and `?op=confirm` copy it at once and answer `library` (`copied` or `already` with the Drive link,
-  `later`, or `not_research`); the hourly sweep `research_library_mirror` copies the rest. The store stays the record:
+  `later`, `not_research`, or `private`, which is never copied); the hourly sweep `research_library_mirror` copies the
+  rest. The store stays the record:
   a failed copy loses nothing, and the library only ever gains folders, files and rows.
 
 **On the board.** Each day of the view carries `sessions` (who is on the day's piece or the day, working first, with

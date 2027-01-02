@@ -46,6 +46,9 @@ await pool.query(`
 // The board's own tables, then the sessions' store, then the ideas gate: a piece goes on a day only by his Approve.
 for (const m of ['20261019120743_publish_board_web', '20261125093000_board_sessions_and_piece_store', '20261126090000_ideas_gate'])
   await pool.query(readFileSync(new URL(`../../supabase/migrations/${m}.sql`, import.meta.url), 'utf8'))
+// The three columns a read by id asks for that came later. The migrations that bring them need pgvector, which this database
+// may not have, so they are added by name here; tests/research-groups-db.mjs holds them on the real migrations.
+await pool.query(`alter table public.piece_materials add column venture text, add column shelf text, add column sharing text not null default 'group'`)
 
 // ── a Supabase-shaped client over the real database (only what these routes and the view use) ───────────────────────
 const qi = (c: string) => `"${c.replace(/"/g, '')}"`

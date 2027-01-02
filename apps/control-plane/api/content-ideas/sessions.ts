@@ -25,7 +25,7 @@ export function createSessionsHandler(getDb: () => Promise<StoreDb>) {
       const db = await getDb()
       if (req.method === 'GET') {
         const scope = parseScope({ piece: q(req.query.piece) ?? q(req.query.piece_id), week: q(req.query.week), day: q(req.query.day) })
-        return res.status(200).json(await listing(db, scope))
+        return res.status(200).json(await listing(db, scope, { his: !operatorBearerAllowed(req) }))
       }
       const body = (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {}) as Record<string, unknown>
       const input = parseReport(body)

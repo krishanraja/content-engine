@@ -23,6 +23,14 @@ import { guardEngine } from '../_auth.js'
 // Krish, 2026-12-03), never beside a venture. It goes to research_find_on_shelf and research_size_of_shelf (migration
 // 20261230090000_research_book_shelf.sql); an unknown or inactive shelf answers 404 unknown_shelf, and a shelf search
 // never falls back to Make Your Mind Up's: before that migration is applied it says the index is unavailable.
+//
+// asker=<venture> or asker_shelf=<slug> says who is asking, and searches everything that asker may be given in one call:
+// its own research, its knowledge group's, and what is labelled shared anywhere (Ruling, Krish, 2027-01-02: CTRL,
+// mind/make and Make Your Mind Up "are all part of one venture and knowledge should be treated as such"). One of the two,
+// never both, and never beside venture or shelf. It goes to research_find_for and research_reach_of (migration
+// 20270104090000_research_knowledge_groups.sql). The answer repeats the asker with its group, counts what was searched,
+// and says of each result where it lives, whether it is the asker's own, its group's or shared, and its source. An asker
+// nobody knows answers 404 unknown_asker. A private text is never returned by any search here, with an asker or without.
 
 export const FIND_KINDS = ['research', 'corpus', 'note', 'paste'] as const
 export const FRESH_DAYS = 90
@@ -30,7 +38,10 @@ const VENTURE = /^[a-z][a-z0-9_]{1,40}$/
 
 const freshOf = (at: unknown) => typeof at === 'string' && Date.now() - Date.parse(at) <= FRESH_DAYS * 86_400_000
 
-export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null; shelf?: string }
+/** Who is asking: a venture, or a research shelf asking for itself (the book). Exactly one is set. */
+export interface Asker { venture: string | null; shelf: string | null }
+
+export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null; shelf?: string; asker?: Asker }
 
 export const FIND_LIMIT_DEFAULT = 10
 export const FIND_LIMIT_MAX = 50
@@ -56,12 +67,38 @@ export interface FindHit {
   fresh: boolean
 }
 
+/** One result for an asker: where it lives, whose it is to that asker, and where it came from. */
+export interface AskedHit extends FindHit {
+  shelf: string | null
+  sharing: 'shared' | 'group'
+  knowledge_group: string
+  relation: 'own' | 'group' | 'shared'
+  home: 'piece' | 'day' | 'venture' | 'shelf'
+  home_slug: string
+  home_label: string
+  url: string | null
+  source_ref: string | null
+  drive_file_id: string | null
+  original_date: string | null
+}
+
 type Db = { rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message?: string } | null }> }
+
+const first = (v: unknown) => (Array.isArray(v) ? v[0] : v)
+
+/** Who a request says is asking: null when it names nobody, 'invalid' when it names both or neither properly. A name left
+ *  blank is invalid, so a caller that could not work out who it is never gets the answer of a search with no asker. */
+export function askerOf(raw: Record<string, unknown>): Asker | null | 'invalid' {
+  const named = [raw.asker, raw.asker_shelf].map(first)
+  if (named.every(v => v === undefined)) return null
+  const [venture, shelf] = named.map(v => (v === undefined ? null : String(v).trim().toLowerCase()))
+  const only = venture === null ? shelf : shelf === null ? venture : ''
+  return VENTURE.test(only ?? '') ? { venture, shelf } : 'invalid'
+}
 
 /** The query, limit and filters, or null when any is unusable. */
 export function parseFindQuery(query: unknown): FindQuery | null {
   const raw = (query && typeof query === 'object' ? query : {}) as Record<string, unknown>
-  const first = (v: unknown) => (Array.isArray(v) ? v[0] : v)
   const q = first(raw.q)
   if (typeof q !== 'string') return null
   const text = q.replace(/[\u0000-\u001f]+/g, ' ').trim()
@@ -96,6 +133,9 @@ export function parseFindQuery(query: unknown): FindQuery | null {
     else if (rawFresh === '0' || rawFresh === 'false') fresh = false
     else return null
   }
+  const asker = askerOf(raw)
+  if (asker === 'invalid') return null
+  if (asker) return first(raw.venture) || first(raw.shelf) ? null : { q: text, limit, since, kinds, fresh, venture: null, asker }
   let venture: string | null = null
   const rawVenture = first(raw.venture)
   if (rawVenture !== undefined && rawVenture !== '') {
@@ -120,7 +160,24 @@ export function createFindHandler(getDb: () => Promise<Db>) {
     const parsed = parseFindQuery(req.query)
     if (!parsed) return res.status(400).json({ ok: false, error: 'invalid_query' })
     const db = await getDb()
-    const { q, limit, since, kinds, fresh, venture, shelf } = parsed
+    const { q, limit, since, kinds, fresh, venture, shelf, asker } = parsed
+    if (asker) {
+      const who = { p_asker_venture: asker.venture, p_asker_shelf: asker.shelf }
+      const [found, reach] = await Promise.all([
+        db.rpc('research_find_for', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, ...who }),
+        db.rpc('research_reach_of', who),
+      ])
+      // Never a narrower search in its place, and never an empty answer for one that did not run.
+      if (found.error || reach.error || !Array.isArray(found.data) || !Array.isArray(reach.data)) return res.status(503).json({ ok: false, error: 'research_index_unavailable' })
+      const counts = reach.data[0] as { knowledge_group: string; own: unknown; in_group: unknown; shared: unknown } | undefined
+      if (!counts) return res.status(404).json({ ok: false, error: 'unknown_asker', asker })
+      const hits = (found.data as AskedHit[]).map(h => ({ ...h, rank: Number(h.rank), bytes: Number(h.bytes) }))
+      return res.status(200).json({
+        ok: true, q, venture: null, asker: { ...asker, group: counts.knowledge_group },
+        searched: { since, kinds, fresh, fresh_days: FRESH_DAYS, own: Number(counts.own), group: Number(counts.in_group), shared: Number(counts.shared) },
+        count: hits.length, hits,
+      })
+    }
     if (shelf) {
       const [found, size] = await Promise.all([
         db.rpc('research_find_on_shelf', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, p_shelf: shelf }),

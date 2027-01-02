@@ -94,11 +94,12 @@ export function isResearch(m: { kind?: unknown; role?: unknown }): boolean {
   return (LIBRARY_KINDS as readonly string[]).includes(kind) && !OWN_PLACE.has(role)
 }
 
-/** Every research document in an overlay, newest first. */
+/** Every research document in an overlay, newest first. Never a private one: these go onto idea sheets, into the prompts
+ *  he copies and onto the next record, and a private document stays where he put it (docs/DRIVE.md, "Who may read what"). */
 export function researchDocs(overlay: { materials?: unknown[] } | null | undefined): FiledDoc[] {
   const out: FiledDoc[] = []
   for (const m of overlay?.materials ?? []) {
-    if (!obj(m) || !m.id || !m.scope || m.archived_at || !isResearch(m)) continue
+    if (!obj(m) || !m.id || !m.scope || m.archived_at || m.sharing === 'private' || !isResearch(m)) continue
     const scope = String(m.scope), day = DAY_SCOPE.exec(scope)
     if (!day && !UUID.test(scope)) continue
     out.push({

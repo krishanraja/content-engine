@@ -2,7 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { supabase } from '../../_supabase.js'
 import { MaterialsFull, pathId, readMaterials, withMaterial, type Material } from '../../_content.js'
-import { guardEngine } from '../../_auth.js'
+import { guardEngine, operatorBearerAllowed } from '../../_auth.js'
 import { operatorAttribution } from '../../_editEvents.js'
 import { StoreError, addToWorkingSet, listing, removeFromWorkingSet, type StoreDb } from '../../_pieceStore.js'
 
@@ -41,7 +41,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const materials = readMaterials(meta)
 
   if (req.method === 'GET') {
-    const store = await listing(supabase as unknown as StoreDb, { piece_id: String(id).toLowerCase() }).catch(() => null)
+    const store = await listing(supabase as unknown as StoreDb, { piece_id: String(id).toLowerCase() }, { his: !operatorBearerAllowed(req) }).catch(() => null)
     return res.status(200).json({ ok: true, materials, store: store ? store.materials : null })
   }
 

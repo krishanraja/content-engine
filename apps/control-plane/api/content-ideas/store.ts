@@ -8,6 +8,7 @@ export const GOT_ROLE = 'krish_got'
 import { driveFileIdOf, isResearchLink, type LinkReader } from '../_researchLink.js'
 import { ideaLine, ideasNamed } from '../board/_ideaResearch.js'
 import { DECISIONS_RULE } from '../board/_decisions.js'
+import { askerOf } from '../research-library/find.js'
 
 // The piece materials store (api/_pieceStore.ts; docs/PUBLISH_BOARDS.md, "Sessions and materials"): one listing every
 // session reads, and the one door the board and every session file through. On the engine key or his login; Control
@@ -17,11 +18,17 @@ import { DECISIONS_RULE } from '../board/_decisions.js'
 //        (or ?week=<Monday>&day=<mon..sun>)                    working on it and what each said, the fields and the newest
 //        [&all=1 every version] [&archived=1]                  reports
 //   GET  /api/content-ideas/store?op=read&id=<material id>     a text as JSON; a file or link redirects (add &link=1 for JSON)
-//   POST /api/content-ideas/store?op=text   { piece_id | week+day, content, title?, kind?, role?, note?, session_id?, material_key?, base_version? }
+//        [&asker=<venture> | &asker_shelf=<slug>]              as that project: what it may not read is 404 material_not_found
+//   POST /api/content-ideas/store?op=text   { piece_id | week+day, content, title?, kind?, role?, note?, session_id?, material_key?, base_version?,
+//                                             sharing? shared|group|private, drive_file_id?, original_date? YYYY-MM-DD }
 //   POST /api/content-ideas/store?op=link   { piece_id | week+day, url, title?, ... }
+//   Every write answers { material: { id, sharing, ... }, duplicate }. A document with no label is the group's. On the
+//   engine key a private material reads as 404 and is listed without its title or note; Krish's own sign-in sees it all
+//   (docs/DRIVE.md, "Who may read what").
 //   POST op=text or op=link with { venture: <slug> } in place of a piece or a day: another venture's research shelf
-//        (I-30), store only, never copied to the Drive library; refused for publication, an unknown or inactive slug, and
-//        a text holding a key, an email address or a phone number (api/_pieceStore.ts, shelfRefusal)
+//        (I-30), store only, never copied to the Drive library; a text may carry the `url` it came from; refused for
+//        publication, an unknown or inactive slug, and a text holding a key, an email address or a phone number
+//        (api/_pieceStore.ts, shelfRefusal)
 //   POST op=text or op=link with { shelf: <slug> } in place of a piece, a day or a venture: a registered research shelf
 //        apart from any venture (the book's, 'book', krishanraja/ghostwriter; Rulings, Krish, 2026-12-03), the same
 //        door and refusals, and an unknown or inactive slug refused (migration 20261230090000_research_book_shelf.sql)
@@ -42,8 +49,8 @@ import { DECISIONS_RULE } from '../board/_decisions.js'
 //
 // A text or a file that is research (api/_researchLibrary.ts, inLibrary) is also copied into his Drive's Research library
 // by the write that filed it, and the answer says so: `library` is { state: copied | already, link } or { state: later }
-// (the hourly sweep copies it; the store holds it either way) or { state: not_research } (docs/DRIVE.md, "The research
-// library"). A copy that fails never fails the write.
+// (the hourly sweep copies it; the store holds it either way), { state: not_research } or { state: private }, which is never
+// copied (docs/DRIVE.md, "The research library"). A copy that fails never fails the write.
 //
 // A link filed as research (kind or role research) keeps that kind, and when it names a file in his Drive the engine reads
 // the file's words (api/_researchLink.ts) and files them on the same piece or day as research text, which is copied into
@@ -57,9 +64,10 @@ const q = (v: unknown) => (Array.isArray(v) ? v[0] : v)
 
 /** Copies one material into the research library and says what happened; never throws. */
 export type LibraryCopy = (materialId: string | null) => Promise<Record<string, unknown>>
+const materialOf = (r: Record<string, unknown>) => (r.material && typeof r.material === 'object' ? r.material as Record<string, unknown> : null)
 const materialIdOf = (r: Record<string, unknown>): string | null => {
-  const m = r.material && typeof r.material === 'object' ? r.material as Record<string, unknown> : null
-  return typeof m?.id === 'string' ? m.id : null
+  const id = materialOf(r)?.id
+  return typeof id === 'string' ? id : null
 }
 
 /** His decisions on a piece, read live (_view.ts readPieceDecisions; F46); null when they could not be read. */
@@ -68,6 +76,7 @@ export type DecisionsReader = (db: StoreDb, pieceId: string) => Promise<Record<s
 export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: LibraryCopy, readLink?: () => Promise<LinkReader | null>, decide?: DecisionsReader) {
   const withCopy = async (r: Record<string, unknown>) => {
     if (!copy) return r
+    if (materialOf(r)?.sharing === 'private') return { ...r, library: { state: 'private' } }
     try { return { ...r, library: await copy(materialIdOf(r)) } } catch { return { ...r, library: { state: 'later', why: 'copy_failed' } } }
   }
   /** A research link's words, filed beside it as research text and copied to the library; never throws. */
@@ -98,14 +107,17 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
     const op = String(q(req.query.op) || '')
     try {
       const db = await getDb()
+      const bearer = operatorBearerAllowed(req)
       if (req.method === 'GET') {
         if (op === 'read') {
-          const got = await readMaterial(db, String(q(req.query.id) || ''))
+          const asker = askerOf(req.query)
+          if (asker === 'invalid') throw new StoreError(400, 'invalid_asker')
+          const got = await readMaterial(db, String(q(req.query.id) || ''), asker ?? (bearer ? 'engine' : 'his'))
           if (got.kind === 'redirect' && q(req.query.link) !== '1') return res.redirect(302, got.url)
           return res.status(200).json(got.body)
         }
         const scope = parseScope({ piece: q(req.query.piece) ?? q(req.query.piece_id), week: q(req.query.week), day: q(req.query.day) })
-        const listed = await listing(db, scope, { all: q(req.query.all) === '1', archived: q(req.query.archived) === '1' })
+        const listed = await listing(db, scope, { all: q(req.query.all) === '1', archived: q(req.query.archived) === '1', his: !bearer })
         // A piece's read carries his decisions, so a session checks before it asks him for a press (F46). Unread is said
         // as unread, never as not made.
         if (!scope.piece_id || !decide) return res.status(200).json(listed)
@@ -113,7 +125,6 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
         return res.status(200).json({ ...listed, decisions: decisions ?? { unread: true, rule: DECISIONS_RULE } })
       }
       const body = (req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {}) as Record<string, unknown>
-      const bearer = operatorBearerAllowed(req)
       const by = writerOf(bearer, body)
       if (op === 'text') return res.status(201).json(await withCopy(await addText(db, { ...body, op }, bearer, by)))
       if (op === 'link') {

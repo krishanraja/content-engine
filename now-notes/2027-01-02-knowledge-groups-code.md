@@ -1,0 +1,7 @@
+# A session for CTRL, mind/make or Make Your Mind Up can search all three's research at once, and private documents stay private
+
+Status: written and tested on a branch stacked on the database half, not merged. It stays unmerged until migration 20270104090000_research_knowledge_groups.sql is applied, because reads by id, the Drive library's copy, the embedding list and the vault's weekly export ask for the new label column and stop without it.
+Changed: `GET /api/research-library/find` takes `asker` or `asker_shelf` and answers from everything that asker may read, with whose each result is, where it lives, its source and its date. The store takes a label, a Drive file id, the author's date and a source address with each text, and a read by id answers as the project that asks. A private document is Krish's alone: no session on the engine key reads it or sees its title, and it is copied, embedded and carried nowhere, and is in no idea sheet and no prompt. The weekly export keeps every text and says its label, shelf and venture. The rule is in docs/DRIVE.md, "Who may read what", and in AGENTS.md. tests/control-plane/research-sharing.test.ts holds it. It publishes nothing itself; it lets a session find what is already known before it pays to find it again.
+Next: once Krish has said yes and the migration is applied and read back, merge this branch, and then read one document as each of the three ventures on the live engine before anything is labelled private or shared.
+
+North Star check (2027-01-02): holds.

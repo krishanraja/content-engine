@@ -11,6 +11,7 @@
 // The rules (chunkText, embedPending) are pure over a store and an embedder, so a test runs them on fakes.
 
 import type { FleetEmbedResult } from './_fleet.js'
+import { privateShas } from './_researchLibrary.js'
 
 /** About 1,500 tokens a chunk: long enough to hold a paragraph and its number, short enough to stay specific. */
 export const CHUNK_CHARS = 6_000
@@ -144,7 +145,8 @@ export async function embedPending(store: ChunkStore, embed: Embed, opts: { maxC
 
 type Db = { from(t: string): any; rpc(fn: string, args: Record<string, unknown>): PromiseLike<{ data: unknown; error: { message?: string } | null }> }
 
-/** The store on the engine's database: research texts by the research_find rule, chunks in material_text_chunks. */
+/** The store on the engine's database: research texts by the research_find rule, chunks in material_text_chunks. Neither
+ *  list ever holds a private text, so none is sent to be embedded (research_chunks_pending leaves them out itself). */
 export function supabaseChunkStore(db: Db): ChunkStore {
   return {
     async ready() {
@@ -164,10 +166,11 @@ export function supabaseChunkStore(db: Db): ChunkStore {
         if (!newest.has(key) || newest.get(key)!.version < v) newest.set(key, { version: v, row: r })
       }
       const shas: string[] = []
+      const hidden = await privateShas(db)
       for (const { row } of newest.values()) {
         const research = (RESEARCH_KINDS as readonly string[]).includes(String(row.kind)) || (RESEARCH_ROLES as readonly string[]).includes(String(row.role))
         const sha = typeof row.text_sha256 === 'string' ? row.text_sha256 : null
-        if (research && !row.archived_at && sha && !shas.includes(sha)) shas.push(sha)
+        if (research && !row.archived_at && sha && !hidden.has(sha) && !shas.includes(sha)) shas.push(sha)
         if (shas.length >= limit) break
       }
       return shas

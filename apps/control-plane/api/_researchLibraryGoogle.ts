@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { googleAccessToken, googleConfigured } from './_google.js'
 import {
-  INDEX_LINK_AT, INDEX_MATERIAL_COLUMN, LIBRARY_KINDS, LIBRARY_LEASE, LIBRARY_LEASE_MS, LIBRARY_ROLES, PROP, RESEARCH_LIBRARY_FOLDER_ID, RESEARCH_LIBRARY_INDEX_ID, deleteRuns, mirror,
+  INDEX_LINK_AT, INDEX_MATERIAL_COLUMN, LIBRARY_KINDS, LIBRARY_LEASE, LIBRARY_LEASE_MS, LIBRARY_ROLES, PROP, RESEARCH_LIBRARY_FOLDER_ID, RESEARCH_LIBRARY_INDEX_ID, deleteRuns, mirror, privateShas,
   type LibraryDrive, type LibraryFile, type LibraryFolder, type LibraryIndex, type LibraryLock, type LibrarySource, type MirrorReport, type PieceInfo, type StoredMaterial,
 } from './_researchLibrary.js'
 
@@ -19,7 +19,7 @@ const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets'
 const FOLDER_MIME = 'application/vnd.google-apps.folder'
 const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive'
 const DRIVE_OWNER = () => process.env.GOOGLE_DRIVE_OWNER || 'krish@mindmake.co'
-const COLUMNS = 'id,scope,piece_id,week,day,material_key,version,kind,role,title,note,sha256,bytes,content_type,storage,text_sha256,object_key,added_by,added_at,archived_at'
+const COLUMNS = 'id,scope,piece_id,week,day,material_key,version,kind,role,title,note,sha256,bytes,content_type,storage,text_sha256,object_key,added_by,added_at,archived_at,sharing'
 
 type Fetch = typeof fetch
 const lit = (s: string) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
@@ -199,13 +199,15 @@ export function storeSource(db: SourceDb, bucket: string): LibrarySource {
   return {
     async materials(only) {
       const out: StoredMaterial[] = []
+      const hidden = await privateShas(db)
+      const labelled = () => out.map(m => (hidden.has(m.sha256) ? { ...m, sharing: 'private' } : m))
       if (only) {
         for (let i = 0; i < only.length; i += 100) {
           const r = await db.from('piece_materials').select(COLUMNS).in('id', only.slice(i, i + 100))
           if (r.error) throw new Error('store_unreadable')
           out.push(...(r.data || []))
         }
-        return out
+        return labelled()
       }
       const research = `kind.in.(${LIBRARY_KINDS.join(',')}),role.in.(${LIBRARY_ROLES.join(',')})`
       for (let from = 0; ; from += 1000) {
@@ -215,7 +217,7 @@ export function storeSource(db: SourceDb, bucket: string): LibrarySource {
         out.push(...(r.data || []))
         if (!r.data || r.data.length < 1000) break
       }
-      return out
+      return labelled()
     },
     async pieces(ids) {
       const out = new Map<string, PieceInfo>()

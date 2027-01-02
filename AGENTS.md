@@ -173,6 +173,7 @@ Read linked detail before domain work; every moved paragraph remains verbatim.
 - **Voice.** Plain English; no public em dashes or "Not X, Y" in either order.
 - **Spend.** Stay within approval; check `meter_daily`.
 - **Drive folders are load-bearing.** Read `docs/DRIVE.md`; use IDs. Brand assets come only from `1 Brand kit (permanent)`, music included, never `_Archive` (Krish, 2026-11-11; `docs/DRIVE.md`, "The brand kit").
+- **One pool of research, three labels.** CTRL, mind/make and Make Your Mind Up "are all part of one venture and knowledge should be treated as such" (Ruling, Krish, 2027-01-02), so a session for one finds and uses the research of all three. Every other venture, and the book, sees its own and what is labelled shared; private is Krish's alone (`docs/DRIVE.md`, "Who may read what"). This repository is public: another project's document labelled `group`, such as one of CTRL's or mind/make's, may inform work here and is never copied into it.
 - **Leave the knowledge in the repository.**
 - Never commit media, credentials, OAuth state, job data, archives or derived indexes. Never expose secrets.
 

@@ -449,7 +449,7 @@ export function createBoardHandler(getDb: () => Promise<SupabaseClient>, deps: P
         if (method !== 'GET') throw new BoardError(405, 'method_not_allowed')
         // Its entity tag names what it says (_viewContract.ts), so Control Centre can ask every few seconds and a read
         // that finds nothing new is a 304 with no body. no-cache, not no-store: a browser may keep it but always asks.
-        const view = { ok: true, ...(await readView(db, week, process.env, undefined, undefined, w => driveOf(db).posts(w), finalYes)) }
+        const view = { ok: true, ...(await readView(db, week, process.env, undefined, undefined, w => driveOf(db).posts(w), finalYes, !operatorBearerAllowed(req))) }
         const etag = viewEtag(view)
         res.setHeader('Cache-Control', 'private, no-cache')
         res.setHeader('ETag', etag)

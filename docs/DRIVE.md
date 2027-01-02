@@ -142,22 +142,42 @@ research. It is a mirror, never a second record: the record is the engine's piec
 and never deletes one. Research is not brand, so it never goes in `1 Brand kit (permanent)`; it is not ready to post,
 so it never goes in `3 Posts`.
 
-**Other ventures' shelves (I-30; Ruling, Krish, 2026-11-14).** Research another venture paid for (Mindmake, Heartside,
+**Who may read what (Ruling, Krish, 2027-01-02).** CTRL, mind/make and Make Your Mind Up "are all part of one venture and
+knowledge should be treated as such. What each one does with it is very different though." So the store keeps one pool for
+the three, and each keeps its own engine, voice and use of it. Every document carries one label, `sharing`:
+
+| Label | Who finds and reads it |
+|---|---|
+| `shared` | every venture |
+| `group` | the knowledge group it lives in, and nobody else. A document filed with no label gets this one. |
+| `private` | Krish, on his own sign-in. No search, no read by another project, no count, no Drive copy, no vector, no prompt and no idea sheet holds it, wherever else the same words are filed. Only a named person's relabelling lifts it (`research_relabel`). |
+
+CTRL, mind/make and Make Your Mind Up are one group, `mindmake_group`. Every other venture is a group of its own, and so is
+the book. Which venture or shelf is in which group is kept in the database alone (`venture_registry` and `research_shelves`,
+`knowledge_group`; migration `20270104090000_research_knowledge_groups.sql`, applied only by Krish's say-so). A reader says
+who it is with `asker=<venture>` or `asker_shelf=<slug>`, on `find` and on a read by id. What it may not read answers 404, as
+if it were not there, and a search that could not run answers 503, never an empty list. The name is the caller's own word, so
+this keeps Krish's own sessions to the right material; it is not a lock against someone who holds the engine key. This
+repository is public: another project's `group` document, such as one of CTRL's or mind/make's, may inform work here and is
+never copied into a file, a commit, a log or a test. The weekly deposit in the vault, which is private, keeps every text, the private ones
+too, each with its label, its shelf and its venture (`api/research-library/export.ts`).
+
+**Ventures' own shelves (I-30; Ruling, Krish, 2026-11-14).** Research another venture paid for (mind/make, Heartside,
 Legibility, Full Time and the rest of `venture_registry`'s active slugs) goes in the same store on that venture's own
-shelf, scope `venture:<slug>` (`add_piece_material` or `POST /api/content-ideas/store?op=text` with `venture`). It is
+shelf, scope `venture:<slug>` (`add_piece_material` or `POST /api/content-ideas/store?op=text` with `venture`), or on one of
+the registered shelves below. The shelf says where a document lives; its label says who may read it. It is
 never copied into this library: the mirror keeps to Make Your Mind Up and skips every `venture:` scope. The door refuses
 `publication` (its research sits on its pieces and days), an unknown or inactive slug, and a text holding a key, an email
 address or a phone number. `scripts/recover_research.py` files a recovered document naming exactly one other venture on
 its shelf.
 
 **The book's shelf (Rulings, Krish, 2026-12-03).** The book krishanraja/ghostwriter writes is Make Your Mind Up's, the
-one ruled exception to its no-name rule, in its own section; its research has no piece, so it goes on a registered
-research shelf apart from any venture: scope `shelf:book` (`POST /api/content-ideas/store?op=text` with `shelf: 'book'`,
-searched with `GET /api/research-library/find?shelf=book`). The registry is the `research_shelves` table, one row per
-shelf with the repository that owns it. Same door and refusals as a venture shelf, never copied into this library, never
-in Make Your Mind Up's search. The table and the scope arrive with migration `20261230090000_research_book_shelf.sql`,
-written in this repository and applied only by Krish's say-so; until it is applied every `shelf` write and search is
-refused, never filed or searched loose. Control Center's `find_research` and `add_piece_material` pass no `shelf` yet.
+one ruled exception to its no-name rule, in its own section, and a knowledge group of its own; its research has no
+piece, so it goes on a registered research shelf apart from any venture: scope `shelf:book` (`POST /api/content-ideas/store?op=text` with `shelf: 'book'`,
+searched with `GET /api/research-library/find?asker_shelf=book`, which adds what is shared, or `shelf=book` for the shelf
+alone). The registry is the `research_shelves` table, one row per shelf with the repository that owns it: `book`, `ctrl`, `mindmake`, and, with the migration above, `pitch_decks` (pitch decks
+and org charts) and `general` (research that belongs to no one project). Same door and refusals as a venture shelf, never
+copied into this library.
 
 | Inside the library | Found by | What it holds |
 |---|---|---|
@@ -178,7 +198,8 @@ Nov for most of the 11 Nov backfill), where the piece is not; descriptions alrea
 /api/content-ideas/store` from the board, Control Centre's connector, `board_session.py` or a backfill. Everything else
 (the working set's trigger, an import, a copy that failed) is copied by the sweep, `research_library_mirror`
 (`/api/research-library/sweep`, hourly, in the run ledger), which leaves a material younger than ten minutes to the
-write that filed it. Both are idempotent by the material: a copy already in Drive, binned ones too, is never made again,
+write that filed it. Neither copies a private document. Both are idempotent by the material: a copy already in Drive,
+binned ones too, is never made again,
 and a row already in the index is never added again. A copy that fails loses nothing: the store still holds it and the
 next sweep copies it.
 
@@ -210,9 +231,15 @@ this library mirrors (the newest version of each research, corpus, note or paste
 full text over the title and the first 200,000 characters, and answers each hit's piece, week, day, kind, version,
 sha256, rank and a short snippet; the full text is read by its material id. A file kept in the bucket (a PDF, a
 screenshot) is not searched. Filters (OPEN-ITEMS D3, 14 Nov): `since=<YYYY-MM-DD>`, `kinds=research,corpus,note,paste`,
-`fresh=1` (added in the last 90 days) or `fresh=0`, and `venture=<slug>` for another venture's own shelf (I-30; absent
+`fresh=1` (added in the last 90 days) or `fresh=0`, and `venture=<slug>` for one venture's own shelf (I-30; absent
 or `publication` is Make Your Mind Up's). Each hit says `fresh`; the answer says what it searched and `shelf_size`, so an
 empty shelf reads differently from no match (migration `20261203100000_research_find_filters.sql`).
+
+Those search one shelf. `asker=<venture>` or `asker_shelf=<slug>` in their place searches, in one call, everything that asker
+may read: its own, its group's and what is shared anywhere. The answer repeats the asker with its group and counts what was
+searched (`searched.own`, `.group`, `.shared`). Each hit says whose it is to the asker (`relation`: `own`, `group` or
+`shared`), its label, where it lives (`home_label`), its source (`url`, `source_ref`, `drive_file_id`) and the date its
+author gave it (`original_date`). An asker nobody knows answers 404.
 
 **Whole documents, in chunks (3 Dec).** Full text reaches only a document's first 200,000 characters, so the hourly sweep
 also cuts every research text, first character to last, into overlapping chunks of about 6,000 characters and embeds
