@@ -1,0 +1,7 @@
+# The writer of the Observatory's research records is built and tested, switched off, and has read nothing
+
+Status: written and tested on a branch, not merged, and its migration is not applied. Krish said "Yes to all the models." on 2 January 2027, to about half a cent a document, about $1.50 a month for new documents and $6 to $7 once for the older ones. No model has been called for it yet.
+Changed: migration 20270104100000_research_records.sql keeps one short record beside each research document and changes no document. An hourly job, `research_records`, has the cheapest fleet model read one document at a time, and plain code keeps only what the document itself shows: word-for-word quotes, figures with their currency, whole web addresses, whole dates, names and known themes. His own writing, private documents and the pitch decks are never read. It ships off, then a trial of ten, then on, inside a count for the day, a money limit for each kind and an even pace to the shared $18 a month. docs/DRIVE.md, "A record for the Observatory", has the rules. It publishes nothing itself; it lets the Observatory count research that is already paid for.
+Next: once the knowledge groups migration (20270104090000) is applied, apply 20270104100000 on Krish's word, merge this branch, then set the switch to trial and read the ten records beside their documents before turning it on.
+
+North Star check (2027-01-02): holds.
