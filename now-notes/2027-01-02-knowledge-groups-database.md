@@ -1,0 +1,7 @@
+# The database half of one knowledge pool for CTRL, mind/make and Make Your Mind Up is written and tested, and not applied
+
+Status: written and tested, not applied. Krish ruled on 2 January 2027 that CTRL, mind/make and Make Your Mind Up "are all part of one venture and knowledge should be treated as such", and said yes to the labels in the library database.
+Changed: migration 20270104090000_research_knowledge_groups.sql puts the three in one knowledge group and gives every stored document a label: shared (every venture), group (only its own group, the default) or private (no search, count or embedding list returns it, wherever its words are filed). Only a named person's relabelling lifts private. It adds one search across the asker's group and what is shared, stops the existing search reading every text (it took 6 to 8 seconds against an 8 second limit), fills in the Drive file id on rows already filed from Drive, and adds two shelves, pitch_decks and general. tests/research-groups-db.mjs proves it on the real migrations on every pull request. It publishes nothing itself; it lets a session find what is already known before it pays to find it again.
+Next: with Krish's yes, apply the migration from main with the "Apply one migration" workflow, first with apply unticked, and read back its columns, functions and grants; the code that uses it waits for that.
+
+North Star check (2027-01-02): holds.
