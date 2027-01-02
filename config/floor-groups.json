@@ -819,7 +819,8 @@
         "s3c689482f9",
         "s58e60ff7f0",
         "s5c070c1bc7",
-        "sdd6a704d38"
+        "sdd6a704d38",
+        "sfb39ebcf39"
       ],
       "evolves": "sound_bed_voice",
       "draft": {
@@ -914,9 +915,10 @@
           "s3c689482f9",
           "s58e60ff7f0",
           "s5c070c1bc7",
-          "sdd6a704d38"
+          "sdd6a704d38",
+          "sfb39ebcf39"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -948,53 +950,67 @@
         "sf2c9f0869b",
         "sf914e1a128",
         "s0bde91203e",
+        "s1371e665a3",
+        "s148154de90",
         "s16568bdbdc",
+        "s19b56a4c2a",
+        "s1c11cd29f2",
         "s2f38330e24",
         "s565ffcc46b",
         "s5e6ddf5c56",
         "s665f19a22b",
         "s6a7fb2f08f",
-        "s754f62123f",
         "s75fae9405a",
         "s7831444b70",
         "s7b869df991",
-        "s81e6555163",
         "s87c6ad3f9f",
         "s88d6402fe8",
         "s9ddc250142",
         "sae35da61e6",
         "sc013ae380f",
+        "sc3b9f060a0",
         "sc9bac48c74",
+        "sdb8f1d65b0",
         "sdc782c6660",
         "sdca956d1c9",
-        "sf0fd684d5d"
+        "sdd7c0b0877",
+        "sf0fd684d5d",
+        "s754f62123f",
+        "s81e6555163"
       ],
       "evolves": "house_brand_e261123",
       "draft": {
         "added": [
           "s0bde91203e",
+          "s1371e665a3",
+          "s148154de90",
           "s16568bdbdc",
+          "s19b56a4c2a",
+          "s1c11cd29f2",
           "s2f38330e24",
           "s565ffcc46b",
           "s5e6ddf5c56",
           "s665f19a22b",
           "s6a7fb2f08f",
-          "s754f62123f",
           "s75fae9405a",
           "s7831444b70",
           "s7b869df991",
-          "s81e6555163",
           "s87c6ad3f9f",
           "s88d6402fe8",
           "s9ddc250142",
           "sae35da61e6",
           "sc013ae380f",
+          "sc3b9f060a0",
           "sc9bac48c74",
+          "sdb8f1d65b0",
           "sdc782c6660",
           "sdca956d1c9",
-          "sf0fd684d5d"
+          "sdd7c0b0877",
+          "sf0fd684d5d",
+          "s754f62123f",
+          "s81e6555163"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1033,12 +1049,14 @@
         "s67cd0d6d7f",
         "se44ef18a1d",
         "see130d16ae",
-        "s29c44df9ca",
         "s4c61e1da3e",
         "s61f4718845",
-        "s6cd377b351",
+        "sb5d077b578",
+        "sbf6a668622",
         "sc36e136561",
         "scad60b62d5",
+        "s29c44df9ca",
+        "s6cd377b351",
         "sfdfccc85c1"
       ],
       "evolves": "clean_picture",
@@ -1049,15 +1067,17 @@
           "se44ef18a1d",
           "see130d16ae",
           "see6247e3dd",
-          "s29c44df9ca",
           "s4c61e1da3e",
           "s61f4718845",
-          "s6cd377b351",
+          "sb5d077b578",
+          "sbf6a668622",
           "sc36e136561",
           "scad60b62d5",
+          "s29c44df9ca",
+          "s6cd377b351",
           "sfdfccc85c1"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1088,18 +1108,23 @@
         "sf14b2de72f",
         "sf63446606e",
         "sf710b481e1",
-        "s0af0b69144",
         "s0db960332e",
+        "s10d9f8b053",
         "s3cb89c3137",
+        "s4ae65318f8",
         "s5a54153a02",
+        "s6d90d2565f",
+        "s715dbda6e1",
         "s88a78d6bee",
         "s98b19eed79",
         "sc39dc9c502",
-        "sc7b832549a",
         "sd69e486d4e",
         "sd7c5e93a1e",
+        "sd95e65b3ce",
         "sef6561e037",
-        "sf85300f39c"
+        "sf85300f39c",
+        "s0af0b69144",
+        "sc7b832549a"
       ],
       "evolves": "clear_on_one_hearing",
       "draft": {
@@ -1130,20 +1155,25 @@
           "sf63446606e",
           "sf710b481e1",
           "sf8d79bb622",
-          "s0af0b69144",
           "s0db960332e",
+          "s10d9f8b053",
           "s3cb89c3137",
+          "s4ae65318f8",
           "s5a54153a02",
+          "s6d90d2565f",
+          "s715dbda6e1",
           "s88a78d6bee",
           "s98b19eed79",
           "sc39dc9c502",
-          "sc7b832549a",
           "sd69e486d4e",
           "sd7c5e93a1e",
+          "sd95e65b3ce",
           "sef6561e037",
-          "sf85300f39c"
+          "sf85300f39c",
+          "s0af0b69144",
+          "sc7b832549a"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1159,7 +1189,6 @@
         "s1dc688a628",
         "s2d9ce2c5e2",
         "s3995d6e769",
-        "s3fab36c666",
         "s42d0060211",
         "s546d8134e2",
         "s65aef09d02",
@@ -1173,18 +1202,21 @@
         "s56f9563f28",
         "s6a1e4fd35c",
         "s6aad1a8077",
-        "s83d8db6582",
+        "s8141b0bfc0",
         "s90162035de",
         "s903384b569",
         "s984495fd2c",
         "s9eab2c9666",
-        "sa504d4e9b2",
         "safb06a3e2c",
+        "sb56742c179",
         "sb79a9803b2",
+        "sb7d518d3c8",
         "sbcb0ce44e0",
         "sc7a6335099",
         "sc832bb614b",
-        "sd8d4217ea2"
+        "sd8d4217ea2",
+        "s83d8db6582",
+        "sa504d4e9b2"
       ],
       "evolves": "his_voice",
       "draft": {
@@ -1214,20 +1246,23 @@
           "s56f9563f28",
           "s6a1e4fd35c",
           "s6aad1a8077",
-          "s83d8db6582",
+          "s8141b0bfc0",
           "s90162035de",
           "s903384b569",
           "s984495fd2c",
           "s9eab2c9666",
-          "sa504d4e9b2",
           "safb06a3e2c",
+          "sb56742c179",
           "sb79a9803b2",
+          "sb7d518d3c8",
           "sbcb0ce44e0",
           "sc7a6335099",
           "sc832bb614b",
-          "sd8d4217ea2"
+          "sd8d4217ea2",
+          "s83d8db6582",
+          "sa504d4e9b2"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1241,14 +1276,16 @@
         "s11e820df54",
         "s1d24432b83",
         "s26e3c388a8",
+        "s4654b934f8",
         "s47749c52e8",
         "s5620c889a0",
         "s66fe417c6d",
         "s7300050038",
-        "s8b8ebe2605",
         "s9885ae94e9",
         "sdb1bfeb912",
-        "se4e55cff0f"
+        "se202210cfd",
+        "se4e55cff0f",
+        "s8b8ebe2605"
       ],
       "evolves": "motion_fast_full",
       "draft": {
@@ -1259,16 +1296,18 @@
           "s11e820df54",
           "s1d24432b83",
           "s26e3c388a8",
+          "s4654b934f8",
           "s47749c52e8",
           "s5620c889a0",
           "s66fe417c6d",
           "s7300050038",
-          "s8b8ebe2605",
           "s9885ae94e9",
           "sdb1bfeb912",
-          "se4e55cff0f"
+          "se202210cfd",
+          "se4e55cff0f",
+          "s8b8ebe2605"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1277,11 +1316,8 @@
       "never_beneath": "Never mention Krish's name within an article's on-page copy or graphics; always keep personal references out of the published text.",
       "check": "Read every headline, panel, and caption in the finished article for 'Krish' or personal first-person references before publishing.",
       "members": [
-        "s5209b686f9",
-        "s587cdf9b1d",
         "sc3633ee513",
         "scb13e71536",
-        "s07ebc4d866",
         "s226a886bf1",
         "s41876a63c0",
         "s699157d1ee",
@@ -1341,7 +1377,6 @@
         "sbcee067422",
         "sbd1acdef89",
         "sd0e803885d",
-        "se3fc3d56bc",
         "s038fc8b398",
         "s12b3ed2ac1",
         "s139ad016e4",
@@ -1392,7 +1427,6 @@
         "s98d0b87491",
         "s9cecc365d5",
         "sa258eb256a",
-        "sa3dd0c9694",
         "sa5109e44f8",
         "sa69c28cd88",
         "sa902a86233",
@@ -1423,29 +1457,41 @@
         "sea32fb62d1",
         "sf0c0e3f67e",
         "s05c4911627",
-        "s0c40d13a91",
-        "s12ce6a861b",
+        "s0bec621bd9",
+        "s240fb564ec",
+        "s27cdc2e9ac",
         "s28f51e3600",
         "s2e9abc8981",
         "s39374e0f04",
         "s3c15af9c40",
-        "s42f47b5fb6",
+        "s4a8e88bd7c",
         "s4fd6dd031f",
         "s52c62ce87b",
+        "s54a2f307ee",
         "s55e2f33752",
+        "s55fdd5a5e1",
+        "s611ce54318",
         "s6523de0e27",
-        "s661d66ffe9",
+        "s78d70d9fcc",
         "s81efe5243d",
         "s853c722bdf",
+        "s884904e3a5",
         "s8854cdeff9",
+        "s956c233651",
         "s958f75bf1f",
         "s9f9b4da30a",
         "sae61fe1e7c",
         "sb3d0edd0b6",
+        "sbe05905bf9",
         "sc06e59fac0",
         "sda90a7f246",
+        "sdb75795dec",
         "sf1ee04b87a",
         "sf73c2e9b87",
+        "s0c40d13a91",
+        "s12ce6a861b",
+        "s42f47b5fb6",
+        "s661d66ffe9",
         "sfbe511def7"
       ],
       "near": "new_layout_261202",
@@ -1538,32 +1584,44 @@
           "sea32fb62d1",
           "sf0c0e3f67e",
           "s05c4911627",
-          "s0c40d13a91",
-          "s12ce6a861b",
+          "s0bec621bd9",
+          "s240fb564ec",
+          "s27cdc2e9ac",
           "s28f51e3600",
           "s2e9abc8981",
           "s39374e0f04",
           "s3c15af9c40",
-          "s42f47b5fb6",
+          "s4a8e88bd7c",
           "s4fd6dd031f",
           "s52c62ce87b",
+          "s54a2f307ee",
           "s55e2f33752",
+          "s55fdd5a5e1",
+          "s611ce54318",
           "s6523de0e27",
-          "s661d66ffe9",
+          "s78d70d9fcc",
           "s81efe5243d",
           "s853c722bdf",
+          "s884904e3a5",
           "s8854cdeff9",
+          "s956c233651",
           "s958f75bf1f",
           "s9f9b4da30a",
           "sae61fe1e7c",
           "sb3d0edd0b6",
+          "sbe05905bf9",
           "sc06e59fac0",
           "sda90a7f246",
+          "sdb75795dec",
           "sf1ee04b87a",
           "sf73c2e9b87",
+          "s0c40d13a91",
+          "s12ce6a861b",
+          "s42f47b5fb6",
+          "s661d66ffe9",
           "sfbe511def7"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1575,7 +1633,6 @@
         "sc51f4fd64d",
         "sc62c163869",
         "sd28c5be9f0",
-        "se95d0fd170",
         "s03c11fddbe",
         "s1e9883d939",
         "s47f6d8e773",
@@ -1584,7 +1641,6 @@
         "s99f58edd06",
         "sb45aef7fcb",
         "sbaa67b9f34",
-        "scefde4cc00",
         "sd5b97ae8e1",
         "sedfe837203",
         "s01237c39fb",
@@ -1594,14 +1650,15 @@
         "s3e94ab5823",
         "s49dbce8ef9",
         "s4e1923a60f",
-        "s4f40ecc1f4",
         "s51f4835ec1",
         "s68cd1e5505",
-        "s721d56d8b1",
+        "s69615b6871",
+        "s6dc528c614",
         "s761a146f2f",
         "s79c1c4ed94",
         "s7cea95a14a",
         "s7efa68cff9",
+        "s9b2aaba662",
         "sa35df4c557",
         "sa3b164e281",
         "sa72a5e0b0b",
@@ -1609,7 +1666,9 @@
         "sb98b15a853",
         "scfa6064f17",
         "sdb1e83b9b1",
-        "sea274c2503"
+        "sea274c2503",
+        "s4f40ecc1f4",
+        "s721d56d8b1"
       ],
       "near": "covers_personality_e261224",
       "draft": {
@@ -1636,14 +1695,15 @@
           "s3e94ab5823",
           "s49dbce8ef9",
           "s4e1923a60f",
-          "s4f40ecc1f4",
           "s51f4835ec1",
           "s68cd1e5505",
-          "s721d56d8b1",
+          "s69615b6871",
+          "s6dc528c614",
           "s761a146f2f",
           "s79c1c4ed94",
           "s7cea95a14a",
           "s7efa68cff9",
+          "s9b2aaba662",
           "sa35df4c557",
           "sa3b164e281",
           "sa72a5e0b0b",
@@ -1651,9 +1711,11 @@
           "sb98b15a853",
           "scfa6064f17",
           "sdb1e83b9b1",
-          "sea274c2503"
+          "sea274c2503",
+          "s4f40ecc1f4",
+          "s721d56d8b1"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -1918,9 +1980,15 @@
         "s159dc8eab9",
         "s2f9ec7b031",
         "s69cccb1f57",
+        "s987fc0e163",
+        "sa3207b8e49",
+        "sac55ac44d9",
+        "safbb3a62e1",
+        "sbd38638ce7",
         "sc4e3349b4f",
         "sd22e49ca80",
         "sd3b6ca1bd9",
+        "se45e8903d5",
         "sf308529c8b"
       ],
       "near": "new_process_261123",
@@ -2168,12 +2236,18 @@
           "s159dc8eab9",
           "s2f9ec7b031",
           "s69cccb1f57",
+          "s987fc0e163",
+          "sa3207b8e49",
+          "sac55ac44d9",
+          "safbb3a62e1",
+          "sbd38638ce7",
           "sc4e3349b4f",
           "sd22e49ca80",
           "sd3b6ca1bd9",
+          "se45e8903d5",
           "sf308529c8b"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2185,9 +2259,9 @@
         "s24b05b1556",
         "sac68112fe9",
         "sc30f41a93b",
-        "sc4f13fa353",
         "sdcd3002d0e",
-        "se65cec14df"
+        "se65cec14df",
+        "sb3540d705b"
       ],
       "near": "new_whole_cut_261220",
       "draft": {
@@ -2197,9 +2271,10 @@
           "sc30f41a93b",
           "sc4f13fa353",
           "sdcd3002d0e",
-          "se65cec14df"
+          "se65cec14df",
+          "sb3540d705b"
         ],
-        "as_of": "2026-12-31"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2217,27 +2292,33 @@
         "s98153b585a",
         "sfc49872456",
         "s054234e1d9",
-        "s0c40eaea73",
         "s1491bbe002",
         "s152ddf7632",
+        "s1be5a56f5d",
         "s1f279fa06d",
         "s2a02cbb02d",
-        "s2ed32a4885",
-        "s363d7d83ae",
+        "s3390f2a1c0",
+        "s3d509b59e7",
         "s5334d7dc9d",
-        "s559d62b670",
-        "s5d3309ab6b",
+        "s5974b0a6db",
         "s65c27c3df5",
         "s73cb065d61",
+        "s7e4a0160d2",
         "s91340c5a94",
         "sa7f13567ff",
+        "saf52f0c314",
         "sb2f6a96112",
         "sb3ec749761",
         "sb78d67ceb5",
         "sba0bfce081",
         "sbdf5eb4a29",
         "se6993e5719",
-        "sfbb35b9d9c"
+        "sfbb35b9d9c",
+        "s0c40eaea73",
+        "s2ed32a4885",
+        "s363d7d83ae",
+        "s559d62b670",
+        "s5d3309ab6b"
       ],
       "evolves": "real_evidence",
       "draft": {
@@ -2253,29 +2334,35 @@
           "sfc49872456",
           "sfcbfc4a498",
           "s054234e1d9",
-          "s0c40eaea73",
           "s1491bbe002",
           "s152ddf7632",
+          "s1be5a56f5d",
           "s1f279fa06d",
           "s2a02cbb02d",
-          "s2ed32a4885",
-          "s363d7d83ae",
+          "s3390f2a1c0",
+          "s3d509b59e7",
           "s5334d7dc9d",
-          "s559d62b670",
-          "s5d3309ab6b",
+          "s5974b0a6db",
           "s65c27c3df5",
           "s73cb065d61",
+          "s7e4a0160d2",
           "s91340c5a94",
           "sa7f13567ff",
+          "saf52f0c314",
           "sb2f6a96112",
           "sb3ec749761",
           "sb78d67ceb5",
           "sba0bfce081",
           "sbdf5eb4a29",
           "se6993e5719",
-          "sfbb35b9d9c"
+          "sfbb35b9d9c",
+          "s0c40eaea73",
+          "s2ed32a4885",
+          "s363d7d83ae",
+          "s559d62b670",
+          "s5d3309ab6b"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2286,7 +2373,6 @@
       "members": [
         "s6b395cb2b6",
         "s752b74c7ce",
-        "s8acec1a022",
         "sc190846c64",
         "sf94a5a9079",
         "s166666f8d4",
@@ -2300,13 +2386,16 @@
         "se09aca9d0e",
         "s05c5df162b",
         "s1ee6ef9964",
-        "s2c46069d51",
         "s454fe199fa",
         "s515b3968a6",
-        "s71abd6bf80",
+        "s74a0f49cb9",
         "s9e33315f63",
+        "sb1c5a85f0e",
+        "scbdb45afc2",
         "sd3493350b7",
-        "se7c0ebbe79"
+        "se7c0ebbe79",
+        "s2c46069d51",
+        "s71abd6bf80"
       ],
       "evolves": "shape",
       "draft": {
@@ -2325,15 +2414,18 @@
           "se09aca9d0e",
           "s05c5df162b",
           "s1ee6ef9964",
-          "s2c46069d51",
           "s454fe199fa",
           "s515b3968a6",
-          "s71abd6bf80",
+          "s74a0f49cb9",
           "s9e33315f63",
+          "sb1c5a85f0e",
+          "scbdb45afc2",
           "sd3493350b7",
-          "se7c0ebbe79"
+          "se7c0ebbe79",
+          "s2c46069d51",
+          "s71abd6bf80"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2342,7 +2434,6 @@
       "never_beneath": "On-screen words add a source, date, number or picture the voice doesn't give, read in about a second, and sit beside a real image; never a text-only card, never a copy of the captions. The one exception is the episode title moment: when he says the episode title, it animates as its own title and the captions step aside for that line, so the words appear once.",
       "check": "No card repeats the narration; each heading reads in a glance; each text card has an image.",
       "members": [
-        "s19d601422e",
         "s2e78d4ae40",
         "s95204d98fa",
         "sa3f4f47875",
@@ -2362,6 +2453,7 @@
         "s049ebb20de",
         "s0b7c0b3af1",
         "s0dd0ffeb92",
+        "s0df3219015",
         "s109f8a0c3b",
         "s12261c5764",
         "s1bc87fc741",
@@ -2373,16 +2465,18 @@
         "s518b3a0782",
         "s6468848a28",
         "s6835cd2221",
-        "s7355ac1b4e",
         "s85ff48d15f",
         "s8d2223a4c0",
         "s8da97e4d8c",
         "s95092877a7",
+        "saf1e7c23bc",
         "saf308c9f36",
-        "sbd0a5584ea",
-        "sde4deeaa8f",
         "se87d57ac7a",
-        "sfaf45043c3"
+        "sfaf45043c3",
+        "sff4e68b248",
+        "s7355ac1b4e",
+        "sbd0a5584ea",
+        "sde4deeaa8f"
       ],
       "evolves": "words_add",
       "draft": {
@@ -2409,6 +2503,7 @@
           "s049ebb20de",
           "s0b7c0b3af1",
           "s0dd0ffeb92",
+          "s0df3219015",
           "s109f8a0c3b",
           "s12261c5764",
           "s1bc87fc741",
@@ -2420,18 +2515,20 @@
           "s518b3a0782",
           "s6468848a28",
           "s6835cd2221",
-          "s7355ac1b4e",
           "s85ff48d15f",
           "s8d2223a4c0",
           "s8da97e4d8c",
           "s95092877a7",
+          "saf1e7c23bc",
           "saf308c9f36",
-          "sbd0a5584ea",
-          "sde4deeaa8f",
           "se87d57ac7a",
-          "sfaf45043c3"
+          "sfaf45043c3",
+          "sff4e68b248",
+          "s7355ac1b4e",
+          "sbd0a5584ea",
+          "sde4deeaa8f"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2442,18 +2539,20 @@
       "members": [
         "s2379846e13",
         "s3c937b0712",
-        "s5a3478569d",
-        "s81bd74bba6"
+        "s81bd74bba6",
+        "s8c220af743",
+        "s5a3478569d"
       ],
       "evolves": "bold_predictions",
       "draft": {
         "added": [
           "s2379846e13",
           "s3c937b0712",
-          "s5a3478569d",
-          "s81bd74bba6"
+          "s81bd74bba6",
+          "s8c220af743",
+          "s5a3478569d"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     },
     {
@@ -2468,7 +2567,7 @@
         "added": [
           "s56ffc672c0"
         ],
-        "as_of": "2027-01-01"
+        "as_of": "2027-01-02"
       }
     }
   ],

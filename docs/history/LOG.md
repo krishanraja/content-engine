@@ -5,6 +5,16 @@ Newest first. Entries are written by the docs steward (see the steward link in
 describes current behaviour; `NOW.md` and `docs/STATE.md` do.
 Files moved here keep their body verbatim under a Historical banner.
 
+## 2027-01-02
+
+- reconciled at `bed8e41`: NOW.md re-stamped at the same head (the only commits since are the closeout fold `ca1af909` and the steward run `a74b3da9`, both automation; no closeout note was left to fold). The NOW.md audit flagged `where_too_many` (11 bullets in "Where it is right now", limit 8), so three bullets that describe how things got here are rolled here verbatim: the two Full verify repairs of 2026-12-31, which "What changed recently" still carries as PRs #1315 and #1316, and the planner date fix of 2026-12-30. No other document was rechecked against its code, so no stamp was bumped.
+- rolled from NOW.md, verbatim (where_too_many):
+  Three tests of the research search failed in Full verify on Windows only. They built the repository's folder from a web address, which on Windows gives a path that does not exist. They now use Node's own conversion. The search itself did not change. (2026-12-31)
+- rolled from NOW.md, verbatim (where_too_many):
+  Full verify had failed on main since early 31 December because `scripts/quick-edit/word_editor.py` was in neither table of "Every way out" in NEWS-BILL.md. It sends the board words only and cuts a raw take before filing, so it is in the second table with that reason. The test is unchanged. (2026-12-31)
+- rolled from NOW.md, verbatim (where_too_many):
+  The planner and drafting brief preserve the original Future date on a delayed transfer. The idea date still controls admission to the weekly pool. Existing records without a separate timestamp keep their original behaviour. (2026-12-30)
+
 ## 2027-01-01
 
 - reconciled at `bed8e41`: NOW.md re-stamped from `d7a5f2c` (34 non-steward commits, #1305 to #1316: the fact check reading a true figure in other whole forms, #1305; a refused story saying why, #1306; the canon sync to v2026.12.30.2, #1309; questions put to the whole research library, #1311, and answers that read long lists, #1314; the standards check-in grouping of 2026-12-31, #1313; the word editor listed in NEWS-BILL.md, #1315; the research tests on Windows, #1316; their closeout notes already folded on main, none left to fold). The NOW.md audit passed. The three "What changed recently" bullets of 2026-12-31 that were lists of files now say what was built and why. One "Where it is right now" bullet said the research answers were not live, which the later closeout note of the same day contradicts (both switches on with Krish's yes of 31 December); that sentence now points to it and is kept here. No other document was rechecked against its code, so no stamp was bumped.
