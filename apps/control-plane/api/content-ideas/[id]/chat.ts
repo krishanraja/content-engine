@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import {
   callClaudeMessages, corpusForChannel, laneToCorpusChannel, loadCorpus, loadVoiceBlock,
   materialsContext, pathId, readMaterials, sanitizeVoice, VOICE_GUARDRAILS, type ChatTurn,
@@ -23,8 +24,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const messages = Array.isArray(b.messages) ? b.messages : []
   if (!messages.length) return res.status(400).json({ ok: false, error: 'messages required' })
 
-  const { data: idea } = await supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot,body').eq('id', id).single()
+  const { data: idea } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot,body').eq('id', id).single())
 
   const [voice, corpus] = await Promise.all([loadVoiceBlock(), loadCorpus()])
   const channel = laneToCorpusChannel(idea?.lane, idea?.lane_slot)

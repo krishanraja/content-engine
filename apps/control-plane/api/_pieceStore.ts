@@ -1,7 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { withMaterial, readMaterials, MaterialsFull, type Material } from './_content.js'
 import { ideasNamed, namesIdea, researchDocs } from './board/_ideaResearch.js'
-import type { Asker } from './research-library/find.js'
+import { askedAs, groupOfAsker, type Asker } from './research-library/find.js'
+import { notPrivate, readWorkingSets } from './_workingSet.js'
 import { containsCommittedSecret } from '../../../scripts/secret-patterns.js'
 
 // Board sessions and the piece materials store (docs/PUBLISH_BOARDS.md, "Sessions and materials";
@@ -98,7 +99,7 @@ async function call<T = any>(db: StoreDb, fn: string, args: Record<string, unkno
 }
 const refused = (r: Body): never => {
   const error = String(r.error || 'refused')
-  const status = error === 'piece_not_found' ? 404 : /conflict$/.test(error) ? 409 : error === 'rate_limited' ? 429 : 400
+  const status = error === 'piece_not_found' || error === 'material_not_found' ? 404 : /conflict$/.test(error) ? 409 : error === 'rate_limited' ? 429 : 400
   throw new StoreError(status, error, r)
 }
 
@@ -251,18 +252,44 @@ export function shelfOf(body: Body): string | null {
   return s
 }
 
-async function put(db: StoreDb, p: Body): Promise<Body> {
-  const r = await call<Body>(db, 'board_material_put', { p })
-  if (!r || r.ok !== true) refused(r || {})
+/** What stands in place of a private material's title for anyone but Krish. */
+export const PRIVATE_TITLE = 'A private document, not shown here'
+
+/** A private material for anyone but Krish: it is there, and nothing says what it is. */
+const hidden = (m: Body): Body => ({ id: m.id, scope: m.scope, kind: m.kind, bytes: m.bytes, at: m.at ?? m.added_at, sharing: 'private', title: PRIVATE_TITLE, note: null })
+
+/** Whether these words, this address or these bytes are marked private anywhere in the store. */
+async function isPrivate(db: StoreDb, sha256: unknown): Promise<boolean> {
+  const kept = await db.from('piece_materials').select('id').eq('sha256', sha256).eq('sharing', 'private').limit(1)
+  if (kept.error) throw new StoreError(503, 'board_store_unavailable')
+  return Boolean(kept.data?.length)
+}
+
+/** A material as an answer may carry it: all of it on his own sign-in (`his`), and a private one hidden from anyone else. */
+const shown = (m: Body, his: boolean | undefined): Body => (m.sharing === 'private' && !his ? hidden(m) : m)
+
+/** File one material. The database answers with the label that holds, private when the words are private anywhere. The row
+ *  that leaves, the one filed or the one it conflicts with, is what this caller may see of it. */
+async function put(db: StoreDb, p: Body, his: boolean): Promise<Body> {
+  const r = await call<Body>(db, 'board_material_put', { p }) || {}
+  for (const part of ['material', 'current']) if (obj(r[part])) r[part] = shown(r[part] as Body, his)
+  if (r.ok !== true) refused(r)
   return r
 }
 
+/** A piece's meta and revision, its working set without what is private (_workingSet.ts). */
+const readPiece = (db: StoreDb, pieceId: string) =>
+  readWorkingSets(db, db.from('content_ideas').select('id,meta,updated_at').eq('id', pieceId).maybeSingle() as PromiseLike<Result<Body>>)
+
 /** The piece's working set with one material added first, guarded on the row's updated_at so a write that lands in
  *  between (a making record, another session's paste) is read again and kept, never overwritten. Returns false when
- *  it could not get through; the caller then files the material in the store alone, so nothing is lost either way. */
+ *  it could not get through; the caller then files the material in the store alone, so nothing is lost either way.
+ *  Private words never join (`private`), and the lists these writes return hold none (_workingSet.ts). */
 export async function addToWorkingSet(db: StoreDb, pieceId: string, material: Material, tries = 6): Promise<{ ok: true; materials: Material[] } | { ok: false; reason: string }> {
+  const open = await notPrivate(db, [material]).catch(() => null)
+  if (!open?.length) return { ok: false, reason: open ? 'private' : 'unavailable' }
   for (let i = 0; i < tries; i++) {
-    const read = await db.from('content_ideas').select('id,meta,updated_at').eq('id', pieceId).maybeSingle()
+    const read = await readPiece(db, pieceId)
     if (read.error) return { ok: false, reason: 'unavailable' }
     if (!read.data) throw new StoreError(404, 'piece_not_found')
     const meta = (obj(read.data.meta) ? read.data.meta : {}) as Body
@@ -283,7 +310,7 @@ export async function addToWorkingSet(db: StoreDb, pieceId: string, material: Ma
 /** The working set with one material taken off, guarded the same way. The store keeps it (archive only). */
 export async function removeFromWorkingSet(db: StoreDb, pieceId: string, materialId: string, tries = 6): Promise<{ ok: true; materials: Material[] } | { ok: false; reason: string }> {
   for (let i = 0; i < tries; i++) {
-    const read = await db.from('content_ideas').select('id,meta,updated_at').eq('id', pieceId).maybeSingle()
+    const read = await readPiece(db, pieceId)
     if (read.error) return { ok: false, reason: 'unavailable' }
     if (!read.data) throw new StoreError(404, 'piece_not_found')
     const meta = (obj(read.data.meta) ? read.data.meta : {}) as Body
@@ -304,7 +331,7 @@ export async function removeFromWorkingSet(db: StoreDb, pieceId: string, materia
  *  (MaterialsFull): the caller answers it. */
 export async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body) => Body, tries = 6): Promise<{ ok: true; meta: Body } | { ok: false; reason: string }> {
   for (let i = 0; i < tries; i++) {
-    const read = await db.from('content_ideas').select('id,meta,updated_at').eq('id', pieceId).maybeSingle()
+    const read = await readPiece(db, pieceId)
     if (read.error) return { ok: false, reason: 'unavailable' }
     if (!read.data) throw new StoreError(404, 'piece_not_found')
     const meta = patch((obj(read.data.meta) ? read.data.meta : {}) as Body)
@@ -334,10 +361,12 @@ export async function addText(db: StoreDb, body: Body, bearer: boolean, by: stri
   else if (!content.trim()) throw new StoreError(400, 'empty_material')
   else if (Buffer.byteLength(content) > STORE_TEXT_MAX) throw new StoreError(413, 'material_too_large')
   const title = base.title || (isLink ? hostOf(url) : firstLine(content))
-  // A private text never joins the working set, which every writer reads. One that names its Drive file or its date is the
-  // store's alone too, because an entry on the working set has no place for them.
+  // A private text never joins the working set, which every writer reads, whether this call says it is private or the same
+  // words are marked private somewhere else. One that names its Drive file or its date is the store's alone too, because an
+  // entry on the working set has no place for them.
   const toWorkingSet = Boolean(base.scope.piece_id) && !base.material_key && (isLink || content.length <= WORKING_SET_MAX)
     && label.sharing !== 'private' && !label.drive_file_id && !label.original_date
+    && !await isPrivate(db, createHash('sha256').update(isLink ? url : content).digest('hex'))
   if (toWorkingSet) {
     const id = randomUUID()
     const material = {
@@ -355,17 +384,17 @@ export async function addText(db: StoreDb, body: Body, bearer: boolean, by: stri
     const row = (Array.isArray(filed?.materials) ? filed.materials as Body[] : []).find(m => m.key === key)
     // The capture trigger filed it with the working set. When the working set could not take it (or the capture did
     // not run), it is filed in the store directly under the same key, so it is on record either way.
-    const stored = row ? { ok: true, duplicate: false, material: row } : await put(db, {
+    const stored = row ? { ok: true, duplicate: false, material: shown(row, !bearer) } : await put(db, {
       piece_id: base.scope.piece_id, material_key: key, storage: isLink ? 'link' : 'text', content: isLink ? null : content, url: isLink ? url : null,
       kind: base.kind, role: base.role, title, note: base.note, source, source_ref: `meta.materials:${id}`, added_by: by, session_id: base.session_id, sharing: label.sharing,
-    })
+    }, !bearer)
     return { ...stored, working_set: added.ok === true ? 'added' : added.reason }
   }
   const stored = await put(db, {
     ...base.scope, material_key: base.material_key, ...(base.base_version !== null ? { base_version: base.base_version } : {}),
     storage: isLink ? 'link' : 'text', content: isLink ? null : content, url: isLink ? url : null, kind: base.kind, role: base.role, title, note: base.note,
     source, source_ref: str(body.source_ref, 500), added_by: by, session_id: base.session_id, ...label,
-  })
+  }, !bearer)
   return { ...stored, working_set: 'store_only', ...await carriedOn(db, base.scope, base.note) }
 }
 
@@ -394,7 +423,7 @@ async function addToShelf(db: StoreDb, on: { venture: string } | { shelf: string
     ...on, material_key: str(body.material_key, 200), ...(base !== null ? { base_version: base } : {}),
     storage: isLink ? 'link' : 'text', content: isLink ? null : content, url: url || null, kind, role, title, note,
     source: sourceOf(bearer, body), source_ref: str(body.source_ref, 500), added_by: by, session_id: session, ...label,
-  })
+  }, !bearer)
   return { ...stored, working_set: 'store_only', shelf: 'shelf' in on ? `shelf:${on.shelf}` : `venture:${on.venture}` }
 }
 
@@ -479,7 +508,7 @@ export async function confirmFile(db: StoreDb, body: Body, bearer: boolean, by: 
     ...base.scope, material_key: base.material_key, ...(base.base_version !== null ? { base_version: base.base_version } : {}),
     storage: 'bucket', sha256: f.sha, bytes: f.bytes, object_key: f.objectKey, content_type: f.contentType, kind, role: base.role,
     title: base.title || f.name, note: base.note, source: sourceOf(bearer, body), source_ref: str(body.source_ref, 500), added_by: by, session_id: base.session_id, ...label,
-  })
+  }, !bearer)
   return { ...stored, md5: md5.digest('hex'), ...await carriedOn(db, base.scope, base.note) }
 }
 
@@ -531,7 +560,7 @@ export async function carryResearch(db: StoreDb, pieceId: string, from: { item: 
     // A file, or a text longer than the working set takes, is the store's alone, as it would be filed on the piece itself.
     for (const d of alone) {
       await put(db, { piece_id: pieceId, material_key: `meta:${d.id}`, storage: d.storage, content: d.content, ...(d.storage === 'bucket' ? { sha256: d.sha256, bytes: d.bytes, object_key: d.object_key, content_type: d.content_type } : {}),
-        kind: d.kind, role: d.role, title: d.title, note: d.note, source: d.source, source_ref: `piece_materials:${d.id}`, added_by: d.added_by, session_id: d.session_id, added_at: d.added_at, sharing: d.sharing })
+        kind: d.kind, role: d.role, title: d.title, note: d.note, source: d.source, source_ref: `piece_materials:${d.id}`, added_by: d.added_by, session_id: d.session_id, added_at: d.added_at, sharing: d.sharing }, true)
       carried++
     }
     return { carried, on_file: here.size, left: docs.length - carried }
@@ -561,20 +590,23 @@ async function carriedOn(db: StoreDb, scope: Scope, note: string | null): Promis
   } catch { return {} }
 }
 
-export async function archive(db: StoreDb, id: string, by: string, reason: string | null): Promise<Body> {
+/** Archive one material. On the engine key a private one is answered as not there, as its read is, and stays as it was. */
+export async function archive(db: StoreDb, id: string, bearer: boolean, by: string, reason: string | null): Promise<Body> {
   if (!UUID.test(id)) throw new StoreError(400, 'invalid_material')
-  const r = await call<Body>(db, 'board_material_archive', { p_id: id, p_by: by, p_reason: reason })
-  if (!r || r.ok !== true) refused(r || {})
-  return r
+  if (bearer) {
+    const m = await db.from('piece_materials').select('sha256').eq('id', id).maybeSingle()
+    if (m.error) throw new StoreError(503, 'board_store_unavailable')
+    if (!m.data || await isPrivate(db, m.data.sha256)) throw new StoreError(404, 'material_not_found')
+  }
+  const r = await call<Body>(db, 'board_material_archive', { p_id: id, p_by: by, p_reason: reason }) || {}
+  if (r.ok !== true) refused(r)
+  return { ...r, material: shown(r.material as Body, !bearer) }
 }
 
 // ── reads ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 const mondayOf = (date: string) => { const d = new Date(`${date}T00:00:00Z`); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); return d.toISOString().slice(0, 10) }
 const dayOf = (date: string) => DAYS[(new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7]
-
-/** What stands in place of a private material's title for anyone but Krish. */
-export const PRIVATE_TITLE = 'A private document, not shown here'
 
 /** Everything on record for a piece (or a day): its materials, its day's and its week's, who is working on it and what
  *  each said, the latest value of each field, and the newest reports. Reading a piece first files anything on its
@@ -600,7 +632,7 @@ export async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; 
   const weekScope = week ? `day:${week}/week` : null
   const mine = (s: unknown) => s === scope.piece_id || s === dayScope || s === weekScope
   const materials = (Array.isArray(all?.materials) ? all.materials as Body[] : []).filter(m => mine(m.scope)).map(m => ({
-    ...(m.sharing === 'private' && !opts.his ? { id: m.id, scope: m.scope, kind: m.kind, bytes: m.bytes, at: m.at, sharing: m.sharing, title: PRIVATE_TITLE, note: null } : m),
+    ...shown(m, opts.his),
     where: m.scope === scope.piece_id ? 'piece' : m.scope === weekScope ? 'week' : 'day',
     read: `/api/content-ideas/store?op=read&id=${m.id}`,
   }))
@@ -616,40 +648,39 @@ export async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; 
  *  project that says it is asking. */
 export type Reader = 'his' | 'engine' | Asker
 
-const groupOf = (db: StoreDb, a: Asker) => call<string | null>(db, 'research_group_of_asker', { p_venture: a.venture, p_shelf: a.shelf })
-
 /** Whether this reader may have this material. His own sign-in reads everything. Nobody else reads private bytes, whichever
- *  place they are filed in, and a named project reads only what is shared or lives in its own knowledge group. */
-async function mayRead(db: StoreDb, m: Body, reader: Reader): Promise<boolean> {
+ *  place they are filed in, and a named project (in `group`) reads only what is shared or lives in its own knowledge group. */
+async function mayRead(db: StoreDb, m: Body, reader: Reader, group: string): Promise<boolean> {
   if (reader === 'his') return true
-  const asking = reader === 'engine' ? null : await groupOf(db, reader)
-  if (reader !== 'engine' && !asking) throw new StoreError(404, 'unknown_asker')
-  const kept = await db.from('piece_materials').select('id').eq('sha256', m.sha256).eq('sharing', 'private').limit(1)
-  if (kept.error) throw new StoreError(503, 'board_store_unavailable')
-  if (kept.data?.length) return false
+  if (await isPrivate(db, m.sha256)) return false
   if (reader === 'engine' || m.sharing === 'shared') return true
-  return asking === await groupOf(db, m.shelf ? { venture: null, shelf: String(m.shelf) } : { venture: String(m.venture || 'publication'), shelf: null })
+  const home = await groupOfAsker(db, m.shelf ? { venture: null, shelf: String(m.shelf) } : { venture: String(m.venture || 'publication'), shelf: null })
+  if ('error' in home && home.status === 503) throw new StoreError(503, home.error)
+  return 'group' in home && home.group === group
 }
 
 /** One material's bytes: a text as JSON, a link as its address, a file as a short signed link. What a reader may not have
- *  is answered as not there. */
+ *  is answered as not there. An answer to a project repeats who asked, as a search does. */
 export async function readMaterial(db: StoreDb, id: string, reader: Reader = 'his'): Promise<{ kind: 'text'; body: Body } | { kind: 'redirect'; url: string; body: Body }> {
   if (!UUID.test(id)) throw new StoreError(400, 'invalid_material')
+  const asked = typeof reader === 'string' ? { group: '' } : await groupOfAsker(db, reader)
+  if ('error' in asked) throw new StoreError(asked.status, asked.error)
+  const asker = typeof reader === 'string' ? {} : { asker: askedAs(reader, asked.group) }
   const r = await db.from('piece_materials').select('id,scope,piece_id,week,day,material_key,version,kind,role,title,note,sha256,bytes,content_type,storage,text_sha256,object_key,url,added_by,added_at,archived_at,sharing,venture,shelf').eq('id', id).maybeSingle()
   if (r.error) throw new StoreError(503, 'board_store_unavailable')
-  if (!r.data || !await mayRead(db, r.data as Body, reader)) throw new StoreError(404, 'material_not_found')
+  if (!r.data || !await mayRead(db, r.data as Body, reader, asked.group)) throw new StoreError(404, 'material_not_found')
   const m = r.data as Body
   const about = { id: m.id, title: m.title, kind: m.kind, role: m.role, note: m.note, version: m.version, key: m.material_key, sha256: m.sha256, bytes: m.bytes, content_type: m.content_type, added_by: m.added_by, at: m.added_at, archived_at: m.archived_at, sharing: m.sharing }
   if (m.storage === 'text') {
     const t = await db.from('material_texts').select('content').eq('sha256', m.text_sha256).maybeSingle()
     if (t.error || !t.data) throw new StoreError(503, 'board_store_unavailable')
-    return { kind: 'text', body: { ok: true, material: about, content: t.data.content } }
+    return { kind: 'text', body: { ok: true, ...asker, material: about, content: t.data.content } }
   }
-  if (m.storage === 'link') return { kind: 'redirect', url: String(m.url), body: { ok: true, material: about, url: m.url } }
+  if (m.storage === 'link') return { kind: 'redirect', url: String(m.url), body: { ok: true, ...asker, material: about, url: m.url } }
   const name = `${String(m.title).replace(/[^\w .-]+/g, '_').slice(0, 80) || 'material'}.${String(m.object_key).split('.').pop()}`
   const signed = await db.storage.from((await library()).LIBRARY_BUCKET).createSignedUrl(String(m.object_key), SIGNED_TTL, { download: name })
   if (signed.error || !signed.data?.signedUrl) throw new StoreError(503, 'board_file_unavailable')
-  return { kind: 'redirect', url: signed.data.signedUrl, body: { ok: true, material: about, url: signed.data.signedUrl, expires_in: SIGNED_TTL } }
+  return { kind: 'redirect', url: signed.data.signedUrl, body: { ok: true, ...asker, material: about, url: signed.data.signedUrl, expires_in: SIGNED_TTL } }
 }
 
 function hostOf(u: string) { try { return new URL(u).hostname.replace(/^www\./, '') } catch { return u.slice(0, 60) } }

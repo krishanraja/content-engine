@@ -152,7 +152,7 @@ function fakeDb(opts: { races?: number } = {}) {
       const filters: Body = {}
       let patch: Body | null = null
       const q: any = {
-        select: () => q, eq: (c: string, v: unknown) => { filters[c] = v; return q }, update: (p: Body) => { patch = p; return q },
+        select: () => q, limit: () => q, order: () => q, range: () => q, eq: (c: string, v: unknown) => { filters[c] = v; return q }, update: (p: Body) => { patch = p; return q },
         maybeSingle: async () => ({ data: rows.get(String(filters.id)) ?? null, error: null }),
         then: (ok: (r: unknown) => unknown) => {
           const row = rows.get(String(filters.id))

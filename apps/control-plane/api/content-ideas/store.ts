@@ -18,13 +18,17 @@ import { askerOf } from '../research-library/find.js'
 //        (or ?week=<Monday>&day=<mon..sun>)                    working on it and what each said, the fields and the newest
 //        [&all=1 every version] [&archived=1]                  reports
 //   GET  /api/content-ideas/store?op=read&id=<material id>     a text as JSON; a file or link redirects (add &link=1 for JSON)
-//        [&asker=<venture> | &asker_shelf=<slug>]              as that project: what it may not read is 404 material_not_found
+//        [&asker=<venture>|none | &asker_shelf=<slug>]         as that project: what it may not read is 404 material_not_found.
+//        [&asked_from=<venture>]                               The answer repeats `asker`. asked_from says which venture the caller
+//                                                              itself is; one in another group is 403 other_group (find.ts)
 //   POST /api/content-ideas/store?op=text   { piece_id | week+day, content, title?, kind?, role?, note?, session_id?, material_key?, base_version?,
 //                                             sharing? shared|group|private, drive_file_id?, original_date? YYYY-MM-DD }
 //   POST /api/content-ideas/store?op=link   { piece_id | week+day, url, title?, ... }
-//   Every write answers { material: { id, sharing, ... }, duplicate }. A document with no label is the group's. On the
-//   engine key a private material reads as 404 and is listed without its title or note; Krish's own sign-in sees it all
-//   (docs/DRIVE.md, "Who may read what").
+//   Every write answers { material: { id, sharing, ... }, duplicate, not_taken }. A document with no label is the group's. The
+//   same words filed again fill the Drive file, the date and the address only where the document on file had none, and
+//   `not_taken` names what was sent and left out. Private is decided by the words. On the engine key a private material reads
+//   as 404, is listed and answered without its title or note, and cannot be archived; Krish's own sign-in sees all of it and
+//   may archive it (docs/DRIVE.md, "Who may read what").
 //   POST op=text or op=link with { venture: <slug> } in place of a piece or a day: another venture's research shelf
 //        (I-30), store only, never copied to the Drive library; a text may carry the `url` it came from; refused for
 //        publication, an unknown or inactive slug, and a text holding a key, an email address or a phone number
@@ -43,7 +47,8 @@ import { askerOf } from '../research-library/find.js'
 // the material's key names its beats (got:<beats>:<sha256 16>), and the same bytes become a library row at
 // `3 Posts/<folder>/3 Video/Your materials/<BEATS> - <name>`, which the library sync on his home computer writes into
 // Drive. The answer's `drive` says { state: filed | already, path, folder }, or { state: held | later, why } (the
-// material is on the piece either way; the same drop again files what is still missing).
+// material is on the piece either way; the same drop again files what is still missing). A private one goes no further than
+// the store: { state: private }.
 //
 // Nothing here deletes, sends, posts or spends.
 //
@@ -79,8 +84,9 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
     if (materialOf(r)?.sharing === 'private') return { ...r, library: { state: 'private' } }
     try { return { ...r, library: await copy(materialIdOf(r)) } } catch { return { ...r, library: { state: 'later', why: 'copy_failed' } } }
   }
-  /** A research link's words, filed beside it as research text and copied to the library; never throws. */
-  const researchText = async (db: StoreDb, body: Record<string, unknown>, bearer: boolean, by: string): Promise<Record<string, unknown> | null> => {
+  /** A research link's words, filed beside it as research text and copied to the library; never throws. They carry the label
+   *  the link has in the store, whatever this call says, so a link that is private stays private with its words. */
+  const researchText = async (db: StoreDb, body: Record<string, unknown>, sharing: unknown, bearer: boolean, by: string): Promise<Record<string, unknown> | null> => {
     const url = typeof body.url === 'string' ? body.url.trim() : ''
     // A venture's shelf or a research shelf is never copied to his library (I-30), so its links are not read here either.
     if (!isResearchLink(body) || !driveFileIdOf(url) || !readLink || body.venture || body.shelf) return null
@@ -93,7 +99,7 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
       const title = typeof body.title === 'string' && body.title.trim() ? `${body.title.trim().slice(0, 260)} (text)` : got.title
       // The link's note may name the idea it is for; its words are for the same one (board/_ideaResearch.ts).
       const named = ideasNamed(body.note)
-      const filed = await withCopy(await addText(db, { ...rest, op: 'text', content: got.text, kind: 'research', role: typeof body.role === 'string' && body.role ? body.role : 'research',
+      const filed = await withCopy(await addText(db, { ...rest, sharing, op: 'text', content: got.text, kind: 'research', role: typeof body.role === 'string' && body.role ? body.role : 'research',
         title, note: `${named.length ? `${ideaLine(named)}\n` : ''}The words of ${url} (${got.title}), read from his Drive by the engine when the link was filed as research.` }, bearer, by))
       return { state: 'filed', material: filed.material, duplicate: filed.duplicate ?? false, library: filed.library }
     } catch (e) {
@@ -129,13 +135,13 @@ export function createStoreHandler(getDb: () => Promise<StoreDb>, copy?: Library
       if (op === 'text') return res.status(201).json(await withCopy(await addText(db, { ...body, op }, bearer, by)))
       if (op === 'link') {
         const linked = await addText(db, { ...body, op }, bearer, by)
-        const text = await researchText(db, body, bearer, by)
+        const text = await researchText(db, body, materialOf(linked)?.sharing, bearer, by)
         return res.status(201).json(text ? { ...linked, research_text: text } : linked)
       }
       if (op === 'upload-url') return res.status(200).json(await uploadUrl(db, body))
       if (op === 'confirm' && body.role === GOT_ROLE) return res.status(201).json(await withCopy(await confirmGot(db, body, bearer, by)))
       if (op === 'confirm') return res.status(201).json(await withCopy(await confirmFile(db, body, bearer, by)))
-      if (op === 'archive') return res.status(200).json(await archive(db, String(body.id || ''), by, typeof body.reason === 'string' ? body.reason.slice(0, 500) : null))
+      if (op === 'archive') return res.status(200).json(await archive(db, String(body.id || ''), bearer, by, typeof body.reason === 'string' ? body.reason.slice(0, 500) : null))
       return res.status(400).json({ ok: false, error: 'unknown_op', ops: ['text', 'link', 'upload-url', 'confirm', 'archive'] })
     } catch (e) {
       if (e instanceof StoreError) return res.status(e.status).json({ ...e.extra, ok: false, error: e.message })
@@ -160,6 +166,7 @@ export async function confirmGot(db: StoreDb, body: Record<string, unknown>, bea
     + `In his Drive it goes in the piece's post folder, ${MATERIALS_SECTION}/${MATERIALS_FOLDER}.`
   // The bytes are read back and checked first; only a file that is on the piece binds a folder or reaches Drive.
   const filed = await confirmFile(db, { ...body, role: GOT_ROLE, material_key: /^[a-f0-9]{64}$/.test(sha) ? gotKey(beats, sha) : undefined, note }, bearer, by, fetcher)
+  if (materialOf(filed)?.sharing === 'private') return { ...filed, drive: { state: 'private' } }
   const md5 = typeof filed.md5 === 'string' ? filed.md5 : ''
   let folder: string
   try { folder = (await bindPostFolder(db as unknown as FolderDb, pieceId, by)).folder }

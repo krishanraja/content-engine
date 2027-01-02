@@ -4,6 +4,7 @@ import { AGENT_CLIENTS, operatorAttribution } from './_editEvents.js'
 import { pieceVerdict, type PieceState } from './_making.js'
 import { supabase } from './_supabase.js'
 import { verifiedMaking } from './_verifiedMaking.js'
+import { readWorkingSets } from './_workingSet.js'
 
 // The work board: what is waiting on Krish, what is in progress, what is done.
 //
@@ -430,7 +431,7 @@ async function alreadyDone(rows: Array<Json & { id: string }>, existing: Map<str
     return { id: row.id, kind, piece }
   }).filter((x): x is NonNullable<typeof x> => Boolean(x))
   if (!asked.length) return null
-  const read = await supabase.from('content_ideas').select('id,state,buried_at,meta').in('id', [...new Set(asked.map(a => a.piece))])
+  const read = await readWorkingSets(supabase, supabase.from('content_ideas').select('id,state,buried_at,meta').in('id', [...new Set(asked.map(a => a.piece))]))
   if (read.error) return null
   const pieces = new Map(((read.data || []) as PieceState[]).map(p => [p.id, p]))
   for (const a of asked) {

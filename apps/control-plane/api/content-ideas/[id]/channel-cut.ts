@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { unsupportedNumbers } from '../../_numbers.js'
 import {
   callClaude, corpusForChannel, loadCorpus, loadVoiceBlock, materialsContext, pathId,
@@ -77,10 +78,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(500).json({ ok: false, error: 'ANTHROPIC_API_KEY not configured' })
   }
 
-  const { data: idea, error } = await supabase
+  const { data: idea, error } = await readWorkingSets(supabase, supabase
     .from('content_ideas')
     .select('id,idea,thesis,body,meta,lane,lane_slot,source_url,transformed_outputs')
-    .eq('id', id).single()
+    .eq('id', id).single())
   if (error || !idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const source = (b.source_text || idea.body || '').trim()

@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { VIDEO_FORMATS, buildVideoScript, videoFormat } from '../../_video.js'
 import { readMaterials } from '../../_content.js'
 import { guardEngine } from '../../_auth.js'
@@ -28,10 +29,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const fmt = videoFormat(b.duration)
   if (!fmt) return res.status(400).json({ ok: false, error: 'duration required', allowed: VIDEO_FORMATS.map(f => f.id) })
 
-  const { data: idea, error: iErr } = await supabase
+  const { data: idea, error: iErr } = await readWorkingSets(supabase, supabase
     .from('content_ideas')
     .select('id, idea, thesis, body, meta, lane_slot, source_url, transformed_outputs')
-    .eq('id', ideaId).single()
+    .eq('id', ideaId).single())
   if (iErr || !idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const source = (b.source_text || idea.body || '').trim()

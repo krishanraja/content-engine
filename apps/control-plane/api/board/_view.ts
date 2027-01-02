@@ -42,6 +42,7 @@ import { makeRoute } from './_makeRoute.js'
 import { PLAN_ROLE, parsePlan, type PlanGot, type ProductionPlan } from './_productionPlan.js'
 import { wordEditsOf } from './_wordEdits.js'
 import { scheduledOf } from './_posted.js'
+import { readWorkingSets } from '../_workingSet.js'
 
 // The live board ("The Desk", /board/<Monday> since 10 Nov 2026; /board/next/<Monday> still serves it): one view of the week as it stands now, built on every read from the
 // pieces' making records, his presses on the board, the week's plan files on main and the runs on GitHub. Nothing is a
@@ -1421,10 +1422,10 @@ export async function readView(db: SupabaseClient, week: string, env: Record<str
   const [pieces, picks, queue, history, ideasText, nowText, runs, ...locks] = await Promise.all([
     // The week's pieces, and the records of its off-day video posts, linked to it and never scheduled (_offdayPiece.ts).
     Promise.all([
-      db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun')).then(r => rows('pieces', r)),
-      db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-        .eq('meta->offday_link->>week', week).limit(60).then(r => rows('pieces', r)),
+      readWorkingSets(db, db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
+        .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun'))).then(r => rows('pieces', r)),
+      readWorkingSets(db, db.from('content_ideas').select('id, idea, thesis, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
+        .eq('meta->offday_link->>week', week).limit(60)).then(r => rows('pieces', r)),
     ]).then(([on, linked]) => [...on, ...linked.filter(x => !on.some(y => y.id === x.id))]),
     db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'picks').then(r => rows('presses', r)),
     db.from('board_documents').select('doc_id,body,updated_by,updated_at,revision').eq('week', week).eq('collection', 'queue').then(r => rows('presses', r)),

@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import {
   callClaude, corpusForChannel, loadCorpus, loadVoiceBlock,
   materialsContext, pathId, readMaterials, robustJson, sanitizeVoice,
@@ -35,8 +36,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const sourceRaw = (b.source_text || '').trim()
   if (!sourceRaw) return res.status(400).json({ ok: false, error: 'source_text required — write a draft first' })
 
-  const { data: idea } = await supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single()
+  const { data: idea } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single())
 
   const materials = readMaterials(idea?.meta)
 

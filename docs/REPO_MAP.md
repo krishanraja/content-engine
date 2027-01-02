@@ -1684,6 +1684,7 @@ The YouTube title and description for a piece's video, and the title and
 - `function shelfRefusal(...texts: Array<string | null | undefined>): 'holds_a_secret' | 'holds_an_email_address' | 'holds…`
 - `function ventureOf(body: Body): string | null`
 - `function shelfOf(body: Body): string | null`
+- `const PRIVATE_TITLE`
 - `async function addToWorkingSet(db: StoreDb, pieceId: string, material: Material, tries = 6): Promise<{ ok: true; materi…`
 - `async function removeFromWorkingSet(db: StoreDb, pieceId: string, materialId: string, tries = 6): Promise<{ ok: true; m…`
 - `async function patchMeta(db: StoreDb, pieceId: string, patch: (meta: Body) => Body, tries = 6): Promise<{ ok: true; met…`
@@ -1692,8 +1693,7 @@ The YouTube title and description for a piece's video, and the title and
 - `async function uploadUrl(db: StoreDb, body: Body): Promise<Body>`
 - `async function confirmFile(db: StoreDb, body: Body, bearer: boolean, by: string, fetcher: Fetcher = fetch as unknown as…`
 - `async function carryResearch(db: StoreDb, pieceId: string, from: { item: string; weeks: Array<string | null | undefined…`
-- `async function archive(db: StoreDb, id: string, by: string, reason: string | null): Promise<Body>`
-- `const PRIVATE_TITLE`
+- `async function archive(db: StoreDb, id: string, bearer: boolean, by: string, reason: string | null): Promise<Body>`
 - `async function listing(db: StoreDb, scope: Scope, opts: { all?: boolean; archived?: boolean; his?: boolean } = {}): Pro…`
 - `type Reader = 'his' | 'engine' | Asker`
 - `async function readMaterial(db: StoreDb, id: string, reader: Reader = 'his'): Promise<{ kind: 'text'; body: Body } | { …`
@@ -2455,6 +2455,11 @@ ISO-week helpers for the Content Engine v2 lifecycle (docs/CONTENT-ENGINE-V2-SPE
 - `const QUEUE_WEEK_SPAN`
 - `function queueWindowStart(span = QUEUE_WEEK_SPAN, now = new Date()): string`
 - `function weekLabelBack(weeksBack: number, d = new Date()): string`
+
+### `apps/control-plane/api/_workingSet.ts`
+
+- `async function notPrivate<E extends Entry>(db: Db, entries: E[]): Promise<E[]>`
+- `async function readWorkingSets<R extends { data: unknown; error: unknown }>(db: Db, read: PromiseLike<R>): Promise<R>`
 
 ### `apps/control-plane/api/aeo/context.ts`
 
@@ -4651,6 +4656,8 @@ A copy of every row the Monday purge is about to hard-delete.
 - `interface FindHit`
 - `interface AskedHit`
 - `function askerOf(raw: Record<string, unknown>): Asker | null | 'invalid'`
+- `async function groupOfAsker(db: Db, asker: Asker): Promise<{ group: string } | { status: number; error: string }>`
+- `const askedAs = (a: Asker, group: string) =>`
 - `function parseFindQuery(query: unknown): FindQuery | null`
 - `function createFindHandler(getDb: () => Promise<Db>)`
 - `export default createFindHandler(async () => (await import('../_supabase.js`

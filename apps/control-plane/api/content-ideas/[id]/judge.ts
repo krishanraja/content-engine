@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { guardEngine } from '../../_auth.js'
 import { corpusForChannel, laneToCorpusChannel, loadCorpus, loadVoiceBlock, pathId } from '../../_content.js'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { deterministicFindings } from '../../_judges/deterministic.js'
 import { runPanel, type PanelResult } from '../../_judges/panel.js'
 import { describeFailure, isModelUnavailable } from '../../_modelProvider.js'
@@ -97,11 +98,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const channel = typeof body.channel === 'string' ? body.channel.slice(0, 40) : null
   const idempotencyKey = typeof body.idempotency_key === 'string' ? body.idempotency_key : randomUUID()
 
-  const { data, error } = await supabase
+  const { data, error } = await readWorkingSets(supabase, supabase
     .from('content_ideas')
     .select('id, idea, thesis, source_ref, source_url, source_snippet, body, lane, lane_slot, state, source_type, meta')
     .eq('id', id)
-    .maybeSingle()
+    .maybeSingle())
   if (error) return res.status(500).json({ ok: false, error: 'read_failed' })
   if (!data) return res.status(404).json({ ok: false, error: 'not_found' })
   const row = data as IdeaRow

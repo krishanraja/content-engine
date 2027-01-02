@@ -5,6 +5,7 @@ import { canonical } from './_contracts.js'
 import { ManifestBindError, pressTimeCovers, readDrafts, type Draft } from './_manifest.js'
 import { offdayPieceId } from './_offdayPiece.js'
 import { yesByDay, type YesRow } from './_yes.js'
+import { readWorkingSets } from '../_workingSet.js'
 
 // His final yes on an off-day post he does not record (docs/PUBLISH_BOARDS.md, "The final yes on an off-day post"). Built
 // and switched off: it is held for Krish's go (config/growth-week-package.json, offday_final_yes). Once it is on:
@@ -73,7 +74,7 @@ export async function checkFilesBind(db: SupabaseClient, week: string, id: strin
   if (isObj(was) && canonical(was) === canonical(mock)) return
   if (!isObj(body.idea) || body.idea.verdict !== 'approve') throw new ManifestBindError(409, 'idea_not_approved')
   const pieceId = String(shown.piece_id || '')
-  const row = await db.from('content_ideas').select('id, body, meta, scheduled_for, buried_at, state').eq('id', pieceId).maybeSingle()
+  const row = await readWorkingSets(db, db.from('content_ideas').select('id, body, meta, scheduled_for, buried_at, state').eq('id', pieceId).maybeSingle())
   if (row.error) throw new ManifestBindError(503, 'board_store_unavailable')
   const piece = row.data as Body | null
   const link = piece && isObj(piece.meta) && isObj(piece.meta.offday_link) ? piece.meta.offday_link : null

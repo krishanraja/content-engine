@@ -77,7 +77,8 @@ export async function fileMaterial(db: SupabaseClient, pieceId: string, m: { kin
     if (e instanceof StoreError) throw new MaterialError(e.status, e.message)
     throw e
   }
-  if (added.ok === false) throw new MaterialError(added.reason === 'materials_full' ? 409 : 503, added.reason === 'materials_full' ? 'materials_full' : 'board_store_unavailable')
+  if (added.ok === false && (added.reason === 'materials_full' || added.reason === 'private')) throw new MaterialError(409, added.reason === 'private' ? 'private_words' : added.reason)
+  if (added.ok === false) throw new MaterialError(503, 'board_store_unavailable')
   const filed = { id: material.id, title: material.title || '', bytes: material.bytes || 0, at }
   const whys = m.kind === 'research' ? whysFromResearch(content, at, material.id) : null
   if (!whys) return filed

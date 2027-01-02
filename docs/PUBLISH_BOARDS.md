@@ -1667,17 +1667,23 @@ Two doors, both on the same routes and rules, and neither puts a key in the prom
   session's presence and last line, the latest value of each field, and the newest reports. Reading a piece first files
   anything on its working set the store does not hold yet.
 - `GET /api/content-ideas/store?op=read&id=<material>` a text as JSON; a file as a short signed link (`&link=1` for JSON).
-  With `&asker=<venture>` or `&asker_shelf=<slug>` it reads as that project: what it may not read is 404
-  `material_not_found`, and an asker nobody knows is 404 `unknown_asker`.
+  With `&asker=<venture>` or `&asker_shelf=<slug>` it reads as that project, and the answer repeats `asker`: what it may not
+  read is 404 `material_not_found`, and an asker nobody knows is 404 `unknown_asker`. `&asker=none` reads what is shared
+  and nothing else, and `&asked_from=<venture>` says which venture the caller itself is (403 `other_group` when the two
+  are in different groups).
 - `POST /api/content-ideas/store?op=text|link|upload-url|confirm|archive`. A file is two calls: `upload-url` (its name,
   sha256 and size; up to 64 MB, any type the content library takes) gives a signed address for the bytes, and `confirm`
   reads every byte back and checks the sha256 before it counts. `text`, `link` and `confirm` also take `sharing`
   (`shared`, `group` or `private`; `group` when it is left out), `drive_file_id` and `original_date` (`YYYY-MM-DD`), a text on
-  a shelf also takes the `url` it came from, and the answer gives `material.id`, `material.sharing` and `duplicate`.
+  a shelf also takes the `url` it came from, and the answer gives `material.id`, `material.sharing` and `duplicate`. The same
+  words filed again fill what the first filing left out, and the answer's `not_taken` names what was sent and left out.
 - **Private documents** (`docs/DRIVE.md`, "Who may read what"). On the engine key, a private document reads as 404, and a
-  listing says only that one is there: its id, place, kind, size and time, with a fixed line for its title. The board's
-  view leaves it out. On his own sign-in he reads it, and his day lists it among its files. On either, it never joins a
-  working set, never goes with an idea onto its piece, and is never in an idea sheet or a prompt he copies.
+  listing, and the answer to any write, says only that one is there: its id, place, kind, size and time, with a fixed line
+  for its title. It cannot be archived there. The board's view leaves it out. On his own sign-in he reads it, and his day
+  lists it among its files. On either, it never joins a working set, never goes with an idea onto its piece, and is never in
+  an idea sheet or a prompt he copies. Private is decided by the words: an entry already on a working set is left out
+  everywhere it is read once its words are marked private anywhere (`apps/control-plane/api/_workingSet.ts`), and a file of
+  his marked private gets no copy in the post's Drive folder.
 
 **The rules that make several sessions safe** live in the database (migration
 `20261125093000_board_sessions_and_piece_store.sql`), so they hold whichever door a write comes through:

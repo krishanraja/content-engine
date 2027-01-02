@@ -1,5 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import {
   loadConfig, materialsContext, pathId, readMaterials, sanitizeVoice,
 } from '../../_content.js'
@@ -128,8 +129,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const webhook = process.env.N8N_CONTENT_FACTORY_WEBHOOK_URL
   if (!webhook) return res.status(500).json({ ok: false, error: 'N8N_CONTENT_FACTORY_WEBHOOK_URL not configured' })
 
-  const { data: idea, error } = await supabase
-    .from('content_ideas').select('*').eq('id', id).single()
+  const { data: idea, error } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('*').eq('id', id).single())
   if (error || !idea) return res.status(404).json({ ok: false, error: 'idea not found' })
 
   const meta = (idea.meta || {}) as any

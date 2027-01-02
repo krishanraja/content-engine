@@ -3,6 +3,7 @@ import { FORECAST_RULE } from '../../../../../packages/contracts/src/whys.js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import {
   callClaude, corpusForChannel, loadCorpus, loadVoiceBlock, pathId,
   robustJson, sanitizeVoice, VOICE_GUARDRAILS,
@@ -102,11 +103,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const b = (req.body && typeof req.body === 'object' ? req.body : {}) as { instruction?: unknown }
   const instruction = typeof b.instruction === 'string' && b.instruction.trim() ? b.instruction.trim().slice(0, 1600) : null
 
-  const { data, error } = await supabase
+  const { data, error } = await readWorkingSets(supabase, supabase
     .from('content_ideas')
     .select('id, idea, thesis, source_ref, source_url, source_snippet, body, lane, lane_slot, state, updated_at, meta')
     .eq('id', id)
-    .maybeSingle()
+    .maybeSingle())
   if (error) return res.status(500).json({ ok: false, error: 'read_failed' })
   if (!data) return res.status(404).json({ ok: false, error: 'not_found' })
   const row = data as Row

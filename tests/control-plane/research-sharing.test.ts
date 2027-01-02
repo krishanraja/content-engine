@@ -1,12 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createHash } from 'node:crypto'
-import { withApprovals } from './_approvals'
+import { readFileSync, readdirSync } from 'node:fs'
+import { approval, withApprovals } from './_approvals'
 
 // Who may read each research document (docs/DRIVE.md, "Who may read what"; Ruling, Krish, 2027-01-02: CTRL, mind/make and
 // Make Your Mind Up "are all part of one venture and knowledge should be treated as such"). The rules are the database's
 // (supabase/migrations/20270104090000_research_knowledge_groups.sql, held by tests/research-groups-db.mjs). This holds the
 // routes to them: who is asking, what each reader is refused, and that a private document is copied, embedded and carried
-// nowhere and named in no prompt. The database is a fixture, and every document is made up.
+// nowhere, is on no working set and is named in no prompt. The database is a fixture, and every document is made up.
 
 const ENGINE = 'eot_' + 'f'.repeat(40)
 const CODE = 'research-sharing-test'
@@ -27,8 +28,10 @@ const { inLibrary } = await import('../../apps/control-plane/api/_researchLibrar
 const { storeSource } = await import('../../apps/control-plane/api/_researchLibraryGoogle.js')
 const { supabaseChunkStore } = await import('../../apps/control-plane/api/_researchChunks.js')
 const { default: pieceMaterials } = await import('../../apps/control-plane/api/content-ideas/[id]/materials.js')
+const { default: pieces } = await import('../../apps/control-plane/api/content-ideas.js')
 const { createBoardHandler } = await import('../../apps/control-plane/api/board/_handler.js')
 const { buildView } = await import('../../apps/control-plane/api/board/_view.js')
+const WRITERS = Object.fromEntries(await Promise.all(['chat', 'final-pass', 'channel-cut', 'video-script', 'package', 'revise'].map(async w => [w, (await import(`../../apps/control-plane/api/content-ideas/[id]/${w}.ts`)).default]))) as Record<string, never>
 
 type Body = Record<string, any>
 const WEEK = '2026-12-28'
@@ -46,15 +49,32 @@ const row = (n: number, place: string, sharing: string, text = `Words ${n}.`, ov
   added_by: 'Claude Code', added_at: `2026-12-22T18:00:${String(n).padStart(2, '0')}Z`, at: `2026-12-22T18:00:${String(n).padStart(2, '0')}Z`, archived_at: null, sharing, content: text, ...over,
 })
 
-/** The store: its rows through the client's own filters, and the few functions the routes call. */
+/** The store: its rows through the client's own filters, and the few functions the routes call. As in the database, the
+ *  same words in the same place are one document, private always lands on it, and the label an answer carries is private
+ *  when the words are private anywhere. */
 function store(rows: Body[], ideas: Body[] = []) {
-  const puts: Body[] = []
+  const puts: Body[] = [], archived: string[] = []
+  const held = (m: Body) => (rows.some(r => r.sha256 === m.sha256 && r.sharing === 'private') ? { ...m, sharing: 'private' } : m)
+  const put = (p: Body) => {
+    puts.push(p)
+    const scope = p.piece_id ?? (p.shelf ? `shelf:${p.shelf}` : p.venture ? `venture:${p.venture}` : `day:${p.week}/${p.day}`), text = p.content ?? p.url, key = p.material_key ?? `sha:${sha(text)}`
+    const last = rows.find(r => r.scope === scope && r.material_key === key)
+    if (last && last.sha256 === sha(text)) {
+      if (p.sharing === 'private') last.sharing = 'private'
+      return { ok: true, duplicate: true, material: held(last), not_taken: ['drive_file_id', 'original_date', 'url'].filter(c => p[c] && last[c] !== p[c]) }
+    }
+    if (last && p.base_version !== last.version) return { ok: false, error: 'version_conflict', current: held(last) }
+    const filed = row(900 + puts.length, scope, p.sharing ?? 'group', text, { material_key: key, storage: p.storage, kind: p.kind, role: p.role, title: p.title, note: p.note, url: p.url ?? null, drive_file_id: p.drive_file_id ?? null, original_date: p.original_date ?? null })
+    rows.push(filed)
+    return { ok: true, duplicate: false, material: held(filed), not_taken: [] }
+  }
   const db: any = {
-    puts, ideas,
+    puts, ideas, archived,
     rpc: async (fn: string, a: Body) => {
-      if (fn === 'research_group_of_asker') return { data: GROUPS[a.p_shelf ? `shelf:${a.p_shelf}` : a.p_venture] ?? null, error: null }
-      if (fn === 'board_overlay') return { data: { sessions: [], fields: [], events: [], materials: rows.filter(r => a.p_pieces.includes(r.scope) || r.scope.startsWith(`day:${a.p_week}/`)) }, error: null }
-      if (fn === 'board_material_put') { puts.push(a.p); return { data: { ok: true, duplicate: false, material: { id: idOf(900 + puts.length), sharing: a.p.sharing ?? 'group', title: a.p.title } }, error: null } }
+      if (fn === 'research_group_of_asker') return { data: a.p_venture === 'none' ? '' : GROUPS[a.p_shelf ? `shelf:${a.p_shelf}` : a.p_venture] ?? null, error: null }
+      if (fn === 'board_overlay') return { data: { sessions: [], fields: [], events: [], materials: rows.filter(r => a.p_pieces.includes(r.scope) || r.scope.startsWith(`day:${a.p_week}/`)).map(held) }, error: null }
+      if (fn === 'board_material_put') return { data: put(a.p), error: null }
+      if (fn === 'board_material_archive') { archived.push(a.p_id); return { data: { ok: true, material: rows.find(r => r.id === a.p_id) }, error: null } }
       if (fn === 'board_capture_materials') return { data: 0, error: null }
       return { data: null, error: { message: 'not here' } }
     },
@@ -81,11 +101,11 @@ function store(rows: Body[], ideas: Body[] = []) {
 }
 
 const KEY = { authorization: `Bearer ${ENGINE}` }, HIS = { cookie: `cc_access=${sha(CODE)}` }
-async function call(handler: (req: never, res: never) => unknown, query: Body, headers: Body = KEY, body?: Body) {
+async function call(handler: (req: never, res: never) => unknown, query: Body, headers: Body = KEY, body?: Body, method = body ? 'POST' : 'GET') {
   const res: any = { statusCode: 200, body: undefined as any, setHeader: () => res, end: () => res, redirect: (code: number, to: string) => { res.statusCode = code; res.body = { to }; return res } }
   res.status = (c: number) => { res.statusCode = c; return res }
   res.json = (b: unknown) => { res.body = b; return res }
-  await handler({ method: body ? 'POST' : 'GET', query, headers, body } as never, res as never)
+  await handler({ method, query, headers, body } as never, res as never)
   return res as { statusCode: number; body: any }
 }
 
@@ -94,9 +114,14 @@ describe('finding research as a project', () => {
     sharing: 'group', knowledge_group: 'mindmake_group', relation: 'group', home: 'shelf', home_slug: 'mindmake', home_label: 'mind/make research', url: 'https://example.org/study', source_ref: 'drive:abc', drive_file_id: 'abc', original_date: '2026-03-01' }
   const REACH = { knowledge_group: 'mindmake_group', own: '12', in_group: '400', shared: '3' }
   type Answer = { data: unknown; error: { message: string } | null }
-  const finder = (find: Answer, reach: Answer, calls: Array<{ fn: string; args: Body }> = []) =>
-    createFindHandler(async () => ({ rpc: async (fn: string, args: Body) => { calls.push({ fn, args }); return fn === 'research_find_for' ? find : reach } }) as never) as never
+  type Calls = Array<{ fn: string; args: Body }>
   const ok = (data: unknown): Answer => ({ data, error: null })
+  const down: Answer = { data: null, error: { message: 'the function does not exist' } }
+  /** A search over these answers, each by the name of its function; the rest answer as they do for one result. */
+  const finder = (answers: Body = {}, calls: Calls = []) => createFindHandler(async () => ({ rpc: async (fn: string, args: Body) => {
+    calls.push({ fn, args })
+    return answers[fn] ?? ({ research_find_for: ok([HIT]), research_reach_of: ok([REACH]), research_size_of_shelf: ok(args.p_shelf === 'ctrl' ? 7 : null) } as Body)[fn] ?? store([]).rpc(fn, args)
+  } }) as never) as never
 
   it('takes one asker, a venture or a shelf, and refuses both, a blank one, a bad one, and one beside a venture or a shelf', () => {
     expect(parseFindQuery({ q: 'buyers', asker: ' MM_CTRL ' })).toMatchObject({ asker: { venture: 'mm_ctrl', shelf: null } })
@@ -108,28 +133,56 @@ describe('finding research as a project', () => {
   })
 
   it('asks once for everything the asker may be given, and says who asked, what was searched and whose each result is', async () => {
-    const calls: Array<{ fn: string; args: Body }> = []
-    const r = await call(finder(ok([HIT]), ok([REACH]), calls), { q: 'buyers', asker: 'mm_ctrl', limit: '5', kinds: 'research' })
+    const calls: Calls = []
+    const r = await call(finder({}, calls), { q: 'buyers', asker: 'mm_ctrl', limit: '5', kinds: 'research' })
     expect(r.statusCode).toBe(200)
     expect(calls).toEqual([
-      { fn: 'research_find_for', args: { p_query: 'buyers', p_limit: 5, p_since: null, p_kinds: ['research'], p_fresh: null, p_asker_venture: 'mm_ctrl', p_asker_shelf: null } },
+      { fn: 'research_group_of_asker', args: { p_venture: 'mm_ctrl', p_shelf: null } },
+      { fn: 'research_find_for', args: { p_query: 'buyers', p_limit: 5, p_since: null, p_kinds: ['research'], p_fresh: null, p_asker_venture: 'mm_ctrl', p_asker_shelf: null, p_only_shelf: null } },
       { fn: 'research_reach_of', args: { p_asker_venture: 'mm_ctrl', p_asker_shelf: null } },
     ])
     expect(r.body.asker).toEqual({ venture: 'mm_ctrl', shelf: null, group: 'mindmake_group' })
     expect(r.body.searched).toMatchObject({ own: 12, group: 400, shared: 3, kinds: ['research'] })
     expect(r.body).toMatchObject({ ok: true, count: 1 })
+    expect(r.body).not.toHaveProperty('only_shelf')
     expect(r.body.hits[0]).toEqual({ ...HIT, bytes: 84, rank: 0.2 })
   })
 
   it('says an asker nobody knows is unknown, and a search that did not run is unavailable, never empty', async () => {
-    expect(await call(finder(ok([]), ok([])), { q: 'buyers', asker: 'nobody_here' })).toMatchObject({ statusCode: 404, body: { error: 'unknown_asker', asker: { venture: 'nobody_here' } } })
-    const down: Answer = { data: null, error: { message: 'function public.research_find_for does not exist' } }
-    for (const [find, reach] of [[down, ok([REACH])], [ok([HIT]), down], [ok(null), ok([REACH])]] as Array<[Answer, Answer]>) {
-      const calls: Array<{ fn: string; args: Body }> = []
-      expect(await call(finder(find, reach, calls), { q: 'buyers', asker: 'mindmake' })).toMatchObject({ statusCode: 503, body: { ok: false, error: 'research_index_unavailable' } })
+    expect(await call(finder({ research_find_for: ok([]), research_reach_of: ok([]) }), { q: 'buyers', asker: 'nobody_here' })).toMatchObject({ statusCode: 404, body: { error: 'unknown_asker', asker: { venture: 'nobody_here' } } })
+    for (const answers of [{ research_group_of_asker: down }, { research_find_for: down }, { research_reach_of: down }, { research_find_for: ok(null) }]) {
+      const calls: Calls = []
+      expect(await call(finder(answers, calls), { q: 'buyers', asker: 'mindmake' })).toMatchObject({ statusCode: 503, body: { ok: false, error: 'research_index_unavailable' } })
       // No narrower search takes its place.
-      expect(calls.map(c => c.fn)).toEqual(['research_find_for', 'research_reach_of'])
+      expect(calls.map(c => c.fn)).toEqual(['research_group_of_asker', 'research_find_for', 'research_reach_of'])
     }
+  })
+
+  it('keeps a search to one shelf, says so, and refuses a shelf it does not know', async () => {
+    const calls: Calls = []
+    const r = await call(finder({}, calls), { q: 'buyers', asker: 'mm_ctrl', only_shelf: ' CTRL ' })
+    expect(r).toMatchObject({ statusCode: 200, body: { ok: true, count: 1, only_shelf: 'ctrl', asker: { venture: 'mm_ctrl' } } })
+    expect(calls.find(c => c.fn === 'research_find_for')!.args).toMatchObject({ p_asker_venture: 'mm_ctrl', p_only_shelf: 'ctrl' })
+    expect(await call(finder(), { q: 'buyers', asker: 'mm_ctrl', only_shelf: 'nowhere' })).toMatchObject({ statusCode: 404, body: { ok: false, error: 'unknown_shelf' } })
+    expect(await call(finder({ research_size_of_shelf: down }), { q: 'buyers', asker: 'mm_ctrl', only_shelf: 'ctrl' })).toMatchObject({ statusCode: 503, body: { error: 'research_index_unavailable' } })
+    // Blank, badly spelled, or with nobody asking, it is refused and never searched without.
+    for (const bad of [{ asker: 'mm_ctrl', only_shelf: '' }, { asker: 'mm_ctrl', only_shelf: 'a shelf' }, { only_shelf: 'ctrl' }, { shelf: 'ctrl', only_shelf: 'ctrl' }]) expect(parseFindQuery({ q: 'buyers', ...bad })).toBeNull()
+  })
+
+  it('takes a caller that speaks for no venture, and answers that nobody asked', async () => {
+    const calls: Calls = []
+    const r = await call(finder({ research_reach_of: ok([{ knowledge_group: '', own: '0', in_group: '0', shared: '3' }]) }, calls), { q: 'buyers', asker: 'none' })
+    expect(r).toMatchObject({ statusCode: 200, body: { ok: true, asker: { venture: null, shelf: null, group: null }, searched: { own: 0, group: 0, shared: 3 } } })
+    expect(calls.find(c => c.fn === 'research_find_for')!.args).toMatchObject({ p_asker_venture: 'none', p_asker_shelf: null })
+  })
+
+  it('lets a venture ask as another one of its own group, and as no other', async () => {
+    const asked = async (asker: string, asked_from: string) => { const r = await call(finder(), { q: 'buyers', asker, asked_from }); return r.statusCode === 200 ? r.body.asker.venture : `${r.statusCode} ${r.body.error}` }
+    for (const [asker, from] of [['mm_ctrl', 'mindmake'], ['mindmake', 'mm_ctrl'], ['publication', 'mm_ctrl'], ['heartside', 'heartside']]) expect(await asked(asker, from)).toBe(asker)
+    expect([await asked('heartside', 'mm_ctrl'), await asked('mm_ctrl', 'heartside')]).toEqual(['403 other_group', '403 other_group'])
+    // Anyone may ask as no venture, and a caller nobody knows may ask as nobody.
+    expect([await asked('none', 'heartside'), await asked('mm_ctrl', 'nobody_here')]).toEqual([null, '404 unknown_asker'])
+    for (const bad of [{ asked_from: 'mindmake' }, { asker: 'mm_ctrl', asked_from: '' }, { asker: 'mm_ctrl', asked_from: 'none' }]) expect(parseFindQuery({ q: 'buyers', ...bad })).toBeNull()
   })
 })
 
@@ -162,6 +215,22 @@ describe('reading one document by its id', () => {
   it('shows him everything on his own sign-in, unless he asks as a project', async () => {
     expect([await read(6, {}, HIS), await read(7, {}, HIS), await read(5, {}, HIS)]).toEqual(['private', 'group', 'group'])
     expect(await read(6, { asker: 'mm_ctrl' }, HIS)).toBe('404 material_not_found')
+  })
+
+  it('repeats who asked, and says nothing of an asker when nobody named one', async () => {
+    const asked = async (n: number, who: Body) => (await call(handler, { op: 'read', id: idOf(n), ...who })).body.asker
+    expect(await asked(2, { asker: 'mindmake' })).toEqual({ venture: 'mindmake', shelf: null, group: 'mindmake_group' })
+    expect(await asked(4, { asker_shelf: 'book' })).toEqual({ venture: null, shelf: 'book', group: 'book' })
+    expect(await asked(4, { asker: 'none' })).toEqual({ venture: null, shelf: null, group: null })
+    expect(await asked(2, {})).toBeUndefined()
+  })
+
+  it('gives a caller that speaks for no venture what is shared and nothing else, and refuses one that speaks for another group', async () => {
+    expect([await read(4, { asker: 'none' }), await read(1, { asker: 'none' }), await read(6, { asker: 'none' })]).toEqual(['shared', '404 material_not_found', '404 material_not_found'])
+    expect(await read(2, { asker: 'mm_ctrl', asked_from: 'mindmake' })).toBe('group')
+    // The refusal says nothing of the document, not even for one that is shared.
+    expect([await read(4, { asker: 'heartside', asked_from: 'mm_ctrl' }), await read(2, { asker: 'mm_ctrl', asked_from: 'heartside' })]).toEqual(['403 other_group', '403 other_group'])
+    expect(await read(2, { asked_from: 'mm_ctrl' })).toBe('400 invalid_asker')
   })
 
   it('refuses an asker that is unknown, blank, or named twice', async () => {
@@ -204,7 +273,7 @@ describe('filing a document with its label and where it came from', () => {
     expect(r).toMatchObject({ statusCode: 201, body: { material: { id: idOf(901), sharing: 'shared' }, duplicate: false } })
     expect(db.puts[0]).toMatchObject({ shelf: 'mindmake', storage: 'text', sharing: 'shared', ...FROM })
     // With no label the database decides, and it says group.
-    expect((await post(db, { shelf: 'mindmake', content: TEXT })).body.material.sharing).toBe('group')
+    expect((await post(db, { shelf: 'mindmake', content: 'Other words.' })).body.material.sharing).toBe('group')
     expect(db.puts[1].sharing).toBeNull()
   })
 
@@ -225,9 +294,142 @@ describe('filing a document with its label and where it came from', () => {
     expect(idea.meta).toEqual({})
     expect(copied).toEqual([])
     // A shared one joins the working set and takes its label with it, and the store files it with that label.
-    await addText(db, { piece_id: PIECE, content: TEXT, sharing: 'shared' }, true, 'Claude Code')
+    await addText(db, { piece_id: PIECE, content: 'Other words.', sharing: 'shared' }, true, 'Claude Code')
     expect((idea.meta as Body).materials).toMatchObject([{ sharing: 'shared' }])
     expect(db.puts.map((p: Body) => p.sharing)).toEqual(['private', 'shared'])
+  })
+
+  it('reads the words of a link with the label the link has in the store, whatever the second filing says', async () => {
+    const db = store([]), copied: Array<string | null> = [], texts = ['The words, as first read.', 'The words, edited since.'], LINK = 'https://docs.google.com/document/d/1FixtureDriveFileAAAAAAAA/edit'
+    const handler = createStoreHandler(async () => db, async id => { copied.push(id); return { state: 'copied' } }, async () => async () => ({ title: 'A study', text: texts.shift()! }) as never) as never
+    const link = (over: Body) => call(handler, { op: 'link' }, KEY, { week: WEEK, day: 'tue', url: LINK, kind: 'research', title: 'A study', ...over })
+    expect((await link({ sharing: 'private' })).body).toMatchObject({ duplicate: false, material: { sharing: 'private' }, research_text: { material: { sharing: 'private' } } })
+    expect((await link({})).body).toMatchObject({ duplicate: true, material: { sharing: 'private' }, research_text: { duplicate: false, material: { sharing: 'private' }, library: { state: 'private' } } })
+    expect(db.puts.filter((p: Body) => p.storage === 'text').map((p: Body) => p.sharing)).toEqual(['private', 'private'])
+    expect(copied).toEqual([])
+  })
+
+  it('passes on what a second filing did not take', async () => {
+    const db = store([])
+    await post(db, { shelf: 'mindmake', content: TEXT, ...FROM })
+    expect((await post(db, { shelf: 'mindmake', content: TEXT, drive_file_id: '1FixtureDriveFileBBBBBBBB' })).body).toMatchObject({ duplicate: true, material: { drive_file_id: FROM.drive_file_id }, not_taken: ['drive_file_id'] })
+  })
+})
+
+describe('what a write answers on the engine key says nothing of a private document', () => {
+  const secret = () => row(1, 'shelf:ctrl', 'private', 'Kept to himself.', { title: 'The secret title', note: 'The secret note', url: 'https://example.org/secret', material_key: 'secret-key', version: 2 })
+  const write = (db: any, op: string, headers: Body, body: Body) => call(createStoreHandler(async () => db) as never, { op }, headers, body)
+  const HIDDEN = { id: idOf(1), sharing: 'private', title: PRIVATE_TITLE, note: null }
+
+  it('not when its words are filed again, there or in another place', async () => {
+    const db = store([secret()]), again = { shelf: 'ctrl', material_key: 'secret-key', content: 'Kept to himself.' }
+    const same = await write(db, 'text', KEY, again)
+    expect(same).toMatchObject({ statusCode: 201, body: { duplicate: true, material: HIDDEN } })
+    expect(JSON.stringify(same.body)).not.toMatch(/secret/i)
+    expect((await write(db, 'text', HIS, again)).body.material).toMatchObject({ title: 'The secret title', note: 'The secret note' })
+    const other = await write(db, 'text', KEY, { shelf: 'mindmake', title: 'The secret title', content: 'Kept to himself.', sharing: 'group' })
+    expect(other.body).toMatchObject({ duplicate: false, material: { sharing: 'private', title: PRIVATE_TITLE } })
+  })
+
+  it('not when a stale version is refused', async () => {
+    const stale = { shelf: 'ctrl', material_key: 'secret-key', content: 'Other words.', base_version: 1 }
+    const r = await write(store([secret()]), 'text', KEY, stale)
+    expect(r).toMatchObject({ statusCode: 409, body: { error: 'version_conflict', current: HIDDEN } })
+    expect(JSON.stringify(r.body)).not.toMatch(/secret/i)
+    expect((await write(store([secret()]), 'text', HIS, stale)).body.current).toMatchObject({ title: 'The secret title' })
+  })
+
+  it('not when it is asked to archive one, which it may not do; on his own sign-in he may', async () => {
+    const db = store([secret(), row(2, 'shelf:mindmake', 'group', 'Kept to himself.', { title: 'The secret copy' }), row(3, 'shelf:ctrl', 'group')])
+    for (const n of [1, 2]) expect(await write(db, 'archive', KEY, { id: idOf(n) })).toMatchObject({ statusCode: 404, body: { ok: false, error: 'material_not_found' } })
+    expect(db.archived).toEqual([])
+    expect((await write(db, 'archive', KEY, { id: idOf(3) })).body.material).toMatchObject({ title: 'Document 3' })
+    expect((await write(db, 'archive', HIS, { id: idOf(1) })).body.material).toMatchObject({ title: 'The secret title' })
+    expect(db.archived).toEqual([idOf(3), idOf(1)])
+  })
+})
+
+describe('a private document is on no working set, whatever the entry there says', () => {
+  const entry = (n: number, title: string, content: string) => ({ id: `w${n}`, kind: 'paste', title, content, url: null, bytes: content.length, at: '2026-12-22T18:00:00Z', by: 'Krish', sharing: 'group' })
+  const OPEN = entry(1, 'An open dossier', 'Open words.'), SECRET = entry(2, 'The secret dossier', 'The secret words.')
+  const SPINE = 'A buyer asked three vendors what the same system would cost, and each of them named a different price for it. '.repeat(20)
+  const idea = (): Body => ({ id: PIECE, idea: 'An idea', thesis: 'A thesis', body: SPINE, lane: 'pov', lane_slot: null, state: 'drafting', scheduled_for: WEEK, updated_at: 't0', meta: { materials: [OPEN, SECRET] } })
+  const filed = row(1, PIECE, 'group', OPEN.content)
+  // He relabelled the piece's own document, or the same words were filed as private somewhere else.
+  const PRIVATE = { 'relabelled private where it is': [filed, row(2, PIECE, 'private', SECRET.content)], 'filed as private on a shelf': [filed, row(2, PIECE, 'group', SECRET.content), row(3, 'shelf:book', 'private', SECRET.content)] }
+  /** The client the routes take as it is: the store, his piece, and nothing in any other table. */
+  const open = (rows: Body[], ideas = [idea()], labels = true) => {
+    const files = store(rows, ideas)
+    const rest = (data: unknown, error: unknown = null) => { const q: any = new Proxy({}, { get: (_t, k) => k === 'then' ? (ok: (r: unknown) => unknown) => Promise.resolve({ data, error }).then(ok) : k === 'maybeSingle' || k === 'single' ? async () => ({ data: null, error }) : () => q }); return q }
+    live.db = { ...files, from: (t: string) => (t === 'piece_materials' && !labels ? rest(null, { message: 'column sharing does not exist' }) : ['piece_materials', 'material_texts', 'content_ideas'].includes(t) ? files.from(t) : rest([])) }
+    return files
+  }
+
+  for (const [how, rows] of Object.entries(PRIVATE)) {
+    it(`once ${how}: not in the piece's materials, for a session or for him, nor in what a write there answers`, async () => {
+      open(rows)
+      for (const who of [KEY, HIS]) expect((await call(pieceMaterials as never, { id: PIECE }, who)).body.materials.map((m: Body) => m.title)).toEqual(['An open dossier'])
+      const added = await call(pieceMaterials as never, { id: PIECE }, KEY, { title: 'A new note', content: 'New words.' })
+      expect(added.body.materials.map((m: Body) => m.title)).toEqual(['A new note', 'An open dossier'])
+    })
+  }
+
+  it('and its words never join one: a write with no label is filed in the store alone, and the piece\'s own route refuses them', async () => {
+    const piece = { ...idea(), meta: {} }, db = open([row(3, 'shelf:book', 'private', SECRET.content)], [piece])
+    const r = await call(createStoreHandler(async () => live.db) as never, { op: 'text' }, KEY, { piece_id: PIECE, content: SECRET.content, title: 'Filed again' })
+    expect(r).toMatchObject({ statusCode: 201, body: { working_set: 'store_only', material: { sharing: 'private', title: PRIVATE_TITLE } } })
+    expect(await call(pieceMaterials as never, { id: PIECE }, KEY, { content: SECRET.content })).toMatchObject({ statusCode: 409, body: { ok: false } })
+    expect(piece.meta).toEqual({})
+    expect(db.puts).toHaveLength(1)
+  })
+
+  const realFetch = globalThis.fetch
+  afterEach(() => { globalThis.fetch = realFetch; vi.unstubAllEnvs() })
+  /** What a writer sent to the model. Nothing is really sent: every request is kept here and refused. */
+  const sentBy = async (writer: string) => {
+    const sent: string[] = []
+    vi.stubEnv('ANTHROPIC_API_KEY', 'not-a-key')
+    globalThis.fetch = (async (_url: string, init?: { body?: unknown }) => { sent.push(String(init?.body ?? '')); return new Response(JSON.stringify({ error: { message: 'refused in a test' } }), { status: 400 }) }) as never
+    await call(WRITERS[writer], { id: PIECE }, KEY, { messages: [{ role: 'user', content: 'Go on.' }], source_text: SPINE, channel: 'linkedin', duration: '90s', mode: 'feedback', instruction: 'Tighten it.' })
+    return sent.join('\n')
+  }
+  for (const writer of Object.keys(WRITERS)) {
+    it(`and the ${writer} writer is given the open words and never the private ones`, async () => {
+      open(PRIVATE['filed as private on a shelf'])
+      const sent = await sentBy(writer)
+      expect(sent).toContain('Open words.')
+      expect(sent).not.toMatch(/the secret/i)
+      // With the labels unread it is given neither.
+      open([], [idea()], false)
+      expect(await sentBy(writer)).not.toMatch(/the secret|open words/i)
+    })
+  }
+
+  it('and not in what the piece answers after a change to it', async () => {
+    const changed = async () => (await call(pieces as never, {}, KEY, { id: PIECE, rescue: true }, 'PATCH')).body
+    open(PRIVATE['filed as private on a shelf'])
+    const answer = await changed()
+    expect(answer).toMatchObject({ ok: true, idea: { horizon: 'evergreen', meta: { materials: [{ title: 'An open dossier' }] } } })
+    expect(JSON.stringify(answer)).not.toMatch(/the secret/i)
+    open([], [idea()], false)
+    expect(await changed()).toMatchObject({ ok: true, idea: { horizon: 'evergreen', meta: null } })
+  })
+
+  it('and when the labels cannot be read, the materials are unavailable and never shown on a guess', async () => {
+    open([], [idea()], false)
+    expect(await call(pieceMaterials as never, { id: PIECE })).toMatchObject({ statusCode: 503, body: { error: 'board_store_unavailable' } })
+  })
+
+  it('and every route that reads a piece and uses its working set takes it from the one reader', () => {
+    const API = new URL('../../apps/control-plane/api/', import.meta.url)
+    const uses = /\b(readMaterials|materialsContext|sourcesHash|gateStatus|curationBlock|checkedParent|currentParent|makingSteps|pieceVerdict)\(/
+    const own = (readdirSync(API, { recursive: true }) as string[]).filter(f => f.endsWith('.ts')).filter(f => {
+      const text = readFileSync(new URL(f.split('/').map(encodeURIComponent).join('/'), API), 'utf8')
+      return uses.test(text) && /from\('content_ideas'\)/.test(text) && !/from '[./]+\/_workingSet\.js'/.test(text)
+    })
+    // Two of these only add to the working set, through patchMeta, which takes it from the one reader. The board's asks only
+    // whether research was filed in the last ten minutes, and gives no words on.
+    expect(own.sort()).toEqual(['_investigation.ts', 'board/_research.ts', 'content-ideas/[id]/deepen.ts'])
   })
 })
 
@@ -283,9 +485,12 @@ describe('his board', () => {
   it('leaves private documents out of the board a session reads on the engine key, and opens the words of none', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T09:00:00Z') })
     const files = store(rows), opened: string[] = []
+    // The piece's working set still holds an entry from before its words were private.
+    const held = { ...piece, meta: { materials: [{ id: 'w1', kind: 'paste', title: 'The secret entry', content: 'Kept to himself.', url: null, at: '2026-12-22T18:00:00Z', by: 'Krish' }] } }
     // Every other table answers nothing but his piece; the store answers as it does above.
     const rest = (data: unknown[]) => { const q: any = new Proxy({}, { get: (_t, k) => k === 'then' ? (ok: (r: unknown) => unknown) => Promise.resolve({ data, error: null }).then(ok) : k === 'maybeSingle' ? async () => ({ data: data[0] ?? null, error: null }) : () => q }); return q }
-    const db = { ...files, from: (t: string) => { if (t === 'material_texts') opened.push(t); return t === 'piece_materials' || t === 'material_texts' ? files.from(t) : rest(t === 'content_ideas' ? [piece] : []) } }
+    const rpc = async (fn: string, a: Body) => (fn === 'board_approvals_now' ? { data: [approval(WEEK, 'mon', PIECE)], error: null } : files.rpc(fn, a))
+    const db = { ...files, rpc, from: (t: string) => { if (t === 'material_texts') opened.push(t); return t === 'piece_materials' || t === 'material_texts' ? files.from(t) : rest(t === 'content_ideas' ? [held] : []) } }
     globalThis.fetch = (async (url: string) => (String(url).includes(`${WEEK}-week/ideas.json`) ? { status: 200, ok: true, text: async () => JSON.stringify({ days: { mon: [{ id: PIECE, story: 'The story' }] } }) } : { status: 404, ok: false, text: async () => '', json: async () => ({}) })) as never
     const handler = createBoardHandler(async () => db as never, { drive: () => ({ posts: async () => null }) } as never) as never
     const theirs = await call(handler, { op: 'view', week: WEEK })

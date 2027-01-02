@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { dayDate, piecesByDay, type PostedDay } from './_posted.js'
+import { readWorkingSets } from '../_workingSet.js'
 import { MAKING_CHANNELS, SCRIPT_SHA256, makingSteps, pieceVerdict, teleprompterStates, type Making, type MakingCut, type MakingStepState, type TeleprompterState } from '../_making.js'
 
 // The board's live overlay (Ruling, Krish, 2026-11-03: "The Publish Board should just be makeyourmindup weekly content
@@ -95,8 +96,8 @@ export function liveDay(piece: Body, date: string): LiveDay {
 
 /** The week's live blocks, from one read of the week's pieces, and whether any was written after builtAt. */
 export async function weekLive(db: SupabaseClient, week: string, builtAt: string | null): Promise<WeekLive> {
-  const read = await db.from('content_ideas').select('id, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
-    .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun'))
+  const read = await readWorkingSets(db, db.from('content_ideas').select('id, scheduled_for, lane_slot, state, buried_at, body, meta, updated_at')
+    .gte('scheduled_for', week).lte('scheduled_for', dayDate(week, 'sun')))
   if (read.error) throw new Error('board_store_unavailable')
   const live: Partial<Record<PostedDay, LiveDay>> = {}
   let rebuild = false

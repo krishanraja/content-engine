@@ -37,7 +37,8 @@ function fakeDb(meta: Record<string, unknown> = {}) {
   const writes: Array<Record<string, unknown>> = []
   const db = {
     row, writes,
-    from: () => ({
+    // Nothing in the store is private.
+    from: (table: string) => table === 'piece_materials' ? { select: () => ({ eq: () => ({ order: () => ({ range: async () => ({ data: [], error: null }) }) }) }) } : ({
       select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { ...row }, error: null }), single: async () => ({ data: { ...row }, error: null }) }) }),
       update: (patch: { meta: Record<string, unknown>; updated_at: string }) => ({ eq: () => ({ eq: () => ({ select: async () => {
         writes.push(patch.meta); row.meta = patch.meta; row.updated_at = patch.updated_at

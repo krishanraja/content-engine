@@ -7,6 +7,7 @@ import { webResearch } from '../_enrich.js'
 import { canonicalUrl, titleNorm, contentHash } from '../_text.js'
 import { UTILITY_MODEL } from '../_models.js'
 import { guardEngine, operatorBearerAllowed } from '../_auth.js'
+import { notPrivate } from '../_workingSet.js'
 
 // POST /api/content-ideas/research-topic
 //   body: { topic, format?: 'paid'|'built', angle?: string, web?: boolean,
@@ -111,10 +112,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Krish's own material, when he brought some. Stored in the SAME shape
   // /materials writes, so the composer surfaces it and revise grounds on it
-  // without any special casing for "research that came from Krish".
-  const ownMaterials = (b.materials || [])
-    .filter(m => (m?.content || m?.url))
-    .slice(0, 8)
+  // without any special casing for "research that came from Krish". Private words
+  // ground nothing and join no piece (_workingSet.ts).
+  const open = await notPrivate(supabase, (b.materials || []).filter(m => (m?.content || m?.url)).slice(0, 8)).catch(() => null)
+  if (!open) return res.status(503).json({ ok: false, error: 'board_store_unavailable' })
+  const ownMaterials = open
     .map(m => ({
       id: `mat_${slug(String(m.title || m.url || 'material')).slice(0, 24)}_${Math.abs(hash(String(m.content || m.url || ''))).toString(36)}`,
       kind: m.content ? 'paste' : 'link',

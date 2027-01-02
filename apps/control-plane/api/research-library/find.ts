@@ -31,6 +31,14 @@ import { guardEngine } from '../_auth.js'
 // 20270104090000_research_knowledge_groups.sql). The answer repeats the asker with its group, counts what was searched,
 // and says of each result where it lives, whether it is the asker's own, its group's or shared, and its source. An asker
 // nobody knows answers 404 unknown_asker. A private text is never returned by any search here, with an asker or without.
+// Three more words go with an asker, and only with one:
+//   asker=none            a caller that speaks for no venture: shared items only, and the answer's asker is all null.
+//   asked_from=<venture>  which venture the caller itself is, when it asks as another one. The two must be in one group, or
+//                         the answer is 403 other_group: CTRL, mind/make and Make Your Mind Up may speak for each other,
+//                         and nobody else may.
+//   only_shelf=<slug>     only what is on that shelf, cut before the limit. It never widens what the asker may be given. The
+//                         answer repeats it; an unknown shelf answers 404 unknown_shelf. `searched` still counts everything
+//                         the asker may be given.
 
 export const FIND_KINDS = ['research', 'corpus', 'note', 'paste'] as const
 export const FRESH_DAYS = 90
@@ -38,10 +46,14 @@ const VENTURE = /^[a-z][a-z0-9_]{1,40}$/
 
 const freshOf = (at: unknown) => typeof at === 'string' && Date.now() - Date.parse(at) <= FRESH_DAYS * 86_400_000
 
-/** Who is asking: a venture, or a research shelf asking for itself (the book). Exactly one is set. */
-export interface Asker { venture: string | null; shelf: string | null }
+/** What a caller that speaks for no venture asks as. */
+const NO_VENTURE = 'none'
 
-export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null; shelf?: string; asker?: Asker }
+/** Who is asking: a venture ('none' for no venture), or a research shelf asking for itself (the book). Exactly one is set.
+ *  `from` is the venture the caller itself is, when it says so. */
+export interface Asker { venture: string | null; shelf: string | null; from?: string }
+
+export interface FindQuery { q: string; limit: number; since: string | null; kinds: string[] | null; fresh: boolean | null; venture: string | null; shelf?: string; asker?: Asker; only_shelf?: string }
 
 export const FIND_LIMIT_DEFAULT = 10
 export const FIND_LIMIT_MAX = 50
@@ -89,12 +101,26 @@ const first = (v: unknown) => (Array.isArray(v) ? v[0] : v)
 /** Who a request says is asking: null when it names nobody, 'invalid' when it names both or neither properly. A name left
  *  blank is invalid, so a caller that could not work out who it is never gets the answer of a search with no asker. */
 export function askerOf(raw: Record<string, unknown>): Asker | null | 'invalid' {
-  const named = [raw.asker, raw.asker_shelf].map(first)
-  if (named.every(v => v === undefined)) return null
-  const [venture, shelf] = named.map(v => (v === undefined ? null : String(v).trim().toLowerCase()))
+  const [venture, shelf, from] = [raw.asker, raw.asker_shelf, raw.asked_from].map(first).map(v => (v === undefined ? null : String(v).trim().toLowerCase()))
+  if (venture === null && shelf === null) return from === null ? null : 'invalid'
   const only = venture === null ? shelf : shelf === null ? venture : ''
-  return VENTURE.test(only ?? '') ? { venture, shelf } : 'invalid'
+  if (!VENTURE.test(only ?? '') || (from !== null && (!VENTURE.test(from) || from === NO_VENTURE))) return 'invalid'
+  return { venture, shelf, ...(from ? { from } : {}) }
 }
+
+/** The knowledge group this asker is in, '' for no venture, or the answer that refuses it. A caller that says which venture
+ *  it is speaks only for one in its own group; anyone may ask as no venture. */
+export async function groupOfAsker(db: Db, asker: Asker): Promise<{ group: string } | { status: number; error: string }> {
+  const group = (p_venture: string | null, p_shelf: string | null) => db.rpc('research_group_of_asker', { p_venture, p_shelf })
+  const [asked, own] = await Promise.all([group(asker.venture, asker.shelf), asker.from ? group(asker.from, null) : null])
+  if (asked.error || own?.error) return { status: 503, error: 'research_index_unavailable' }
+  if (typeof asked.data !== 'string' || (own && typeof own.data !== 'string')) return { status: 404, error: 'unknown_asker' }
+  if (own && asked.data && asked.data !== own.data) return { status: 403, error: 'other_group' }
+  return { group: asked.data }
+}
+
+/** Who asked, as an answer repeats it. */
+export const askedAs = (a: Asker, group: string) => ({ venture: a.venture === NO_VENTURE ? null : a.venture, shelf: a.shelf, group: group || null })
 
 /** The query, limit and filters, or null when any is unusable. */
 export function parseFindQuery(query: unknown): FindQuery | null {
@@ -135,7 +161,10 @@ export function parseFindQuery(query: unknown): FindQuery | null {
   }
   const asker = askerOf(raw)
   if (asker === 'invalid') return null
-  if (asker) return first(raw.venture) || first(raw.shelf) ? null : { q: text, limit, since, kinds, fresh, venture: null, asker }
+  // A shelf to keep to that is blank, badly spelled or named with no asker is refused, never searched without.
+  const only = first(raw.only_shelf) === undefined ? null : String(first(raw.only_shelf)).trim().toLowerCase()
+  if (only !== null && (!asker || !VENTURE.test(only))) return null
+  if (asker) return first(raw.venture) || first(raw.shelf) ? null : { q: text, limit, since, kinds, fresh, venture: null, asker, ...(only ? { only_shelf: only } : {}) }
   let venture: string | null = null
   const rawVenture = first(raw.venture)
   if (rawVenture !== undefined && rawVenture !== '') {
@@ -160,20 +189,23 @@ export function createFindHandler(getDb: () => Promise<Db>) {
     const parsed = parseFindQuery(req.query)
     if (!parsed) return res.status(400).json({ ok: false, error: 'invalid_query' })
     const db = await getDb()
-    const { q, limit, since, kinds, fresh, venture, shelf, asker } = parsed
+    const { q, limit, since, kinds, fresh, venture, shelf, asker, only_shelf } = parsed
     if (asker) {
       const who = { p_asker_venture: asker.venture, p_asker_shelf: asker.shelf }
-      const [found, reach] = await Promise.all([
-        db.rpc('research_find_for', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, ...who }),
+      const [asking, found, reach, size] = await Promise.all([
+        groupOfAsker(db, asker),
+        db.rpc('research_find_for', { p_query: q, p_limit: limit, p_since: since, p_kinds: kinds, p_fresh: fresh, ...who, p_only_shelf: only_shelf ?? null }),
         db.rpc('research_reach_of', who),
+        only_shelf ? db.rpc('research_size_of_shelf', { p_shelf: only_shelf }) : null,
       ])
+      if ('error' in asking) return res.status(asking.status).json({ ok: false, error: asking.error, asker: { venture: asker.venture, shelf: asker.shelf } })
+      const counts = (Array.isArray(reach.data) ? reach.data[0] : undefined) as { own: unknown; in_group: unknown; shared: unknown } | undefined
       // Never a narrower search in its place, and never an empty answer for one that did not run.
-      if (found.error || reach.error || !Array.isArray(found.data) || !Array.isArray(reach.data)) return res.status(503).json({ ok: false, error: 'research_index_unavailable' })
-      const counts = reach.data[0] as { knowledge_group: string; own: unknown; in_group: unknown; shared: unknown } | undefined
-      if (!counts) return res.status(404).json({ ok: false, error: 'unknown_asker', asker })
+      if (found.error || reach.error || size?.error || !Array.isArray(found.data) || !counts) return res.status(503).json({ ok: false, error: 'research_index_unavailable' })
+      if (size && (size.data === null || size.data === undefined)) return res.status(404).json({ ok: false, error: 'unknown_shelf', shelf: only_shelf })
       const hits = (found.data as AskedHit[]).map(h => ({ ...h, rank: Number(h.rank), bytes: Number(h.bytes) }))
       return res.status(200).json({
-        ok: true, q, venture: null, asker: { ...asker, group: counts.knowledge_group },
+        ok: true, q, venture: null, asker: askedAs(asker, asking.group), ...(only_shelf ? { only_shelf } : {}),
         searched: { since, kinds, fresh, fresh_days: FRESH_DAYS, own: Number(counts.own), group: Number(counts.in_group), shared: Number(counts.shared) },
         count: hits.length, hits,
       })

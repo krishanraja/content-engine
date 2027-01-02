@@ -2,6 +2,7 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { randomUUID } from 'node:crypto'
 import { operatorAttribution, sha256 } from '../../_editEvents.js'
 import { supabase } from '../../_supabase.js'
+import { readWorkingSets } from '../../_workingSet.js'
 import { emptyOutput, failWith, modelFailure, openStream, send, streamClaude } from '../../_stream.js'
 import { corpusForChannel, laneToCorpusChannel, loadCorpus, loadVoiceBlock, materialsContext, pathId, readMaterials, sanitizeVoice } from '../../_content.js'
 import { isHumourRegister } from '../../_humor.js'
@@ -65,8 +66,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const humour = mode === 'humor' || isHumourRegister(b.value)
 
   // Grab the idea for context (thesis/angle) — best effort.
-  const { data: idea } = await supabase
-    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single()
+  const { data: idea } = await readWorkingSets(supabase, supabase
+    .from('content_ideas').select('idea,thesis,meta,lane,lane_slot').eq('id', id).single())
 
   const [voice, corpus, taste] = await Promise.all([loadVoiceBlock(), loadCorpus(), loadTasteBlock(['voice', 'strategy'])])
   // Adapt-to-lane (value 'adapt-<channel>') rewrites the draft FOR a different

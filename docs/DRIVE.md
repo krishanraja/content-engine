@@ -150,14 +150,31 @@ the three, and each keeps its own engine, voice and use of it. Every document ca
 |---|---|
 | `shared` | every venture |
 | `group` | the knowledge group it lives in, and nobody else. A document filed with no label gets this one. |
-| `private` | Krish, on his own sign-in. No search, no read by another project, no count, no Drive copy, no vector, no prompt and no idea sheet holds it, wherever else the same words are filed. Only a named person's relabelling lifts it (`research_relabel`). |
+| `private` | Krish, on his own sign-in. No search, no read by another project, no count, no Drive copy, no vector, no working set, no prompt and no idea sheet holds it, wherever else the same words are filed. Only a named person's relabelling lifts it (`research_relabel`). |
 
 CTRL, mind/make and Make Your Mind Up are one group, `mindmake_group`. Every other venture is a group of its own, and so is
-the book. Which venture or shelf is in which group is kept in the database alone (`venture_registry` and `research_shelves`,
-`knowledge_group`; migration `20270104090000_research_knowledge_groups.sql`, applied only by Krish's say-so). A reader says
-who it is with `asker=<venture>` or `asker_shelf=<slug>`, on `find` and on a read by id. What it may not read answers 404, as
-if it were not there, and a search that could not run answers 503, never an empty list. The name is the caller's own word, so
-this keeps Krish's own sessions to the right material; it is not a lock against someone who holds the engine key. This
+the book. Which venture or shelf is in which group is kept in the database alone: the table `knowledge_group_members` names
+a venture's group, and a venture it does not name is a group of its own. A shelf is in its venture's group unless its row
+names another (`research_shelves.knowledge_group`, as the book's does; migration
+`20270104090000_research_knowledge_groups.sql`, applied only by Krish's say-so).
+
+A reader says who it is with `asker=<venture>` or `asker_shelf=<slug>`, on `find` and on a read by id, and the answer repeats
+it. `asker=none` is a reader that speaks for no venture, and it gets what is shared and nothing else. A caller that asks as
+another venture adds its own, `asked_from=<venture>`: when the two are in different groups the answer is 403 `other_group`,
+so CTRL, mind/make and Make Your Mind Up may speak for each other and nobody else may. What a reader may not have answers
+404, as if it were not there, and a search that could not run answers 503, never an empty list. The name is the caller's own
+word, so this keeps Krish's own sessions to the right material; it is not a lock against someone who holds the engine key.
+
+Private is decided by the words, not by the copy. A text, a link or a file marked private in one place is private in every
+place it is filed, so it joins no piece's working set, and an entry already on one is left out of whatever reads it: the
+piece's materials, the board, the fact gate and every writer (`apps/control-plane/api/_workingSet.ts`, the one reader). On
+the engine key no answer carries its title or note, not even the answer to a write that files it again, and it cannot be
+archived. The words read from a Drive link take the label the link has in the store.
+
+Labels narrow by themselves and never widen by themselves. A newer version filed as `group` or `private` puts that label on
+the older versions too, and only a named person's relabelling widens a document. The same words filed again are one document:
+the second filing fills the Drive file, the author's date and the address where the first left them out, never takes a wider
+label, always takes `private`, and its answer names in `not_taken` what it sent and the document did not take. This
 repository is public: another project's `group` document, such as one of CTRL's or mind/make's, may inform work here and is
 never copied into a file, a commit, a log or a test. The weekly deposit in the vault, which is private, keeps every text, the private ones
 too, each with its label, its shelf and its venture (`api/research-library/export.ts`).
@@ -239,7 +256,10 @@ Those search one shelf. `asker=<venture>` or `asker_shelf=<slug>` in their place
 may read: its own, its group's and what is shared anywhere. The answer repeats the asker with its group and counts what was
 searched (`searched.own`, `.group`, `.shared`). Each hit says whose it is to the asker (`relation`: `own`, `group` or
 `shared`), its label, where it lives (`home_label`), its source (`url`, `source_ref`, `drive_file_id`) and the date its
-author gave it (`original_date`). An asker nobody knows answers 404.
+author gave it (`original_date`). An asker nobody knows answers 404. `only_shelf=<slug>` beside an asker keeps the answer to
+that shelf, cut before the limit is counted. It opens nothing the asker may not read, `searched` still counts everything the
+asker may be given, the answer repeats `only_shelf`, and a shelf nobody knows is 404 `unknown_shelf`. `asker=none` and
+`asked_from` work here as they do on a read ("Who may read what", above).
 
 **Whole documents, in chunks (3 Dec).** Full text reaches only a document's first 200,000 characters, so the hourly sweep
 also cuts every research text, first character to last, into overlapping chunks of about 6,000 characters and embeds
